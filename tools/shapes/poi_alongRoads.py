@@ -35,15 +35,21 @@ from __future__ import print_function
 
 import os
 import sys
+from xml.sax import SAXException
+
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sumolib.net  # noqa
 
-if len(sys.argv) < 4:
-    print("Usage: " +
-          sys.argv[0] + " <NET> <EDGE_ID>[,<EDGE_ID>]* <DISTANCE>", file=sys.stderr)
-    sys.exit()
-edgeList = sys.argv[2].split(',')
-POIdist = float(sys.argv[3])
+if len(sys.argv) != 4:
+    sys.exit("Usage: poi_alongRoads.py <NET> <EDGE_ID>[,<EDGE_ID>]* <DISTANCE>")
+netfile, edges, distance = sys.argv[1:]
+edgeList = edges.split(',')
+try:
+    POIdist = float(distance)
+except ValueError:
+    sys.exit("POI distance must be a finite positive number.")
+if not 0 < POIdist < float("inf"):
+    sys.exit("POI distance must be a finite positive number.")
 
 
 def findPred(connEdgesTmp, edgeList, success=0):
@@ -74,12 +80,19 @@ def poiAppend(poi_edge, poi_nr, poi_x, poi_y, poi_buf):
 
 
 print("Reading net ...")
-net = sumolib.net.readNet(sys.argv[1])
+try:
+    net = sumolib.net.readNet(netfile)
+except (IOError, SAXException, SyntaxError, ValueError, KeyError) as error:
+    reason = "File does not exist." if "://" not in netfile and not os.path.exists(netfile) else str(error)
+    sys.exit("Could not read network '%s': %s" % (netfile, reason))
+unknown = [edge for edge in edgeList if not net.hasEdge(edge)]
+if unknown:
+    sys.exit("Unknown network edges: %s" % ", ".join(repr(edge) for edge in unknown))
 
 # find all predecessor/successor nodes for the given edges
 nodeList = []
 for edge in net._edges:
-    for elm in sys.argv[2].split(','):
+    for elm in edgeList:
         if str(edge._id) == elm:
             data = []
             data.append(edge._id)
@@ -117,7 +130,7 @@ for elm in nodeList:
 POIbuf = []
 POIbuf.append("<?xml version=\"1.0\"?>\n")
 POIbuf.append("<!--\n\nPOIs for edges:\n\t" +
-              str(sys.argv[2]) + "\n\non network:\n\t" + str(sys.argv[1]) + "\n-->\n")
+              edges + "\n\non network:\n\t" + netfile + "\n-->\n")
 POIbuf.append("<POIs>")
 # space out POIs on the found (connected) edges
 for elm in connEdges:
@@ -166,8 +179,11 @@ for elm in connEdges:
             offset = 0								# reset offset
             # other points - if possible - with normal spacing in between
             while pow(pow((x2 - xCur), 2) + pow((y2 - yCur), 2), 0.5) > POIdist:
-                xCur = xCur + normAscX * POIdist
-                yCur = yCur + normAscY * POIdist
+                nextX = xCur + normAscX * POIdist
+                nextY = yCur + normAscY * POIdist
+                if (nextX, nextY) == (xCur, yCur):
+                    sys.exit("POI distance is too small to place points on edge '%s'." % shapes[i][2])
+                xCur, yCur = nextX, nextY
                 poiAppend(shapes[i][2], POIid, xCur, yCur, POIbuf)
                 POIid = POIid + 1
                 # always add POIdist, reset to current offset when changing the
@@ -179,8 +195,10 @@ POIbuf.append("</POIs>")
 
 print("writing output")
 # finally write output in file
-outfile = open('pois.add.xml', 'w')
-for POIs in POIbuf:
-    outfile.write(POIs + "\n")
-outfile.close()
+try:
+    with open('pois.add.xml', 'w') as outfile:
+        for POIs in POIbuf:
+            outfile.write(POIs + "\n")
+except IOError as error:
+    sys.exit("Could not write 'pois.add.xml': %s" % error)
 print("done")
