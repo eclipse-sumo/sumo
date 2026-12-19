@@ -335,6 +335,20 @@ public:
         return isPerson ? myParameter.boardingDuration : myParameter.loadingDuration;
     }
 
+    /** @brief Get this vehicle type's boarding duration at 100% occupation
+     * @return The boarding duration at full occupation (-1 if unset)
+     */
+    SUMOTime getMaxBoardingDuration() const {
+        return myParameter.maxBoardingDuration;
+    }
+
+    /** @brief Get this vehicle type's occupation threshold for slower boarding
+     * @return The occupation fraction in [0, 1] above which boarding slows down
+     */
+    double getBoardingThreshold() const {
+        return myParameter.boardingThreshold;
+    }
+
     /** @brief Get this person type's factor for loading/boarding duration
      * @return The multiplier for the time a container / person needs to get loaded
      */
