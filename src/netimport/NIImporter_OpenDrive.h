@@ -371,7 +371,7 @@ protected:
          * @param[in] pre The previous lane section
          * @return which lane is approached from which lane of the given previous lane section
          */
-        std::map<int, int> getInnerConnections(OpenDriveXMLTag dir, const OpenDriveLaneSection& prev);
+        std::map<int, int> getInnerConnections(OpenDriveXMLTag dir, const OpenDriveLaneSection& prev, bool lefthand = false);
 
 
         bool buildAttributeChanges(const NBTypeCont& tc, std::vector<OpenDriveLaneSection>& newSections);
@@ -510,13 +510,14 @@ protected:
      * @brief Representation of an openDrive "link"
      */
     struct OpenDriveEdge {
-        OpenDriveEdge(const std::string& idArg, const std::string& streetNameArg, const std::string& junctionArg, double lengthArg) :
+        OpenDriveEdge(const std::string& idArg, const std::string& streetNameArg, const std::string& junctionArg, double lengthArg, bool isLefthandArg = false) :
             id(idArg),
             streetName(streetNameArg),
             junction(junctionArg),
             length(lengthArg),
             from(0),
-            to(0) {
+            to(0),
+            isLefthand(isLefthandArg) {
             isInner = junction != "" && junction != "-1";
         }
 
@@ -527,7 +528,7 @@ protected:
          * @param[in] dir The direction which priority shall be returned
          * @return The priority of the given direction
          */
-        int getPriority(OpenDriveXMLTag dir) const;
+        int getPriority(OpenDriveXMLTag dir, bool lefthand = false) const;
 
 
         /// @brief The id of the edge
@@ -551,6 +552,7 @@ protected:
         std::set<Connection> connections;
         std::vector<OpenDriveObject> objects;
         bool isInner;
+        bool isLefthand;
     };
 
 
@@ -669,12 +671,13 @@ private:
     void addLink(LinkType lt, const std::string& elementType, const std::string& elementID,
                  const std::string& contactPoint);
     void addGeometryShape(GeometryType type, const std::vector<double>& vals);
-    static void setEdgeLinks2(OpenDriveEdge& e, const std::map<std::string, OpenDriveEdge*>& edges);
+    static void setEdgeLinks2(OpenDriveEdge& e, const std::map<std::string, OpenDriveEdge*>& edges, bool lefthand = false);
     static void buildConnectionsToOuter(const Connection& c,
                                         const std::map<std::string, OpenDriveEdge*>& innerEdges,
                                         const std::map<std::string, OpenDriveEdge*>& edges,
                                         const NBTypeCont& tc,
-                                        std::vector<Connection>& into, std::set<Connection>& seen);
+                                        std::vector<Connection>& into, std::set<Connection>& seen,
+                                        bool lefthand = false);
     static bool laneSectionsConnected(OpenDriveEdge* edge, int in, int out);
     friend bool operator<(const Connection& c1, const Connection& c2);
     static std::string reversedEdgeID(const std::string& id);
@@ -757,7 +760,7 @@ protected:
     static NBTrafficLightDefinition* getTLSSecure(NBEdge* inEdge, /*const NBEdge::Connection& conn,*/ NBNetBuilder& nb);
 
 
-    static std::pair<NBEdge*, NBEdge*> retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane);
+    static std::pair<NBEdge*, NBEdge*> retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane, bool lefthand = false);
 
     static void splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist);
 

@@ -116,6 +116,10 @@ section is composed by the original lane section's
 
 Geometry in OpenDRIVE takes the form of parametric curves (arcs, spirals and splines). These are all sampled with a configurable precision (**--opendrive.curve-resolution** {{DT_FLOAT}}) to produce polylines in the .net.xml. Junction shapes are not encoded in OpenDRIVE. They are generated based on points where the shapes of normal roads and connecting roads meet.
 
+## Left-Hand Traffic
+
+OpenDRIVE roads with attribute `rule="LHT"` automatically enable **--lefthand** when **--lefthand** is left at its default value. For OpenDRIVE 1.4 files that omit `rule="LHT"`, pass **--lefthand** explicitly. Under left-hand traffic rules, `<left>` lanes follow the road reference line direction and `<right>` lanes run in the opposite direction while preserving the original OpenDRIVE lane geometries.
+
 ## Handling of traffic light signaling
 
 OpenDRIVE considers traffic lights by the physical aspect of the signals, their position and the lanes they control. Optionally, signals can be grouped in a `<controller>` element.
