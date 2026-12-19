@@ -1,0 +1,5 @@
+--no-step-log --no-duration-log --net-file=net.net.xml --routes=input_routes.rou.xml --ignore-route-errors
+--time-to-teleport 100
+--time-to-teleport.disconnected 20
+--time-to-teleport.remove
+--tripinfo-output tripinfos.xml

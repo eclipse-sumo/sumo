@@ -54,6 +54,9 @@ disconnected_off_customTeleport
 # disconnected routes with check switched off, special time-to-teleport.disconnected for this use case
 disconnected_off_customTeleport0
 
+# Disconnected routes can teleport even when gridlocked vehicles are removed.
+disconnected_off_removeGridlocked
+
 # route file with empty person
 emptyperson
 
