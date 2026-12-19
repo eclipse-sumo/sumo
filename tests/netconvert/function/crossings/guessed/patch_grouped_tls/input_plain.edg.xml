@@ -1,0 +1,10 @@
+<edges>
+    <edge id="NC" from="N" to="C" sidewalkWidth="2"/>
+    <edge id="CN" from="C" to="N" sidewalkWidth="2"/>
+    <edge id="EC" from="E" to="C" sidewalkWidth="2"/>
+    <edge id="CE" from="C" to="E" sidewalkWidth="2"/>
+    <edge id="SC" from="S" to="C" sidewalkWidth="2"/>
+    <edge id="CS" from="C" to="S" sidewalkWidth="2"/>
+    <edge id="WC" from="W" to="C" sidewalkWidth="2"/>
+    <edge id="CW" from="C" to="W" sidewalkWidth="2"/>
+</edges>

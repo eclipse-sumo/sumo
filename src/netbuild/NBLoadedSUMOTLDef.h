@@ -230,9 +230,9 @@ private:
     /** @brief Collects the edges for each tlIndex
      * @param[out] fromEdges The from-edge for each controlled tlIndex
      * @param[out] toEdges The to-edge for each controlled tlIndex
-     * @param[out] fromLanes The from-lanes for each controlled tlIndex
+     * @param[out] additionalLinks Other movements that use an already represented tlIndex
      */
-    void collectEdgeVectors(EdgeVector& fromEdges, EdgeVector& toEdges, std::vector<int>& fromLanes) const;
+    void collectEdgeVectors(EdgeVector& fromEdges, EdgeVector& toEdges, NBConnectionVector& additionalLinks) const;
 
     /// @brief adapt to removal or addition of connections
     void reconstructLogic();
