@@ -38,11 +38,25 @@ jobs:
         if os.path.exists("link-history.json"):
             old = json.load(open("link-history.json"))
         report = json.load(open("lychee/out.json"))
-        errors = [*report["error_map"].values(), *report["timeout_map"].values()]
-        days = {e["url"]: old.get(e["url"], 0) + 1 for errs in errors for e in errs}
+        days, files = {}, {}
+        for source, errs in [*report["error_map"].items(), *report["timeout_map"].items()]:
+            for e in errs:
+                days[e["url"]] = old.get(e["url"], 0) + 1
+                files.setdefault(e["url"], set()).add(source)
         with open("link-history.json", "w") as f:
             json.dump(days, f)
-        print("days broken:", json.dumps(days, indent=2))
+        summary = ["| Status | Count |", "|---|---|"]
+        for name, key in [("🔍 Total", "total"), ("✅ Successful", "successful"), ("⏳ Timeouts", "timeouts"),
+                          ("🔀 Redirected", "redirects"), ("👻 Excluded", "excludes"), ("❓ Unknown", "unknown"),
+                          ("🚫 Errors", "errors")]:
+            summary.append(f"| {name} | {report.get(key, 0)} |")
+        if days:
+            summary += ["", "| Days broken | URL | Used in |", "|---|---|---|"]
+            for u, d in sorted(days.items(), key=lambda x: -x[1]):
+                summary.append(f"| {d} | {u} | {', '.join(sorted(files[u]))} |")
+        print("\n".join(summary))
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("\n".join(summary) + "\n")
         # broken local links fail immediately
         sys.exit("\n".join(u for u, d in days.items() if d >= 5 or not u.startswith("http")) or 0)
 
