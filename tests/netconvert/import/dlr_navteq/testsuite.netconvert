@@ -36,3 +36,6 @@ version_6.1
 # overwriting edge type
 type
 duplicate_id_ignore
+
+# Round-trip optional version 7 link dimensions
+version_7_vehicle_limits
