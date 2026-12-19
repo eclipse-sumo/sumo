@@ -102,12 +102,7 @@ METriggeredCalibrator::execute(SUMOTime currentTime) {
     } else {
         myAmActive = false;
         myEdgeMeanData.reset(); // discard collected values
-        if (!mySpeedIsDefault) {
-            // if not, reset adaptation values
-            const double jamThresh = OptionsCont::getOptions().getFloat("meso-jam-threshold");
-            myEdge->setMaxSpeed(myDefaultSpeed, false, jamThresh);
-            mySpeedIsDefault = true;
-        }
+        resetSpeed();
         if (myCurrentStateInterval == myIntervals.end()) {
             // keep calibrator alive but do not call again
             return SUMOTime_DAY;

@@ -1,0 +1,6 @@
+<additional>
+    <route id="complete" edges="beg middle end rend"/>
+    <calibrator id="source" edge="beg" pos="0">
+        <flow begin="0" end="120" route="complete" vehsPerHour="1200"/>
+    </calibrator>
+</additional>

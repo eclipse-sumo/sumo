@@ -82,6 +82,10 @@ public:
          */
         void addTo(MSMeanData::MeanDataValues& val) const;
 
+        /// @brief Save and restore the values used for calibration and its interval output.
+        void saveCalibrationState(std::ostream& out) const;
+        void loadCalibrationState(std::istream& in);
+
         /// @name Methods inherited from MSMoveReminder
         /// @{
 
@@ -201,6 +205,7 @@ public:
 
         /// @brief The meandata parent
         const MSMeanData_Net* myParent;
+        bool myRestoredCalibrationState = false;
 
     };
 

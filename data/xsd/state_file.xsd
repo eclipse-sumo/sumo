@@ -25,6 +25,7 @@
                 <xsd:element name="tlLogic" type="tlStateType" minOccurs="0"/>
                 <xsd:element name="wautSwitch" type="wautSwitchStateType" minOccurs="0"/>
                 <xsd:element name="inductionLoop" type="inductionLoopStateType" minOccurs="0"/>
+                <xsd:element name="calibrator" type="calibratorStateType" minOccurs="0"/>
                 <xsd:element name="driveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="subDriveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="routingEngine" type="routingEngineType" minOccurs="0"/>
@@ -38,6 +39,16 @@
             <xsd:attribute name="count" type="xsd:long"/>
         </xsd:complexType>
     </xsd:element>
+
+    <xsd:complexType name="calibratorStateType">
+        <xsd:attribute name="id" type="xsd:string" use="required"/>
+        <xsd:attribute name="begin" type="xsd:long" use="required"/>
+        <xsd:attribute name="next" type="xsd:long"/>
+        <xsd:attribute name="speed" type="nonNegativeFloatType"/>
+        <xsd:attribute name="state" type="xsd:string" use="required"/>
+        <xsd:attribute name="vehicles" type="xsd:string"/>
+        <xsd:attribute name="value" type="xsd:string"/>
+    </xsd:complexType>
 
     <xsd:complexType name="rngStateType">
         <xsd:choice maxOccurs="unbounded">

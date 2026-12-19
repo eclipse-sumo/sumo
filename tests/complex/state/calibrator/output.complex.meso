@@ -1,0 +1,10 @@
+<     <vehicle id="cali.0.0" type="car" depart="18.00" departPos="0.00" departSpeed="35.3246" speedFactor="1.0600" arrival="28.00">
+>     <vehicle id="cali.0.2" type="car" depart="24.00" departPos="0.00" departSpeed="33.68" speedFactor="1.0104" arrival="34.00">
+<     <vehicle id="cali.0.2" type="car" depart="24.00" departPos="0.00" departSpeed="33.6766" speedFactor="1.0104" arrival="34.00">
+>     <vehicle id="cali.0.1" type="car" depart="24.00" departPos="0.00" departSpeed="31.27" speedFactor="0.9383" arrival="36.00">
+<     <vehicle id="cali.0.1" type="car" depart="24.00" departPos="0.00" departSpeed="31.2735" speedFactor="0.9383" arrival="36.00">
+> </routes>
+<         <route edges="SC CN"/>
+<     </vehicle>
+< 
+< </routes>
