@@ -1,3 +1,4 @@
+[OK]    Parquet file metadata
 Testing fcd (fcd-output, end=120s)...
   note: parquet has extra columns not in XML: ['vehicle_edge']
 [OK]    fcd (parquet): 214 rows match
