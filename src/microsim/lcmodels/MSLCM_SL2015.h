@@ -450,6 +450,12 @@ protected:
     double mySpeedGainLookahead;
     // @brief the minimum time to spent driving without lane change after a speed-gain change
     double mySpeedGainRemainTime;
+
+    /// @brief Speed-gain motivation threshold for requesting urgent cooperation.
+    const double mySpeedGainUrgency;
+
+    /// @brief Keep-right motivation threshold for requesting urgent cooperation.
+    const double myKeepRightUrgency;
     // @brief bonus factor staying on the inside of multi-lane roundabout
     double myRoundaboutBonus;
     // @brief factor for cooperative speed adjustment

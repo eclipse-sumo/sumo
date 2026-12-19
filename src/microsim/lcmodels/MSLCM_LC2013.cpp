@@ -115,6 +115,7 @@ MSLCM_LC2013::MSLCM_LC2013(MSVehicle& v) :
     mySpeedGainLookahead(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD, 0)),
     mySpeedGainRemainTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME, 20)),
     mySpeedGainUrgency(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY, 50)),
+    myKeepRightUrgency(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_URGENCY, -1)),
     myRoundaboutBonus(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT, myCooperativeParam)),
     myCooperativeSpeed(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_COOPERATIVE_SPEED, myCooperativeParam)),
     myKeepRightAcceptanceTime(v.getVehicleType().getParameter().getLCParam(SUMO_ATTR_LCA_KEEPRIGHT_ACCEPTANCE_TIME, -1)),
@@ -1496,7 +1497,7 @@ MSLCM_LC2013::_wantsChange(
         ret = getCanceledState(laneOffset);
         return ret;
     }
-    if ((ret & LCA_URGENT) != 0) {
+    const auto coordinateUrgentChange = [&](int state) {
         // prepare urgent lane change maneuver
         // save the left space
         myLeftSpace = currentDist - posOnLane;
@@ -1530,7 +1531,7 @@ MSLCM_LC2013::_wantsChange(
 
         const int remainingLanes = MAX2(1, abs(bestLaneOffset));
         const double urgency = isOpposite() ? OPPOSITE_URGENCY : URGENCY;
-        const double remainingSeconds = ((ret & LCA_TRACI) == 0 ?
+        const double remainingSeconds = ((state & LCA_TRACI) == 0 ?
                                          //MAX2(STEPS2TIME(TS), (myLeftSpace-myLeadingBlockerLength) / MAX2(myLookAheadSpeed, NUMERICAL_EPS) / remainingLanes / urgency) :
                                          MAX2(STEPS2TIME(TS), myLeftSpace / MAX2(myLookAheadSpeed, NUMERICAL_EPS) / remainingLanes / urgency) :
                                          myVehicle.getInfluencer().changeRequestRemainingSeconds(currentTime));
@@ -1567,7 +1568,10 @@ MSLCM_LC2013::_wantsChange(
             }
 #endif
         }
+    };
 
+    if ((ret & LCA_URGENT) != 0) {
+        coordinateUrgentChange(ret);
 
         // remove TraCI flags because it should not be included in "state-without-traci"
         ret = getCanceledState(laneOffset);
@@ -1688,7 +1692,7 @@ MSLCM_LC2013::_wantsChange(
 #endif
         req = ret | lca | LCA_COOPERATIVE | LCA_URGENT ;//| LCA_CHANGE_TO_HELP;
         if (!cancelRequest(req, laneOffset)) {
-            if ((blocked & LCA_BLOCKED_BY_LEFT_FOLLOWER) && !right && mySpeedGainProbabilityLeft > (long long int)(mySpeedGainUrgency * HYST_PRECISION)) {
+            if ((blocked & LCA_BLOCKED_BY_LEFT_FOLLOWER) && !right && mySpeedGainProbabilityLeft > mySpeedGainUrgency * HYST_PRECISION) {
                 MSVehicle* nv = neighFollow.first;
                 const bool hasBidiNeighFollower = neighLane.getBidiLane() != nullptr && MSLCHelper::isBidiFollower(&myVehicle, nv);
                 if (nv != nullptr && !hasBidiNeighFollower && !MSLCHelper::unwillingToHelp(myVehicle, myVehicle.getSpeed(), *nv)) {
@@ -1813,7 +1817,13 @@ MSLCM_LC2013::_wantsChange(
 #endif
             if ((long long int)((double)myKeepRightProbability * myKeepRightParam) < -myKeepRightProbThreshold) {
                 req = ret | lca | LCA_KEEPRIGHT;
+                if (myKeepRightUrgency >= 0 && -(double)myKeepRightProbability / HYST_PRECISION > myKeepRightUrgency) {
+                    req |= LCA_URGENT;
+                }
                 if (!cancelRequest(req, laneOffset)) {
+                    if ((req & LCA_URGENT) != 0) {
+                        coordinateUrgentChange(req);
+                    }
                     return ret | req;
                 }
             }
@@ -1837,10 +1847,14 @@ MSLCM_LC2013::_wantsChange(
         if (mySpeedGainProbabilityRight > myChangeProbThresholdRight
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) { //./MAX2( .1, myVehicle.getSpeed())) { // -.1
             req = ret | lca | LCA_SPEEDGAIN;
-            if (mySpeedGainProbabilityRight > (long long int)(mySpeedGainUrgency * HYST_PRECISION)) {
+            if (mySpeedGainProbabilityRight > mySpeedGainUrgency * HYST_PRECISION) {
                 req |= LCA_URGENT;
             }
             if (!cancelRequest(req, laneOffset)) {
+                const SUMOVTypeParameter::SubParams& params = myVehicle.getVehicleType().getParameter().getLCParams();
+                if ((req & LCA_URGENT) != 0 && params.count(SUMO_ATTR_LCA_SPEEDGAIN_URGENCY) != 0) {
+                    coordinateUrgentChange(req);
+                }
                 return ret | req;
             }
         }
@@ -1883,7 +1897,7 @@ MSLCM_LC2013::_wantsChange(
                 && (relativeGain > NUMERICAL_EPS || changeLeftToAvoidOvertakeRight)
                 && neighDist / MAX2(.1, myVehicle.getSpeed()) > mySpeedGainRemainTime) { // .1
             req = ret | lca | LCA_SPEEDGAIN;
-            if (mySpeedGainProbabilityLeft > (long long int)(mySpeedGainUrgency * HYST_PRECISION)) {
+            if (mySpeedGainProbabilityLeft > mySpeedGainUrgency * HYST_PRECISION) {
                 req |= LCA_URGENT;
             }
             if (!cancelRequest(req, laneOffset)) {

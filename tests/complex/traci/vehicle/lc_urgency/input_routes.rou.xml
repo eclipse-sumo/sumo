@@ -1,0 +1,10 @@
+<routes>
+    <vType id="keepUrgent" sigma="0" speedFactor="1" maxSpeed="5" lcStrategic="-1" lcKeepRightUrgency="0"/>
+    <vType id="keepDefault" sigma="0" speedFactor="1" maxSpeed="5" lcStrategic="-1"/>
+    <vType id="keepHigh" sigma="0" speedFactor="1" maxSpeed="5" lcStrategic="-1" lcKeepRightUrgency="1000"/>
+    <vType id="keepFollower" sigma="0" speedFactor="1" maxSpeed="5" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="speedUrgent" sigma="0" speedFactor="1" maxSpeed="15" lcStrategic="-1" lcSpeedGain="4" lcKeepRight="0" lcSpeedGainUrgency="0" lcOvertakeRight="1"/>
+    <vType id="speedHigh" sigma="0" speedFactor="1" maxSpeed="15" lcStrategic="-1" lcSpeedGain="4" lcKeepRight="0" lcSpeedGainUrgency="1e20" lcOvertakeRight="1"/>
+    <vType id="speedFollower" sigma="0" speedFactor="1" maxSpeed="15" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="leader" sigma="0" speedFactor="1" maxSpeed="4" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+</routes>
