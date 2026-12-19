@@ -86,7 +86,7 @@ TOOLS = [
     # "net/visum_mapDistricts.py",            NO CONFIG
     # "net/xmlconnections_mapEdges.py",       NO CONFIG
     # "net/xmledges_applyOffset.py",          NO CONFIG
-    # "net/xmlnodes_applyOffset.py",          NO CONFIG
+    "net/xmlnodes_applyOffset.py",
     "net/net2sel.py",
     "net/remap_renamed.py",
     "net/remap_attributes.py",
