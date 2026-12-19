@@ -25,7 +25,7 @@ from __future__ import print_function
 import os
 import sys
 from collections import defaultdict
-from math import ceil, modf
+from math import ceil, isfinite, modf
 # multiprocessing imports
 import multiprocessing
 import numpy as np
@@ -38,7 +38,8 @@ except ImportError:
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
-from sumolib.miscutils import parseTime, humanReadableTime, Benchmarker, getFlowNumber  # noqa
+from sumolib.miscutils import parseTime, humanReadableTime, Benchmarker, getFlowNumber, openz  # noqa
+from sumolib.net.lane import is_vehicle_class  # noqa
 from sumolib.statistics import setPrecision  # noqa
 
 PRESERVE_INPUT_COUNT = 'input'
@@ -49,6 +50,8 @@ def get_options(args=None):
     # input
     op.add_argument("-r", "--route-files", category="input", dest="routeFiles", type=op.route_file_list,
                     help="Input route file", required=True)
+    op.add_argument("-n", "--net-file", category="input", dest="netFile", type=op.net_file,
+                    help="Input network file (for network-based flow and turnaround constraints)")
     op.add_argument("-t", "--turn-files", category="input", dest="turnFiles", type=op.file_list,
                     help="Input turn-count file")
     op.add_argument("-T", "--turn-ratio-files", category="input", dest="turnRatioFiles", type=op.file_list,
@@ -154,15 +157,47 @@ def get_options(args=None):
                     "your machines CPUs if you want to utilize all CPUs (Default is 1)")
     op.add_argument("--merge-strategy", default="sum", choices=["sum", "ignore"],
                     help="how to merge different data points for the same location and interval")
+    op.add_argument("-M", "--max-flow", category="processing", type=float, dest="maxFlow",
+                    help="limit the number of vehicles per lane and hour to this value")
+    op.add_argument("--max-flow-types", category="processing", dest="maxFlowTypes",
+                    help="limit the number of vehicles per lane and hour by edge type "
+                    "(comma-separated 'TYPE:FLOAT' pairs or FILE with 'TYPE FLOAT' per line)")
+    op.add_argument("--max-turn-flow", category="processing", type=float, dest="maxTurnFlow",
+                    help="limit the number of vehicles per turn-around connection and hour to this value")
+    op.add_argument("--max-turn-ratio", category="processing", type=float, dest="maxTurnRatio",
+                    help="limit the ratio of turn-arounds in relation to all movements from the same edge [0, 1]")
+    op.add_argument("--vclass", category="processing", dest="vclass",
+                    help="only consider lanes and connections that allow the given vehicle class "
+                    "(default 'passenger', or 'pedestrian' with --pedestrians, or 'ignoring' for all)")
 
     options = op.parse_args(args=args)
-    if (options.routeFiles is None or
-            (options.turnFiles is None
-             and options.turnRatioFiles is None
-             and options.edgeDataFiles is None
-             and options.odFiles is None)):
+    options.hasNetConstraints = any(v is not None for v in (
+        options.maxFlow, options.maxFlowTypes, options.maxTurnFlow, options.maxTurnRatio))
+    hasCountFiles = any((options.turnFiles, options.turnRatioFiles, options.edgeDataFiles, options.odFiles))
+    if options.routeFiles is None or (not hasCountFiles and not (options.hasNetConstraints and options.totalCount)):
         sys.stderr.write("At least one file with counting data must be loaded\n")
         sys.exit()
+    if options.hasNetConstraints and options.netFile is None:
+        print("Error: Options --max-flow, --max-flow-types, --max-turn-flow, and --max-turn-ratio require --net-file",
+              file=sys.stderr)
+        sys.exit(1)
+    if not hasCountFiles and (options.begin is None or options.end is None):
+        print("Error: Options --begin and --end are required when using constraints without counting files",
+              file=sys.stderr)
+        sys.exit(1)
+    if options.maxFlow is not None and (not isfinite(options.maxFlow) or options.maxFlow < 0):
+        print("Error: --max-flow must be non-negative", file=sys.stderr)
+        sys.exit(1)
+    if options.maxTurnFlow is not None and (not isfinite(options.maxTurnFlow) or options.maxTurnFlow < 0):
+        print("Error: --max-turn-flow must be non-negative", file=sys.stderr)
+        sys.exit(1)
+    if options.maxTurnRatio is not None and (not isfinite(options.maxTurnRatio) or not 0 <= options.maxTurnRatio <= 1):
+        print("Error: --max-turn-ratio must be in [0, 1]", file=sys.stderr)
+        sys.exit(1)
+    if options.vclass is not None and options.vclass != "ignoring" and not is_vehicle_class(options.vclass):
+        print("Error: Invalid vehicle class '%s'" % options.vclass, file=sys.stderr)
+        sys.exit(1)
+    options.typeMaxFlows = parseMaxFlowTypes(options.maxFlowTypes) if options.maxFlowTypes is not None else {}
     if options.writeRouteIDs and options.writeRouteDist:
         sys.stderr.write("Only one of the options --write-route-ids and --write-route-distribution may be used\n")
         sys.exit()
@@ -232,6 +267,85 @@ def get_options(args=None):
         options.timeline = list(map(float, options.timeline.split(sep)))
 
     return options
+
+
+def parseMaxFlowTypes(spec):
+    result = {}
+    if os.path.isfile(spec):
+        with openz(spec) as f:
+            for lineno, line in enumerate(f, 1):
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.rsplit(":", 1) if ":" in line and len(line.split()) == 1 else line.split()
+                if len(parts) != 2:
+                    print("Error: Invalid --max-flow-types entry '%s' in '%s' line %s" % (
+                        line, spec, lineno), file=sys.stderr)
+                    sys.exit(1)
+                typeID, valStr = parts
+                try:
+                    val = float(valStr)
+                except ValueError:
+                    print("Error: Invalid flow value '%s' for edge type '%s'" % (valStr, typeID), file=sys.stderr)
+                    sys.exit(1)
+                if not isfinite(val) or val < 0:
+                    print("Error: Maximum flow for edge type '%s' must be non-negative" % typeID, file=sys.stderr)
+                    sys.exit(1)
+                result[typeID] = val
+    else:
+        for entry in spec.split(","):
+            entry = entry.strip()
+            if not entry:
+                continue
+            if ":" not in entry:
+                print("Error: Invalid --max-flow-types entry '%s' (expected 'TYPE:FLOAT' or FILE)" % entry,
+                      file=sys.stderr)
+                sys.exit(1)
+            typeID, valStr = entry.rsplit(":", 1)
+            try:
+                val = float(valStr)
+            except ValueError:
+                print("Error: Invalid flow value '%s' for edge type '%s'" % (valStr, typeID), file=sys.stderr)
+                sys.exit(1)
+            if not isfinite(val) or val < 0:
+                print("Error: Maximum flow for edge type '%s' must be non-negative" % typeID, file=sys.stderr)
+                sys.exit(1)
+            result[typeID] = val
+    return result
+
+
+def initNetConstraints(options):
+    vclass = options.vclass or ("pedestrian" if options.pedestrians else "passenger")
+    net = sumolib.net.readNet(options.netFile)
+    edgeHourlyMaxFlow = {}
+    turnaroundPairs = set()
+    allowedTurnaroundPairs = set()
+    for edge in net.getEdges():
+        edgeID = edge.getID()
+        routingType = edge.getRoutingType()
+        edgeType = edge.getType()
+        maxPerLane = None
+        if routingType in options.typeMaxFlows:
+            maxPerLane = options.typeMaxFlows[routingType]
+        elif edgeType in options.typeMaxFlows:
+            maxPerLane = options.typeMaxFlows[edgeType]
+        elif options.maxFlow is not None:
+            maxPerLane = options.maxFlow
+        if maxPerLane is not None:
+            numLanes = (edge.getLaneNumber() if vclass == "ignoring"
+                        else sum(1 for lane in edge.getLanes() if lane.allows(vclass)))
+            edgeHourlyMaxFlow[edgeID] = maxPerLane * numLanes
+        if options.maxTurnFlow is not None or options.maxTurnRatio is not None:
+            for toEdge, conns in edge.getOutgoing().items():
+                turnConns = [c for c in conns if c.getDirection() in ("t", "T")]
+                if turnConns:
+                    pair = (edgeID, toEdge.getID())
+                    turnaroundPairs.add(pair)
+                    if any(c.allows(vclass) for c in turnConns):
+                        allowedTurnaroundPairs.add(pair)
+    options.edgeHourlyMaxFlow = edgeHourlyMaxFlow
+    options.turnaroundPairs = turnaroundPairs
+    options.allowedTurnaroundPairs = allowedTurnaroundPairs
 
 
 class Routes:
@@ -366,6 +480,23 @@ class Routes:
             sys.exit()
         self.probabilities = np.array([self.edgeProbs[e] for e in self.unique], dtype=np.float64)
         self.unique2all = None
+        self.edge2routes = None
+        self.pair2routes = None
+        self.from2to = None
+
+    def ensureEdgeIndex(self):
+        if self.edge2routes is not None:
+            return
+        self.edge2routes = defaultdict(set)
+        self.pair2routes = defaultdict(set)
+        self.from2to = defaultdict(set)
+        for rIdx, edges in enumerate(self.unique):
+            for e in self.uniqueSets[rIdx]:
+                self.edge2routes[e].add(rIdx)
+            for i in range(len(edges) - 1):
+                u, v = edges[i], edges[i + 1]
+                self.pair2routes[(u, v)].add(rIdx)
+                self.from2to[u].add(v)
 
     def write(self, outf, prefix, intervalPrefix, routeIndex, count, writeDist=False):
         edges = self.unique[routeIndex]
@@ -485,7 +616,8 @@ class DepartDist:
 
 
 class CountData:
-    def __init__(self, count, edgeTuple, allRoutes, isOrigin, isDest, isRatio, isTaz, options):
+    def __init__(self, count, edgeTuple, allRoutes, isOrigin, isDest, isRatio, isTaz, options,
+                 isMax=False, routeSet=None, turnRouteSet=None, otherRouteSet=None):
         self.index = None
         self.origCount = count
         self.count = count
@@ -494,13 +626,21 @@ class CountData:
         self.isDest = isDest
         self.isRatio = isRatio
         self.isTaz = isTaz
+        self.isMax = isMax
         self.ratioSiblings = []
         self.assignedCount = 0
+        self.turnCount = 0
+        self.otherCount = 0
+        self.turnRouteSet = set(turnRouteSet) if turnRouteSet is not None else set()
+        self.otherRouteSet = set(otherRouteSet) if otherRouteSet is not None else set()
         self.options = options  # multiprocessing had issue with sumolib.options.getOptions().turnMaxGap
-        self.routeSet = set()
-        for routeIndex, edges in enumerate(allRoutes.unique):
-            if self.routePasses(edges, allRoutes.uniqueSets[routeIndex]) is not None:
-                self.routeSet.add(routeIndex)
+        if routeSet is not None:
+            self.routeSet = set(routeSet)
+        else:
+            self.routeSet = set()
+            for routeIndex, edges in enumerate(allRoutes.unique):
+                if self.routePasses(edges, allRoutes.uniqueSets[routeIndex]) is not None:
+                    self.routeSet.add(routeIndex)
 
     def routePasses(self, edges, edgeSet):
         if self.isTaz:
@@ -538,9 +678,33 @@ class CountData:
             return None
         return i
 
-    def use(self, n=1):
-        self.count -= n
-        self.assignedCount += n
+    def use(self, n=1, routeIndex=None):
+        if self.isMax and self.isRatio:
+            if routeIndex in self.turnRouteSet:
+                self.turnCount += n
+                self.assignedCount += n
+            if routeIndex in self.otherRouteSet:
+                self.otherCount += n
+        else:
+            self.count -= n
+            self.assignedCount += n
+
+    def canUse(self, routeIndex, remove=False):
+        if self.isMax and self.isRatio:
+            if remove:
+                if routeIndex not in self.otherRouteSet or routeIndex in self.turnRouteSet:
+                    return True
+                return (1.0 - self.origCount) * self.turnCount <= self.origCount * (self.otherCount - 1) + 1e-9
+            if routeIndex not in self.turnRouteSet:
+                return True
+            do = 1 if routeIndex in self.otherRouteSet else 0
+            return (1.0 - self.origCount) * (self.turnCount + 1) <= self.origCount * (self.otherCount + do) + 1e-9
+        if self.isMax and remove:
+            return True
+        return self.count > 0
+
+    def canAddTurn(self):
+        return (1.0 - self.origCount) * (self.turnCount + 1) <= self.origCount * self.otherCount + 1e-9
 
     def addCount(self, count):
         self.count += count
@@ -624,14 +788,16 @@ def inTaz(options, edge, tazID, isOrigin):
 
 
 def getIntervals(options):
-    begin, end, interval = parseTimeRange(options.turnFiles + options.turnRatioFiles
-                                          + options.edgeDataFiles + options.odFiles)
+    countFiles = options.turnFiles + options.turnRatioFiles + options.edgeDataFiles + options.odFiles
+    begin, end, interval = parseTimeRange(countFiles)
     if options.begin is not None:
         begin = parseTime(options.begin)
     if options.end is not None:
         end = parseTime(options.end)
     if options.interval is not None:
         interval = parseTime(options.interval)
+    elif not countFiles:
+        interval = end - begin
     numIntervals = int((end - begin) // interval)
     if (end - begin) % interval != 0:
         numIntervals += 1
@@ -765,15 +931,15 @@ def parseTimeRange(fnames):
     return begin, end, minInterval
 
 
-def hasCapacity(dataIndices, countData):
+def hasCapacity(dataIndices, countData, routeIndex=None, remove=False):
     for i in dataIndices:
-        if countData[i].count <= 0:
+        if not countData[i].canUse(routeIndex, remove):
             return False
     return True
 
 
-def updateOpenRoutes(openRoutes, routeUsage, countData):
-    return list(filter(lambda r: hasCapacity(routeUsage[r], countData), openRoutes))
+def updateOpenRoutes(openRoutes, routeUsage, countData, remove=False):
+    return [r for r in openRoutes if hasCapacity(routeUsage[r], countData, r, remove)]
 
 
 def updateOpenCounts(openCounts, countData, openRoutes):
@@ -794,11 +960,16 @@ def optimize(options, countData, routes, priorRouteCounts, routeUsage, intervalC
     """
     import scipy.optimize as opt
 
-    m = len(countData)
+    exactCounts = [cd for cd in countData if not cd.isMax]
+    maxCounts = [cd for cd in countData if cd.isMax]
+    m = len(exactCounts)
 
-    relevantRoutes = [i for i in range(routes.number) if len(routeUsage[i]) >= options.minCount]
+    countedUsage = getCountedUsage(routeUsage, countData)
+    relevantRoutes = [i for i in range(routes.number) if len(countedUsage[i]) >= options.minCount]
     priorRelevantRouteCounts = [priorRouteCounts[r] for r in relevantRoutes]
     k = len(relevantRoutes)
+    if k == 0:
+        return priorRouteCounts
 
     if options.optimize == "full":
         # allow changing all prior usedRoutes
@@ -816,27 +987,55 @@ def optimize(options, countData, routes, priorRouteCounts, routeUsage, intervalC
     # min s
     # -> x2 = [x, s]
 
-    A = np.zeros((m, k))
-    for i in range(0, m):
-        for j in range(0, k):
-            A[i][j] = int(relevantRoutes[j] in countData[i].routeSet)
-    A_eq = np.concatenate((A, np.identity(m)), 1)
-
-    # constraint: achieve counts
-    b = np.asarray([cd.origCount for cd in countData])
+    if m > 0:
+        A = np.zeros((m, k))
+        for i in range(0, m):
+            for j in range(0, k):
+                A[i][j] = int(relevantRoutes[j] in exactCounts[i].routeSet)
+        A_eq = np.concatenate((A, np.identity(m)), 1)
+        b = np.asarray([cd.origCount for cd in exactCounts])
+    else:
+        A_eq = None
+        b = None
 
     # minimization objective [routeCounts] + [slack]
     c = [options.minimizeVehs] * k + [1] * m
 
-    A_ub = None
-    b_ub = None
+    ubRows = []
+    ubVals = []
+    for cd in maxCounts:
+        row = np.zeros(k + m)
+        if cd.isRatio:
+            rMax = cd.origCount
+            for j, r in enumerate(relevantRoutes):
+                inTurn = 1.0 if r in cd.turnRouteSet else 0.0
+                inOther = 1.0 if r in cd.otherRouteSet else 0.0
+                if inTurn or inOther:
+                    row[j] = (1.0 - rMax) * inTurn - rMax * inOther
+            ubRows.append(row)
+            ubVals.append(0.0)
+        else:
+            for j, r in enumerate(relevantRoutes):
+                if r in cd.routeSet:
+                    row[j] = 1.0
+            ubRows.append(row)
+            ubVals.append(float(cd.origCount))
 
     if intervalCount is not None:
         # add inequality to ensure that we stay below intervalCount
         # sum of routes < intervalCount
         # A_ub * x <= b_ub
-        A_ub = np.concatenate((np.ones((1, k)), np.zeros((1, m))), 1)
-        b_ub = np.asarray([intervalCount])
+        row = np.zeros(k + m)
+        row[:k] = 1.0
+        ubRows.append(row)
+        ubVals.append(float(intervalCount))
+
+    if ubRows:
+        A_ub = np.vstack(ubRows)
+        b_ub = np.asarray(ubVals)
+    else:
+        A_ub = None
+        b_ub = None
 
     # print("k=%s" % k)
     # print("m=%s" % m)
@@ -896,7 +1095,7 @@ def initTurnRatioSiblings(routes, countData, turnTotal):
     # todo: use routes to complete incomplete sibling lists
     ratioOrigins = defaultdict(list)
     for cd in countData:
-        if cd.isRatio:
+        if cd.isRatio and not cd.isMax:
             ratioOrigins[cd.edgeTuple[0]].append(cd)
             ratioIndices.add(cd.index)
             cd.origCount /= turnTotal
@@ -911,9 +1110,12 @@ def resetCounts(usedRoutes, routeUsage, countData):
     for cd in countData:
         cd.count = cd.origCount
         cd.assignedCount = 0
+        cd.turnCount = 0
+        cd.otherCount = 0
     for r, usage in enumerate(usedRoutes):
-        for i in routeUsage[r]:
-            countData[i].use(usage)
+        if usage:
+            for i in routeUsage[r]:
+                countData[i].use(usage, r)
 
 
 def negateCounts(countData):
@@ -929,6 +1131,12 @@ def getRouteUsage(routes, countData):
         for routeIndex in cd.routeSet:
             routeUsage[routeIndex].add(i)
     return routeUsage
+
+
+def getCountedUsage(routeUsage, countData):
+    if not any(cd.isMax for cd in countData):
+        return routeUsage
+    return [{i for i in usage if not countData[i].isMax} for usage in routeUsage]
 
 
 def initTotalCounts(options, routes, intervals, b, e):
@@ -971,8 +1179,11 @@ def initTotalCounts(options, routes, intervals, b, e):
             countSums = []
             for begin, end, scale in intervals:
                 countData = parseCounts(options, routes, begin, end, False, scale)
-                countSums.append(sum(cd.origCount for cd in countData))
+                countSums.append(sum(cd.origCount for cd in countData if not cd.isMax))
             countSumTotal = sum(countSums)
+            if countSumTotal == 0:
+                countSums = [1] * len(intervals)
+                countSumTotal = len(intervals)
             origTotal = options.totalCount[0]
             options.totalCount = [int(ceil(origTotal * s / countSumTotal)) for s in countSums]
             if options.verbose:
@@ -1038,6 +1249,60 @@ def parseCounts(options, routes, b, e, warn, intervalScale):
         countData += parseDataIntervals(parseTazCounts, options.odFiles, b, e,
                                         routes, options.turnAttr, options=options,
                                         isTaz=True, warn=warn, intervalScale=intervalScale)
+    if getattr(options, "hasNetConstraints", False) and routes.unique:
+        routes.ensureEdgeIndex()
+        hours = (e - b) / 3600.0
+        if options.edgeHourlyMaxFlow:
+            exactEdgeCounts = {
+                cd.edgeTuple[0]: cd.origCount for cd in countData
+                if len(cd.edgeTuple) == 1 and not cd.isOrigin and not cd.isDest
+                and not cd.isRatio and not cd.isTaz and not cd.isMax
+            }
+            for edgeID in sorted(routes.edge2routes):
+                if edgeID in options.edgeHourlyMaxFlow:
+                    maxCount = int(options.edgeHourlyMaxFlow[edgeID] * hours)
+                    if edgeID not in exactEdgeCounts or exactEdgeCounts[edgeID] > maxCount:
+                        countData.append(CountData(
+                            maxCount, (edgeID,), routes, False, False, False, False, options,
+                            isMax=True, routeSet=routes.edge2routes[edgeID]))
+        if options.maxTurnFlow is not None:
+            exactTurnCounts = {
+                cd.edgeTuple: cd.origCount for cd in countData
+                if len(cd.edgeTuple) == 2 and not cd.isOrigin and not cd.isDest
+                and not cd.isRatio and not cd.isTaz and not cd.isMax and options.turnMaxGap == 0
+            }
+            for pair in sorted(options.turnaroundPairs):
+                if pair in routes.pair2routes:
+                    hourly = options.maxTurnFlow if pair in options.allowedTurnaroundPairs else 0.0
+                    maxCount = int(hourly * hours)
+                    if pair not in exactTurnCounts or exactTurnCounts[pair] > maxCount:
+                        countData.append(CountData(
+                            maxCount, pair, routes, False, False, False, False, options,
+                            isMax=True, routeSet=routes.pair2routes[pair]))
+        if options.maxTurnRatio is not None:
+            turnByOrigin = defaultdict(list)
+            for pair in sorted(options.turnaroundPairs):
+                if pair in routes.pair2routes:
+                    if pair not in options.allowedTurnaroundPairs:
+                        countData.append(CountData(
+                            0, pair, routes, False, False, False, False, options,
+                            isMax=True, routeSet=routes.pair2routes[pair]))
+                    else:
+                        turnByOrigin[pair[0]].append(pair[1])
+            for origin in sorted(turnByOrigin):
+                turnTargets = turnByOrigin[origin]
+                turnRoutes = set()
+                for t in turnTargets:
+                    turnRoutes.update(routes.pair2routes[(origin, t)])
+                otherRoutes = set()
+                for toID in routes.from2to[origin]:
+                    if (origin, toID) not in options.turnaroundPairs:
+                        otherRoutes.update(routes.pair2routes[(origin, toID)])
+                countData.append(CountData(
+                    options.maxTurnRatio, (origin, turnTargets[0]), routes,
+                    False, False, True, False, options, isMax=True,
+                    routeSet=(turnRoutes | otherRoutes),
+                    turnRouteSet=turnRoutes, otherRouteSet=otherRoutes))
     for i, cd in enumerate(countData):
         cd.index = i
     return countData
@@ -1051,12 +1316,19 @@ def hasODCount(cdIndices, countData):
     return False
 
 
-def initOpen(options, routes, routeUsage, countData, unrestricted):
-    openRoutes = updateOpenRoutes(range(0, routes.number), routeUsage, countData)
+def initOpen(options, routes, routeUsage, countData, unrestricted, remove=False, routeCounts=None):
+    candidates = range(0, routes.number)
+    if remove and routeCounts is not None and getattr(options, "hasNetConstraints", False):
+        candidates = [r for r in candidates if routeCounts[r] > 0]
+    openRoutes = updateOpenRoutes(candidates, routeUsage, countData, remove)
     openRoutes = [r for r in openRoutes if r not in unrestricted]
     if options.odFiles and not options.extraOD:
         openRoutes = [r for r in openRoutes if hasODCount(routeUsage[r], countData)]
-    openCounts = updateOpenCounts(range(0, len(countData)), countData, openRoutes)
+    eligibleCounts = [
+        i for i, cd in enumerate(countData)
+        if not cd.isMax or (remove and not cd.isRatio and cd.count > 0)
+    ]
+    openCounts = updateOpenCounts(eligibleCounts, countData, openRoutes)
     return openRoutes, openCounts
 
 
@@ -1075,7 +1347,8 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
         ratioIndices = initTurnRatioSiblings(routes, countData, options.turnRatioTotal)
 
     routeUsage = getRouteUsage(routes, countData)
-    unrestricted_list = [r for r, usage in enumerate(routeUsage) if len(usage) < options.minCount]
+    countedUsage = getCountedUsage(routeUsage, countData)
+    unrestricted_list = [r for r, usage in enumerate(countedUsage) if len(usage) < options.minCount]
     unrestricted = set(unrestricted_list)
     if options.verbose and len(unrestricted) > 0:
         if options.minCount == 1:
@@ -1098,11 +1371,14 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
         resetCounts(routeCounts, routeUsage, countData)
 
         if options.initInputRemove:
-            fully_unrestricted = set([r for r, usage in enumerate(routeUsage) if len(usage) == 0])
+            fully_unrestricted = set([r for r, usage in enumerate(countedUsage) if len(usage) == 0
+                                      and not any(countData[i].count < 0 for i in routeUsage[r])])
             negateCounts(countData)
-            openRoutes, openCounts = initOpen(options, routes, routeUsage, countData, fully_unrestricted)
+            openRoutes, openCounts = initOpen(
+                options, routes, routeUsage, countData, fully_unrestricted, remove=True, routeCounts=routeCounts)
             routeCounts, removed = sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCounts,
-                                                None, 0, None, routeCounts, remove=True)
+                                                None, 0, None, routeCounts, remove=True,
+                                                unrestricted=fully_unrestricted)
             if removed < 0:
                 print("  Removed %s routes from input to reduce overflow" % -removed)
             negateCounts(countData)
@@ -1112,11 +1388,17 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
 
     if options.optimize != "full" and not options.noSampling:
         routeCounts, numSampled = sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCounts,
-                                               ratioIndices, numSampled, intervalCount, routeCounts)
+                                               ratioIndices, numSampled, intervalCount, routeCounts,
+                                               unrestricted=unrestricted)
 
-    totalMismatch = sum([cd.count for cd in countData])  # noqa
+    totalMismatch = sum([cd.count for cd in countData if not cd.isMax])  # noqa
+    hasMaxOverflow = any(
+        (cd.isMax and not cd.isRatio and cd.count < 0)
+        or (cd.isMax and cd.isRatio and (1.0 - cd.origCount) * cd.turnCount > cd.origCount * cd.otherCount + 1e-9)
+        for cd in countData
+    )
 
-    if totalMismatch > 0 and options.optimize is not None:
+    if (totalMismatch > 0 or hasMaxOverflow) and options.optimize is not None:
         if options.verbose:
             print("Starting optimization for interval [%s, %s] (mismatch %s)" % (
                 begin, end, totalMismatch))
@@ -1129,17 +1411,30 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
         if unrestricted:
             if options.minCount != 1:
                 # ensure that we only sample from routes that do not pass any counting locations
-                unrestricted_list = [r for r, usage in enumerate(routeUsage) if len(usage) == 0]
-                unrestricted = set(unrestricted_list)
+                unrestricted_list = [r for r, usage in enumerate(countedUsage) if len(usage) == 0]
+            if getattr(options, "hasNetConstraints", False):
+                unrestricted_list = updateOpenRoutes(unrestricted_list, routeUsage, countData)
+            unrestricted = set(unrestricted_list)
 
-            while numSampled < intervalCount:
+            while numSampled < intervalCount and unrestricted_list:
                 if options.weighted:
                     routeIndex = _sample_skewed(unrestricted, rng, routes.probabilities)
                 else:
                     routeIndex = rng.choice(unrestricted_list)
                 routeCounts[routeIndex] += 1
-                assert len(routeUsage[routeIndex]) == 0
+                assert len(countedUsage[routeIndex]) == 0
                 numSampled += 1
+                if routeUsage[routeIndex]:
+                    for dataIndex in routeUsage[routeIndex]:
+                        countData[dataIndex].use(1, routeIndex)
+                    unrestricted_list = [
+                        r for r in range(routes.number)
+                        if len(countedUsage[r]) == 0 and hasCapacity(routeUsage[r], countData, r)
+                    ]
+                    unrestricted = set(unrestricted_list)
+            if numSampled < intervalCount:
+                print("Cannot fulfill total interval count of %s due to lack of unrestricted routes" % intervalCount,
+                      file=sys.stderr)
         else:
             print("Cannot fulfill total interval count of %s due to lack of unrestricted routes" % intervalCount,
                   file=sys.stderr)
@@ -1160,7 +1455,12 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
     totalCount = 0
     totalOrigCount = 0
     totalRatioCount = 0
+    hasMeasuredData = any(not cd.isMax for cd in countData)
     for cd in countData:
+        if cd.isMax:
+            if not cd.isRatio and cd.count < 0:
+                overflow.add(cd.count, cd.edgeTuple)
+            continue
         if cd.isRatio:
             aProb = setPrecision("%.2f", options.precision) % cd.assignedProbability()
             cdID = "[%s] %s %s" % (' '.join(cd.edgeTuple), cd.origCount, aProb)
@@ -1186,8 +1486,8 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
     ratioInfo = ""
     if gehStats.count() > 0:
         countPercentage = "%.2f%%" % (100 * totalCount / float(totalOrigCount)) if totalOrigCount else "-"
-        gehOKPerc = 100 * numGehOK / float(gehStats.count()) if countData else 100
-        gehOK = "%.2f%%" % gehOKPerc if countData else "-"
+        gehOKPerc = 100 * numGehOK / float(gehStats.count()) if hasMeasuredData else 100
+        gehOK = "%.2f%%" % gehOKPerc if hasMeasuredData else "-"
         gehInfo = "total count %s (%s) at %s locations. GEH<%s for %s" % (
             totalCount, countPercentage,
             gehStats.count(),
@@ -1204,7 +1504,7 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
     print("%sWrote %s routes (%s distinct) %s%s%s" % (
         outputIntervalPrefix,
         sum(routeCounts), len([c for c in routeCounts if c != 0]),
-        ("achieving " if countData else "no data"),
+        ("achieving " if hasMeasuredData else "no data"),
         gehInfo, ratioInfo))
 
     if options.verboseHistogram:
@@ -1212,7 +1512,7 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
         detectorCount = sumolib.miscutils.Statistics("route detector count", histogram=True)
         for i, r in enumerate(usedRoutes):
             edgeCount.add(len(routes.unique[r]), i)
-            detectorCount.add(len(routeUsage[r]), i)
+            detectorCount.add(len(countedUsage[r]), i)
         print("result %s" % edgeCount)
         print("result %s" % detectorCount)
         print(gehStats)
@@ -1230,9 +1530,12 @@ def solveInterval(options, routes, begin, end, intervalPrefix, outf, mismatchf, 
 
 
 def sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCounts,
-                 ratioIndices, numSampled, intervalCount, routeCounts, remove=False):
+                 ratioIndices, numSampled, intervalCount, routeCounts, remove=False, unrestricted=None):
     """pick a random counting location and select a new route that passes it until
        all counts are satisfied or no routes can be used anymore """
+    if unrestricted is None:
+        unrestricted = set()
+    maxTurnRatioIndices = [cd.index for cd in countData if cd.isMax and cd.isRatio]
     while openCounts:
         if intervalCount is not None and numSampled >= intervalCount:
             break
@@ -1262,15 +1565,69 @@ def sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCo
             routeCounts[routeIndex] += 1
 
         for dataIndex in routeUsage[routeIndex]:
-            countData[dataIndex].use(1)
+            countData[dataIndex].use(1, routeIndex)
 
         if ratioIndices:
             for dataIndex in routeUsage[routeIndex]:
                 countData[dataIndex].updateTurnRatioCounts(openRoutes, openCounts, True)
-
+            if maxTurnRatioIndices and not remove:
+                for mIdx in maxTurnRatioIndices:
+                    mcd = countData[mIdx]
+                    if routeIndex in mcd.otherRouteSet and mcd.canAddTurn():
+                        for rI in sorted(mcd.turnRouteSet):
+                            if rI not in unrestricted and rI not in openRoutes:
+                                if not options.odFiles or options.extraOD or hasODCount(routeUsage[rI], countData):
+                                    openRoutes.append(rI)
             # this is the old and slow way to update things
-            openRoutes = updateOpenRoutes(openRoutes, routeUsage, countData)
+            openRoutes = updateOpenRoutes(openRoutes, routeUsage, countData, remove)
+            if maxTurnRatioIndices and not remove:
+                for i, cd in enumerate(countData):
+                    if not cd.isMax and cd.count > 0 and i not in openCounts:
+                        openCounts.append(i)
             openCounts = updateOpenCounts(openCounts, countData, openRoutes)
+
+        elif maxTurnRatioIndices and not remove:
+            closedRoutes = set()
+            for dataIndex in routeUsage[routeIndex]:
+                cd = countData[dataIndex]
+                if cd.isMax and cd.isRatio:
+                    if routeIndex in cd.turnRouteSet:
+                        for r in cd.turnRouteSet:
+                            if not cd.canUse(r):
+                                closedRoutes.add(r)
+                elif cd.count == 0:
+                    if dataIndex in openCounts:
+                        openCounts.remove(dataIndex)
+                    closedRoutes.update(cd.routeSet)
+
+            if closedRoutes:
+                cdRecheck = set()
+                openRoutes2 = []
+                for r in openRoutes:
+                    if r in closedRoutes:
+                        cdRecheck.update(routeUsage[r])
+                    else:
+                        openRoutes2.append(r)
+                openRoutes = openRoutes2
+                closedCounts = [c for c in cdRecheck if not countData[c].routeSet.intersection(openRoutes)]
+                if closedCounts:
+                    openCounts = [c for c in openCounts if c not in closedCounts]
+
+            openRouteSet = None
+            for dataIndex in routeUsage[routeIndex]:
+                cd = countData[dataIndex]
+                if cd.isMax and cd.isRatio and routeIndex in cd.otherRouteSet and cd.canAddTurn():
+                    if openRouteSet is None:
+                        openRouteSet = set(openRoutes)
+                    for rI in sorted(cd.turnRouteSet):
+                        if (rI not in openRouteSet and rI not in unrestricted
+                                and (not options.odFiles or options.extraOD or hasODCount(routeUsage[rI], countData))
+                                and hasCapacity(routeUsage[rI], countData, rI)):
+                            openRoutes.append(rI)
+                            openRouteSet.add(rI)
+                            for cIdx in routeUsage[rI]:
+                                if not countData[cIdx].isMax and countData[cIdx].count > 0 and cIdx not in openCounts:
+                                    openCounts.append(cIdx)
 
         else:
             # update openRouts and openCounts only if needed
@@ -1278,7 +1635,8 @@ def sampleRoutes(options, rng, routes, countData, routeUsage, openRoutes, openCo
             for dataIndex in routeUsage[routeIndex]:
                 cd = countData[dataIndex]
                 if cd.count == 0:
-                    openCounts.remove(dataIndex)
+                    if dataIndex in openCounts:
+                        openCounts.remove(dataIndex)
                     for r in cd.routeSet:
                         closedRoutes.add(r)
 
@@ -1444,6 +1802,8 @@ def writeMismatch(options, mismatchf, countData, begin, end):
     mismatchf.write('    <interval id="deficit" begin="%s" end="%s">\n' % (begin, end))
     hourFraction = getHourFraction(options, begin, end)
     for cd in countData:
+        if cd.isMax:
+            continue
         geh = None if cd.isRatio else sumolib.miscutils.geh(
             cd.origCount / hourFraction, (cd.origCount - cd.count) / hourFraction)
         if len(cd.edgeTuple) == 1:
@@ -1470,6 +1830,9 @@ def writeMismatch(options, mismatchf, countData, begin, end):
 def main(options):
     rng = np.random.RandomState(options.seed)
 
+    if getattr(options, "hasNetConstraints", False):
+        initNetConstraints(options)
+
     with Benchmarker(options.verboseTiming, "Loading routes"):
         routes = Routes(options.routeFiles, options.keepStops, rng)
 
@@ -1486,9 +1849,10 @@ def main(options):
     with Benchmarker(options.verboseTiming, "Loading counts"):
         countData = parseCounts(options, routes, b, e, True, 1.0)
     routeUsage = getRouteUsage(routes, countData)
+    countedUsage = getCountedUsage(routeUsage, countData)
 
     for cd in countData:
-        if cd.count > 0 and not cd.routeSet:
+        if not cd.isMax and cd.count > 0 and not cd.routeSet:
             msg = ""
             if cd.isOrigin and cd.isDest:
                 msg = "start at edge '%s' and end at edge '%s'" % (cd.edgeTuple[0], cd.edgeTuple[-1])
@@ -1511,7 +1875,7 @@ def main(options):
             detectorCount = sumolib.miscutils.Statistics("route detector count", histogram=True)
             for i, edges in enumerate(routes.unique):
                 edgeCount.add(len(edges), i)
-                detectorCount.add(len(routeUsage[i]), i)
+                detectorCount.add(len(countedUsage[i]), i)
             print("input %s" % edgeCount)
             print("input %s" % detectorCount)
 

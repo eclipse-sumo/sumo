@@ -1,5 +1,6 @@
 <configuration>
     <route-files value="None" type="route_file" help="Input route file" category="input" required="true" listSeparator=","/>
+    <net-file value="None" type="net_file" help="Input network file (for network-based flow and turnaround constraints)" category="input"/>
     <turn-files value="None" type="file" help="Input turn-count file" category="input" listSeparator=","/>
     <turn-ratio-files value="None" type="file" help="Input turn-ratio file" category="input" listSeparator=","/>
     <edgedata-files value="None" type="file" help="Input edgeData file (for counts)" category="input" listSeparator=","/>
@@ -48,4 +49,9 @@
     <turn-ratio-abs-tolerance value="1" type="int" help="Set tolerance for error in resulting turning ratios as absolute count" category="processing"/>
     <threads value="1" type="int" help="If parallelization is desired, enter the number of CPUs to use. Set to a value &gt;&gt; then your machines CPUs if you want to utilize all CPUs (Default is 1)" category="processing"/>
     <merge-strategy value="sum" type="string" help="how to merge different data points for the same location and interval" category="processing"/>
+    <max-flow value="None" type="float" help="limit the number of vehicles per lane and hour to this value" category="processing"/>
+    <max-flow-types value="None" type="string" help="limit the number of vehicles per lane and hour by edge type (comma-separated 'TYPE:FLOAT' pairs or FILE with 'TYPE FLOAT' per line)" category="processing"/>
+    <max-turn-flow value="None" type="float" help="limit the number of vehicles per turn-around connection and hour to this value" category="processing"/>
+    <max-turn-ratio value="None" type="float" help="limit the ratio of turn-arounds in relation to all movements from the same edge [0, 1]" category="processing"/>
+    <vclass value="None" type="string" help="only consider lanes and connections that allow the given vehicle class (default 'passenger', or 'pedestrian' with --pedestrians, or 'ignoring' for all)" category="processing"/>
 </configuration>

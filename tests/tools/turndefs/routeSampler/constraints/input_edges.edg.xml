@@ -1,0 +1,25 @@
+<edges>
+    <edge id="W2C" from="W" to="C" type="highway.secondary" numLanes="3" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" disallow="pedestrian"/>
+        <lane index="2" disallow="pedestrian"/>
+    </edge>
+    <edge id="E2C" from="E" to="C" type="highway.secondary" numLanes="3" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" disallow="pedestrian"/>
+        <lane index="2" disallow="pedestrian"/>
+    </edge>
+    <edge id="C2E" from="C" to="E" type="highway.secondary" numLanes="3" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" disallow="pedestrian"/>
+        <lane index="2" disallow="pedestrian"/>
+    </edge>
+    <edge id="S2C" from="S" to="C" type="highway.residential" numLanes="2" speed="8.33">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" disallow="pedestrian"/>
+    </edge>
+    <edge id="C2N" from="C" to="N" type="highway.residential" numLanes="2" speed="8.33">
+        <lane index="0" allow="pedestrian" width="2.0"/>
+        <lane index="1" disallow="pedestrian"/>
+    </edge>
+</edges>
