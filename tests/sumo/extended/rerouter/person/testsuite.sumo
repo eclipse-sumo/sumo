@@ -32,6 +32,9 @@ closing_walk_ride_walk
 # test for #18595
 closing_walk_ride_walk_detour
 
+# test for #18615 with an edge closure
+closing_walk_ride_walk_detour_edge
+
 # see #18614
 closing_detour
 
