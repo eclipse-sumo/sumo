@@ -40,3 +40,6 @@ debug
 
 # test handling of lane-based flows
 lane_based
+
+# Apply one OD restriction across all matching lane paths.
+shared_od_capacity_lanes
