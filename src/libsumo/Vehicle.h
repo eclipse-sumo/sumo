@@ -53,6 +53,7 @@ public:
     static double getSpeedWithoutTraCI(const std::string& vehID);
     static libsumo::TraCIPosition getPosition(const std::string& vehID, const bool includeZ = false);
     static libsumo::TraCIPosition getPosition3D(const std::string& vehID);
+    static libsumo::TraCIPositionVector getShape(const std::string& vehID);
     static double getAngle(const std::string& vehID);
     static double getSlope(const std::string& vehID);
     static std::string getRoadID(const std::string& vehID);

@@ -84,6 +84,12 @@ Vehicle::getPosition3D(const std::string& vehID) {
 }
 
 
+libsumo::TraCIPositionVector
+Vehicle::getShape(const std::string& vehID) {
+    return Dom::getPolygon(libsumo::VAR_SHAPE, vehID);
+}
+
+
 double
 Vehicle::getAngle(const std::string& vehID) {
     return Dom::getDouble(libsumo::VAR_ANGLE, vehID);

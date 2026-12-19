@@ -192,7 +192,7 @@ TraCIServer::wrapPosition(const std::string& /* objID */, const int variable, co
 bool
 TraCIServer::wrapPositionVector(const std::string& /* objID */, const int /* variable */, const libsumo::TraCIPositionVector& shape) {
     myWrapperStorage.writeUnsignedByte(libsumo::TYPE_POLYGON);
-    if (shape.value.size() < 256) {
+    if (!shape.value.empty() && shape.value.size() < 256) {
         myWrapperStorage.writeUnsignedByte((int)shape.value.size());
     } else {
         myWrapperStorage.writeUnsignedByte(0);
