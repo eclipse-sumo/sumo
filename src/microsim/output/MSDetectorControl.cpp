@@ -129,6 +129,21 @@ MSDetectorControl::updateDetectors(const SUMOTime step) {
 }
 
 
+std::pair<std::string, bool>
+MSDetectorControl::registerRouteProbeID(const OutputDevice& device, const std::string& id,
+                                        const std::vector<const MSEdge*>& edges) {
+    auto& ids = myRouteProbeIDs[&device];
+    std::string outputID = id;
+    for (int suffix = 1; ; suffix++) {
+        auto entry = ids.try_emplace(outputID, edges);
+        if (entry.second || (!edges.empty() && entry.first->second == edges)) {
+            return {outputID, entry.second};
+        }
+        outputID = id + "#" + toString(suffix);
+    }
+}
+
+
 void
 MSDetectorControl::writeOutput(SUMOTime step, bool closing) {
     for (Intervals::iterator i = myIntervals.begin(); i != myIntervals.end(); ++i) {

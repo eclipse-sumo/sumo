@@ -134,6 +134,9 @@ public:
 private:
     void initDistributions();
 
+    /// @brief Write new route definitions and their weights in the current interval.
+    void writeDistribution(OutputDevice& dev, SUMOTime startTime) const;
+
 private:
     std::string myDistID;
     std::string myLastID;

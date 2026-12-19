@@ -1,0 +1,5 @@
+<additional>
+    <routeProbe id="first" edge="3/1to2/1" period="10" file="detector.xml"/>
+    <routeProbe id="second" edge="2/1to1/1" period="10" file="detector.xml"/>
+    <routeProbe id="separate" edge="3/1to2/1" period="10" file="detector2.xml"/>
+</additional>

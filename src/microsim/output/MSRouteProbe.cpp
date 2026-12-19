@@ -25,9 +25,11 @@
 #include <string>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
+#include <microsim/MSNet.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSRoute.h>
 #include <microsim/MSVehicle.h>
+#include <microsim/output/MSDetectorControl.h>
 #include <utils/common/ToString.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <mesosim/MELoop.h>
@@ -105,14 +107,9 @@ void
 MSRouteProbe::writeXMLOutput(OutputDevice& dev,
                              SUMOTime startTime, SUMOTime stopTime) {
     if (myCurrentRouteDistribution && myCurrentRouteDistribution->getOverallProb() > 0) {
-        dev.openTag(SUMO_TAG_ROUTE_DISTRIBUTION).writeAttr(SUMO_ATTR_ID, getID() + "_" + time2string(startTime, false));
-        const std::vector<ConstMSRoutePtr>& routes = myCurrentRouteDistribution->getVals();
-        const std::vector<double>& probs = myCurrentRouteDistribution->getProbs();
-        for (int j = 0; j < (int)routes.size(); ++j) {
-            dev.openTag(SUMO_TAG_ROUTE).writeAttr(SUMO_ATTR_ID, routes[j]->getID() + "_" + time2string(startTime, false))
-            .writeAttr(SUMO_ATTR_EDGES, toString(routes[j]->getEdges())).writeAttr(SUMO_ATTR_PROB, probs[j]).closeTag();
+        if (!dev.isNull()) {
+            writeDistribution(dev, startTime);
         }
-        dev.closeTag();
         if (myLastRouteDistribution != 0) {
             MSRoute::checkDist(myLastID);
         }
@@ -122,6 +119,24 @@ MSRouteProbe::writeXMLOutput(OutputDevice& dev,
         myCurrentRouteDistribution = new RandomDistributor<ConstMSRoutePtr>();
         MSRoute::dictionary(myDistID, myCurrentRouteDistribution, false);
     }
+}
+
+
+void
+MSRouteProbe::writeDistribution(OutputDevice& dev, SUMOTime startTime) const {
+    MSDetectorControl& detectors = MSNet::getInstance()->getDetectorControl();
+    std::vector<std::string> routeIDs;
+    for (const auto& route : myCurrentRouteDistribution->getVals()) {
+        const auto entry = detectors.registerRouteProbeID(dev, route->getID(), route->getEdges());
+        if (entry.second) {
+            dev.openTag(SUMO_TAG_ROUTE).writeAttr(SUMO_ATTR_ID, entry.first)
+            .writeAttr(SUMO_ATTR_EDGES, route->getEdges()).closeTag();
+        }
+        routeIDs.push_back(entry.first);
+    }
+    const std::string id = getID() + "_" + time2string(startTime, false);
+    dev.openTag(SUMO_TAG_ROUTE_DISTRIBUTION).writeAttr(SUMO_ATTR_ID, detectors.registerRouteProbeID(dev, id, {}).first)
+    .writeAttr(SUMO_ATTR_ROUTES, routeIDs).writeAttr(SUMO_ATTR_PROBS, myCurrentRouteDistribution->getProbs()).closeTag();
 }
 
 
