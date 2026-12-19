@@ -1,3 +1,4 @@
+ Retrying in 1 seconds
 Initializing simpla.PlatoonManager... (PlatoonManager)
 0.5: Using vType 't_leader' for vehicle 'v.0' (PlatoonMode: 'LEADER'). (PVehicle)
 0.5: Using vType 't_follower' for vehicle 'v.0' (PlatoonMode: 'FOLLOWER'). (PVehicle)
@@ -101,32 +102,19 @@ Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 23.5: Checking platoon ordering (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-23.5: leaderSpeed = 13.643557712642941
-leaderDecel = 4.5
-gap = 14.50524840302188
-leaderBrakeGap = 20.682963006468743
-speed = 15.772028725796785
-decel = 4.5
-followerBrakeGap = 27.63965445859544
-headwayDist = 7.8860143628983925 (PVehicle)
-Vehicle 'v.1' increases switch waiting time for PlatoonMode.FOLLOWER to 1.0 (PVehicle)
-23.5: Merging of platoons '1' (['v.1']) and '0' (['v.0']) would not be safe. (PlatoonManager)
-24.5: Checking platoon ordering (PlatoonManager)
-Vehicle 'v.0' resets switch waiting time. (PVehicle)
-24.5: leaderSpeed = 13.735949187781662
-leaderDecel = 4.5
-gap = 13.482693813753826
-leaderBrakeGap = 20.964033343257746
-speed = 14.927886167778844
-decel = 4.5
-followerBrakeGap = 24.760198382018107
-headwayDist = 7.463943083889422 (PVehicle)
-24.5: Vehicle 'v.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
-24.5: Activated mode PlatoonMode.FOLLOWER for platoon '1' (['v.1']) (Platoon)
+23.5: Vehicle 'v.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+23.5: Activated mode PlatoonMode.FOLLOWER for platoon '1' (['v.1']) (Platoon)
 Vehicle 'v.1' resets switch waiting time. (PVehicle)
-24.5: Vehicle 'v.0': Setting PlatoonMode 'LEADER' (PVehicle)
-24.5: Platoon '1' joined Platoon '0', which now contains vehicles:
+23.5: Vehicle 'v.0': Setting PlatoonMode 'LEADER' (PVehicle)
+23.5: Platoon '1' joined Platoon '0', which now contains vehicles:
 ['v.0', 'v.1'] (PlatoonManager)
+24.5: Checking platoon ordering (PlatoonManager)
+Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
+vehicles: ['v.0', 'v.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
+Vehicle 'v.0' resets switch waiting time. (PVehicle)
 25.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -295,23 +283,15 @@ vehicles: ['v.0', 'v.1'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-48.5: leaderSpeed = 13.590591349474222
-leaderDecel = 4.5
-gap = 13.934395236223395
-leaderBrakeGap = 20.52268591426706
-speed = 15.13488007931462
-decel = 4.5
-followerBrakeGap = 25.45162166835939
-headwayDist = 7.56744003965731 (PVehicle)
 48.5: Vehicle 'v.2': Setting PlatoonMode 'FOLLOWER' (PVehicle)
 48.5: Activated mode PlatoonMode.FOLLOWER for platoon '2' (['v.2']) (Platoon)
 Vehicle 'v.2' resets switch waiting time. (PVehicle)
 48.5: Platoon '2' joined Platoon '0', which now contains vehicles:
 ['v.0', 'v.1', 'v.2'] (PlatoonManager)
-48.5: leaderSpeed = 15.13488007931462
+48.5: leaderSpeed = 15.134877371749923
 leaderDecel = 4.5
-gap = 72.42752312799371
-leaderBrakeGap = 25.45162166835939
+gap = 72.42753260447023
+leaderBrakeGap = 25.451612561989762
 speed = 16.344337957626674
 decel = 4.5
 followerBrakeGap = 29.681931474790677

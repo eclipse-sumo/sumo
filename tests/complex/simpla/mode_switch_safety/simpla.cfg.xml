@@ -1,0 +1,14 @@
+<configuration>
+    <vehicleSelectors value="car"/>
+    <vTypeMap original="car" leader="t_leader" follower="t_follower" catchup="t_catchup" catchupFollower="t_follower"/>
+    <vTypeMap original="car_stand" leader="t_stand_leader" follower="t_stand_follower" catchup="car_stand" catchupFollower="t_stand_follower"/>
+    <controlRate value="1"/>
+    <maxPlatoonGap value="15"/>
+    <catchupDist value="50"/>
+    <edgeLookAhead value="1"/>
+    <distLookAhead value="50"/>
+    <useHeadway value="false"/>
+    <maxVehicles value="2"/>
+    <switchImpatienceFactor value="0.5"/>
+    <verbosity value="2"/>
+</configuration>

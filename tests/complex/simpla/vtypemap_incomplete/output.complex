@@ -1,3 +1,4 @@
+ Retrying in 1 seconds
 Initializing simpla.PlatoonManager... (PlatoonManager)
 0.5: Using vType 't_leader' for vehicle 'v.0' (PlatoonMode: 'LEADER'). (PVehicle)
 0.5: Using vType 't_follower' for vehicle 'v.0' (PlatoonMode: 'FOLLOWER'). (PVehicle)
@@ -104,14 +105,6 @@ Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 23.5: Checking platoon ordering (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-23.5: leaderSpeed = 13.716121975877323
-leaderDecel = 4.5
-gap = 14.773451504998377
-leaderBrakeGap = 20.903555784127203
-speed = 15.308186785078082
-decel = 4.5
-followerBrakeGap = 26.037842516315468
-headwayDist = 7.654093392539041 (PVehicle)
 23.5: Vehicle 'v.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
 23.5: Activated mode PlatoonMode.FOLLOWER for platoon '1' (['v.1']) (Platoon)
 Vehicle 'v.1' resets switch waiting time. (PVehicle)
@@ -153,14 +146,6 @@ Actual leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-27.5: leaderSpeed = 13.67671576875495
-leaderDecel = 4.5
-gap = 60.11274347523577
-leaderBrakeGap = 20.78361713547892
-speed = 11.54259
-decel = 4.5
-followerBrakeGap = 14.803487100900002
-headwayDist = 11.54259 (PVehicle)
 27.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
 27.5: Activated mode PlatoonMode.CATCHUP for platoon '5' (['other.1']) (Platoon)
 28.5: Checking platoon ordering (PlatoonManager)
@@ -322,14 +307,6 @@ vehicles: ['v.0', 'v.1'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-47.5: leaderSpeed = 13.432424682528374
-leaderDecel = 4.5
-gap = 13.723729546141158
-leaderBrakeGap = 20.0477814279775
-speed = 15.31160041710109
-decel = 4.5
-followerBrakeGap = 26.04945637033003
-headwayDist = 7.655800208550545 (PVehicle)
 47.5: Vehicle 'v.2': Setting PlatoonMode 'FOLLOWER' (PVehicle)
 47.5: Activated mode PlatoonMode.FOLLOWER for platoon '2' (['v.2']) (Platoon)
 Vehicle 'v.2' resets switch waiting time. (PVehicle)
@@ -462,24 +439,12 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-61.5: leaderSpeed = 16.077633256215602
-leaderDecel = 4.5
-gap = 216.0814070518402
-leaderBrakeGap = 28.72114345792999
-speed = 13.373718634850812
-decel = 4.5
-followerBrakeGap = 19.872927791572877
-headwayDist = 13.373718634850812 (PVehicle)
-61.5: leaderSpeed = 13.373718634850812
-leaderDecel = 4.5
-gap = 14.949112728236628
-leaderBrakeGap = 19.872927791572877
-speed = 13.790410291195498
-decel = 4.5
-followerBrakeGap = 21.13060177772341
-headwayDist = 13.790410291195498 (PVehicle)
-Vehicle 'other.1' increases switch waiting time for PlatoonMode.FOLLOWER to 1.0 (PVehicle)
-61.5: Merging of platoons '5' (['other.1']) and '4' (['other.0']) would not be safe. (PlatoonManager)
+61.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+61.5: Activated mode PlatoonMode.FOLLOWER for platoon '5' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+61.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
+61.5: Platoon '5' joined Platoon '4', which now contains vehicles:
+['other.0', 'other.1'] (PlatoonManager)
 62.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -487,30 +452,13 @@ Platoon 0: Leader for veh 'v.2' is 'v.1' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-62.5: leaderSpeed = 16.553514407907613
-leaderDecel = 4.5
-gap = 219.04323324439588
-leaderBrakeGap = 30.446537694756103
-speed = 13.404961309800857
-decel = 4.5
-followerBrakeGap = 19.96588752413977
-headwayDist = 13.404961309800857 (PVehicle)
-62.5: leaderSpeed = 13.404961309800857
-leaderDecel = 4.5
-gap = 14.908255579914112
-leaderBrakeGap = 19.96588752413977
-speed = 13.136325076535048
-decel = 4.5
-followerBrakeGap = 19.17367072404484
-headwayDist = 13.136325076535048 (PVehicle)
-62.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
-62.5: Activated mode PlatoonMode.FOLLOWER for platoon '5' (['other.1']) (Platoon)
-Vehicle 'other.1' resets switch waiting time. (PVehicle)
-62.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
-62.5: Platoon '5' joined Platoon '4', which now contains vehicles:
-['other.0', 'other.1'] (PlatoonManager)
 63.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 63.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
@@ -585,33 +533,9 @@ registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 68.5: Time until split from platoon for veh 'other.1': 0.0 (PVehicle)
-68.5: leaderSpeed = 13.319412546940148
-leaderDecel = 4.5
-gap = 15.021854092960098
-leaderBrakeGap = 19.711861177287403
-speed = 13.277319223908126
-decel = 4.5
-followerBrakeGap = 19.587467308173366
-headwayDist = 13.277319223908126 (PVehicle)
-68.5: leaderSpeed = 13.319412546940148
-leaderDecel = 4.5
-gap = 15.021854092960098
-leaderBrakeGap = 19.711861177287403
-speed = 13.277319223908126
-decel = 4.5
-followerBrakeGap = 19.587467308173366
-headwayDist = 13.277319223908126 (PVehicle)
 68.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
 68.5: Activated mode PlatoonMode.NONE for platoon '6' (['other.1']) (Platoon)
 Vehicle 'other.1' resets switch waiting time. (PVehicle)
-68.5: leaderSpeed = 16.208415304759516
-leaderDecel = 4.5
-gap = 236.57906627376371
-leaderBrakeGap = 29.19030296572917
-speed = 13.319412546940148
-decel = 4.5
-followerBrakeGap = 19.711861177287403
-headwayDist = 13.319412546940148 (PVehicle)
 68.5: Vehicle 'other.0': Setting PlatoonMode 'NONE' (PVehicle)
 68.5: Activated mode PlatoonMode.NONE for platoon '4' (['other.0']) (Platoon)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
@@ -627,14 +551,6 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-68.5: leaderSpeed = 13.319412546940148
-leaderDecel = 4.5
-gap = 15.021854092960098
-leaderBrakeGap = 19.711861177287403
-speed = 13.277319223908126
-decel = 4.5
-followerBrakeGap = 19.587467308173366
-headwayDist = 13.277319223908126 (PVehicle)
 68.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
 68.5: Activated mode PlatoonMode.CATCHUP for platoon '6' (['other.1']) (Platoon)
 69.5: Checking platoon ordering (PlatoonManager)
@@ -655,24 +571,13 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-70.5: leaderSpeed = 15.54667943567426
-leaderDecel = 4.5
-gap = 241.7896833523938
-leaderBrakeGap = 26.85547127506855
-speed = 13.24402691308409
-decel = 4.5
-followerBrakeGap = 19.489360986055075
-headwayDist = 13.24402691308409 (PVehicle)
-70.5: leaderSpeed = 13.24402691308409
-leaderDecel = 4.5
-gap = 14.802174398862121
-leaderBrakeGap = 19.489360986055075
-speed = 13.744553593400164
-decel = 4.5
-followerBrakeGap = 20.990305942427707
-headwayDist = 13.744553593400164 (PVehicle)
-Vehicle 'other.1' increases switch waiting time for PlatoonMode.FOLLOWER to 1.0 (PVehicle)
-70.5: Merging of platoons '6' (['other.1']) and '4' (['other.0']) would not be safe. (PlatoonManager)
+70.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+70.5: Activated mode PlatoonMode.FOLLOWER for platoon '6' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+70.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
+70.5: Platoon '6' joined Platoon '4', which now contains vehicles:
+['other.0', 'other.1'] (PlatoonManager)
+71.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 71.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -680,40 +585,44 @@ Platoon 0: Leader for veh 'v.2' is 'v.1' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-71.5: leaderSpeed = 13.35337622438985
-leaderDecel = 4.5
-gap = 13.775172623073104
-leaderBrakeGap = 19.812517398900013
-speed = 15.836284686527037
-decel = 4.5
-followerBrakeGap = 27.865323630303415
-headwayDist = 7.9181423432635185 (PVehicle)
-Vehicle 'v.3' increases switch waiting time for PlatoonMode.FOLLOWER to 1.0 (PVehicle)
-71.5: Merging of platoons '3' (['v.3']) and '0' (['v.0', 'v.1', 'v.2']) would not be safe. (PlatoonManager)
+71.5: Vehicle 'v.3': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+71.5: Activated mode PlatoonMode.FOLLOWER for platoon '3' (['v.3']) (Platoon)
+Vehicle 'v.3' resets switch waiting time. (PVehicle)
+71.5: Platoon '3' joined Platoon '0', which now contains vehicles:
+['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+72.5: Time until split from platoon for veh 'other.1': 1.0 (PVehicle)
 72.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.2' is 'v.1' (same platoon) (PlatoonManager)
-vehicles: ['v.0', 'v.1', 'v.2'] (PlatoonManager)
-Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
-registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>"] (PlatoonManager)
+Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
+vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
-72.5: leaderSpeed = 13.707015717365122
-leaderDecel = 4.5
-gap = 12.636338132319224
-leaderBrakeGap = 20.87580887512161
-speed = 15.080792209743734
-decel = 4.5
-followerBrakeGap = 25.270032630385256
-headwayDist = 7.540396104871867 (PVehicle)
-72.5: Vehicle 'v.3': Setting PlatoonMode 'FOLLOWER' (PVehicle)
-72.5: Activated mode PlatoonMode.FOLLOWER for platoon '3' (['v.3']) (Platoon)
-Vehicle 'v.3' resets switch waiting time. (PVehicle)
-72.5: Platoon '3' joined Platoon '0', which now contains vehicles:
-['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+73.5: Time until split from platoon for veh 'other.1': 0.0 (PVehicle)
+73.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
+73.5: Activated mode PlatoonMode.NONE for platoon '7' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+73.5: Vehicle 'other.0': Setting PlatoonMode 'NONE' (PVehicle)
+73.5: Activated mode PlatoonMode.NONE for platoon '4' (['other.0']) (Platoon)
+Vehicle 'other.0' resets switch waiting time. (PVehicle)
+73.5: Platoon '4' splits (ID of new platoon: '7'):
+    Platoon '4': ['other.0']
+    Platoon '7': ['other.1'] (PlatoonManager)
 73.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -724,6 +633,8 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+73.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
+73.5: Activated mode PlatoonMode.CATCHUP for platoon '7' (['other.1']) (Platoon)
 74.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -734,24 +645,12 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-74.5: leaderSpeed = 14.795587105320118
-leaderDecel = 4.5
-gap = 247.5324208234366
-leaderBrakeGap = 24.323266421234997
-speed = 13.280756013907958
-decel = 4.5
-followerBrakeGap = 19.597608922328043
-headwayDist = 13.280756013907958 (PVehicle)
-74.5: leaderSpeed = 13.280756013907958
-leaderDecel = 4.5
-gap = 14.704918169146481
-leaderBrakeGap = 19.597608922328043
-speed = 13.917378379246191
-decel = 4.5
-followerBrakeGap = 21.521491216789926
-headwayDist = 13.917378379246191 (PVehicle)
-Vehicle 'other.1' increases switch waiting time for PlatoonMode.FOLLOWER to 2.0 (PVehicle)
-74.5: Merging of platoons '6' (['other.1']) and '4' (['other.0']) would not be safe. (PlatoonManager)
+74.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+74.5: Activated mode PlatoonMode.FOLLOWER for platoon '7' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+74.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
+74.5: Platoon '7' joined Platoon '4', which now contains vehicles:
+['other.0', 'other.1'] (PlatoonManager)
 75.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -760,30 +659,13 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-75.5: leaderSpeed = 13.840670094427471
-leaderDecel = 4.5
-gap = 247.87129430084678
-leaderBrakeGap = 21.28490540697544
-speed = 13.665247969792691
-decel = 4.5
-followerBrakeGap = 20.74877800843592
-headwayDist = 13.665247969792691 (PVehicle)
-75.5: leaderSpeed = 13.665247969792691
-leaderDecel = 4.5
-gap = 14.972014005801384
-leaderBrakeGap = 20.74877800843592
-speed = 13.422635433241112
-decel = 4.5
-followerBrakeGap = 20.018571330411092
-headwayDist = 13.422635433241112 (PVehicle)
-75.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
-75.5: Activated mode PlatoonMode.FOLLOWER for platoon '6' (['other.1']) (Platoon)
-Vehicle 'other.1' resets switch waiting time. (PVehicle)
-75.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
-75.5: Platoon '6' joined Platoon '4', which now contains vehicles:
-['other.0', 'other.1'] (PlatoonManager)
 76.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 76.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
@@ -940,31 +822,15 @@ registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 86.5: Time until split from platoon for veh 'other.1': 0.0 (PVehicle)
-86.5: leaderSpeed = 13.368612064151094
-leaderDecel = 4.5
-gap = 15.088092876892006
-leaderBrakeGap = 19.85775428019624
-speed = 13.611602499905802
-decel = 4.5
-followerBrakeGap = 20.586191401715766
-headwayDist = 13.611602499905802 (PVehicle)
-86.5: leaderSpeed = 13.368612064151094
-leaderDecel = 4.5
-gap = 15.088092876892006
-leaderBrakeGap = 19.85775428019624
-speed = 13.611602499905802
-decel = 4.5
-followerBrakeGap = 20.586191401715766
-headwayDist = 13.611602499905802 (PVehicle)
 86.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
-86.5: Activated mode PlatoonMode.NONE for platoon '7' (['other.1']) (Platoon)
+86.5: Activated mode PlatoonMode.NONE for platoon '8' (['other.1']) (Platoon)
 Vehicle 'other.1' resets switch waiting time. (PVehicle)
 86.5: Vehicle 'other.0': Setting PlatoonMode 'NONE' (PVehicle)
 86.5: Activated mode PlatoonMode.NONE for platoon '4' (['other.0']) (Platoon)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-86.5: Platoon '4' splits (ID of new platoon: '7'):
+86.5: Platoon '4' splits (ID of new platoon: '8'):
     Platoon '4': ['other.0']
-    Platoon '7': ['other.1'] (PlatoonManager)
+    Platoon '8': ['other.1'] (PlatoonManager)
 86.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -975,16 +841,8 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-86.5: leaderSpeed = 13.368612064151094
-leaderDecel = 4.5
-gap = 15.088092876892006
-leaderBrakeGap = 19.85775428019624
-speed = 13.611602499905802
-decel = 4.5
-followerBrakeGap = 20.586191401715766
-headwayDist = 13.611602499905802 (PVehicle)
 86.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
-86.5: Activated mode PlatoonMode.CATCHUP for platoon '7' (['other.1']) (Platoon)
+86.5: Activated mode PlatoonMode.CATCHUP for platoon '8' (['other.1']) (Platoon)
 87.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -995,19 +853,11 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-87.5: leaderSpeed = 13.44848513346864
-leaderDecel = 4.5
-gap = 14.86435334215048
-leaderBrakeGap = 20.095750265014114
-speed = 13.565721570360035
-decel = 4.5
-followerBrakeGap = 20.447644636059056
-headwayDist = 13.565721570360035 (PVehicle)
 87.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
-87.5: Activated mode PlatoonMode.FOLLOWER for platoon '7' (['other.1']) (Platoon)
+87.5: Activated mode PlatoonMode.FOLLOWER for platoon '8' (['other.1']) (Platoon)
 Vehicle 'other.1' resets switch waiting time. (PVehicle)
 87.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
-87.5: Platoon '7' joined Platoon '4', which now contains vehicles:
+87.5: Platoon '8' joined Platoon '4', which now contains vehicles:
 ['other.0', 'other.1'] (PlatoonManager)
 88.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
@@ -1501,39 +1351,15 @@ registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 120.5: Time until split from platoon for veh 'other.1': 0.0 (PVehicle)
-120.5: leaderSpeed = 13.511745515824297
-leaderDecel = 4.5
-gap = 15.01263426761659
-leaderBrakeGap = 20.28525187604422
-speed = 13.71455041743923
-decel = 4.5
-followerBrakeGap = 20.898765905831397
-headwayDist = 13.71455041743923 (PVehicle)
-120.5: leaderSpeed = 13.511745515824297
-leaderDecel = 4.5
-gap = 15.01263426761659
-leaderBrakeGap = 20.28525187604422
-speed = 13.71455041743923
-decel = 4.5
-followerBrakeGap = 20.898765905831397
-headwayDist = 13.71455041743923 (PVehicle)
 120.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
-120.5: Activated mode PlatoonMode.NONE for platoon '8' (['other.1']) (Platoon)
+120.5: Activated mode PlatoonMode.NONE for platoon '9' (['other.1']) (Platoon)
 Vehicle 'other.1' resets switch waiting time. (PVehicle)
-120.5: leaderSpeed = 13.74582108910495
-leaderDecel = 4.5
-gap = 247.33033879511186
-leaderBrakeGap = 20.994177490409157
-speed = 13.511745515824297
-decel = 4.5
-followerBrakeGap = 20.28525187604422
-headwayDist = 13.511745515824297 (PVehicle)
 120.5: Vehicle 'other.0': Setting PlatoonMode 'NONE' (PVehicle)
 120.5: Activated mode PlatoonMode.NONE for platoon '4' (['other.0']) (Platoon)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-120.5: Platoon '4' splits (ID of new platoon: '8'):
+120.5: Platoon '4' splits (ID of new platoon: '9'):
     Platoon '4': ['other.0']
-    Platoon '8': ['other.1'] (PlatoonManager)
+    Platoon '9': ['other.1'] (PlatoonManager)
 120.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1544,16 +1370,8 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-120.5: leaderSpeed = 13.511745515824297
-leaderDecel = 4.5
-gap = 15.01263426761659
-leaderBrakeGap = 20.28525187604422
-speed = 13.71455041743923
-decel = 4.5
-followerBrakeGap = 20.898765905831397
-headwayDist = 13.71455041743923 (PVehicle)
 120.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
-120.5: Activated mode PlatoonMode.CATCHUP for platoon '8' (['other.1']) (Platoon)
+120.5: Activated mode PlatoonMode.CATCHUP for platoon '9' (['other.1']) (Platoon)
 121.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1574,24 +1392,13 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-122.5: leaderSpeed = 13.032184054679236
-leaderDecel = 4.5
-gap = 247.37329965951426
-leaderBrakeGap = 18.87086902611508
-speed = 13.31452752077952
-decel = 4.5
-followerBrakeGap = 19.69740478906614
-headwayDist = 13.31452752077952 (PVehicle)
-122.5: leaderSpeed = 13.31452752077952
-leaderDecel = 4.5
-gap = 14.921225166062584
-leaderBrakeGap = 19.69740478906614
-speed = 13.99467429827666
-decel = 4.5
-followerBrakeGap = 21.76121207942726
-headwayDist = 13.99467429827666 (PVehicle)
-Vehicle 'other.1' increases switch waiting time for PlatoonMode.FOLLOWER to 1.0 (PVehicle)
-122.5: Merging of platoons '8' (['other.1']) and '4' (['other.0']) would not be safe. (PlatoonManager)
+122.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+122.5: Activated mode PlatoonMode.FOLLOWER for platoon '9' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+122.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
+122.5: Platoon '9' joined Platoon '4', which now contains vehicles:
+['other.0', 'other.1'] (PlatoonManager)
+123.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 123.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1600,8 +1407,14 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+124.5: Time until split from platoon for veh 'other.1': 1.0 (PVehicle)
 124.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1610,8 +1423,23 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+125.5: Time until split from platoon for veh 'other.1': 0.0 (PVehicle)
+125.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
+125.5: Activated mode PlatoonMode.NONE for platoon '10' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+125.5: Vehicle 'other.0': Setting PlatoonMode 'NONE' (PVehicle)
+125.5: Activated mode PlatoonMode.NONE for platoon '4' (['other.0']) (Platoon)
+Vehicle 'other.0' resets switch waiting time. (PVehicle)
+125.5: Platoon '4' splits (ID of new platoon: '10'):
+    Platoon '4': ['other.0']
+    Platoon '10': ['other.1'] (PlatoonManager)
 125.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1622,6 +1450,8 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+125.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
+125.5: Activated mode PlatoonMode.CATCHUP for platoon '10' (['other.1']) (Platoon)
 126.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1642,24 +1472,13 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
-127.5: leaderSpeed = 13.434673614642017
-leaderDecel = 4.5
-gap = 247.41288558614298
-leaderBrakeGap = 20.054495014662045
-speed = 13.314992388428655
-decel = 4.5
-followerBrakeGap = 19.698780255990336
-headwayDist = 13.314992388428655 (PVehicle)
-127.5: leaderSpeed = 13.314992388428655
-leaderDecel = 4.5
-gap = 14.858187387885437
-leaderBrakeGap = 19.698780255990336
-speed = 13.943320781074776
-decel = 4.5
-followerBrakeGap = 21.601799378216857
-headwayDist = 13.943320781074776 (PVehicle)
-Vehicle 'other.1' increases switch waiting time for PlatoonMode.FOLLOWER to 2.0 (PVehicle)
-127.5: Merging of platoons '8' (['other.1']) and '4' (['other.0']) would not be safe. (PlatoonManager)
+127.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+127.5: Activated mode PlatoonMode.FOLLOWER for platoon '10' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+127.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
+127.5: Platoon '10' joined Platoon '4', which now contains vehicles:
+['other.0', 'other.1'] (PlatoonManager)
+128.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 128.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1668,6 +1487,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 129.5: Checking platoon ordering (PlatoonManager)
@@ -1678,8 +1502,14 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+130.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 130.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1688,8 +1518,14 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+131.5: Time until split from platoon for veh 'other.1': 1.0 (PVehicle)
 131.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1698,8 +1534,23 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+132.5: Time until split from platoon for veh 'other.1': 0.0 (PVehicle)
+132.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
+132.5: Activated mode PlatoonMode.NONE for platoon '11' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+132.5: Vehicle 'other.0': Setting PlatoonMode 'NONE' (PVehicle)
+132.5: Activated mode PlatoonMode.NONE for platoon '4' (['other.0']) (Platoon)
+Vehicle 'other.0' resets switch waiting time. (PVehicle)
+132.5: Platoon '4' splits (ID of new platoon: '11'):
+    Platoon '4': ['other.0']
+    Platoon '11': ['other.1'] (PlatoonManager)
 132.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1710,6 +1561,8 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+132.5: Vehicle 'other.1': Setting PlatoonMode 'CATCHUP' (PVehicle)
+132.5: Activated mode PlatoonMode.CATCHUP for platoon '11' (['other.1']) (Platoon)
 133.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1740,6 +1593,12 @@ Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+135.5: Vehicle 'other.1': Setting PlatoonMode 'FOLLOWER' (PVehicle)
+135.5: Activated mode PlatoonMode.FOLLOWER for platoon '11' (['other.1']) (Platoon)
+Vehicle 'other.1' resets switch waiting time. (PVehicle)
+135.5: Vehicle 'other.0': Setting PlatoonMode 'LEADER' (PVehicle)
+135.5: Platoon '11' joined Platoon '4', which now contains vehicles:
+['other.0', 'other.1'] (PlatoonManager)
 136.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1748,6 +1607,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 137.5: Checking platoon ordering (PlatoonManager)
@@ -1758,6 +1622,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 138.5: Checking platoon ordering (PlatoonManager)
@@ -1768,8 +1637,14 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+139.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 139.5: Checking platoon ordering (PlatoonManager)
 Platoon 0: Leader for veh 'v.0' is 'None' (not from same platoon) (PlatoonManager)
 Platoon 0: Leader for veh 'v.1' is 'v.0' (same platoon) (PlatoonManager)
@@ -1778,6 +1653,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 140.5: Checking platoon ordering (PlatoonManager)
@@ -1788,6 +1668,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 141.5: Checking platoon ordering (PlatoonManager)
@@ -1798,6 +1683,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 142.5: Checking platoon ordering (PlatoonManager)
@@ -1808,6 +1698,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 143.5: Checking platoon ordering (PlatoonManager)
@@ -1818,6 +1713,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 144.5: Checking platoon ordering (PlatoonManager)
@@ -1828,6 +1728,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 145.5: Checking platoon ordering (PlatoonManager)
@@ -1838,6 +1743,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 146.5: Checking platoon ordering (PlatoonManager)
@@ -1848,6 +1758,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 147.5: Checking platoon ordering (PlatoonManager)
@@ -1858,6 +1773,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.0', 'v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.0'>", "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.0' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 148.0: Removing arrived vehicle 'v.0' (PlatoonManager)
@@ -1877,6 +1797,11 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.1', 'v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.1'>", "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.1' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 149.0: Removing arrived vehicle 'v.1' (PlatoonManager)
@@ -1895,66 +1820,175 @@ Platoon 0: Leader for veh 'v.3' is 'v.2' (same platoon) (PlatoonManager)
 vehicles: ['v.2', 'v.3'] (PlatoonManager)
 Actual leaders: ['None', "<PVehicle 'v.2'>"] (PlatoonManager)
 registered leaders: ['None', "<PVehicle 'v.2'>"] (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'v.2' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 150.0: Removing arrived vehicle 'v.2' (PlatoonManager)
 150.0: leaderSpeed = 15.498584304487354
 leaderDecel = 4.5
-gap = 6.576521890269419
+gap = 6.576521890260551
 leaderBrakeGap = 26.689568382589083
-speed = 14.48294438618781
+speed = 14.482944386184236
 decel = 4.5
-followerBrakeGap = 23.306186454823223
-headwayDist = 14.48294438618781 (PVehicle)
+followerBrakeGap = 23.30618645481172
+headwayDist = 14.482944386184236 (PVehicle)
 150.5: Vehicle 'v.3': Setting PlatoonMode 'LEADER' (PVehicle)
 150.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'v.3' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 150.5: Vehicle 'v.3': Setting PlatoonMode 'NONE' (PVehicle)
 150.5: Activated mode PlatoonMode.NONE for platoon '0' (['v.3']) (Platoon)
 Vehicle 'v.3' resets switch waiting time. (PVehicle)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 151.0: Removing arrived vehicle 'v.3' (PlatoonManager)
 151.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 152.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+153.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 153.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 154.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 155.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 156.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 157.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 158.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 159.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+160.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 160.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 161.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 162.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 163.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 164.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 165.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 166.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 167.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+168.5: Time until split from platoon for veh 'other.1': 2.0 (PVehicle)
 168.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
+169.5: Time until split from platoon for veh 'other.1': 1.0 (PVehicle)
 169.5: Checking platoon ordering (PlatoonManager)
+Platoon 4: Leader for veh 'other.0' is 'None' (not from same platoon) (PlatoonManager)
+Platoon 4: Leader for veh 'other.1' is 'other.0' (same platoon) (PlatoonManager)
+vehicles: ['other.0', 'other.1'] (PlatoonManager)
+Actual leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
+registered leaders: ['None', "<PVehicle 'other.0'>"] (PlatoonManager)
 Vehicle 'other.0' resets switch waiting time. (PVehicle)
 170.0: Removing arrived vehicle 'other.0' (PlatoonManager)
+170.0: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
+170.0: Activated mode PlatoonMode.NONE for platoon '4' (['other.1']) (Platoon)
 170.5: Checking platoon ordering (PlatoonManager)
-170.5: Vehicle 'other.1': Setting PlatoonMode 'NONE' (PVehicle)
-170.5: Activated mode PlatoonMode.NONE for platoon '8' (['other.1']) (Platoon)
 Vehicle 'other.1' resets switch waiting time. (PVehicle)
 171.5: Removing arrived vehicle 'other.1' (PlatoonManager)
 171.5: Checking platoon ordering (PlatoonManager)
