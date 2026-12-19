@@ -33,10 +33,12 @@ from sumolib.miscutils import Statistics
 
 def getOptions(args=None):
     optParser = sumolib.options.ArgumentParser()
-    optParser.add_option("-n", "--num-runs", type=int, default=10, dest="numRuns", help="repeat simulation INT times")
-    optParser.add_option("-s", "--seed", type=int, default=42, help="initial seed for generation random seeds")
-    optParser.add_option("--sumo", help="override sumo binary")
-    optParser.add_option("config", help="sumo config file")
+    optParser.add_option("-n", "--num-runs", category="processing", type=int, default=10, dest="numRuns",
+                         help="repeat simulation INT times")
+    optParser.add_option("-s", "--seed", category="random", type=int, default=42,
+                         help="initial seed for generation random seeds")
+    optParser.add_option("--sumo", category="processing", help="override sumo binary")
+    optParser.add_option("config", category="input", type=optParser.sumoconfig_file, help="sumo config file")
     options = optParser.parse_args(args=args)
     random.seed(options.seed)
     return options

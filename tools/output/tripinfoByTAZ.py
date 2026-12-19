@@ -36,15 +36,15 @@ from sumolib.miscutils import Statistics, parseTime, PRACTICAL_INFINITY  # noqa
 
 def get_options(args=None):
     argParser = ArgumentParser()
-    argParser.add_argument("-t", "--tripinfo-file", dest="tripinfoFile",
+    argParser.add_argument("-t", "--tripinfo-file", dest="tripinfoFile", category="input",
                            help="tripinfo file written by the simulation")
-    argParser.add_argument("-r", "--route-files", dest="routeFiles",
+    argParser.add_argument("-r", "--route-files", dest="routeFiles", category="input",
                            help="demand input (trips, flows, vehicles) for reading fromTaz and toTaz info")
-    argParser.add_argument("-z", "--taz-files", dest="tazFiles",
+    argParser.add_argument("-z", "--taz-files", dest="tazFiles", category="input",
                            help="taz definitions to assign trips to taz based on departure and arrival edge")
-    argParser.add_argument("-a", "--attribute", default="duration",
+    argParser.add_argument("-a", "--attribute", default="duration", category="processing",
                            help="attribute to use for statistics")
-    argParser.add_argument("-o", "--output", help="the output file")
+    argParser.add_argument("-o", "--output", category="output", help="the output file")
     options = argParser.parse_args(args=args)
     options.routeFiles = options.routeFiles.split(',') if options.routeFiles else []
     options.tazFiles = options.tazFiles.split(',') if options.tazFiles else []
