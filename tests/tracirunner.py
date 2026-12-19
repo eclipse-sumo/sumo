@@ -20,15 +20,51 @@
 from __future__ import absolute_import
 from __future__ import print_function
 
+import atexit
+import errno
 import os
+import socket
 import subprocess
 import sys
+import tempfile
 import time
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 sys.path.append(os.path.join(THIS_DIR, '..', "tools"))
 import sumolib  # noqa
 
-PORT = str(sumolib.miscutils.getFreeSocketPort())
+
+def getTestPort():
+    linux = sys.platform == "linux"
+    if os.name != "nt" and not linux:
+        return sumolib.miscutils.getFreeSocketPort()
+    # Keep the selected port reserved until this runner has reaped its server.
+    for _ in range(10):
+        port = sumolib.miscutils.getFreeSocketPort()
+        if port is None:
+            break
+        if linux:
+            # The abstract address is scoped to the network namespace and needs no lock file.
+            reservation = socket.socket(socket.AF_UNIX)
+            try:
+                reservation.bind("\0sumo-traci-test-port-%s" % port)
+            except OSError as error:
+                reservation.close()
+                if error.errno != errno.EADDRINUSE:
+                    raise
+                continue
+            atexit.register(reservation.close)
+        else:
+            reservation = os.path.join(tempfile.gettempdir(), "sumo-traci-test-port-%s" % port)
+            try:
+                handle = os.open(reservation, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_TEMPORARY, 0o600)
+            except FileExistsError:
+                continue
+            atexit.register(os.close, handle)
+        return port
+    raise OSError("Unable to reserve a port for the native TraCI test.")
+
+
+PORT = str(getTestPort())
 server_args = sys.argv[1:] + ["--remote-port", PORT]
 binaryDir, server = os.path.split(server_args[0])
 
@@ -59,9 +95,7 @@ for retry in range(10):
     if result != 2:
         break
 
-if success:
-    serverProcess.wait()
-else:
-    if serverProcess.poll() is None:
-        print("Server hangs and does not answer connection requests", file=sys.stderr)
-        serverProcess.kill()
+if not success and serverProcess.poll() is None:
+    print("Server hangs and does not answer connection requests", file=sys.stderr)
+    serverProcess.kill()
+serverProcess.wait()
