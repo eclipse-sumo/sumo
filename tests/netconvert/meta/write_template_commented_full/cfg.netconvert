@@ -276,6 +276,9 @@
         <!-- Replace nodes which only define edge geometry by geometry points (joins edges) -->
         <geometry.remove value="false" synonymes="R remove-geometry" deprecated="remove-geometry" type="BOOL"/>
 
+        <!-- Allow --geometry.remove to discard pedestrian crossings at otherwise removable nodes -->
+        <geometry.remove.ignore-crossings value="false" type="BOOL"/>
+
         <!-- Ensure that the given list of edges is not modified -->
         <geometry.remove.keep-edges.explicit value="" type="STR[]"/>
 

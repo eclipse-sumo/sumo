@@ -24,3 +24,6 @@ plain_roundtrip
 
 # explicit scalar grade on edges
 edge_grade
+
+# Allow geometry removal at unsignalized pedestrian crossings, refs #11432
+geometry_remove_ignore_crossings

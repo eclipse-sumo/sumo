@@ -167,6 +167,9 @@ Processing Options:
   -R, --geometry.remove                Replace nodes which only define edge
                                         geometry by geometry points (joins
                                         edges)
+  --geometry.remove.ignore-crossings   Allow --geometry.remove to discard
+                                        pedestrian crossings at otherwise
+                                        removable nodes
   --geometry.remove.keep-edges.explicit STR[]  Ensure that the given list of
                                         edges is not modified
   --geometry.remove.keep-edges.input-file FILE  Ensure that the edges in FILE
