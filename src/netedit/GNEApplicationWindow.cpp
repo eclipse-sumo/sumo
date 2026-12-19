@@ -1373,6 +1373,12 @@ GNEApplicationWindow::onCmdAbout(FXObject*, FXSelector, void*) {
 }
 
 
+void
+GNEApplicationWindow::copyToolOutput(const FXString& text) {
+    myMessageWindow->copyToClipboard(text);
+}
+
+
 long GNEApplicationWindow::onClipboardRequest(FXObject*, FXSelector, void* ptr) {
     FXEvent* event = (FXEvent*)ptr;
     FXString string = GUIUserIO::clipped.c_str();
