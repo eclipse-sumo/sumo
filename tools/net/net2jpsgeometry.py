@@ -23,7 +23,6 @@ from __future__ import absolute_import
 from __future__ import print_function
 import os
 import sys
-import ezdxf
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -304,6 +303,8 @@ def getExclusiveSidewalkLane(edge):
 
 
 def writeToDxf(polygons, doors, options):
+    import ezdxf
+
     # write DXF file
     doc = ezdxf.new(dxfversion='R2000')
     msp = doc.modelspace()  # add new entities to the modelspace
@@ -319,6 +320,8 @@ def writeToDxf(polygons, doors, options):
 
 if __name__ == "__main__":
     options = parse_args()
+    import ezdxf
+
     if options.fixed_metadata:
         ezdxf.options.set("core", "write_fixed_meta_data_for_testing", "true")
     net = sumolib.net.readNet(options.netFile, withInternal=True, withPedestrianConnections=True)
