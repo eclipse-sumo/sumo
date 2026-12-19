@@ -106,6 +106,7 @@ MSStateHandler::MSStateTimeHandler::myStartElement(int element, const SUMOSAXAtt
 MSStateHandler::MSStateHandler(const std::string& file, const SUMOTime offset) :
     MSRouteHandler(file, true),
     myOffset(offset),
+    myLoadRNG(OptionsCont::getOptions().isDefault("seed") && !OptionsCont::getOptions().getBool("random")),
     mySegment(nullptr),
     myCurrentLane(nullptr),
     myCurrentLink(nullptr),
@@ -219,6 +220,10 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             break;
         }
         case SUMO_TAG_RNGSTATE: {
+            if (!myLoadRNG) {
+                WRITE_WARNING(TL("Ignoring saved random number generator states because --seed or --random was specified."));
+                break;
+            }
             if (attrs.hasAttribute(SUMO_ATTR_DEFAULT)) {
                 RandHelper::loadState(attrs.getString(SUMO_ATTR_DEFAULT));
             }
@@ -243,9 +248,11 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             break;
         }
         case SUMO_TAG_RNGLANE: {
-            const int index = attrs.getInt(SUMO_ATTR_INDEX);
-            const std::string state = attrs.getString(SUMO_ATTR_STATE);
-            MSLane::loadRNGState(index, state);
+            if (myLoadRNG) {
+                const int index = attrs.getInt(SUMO_ATTR_INDEX);
+                const std::string state = attrs.getString(SUMO_ATTR_STATE);
+                MSLane::loadRNGState(index, state);
+            }
             break;
         }
         case SUMO_TAG_EDGECONTROL: {

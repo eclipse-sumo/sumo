@@ -90,7 +90,7 @@ vehicles are automatically ignored and loading proceeds without errors.
 By default, the state of the [random number generators](Randomness.md) is not saved. Thus,
 simulations will behave differently from the original after being reloaded from a state.
 
-When setting option **--save-state.rng**, the state of all random number generators will be included in the state and restored upon loading.
+With **--save-state.rng**, SUMO saves all random number generator states and restores them on load by default. An explicit **--seed** or an enabled **--random** takes precedence over the saved generator states. SUMO issues a warning and keeps the active generator streams. This also applies when the simulation configuration sets these options.
 Saving this extra state costs about 500Kb. If this overhead is too high it can be reduced by setting a lower value of **--thread-rngs** (default 64).
 The value should be no lower than the number of threads used for routing or simulation (**--threads**, **--device.rerouting.threads**).
 

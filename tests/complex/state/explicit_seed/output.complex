@@ -1,0 +1,1 @@
+Default loading restores global and lane RNG states. Explicit seed and random use fresh streams.
