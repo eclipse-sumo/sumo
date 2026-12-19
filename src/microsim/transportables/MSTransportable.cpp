@@ -125,6 +125,9 @@ MSTransportable::proceed(MSNet* net, SUMOTime time, const bool vehicleArrived) {
             dev->notifyEnter(*this, MSMoveReminder::NOTIFICATION_DEPARTED, nullptr);
         }
     }
+    if (!accessToStop && myStep != myPlan->end() && (*myStep)->getStageType() == MSStageType::DRIVING) {
+        checkAccess(prior, false);
+    }
     if (!accessToStop && (myStep == myPlan->end()
                           || ((*myStep)->getStageType() != MSStageType::DRIVING
                               && (*myStep)->getStageType() != MSStageType::TRIP))) {

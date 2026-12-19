@@ -259,6 +259,8 @@ Whenever a person starts or ends a walk at a busStop or trainStop (collectively 
 - the walk ends on an edge that is different from the stoppingPlace edge and the stoppingPlace has an `<access>` definition that connects it with the final edge of the walk
 - the walk starts on an edge that is different from the stoppingPlace edge and the stoppingPlace has an `<access>` definition that connects it with the first edge of the walk
 
+A person transferring between rides at a stopping place uses an access when it connects to the next ride's `from` edge. For a taxi ride, if the stopping place edge does not permit taxis and no suitable pickup edge is specified, the person uses the first access that connects to an edge that permits taxis. A ride that names a single loaded vehicle by ID can infer a pickup edge when the vehicle's remaining route misses the stopping place edge and includes exactly one usable access edge.
+
 The time spent in an access stage is equal to the "length" attribute of the access divided by the walking speed of the person. No interaction between persons on the same access element takes place.
 
 
