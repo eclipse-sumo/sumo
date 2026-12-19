@@ -1,0 +1,6 @@
+<additional>
+    <trainStop id="h0" name="Cross" lane="H_0" startPos="120" endPos="180"/>
+    <trainStop id="h1" name="Cross" lane="-H_0" startPos="120" endPos="180"/>
+    <trainStop id="v0" name="Cross" lane="V_0" startPos="120" endPos="180"/>
+    <trainStop id="v1" name="Cross" lane="-V_0" startPos="120" endPos="180"/>
+</additional>
