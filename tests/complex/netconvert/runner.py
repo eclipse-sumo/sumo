@@ -43,4 +43,10 @@ if format == "matsim":
     args2 += ["--xml-validation", "never"]
 
 subprocess.call(args1)
+if format == "opendrive" and os.environ.get("OPENDRIVE_SCHEMA"):
+    from pathlib import Path
+    from lxml import etree
+    # Use a file URI so nested schema includes resolve to the same URL on Windows.
+    schema = etree.XMLSchema(etree.parse(Path(os.environ["OPENDRIVE_SCHEMA"]).resolve().as_uri()))
+    schema.assertValid(etree.parse(format))
 subprocess.call(args2)
