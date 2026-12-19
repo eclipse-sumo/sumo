@@ -141,6 +141,9 @@ meso_lane_queue_differs
 # flow saved and loaded with meandata output
 meandata
 
+# state saved within a meandata interval continues the interval
+meandata_partial
+
 # remove vehicle on state loading and re-use it's id
 remove_reuse
 

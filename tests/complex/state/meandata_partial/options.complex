@@ -1,0 +1,15 @@
+--no-step-log --no-duration-log
+-n input_net.net.xml -r input_routes.rou.xml --save-state.times 45
+-a input_additional.add.xml
+--save-state.files state.xml
+--save-state.precision 17 --save-state.rng
+-e 150
+:
+--no-step-log --no-duration-log
+-n input_net.net.xml
+-r input_routes.rou.xml
+-a input_additional2.add.xml
+--load-state state.xml
+-e 150
+--compare detector:49:3
+tests/complex/state/runner.py
