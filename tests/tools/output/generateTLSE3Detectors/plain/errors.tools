@@ -1,0 +1,9 @@
+usage: generateTLSE3Detectors.py [-h] [-c FILE] [-C FILE]
+                                 [--save-template FILE] -n NET_FILE
+                                 [-j JUNCTIONIDS]
+                                 [-l REQUESTED_DETECTOR_LENGTH]
+                                 [-d REQUESTED_DISTANCE_TO_TLS] [-f FREQUENCY]
+                                 [-o OUTPUT] [--prefix PREFIX] [-r RESULTS]
+                                 [--min-pos MINPOS] [--interior] [--joined]
+                                 [--follow-turnaround]
+generateTLSE3Detectors.py: error: the following arguments are required: -n/--net-file

@@ -137,6 +137,8 @@ python tools\output\generateTLSE1Detectors.py -n .net.net.xml -o detectors.add.x
 Execute the *generateTLSE1Detectors.py*script with *--help* option to
 get details about additional options.
 
+The E1, E2 and E3 generators export their options with `--save-template FILE`. Use `-c FILE` to read a configuration.
+
 ## generateTLSE2Detectors.py
 
 Script for generating [E2 detectors (lanearea detectors)](../Simulation/Output/Lanearea_Detectors_(E2).md) for

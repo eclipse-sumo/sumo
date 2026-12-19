@@ -133,9 +133,9 @@ TOOLS = [
     "output/fcdDiff.py",
     # "output/generateITetrisIntersectionMetrics.py", NO CONFIG
     # "output/generateITetrisNetworkMetrics.py",      NO CONFIG
-    # "output/generateTLSE1Detectors.py",             NO CONFIG
+    "output/generateTLSE1Detectors.py",
     "output/generateTLSE2Detectors.py",
-    # "output/generateTLSE3Detectors.py",             NO CONFIG
+    "output/generateTLSE3Detectors.py",
     # "output/netdumpdiff.py",                        NO CONFIG
     # "output/netdumpmean.py",                        NO CONFIG
     "output/parkingSearchTraffic.py",

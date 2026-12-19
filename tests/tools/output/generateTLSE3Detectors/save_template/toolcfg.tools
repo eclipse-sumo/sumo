@@ -1,0 +1,14 @@
+<configuration>
+    <net-file value="None" type="net_file" help="Network file to work with" category="input" required="true"/>
+    <junction-ids value="None" type="string" help="List of junctions that shall receive detectors (comma separated)" category="input"/>
+    <detector-length value="250" type="int" help="Length of the detector in meters (-1 for maximal length)" category="processing"/>
+    <distance-to-TLS value="0.1" type="float" help="Distance of the detector to the traffic light in meters" category="processing"/>
+    <frequency value="60" type="int" help="Detector reporting interval in seconds" category="processing"/>
+    <output value="e3.add.xml" type="additional_file" help="File to write the detector definitions" category="output"/>
+    <prefix value="e3_" type="string" help="Prefix for generated detectors" category="processing"/>
+    <results-file value="e3output.xml" type="file" help="Simulation output filename to put in the detector definitions" category="processing"/>
+    <min-pos value="0.1" type="float" help="Minimum position of entry detectors in meters" category="processing"/>
+    <interior value="False" type="bool" help="Extend measurement area to the junction interior" category="processing"/>
+    <joined value="False" type="bool" help="Create one e3Detector per junction" category="processing"/>
+    <follow-turnaround value="False" type="bool" help="Extend entry detectors past turn-around connections" category="processing"/>
+</configuration>

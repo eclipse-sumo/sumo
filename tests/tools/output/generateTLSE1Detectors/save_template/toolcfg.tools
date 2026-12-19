@@ -1,0 +1,7 @@
+<configuration>
+    <net-file value="None" type="net_file" help="Network file to work with" category="input" required="true"/>
+    <distance-to-TLS value="0.1" type="float" help="Distance of the detector to the traffic light in meters" category="processing"/>
+    <frequency value="60" type="int" help="Detector reporting interval in seconds" category="processing"/>
+    <output value="e1.add.xml" type="additional_file" help="File to write the detector definitions" category="output"/>
+    <results-file value="e1output.xml" type="file" help="Simulation output filename to put in the detector definitions" category="processing"/>
+</configuration>
