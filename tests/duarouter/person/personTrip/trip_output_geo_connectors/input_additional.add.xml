@@ -1,0 +1,4 @@
+<additional>
+    <taz id="origin-zone" edges="A0toB0"/>
+    <taz id="dest-zone" edges="C1toC2"/>
+</additional>

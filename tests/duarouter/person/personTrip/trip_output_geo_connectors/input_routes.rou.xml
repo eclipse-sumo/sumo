@@ -1,0 +1,17 @@
+<routes>
+    <person id="twoZones" depart="0">
+        <personTrip fromTaz="origin-zone" toTaz="dest-zone"/>
+    </person>
+    <person id="startZone" depart="1">
+        <personTrip fromTaz="origin-zone" to="C1toC2"/>
+    </person>
+    <person id="endZone" depart="2">
+        <personTrip from="A0toB0" toTaz="dest-zone"/>
+    </person>
+    <person id="twoEdges" depart="3">
+        <personTrip from="A0toB0" to="C1toC2"/>
+    </person>
+    <person id="twoJunctions" depart="4">
+        <personTrip fromJunction="A0" toJunction="C2"/>
+    </person>
+</routes>
