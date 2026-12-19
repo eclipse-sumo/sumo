@@ -21,6 +21,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <map>
+#include <optional>
+
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
 #endif
@@ -450,8 +453,62 @@ MSMeanData_Net::MSMeanData_Net(const std::string& id,
 MSMeanData_Net::~MSMeanData_Net() {}
 
 
+namespace {
+
+class TrackedMeanDataValues final : public MSMeanData_Net::MSLaneMeanDataValues {
+public:
+    TrackedMeanDataValues(MSLane* lane, double length, bool doAdd, const MSMeanData_Net* parent)
+        : MSLaneMeanDataValues(lane, length, doAdd, parent), myMeanData(parent) {}
+
+    void write(OutputDevice& dev, const SumoXMLAttrMask& attributeMask, SUMOTime period,
+               int numLanes, double speedLimit, double defaultTravelTime, int numVehicles) const override {
+        MSLaneMeanDataValues::write(dev, attributeMask, period, numLanes, speedLimit, defaultTravelTime, numVehicles);
+        if (!myMeanSpeed.has_value()) {
+            double speedSum = 0.;
+            for (const auto& sample : myTravel) {
+                speedSum += sample.second.distance / sample.second.time;
+            }
+            myMeanSpeed = myTravel.empty() ? INVALID_DOUBLE : speedSum / static_cast<double>(myTravel.size());
+            // The interval can outlive this write while late move notifications still refer to it.
+            myTravel.clear();
+        }
+        dev.writeOptionalAttr(SUMO_ATTR_SPEED_MEAN_BY_VEHICLE, *myMeanSpeed, attributeMask, *myMeanSpeed == INVALID_DOUBLE);
+    }
+
+protected:
+    void notifyMoveInternal(const SUMOTrafficObject& veh, double frontOnLane, double timeOnLane,
+                            double meanSpeedFrontOnLane, double meanSpeedVehicleOnLane,
+                            double travelledDistanceFrontOnLane, double travelledDistanceVehicleOnLane,
+                            double meanLengthOnLane) override {
+        MSLaneMeanDataValues::notifyMoveInternal(veh, frontOnLane, timeOnLane, meanSpeedFrontOnLane,
+                                               meanSpeedVehicleOnLane, travelledDistanceFrontOnLane,
+                                               travelledDistanceVehicleOnLane, meanLengthOnLane);
+        if (!myMeanSpeed.has_value() && timeOnLane > 0. && myMeanData->vehicleApplies(veh)) {
+            VehicleTravel& travel = myTravel[veh.getNumericalID()];
+            travel.distance += travelledDistanceVehicleOnLane;
+            travel.time += timeOnLane;
+        }
+    }
+
+private:
+    struct VehicleTravel {
+        double distance = 0.;
+        double time = 0.;
+    };
+
+    const MSMeanData_Net* myMeanData;
+    mutable std::map<SUMOTrafficObject::NumericalID, VehicleTravel> myTravel;
+    mutable std::optional<double> myMeanSpeed;
+};
+
+} // namespace
+
+
 MSMeanData::MeanDataValues*
 MSMeanData_Net::createValues(MSLane* const lane, const double length, const bool doAdd) const {
+    if (tracksVehicleAttribute(SUMO_ATTR_SPEED_MEAN_BY_VEHICLE) && (!MSGlobals::gUseMesoSim || isEdgeData())) {
+        return new TrackedMeanDataValues(lane, length, doAdd, this);
+    }
     return new MSLaneMeanDataValues(lane, length, doAdd, this);
 }
 
@@ -501,7 +558,8 @@ MSMeanData_Net::supports(const SumoXMLAttrMask& attributeMask) {
         attributeMask.test(SUMO_ATTR_VAPORIZED) ||
         attributeMask.test(SUMO_ATTR_TELEPORTED) ||
         attributeMask.test(SUMO_ATTR_FLOW) ||
-        attributeMask.test(SUMO_ATTR_DISTANCE);
+        attributeMask.test(SUMO_ATTR_DISTANCE) ||
+        attributeMask.test(SUMO_ATTR_SPEED_MEAN_BY_VEHICLE);
 }
 
 

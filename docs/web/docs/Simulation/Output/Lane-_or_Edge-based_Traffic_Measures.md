@@ -171,6 +171,7 @@ The meanings of the written values are given in the following table.
 | arrived           | \#veh                | The number of vehicles that have finished their route on the edge lane    |
 | entered           | \#veh                | The number of vehicles that have entered the edge/lane by moving from upstream      |
 | left              | \#veh                | The number of vehicles that have left the edge/lane by moving downstream    |
+| speedMeanByVehicle | m/s | Mean of the individual observed vehicle speeds during the interval. Each sampled vehicle has equal weight. Add `speedMeanByVehicle` to `writeAttributes` with `trackVehicles="true"` to report this value. |
 | laneChangedFrom   | \#veh                | The number of vehicles that changed away from this lane   |
 | laneChangedTo     | \#veh                | The number of vehicles that changed to this lane   |
 | vaporized         | \#veh                | The number of vehicles vaporized on this edge **(only present if \#veh \> 0)**        |
