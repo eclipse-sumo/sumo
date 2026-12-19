@@ -472,6 +472,15 @@ public:
     /// @brief return the default parameters, this is a function due to the http://www.parashift.com/c++-faq/static-init-order.html
     static const SUMOVTypeParameter& getDefault();
 
+    /// @brief The default vehicle length including its minimum gap
+    static double getDefaultLengthWithGap() {
+        static const double lengthWithGap = [] {
+            const SUMOVTypeParameter& defaults = getDefault();
+            return defaults.length + defaults.minGap;
+        }();
+        return lengthWithGap;
+    }
+
     /** @brief Parses and validates a given latAlignment value
      * @param[in] val The latAlignment value to parse
      * @param[out] lao The parsed lateral alignment offset, if given
