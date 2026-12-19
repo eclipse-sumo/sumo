@@ -36,6 +36,9 @@ emissionsMap
 scenario_generation
 unit_tests
 
+# Check the workflow approval rebase deadline
+workflow_approval_rebase_wait
+
 # Testing the TraCI java and web service interface
 traas
 
