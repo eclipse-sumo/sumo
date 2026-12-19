@@ -54,11 +54,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <location netOffset="500.00,500.00" convBoundary="0.00,500.00,500.00,500.00" origBoundary="-500.00,-500.00,500.00,500.00" projParameter="!"/>
 
-    <type id="b" priority="2" numLanes="2" speed="11.11"/>
+    <type id="b" priority="2" numLanes="2" speed="11.11">
+        <param key="sampleWeight" value="9"/>
+    </type>
 
     <edge id="1fi" from="1" to="0" priority="-1" type="b">
         <lane id="1fi_0" index="0" speed="11.11" length="500.00" shape="0.00,495.20 500.00,495.20"/>
         <lane id="1fi_1" index="1" speed="11.11" length="500.00" shape="0.00,498.40 500.00,498.40"/>
+        <param key="sampleWeight" value="9"/>
     </edge>
 
     <junction id="0" type="dead_end" x="500.00" y="500.00" incLanes="1fi_0 1fi_1" intLanes="" shape="500.00,493.60 500.00,500.00"/>
