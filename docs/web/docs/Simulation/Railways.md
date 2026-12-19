@@ -535,7 +535,7 @@ This constrain defines that a given vehicle id (or tripId) can only be inserted 
 
 | Attribute Name  | Value Type             | Description                            |
 | --------------- | ---------------------- | -------------------------------------- |
-| **tripId**      | id (string)            | The 'tripId' param of a vehicle or the id of a vehicle to which this constraint applies   |
+| **tripId**      | id (string)            | The vehicle's current 'tripId' parameter or its vehicle ID. A vehicle ID applies throughout that vehicle's trips. |
 | **tl**          | id (string)            | The id of a railSignal   |
 | **foes**        | ids (string list)      | The ids of one or more vehicles that must have passed **tl** before the parent rail signal permits **tripID** to pass   |
 | limit           | int                    | The number of intermediate vehicles that may pass **tl** after the **foes** before the constraint is evaluated for **tripId**.  default: number of given **foes**. (setting a high number has now downside besides memory use but setting a low number may cause the constraint to block **tripId** indefinitely because the ids of the passed foes were *overwritten* by later trains)     |

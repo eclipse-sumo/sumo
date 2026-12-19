@@ -1,0 +1,8 @@
+<routes>
+    <vType id="train" vClass="rail" length="50"/>
+    <trip id="t0" type="train" depart="0" from="a" to="c" departSpeed="max">
+        <param key="tripId" value="service0"/>
+    </trip>
+    <trip id="t1" type="train" depart="20" from="d" to="c" departSpeed="max"/>
+    <trip id="t2" type="train" depart="110" from="d" to="c" departSpeed="max"/>
+</routes>

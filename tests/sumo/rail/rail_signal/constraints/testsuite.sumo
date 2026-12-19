@@ -57,3 +57,6 @@ deadlock_insertion3_tripId
 
 # conflicting constraints cause deadlock, remove the constraint, includes an insertionConstraint with tripId
 deadlock_insertion3_tripId_remove
+
+# The active trip and the vehicle ID each impose a constraint on the same train.
+vehicle_id
