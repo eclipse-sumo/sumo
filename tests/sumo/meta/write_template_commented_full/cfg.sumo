@@ -378,8 +378,8 @@
     </output>
 
     <time>
-        <!-- Defines the begin time in seconds; The simulation starts at this time -->
-        <begin value="0" synonymes="b" type="TIME"/>
+        <!-- Start time in seconds or firstDepart for the earliest scheduled departure -->
+        <begin value="0" synonymes="b" type="STR"/>
 
         <!-- Defines the end time in seconds; The simulation ends at this time -->
         <end value="-1" synonymes="e" type="TIME"/>

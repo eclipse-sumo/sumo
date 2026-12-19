@@ -1,0 +1,9 @@
+Loading configuration ... done.
+Loading net-file from 'three_split.net.xml' ... done (0ms).
+Loading additional-files from 'input_additional.add.xml' ... done (1ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading route-files incrementally from 'input_routes2.rou.xml'
+Loading done.
+Simulation version v1.29.0-0000000000 started with time: 21.125.
+Simulation ended at time: 22.125.
+Reason: The final simulation step has been reached.

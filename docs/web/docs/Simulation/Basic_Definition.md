@@ -82,13 +82,15 @@ what is loaded when. The order is as follows:
 
 Each simulation requires the definition about the time period to be
 simulated. This is given to [sumo](../sumo.md) or
-[sumo-gui](../sumo-gui.md) using the options **--begin** {{DT_TIME}} (or **-b** {{DT_TIME}} for short) and **--end** {{DT_TIME}}
+[sumo-gui](../sumo-gui.md) using the options **--begin** {{DT_STR}} (or **-b** {{DT_STR}} for short) and **--end** {{DT_TIME}}
 (**-e** {{DT_TIME}}). Please note that whether the option **--end** was given influences the
 simulation's behavior. The details are described below.
 
 The simulation starts at the time given in **--begin**, which defaults to 0. All
 vehicles with a departure time (`depart`)
 lower than the begin time are discarded.
+
+Use **--begin firstDepart** to start at the earliest scheduled departure in the route and additional files. SUMO uses the begin time of a scheduled flow and starts at 0 if a flow has no specified or inherited begin time or the files contain no scheduled departure. When loading a saved state, SUMO starts at the saved time.
 
 The simulation performs each time step one-by-one.
 
