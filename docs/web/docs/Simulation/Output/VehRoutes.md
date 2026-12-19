@@ -89,6 +89,8 @@ As an example, the following definition enables the device for the vehicle type 
 Alternatively, you can use the SUMO option **--device.vehroute.probability** to set the probability for a vehicle to generate the vehroute-output.
 For example, setting the option **--device.vehroute.probability 0.25** will equip about a quarter of the vehicles with a vehroute device (each vehicle determines this randomly with 25% probability).
 
+Persons and containers use the corresponding **--person-device.vehroute.*** options or the `<param key="has.vehroute.device" value="..."/>` parameter. When stages of a person or container plan are aborted or removed during the simulation (for example by rerouting, teleporting, or TraCI), the person vehroute device records those stages with `replacedOnEdge`, `reason`, and `replacedAtTime` attributes unless **--vehroute-output.last-route** is active.
+
 ## Further Options
 
 - **--personroute-output FILE**: Writes output for persons/containers to a separate FILE

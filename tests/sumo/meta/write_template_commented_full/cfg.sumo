@@ -1368,6 +1368,15 @@
         <!-- The &apos;vehroute&apos; devices are set deterministic using a fraction of 1000 -->
         <device.vehroute.deterministic value="false" type="BOOL"/>
 
+        <!-- The probability for a person to have a &apos;vehroute&apos; device -->
+        <person-device.vehroute.probability value="-1" type="FLOAT"/>
+
+        <!-- Assign a &apos;vehroute&apos; device to named persons -->
+        <person-device.vehroute.explicit value="" synonymes="person-device.vehroute.knownveh" deprecated="person-device.vehroute.knownveh" type="STR[]"/>
+
+        <!-- The &apos;vehroute&apos; devices are set deterministic using a fraction of 1000 -->
+        <person-device.vehroute.deterministic value="false" type="BOOL"/>
+
     </vehroutes_device>
 
     <friction_device>

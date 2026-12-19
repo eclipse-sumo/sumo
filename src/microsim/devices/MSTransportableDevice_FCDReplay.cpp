@@ -148,7 +148,7 @@ MSTransportableDevice_FCDReplay::MovePedestrians::execute(SUMOTime currentTime) 
     }
     for (MSTransportableDevice_FCDReplay* d : devices) {
         if (d->move(currentTime)) {
-            d->getHolder().removeStage(0, false);
+            d->getHolder().removeStage(0, false, "FCDReplay");
         }
     }
     return DELTA_T;

@@ -891,6 +891,10 @@
         <xsd:attribute name="priorEdgesLength" type="floatType"/>
         <xsd:attribute name="started" type="timeTypeWithErrorValue"/>
         <xsd:attribute name="ended" type="timeTypeWithErrorValue"/>
+        <xsd:attribute name="reason" type="xsd:string"/>
+        <xsd:attribute name="replacedOnEdge" type="xsd:string"/>
+        <xsd:attribute name="replacedOnIndex" type="nonNegativeFloatTypeWithErrorValue"/>
+        <xsd:attribute name="replacedAtTime" type="timeType"/>
         <xsd:attribute name="onDemand" type="boolType"/>
         <xsd:attribute name="jump" type="timeTypeWithErrorValue"/>
         <xsd:attribute name="jumpUntil" type="timeTypeWithErrorValue"/>
@@ -985,6 +989,10 @@
                     <xsd:attribute name="costs" type="xsd:string"/>
                     <xsd:attribute name="group" type="xsd:string" use="optional"/>
                     <xsd:attribute name="lines" type="xsd:string" use="optional"/>
+                    <xsd:attribute name="reason" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnEdge" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnIndex" type="nonNegativeFloatTypeWithErrorValue"/>
+                    <xsd:attribute name="replacedAtTime" type="timeType"/>
                 </xsd:complexType>
             </xsd:element>
             <xsd:element name="ride">
@@ -1013,6 +1021,10 @@
                     <xsd:attribute name="vehicle" type="xsd:string" use="optional"/>
                     <xsd:attribute name="started" type="timeTypeWithErrorValue"/>
                     <xsd:attribute name="ended" type="timeTypeWithErrorValue"/>
+                    <xsd:attribute name="reason" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnEdge" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnIndex" type="nonNegativeFloatTypeWithErrorValue"/>
+                    <xsd:attribute name="replacedAtTime" type="timeType"/>
                 </xsd:complexType>
             </xsd:element>
             <xsd:element name="walk">
@@ -1049,6 +1061,10 @@
                     <xsd:attribute name="exitTimes" type="xsd:string"/>
                     <xsd:attribute name="started" type="timeTypeWithErrorValue"/>
                     <xsd:attribute name="ended" type="timeTypeWithErrorValue"/>
+                    <xsd:attribute name="reason" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnEdge" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnIndex" type="nonNegativeFloatTypeWithErrorValue"/>
+                    <xsd:attribute name="replacedAtTime" type="timeType"/>
                     <!-- save-state  -->
                     <xsd:attribute name="waitingTime" type="timeType"/>
                 </xsd:complexType>
@@ -1114,6 +1130,10 @@
                     <xsd:attribute name="vehicle" type="xsd:string" use="optional"/>
                     <xsd:attribute name="started" type="timeTypeWithErrorValue"/>
                     <xsd:attribute name="ended" type="timeTypeWithErrorValue"/>
+                    <xsd:attribute name="reason" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnEdge" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnIndex" type="nonNegativeFloatTypeWithErrorValue"/>
+                    <xsd:attribute name="replacedAtTime" type="timeType"/>
                 </xsd:complexType>
             </xsd:element>
             <xsd:element name="tranship">
@@ -1136,6 +1156,10 @@
                     <xsd:attribute name="arrivalPos" type="floatType"/>
                     <xsd:attribute name="started" type="timeTypeWithErrorValue"/>
                     <xsd:attribute name="ended" type="timeTypeWithErrorValue"/>
+                    <xsd:attribute name="reason" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnEdge" type="xsd:string"/>
+                    <xsd:attribute name="replacedOnIndex" type="nonNegativeFloatTypeWithErrorValue"/>
+                    <xsd:attribute name="replacedAtTime" type="timeType"/>
                 </xsd:complexType>
             </xsd:element>
             <xsd:element name="stop" type="stopType"/>

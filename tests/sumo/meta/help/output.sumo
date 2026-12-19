@@ -1003,6 +1003,12 @@ Vehroutes Device Options:
                                         vehicles
   --device.vehroute.deterministic      The 'vehroute' devices are set
                                         deterministic using a fraction of 1000
+  --person-device.vehroute.probability FLOAT  The probability for a person to
+                                        have a 'vehroute' device
+  --person-device.vehroute.explicit STR[]  Assign a 'vehroute' device to named
+                                        persons
+  --person-device.vehroute.deterministic  The 'vehroute' devices are set
+                                        deterministic using a fraction of 1000
 
 Friction Device Options:
   --device.friction.probability FLOAT  The probability for a vehicle to have a

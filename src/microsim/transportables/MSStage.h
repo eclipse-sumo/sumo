@@ -71,6 +71,17 @@ public:
     /// @brief sentinel value
     static const double ARRIVALPOS_UNSPECIFIED;
 
+    /// @brief metadata for an aborted or removed stage written in vehroute output
+    struct StageReplaceInfo {
+        const MSEdge* edge = nullptr;
+        SUMOTime time = -1;
+        std::string reason = "";
+        int lastRouteIndex = -1;
+        const MSEdge* origDestination = nullptr;
+        const MSStoppingPlace* origDestinationStop = nullptr;
+        double origArrivalPos = ARRIVALPOS_UNSPECIFIED;
+    };
+
     /// constructor
     MSStage(const MSStageType type, const MSEdge* destination, MSStoppingPlace* toStop, const double arrivalPos,
             const double arrivalPosLat = 0.0, const std::string& group = "");
@@ -242,7 +253,10 @@ public:
      * @param[in] previous The previous stage for additional info such as from edge
      * @exception IOError not yet implemented
      */
-    virtual void routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool saveState = false) const = 0;
+    virtual void routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool saveState = false, const StageReplaceInfo* replaced = nullptr) const = 0;
+
+    /// @brief writes replacement attributes for aborted or removed stages
+    static void writeReplacedAttrs(OutputDevice& os, const StageReplaceInfo* replaced);
 
     virtual MSStage* clone() const = 0;
 

@@ -34,3 +34,21 @@ with_person_sorted_end_early
 
 # see #18511
 forbidden_ignore_sorted_intended
+
+# collect removed stages during person rerouting (#15101)
+person_rerouting
+
+# suppress removed stages when vehroute-output.last-route is active (#15101)
+person_rerouting_last_route
+
+# collect aborted ride stages with original destination (#15101)
+person_abort_ride
+
+# disable person vehroute output via generic parameter (#15101)
+person_disable_some
+
+# select person vehroute output via person-device.vehroute.explicit (#15101)
+person_disable_by_option
+
+# reload vehroutes containing replaced person stages (#15101)
+person_reload_replaced
