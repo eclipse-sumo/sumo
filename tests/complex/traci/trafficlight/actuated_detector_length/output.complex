@@ -1,0 +1,4 @@
+Point detectors stay near the stop line
+Detectors shift upstream to fit their requested length
+Detectors stay in place when their length fits
+Lane overrides cover the whole lane or retain a point detector
