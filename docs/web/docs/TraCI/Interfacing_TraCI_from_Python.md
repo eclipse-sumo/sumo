@@ -83,6 +83,20 @@ process really finishes. You can disable this by calling:
 traci.close(False)
 ```
 
+### Request deadlines
+
+The pure Python TraCI client accepts an optional `requestTimeout` in `traci.connect`, `traci.init`, and `traci.start`. Give a positive duration in seconds up to 2147483 seconds, the portable socket limit. Each request uses one monotonic deadline for sending the command and receiving the full reply. The default `None` preserves the socket's existing timeout behavior.
+
+```python
+traci.start(sumoCmd, requestTimeout=2.0)
+connection = traci.getConnection("default")
+connection.setRequestTimeout(1.0)
+```
+
+`Connection.setRequestTimeout` applies to subsequent requests. Pass `None` to restore the default behavior. The deadline also covers the version request in `init` and `start` and the close command. TCP connection attempts use the existing connection retry policy. `close(wait=True)` also waits for the SUMO process to exit.
+
+When the deadline expires, the client raises `traci.exceptions.TraCITimeoutError` and closes the connection. The exception derives from `FatalTraCIError`. The server may have executed the command. For example, a timed out `simulationStep` may have advanced the simulation. Check the simulation state before attempting another command on a new connection.
+
 ## Subscriptions
 
 Subscriptions can be thought of as a batch mode for retrieving

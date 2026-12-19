@@ -30,3 +30,6 @@ tracing
 
 # Python TraCI socket framing, partial I/O, and connection close recovery
 transport_recovery
+
+# Public Python TraCI deadline across the request and reply
+request_timeout

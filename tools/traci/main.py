@@ -40,7 +40,7 @@ from sumolib.miscutils import getFreeSocketPort  # noqa
 from .domain import DOMAINS  # noqa
 # StepListener needs to be imported for backwards compatibility
 from .step import StepListener  # noqa
-from .exceptions import FatalTraCIError, TraCIException  # noqa
+from .exceptions import FatalTraCIError, TraCIException, TraCITimeoutError  # noqa
 from . import _inductionloop, _lanearea, _multientryexit, _trafficlight  # noqa
 from . import _variablespeedsign, _meandata  # noqa
 from . import _lane, _person, _route, _vehicle, _vehicletype  # noqa
@@ -85,16 +85,18 @@ def setConnectHook(hookFunc):
 
 
 def connect(port=8813, numRetries=tc.DEFAULT_NUM_RETRIES, host="localhost", proc=None, waitBetweenRetries=1,
-            traceFile=None, traceGetters=True, label=None):
+            traceFile=None, traceGetters=True, label=None, requestTimeout=None):
     """
     Establish a connection to a TraCI-Server and return the
     connection object. If label is not set, the connection is not saved in the pool and not
     accessible via traci.switch. It should be safe to use different
     connections established by this method in different threads.
+    requestTimeout sets the socket I/O deadline for each request in seconds.
+    None preserves the socket's default timeout.
     """
     for retry in range(1, numRetries + 2):
         try:
-            return connection.Connection(host, port, proc, traceFile, traceGetters, label)
+            return connection.Connection(host, port, proc, traceFile, traceGetters, label, requestTimeout)
         except socket.error as e:
             if proc is not None and proc.poll() is not None:
                 raise TraCIException("TraCI server already finished")
@@ -107,20 +109,22 @@ def connect(port=8813, numRetries=tc.DEFAULT_NUM_RETRIES, host="localhost", proc
 
 
 def init(port=8813, numRetries=tc.DEFAULT_NUM_RETRIES, host="localhost", label="default", proc=None, doSwitch=True,
-         traceFile=None, traceGetters=True):
+         traceFile=None, traceGetters=True, requestTimeout=None):
     """
     Establish a connection to a TraCI-Server and store it under the given
     label. This method is not thread-safe. It accesses the connection
     pool concurrently.
+    requestTimeout also applies to the version request used to initialize the connection.
     """
-    con = connect(port, numRetries, host, proc, 1, traceFile, traceGetters, label)
+    con = connect(port, numRetries, host, proc, 1, traceFile, traceGetters, label, requestTimeout)
+    result = con.getVersion()
     if doSwitch:
         switch(label)
-    return con.getVersion()
+    return result
 
 
 def start(cmd, port=None, numRetries=tc.DEFAULT_NUM_RETRIES, label="default", verbose=False,
-          traceFile=None, traceGetters=True, stdout=None, doSwitch=True):
+          traceFile=None, traceGetters=True, stdout=None, doSwitch=True, requestTimeout=None):
     """
     Start a sumo server using cmd, establish a connection to it and
     store it under the given label. This method is not thread-safe.
@@ -134,7 +138,9 @@ def start(cmd, port=None, numRetries=tc.DEFAULT_NUM_RETRIES, label="default", ve
     - traceFile (string): write all traci commands to FILE for debugging
     - traceGetters (bool): whether to include get-commands in traceFile
     - stdout (iostream): where to pipe sumo process stdout
+    - requestTimeout (float or None): socket I/O deadline per request in seconds, including initialization
     """
+    requestTimeout = connection._validateRequestTimeout(requestTimeout)
     if connection.has(label):
         raise TraCIException("Connection '%s' is already active." % label)
     while numRetries >= 0 and not connection.has(label):
@@ -144,12 +150,20 @@ def start(cmd, port=None, numRetries=tc.DEFAULT_NUM_RETRIES, label="default", ve
             print("Calling " + ' '.join(cmd2))
         sumoProcess = subprocess.Popen(cmd2, stdout=stdout)
         try:
-            result = init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters)
+            result = init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters,
+                          requestTimeout)
             if traceFile is not None:
                 connection.get(label)._traceFile.write("import traci\n")
                 connection.get(label)._traceFile.write("traci.start(%s, port=%s, label=%s)\n" % (
                     repr(cmd), repr(port), repr(label)))
             return result
+        except TraCITimeoutError:
+            try:
+                sumoProcess.kill()
+                sumoProcess.wait(timeout=1)
+            except (OSError, subprocess.TimeoutExpired) as error:
+                warnings.warn("Could not stop SUMO after a TraCI request timeout: %s" % error)
+            raise
         except TraCIException as e:
             if port is not None:
                 break
