@@ -26,3 +26,6 @@ rerouter_routingMode
 # rerouting person
 person
 findIntermodalRoute
+
+# A lane permission change can waive a periodic rerouting threshold
+periodic_lane_permission
