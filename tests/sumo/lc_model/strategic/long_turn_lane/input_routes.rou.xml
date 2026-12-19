@@ -1,0 +1,4 @@
+<routes>
+    <route id="r0" edges="beg middle end"/>
+    <flow id="flow" route="r0" begin="0" number="40" period="1" departSpeed="max"/>
+</routes>
