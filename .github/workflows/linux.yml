@@ -160,6 +160,7 @@ jobs:
         tar -I zstd -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
         sudo tar -xPf jupedsim.tar
         sudo ldconfig
+        rm -f -- "${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst" jupedsim.tar
 
     - name: Installing dependencies
       run: |
