@@ -1,0 +1,5 @@
+<routes>
+    <person id="0" depart="0">
+        <ride from="C1C2" to="B0C0" lines="taxi"/>
+    </person>
+</routes>
