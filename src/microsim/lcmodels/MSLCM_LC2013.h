@@ -168,7 +168,7 @@ protected:
          * @param[in] followerSpeed an assumed speed for the follower (default uses the current speed)
          * @return the distance that the relative positions would have to change.
          */
-    static double overtakeDistance(const MSVehicle* follower, const MSVehicle* leader, const double gap, double followerSpeed = INVALID_SPEED, double leaderSpeed = INVALID_SPEED);
+    double overtakeDistance(const MSVehicle* follower, const MSVehicle* leader, const double gap, double followerSpeed = INVALID_SPEED, double leaderSpeed = INVALID_SPEED) const;
 
     /// @brief compute useful slowdowns for blocked vehicles
     int slowDownForBlocked(MSVehicle* blocked, int state);

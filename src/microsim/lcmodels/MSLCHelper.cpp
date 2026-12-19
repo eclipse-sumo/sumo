@@ -18,6 +18,7 @@
 // Common functions for lane change models
 /****************************************************************************/
 
+#include <cmath>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -332,22 +333,55 @@ MSLCHelper::divergentRoute(const MSVehicle& v1, const MSVehicle& v2) {
 
 
 double
+MSLCHelper::getCooperativeFollowSpeed(const MSVehicle& follower, const MSVehicle& leader,
+                                     double gap, double leaderSpeed, double gapFactor) {
+    const MSCFModel& model = follower.getCarFollowModel();
+    const double leaderDecel = leader.getCarFollowModel().getMaxDecel();
+    const double followSpeed = model.followSpeed(&follower, follower.getSpeed(), gap, leaderSpeed, leaderDecel);
+    if (!(gapFactor > 1.0 && gap > 0.0 && followSpeed > 0.0 && std::isfinite(followSpeed))) {
+        return followSpeed;
+    }
+
+    const double speedOfLeader = MAX2(0.0, leaderSpeed);
+    const auto fits = [&](double speed) {
+        return getCooperativeSecureGap(model.getSecureGap(&follower, &leader, speed, speedOfLeader, leaderDecel), gapFactor) <= gap;
+    };
+    if (fits(followSpeed)) {
+        return followSpeed;
+    }
+
+    // Use the same gap test as lane-change acceptance without rerunning the longitudinal controller.
+    double lower = 0.0;
+    double upper = followSpeed;
+    for (int i = 0; i < 16; ++i) {
+        const double speed = (lower + upper) * 0.5;
+        if (fits(speed)) {
+            lower = speed;
+        } else {
+            upper = speed;
+        }
+    }
+    return lower;
+}
+
+
+double
 MSLCHelper::getSpeedPreservingSecureGap(const MSVehicle& leader, const MSVehicle& follower, double currentGap, double leaderPlannedSpeed) {
     // whatever speed the follower choses in the next step, it will change both
     // the secureGap and the required followSpeed.
     // Let's assume the leader maintains speed
     const double nextGap = currentGap + SPEED2DIST(leaderPlannedSpeed - follower.getSpeed());
-    double sGap = follower.getCarFollowModel().getSecureGap(&follower, &leader, follower.getSpeed(), leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
+    const double gapFactor = MAX2(1.0, leader.getLaneChangeModel().getSafetyFactor());
+    const double sGap = getCooperativeSecureGap(follower.getCarFollowModel().getSecureGap(
+                            &follower, &leader, follower.getSpeed(), leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel()), gapFactor);
     if (nextGap >= sGap) {
         // follower may still accelerate
         const double nextGapMin = currentGap + SPEED2DIST(leaderPlannedSpeed - follower.getCarFollowModel().maxNextSpeed(follower.getSpeed(), &follower));
-        const double vSafe = follower.getCarFollowModel().followSpeed(
-                                 &follower, follower.getSpeed(), nextGapMin, leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
+        const double vSafe = getCooperativeFollowSpeed(follower, leader, nextGapMin, leaderPlannedSpeed, gapFactor);
         return MAX2(vSafe, follower.getSpeed());
     } else {
         // follower must brake. The following brakes conservatively since the actual gap will be lower due to braking.
-        const double vSafe = follower.getCarFollowModel().followSpeed(
-                                 &follower, follower.getSpeed(), nextGap, leaderPlannedSpeed, leader.getCarFollowModel().getMaxDecel());
+        const double vSafe = getCooperativeFollowSpeed(follower, leader, nextGap, leaderPlannedSpeed, gapFactor);
         // avoid emergency deceleration
         return MAX2(vSafe, follower.getCarFollowModel().minNextSpeed(follower.getSpeed(), &follower));
     }
