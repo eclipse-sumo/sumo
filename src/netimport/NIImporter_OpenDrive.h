@@ -180,7 +180,8 @@ protected:
         OPENDRIVE_ATTR_NAME,
         OPENDRIVE_ATTR_UNIT,    // xodr v1.4
         OPENDRIVE_ATTR_SIGNALID,
-        OPENDRIVE_ATTR_FILE
+        OPENDRIVE_ATTR_FILE,
+        OPENDRIVE_ATTR_DIRECTION
     };
 
 
@@ -218,6 +219,14 @@ protected:
         OPENDRIVE_GT_ARC,
         OPENDRIVE_GT_POLY3,
         OPENDRIVE_GT_PARAMPOLY3 // rev 1.4
+    };
+
+    /** @brief OpenDrive lane direction enumeration (ASAM OpenDRIVE 1.8+)
+     */
+    enum OpenDriveLaneDirection {
+        OPENDRIVE_LD_STANDARD,
+        OPENDRIVE_LD_REVERSED,
+        OPENDRIVE_LD_BOTH
     };
 
 
@@ -326,16 +335,29 @@ protected:
          * @param[in] levelArg The level
          * @param[in] typeArg type of the lane
          */
-        OpenDriveLane(int idArg, const std::string& levelArg, const std::string& typeArg) :
-            id(idArg), level(levelArg), type(typeArg), successor(UNSET_CONNECTION), predecessor(UNSET_CONNECTION),
+        OpenDriveLane(int idArg, const std::string& levelArg, const std::string& typeArg,
+                      OpenDriveLaneDirection directionArg = OPENDRIVE_LD_STANDARD) :
+            id(idArg), level(levelArg), type(typeArg), direction(directionArg),
+            successor(UNSET_CONNECTION), predecessor(UNSET_CONNECTION),
             speed(0), width(NBEdge::UNSPECIFIED_WIDTH), permission(0) { }
 
         /// @brief compute the actual SUMO lane permissions given the lane type as a start solution
         SVCPermissions computePermission(const NBTypeCont& tc, const std::vector<std::string>& allowed, const std::vector<std::string>& denied) const;
 
+        /// @brief whether traffic may travel along the positive s-direction on this lane
+        bool isForward() const {
+            return (id < 0 && direction != OPENDRIVE_LD_REVERSED) || (id > 0 && direction != OPENDRIVE_LD_STANDARD);
+        }
+
+        /// @brief whether traffic may travel against the positive s-direction on this lane
+        bool isBackward() const {
+            return (id > 0 && direction != OPENDRIVE_LD_REVERSED) || (id < 0 && direction != OPENDRIVE_LD_STANDARD);
+        }
+
         int id; //!< The lane's id
         std::string level; //!< The lane's level (not used)
         std::string type; //!< The lane's type
+        OpenDriveLaneDirection direction; //!< The lane's driving direction override
         int successor; //!< The lane's successor lane
         int predecessor; //!< The lane's predecessor lane
         std::vector < std::pair<double, LaneAttributeChange> > attributeChanges; //!< List of permission and speed changes
@@ -382,8 +404,9 @@ protected:
         double sOrig;
         /// @brief The length of this lane section
         double length;
-        /// @brief A mapping from OpenDrive to SUMO-index (the first is signed, the second unsigned)
-        std::map<int, int> laneMap;
+        /// @brief Mappings from OpenDrive lane id to SUMO lane index for forward (right) and backward (left) edges
+        std::map<int, int> laneMapRight;
+        std::map<int, int> laneMapLeft;
         /// @brief The lanes, sorted by their direction
         std::map<OpenDriveXMLTag, std::vector<OpenDriveLane> > lanesByDir;
         /// @brief The id (generic, without the optionally leading '-') of the edge generated for this section
@@ -393,9 +416,6 @@ protected:
         /// @brief the composite type built from all used lane types
         std::string rightType;
         std::string leftType;
-        /// @brief average width of removed inside lanes
-        double discardedInnerWidthLeft;
-        double discardedInnerWidthRight;
     };
 
 
@@ -771,6 +791,7 @@ protected:
     static void setStraightConnections(std::vector<OpenDriveLane>& lanes);
     static void recomputeWidths(OpenDriveLaneSection& sec, double start, double end, double sectionStart, double sectionEnd);
     static void recomputeWidths(std::vector<OpenDriveLane>& lanes, double start, double end, double sectionStart, double sectionEnd);
+    static double computeLaneWidth(const OpenDriveLane& odLane, const NBTypeCont& tc, bool& forbiddenNarrow);
     static void setLaneAttributes(const OpenDriveEdge* e, NBEdge::Lane& sumoLane, const OpenDriveLane& odLane, bool saveOrigIDs, const NBTypeCont& tc);
     static void writeRoadObjects(const OpenDriveEdge* e);
 
