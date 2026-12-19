@@ -34,6 +34,8 @@ below. Each person must have at least one stage in its plan.
 | type                | string    | any declared vType | DEFAULT_PEDTYPE | the type should have vClass pedestrian              |
 | speedFactor         | float     | > 0                | 1.0 | Sets custom speedFactor (factor on desiredMaxSpeed of vType) and overrides the speedFactor distribution of the vType |
 | color               | [RGB-color](../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.md#colors) | | "1,1,0" (yellow)    | This person color       |
+| modes               | list      | any combination of "public", "car", "bicycle", ["taxi"](../Simulation/Taxi.md) | - | Default list of traffic modes (separated by ' ') for `<personTrip>` elements and for rerouting when no trip was involved. Walking is always possible regardless of this value. |
+| vTypes              | list      | valid vType ids    | -               | Default list of usable vehicle types for `<personTrip>` elements and for rerouting when no trip was involved. |
 
 
 ## Available vType Attributes

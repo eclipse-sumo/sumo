@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T21:00:57.401966+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.skip-ptlines value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <routing>
+        <person-device.rerouting.probability value="1"/>
+        <person-device.rerouting.period value="50"/>
+    </routing>
+
+    <persons>
+        <persontrip.walkfactor value="2"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="bus" depart="0.00" departLane="beg_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="165.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="2.19" duration="165.00" routeLength="1994.90" waitingTime="0.00" waitingCount="0" stopTime="32.00" timeLoss="15.71" rerouteNo="1" devices="tripinfo_bus routing_bus" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="bus2" depart="300.00" departLane="beg_0" departPos="5.10" departSpeed="0.00" departDelay="0.00" arrival="560.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="1.73" duration="260.00" routeLength="3007.22" waitingTime="1.00" waitingCount="1" stopTime="115.00" timeLoss="19.24" rerouteNo="1" devices="tripinfo_bus2 routing_bus2 person_bus2" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <personinfo id="p_public" depart="0.00" type="slow" speedFactor="1.00" duration="905.00" waitingTime="280.00" timeLoss="60.00" traveltime="625.00">
+        <walk depart="0.00" departPos="200.00" arrival="80.00" arrivalPos="250.00" duration="80.00" routeLength="50.00" timeLoss="8.57" maxSpeed="0.70" waitingTime="0.00"/>
+        <ride waitingTime="280.00" vehicle="bus2" depart="360.00" arrival="508.00" arrivalPos="499.97" duration="148.00" routeLength="2512.32" timeLoss="11.53"/>
+        <walk depart="508.00" departPos="499.97" arrival="905.00" arrivalPos="250.00" duration="397.00" routeLength="249.97" timeLoss="39.90" maxSpeed="0.70" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="p_stop" depart="0.00" type="slow" speedFactor="1.00" duration="1174.00" waitingTime="281.00" timeLoss="85.71" traveltime="865.00">
+        <walk depart="0.00" departPos="200.00" arrival="81.00" arrivalPos="250.00" duration="81.00" routeLength="50.00" timeLoss="9.57" maxSpeed="0.70" waitingTime="1.00"/>
+        <ride waitingTime="279.00" vehicle="bus2" depart="360.00" arrival="508.00" arrivalPos="499.97" duration="148.00" routeLength="2512.32" timeLoss="11.53"/>
+        <walk depart="508.00" departPos="499.97" arrival="906.00" arrivalPos="250.00" duration="398.00" routeLength="249.97" timeLoss="40.90" maxSpeed="0.70" waitingTime="1.00"/>
+        <stop duration="30.00" arrival="936.00" arrivalPos="250.00" actType="waiting"/>
+        <walk depart="936.00" departPos="250.00" arrival="1174.00" arrivalPos="400.00" duration="238.00" routeLength="150.00" timeLoss="23.71" maxSpeed="0.70" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="p_walk" depart="0.00" type="slow" speedFactor="1.00" duration="2463.00" waitingTime="2.00" timeLoss="220.65" traveltime="2463.00">
+        <walk depart="0.00" departPos="200.00" arrival="50.00" arrivalPos="250.00" duration="50.00" routeLength="50.00" timeLoss="-21.43" maxSpeed="0.70" waitingTime="2.00"/>
+        <walk depart="50.00" departPos="230.35" arrival="2463.00" arrivalPos="250.00" duration="2413.00" routeLength="1519.65" timeLoss="242.08" maxSpeed="0.70" waitingTime="0.00"/>
+    </personinfo>
+</tripinfos>
