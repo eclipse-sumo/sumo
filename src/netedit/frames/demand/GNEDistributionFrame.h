@@ -205,6 +205,9 @@ public:
         /// @brief get delete row button
         MFXButtonTooltip* getDeleteRowButton() const;
 
+        /// @brief Show the share of the distribution represented by this row
+        void updateNormalizedProbability(double totalWeight);
+
         /// @name FOX-callbacks
         /// @{
 
@@ -235,6 +238,9 @@ public:
 
         /// @brief textField to modify the probability attribute
         MFXTextFieldIcon* myProbabilityTextField = nullptr;
+
+        /// @brief Read-only share of the total weight
+        FXLabel* myNormalizedProbability = nullptr;
 
         /// @brief Invalidated copy constructor.
         DistributionRow(const DistributionRow&) = delete;
@@ -287,8 +293,8 @@ public:
         /// @brief FOX need this
         FOX_CONSTRUCTOR(DistributionValuesEditor)
 
-        /// @brief update sum label
-        void updateSumLabel();
+        /// @brief Update the sum and the normalized probability for each row
+        void updateProbabilityLabels();
 
     private:
         /// @brief pointer to frame parent
