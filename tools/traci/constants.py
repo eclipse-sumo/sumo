@@ -1450,6 +1450,9 @@ VAR_TRACK_VEHICLE = 0xa6
 #  presence of view
 VAR_HAS_VIEW = 0xa7
 
+#  delay in milliseconds per simulated second (gui)
+VAR_VIEW_DELAY = 0xa8
+
 #  charging station power
 VAR_CS_POWER = 0x97
 

@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <limits>
 #include <utils/common/MsgHandler.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsCont.h>
@@ -85,6 +86,12 @@ GUI::getZoom(const std::string& viewID) {
 
 
 double
+GUI::getDelay(const std::string& viewID) {
+    return getView(viewID)->getDelay();
+}
+
+
+double
 GUI::getAngle(const std::string& viewID) {
     return getView(viewID)->getChanger().getRotation();
 }
@@ -130,6 +137,15 @@ GUI::setZoom(const std::string& viewID, double zoom) {
     const Position off(v->getChanger().getXPos(), v->getChanger().getYPos(), v->getChanger().zoom2ZPos(zoom));
     const Position p(off.x(), off.y(), 0);
     v->setViewportFromToRot(off, p, v->getChanger().getRotation());
+}
+
+
+void
+GUI::setDelay(const std::string& viewID, double delay) {
+    if (!(delay >= 0 && delay * TS < (double)std::numeric_limits<long>::max())) {
+        throw TraCIException("The delay must be nonnegative and its duration per step must fit in the GUI timer.");
+    }
+    getView(viewID)->setDelay(delay);
 }
 
 
@@ -423,6 +439,8 @@ GUI::handleVariable(const std::string& objID, const int variable, VariableWrappe
             return wrapper->wrapInt(objID, variable, getIDCount());
         case VAR_VIEW_ZOOM:
             return wrapper->wrapDouble(objID, variable, getZoom(objID));
+        case VAR_VIEW_DELAY:
+            return wrapper->wrapDouble(objID, variable, getDelay(objID));
         case VAR_VIEW_OFFSET:
             return wrapper->wrapPosition(objID, variable, getOffset(objID));
         case VAR_VIEW_SCHEMA:

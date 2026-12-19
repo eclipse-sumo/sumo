@@ -27,6 +27,7 @@ value is also shown in the table.
 | schema (id 0xa2)   | string      | the visualization scheme used (e.g. "standard" or "real world")  | [getSchema](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.getSchema)     |
 | boundary (id 0xa3) | 2D-polygon  | the lower left and the upper right corner of the visible network | [getBoundary](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.getBoundary) |
 | has view (id 0xa7) | bool        | Whether a view with the given ID exists                          | [hasView](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.hasView) |
+| delay (id 0xa8) | double | Simulation delay shared by all views, in milliseconds per simulated second | [getDelay](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.getDelay) |
 
 
 ## Response 0xbc: GUI Variable
