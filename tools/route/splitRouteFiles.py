@@ -26,8 +26,11 @@ import sys
 import re
 import random
 import pickle
-import bisect
 import ctypes
+import gzip
+import io
+import shutil
+import tempfile
 
 from xml.sax import make_parser, handler
 from collections import defaultdict
@@ -165,12 +168,24 @@ def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, saf
         prefix["so"] = routesPrefix.replace("mofr", "so")
     files = []
     sortedDeparts = []
-    pattern = re.compile(u'depart="([^"]+)"')
-    # pattern = re.compile('<vehicle.*depart="([0-9]+(\.[0-9]*)?)"')
+    pattern = re.compile(r'depart="([^"]+)"')
     for routesIn in routeFiles:
         if verbose:
             print("Reading routes from", routesIn)
-        f = sumolib.openz(routesIn)
+        routeFile = sumolib.openz(routesIn, 'rb')
+        f = io.TextIOWrapper(routeFile, encoding='utf-8-sig')
+        if isinstance(routeFile, gzip.GzipFile):
+            # Decompress once into a seekable text file, retaining universal newlines.
+            spooled = tempfile.SpooledTemporaryFile(max_size=64 * 1024 * 1024,
+                                                    mode='w+t', encoding='utf-8', newline='')
+            try:
+                with f:
+                    shutil.copyfileobj(f, spooled)
+            except Exception:
+                spooled.close()
+                raise
+            spooled.seek(0)
+            f = spooled
         while True:
             pos = f.tell()
             line = f.readline()
@@ -178,14 +193,14 @@ def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, saf
                 break
             match = pattern.search(line)
             if match:
-                entry = (float(match.group(1)), len(files), pos)
-                sortedDeparts.insert(bisect.bisect(sortedDeparts, entry), entry)
+                sortedDeparts.append((float(match.group(1)), len(files), pos))
             elif '<vtype' in line:
                 print("Warning. Route files use outdated tag 'vtype'")
                 print(line, file=vtypes)
             elif '<vType' in line:
                 print(line, file=vtypes)
         files.append(f)
+    sortedDeparts.sort()
     for depart, idx, pos in sortedDeparts:
         f = files[idx]
         f.seek(pos)
@@ -207,7 +222,10 @@ def splitFiles(routeFiles, typesFile, routesPrefix, step, verbose, modifyID, saf
             line = re.sub('id="([^"]*)"', 'id="\\1_%s"' % idx, line)
         nextLine = ""
         while "</vehicle>" not in nextLine:
-            nextLine = f.readline().rstrip()
+            nextLine = f.readline()
+            if not nextLine:
+                break
+            nextLine = nextLine.rstrip()
             if nextLine.strip():
                 line += "\n" + nextLine
         for day in out.keys():

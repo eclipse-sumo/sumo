@@ -2,6 +2,8 @@ time
 
 # Copy of time
 gz
+# CR line endings and out-of-order departures
+gz_cr_unsorted
 
 # addditional detector input
 detector
