@@ -8,6 +8,9 @@ rerouteTraveltime_adaptEdgeWeight_varyWithTime
 
 # adapt vehicle specific custom edge weights
 rerouteTraveltime_adaptVehicleEdgeWeight
+
+# effort rerouting with traveltime fallback for edges without stored effort
+rerouteEffort_default_traveltime
 rerouteParkingArea_intermediate
 rerouteParkingArea_end
 
