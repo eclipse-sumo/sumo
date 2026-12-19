@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="fixed" length="3" minGap="2" maxSpeed="10" sigma="0" speedFactor="1"/>
+    <route id="r" edges="2fi"/>
+    <vehicle id="whole" type="fixed" route="r" depart="10" departPos="100" departSpeed="10"/>
+    <vehicle id="split" type="fixed" route="r" depart="15" departPos="116" departSpeed="10"/>
+</routes>

@@ -7,6 +7,9 @@ override
 # Tests the inductionloop API for returning aggregated values
 intervalData
 
+# Checks microscopic interval rollover and occupancy
+intervalDataConsistency
+
 # Tests the inductionloop API
 persons_walk
 
