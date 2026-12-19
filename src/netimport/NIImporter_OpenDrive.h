@@ -353,8 +353,9 @@ protected:
     struct OpenDriveLaneSection {
         /** @brief Constructor
          * @param[in] sArg The offset from the start, counted from the begin
+         * @param[in] origIndexArg The 0-based index of the original OpenDRIVE lane section
          */
-        OpenDriveLaneSection(double sArg);
+        OpenDriveLaneSection(double sArg, int origIndexArg = 0);
 
 
         /** @brief Build the mapping from OpenDrive to SUMO lanes
@@ -380,6 +381,8 @@ protected:
         double s;
         /// @brief The original starting offset of this lane section (differs from s if the section had to be split)
         double sOrig;
+        /// @brief The 0-based index of the original OpenDRIVE lane section before splitting
+        int origIndex;
         /// @brief The length of this lane section
         double length;
         /// @brief A mapping from OpenDrive to SUMO-index (the first is signed, the second unsigned)
