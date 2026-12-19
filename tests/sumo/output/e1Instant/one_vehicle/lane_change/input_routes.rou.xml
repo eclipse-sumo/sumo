@@ -4,4 +4,5 @@
     <route id="r1" edges="beg"/>
     <vehicle id="v0" depart="0" departLane="0" arrivalLane="1" route="r1"/>
     <vehicle id="v1" depart="10" departLane="0" arrivalLane="1" route="r1" type="truck"/>
+    <vehicle id="v2" depart="50" departLane="0" arrivalLane="0" route="r1"/>
 </routes>
