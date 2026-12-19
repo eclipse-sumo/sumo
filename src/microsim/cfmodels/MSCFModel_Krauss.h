@@ -98,6 +98,14 @@ public:
 
 
 private:
+    /// @brief Optional imperfection values selected by nominal acceleration
+    const double mySigmaAccel;
+    const double mySigmaCoast;
+    const double mySigmaBrake;
+    /// @brief Maximum nominal deceleration classified as coasting
+    const double mySigmaCoastDecel;
+    const bool myUseRegimeSigma;
+
     class VehicleVariables : public MSCFModel::VehicleVariables {
     public:
         // no speed update happens in the insertion step

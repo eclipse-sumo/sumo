@@ -141,6 +141,7 @@
             </xsd:simpleType>
         </xsd:attribute>
         <xsd:attribute name="sigmaStep" type="positiveFloatType"/>
+        <xsd:attributeGroup ref="kraussRegimeSigmaAttributes"/>
         <xsd:attribute name="impatience">
             <xsd:simpleType>
                 <xsd:union memberTypes="xsd:float">
@@ -340,6 +341,20 @@
         <xsd:attribute name="maxvehpreview" type="positiveIntType"/>
     </xsd:complexType>
 
+    <xsd:simpleType name="driverImperfectionType">
+        <xsd:restriction base="xsd:float">
+            <xsd:maxInclusive value="1"/>
+            <xsd:minInclusive value="0"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:attributeGroup name="kraussRegimeSigmaAttributes">
+        <xsd:attribute name="sigmaAccel" type="driverImperfectionType"/>
+        <xsd:attribute name="sigmaCoast" type="driverImperfectionType"/>
+        <xsd:attribute name="sigmaBrake" type="driverImperfectionType"/>
+        <xsd:attribute name="sigmaCoastDecel" type="nonNegativeFloatType"/>
+    </xsd:attributeGroup>
+
     <xsd:complexType name="cfKraussType">
         <xsd:attribute name="accel" type="positiveFloatType"/>
         <xsd:attribute name="decel" type="positiveFloatType"/>
@@ -352,6 +367,7 @@
             </xsd:simpleType>
         </xsd:attribute>
         <xsd:attribute name="sigmaStep" type="positiveFloatType"/>
+        <xsd:attributeGroup ref="kraussRegimeSigmaAttributes"/>
         <xsd:attribute name="tau" type="nonNegativeFloatType"/>
     </xsd:complexType>
 

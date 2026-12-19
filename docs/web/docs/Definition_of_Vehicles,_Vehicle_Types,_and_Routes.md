@@ -832,6 +832,10 @@ lists which parameter are used by which model(s). [Details on car-following mode
 | startupDelay                 | 0 | >=0  | The extra delay time before starting to drive after having had to stop. This is not applied after a scheduled `<stop>` except for `carFollowModel="Rail"`      | all models except "Daniel1" |
 | sigma                        | 0.5 (0 for Rail)                                      | [0,1]    | The driver imperfection (0 denotes perfect driving)                                             | Krauss, SKOrig, PWagner2009, Rail |
 | sigmaStep                    | step-length                                           | > 0      | The frequency for updating the acceleration associated with driver imperfection. If set to a constant value (i.e *1*), this decouples the driving imperfection from the simulation step-length                                             | Krauss, SKOrig, PWagner2009 |
+| sigmaAccel | sigma | [0,1] | Driver imperfection when the nominal acceleration is positive. | Krauss, KraussPS |
+| sigmaCoast | sigma | [0,1] | Driver imperfection when maintaining speed or decelerating within the coasting limit. | Krauss, KraussPS |
+| sigmaBrake | sigma | [0,1] | Driver imperfection when nominal deceleration exceeds the coasting limit. | Krauss, KraussPS |
+| sigmaCoastDecel | 0 | >= 0 | Largest nominal deceleration in m/s² treated as coasting when choosing driver imperfection. | Krauss, KraussPS |
 | tau                          | 1                                                     | >= 0     | The driver's desired (minimum) time headway. Exact interpretation varies by model. For the default model *Krauss* this is based on the net space between leader back and follower front). For limitations, see [Car-Following-Models\#tau](Car-Following-Models/index.md#tau)). | all models                                        |
 | k                            |                                                       |          |                                                                                                           | Kerner    |
 | phi                          |                                                       |          |                                                                                                           | Kerner    |
@@ -905,6 +909,8 @@ To select a car following model the following syntax should be used:
 ```
 
 ### details on using speedTable
+
+Krauss and KraussPS select the optional regime-specific imperfection from the speed change the vehicle would make before dawdling. For instance, `sigmaAccel="0.3" sigmaCoast="0.1" sigmaBrake="0" sigmaCoastDecel="0.2"` suppresses dawdling during stronger braking. The coasting limit classifies the planned speed change and does not add resistance or braking. Each omitted regime value uses `sigma`, and an explicit `jmSigmaMinor` takes precedence while yielding. A separate `sigmaStep` still controls how often the selected imperfection is sampled.
 
 When using any of the values `maxAccelProfile`, `desAccelProfile`, `tractionTable` or `resistanceTable`, then the value `speedTable` must also be defined and the value of all these attributes must be a list of floats of the same length. The in `speedTable` at index *k* will be matched with the value from the other tables at the same index *k* and values for other speeds will be obtained by interpolation.
 

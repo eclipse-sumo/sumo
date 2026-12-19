@@ -24,6 +24,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/RandHelper.h>
@@ -1330,8 +1332,17 @@ SUMOVehicleParserHelper::parseCFMParams(SUMOVTypeParameter* into, const SumoXMLT
                 // check attributes restricted to [0-1]
                 switch (it) {
                     case SUMO_ATTR_SIGMA:
-                        if ((CFMDoubleAttribute < 0) || (CFMDoubleAttribute > 1)) {
+                    case SUMO_ATTR_SIGMA_ACCEL:
+                    case SUMO_ATTR_SIGMA_COAST:
+                    case SUMO_ATTR_SIGMA_BRAKE:
+                        if (!(CFMDoubleAttribute >= 0 && CFMDoubleAttribute <= 1)) {
                             WRITE_ERRORF(TL("Invalid Car-Following-Model Attribute %. Only values between [0-1] are allowed"), toString(it));
+                            return false;
+                        }
+                        break;
+                    case SUMO_ATTR_SIGMA_COAST_DECEL:
+                        if (!(CFMDoubleAttribute >= 0) || !std::isfinite(CFMDoubleAttribute)) {
+                            WRITE_ERRORF(TL("Invalid Car-Following-Model Attribute %. A finite nonnegative value is required"), toString(it));
                             return false;
                         }
                         break;
@@ -1367,10 +1378,15 @@ SUMOVehicleParserHelper::getAllowedCFModelAttrs() {
         std::set<SumoXMLAttr> kraussParams(genericParams);
         kraussParams.insert(SUMO_ATTR_SIGMA);
         kraussParams.insert(SUMO_ATTR_SIGMA_STEP);
-        allowedCFModelAttrs[SUMO_TAG_CF_KRAUSS] = kraussParams;
         allowedCFModelAttrs[SUMO_TAG_CF_KRAUSS_ORIG1] = kraussParams;
-        allowedCFModelAttrs[SUMO_TAG_CF_KRAUSS_PLUS_SLOPE] = kraussParams;
-        std::set<SumoXMLAttr> allParams(kraussParams);
+        std::set<SumoXMLAttr> kraussRegimeParams(kraussParams);
+        kraussRegimeParams.insert(SUMO_ATTR_SIGMA_ACCEL);
+        kraussRegimeParams.insert(SUMO_ATTR_SIGMA_COAST);
+        kraussRegimeParams.insert(SUMO_ATTR_SIGMA_BRAKE);
+        kraussRegimeParams.insert(SUMO_ATTR_SIGMA_COAST_DECEL);
+        allowedCFModelAttrs[SUMO_TAG_CF_KRAUSS] = kraussRegimeParams;
+        allowedCFModelAttrs[SUMO_TAG_CF_KRAUSS_PLUS_SLOPE] = kraussRegimeParams;
+        std::set<SumoXMLAttr> allParams(kraussRegimeParams);
         // KraussX
         std::set<SumoXMLAttr> kraussXParams(kraussParams);
         kraussXParams.insert(SUMO_ATTR_TMP1);
