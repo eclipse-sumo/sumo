@@ -266,8 +266,8 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                 newEdges.push_back(cur);
                 backTrackable.push_back((int)newEdges.size() - 1);
             } else {
-                if (initialSize > 2) {
-                    // only inform if the input is (probably) not a trip
+                if (initialSize > 2 && !myMayBeDisconnected && !isTrip) {
+                    // Gaps between mandatory edges are expected while routing a trip.
                     WRITE_MESSAGEF(TL("Edge '%' not connected to edge '%' for vehicle '%'."), (*(i - 1))->getID(), (*i)->getID(), veh.getID());
                 }
                 const ROEdge* last = newEdges.back();
