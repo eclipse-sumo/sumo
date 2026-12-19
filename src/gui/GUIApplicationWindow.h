@@ -43,7 +43,6 @@ class GUIParameterTracker;
 class GUIParameterTableWindow;
 class GUIDialog_Breakpoints;
 class MFXLCDLabel;
-class MFXLabelTooltip;
 class MFXCheckableButton;
 
 
@@ -478,11 +477,11 @@ protected:
     /// @brief Simulation delay slider
     FXSlider* mySimDelaySlider = nullptr;
 
-    /// @brief the demand scale label
-    MFXLabelTooltip* myScaleTrafficTooltip = nullptr;
-
     /// @brief the demand scale
     FXRealSpinner* myDemandScaleSpinner = nullptr;
+
+    /// @brief The previous traffic scale for toggling
+    double myAlternateDemandScale = 2;
 
     /// @brief checkable button for show tool tips in view
     MFXCheckableButton* myShowToolTipsView = nullptr;
