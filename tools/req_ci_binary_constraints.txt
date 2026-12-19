@@ -1,0 +1,4 @@
+# Constraints shared by the binary wheel and full CI tests.
+numpy==2.3.5; python_version >= '3.11' and python_version < '3.15'
+pandas==2.3.3; python_version < '3.15'
+pyarrow==23.0.1; python_version < '3.15'
