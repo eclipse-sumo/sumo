@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="4" name="" version="1" date="2019-04-18T14:18:58" north="4.0000000000000000e+1" south="-4.0000000000000000e+1" east="4.0000000000000000e+1" west="-4.0000000000000000e+1" vendor="VectorZero">
+        <userData>
+            <vectorScene program="RoadRunner" version="2019.1.0 PREVIEW (build 5d1d870d4)" />
+        </userData>
+    </header>
+    <road name="Road 2" length="1.0999999946332924e+1" id="2" junction="-1">
+        <link>
+            <successor elementType="junction" elementId="4" />
+        </link>
+        <type s="0.0000000000000000e+0" type="town">
+            <speed max="40" unit="mph" />
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+0" x="-2.0000000000000000e+1" y="0.0000000000000000e+0" hdg="0.0000000000000000e+0" length="1.0999999946332924e+1">
+                <line />
+            </geometry>
+        </planView>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+0" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneSection s="0.0000000000000000e+0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 3" length="1.0999999881390906e+1" id="3" junction="-1">
+        <link>
+            <predecessor elementType="junction" elementId="4" />
+        </link>
+        <type s="0.0000000000000000e+0" type="town">
+            <speed max="40" unit="mph" />
+        </type>
+        <planView>
+            <geometry s="0.0000000000000000e+0" x="9.0000001186090941e+0" y="0.0000000000000000e+0" hdg="0.0000000000000000e+0" length="1.0999999881390906e+1">
+                <line />
+            </geometry>
+        </planView>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+0" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneSection s="0.0000000000000000e+0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 24" length="1.8000000172276170e+1" id="24" junction="4">
+        <link>
+            <predecessor elementType="road" elementId="3" contactPoint="start" />
+            <successor elementType="road" elementId="2" contactPoint="end" />
+        </link>
+        <planView>
+            <geometry s="0.0000000000000000e+0" x="9.0000001186090941e+0" y="0.0000000000000000e+0" hdg="3.1415926535897931e+0" length="3.0000001447430620e+0">
+                <line />
+            </geometry>
+            <geometry s="3.0000001447430620e+0" x="5.9999999738660321e+0" y="0.0000000000000000e+0" hdg="3.1415926535897931e+0" length="1.1999999958720267e+1">
+                <line />
+            </geometry>
+            <geometry s="1.5000000103463329e+1" x="-5.9999999848542345e+0" y="0.0000000000000000e+0" hdg="3.1415926535897931e+0" length="3.0000000688128416e+0">
+                <line />
+            </geometry>
+        </planView>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+0" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneOffset s="3.0000001447430620e+0" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneOffset s="1.5000000103463329e+1" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneSection s="0.0000000000000000e+0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1" />
+                            <successor id="1" />
+                        </link>
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+            </laneSection>
+            <laneSection s="3.0000001447430620e+0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1" />
+                            <successor id="1" />
+                        </link>
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+            </laneSection>
+            <laneSection s="1.5000000103463329e+1">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1" />
+                            <successor id="-1" />
+                        </link>
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="Road 25" length="1.8000000172276170e+1" id="25" junction="4">
+        <link>
+            <predecessor elementType="road" elementId="3" contactPoint="start" />
+            <successor elementType="road" elementId="2" contactPoint="end" />
+        </link>
+        <planView>
+            <geometry s="0.0000000000000000e+0" x="9.0000001186090941e+0" y="0.0000000000000000e+0" hdg="3.1415926535897931e+0" length="3.0000001447430620e+0">
+                <line />
+            </geometry>
+            <geometry s="3.0000001447430620e+0" x="5.9999999738660321e+0" y="0.0000000000000000e+0" hdg="3.1415926535897931e+0" length="1.1999999958720267e+1">
+                <line />
+            </geometry>
+            <geometry s="1.5000000103463329e+1" x="-5.9999999848542345e+0" y="0.0000000000000000e+0" hdg="3.1415926535897931e+0" length="3.0000000688128416e+0">
+                <line />
+            </geometry>
+        </planView>
+        <lanes>
+            <laneOffset s="0.0000000000000000e+0" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneOffset s="3.0000001447430620e+0" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneOffset s="1.5000000103463329e+1" a="0.0000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+            <laneSection s="0.0000000000000000e+0">
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1" />
+                            <successor id="-1" />
+                        </link>
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="3.0000001447430620e+0">
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1" />
+                            <successor id="-1" />
+                        </link>
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="1.5000000103463329e+1">
+                <center>
+                    <lane id="0" type="none" level="false">
+                        </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1" />
+                            <successor id="1" />
+                        </link>
+                        <width sOffset="0.0000000000000000e+0" a="3.5000000000000000e+0" b="0.0000000000000000e+0" c="0.0000000000000000e+0" d="0.0000000000000000e+0" />
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <junction id="4" name="junction4">
+        <connection id="8" incomingRoad="2" connectingRoad="24" contactPoint="end">
+            <laneLink from="-1" to="1" />
+        </connection>
+        <connection id="9" incomingRoad="3" connectingRoad="25" contactPoint="start">
+            <laneLink from="1" to="-1" />
+        </connection>
+    </junction>
+</OpenDRIVE>
