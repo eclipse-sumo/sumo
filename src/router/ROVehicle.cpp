@@ -31,6 +31,7 @@
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
 #include "RORoute.h"
@@ -44,7 +45,7 @@
 // ===========================================================================
 // static members
 // ===========================================================================
-std::map<ConstROEdgeVector, std::string> ROVehicle::mySavedRoutes;
+std::map<ROVehicle::NamedRouteKey, std::string> ROVehicle::mySavedRoutes;
 
 // ===========================================================================
 // method definitions
@@ -56,18 +57,35 @@ ROVehicle::ROVehicle(const SUMOVehicleParameter& pars,
     myRoute(route),
     myJumpTime(-1) {
     getParameter().stops.clear();
-    if (route != nullptr && route->getFirstRoute() != nullptr) {
-        for (StopParVector::const_iterator s = route->getFirstRoute()->getStops().begin(); s != route->getFirstRoute()->getStops().end(); ++s) {
-            addStop(*s, net, errorHandler);
+    const auto firstRoute = route != nullptr ? route->getFirstRoute() : nullptr;
+    if (firstRoute != nullptr) {
+        const auto& stops = firstRoute->getStops();
+        const auto& options = OptionsCont::getOptions();
+        const bool preserveNamedStops = !stops.empty() && !pars.routeid.empty() && pars.routeid.front() != '!'
+                                        && options.exists("named-routes") && options.getBool("named-routes");
+        const auto* original = preserveNamedStops ? net->getRouteDef(pars.routeid) : nullptr;
+        const auto stopTemplate = original != nullptr ? original->getFirstRoute() : nullptr;
+        if (stopTemplate != nullptr && stopTemplate->getStops().size() == stops.size()) {
+            myNamedRouteStops = std::make_unique<NamedRouteStops>();
+        }
+        for (size_t i = 0; i < stops.size(); ++i) {
+            if (addStop(stops[i], net, errorHandler) && myNamedRouteStops != nullptr) {
+                myNamedRouteStops->route.push_back(stopTemplate->getStops()[i]);
+            }
         }
     }
-    for (StopParVector::const_iterator s = pars.stops.begin(); s != pars.stops.end(); ++s) {
-        addStop(*s, net, errorHandler);
+    if (myNamedRouteStops != nullptr && myNamedRouteStops->route.empty()) {
+        myNamedRouteStops.reset();
+    }
+    for (const auto& stop : pars.stops) {
+        if (addStop(stop, net, errorHandler) && myNamedRouteStops != nullptr) {
+            myNamedRouteStops->vehicle.push_back(stop);
+        }
     }
 }
 
 
-void
+bool
 ROVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, const RONet* net, MsgHandler* errorHandler) {
     const ROEdge* stopEdge = net->getEdge(stopPar.edge);
     assert(stopEdge != 0); // was checked when parsing the stop
@@ -75,7 +93,7 @@ ROVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, const RONet* net, 
         if (errorHandler != nullptr) {
             errorHandler->informf(TL("Stop edge '%' does not allow vehicle '%'."), stopEdge->getID(), getID());
         }
-        return;
+        return false;
     }
     // where to insert the stop
     StopParVector::iterator iter = getParameter().stops.begin();
@@ -103,6 +121,7 @@ ROVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, const RONet* net, 
             myJumpTime += stopPar.jump;
         }
     }
+    return true;
 }
 
 
@@ -268,15 +287,22 @@ ROVehicle::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAltern
     const bool writeLength = options.exists("route-length") && options.getBool("route-length");
     const bool writeFlow = options.exists("keep-flows") && options.getBool("keep-flows") && isPartOfFlow();
 
+    const auto* namedStops = writeNamedRoute && !writeTrip ? myNamedRouteStops.get() : nullptr;
     std::string routeID;
     if (writeNamedRoute) {
-        ConstROEdgeVector edges = myRoute->getUsedRoute()->getNormalEdges();
-        auto it = mySavedRoutes.find(edges);
+        const auto usedRoute = myRoute->getUsedRoute();
+        NamedRouteKey key(usedRoute->getNormalEdges(), "");
+        if (namedStops != nullptr) {
+            OutputDevice_String stopXML;
+            RORoute::writeNamedRouteStops(stopXML, namedStops->route);
+            key.second = stopXML.getString();
+        }
+        const auto it = mySavedRoutes.find(key);
         if (it == mySavedRoutes.end()) {
             routeID = "r" + toString(mySavedRoutes.size());
-            myRoute->getUsedRoute()->writeXMLDefinition(os, this, writeCosts, false, writeExit,
-                    writeLength, routeID);
-            mySavedRoutes[edges] = routeID;
+            usedRoute->writeXMLDefinition(os, this, writeCosts, false, writeExit, writeLength, routeID,
+                                          namedStops == nullptr ? nullptr : &namedStops->route);
+            mySavedRoutes.emplace(std::move(key), routeID);
         } else {
             routeID = it->second;
         }
@@ -390,8 +416,12 @@ ROVehicle::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAltern
     } else {
         myRoute->writeXMLDefinition(os, this, asAlternatives, writeExit, writeCosts, writeLength);
     }
-    for (StopParVector::const_iterator stop = getParameter().stops.begin(); stop != getParameter().stops.end(); ++stop) {
-        stop->write(os);
+    if (namedStops != nullptr) {
+        RORoute::writeNamedRouteStops(os, namedStops->vehicle);
+    } else {
+        for (const auto& stop : getParameter().stops) {
+            stop.write(os);
+        }
     }
     XMLHelpers::writeParams(os, getParameter());
     os.closeTag();

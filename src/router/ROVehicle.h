@@ -24,6 +24,7 @@
 
 #include <string>
 #include <iostream>
+#include <memory>
 #include <utils/common/StdDefs.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
@@ -148,7 +149,7 @@ private:
      * @param[in] stopPar the stop parameters
      * @param[in] net     pointer to the network, used for edge retrieval
      */
-    void addStop(const SUMOVehicleParameter::Stop& stopPar,
+    bool addStop(const SUMOVehicleParameter::Stop& stopPar,
                  const RONet* net, MsgHandler* errorHandler);
 
     /// @brief update departEdge / arrivalEdge
@@ -161,8 +162,16 @@ private:
     /// @brief Whether this vehicle has any jumps defined
     SUMOTime myJumpTime;
 
-    /// @brief map of all routes that were already saved with a name
-    static std::map<ConstROEdgeVector, std::string> mySavedRoutes;
+    /// @brief Accepted route-relative and vehicle-specific stops in input order.
+    struct NamedRouteStops {
+        StopParVector route;
+        StopParVector vehicle;
+    };
+    std::unique_ptr<NamedRouteStops> myNamedRouteStops;
+
+    /// @brief Reuse a written route only when its edges and stops match.
+    using NamedRouteKey = std::pair<ConstROEdgeVector, std::string>;
+    static std::map<NamedRouteKey, std::string> mySavedRoutes;
 
 private:
     /// @brief Invalidated copy constructor
