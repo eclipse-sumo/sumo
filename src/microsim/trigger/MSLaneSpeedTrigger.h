@@ -35,6 +35,7 @@
 // class declarations
 // ===========================================================================
 class MSLane;
+class MSLaneSpeedTriggerLoader;
 
 
 // ===========================================================================
@@ -48,7 +49,7 @@ class MSLane;
  * responsible for from a file and sets it.
  * Lanes with variable speeds are so possible.
  */
-class MSLaneSpeedTrigger : public Named, public SUMOSAXHandler {
+class MSLaneSpeedTrigger : public Named {
 public:
     /** @brief Constructor
      *
@@ -103,30 +104,6 @@ public:
     }
 
 protected:
-    /// @name inherited from GenericSAXHandler
-    //@{
-
-    /** @brief Called on the opening of a tag;
-     *
-     * @param[in] element ID of the currently opened element
-     * @param[in] attrs Attributes within the currently opened element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myStartElement
-     */
-    virtual void myStartElement(int element,
-                                const SUMOSAXAttributes& attrs);
-
-    /** @brief Called on the closing of a tag;
-     *
-     * @param[in] element ID of the currently closed element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myEndElement
-     */
-    virtual void myEndElement(int element);
-    //@}
-
-
-protected:
     /** the lane the trigger is responsible for */
     std::vector<MSLane*> myDestLanes;
 
@@ -155,11 +132,25 @@ private:
     /// @brief Invalidated assignment operator.
     MSLaneSpeedTrigger& operator=(const MSLaneSpeedTrigger&);
 
+    friend class MSLaneSpeedTriggerLoader;
+    void addStep(const SUMOSAXAttributes& attrs);
     void init();
+};
 
+
+/** @brief Reads variable speed sign schedules during network loading. */
+class MSLaneSpeedTriggerLoader final : public SUMOSAXHandler {
+public:
+    explicit MSLaneSpeedTriggerLoader(MSLaneSpeedTrigger* trigger = nullptr);
+
+    /// @brief Borrow the sign while reading its inline schedule.
+    void attach(MSLaneSpeedTrigger& trigger, SUMOSAXHandler& parent);
+
+protected:
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override;
+    void myEndElement(int element) override;
 
 private:
-    /// The information whether init was called
-    bool myDidInit;
-
+    MSLaneSpeedTrigger* myTrigger;
+    bool myInline = false;
 };
