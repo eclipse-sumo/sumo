@@ -174,8 +174,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlLogic id="C" type="static" programID="0" offset="0">
         <phase duration="42" state="GGGgrrrrGGGgrrrrr"/>
         <phase duration="3"  state="yyyyrrrryyyyrrrrr"/>
-        <phase duration="37" state="rrrrGGGgrrrrgGGgG"/>
+        <phase duration="31" state="rrrrGGGgrrrrgGGgG"/>
         <phase duration="5"  state="rrrrGGGgrrrrgGGgr"/>
+        <phase duration="6"  state="rrrrGGGgrrrrGGGgr"/>
         <phase duration="3"  state="rrrryyyyrrrryyyyr"/>
     </tlLogic>
 

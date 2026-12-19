@@ -397,8 +397,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="4"  state="ggggggyyygrrrryyggrrrr"/>
         <phase duration="6"  state="ggggggrrrGrrrrrrGGrrrr" minDur="5" maxDur="50"/>
         <phase duration="4"  state="yyyyyyrrryrrrrrryGrrrr"/>
-        <phase duration="31" state="rrrrrrrrrrgGGGrrrGGGGG" minDur="7" maxDur="50"/>
+        <phase duration="25" state="rrrrrrrrrrgGGGrrrGGGGG" minDur="7" maxDur="50"/>
         <phase duration="5"  state="rrrrrrrrrrgGGGrrrGrrrr"/>
+        <phase duration="6"  state="rrrrrrrrrrGGGGrrrGrrrr" minDur="7" maxDur="50"/>
         <phase duration="4"  state="rrrrrrrrrryyyyrrryrrrr"/>
     </tlLogic>
 
