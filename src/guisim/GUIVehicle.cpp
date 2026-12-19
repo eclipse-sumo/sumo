@@ -42,6 +42,7 @@
 #include <utils/gui/div/GUIBaseVehicleHelper.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSVehicle.h>
+#include <microsim/MSVehicleControl.h>
 #include <microsim/MSJunction.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -1059,7 +1060,7 @@ GUIVehicle::rerouteDRTStop(MSStoppingPlace* busStop) {
             : MSNet::getInstance()->getRouterTT(getRNGIndex());
     // reroute to ensure the new stop is reached
     reroute(MSNet::getInstance()->getCurrentTimeStep(), "DRT", router);
-    myParameter->line = line;
+    MSNet::getInstance()->getVehicleControl().changeVehicleLine(this, line);
     assert(haveValidStopEdges());
 }
 

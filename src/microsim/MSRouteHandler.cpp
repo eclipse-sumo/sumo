@@ -639,6 +639,9 @@ MSRouteHandler::closeVehicle() {
         // let's check whether this vehicle had to depart before the simulation starts
         if (!(myAddVehiclesDirectly || checkLastDepart()) || (myVehicleParameter->depart <= MSNet::getInstance()->getStateLoaderTime() && !myAmLoadingState)) {
             mySkippedVehicles.insert(myVehicleParameter->id);
+            if (myVehicleParameter->line != "") {
+                mySkippedVehicles.insert(myVehicleParameter->line);
+            }
             if (route != nullptr && route->getID() == embeddedRouteID) {
                 route->checkRemoval();
             }
@@ -779,6 +782,9 @@ MSRouteHandler::closeVehicle() {
         } else {
             // persons and containers that depart triggered by this vehicle are discarded as well (#18596)
             myScaledVehicles.insert(myVehicleParameter->id);
+            if (myVehicleParameter->line != "") {
+                myScaledVehicles.insert(myVehicleParameter->line);
+            }
             vehControl.deleteVehicle(vehicle, true);
             myVehicleParameter = nullptr;
             vehicle = nullptr;
@@ -1067,6 +1073,10 @@ MSRouteHandler::closeFlow() {
         while (myVehicleParameter->repetitionTotalOffset < offsetToBegin) {
             myVehicleParameter->incrementFlow(1, &myParsingRNG);
             if (myVehicleParameter->repetitionsDone == myVehicleParameter->repetitionNumber) {
+                mySkippedVehicles.insert(myVehicleParameter->id);
+                if (myVehicleParameter->line != "") {
+                    mySkippedVehicles.insert(myVehicleParameter->line);
+                }
                 delete myVehicleParameter;
                 myVehicleParameter = nullptr;
                 return;
@@ -1143,6 +1153,44 @@ MSRouteHandler::addTransport(const SUMOSAXAttributes& attrs) {
     addRideOrTransport(attrs, SUMO_TAG_TRANSPORT);
 }
 
+static bool
+stopMatchesTarget(const SUMOVehicleParameter::Stop& st, const MSStoppingPlace* stop,
+                  const MSEdge* destEdge, const SUMOVehicleClass personClass) {
+    if (personClass != SVC_IGNORING && (st.unboardingClasses & personClass) == 0) {
+        return false;
+    }
+    if (stop != nullptr) {
+        const std::string& stopID = stop->getID();
+        return st.busstop == stopID || st.containerstop == stopID
+               || st.parkingarea == stopID || st.chargingStation == stopID;
+    }
+    return destEdge != nullptr && st.edge == destEdge->getID();
+}
+
+
+static bool
+flowStopsAt(const SUMOVehicleParameter* pars, const ConstMSRoutePtr& route,
+            const MSStoppingPlace* stop, const MSEdge* destEdge, const SUMOVehicleClass personClass) {
+    if (stop == nullptr && destEdge == nullptr) {
+        return true;
+    }
+    if (stop == nullptr && route->getLastEdge() == destEdge) {
+        return true;
+    }
+    for (const SUMOVehicleParameter::Stop& st : pars->stops) {
+        if (stopMatchesTarget(st, stop, destEdge, personClass)) {
+            return true;
+        }
+    }
+    for (const SUMOVehicleParameter::Stop& st : route->getStops()) {
+        if (stopMatchesTarget(st, stop, destEdge, personClass)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
 void
 MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXMLTag modeTag) {
     if (myVehicleParameter == nullptr) {
@@ -1195,6 +1243,128 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
                         myVehicleParameter->depart = startVeh->depart + DELTA_T;
                         myStartTriggeredInFlow = true;
                     }
+                } else if (vehID != LINE_ANY) {
+                    const MSEdge* reqFrom = nullptr;
+                    if (attrs.hasAttribute(SUMO_ATTR_FROM)) {
+                        bool fromOk = true;
+                        reqFrom = MSEdge::dictionary(attrs.get<std::string>(SUMO_ATTR_FROM, aid.c_str(), fromOk));
+                    }
+                    const MSEdge* reqTo = to;
+                    if (attrs.hasAttribute(SUMO_ATTR_TO)) {
+                        bool toOk = true;
+                        reqTo = MSEdge::dictionary(attrs.get<std::string>(SUMO_ATTR_TO, aid.c_str(), toOk));
+                    }
+                    SUMOVehicleClass vClass = SVC_IGNORING;
+                    if (myActiveType == ObjectTypeEnum::PERSON && !vehControl.hasVTypeDistribution(myVehicleParameter->vtypeid)) {
+                        const MSVehicleType* const pType = vehControl.getVType(myVehicleParameter->vtypeid, nullptr, true);
+                        if (pType != nullptr) {
+                            vClass = pType->getVehicleClass();
+                        }
+                    }
+                    const bool isContainer = myActiveType == ObjectTypeEnum::CONTAINER;
+                    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+                    const SUMOVehicleParameter* bestPars = nullptr;
+                    const MSEdge* bestFrom = nullptr;
+                    SUMOTime bestDepart = SUMOTime_MAX;
+                    bool bestIsFlow = false;
+                    bool bestMatchesFrom = false;
+                    bool bestMatchesTo = false;
+                    const SUMOVehicleParameter* triggeredPars = nullptr;
+                    const MSEdge* triggeredFrom = nullptr;
+                    auto isBetter = [&](bool mFrom, bool mTo, SUMOTime dep) {
+                        if (bestPars == nullptr) {
+                            return true;
+                        }
+                        if (mFrom != bestMatchesFrom) {
+                            return mFrom;
+                        }
+                        if (mTo != bestMatchesTo) {
+                            return mTo;
+                        }
+                        return dep < bestDepart;
+                    };
+                    for (const SUMOVehicleParameter* const fPars : MSNet::getInstance()->getInsertionControl().getLineFlowPars(vehID)) {
+                        ConstMSRoutePtr const route = MSRoute::dictionary(fPars->routeid);
+                        if (route == nullptr || route->getEdges().empty()) {
+                            continue;
+                        }
+                        const ConstMSEdgeVector& edges = route->getEdges();
+                        const MSEdge* const candFrom = (fPars->departEdge >= 0 && fPars->departEdge < (int)edges.size())
+                                                       ? edges[fPars->departEdge] : edges.front();
+                        if (fPars->departProcedure == DepartDefinition::TRIGGERED
+                                || (isContainer && fPars->departProcedure == DepartDefinition::CONTAINER_TRIGGERED)) {
+                            if (triggeredPars == nullptr) {
+                                triggeredPars = fPars;
+                                triggeredFrom = candFrom;
+                            }
+                            continue;
+                        }
+                        const bool mFrom = (reqFrom == nullptr || candFrom == reqFrom);
+                        const bool mTo = flowStopsAt(fPars, route, s, reqTo, vClass);
+                        const SUMOTime nextDep = fPars->repetitionProbability > 0
+                                                 ? MAX2(fPars->depart, now)
+                                                 : fPars->depart + fPars->repetitionTotalOffset;
+                        // flows are inserted at the end of the time step so we
+                        // delay the pedestrian event by one time step
+                        const SUMOTime candDepart = MAX2(nextDep, now) + DELTA_T;
+                        if (isBetter(mFrom, mTo, candDepart)) {
+                            bestPars = fPars;
+                            bestFrom = candFrom;
+                            bestDepart = candDepart;
+                            bestIsFlow = true;
+                            bestMatchesFrom = mFrom;
+                            bestMatchesTo = mTo;
+                        }
+                    }
+                    for (const auto& depEntry : vehControl.getLineVehicles(vehID)) {
+                        if (depEntry.first == SUMOTime_MIN) {
+                            if (triggeredPars == nullptr) {
+                                for (const SUMOVehicle* const trigVeh : depEntry.second) {
+                                    const DepartDefinition dd = trigVeh->getParameter().departProcedure;
+                                    if (dd == DepartDefinition::TRIGGERED
+                                            || (isContainer && dd == DepartDefinition::CONTAINER_TRIGGERED)) {
+                                        triggeredPars = &trigVeh->getParameter();
+                                        triggeredFrom = trigVeh->getRoute().getEdges().front();
+                                        break;
+                                    }
+                                }
+                            }
+                            continue;
+                        }
+                        if (bestPars != nullptr && bestMatchesFrom && bestMatchesTo && MAX2(depEntry.first, now) >= bestDepart) {
+                            break;
+                        }
+                        for (const SUMOVehicle* const candVeh : depEntry.second) {
+                            const SUMOVehicleParameter& cPars = candVeh->getParameter();
+                            const ConstMSEdgeVector& edges = candVeh->getRoute().getEdges();
+                            const MSEdge* const candFrom = (cPars.departEdge >= 0 && cPars.departEdge < (int)edges.size())
+                                                           ? edges[cPars.departEdge] : edges.front();
+                            const bool mFrom = (reqFrom == nullptr || candFrom == reqFrom);
+                            const bool mTo = (s != nullptr
+                                              ? candVeh->stopsAt(s, vClass)
+                                              : (reqTo == nullptr || candVeh->stopsAtEdge(reqTo, vClass)));
+                            const SUMOTime candDepart = MAX2(cPars.depart, now);
+                            if (isBetter(mFrom, mTo, candDepart)) {
+                                bestPars = &cPars;
+                                bestFrom = candFrom;
+                                bestDepart = candDepart;
+                                bestIsFlow = false;
+                                bestMatchesFrom = mFrom;
+                                bestMatchesTo = mTo;
+                            }
+                        }
+                    }
+                    if (bestPars != nullptr) {
+                        startVeh = bestPars;
+                        startVehFrom = bestFrom;
+                        myVehicleParameter->depart = bestDepart;
+                        if (bestIsFlow) {
+                            myStartTriggeredInFlow = true;
+                        }
+                    } else if (triggeredPars != nullptr) {
+                        startVeh = triggeredPars;
+                        startVehFrom = triggeredFrom;
+                    }
                 }
             } else {
                 startVeh = &sVeh->getParameter();
@@ -1209,7 +1379,8 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
                 }
                 // we cannot simply throw here because we need to parse the rest of the person (just to discard it)
                 from = MSEdge::getAllEdges().front();  // a dummy edge to keep parsing active
-            } else if (startVeh->departProcedure == DepartDefinition::TRIGGERED) {
+            } else if (startVeh->departProcedure == DepartDefinition::TRIGGERED
+                       || (myActiveType == ObjectTypeEnum::CONTAINER && startVeh->departProcedure == DepartDefinition::CONTAINER_TRIGGERED)) {
                 throw ProcessError("Cannot use triggered vehicle '" + vehID + "' in triggered departure for " + agent + " '" + aid + "'.");
             }
         }
