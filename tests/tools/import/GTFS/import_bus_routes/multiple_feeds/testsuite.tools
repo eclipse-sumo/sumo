@@ -2,5 +2,6 @@ direct
 direct_patched
 direct_filtered
 osm
+osm_csv
 osm_unmapped
 osm_different_days
