@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-20T17:44:49.970048+01:00 by Eclipse SUMO duarouter v1_26_0+1616-c90c1dc4a14
+<!-- generated on 2026-12-14T22:05:42.542493+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c1429
 -->
 
 <xsd:schema elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
@@ -86,6 +86,7 @@
             <xsd:element name="weights.expand" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="weights.minor-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="weights.tls-penalty" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="weights.tls-penalty.fixed" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="weights.turnaround-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="weights.reversal-penalty" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="weights.random-factor" type="floatOptionType" minOccurs="0"/>

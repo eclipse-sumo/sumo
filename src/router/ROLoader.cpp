@@ -117,7 +117,9 @@ ROLoader::loadNet(RONet& toFill, ROAbstractEdgeBuilder& eb) {
     RONetHandler handler(toFill, eb, !myOptions.exists("no-internal-links") || myOptions.getBool("no-internal-links"),
                          myOptions.exists("weights.minor-penalty") ? myOptions.getFloat("weights.minor-penalty") : 0,
                          myOptions.exists("weights.tls-penalty") ? myOptions.getFloat("weights.tls-penalty") : 0,
-                         myOptions.exists("weights.turnaround-penalty") ? myOptions.getFloat("weights.turnaround-penalty") : 0);
+                         myOptions.exists("weights.turnaround-penalty") ? myOptions.getFloat("weights.turnaround-penalty") : 0,
+                         myOptions.exists("weights.tls-penalty.fixed") ? myOptions.getFloat("weights.tls-penalty.fixed") : 0,
+                         myOptions.exists("begin") && !myOptions.getString("begin").empty() ? string2time(myOptions.getString("begin")) : 0);
     handler.setFileName(file);
     if (!XMLSubSys::runParser(handler, file, true)) {
         PROGRESS_FAILED_MESSAGE();
@@ -145,6 +147,7 @@ ROLoader::loadNet(RONet& toFill, ROAbstractEdgeBuilder& eb) {
             }
         }
     }
+    handler.applyTLSPenalties();
     if (myOptions.exists("junction-taz") && myOptions.getBool("junction-taz")) {
         // create a TAZ for every junction
         toFill.addJunctionTaz(eb);
