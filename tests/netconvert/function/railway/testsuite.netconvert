@@ -2,6 +2,7 @@
 repair
 signals
 topology.output
+topology.output_suspicious_bidi
 
 # make all tracks usable in both directions
 all-bidi

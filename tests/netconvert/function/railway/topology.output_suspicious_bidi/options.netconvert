@@ -1,0 +1,1 @@
+-n input_plain.nod.xml -e input_plain.edg.xml --no-internal-links --railway.topology.output topology.xml -o net.net.xml
