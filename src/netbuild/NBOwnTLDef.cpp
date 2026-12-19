@@ -267,6 +267,19 @@ NBOwnTLDef::hasStraightConnection(const NBEdge* fromEdge) {
     return false;
 }
 
+void
+NBOwnTLDef::collectEdges() {
+    if (myControlledNodes.size() < 2) {
+        NBTrafficLightDefinition::collectEdges();
+        return;
+    }
+    const TrafficLightLayout layout = myLayout == TrafficLightLayout::DEFAULT
+                                      ? SUMOXMLDefinitions::TrafficLightLayouts.get(OptionsCont::getOptions().getString("tls.layout"))
+                                      : myLayout;
+    NBTrafficLightDefinition::collectEdges(layout == TrafficLightLayout::ALTERNATE_ONEWAY);
+}
+
+
 NBTrafficLightLogic*
 NBOwnTLDef::myCompute(int brakingTimeSeconds) {
     if (myControlledNodes.size() > 1) {
@@ -1422,7 +1435,7 @@ NBOwnTLDef::correctMixed(std::string state, const EdgeVector& fromEdges,
 
 
 void
-NBOwnTLDef::addGreenWithin(NBTrafficLightLogic* logic, const EdgeVector& fromEdges, EdgeVector& toProc) {
+NBOwnTLDef::addGreenWithin(NBTrafficLightLogic* logic, const EdgeVector& fromEdges, EdgeVector& toProc) const {
     std::vector<bool> foundGreen(fromEdges.size(), false);
     for (const auto& phase : logic->getPhases()) {
         const std::string state = phase.state;
@@ -1434,8 +1447,9 @@ NBOwnTLDef::addGreenWithin(NBTrafficLightLogic* logic, const EdgeVector& fromEdg
         }
     }
     for (int j = 0; j < (int)foundGreen.size(); j++) {
-        if (!foundGreen[j]) {
-            NBEdge* e = fromEdges[j];
+        NBEdge* const e = fromEdges[j];
+        // Exits reached through an independent rail signal remain off in this layout.
+        if (!foundGreen[j] && !(myLayout == TrafficLightLayout::ALTERNATE_ONEWAY && isRailSectionExit(e))) {
             if (std::find(toProc.begin(), toProc.end(), e) == toProc.end()) {
                 toProc.push_back(e);
             }
@@ -1580,18 +1594,30 @@ NBOwnTLDef::deactivateInsideEdges(NBTrafficLightLogic* logic, const EdgeVector& 
 }
 
 
+bool
+NBOwnTLDef::isRailSectionExit(const NBEdge* edge) const {
+    const NBNode* const from = edge->getFromNode();
+    return edge->isInsideTLS() && from->getType() == SumoXMLNodeType::RAIL_SIGNAL
+           && std::find(myControlledNodes.begin(), myControlledNodes.end(), from) == myControlledNodes.end();
+}
+
+
 SUMOTime
 NBOwnTLDef::computeEscapeTime(const std::string& state, const EdgeVector& fromEdges, const EdgeVector& toEdges) const {
-    const int n = (int)fromEdges.size();
+    EdgeVector exits;
+    for (NBEdge* edge : myEdgesWithin) {
+        if (edge->isInsideTLS()
+                && (std::find(fromEdges.begin(), fromEdges.end(), edge) != fromEdges.end() || isRailSectionExit(edge))) {
+            exits.push_back(edge);
+        }
+    }
     double maxTime = 0;
-    for (int i1 = 0; i1 < n; ++i1) {
+    for (int i1 = 0; i1 < (int)fromEdges.size(); ++i1) {
         if (state[i1] == 'y' && !fromEdges[i1]->isInsideTLS()) {
-            for (int i2 = 0; i2 < n; ++i2) {
-                if (fromEdges[i2]->isInsideTLS()) {
-                    double gapSpeed = (toEdges[i1]->getSpeed() + fromEdges[i2]->getSpeed()) / 2;
-                    double time = fromEdges[i1]->getGeometry().back().distanceTo2D(fromEdges[i2]->getGeometry().back()) / gapSpeed;
-                    maxTime = MAX2(maxTime, time);
-                }
+            for (const NBEdge* exit : exits) {
+                const double gapSpeed = (toEdges[i1]->getSpeed() + exit->getSpeed()) / 2;
+                const double time = fromEdges[i1]->getGeometry().back().distanceTo2D(exit->getGeometry().back()) / gapSpeed;
+                maxTime = MAX2(maxTime, time);
             }
         }
     }

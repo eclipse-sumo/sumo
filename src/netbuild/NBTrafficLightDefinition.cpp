@@ -177,17 +177,19 @@ NBTrafficLightDefinition::setParticipantsInformation() {
 }
 
 std::set<NBEdge*>
-NBTrafficLightDefinition::collectReachable(EdgeVector outer, const EdgeVector& within, bool checkControlled) {
+NBTrafficLightDefinition::collectReachable(EdgeVector outer, const EdgeVector& within, bool checkControlled,
+        const std::set<NBEdge*>& railRelays) {
     std::set<NBEdge*> reachable;
     while (outer.size() > 0) {
         NBEdge* from = outer.back();
         outer.pop_back();
+        const bool requireControl = checkControlled && railRelays.count(from) == 0;
         std::vector<NBEdge::Connection>& cons = from->getConnections();
         for (std::vector<NBEdge::Connection>::iterator k = cons.begin(); k != cons.end(); k++) {
             NBEdge* to = (*k).toEdge;
             if (reachable.count(to) == 0 &&
                     (find(within.begin(), within.end(), to) != within.end()) &&
-                    (!checkControlled || from->mayBeTLSControlled((*k).fromLane, to, (*k).toLane))) {
+                    (!requireControl || from->mayBeTLSControlled((*k).fromLane, to, (*k).toLane))) {
                 reachable.insert(to);
                 outer.push_back(to);
             }
@@ -197,8 +199,70 @@ NBTrafficLightDefinition::collectReachable(EdgeVector outer, const EdgeVector& w
 }
 
 
+namespace {
+
+// Follow directed connections through rail signals to a different controlled
+// junction. Keep only the paths that reach the alternating section's exits.
+std::set<NBEdge*>
+collectRailSignalPassages(const EdgeVector& outgoing, const std::vector<NBNode*>& controlledNodes) {
+    const std::set<const NBNode*> controlled(controlledNodes.begin(), controlledNodes.end());
+    std::set<NBEdge*> inside;
+    for (NBEdge* start : outgoing) {
+        if (start->getToNode()->getType() != SumoXMLNodeType::RAIL_SIGNAL
+                || controlled.count(start->getToNode()) != 0) {
+            continue;
+        }
+        std::map<NBEdge*, EdgeVector> predecessors;
+        predecessors.try_emplace(start);
+        EdgeVector pending{start};
+        EdgeVector exits;
+        while (!pending.empty()) {
+            NBEdge* from = pending.back();
+            pending.pop_back();
+            const NBNode* node = from->getToNode();
+            if (controlled.count(node) != 0) {
+                if (node != start->getFromNode()) {
+                    exits.push_back(from);
+                }
+            } else if (node->getType() == SumoXMLNodeType::RAIL_SIGNAL) {
+                for (const NBEdge::Connection& connection : from->getConnections()) {
+                    NBEdge* to = connection.toEdge;
+                    if (to == nullptr || to->getToNode() == from->getFromNode()) {
+                        continue;
+                    }
+                    auto entry = predecessors.try_emplace(to);
+                    entry.first->second.push_back(from);
+                    if (entry.second) {
+                        pending.push_back(to);
+                    }
+                }
+            }
+        }
+        std::set<NBEdge*> retained;
+        while (!exits.empty()) {
+            NBEdge* edge = exits.back();
+            exits.pop_back();
+            if (retained.insert(edge).second) {
+                inside.insert(edge);
+                const EdgeVector& previous = predecessors.at(edge);
+                exits.insert(exits.end(), previous.begin(), previous.end());
+            }
+        }
+    }
+    return inside;
+}
+
+}
+
+
 void
 NBTrafficLightDefinition::collectEdges() {
+    collectEdges(false);
+}
+
+
+void
+NBTrafficLightDefinition::collectEdges(bool includeRailSignalPassages) {
     myIncomingEdges.clear();
     myEdgesWithin.clear();
     EdgeVector myOutgoing;
@@ -209,6 +273,9 @@ NBTrafficLightDefinition::collectEdges() {
         const EdgeVector& outgoing = (*i)->getOutgoingEdges();
         copy(outgoing.begin(), outgoing.end(), back_inserter(myOutgoing));
     }
+    const std::set<NBEdge*> railPassages = includeRailSignalPassages && myControlledNodes.size() > 1
+                                          ? collectRailSignalPassages(myOutgoing, myControlledNodes)
+                                          : std::set<NBEdge*>();
     EdgeVector outer;
     // check which of the edges are completely within the junction
     //  add them to the list of edges lying within the node
@@ -216,20 +283,31 @@ NBTrafficLightDefinition::collectEdges() {
         edge->setInsideTLS(false); // reset
         // an edge lies within the logic if it is outgoing as well as incoming
         EdgeVector::iterator k = std::find(myOutgoing.begin(), myOutgoing.end(), edge);
-        if (k != myOutgoing.end()) {
+        if (k != myOutgoing.end() || railPassages.count(edge) != 0) {
             myEdgesWithin.push_back(edge);
         } else  {
             outer.push_back(edge);
         }
     }
-    // collect edges that are reachable from the outside via controlled connections
-    std::set<NBEdge*> reachable = collectReachable(outer, myEdgesWithin, true);
+    std::set<NBEdge*> railRelays;
+    for (NBEdge* edge : railPassages) {
+        if (std::find(myIncomingEdges.begin(), myIncomingEdges.end(), edge) == myIncomingEdges.end()) {
+            myEdgesWithin.push_back(edge);
+            railRelays.insert(edge);
+        }
+    }
+    // collect edges that are reachable from outside via controlled connections or rail signals
+    std::set<NBEdge*> reachable = collectReachable(outer, myEdgesWithin, true, railRelays);
     // collect edges that are reachable from the outside regardless of controllability
-    std::set<NBEdge*> reachable2 = collectReachable(outer, myEdgesWithin, false);
+    std::set<NBEdge*> reachable2 = collectReachable(outer, myEdgesWithin, false, railRelays);
 
     const bool uncontrolledWithin = OptionsCont::getOptions().getBool("tls.uncontrolled-within");
     for (EdgeVector::iterator j = myEdgesWithin.begin(); j != myEdgesWithin.end(); ++j) {
         NBEdge* edge = *j;
+        if (railRelays.count(edge) != 0) {
+            // The edge contributes to reachability, while its rail signal remains independent.
+            continue;
+        }
         // edges that are marked as 'inner' will not get their own phase when
         // computing traffic light logics (unless they cannot be reached from the outside at all)
         if (reachable.count(edge) == 1) {
