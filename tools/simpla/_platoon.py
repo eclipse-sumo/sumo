@@ -16,7 +16,6 @@
 
 from ._platoonmode import PlatoonMode
 from . import _reporting as rp
-from . import _config as cfg
 
 warn = rp.Warner("Platoon")
 report = rp.Reporter("Platoon")
@@ -24,10 +23,7 @@ report = rp.Reporter("Platoon")
 
 class Platoon(object):
 
-    # static platoon ID counter
-    _nextID = 0
-
-    def __init__(self, vehicles, controlInterval, maxVehicles, registerVehicles=True):
+    def __init__(self, vehicles, controlInterval, session, registerVehicles=True):
         '''Platoon(list(PVehicle), float, bool) -> Platoon
 
         Create a Platoon object that holds an ordered list of its members, which is inititialized with 'vehicles'.
@@ -36,10 +32,10 @@ class Platoon(object):
         to give the platoon a sense of time (used for decreasing active speed factor when trying to switch modes
         unsuccessfully).
         '''
-        self._ID = Platoon._nextID
-        Platoon._nextID += 1
+        self._session = session
+        self._ID = next(session.platoonIDs)
         self._vehicles = vehicles
-        self._maxVehicles = maxVehicles
+        self._maxVehicles = session.settings.MAX_VEHICLES
         if registerVehicles:
             self.registerVehicles()
 
@@ -181,7 +177,7 @@ class Platoon(object):
         else:
             raise ValueError("Unknown PlatoonMode %s" % mode)
 
-        if rp.VERBOSITY >= 3 and success and not old_mode == mode:
+        if rp.getVerbosity() >= 3 and success and not old_mode == mode:
             report("Activated mode {mode} for platoon '{pltnID}' ({pltn_members})".format(
                 mode=mode, pltnID=self.getID(), pltn_members=str([veh.getID() for veh in self.getVehicles()])))
 
@@ -234,7 +230,7 @@ class Platoon(object):
         # check whether the split is safe and only create the new platoon afterwards
         if not self._vehicles[index].isSwitchSafe(mode):
             return None
-        pltn = Platoon(self._vehicles[index:], self._controlInterval, cfg.MAX_VEHICLES, False)
+        pltn = Platoon(self._vehicles[index:], self._controlInterval, self._session, False)
 
         if not pltn.setModeWithImpatience(mode, self._controlInterval):
             # could not split off platoon safely

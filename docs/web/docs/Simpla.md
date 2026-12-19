@@ -5,7 +5,7 @@ title: Simpla
 !!! note
     simpla is written for SUMO versions > 0.30.0. We strongly recommend regularly updating to the newest SUMO version if possible. [Nightly snapshots can be found here](Downloads.md#nightly_snapshots).
     <br><br>
-    As simpla uses TraCI's [StepListener](TraCI/Interfacing_TraCI_from_Python.md#adding_a_steplistener) interface, it cannot be combined with controlling several sumo instances from the same client.
+    Simpla keeps a separate platoon manager and configuration for each named Python TraCI connection.
 
 # Intro
 
@@ -130,7 +130,9 @@ and the platoon management is executed at the end of each call to
 
     (3) simpla adds subscriptions to VAR_SPEED, VAR_ROAD_ID, VAR_LANE_ID, and VAR_LANE_INDEX and removes them when stopped (per `simpla.stop()`).
 
-    (4) If you start several simulation runs from the same python script, be sure to call traci.close() or simpla.stop() in between to reset simpla's state.
+## Controlling several simulations
+
+Start each simulation with a distinct TraCI label. Pass that label as the `connectionLabel` argument to `simpla.load`, `simpla.stop`, and platoon queries. Calls without a label use the current TraCI connection. Closing a connection releases its manager. Each simulator keeps its own simpla configuration and vehicle type parameters.
 
 # Utility Functions
 
