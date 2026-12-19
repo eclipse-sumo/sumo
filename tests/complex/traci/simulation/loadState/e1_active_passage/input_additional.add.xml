@@ -1,0 +1,5 @@
+<additional>
+    <e1Detector id="point" lane="1fi_0" pos="60" period="100" file="NUL"/>
+    <e1Detector id="area" lane="1fi_0" pos="60" length="40" period="100" file="NUL"/>
+    <e1Detector id="at_exit" lane="1fi_0" pos="246.5" period="100" file="NUL"/>
+</additional>

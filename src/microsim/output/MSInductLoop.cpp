@@ -27,7 +27,10 @@
 
 #include "MSInductLoop.h"
 #include <cassert>
+#include <iomanip>
+#include <limits>
 #include <numeric>
+#include <sstream>
 #include <utility>
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
@@ -337,13 +340,44 @@ MSInductLoop::getTimeSinceLastDetection() const {
 void
 MSInductLoop::saveState(OutputDevice& out) const {
     out.openTag(SUMO_TAG_INDUCTION_LOOP);
-    out.writeAttr(SUMO_ATTR_ID, getID());
+    out.writeAttr(SUMO_ATTR_ID, getID(), false, true);
     out.writeAttr(SUMO_ATTR_TIME, myLastLeaveTime);
     if (mySegment != nullptr) {
         out.writeAttr(SUMO_ATTR_NEXT, getTimes(myNextMesoLeaveTimes, SIMSTEP));
         out.writeAttr(SUMO_ATTR_LAST, getTimes(myLastMesoLeaveTimes, SIMSTEP));
         // used for the next detection when a vehicle leaves the segment
         out.writeAttr(SUMO_ATTR_HEADWAY, toString<SUMOTime>(mySegment->getLastHeadway()));
+    } else if (!detectsPersons() && !myVehiclesOnDet.empty()) {
+        std::map<std::string, std::pair<const MSVehicle*, double>> active;
+        for (const auto& passage : myVehiclesOnDet) {
+            if (const auto* vehicle = dynamic_cast<const MSVehicle*>(passage.first)) {
+                active.emplace(vehicle->getID(), std::make_pair(vehicle, passage.second));
+            }
+        }
+        std::vector<std::string> ids;
+        std::ostringstream state;
+        state << std::setprecision(std::numeric_limits<double>::max_digits10);
+        for (const auto& item : active) {
+            const MSVehicle* vehicle = item.second.first;
+            std::vector<double> offsets;
+            for (const auto& reminder : vehicle->getMoveReminders()) {
+                if (reminder.first == this) {
+                    offsets.push_back(reminder.second);
+                }
+            }
+            ids.push_back(item.first);
+            if (ids.size() > 1) {
+                state << ' ';
+            }
+            state << item.second.second << ' ' << offsets.size();
+            for (double positionOffset : offsets) {
+                state << ' ' << positionOffset;
+            }
+        }
+        if (!ids.empty()) {
+            out.writeAttr(SUMO_ATTR_VEHICLES, toString(ids), false, true);
+            out.writeAttr(SUMO_ATTR_STATE, state.str());
+        }
     }
     out.closeTag();
 }
@@ -361,6 +395,38 @@ MSInductLoop::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
             myLastMesoLeaveTimes.push(StringUtils::toLong(t) - offset);
         }
         mySegment->setLastHeadway(StringUtils::toLong(attrs.getString(SUMO_ATTR_HEADWAY)));
+    } else if (!detectsPersons() && attrs.hasAttribute(SUMO_ATTR_STATE)) {
+        // Lane insertion may have recreated a passage with the load time as its entry.
+        myVehiclesOnDet.clear();
+        myEnteredVehicleNumber = 0;
+        myLastIntervalBegin = myLastIntervalEnd = SIMSTEP;
+        const std::vector<std::string> ids = StringTokenizer(attrs.getString(SUMO_ATTR_VEHICLES)).getVector();
+        std::istringstream state(attrs.getString(SUMO_ATTR_STATE));
+        MSVehicleControl& vehicles = MSNet::getInstance()->getVehicleControl();
+        for (const std::string& id : ids) {
+            double entryTime;
+            int count;
+            if (!(state >> entryTime >> count) || count < 0) {
+                throw ProcessError(TLF("Invalid passage in saved state for induction loop '%'.", getID()));
+            }
+            auto* vehicle = dynamic_cast<MSVehicle*>(vehicles.getVehicle(id));
+            if (vehicle != nullptr) {
+                while (vehicle->hasReminder(this)) {
+                    vehicle->removeReminder(this);
+                }
+                myVehiclesOnDet[vehicle] = entryTime - STEPS2TIME(offset);
+            }
+            // An earlier lane can still hold the detector while the front is on a later lane.
+            for (int i = 0; i < count; ++i) {
+                double positionOffset;
+                if (!(state >> positionOffset)) {
+                    throw ProcessError(TLF("Invalid passage in saved state for induction loop '%'.", getID()));
+                }
+                if (vehicle != nullptr) {
+                    vehicle->addReminder(this, positionOffset);
+                }
+            }
+        }
     }
 }
 
