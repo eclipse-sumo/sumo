@@ -186,8 +186,23 @@ jobs:
         python-version: '3.12'
 
     - name: Setup Python dependencies
+      if: matrix.shard != 'meso-extra-gdal'
       run: |
         python -m pip install -r tools/req_ci.txt texttest
+        python -m pip install -U --no-deps jupedsim
+
+    - name: Setup mesoscopic, extra, and GDAL test dependencies
+      if: matrix.shard == 'meso-extra-gdal'
+      run: |
+        # Mesoscopic Parquet collation uses pandas and PyArrow.
+        # The JuPedSim tests start the Python gRPC service.
+        $requirements = @(Select-String -LiteralPath tools/req_ci.txt -Pattern '^(deprecated|numpy|pandas|pyarrow)[<>=!~;]' |
+          ForEach-Object { $_.Line })
+        $constraints = 'tools/req_ci_binary_constraints.txt'
+        if (Test-Path -LiteralPath $constraints) {
+          $requirements += @('-c', $constraints)
+        }
+        python -m pip install texttest pandas pyarrow deprecated grpcio protobuf shapely @requirements
         python -m pip install -U --no-deps jupedsim
 
     - name: Tests
