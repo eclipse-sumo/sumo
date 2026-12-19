@@ -141,6 +141,8 @@ enum GUIGlObjectType {
     GLO_OVERHEAD_WIRE_SEGMENT = 141,
     /// @brief a segment of an overhead line
     GLO_TRACTIONSUBSTATION = 142,
+    /// @brief Class-specific speed restrictions
+    GLO_SPEED_RESTRICTION = 143,
     /// @brief reserved GLO type for packing all additionals elements
     GLO_ADDITIONALELEMENT_LAST = 189,
 

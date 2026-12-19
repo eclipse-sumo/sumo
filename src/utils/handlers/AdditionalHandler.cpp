@@ -49,6 +49,13 @@ AdditionalHandler::beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes&
     // check tag
     try {
         switch (tag) {
+            // Class-specific speed limits
+            case SUMO_TAG_TYPE:
+                parseSpeedRestrictionType(attrs);
+                break;
+            case SUMO_TAG_RESTRICTION:
+                parseSpeedRestriction(attrs);
+                break;
             // Stopping Places
             case SUMO_TAG_BUS_STOP:
                 parseBusStopAttributes(attrs);
@@ -212,6 +219,8 @@ AdditionalHandler::endParseAttributes() {
             case SUMO_TAG_E3DETECTOR:
             case SUMO_TAG_ENTRY_EXIT_DETECTOR:
             case SUMO_TAG_INSTANT_INDUCTION_LOOP:
+            // Class-specific speed limits
+            case SUMO_TAG_TYPE:
             // TAZs
             case SUMO_TAG_TAZ:
             // Variable Speed Sign
@@ -253,6 +262,12 @@ AdditionalHandler::parseSumoBaseObject(CommonXMLStructure::SumoBaseObject* obj) 
     if (!myAbortLoading) {
         // switch tag
         switch (obj->getTag()) {
+            // Class-specific speed limits
+            case SUMO_TAG_TYPE:
+                if (buildSpeedRestrictions(obj)) {
+                    obj->markAsCreated();
+                }
+                break;
             // Stopping Places
             case SUMO_TAG_BUS_STOP:
                 if (buildBusStop(obj,
@@ -1787,6 +1802,42 @@ AdditionalHandler::parseVaporizerAttributes(const SUMOSAXAttributes& attrs) {
         myCommonXMLStructure.getCurrentSumoBaseObject()->addStringAttribute(SUMO_ATTR_NAME, name);
     } else {
         myCommonXMLStructure.getCurrentSumoBaseObject()->setTag(SUMO_TAG_ERROR);
+    }
+}
+
+
+void
+AdditionalHandler::parseSpeedRestrictionType(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    const auto id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    auto* object = myCommonXMLStructure.getCurrentSumoBaseObject();
+    object->setTag(ok ? SUMO_TAG_TYPE : SUMO_TAG_ERROR);
+    if (ok) {
+        object->addStringAttribute(SUMO_ATTR_ID, id);
+    }
+}
+
+
+void
+AdditionalHandler::parseSpeedRestriction(const SUMOSAXAttributes& attrs) {
+    auto* object = myCommonXMLStructure.getCurrentSumoBaseObject();
+    const auto* parent = object->getParentSumoBaseObject();
+    if (parent == nullptr || parent->getTag() != SUMO_TAG_TYPE) {
+        object->setTag(SUMO_TAG_ERROR);
+        return;
+    }
+    bool ok = true;
+    const auto& id = parent->getStringAttribute(SUMO_ATTR_ID);
+    const auto vehicleClass = attrs.get<std::string>(SUMO_ATTR_VCLASS, id.c_str(), ok);
+    attrs.get<double>(SUMO_ATTR_SPEED, id.c_str(), ok);
+    if (ok && !SumoVehicleClassStrings.hasString(vehicleClass)) {
+        writeError(TLF("Unknown vehicle class '%' in speed restriction.", vehicleClass));
+        ok = false;
+    }
+    object->setTag(ok ? SUMO_TAG_RESTRICTION : SUMO_TAG_ERROR);
+    if (ok) {
+        object->addStringAttribute(SUMO_ATTR_VCLASS, vehicleClass);
+        object->addStringAttribute(SUMO_ATTR_SPEED, attrs.getStringSecure(SUMO_ATTR_SPEED, ""));
     }
 }
 
