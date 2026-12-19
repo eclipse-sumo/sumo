@@ -1,0 +1,6 @@
+<nodes>
+    <node id="start" x="-100" y="0"/>
+    <node id="J" x="0" y="0"/>
+    <node id="end" x="100" y="0"/>
+    <node id="turn" x="10" y="-100"/>
+</nodes>
