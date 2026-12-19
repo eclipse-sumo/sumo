@@ -1319,11 +1319,8 @@ public:
         void setManoeuvreType(const MSVehicle::ManoeuvreType mType);
 
     private:
-        /// @brief  The name of the vehicle associated with the Manoeuvre  - for debug output
-        std::string myManoeuvreVehicleID;
-
-        /// @brief  The name of the stop associated with the Manoeuvre  - for debug output
-        std::string myManoeuvreStop;
+        /// @brief Parking area for this manoeuvre, owned by the network.
+        const MSParkingArea* myManoeuvreParkingArea;
 
         /// @brief Time at which the Manoeuvre for this stop started
         SUMOTime myManoeuvreStartTime;
