@@ -156,6 +156,9 @@ public:
      */
     static std::string fixRelative(const std::string& filename, const std::string& basePath, const bool force, std::string curDir = "");
 
+    /// @brief Rebase a file reference while preserving its target through directory symlinks.
+    static std::string fixRelativeFileReference(const std::string& filename, const std::string& basePath, const bool force);
+
     /// @brief prepend the given prefix to the last path component of the given file path
     static std::string prependToLastPathComponent(const std::string& prefix, const std::string& path);
 
