@@ -22,6 +22,7 @@
 #pragma once
 #include <config.h>
 
+#include <map>
 #include <vector>
 #include <string>
 #include <bitset>
@@ -409,6 +410,9 @@ protected:
     /// @brief helper method for use in NBOwnTLDef and NBLoadedSUMOTLDef
     void collectAllLinks(NBConnectionVector& into);
 
+    /// @brief Return the last segment of a split road within this signal group.
+    const NBEdge* getInnerEdgeContinuation(const NBEdge* edge) const;
+
 protected:
     /// @brief The container with participating nodes
     std::vector<NBNode*> myControlledNodes;
@@ -475,6 +479,9 @@ protected:
     mutable bool myExtraConflictsReady;
 
 private:
+    /// @brief First and last edges of lane-preserving roads split inside the signal group.
+    std::map<const NBEdge*, const NBEdge*> myInnerEdgeContinuations;
+
     static std::set<NBEdge*> collectReachable(EdgeVector outer, const EdgeVector& within, bool checkControlled);
 
     static bool railSignalUncontrolled(const NBEdge* in, const NBEdge* out);
