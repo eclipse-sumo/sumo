@@ -1,0 +1,5 @@
+<routes>
+    <vType id="accelerating" accel="2" sigma="0" speedFactor="2" length="5" maxSpeed="40"/>
+    <route id="r0" edges="2/1to1/1"/>
+    <vehicle id="v" type="accelerating" route="r0" depart="0" departPos="0" departSpeed="0"/>
+</routes>

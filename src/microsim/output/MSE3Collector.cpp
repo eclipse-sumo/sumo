@@ -395,7 +395,7 @@ MSE3Collector::enter(const SUMOTrafficObject& veh, const double entryTimestep, c
             v.intervalHaltings++;
         }
     }
-    v.hadUpdate = false;
+    v.firstUpdateDistance = -1;
     if (!MSGlobals::gUseMesoSim && veh.isVehicle()) {
         v.timeLoss = dynamic_cast<const MSVehicle&>(veh).getTimeLoss();
         v.intervalTimeLoss = v.timeLoss;
@@ -455,8 +455,14 @@ MSE3Collector::leave(const SUMOTrafficObject& veh, const double leaveTimestep, c
 #endif
         E3Values values = myEnteredContainer[&veh];
         values.backLeaveTime = leaveTimestep;
-        const double speedFraction = veh.getSpeed() * (TS - fractionTimeOnDet);
+        const double speed = veh.getSpeed();
+        const double speedFraction = speed * (TS - fractionTimeOnDet);
         values.speedSum -= speedFraction;
+        if (MSGlobals::gSemiImplicitEulerUpdate && !MSGlobals::gUseMesoSim && veh.isVehicle() && values.firstUpdateDistance >= 0) {
+            // The first update accounts for a full step in addition to the partial entry step.
+            // Replace that full step with the corresponding exit-speed sample for the completed trip.
+            values.speedSum += speed * TS - values.firstUpdateDistance;
+        }
         values.intervalSpeedSum -= speedFraction;
         if (MSGlobals::gUseMesoSim || !veh.isVehicle()) {
             // not yet supported
@@ -624,11 +630,15 @@ MSE3Collector::detectorUpdate(const SUMOTime step) {
         }
 #endif
         E3Values& values = pair->second;
-        myCurrentMeanSpeed += veh->getSpeed();
-        values.hadUpdate = true;
-        values.speedSum += veh->getSpeed() * TS;
-        values.intervalSpeedSum += veh->getSpeed() * TS;
-        if (veh->getSpeed() < myHaltingSpeedThreshold) {
+        const double speed = veh->getSpeed();
+        const double distance = speed * TS;
+        myCurrentMeanSpeed += speed;
+        if (values.firstUpdateDistance < 0) {
+            values.firstUpdateDistance = distance;
+        }
+        values.speedSum += distance;
+        values.intervalSpeedSum += distance;
+        if (speed < myHaltingSpeedThreshold) {
             if (values.haltingBegin == -1) {
                 values.haltingBegin = step;
             }
