@@ -26,9 +26,9 @@
 #include <vector>
 #include <limits>
 #include <cmath>
-#include <foreign/PHEMlight/V5/cpp/CEP.h>
-#include <foreign/PHEMlight/V5/cpp/CEPHandler.h>
-#include <foreign/PHEMlight/V5/cpp/Helpers.h>
+#include <utils/emissions/PHEMlight/V5/CEP.h>
+#include <utils/emissions/PHEMlight/V5/CEPHandler.h>
+#include <utils/emissions/PHEMlight/V5/Helpers.h>
 #include <utils/common/StdDefs.h>
 #include "HelpersPHEMlight.h"
 

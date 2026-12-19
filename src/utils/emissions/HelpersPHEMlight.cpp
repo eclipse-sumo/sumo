@@ -27,7 +27,7 @@
 #include "PHEMCEPHandler.h"
 #include "PHEMConstants.h"
 #endif
-#include <foreign/PHEMlight/cpp/Constants.h>
+#include <utils/emissions/PHEMlight/Constants.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
 

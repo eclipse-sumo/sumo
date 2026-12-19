@@ -23,8 +23,8 @@
 
 #include <limits>
 #include <cmath>
-#include <foreign/PHEMlight/V5/cpp/Constants.h>
-#include <foreign/PHEMlight/V5/cpp/Correction.h>
+#include <utils/emissions/PHEMlight/V5/Constants.h>
+#include <utils/emissions/PHEMlight/V5/Correction.h>
 #include <utils/common/StringUtils.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>

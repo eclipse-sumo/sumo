@@ -29,9 +29,9 @@
 #ifdef INTERNAL_PHEM
 #include "PHEMCEPHandler.h"
 #endif
-#include <foreign/PHEMlight/cpp/CEP.h>
-#include <foreign/PHEMlight/cpp/CEPHandler.h>
-#include <foreign/PHEMlight/cpp/Helpers.h>
+#include <utils/emissions/PHEMlight/CEP.h>
+#include <utils/emissions/PHEMlight/CEPHandler.h>
+#include <utils/emissions/PHEMlight/Helpers.h>
 #include <utils/common/StdDefs.h>
 #include "PollutantsInterface.h"
 
