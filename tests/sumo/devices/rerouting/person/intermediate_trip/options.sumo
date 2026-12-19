@@ -1,0 +1,4 @@
+--net-file $SUMO_HOME/tests/sumo/devices/rerouting/person/missed_bus/net.net.xml
+--route-files input_routes.rou.xml
+--person-device.rerouting.probability 1 --person-device.rerouting.period 50
+--vehroute-output vehroutes.xml --vehroute-output.exit-times
