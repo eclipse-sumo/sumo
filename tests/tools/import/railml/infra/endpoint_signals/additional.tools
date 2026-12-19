@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T14:51:03.210890+00:00 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="out.nod.xml"/>
+        <edge-files value="out.edg.xml"/>
+        <ptstop-files value="out_unsplit_stop.add.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.tmp.net.xml"/>
+        <ptstop-output value="out_stop.add.xml"/>
+    </output>
+
+    <processing>
+        <plain.extend-edge-shape value="true"/>
+        <ptstop-output.no-bidi value="true"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+        <default.allow value="rail"/>
+    </building_defaults>
+
+    <junctions>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.all-bidi value="true"/>
+    </railway>
+
+    <report>
+        <ignore-errors.edge-type value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+</additional>

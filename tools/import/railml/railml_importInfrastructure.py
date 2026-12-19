@@ -1033,10 +1033,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                           (speed, speedChange.pos, track.id), file=sys.stderr)
                     continue
                 if not options.noSpeeds:
-                    if ((speeds and formatSpeed(speed) != formatSpeed(speeds[-1]))
-                            or (not speeds and pos != (beginPos if d == 'up' else endPos))):
-                        # only split if the speed changes in this direction
-                        # (the speed at the start of the track is set on the edge itself)
+                    if pos not in (beginPos, endPos) and (
+                            not speeds or formatSpeed(speed) != formatSpeed(speeds[-1])):
+                        # Boundary speeds remain in the profile without splitting the edge.
                         splits.append((pos, speedChange.id, ""))
                     speedChanges[d].append((pos, speed))
                 speeds.append(speed)
@@ -1552,6 +1551,7 @@ def main(options):
         splitIdOf = {}  # (track, switch / crossing id) -> split id
         splitEdges = {}  # (track, split id) -> {'up' | 'down': (edge before split, edge after split)}
         usedNodes = dict()  # id -> coord
+        endpointSignalNodes = set()
         nodeNames = dict()
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
@@ -1725,6 +1725,7 @@ def main(options):
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
+                endpointSignalSplits = set()
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
@@ -1746,6 +1747,9 @@ def main(options):
                         splitComponents[sId] = ids
                         if pos in (float(trackBegin.pos), float(trackEnd.pos)):
                             nodeID = fromNode if pos == float(trackBegin.pos) else toNode
+                            if all(componentID in signalDir for componentID in ids):
+                                endpointSignalNodes.add(nodeID)
+                                endpointSignalSplits.add(sId)
                             for componentID in ids:
                                 if componentID in elementNames:
                                     setNodeName(nodeID, elementNames[componentID], 1)
@@ -1802,9 +1806,10 @@ def main(options):
                         origTrack[idAfter] = track.id
                         if 1 <= pos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
-                        splitAttrs = (attrs + getSpeedAttr(speedChanges['up'], splitPos, False, track.id)
-                                      + getDistanceAttr(forwardMileage.get(splitPos)))
-                        fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, pos, idAfterAttr, splitAttrs))
+                        if sId not in endpointSignalSplits:
+                            splitAttrs = (attrs + getSpeedAttr(speedChanges['up'], splitPos, False, track.id)
+                                          + getDistanceAttr(forwardMileage.get(splitPos)))
+                            fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, pos, idAfterAttr, splitAttrs))
                         if signalDir.get(sId) == "down":
                             if pos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -1859,9 +1864,10 @@ def main(options):
                         origTrack[idAfter] = track.id
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
-                        splitAttrs = (attrs + getSpeedAttr(speedChanges['down'], splitPos, True, nID)
-                                      + getDistanceAttr(backwardMileage.get(-splitPos)))
-                        fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, nPos, idAfterAttr, splitAttrs))
+                        if sId not in endpointSignalSplits:
+                            splitAttrs = (attrs + getSpeedAttr(speedChanges['down'], splitPos, True, nID)
+                                          + getDistanceAttr(backwardMileage.get(-splitPos)))
+                            fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, nPos, idAfterAttr, splitAttrs))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -2032,7 +2038,8 @@ def main(options):
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
-            fnod.write('    <node id="%s" x="%s" y="%s"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
+            nodeType = ' type="rail_signal"' if nodeID in endpointSignalNodes else ''
+            fnod.write('    <node id="%s" x="%s" y="%s"%s%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name, nodeType))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,

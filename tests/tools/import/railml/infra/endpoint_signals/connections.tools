@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 14:51:02.455327 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0295-2a4cc6e11984
+<configuration>
+    <infile value="input_data.xml"/>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <bidi value="True"/>
+</configuration>
+-->
+
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="mid.50" fromLane="0" to="-mid" toLane="0" uncontrolled="true"/>
+    <connection from="mid.50" fromLane="0" to="east" toLane="0" uncontrolled="true"/>
+    <connection from="-mid" fromLane="0" to="-mid.50" toLane="0" uncontrolled="true"/>
+    <connection from="-mid.50" fromLane="0" to="-west" toLane="0" uncontrolled="true"/>
+    <connection from="-mid.50" fromLane="0" to="mid" toLane="0" uncontrolled="true"/>
+</connections>

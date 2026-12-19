@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="network">
+        <tracks>
+            <track id="west" type="mainTrack">
+                <trackTopology>
+                    <trackBegin id="westBegin" pos="0" absPos="0"><bufferStop id="bufferWest"/></trackBegin>
+                    <trackEnd id="westEnd" pos="100" absPos="100"><connection id="westConn" ref="midWestConn"/></trackEnd>
+                </trackTopology>
+            </track>
+            <track id="mid" type="mainTrack">
+                <trackTopology>
+                    <trackBegin id="midBegin" pos="0" absPos="100"><connection id="midWestConn" ref="westConn"/></trackBegin>
+                    <trackEnd id="midEnd" pos="100" absPos="200"><connection id="midEastConn" ref="eastConn"/></trackEnd>
+                </trackTopology>
+                <trackElements><speedChanges>
+                    <speedChange id="upBegin" dir="up" pos="0" vMax="72"/>
+                    <speedChange id="upInterior" dir="up" pos="50" vMax="90"/>
+                    <speedChange id="upEnd" dir="up" pos="100" vMax="108"/>
+                    <speedChange id="downBegin" dir="down" pos="100" vMax="144"/>
+                    <speedChange id="downInterior" dir="down" pos="50" vMax="126"/>
+                    <speedChange id="downEnd" dir="down" pos="0" vMax="180"/>
+                </speedChanges></trackElements>
+                <ocsElements>
+                    <signals>
+                        <signal id="atWest" type="main" dir="up" pos="0" absPos="100"/>
+                        <signal id="interior" type="main" dir="up" pos="50" absPos="150"/>
+                        <signal id="atEast" type="main" dir="down" pos="100" absPos="200"/>
+                    </signals>
+                </ocsElements>
+            </track>
+            <track id="east" type="mainTrack">
+                <trackTopology>
+                    <trackBegin id="eastBegin" pos="0" absPos="200"><connection id="eastConn" ref="midEastConn"/></trackBegin>
+                    <trackEnd id="eastEnd" pos="100" absPos="300"><bufferStop id="bufferEast"/></trackEnd>
+                </trackTopology>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>

@@ -18,6 +18,8 @@ timetable_stop_types
 timetable_stop_types_waypoints
 connection_groups
 
+endpoint_signals
+
 # block posts become stops only with -w
 waypoints
 no_waypoints
