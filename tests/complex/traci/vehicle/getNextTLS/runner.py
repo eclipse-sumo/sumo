@@ -36,4 +36,13 @@ traci.start([sumoBinary,
 while traci.simulation.getMinExpectedNumber() > 0:
     print(traci.simulation.getTime(), traci.vehicle.getNextTLS("ego"))
     traci.simulationStep()
+
+if "--mesosim" not in sys.argv:
+    for departPos in ("0", "40", "-20"):
+        vehID = "pending_" + departPos
+        traci.vehicle.add(vehID, "r1", "car", depart="100", departLane="1", departPos=departPos)
+        nextTLS = [(tlsID, linkIndex, round(distance, 2), state)
+                   for tlsID, linkIndex, distance, state in traci.vehicle.getNextTLS(vehID)]
+        print("departPos", departPos, nextTLS)
+
 traci.close()
