@@ -57,6 +57,7 @@ xml_escape
 
 # coordinates with epsgCode are converted to WGS84
 epsg
+epsg_default
 
 maindir
 
