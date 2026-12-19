@@ -285,6 +285,12 @@ getVehicleClassNames(SVCPermissions permissions, bool expand) {
 }
 
 
+const std::string&
+getLaneChangeClassNames(SVCPermissions permissions) {
+    return permissions == SVC_IGNORING ? SumoVehicleClassStrings.getString(SVC_IGNORING) : getVehicleClassNames(permissions);
+}
+
+
 const std::vector<std::string>&
 getVehicleClassNamesList(SVCPermissions permissions) {
     // first check if it's cached

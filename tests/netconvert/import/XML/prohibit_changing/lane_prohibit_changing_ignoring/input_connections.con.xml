@@ -1,0 +1,5 @@
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="a" to="b" fromLane="0" toLane="0" changeLeft="ignoring"/>
+    <connection from="a" to="b" fromLane="1" toLane="1" changeRight="ignoring"/>
+</connections>
