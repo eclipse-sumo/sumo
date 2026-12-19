@@ -467,6 +467,11 @@ Connection::readVariables(tcpip::Storage& inMsg, const std::string& objectID, in
                         StoHelp::readBestLanesVector(inMsg, r->value);
                         into[objectID][variableID] = r;
                         break;
+                    } else if (variableID == libsumo::VAR_SIMULATION_SUMMARY) {
+                        auto r = std::make_shared<libsumo::TraCISimulationSummary>();
+                        StoHelp::readSimulationSummary(inMsg, n, *r);
+                        into[objectID][variableID] = r;
+                        break;
                     } else if (variableID == libsumo::VAR_COLLISIONS) {
                         auto r = std::make_shared<libsumo::TraCICollisionVectorWrapped>();
                         StoHelp::readCollisionVector(inMsg, r->value);

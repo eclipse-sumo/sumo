@@ -263,6 +263,13 @@ TraCIServer::wrapStage(const std::string& /* objID */, const int /* variable */,
 
 
 bool
+TraCIServer::wrapSimulationSummary(const std::string& /* objID */, const int /* variable */, const libsumo::TraCISimulationSummary& value) {
+    StoHelp::writeSimulationSummary(myWrapperStorage, value);
+    return true;
+}
+
+
+bool
 TraCIServer::wrapReservationVector(const std::string& /* objID */, const int /* variable */, const std::vector<libsumo::TraCIReservation>& value) {
     StoHelp::writeCompound(myWrapperStorage, (int)value.size());
     for (const libsumo::TraCIReservation& r : value) {

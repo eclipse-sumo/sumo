@@ -187,6 +187,7 @@ public:
     bool wrapStringPair(const std::string& objID, const int variable, const std::pair<std::string, std::string>& value);
     bool wrapIntPair(const std::string& objID, const int variable, const std::pair<int, int>& value);
     bool wrapStage(const std::string& objID, const int variable, const libsumo::TraCIStage& value);
+    bool wrapSimulationSummary(const std::string& objID, const int variable, const libsumo::TraCISimulationSummary& value);
     bool wrapReservationVector(const std::string& objID, const int variable, const std::vector<libsumo::TraCIReservation>& value);
     bool wrapLogicVector(const std::string& objID, const int variable, const std::vector<libsumo::TraCILogic>& value);
     bool wrapLinkVectorVector(const std::string& objID, const int variable, const std::vector<std::vector<libsumo::TraCILink> >& value);
