@@ -69,6 +69,9 @@ public:
         return 0;
     }
 
+    /// @brief Speed after a step with no traction and no service braking.
+    double coastNextSpeed(double speed, const MSVehicle* veh) const;
+
     virtual double maxNextSpeed(double speed, const MSVehicle* const veh) const override;
 
     virtual double minNextSpeed(double speed, const MSVehicle* const veh) const override;
@@ -109,6 +112,8 @@ protected:
     double getCurveResistance(const MSVehicle* veh) const;
 
 private:
+
+    double getResistance(double speed, const MSVehicle* veh) const;
 
     struct TrainParams {
         // the vehicle mass in tons
