@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T10:24:02.624781+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed.min-angle value="180"/>
+        <junctions.limit-turn-speed.min-angle.railway value="11.23456"/>
+        <junctions.limit-turn-speed.warn.turn value="100"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+        <xml-validation.net value="always"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" limitTurnSpeedMinAngle="180" limitTurnSpeedMinAngleRailway="11.23456" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,60.00,121.00" origBoundary="0.00,0.00,60.00,121.00" projParameter="!"/>
+
+    <edge id=":r1_0" function="internal">
+        <lane id=":r1_0_0" index="0" allow="passenger" speed="30.00" length="1.30" shape="40.00,-1.60 40.33,-1.57 40.63,-1.48 40.91,-1.32 41.16,-1.10"/>
+    </edge>
+    <edge id=":t1_0" function="internal">
+        <lane id=":t1_0_0" index="0" allow="rail" speed="4.00" length="1.30" shape="40.00,98.40 40.33,98.43 40.63,98.52 40.91,98.68 41.16,98.90"/>
+    </edge>
+
+    <edge id="r01" from="r0" to="r1" priority="-1">
+        <lane id="r01_0" index="0" allow="passenger" speed="30.00" length="40.00" shape="0.00,-1.60 40.00,-1.60"/>
+    </edge>
+    <edge id="r12" from="r1" to="r2" priority="-1">
+        <lane id="r12_0" index="0" allow="passenger" speed="30.00" length="29.00" shape="41.16,-1.10 61.16,19.90"/>
+    </edge>
+    <edge id="t01" from="t0" to="t1" priority="-1">
+        <lane id="t01_0" index="0" allow="rail" speed="30.00" length="40.00" shape="0.00,98.40 40.00,98.40"/>
+    </edge>
+    <edge id="t12" from="t1" to="t2" priority="-1">
+        <lane id="t12_0" index="0" allow="rail" speed="30.00" length="29.00" shape="41.16,98.90 61.16,119.90"/>
+    </edge>
+
+    <junction id="r0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="r1" type="priority" x="40.00" y="0.00" incLanes="r01_0" intLanes=":r1_0_0" shape="40.00,0.00 42.32,-2.21 41.64,-2.76 41.27,-2.95 40.87,-3.09 40.45,-3.17 40.00,-3.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="r2" type="dead_end" x="60.00" y="21.00" incLanes="r12_0" intLanes="" shape="62.32,18.79 60.00,21.00"/>
+    <junction id="t0" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+    <junction id="t1" type="priority" x="40.00" y="100.00" incLanes="t01_0" intLanes=":t1_0_0" shape="40.00,100.00 42.32,97.79 41.64,97.24 41.27,97.05 40.87,96.91 40.45,96.83 40.00,96.80">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="t2" type="dead_end" x="60.00" y="121.00" incLanes="t12_0" intLanes="" shape="62.32,118.79 60.00,121.00"/>
+
+    <connection from="r01" to="r12" fromLane="0" toLane="0" via=":r1_0_0" dir="l" state="M"/>
+    <connection from="t01" to="t12" fromLane="0" toLane="0" via=":t1_0_0" dir="l" state="M"/>
+
+    <connection from=":r1_0" to="r12" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":t1_0" to="t12" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>
