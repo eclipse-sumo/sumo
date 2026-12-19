@@ -60,7 +60,7 @@ public:
     // not implemented in libsumo
     static void setOrder(int order);
 
-    /// @brief load a simulation with the given arguments
+    /// @brief Load a simulation with the given arguments, or reuse the active simulation's arguments if empty.
     static void load(const std::vector<std::string>& args);
 
     /// @brief whether we run with graphical user interface (sumo-gui)
@@ -185,6 +185,8 @@ public:
 
 private:
 #ifndef LIBTRACI
+    static void loadInternal(const std::vector<std::string>& args, const bool reuseOptions);
+
     static SubscriptionResults mySubscriptionResults;
     static ContextSubscriptionResults myContextSubscriptionResults;
 #ifdef HAVE_FOX

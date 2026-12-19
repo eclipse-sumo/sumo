@@ -357,7 +357,7 @@ class Connection(StepManager):
 
     def load(self, args):
         """
-        Load a simulation from the given arguments.
+        Load a simulation from the given arguments. An empty list reuses the active simulation's launch options.
         """
         if self._traceFile:
             self._traceFile.write("traci.load(%s)\n" % repr(args))

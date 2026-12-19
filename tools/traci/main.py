@@ -177,6 +177,7 @@ def hasGUI():
 def load(args):
     """load([optionOrParam, ...])
     Let sumo load a simulation using the given command line like options
+    Pass an empty list to reload the active simulation with its current launch options.
     Example:
       load(['-c', 'run.sumocfg'])
       load(['-n', 'net.net.xml', '-r', 'routes.rou.xml'])
