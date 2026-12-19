@@ -26,6 +26,7 @@
 
 #include <string>
 #include <map>
+#include <optional>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/Parameterised.h>
@@ -121,6 +122,12 @@ protected:
         bool tlsControlled;
         /// @brief Whether this is a pedestrian crossing
         bool pedestrianCrossing;
+        /// @brief Markings given by the modern crossing:markings tag
+        std::optional<bool> crossingMarkings;
+        /// @brief Markings inferred from the crossing tag
+        std::optional<bool> legacyCrossingMarkings;
+        /// @brief Whether crossing_ref identifies a zebra crossing
+        bool zebraCrossingRef = false;
         /// @brief Whether this is a railway crossing
         bool railwayCrossing;
         /// @brief Whether this is a railway (main) signal
