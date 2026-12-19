@@ -49,6 +49,7 @@ aggregateBatteryOutput
 vehrouteCountValidation
 fcdDiff
 edgeDataDiff
+edgeDataStatistics_gzip
 
 # tools for comparing instant detector data files
 instantOutDiff

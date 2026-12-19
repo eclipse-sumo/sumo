@@ -28,7 +28,7 @@ from collections import defaultdict
 import optparse
 sys.path.append(os.path.join(os.path.dirname(sys.argv[0]), '..'))
 from sumolib.output import parse  # noqa
-from sumolib.miscutils import Statistics  # noqa
+from sumolib.miscutils import Statistics, openz  # noqa
 
 
 def mylist_callback(option, opt, value, parser):
@@ -66,7 +66,7 @@ def write_stats(options):
         parsed_file = parse(input_file, 'interval', heterogeneous=True)
         parsed_input_files.append(parsed_file)
 
-    with open(options.out, 'w') as f:
+    with openz(options.out, 'w') as f:
         f.write("<meandata>\n")
         for interval_all in zip(*parsed_input_files):
             # separate calculation for each interval
