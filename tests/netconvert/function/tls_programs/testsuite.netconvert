@@ -75,3 +75,6 @@ ungroup-signals_crossings
 
 # set default parameters for actuated traffic lights
 actuated_defaults
+
+# limit tram-only green time and keep pedestrian clearance
+tram_green_time

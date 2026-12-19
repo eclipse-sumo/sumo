@@ -66,6 +66,10 @@ durations. The green phase length has a default of 31s, yellow lights
 are - if no value is set for this option - computed using the **--tls.yellow.min-decel** which is
 described below.
 
+To shorten a generated green phase that serves only trams, use **--tls.tram-green.time** with a limit in seconds. A value of **0** disables the cap. Tram phases that also serve road users or pedestrians keep their timing. The cap preserves clearance phases. For actuated lights, the cap also limits the maximum duration of a tram-only green.
+
+With the default cycle setting, this can shorten the generated cycle. If you specify **--tls.cycle.time**, the generator adjusts eligible green phases without tram movements to meet the requested cycle. It warns if their duration limits make that cycle infeasible. The cap applies to generated non-NEMA programs.
+
 There is yet no possibility to compute or estimate a "green wave"
 (synchronized traffic lights to allow continuous flow in one direction).
 You have only the options to shift the computed phases by half of their

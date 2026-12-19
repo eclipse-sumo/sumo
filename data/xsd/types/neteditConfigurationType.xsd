@@ -230,6 +230,7 @@
             <xsd:element name="tls.guess-signals.slack" type="intOptionType" minOccurs="0"/>
             <xsd:element name="tls.cycle.time" type="intOptionType" minOccurs="0"/>
             <xsd:element name="tls.green.time" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="tls.tram-green.time" type="intOptionType" minOccurs="0"/>
             <xsd:element name="tls.yellow.min-decel" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.yellow.patch-small" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tls.yellow.time" type="intOptionType" minOccurs="0"/>
