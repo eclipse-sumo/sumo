@@ -113,6 +113,22 @@ int main(int argc, char* argv[]) {
 }
 ```
 
+### Building with CMake
+
+Set `SUMO_HOME` to the SUMO data directory, such as `/usr/local/share/sumo` on Linux or the installation directory on Windows. An external project can load `SUMOConfig.cmake` from its `cmake` subdirectory and link the C++ library through its imported target.
+
+```cmake
+cmake_minimum_required(VERSION 3.16)
+project(sumo_example LANGUAGES CXX)
+
+find_package(SUMO CONFIG REQUIRED HINTS "$ENV{SUMO_HOME}/cmake")
+add_executable(sumo_example test.cpp)
+target_compile_features(sumo_example PRIVATE cxx_std_17)
+target_link_libraries(sumo_example PRIVATE SUMO::libsumocpp)
+```
+
+For [Libtraci](Libtraci.md), use the `SUMO::libtracicpp` target with the Libtraci example.
+
 ### compiling on Linux (make sure SUMO_HOME is set and sumo has been built)
 
 ```
