@@ -856,7 +856,8 @@ NWWriter_SUMO::writeInternalConnections(OutputDevice& into, const NBNode& n) {
                     linkIndex2 = c.tlLinkIndex2;
                     tlID = c.tlID;
                 }
-                writeInternalConnection(into, c.id, c.toEdge->getID(), c.internalLaneIndex, c.toLane, c.getInternalViaLaneID(), dir, tlID, linkIndex2, false, c.visibility);
+                const bool minor = !n.indirectLeftHasPriority(from, c);
+                writeInternalConnection(into, c.id, c.toEdge->getID(), c.internalLaneIndex, c.toLane, c.getInternalViaLaneID(), dir, tlID, linkIndex2, minor, c.visibility);
                 writeInternalConnection(into, c.viaID, c.toEdge->getID(), c.internalViaLaneIndex, c.toLane, "", dir, "", NBConnection::InvalidTlIndex,
                                         n.brakeForCrossingOnExit(c.toEdge, dir, c.indirectLeft));
             } else {
@@ -892,7 +893,7 @@ NWWriter_SUMO::writeInternalConnection(OutputDevice& into,
         into.writeAttr(SUMO_ATTR_TLLINKINDEX, linkIndex);
     }
     into.writeAttr(SUMO_ATTR_DIR, dir);
-    into.writeAttr(SUMO_ATTR_STATE, ((via != "" || minor) ? "m" : "M"));
+    into.writeAttr(SUMO_ATTR_STATE, (minor ? "m" : "M"));
     if (visibility != NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE) {
         into.writeAttr(SUMO_ATTR_VISIBILITY_DISTANCE, visibility);
     }

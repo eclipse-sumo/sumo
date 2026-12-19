@@ -1907,9 +1907,10 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                             && (needsCont || dir == LinkDirection::TURN || (!signalised && this != i2 && !con.indirectLeft))) {
                         tmpFoeIncomingLanes.insert(i2->getID() + "_" + toString(k2.fromLane));
                     }
-                    if (bothPrio && oppositeLeftIntersect && getID() < i2->getID()) {
+                    if ((bothPrio && oppositeLeftIntersect && getID() < i2->getID())
+                            || n.yieldsToIndirectLeft(this, con, i2, k2, signalised)) {
                         //std::cout << " c1=" << con.getDescription(this) << " c2=" << k2.getDescription(i2) << " bothPrio=" << bothPrio << " oppositeLeftIntersect=" << oppositeLeftIntersect << "\n";
-                        // break symmetry using edge id
+                        // break symmetry using edge id or yield to prioritized second part of an indirect left turn
                         // only store link index and resolve actual lane id later (might be multi-lane internal edge)
                         tmpFoeIncomingLanes.insert(":" + toString(index));
                     }
