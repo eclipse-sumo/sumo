@@ -1,0 +1,24 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <vType id="fast" sigma="0" speedFactor="1.8" speedDev="0" maxSpeed="30" lcOpposite="0"/>
+
+    <route id="r0" edges="VODUGES_beg VODUGES_end"/>
+    <route id="r0_end" edges="VODUGES_end"/>
+    <route id="r1" edges="-VODUGES_end -VODUGES_beg"/>
+
+    <vehicle id="blocker1" type="car" route="r0" departPos="44" depart="0">
+        <stop lane="VODUGES_beg_0" endPos="45" duration="10"/>
+    </vehicle>
+    <vehicle id="blocker2" type="car" route="r0_end" departPos="10" depart="0">
+        <stop lane="VODUGES_end_0" endPos="10" duration="15"/>
+    </vehicle>
+    <vehicle id="blocker3" type="car" route="r0_end" departPos="20" depart="0">
+        <stop lane="VODUGES_end_0" endPos="20" duration="15"/>
+    </vehicle>
+    <vehicle id="ego" type="car" route="r0" departPos="0" depart="0" departSpeed="max"/>
+
+    <vehicle id="slow_oncoming" type="car" route="r1" departPos="138" depart="2">
+        <stop lane="-VODUGES_end_0" endPos="138" duration="8"/>
+    </vehicle>
+    <vehicle id="fast_oncoming" type="fast" route="r1" departPos="65" depart="2" departSpeed="max"/>
+</routes>
