@@ -1,0 +1,3 @@
+<additional>
+    <e1Detector id="loop" lane="2fi_0" pos="15" period="3" file="counts.xml"/>
+</additional>

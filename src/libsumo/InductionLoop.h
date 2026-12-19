@@ -58,11 +58,15 @@ public:
     static double getIntervalMeanSpeed(const std::string& loopID);
     static int getIntervalVehicleNumber(const std::string& loopID);
     static std::vector<std::string> getIntervalVehicleIDs(const std::string& loopID);
+    static int getIntervalPassedVehicleNumber(const std::string& loopID);
+    static std::vector<std::string> getIntervalPassedVehicleIDs(const std::string& loopID);
 
     static double getLastIntervalOccupancy(const std::string& loopID);
     static double getLastIntervalMeanSpeed(const std::string& loopID);
     static int getLastIntervalVehicleNumber(const std::string& loopID);
     static std::vector<std::string> getLastIntervalVehicleIDs(const std::string& loopID);
+    static int getLastIntervalPassedVehicleNumber(const std::string& loopID);
+    static std::vector<std::string> getLastIntervalPassedVehicleIDs(const std::string& loopID);
 
     static void overrideTimeSinceDetection(const std::string& loopID, double time);
 
@@ -90,6 +94,7 @@ public:
 private:
     static MSInductLoop* getDetector(const std::string& loopID);
     static MEInductLoop* getMEDetector(const std::string& loopID);
+    static const MSInductLoop* getPassedVehicleDetector(const std::string& loopID);
 
 private:
     static SubscriptionResults mySubscriptionResults;

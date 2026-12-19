@@ -774,6 +774,12 @@ TRACI_CONST int VAR_LAST_INTERVAL_NUMBER = 0x29;
 // get aggregated vehicle ids of last written interval (get: inductionloop)
 TRACI_CONST int VAR_LAST_INTERVAL_IDS = 0x2a;
 
+// get vehicle count and ids for completed passages (get: inductionloop)
+TRACI_CONST int VAR_INTERVAL_PASSED_VEHICLE_NUMBER = 0x2b;
+TRACI_CONST int VAR_INTERVAL_PASSED_VEHICLE_IDS = 0x2c;
+TRACI_CONST int VAR_LAST_INTERVAL_PASSED_VEHICLE_NUMBER = 0x2d;
+TRACI_CONST int VAR_LAST_INTERVAL_PASSED_VEHICLE_IDS = 0x2e;
+
 // last step jam length in vehicles (get: e2)
 TRACI_CONST int JAM_LENGTH_VEHICLE = 0x18;
 
