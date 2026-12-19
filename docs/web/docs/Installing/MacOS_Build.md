@@ -105,6 +105,15 @@ cd $SUMO_HOME
 CTEST_OUTPUT_ON_FAILURE=1 cmake --build build --target examples test
 ```
 
+If the unit tests fail to link with undefined symbols such as `typeinfo for testing::Test`, reconfigure the existing build to skip the Google Test targets.
+
+```sh
+cmake -B build -DENABLE_GTEST=OFF .
+cmake --build build --parallel $(sysctl -n hw.ncpu)
+```
+
+Set `-DENABLE_GTEST=ON` and configure again when a compatible Google Test installation is available.
+
 More information is provided [here](../Developer/Unit_Tests.md).
 
 ### Integration Tests with TextTest
