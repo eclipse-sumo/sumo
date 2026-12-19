@@ -35,6 +35,7 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/options/OptionsCont.h>
+#include <utils/router/PersonPlanEdges.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 #include <utils/xml/SUMOSAXReader.h>
 #include <utils/xml/XMLSubSys.h>
@@ -1151,7 +1152,7 @@ RORouteHandler::parseEdges(const std::string& desc, ConstROEdgeVector& into,
 
 void
 RORouteHandler::parseWalkPositions(const SUMOSAXAttributes& attrs, const std::string& personID,
-                                   const ROEdge* /*fromEdge*/, const ROEdge*& toEdge,
+                                   const ROEdge* fromEdge, const ROEdge*& toEdge,
                                    double& departPos, double& arrivalPos, std::string& busStopID,
                                    const ROPerson::PlanItem* const lastStage, bool& ok) {
     const std::string description = "walk or personTrip of '" + personID + "'.";
@@ -1161,6 +1162,13 @@ RORouteHandler::parseWalkPositions(const SUMOSAXAttributes& attrs, const std::st
     departPos = myVehicleParameter->departPos;
     if (lastStage != nullptr) {
         departPos = lastStage->getDestinationPos();
+        const ROEdge* const destination = lastStage->getDestination();
+        if (destination != nullptr && fromEdge != nullptr && destination != fromEdge) {
+            const double junctionDepartPos = PersonPlanEdges::junctionDepartPos(destination, departPos, fromEdge);
+            if (junctionDepartPos >= 0) {
+                departPos = junctionDepartPos;
+            }
+        }
     }
 
     busStopID = attrs.getOpt<std::string>(SUMO_ATTR_BUS_STOP, nullptr, ok, "");

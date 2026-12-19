@@ -44,6 +44,7 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
+#include <utils/router/PersonPlanEdges.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 
 // ===========================================================================
@@ -1594,10 +1595,13 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
             from = myActiveTransportablePlan->back()->getDestination();
         }
         if (hasExplicitFrom && !myActiveTransportablePlan->empty()) {
-            const MSEdge* const previousDestination = myActiveTransportablePlan->back()->getDestination();
-            if (previousDestination != nullptr && previousDestination != from) {
-                WRITE_WARNINGF(TL("Person '%' jumps from edge '%' to personTrip origin edge '%'."),
-                               id, previousDestination->getID(), from->getID());
+            const MSStage* const previous = myActiveTransportablePlan->back();
+            const MSEdge* const destination = previous->getDestination();
+            const MSStoppingPlace* const stop = previous->getDestinationStop();
+            if (destination != nullptr && !PersonPlanEdges::canContinue(destination, previous->getArrivalPos(), from)
+                    && (stop == nullptr || stop->getAccessPos(from) < 0)) {
+                throw ProcessError(TLF("Disconnected plan for person '%' (edge '%' to edge '%'). Use stops with 'jump' to bridge the gap.",
+                                       id, destination->getID(), from->getID()));
             }
         }
         if (attrs.hasAttribute(SUMO_ATTR_TO) || attrs.hasAttribute(SUMO_ATTR_TO_JUNCTION) || attrs.hasAttribute(SUMO_ATTR_TO_TAZ)
