@@ -1339,6 +1339,9 @@ public class Constants {
     // triggers saving simulation state (set: simulation)
     public static final int CMD_LOAD_SIMSTATE = 0x96;
 
+    // warnings emitted since the most recent simulation step began (get: simulation)
+    public static final int VAR_LAST_STEP_WARNINGS = 0x2b;
+
     // retrieve detail data for each collision
     public static final int VAR_COLLISIONS = 0x23;
 

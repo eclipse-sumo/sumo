@@ -43,6 +43,7 @@
 #include <utils/common/ScopedLocker.h>
 #endif
 #include <utils/common/MsgHandler.h>
+#include <utils/common/MsgRetrievingFunction.h>
 #include <utils/common/ToString.h>
 #include <utils/common/SysUtils.h>
 #include <utils/common/UtilExceptions.h>
@@ -138,6 +139,29 @@
 // static member definitions
 // ===========================================================================
 MSNet* MSNet::myInstance = nullptr;
+
+struct MSNet::WarningLog {
+    WarningLog() : retriever(this, &WarningLog::record, MsgHandler::MsgType::MT_WARNING) {
+        MsgHandler::getWarningInstance()->addRetriever(&retriever);
+    }
+
+    ~WarningLog() {
+        MsgHandler::getWarningInstance()->removeRetriever(&retriever);
+    }
+
+    void record(MsgHandler::MsgType, const std::string& message) {
+        std::lock_guard<std::mutex> lock(mutex);
+        // OutputDevice::inform appends a newline to each warning.
+        messages.push_back(message);
+        if (!message.empty() && message.back() == '\n') {
+            messages.back().pop_back();
+        }
+    }
+
+    MsgRetrievingFunction<WarningLog> retriever;
+    std::mutex mutex;
+    std::vector<std::string> messages;
+};
 
 const std::string MSNet::STAGE_EVENTS("events");
 const std::string MSNet::STAGE_MOVEMENTS("move");
@@ -307,6 +331,7 @@ MSNet::closeBuilding(const OptionsCont& oc, MSEdgeControl* edges, MSJunctionCont
 
 
 MSNet::~MSNet() {
+    myWarningLog.reset();
     cleanupStatic();
     // delete controls
     delete myJunctions;
@@ -838,6 +863,7 @@ MSNet::simulationStep(const bool onlyMove) {
 #ifdef DEBUG_SIMSTEP
     std::cout << SIMTIME << ": TraCI target time: " << t->getTargetTime() << std::endl;
 #endif
+    clearStepWarnings();
     // execute beginOfTimestepEvents
     if (myLogExecutionTime) {
         mySimStepDuration = SysUtils::getCurrentMillis();
@@ -1092,6 +1118,7 @@ MSNet::clearAll() {
 
 void
 MSNet::clearState(const SUMOTime step, bool quickReload) {
+    clearStepWarnings();
     MSGlobals::gClearState = true;
     if (MSGlobals::gUseMesoSim) {
         MSGlobals::gMesoNet->clearState();
@@ -1378,6 +1405,33 @@ MSNet::postSimStepOutput() const {
         std::cout << oss.str().substr(0, 90 - prev.length());
     }
     std::cout << '\r';
+}
+
+
+void
+MSNet::enableWarningLog() {
+    if (myWarningLog == nullptr) {
+        myWarningLog = std::make_unique<WarningLog>();
+    }
+}
+
+
+std::vector<std::string>
+MSNet::getStepWarnings() const {
+    if (myWarningLog == nullptr) {
+        return {};
+    }
+    std::lock_guard<std::mutex> lock(myWarningLog->mutex);
+    return myWarningLog->messages;
+}
+
+
+void
+MSNet::clearStepWarnings() {
+    if (myWarningLog != nullptr) {
+        std::lock_guard<std::mutex> lock(myWarningLog->mutex);
+        myWarningLog->messages.clear();
+    }
 }
 
 

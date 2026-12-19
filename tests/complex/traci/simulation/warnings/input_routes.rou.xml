@@ -1,0 +1,5 @@
+<routes>
+    <vType id="fixed" speedFactor="1" speedDev="0" laneChangeModel="JE2013"/>
+    <route id="westEast" edges="WC CE"/>
+    <vehicle id="insertion" type="fixed" route="westEast" depart="4" departSpeed="16"/>
+</routes>

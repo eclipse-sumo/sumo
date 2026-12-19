@@ -106,6 +106,7 @@ public:
     static std::vector<std::string> getStopEndingVehiclesIDList();
     static int getCollidingVehiclesNumber();
     static std::vector<std::string> getCollidingVehiclesIDList();
+    static std::vector<std::string> getLastStepWarnings();
     static int getEmergencyStoppingVehiclesNumber();
     static std::vector<std::string> getEmergencyStoppingVehiclesIDList();
     static int getStartingTeleportNumber();

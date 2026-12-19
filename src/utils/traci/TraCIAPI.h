@@ -436,6 +436,7 @@ public:
         std::vector<std::string> getStartingTeleportIDList() const;
         int getEndingTeleportNumber() const;
         std::vector<std::string> getEndingTeleportIDList() const;
+        std::vector<std::string> getLastStepWarnings() const;
         double getDeltaT() const;
         libsumo::TraCIPositionVector getNetBoundary() const;
         int getMinExpectedNumber() const;

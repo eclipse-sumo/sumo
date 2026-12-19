@@ -348,6 +348,12 @@ Simulation::getCollidingVehiclesNumber() {
 
 
 std::vector<std::string>
+Simulation::getLastStepWarnings() {
+    return MSNet::getInstance()->getStepWarnings();
+}
+
+
+std::vector<std::string>
 Simulation::getCollidingVehiclesIDList() {
     return Helper::getVehicleStateChanges(MSNet::VehicleState::COLLISION);
 }
@@ -1070,6 +1076,8 @@ Simulation::handleVariable(const std::string& objID, const int variable, Variabl
             return wrapper->wrapInt(objID, variable, getCollidingVehiclesNumber());
         case VAR_COLLIDING_VEHICLES_IDS:
             return wrapper->wrapStringList(objID, variable, getCollidingVehiclesIDList());
+        case VAR_LAST_STEP_WARNINGS:
+            return wrapper->wrapStringList(objID, variable, getLastStepWarnings());
         case VAR_EMERGENCYSTOPPING_VEHICLES_NUMBER:
             return wrapper->wrapInt(objID, variable, getEmergencyStoppingVehiclesNumber());
         case VAR_EMERGENCYSTOPPING_VEHICLES_IDS:
