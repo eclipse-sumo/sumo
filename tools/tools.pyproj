@@ -211,7 +211,6 @@
     <Compile Include="game\hiking.py" />
     <Compile Include="game\racing.py" />
     <Compile Include="game\runner.py" />
-    <Compile Include="game\setup.py" />
     <Compile Include="generateBidiDistricts.py" />
     <Compile Include="generateContinuousRerouters.py" />
     <Compile Include="generateParkingAreaRerouters.py" />
