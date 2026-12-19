@@ -13,3 +13,9 @@ statistics
 
 # include running vehicles in output
 statistics_running
+
+# repeated duration-log output with interval statistics reset
+interval
+
+# repeated duration-log output ending exactly on an interval boundary
+interval_end_boundary

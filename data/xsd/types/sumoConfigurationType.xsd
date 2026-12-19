@@ -347,6 +347,7 @@
             <xsd:element name="language" type="strOptionType" minOccurs="0"/>
             <xsd:element name="duration-log.disable" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="duration-log.statistics" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="duration-log.interval" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="no-step-log" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="step-log.period" type="intOptionType" minOccurs="0"/>
         </xsd:all>

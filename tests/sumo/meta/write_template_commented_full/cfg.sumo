@@ -879,6 +879,9 @@
         <!-- Enable statistics on vehicle trips -->
         <duration-log.statistics value="false" synonymes="t" type="BOOL"/>
 
+        <!-- Print duration-log output repeatedly after the given TIME interval -->
+        <duration-log.interval value="-1" type="TIME"/>
+
         <!-- Disable console output of current simulation step -->
         <no-step-log value="false" type="BOOL"/>
 
