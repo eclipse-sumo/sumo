@@ -20,8 +20,8 @@ Approves the workflow runs of pull requests from whitelisted authors which are w
 (first time contributors, forks) but only if the number of currently running or queued jobs is low.
 Pull requests are approved oldest first (with all their workflow runs) until the number of running jobs
 plus the estimated number of jobs of the approved runs would exceed the limit, so this is meant to be run
-periodically (cron or a scheduled workflow). The job count of a workflow run is estimated from the latest
-successful pull request run of the same workflow.
+periodically (cron or a scheduled workflow). The estimates reflect the largest parallel job matrix
+of each known pull request workflow. Other workflows are estimated at two jobs.
 The token needs the "actions: write" permission (GITHUB_TOKEN or a personal access token).
 """
 from __future__ import print_function
@@ -37,6 +37,8 @@ API = "https://api.github.com"
 
 # maximum number of parallel macOS jobs of a pull request run (the macos-wheels build is followed by the test jobs)
 MACOS_JOBS = {"macos": 1, "macos-wheels": 4}
+# Native and wheel PR test shards run in parallel after their build jobs.
+OTHER_JOBS = {"linux": 4, "windows": 6, "linux-wheels": 4, "windows-wheels": 4}
 
 
 def parse_args():
@@ -223,8 +225,8 @@ def main():
                     continue
         # always allow the first pull request, otherwise a large one could be starved
         mac_jobs = sum(MACOS_JOBS.get(run["name"], 0) for run in runs)
-        mac_runs = sum(1 for run in runs if run["name"] in MACOS_JOBS)
-        estimate = {"macos": mac_jobs, "other": 2 * (len(runs) - mac_runs)}
+        other_jobs = sum(OTHER_JOBS.get(run["name"], 2) for run in runs if run["name"] not in MACOS_JOBS)
+        estimate = {"macos": mac_jobs, "other": other_jobs}
         if approved and any(active[pool] + estimate[pool] > limits[pool] for pool in active):
             if options.verbose:
                 print("Stopping: PR #%s would add about %s jobs (%s on macOS) to the %s active ones (%s on macOS)." %
