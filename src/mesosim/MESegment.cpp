@@ -852,10 +852,11 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
     SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
-    if (veh->isStopped()) {
+    const bool stopped = veh->hasStops() && veh->isStopped();
+    if (stopped) {
         myEdge.addWaiting(veh);
     }
-    if (veh->isParking()) {
+    if (stopped && veh->isParking()) {
         // parking stops should take at least 1ms
         veh->setEventTime(MAX2(stopTime, veh->getEventTime() + 1));
         veh->setSegment(this, PARKING_QUEUE);
@@ -905,7 +906,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     } else {
         veh->activateReminders(MSMoveReminder::NOTIFICATION_SEGMENT);
     }
-    if (veh->isParking()) {
+    if (veh->hasStops() && veh->isParking()) {
         MSGlobals::gMesoNet->addLeaderCar(veh, nullptr);
     } else {
         if (newLeader != nullptr) {
