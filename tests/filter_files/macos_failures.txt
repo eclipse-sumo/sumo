@@ -10,7 +10,10 @@ fmi/vehicle_moveToXY
 fmi/vehicle_getParameterWithKey
 fmi/vehicle_getIDCount
 fmi/model_validation
-sumo-gui/stateReplay
+sumo-gui/stateReplay/live
+sumo-gui/stateReplay/basic
+sumo-gui/stateReplay/not_enough_states
+sumo-gui/stateReplay/custom_dst_exclude
 sumo-gui/fcdReplay
 appdata=dfrouter
 appdata=duarouter
