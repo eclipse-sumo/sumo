@@ -1,0 +1,7 @@
+<nodes>
+    <location netOffset="-500000,-5700000" convBoundary="0,-20,300,23" origBoundary="8.9,51,9.1,52" projParameter="+proj=utm +zone=32 +datum=WGS84 +units=m +no_defs"/>
+    <node id="n0" x="0" y="0"/>
+    <node id="n1" x="100" y="0" type="priority"/>
+    <node id="n2" x="200" y="0" type="priority"/>
+    <node id="n3" x="300" y="0"/>
+</nodes>

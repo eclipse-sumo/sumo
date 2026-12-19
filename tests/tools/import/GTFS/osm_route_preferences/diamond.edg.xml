@@ -1,0 +1,7 @@
+<edges>
+    <edge id="start" from="n0" to="n1" length="100" speed="10" spreadType="center"/>
+    <edge id="fast" from="n1" to="n2" length="100" speed="10" spreadType="center"/>
+    <edge id="preferred" from="n1" to="n2" length="110" speed="10" spreadType="center" routingType="1" shape="100,0 150,22.91 200,0"/>
+    <edge id="passenger_only" from="n1" to="n2" length="110" allow="passenger" speed="25" spreadType="center" shape="100,0 150,-20 200,0"/>
+    <edge id="end" from="n2" to="n3" length="100" speed="10" spreadType="center"/>
+</edges>
