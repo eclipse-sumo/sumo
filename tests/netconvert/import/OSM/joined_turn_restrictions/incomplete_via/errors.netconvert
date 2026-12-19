@@ -1,0 +1,6 @@
+Warning: No node found for reference '97418' in relation '40'.
+Warning: Ignoring restriction relation '40' with unknown via.
+Warning: No way found for reference '97419' in relation '41'
+Warning: Ignoring restriction relation '41' with unknown via.
+Warning: Speed of turning connection '-30_0->11_0' reduced by 22.12 due to turning radius of 5.83 (length=7.11, angle=90.03).
+Warning: Speed of turning connection '30_0->21_0' reduced by 22.12 due to turning radius of 5.83 (length=7.11, angle=90.03).

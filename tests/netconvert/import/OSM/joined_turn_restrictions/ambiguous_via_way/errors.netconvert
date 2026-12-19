@@ -1,0 +1,11 @@
+Warning: direction of restriction relation could not be determined
+Warning: Ignoring restriction relation '40'.
+Warning: Ambiguity in turnarounds computation at junction '7'.
+Warning: Ambiguity in turnarounds computation at junction '8'.
+Warning: Ambiguity in turnarounds computation at junction 'cluster_2_5'.
+Warning: Speed of turning connection '-100#1_0->-100#0_0' reduced by 25.07 due to turning radius of 1.33 (length=2.63, angle=176.29).
+Warning: Speed of turning connection '200#0_0->200#1_0' reduced by 25.07 due to turning radius of 1.33 (length=2.63, angle=176.29).
+Warning: Speed of turning connection '-200#0_0->-200#1_0' reduced by 23.12 due to turning radius of 3.95 (length=9.98, angle=176.29).
+Warning: Speed of turning connection '-100#0_0->-100#1_0' reduced by 23.07 due to turning radius of 4.03 (length=10.23, angle=176.29).
+Warning: Speed of turning connection '100#1_0->100#0_0' reduced by 23.12 due to turning radius of 3.95 (length=9.98, angle=176.29).
+Warning: 6 total messages of type: Speed of % connection '%' reduced by % due to turning radius of % (length=%, angle=%).

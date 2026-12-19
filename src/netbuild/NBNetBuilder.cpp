@@ -62,6 +62,52 @@ NBNetBuilder::~NBNetBuilder() {}
 
 
 void
+NBNetBuilder::addJoinedTurnRestriction(const std::string& from, const std::string& to,
+                                       const std::vector<std::string>& via, const std::set<std::string>& viaNodes,
+                                       const std::string& id,
+                                       bool only, SVCPermissions exceptions) {
+    myJoinedTurnRestrictions.push_back({from, to, via, viaNodes, id, only, exceptions});
+}
+
+
+void
+NBNetBuilder::applyJoinedTurnRestrictions() {
+    const auto& clusters = myNodeCont.getJoinedClusters();
+    for (const JoinedTurnRestriction& restriction : myJoinedTurnRestrictions) {
+        NBEdge* from = myEdgeCont.retrievePossiblySplit(restriction.from, true);
+        NBEdge* to = myEdgeCont.retrievePossiblySplit(restriction.to, false);
+        const bool viaRemains = std::any_of(restriction.via.begin(), restriction.via.end(),
+        [&](const std::string& id) {
+            return myEdgeCont.retrievePossiblySplit(id, true) != nullptr;
+        });
+        // A larger cluster may also collapse an unrelated path between the same edges.
+        const bool exactCluster = std::find(clusters.begin(), clusters.end(), restriction.viaNodes) != clusters.end();
+        if (from == nullptr || to == nullptr || from->getToNode() != to->getFromNode() || viaRemains || !exactCluster
+                || (restriction.only && !from->isConnectedTo(to, true))) {
+            WRITE_WARNINGF(TL("Ignoring restriction relation '%' because its path cannot be represented by a single junction connection."), restriction.id);
+            continue;
+        }
+        const std::vector<NBEdge::Connection> connections = from->getConnections();
+        for (const NBEdge::Connection& c : connections) {
+            if (c.toEdge == nullptr || (c.toEdge == to) == restriction.only) {
+                continue;
+            }
+            SVCPermissions permissions = from->getPermissions(c.fromLane) & c.toEdge->getPermissions(c.toLane) & restriction.exceptions;
+            if (c.permissions != SVC_UNSPECIFIED) {
+                permissions &= c.permissions;
+            }
+            if (permissions == 0) {
+                from->removeFromConnections(c.toEdge, c.fromLane, c.toLane);
+            } else {
+                from->getConnectionRef(c.fromLane, c.toEdge, c.toLane).permissions = permissions;
+            }
+        }
+    }
+    myJoinedTurnRestrictions.clear();
+}
+
+
+void
 NBNetBuilder::applyOptions(OptionsCont& oc) {
     // apply options to type control
     myTypeCont.setEdgeTypeDefaults(oc.getInt("default.lanenumber"), oc.getFloat("default.lanewidth"), oc.getFloat("default.speed"), oc.getFloat("default.friction"),
@@ -572,6 +618,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Rechecking of lane endings"));
     myEdgeCont.recheckLanes();
+    applyJoinedTurnRestrictions();
     PROGRESS_TIME_MESSAGE(before);
 
     if (myNetworkHaveCrossings && !oc.getBool("no-internal-links")) {

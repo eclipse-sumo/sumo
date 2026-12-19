@@ -1,0 +1,14 @@
+# Joined connector encoded by a via way.
+via_way
+
+# Joined connector encoded by ordered via nodes, with bus exception.
+via_nodes
+
+# A remaining connector keeps the original movements and reports warnings.
+unjoined
+
+# Both orientations of the same via way resolve to distinct movements.
+ambiguous_via_way
+
+# Reject a relation even if its other via member resolves to one node.
+incomplete_via

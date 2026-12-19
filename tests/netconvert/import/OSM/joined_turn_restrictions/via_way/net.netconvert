@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T19:25:22.490550+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-turnarounds.geometry value="false"/>
+        <junctions.join value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762923.04" convBoundary="0.00,0.00,137.53,12.67" origBoundary="13.000000,52.000000,13.002000,52.000080" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.primary" priority="12" numLanes="2" speed="27.78" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0"/>
+
+    <edge id=":cluster_2_5_0" function="internal">
+        <lane id=":cluster_2_5_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="0.10" shape="68.89,10.78 68.89,10.78"/>
+    </edge>
+    <edge id=":cluster_2_5_1" function="internal">
+        <lane id=":cluster_2_5_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.40" length="6.49" shape="68.89,10.78 65.49,8.65 64.32,6.46"/>
+    </edge>
+    <edge id=":cluster_2_5_3" function="internal">
+        <lane id=":cluster_2_5_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.40" length="6.49" shape="64.32,6.46 65.37,4.21 68.64,1.89"/>
+    </edge>
+    <edge id=":cluster_2_5_2" function="internal">
+        <lane id=":cluster_2_5_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="0.10" shape="68.64,1.89 68.64,1.89"/>
+    </edge>
+
+    <edge id="10" from="1" to="cluster_2_5" priority="12" type="highway.primary" spreadType="center" shape="0.00,3.78 68.64,1.89">
+        <lane id="10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="-0.00,3.78 68.64,1.89"/>
+    </edge>
+    <edge id="11" from="cluster_2_5" to="3" priority="12" type="highway.primary" spreadType="center" shape="68.64,1.89 137.28,0.00">
+        <lane id="11_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="68.64,1.89 137.28,-0.00"/>
+    </edge>
+    <edge id="20" from="4" to="cluster_2_5" priority="12" type="highway.primary" spreadType="center" shape="137.53,8.90 68.89,10.78">
+        <lane id="20_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="137.53,8.90 68.89,10.78"/>
+    </edge>
+    <edge id="21" from="cluster_2_5" to="6" priority="12" type="highway.primary" spreadType="center" shape="68.89,10.78 0.24,12.67">
+        <lane id="21_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.68" shape="68.89,10.78 0.24,12.67"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="3.78" incLanes="" intLanes="" shape="0.04,5.38 -0.04,2.18"/>
+    <junction id="3" type="dead_end" x="137.28" y="0.00" incLanes="11_0" intLanes="" shape="137.24,-1.60 137.32,1.60"/>
+    <junction id="4" type="dead_end" x="137.53" y="8.90" incLanes="" intLanes="" shape="137.49,7.30 137.57,10.50"/>
+    <junction id="6" type="dead_end" x="0.24" y="12.67" incLanes="21_0" intLanes="" shape="0.28,14.27 0.20,11.07"/>
+    <junction id="cluster_2_5" type="priority" x="68.76" y="6.34" incLanes="20_0 10_0" intLanes=":cluster_2_5_0_0 :cluster_2_5_3_0 :cluster_2_5_2_0" shape="68.93,12.38 68.60,0.29 68.93,12.38">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="100" foes="100" cont="1"/>
+        <request index="2" response="000" foes="010" cont="0"/>
+    </junction>
+
+    <junction id=":cluster_2_5_3_0" type="internal" x="64.32" y="6.46" incLanes=":cluster_2_5_1_0 10_0" intLanes=":cluster_2_5_2_0"/>
+
+    <connection from="10" to="11" fromLane="0" toLane="0" keepClear="0" via=":cluster_2_5_2_0" dir="s" state="M"/>
+    <connection from="20" to="21" fromLane="0" toLane="0" via=":cluster_2_5_0_0" dir="s" state="M"/>
+    <connection from="20" to="11" fromLane="0" toLane="0" via=":cluster_2_5_1_0" dir="t" state="m"/>
+
+    <connection from=":cluster_2_5_0" to="21" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_2_5_1" to="11" fromLane="0" toLane="0" via=":cluster_2_5_3_0" dir="t" state="m"/>
+    <connection from=":cluster_2_5_3" to="11" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":cluster_2_5_2" to="11" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

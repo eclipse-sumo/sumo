@@ -1,0 +1,4 @@
+Warning: Ignoring restriction relation '40' because its path cannot be represented by a single junction connection.
+Warning: Ignoring restriction relation '41' because its path cannot be represented by a single junction connection.
+Warning: Speed of turning connection '-30_0->11_0' reduced by 22.12 due to turning radius of 5.83 (length=7.11, angle=90.03).
+Warning: Speed of turning connection '30_0->21_0' reduced by 22.12 due to turning radius of 5.83 (length=7.11, angle=90.03).
