@@ -347,7 +347,15 @@ on("ready", async function(){
      * checks if the checkbox is checked and displays the canvas in this case, else not
      **/
     function toggleCanvas(){
-        if(canvasToggle.checked){
+        const polygonActive = canvasToggle.checked && areaShape.value === "polygon";
+        elem("#area-options").hidden = !canvasToggle.checked;
+        elem("#polygon-options").hidden = !polygonActive;
+        if (polygonActive) {
+            polygonLayer.addTo(map);
+        } else {
+            polygonLayer.remove();
+        }
+        if(canvasToggle.checked && !polygonActive){
             canvasActive = true;
             canvas.style.removeProperty("display");
         } else {
@@ -357,9 +365,7 @@ on("ready", async function(){
     }
 
     const canvasToggle = elem("#canvas-toggle");
-
-    canvasToggle.on("click", toggleCanvas);
-    toggleCanvas();
+    const areaShape = elem("#area-shape");
 
     // Enable/disable pt mode checkboxes depending on the main publicTransport checkbox
     let ptModesContainer = elem("#pt-modes");
@@ -398,6 +404,31 @@ on("ready", async function(){
         maxZoom: 17, // the highest zoom level available for the OpenTopoMap tile layer
         attributionControl: false
     });
+
+    const vertices = [];
+    const polygonLayer = L.layerGroup();
+    function drawPolygon() {
+        polygonLayer.clearLayers();
+        L.polygon(vertices, {interactive: false}).addTo(polygonLayer);
+        vertices.forEach(function(point) {
+            L.circleMarker(point, {radius: 4, interactive: false}).addTo(polygonLayer);
+        });
+        elem("#undo-corner").disabled = vertices.length === 0;
+    }
+    map.on("click", function(event) {
+        if (canvasToggle.checked && areaShape.value === "polygon") {
+            vertices.push(event.latlng.wrap());
+            drawPolygon();
+        }
+    });
+    elem("#undo-corner").on("click", function() {
+        vertices.pop();
+        drawPolygon();
+    });
+    canvasToggle.on("change", toggleCanvas);
+    areaShape.on("change", toggleCanvas);
+    drawPolygon();
+    toggleCanvas();
 
     L.control.attribution({
         position: "bottomleft",
@@ -695,8 +726,13 @@ on("ready", async function(){
             roadTypes:{} // sab-inf
         };
 
-        // calculates the coordinates of the rectangle if area-picking is active
-        if(canvasActive){
+        if (canvasToggle.checked && areaShape.value === "polygon") {
+            if (vertices.length < 3) {
+                globalThis.alert(TL("Choose at least three corners for the polygon."));
+                return;
+            }
+            data.selectionPolygon = vertices.map(point => point.lng + "," + point.lat).join(" ");
+        } else if(canvasActive){
             let width = cor.right - cor.left;
             let height = cor.bottom - cor.top;
             data.coords = [

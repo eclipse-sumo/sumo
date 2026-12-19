@@ -51,6 +51,8 @@ the mouse pointer at the boundary between the grayed and non-grayed
 area. Once you are satisfied with the area selection, you can proceed to
 the next step.
 
+To download a non-rectangular region, choose *Polygon* under *Select Area*. Click the corners on the map in boundary order. You can pan or zoom between clicks and use *Undo last corner* to correct a point. The wizard requests OpenStreetMap objects in the selected polygon and retrieves the nodes needed to complete their ways. A road that crosses the boundary can therefore extend beyond it. The saved wizard configuration retains the polygon for later runs.
+
 # Network Generation
 
 The infrastructure import from OSM into the SUMO simulation are affected by different Wizard options

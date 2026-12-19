@@ -2,8 +2,9 @@
     <web-socket value="False" type="bool" help="Create a (legacy) websocket instead of running a http server." category="processing"/>
     <remote value="False" type="bool" help="In remote mode, SUMO GUI will not be automatically opened instead a zip file will be generated." category="processing"/>
     <osm-file value="None" type="file" help="use input file from path." category="processing"/>
-    <test-output value="None" type="string" help="Run non-interactively on '--osm-file' or '--bbox' and write output to the given directory." category="processing"/>
+    <test-output value="None" type="string" help="Run non-interactively on an OSM file, bounding box or polygon and write output to the given directory." category="processing"/>
     <bbox value="None" type="string" help="bounding box to retrieve in geo coordinates west,south,east,north." category="processing"/>
+    <selection-polygon value="None" type="string" help="download a polygon given as space-separated lon,lat pairs" category="processing"/>
     <output value="None" type="string" help="Write output to the given folder rather than creating a name based on the timestamp" category="processing"/>
     <address value="" type="string" help="Address for the web socket or server." category="processing"/>
     <port value="None" type="int" help="Port for the web socket or server. By default a random port is chosen." category="processing"/>

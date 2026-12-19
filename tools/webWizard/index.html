@@ -57,6 +57,18 @@
                 <div class="container">
                     <div class="options open">
                         <label data-i18n>Select Area <input type="checkbox" id="canvas-toggle" /></label>
+                        <div id="area-options" hidden>
+                            <label><span data-i18n>Selection shape</span>
+                                <select id="area-shape">
+                                    <option value="rectangle" data-i18n>Rectangle</option>
+                                    <option value="polygon" data-i18n>Polygon</option>
+                                </select>
+                            </label>
+                            <div id="polygon-options" hidden>
+                                <span data-i18n>Click the map to add corners in boundary order.</span>
+                                <button id="undo-corner" type="button" data-i18n>Undo last corner</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
