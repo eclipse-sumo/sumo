@@ -1,0 +1,5 @@
+# Load a public transport schedule after the first vehicle batch
+streamed_schedule
+
+# Keep route-level stop offsets relative to the probability flow's original departure
+probability_flow

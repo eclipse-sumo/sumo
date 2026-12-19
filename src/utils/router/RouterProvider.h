@@ -45,10 +45,10 @@ public:
         myRailRouter(railRouter)
     {}
 
-    RouterProvider(const RouterProvider& original) :
+    RouterProvider(const RouterProvider& original, const bool deferIntermodalNetwork = false) :
         myVehRouter(original.myVehRouter->clone()),
         myPedRouter(static_cast<PedestrianRouter<E, L, N, V>*>(original.myPedRouter == nullptr ? nullptr : original.myPedRouter->clone())),
-        myInterRouter(static_cast<IntermodalRouter<E, L, N, V>*>(original.myInterRouter == nullptr ? nullptr : original.myInterRouter->clone())),
+        myInterRouter(original.myInterRouter == nullptr ? nullptr : original.myInterRouter->clone(deferIntermodalNetwork)),
         myRailRouter(static_cast<RailwayRouter<E, V>*>(original.myRailRouter == nullptr ? nullptr : original.myRailRouter->clone()))
     {}
 
