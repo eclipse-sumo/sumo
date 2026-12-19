@@ -19,6 +19,7 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <filesystem>
 #include <string>
 
 // ===========================================================================
@@ -46,6 +47,9 @@ public:
 
     /// @brief run a shell command without popping up any windows (particuarly on win32)
     static unsigned long runHiddenCommand(const std::string& cmd);
+
+    /// @brief Launch a process with a file argument without waiting or opening a console.
+    static bool startHiddenProcess(const std::filesystem::path& executable, const std::filesystem::path& filename);
 
     /// @brie get modified time
     static long long getModifiedTime(const std::string& fname);
