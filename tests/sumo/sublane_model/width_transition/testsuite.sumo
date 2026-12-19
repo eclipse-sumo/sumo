@@ -15,3 +15,6 @@ toll_station_short
 
 # entry lane to the station is long enough to complete a change
 toll_station_long
+
+# a speed-gain fallback must not reverse a blocked strategic maneuver
+toll_station_lane_change_priority
