@@ -1,0 +1,5 @@
+Valid area contains 4 edges
+Parsing routes from input_routes.rou.xml
+Parsed 2 vehicles, 2 persons, 0 flows and kept 4 routes (avg teleportFactor 0.5)
+Number of disconnected routes: 2, broken routes: 0.
+Wrote 2 persons, 4 vehicles

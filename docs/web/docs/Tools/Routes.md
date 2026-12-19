@@ -104,6 +104,8 @@ python tools/route/sort_routes.py input.rou.xml -o output.rou.xml
 
 # cutRoutes.py
 
+A private ride can identify its vehicle by ID in **lines** or by its recorded **intended** vehicle. When the ride crosses the reduced network boundary, **cutRoutes.py** keeps the connected portion served by the retained vehicle. If the passenger was already aboard at the boundary, the generated person starts aboard that vehicle at its new departure.
+
 This script cuts down routes from a large scenario to a sub-scenario.
 This assumes the existence of a big scenario (*orig.net.xml* and
 *orig.rou.xml*). The goal is to simulate only a smaller part of the

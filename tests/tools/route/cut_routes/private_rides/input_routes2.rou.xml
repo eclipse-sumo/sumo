@@ -1,0 +1,8 @@
+<routes>
+    <person id="within" depart="8" departPos="20">
+        <ride from="left2end" to="end" lines="namedCar" intended="namedCar" depart="8"/>
+    </person>
+    <person id="crosses" depart="9" departPos="20">
+        <ride from="left2end" to="rend" lines="exiting" intended="exiting" depart="9" arrivalPos="9"/>
+    </person>
+</routes>
