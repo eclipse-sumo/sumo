@@ -1,0 +1,33 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bike" vClass="bicycle"/>
+    <vehicle id="car" depart="triggered" departLane="3">
+        <route edges="SC CN"/>
+        <stop lane="SC_3" startPos="0" endPos="20" duration="2"/>
+        <stop lane="CN_3" endPos="50" duration="1"/>
+    </vehicle>
+    <vehicle id="bike" type="bike" depart="triggered" departLane="2">
+        <route edges="SC CN"/>
+        <stop lane="CN_2" endPos="50" duration="1"/>
+    </vehicle>
+    <person id="forward" depart="0" departPos="40">
+        <walk edges="SC CN" arrivalPos="10" speed="2"/>
+    </person>
+    <person id="forwardShort" depart="0" departPos="45">
+        <walk edges="SC" arrivalPos="49.9" speed="2"/>
+    </person>
+    <person id="backward" depart="0" departPos="64">
+        <walk edges="SC" arrivalPos="40" speed="2"/>
+    </person>
+    <person id="carRider" depart="0" departPos="10">
+        <ride from="SC" to="CN" lines="car"/>
+    </person>
+    <person id="anotherCarRider" depart="0" departPos="10">
+        <ride from="SC" to="CN" lines="car"/>
+    </person>
+    <person id="bikeRider" depart="0" departPos="10">
+        <ride from="SC" to="CN" lines="bike"/>
+    </person>
+    <vehicle id="emptyCar" depart="16" departLane="3" departSpeed="max">
+        <route edges="SC CN"/>
+    </vehicle>
+</routes>

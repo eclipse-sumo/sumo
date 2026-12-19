@@ -1,0 +1,8 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <instantInductionLoop id="forward" lane="SC_0" pos="50" file="detector.xml" detectPersons="walkForward"/>
+    <instantInductionLoop id="backward" lane="SC_0" pos="50" file="detector.xml" detectPersons="walkBackward"/>
+    <instantInductionLoop id="outgoing" lane="SC_0" pos="-0.1" file="detector.xml" detectPersons="walkForward" nextEdges="CN"/>
+    <instantInductionLoop id="car" lane="SC_3" pos="50" file="detector.xml" detectPersons="car"/>
+    <instantInductionLoop id="bike" lane="SC_2" pos="50" file="detector.xml" detectPersons="bicycle"/>
+    <instantInductionLoop id="bikeOnCarLane" lane="SC_3" pos="50" file="detector.xml" detectPersons="bicycle"/>
+</additional>

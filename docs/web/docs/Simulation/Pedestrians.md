@@ -453,6 +453,7 @@ Pedestrians are included in the following outputs:
 The detector attribute 'detectPersons' for configuring output of pedestrians and riding persons can be used with the following detectors:
 
 - [Inductive loop detectors (E1)](../Simulation/Output/Induction_Loops_Detectors_(E1).md)
+- [Instantaneous induction loops](../Simulation/Output/Instantaneous_Induction_Loops_Detectors.md)
 - [Lane area detectors (E2)](../Simulation/Output/Lanearea_Detectors_(E2).md) (only single-lane detectors are supported)
 - [Multi-Entry-Exit detectors (E3)](../Simulation/Output/Multi-Entry-Exit_Detectors_(E3).md)
 
