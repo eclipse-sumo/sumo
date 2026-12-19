@@ -77,7 +77,7 @@
         <route edges="Edge0 Edge1 Edge2" color="cyan"/>
     </flow>
 
-    <flow id="flow_6" end="100.00" vehsPerHour="20.30">
+    <flow id="flow_6" end="100.00" perHour="20.30">
         <route edges="Edge0 Edge1 Edge2" color="cyan"/>
     </flow>
 
