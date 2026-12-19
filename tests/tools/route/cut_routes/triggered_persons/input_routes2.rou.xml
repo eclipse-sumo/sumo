@@ -1,0 +1,4 @@
+<routes>
+    <person id="p2" depart="triggered"><ride from="middle" to="end" lines="peer"/></person>
+    <person id="walker" depart="14"><walk edges="middle end"/></person>
+</routes>
