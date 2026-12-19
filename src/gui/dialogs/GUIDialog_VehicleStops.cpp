@@ -84,18 +84,14 @@ GUIDialog_VehicleStops::GUIDialog_VehicleStops(FXWindow* owner, const std::strin
     }
     FXHorizontalFrame* buttons = new FXHorizontalFrame(content, GUIDesignHorizontalFrame);
     GUIDesigns::buildFXButton(buttons, TL("Close"), "", "", nullptr, this, FXDialogBox::ID_ACCEPT, GUIDesignButtonDialog);
+    loadWindowPos();
 }
 
 
 void
 GUIDialog_VehicleStops::open() {
     create();
-    if (getApp()->reg().existingEntry(myWindowName.c_str(), "x")) {
-        loadWindowPos();
-        execute(PLACEMENT_DEFAULT);
-    } else {
-        execute(PLACEMENT_OWNER);
-    }
+    execute(PLACEMENT_DEFAULT);
 }
 
 
