@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T18:22:58.415769+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <formats>
+        <osm.layer-elevation value="5"/>
+    </formats>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762881.95" convBoundary="0.00,0.00,16.18,133.45" origBoundary="13.000000,51.999600,13.000200,52.000800" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.footway" priority="1" numLanes="1" speed="2.78" allow="pedestrian" oneway="1" width="2.00"/>
+    <type id="highway.steps" priority="1" numLanes="1" speed="1.39" allow="pedestrian" oneway="1" width="2.00"/>
+
+    <edge id="10" from="1" to="2" priority="1" type="highway.footway" spreadType="center">
+        <lane id="10_0" index="0" allow="pedestrian" speed="2.78" length="11.24" width="2.00" shape="0.00,44.86,5.00 11.23,44.55,5.00"/>
+    </edge>
+    <edge id="20" from="2" to="3" priority="1" type="highway.steps" spreadType="center">
+        <lane id="20_0" index="0" allow="pedestrian" speed="1.39" length="64.43" width="2.00" shape="13.80,46.98,4.81 15.56,111.21"/>
+    </edge>
+    <edge id="21" from="2" to="5" priority="1" type="highway.footway" spreadType="center">
+        <lane id="21_0" index="0" allow="pedestrian" speed="2.78" length="19.75" width="2.00" shape="13.66,41.98,5.00 13.12,22.24,5.00"/>
+    </edge>
+    <edge id="30" from="3" to="4" priority="1" type="highway.footway" spreadType="center">
+        <lane id="30_0" index="0" allow="pedestrian" speed="2.78" length="22.25" width="2.00" shape="15.56,111.21 16.18,133.45"/>
+    </edge>
+    <edge id="31" from="5" to="6" priority="1" type="highway.footway" spreadType="center">
+        <lane id="31_0" index="0" allow="pedestrian" speed="2.78" length="22.25" width="2.00" shape="13.12,22.24,5.00 12.50,0.00,5.00"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="44.86" z="5.00" incLanes="" intLanes="" shape="0.03,45.86,5.00 -0.03,43.86,5.00"/>
+    <junction id="2" type="dead_end" x="13.73" y="44.48" z="5.00" incLanes="10_0" intLanes="" shape="12.80,47.01,5.00 14.80,46.95,5.00 14.66,41.95,5.00 12.66,42.01,5.00 12.52,42.85,5.00 12.32,43.14,5.00 12.03,43.36,5.00 11.66,43.50,5.00 11.20,43.55,5.00 11.26,45.55,5.00 12.10,45.69,5.00 12.39,45.89,5.00 12.61,46.18,5.00 12.74,46.55,5.00"/>
+    <junction id="3" type="dead_end" x="15.56" y="111.21" incLanes="20_0" intLanes="" shape="14.56,111.24 16.56,111.18 14.56,111.24"/>
+    <junction id="4" type="dead_end" x="16.18" y="133.45" incLanes="30_0" intLanes="" shape="17.18,133.42 15.18,133.48"/>
+    <junction id="5" type="dead_end" x="13.12" y="22.24" z="5.00" incLanes="21_0" intLanes="" shape="12.12,22.27,5.00 14.12,22.21,5.00 12.12,22.27,5.00"/>
+    <junction id="6" type="dead_end" x="12.50" y="0.00" z="5.00" incLanes="31_0" intLanes="" shape="11.50,0.03,5.00 13.50,-0.03,5.00"/>
+
+</net>
