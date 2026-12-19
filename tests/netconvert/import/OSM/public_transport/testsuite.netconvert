@@ -26,6 +26,9 @@ bus_stop_direction
 # a bus stop in berlin-adlershof (Akeleiweg)
 bus_stop_direction_platform_as_way
 
+# use the shape of OSM platforms for stop placement
+platform_polygon
+
 # import bus stops
 bus_stop_position
 

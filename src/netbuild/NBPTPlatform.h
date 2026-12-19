@@ -22,15 +22,19 @@
 #include <config.h>
 
 
-#include <utils/geom/Position.h>
+#include <utils/geom/PositionVector.h>
 class NBPTPlatform {
 public:
     NBPTPlatform(Position position, double d);
+    explicit NBPTPlatform(PositionVector shape);
 public:
     const Position& getPos() const;
     void reshiftPosition(const double offsetX, const double offsetY);
+    void mirrorX();
     double getLength() const;
+    const PositionVector& getShape() const;
 private:
     Position myPos;
     double myLength;
+    PositionVector myShape;
 };

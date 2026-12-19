@@ -146,6 +146,7 @@ NBPTStopCont::generateBidiStops(NBEdgeCont& ec) {
                                                  stop->getLength(),
                                                  stop->getName(),
                                                  stop->getPermissions());
+            bidiStop->copyPlatformShape(*stop);
             if (bidiStop->findLaneAndComputeBusStopExtent(ec)) {
                 toAdd.push_back(bidiStop);
                 stop->setBidiStop(bidiStop);
@@ -208,6 +209,7 @@ NBPTStopCont::getReverseStop(std::shared_ptr<NBPTStop> pStop, const NBEdgeCont& 
             for (const std::string& line : pStop->getLines()) {
                 result->addLine(line);
             }
+            result->copyPlatformShape(*pStop);
             return result;
         } else {
             return myPTStops[reverseID];
@@ -235,21 +237,21 @@ NBPTStopCont::assignAndCreatNewPTStopAsNeeded(std::shared_ptr<NBPTStop> pStop, N
             left = &platform;
         } else {
             rightOfEdge = true;
-            pStop->setPTStopLength(platform.getLength());
+            pStop->setPlatform(platform);
         }
     }
 
     if (leftOfEdge && rightOfEdge) {
         std::shared_ptr<NBPTStop> leftStop = getReverseStop(pStop, cont);
         if (leftStop) {
-            leftStop->setPTStopLength(left->getLength());
+            leftStop->setPlatform(*left);
         }
         return leftStop;
     } else if (leftOfEdge) {
         NBEdge* reverse = getReverseEdge(edge);
         if (reverse != nullptr) {
             pStop->setEdgeId(reverse->getID(), cont);
-            pStop->setPTStopLength(left->getLength());
+            pStop->setPlatform(*left);
         }
     }
 
@@ -262,8 +264,8 @@ NBPTStopCont::assignPTStopToEdgeOfClosestPlatform(std::shared_ptr<NBPTStop> pSto
     std::string edgeId = pStop->getEdgeId();
     NBEdge* edge = cont.getByID(edgeId);
     NBEdge* reverse = NBPTStopCont::getReverseEdge(edge);
-    const NBPTPlatform* closestPlatform = getClosestPlatformToPTStopPosition(pStop);
-    pStop->setPTStopLength(closestPlatform->getLength());
+    const NBPTPlatform* closestPlatform = pStop->getPlatform();
+    pStop->setPlatform(*closestPlatform);
     if (reverse != nullptr) {
 
         //TODO make isLeft in PositionVector static [GL May '17]
@@ -311,21 +313,6 @@ NBPTStopCont::computeCrossProductEdgePosition(const NBEdge* edge, const Position
     return crossProd;
 }
 
-
-const NBPTPlatform*
-NBPTStopCont::getClosestPlatformToPTStopPosition(std::shared_ptr<NBPTStop> pStop) {
-    Position stopPosition = pStop->getPosition();
-    const NBPTPlatform* closest = nullptr;
-    double minSqrDist = std::numeric_limits<double>::max();
-    for (const NBPTPlatform& platform : pStop->getPlatformCands()) {
-        double sqrDist = stopPosition.distanceSquaredTo2D(platform.getPos());
-        if (sqrDist < minSqrDist) {
-            minSqrDist = sqrDist;
-            closest = &platform;
-        }
-    }
-    return closest;
-}
 
 //static functions
 
