@@ -78,6 +78,7 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
             && variable != libsumo::VAR_SPEED_FACTOR && variable != libsumo::VAR_EMISSIONCLASS
             && variable != libsumo::VAR_WIDTH && variable != libsumo::VAR_MINGAP && variable != libsumo::VAR_SHAPECLASS
             && variable != libsumo::VAR_ACCEL && variable != libsumo::VAR_DECEL && variable != libsumo::VAR_IMPERFECTION
+            && variable != libsumo::VAR_ARRIVALPOS && variable != libsumo::VAR_ARRIVALLANE && variable != libsumo::VAR_ARRIVALSPEED
             && variable != libsumo::VAR_APPARENT_DECEL && variable != libsumo::VAR_EMERGENCY_DECEL
             && variable != libsumo::VAR_ACTIONSTEPLENGTH
             && variable != libsumo::VAR_TAU && variable != libsumo::VAR_LANECHANGE_MODE
@@ -351,6 +352,16 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
             break;
             case libsumo::VAR_SPEED: {
                 libsumo::Vehicle::setSpeed(id, StoHelp::readTypedDouble(inputStorage, "Setting speed requires a double."));
+            }
+            break;
+            case libsumo::VAR_ARRIVALPOS:
+                libsumo::Vehicle::setArrivalPos(id, StoHelp::readTypedDouble(inputStorage, "Setting arrival position requires a double."));
+                break;
+            case libsumo::VAR_ARRIVALLANE:
+                libsumo::Vehicle::setArrivalLane(id, StoHelp::readTypedInt(inputStorage, "Setting arrival lane requires an integer."));
+                break;
+            case libsumo::VAR_ARRIVALSPEED: {
+                libsumo::Vehicle::setArrivalSpeed(id, StoHelp::readTypedDouble(inputStorage, "Setting arrival speed requires a double."));
             }
             break;
             case libsumo::VAR_ACCELERATION: {

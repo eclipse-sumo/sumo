@@ -1,0 +1,10 @@
+<routes>
+    <route id="arrival" edges="4si"/>
+    <route id="early" edges="4si 1o"/>
+    <vehicle id="default" route="arrival" depart="0"/>
+    <vehicle id="current" route="arrival" depart="0" arrivalLane="current" arrivalSpeed="current"/>
+    <vehicle id="explicit" route="arrival" depart="0" arrivalLane="2" arrivalSpeed="5.5"/>
+    <vehicle id="first" route="arrival" depart="0" arrivalLane="first"/>
+    <vehicle id="random" route="arrival" depart="0" arrivalLane="random"/>
+    <vehicle id="early_edge" route="early" depart="1" departLane="2" arrivalEdge="0"/>
+</routes>
