@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Generated with netconvert -n nodes.xml -e edges.xml -x connections.xml.
+     Nodes a, b and c lie at x=0, x=300 and x=500 with y=0.
+     The two-lane edge from a to b is connected from lane 1 to lane 0 of b to c.
+     Rename the first edge and its references to mąka in the generated network. -->
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,0.00" origBoundary="0.00,0.00,500.00,0.00" projParameter="!"/>
+
+    <edge id=":b_0" function="internal">
+        <lane id=":b_0_0" index="0" speed="13.89" length="8.00" shape="296.00,-1.60 304.00,-1.60"/>
+    </edge>
+
+    <edge id="downstream" from="b" to="c" priority="-1">
+        <lane id="downstream_0" index="0" speed="13.89" length="196.00" shape="304.00,-1.60 500.00,-1.60"/>
+    </edge>
+    <edge id="mąka" from="a" to="b" priority="-1">
+        <lane id="mąka_0" index="0" speed="13.89" length="296.00" shape="0.00,-4.80 296.00,-4.80"/>
+        <lane id="mąka_1" index="1" speed="13.89" length="296.00" shape="0.00,-1.60 296.00,-1.60"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="b" type="priority" x="300.00" y="0.00" incLanes="mąka_0 mąka_1" intLanes=":b_0_0" shape="304.00,0.00 304.00,-3.20 300.97,-4.03 299.03,-5.57 297.79,-6.16 296.00,-6.40 296.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="c" type="dead_end" x="500.00" y="0.00" incLanes="downstream_0" intLanes="" shape="500.00,-3.20 500.00,0.00"/>
+
+    <connection from="mąka" to="downstream" fromLane="1" toLane="0" via=":b_0_0" dir="s" state="M"/>
+
+    <connection from=":b_0" to="downstream" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
