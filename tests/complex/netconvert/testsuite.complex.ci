@@ -18,6 +18,7 @@ matsim_roundtrip
 opendrive_roundtrip
 
 plain_roundtrip
+plain_exclusive_lanes
 
 # explicit scalar grade on edges
 edge_grade

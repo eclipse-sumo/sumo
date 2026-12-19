@@ -1,0 +1,19 @@
+<osm version="0.6" generator="SUMO testing">
+    <node id="1" lat="47.0" lon="8.0"/>
+    <node id="2" lat="47.0" lon="8.001"/>
+    <node id="3" lat="47.0" lon="8.002"/>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <tag k="highway" v="residential"/>
+        <tag k="sidewalk" v="left"/>
+        <tag k="cycleway:left" v="lane"/>
+    </way>
+    <way id="200">
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <tag k="highway" v="residential"/>
+        <tag k="sidewalk" v="left"/>
+        <tag k="cycleway:left" v="lane"/>
+    </way>
+</osm>

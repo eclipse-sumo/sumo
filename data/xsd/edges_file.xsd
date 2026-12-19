@@ -24,6 +24,7 @@
                 </xsd:restriction>
             </xsd:simpleType>
         </xsd:attribute>
+        <xsd:attribute name="inferTypeLanes" type="boolType" use="optional" default="true"/>
     </xsd:complexType>
 
     <xsd:complexType name="edgeType">
