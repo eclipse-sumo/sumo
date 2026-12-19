@@ -50,6 +50,7 @@ personinfos:personinfos.xml
 statistic:statistic.xml
 stopinfos:stopinfos.xml
 collisions:collisions.xml
+teleports:teleports.xml
 vtypeprobe:vtypeprobe.xml
 personroutes:personroutes.xml
 vehroutes:vehroutes.xml
@@ -165,6 +166,7 @@ personinfos:<!--{[->]}-->
 statistic:<!--{[->]}-->
 stopinfos:<!--{[->]}-->
 collisions:<!--{[->]}-->
+teleports:<!--{[->]}-->
 tripinfosPrefix:<!--{[->]}-->
 tripinfosSuffix:<!--{[->]}-->
 tripinfosPrefixSuffix:<!--{[->]}-->

@@ -324,6 +324,9 @@
         <!-- Write collision information into FILE -->
         <collision-output value="" type="FILE"/>
 
+        <!-- Write vehicle teleport information into FILE -->
+        <teleport-output value="" type="FILE"/>
+
         <!-- Write aggregated traffic statistics for all edges into FILE -->
         <edgedata-output value="" type="FILE"/>
 
