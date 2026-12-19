@@ -1,0 +1,3 @@
+<routes>
+    <vehicle id="shared" depart="0"><route edges="EC"/></vehicle>
+</routes>

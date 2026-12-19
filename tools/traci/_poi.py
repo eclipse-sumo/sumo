@@ -143,6 +143,14 @@ class PoiDomain(Domain):
         """
         self._setCmd(tc.REMOVE, poiID, "i", layer)
 
+    def getHighlightIDs(self, poiID):
+        """Return the active highlight polygon IDs in highlight type order."""
+        return self._getUniversal(tc.VAR_HIGHLIGHT, poiID)
+
+    def removeHighlight(self, poiID, type=-1):
+        """Remove one highlight type (0 to 255), or all types with -1."""
+        self._setCmd(tc.VAR_HIGHLIGHT, poiID, "i", type)
+
     def highlight(self, poiID, color=(255, 0, 0, 255), size=-1, alphaMax=-1, duration=-1, type=0):
         """ highlight(string, color, float, ubyte) -> void
             Adds a circle of the given color highlighting the poi.
@@ -159,7 +167,7 @@ class PoiDomain(Domain):
             raise TraCIException("poi.highlight(): duration>0 requires alphaMax>0")
         if alphaMax > 0 and duration <= 0:
             raise TraCIException("poi.highlight(): alphaMax>0 requires duration>0")
-        if alphaMax > 0:
-            self._setCmd(tc.VAR_HIGHLIGHT, poiID, "tcdBdB", 5, color, size, alphaMax, duration, type)
+        if alphaMax > 0 or type != 0:
+            self._setCmd(tc.VAR_HIGHLIGHT, poiID, "tcdBdB", 5, color, size, max(0, alphaMax), duration, type)
         else:
             self._setCmd(tc.VAR_HIGHLIGHT, poiID, "tcd", 2, color, size)

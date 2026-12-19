@@ -67,6 +67,8 @@ public:
                     const std::string& poiType = "", int layer = 0, const std::string& imgFile = "",
                     double width = 1, double height = 1, double angle = 0, const std::string& icon = "");
     static bool remove(const std::string& poiID, int layer = 0);
+    static std::vector<std::string> getHighlightIDs(const std::string& poiID);
+    static void removeHighlight(const std::string& poiID, int type = -1);
     static void highlight(const std::string& poiID, const libsumo::TraCIColor& col = libsumo::TraCIColor(255, 0, 0, 255),
                           double size = -1, const int alphaMax = -1, const double duration = -1, const int type = 0);
 

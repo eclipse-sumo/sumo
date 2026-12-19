@@ -184,6 +184,23 @@ POI::remove(const std::string& poiID, int /* layer */) {
 }
 
 
+std::vector<std::string>
+POI::getHighlightIDs(const std::string& poiID) {
+    getPoI(poiID);
+    return MSNet::getInstance()->getShapeContainer().getHighlightIDs(SUMO_TAG_POI, poiID);
+}
+
+
+void
+POI::removeHighlight(const std::string& poiID, int type) {
+    getPoI(poiID);
+    if (type < -1 || type > 255) {
+        throw TraCIException("Highlight type must be -1 or an integer from 0 to 255.");
+    }
+    MSNet::getInstance()->getShapeContainer().removeHighlights(SUMO_TAG_POI, poiID, type);
+}
+
+
 void
 POI::highlight(const std::string& poiID, const TraCIColor& col, double size, const int alphaMax, const double duration, const int type) {
     // NOTE: Code is duplicated in large parts in Vehicle.cpp
@@ -220,7 +237,7 @@ POI::highlight(const std::string& poiID, const TraCIColor& col, double size, con
         lyr += (type + 1) / 257.;
     }
     // Make Polygon
-    Polygon::addHighlightPolygon(poiID, type, polyID, circle, col, true, "highlight", (int)lyr, lw);
+    Polygon::addHighlightPolygon(poiID, type, polyID, circle, col, true, "highlight", (int)lyr, lw, true);
 
     // Animation time line
     double maxAttack = 1.0; // maximal fade-in time
@@ -234,7 +251,9 @@ POI::highlight(const std::string& poiID, const TraCIColor& col, double size, con
         alphaSpan = {0., (double) alphaMax, ((double) alphaMax) / 3., 0.};
     }
     // Attach dynamics
-    Polygon::addDynamics(polyID, "", timeSpan, alphaSpan, false, false);
+    if (!timeSpan.empty()) {
+        Polygon::addDynamics(polyID, "", timeSpan, alphaSpan, false, false);
+    }
 }
 
 
@@ -299,6 +318,8 @@ POI::handleVariable(const std::string& objID, const int variable, VariableWrappe
             return wrapper->wrapStringList(objID, variable, getIDList());
         case ID_COUNT:
             return wrapper->wrapInt(objID, variable, getIDCount());
+        case VAR_HIGHLIGHT:
+            return wrapper->wrapStringList(objID, variable, getHighlightIDs(objID));
         case VAR_TYPE:
             return wrapper->wrapString(objID, variable, getType(objID));
         case VAR_COLOR:

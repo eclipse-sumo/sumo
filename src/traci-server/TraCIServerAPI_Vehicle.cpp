@@ -554,7 +554,15 @@ TraCIServerAPI_Vehicle::processSet(TraCIServer& server, tcpip::Storage& inputSto
             }
             break;
             case libsumo::VAR_HIGHLIGHT: {
-                const int parameterCount = StoHelp::readCompound(inputStorage, -1, "A compound object is needed for highlighting an object.");
+                const int dataType = inputStorage.readUnsignedByte();
+                if (dataType == libsumo::TYPE_INTEGER) {
+                    libsumo::Vehicle::removeHighlight(id, inputStorage.readInt());
+                    break;
+                }
+                if (dataType != libsumo::TYPE_COMPOUND) {
+                    throw libsumo::TraCIException("A compound object is needed for highlighting an object.");
+                }
+                const int parameterCount = inputStorage.readInt();
                 if (parameterCount > 5) {
                     return server.writeErrorStatusCmd(libsumo::CMD_SET_VEHICLE_VARIABLE, "Highlighting an object needs zero to five parameters.", outputStorage);
                 }

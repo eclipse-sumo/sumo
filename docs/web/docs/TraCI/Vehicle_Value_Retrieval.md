@@ -26,6 +26,7 @@ next stops (0x73).
 | -------- | --------- | ----------- | ------------------------------------------------------------ |
 | id list (0x00) | stringList | Returns a list of ids of all vehicles currently running within the scenario (the given vehicle ID is ignored) | [getIDList](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getIDList) |
 | count (0x01) | int | Returns the number of vehicles currently running within the scenario (the given vehicle ID is ignored) | [getIDCount](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getIDCount) |
+| highlight polygons (0x6c) | stringList | Returns the active highlight polygon IDs in ascending highlight type order. | [getHighlightIDs](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getHighlightIDs) |
 | speed (0x40) | double | Returns the speed of the named vehicle within the last step [m/s]; error value: -2^30 | [getSpeed](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getSpeed) |
 | lateral speed (0x32) | double | Returns the lateral speed of the named vehicle within the last step [m/s]; error value: -2^30 | [getLateralSpeed](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getLateralSpeed) |
 | acceleration (0x72) | double | Returns the acceleration in the previous time step [m/s^2] | [getAcceleration](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getAcceleration) |

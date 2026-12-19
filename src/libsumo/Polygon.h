@@ -66,7 +66,7 @@ public:
 #ifndef LIBTRACI
 #ifndef SWIG
     // currently only used as a Helper function by POI and Vehicle, not part of the public API (and the clients)
-    static void addHighlightPolygon(const std::string& objectID, const int type, const std::string& polygonID, const libsumo::TraCIPositionVector& shape, const libsumo::TraCIColor& color, bool fill, const std::string& polygonType, int layer, double lineWidth);
+    static void addHighlightPolygon(const std::string& objectID, const int type, const std::string& polygonID, const libsumo::TraCIPositionVector& shape, const libsumo::TraCIColor& color, bool fill, const std::string& polygonType, int layer, double lineWidth, bool isPOI = false);
 
     /** @brief Returns a tree filled with polygon instances
      * @return The rtree of polygons

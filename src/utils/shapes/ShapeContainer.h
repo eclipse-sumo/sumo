@@ -26,6 +26,7 @@
 #include <map>
 #include <memory>
 #include <utils/common/NamedObjectCont.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "PointOfInterest.h"
 #include "SUMOPolygon.h"
 
@@ -170,8 +171,11 @@ public:
     /// @brief Remove all tracking polygons for the given object
     virtual void removeTrackers(std::string objectID);
 
-    /// @brief register highlight of the specified type if the given id
-    virtual void registerHighlight(const std::string& objectID, const int type, const std::string& polygonID);
+    /// @brief Register a highlight, replacing the previous polygon of the same type.
+    void registerHighlight(SumoXMLTag domain, const std::string& objectID, int type, const std::string& polygonID);
+    /// @brief Return active polygon IDs in highlight type order. A type of -1 selects all.
+    std::vector<std::string> getHighlightIDs(SumoXMLTag domain, const std::string& objectID, int type = -1) const;
+    void removeHighlights(SumoXMLTag domain, const std::string& objectID, int type = -1, bool useLock = true);
 
     /** @brief Remove all dynamics before quick-loading state */
     void clearState();
@@ -192,15 +196,6 @@ protected:
     */
     virtual void cleanupPolygonDynamics(const std::string& id);
 
-    /// @name Management of highlights. For each type, only one highlight can be active,
-    /// @see myHighlightPolygons, myHighlightedObjects
-    /// @{
-    /// @brief Remove any previously added highlight polygon of the specified type
-    /// @param[out] toRemove will hold the id of any polygon that was highlighting the given object
-    virtual void clearHighlight(const std::string& objectID, const int type, std::string& toRemove);
-    /// @brief Clears all highlight information from the maps when the object leaves the net
-    ///        (Highlight polygons and dynamics are removed via removeTrackers())
-    virtual void clearHighlights(const std::string& objectID, SUMOPolygon* p);
     /// @}
 
 protected:
@@ -211,9 +206,10 @@ protected:
     std::map<std::string, PolygonDynamics*> myPolygonDynamics;
 
     /// @brief maps objects to a map of highlight types to highlighting polygons
-    std::map<std::string, std::map<int, std::string> > myHighlightPolygons;
+    using HighlightOwner = std::pair<SumoXMLTag, std::string>;
+    std::map<HighlightOwner, std::map<int, std::string> > myHighlightPolygons;
     /// @brief inverse map to myHighlightPolygons saves the highlighted object for each polygon
-    std::map<std::string, std::string> myHighlightedObjects;
+    std::map<std::string, std::pair<HighlightOwner, int> > myHighlightedObjects;
 
     /// @brief Information about tracked objects
     /// @note  Maps tracked object IDs to set of polygons, which are tracking the object.

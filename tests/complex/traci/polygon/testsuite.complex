@@ -6,3 +6,6 @@ polygon_dynamics
 
 # add polygon with more than 255 points
 add_large
+
+# Query and remove active vehicle and POI highlights
+manage_highlights
