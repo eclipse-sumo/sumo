@@ -28,6 +28,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from functools import lru_cache
 from tempfile import TemporaryDirectory
+import xml.etree.ElementTree as ET
 import pyproj
 import math
 import re
@@ -49,6 +50,7 @@ NETCONVERT = sumolib.checkBinary('netconvert')
 SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
+ELECTRIFICATION_TYPES = {"overhead", "3rdRail", "sideRail"}
 MARKER_STYLES = {
     "switch":             ("128,128,128", 1,   11.4),
     "crossing":           ("160,128,128", 1,   10.4),
@@ -913,6 +915,36 @@ def isBufferStop(pos, track):
     return False
 
 
+def readElectrification(track, beginPos, endPos):
+    if not track.trackElements or not track.trackElements[0].electrificationChanges:
+        return []
+    records = {}
+    for change in track.trackElements[0].electrificationChanges[0].electrificationChange or []:
+        try:
+            pos = float(change.pos)
+        except (TypeError, ValueError):
+            continue
+        if change.id is not None and beginPos <= pos < endPos:
+            records.setdefault(pos, (change.id, change.type in ELECTRIFICATION_TYPES))
+    transitions = []
+    electrified = False
+    for pos, (changeID, state) in sorted(records.items()):
+        if state != electrified:
+            transitions.append((pos, changeID, state))
+            electrified = state
+    return transitions
+
+
+def collectElectricEdges(electricEdges, electrification, edgeStarts, down):
+    positions = [change[0] for change in electrification]
+    # The new state lies towards increasing track position at each change.
+    search = bisect_left if down else bisect_right
+    for edgeID, pos in edgeStarts:
+        index = search(positions, pos) - 1
+        if index >= 0 and electrification[index][2]:
+            electricEdges.add(edgeID)
+
+
 def writeParam(f, key, value):
     """write a param element unless the value is missing"""
     if value is not None:
@@ -920,7 +952,7 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf, elementNames, crossingRoadNodes):
+               speedChanges, splitIdOf, elementNames, crossingRoadNodes, electrification):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -962,6 +994,9 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
         for suffix, pos in (("from", a), ("to", b)):
             if pos != beginPos and pos != endPos:
                 splits.append((pos, "%s_closed%s_%s" % (track.id, i, suffix), ""))
+
+    # split where electric access changes in the track interior
+    splits.extend((pos, changeID, "") for pos, changeID, _ in electrification if pos > beginPos)
 
     # split at speedChanges (the speed per direction is written later, see getSpeedAttr)
     if (track.trackElements and track.trackElements[0].speedChanges
@@ -1565,6 +1600,7 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        electricEdges = set()
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
 
@@ -1725,10 +1761,11 @@ def main(options):
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
+                electrification = readElectrification(track, startOffset, endOffset)
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes)
+                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes, electrification)
                     if useGeo and not needsRoadElevations and any(
                             sId in crossingRoadNodes for _, sId, _, _ in splits):
                         needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
@@ -1790,6 +1827,7 @@ def main(options):
 
                     idBefore = track.id
                     pieceStart = 0
+                    edgeStarts = [(track.id, startOffset)]
                     upPieces = [(0, track.id)]
                     for splitPos, sId, attrs, ids in splits:
                         pos = splitPos - startOffset  # position on the edge
@@ -1805,6 +1843,8 @@ def main(options):
                         splitAttrs = (attrs + getSpeedAttr(speedChanges['up'], splitPos, False, track.id)
                                       + getDistanceAttr(forwardMileage.get(splitPos)))
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, pos, idAfterAttr, splitAttrs))
+                        if electrification and 0 < pos < length:
+                            edgeStarts.append((idAfter, splitPos))
                         if signalDir.get(sId) == "down":
                             if pos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -1820,6 +1860,8 @@ def main(options):
                                 removedEdges.add(idBefore)
                             pieceStart = pos
                             idBefore = idAfter
+                    if electrification:
+                        collectElectricEdges(electricEdges, electrification, edgeStarts, False)
 
                     if isClosed(closures, startOffset, pieceStart, length):
                         removedEdges.add(idBefore)
@@ -1845,7 +1887,8 @@ def main(options):
                                getStartSpeedAttr(options, speedChanges['down'], startOffset + length, True, trackSpeeds,
                                                  (track.id, 'down'), nID)))
 
-                    idBefore = "-" + track.id
+                    idBefore = nID
+                    edgeStarts = [(nID, endOffset)]
                     pieceStart = 0
                     downPieces = [(0, nID)]
                     for splitPos, sId, attrs, ids in reversed(splits):
@@ -1862,6 +1905,8 @@ def main(options):
                         splitAttrs = (attrs + getSpeedAttr(speedChanges['down'], splitPos, True, nID)
                                       + getDistanceAttr(backwardMileage.get(-splitPos)))
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, nPos, idAfterAttr, splitAttrs))
+                        if electrification and 0 < nPos < length:
+                            edgeStarts.append((idAfter, splitPos))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
                                 # No split. figure out upstream edges(s) later
@@ -1877,6 +1922,8 @@ def main(options):
                                 removedEdges.add(idBefore)
                             pieceStart = nPos
                             idBefore = idAfter
+                    if electrification:
+                        collectElectricEdges(electricEdges, electrification, edgeStarts, True)
 
                     if isClosed(closures, startOffset, 0, length - pieceStart):
                         removedEdges.add(idBefore)
@@ -2119,21 +2166,39 @@ def main(options):
     if removedEdges:
         # edges created by splits can only be removed after loading the network
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
+        # Netconvert removes these edges before loading the metadata patch.
+        electricEdges.difference_update(removedEdges)
+    if buildStatus == 0 and options.bidi and electricEdges:
+        # A generated reverse edge shares its track's power supply. Authored edges already have a section assignment.
+        electricEdges.update({
+            edge.id for edge in parse_fast(netTmp, "edge", ["id", "bidi"], optional=True)
+            if edge.bidi in electricEdges and edge.id not in origTrack and edge.id not in removedEdges
+        })
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
     roadElevations = {}
     if buildStatus == 0 and crossingRoadNodes:
         # Use the actual height of each split junction after netconvert places it on the rail shape.
         roadElevations = getCrossingRoadElevations(netTmp, crossingRoadNodes)
-    if roadElevations:
+    if electricEdges or roadElevations:
         with TemporaryDirectory() as tmpDir:
-            nodePatch = os.path.join(tmpDir, "crossing-roads.nod.xml")
-            with sumolib.openz(nodePatch, 'w') as patchFile:
-                sumolib.writeXMLHeader(patchFile, root="nodes")
-                for nodeID, z in roadElevations.items():
-                    patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
-                patchFile.write("</nodes>\n")
-            subprocess.call(args2 + ["-n", nodePatch])
+            if electricEdges:
+                # Plain XML splits do not assign permissions to the resulting sections.
+                edges = ET.Element("edges")
+                for edgeID in sorted(electricEdges):
+                    ET.SubElement(edges, "edge", id=edgeID, allow="rail rail_electric")
+                permissionsFile = os.path.join(tmpDir, "electrification.edg.xml")
+                ET.ElementTree(edges).write(permissionsFile, encoding="utf-8", xml_declaration=True)
+                args2 += ["-e", permissionsFile]
+            if roadElevations:
+                nodePatch = os.path.join(tmpDir, "crossing-roads.nod.xml")
+                with sumolib.openz(nodePatch, 'w') as patchFile:
+                    sumolib.writeXMLHeader(patchFile, root="nodes")
+                    for nodeID, z in roadElevations.items():
+                        patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
+                    patchFile.write("</nodes>\n")
+                args2 += ["-n", nodePatch]
+            subprocess.call(args2)
     else:
         subprocess.call(args2)
 
