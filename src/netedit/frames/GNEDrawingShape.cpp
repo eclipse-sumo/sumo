@@ -58,7 +58,7 @@ GNEDrawingShape::GNEDrawingShape(GNEFrame* frameParent) :
             << "- " << TL("'Start drawing' or ENTER to create a shape.") << "\n"
             << "- " << TL("'Stop drawing' or ENTER to finish shape creation.") << "\n"
             << "- " << TL("'Abort drawing' or ESC to abort shape creation.") << "\n"
-            << "- " << TL("'Shift + Click' to remove the last inserted point.");
+            << "- " << TL("Backspace or Shift + Click to remove the last inserted point.");
     myInformationLabel = new MFXDynamicLabel(getCollapsableFrame(), information.str().c_str(), 0, GUIDesignLabelFrameInformation);
     // disable stop and abort functions as init
     myStopDrawingButton->disable();
@@ -139,6 +139,7 @@ void
 GNEDrawingShape::removeLastPoint() {
     if (myTemporalShape.size() > 1) {
         myTemporalShape.pop_back();
+        myFrameParent->getViewNet()->updateViewNet();
     }
 }
 

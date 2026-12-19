@@ -32,9 +32,13 @@ netedit.changeMode("shape")
 netedit.changeElement("shapeFrame", "poly")
 
 # create open line polygon (area 0)
-netedit.createLineShape(referencePosition, netedit.positions.elements.additionals.shapeA,
-                        netedit.attrs.shape.size,
-                        netedit.attrs.shape.size, False)
+netedit.focusOnFrame()
+netedit.typeKey("enter")
+netedit.leftClick(referencePosition, netedit.positions.elements.additionals.shapeA)
+netedit.leftClick(referencePosition, netedit.positions.elements.additionals.shapeB)
+netedit.typeKey("backspace")
+netedit.leftClickOffset(referencePosition, netedit.positions.elements.additionals.shapeA, -100, -100)
+netedit.typeKey("enter")
 
 # Check undo redo
 netedit.checkUndoRedo(referencePosition)
