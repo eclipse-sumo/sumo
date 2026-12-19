@@ -96,6 +96,11 @@ protected:
     /// Ends the processing of a vehicle
     void closeVehicle();
 
+    /// @brief returns time offset applied when loading state
+    SUMOTime getStateOffset() const override {
+        return myOffset;
+    }
+
 private:
     /// @brief offset
     const SUMOTime myOffset;

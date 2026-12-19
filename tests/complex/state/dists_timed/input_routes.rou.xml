@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r1" edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    <vType id="v1" accel="1.8" decel="4.5" sigma="0" length="3" minGap="2" maxSpeed="10"/>
+    <vType id="v2" accel="2.8" decel="4.5" sigma="0" length="5" minGap="2" maxSpeed="10"/>
+    <vType id="v3" accel="2.0" decel="4.5" sigma="0" length="4" minGap="2" maxSpeed="10"/>
+    <vTypeDistribution id="daily" vTypes="v3">
+        <interval begin="0" end="25" vTypes="v1" probabilities="1"/>
+        <interval begin="25" end="45" vTypes="v2" probabilities="1"/>
+    </vTypeDistribution>
+    <flow id="f" begin="0" period="10" end="60" departSpeed="avg" route="r1" type="daily"/>
+</routes>

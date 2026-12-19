@@ -72,6 +72,10 @@ RORouteHandler::RORouteHandler(RONet& net, const std::string& file,
     myUnsortedInput(OptionsCont::getOptions().exists("unsorted-input") && OptionsCont::getOptions().getBool("unsorted-input")),
     myWriteFlows(OptionsCont::getOptions().exists("keep-flows") && OptionsCont::getOptions().getBool("keep-flows")),
     myCurrentVTypeDistribution(nullptr),
+    myCurrentVTypeDistributionInterval(nullptr),
+    myInVTypeDistributionInterval(false),
+    myCurrentVTypeDistIntervalBegin(SUMOTime_MIN),
+    myCurrentVTypeDistIntervalEnd(SUMOTime_MAX),
     myCurrentAlternatives(nullptr),
     myUseTaz(OptionsCont::getOptions().getBool("with-taz")),
     myWriteJunctions(OptionsCont::getOptions().exists("write-trips")
@@ -83,6 +87,8 @@ RORouteHandler::RORouteHandler(RONet& net, const std::string& file,
 
 RORouteHandler::~RORouteHandler() {
     delete myCurrentAlternatives;
+    delete myCurrentVTypeDistributionInterval;
+    delete myCurrentVTypeDistribution;
 }
 
 
@@ -112,7 +118,7 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
         useTaz = false;
     }
     SUMOVehicleClass vClass = SVC_PASSENGER;
-    if (!myNet.getVTypeDistribution(myVehicleParameter->vtypeid)) {
+    if (!myNet.hasVTypeDistribution(myVehicleParameter->vtypeid)) {
         SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid);
         if (type != nullptr) {
             vClass = type->vehicleClass;
@@ -285,30 +291,30 @@ RORouteHandler::myStartElement(int element,
 
 
 void
-RORouteHandler::openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) {
+RORouteHandler::parseVTypeDistributionMembers(const SUMOSAXAttributes& attrs, RandomDistributor<SUMOVTypeParameter*>* dist) {
     bool ok = true;
-    myCurrentVTypeDistributionID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
-    if (ok) {
-        myCurrentVTypeDistribution = new RandomDistributor<SUMOVTypeParameter*>();
-        if (attrs.hasAttribute(SUMO_ATTR_VTYPES)) {
-            std::vector<double> probs;
-            if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
-                StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_PROBS, myCurrentVTypeDistributionID.c_str(), ok));
-                while (st.hasNext()) {
-                    probs.push_back(StringUtils::toDoubleSecure(st.next(), 1.0));
-                }
-            }
-            const std::string vTypes = attrs.get<std::string>(SUMO_ATTR_VTYPES, myCurrentVTypeDistributionID.c_str(), ok);
-            StringTokenizer st(vTypes);
-            int probIndex = 0;
+    if (attrs.hasAttribute(SUMO_ATTR_VTYPES)) {
+        std::vector<double> probs;
+        if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
+            StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_PROBS, myCurrentVTypeDistributionID.c_str(), ok));
             while (st.hasNext()) {
-                const std::string typeID = st.next();
-                const RandomDistributor<SUMOVTypeParameter*>* const dist = myNet.getVTypeDistribution(typeID);
-                if (dist != nullptr) {
-                    const double distProb = ((int)probs.size() > probIndex ? probs[probIndex] : 1.) / dist->getOverallProb();
-                    std::vector<double>::const_iterator probIt = dist->getProbs().begin();
-                    for (SUMOVTypeParameter* const type : dist->getVals()) {
-                        myCurrentVTypeDistribution->add(type, distProb * *probIt);
+                probs.push_back(StringUtils::toDoubleSecure(st.next(), 1.0));
+            }
+        }
+        const std::string vTypes = attrs.get<std::string>(SUMO_ATTR_VTYPES, myCurrentVTypeDistributionID.c_str(), ok);
+        StringTokenizer st(vTypes);
+        int probIndex = 0;
+        while (st.hasNext()) {
+            const std::string typeID = st.next();
+            if (myNet.isTimedVTypeDistribution(typeID)) {
+                myErrorOutput->inform(TLF("Time-varying vTypeDistribution '%' cannot be referenced inside vTypeDistribution '%'.", typeID, myCurrentVTypeDistributionID));
+            } else {
+                const RandomDistributor<SUMOVTypeParameter*>* const refDist = myNet.getVTypeDistribution(typeID);
+                if (refDist != nullptr) {
+                    const double distProb = ((int)probs.size() > probIndex ? probs[probIndex] : 1.) / refDist->getOverallProb();
+                    std::vector<double>::const_iterator probIt = refDist->getProbs().begin();
+                    for (SUMOVTypeParameter* const type : refDist->getVals()) {
+                        dist->add(type, distProb * *probIt);
                         probIt++;
                     }
                 } else {
@@ -317,16 +323,68 @@ RORouteHandler::openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) {
                         myErrorOutput->inform("Unknown vehicle type '" + typeID + "' in distribution '" + myCurrentVTypeDistributionID + "'.");
                     } else {
                         const double prob = ((int)probs.size() > probIndex ? probs[probIndex] : type->defaultProbability);
-                        myCurrentVTypeDistribution->add(type, prob);
+                        dist->add(type, prob);
                     }
                 }
-                probIndex++;
             }
-            if (probs.size() > 0 && probIndex != (int)probs.size()) {
-                WRITE_WARNING("Got " + toString(probs.size()) + " probabilities for " + toString(probIndex) +
-                              " types in vTypeDistribution '" + myCurrentVTypeDistributionID + "'");
-            }
+            probIndex++;
         }
+        if (probs.size() > 0 && probIndex != (int)probs.size()) {
+            WRITE_WARNING("Got " + toString(probs.size()) + " probabilities for " + toString(probIndex) +
+                          " types in vTypeDistribution '" + myCurrentVTypeDistributionID + "'");
+        }
+    }
+}
+
+
+void
+RORouteHandler::openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    myCurrentVTypeDistributionID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    myCurrentVTypeDistributionIntervals.clear();
+    if (ok) {
+        myCurrentVTypeDistribution = new RandomDistributor<SUMOVTypeParameter*>();
+        parseVTypeDistributionMembers(attrs, myCurrentVTypeDistribution);
+    }
+}
+
+
+void
+RORouteHandler::openVehicleTypeDistributionInterval(const SUMOSAXAttributes& attrs) {
+    if (myCurrentVTypeDistribution == nullptr) {
+        return;
+    }
+    myInVTypeDistributionInterval = true;
+    bool ok = true;
+    myCurrentVTypeDistIntervalBegin = attrs.getOptSUMOTimeReporting(SUMO_ATTR_BEGIN, myCurrentVTypeDistributionID.c_str(), ok, SUMOTime_MIN);
+    myCurrentVTypeDistIntervalEnd = attrs.getOptSUMOTimeReporting(SUMO_ATTR_END, myCurrentVTypeDistributionID.c_str(), ok, SUMOTime_MAX);
+    if (!ok) {
+        myErrorOutput->inform(TLF("Invalid interval bounds in vTypeDistribution '%'.", myCurrentVTypeDistributionID));
+        return;
+    }
+    if (myCurrentVTypeDistIntervalBegin >= myCurrentVTypeDistIntervalEnd) {
+        myErrorOutput->inform(TLF("Interval end % is not after begin % in vTypeDistribution '%'.",
+                                  time2string(myCurrentVTypeDistIntervalEnd),
+                                  time2string(myCurrentVTypeDistIntervalBegin),
+                                  myCurrentVTypeDistributionID));
+        return;
+    }
+    myCurrentVTypeDistributionInterval = new RandomDistributor<SUMOVTypeParameter*>();
+    parseVTypeDistributionMembers(attrs, myCurrentVTypeDistributionInterval);
+}
+
+
+void
+RORouteHandler::closeVehicleTypeDistributionInterval() {
+    myInVTypeDistributionInterval = false;
+    if (myCurrentVTypeDistributionInterval != nullptr) {
+        if (myCurrentVTypeDistributionInterval->getOverallProb() == 0) {
+            myErrorOutput->inform(TLF("Empty interval in vTypeDistribution '%'.", myCurrentVTypeDistributionID));
+        } else {
+            myCurrentVTypeDistributionIntervals.push_back({myCurrentVTypeDistIntervalBegin, myCurrentVTypeDistIntervalEnd, *myCurrentVTypeDistributionInterval});
+        }
+        delete myCurrentVTypeDistributionInterval;
+        myCurrentVTypeDistributionInterval = nullptr;
     }
 }
 
@@ -334,14 +392,32 @@ RORouteHandler::openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) {
 void
 RORouteHandler::closeVehicleTypeDistribution() {
     if (myCurrentVTypeDistribution != nullptr) {
-        if (myCurrentVTypeDistribution->getOverallProb() == 0) {
+        if (myCurrentVTypeDistribution->getOverallProb() == 0 && myCurrentVTypeDistributionIntervals.empty()) {
             delete myCurrentVTypeDistribution;
             myErrorOutput->inform("Vehicle type distribution '" + myCurrentVTypeDistributionID + "' is empty.");
-        } else if (!myNet.addVTypeDistribution(myCurrentVTypeDistributionID, myCurrentVTypeDistribution)) {
-            delete myCurrentVTypeDistribution;
-            myErrorOutput->inform("Another vehicle type (or distribution) with the id '" + myCurrentVTypeDistributionID + "' exists.");
+        } else {
+            bool overlap = false;
+            if (!myCurrentVTypeDistributionIntervals.empty()) {
+                std::stable_sort(myCurrentVTypeDistributionIntervals.begin(), myCurrentVTypeDistributionIntervals.end(),
+                                 [](const TimedDistribution<SUMOVTypeParameter*>& a, const TimedDistribution<SUMOVTypeParameter*>& b) {
+                                     return a.begin < b.begin;
+                                 });
+                for (int i = 1; i < (int)myCurrentVTypeDistributionIntervals.size(); i++) {
+                    if (myCurrentVTypeDistributionIntervals[i].begin < myCurrentVTypeDistributionIntervals[i - 1].end) {
+                        myErrorOutput->inform(TLF("Overlapping intervals in vTypeDistribution '%'.", myCurrentVTypeDistributionID));
+                        overlap = true;
+                        break;
+                    }
+                }
+            }
+            if (overlap) {
+                delete myCurrentVTypeDistribution;
+            } else if (!myNet.addVTypeDistribution(myCurrentVTypeDistributionID, myCurrentVTypeDistribution, myCurrentVTypeDistributionIntervals)) {
+                myErrorOutput->inform("Another vehicle type (or distribution) with the id '" + myCurrentVTypeDistributionID + "' exists.");
+            }
         }
         myCurrentVTypeDistribution = nullptr;
+        myCurrentVTypeDistributionIntervals.clear();
     }
 }
 
@@ -395,7 +471,8 @@ RORouteHandler::openRoute(const SUMOSAXAttributes& attrs) {
     if (myActiveRouteRepeat > 0) {
         SUMOVehicleClass vClass = SVC_IGNORING;
         if (myVehicleParameter != nullptr) {
-            SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid);
+            const SUMOTime departTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
+            SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid, departTime);
             if (type != nullptr) {
                 vClass = type->vehicleClass;
             }
@@ -636,7 +713,8 @@ RORouteHandler::closeVehicle() {
         return;
     }
     // get vehicle type
-    SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid);
+    const SUMOTime departTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
+    SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid, departTime);
     if (type == nullptr) {
         myErrorOutput->inform("The vehicle type '" + myVehicleParameter->vtypeid + "' for vehicle '" + myVehicleParameter->id + "' is not known.");
         type = myNet.getVehicleTypeSecure(DEFAULT_VTYPE_ID);
@@ -676,29 +754,39 @@ RORouteHandler::closeVehicle() {
 
 void
 RORouteHandler::closeVType() {
+    bool added = true;
     if (myCurrentVTypeRef.empty()) {
-        myNet.addVehicleType(myCurrentVType);
-        if (OptionsCont::getOptions().isSet("restriction-params")) {
+        added = myNet.addVehicleType(myCurrentVType);
+        if (added && OptionsCont::getOptions().isSet("restriction-params")) {
             const std::vector<std::string> paramKeys = OptionsCont::getOptions().getStringVector("restriction-params");
             myCurrentVType->cacheParamRestrictions(paramKeys);
         }
     }
-    if (myCurrentVTypeDistribution != nullptr) {
+    RandomDistributor<SUMOVTypeParameter*>* targetDist = myInVTypeDistributionInterval ? myCurrentVTypeDistributionInterval : myCurrentVTypeDistribution;
+    if (targetDist != nullptr) {
         if (myCurrentVTypeRef.empty()) {
-            myCurrentVTypeDistribution->add(myCurrentVType, myCurrentVType->defaultProbability);
+            if (added) {
+                targetDist->add(myCurrentVType, myCurrentVType->defaultProbability);
+            }
+        } else if (myNet.isTimedVTypeDistribution(myCurrentVTypeRef)) {
+            myErrorOutput->inform(TLF("Time-varying vTypeDistribution '%' cannot be referenced inside vTypeDistribution '%'.", myCurrentVTypeRef, myCurrentVTypeDistributionID));
         } else {
             const RandomDistributor<SUMOVTypeParameter*>* const dist = myNet.getVTypeDistribution(myCurrentVTypeRef);
             if (dist != nullptr) {
                 const double distProb = (myCurrentVTypeProbability >= 0 ? myCurrentVTypeProbability : 1) / dist->getOverallProb();
                 std::vector<double>::const_iterator probIt = dist->getProbs().begin();
                 for (SUMOVTypeParameter* const type : dist->getVals()) {
-                    myCurrentVTypeDistribution->add(type, distProb * *probIt);
+                    targetDist->add(type, distProb * *probIt);
                     probIt++;
                 }
             } else {
                 SUMOVTypeParameter* const type = myNet.getVehicleTypeSecure(myCurrentVTypeRef);
-                double probability = myCurrentVTypeProbability >= 0 ? myCurrentVTypeProbability : type->defaultProbability;
-                myCurrentVTypeDistribution->add(type, probability);
+                if (type == nullptr) {
+                    myErrorOutput->inform("Unknown vehicle type '" + myCurrentVTypeRef + "' in distribution '" + myCurrentVTypeDistributionID + "'.");
+                } else {
+                    double probability = myCurrentVTypeProbability >= 0 ? myCurrentVTypeProbability : type->defaultProbability;
+                    targetDist->add(type, probability);
+                }
             }
         }
     }
@@ -708,7 +796,8 @@ RORouteHandler::closeVType() {
 
 void
 RORouteHandler::closePerson() {
-    SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid);
+    const SUMOTime departTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
+    SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid, departTime);
     if (type == nullptr) {
         myErrorOutput->inform("The vehicle type '" + myVehicleParameter->vtypeid + "' for person '" + myVehicleParameter->id + "' is not known.");
         type = myNet.getVehicleTypeSecure(DEFAULT_PEDTYPE_ID);
@@ -735,7 +824,8 @@ RORouteHandler::closePerson() {
 void
 RORouteHandler::closePersonFlow() {
     std::string typeID = DEFAULT_PEDTYPE_ID;
-    if (myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid) == nullptr) {
+    if (!myNet.isTimedVTypeDistribution(myVehicleParameter->vtypeid)
+            && myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid) == nullptr) {
         myErrorOutput->inform("The vehicle type '" + myVehicleParameter->vtypeid + "' for personFlow '" + myVehicleParameter->id + "' is not known.");
     } else {
         typeID = myVehicleParameter->vtypeid;
@@ -802,7 +892,7 @@ RORouteHandler::addFlowPerson(const std::string& typeID, SUMOTime depart, const 
     SUMOVehicleParameter pars = *myVehicleParameter;
     pars.id = baseID + "." + toString(i);
     pars.depart = depart;
-    const SUMOVTypeParameter* const type = myNet.getVehicleTypeSecure(typeID);
+    const SUMOVTypeParameter* const type = myNet.getVehicleTypeSecure(typeID, depart);
     if (!myKeepVTypeDist) {
         pars.vtypeid = type->id;
     }
@@ -874,7 +964,8 @@ RORouteHandler::closeFlow() {
             return;
         }
     }
-    if (myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid) == nullptr) {
+    if (!myNet.isTimedVTypeDistribution(myVehicleParameter->vtypeid)
+            && myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid) == nullptr) {
         myErrorOutput->inform("The vehicle type '" + myVehicleParameter->vtypeid + "' for flow '" + myVehicleParameter->id + "' is not known.");
     }
     if (myVehicleParameter->routeid[0] == '!' && myNet.getRouteDef(myVehicleParameter->routeid) == nullptr) {
@@ -988,7 +1079,7 @@ RORouteHandler::addStop(const SUMOSAXAttributes& attrs) {
             positions.push_back(pos);
             ConstROEdgeVector geoEdges;
             SUMOVehicleClass vClass = SVC_PASSENGER;
-            if (!myNet.getVTypeDistribution(myVehicleParameter->vtypeid)) {
+            if (!myNet.hasVTypeDistribution(myVehicleParameter->vtypeid)) {
                 SUMOVTypeParameter* type = myNet.getVehicleTypeSecure(myVehicleParameter->vtypeid);
                 if (type != nullptr) {
                     vClass = type->vehicleClass;

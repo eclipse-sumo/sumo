@@ -408,7 +408,8 @@ public:
      * @param[in] vehTypeDistribution The vehicle type distribution to add
      * @return Whether the vehicle type could be added
      */
-    bool addVTypeDistribution(const std::string& id, RandomDistributor<MSVehicleType*>* vehTypeDistribution);
+    bool addVTypeDistribution(const std::string& id, RandomDistributor<MSVehicleType*>* vehTypeDistribution,
+                              const std::vector<TimedDistribution<MSVehicleType*>>& intervals = {});
 
 
     /** @brief Asks for existence of a vehicle type
@@ -430,12 +431,18 @@ public:
      */
     bool hasVTypeDistribution(const std::string& id) const;
 
+    /// @brief Returns whether the named vehicle type distribution varies over time
+    bool isTimedVTypeDistribution(const std::string& id) const;
+
 
     /** @brief Returns the named vehicle type or a sample from the named distribution
      * @param[in] id The id of the vehicle type to return. If left out, the default type is returned.
+     * @param[in] rng Optional random number generator used when sampling from a distribution
+     * @param[in] readOnly Whether lookup should avoid mutating replaceable default types
+     * @param[in] time Optional time for resolving time-varying distributions (defaults to current simulation time)
      * @return The named vehicle type, or nullptr if no such type exists
      */
-    MSVehicleType* getVType(const std::string& id = DEFAULT_VTYPE_ID, SumoRNG* rng = nullptr, bool readOnly = false);
+    MSVehicleType* getVType(const std::string& id = DEFAULT_VTYPE_ID, SumoRNG* rng = nullptr, bool readOnly = false, SUMOTime time = -1);
 
 
     /** @brief Inserts ids of all known vehicle types and vehicle type distributions to the given vector
@@ -449,8 +456,11 @@ public:
     */
     const std::set<std::string> getVTypeDistributionMembership(const std::string& id) const;
 
-    /// @brief return the vehicle type distribution with the given id
-    const RandomDistributor<MSVehicleType*>* getVTypeDistribution(const std::string& typeDistID) const;
+    /// @brief return the vehicle type distribution with the given id (resolved at time for time-varying distributions)
+    const RandomDistributor<MSVehicleType*>* getVTypeDistribution(const std::string& typeDistID, SUMOTime time = -1) const;
+
+    /// @brief return all member vehicle types across a distribution (including all time intervals)
+    std::vector<MSVehicleType*> getVTypeDistributionMembers(const std::string& typeDistID) const;
 
     /// @brief Return all pedestrian vehicle types.
     const std::vector<MSVehicleType*> getPedestrianTypes(void) const;
@@ -690,6 +700,11 @@ private:
     typedef std::map< std::string, RandomDistributor<MSVehicleType*>* > VTypeDistDictType;
     /// @brief A distribution of vehicle types (probability->vehicle type)
     VTypeDistDictType myVTypeDistDict;
+
+    /// @brief Time-varying vehicle type distribution dictionary type
+    typedef std::map<std::string, std::vector<TimedDistribution<MSVehicleType*>>> TimedVTypeDistDictType;
+    /// @brief Time intervals for time-varying vehicle type distributions
+    TimedVTypeDistDictType myTimedVTypeDistDict;
 
     /// @brief Inverse lookup from vehicle type to distributions it is a member of
     std::map<std::string, std::set<std::string>> myVTypeToDist;

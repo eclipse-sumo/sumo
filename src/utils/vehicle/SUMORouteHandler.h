@@ -108,6 +108,14 @@ protected:
     /// @brief closes (ends) the building of a distribution
     virtual void closeVehicleTypeDistribution() = 0;
 
+    /// @brief opens a time interval inside a vehicle type distribution
+    virtual void openVehicleTypeDistributionInterval(const SUMOSAXAttributes& attrs) {
+        UNUSED_PARAMETER(attrs);
+    }
+
+    /// @brief closes a time interval inside a vehicle type distribution
+    virtual void closeVehicleTypeDistributionInterval() {}
+
     /// @brief opens a route for reading
     virtual void openRoute(const SUMOSAXAttributes& attrs) = 0;
 
