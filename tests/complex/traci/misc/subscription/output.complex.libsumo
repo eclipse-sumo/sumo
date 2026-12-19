@@ -351,6 +351,7 @@ Subscribing to simulation.VAR_COLLIDING_VEHICLES_IDS.
 Subscribing to simulation.VAR_COLLIDING_VEHICLES_NUMBER.
 Subscribing to simulation.VAR_COLLISIONS.
 Unsupported variable 0x23 specified
+Subscribing to simulation.VAR_CONTAINER_STOP_ID_LIST.
 Subscribing to simulation.VAR_TIME_STEP.
 Subscribing to simulation.VAR_DELTA_T.
 Subscribing to simulation.VAR_DEPARTED_VEHICLES_IDS.
@@ -1070,7 +1071,8 @@ Unsupported variable 0x80 specified
       138: (),
       142: 1.0,
       148: (),
-      159: ('busstop_0',)}}
+      159: ('busstop_0',),
+      240: ()}}
 {'0': {0: ('0', 'A', 'C', 'D', 'H'),
        1: 5,
        27: 'major 1',
