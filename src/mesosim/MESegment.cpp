@@ -599,6 +599,8 @@ MESegment::writeVehicles(OutputDevice& of) const {
 MEVehicle*
 MESegment::removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason) {
     // One could be tempted to do  v->setSegment(next); here but position on lane will be invalid if next == 0
+    v->updateTimeLoss(leaveTime);
+    v->setMinimalEventTime(SUMOTime_MIN);
     v->updateDetectors(leaveTime, v->getEventTime(), true, reason);
     if (v->getQueIndex() == PARKING_QUEUE) {
         return nullptr;
@@ -823,12 +825,23 @@ MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
 }
 
 
+SUMOTime
+MESegment::getMinimalTravelTime(const MEVehicle& veh, int queueIndex) const {
+    const double maxSpeedOnEdge = getVehicleMaxSpeed(veh, queueIndex);
+    if (maxSpeedOnEdge <= 0) {
+        return SUMOTime_MIN;
+    }
+    return TIME2STEPS(myLength / MAX2(maxSpeedOnEdge, MESO_MIN_SPEED));
+}
+
+
 void
 MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isDepart, const bool isTeleport, const bool newEdge) {
     const double speed = isDepart ? -1 : MAX2(veh->getSpeed(), MESO_MIN_SPEED); // on the previous segment
     veh->setSegment(this); // for arrival checking
     veh->setLastEntryTime(time);
     veh->setBlockTime(SUMOTime_MAX);
+    veh->setMinimalEventTime(SUMOTime_MIN);
     if (!isDepart && (
                 // arrival on entering a new edge
                 (newEdge && myEdge.isNormal() && veh->moveRoutePointer())
@@ -851,7 +864,8 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
-    SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
+    const SUMOTime minimalLeave = stopTime + TIME2STEPS(myLength / uspeed);
+    SUMOTime tleave = MAX2(minimalLeave + getLinkPenalty(veh), q.getBlockTime());
     if (veh->isStopped()) {
         myEdge.addWaiting(veh);
     }
@@ -894,6 +908,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         q.setOccupancy(MIN2(myQueueCapacity, q.getOccupancy() + veh->getVehicleType().getLengthWithGap()));
         veh->setEventTime(tleave);
         veh->setUnqueuedEventTime(tleave);
+        veh->setMinimalEventTime(maxSpeedOnEdge > 0 ? minimalLeave : SUMOTime_MIN);
         veh->setSegment(this, qIdx);
     }
     addReminders(veh);
@@ -940,6 +955,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
     v->updateDetectors(currentTime, oldExit, false);
     oldEarliestExitTime = oldExit + tauWithVehLength(myTau_ff, v->getVehicleType().getLengthWithGap(), v->getVehicleType().getCarFollowModel().getHeadwayTime());
     SUMOTime newEvent = MAX2(newArrival(v, newSpeed, currentTime), blockTime);
+    updateMinimalEventTimeForSpeedChange(v, currentTime);
     if (v->getEventTime() != newEvent) {
         MSGlobals::gMesoNet->removeLeaderCar(v);
         v->setEventTime(newEvent);
@@ -951,7 +967,22 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
         const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
         oldEarliestExitTime = oldExitTime + minTau;
         newEvent = MAX2(newArrival(*i, newSpeed, currentTime), newEvent + minTau);
+        updateMinimalEventTimeForSpeedChange(*i, currentTime);
         (*i)->setEventTime(newEvent);
+    }
+}
+
+
+void
+MESegment::updateMinimalEventTimeForSpeedChange(MEVehicle* v, SUMOTime currentTime) const {
+    v->updateTimeLoss(currentTime);
+    const double maxSpeedOnEdge = getVehicleMaxSpeed(*v, v->getQueIndex());
+    if (maxSpeedOnEdge > 0) {
+        const double pos = MIN2(myLength, STEPS2TIME(currentTime - v->getLastEntryTime()) * v->getSpeed());
+        const double tt = (myLength - pos) / MAX2(maxSpeedOnEdge, MESO_MIN_SPEED);
+        v->setMinimalEventTime(currentTime + MAX2(TIME2STEPS(tt), SUMOTime(1)));
+    } else {
+        v->setMinimalEventTime(SUMOTime_MIN);
     }
 }
 

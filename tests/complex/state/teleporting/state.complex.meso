@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:19:29.562757+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-14T19:21:11.211413+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -34,22 +34,22 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="meso" version="v1_28_0+0690-13c0e984c23" count="78011" time="330.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="meso" version="v1_29_0+0375-7ac04d8c1429" count="78011" time="330.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="r1" state="1" edges="A0toB0 B0toC0 C0toD0 D0toE0 E0toF0 F0toF1 F1toE1 E1toD1 D1toC1 C1toB1 B1toA1 A1toA0 A0toA1 A1toA0"/>
     <delay number="12" begin="20" end="8" depart="0.00" time="1569.00" speedFactor="1.00" decel="4.50"/>
     <vType id="DEFAULT_VEHTYPE" sigma="0"/>
-    <vehicle id="flow.2" depart="4.00" route="r1" distance="212.50 0" speedFactor="1.0000" state="2144 4000 12 0 0 0 329003 250160 250318 0 0 0 78007 250318"/>
-    <vehicle id="flow.5" depart="10.00" route="r1" distance="204.00 0" speedFactor="1.0000" state="2144 10000 12 0 0 0 329004 300201 300813 0 0 0 78010 300813"/>
-    <vehicle id="flow.6" depart="12.00" route="r1" distance="195.50 0" speedFactor="1.0000" state="2144 12000 11 0 0 0 329001 301669 301870 0 0 0 77999 301870"/>
-    <vehicle id="flow.8" depart="16.00" route="r1" distance="178.50 0" speedFactor="1.0000" state="2144 16000 10 0 0 0 329003 301671 303339 0 0 0 78006 303339"/>
-    <vehicle id="flow.10" depart="20.00" route="r1" distance="170.00 0" speedFactor="1.0000" state="2144 20000 10 0 0 0 329004 302137 303340 0 0 0 78009 303340"/>
-    <vehicle id="flow.12" depart="24.00" route="r1" distance="161.50 0" speedFactor="1.0000" state="2144 24000 9 0 0 0 329001 303338 303806 0 0 0 78000 303806"/>
-    <vehicle id="flow.13" depart="26.00" route="r1" distance="153.00 0" speedFactor="1.0000" state="2144 26000 11 0 0 0 329002 301670 303338 0 0 0 78002 303338"/>
-    <vehicle id="flow.14" depart="28.00" route="r1" distance="153.00 0" speedFactor="1.0000" state="2144 28000 9 0 0 0 329002 303806 305007 0 0 0 78003 305007"/>
-    <vehicle id="flow.15" depart="30.00" route="r1" distance="144.50 0" speedFactor="1.0000" state="2144 30000 8 0 0 0 329003 305007 305475 0 0 0 78005 305475"/>
-    <vehicle id="flow.16" depart="32.00" route="r1" distance="136.00 0" speedFactor="1.0000" state="2144 32000 8 0 0 0 329004 305475 306676 0 0 0 78008 306676"/>
-    <vehicle id="flow.17" depart="34.00" route="r1" distance="127.50 0" speedFactor="1.0000" state="2144 34000 7 0 0 0 329001 306676 307144 0 0 0 78001 307144"/>
-    <vehicle id="flow.18" depart="36.00" route="r1" distance="119.00 0" speedFactor="1.0000" state="2144 36000 7 0 0 0 329002 307144 308345 0 0 0 78004 308345"/>
+    <vehicle id="flow.2" depart="4.00" route="r1" distance="212.50 0" speedFactor="1.0000" state="2144 4000 12 0 0 0 329003 250160 250318 0 0 0 78007 250318 232555 250318"/>
+    <vehicle id="flow.5" depart="10.00" route="r1" distance="204.00 0" speedFactor="1.0000" state="2144 10000 12 0 0 0 329004 300201 300813 0 0 0 78010 300813 277208 300813"/>
+    <vehicle id="flow.6" depart="12.00" route="r1" distance="195.50 0" speedFactor="1.0000" state="2144 12000 11 0 0 0 329001 301669 301870 0 0 0 77999 301870 276877 301870"/>
+    <vehicle id="flow.8" depart="16.00" route="r1" distance="178.50 0" speedFactor="1.0000" state="2144 16000 10 0 0 0 329003 301671 303339 0 0 0 78006 303339 274059 302239"/>
+    <vehicle id="flow.10" depart="20.00" route="r1" distance="170.00 0" speedFactor="1.0000" state="2144 20000 10 0 0 0 329004 302137 303340 0 0 0 78009 303340 271137 302749"/>
+    <vehicle id="flow.12" depart="24.00" route="r1" distance="161.50 0" speedFactor="1.0000" state="2144 24000 9 0 0 0 329001 303338 303806 0 0 0 78000 303806 268806 303806"/>
+    <vehicle id="flow.13" depart="26.00" route="r1" distance="153.00 0" speedFactor="1.0000" state="2144 26000 11 0 0 0 329002 301670 303338 0 0 0 78002 303338 265362 302282"/>
+    <vehicle id="flow.14" depart="28.00" route="r1" distance="153.00 0" speedFactor="1.0000" state="2144 28000 9 0 0 0 329002 303806 305007 0 0 0 78003 305007 265886 304418"/>
+    <vehicle id="flow.15" depart="30.00" route="r1" distance="144.50 0" speedFactor="1.0000" state="2144 30000 8 0 0 0 329003 305007 305475 0 0 0 78005 305475 265555 305475"/>
+    <vehicle id="flow.16" depart="32.00" route="r1" distance="136.00 0" speedFactor="1.0000" state="2144 32000 8 0 0 0 329004 305475 306676 0 0 0 78008 306676 264635 306087"/>
+    <vehicle id="flow.17" depart="34.00" route="r1" distance="127.50 0" speedFactor="1.0000" state="2144 34000 7 0 0 0 329001 306676 307144 0 0 0 78001 307144 264304 307144"/>
+    <vehicle id="flow.18" depart="36.00" route="r1" distance="119.00 0" speedFactor="1.0000" state="2144 36000 7 0 0 0 329002 307144 308345 0 0 0 78004 308345 263384 307756"/>
     <segment id=":A0_1:0">
         <vehicles time="301870" blockTime="303337" value="flow.6"/>
     </segment>

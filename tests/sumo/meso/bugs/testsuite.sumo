@@ -53,3 +53,6 @@ ticket18388
 
 # crash on invalid queue index
 ticket18683
+
+# invalid timeLoss for meso vehicle
+ticket9065

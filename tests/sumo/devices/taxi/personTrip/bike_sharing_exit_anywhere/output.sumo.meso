@@ -3,14 +3,14 @@ Loading additional-files from 'input_additional.add.xml' ... done (0ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading route-files incrementally from 'input_routes2.rou.xml'
 Loading done.
-Simulation version v1_27_1+0829-151ba7c1bcc started with time: 0.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 0.00.
 Simulation ended at time: 533.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.00s
- Real time factor: 177667
- UPS: 355333.333333
- UPS-Persons: 314666.666667
+ Duration: 0.01s
+ Real time factor: 106600
+ UPS: 213200.000000
+ UPS-Persons: 188800.000000
 Vehicles:
  Inserted: 2
  Running: 2
@@ -23,7 +23,7 @@ Bike Statistics (avg of 2):
  Speed: 2.92
  Duration: 533.00
  WaitingTime: 0.00
- TimeLoss: 224.00
+ TimeLoss: 0.00
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 Pedestrian Statistics (avg of 2 walks):
@@ -36,6 +36,6 @@ Ride Statistics (avg of 2 rides):
  Duration: 163.00
  Bike: 2
 DijkstraRouter answered 4 queries and explored 992.00 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+DijkstraRouter spent 0.00s answering queries (0.25ms on average).
 DijkstraRouter answered 10 queries and explored 19.80 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

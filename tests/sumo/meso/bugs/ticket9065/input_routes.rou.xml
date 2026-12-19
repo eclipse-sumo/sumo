@@ -1,0 +1,29 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" containerCapacity="1"/>
+    <vType id="slow" sigma="0" maxSpeed="2.0"/>
+
+    <!-- waits at red TLS J1 (0..20s) on E0 then drives freely on E1 -->
+    <vehicle id="v_tls" type="car" depart="0">
+        <route edges="E0 E1"/>
+    </vehicle>
+
+    <!-- slow leader causing pre-boarding delay on E3 and post-boarding delay on E0 -->
+    <vehicle id="v_slow" type="slow" depart="20">
+        <route edges="E3 E2 E0"/>
+    </vehicle>
+
+    <!-- delayed on E3, waits at triggered stop on E2, delayed on E0 with container, free flow on E1 -->
+    <vehicle id="v_container" type="car" depart="21">
+        <route edges="E3 E2 E0 E1"/>
+        <stop lane="E2_0" endPos="10" triggered="container" parking="false"/>
+    </vehicle>
+    <container id="c1" depart="45" departPos="10">
+        <transport from="E2" to="E1" lines="v_container"/>
+    </container>
+
+    <!-- scheduled non-parking stop with zero traffic delay -->
+    <vehicle id="v_stop" type="car" depart="80">
+        <route edges="E3 E2 E0 E1"/>
+        <stop lane="E0_0" endPos="50" duration="20" parking="false"/>
+    </vehicle>
+</routes>

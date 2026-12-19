@@ -1,0 +1,23 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0"/>
+    <vType id="slow" sigma="0" maxSpeed="2.0"/>
+
+    <!-- waits at red TLS J1 (0..20s) on E0 then drives freely on E1 -->
+    <vehicle id="v_tls" type="car" depart="0">
+        <route edges="E0 E1"/>
+    </vehicle>
+
+    <!-- slow leader on E0 causing driving delay to v_follow, which then drives freely on E1 -->
+    <vehicle id="v_slow" type="slow" depart="20">
+        <route edges="E0"/>
+    </vehicle>
+    <vehicle id="v_follow" type="car" depart="22">
+        <route edges="E0 E1"/>
+    </vehicle>
+
+    <!-- scheduled non-parking stop with zero traffic delay -->
+    <vehicle id="v_stop" type="car" depart="65">
+        <route edges="E0 E1"/>
+        <stop lane="E0_0" endPos="50" duration="20" parking="false"/>
+    </vehicle>
+</routes>
