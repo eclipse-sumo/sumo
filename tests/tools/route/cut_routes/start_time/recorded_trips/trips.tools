@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="slow" maxSpeed="15"/>
+    <trip depart="200.000" id="exact" from="end" to="end" type="slow" departLane="best" departSpeed="max">
+        <stop lane="end_0" endPos="100" duration="5"/>
+    </trip>
+    <trip depart="205.000" id="offset" from="end" to="end" type="slow" departLane="best" departSpeed="max"/>
+    <trip depart="220.000" id="rerouted" from="end" to="end" type="slow" departLane="best" departSpeed="max"/>
+    <trip depart="400.000" id="future" from="middle" to="end" type="slow"/>
+</routes>

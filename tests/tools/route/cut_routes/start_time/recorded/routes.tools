@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="slow" maxSpeed="15"/>
+    <vehicle id="exact" type="slow" depart="200.000" departLane="best" departSpeed="max">
+        <route edges="end"/>
+        <stop lane="end_0" endPos="100" duration="5"/>
+    </vehicle>
+    <vehicle id="offset" type="slow" depart="205.000" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="rerouted" type="slow" depart="220.000" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="future" type="slow" depart="400.000">
+        <route edges="middle end"/>
+    </vehicle>
+</routes>

@@ -52,3 +52,6 @@ departEdge
 # keeping params but removing emtpy plans
 param
 pt
+
+# Keep vehicles that reach the reduced network after the requested start time
+start_time

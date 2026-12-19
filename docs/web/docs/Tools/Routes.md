@@ -120,6 +120,8 @@ python tools/route/cutRoutes.py reduced.net.xml orig.rou.xml
   --routes-output output.rou.xml --orig-net orig.net.xml
 ```
 
+Use **--begin** to prepare vehicle routes for a simulation that starts later. For example, `--begin 200` keeps vehicles starting at or after 200 seconds and moves earlier vehicles to the first edge they reach in the reduced network at or after that time. The tool uses recorded exit times or estimates edge travel times with **--orig-net**. Vehicles with no remaining edge are omitted. The tool reports when route timing is unavailable for an earlier vehicle. Set the SUMO simulation's **--begin** to the same time. Flows and person plans keep their usual cutting behavior.
+
 Filtering stopping places is also supported by setting the options **--additional-input** and **--stops-output**.
 
 # cutTrips.py

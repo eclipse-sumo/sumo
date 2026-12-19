@@ -1,0 +1,8 @@
+<routes>
+    <vehicle id="unfinished" depart="15">
+        <route edges="beg middle end rend" exitTimes="25 -1 -1 -1"/>
+    </vehicle>
+    <vehicle id="future" depart="400">
+        <route edges="middle end"/>
+    </vehicle>
+</routes>

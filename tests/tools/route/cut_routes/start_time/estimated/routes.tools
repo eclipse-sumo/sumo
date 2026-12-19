@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="shared" edges="middle end"/>
+    <flow id="service" begin="18.81" end="270.81" period="100" route="shared"/>
+    <vehicle id="active" depart="68.444" departLane="best" departSpeed="max">
+        <route edges="end"/>
+    </vehicle>
+    <vehicle id="future" depart="267.815" departLane="best" departSpeed="max">
+        <route edges="middle end"/>
+    </vehicle>
+</routes>
