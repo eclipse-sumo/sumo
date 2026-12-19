@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Café -->
+<routes>
+    <vehicle id="café" depart="2"/>
+    <vehicle id="ā" depart="1"/>
+</routes>
