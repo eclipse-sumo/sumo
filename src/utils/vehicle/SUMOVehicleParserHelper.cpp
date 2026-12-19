@@ -1838,10 +1838,10 @@ SUMOVehicleParserHelper::parseCarWalkTransfer(const OptionsCont& oc, const bool 
             carWalk |= ModeChangeOptions::PARKING_AREAS;
         } else if (opt == "ptStops") {
             carWalk |= ModeChangeOptions::PT_STOPS;
-        } else if (opt == "allJunctions") {
+        } else if (opt == "all" || opt == "allJunctions") {
             carWalk |= ModeChangeOptions::ALL_JUNCTIONS;
         } else {
-            WRITE_ERRORF(TL("Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' and 'allJunctions'"), opt);
+            WRITE_ERRORF(TL("Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' or 'all'"), opt);
         }
     }
     const StringVector taxiDropoff = oc.getStringVector("persontrip.transfer.taxi-walk");
@@ -1854,10 +1854,10 @@ SUMOVehicleParserHelper::parseCarWalkTransfer(const OptionsCont& oc, const bool 
                 carWalk |= ModeChangeOptions::TAXI_DROPOFF_PARKING_AREAS;
             } else if (opt == "ptStops") {
                 carWalk |= ModeChangeOptions::TAXI_DROPOFF_PT;
-            } else if (opt == "allJunctions") {
+            } else if (opt == "all" || opt == "allJunctions") {
                 carWalk |= ModeChangeOptions::TAXI_DROPOFF_ANYWHERE;
             } else {
-                WRITE_ERRORF(TL("Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' and 'allJunctions'"), opt);
+                WRITE_ERRORF(TL("Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' or 'all'"), opt);
             }
         }
     }
@@ -1869,10 +1869,10 @@ SUMOVehicleParserHelper::parseCarWalkTransfer(const OptionsCont& oc, const bool 
                 carWalk |= ModeChangeOptions::TAXI_PICKUP_PARKING_AREAS;
             } else if (opt == "ptStops") {
                 carWalk |= ModeChangeOptions::TAXI_PICKUP_PT;
-            } else if (opt == "allJunctions") {
+            } else if (opt == "all" || opt == "allJunctions") {
                 carWalk |= ModeChangeOptions::TAXI_PICKUP_ANYWHERE;
             } else {
-                WRITE_ERRORF(TL("Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' and 'allJunctions'"), opt);
+                WRITE_ERRORF(TL("Invalid transfer option '%'. Must be one of 'parkingAreas', 'ptStops' or 'all'"), opt);
             }
         }
     }
