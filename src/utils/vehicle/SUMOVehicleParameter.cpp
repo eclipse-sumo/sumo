@@ -239,7 +239,7 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
 
 template<class WriteAttribute>
 void
-SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const {
+SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents, const bool saveState) const {
     if (writeTagAndParents) {
         if (busstop != "") {
             const SumoXMLAttr stopAttr = (parametersSet & STOP_TRAIN_STOP_SET) != 0 ? SUMO_ATTR_TRAIN_STOP : SUMO_ATTR_BUS_STOP;
@@ -268,7 +268,9 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
             }
         }
     }
-    if (index > 0) {
+    if (saveState && index == STOP_INDEX_REPEAT) {
+        writeAttr(SUMO_ATTR_INDEX, "repeat");
+    } else if (index > 0) {
         writeAttr(SUMO_ATTR_INDEX, index);
     }
     if ((parametersSet & STOP_POSLAT_SET) != 0 && posLat != INVALID_DOUBLE) {
@@ -362,19 +364,19 @@ SUMOVehicleParameter::Stop::getAttributes() const {
     std::vector<std::pair<SumoXMLAttr, std::string>> attributes;
     writeAttributes([&attributes](SumoXMLAttr attr, const auto& value, bool = false) {
         attributes.emplace_back(attr, toString(value));
-    }, true);
+    }, true, false);
     return attributes;
 }
 
 
 void
-SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const bool writeTagAndParents) const {
+SUMOVehicleParameter::Stop::write(OutputDevice& dev, const bool close, const bool writeTagAndParents, const bool saveState) const {
     if (writeTagAndParents) {
         dev.openTag(SUMO_TAG_STOP);
     }
     writeAttributes([&dev](SumoXMLAttr attr, const auto& value, bool escape = false) {
         dev.writeAttr(attr, value, false, escape);
-    }, writeTagAndParents);
+    }, writeTagAndParents, saveState);
     if (close) {
         // the user is closing the stop it is responsible for writing params
         XMLHelpers::writeParams(dev, *this);

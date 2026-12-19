@@ -79,3 +79,5 @@ fcd_replay
 
 # pedestrians turning around at a dead end stay inside the walkingarea
 walkingarea_deadend
+
+repeated_embedded_routes
