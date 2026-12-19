@@ -22,6 +22,11 @@
 #include <config.h>
 
 #include <cstdint>
+#include <cstdlib>
+#ifdef WIN32
+#include <filesystem>
+#include <windows.h>
+#endif
 #include <xercesc/util/PlatformUtils.hpp>
 #include <xercesc/util/TransService.hpp>
 #include <xercesc/util/TranscodingException.hpp>
@@ -68,6 +73,64 @@ XMLSubSys::init() {
 
 
 std::string
+XMLSubSys::getLocalSchemaDirectory() {
+#ifdef WIN32
+    if (const wchar_t* home = _wgetenv(L"SUMO_HOME")) {
+        const auto path = std::filesystem::path(std::wstring(home) + L"/data/xsd/").u8string();
+        return std::string(path.begin(), path.end());
+    }
+    static const std::string bundledDirectory = []() -> std::string {
+        std::wstring executable(MAX_PATH, L'\0');
+        while (true) {
+            const DWORD length = GetModuleFileNameW(nullptr, executable.data(), (DWORD)executable.size());
+            if (length == 0) {
+                return {};
+            }
+            if (length < executable.size()) {
+                executable.resize(length);
+                break;
+            }
+            executable.resize(executable.size() * 2);
+        }
+        const auto directory = std::filesystem::path(executable).parent_path().parent_path() / L"data" / L"xsd";
+        std::error_code error;
+        if (!std::filesystem::is_regular_file(directory / L"net_file.xsd", error)) {
+            return {};
+        }
+        const auto path = directory.u8string();
+        return std::string(path.begin(), path.end()) + "/";
+    }();
+    return bundledDirectory;
+#else
+    const char* home = std::getenv("SUMO_HOME");
+    return home == nullptr ? "" : std::string(home) + "/data/xsd/";
+#endif
+}
+
+
+std::basic_string<XMLCh>
+XMLSubSys::getLocalSchemaFile(const std::string& file) {
+#ifdef WIN32
+    const auto path = std::filesystem::u8path(file);
+    std::error_code error;
+    if (!std::filesystem::is_regular_file(path, error)) {
+        return {};
+    }
+    const auto utf16 = path.u16string();
+    return std::basic_string<XMLCh>(utf16.begin(), utf16.end());
+#else
+    if (!FileHelpers::isReadable(file)) {
+        return {};
+    }
+    XMLCh* xmlPath = XERCES_CPP_NAMESPACE::XMLString::transcode(file.c_str());
+    const std::basic_string<XMLCh> result(xmlPath);
+    XERCES_CPP_NAMESPACE::XMLString::release(&xmlPath);
+    return result;
+#endif
+}
+
+
+std::string
 XMLSubSys::warnLocalScheme(const std::string& newScheme, const bool haveSUMO_HOME) {
     if (newScheme != "never" && newScheme != "auto" && newScheme != "always" && newScheme != "local") {
         throw ProcessError("Unknown xml validation scheme + '" + newScheme + "'.");
@@ -85,8 +148,8 @@ XMLSubSys::warnLocalScheme(const std::string& newScheme, const bool haveSUMO_HOM
 
 void
 XMLSubSys::setValidation(const std::string& validationScheme, const std::string& netValidationScheme, const std::string& routeValidationScheme) {
-    const char* sumoPath = std::getenv("SUMO_HOME");
-    const bool haveSUMO_HOME = sumoPath != nullptr && FileHelpers::isReadable(sumoPath + std::string("/data/xsd/net_file.xsd"));
+    const std::string schemaDirectory = getLocalSchemaDirectory();
+    const bool haveSUMO_HOME = !schemaDirectory.empty() && !getLocalSchemaFile(schemaDirectory + "net_file.xsd").empty();
     myValidationScheme = warnLocalScheme(validationScheme, haveSUMO_HOME);
     myNetValidationScheme = warnLocalScheme(netValidationScheme, haveSUMO_HOME);
     myRouteValidationScheme = warnLocalScheme(routeValidationScheme, haveSUMO_HOME);
@@ -109,8 +172,9 @@ XMLSubSys::setValidation(const std::string& validationScheme, const std::string&
         for (const char* const& filetype : {
                     "additional", "routes", "net"
                 }) {
-            const std::string file = sumoPath + std::string("/data/xsd/") + filetype + "_file.xsd";
-            if (!parser->loadGrammar(file.c_str(), XERCES_CPP_NAMESPACE::Grammar::SchemaGrammarType, true)) {
+            const std::string file = schemaDirectory + filetype + "_file.xsd";
+            const auto localFile = getLocalSchemaFile(file);
+            if (localFile.empty() || !parser->loadGrammar(localFile.c_str(), XERCES_CPP_NAMESPACE::Grammar::SchemaGrammarType, true)) {
                 WRITE_WARNINGF(TL("Cannot read local schema '%'."), file);
             }
         }
