@@ -1457,8 +1457,8 @@ NBNode::computeLanes2Lanes() {
         bool targetProhibitsChange = false;
         for (int i = 0; i < currentOutgoing->getNumLanes(); i++) {
             const NBEdge::Lane& lane = currentOutgoing->getLanes()[i];
-            if ((lane.changeLeft != SVCAll && lane.changeLeft != SVC_IGNORING && i + 1 < currentOutgoing->getNumLanes())
-                    || (lane.changeRight != SVCAll && lane.changeRight != SVC_IGNORING && i > 0)) {
+            if (((lane.changeLeft & SVC_ROAD_CLASSES) != SVC_ROAD_CLASSES && lane.changeLeft != SVC_IGNORING && i + 1 < currentOutgoing->getNumLanes())
+                    || ((lane.changeRight & SVC_ROAD_CLASSES) != SVC_ROAD_CLASSES && lane.changeRight != SVC_IGNORING && i > 0)) {
                 targetProhibitsChange = true;
                 break;
             }
@@ -1466,7 +1466,7 @@ NBNode::computeLanes2Lanes() {
         if (targetProhibitsChange) {
             //std::cout << " node=" << getID() << " outgoing=" << currentOutgoing->getID() << " targetProhibitsChange\n";
             for (NBEdge* incoming : myIncomingEdges) {
-                if (incoming->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_DONE) {
+                if (incoming->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_DONE && !isRailway(incoming->getPermissions())) {
                     std::map<int, int> outToIn;
                     for (const NBEdge::Connection& c : incoming->getConnections()) {
                         if (c.toEdge == currentOutgoing) {
