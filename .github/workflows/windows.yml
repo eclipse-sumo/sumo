@@ -138,9 +138,14 @@ jobs:
     - name: Packaging build for test jobs
       shell: bash
       run: |
+        excluded_suites=()
+        if [[ '${{ matrix.build_type }}' == 'plain' ]]; then
+          # Only test jobs using the extra build run these suites.
+          excluded_suites=(-x'!tests/complex' -x'!tests/tools' -x'!tests/traci')
+        fi
         7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . \
           -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies' \
-          -x'!docs/web/docs/images'
+          -x'!docs/web/docs/images' "${excluded_suites[@]}"
 
     - name: Uploading build for test jobs
       uses: actions/upload-artifact@v7
