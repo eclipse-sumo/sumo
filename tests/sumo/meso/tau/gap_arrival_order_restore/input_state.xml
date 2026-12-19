@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<snapshot type="meso" version="v1.28.0" count="7" time="12.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="line" state="1" edges="A0B0 B0C0"/>
+    <delay number="1" begin="2" end="1" depart="0.00" time="8.00" speedFactor="1.00" decel="4.50"/>
+    <vType id="regular" speedFactor="normc(1.00,0.00)"/>
+    <vehicle id="follower" type="regular" depart="2.00" departSpeed="max" route="line" distance="40.00 0" speedFactor="1.0000" state="2066 2000 1 0 0 0 14000 10000 9223372036854774807 0 0 0 6 14000">
+        <device id="vehroute_follower" state="6.96 0.00 -1.00 0" exitTimes="10000" edge="A0B0"/>
+    </vehicle>
+    <segment id="A0B0:0">
+        <vehicles time="13750" blockTime="-9223372036854775808" value="" state="16500 10000 1 18750 4000 0"/>
+    </segment>
+    <segment id="B0C0:0">
+        <vehicles time="8000" blockTime="13749" value="follower" state="22750 8000 0"/>
+    </segment>
+    <tlLogic id="B0" programID="0" phase="0" duration="12000" until="82000" cycleTime="12000" active="0"/>
+    <tlLogic id="B0" programID="test" phase="3" duration="2000" until="100000" cycleTime="12000" active="1"/>
+</snapshot>
