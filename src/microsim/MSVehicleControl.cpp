@@ -164,14 +164,14 @@ MSVehicleControl::removePending() {
         myTotalTravelTime += STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep() - veh->getDeparture());
         myRunningVehNo--;
         MSNet::getInstance()->informVehicleStateListener(veh, MSNet::VehicleState::ARRIVED);
-        // vehicle is equipped with tripinfo device (not all vehicles are)
-        const bool hasTripinfo = veh->getDevice(typeid(MSDevice_Tripinfo)) != nullptr;
+        const auto* tripinfo = static_cast<const MSDevice_Tripinfo*>(veh->getDevice(typeid(MSDevice_Tripinfo)));
+        OutputDevice* const vehicleTripinfoOut = tripinfo != nullptr && tripinfo->writesTripinfo() ? tripinfoOut : nullptr;
         for (MSVehicleDevice* const dev : veh->getDevices()) {
-            dev->generateOutput(hasTripinfo ? tripinfoOut : nullptr);
+            dev->generateOutput(vehicleTripinfoOut);
         }
-        if (tripinfoOut != nullptr && hasTripinfo) {
+        if (vehicleTripinfoOut != nullptr) {
             // close tag after tripinfo (possibly including emissions from another device) have been written
-            tripinfoOut->closeTag();
+            vehicleTripinfoOut->closeTag();
         }
         if (myKeepTime == 0) {
             deleteVehicle(veh);
