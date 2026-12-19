@@ -17,6 +17,7 @@
 
 import glob
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -50,6 +51,47 @@ def compare_directories(dir1, dir2):
             print(path1, path2)
             return False
     return True
+
+
+def auditwheel_sbom(wheel_dir):
+    metadata_dir = os.path.basename(wheel_dir) + ".dist-info"
+    return os.path.join(wheel_dir, metadata_dir, "sboms", "auditwheel.cdx.json")
+
+
+def move_auditwheel_sboms(wheel_dirs, data_wheel):
+    """Keep the dependency inventory with the shared Linux libraries."""
+    from urllib.parse import quote
+
+    sources = [report for report in map(auditwheel_sbom, wheel_dirs[1:]) if os.path.isfile(report)]
+    if not sources:
+        return
+
+    with open(sources[0], encoding="utf-8") as source:
+        sbom = json.load(source)
+    component = sbom["metadata"]["component"]
+    previous_ref = component["bom-ref"]
+    wheel_name = os.path.basename(data_wheel)
+    name, version = wheel_name.split("-", 2)[:2]
+    name = name.replace("_", "-")
+    new_ref = f"pkg:pypi/{name}@{version}?file_name={quote(wheel_name, safe='')}"
+
+    for entry in [component] + sbom["components"]:
+        if entry["bom-ref"] == previous_ref:
+            entry.update(name=name, version=version, purl=new_ref)
+            entry["bom-ref"] = new_ref
+    for dependency in sbom["dependencies"]:
+        if dependency["ref"] == previous_ref:
+            dependency["ref"] = new_ref
+        if "dependsOn" in dependency:
+            dependency["dependsOn"] = [new_ref if ref == previous_ref else ref for ref in dependency["dependsOn"]]
+
+    target_dir = os.path.dirname(auditwheel_sbom(wheel_dirs[0]))
+    os.makedirs(target_dir, exist_ok=True)
+    with open(os.path.join(target_dir, "auditwheel-relocated.cdx.json"), "w", encoding="utf-8") as target:
+        json.dump(sbom, target, indent=2)
+        target.write("\n")
+    for source in sources:
+        os.remove(source)
 
 
 def relink_macos(binary, data_libs):
@@ -129,6 +171,9 @@ if __name__ == "__main__":
             shutil.rmtree(libsumo_libs)
         else:
             sys.exit("Lib mismatch.")
+
+    if sys.platform == "linux":
+        move_auditwheel_sboms(pack_dirs, sumo_data)
 
     # packing resulting wheels
     dest_dir = os.path.join(root, "relocate")
