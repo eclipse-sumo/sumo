@@ -530,7 +530,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 def process(options, net):
     csvFeeds = gtfsutils.readMergedFeeds(options) if options.mergedCSVOutput else None
     feeds = []
-    for filename in options.gtfs.split(','):
+    for filename in gtfsutils.gtfs_filenames(options.gtfs):
         with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
             with zipfile.ZipFile(stream) as gtfsZip:
                 routes, trips_on_day, shapes, stops, stop_times, veh_cats = gtfsutils.import_gtfs(
