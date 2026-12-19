@@ -119,9 +119,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ4_1_2" index="2" speed="9.60" length="8.35" shape="3.08,30.82 6.58,38.40"/>
     </edge>
     <edge id=":gneJ5_0" function="internal">
-        <lane id=":gneJ5_0_0" index="0" speed="13.89" length="20.36" shape="69.18,33.08 63.23,39.61 60.28,44.27 60.34,47.07 63.42,48.00"/>
-        <lane id=":gneJ5_0_1" index="1" speed="13.01" length="15.69" shape="69.18,33.08 64.43,38.21 61.88,41.87 61.54,44.07 63.42,44.80"/>
-        <lane id=":gneJ5_0_2" index="2" speed="11.04" length="11.19" shape="69.18,33.08 65.63,36.81 63.48,39.47 62.74,41.07 63.42,41.60"/>
+        <lane id=":gneJ5_0_0" index="0" speed="13.79" length="17.67" shape="69.18,33.08 67.02,37.80 67.18,42.66 66.90,46.46 63.42,48.00"/>
+        <lane id=":gneJ5_0_1" index="1" speed="12.43" length="14.30" shape="69.18,33.08 67.25,36.86 67.02,40.67 66.42,43.62 63.42,44.80"/>
+        <lane id=":gneJ5_0_2" index="2" speed="11.00" length="11.11" shape="69.18,33.08 67.47,35.95 66.87,38.70 65.98,40.78 63.42,41.60"/>
     </edge>
     <edge id=":gneJ5_3" function="internal">
         <lane id=":gneJ5_3_0" index="0" speed="6.65" length="3.79" shape="63.42,32.00 64.51,31.93 65.45,31.70 66.26,31.33 66.92,30.82"/>

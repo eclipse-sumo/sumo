@@ -228,6 +228,7 @@ public:
     static const int AVOID_INTERSECTING_LEFT_TURNS;
     static const int SCURVE_IGNORE;
     static const int INDIRECT_LEFT;
+    static const int FORWARD_CONTROL_POINTS;
 
 public:
     /**@brief Constructor

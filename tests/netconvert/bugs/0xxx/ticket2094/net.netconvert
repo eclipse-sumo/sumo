@@ -47,7 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_294152029_560899595_593898177_0_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="32.87" shape="59.54,123.76 57.13,116.24 52.93,108.74 47.86,101.64 42.80,95.32"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_2" function="internal">
-        <lane id=":cluster_294152029_560899595_593898177_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="29.14" shape="58.90,92.99 60.59,93.61 62.90,98.23 65.83,106.83 69.38,119.42"/>
+        <lane id=":cluster_294152029_560899595_593898177_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="30.08" shape="58.90,92.99 57.18,98.74 60.52,105.23 65.67,112.21 69.38,119.42"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_3" function="internal">
         <lane id=":cluster_294152029_560899595_593898177_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.82" length="18.76" shape="58.90,92.99 54.17,96.84 49.91,98.51 46.12,98.00 42.80,95.32"/>
