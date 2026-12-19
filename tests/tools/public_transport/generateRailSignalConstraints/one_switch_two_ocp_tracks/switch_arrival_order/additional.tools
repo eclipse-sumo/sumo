@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <railSignalConstraints id="D">
+        <predecessor tripId="t_0" tl="A" foes="t_1"/>   <!-- arrival=00:03:20 foeArrival=00:03:25  -->
+    </railSignalConstraints>
+</additional>
