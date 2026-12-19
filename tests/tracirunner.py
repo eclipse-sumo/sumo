@@ -35,8 +35,9 @@ binaryDir, server = os.path.split(server_args[0])
 client = "TraCITestClient"
 if server.endswith("D") or server.endswith("D.exe"):
     client += "D"
+# The SUMO server listens on IPv4. Use the same address family for the client.
 client_args = [os.path.join(binaryDir, client), "-def",
-               "testclient.prog", "-o", "testclient_out.txt", "-p", PORT]
+               "testclient.prog", "-o", "testclient_out.txt", "-p", PORT, "-h", "127.0.0.1"]
 
 # start sumo as server
 serverProcess = subprocess.Popen(
