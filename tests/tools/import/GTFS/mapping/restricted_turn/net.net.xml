@@ -1,0 +1,58 @@
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-500000.00,-5427455.78" convBoundary="0.00,0.00,219.43,222.33" origBoundary="9.000000,49.000000,9.003000,49.002000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs" />
+
+    <edge id=":alt_0" function="internal">
+        <lane id=":alt_0_0" index="0" speed="3.65" length="4.67" shape="219.43,-1.60 220.63,-0.80 221.03,0.00 220.63,0.80 219.43,1.60" />
+    </edge>
+    <edge id=":n1_0" function="internal">
+        <lane id=":n1_0_0" index="0" speed="6.51" length="9.03" shape="153.49,1.60 151.04,1.95 149.29,3.00 148.24,4.75 147.89,7.20" />
+    </edge>
+    <edge id=":n1_1" function="internal">
+        <lane id=":n1_1_0" index="0" speed="13.89" length="11.20" shape="142.29,-1.60 153.49,-1.60" />
+    </edge>
+    <edge id=":n1_2" function="internal">
+        <lane id=":n1_2_0" index="0" speed="7.33" length="7.46" shape="142.29,-1.60 144.74,-1.05 146.49,0.60 147.40,2.98" allow="bicycle" />
+    </edge>
+    <edge id=":n1_3" function="internal">
+        <lane id=":n1_3_0" index="0" speed="7.33" length="4.26" shape="147.40,2.98 147.54,3.35 147.89,7.20" />
+    </edge>
+
+    <edge id="back" from="alt" to="n1" priority="-1">
+        <lane id="back_0" index="0" speed="13.89" length="65.94" shape="219.43,1.60 153.49,1.60" />
+    </edge>
+    <edge id="out" from="n1" to="alt" priority="-1">
+        <lane id="out_0" index="0" speed="13.89" length="65.94" shape="153.49,-1.60 219.43,-1.60" />
+    </edge>
+    <edge id="source" from="n0" to="n1" priority="-1">
+        <lane id="source_0" index="0" speed="13.89" length="142.29" shape="-0.00,-1.60 142.29,-1.60" />
+    </edge>
+    <edge id="target" from="n1" to="n2" priority="-1">
+        <lane id="target_0" index="0" speed="13.89" length="215.13" shape="147.89,7.20 147.88,222.33" />
+    </edge>
+
+    <junction id="alt" type="priority" x="219.43" y="0.00" incLanes="out_0" intLanes=":alt_0_0" shape="219.43,0.00 219.43,-3.20 219.43,0.00">
+        <request index="0" response="0" foes="0" cont="0" />
+    </junction>
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-0.00,0.00 -0.00,-3.20" />
+    <junction id="n1" type="priority" x="146.29" y="0.00" incLanes="back_0 source_0" intLanes=":n1_0_0 :n1_1_0 :n1_3_0" shape="153.49,3.20 153.49,-3.20 142.29,-3.20 142.29,0.00 144.51,0.80 145.29,1.80 145.85,3.20 146.18,5.00 146.29,7.20 149.49,7.20 149.93,4.98 150.49,4.20 151.27,3.64 152.27,3.31">
+        <request index="0" response="000" foes="100" cont="0" />
+        <request index="1" response="000" foes="000" cont="0" />
+        <request index="2" response="001" foes="001" cont="1" />
+    </junction>
+    <junction id="n2" type="dead_end" x="146.28" y="222.33" incLanes="target_0" intLanes="" shape="149.48,222.33 146.28,222.33" />
+
+    <junction id=":n1_3_0" type="internal" x="147.40" y="2.98" incLanes=":n1_2_0 back_0" intLanes=":n1_0_0" />
+
+    <connection from="back" to="target" fromLane="0" toLane="0" via=":n1_0_0" dir="r" state="M" />
+    <connection from="out" to="back" fromLane="0" toLane="0" via=":alt_0_0" dir="t" state="M" />
+    <connection from="source" to="out" fromLane="0" toLane="0" via=":n1_1_0" dir="s" state="M" />
+    <connection from="source" to="target" fromLane="0" toLane="0" via=":n1_2_0" dir="l" state="m" />
+
+    <connection from=":alt_0" to="back" fromLane="0" toLane="0" dir="t" state="M" />
+    <connection from=":n1_0" to="target" fromLane="0" toLane="0" dir="r" state="M" />
+    <connection from=":n1_1" to="out" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from=":n1_2" to="target" fromLane="0" toLane="0" via=":n1_3_0" dir="l" state="m" />
+    <connection from=":n1_3" to="target" fromLane="0" toLane="0" dir="l" state="M" />
+
+</net>
