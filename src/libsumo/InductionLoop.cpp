@@ -127,6 +127,9 @@ double
 InductionLoop::getIntervalOccupancy(const std::string& loopID) {
     if (MSGlobals::gUseMesoSim) {
         const MEInductLoop* det = getMEDetector(loopID);
+        if (SIMSTEP <= det->getMeanData().getResetTime()) {
+            return 0.;
+        }
         const auto& meanData = det->getMeanData();
         return meanData.getOccupancy(SIMSTEP - meanData.getResetTime(), det->getEdge().getNumLanes());
     } else {

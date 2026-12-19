@@ -53,6 +53,7 @@ MEInductLoop::MEInductLoop(const std::string& id,
     mySegment(s),
     myPosition(positionInMeters),
     myMeanData(nullptr, mySegment->getLength(), false, nullptr) {
+    myMeanData.reset();
     myMeanData.setDescription("inductionLoop_" + id);
     s->addDetector(&myMeanData);
 }
