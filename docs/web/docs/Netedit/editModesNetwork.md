@@ -8,6 +8,8 @@ title: editModesNetwork
 
 This mode creates edges (lanes) and implicitly junctions. The edge attributes will be taken from the current [Edge template](editModesCommon.md#edge_template). If no template is set, default options such as **default.lanenumber** will be used.
 
+To choose the type of junctions created at new edge endpoints, select a value under **New junction type**. Select **Use configured default** to use the value of **--default.junctions.type**.
+
 ![](../images/CreateEdge1.png)
 In "Create Edge" mode, click over a empty area of the view to create the junction
 

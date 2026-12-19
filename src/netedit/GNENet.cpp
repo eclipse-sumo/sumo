@@ -282,7 +282,7 @@ GNENet::addZValueInBoundary(const double z) {
 
 
 GNEJunction*
-GNENet::createJunction(const Position& pos, GNEUndoList* undoList) {
+GNENet::createJunction(const Position& pos, GNEUndoList* undoList, const std::string& junctionType) {
     const OptionsCont& oc = OptionsCont::getOptions();
     // get junction prefix
     const std::string junctionPrefix = oc.getString("prefix") + oc.getString("node-prefix");
@@ -290,8 +290,9 @@ GNENet::createJunction(const Position& pos, GNEUndoList* undoList) {
     while (myAttributeCarriers->getJunctions().count(junctionPrefix + toString(myJunctionIDCounter)) != 0) {
         myJunctionIDCounter++;
     }
-    SumoXMLNodeType type = SUMOXMLDefinitions::NodeTypes.hasString(oc.getString("default.junctions.type"))
-                           ? SUMOXMLDefinitions::NodeTypes.get(oc.getString("default.junctions.type")) : SumoXMLNodeType::UNKNOWN;
+    const auto& typeName = junctionType.empty() ? oc.getString("default.junctions.type") : junctionType;
+    const auto type = SUMOXMLDefinitions::NodeTypes.hasString(typeName)
+                      ? SUMOXMLDefinitions::NodeTypes.get(typeName) : SumoXMLNodeType::UNKNOWN;
     // create new NBNode
     NBNode* nbn = new NBNode(junctionPrefix + toString(myJunctionIDCounter), pos, type);
     GNEJunction* junction = new GNEJunction(this, nbn);
