@@ -306,6 +306,7 @@ def getLaneGroupFlows(tl, connFlowsMap, phases, greenFilter, multiOwnGreenMap, g
     greenTime = 0
     currentLength = 0
     phaseLaneIndexMap = collections.defaultdict(list)
+    linksByIndex = tl.getLinks()
 
     for i, p in enumerate(phases):
         currentLength += p.duration
@@ -316,8 +317,10 @@ def getLaneGroupFlows(tl, connFlowsMap, phases, greenFilter, multiOwnGreenMap, g
             laneIndexList = []
             exEdge = None
             for j, control in enumerate(p.state):
-                if j in aktiveLinkIndices:
-                    inEdge = connsList[j][0]._edge._id
+                if j in aktiveLinkIndices and j in linksByIndex:
+                    inLane = linksByIndex[j][0][0]
+                    inEdge = inLane.getEdge().getID()
+                    laneIndex = inLane.getIndex()
                     multiOwnGreenFactor = 1
                     multiOwnGreenFactor += multiOwnGreenMap[tl._id].count(j)
                     processed = False
@@ -330,8 +333,8 @@ def getLaneGroupFlows(tl, connFlowsMap, phases, greenFilter, multiOwnGreenMap, g
                             # the flow is regularly distributed in each "major green"
                             groupFlows += connFlowsMap[tl._id][j]/float(multiOwnGreenFactor)
 
-                        if connsList[j][0].getIndex() not in laneIndexList:
-                            laneIndexList.append(connsList[j][0].getIndex())
+                        if laneIndex not in laneIndexList:
+                            laneIndexList.append(laneIndex)
                         processed = True
 
                     # fromEdge is different from the previous one or the last state
@@ -347,13 +350,13 @@ def getLaneGroupFlows(tl, connFlowsMap, phases, greenFilter, multiOwnGreenMap, g
                                 break
 
                         if control == "G":
-                            if connsList[j][0].getIndex() not in laneIndexList:
-                                laneIndexList.append(connsList[j][0].getIndex())
+                            if laneIndex not in laneIndexList:
+                                laneIndexList.append(laneIndex)
                             if j in connFlowsMap[tl._id]:  # only flows > 0
                                 groupFlows += connFlowsMap[tl._id][j]/float(multiOwnGreenFactor)
                         elif control == 'g' and j not in ownGreenConnsList:
-                            if connsList[j][0].getIndex() not in laneIndexList:
-                                laneIndexList.append(connsList[j][0].getIndex())
+                            if laneIndex not in laneIndexList:
+                                laneIndexList.append(laneIndex)
                             if j in connFlowsMap[tl._id]:  # only flows > 0
                                 groupFlows += connFlowsMap[tl._id][j]/float(multiOwnGreenFactor)
 
