@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<chargingstations-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/chargingstations_file.xsd"><chargingEvent chargingStationId="CS5" vehicle="veh1" type="ElectricVehicle2" totalEnergyChargedIntoVehicle="0.00" chargingBegin="00:01:13" actualBatteryCapacity="11886.86" maximumBatteryCapacity="35000.00" minPower="14000.00" maxPower="14000.00" minCharge="0.00" maxCharge="0.00" minEfficiency="0.00" maxEfficiency="0.00"/>
+</chargingstations-export>

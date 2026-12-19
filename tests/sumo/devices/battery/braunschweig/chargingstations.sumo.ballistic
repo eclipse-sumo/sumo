@@ -39,7 +39,7 @@ SPDX-License-Identifier: EPL-2.0
 </configuration>
 -->
 
-<chargingstations-export>
+<chargingstations-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/chargingstations_file.xsd">
     <chargingStation id="cS_17to2_0a" totalEnergyCharged="2586.11" chargingSteps="55">
         <vehicle id="vehWithBusStop" type="PKW" totalEnergyChargedIntoVehicle="52.78" chargingBegin="44.00" chargingEnd="46.00">
             <step time="44.00" chargingStatus="waitingChargeInTransit" energyCharged="0.00" partialCharge="0.00" power="200000.00" efficiency="0.95" actualBatteryCapacity="17213.67" maximumBatteryCapacity="35000.00"/>
