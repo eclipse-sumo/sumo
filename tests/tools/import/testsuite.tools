@@ -3,6 +3,9 @@ visum
 # vissim_parseRoutes.py
 vissim_parseRoutes
 
+# convert_detectors2SUMO.py
+convert_detectors2SUMO
+
 # tools for downloading and importing OSM networks
 OSM
 MATSim
