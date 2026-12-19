@@ -1,0 +1,5 @@
+<routes>
+    <vehicle id="7_180" depart="180" type="bus" color="0,1,0"><route>77[0] 90</route>
+        <stop bus_stop="12_0" duration="20"/>
+    </vehicle>
+</routes>
