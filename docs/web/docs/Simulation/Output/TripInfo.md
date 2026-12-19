@@ -14,6 +14,8 @@ from the network.
 
 ## Generated Output
 
+Use `--tripinfo-output.attributes duration,waitingTime` to write the ID, duration and waiting time of each vehicle, person and container. Use the attribute names shown in the tables below. SUMO always writes the record ID. The option applies to the attributes of `tripinfo`, `personinfo` and `containerinfo`. Nested device and stage elements retain their own attributes. Omitting the option or specifying `all` writes the complete records.
+
 The format is as following:
 
 ```xml

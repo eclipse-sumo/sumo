@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="person" duration="3.00" waitingTime="0.00">
+        <stop duration="3.00" arrival="3.00" arrivalPos="0.00" actType="waiting"/>
+    </personinfo>
+    <containerinfo id="container" duration="5.00" waitingTime="0.00">
+        <stop duration="5.00" arrival="5.00" arrivalPos="0.00" actType="waiting"/>
+    </containerinfo>
+    <tripinfo id="car" duration="40.00" waitingTime="0.00"/>
+</tripinfos>

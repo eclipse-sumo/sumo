@@ -87,6 +87,7 @@
         <summary-output.period value="-1" type="TIME" help="Save summary-output with the given period"/>
         <person-summary-output value="" type="FILE" help="Save aggregated person counts into FILE"/>
         <tripinfo-output value="" synonymes="tripinfo" type="FILE" help="Save single vehicle trip info into FILE"/>
+        <tripinfo-output.attributes value="" type="STR[]" help="List attributes to write on tripinfo, personinfo and containerinfo records"/>
         <tripinfo-output.write-unfinished value="false" type="BOOL" help="Write tripinfo output for vehicles which have not arrived at simulation end"/>
         <tripinfo-output.write-undeparted value="false" type="BOOL" help="Write tripinfo output for vehicles which have not departed at simulation end because of depart delay"/>
         <personinfo-output value="" synonymes="personinfo" type="FILE" help="Save personinfo and containerinfo to separate FILE"/>

@@ -24,6 +24,7 @@
 
 #include "MSVehicleDevice.h"
 #include <utils/common/SUMOTime.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 // ===========================================================================
 // class declarations
@@ -48,6 +49,18 @@ public:
      * @param[filled] oc The options container to add the options to
      */
     static void insertOptions(OptionsCont& oc);
+
+    /// @brief Validate and store the attributes selected for trip records
+    static bool checkOptions(const OptionsCont& oc);
+
+    /// @brief Write selected vehicle, person and container trip attributes
+    static auto getAttributeWriter(OutputDevice& os) {
+        return [&os](const char* name, const auto & value) {
+            if (myOutputAttributes.empty() || myOutputAttributes.count(name) != 0) {
+                os.writeAttr(name, value);
+            }
+        };
+    }
 
     /** @brief Build devices for the given vehicle, if needed
      *
@@ -278,6 +291,8 @@ private:
 
     /// @brief devices which may still need to produce output
     static std::set<const MSDevice_Tripinfo*, ComparatorNumericalIdLess> myPendingOutput;
+
+    static std::set<std::string> myOutputAttributes;
 
     /// @brief global tripinfo statistics
     static int myVehicleCount;
