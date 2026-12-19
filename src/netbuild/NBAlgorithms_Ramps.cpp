@@ -22,6 +22,7 @@
 #include <config.h>
 
 #include <cassert>
+#include <cmath>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -105,10 +106,12 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
             }
         }
         for (std::set<NBNode*, ComparatorIdLess>::const_iterator i = potOnRamps.begin(); i != potOnRamps.end(); ++i) {
-            buildOnRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd);
+            buildOnRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd,
+                        guessAndAdd && !dontSplit ? &noramps : nullptr);
         }
         for (std::set<NBNode*, ComparatorIdLess>::const_iterator i = potOffRamps.begin(); i != potOffRamps.end(); ++i) {
-            buildOffRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd, potOnRamps);
+            buildOffRamp(*i, nc, ec, dc, rampLength, dontSplit || !guessAndAdd, guessAndAdd, potOnRamps,
+                         guessAndAdd && !dontSplit ? &noramps : nullptr);
         }
     }
     // check whether on-off ramps are specified
@@ -194,10 +197,156 @@ NBRampsComputer::mayNeedOffRamp(NBNode* cur, double minHighwaySpeed, double maxR
 }
 
 
+
+double
+NBRampsComputer::moveExistingRampJunction(NBNodeCont& nodes, NBNode* node, NBEdge* highway, NBEdge* ramp, NBEdge* continuation,
+        bool onRamp, const std::set<std::string>& noramps) {
+    if (node->hasCustomShape() || node->isTLControlled()) {
+        return 0;
+    }
+    for (const NBEdge* edge : {highway, ramp, continuation}) {
+        if (!edge->hasDefaultGeometryEndpointAtNode(node) || edge->hasLoadedLength() || edge->isBidi()
+                || edge->getStep() >= NBEdge::EdgeBuildingStep::LANES2LANES_USER || noramps.count(edge->getID()) != 0) {
+            return 0;
+        }
+        for (int lane = 0; lane < edge->getNumLanes(); ++lane) {
+            if (!edge->getLaneStruct(lane).customShape.empty()) {
+                return 0;
+            }
+        }
+    }
+
+    // Trace the ramp away from the merge or split, using the two lanes that face each other.
+    const int rampLaneIndex = ramp->getNumLanes() - 1;
+    const PositionVector& rampLane = ramp->getLaneShape(rampLaneIndex);
+    const PositionVector& highwayLane = highway->getLaneShape(0);
+    const double rampLaneLength = rampLane.length2D();
+    const double highwayLaneLength = highwayLane.length2D();
+    const double laneSpacing = (highway->getLaneWidth(0) + ramp->getLaneWidth(rampLaneIndex)) / 2;
+    const double maxGap = 0.5;
+    const double step = MIN2(2.0, laneSpacing / 2);
+    if (step <= POSITION_EPS) {
+        return 0;
+    }
+    const auto getMatch = [&](double distance, double& mainOffset, double& rampOffset) {
+        rampOffset = onRamp ? rampLaneLength - distance : distance;
+        const Position rampPoint = rampLane.positionAtOffset2D(rampOffset);
+        mainOffset = highwayLane.nearest_offset_to_point2D(rampPoint);
+        if (mainOffset < 0) {
+            return false;
+        }
+        const Position mainPoint = highwayLane.positionAtOffset2D(mainOffset);
+        const Position mainDir = highwayLane.positionAtOffset2D(MIN2(highwayLaneLength, mainOffset + step))
+                                 - highwayLane.positionAtOffset2D(MAX2(0.0, mainOffset - step));
+        const Position rampDir = rampLane.positionAtOffset2D(MIN2(rampLaneLength, rampOffset + step))
+                                 - rampLane.positionAtOffset2D(MAX2(0.0, rampOffset - step));
+        const double mainLength = mainDir.distanceTo2D(Position(0, 0));
+        if (mainLength < POSITION_EPS || fabs(mainPoint.z() - rampPoint.z()) > 1) {
+            return false;
+        }
+        // Require co-directional lanes and measure the ramp's separation to the right.
+        const Position difference = rampPoint - mainPoint;
+        const double separation = (mainDir.y() * difference.x() - mainDir.x() * difference.y()) / mainLength;
+        const double dot = mainDir.x() * rampDir.x() + mainDir.y() * rampDir.y();
+        const double cross = mainDir.x() * rampDir.y() - mainDir.y() * rampDir.x();
+        return dot > 0 && fabs(atan2(cross, dot)) < M_PI / 12
+               && separation >= laneSpacing - maxGap && separation <= laneSpacing + maxGap;
+    };
+
+    double firstMatch = -1;
+    double lastMatch = 0;
+    double mainOffset = 0;
+    double rampOffset = 0;
+    const double maxTaper = 12 * laneSpacing;
+    const double minParallelLength = 6 * laneSpacing;
+    const auto followsHighway = [&](double distance, double candidateOffset) {
+        if (firstMatch < 0) {
+            // Both lanes must enter the adjoining stretch near the mapped node.
+            const double highwayDistance = onRamp ? highwayLaneLength - candidateOffset : candidateOffset;
+            return distance <= maxTaper && highwayDistance <= maxTaper;
+        }
+        // A nearest point on a different part of a loop can skip or reverse direction along the highway.
+        const double highwayAdvance = onRamp ? mainOffset - candidateOffset : candidateOffset - mainOffset;
+        return highwayAdvance > 0 && highwayAdvance <= 2 * (distance - lastMatch) + POSITION_EPS;
+    };
+    // A short transition at the mapped node may overlap the two lane shapes.
+    for (double distance = step; distance + step < rampLaneLength; distance += step) {
+        double mainCandidate;
+        double rampCandidate;
+        if (getMatch(distance, mainCandidate, rampCandidate) && followsHighway(distance, mainCandidate)) {
+            if (firstMatch < 0) {
+                firstMatch = distance;
+            }
+            lastMatch = distance;
+            mainOffset = mainCandidate;
+            rampOffset = rampCandidate;
+        } else if (firstMatch >= 0 || distance > maxTaper) {
+            break;
+        }
+    }
+    if (firstMatch < 0 || lastMatch - firstMatch < minParallelLength) {
+        return 0;
+    }
+    // Find the far end of the adjoining stretch more precisely than the sampling interval.
+    double upper = MIN2(lastMatch + step, rampLaneLength - POSITION_EPS);
+    while (upper - lastMatch > 0.05) {
+        double mainCandidate;
+        double rampCandidate;
+        const double middle = (lastMatch + upper) / 2;
+        if (getMatch(middle, mainCandidate, rampCandidate) && followsHighway(middle, mainCandidate)) {
+            lastMatch = middle;
+            mainOffset = mainCandidate;
+            rampOffset = rampCandidate;
+        } else {
+            upper = middle;
+        }
+    }
+
+    const PositionVector mainShape = highway->getGeometry();
+    const PositionVector rampShape = ramp->getGeometry();
+    const double mainLength = mainShape.length2D();
+    const double rampLength = rampShape.length2D();
+    mainOffset = mainShape.nearest_offset_to_point2D(highwayLane.positionAtOffset2D(mainOffset));
+    rampOffset = rampShape.nearest_offset_to_point2D(rampLane.positionAtOffset2D(rampOffset));
+    if (mainOffset <= POSITION_EPS || mainOffset >= mainLength - POSITION_EPS
+            || rampOffset <= POSITION_EPS || rampOffset >= rampLength - POSITION_EPS) {
+        return 0;
+    }
+
+    const Position newPosition = mainShape.positionAtOffset2D(mainOffset);
+    const PositionVector sharedPart = onRamp ? mainShape.getSubpart2D(mainOffset, mainLength)
+                                            : mainShape.getSubpart2D(0, mainOffset);
+    // Update the node container's spatial index along with the network geometry.
+    if (!nodes.extract(node, false)) {
+        return 0;
+    }
+    node->reinit(newPosition, node->getType(), false);
+    nodes.insert(node);
+    if (onRamp) {
+        PositionVector joined = sharedPart;
+        joined.append(continuation->getGeometry(), POSITION_EPS);
+        highway->setGeometry(mainShape.getSubpart2D(0, mainOffset));
+        ramp->setGeometry(rampShape.getSubpart2D(0, rampOffset));
+        continuation->setGeometry(joined);
+    } else {
+        PositionVector joined = continuation->getGeometry();
+        joined.append(sharedPart, POSITION_EPS);
+        highway->setGeometry(mainShape.getSubpart2D(mainOffset, mainLength));
+        ramp->setGeometry(rampShape.getSubpart2D(rampOffset, rampLength));
+        continuation->setGeometry(joined);
+    }
+    return sharedPart.length();
+}
+
+
 void
-NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes) {
+NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
+                             const std::set<std::string>* noramps) {
     NBEdge* potHighway, *potRamp, *cont;
     getOnRampEdges(cur, &potHighway, &potRamp, &cont);
+    if (noramps != nullptr) {
+        rampLength = MAX2(rampLength, moveExistingRampJunction(nc, cur, potHighway, potRamp, cont, true, *noramps));
+    }
 #ifdef DEBUG_RAMPS
     if (DEBUGCOND(cur)) {
         std::cout << "buildOnRamp cur=" << cur->getID() << " hw=" << potHighway->getID() << " ramp=" << potRamp->getID() << " cont=" << cont->getID() << "\n";
@@ -305,9 +454,12 @@ NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDist
 
 void
 NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
-                              const std::set<NBNode*, ComparatorIdLess>& potOnRamps) {
+                              const std::set<NBNode*, ComparatorIdLess>& potOnRamps, const std::set<std::string>* noramps) {
     NBEdge* potHighway, *potRamp, *prev;
     getOffRampEdges(cur, &potHighway, &potRamp, &prev);
+    if (noramps != nullptr) {
+        rampLength = MAX2(rampLength, moveExistingRampJunction(nc, cur, potHighway, potRamp, prev, false, *noramps));
+    }
 #ifdef DEBUG_RAMPS
     if (DEBUGCOND(cur)) {
         std::cout << "buildOffRamp cur=" << cur->getID() << " hw=" << potHighway->getID() << " ramp=" << potRamp->getID() << " prev=" << prev->getID() << "\n";

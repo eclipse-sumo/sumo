@@ -87,3 +87,10 @@ subsequent_offramps
 
 # two onramps within a short distance of each other
 subsequent_onramps
+
+# Reuse an already mapped parallel acceleration or deceleration lane.
+existing_parallel_on
+existing_parallel_off
+
+# Adjacent lanes on different parts of a loop must keep the mapped merge.
+existing_parallel_loop
