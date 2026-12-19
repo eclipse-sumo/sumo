@@ -84,7 +84,7 @@
         </lane>
     </edge>
     <edge id="38086054#1" from="755908291" to="755908287" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="39.15" shape="626.79,335.20 607.22,335.20 587.65,315.20">
-        <lane id="38086054#1_0" index="0" allow="subway" speed="5.56" length="39.15" shape="622.96,335.20 607.22,335.20 591.36,318.99">
+        <lane id="38086054#1_0" index="0" allow="subway" speed="5.56" length="39.15" shape="622.96,335.20 607.22,335.20 589.81,317.40">
             <param key="origId" value="38086054"/>
         </lane>
     </edge>
@@ -134,7 +134,7 @@
         </lane>
     </edge>
     <edge id="60543835#1" from="1502842373" to="1502842375" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="7.73">
-        <lane id="60543835#1_0" index="0" allow="subway" speed="5.56" length="7.73" shape="607.14,275.20 606.94,275.20">
+        <lane id="60543835#1_0" index="0" allow="subway" speed="5.56" length="7.73" shape="607.33,275.20 607.13,275.20">
             <param key="origId" value="60543835"/>
         </lane>
     </edge>
@@ -173,8 +173,8 @@
             <param key="origId" value="60543838"/>
         </lane>
     </edge>
-    <edge id="60543838#2" from="1502842374" to="755908287" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="24.35" shape="611.31,295.20 599.48,315.20 587.65,315.20">
-        <lane id="60543838#2_0" index="0" allow="subway" speed="5.56" length="24.35" shape="608.87,299.33 599.48,315.20 592.95,315.20">
+    <edge id="60543838#2" from="1502842374" to="755908287" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="24.35" shape="611.31,295.20 601.31,305.20 597.65,305.20 587.65,315.20">
+        <lane id="60543838#2_0" index="0" allow="subway" speed="5.56" length="24.35" shape="608.51,298.00 601.31,305.20 597.65,305.20 589.83,313.02">
             <param key="origId" value="60543838"/>
         </lane>
     </edge>
@@ -183,13 +183,13 @@
             <param key="origId" value="60543839"/>
         </lane>
     </edge>
-    <edge id="60543839#1" from="1502842375" to="1502842374" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="7.85" shape="603.96,275.20 607.63,295.20 611.31,295.20">
-        <lane id="60543839#1_0" index="0" allow="subway" speed="5.56" length="7.85" shape="604.80,279.80 607.58,294.95">
+    <edge id="60543839#1" from="1502842375" to="1502842374" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="7.85" shape="603.96,275.20 607.63,285.20 611.31,295.20">
+        <lane id="60543839#1_0" index="0" allow="subway" speed="5.56" length="7.85" shape="605.37,279.05 607.63,285.20 610.41,292.74">
             <param key="origId" value="60543839"/>
         </lane>
     </edge>
     <edge id="60543839#2" from="1502842374" to="755908291" name="WA Südbahnhof" priority="18" type="railway.subway" spreadType="center" length="16.47" shape="611.31,295.20 619.05,315.20 626.79,335.20">
-        <lane id="60543839#2_0" index="0" allow="subway" speed="5.56" length="16.47" shape="613.04,299.67 619.05,315.20 625.41,331.62">
+        <lane id="60543839#2_0" index="0" allow="subway" speed="5.56" length="16.47" shape="612.74,298.89 619.05,315.20 625.41,331.62">
             <param key="origId" value="60543839"/>
         </lane>
     </edge>
@@ -198,11 +198,11 @@
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>
-    <junction id="1502842374" type="priority" x="611.31" y="295.20" incLanes="60543838#1_0 60543839#1_0" intLanes="" shape="611.55,300.25 614.53,299.10 614.21,297.82 614.24,297.37 614.41,297.06 614.71,296.86 615.14,296.80 615.14,293.60 611.67,293.39 610.42,293.12 609.49,292.74 608.89,292.26 608.61,291.67 607.00,296.80 607.73,296.99 607.88,297.23 607.89,297.56 607.76,297.99 607.49,298.52 610.24,300.14 610.73,299.58 610.95,299.53 611.16,299.62 611.36,299.86">
+    <junction id="1502842374" type="priority" x="611.31" y="295.20" incLanes="60543838#1_0 60543839#1_0" intLanes="" shape="611.25,299.47 614.23,298.31 614.07,297.47 614.17,297.18 614.38,296.97 614.70,296.84 615.14,296.80 615.14,293.60 613.58,293.44 612.98,293.25 612.50,292.97 612.14,292.62 611.91,292.19 608.90,293.30 608.98,294.36 608.80,294.94 608.47,295.55 608.00,296.19 607.38,296.87 609.64,299.13 610.29,298.70 610.57,298.68 610.83,298.81 611.05,299.07">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>
-    <junction id="1502842375" type="priority" x="603.96" y="275.20" incLanes="60543835#1_0 60543839#0_0" intLanes="" shape="603.23,280.09 606.38,279.51 606.27,278.01 606.38,277.48 606.60,277.10 606.94,276.88 607.38,276.80 607.38,273.60 598.77,273.60 598.77,276.80 599.49,276.92 599.64,277.07 599.65,277.29 599.52,277.56 599.25,277.90 601.59,280.08 602.38,279.43 602.68,279.35 602.93,279.43 603.11,279.68">
+    <junction id="1502842375" type="priority" x="603.96" y="275.20" incLanes="60543835#1_0 60543839#0_0" intLanes="" shape="603.87,279.60 606.87,278.50 606.70,277.55 606.78,277.22 606.99,276.99 607.31,276.85 607.75,276.80 607.75,273.60 598.77,273.60 598.77,276.80 599.49,276.92 599.64,277.07 599.65,277.29 599.52,277.56 599.25,277.90 601.59,280.08 602.63,279.19 603.04,279.02 603.39,279.03 603.66,279.22">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>
@@ -250,7 +250,7 @@
     <junction id="755908285" type="priority" x="493.72" y="255.20" incLanes="60543833#1_0 592029486_0" intLanes="" shape="494.18,259.60 497.03,258.13 496.81,257.39 496.89,257.13 497.08,256.95 497.40,256.84 497.84,256.80 497.84,253.60 494.65,253.70 493.52,253.95 492.49,254.43 491.37,255.21 489.99,256.37 492.12,258.76 492.85,258.41 493.20,258.47 493.53,258.69 493.86,259.07">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="755908287" type="priority" x="587.65" y="315.20" incLanes="38086054#1_0 60543838#2_0" intLanes="" shape="590.22,320.11 592.50,317.87 592.09,317.28 592.09,317.07 592.24,316.92 592.52,316.83 592.95,316.80 592.95,313.60 585.48,313.60 585.48,316.80 586.67,317.17 587.41,317.63 588.25,318.27 589.18,319.10">
+    <junction id="755908287" type="priority" x="587.65" y="315.20" incLanes="38086054#1_0 60543838#2_0" intLanes="" shape="588.66,318.52 590.95,316.28 590.48,315.57 590.43,315.22 590.49,314.86 590.67,314.51 590.96,314.15 588.70,311.89 587.58,312.84 587.04,313.17 586.51,313.41 585.99,313.55 585.48,313.60 585.48,316.80 586.50,316.99 587.02,317.23 587.56,317.57 588.11,318.00">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>
@@ -294,9 +294,9 @@
     <connection from="60543837#1" to="-60543838#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="60543838#0" to="60543838#1" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="60543838#1" to="60543838#2" fromLane="0" toLane="0" dir="R" state="M"/>
-    <connection from="60543838#2" to="38086054#2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="60543838#2" to="38086054#2" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from="60543839#0" to="60543839#1" fromLane="0" toLane="0" dir="L" state="M"/>
-    <connection from="60543839#1" to="60543839#2" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from="60543839#1" to="60543839#2" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="60543839#2" to="-38086054#0" fromLane="0" toLane="0" dir="r" state="M"/>
 
 </net>

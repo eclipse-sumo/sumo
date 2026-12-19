@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 06:12:46.199904 by Eclipse SUMO abstractRail.py v1_29_0+0008-039174bd6a56
+<configuration>
+    <verbose value="True"/>
+    <net-file value="input_net.net.xml"/>
+    <stop-file value="input_additional.add.xml"/>
+    <output-prefix value="net"/>
+    <horizontal value="True"/>
+    <skip-building value="True"/>
+</configuration>
+-->
+
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="1502842373" x="67.30" y="20.00"/>
+    <node id="1502842374" x="67.41" y="50.00"/>
+    <node id="1502842375" x="60.13" y="40.00"/>
+    <node id="30116288" x="-69.97" y="60.00"/>
+    <node id="4289055028" x="-29.53" y="40.00"/>
+    <node id="447955411" x="-48.67" y="60.00"/>
+    <node id="447955419" x="102.76" y="60.00"/>
+    <node id="447955428" x="122.76" y="0.00"/>
+    <node id="755862852" x="-72.07" y="20.00"/>
+    <node id="755908259" x="20.00" y="20.00"/>
+    <node id="755908264" x="81.92" y="-0.00"/>
+    <node id="755908266" x="-6.41" y="60.00"/>
+    <node id="755908273" x="42.96" y="20.00"/>
+    <node id="755908274" x="22.55" y="60.00"/>
+    <node id="755908284" x="81.73" y="40.00"/>
+    <node id="755908285" x="-49.97" y="20.00"/>
+    <node id="755908287" x="43.62" y="80.00"/>
+    <node id="755908289" x="0.00" y="20.00"/>
+    <node id="755908291" x="82.76" y="60.00"/>
+    <node id="755908292" x="127.74" y="40.00"/>
+</nodes>

@@ -1,0 +1,7 @@
+[collate_file]
+edges:net.edg.xml
+nodes:net.nod.xml
+
+[run_dependent_text]
+edges:<!-- generated on{[->]}-->
+nodes:<!-- generated on{[->]}-->
