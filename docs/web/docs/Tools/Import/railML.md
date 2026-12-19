@@ -58,6 +58,8 @@ Tracks, signals, and speed changes with a `states/state` that is `disabled` or w
 
 The importer uses geographic track mappings when it detects them. For an abstract layout it uses the supplied `trackVis` diagram if available or constructs a layout from track topology and positions. Coordinates with an `epsgCode` are converted to WGS84 using the axis order of the CRS. Level crossings use their declared `angle`, and tunnels, train detectors, track circuit borders, balises, and derailers are written as polygons or POIs to the `.poi.xml` file. Use `--no-geo` to select the abstract layout and `--scale` to scale it. Options such as `--no-signals`, `--no-crossings`, and `--no-speedchanges` control where tracks are split.
 
+The infrastructure importer uses a declared basic speed profile when available. For files without that marker, it can use unrestricted increasing profiles as the base. Use **--speed-profile ID** to apply one additional profile or **--train-category CATEGORY** to select profiles for an ETCS train category. An applicable increasing profile can raise the base speed. An applicable decreasing profile limits the resulting speed.
+
 ## Build train demand
 
 Use `railml_importTimetable.py` to generate trips. Pass `--write-routes` to run [duarouter](../../duarouter.md) and write complete routes. This option requires the network and the stops file.

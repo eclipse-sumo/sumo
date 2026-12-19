@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="rail" from="begin" to="end" shape="0.0,0.0 120.0,0.0" type="mainTrack" routingType="2" distance="0.0" length="120.0" speed="25.00">
+    </edge>
+    <edge id="-rail" from="end" to="begin" shape="120.0,0.0 0.0,0.0" type="mainTrack" routingType="2" distance="-120.0" length="120.0" speed="30.00">
+    </edge>
+    <edge id="withoutBase" from="begin2" to="end2" shape="200.0,200.0 320.0,200.0" type="mainTrack" routingType="2" distance="200.0" length="120.0">
+    </edge>
+    <edge id="-withoutBase" from="end2" to="begin2" shape="320.0,200.0 200.0,200.0" type="mainTrack" routingType="2" distance="-320.0" length="120.0">
+    </edge>
+</edges>

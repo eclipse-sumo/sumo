@@ -14,6 +14,10 @@ vis_missing_element
 
 timetable_stop_types
 
+# Apply the base profile and selected category restrictions.
+speed_profiles
+speed_profiles_inherited
+
 # import all stop types
 timetable_stop_types_waypoints
 connection_groups
