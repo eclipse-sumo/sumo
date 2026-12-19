@@ -34,7 +34,7 @@
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <tripinfo id="p0_0" depart="0.00" departLane="" departPos="0.00" departSpeed="13.03" departDelay="0.00" arrival="15.00" arrivalLane="" arrivalPos="45.98" arrivalSpeed="13.03" duration="15.00" routeLength="137.93" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="1" devices="tripinfo_p0_0 person_p0_0" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized=""/>
-    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE">
+    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" routeLength="183.90" modes="car walk">
         <ride waitingTime="0.00" vehicle="p0_0" depart="0.00" arrival="15.00" arrivalPos="45.98" duration="15.00" routeLength="91.95" timeLoss="0.00"/>
         <walk depart="15.00" departPos="45.98" arrival="79.00" arrivalPos="45.98" duration="64.00" routeLength="91.95" timeLoss="1.54" maxSpeed="1.47"/>
     </personinfo>

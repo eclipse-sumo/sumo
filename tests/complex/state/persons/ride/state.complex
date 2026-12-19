@@ -41,7 +41,7 @@
     </vehicle>
     <transportables type="person" state="1 1 0 0 0 0 0 0 0">
         <person id="persontrip_car" type="DEFAULT_PEDTYPE" depart="2.00" departPos="10.00" speedFactor="0.9383" state="8 1 2000 4330 -1 1 -1 v0 16.9">
-            <ride from="3/1to2/1" to="1/1to0/1" lines="v0"/>
+            <ride from="3/1to2/1" to="1/1to0/1" lines="v0" modes="car"/>
         </person>
     </transportables>
     <lane id="3/1to2/1_0">

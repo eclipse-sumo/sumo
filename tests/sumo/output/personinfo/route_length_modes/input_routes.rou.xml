@@ -1,0 +1,45 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bike" vClass="bicycle"/>
+    <vType id="cab" vClass="passenger">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <vehicle id="car" depart="triggered">
+        <route edges="SC CN"/>
+        <stop lane="CN_0" endPos="50" duration="1"/>
+    </vehicle>
+    <vehicle id="bike" type="bike" depart="triggered">
+        <route edges="SC CN"/>
+        <stop lane="CN_0" endPos="50" duration="1"/>
+    </vehicle>
+    <person id="carWalk" depart="0" departPos="5">
+        <walk edges="SC" arrivalPos="10"/>
+        <ride from="SC" to="CN" lines="car"/>
+        <walk edges="CN" arrivalPos="60"/>
+    </person>
+    <person id="bicycle" depart="0" departPos="5">
+        <ride from="SC" to="CN" lines="bike"/>
+    </person>
+    <person id="public" depart="0" departPos="15">
+        <ride from="SC" to="CN" lines="bus"/>
+    </person>
+    <person id="waiting" depart="0" departPos="5">
+        <walk edges="SC" arrivalPos="10"/>
+        <ride from="SC" to="CN" lines="missing"/>
+        <walk edges="CN" arrivalPos="60"/>
+    </person>
+    <person id="stopOnly" depart="0">
+        <stop lane="SC_0" duration="2"/>
+    </person>
+    <vehicle id="bus" line="bus" depart="20">
+        <route edges="SC CN"/>
+        <stop lane="SC_0" startPos="0" endPos="20" duration="10"/>
+        <stop lane="CN_0" endPos="50" duration="1"/>
+    </vehicle>
+    <vehicle id="taxi" type="cab" depart="200">
+        <route edges="SC CN"/>
+        <stop lane="CN_0" triggered="person"/>
+    </vehicle>
+    <person id="taxi" depart="210" departPos="25">
+        <ride from="CN" to="NC" lines="taxi" arrivalPos="50"/>
+    </person>
+</routes>

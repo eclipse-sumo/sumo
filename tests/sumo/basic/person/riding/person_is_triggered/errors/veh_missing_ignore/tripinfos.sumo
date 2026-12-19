@@ -44,10 +44,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="rider.0" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="0.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="rider.0" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="0.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="car">
         <ride waitingTime="0.00" vehicle="bus0" depart="10.00" arrival="-1" arrivalPos="-1" duration="0.00" routeLength="-1" timeLoss="-1"/>
     </personinfo>
-    <personinfo id="rider.1" depart="11.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="0.00" timeLoss="-1" traveltime="-1">
+    <personinfo id="rider.1" depart="11.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="0.00" timeLoss="-1" traveltime="-1" routeLength="-1.00" modes="">
         <ride waitingTime="0.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
 </tripinfos>
