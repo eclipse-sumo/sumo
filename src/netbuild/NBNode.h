@@ -158,6 +158,8 @@ public:
         std::string nextWalkingArea;
         /// @brief whether the pedestrians have priority
         bool priority;
+        /// @brief whether this crossing is excluded from the junction's traffic light program
+        bool uncontrolled = false;
         /// @brief optional customShape for this crossing
         PositionVector customShape;
         /// @brief the traffic light index of this crossing (if controlled)
@@ -737,7 +739,8 @@ public:
 
     /// @brief add a pedestrian crossing to this node
     NBNode::Crossing* addCrossing(EdgeVector edges, double width, bool priority, int tlIndex = -1, int tlIndex2 = -1,
-                                  const PositionVector& customShape = PositionVector::EMPTY, bool fromSumoNet = false, const Parameterised* params = nullptr);
+                                  const PositionVector& customShape = PositionVector::EMPTY, bool fromSumoNet = false,
+                                  const Parameterised* params = nullptr, bool uncontrolled = false);
 
     /// @brief add custom shape for walkingArea
     void addWalkingAreaShape(EdgeVector edges, const PositionVector& shape, double width);
@@ -751,7 +754,7 @@ public:
     /// @brief discard previously built walkingareas (required for repeated computation by netedit)
     void discardWalkingareas();
 
-    /// @brief get num of crossings from sumo net
+    /// @brief get the number of signal-controlled crossings from sumo net
     int numCrossingsFromSumoNet() const {
         return myCrossingsLoadedFromSumoNet;
     }

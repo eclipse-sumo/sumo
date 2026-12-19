@@ -553,11 +553,12 @@ class attrs:
             priority = 3
             width = 4
             customShape = 5
-            parameters = 7
-            parametersButton = 8
-            frontButton = 10
-            helpDialog = 11
-            reset = 12
+            uncontrolled = 6
+            parameters = 8
+            parametersButton = 9
+            frontButton = 11
+            helpDialog = 12
+            reset = 13
 
         class inspectTLS:
             edges = 2
@@ -566,31 +567,34 @@ class attrs:
             linkIndex = 5
             linkIndex2 = 6
             customShape = 7
-            parameters = 9
-            parametersButton = 10
-            frontButton = 12
-            helpDialog = 13
-            reset = 14
+            uncontrolled = 8
+            parameters = 10
+            parametersButton = 11
+            frontButton = 13
+            helpDialog = 14
+            reset = 15
 
         class inspectSelection:
             priority = 2
             width = 3
-            parameters = 5
-            parametersButton = 6
-            frontButton = 8
-            helpDialog = 9
-            reset = 10
+            uncontrolled = 4
+            parameters = 6
+            parametersButton = 7
+            frontButton = 9
+            helpDialog = 10
+            reset = 11
 
         class inspectSelectionTLS:
             priority = 2
             width = 3
             linkIndex = 4
             linkIndex2 = 5
-            parameters = 7
-            parametersButton = 8
-            frontButton = 10
-            helpDialog = 11
-            reset = 12
+            uncontrolled = 6
+            parameters = 8
+            parametersButton = 9
+            frontButton = 11
+            helpDialog = 12
+            reset = 13
 
         clearEdges = 3
         useSelectedEdges = 3

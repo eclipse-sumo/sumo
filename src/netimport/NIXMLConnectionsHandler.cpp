@@ -426,27 +426,36 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
     if (!ok) {
         return;
     }
-    bool priority = attrs.getOpt<bool>(SUMO_ATTR_PRIORITY, nodeID.c_str(), ok, node->isTLControlled(), true);
-    if (node->isTLControlled() && !priority) {
+    NBNode::Crossing* existing = !discard && node->checkCrossingDuplicated(edges) ? node->getCrossing(edges) : nullptr;
+    const bool uncontrolled = attrs.getOpt<bool>(SUMO_ATTR_UNCONTROLLED, nodeID.c_str(), ok,
+                              existing != nullptr && existing->uncontrolled);
+    const bool signalControlled = node->isTLControlled() && !uncontrolled;
+    bool priority = attrs.getOpt<bool>(SUMO_ATTR_PRIORITY, nodeID.c_str(), ok,
+                                      existing != nullptr ? existing->priority : signalControlled, true);
+    if (signalControlled && !priority) {
         // traffic_light nodes should always have priority crossings
         WRITE_WARNINGF(TL("Crossing at controlled node '%' must be prioritized"), nodeID);
         priority = true;
     }
     PositionVector customShape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nullptr, ok, PositionVector::EMPTY);
+    if (!ok) {
+        return;
+    }
     if (!NBNetBuilder::transformCoordinates(customShape, true, myLocation)) {
         WRITE_ERRORF(TL("Unable to project shape for crossing at node '%'."), node->getID());
     }
     if (discard) {
         node->removeCrossing(edges);
     } else {
-        if (node->checkCrossingDuplicated(edges)) {
+        Parameterised parameters;
+        if (existing != nullptr) {
             // possibly a diff
-            NBNode::Crossing* existing =  node->getCrossing(edges);
             if (!(
                         (attrs.hasAttribute(SUMO_ATTR_WIDTH) && width != existing->width)
                         || (attrs.hasAttribute(SUMO_ATTR_TLLINKINDEX) && tlIndex != existing->customTLIndex)
                         || (attrs.hasAttribute(SUMO_ATTR_TLLINKINDEX2) && tlIndex2 != existing->customTLIndex2)
-                        || (attrs.hasAttribute(SUMO_ATTR_PRIORITY) && priority != existing->priority))) {
+                        || (attrs.hasAttribute(SUMO_ATTR_PRIORITY) && priority != existing->priority)
+                        || uncontrolled != existing->uncontrolled)) {
                 WRITE_ERRORF(TL("Crossing with edges '%' already exists at node '%'."), toString(edges), node->getID());
                 return;
             } else {
@@ -460,13 +469,15 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
                 if (!attrs.hasAttribute(SUMO_ATTR_TLLINKINDEX2)) {
                     tlIndex2 = existing->customTLIndex2;
                 }
-                if (!attrs.hasAttribute(SUMO_ATTR_PRIORITY)) {
-                    priority = existing->priority;
+                if (!attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
+                    customShape = existing->customShape;
                 }
+                parameters.updateParameters(existing->getParametersMap());
                 node->removeCrossing(edges);
             }
         }
-        NBNode::Crossing* c = node->addCrossing(edges, width, priority, tlIndex, tlIndex2, customShape);
+        NBNode::Crossing* c = node->addCrossing(edges, width, priority, tlIndex, tlIndex2, customShape,
+                                              false, &parameters, uncontrolled);
         myLastParameterised = c;
     }
 }

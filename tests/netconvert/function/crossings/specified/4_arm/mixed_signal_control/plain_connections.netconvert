@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T10:37:52.867608+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <plain-output-prefix value="plain"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="CE"/>
+
+    <connection from="CN"/>
+
+    <connection from="CS"/>
+
+    <connection from="CW"/>
+
+    <connection from="EC" to="CN" fromLane="1" toLane="1"/>
+    <connection from="EC" to="CW" fromLane="1" toLane="1"/>
+    <connection from="EC" to="CS" fromLane="1" toLane="1"/>
+
+    <connection from="NC" to="CW" fromLane="1" toLane="1"/>
+    <connection from="NC" to="CS" fromLane="1" toLane="1"/>
+    <connection from="NC" to="CE" fromLane="1" toLane="1"/>
+
+    <connection from="SC" to="CE" fromLane="1" toLane="1"/>
+    <connection from="SC" to="CN" fromLane="1" toLane="1"/>
+    <connection from="SC" to="CW" fromLane="1" toLane="1"/>
+
+    <connection from="WC" to="CS" fromLane="1" toLane="1"/>
+    <connection from="WC" to="CE" fromLane="1" toLane="1"/>
+    <connection from="WC" to="CN" fromLane="1" toLane="1"/>
+
+    <crossing node="C" edges="CE EC" priority="0" uncontrolled="1" outlineShape="107.20,96.70 107.20,103.30 105.98,103.31 104.98,103.64 104.20,104.20 103.64,104.98 103.53,105.31 103.20,103.20 103.20,96.80 103.53,94.69 103.64,95.02 104.20,95.80 104.98,96.36 105.98,96.69"/>
+    <crossing node="C" edges="CS SC" priority="1" outlineShape="96.70,92.80 103.30,92.80 103.31,94.02 103.64,95.02 104.20,95.80 104.98,96.36 105.31,96.47 103.20,96.80 96.80,96.80 94.69,96.47 95.02,96.36 95.80,95.80 96.36,95.02 96.69,94.02"/>
+</connections>
