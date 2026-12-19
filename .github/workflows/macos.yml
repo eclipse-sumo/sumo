@@ -19,6 +19,8 @@ on:
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
       - '**/*.md'
+      - '.github/workflows/linux.yml'
+      - '.github/workflows/windows.yml'
   schedule:
     - cron:  '5 2 * * 1-6'
     # weekly clean build (no cache restore)
