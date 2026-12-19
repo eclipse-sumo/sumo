@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="a" from="gneJ1" to="A" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-a" from="A" to="gneJ1" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="a2" from="gneJ5" to="D" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-a2" from="D" to="gneJ5" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="b" from="A" to="gneJ3" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-b" from="gneJ3" to="A" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="b2" from="D" to="gneJ3" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-b2" from="gneJ3" to="D" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="c" from="gneJ3" to="J9" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-c" from="J9" to="gneJ3" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="d" from="J9" to="gneJ4" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-d" from="gneJ4" to="J9" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="e" from="gneJ4" to="J0" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-e" from="J0" to="gneJ4" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="e2" from="gneJ4" to="J1" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-e2" from="J1" to="gneJ4" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="f" from="J0" to="J3" numLanes="1" speed="13.89" length="300.00" allow="rail" spreadType="center"/>
+    <edge id="-f" from="J3" to="J0" numLanes="1" speed="13.89" length="300.00" allow="rail" spreadType="center"/>
+    <edge id="f2" from="J1" to="J2" numLanes="1" speed="13.89" length="300.00" allow="rail" spreadType="center"/>
+    <edge id="-f2" from="J2" to="J1" numLanes="1" speed="13.89" length="300.00" allow="rail" spreadType="center"/>
+    <edge id="g" from="J3" to="J5" numLanes="1" speed="10.00" allow="rail" spreadType="center"/>
+    <edge id="-g" from="J5" to="J3" numLanes="1" speed="10.00" allow="rail" spreadType="center"/>
+    <edge id="g2" from="J2" to="J5" numLanes="1" speed="10.00" allow="rail" spreadType="center"/>
+    <edge id="-g2" from="J5" to="J2" numLanes="1" speed="10.00" allow="rail" spreadType="center"/>
+    <edge id="h" from="J5" to="J7" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-h" from="J7" to="J5" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="i" from="J7" to="J10" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-i" from="J10" to="J7" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="i2" from="J7" to="J12" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-i2" from="J12" to="J7" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="j" from="J10" to="J11" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-j" from="J11" to="J10" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="j2" from="J12" to="J13" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+    <edge id="-j2" from="J13" to="J12" numLanes="1" speed="13.89" allow="rail" spreadType="center"/>
+</edges>
