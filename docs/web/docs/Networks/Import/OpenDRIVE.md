@@ -146,6 +146,10 @@ exported as [loadable shapes](../../Simulation/Shapes.md). If the
 option **--proj.plain-geo true** is set and the input network is geo-referenced, generated shapes
 will be written with geo-coordinate as well.
 
+## Pedestrian Crossings
+
+Road objects with `type="crosswalk"` on normal roads or connecting roads are imported as pedestrian crossings whenever the target node has sidewalks or sidewalk guessing (**--sidewalks.guess**) is enabled. Crossing width is derived from the object dimensions (`length`, `width`, and `hdg`) or `<outline>` corners (`cornerLocal` or `cornerRoad`), falling back to **--default.crossing-width**. Crosswalk objects positioned away from existing junctions on normal roads split the crossed edges to insert a mid-block crossing node.
+
 # Supported Versions and Features
 
 [netconvert](../../netconvert.md) aims to support as many features as possible across OpenDRIVE versions.
