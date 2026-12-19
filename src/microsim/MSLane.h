@@ -584,14 +584,18 @@ public:
         if (myRestrictions != nullptr) {
             std::map<SUMOVehicleClass, double>::const_iterator r = myRestrictions->find(veh->getVClass());
             if (r != myRestrictions->end()) {
-                if (mySpeedModified) {
-                    return MIN2(myMaxSpeed, MIN2(vehMaxSpeed, r->second * veh->getChosenSpeedFactor()));
-                } else {
-                    return MIN2(vehMaxSpeed, r->second * veh->getChosenSpeedFactor());
-                }
+                return getVehicleMaxSpeed(veh, vehMaxSpeed, &r->second);
             }
         }
-        return MIN2(vehMaxSpeed, myMaxSpeed * veh->getChosenSpeedFactor());
+        return getVehicleMaxSpeed(veh, vehMaxSpeed, nullptr);
+    }
+
+    /// @brief Evaluate a vehicle speed bound with the supplied class restriction, if any.
+    inline double getVehicleMaxSpeed(const SUMOTrafficObject* const veh, double vehMaxSpeed,
+                                     const double* restriction) const {
+        const double laneLimit = restriction == nullptr ? myMaxSpeed : *restriction;
+        const double speed = MIN2(vehMaxSpeed, laneLimit * veh->getChosenSpeedFactor());
+        return restriction != nullptr && mySpeedModified ? MIN2(myMaxSpeed, speed) : speed;
     }
 
     inline bool isSpeedModified() const {
@@ -783,6 +787,9 @@ public:
      * @param[in] jamThreshold also set a new jamThreshold
      */
     void setMaxSpeed(const double val, const bool modified = true, const double jamThreshold = -1);
+
+    /// @brief Override one class speed on this lane, or restore its network value with -1.
+    void setClassSpeedLimit(SUMOVehicleClass vClass, double speed);
 
     /** @brief Sets a new friction coefficient for the lane [*to be later (used by TraCI and MSCalibrator)*]
     * @param[in] val the new friction coefficient [0..1]
@@ -1608,6 +1615,7 @@ protected:
 
     /// The vClass speed restrictions for this lane
     const std::map<SUMOVehicleClass, double>* myRestrictions;
+    std::unique_ptr<std::map<SUMOVehicleClass, double> > myLocalRestrictions;
 
     /// All direct predecessor lanes
     std::vector<IncomingLaneInfo> myIncomingLanes;
