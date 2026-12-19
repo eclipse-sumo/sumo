@@ -1,0 +1,11 @@
+<nodes>
+    <node id="a" x="0" y="0"/>
+    <node id="m" x="50" y="0"/>
+    <node id="z" x="100" y="0"/>
+    <node id="railA" x="0" y="30"/>
+    <node id="railM" x="50" y="30"/>
+    <node id="railZ" x="100" y="30"/>
+    <node id="mixedA" x="0" y="60"/>
+    <node id="mixedM" x="50" y="60"/>
+    <node id="mixedZ" x="100" y="60"/>
+</nodes>
