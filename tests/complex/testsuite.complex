@@ -11,6 +11,9 @@ traci
 # Uses python unittest.
 simpla
 
+# Check which approval request errors are retried
+workflow_approval_errors
+
 # complex jtrrouter tests
 jtrrouter
 
