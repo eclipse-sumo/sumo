@@ -32,6 +32,7 @@
     <total-count value="None" type="string" help="Set a total count that should be reached (either as single value that is split  proportionally among all intervals or as a list of counts per interval). Setting the value 'input' preserves input vehicle counts in each interval." category="processing"/>
     <extra-od value="False" type="bool" help="Permit traffic between OD-pairs that did not occur in the input" category="processing"/>
     <seed value="42" type="int" help="random seed" category="processing"/>
+    <count-noise value="0" type="int" help="Maximum absolute change when randomly varying edge and turn counts" category="processing"/>
     <weighted value="False" type="bool" help="Sample routes according to their probability (or count)" category="processing"/>
     <optimize value="None" type="string" help="set optimization method level (full, INT boundary)" category="processing"/>
     <optimize-input value="False" type="bool" help="Skip resampling and run optimize directly on the input routes" category="processing"/>
