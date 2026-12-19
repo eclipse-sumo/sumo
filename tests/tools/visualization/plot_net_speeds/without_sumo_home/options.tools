@@ -1,0 +1,1 @@
+-b -n net.net.xml -v --size 2,2 --dpi 40 -o speeds.png tools/visualization/plot_net_speeds.py

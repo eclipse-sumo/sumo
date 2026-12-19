@@ -1,2 +1,5 @@
 # Copy of plain
 plain
+
+# Plot speeds with an importable sumolib and SUMO_HOME unset
+without_sumo_home
