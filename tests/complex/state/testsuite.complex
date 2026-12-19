@@ -185,6 +185,10 @@ device_prob
 
 # flow saved and loaded with meandata output
 meandata
+
+# state saved between two edge weight updates keeps the update times
+rerouting_adaptation
+
 sortedVehroutes
 
 # remove vehicle on state loading and re-use it's id
