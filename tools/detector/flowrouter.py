@@ -559,6 +559,7 @@ class Net:
         return False
 
     def savePulledPath(self, startVertex, unsatEdge, pred):
+        # Use the detector capacity before applying edge and turn restrictions.
         numSatEdges = 1
         currVertex = startVertex
         while currVertex != unsatEdge.source:
@@ -566,12 +567,12 @@ class Net:
             if currEdge.target == currVertex:
                 currEdge.source.inPathEdge = currEdge
                 currVertex = currEdge.source
-                if currEdge.capacity < sys.maxsize:
+                if currEdge.startCapacity < sys.maxsize:
                     numSatEdges -= 1
             else:
                 currEdge.target.inPathEdge = currEdge
                 currVertex = currEdge.target
-                if currEdge.capacity < sys.maxsize:
+                if currEdge.startCapacity < sys.maxsize:
                     numSatEdges += 1
         startVertex.inPathEdge = None
         unsatEdge.target.flowDelta = startVertex.flowDelta

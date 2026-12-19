@@ -1,0 +1,6 @@
+<detectors>
+    <detectorDefinition id="A" lane="A_0" pos="10"/>
+    <detectorDefinition id="B" lane="B_0" pos="10"/>
+    <detectorDefinition id="C" lane="C_0" pos="10"/>
+    <detectorDefinition id="D" lane="D_0" pos="10"/>
+</detectors>
