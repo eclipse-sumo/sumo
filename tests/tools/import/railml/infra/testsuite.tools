@@ -102,5 +102,8 @@ speed_inherit_end
 # kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
 mileage_stops
 
+# ignore explicit and inherited speeds when speed changes are disabled
+speed_changes_disabled
+
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
