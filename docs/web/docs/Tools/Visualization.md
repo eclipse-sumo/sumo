@@ -427,6 +427,8 @@ given set of edges.
 Option **--filter-ids ID1,ID2,...** allows restricting the plot to the given vehicle ids
 
 
+<span id="mpl_dump_onnetpy"></span>
+
 ## plot_net_dump.py
 
 plot_net_dump.py shows a network, where the network edges' colors and
@@ -437,6 +439,8 @@ traffic](../Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.md),
 emissions](../Simulation/Output/Lane-_or_Edge-based_Emissions_Measures.md),
 or [edgelane
 noise](../Simulation/Output/Lane-_or_Edge-based_Noise_Measures.md).
+
+This tool replaces `mpl_dump_onNet.py`. To color edges by speed and size them by the number of vehicles entering each edge from the same file, use `-i data.xml,data.xml -m speed,entered`. The first measure controls color and the second controls width. Option **--join** plots one arithmetic mean per edge and measure across the intervals that report it. To plot speed as a fraction of the speed limit, use the edgeData attribute `speedRelative`. For sign-based coloring, supply a measure with value 0 for negative changes and 1 otherwise.
 
 | Output | Command |
 |---|---|
@@ -460,6 +464,7 @@ Here the most important options are listed. Use **--help** to see all options.
 | **-n** {{DT_FILE}}<br>**--net** {{DT_FILE}}                            | Defines the network to read                         |
 | **-i** {{DT_FILE}},{{DT_FILE}}<br>**--dump-inputs** {{DT_FILE}},{{DT_FILE}}      | Defines the dump-output files to use as input       |
 | **-m** {{DT_STR}},{{DT_STR}}<br>**--measures** {{DT_STR}},{{DT_STR}} | Define which measure to plot;default: speed,entered |
+| **-j**<br>**--join** | Plot one map using the mean of each reported measure per edge. |
 | **-w** {{DT_FLOAT}}<br>**--default-width** {{DT_FLOAT}}                | Defines the default edge width; default: .1         |
 | **-c** {{DT_Color}}<br> **--default-color** {{DT_Color}}                | Defines the default edge color       |
 | **--min-width** {{DT_FLOAT}}                                  | Defines the minimum edge width; default: .5         |
@@ -814,26 +819,6 @@ You can format the axes by using **--xticks** **<XMIN,XMAX,XSTEP,FONTSIZE\>** an
 Reads a value (given as **--value** **<VALUE\>**, default speed) for edges defined via **--edges** **<EDGEID\>\[,<EDGEID\>\]\*** from the dumps defined via **--dumps** **<DUMP\>\[,<DUMP\>\]\***. Plots them as time lines, using the colors defined via **--colors** **<MPL_COLOR\>\[,<MPLCOLOR\>\]\***. Please note that the number of colors must be equal to number of edges * number of dumps.
 
 Either shows the plot (when **--show** is set) or saves it into a file (when **--output** **<FILENAME\>** is set).
-
-You can format the axes by using **--xticks** **<XMIN,XMAX,XSTEP,FONTSIZE\>** and **--yticks** **<YMIN,YMAX,YSTEP,FONTSIZE\>** and set theit limits using **--xlim** **<XMIN,XMAX\>** and **--ylim** **<YMIN,YMAX\>**. The output size of the image may be set using **--size** **<WIDTH,HEIGHT\>**.
-
-## mpl_dump_onNet.py
-
-Reads a network (defined using **--net-file** **<NET\>** or **-n** **<NET\>**) and an edge-dump file (**--dump** **<DUMPFILE\>** or **-d** **<DUMP_FILE\>**). **Plots the network using the geometries read from <NET\>. Both the width and the colors used for each edge are determined using --value <WIDTHVALUE\>,<COLORVALUE\> where both <WIDTHVALUE\> and <COLORVALUE\> are attributes within the dump-file that exist for each edge.**
-
-You can change the used color map by setting **--color-map** **<DEFINITION\>**. <DEFINITION\> is made of a sorted list of values (between 0 and 1) and assigned colors. This means that the default 0:#ff0000,.5:#ffff00,1:\#00ff00 let streets with low value for <COLORVALUE\> appear red, for those in the middle yellow and for those with a high value green. For values between the given values, the color is determined using linear interpolation. Please note that only lowercase hexadecimal characters may be used.
-
-Either shows the plot (when **--show** is set) or saves it into a file (when **--output** **<FILENAME\>** is set).
-
-**--join** sums up the values found for each edge and divides the result by the number of these values. If join is not set and **--output** is given, one should choose an output name which looks as following: <NAME\>**'%05d.png. The %05d will be replaced by the current time step written.**
-
-If you have generated a set of images by not "joining" (aggregating) the data, you can convert the obtained pictures into an animated gif using ImageMagick and the following command:
-
-```
-convert -delay 20 *.png -loop 0 animation.gif
-```
-
-(loop 0 means that the animation repeats from begin after the end)
 
 You can format the axes by using **--xticks** **<XMIN,XMAX,XSTEP,FONTSIZE\>** and **--yticks** **<YMIN,YMAX,YSTEP,FONTSIZE\>** and set theit limits using **--xlim** **<XMIN,XMAX\>** and **--ylim** **<YMIN,YMAX\>**. The output size of the image may be set using **--size** **<WIDTH,HEIGHT\>**.
 

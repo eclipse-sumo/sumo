@@ -1,0 +1,6 @@
+Reading network from 'net.net.xml'
+Reading colors from 'input_weights.dump.xml' (attribute:occupancy)
+Reading width attribute from 'input_weights1.xml' (attribute:speed)
+Processing joined intervals
+Color values are between 4.0 and 10.0
+Width values are between None and None

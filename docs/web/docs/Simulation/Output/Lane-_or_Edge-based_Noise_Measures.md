@@ -96,6 +96,6 @@ Notes:
   output](../../Simulation/Output/Lane-_or_Edge-based_Emissions_Measures.md)
   which have similar formats
 - The
-  [mpl_dump_onNet.py](../../Tools/Visualization.md#mpl_dump_onnetpy)
+  [plot_net_dump.py](../../Tools/Visualization.md#plot_net_dumppy)
   script can display values of this output as a colored net (and
   further [visualization tools](../../Tools/Visualization.md) exist).
