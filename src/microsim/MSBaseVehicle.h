@@ -503,6 +503,9 @@ public:
     /// @brief whether the given transportable is allowed to board this vehicle
     bool allowsBoarding(const MSTransportable* t) const;
 
+    /// @brief Check whether the transportable may board at the given stop.
+    bool allowsBoarding(const MSTransportable* t, const MSStop* stop) const;
+
     /** @brief Adds a person or container to this vehicle
      *
      * @param[in] transportable The person/container to add
@@ -676,6 +679,9 @@ public:
      * @return whether the vehicle is on a triggered stop
      */
     bool isStoppedTriggered() const;
+
+    /// @brief Whether a person or container needs to board or alight at the given stop.
+    bool hasStopDemand(const MSStop& stop);
 
     /** @brief Returns whether the vehicle is on a parking stop
      * @return whether the vehicle is on a parking stop

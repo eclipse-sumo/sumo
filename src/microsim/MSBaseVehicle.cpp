@@ -45,6 +45,7 @@
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
+#include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/trigger/MSChargingStation.h>
 #include <microsim/trigger/MSStoppingPlaceRerouter.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
@@ -882,17 +883,20 @@ MSBaseVehicle::getOdometer() const {
 
 bool
 MSBaseVehicle::allowsBoarding(const MSTransportable* t) const {
+    return allowsBoarding(t, isStopped() ? &myStops.front() : nullptr);
+}
+
+
+bool
+MSBaseVehicle::allowsBoarding(const MSTransportable* t, const MSStop* stop) const {
     if (t->isPerson() && getPersonNumber() >= getVehicleType().getPersonCapacity()) {
         return false;
     } else if (!t->isPerson() && getContainerNumber() >= getVehicleType().getContainerCapacity()) {
         return false;
     }
-    if (isStopped()) {
-        const SUMOVehicleParameter::Stop& stop = myStops.front().pars;
-        if ((t->isPerson() && (stop.boardingClasses & t->getVClass()) == 0)
-                || (!stop.permitted.empty() && stop.permitted.count(t->getID()) == 0)) {
-            return false;
-        }
+    if (stop != nullptr && ((t->isPerson() && (stop->pars.boardingClasses & t->getVClass()) == 0)
+            || (!stop->pars.permitted.empty() && stop->pars.permitted.count(t->getID()) == 0))) {
+        return false;
     }
     MSDevice_Taxi* taxiDevice = static_cast<MSDevice_Taxi*>(getDevice(typeid(MSDevice_Taxi)));
     if (taxiDevice != nullptr) {
@@ -1325,6 +1329,16 @@ MSBaseVehicle::isJumping() const {
 bool
 MSBaseVehicle::isStoppedTriggered() const {
     return isStopped() && (myStops.begin()->triggered || myStops.begin()->containerTriggered || myStops.begin()->joinTriggered);
+}
+
+
+bool
+MSBaseVehicle::hasStopDemand(const MSStop& stop) {
+    MSNet* const net = MSNet::getInstance();
+    return (myPersonDevice != nullptr && myPersonDevice->anyLeavingAtStop(stop))
+           || (myContainerDevice != nullptr && myContainerDevice->anyLeavingAtStop(stop))
+           || (net->hasPersons() && net->getPersonControl().hasAnyWaiting(stop, this))
+           || (net->hasContainers() && net->getContainerControl().hasAnyWaiting(stop, this));
 }
 
 

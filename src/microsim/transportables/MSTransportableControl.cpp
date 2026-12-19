@@ -309,15 +309,15 @@ MSTransportableControl::addWaiting(const MSEdge* const edge, MSTransportable* tr
 
 
 bool
-MSTransportableControl::hasAnyWaiting(const MSEdge* edge, SUMOVehicle* vehicle) const {
-    const auto wait = myWaiting4Vehicle.find(edge);
+MSTransportableControl::hasAnyWaiting(const MSStop& stop, const MSBaseVehicle* vehicle) const {
+    const auto wait = myWaiting4Vehicle.find(stop.getEdge());
     if (wait != myWaiting4Vehicle.end()) {
-        const SVCPermissions boardingClasses = vehicle->getNextStop().pars.boardingClasses;
         for (const MSTransportable* t : wait->second) {
-            if ((!t->isPerson() || (boardingClasses & t->getVClass()) != 0)
-                    && t->isWaitingFor(vehicle)
-                    && vehicle->allowsBoarding(t)
-                    && vehicle->isStoppedInRange(t->getEdgePos(), MSGlobals::gStopTolerance, true)) {
+            const double pos = t->getEdgePos();
+            if (t->isWaitingFor(vehicle)
+                    && vehicle->allowsBoarding(t, &stop)
+                    && stop.pars.startPos - MSGlobals::gStopTolerance <= pos
+                    && pos <= stop.pars.endPos + MSGlobals::gStopTolerance) {
                 return true;
             }
         }
