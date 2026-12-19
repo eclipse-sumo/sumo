@@ -1,6 +1,9 @@
 # Tests the gui API
 gui
 
+# Draw a visible outline when the POI image cannot be loaded
+poi_image_missing
+
 # Tests adding polygon dynamics with gui enabled
 polygon_dynamics_gui
 

@@ -650,8 +650,7 @@ GNEPOI::drawPOI(const GUIVisualizationSettings& s, const GUIVisualizationSetting
                                                    myWidth * 0.5 * exaggeration, myHeight * 0.5 * exaggeration,
                                                    myWidth * 0.5 * exaggeration, myHeight * 0.5 * exaggeration);
             } else {
-                // draw box
-                GLHelper::drawRectangle(Position(0, 0), myWidth * exaggeration, myHeight * exaggeration);
+                GLHelper::drawRectangle(Position(0, 0), myWidth * exaggeration, myHeight * exaggeration, s.drawForRectangleSelection);
             }
         } else {
             // fallback if no image is defined
