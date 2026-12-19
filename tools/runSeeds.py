@@ -57,10 +57,17 @@ def get_options(args=None):
     options, unknown_args = ap.parse_known_args(args=args)
     options.unknown_args = unknown_args
 
-    if ":" in options.seeds:
-        options.seeds = range(*map(int, options.seeds.split(":")))
-    else:
-        options.seeds = list(map(int, options.seeds.split(",")))
+    if options.threads < 1:
+        ap.error("--threads must be at least 1")
+    try:
+        if ":" in options.seeds:
+            options.seeds = range(*map(int, options.seeds.split(":")))
+        else:
+            options.seeds = list(map(int, options.seeds.split(",")))
+    except (TypeError, ValueError):
+        ap.error("--seeds requires comma-separated integers or START:STOP[:STEP] with a nonzero step")
+    if not options.seeds:
+        ap.error("--seeds must select at least one seed")
 
     if options.application is None:
         options.application = [sumolib.checkBinary("sumo")]
@@ -68,14 +75,12 @@ def get_options(args=None):
         options.application = options.application.split(',')
     for app in options.application:
         if hasattr(shutil, "which") and not shutil.which(app):
-            sys.stderr.write("Error: application '%s' not found\n" % app)
-            sys.exit()
+            ap.error("application '{}' not found".format(app))
 
     options.configuration = options.configuration.split(',')
     for cfg in options.configuration:
-        if not os.path.exists(cfg):
-            sys.stderr.write("Error: configuration '%s' not found\n" % cfg)
-            sys.exit()
+        if not os.path.isfile(cfg):
+            ap.error("configuration '{}' not found".format(cfg))
 
     if "SEED" not in options.prefix:
         sys.stderr.write("Warning: --output-prefix should contain 'SEED' to prevent overwriting\n")
@@ -123,39 +128,52 @@ def getCommExtensionLength(names):
 
 def main(options):
     q = Queue()
+    failures = Queue()
 
     def runSim():
         while True:
             app, cfg, seed, folder = q.get()
-            prefix = options.prefix.replace("SEED", str(seed))
-            if folder:
-                if options.noFolders:
-                    prefix = "%s_%s" % (folder, prefix)
-                else:
-                    prefix = os.path.join(folder, prefix)
-            if options.verbose:
-                print("running seed %s" % seed)
-            args = [app,
-                    '-c', cfg,
-                    '--seed', str(seed),
-                    '--output-prefix', prefix]
-            subprocess.call(args + options.unknown_args)
-            q.task_done()
+            target = "Simulation for seed {} with configuration '{}' using '{}'".format(seed, cfg, os.path.basename(app))
+            try:
+                prefix = options.prefix.replace("SEED", str(seed))
+                if folder:
+                    if options.noFolders:
+                        prefix = "%s_%s" % (folder, prefix)
+                    else:
+                        prefix = os.path.join(folder, prefix)
+                if options.verbose:
+                    print("running seed %s" % seed)
+                args = [app, '-c', cfg, '--seed', str(seed), '--output-prefix', prefix]
+                status = subprocess.call(args + options.unknown_args)
+                if status:
+                    failures.put("{} failed with exit status {}".format(target, status))
+            except OSError as error:
+                failures.put("{} failed ({})".format(target, error))
+            finally:
+                q.task_done()
 
-    for i in range(options.threads):
+    folders = set()
+    cEL = getCommExtensionLength(options.configuration)
+    try:
+        for app in options.application:
+            for cfg in options.configuration:
+                folder = getUniqueFolder(options, app, cfg[:-cEL], folders)
+                for seed in options.seeds:
+                    q.put((app, cfg, seed, folder))
+    except OSError as error:
+        print("Could not prepare simulation output folders ({})".format(error), file=sys.stderr)
+        return False
+
+    for _ in range(min(options.threads, q.qsize())):
         t = Thread(target=runSim)
         t.daemon = True
         t.start()
-
-    folders = set()
-
-    cEL = getCommExtensionLength(options.configuration)
-    for app in options.application:
-        for cfg in options.configuration:
-            folder = getUniqueFolder(options, app, cfg[:-cEL], folders)
-            for seed in options.seeds:
-                q.put((app, cfg, seed, folder))
     q.join()
+
+    succeeded = failures.empty()
+    while not failures.empty():
+        print(failures.get(), file=sys.stderr)
+    return succeeded
 
 
 if __name__ == "__main__":
