@@ -1656,18 +1656,22 @@ MSNet::findTractionSubstation(const std::string& substationId) {
 
 
 MSVehicleRouter&
-MSNet::getRouterTT(int rngIndex, const Prohibitions& prohibited) const {
+MSNet::getRouterTT(int rngIndex, const Prohibitions& prohibited, SUMOVehicleClass vClass) const {
     if (MSGlobals::gNumSimThreads == 1) {
         rngIndex = 0;
     }
+    const bool railway = hasBidiEdges() && isRailway(vClass);
+    const auto key = std::make_pair(rngIndex, railway);
     MSVehicleRouter* router = nullptr;
     {
         // the simulation threads (rerouters, TraCI) may ask for their router at the same time
         std::lock_guard<std::mutex> lock(myRouterMutex);
-        if (myRouterTT.count(rngIndex) == 0) {
+        if (myRouterTT.count(key) == 0) {
             const std::string routingAlgorithm = OptionsCont::getOptions().getString("routing-algorithm");
-            if (routingAlgorithm == "dijkstra") {
-                myRouterTT[rngIndex] = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, false, nullptr, true);
+            if (railway) {
+                myRouterTT[key] = getRailwayRouter().clone();
+            } else if (routingAlgorithm == "dijkstra") {
+                myRouterTT[key] = new DijkstraRouter<MSEdge, SUMOVehicle>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, false, nullptr, true);
             } else if (routingAlgorithm == "CCH") {
                 // free-flow CCH metrics per vehicle type; every query a shared
                 // metric cannot serve (TraCI edge weights, non-default routing
@@ -1675,20 +1679,39 @@ MSNet::getRouterTT(int rngIndex, const Prohibitions& prohibited) const {
                 // embedded fallback -- see MSRoutingEngine::getFreeflowCCHMetric
                 SUMOAbstractRouter<MSEdge, SUMOVehicle>* fallback =
                     new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
-                myRouterTT[rngIndex] = new CCHRouter<MSEdge, SUMOVehicle, MSCCHGraph>(
+                myRouterTT[key] = new CCHRouter<MSEdge, SUMOVehicle, MSCCHGraph>(
                     MSRoutingEngine::ensureCCHGraph(), &MSRoutingEngine::getFreeflowCCHMetric,
                     &MSNet::getTravelTime, true, fallback);
             } else {
                 if (routingAlgorithm != "astar") {
                     WRITE_WARNINGF(TL("TraCI and Triggers cannot use routing algorithm '%'. using 'astar' instead."), routingAlgorithm);
                 }
-                myRouterTT[rngIndex] = new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
+                myRouterTT[key] = new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, true);
             }
         }
-        router = myRouterTT[rngIndex];
+        router = myRouterTT[key];
     }
     router->prohibit(prohibited);
     return *router;
+}
+
+
+RailwayRouter<MSEdge, SUMOVehicle>&
+MSNet::getRailwayRouter() const {
+    if (myRailwayRouter == nullptr) {
+        const OptionsCont& oc = OptionsCont::getOptions();
+        myRailwayRouter = std::make_unique<RailwayRouter<MSEdge, SUMOVehicle>>(
+            MSEdge::getAllEdges(), true, &MSNet::getTravelTime, nullptr, false, true, false,
+            oc.getFloat("railway.max-train-length"), oc.getFloat("weights.reversal-penalty"));
+    }
+    return *myRailwayRouter;
+}
+
+
+RailwayRouter<MSEdge, SUMOVehicle>*
+MSNet::cloneRailwayRouter(RouterOperation<MSEdge, SUMOVehicle> effortOperation) const {
+    const std::lock_guard<std::mutex> lock(myRouterMutex);
+    return getRailwayRouter().cloneWithEffort(effortOperation);
 }
 
 

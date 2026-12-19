@@ -48,11 +48,15 @@ struct RouterProhibition {
     SVCPermissions permissions = SVC_IGNORING;
 };
 
+/// @brief The cost function for a router edge.
+template<class E, class V>
+using RouterOperation = double (*)(const E*, const V*, double);
+
 /**
  * @class SUMOAbstractRouter
  * The interface for routing the vehicles over the network.
  */
-template<class E, class V>
+template<class E, class V, class Op = RouterOperation<E, V>>
 class SUMOAbstractRouter {
 public:
     /**
@@ -105,7 +109,7 @@ public:
     };
 
     /// Type of the function that is used to retrieve the edge effort.
-    typedef double(* Operation)(const E* const, const V* const, double);
+    using Operation = Op;
 
     typedef std::map<const E*, RouterProhibition> Prohibitions;
 
@@ -190,7 +194,7 @@ public:
         return myType;
     }
 
-    inline const typename SUMOAbstractRouter<E, V>::EdgeInfo& getEdgeInfo(int index) const {
+    inline const EdgeInfo& getEdgeInfo(int index) const {
         return myEdgeInfos[index];
     }
 
@@ -257,7 +261,7 @@ public:
     }
 
     inline double getTravelTime(const E* const e, const V* const v, const double t, const double effort) const {
-        return myTTOperation == nullptr ? effort : (*myTTOperation)(e, v, t);
+        return myTTOperation == nullptr ? effort : myTTOperation(e, v, t);
     }
 
     inline void updateViaEdgeCost(const E* viaEdge, const V* const v, double& time, double& effort, double& length) const {
@@ -382,9 +386,9 @@ public:
                 && myEdgeInfos[e->getNumericalID()].prohibitionBegin <= t
                 && (myEdgeInfos[e->getNumericalID()].prohibitedPermissions & v->getVClass()) != v->getVClass()) {
             // pass edge after prohibition ends
-            return (myEdgeInfos[e->getNumericalID()].prohibitionEnd - t) + (*myOperation)(e, v, myEdgeInfos[e->getNumericalID()].prohibitionEnd);
+            return (myEdgeInfos[e->getNumericalID()].prohibitionEnd - t) + myOperation(e, v, myEdgeInfos[e->getNumericalID()].prohibitionEnd);
         } else {
-            return (*myOperation)(e, v, t);
+            return myOperation(e, v, t);
         }
     }
 
@@ -430,7 +434,7 @@ public:
     }
 
     /// Builds the path from marked edges
-    void buildPathFrom(const typename SUMOAbstractRouter<E, V>::EdgeInfo* rbegin, std::vector<const E*>& edges) {
+    void buildPathFrom(const EdgeInfo* rbegin, std::vector<const E*>& edges) {
         std::vector<const E*> tmp;
         while (rbegin != nullptr) {
             tmp.push_back(rbegin->edge);
@@ -468,12 +472,12 @@ protected:
     Prohibitions myProhibited;
 
     /// The container of edge information
-    std::vector<typename SUMOAbstractRouter<E, V>::EdgeInfo> myEdgeInfos;
+    std::vector<EdgeInfo> myEdgeInfos;
 
     /// A container for reusage of the min edge heap
-    std::vector<typename SUMOAbstractRouter<E, V>::EdgeInfo*> myFrontierList;
+    std::vector<EdgeInfo*> myFrontierList;
     /// @brief list of visited Edges (for resetting)
-    std::vector<typename SUMOAbstractRouter<E, V>::EdgeInfo*> myFound;
+    std::vector<EdgeInfo*> myFound;
 
 private:
     /// @brief the type of this router
