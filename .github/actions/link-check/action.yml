@@ -1,0 +1,72 @@
+name: Link check
+description: Runs lychee and only fails for local links or external links that have been broken for several consecutive runs
+inputs:
+  args:
+    required: true
+    description: 'arguments passed to lychee (config, accepted status codes, paths to check)'
+  max-days:
+    required: false
+    default: '5'
+    description: 'number of consecutive days an external link may be broken before the check fails'
+  save-history:
+    required: false
+    default: 'false'
+    description: 'whether to save the link history for the next run (should only be true for scheduled runs)'
+runs:
+  using: composite
+  steps:
+    - name: Restore link history
+      # save and restore are separated to reliably save the cache even when the check fails
+      uses: actions/cache/restore@v6
+      with:
+        path: link-history.json
+        key: link-history-${{ github.run_id }}
+        restore-keys: link-history-
+
+    - name: Lychee Link Checker
+      uses: lycheeverse/lychee-action@v2
+      with:
+        fail: false
+        format: json
+        output: lychee/out.json
+        args: ${{ inputs.args }}
+
+    - name: Check link history
+      shell: python3 {0}
+      env:
+        MAX_DAYS: ${{ inputs.max-days }}
+      run: |
+        import json, os, sys
+        old = {}
+        if os.path.exists("link-history.json"):
+            old = json.load(open("link-history.json"))
+        report = json.load(open("lychee/out.json"))
+        days, files = {}, {}
+        for source, errs in [*report["error_map"].items(), *report["timeout_map"].items()]:
+            for e in errs:
+                days[e["url"]] = old.get(e["url"], 0) + 1
+                files.setdefault(e["url"], set()).add(source)
+        with open("link-history.json", "w") as f:
+            json.dump(days, f)
+        summary = ["| Status | Count |", "|---|---|"]
+        for name, key in [("🔍 Total", "total"), ("✅ Successful", "successful"), ("⏳ Timeouts", "timeouts"),
+                          ("🔀 Redirected", "redirects"), ("👻 Excluded", "excludes"), ("❓ Unknown", "unknown"),
+                          ("🚫 Errors", "errors")]:
+            summary.append(f"| {name} | {report.get(key, 0)} |")
+        if days:
+            summary += ["", "| Days broken | URL | Used in |", "|---|---|---|"]
+            for u, d in sorted(days.items(), key=lambda x: -x[1]):
+                summary.append(f"| {d} | {u} | {', '.join(sorted(files[u]))} |")
+        print("\n".join(summary))
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("\n".join(summary) + "\n")
+        # broken local links fail immediately
+        max_days = int(os.environ["MAX_DAYS"])
+        sys.exit("\n".join(u for u, d in days.items() if d >= max_days or not u.startswith("http")) or 0)
+
+    - name: Save link history
+      if: always() && inputs.save-history == 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: link-history.json
+        key: link-history-${{ github.run_id }}
