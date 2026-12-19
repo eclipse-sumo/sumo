@@ -1,0 +1,8 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vehicle id="v1" depart="triggered" departPos="0"><route edges="beg middle"/></vehicle>
+    <person id="p1" depart="0">
+        <ride from="beg" to="end" arrivalPos="250" lines="v1"/>
+        <walk edges="end" arrivalPos="50"/>
+    </person>
+</routes>
