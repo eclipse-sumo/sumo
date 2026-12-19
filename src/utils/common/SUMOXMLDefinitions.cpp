@@ -118,6 +118,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::tags[] = {
     { "trafficLight",                           SUMO_TAG_TRAFFIC_LIGHT },
     { "tlLogic",                                SUMO_TAG_TLLOGIC },
     { "phase",                                  SUMO_TAG_PHASE },
+    { "signalGroup",                            SUMO_TAG_SIGNAL_GROUP },
     { "condition",                              SUMO_TAG_CONDITION },
     { "assignment",                             SUMO_TAG_ASSIGNMENT },
     { "function",                               SUMO_TAG_FUNCTION },
