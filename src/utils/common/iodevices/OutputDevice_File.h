@@ -47,6 +47,9 @@ public:
     /// @brief Destructor
     ~OutputDevice_File();
 
+    /// @brief Flush the file and its compression buffer
+    void flush() override;
+
     /** @brief returns the information whether the device will discard all output
      * @return Whether the device redirects to /dev/null
      */
