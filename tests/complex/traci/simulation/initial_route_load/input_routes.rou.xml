@@ -1,0 +1,9 @@
+<routes>
+    <vehicle id="v0" depart="0"><route edges="beg middle end"/></vehicle>
+    <vehicle id="v1" depart="10"><route edges="beg middle end"/></vehicle>
+    <vehicle id="v2" depart="20"><route edges="beg middle end"/></vehicle>
+    <vehicle id="v3" depart="30"><route edges="beg middle end"/></vehicle>
+    <vehicle id="v4" depart="40"><route edges="beg middle end"/></vehicle>
+    <vehicle id="v5" depart="50"><route edges="beg middle end"/></vehicle>
+    <vehicle id="v6" depart="60"><route edges="beg middle end"/></vehicle>
+</routes>

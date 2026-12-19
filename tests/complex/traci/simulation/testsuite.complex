@@ -17,3 +17,6 @@ convertRoad
 
 # Tests the simulation API
 findRoute
+
+# initial route-file lookahead exposed through TraCI
+initial_route_load
