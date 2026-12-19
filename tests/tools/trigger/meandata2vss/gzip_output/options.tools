@@ -1,0 +1,1 @@
+"$SUMO_HOME/tests/tools/trigger/meandata2vss/plain/input_edgedata.xml" -o out.add.xml.gz
