@@ -1,0 +1,2 @@
+-n input_net.net.xml -r input_routes.rou.xml -a input_additional.add.xml -o routes.rou.xml
+--alternatives-output NUL --ignore-errors --skip-new-routes

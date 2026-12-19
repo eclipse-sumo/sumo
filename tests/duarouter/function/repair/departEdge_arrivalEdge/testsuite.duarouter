@@ -12,3 +12,6 @@ arrival_invalid
 
 # repair made the route longer but this is beyond depart and arrival edge
 longer_noshift
+
+# preserve the selected edges after unknown edges are discarded
+discarded_edges

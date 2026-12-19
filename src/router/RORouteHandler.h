@@ -170,7 +170,7 @@ protected:
 
     /// @brief Parse edges from strings
     void parseEdges(const std::string& desc, ConstROEdgeVector& into,
-                    const std::string& rid, bool& ok);
+                    const std::string& rid, bool& ok, std::vector<int>* discardedIndices = nullptr);
 
     /// @brief add a routing request for a walking or intermodal person
     void addPersonTrip(const SUMOSAXAttributes& attrs) override;
@@ -198,6 +198,9 @@ protected:
 
     /// @brief The current route
     ConstROEdgeVector myActiveRoute;
+
+    /// @brief Original positions of unknown edges omitted from the active route
+    std::vector<int> myDiscardedEdgeIndices;
 
     /// @brief number of repetitions of the active route
     int myActiveRouteRepeat;
