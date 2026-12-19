@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- SUMO reported these blocks for a train on the complete track from the OSM fixture. -->
+
+<railsignal-block-output>
+    <railSignal id="2">
+        <link linkIndex="0" from="100#0_0" to="100#1_0">
+            <driveWay id="2.0" vehicle="example" edges="100#1 100#2 200#0 200#1 200#2">
+                <forward lanes="100#1_0"/>
+                <bidi lanes=""/>
+                <flank lanes=""/>
+                <conflictLinks signals=""/>
+                <foes driveWays="2.0"/>
+            </driveWay>
+        </link>
+    </railSignal>
+    <railSignal id="3">
+        <link linkIndex="0" from="100#1_0" to="100#2_0">
+            <driveWay id="3.0" vehicle="example" edges="100#2 200#0 200#1 200#2">
+                <forward lanes="100#2_0 200#0_0"/>
+                <bidi lanes=""/>
+                <flank lanes=""/>
+                <conflictLinks signals=""/>
+                <foes driveWays="3.0"/>
+            </driveWay>
+        </link>
+    </railSignal>
+    <railSignal id="5">
+        <link linkIndex="0" from="200#0_0" to="200#1_0">
+            <driveWay id="5.0" vehicle="example" edges="200#1 200#2">
+                <forward lanes="200#1_0"/>
+                <bidi lanes=""/>
+                <flank lanes=""/>
+                <conflictLinks signals=""/>
+                <foes driveWays="5.0"/>
+            </driveWay>
+        </link>
+    </railSignal>
+    <railSignal id="6">
+        <link linkIndex="0" from="200#1_0" to="200#2_0">
+            <driveWay id="6.0" vehicle="example" edges="200#2">
+                <forward lanes="200#2_0"/>
+                <bidi lanes=""/>
+                <flank lanes=""/>
+                <conflictLinks signals=""/>
+                <foes driveWays="6.0"/>
+            </driveWay>
+        </link>
+    </railSignal>
+    <departJunction id="1">
+        <driveWay id="1.d0" vehicle="example" edges="100#0 100#1 100#2 200#0 200#1 200#2">
+            <forward lanes="100#0_0"/>
+            <bidi lanes=""/>
+            <flank lanes=""/>
+            <conflictLinks signals=""/>
+            <foes driveWays="1.d0"/>
+        </driveWay>
+    </departJunction>
+</railsignal-block-output>

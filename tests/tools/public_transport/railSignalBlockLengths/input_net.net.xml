@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Netconvert options include osm-files=rail.osm.xml, no-internal-links=true and no-turnarounds=true. -->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-426857.99,-5427929.85" convBoundary="0.00,0.00,585.13,7.68" origBoundary="8.000000,49.000000,8.008000,49.000000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="railway.rail" priority="20" numLanes="1" speed="44.44" allow="rail" oneway="1"/>
+
+    <edge id="100#0" from="1" to="2" priority="20" type="railway.rail" spreadType="center">
+        <lane id="100#0_0" index="0" allow="rail" speed="44.44" length="73.15" shape="-0.00,7.68 73.14,6.71"/>
+    </edge>
+    <edge id="100#1" from="2" to="3" priority="20" type="railway.rail" spreadType="center">
+        <lane id="100#1_0" index="0" allow="rail" speed="44.44" length="73.15" shape="73.14,6.71 146.28,5.75"/>
+    </edge>
+    <edge id="100#2" from="3" to="4" priority="20" type="railway.rail" spreadType="center">
+        <lane id="100#2_0" index="0" allow="rail" speed="44.44" length="146.29" shape="146.28,5.75 292.56,3.83"/>
+    </edge>
+    <edge id="200#0" from="4" to="5" priority="20" type="railway.rail" spreadType="center">
+        <lane id="200#0_0" index="0" allow="rail" speed="44.44" length="146.30" shape="292.56,3.83 438.85,1.91"/>
+    </edge>
+    <edge id="200#1" from="5" to="6" priority="20" type="railway.rail" spreadType="center">
+        <lane id="200#1_0" index="0" allow="rail" speed="44.44" length="73.15" shape="438.85,1.91 511.99,0.96"/>
+    </edge>
+    <edge id="200#2" from="6" to="7" priority="20" type="railway.rail" spreadType="center">
+        <lane id="200#2_0" index="0" allow="rail" speed="44.44" length="73.15" shape="511.99,0.96 585.13,-0.00"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="7.68" incLanes="" intLanes="" shape="0.02,9.28 -0.02,6.08"/>
+    <junction id="2" type="rail_signal" x="73.14" y="6.71" incLanes="100#0_0" intLanes="" shape="73.16,8.31 73.12,5.11 73.16,8.31">
+        <request index="0" response="0" foes="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="3" type="rail_signal" x="146.28" y="5.75" incLanes="100#1_0" intLanes="" shape="146.30,7.35 146.26,4.15 146.30,7.35">
+        <request index="0" response="0" foes="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="4" type="priority" x="292.56" y="3.83" incLanes="100#2_0" intLanes="" shape="292.58,5.43 292.54,2.23 292.58,5.43">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="5" type="rail_signal" x="438.85" y="1.91" incLanes="200#0_0" intLanes="" shape="438.87,3.51 438.83,0.31 438.87,3.51">
+        <request index="0" response="0" foes="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="6" type="rail_signal" x="511.99" y="0.96" incLanes="200#1_0" intLanes="" shape="512.01,2.56 511.97,-0.64 512.01,2.56">
+        <request index="0" response="0" foes="0"/>
+        <param key="railway:signal:direction" value="forward"/>
+    </junction>
+    <junction id="7" type="dead_end" x="585.13" y="0.00" incLanes="200#2_0" intLanes="" shape="585.11,-1.60 585.15,1.60"/>
+
+    <connection from="100#0" to="100#1" fromLane="0" toLane="0" tl="2" linkIndex="0" dir="s" state="O"/>
+    <connection from="100#1" to="100#2" fromLane="0" toLane="0" tl="3" linkIndex="0" dir="s" state="O"/>
+    <connection from="100#2" to="200#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="200#0" to="200#1" fromLane="0" toLane="0" tl="5" linkIndex="0" dir="s" state="O"/>
+    <connection from="200#1" to="200#2" fromLane="0" toLane="0" tl="6" linkIndex="0" dir="s" state="O"/>
+
+</net>
