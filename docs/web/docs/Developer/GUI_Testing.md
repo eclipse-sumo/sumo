@@ -12,6 +12,7 @@ SUMO's netedit tests use
   - openSUSE: `sudo zypper in python3-PyAutoGUI python3-pyperclip scrot python3-opencv`
   - ubuntu >= 26.04: add `sudo apt in python3-pyautogui`
   - Windows / ubuntu < 26.04: [follow the docs](https://pyautogui.readthedocs.io/en/latest/install.html)
+- The Windows tool dialog test uses pywinauto. Install it with `python -m pip install pywinauto`.
 - Running on Linux without visual display will need Xvfb and fluxbox too´
   - openSUSE: `sudo zypper in xorg-x11-server fluxbox`
   - ubuntu: `sudo apt in xvfb fluxbox`
