@@ -1,0 +1,6 @@
+--net-file net.net.xml --route-files input_routes.rou.xml
+--no-step-log --no-duration-log
+--device.rerouting.explicit train
+--device.rerouting.period 2
+--device.rerouting.pre-period -1
+--vehroute-output vehroutes.xml

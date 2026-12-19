@@ -1,0 +1,3 @@
+<edges>
+    <edge id="beforeSlow" from="fork1" to="safe" numLanes="2"/>
+</edges>
