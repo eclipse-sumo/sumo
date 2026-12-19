@@ -2061,6 +2061,9 @@ protected:
     /// @brief runs heuristic for keeping the intersection clear in case of downstream jamming
     void checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks) const;
 
+    /// @brief Find the first junction to keep clear when a downstream link has insufficient storage.
+    const DriveProcessItem* findUpstreamKeepClearEntry(const DriveItemVector& links, const DriveProcessItem& downstream) const;
+
     /// @brief unregister approach from all upcoming links
     void removeApproachingInformation(const DriveItemVector& lfLinks) const;
 
