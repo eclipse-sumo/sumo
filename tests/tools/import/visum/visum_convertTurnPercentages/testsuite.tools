@@ -1,0 +1,14 @@
+# Basic conversion of VISUM $TURN volumes into jtrrouter turn probabilities
+basic
+
+# Reordered mixed-case columns, missing/disconnected nodes, and blank-line terminator
+missing_and_reordered
+
+# VISUM file without a $TURN table
+empty
+
+# Save XML tool configuration via -C
+save_config
+
+# Load XML tool configuration via -c
+load_config
