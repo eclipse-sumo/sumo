@@ -399,7 +399,7 @@ def _check_file_like(xmlfile):
 
 
 def parse(xmlfile, element_names=None, element_attrs=None, attr_conversions=None,
-          heterogeneous=True, warn=False, ignoreXmlns=False, outputLevel=1):
+          heterogeneous=True, warn=False, ignoreXmlns=False, outputLevel=1, *, element_filter=None):
     """
     Parses the given element_names from xmlfile and yield compound objects for
     their xml subtrees (no extra objects are returned if element_names appear in
@@ -415,6 +415,8 @@ def parse(xmlfile, element_names=None, element_attrs=None, attr_conversions=None
     As a shorthand, attribute style access to the list of child elements is
     provided unless an attribute with the same name as the child elements
     exists (i.e. o.child_element_name = [osub0, osub1, ...])
+    An optional element_filter receives the XML element and must return true
+    to build a compound object for the matched subtree.
     @Note: All elements with the same name must have the same type regardless of
     the subtree in which they occur (heterogeneous cases may be handled by
     setting heterogeneous=True (with reduced parsing speed)
@@ -440,10 +442,11 @@ def parse(xmlfile, element_names=None, element_attrs=None, attr_conversions=None
             else:
                 tag = _handle_namespace(parsenode.tag, ignoreXmlns)
                 if (element_names is None and level == outputLevel) or (element_names and tag in element_names):
-                    yield _get_compound_object(parsenode, element_types,
-                                               tag, element_attrs,
-                                               attr_conversions, heterogeneous, warn,
-                                               ignoreXmlns)
+                    if element_filter is None or element_filter(parsenode):
+                        yield _get_compound_object(parsenode, element_types,
+                                                   tag, element_attrs,
+                                                   attr_conversions, heterogeneous, warn,
+                                                   ignoreXmlns)
                     parsenode.clear()
                 level -= 1
     finally:
