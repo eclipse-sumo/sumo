@@ -19,3 +19,6 @@ fast_follower_acceptanceTime
 medium_traffic
 # keepRight must work with lcSpeedGain=0 (#17793)
 speedGain0
+
+# Keep-right motivation decays while the right lane is slower
+probability_decay

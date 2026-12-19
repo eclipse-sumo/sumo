@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log --net-file motorway.net.xml
+--route-files input_routes.rou.xml --end 25 --lanechange-output lanechanges.xml

@@ -15,8 +15,8 @@ Vehicles:
  Waiting: 0
 Statistics (avg of 316):
  RouteLength: 2986.90
- Speed: 32.12
- Duration: 96.80
- WaitingTime: 0.59
- TimeLoss: 10.34
+ Speed: 31.98
+ Duration: 97.37
+ WaitingTime: 0.78
+ TimeLoss: 10.90
  DepartDelay: 0.00

@@ -1741,8 +1741,9 @@ MSLCM_LC2013::_wantsChange(
         // ONLY FOR CHANGING TO THE RIGHT
         if (thisLaneVSafe - 5 / 3.6 > neighLaneVSafe) {
             // ok, the current lane is faster than the right one...
-            mySpeedGainProbabilityRight = (long long int)((double)mySpeedGainProbabilityRight * pow(0.5, myVehicle.getActionStepLengthSecs()));
-            //myKeepRightProbability /= 2.0;
+            const double decay = pow(0.5, myVehicle.getActionStepLengthSecs());
+            mySpeedGainProbabilityRight = (long long int)((double)mySpeedGainProbabilityRight * decay);
+            myKeepRightProbability = (long long int)((double)myKeepRightProbability * decay);
         } else {
             // ok, the current lane is not (much) faster than the right one
             mySpeedGainProbabilityRight += (long long int)(myVehicle.getActionStepLengthSecs() * relativeGain * HYST_PRECISION);
