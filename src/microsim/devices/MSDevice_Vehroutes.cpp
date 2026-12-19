@@ -149,7 +149,8 @@ MSDevice_Vehroutes::MSDevice_Vehroutes(SUMOVehicle& holder, const std::string& i
 {
     std::string dummyMsg;
     myCurrentValid = myHolder.hasValidRoute(dummyMsg, myCurrentRoute);
-    if (myCurrentRoute->getCosts() < 0 && myWriteCosts) {
+    // A lane-less TAZ origin has no physical route to cost before rerouting.
+    if (myCurrentRoute->getCosts() < 0 && myWriteCosts && !myHolder.getEdge()->getLanes().empty()) {
         myInitialCost = myHolder.getRouterTT().recomputeCosts(myCurrentRoute->getEdges(), &myHolder, SIMSTEP);
     }
 }
