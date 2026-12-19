@@ -1,0 +1,7 @@
+<routes>
+    <vType id="bike" vClass="bicycle"/>
+    <vehicle id="carA" depart="0"><route edges="SC CN"/></vehicle>
+    <trip id="carB" depart="10" from="SC" via="CN" to="NC"/>
+    <vehicle id="rider" type="bike" depart="20"><route edges="SC CN"/></vehicle>
+    <vehicle id="missing" depart="30"><route edges="SC CW"/></vehicle>
+</routes>

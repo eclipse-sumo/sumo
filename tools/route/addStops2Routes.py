@@ -65,7 +65,8 @@ def get_options(args=None):
     op.add_option("--probability", type=float, default=1,
                   help="add stop with the given probability ]0, 1]")
     op.add_option("--parking-areas", default=False, type=op.additional_file,
-                  help="load parkingarea definitions and stop at parkingarea on the arrival edge if possible")
+                  help="Stop at a parking area on the selected edge. With --reledge random, "
+                  "choose an accessible parking area anywhere along the route")
     op.add_option("--start-at-stop", action="store_true",
                   default=False, help="shorten route so it starts at stop")
     op.add_option("--rel-occupancy", type=float,
@@ -180,6 +181,10 @@ def loadRouteFiles(options, routefile, edge2parking, outf):
     net = sumolib.net.readNet(options.netfile)
     vtypes = readTypes(options)
     numSkipped = defaultdict(lambda: 0)
+    parkingLanes = {}
+    if options.reledge == 'random':
+        parkingLanes = {lane.getID(): lane for edgeID in edge2parking if net.hasEdge(edgeID)
+                        for lane in net.getEdge(edgeID).getLanes()}
 
     if options.viaIndex is not None and options.reledge not in (None, 1, 1.0):
         print("Warning: --via-index overrides --reledge", file=sys.stderr)
@@ -191,6 +196,7 @@ def loadRouteFiles(options, routefile, edge2parking, outf):
                 continue
             edgeIDs = getEdgeIDs(obj)
             stopEdgeID = None
+            parkingArea = None
             if edgeIDs:
                 if options.viaIndex is not None:
                     if options.viaIndex == 'random':
@@ -210,6 +216,13 @@ def loadRouteFiles(options, routefile, edge2parking, outf):
                         if e in edgeIDs:
                             stopEdgeID = e
                             break
+                elif options.reledge == 'random' and options.parking_areas:
+                    vclass = vtypes.get(obj.type, vtypes[None])
+                    candidates = [(edgeID, pa) for edgeID in sorted(set(edgeIDs))
+                                  for pa in edge2parking.get(edgeID, ())
+                                  if pa.lane in parkingLanes and parkingLanes[pa.lane].allows(vclass)]
+                    if candidates:
+                        stopEdgeID, parkingArea = random.choice(candidates)
                 else:
                     reledge = options.reledge
                     if reledge == 'random':
@@ -248,7 +261,7 @@ def loadRouteFiles(options, routefile, edge2parking, outf):
             stopAttrs = {}
             if options.parking_areas:
                 if stopEdgeID in edge2parking:
-                    stopAttrs["parkingArea"] = edge2parking[stopEdgeID]
+                    stopAttrs["parkingArea"] = (parkingArea or edge2parking[stopEdgeID][-1]).id
                 else:
                     skip = True
                     numSkipped[obj.name] += 1
@@ -298,7 +311,10 @@ def loadRouteFiles(options, routefile, edge2parking, outf):
                     if obj.route:
                         obj.route[0].setAttribute("edges", stopEdgeID)
                     elif obj.attr_from:
-                        obj.attr_from = obj.to
+                        obj.attr_from = stopEdgeID
+                        obj.setAttribute("to", stopEdgeID)
+                        if obj.hasAttribute("via"):
+                            obj.setAttribute("via", None)
                 if options.color:
                     obj.setAttribute("color", options.color)
 
@@ -321,7 +337,8 @@ def generateStationary(options, edge2parking, outf):
     if options.until:
         attrs += ' until="%s"' % options.until
 
-    for edge, pa in edge2parking.items():
+    for edge, parkingAreas in edge2parking.items():
+        pa = parkingAreas[-1].id
         n = 0
         if options.rel_occupancy:
             n = int(paCapacity[pa] * options.rel_occupancy)
@@ -341,12 +358,11 @@ def generateStationary(options, edge2parking, outf):
 def main(options):
     random.seed(options.seed)
 
-    edge2parking = {}
+    edge2parking = defaultdict(list)
     if options.parking_areas:
         for pafile in options.parking_areas:
             for pa in sumolib.xml.parse(pafile, "parkingArea"):
-                edge = '_'.join(pa.lane.split('_')[:-1])
-                edge2parking[edge] = pa.id
+                edge2parking[sumolib.net.lane2edge(pa.lane)].append(pa)
 
     # with io.open(options.outfile, 'w', encoding="utf8") as outf:
     # with open(options.outfile, 'w', encoding="utf8") as outf:

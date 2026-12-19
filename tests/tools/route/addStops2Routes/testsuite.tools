@@ -57,6 +57,9 @@ withPersons_stops
 # assign parkingArea on the destination edge
 parkingArea
 
+# choose an accessible parking area anywhere along the route
+parkingArea_random
+
 # generated vehicles that start at the destination stop
 stationary
 
