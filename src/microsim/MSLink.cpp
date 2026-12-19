@@ -87,6 +87,7 @@ MSLink::ConflictInfo::getFoeLengthBehindCrossing(const MSLink* foeExitLink) cons
     if (flag == CONFLICT_DUMMY_MERGE) {
         return 0;
     } else if (foeConflictIndex >= 0) {
+        assert(foeConflictIndex < (int)foeExitLink->myConflicts.size());
         return foeExitLink->myConflicts[foeConflictIndex].lengthBehindCrossing;
     } else {
         return -NO_INTERSECTION;
@@ -96,6 +97,7 @@ MSLink::ConflictInfo::getFoeLengthBehindCrossing(const MSLink* foeExitLink) cons
 double
 MSLink::ConflictInfo::getFoeConflictSize(const MSLink* foeExitLink) const {
     if (foeConflictIndex >= 0) {
+        assert(foeConflictIndex < (int)foeExitLink->myConflicts.size());
         return foeExitLink->myConflicts[foeConflictIndex].conflictSize;
     } else {
         return 0;
@@ -476,16 +478,16 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                     // there may still be overlap with siblingCont (when considering vehicle widths)
                     const double maxCommonLength = MIN2(lane->getLength(), sibling->getLength() + siblingCont->getLength());
                     const double lengthBehindDivergence = MAX2(0.0, lane->getLength() - maxCommonLength);
-                    ConflictInfo ci2 = ConflictInfo(lengthBehindDivergence, siblingCont->getWidth(), CONFLICT_SIBLING_CONTINUATION);
-                    myConflicts.push_back(ci2);
-                    myFoeLanes.push_back(siblingCont);
-                    myRecheck.insert({this, siblingCont->getLinkCont().front()});
-
+                    if (std::find(myFoeLanes.begin(), myFoeLanes.end(), siblingCont) == myFoeLanes.end()) {
+                        ConflictInfo ci2 = ConflictInfo(lengthBehindDivergence, siblingCont->getWidth(), CONFLICT_SIBLING_CONTINUATION);
+                        myConflicts.push_back(ci2);
+                        myFoeLanes.push_back(siblingCont);
 #ifdef MSLink_DEBUG_CROSSING_POINTS
-                    std::cout << " adding same-origin foeContinuation" << siblingCont->getID()
-                              << " dist1=" << myConflicts.back().lengthBehindCrossing
-                              << "\n";
+                        std::cout << " adding same-origin foeContinuation" << siblingCont->getID()
+                                  << " dist1=" << myConflicts.back().lengthBehindCrossing
+                                  << "\n";
 #endif
+                    }
                 }
             }
         }
@@ -573,13 +575,34 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
 
 void
 MSLink::recheckSetRequestInformation() {
-    for (auto item : myRecheck) {
-#ifdef MSLink_DEBUG_CROSSING_POINTS
-        std::cout << " recheck l1=" << item.first->getDescription() << " l2=" << item.second->getDescription() << "\n";
-#endif
+    // Sort deterministically (independent of MSLink* pointer addresses) and process
+    // sibling continuations before asymmetric conflicts. Asymmetric conflicts append
+    // only to foeExitLink->myConflicts, so running them first would misalign
+    // foeExitLink->myFoeLanes and foeExitLink->myConflicts when sibling continuations
+    // subsequently append to both vectors (see #18376).
+    std::vector<std::pair<MSLink*, MSLink*> > items(myRecheck.begin(), myRecheck.end());
+    std::sort(items.begin(), items.end(), [](const std::pair<MSLink*, MSLink*>& a, const std::pair<MSLink*, MSLink*>& b) {
+        const int a1From = a.first->getLaneBefore()->getNumericalID();
+        const int b1From = b.first->getLaneBefore()->getNumericalID();
+        if (a1From != b1From) {
+            return a1From < b1From;
+        }
+        const int a1To = a.first->getLane()->getNumericalID();
+        const int b1To = b.first->getLane()->getNumericalID();
+        if (a1To != b1To) {
+            return a1To < b1To;
+        }
+        const int a2From = a.second->getLaneBefore()->getNumericalID();
+        const int b2From = b.second->getLaneBefore()->getNumericalID();
+        if (a2From != b2From) {
+            return a2From < b2From;
+        }
+        return a.second->getLane()->getNumericalID() < b.second->getLane()->getNumericalID();
+    });
+    std::vector<std::pair<std::pair<MSLink*, MSLink*>, int> > asymmetric;
+    for (const auto& item : items) {
         MSLink* const link = item.first;
         MSLink* const foeExitLink = item.second;
-        const MSLane* const lane = link->getInternalLaneBefore();
         const MSLane* const foeLane = foeExitLink->getInternalLaneBefore();
         int conflictIndex = -1;
         for (int i = 0; i < (int)link->myFoeLanes.size(); i++) {
@@ -593,7 +616,7 @@ MSLink::recheckSetRequestInformation() {
             continue;
         }
         ConflictInfo& ci = link->myConflicts[conflictIndex];
-        if (ci.flag & CONFLICT_SIBLING_CONTINUATION) {
+        if (ci.flag == CONFLICT_SIBLING_CONTINUATION) {
             const MSLane* const intLane = link->getInternalLaneBefore();
             const MSLane* const siblingCont = foeExitLink->getInternalLaneBefore();
             const MSLane* const sibling = siblingCont->getLogicalPredecessorLane();
@@ -601,17 +624,30 @@ MSLink::recheckSetRequestInformation() {
             const double distToDivergence = intLane->getLength() - ci.lengthBehindCrossing;
             double lbcSibCont = MIN2(siblingCont->getLength(), MAX2(0.0, sibling->getLength() + siblingCont->getLength() - distToDivergence));
 #ifdef MSLink_DEBUG_CROSSING_POINTS
+            std::cout << " recheck l1=" << link->getDescription() << " l2=" << foeExitLink->getDescription() << "\n";
             std::cout << " siblingContinuation: distToDivergence=" << distToDivergence << " lbcSibCont=" << lbcSibCont << "\n";
             std::cout << " conflictIndex=" << conflictIndex << " foeLane=" << foeLane->getID() << " foeExitLink=" << foeExitLink->getDescription() << " intLane=" << intLane->getID() << "\n";
 #endif
+            assert(foeExitLink->myFoeLanes.size() == foeExitLink->myConflicts.size());
             ConflictInfo ci2 = ConflictInfo(lbcSibCont, intLane->getWidth());
             ci2.foeConflictIndex = conflictIndex;
             ci.foeConflictIndex = (int)foeExitLink->myConflicts.size();
             foeExitLink->myFoeLanes.push_back(intLane);
             foeExitLink->myConflicts.push_back(ci2);
-            continue;
+        } else {
+            asymmetric.push_back({item, conflictIndex});
         }
-
+    }
+    for (const auto& entry : asymmetric) {
+        MSLink* const link = entry.first.first;
+        MSLink* const foeExitLink = entry.first.second;
+        const int conflictIndex = entry.second;
+#ifdef MSLink_DEBUG_CROSSING_POINTS
+        std::cout << " recheck l1=" << link->getDescription() << " l2=" << foeExitLink->getDescription() << "\n";
+#endif
+        const MSLane* const lane = link->getInternalLaneBefore();
+        const MSLane* const foeLane = foeExitLink->getInternalLaneBefore();
+        ConflictInfo& ci = link->myConflicts[conflictIndex];
         std::vector<double> intersections1 = foeLane->getShape().intersectsAtLengths2D(lane->getShape());
         if (intersections1.size() == 0) {
 #ifdef MSLink_DEBUG_CROSSING_POINTS
