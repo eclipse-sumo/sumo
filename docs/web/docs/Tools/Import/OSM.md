@@ -79,6 +79,14 @@ Additional options for [netconvert](../../netconvert.md) and
 [polyconvert](../../polyconvert.md) can be supplied using the options **--netconvert-options**
 and **-polyconvert-options**.
 
+To generate traffic assignment zones from complete OpenStreetMap administrative boundaries, choose an admin level and a TAZ output path.
+
+```console
+python tools/osmBuild.py --osm-file region.osm.xml --taz-output districts.taz.xml --taz-admin-level 8
+```
+
+The zone ID comes from the boundary relation's OSM ID. Each generated zone contains the network edges that run through the area. Holes and disconnected outer regions follow the relation geometry. Incomplete boundaries are skipped with a warning. The export uses Shapely, Rtree, and pyproj, which are listed in `tools/requirements.txt`. [OpenStreetMap administrative boundaries](https://wiki.openstreetmap.org/wiki/Relation:boundary)
+
 # osmTaxiStop.py
 
 This script import taxi stands from OSM data. Using the option **--type** you can choose which type of element to add in the SUMO network. For example:
