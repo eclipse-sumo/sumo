@@ -171,16 +171,14 @@ def get_options(arglist=None):
     if options.validation and not haveLxml:
         print("lxml not available, skipping validation", file=sys.stderr)
         options.validation = False
+    if options.output and options.output.isdigit() and options.split:
+        sys.exit("it is not possible to use splitting together with stream output")
     if options.source.isdigit():
         if not options.xsd:
-            print("a schema is mandatory for stream parsing", file=sys.stderr)
-            sys.exit()
+            sys.exit("a schema is mandatory for stream parsing")
         options.source = sumolib.miscutils.getSocketStream(int(options.source))
     elif options.source.endswith(".gz"):
         options.source = gzip.open(options.source)
-    if options.output and options.output.isdigit() and options.split:
-        print("it is not possible to use splitting together with stream output", file=sys.stderr)
-        sys.exit()
     if options.keepAttrs:
         options.keepAttrs = set(options.keepAttrs.split(','))
     return options
