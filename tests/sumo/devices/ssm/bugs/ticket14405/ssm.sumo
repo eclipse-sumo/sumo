@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T21:22:00.426678+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <time>
+        <step-length value="0.25"/>
+    </time>
+
+    <processing>
+        <step-method.ballistic value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <ssm_device>
+        <device.ssm.probability value="1"/>
+        <device.ssm.measures value="TTC,DRAC,PET"/>
+        <device.ssm.thresholds value="10,0,10"/>
+        <device.ssm.range value="30"/>
+        <device.ssm.file value="ssm.xml"/>
+    </ssm_device>
+
+</sumoConfiguration>
+-->
+
+<SSMLog>
+    <conflict begin="1.25" end="8.75" ego="ego1" foe="foe1">
+        <minTTC time="5.00" position="51.37,49.86" type="12" value="0.11" speed="8.00"/>
+        <maxDRAC time="5.00" position="51.37,49.86" type="12" value="33.82" speed="8.00"/>
+        <PET time="4.36" position="51.37,49.86" type="111" value="0.00" speed="9.30"/>
+    </conflict>
+    <conflict begin="1.25" end="8.75" ego="foe1" foe="ego1">
+        <minTTC time="5.00" position="51.37,49.86" type="13" value="0.11" speed="7.76"/>
+        <maxDRAC time="5.00" position="51.37,49.86" type="13" value="33.82" speed="7.76"/>
+        <PET time="5.11" position="51.37,49.86" type="111" value="0.00" speed="8.00"/>
+    </conflict>
+    <conflict begin="16.25" end="24.00" ego="foe2" foe="ego2">
+        <minTTC time="16.50" position="49.86,48.63" type="11" value="2.16" speed="13.89"/>
+        <maxDRAC time="17.00" position="50.14,51.37" type="10" value="3.64" speed="13.70"/>
+        <PET time="20.74" position="50.14,51.37" type="17" value="0.27" speed="11.90"/>
+    </conflict>
+    <conflict begin="16.25" end="24.00" ego="ego2" foe="foe2">
+        <minTTC time="16.50" position="49.86,48.63" type="10" value="2.16" speed="13.70"/>
+        <maxDRAC time="17.00" position="50.14,51.37" type="11" value="3.64" speed="11.45"/>
+        <PET time="20.74" position="50.14,51.37" type="17" value="0.27" speed="7.35"/>
+    </conflict>
+</SSMLog>
