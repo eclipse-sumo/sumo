@@ -86,12 +86,13 @@ def get_options(args=None):
                         help="print histograms of edge numbers and detector passing count")
 
     options = parser.parse_args(args=args)
-    if (options.routeFiles is None or
-            (options.turnFiles is None
-             and options.turnRatioFiles is None
-             and options.edgeDataFiles is None
-             and options.odFiles is None)):
-        sys.exit()
+    if options.routeFiles is None:
+        sys.exit("Option --route-files is required")
+    if (options.turnFiles is None
+            and options.turnRatioFiles is None
+            and options.edgeDataFiles is None
+            and options.odFiles is None):
+        sys.exit("At least one of --turn-files, --turn-ratio-files, --edgedata-files and --od-files is required")
 
     for attr in ["edgeDataAttr", "arrivalAttr", "departAttr", "turnAttr"]:
         if getattr(options, attr) not in [None, "None"]:
@@ -117,8 +118,7 @@ def main(options):
     intervals = getIntervals(options)
 
     if len(intervals) == 0:
-        print("Error: no intervals loaded", file=sys.stderr)
-        sys.exit()
+        sys.exit("Error: no intervals loaded")
 
     mismatchf = open(options.mismatchOut, 'w')
     sumolib.writeXMLHeader(mismatchf, "$Id$", options=options)  # noqa
