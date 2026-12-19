@@ -53,3 +53,6 @@ insertion_tripId
 
 # test handling of params during swap
 bidi
+
+# Explicit dependency cycles involving four trains
+four_trains

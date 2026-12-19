@@ -1,0 +1,11 @@
+<edges>
+    <edge id="before_A" from="start_A" to="A" allow="rail" spreadType="center"/>
+    <edge id="after_A" from="A" to="end_A" allow="rail" spreadType="center"/>
+    <edge id="before_D" from="start_D" to="D" allow="rail" spreadType="center"/>
+    <edge id="after_D" from="D" to="D2" allow="rail" spreadType="center"/>
+    <edge id="after_D2" from="D2" to="end_D" allow="rail" spreadType="center"/>
+    <edge id="before_C" from="start_C" to="C" allow="rail" spreadType="center"/>
+    <edge id="after_C" from="C" to="end_C" allow="rail" spreadType="center"/>
+    <edge id="before_H" from="start_H" to="H" allow="rail" spreadType="center"/>
+    <edge id="after_H" from="H" to="end_H" allow="rail" spreadType="center"/>
+</edges>
