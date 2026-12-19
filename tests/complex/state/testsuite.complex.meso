@@ -160,3 +160,6 @@ cch_vTypeDistribution
 
 # vehicles waiting for insertion do not repeat their pre-insertion reroute after loading state (#18366)
 preinsertion_reroute
+
+# Preserve device assignments for vehicles from additional files (#15521).
+device_prob_additional

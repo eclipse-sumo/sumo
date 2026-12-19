@@ -1,0 +1,9 @@
+--compare devices
+-n net.net.xml -a input_additional.add.xml --no-step-log --duration-log.disable
+--seed 1 --end 100 --save-state.times 15 --save-state.files snapshot.xml --save-state.rng
+--device.tripinfo.probability 0.5 --tripinfo-output devices.xml
+:
+-n net.net.xml -a input_additional.add.xml --no-step-log --duration-log.disable
+--seed 1 --end 100 --load-state snapshot.xml
+--device.tripinfo.probability 0.5 --tripinfo-output devices2.xml
+tests/complex/state/runner.py
