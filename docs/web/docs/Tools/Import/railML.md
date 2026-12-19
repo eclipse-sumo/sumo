@@ -16,7 +16,7 @@ python "$SUMO_HOME/tools/import/railml/railml_import.py" scenario.railml \
 sumo -c demo.sumocfg
 ```
 
-Use [this small railML fixture](https://github.com/eclipse-sumo/sumo/blob/main/tests/tools/import/railml/importer/discard_unused_stops/input.railml) as `scenario.railml` to try the example. The example uses an abstract layout. Omit `--no-geo` to let the importer use geographic coordinates when available. List multiple input files as separate arguments for a scenario with separate infrastructure and timetable files. Their references must agree.
+Use [this small railML fixture](https://github.com/eclipse-sumo/sumo/blob/main/tests/tools/import/railml/importer/input.railml) as `scenario.railml` to try the example. The example uses an abstract layout. Omit `--no-geo` to let the importer use geographic coordinates when available. List multiple input files as separate arguments for a scenario with separate infrastructure and timetable files. Their references must agree.
 
 | File | Contents |
 | --- | --- |
