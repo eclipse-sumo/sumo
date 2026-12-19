@@ -1,0 +1,5 @@
+<routes>
+    <vType id="deterministic" sigma="0" speedFactor="1"/>
+    <route id="straight" edges="SC CN"/>
+    <route id="turn" edges="EC CN"/>
+</routes>
