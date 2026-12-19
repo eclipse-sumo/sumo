@@ -24,6 +24,8 @@
 // Importer for networks stored in OpenStreetMap format
 /****************************************************************************/
 #include <config.h>
+
+#include <string_view>
 #include <algorithm>
 #include <set>
 #include <functional>
@@ -58,6 +60,37 @@
 
 //#define DEBUG_LAYER_ELEVATION
 //#define DEBUG_RAIL_DIRECTION
+
+namespace {
+
+const char* const SERVICE_CONNECTORS_OPTION = "osm.service-road-connectors";
+
+bool
+isServiceConnectorAccessTag(const std::string& key) {
+    const std::string_view tag(key);
+    const std::string_view root = tag.substr(0, tag.find(':'));
+    if (root == "oneway") {
+        const std::string_view directionTag = tag.substr(0, tag.find(':', root.size() + 1));
+        return directionTag == "oneway:conditional" || directionTag == "oneway:vehicle"
+               || directionTag == "oneway:motor_vehicle" || directionTag == "oneway:motorcar";
+    }
+    return root == "access" || root == "vehicle" || root == "motor_vehicle" || root == "motorcar"
+           || key == "barrier" || key == "noexit";
+}
+
+bool
+blocksServiceConnector(const std::string& key, const std::string& value) {
+    if (key == "barrier") {
+        return value != "no";
+    }
+    if (key == "noexit") {
+        return value == "yes";
+    }
+    // Qualified access tags may limit when or where passenger vehicles are allowed.
+    return key.find(':') != std::string::npos || (value != "yes" && value != "permissive");
+}
+
+}
 
 // ---------------------------------------------------------------------------
 // static members
@@ -196,7 +229,9 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // load edges, then
-    EdgesHandler edgesHandler(myOSMNodes, myEdges, myPlatformShapes, nb.getTypeCont(), constructionDate);
+    const bool importServiceConnectors = oc.getBool(SERVICE_CONNECTORS_OPTION);
+    EdgesHandler edgesHandler(myOSMNodes, myEdges, myPlatformShapes, nb.getTypeCont(),
+                              importServiceConnectors, constructionDate);
     int idx = 0;
     for (const std::string& file : files) {
         edgesHandler.setFileName(file);
@@ -216,9 +251,11 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         int numRemoved = 0;
         PROGRESS_BEGIN_MESSAGE(TL("Removing duplicate edges"));
         if (myEdges.size() > 1) {
-            std::set<const Edge*, CompareEdges> dupsFinder;
+            std::set<Edge*, CompareEdges> dupsFinder;
             for (auto it = myEdges.begin(); it != myEdges.end();) {
-                if (dupsFinder.count(it->second) > 0) {
+                const auto duplicate = dupsFinder.find(it->second);
+                if (duplicate != dupsFinder.end()) {
+                    (*duplicate)->myBlocksServiceConnector |= it->second->myBlocksServiceConnector;
                     numRemoved++;
                     delete it->second;
                     myEdges.erase(it++);
@@ -232,6 +269,10 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             WRITE_MESSAGEF(TL("Removed % duplicate osm edges."), toString(numRemoved));
         }
         PROGRESS_DONE_MESSAGE();
+    }
+
+    if (importServiceConnectors) {
+        allowServiceRoadConnectors(nb.getTypeCont());
     }
 
     /* Mark which nodes are used (by edges or traffic lights).
@@ -489,6 +530,34 @@ NIImporter_OpenStreetMap::insertNodeChecking(long long int id, NBNodeCont& nc, N
         node->updateParameters(n->getParametersMap());
     }
     return node;
+}
+
+
+void
+NIImporter_OpenStreetMap::allowServiceRoadConnectors(const NBTypeCont& tc) {
+    std::set<long long int> motorRoadNodes;
+    for (const auto& [id, edge] : myEdges) {
+        const std::string& type = edge->myHighWayType;
+        if (edge->myCurrentNodes.size() >= 2 && !edge->myBlocksServiceConnector
+                && StringUtils::startsWith(type, "highway.") && !StringUtils::startsWith(type, "highway.service")
+                && tc.knows(type) && !tc.getEdgeTypeShallBeDiscarded(type)
+                && ((tc.getEdgeTypePermissions(type) | edge->myExtraAllowed) & ~edge->myExtraDisallowed & SVC_PASSENGER) != 0) {
+            motorRoadNodes.insert(edge->myCurrentNodes.begin(), edge->myCurrentNodes.end());
+        }
+    }
+    for (const auto& [id, edge] : myEdges) {
+        const auto& nodes = edge->myCurrentNodes;
+        if (edge->myHighWayType != "highway.service" || edge->myBlocksServiceConnector
+                || nodes.size() < 2 || nodes.front() == nodes.back()
+                || motorRoadNodes.count(nodes.front()) == 0 || motorRoadNodes.count(nodes.back()) == 0) {
+            continue;
+        }
+        if (std::none_of(nodes.begin(), nodes.end(), [&](long long int node) {
+            return myOSMNodes.at(node)->myBlocksServiceConnector;
+        })) {
+            edge->myExtraAllowed |= SVC_PASSENGER;
+        }
+    }
 }
 
 
@@ -1754,6 +1823,7 @@ NIImporter_OpenStreetMap::NodesHandler::NodesHandler(std::map<long long int, NIO
     myHierarchyLevel(0),
     myUniqueNodes(uniqueNodes),
     myImportElevation(oc.getBool("osm.elevation")),
+    myImportServiceConnectors(oc.getBool(SERVICE_CONNECTORS_OPTION)),
     myDuplicateNodes(0),
     myOptionsCont(oc),
     myConstructionDate(constructionDate) {
@@ -1823,6 +1893,10 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
         }
         bool ok = true;
         const std::string& key = attrs.get<std::string>(SUMO_ATTR_K, myLastNodeID.c_str(), ok, false);
+        if (myImportServiceConnectors && isServiceConnectorAccessTag(key)) {
+            const auto value = attrs.get<std::string>(SUMO_ATTR_V, myLastNodeID.c_str(), ok, false);
+            myCurrentNode->myBlocksServiceConnector |= blocksServiceConnector(key, value);
+        }
         // we check whether the key is relevant (and we really need to transcode the value) to avoid hitting #1636
         if (key == "highway" || key == "ele" || key == "crossing" || key == "railway" || key == "public_transport"
                 || key == "name" || key == "train" || key == "bus" || key == "tram" || key == "light_rail" || key == "subway" || key == "station" || key == "noexit"
@@ -1977,12 +2051,13 @@ NIImporter_OpenStreetMap::NodesHandler::myEndElement(int element) {
 NIImporter_OpenStreetMap::EdgesHandler::EdgesHandler(
     const std::map<long long int, NIOSMNode*>& osmNodes,
     std::map<long long int, Edge*>& toFill, std::map<long long int, Edge*>& platformShapes,
-    const NBTypeCont& tc, int constructionDate):
+    const NBTypeCont& tc, bool importServiceConnectors, int constructionDate):
     SUMOSAXHandler("osm - file"),
     myOSMNodes(osmNodes),
     myEdgeMap(toFill),
     myPlatformShapesMap(platformShapes),
     myTypeCont(tc),
+    myImportServiceConnectors(importServiceConnectors),
     myConstructionDate(constructionDate) {
 
     const double unlimitedSpeed = OptionsCont::getOptions().getFloat("osm.speedlimit-none");
@@ -2111,6 +2186,10 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
     if (element == SUMO_TAG_TAG && myCurrentEdge != nullptr) {
         bool ok = true;
         std::string key = attrs.get<std::string>(SUMO_ATTR_K, toString(myCurrentEdge->id).c_str(), ok, false);
+        if (myImportServiceConnectors && isServiceConnectorAccessTag(key)) {
+            const auto value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentEdge->id).c_str(), ok, false);
+            myCurrentEdge->myBlocksServiceConnector |= blocksServiceConnector(key, value);
+        }
         std::string buswaySpec;
         if (key.size() > 6 && StringUtils::startsWith(key, "busway:")) {
             // handle special busway keys

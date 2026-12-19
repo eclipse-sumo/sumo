@@ -210,6 +210,9 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
     oc.doRegister("osm.sidewalks", new Option_Bool(false));
     oc.addDescription("osm.sidewalks", "Formats", TL("Import sidewalks"));
 
+    oc.doRegister("osm.service-road-connectors", new Option_Bool(false));
+    oc.addDescription("osm.service-road-connectors", "Formats", TL("Allow passenger cars on unrestricted service ways connecting roads at both ends"));
+
     oc.doRegister("osm.oneway-reverse-sidewalk", new Option_Bool(false));
     oc.addDescription("osm.oneway-reverse-sidewalk", "Formats", TL("Default to building two sidewalks on oneway streets (may affect divided roads)"));
 
