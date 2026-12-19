@@ -23,6 +23,8 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
+#include <utils/common/Command.h>
 #include <utils/foxtools/MFXRecentNetworks.h>
 #include <utils/foxtools/MFXInterThreadEventClient.h>
 #include <utils/gui/windows/GUIMainWindow.h>
@@ -34,7 +36,6 @@
 // class declarations
 // ===========================================================================
 
-class Command;
 class GUILoadThread;
 class GUIRunThread;
 class GUIMessageWindow;
@@ -604,11 +605,14 @@ protected:
     /// @brief last time the simulation view was redrawn due to a simStep
     long myLastStepEventMillis;
 
-    /// @brief custom hotkeys pressed
-    std::map<int, Command*> myHotkeyPress;
+    struct Hotkey {
+        std::unique_ptr<Command> press;
+        std::unique_ptr<Command> release;
+        bool pressed = false;
+    };
 
-    /// @brief custom hotkeys released
-    std::map<int, Command*> myHotkeyRelease;
+    /// @brief Detector and traffic light hotkeys for the loaded simulation
+    std::map<int, Hotkey> myHotkeys;
 
     /// @brief breakpoint dialog
     GUIDialog_Breakpoints* myBreakpointDialog = nullptr;
@@ -621,6 +625,9 @@ private:
 
     /// @brief this method closes all windows and deletes the current simulation
     void closeAllWindows();
+
+    /// @brief Dispatch an unmodified custom key or the release of a held custom key
+    bool handleHotkey(FXObject* sender, FXSelector sel, FXEvent* event);
 
     /// @brief updates the simulation time display
     void updateTimeLCD(SUMOTime time);
