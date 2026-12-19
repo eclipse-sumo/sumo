@@ -162,3 +162,6 @@ join-tram-dist
 
 # load signed edge grades from a SUMO network
 grade
+
+# load a network built with --write-metadata and enable network validation
+input_metadata
