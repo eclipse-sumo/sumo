@@ -29,6 +29,7 @@
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSLane.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleControl.h>
 #include <utils/options/OptionsCont.h>
@@ -127,7 +128,8 @@ MELoop::wasInvalidated(const LeaderEvent& e) {
 
 
 SUMOTime
-MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSegment, MSMoveReminder::Notification reason, const bool ignoreLink) const {
+MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSegment, MSMoveReminder::Notification reason,
+                      const bool ignoreLink, const MSLane* entryLane) const {
     int qIdx = 0;
     MESegment* const onSegment = veh->getSegment();
     if (MESegment::isInvalid(toSegment)) {
@@ -162,7 +164,7 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         return leaveTime + myLinkRecheckInterval;
     }
     toSegment->updateEntryBlockTime(leaveTime);
-    const SUMOTime entry = toSegment->hasSpaceFor(veh, leaveTime, qIdx);
+    const SUMOTime entry = toSegment->hasSpaceFor(veh, leaveTime, qIdx, false, ignoreLink, entryLane);
     int ps = MESegment::PROCEED_UNKNOWN;
     if (entry == leaveTime) {
         if (ignoreLink) {
@@ -216,10 +218,14 @@ void
 MELoop::checkCar(MEVehicle* veh) {
     const SUMOTime leaveTime = veh->getEventTime();
     MESegment* const onSegment = veh->getSegment();
-    MESegment* const toSegment = veh->getQueIndex() == MESegment::PARKING_QUEUE ? onSegment : nextSegment(onSegment, veh);
+    const MSLane* entryLane = nullptr;
+    bool blockedByLanePlan = false;
+    MESegment* const toSegment = veh->getQueIndex() == MESegment::PARKING_QUEUE
+                                 ? onSegment : nextSegment(onSegment, veh, entryLane, blockedByLanePlan);
     const bool teleporting = (onSegment == nullptr); // is the vehicle currently teleporting?
     // @note reason is only evaluated if toSegment == nullptr
-    const SUMOTime nextEntry = changeSegment(veh, leaveTime, toSegment, MSMoveReminder::NOTIFICATION_ARRIVED, teleporting);
+    const SUMOTime nextEntry = blockedByLanePlan ? SUMOTime_MAX
+                               : changeSegment(veh, leaveTime, toSegment, MSMoveReminder::NOTIFICATION_ARRIVED, teleporting, entryLane);
     if (nextEntry == leaveTime) {
         return;
     }
@@ -359,11 +365,14 @@ MELoop::vaporizeCar(MEVehicle* v, MSMoveReminder::Notification reason) {
 
 
 MESegment*
-MELoop::nextSegment(MESegment* s, MEVehicle* v) {
+MELoop::nextSegment(MESegment* s, MEVehicle* v, const MSLane*& entryLane, bool& blockedByLanePlan) {
     if (s != nullptr) { // vehicle is not teleporting
         MESegment* next = s->getNextSegment();
         if (next != nullptr) {
             // ok, the street continues
+            if (s->getEdge().isInternal() && v->succEdge(1) != nullptr && v->getLaneQueuePlan(*v->succEdge(1), false) != nullptr) {
+                entryLane = s->getEdge().getLanes()[v->getQueIndex()];
+            }
             return next;
         }
     }
@@ -373,10 +382,21 @@ MELoop::nextSegment(MESegment* s, MEVehicle* v) {
         // end of route
         return nullptr;
     }
-    if (MSGlobals::gUsingInternalLanes && s != nullptr && s->getEdge().isNormal()) {
-        const MSEdge* internal = s->getEdge().getInternalFollowingEdge(nextEdge, v->getVClass());
-        if (internal) {
-            nextEdge = internal;
+    if (MSGlobals::gUsingInternalLanes && s != nullptr) {
+        const auto* lanePlan = v->getLaneQueuePlan(*nextEdge, false);
+        if (lanePlan != nullptr) {
+            const MSLink* link = s->getLinkToLanePlan(*v, v->getQueIndex(), *nextEdge, *lanePlan);
+            if (link != nullptr) {
+                entryLane = link->getViaLaneOrLane();
+                nextEdge = &entryLane->getEdge();
+            } else {
+                blockedByLanePlan = true;
+            }
+        } else if (s->getEdge().isNormal()) {
+            const MSEdge* internal = s->getEdge().getInternalFollowingEdge(nextEdge, v->getVClass());
+            if (internal != nullptr) {
+                nextEdge = internal;
+            }
         }
     }
     return myEdges2FirstSegments[nextEdge->getNumericalID()];
@@ -420,6 +440,18 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
     myEdges2FirstSegments[e.getNumericalID()] = newSegment;
     for (MSLane* lane : e.getLanes()) {
         lane->updateMesoGUISegments();
+        if (laneQueue && e.isNormal()) {
+            myRestrictedLaneChangeClasses |= lane->getRestrictedLaneChangeClasses();
+        }
+    }
+}
+
+
+void
+MELoop::updateLaneChangePermissions(const MSLane& lane) {
+    if (OptionsCont::getOptions().getBool("meso-lane-queue") && lane.getEdge().isNormal()) {
+        myRestrictedLaneChangeClasses |= lane.getRestrictedLaneChangeClasses();
+        invalidateLaneQueuePlans();
     }
 }
 

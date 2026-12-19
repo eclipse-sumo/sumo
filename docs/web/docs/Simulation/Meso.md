@@ -160,6 +160,8 @@ Only on the last segment of an edge do they restrict their choice to the queues 
 Thus, a spill-back from a turning lane (e.g. from a jammed off-ramp) blocks all queues on the upstream segments.
 With option **--meso-lookahead** {{DT_FLOAT}}, vehicles already restrict their choice to the queues of the lanes that lead along their route on all segments that end within the given distance (in m) of a turn, also when the turn is on one of the following edges.
 
+Vehicles whose routes encounter a `changeLeft` or `changeRight` restriction for their vehicle class choose queues that can reach the remainder of their route through permitted lane changes and connections. This can affect queue choice before they reach the restricted edge. The selected lanes also determine the path through junction internal links. When no complete lane path is available, vehicles use permitted local exits where possible and wait at a connection they cannot reach. At route positions without a permitted exit lane, the simulation uses edge-level queue selection.
+
 ## Junction Model
 
 There are 3 basic options for modeling junction control

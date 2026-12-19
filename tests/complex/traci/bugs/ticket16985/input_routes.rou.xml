@@ -1,0 +1,9 @@
+<routes>
+    <vType id="car" vClass="passenger" speedFactor="1"/>
+    <vType id="lorry" vClass="truck" speedFactor="1"/>
+    <route id="through" edges="a b c"/>
+    <route id="off" edges="a b d"/>
+    <vehicle id="restricted" type="car" route="through" depart="0" departLane="best" departSpeed="max"/>
+    <vehicle id="allowed" type="lorry" route="through" depart="45" departLane="best" departSpeed="max"/>
+    <vehicle id="exit" type="car" route="off" depart="90" departLane="best" departSpeed="max"/>
+</routes>

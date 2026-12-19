@@ -1,0 +1,16 @@
+micro arrived True
+micro allowed a_1 b_1 c_0
+micro exit a_0 b_0 d_0
+micro restricted a_1 b_1 c_0
+meso arrived True
+meso allowed a_0 b_0 b_1 c_0
+meso exit a_0 b_0 d_0
+meso restricted a_0 a_1 b_1 c_0
+meso_internal arrived True
+meso_internal allowed a_0 :merge_0_0 b_0 b_1 :split_1_0 c_0
+meso_internal exit a_0 :merge_0_0 b_0 :split_0_0 d_0
+meso_internal restricted a_0 a_1 :merge_0_1 :merge_2_0 b_1 :split_1_0 c_0
+meso_alternate_connector arrived True
+meso_alternate_connector alternate a_0 a_1 :merge_0_1 b_1 c_0
+meso_fallback arrived False
+meso_fallback restricted a_1
