@@ -64,6 +64,10 @@ Rationale:
   [\#Traffic_Lights](#traffic_lights)
 - \--tls.default-type actuated : Default static traffic lights are defined without knowledge about traffic patterns and may work poorly in high traffic
 
+### Importing an OpenStreetMap file in Netedit
+
+Open **File**, choose **Import Foreign Network...**, and select an OpenStreetMap file. **Minimal options** loads the file using Netedit's default settings. **Recommended options** also applies the processing options listed above. **Custom options** starts from the recommended settings and opens the options editor. If the custom settings leave the OpenStreetMap input empty, Netedit uses the file selected in the import dialog.
+
 ### Countries with left-hand driving
 
 !!! caution
