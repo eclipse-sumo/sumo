@@ -50,26 +50,26 @@ def main(options):
         outf.write('    <vType id="DEFAULT_VEHTYPE" length="4" minGap="1"/>\n\n')
         flowLine = 0
         flowIndex = 0
-        for i, line in enumerate(open(options.flowfile)):
-            if i > 0:
-                if flowLine == 0:
-                    flowID = "%s%s" % (options.prefix, flowIndex)
-                    begin, end, period = line.split()
-                    outf.write('    <flow id="%s" begin="%s" end="%s" period="%s">\n' % (
-                        flowID, begin, end, period))
-                elif flowLine == 2:
-                    edges = line.strip()
-                    outf.write('        <route edges="%s"/>\n' % edges)
-                    outf.write('    </flow>\n')
-                    flowIndex += 1
-                flowLine = (flowLine + 1) % 3
+        with open(options.flowfile) as flowf:
+            for i, line in enumerate(flowf):
+                if i > 0:
+                    if flowLine == 0:
+                        flowID = "%s%s" % (options.prefix, flowIndex)
+                        begin, end, period = line.split()
+                        outf.write('    <flow id="%s" begin="%s" end="%s" period="%s">\n' % (
+                            flowID, begin, end, period))
+                    elif flowLine == 2:
+                        edges = line.strip()
+                        outf.write('        <route edges="%s"/>\n' % edges)
+                        outf.write('    </flow>\n')
+                        flowIndex += 1
+                    flowLine = (flowLine + 1) % 3
         outf.write('</routes>\n')
 
     with open(options.output, "w") as outf:
-        sort_departs(tmpfile, outf)
+        sort_departs(tmpfile, outf, False)
     os.remove(tmpfile)
 
 
 if __name__ == "__main__":
-    if not main(get_options()):
-        sys.exit(1)
+    main(get_options())
