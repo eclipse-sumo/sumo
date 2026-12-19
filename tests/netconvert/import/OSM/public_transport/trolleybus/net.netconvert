@@ -385,13 +385,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="753225538#1" from="7037916643" to="7037916642" priority="1" type="highway.steps" spreadType="center" shape="470.90,483.51 465.64,457.33 468.49,456.95 468.33,455.68">
         <lane id="753225538#1_0" index="0" allow="pedestrian" speed="1.39" length="30.86" width="2.00" shape="470.43,481.18 465.64,457.33 468.49,456.95 468.33,455.68"/>
     </edge>
-    <edge id="753225539#0" from="7037916643" to="7037916646" priority="1" type="highway.footway" spreadType="center">
+    <edge id="753225539#0" from="7037916643" to="7037916646" priority="1" type="highway.footway" spreadType="center" grade="0.00">
         <lane id="753225539#0_0" index="0" allow="pedestrian" speed="2.78" length="13.94" width="2.00" shape="473.54,483.34 482.26,482.79"/>
     </edge>
-    <edge id="753225539#1" from="7037916646" to="7037916645" priority="1" type="highway.footway" spreadType="center">
+    <edge id="753225539#1" from="7037916646" to="7037916645" priority="1" type="highway.footway" spreadType="center" grade="0.00">
         <lane id="753225539#1_0" index="0" allow="pedestrian" speed="2.78" length="27.56" width="2.00" shape="487.25,482.48 509.80,481.05"/>
     </edge>
-    <edge id="753225539#2" from="7037916645" to="7037916644" priority="1" type="highway.footway" spreadType="center">
+    <edge id="753225539#2" from="7037916645" to="7037916644" priority="1" type="highway.footway" spreadType="center" grade="0.00">
         <lane id="753225539#2_0" index="0" allow="pedestrian" speed="2.78" length="12.02" width="2.00" shape="514.79,480.74 524.32,480.14"/>
     </edge>
     <edge id="753225540" from="7037916646" to="7037916647" priority="1" type="highway.footway" spreadType="center">

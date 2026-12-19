@@ -274,6 +274,8 @@ interpret the given information. Manual correction may be necessary.
 
 ## Other data sources
 
+Numeric [incline](https://wiki.openstreetmap.org/wiki/Key:incline) tags on OSM ways set the [edge grade](../PlainXML.md#edge_descriptions). Netconvert accepts percentages and angles with a degree sign. It changes the sign for edges that run against the direction of the OSM way. Direction-only values such as `up` and `down` leave the slope derived from the edge geometry.
+
 Further options for importing elevation data are listed at the
 [Elevation overview page](../../Networks/Elevation.md).
 
