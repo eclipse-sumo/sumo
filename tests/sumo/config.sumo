@@ -53,6 +53,7 @@ collisions:collisions.xml
 vtypeprobe:vtypeprobe.xml
 personroutes:personroutes.xml
 vehroutes:vehroutes.xml
+vehroutes_ignore_exit_times:vehroutes_ignore_exit_times.xml
 vehroutes_ignore_arrival:vehroutes_ignore_arrival.xml
 tls_state:tls_state.xml
 tls_switch:tls_switch.xml
@@ -170,6 +171,8 @@ tripinfosSuffix:<!--{[->]}-->
 tripinfosPrefixSuffix:<!--{[->]}-->
 vtypeprobe:<!--{[->]}-->
 vehroutes:^<!--{[->]}-->
+vehroutes_ignore_exit_times:^<!--{[->]}-->
+vehroutes_ignore_exit_times:[ \t]+exitTimes="[^"]*"{REPLACE }
 personroutes:^<!--{[->]}-->
 fcd:<!--{[->]}-->
 person_fcd:<!--{[->]}-->
