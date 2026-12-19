@@ -19,7 +19,9 @@
     <xsd:complexType name="polyconvertinputTopicType">
         <xsd:all>
             <xsd:element name="net-file" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp-poly-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq-poly-files" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="dlr-tdp-poi-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="dlr-navteq-poi-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="visum-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="visum.language-file" type="fileOptionType" minOccurs="0"/>

@@ -1,3 +1,3 @@
---no-internal-links --dlr-navteq-prefix=elmar --output=net.net.xml -v
---dlr-navteq.tolerant-permissions --default.disallow "rail rail_urban
+--no-internal-links --dlr-tdp-prefix=elmar --output=net.net.xml -v
+--dlr-tdp.tolerant-permissions --default.disallow "rail rail_urban
 rail_electric rail_fast tram container cable_car subway aircraft drone ship"

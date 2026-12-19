@@ -136,6 +136,13 @@ OptionsCont::addSynonyme(const std::string& name1, const std::string& name2, boo
 
 
 void
+OptionsCont::addXMLSynonyme(const std::string& name, const std::string& synonyme) {
+    addSynonyme(name, synonyme);
+    myXMLSynonymes[name].insert(synonyme);
+}
+
+
+void
 OptionsCont::addXMLDefault(const std::string& name, const std::string& xmlRoot) {
     myXMLDefaults[xmlRoot] = name;
 }
@@ -515,6 +522,7 @@ OptionsCont::clear() {
     myValues.clear();
     mySubTopics.clear();
     mySubTopicEntries.clear();
+    myXMLSynonymes.clear();
 }
 
 
@@ -1068,7 +1076,14 @@ OptionsCont::writeSchema(std::ostream& os) {
             if (type == "str[]") {
                 type = "strArray";
             }
-            os << "            <xsd:element name=\"" << entry << "\" type=\"" << type << "OptionType\" minOccurs=\"0\"/>\n";
+            std::vector<std::string> names{entry};
+            const auto synonymes = myXMLSynonymes.find(entry);
+            if (synonymes != myXMLSynonymes.end()) {
+                names.insert(names.end(), synonymes->second.begin(), synonymes->second.end());
+            }
+            for (const auto& name : names) {
+                os << "            <xsd:element name=\"" << name << "\" type=\"" << type << "OptionType\" minOccurs=\"0\"/>\n";
+            }
         }
         os << "        </xsd:all>\n";
         os << "    </xsd:complexType>\n\n";

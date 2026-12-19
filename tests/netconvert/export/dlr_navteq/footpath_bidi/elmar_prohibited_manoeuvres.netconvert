@@ -23,7 +23,7 @@
 # 
 #     <output>
 #         <write-license value="true"/>
-#         <dlr-navteq-output value="elmar_output"/>
+#         <dlr-tdp-output value="elmar_output"/>
 #     </output>
 # 
 #     <processing>

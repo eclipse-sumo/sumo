@@ -50,7 +50,7 @@ const std::string NWWriter_DlrNavteq::UNDEFINED("-1");
 void
 NWWriter_DlrNavteq::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     // check whether a matsim-file shall be generated
-    if (!oc.isSet("dlr-navteq-output")) {
+    if (!oc.isSet("dlr-tdp-output")) {
         return;
     }
     std::map<const NBEdge*, std::string> internalNodes;
@@ -63,7 +63,7 @@ NWWriter_DlrNavteq::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
 
 
 void NWWriter_DlrNavteq::writeHeader(OutputDevice& device, const OptionsCont& oc) {
-    device << "# Format matches Extraction version: V" << oc.getString("dlr-navteq.version") << " \n";
+    device << "# Format matches Extraction version: V" << oc.getString("dlr-tdp.version") << " \n";
     std::stringstream tmp;
     oc.writeConfiguration(tmp, true, false, false);
     tmp.seekg(std::ios_base::beg);
@@ -82,12 +82,12 @@ NWWriter_DlrNavteq::writeNodesUnsplitted(const OptionsCont& oc, const NBNodeCont
     // For internal nodes (geometry vectors describing edge geometry in the parlance of this format)
     // we use the id of the edge and do not bother with
     // compression (each direction gets its own internal node).
-    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-navteq-output") + "_nodes_unsplitted.txt");
+    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-tdp-output") + "_nodes_unsplitted.txt");
     writeHeader(device, oc);
     const GeoConvHelper& gch = GeoConvHelper::getFinal();
     const bool haveGeo = gch.usingGeoProjection();
     const double geoScale = pow(10.0f, haveGeo ? 5 : 2); // see NIImporter_DlrNavteq::GEO_SCALE
-    device.setPrecision(oc.getInt("dlr-navteq.precision"));
+    device.setPrecision(oc.getInt("dlr-tdp.precision"));
     if (!haveGeo) {
         WRITE_WARNING(TL("DlrNavteq node data will be written in (floating point) cartesian coordinates"));
     }
@@ -195,9 +195,9 @@ NWWriter_DlrNavteq::writeNodesUnsplitted(const OptionsCont& oc, const NBNodeCont
 
 void
 NWWriter_DlrNavteq::writeLinksUnsplitted(const OptionsCont& oc, const NBEdgeCont& ec, const std::map<const NBEdge*, std::string>& internalNodes) {
-    const int majorVersion = StringUtils::toInt(StringTokenizer(oc.getString("dlr-navteq.version"), ".").next());
+    const int majorVersion = StringUtils::toInt(StringTokenizer(oc.getString("dlr-tdp.version"), ".").next());
     std::map<const std::string, std::string> nameIDs;
-    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-navteq-output") + "_links_unsplitted.txt");
+    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-tdp-output") + "_links_unsplitted.txt");
     writeHeader(device, oc);
     // write format specifier
     device << "# LINK_ID\tNODE_ID_FROM\tNODE_ID_TO\tBETWEEN_NODE_ID\tLENGTH\tVEHICLE_TYPE\tFORM_OF_WAY\tBRUNNEL_TYPE\t"
@@ -268,7 +268,7 @@ NWWriter_DlrNavteq::writeLinksUnsplitted(const OptionsCont& oc, const NBEdgeCont
         device << "\n";
     }
     if (oc.getBool("output.street-names")) {
-        OutputDevice& namesDevice = OutputDevice::getDevice(oc.getString("dlr-navteq-output") + "_names.txt");
+        OutputDevice& namesDevice = OutputDevice::getDevice(oc.getString("dlr-tdp-output") + "_names.txt");
         writeHeader(namesDevice, oc);
         // write format specifier
         namesDevice << "# NAME_ID\tPERMANENT_ID_INFO\tName\n";
@@ -466,12 +466,12 @@ NWWriter_DlrNavteq::getSinglePostalCode(const std::string& zipCode, const std::s
 
 void
 NWWriter_DlrNavteq::writeTrafficSignals(const OptionsCont& oc, NBNodeCont& nc) {
-    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-navteq-output") + "_traffic_signals.txt");
+    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-tdp-output") + "_traffic_signals.txt");
     writeHeader(device, oc);
     const GeoConvHelper& gch = GeoConvHelper::getFinal();
     const bool haveGeo = gch.usingGeoProjection();
     const double geoScale = pow(10.0f, haveGeo ? 5 : 2); // see NIImporter_DlrNavteq::GEO_SCALE
-    device.setPrecision(oc.getInt("dlr-navteq.precision"));
+    device.setPrecision(oc.getInt("dlr-tdp.precision"));
     // write format specifier
     device << "#Traffic signal related to LINK_ID and NODE_ID with location relative to driving direction.\n#column format like pointcollection.\n#DESCRIPTION->LOCATION: 1-rechts von LINK; 2-links von LINK; 3-oberhalb LINK -1-keineAngabe\n#RELATREC_ID\tPOICOL_TYPE\tDESCRIPTION\tLONGITUDE\tLATITUDE\tLINK_ID\n";
     // write record for every edge incoming to a tls controlled node
@@ -499,7 +499,7 @@ NWWriter_DlrNavteq::writeTrafficSignals(const OptionsCont& oc, NBNodeCont& nc) {
 
 void
 NWWriter_DlrNavteq::writeProhibitedManoeuvres(const OptionsCont& oc, const NBNodeCont& nc, const NBEdgeCont& ec) {
-    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-navteq-output") + "_prohibited_manoeuvres.txt");
+    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-tdp-output") + "_prohibited_manoeuvres.txt");
     writeHeader(device, oc);
     // need to invent id for relation
     std::set<std::string> reservedRelIDs;
@@ -542,7 +542,7 @@ NWWriter_DlrNavteq::writeProhibitedManoeuvres(const OptionsCont& oc, const NBNod
 
 void
 NWWriter_DlrNavteq::writeConnectedLanes(const OptionsCont& oc, NBNodeCont& nc) {
-    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-navteq-output") + "_connected_lanes.txt");
+    OutputDevice& device = OutputDevice::getDevice(oc.getString("dlr-tdp-output") + "_connected_lanes.txt");
     writeHeader(device, oc);
     // write format specifier
     device << "#Lane connections related to LINK-IDs and NODE-ID.\n";
