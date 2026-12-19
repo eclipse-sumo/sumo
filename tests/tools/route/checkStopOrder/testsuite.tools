@@ -3,6 +3,9 @@ basic
 stopTable
 filterIds
 
+# malformed or incomplete stop timing
+invalid_timing
+
 # integrated table for multple locations (i.e. parallel tracks in the same station)
 stopTable2
 
