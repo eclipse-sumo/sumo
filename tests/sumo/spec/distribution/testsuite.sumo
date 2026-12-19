@@ -49,5 +49,8 @@ speedDev_option
 # tests the effect of using speedFactor distributions
 speedFactorNormc
 
+# use scalar speed parameters with implicit bounds
+speedFactor_implicit_bounds
+
 # testing for error messages
 errors

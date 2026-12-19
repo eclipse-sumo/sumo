@@ -548,10 +548,7 @@ Instead of giving the multi-parameter definition above, a simpler definition sty
 - setting the deviation of the distribution directly: `speedDev="0.3"`
 - setting the mean of the distribution directly: `speedFactor="1.2"`
 
-When using the attributes in this way, the default cut-off range [0.2, 2] remains unchanged.
-
-!!! caution
-    The distribution mean must fall within the cut-off range. In order to use mean values below 0.2 or above 2.0, the 4-parameter version must be used to modify the cut-off parameters as well.
+With these scalar attributes, SUMO starts with the default cut-off range [0.2, 2]. It extends the range as needed to include two standard deviations on each side of the mean, with a lower bound of zero. Use `normc(...)` to set the cut-offs explicitly. A vehicle type that inherits a defined speed distribution retains its cut-offs when overriding the mean or deviation.
 
 !!! caution
     Attribute `speedFactor` has three different meanings: in a `<vehicle>` it defines the individual speedFactor directly. In a `<vType>` if given as a single floating point value, it defines the mean of the speed distribution and when giving as `norm(...)` / `normc(...)`, it defines the whole distribution.
