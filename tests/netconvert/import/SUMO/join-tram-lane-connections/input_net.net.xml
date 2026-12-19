@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T10:48:33.938079+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="40.00,20.00" convBoundary="0.00,0.00,180.00,121.60" origBoundary="-40.00,-20.00,140.00,101.60" projParameter="!"/>
+
+    <edge id=":roadEnd_0" function="internal">
+        <lane id=":roadEnd_0_0" index="0" allow="passenger" speed="9.29" length="6.15" shape="140.00,21.60 141.46,21.15 142.04,20.03 142.50,18.57 143.61,17.11"/>
+    </edge>
+    <edge id=":signal_0" function="internal">
+        <lane id=":signal_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="40.00,121.60 40.00,121.60"/>
+    </edge>
+    <edge id=":signalTramEnd_0" function="internal">
+        <lane id=":signalTramEnd_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="140.00,121.60 140.00,121.60"/>
+    </edge>
+    <edge id=":tramEnd_0" function="internal">
+        <lane id=":tramEnd_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="140.00,21.60 140.00,21.60"/>
+    </edge>
+    <edge id=":tramStart_0" function="internal">
+        <lane id=":tramStart_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="40.00,21.60 40.00,21.60"/>
+    </edge>
+
+    <edge id="approach" from="west" to="tramStart" priority="-1" spreadType="center">
+        <lane id="approach_0" index="0" allow="tram" speed="13.89" length="40.00" shape="0.00,21.60 40.00,21.60"/>
+    </edge>
+    <edge id="exit" from="tramEnd" to="east" priority="-1" spreadType="center">
+        <lane id="exit_0" index="0" allow="tram" speed="13.89" length="40.00" shape="140.00,21.60 180.00,21.60"/>
+    </edge>
+    <edge id="road" from="roadStart" to="roadEnd" priority="-1" spreadType="center">
+        <lane id="road_0" index="0" allow="passenger" speed="13.89" length="100.00" width="3.20" shape="40.00,18.40 140.00,18.40"/>
+        <lane id="road_1" index="1" allow="passenger" speed="13.89" length="100.00" width="3.20" shape="40.00,21.60 140.00,21.60"/>
+    </edge>
+    <edge id="roadSide" from="roadEnd" to="roadSideEnd" priority="-1" spreadType="center">
+        <lane id="roadSide_0" index="0" allow="passenger tram" speed="13.89" length="27.39" shape="143.61,17.11 165.00,0.00"/>
+    </edge>
+    <edge id="signalApproach" from="signalWest" to="signal" priority="-1" spreadType="center">
+        <lane id="signalApproach_0" index="0" allow="tram" speed="13.89" length="40.00" shape="0.00,121.60 40.00,121.60"/>
+    </edge>
+    <edge id="signalExit" from="signalTramEnd" to="signalEast" priority="-1" spreadType="center">
+        <lane id="signalExit_0" index="0" allow="tram" speed="13.89" length="40.00" shape="140.00,121.60 180.00,121.60"/>
+    </edge>
+    <edge id="signalRoad" from="signalRoadStart" to="signalRoadEnd" priority="-1" spreadType="center">
+        <lane id="signalRoad_0" index="0" allow="passenger" speed="13.89" length="100.00" width="3.20" shape="40.00,118.40 140.00,118.40"/>
+        <lane id="signalRoad_1" index="1" allow="passenger" speed="13.89" length="100.00" width="3.20" shape="40.00,121.60 140.00,121.60"/>
+    </edge>
+    <edge id="signalTrack" from="signal" to="signalTramEnd" priority="-1" spreadType="center">
+        <lane id="signalTrack_0" index="0" allow="tram" speed="13.89" length="100.00" shape="40.00,121.60 140.00,121.60"/>
+    </edge>
+    <edge id="track" from="tramStart" to="tramEnd" priority="-1" spreadType="center">
+        <lane id="track_0" index="0" allow="tram" speed="13.89" length="100.00" shape="40.00,21.60 140.00,21.60"/>
+    </edge>
+
+    <tlLogic id="signal" type="static" programID="0" offset="0">
+        <phase duration="82" state="G"/>
+        <phase duration="3"  state="y"/>
+        <phase duration="5"  state="r"/>
+    </tlLogic>
+
+    <junction id="east" type="dead_end" x="180.00" y="21.60" incLanes="exit_0" intLanes="" shape="180.00,20.00 180.00,23.20"/>
+    <junction id="roadEnd" type="priority" x="140.00" y="20.00" incLanes="road_0 road_1" intLanes=":roadEnd_0_0" shape="144.61,18.36 142.61,15.86 141.74,16.50 141.39,16.66 141.01,16.75 140.55,16.79 139.94,16.80 139.94,23.20 142.06,22.41 142.55,21.57 142.98,20.55 143.58,19.45">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="roadSideEnd" type="dead_end" x="165.00" y="0.00" incLanes="roadSide_0" intLanes="" shape="164.00,-1.25 166.00,1.25"/>
+    <junction id="roadStart" type="dead_end" x="40.00" y="20.00" incLanes="" intLanes="" shape="40.00,23.20 40.00,16.80"/>
+    <junction id="signal" type="traffic_light" x="40.00" y="121.60" incLanes="signalApproach_0" intLanes=":signal_0_0" shape="40.00,123.20 40.00,120.00 40.00,123.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="signalEast" type="dead_end" x="180.00" y="121.60" incLanes="signalExit_0" intLanes="" shape="180.00,120.00 180.00,123.20"/>
+    <junction id="signalRoadEnd" type="dead_end" x="140.00" y="120.00" incLanes="signalRoad_0 signalRoad_1" intLanes="" shape="140.00,116.80 140.00,123.20"/>
+    <junction id="signalRoadStart" type="dead_end" x="40.00" y="120.00" incLanes="" intLanes="" shape="40.00,123.20 40.00,116.80"/>
+    <junction id="signalTramEnd" type="priority" x="140.00" y="121.60" incLanes="signalTrack_0" intLanes=":signalTramEnd_0_0" shape="140.00,123.20 140.00,120.00 140.00,123.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="signalWest" type="dead_end" x="0.00" y="121.60" incLanes="" intLanes="" shape="0.00,123.20 0.00,120.00"/>
+    <junction id="tramEnd" type="priority" x="140.00" y="21.60" incLanes="track_0" intLanes=":tramEnd_0_0" shape="140.00,23.20 140.00,20.00 140.00,23.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="tramStart" type="priority" x="40.00" y="21.60" incLanes="approach_0" intLanes=":tramStart_0_0" shape="40.00,23.20 40.00,20.00 40.00,23.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="west" type="dead_end" x="0.00" y="21.60" incLanes="" intLanes="" shape="0.00,23.20 0.00,20.00"/>
+
+    <connection from="approach" to="track" fromLane="0" toLane="0" via=":tramStart_0_0" dir="s" state="M"/>
+    <connection from="road" to="roadSide" fromLane="1" toLane="0" via=":roadEnd_0_0" dir="s" state="M"/>
+    <connection from="signalApproach" to="signalTrack" fromLane="0" toLane="0" via=":signal_0_0" tl="signal" linkIndex="0" dir="s" state="O"/>
+    <connection from="signalTrack" to="signalExit" fromLane="0" toLane="0" via=":signalTramEnd_0_0" dir="s" state="M"/>
+    <connection from="track" to="exit" fromLane="0" toLane="0" via=":tramEnd_0_0" dir="s" state="M"/>
+
+    <connection from=":roadEnd_0" to="roadSide" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signal_0" to="signalTrack" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signalTramEnd_0" to="signalExit" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":tramEnd_0" to="exit" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":tramStart_0" to="track" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
