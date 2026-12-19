@@ -755,6 +755,15 @@ Person::appendStage(const std::string& personID, const TraCIStage& stage) {
 }
 
 
+static void
+checkStageAbort(const MSTransportable& person, int stageIndex) {
+    const SUMOVehicle* vehicle = stageIndex == 0 ? person.getVehicle() : nullptr;
+    if (vehicle != nullptr && vehicle->getSpeed() > 0) {
+        throw TraCIException("Cannot abort a riding stage while vehicle '" + vehicle->getID() + "' is moving.");
+    }
+}
+
+
 void
 Person::replaceStage(const std::string& personID, const int stageIndex, const TraCIStage& stage) {
     MSTransportable* p = getPerson(personID);
@@ -764,6 +773,7 @@ Person::replaceStage(const std::string& personID, const int stageIndex, const Tr
     if (stageIndex >= p->getNumRemainingStages()) {
         throw TraCIException("Specified stage index:  is not valid for person " + personID);
     }
+    checkStageAbort(*p, stageIndex);
     MSStage* personStage = convertTraCIStage(stage, personID);
     // removing the current stage triggers abort+proceed so the replacement
     // stage must be ready beforehand
@@ -848,6 +858,7 @@ Person::removeStage(const std::string& personID, int nextStageIndex) {
     if (nextStageIndex < 0) {
         throw TraCIException("The stage index may not be negative.");
     }
+    checkStageAbort(*p, nextStageIndex);
     p->removeStage(nextStageIndex);
 }
 
