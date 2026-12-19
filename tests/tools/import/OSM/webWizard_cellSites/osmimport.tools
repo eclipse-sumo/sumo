@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T13:08:04.160833+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <type-files value="${SUMO_HOME}\data\typemap\osmNetconvert.typ.xml"/>
+        <osm-files value="C:\Users\Mark\.codex\sumo-backlog\sumo-13788-cell-sites-_0w4dx3c\golden\osm.xml"/>
+    </input>
+
+    <output>
+        <output-file value="osm.net.xml.gz"/>
+        <output.street-names value="true"/>
+        <output.original-names value="true"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <tls_building>
+        <tls.discard-simple value="true"/>
+        <tls.join value="true"/>
+        <tls.guess-signals value="true"/>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362777.33,-5763036.13" convBoundary="0.00,0.00,716.83,1093.24" origBoundary="13.001000,52.001000,13.011000,52.011000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.residential" priority="3" numLanes="1" speed="13.89" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0"/>
+
+    <edge id=":100_0" function="internal">
+        <lane id=":100_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="4.67" shape="-1.34,0.88 -1.33,-0.56 -0.88,-1.34 0.01,-1.44 1.34,-0.88"/>
+    </edge>
+    <edge id=":101_0" function="internal">
+        <lane id=":101_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="4.67" shape="718.17,1092.36 718.16,1093.80 717.71,1094.58 716.82,1094.68 715.49,1094.12"/>
+    </edge>
+
+    <edge id="-1000" from="101" to="100" priority="3" type="highway.residential">
+        <lane id="-1000_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1307.29" shape="715.49,1094.12 -1.34,0.88">
+            <param key="origId" value="1000"/>
+        </lane>
+    </edge>
+    <edge id="1000" from="100" to="101" priority="3" type="highway.residential">
+        <lane id="1000_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="1307.29" shape="1.34,-0.88 718.17,1092.36">
+            <param key="origId" value="1000"/>
+        </lane>
+    </edge>
+
+    <junction id="100" type="priority" x="0.00" y="0.00" incLanes="-1000_0" intLanes=":100_0_0" shape="-0.00,-0.00 -2.68,1.75 -0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="101" type="priority" x="716.83" y="1093.24" incLanes="1000_0" intLanes=":101_0_0" shape="716.83,1093.24 719.51,1091.49 716.83,1093.24">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-1000" to="1000" fromLane="0" toLane="0" via=":100_0_0" dir="t" state="M"/>
+    <connection from="1000" to="-1000" fromLane="0" toLane="0" via=":101_0_0" dir="t" state="M"/>
+
+    <connection from=":100_0" to="1000" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":101_0" to="-1000" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

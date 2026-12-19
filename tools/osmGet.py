@@ -52,6 +52,7 @@ if DEBUG:
 
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 TYPEMAP_DIR = os.path.join(THIS_DIR, "..", "data", "typemap")
+MOBILE_PHONE_TAG = "communication:mobile_phone"
 
 EUROPE = [
     (-25.0, 66.8),
@@ -187,6 +188,18 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
         <recurse type="way-node"/>
     </union>""" % query
 
+    if options.cell_sites:
+        # Add cell-site nodes after expanding the selected roads and relations.
+        unionQueryString += """
+    <union>
+        <item/>
+        <query type="node">
+            <has-kv k="%s" v="yes"/>
+            %s
+        </query>
+    </union>
+    """ % (MOBILE_PHONE_TAG, query)
+
     finalQuery = """<osm-script timeout="240" element-limit="1073741824">
         %s
     <print mode="body"/>
@@ -271,6 +284,8 @@ def get_options(args):
                            help="determines if polygon data (buildings, areas, etc.) is downloaded")
     optParser.add_argument("-z", "--gzip", category="output", action="store_true",
                            default=False, help="save gzipped output")
+    optParser.add_argument("--cell-sites", action="store_true", category="input",
+                           help="Include nodes explicitly tagged as OpenStreetMap cell sites.")
     optParser.add_argument("-q", "--query-output", category="output",
                            help="write query to the given FILE")
     optParser.add_argument("--config-output", category="output",
