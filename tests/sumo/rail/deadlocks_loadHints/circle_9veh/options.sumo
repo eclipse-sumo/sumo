@@ -1,0 +1,6 @@
+--no-step-log --no-duration-log
+--net-file net.net.xml --route-files input_routes.rou.xml
+--additional-files input_additional.add.xml --time-to-teleport -1
+--time-to-teleport.railsignal-deadlock 120 --end 1200
+--tripinfo-output tripinfos.xml
+--railsignal-block-output /dev/null

@@ -894,7 +894,7 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
 #ifdef DEBUG_INSERTION
         gDebugFlag4 = DEBUG_COND2(aVehicle) || DEBUG_COND;
 #endif
-        if (dw->foeDriveWayOccupied(false, aVehicle, occupied)) {
+        if (dw->foeDriveWayOccupied(false, aVehicle, occupied, true)) {
             dwBlocked = true;
 #ifdef DEBUG_INSERTION
             if (DEBUG_COND2(aVehicle) || DEBUG_COND) {

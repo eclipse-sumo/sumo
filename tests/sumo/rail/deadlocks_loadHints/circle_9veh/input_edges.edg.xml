@@ -1,0 +1,11 @@
+<edges>
+    <edge from="J0" to="J1" allow="rail" speed="16.67" id="e0" />
+    <edge from="J1" to="J2" allow="rail" speed="16.67" id="e1" />
+    <edge from="J2" to="J3" allow="rail" speed="16.67" id="e2" />
+    <edge from="J3" to="J4" allow="rail" speed="16.67" id="e3" />
+    <edge from="J4" to="J5" allow="rail" speed="16.67" id="e4" />
+    <edge from="J5" to="J6" allow="rail" speed="16.67" id="e5" />
+    <edge from="J6" to="J7" allow="rail" speed="16.67" id="e6" />
+    <edge from="J7" to="J8" allow="rail" speed="16.67" id="e7" />
+    <edge from="J8" to="J0" allow="rail" speed="16.67" id="e8" />
+</edges>

@@ -487,7 +487,7 @@ MESegment::initialise(MEVehicle* veh, SUMOTime time) {
                 && isRailwayOrShared(myEdge.getPermissions())) {
             const MSDriveWay* dw = MSDriveWay::getDepartureDriveway(veh);
             MSEdgeVector occupied;
-            if (dw->foeDriveWayOccupied(false, veh, occupied) || dw->sidingDeadlock(veh)) {
+            if (dw->foeDriveWayOccupied(false, veh, occupied, true) || dw->sidingDeadlock(veh)) {
                 myEdge.getLanes()[0]->setParameter("insertionBlocked:" + veh->getID(), dw->getID());
                 return false;
             }
