@@ -1,0 +1,3 @@
+input.elf: non-PIE executable (ET_EXEC)
+input.elf: overlapping PT_LOAD segments [0x3fe000, 0x40b180) and [0x40b180, 0x412e02) at page size 0x1000
+input.elf: overlapping PT_LOAD segments [0x40b180, 0x412e02) and [0x412e02, 0x41c360) at page size 0x1000
