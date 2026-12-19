@@ -139,6 +139,10 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         } else {
             WRITE_WARNINGF(TL("Vehicle '%' teleports beyond arrival edge '%', time=%."),
                            veh->getID(), veh->getEdge()->getID(), time2string(leaveTime));
+            if (reason != MSMoveReminder::NOTIFICATION_NONE) {
+                // Notify arrival without sampling movement while the vehicle is off the network.
+                veh->updateDetectors(veh->getLastEntryTime(), leaveTime, true, reason);
+            }
         }
         veh->setSegment(toSegment); // signal arrival
         MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(veh);
@@ -219,7 +223,9 @@ MELoop::checkCar(MEVehicle* veh) {
     MESegment* const toSegment = veh->getQueIndex() == MESegment::PARKING_QUEUE ? onSegment : nextSegment(onSegment, veh);
     const bool teleporting = (onSegment == nullptr); // is the vehicle currently teleporting?
     // @note reason is only evaluated if toSegment == nullptr
-    const SUMOTime nextEntry = changeSegment(veh, leaveTime, toSegment, MSMoveReminder::NOTIFICATION_ARRIVED, teleporting);
+    const SUMOTime nextEntry = changeSegment(veh, leaveTime, toSegment,
+                                             teleporting ? MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED : MSMoveReminder::NOTIFICATION_ARRIVED,
+                                             teleporting);
     if (nextEntry == leaveTime) {
         return;
     }
@@ -297,6 +303,10 @@ MELoop::teleportVehicle(MEVehicle* veh, MESegment* const toSegment, bool disconn
         }
     } else {
         // teleport across the current edge and try insertion later
+        const bool wasAtDest = (veh->getCurrentEdge() == veh->getEdge()
+                                && (veh->succEdge(1) == nullptr
+                                    || (veh->getParameter().arrivalEdge >= 0 && veh->getRoutePosition() >= veh->getParameter().arrivalEdge)));
+        const MSMoveReminder::Notification leaveReason = wasAtDest ? MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED : MSMoveReminder::NOTIFICATION_TELEPORT;
         if (!teleporting) {
             int qIdx = 0;
             // announce start of multi-step teleport, arrival will be announced in changeSegment()
@@ -304,18 +314,18 @@ MELoop::teleportVehicle(MEVehicle* veh, MESegment* const toSegment, bool disconn
                            veh->getID(), onSegment->getEdge().getID(), onSegment->getIndex(), time2string(leaveTime));
             MSNet::getInstance()->getVehicleControl().registerTeleportJam();
             // remove from current segment
-            onSegment->send(veh, nullptr, qIdx, leaveTime, MSMoveReminder::NOTIFICATION_TELEPORT);
+            onSegment->send(veh, nullptr, qIdx, leaveTime, leaveReason);
             // mark veh as teleporting
             veh->setSegment(nullptr);
         } else {
-            veh->updateDetectors(veh->getLastEntryTime(), leaveTime, true, MSMoveReminder::NOTIFICATION_TELEPORT);
+            veh->updateDetectors(veh->getLastEntryTime(), leaveTime, true, leaveReason);
         }
         // @caution microsim uses current travel time teleport duration
         const SUMOTime teleArrival = leaveTime + TIME2STEPS(veh->getEdge()->getLength() / MAX2(veh->getEdge()->getSpeedLimit(), NUMERICAL_EPS));
         const bool atDest = veh->moveRoutePointer();
         if (atDest) {
             // teleporting to end of route
-            changeSegment(veh, teleArrival, nullptr, MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED, true);
+            changeSegment(veh, teleArrival, nullptr, wasAtDest ? MSMoveReminder::NOTIFICATION_NONE : MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED, true);
         } else {
             veh->setEventTime(teleArrival);
             addLeaderCar(veh, nullptr);

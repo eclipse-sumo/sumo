@@ -1,0 +1,1 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --meso-edgelength 300 --meso-multi-queue false --time-to-teleport 1 --meso-recheck 1 --no-step-log --no-duration-log --tripinfo-output tripinfos.xml

@@ -1,13 +1,13 @@
 Loading net-file from 'net2.net.xml' ... done (2ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_28_0+0575-efd1a5bcdbe started with time: 0.00.
+Simulation version v1_29_0+0074-6ecfa7b9691c started with time: 0.00.
 Simulation ended at time: 2148.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.49s
- Real time factor: 4392.64
- UPS: 17944.785276
+ Duration: 0.29s
+ Real time factor: 7458.33
+ UPS: 30468.750000
 Vehicles:
  Inserted: 8
  Running: 0
@@ -21,8 +21,8 @@ Statistics (avg of 1):
  TimeLoss: 38.32
  DepartDelay: 0.00
 Bike Statistics (avg of 7):
- RouteLength: 92.80
- Speed: 0.11
+ RouteLength: 185.60
+ Speed: 0.21
  Duration: 1246.14
  WaitingTime: 300.00
  TimeLoss: 1229.11

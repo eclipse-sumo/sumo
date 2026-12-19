@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-24T07:59:43.966251+01:00 by Eclipse SUMO sumo v1_28_0+0782-18a99cddeeb
+<!-- generated on 2026-12-07T03:50:09.983199+00:00 by Eclipse SUMO sumo v1_29_0+0074-6ecfa7b9691c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -60,7 +60,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </vehicle>
 
     <vehicle id="0.5" depart="17.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0000" arrival="725.00">
-        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" exitTimes="57.00 97.00 725.00 -1"/>
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" exitTimes="57.00 97.00 725.00 725.00"/>
     </vehicle>
 
     <vehicle id="0.1" depart="1.00" departPos="0.00" departSpeed="8.08" speedFactor="1.0000" arrival="755.00">
@@ -232,7 +232,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </vehicle>
 
     <vehicle id="0.25" depart="89.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0000" arrival="1822.00">
-        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" exitTimes="1147.00 1195.00 1822.00 -1"/>
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" exitTimes="1147.00 1195.00 1822.00 1822.00"/>
     </vehicle>
 
     <vehicle id="0.21" depart="75.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0000" arrival="1852.00">
@@ -400,7 +400,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </vehicle>
 
     <vehicle id="0.44" depart="1176.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0000" arrival="2922.00">
-        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" exitTimes="2247.00 2295.00 2922.00 -1"/>
+        <route edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" exitTimes="2247.00 2295.00 2922.00 2922.00"/>
     </vehicle>
 
     <vehicle id="0.40" depart="1154.00" departPos="0.00" departSpeed="10.00" speedFactor="1.0000" arrival="2952.00">
