@@ -1,0 +1,18 @@
+<configuration>
+    <parking-areas value="None" type="additional_file" help="SUMO parkingArea definition." category="input" required="true"/>
+    <sumo-net value="None" type="net_file" help="SUMO network definition." category="input" required="true"/>
+    <begin value="0.0" type="float" help="Rerouter interval begin" category="processing"/>
+    <end value="86400.0" type="float" help="Rerouter interval end" category="processing"/>
+    <max-number-alternatives value="10" type="int" help="Rerouter: max number of alternatives." category="processing"/>
+    <max-distance-alternatives value="500.0" type="float" help="Rerouter: max distance for the alternatives." category="processing"/>
+    <min-capacity-visibility-true value="25" type="int" help="Rerouter: parking capacity for the visibility threshold." category="processing"/>
+    <max-distance-visibility-true value="250.0" type="float" help="Rerouter: parking distance for the visibility threshold." category="processing"/>
+    <opposite-visible value="False" type="bool" help="ParkingArea on the opposite side of the road is always visible" category="processing"/>
+    <prefer-visible value="False" type="bool" help="ParkingAreas which are visible are preferentially" category="processing"/>
+    <min-capacity value="1" type="int" help="Do no reroute to parkingAreas with less than min-capacity" category="processing"/>
+    <distribute value="None" type="string" help="Distribute alternatives by distance according to the given weights. 3,1 means that 75 percent of the alternatives are below the median distance of allalternatives in range and 25 percent are above the median distance" category="processing"/>
+    <visible-ids value="" type="string" help="set list of parkingArea ids as always visible" category="processing"/>
+    <processes value="1" type="int" help="Number of processes spawned to compute the distance between parking areas." category="processing"/>
+    <output value="None" type="additional_file" help="Name for the output file." category="output" required="true"/>
+    <tqdm value="False" type="bool" help="Enable TQDM feature." category="processing"/>
+</configuration>

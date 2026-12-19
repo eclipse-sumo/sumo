@@ -26,7 +26,6 @@ import functools
 import multiprocessing
 import sys
 import xml.etree.ElementTree
-import numpy
 import sumolib
 
 if not hasattr(functools, "lru_cache"):
@@ -197,10 +196,13 @@ class ReroutersGeneration(object):
         print('Computing distances and sorting parking alternatives.')
         with multiprocessing.Pool(processes=self._opt.processes) as pool:
             list_parameters = list()
-            splits = numpy.array_split(list(self._parking_areas.keys()), self._opt.processes)
-            for parkings in splits:
+            parkingIDs = list(self._parking_areas)
+            batchSize, remainder = divmod(len(parkingIDs), self._opt.processes)
+            start = 0
+            for index in range(self._opt.processes):
+                end = start + batchSize + (index < remainder)
                 parameters = {
-                    'selection': parkings,
+                    'selection': parkingIDs[start:end],
                     'all_parking_areas': self._parking_areas,
                     'net_file': self._opt.sumo_net_definition,
                     'with_tqdm': self._opt.with_tqdm,
@@ -215,6 +217,7 @@ class ReroutersGeneration(object):
                     'visible_ids': self._opt.visible_ids,
                 }
                 list_parameters.append(parameters)
+                start = end
             for res in pool.imap_unordered(generate_rerouters_process, list_parameters):
                 for key, value in res.items():
                     self._sumo_rerouters[key] = value
