@@ -239,7 +239,7 @@ MSInductLoop::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder
             // the prior implementation used seg->getBlockTime() which included the headway which somewhat worked around this deficit by accident
             const SUMOTime inLeaveTime = mesoveh->getEventTime() - TIME2STEPS((seg->getLength() - mySegmentPos - mesoveh->getLength()) / myLane->getSpeedLimit());
             //std::cout << SIMTIME << " det=" << getID() << " veh=" << veh.getID() << " et=" << STEPS2TIME(mesoveh->getEventTime()) << " inLeaveTime=" << STEPS2TIME(inLeaveTime) << "\n";
-            auto q = seg->getQueue(mesoveh->getQueIndex());
+            const auto& q = seg->getQueue(mesoveh->getQueIndex());
             if (q.size() > 1 && vehicleApplies(*q[q.size() - 2])) {
                 myLastMesoLeaveTimes.push(inLeaveTime + TIME2STEPS(seg->getLastHeadwaySeconds()));
                 //std::cout << "    inLeaveTime2=" << (STEPS2TIME(inLeaveTime) + seg->getLastHeadwaySeconds()) << "\n";
