@@ -172,6 +172,8 @@ Output Options:
   --vehroute-output.cost               Write costs for all routes
   --vehroute-output.intended-depart    Write the output with the intended
                                         instead of the real departure time
+  --vehroute-output.actual-triggered-depart  Write actual departure times for
+                                        triggered vehicles and transportables
   --vehroute-output.route-length       Include total route length in the output
   --vehroute-output.write-unfinished   Write vehroute output for vehicles which
                                         have not arrived at simulation end

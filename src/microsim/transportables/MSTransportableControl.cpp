@@ -168,7 +168,8 @@ MSTransportableControl::erase(MSTransportable* transportable) {
             // @todo: adapt this if we ever introduce person-device.vehroute
             if (transportable->getBoolParam("has.vehroute.person-device", false, true)) {
                 if (oc.getBool("vehroute-output.sorted")) {
-                    const SUMOTime departure = oc.getBool("vehroute-output.intended-depart") ? transportable->getParameter().depart : transportable->getDeparture();
+                    const SUMOTime departure = MSDevice_Vehroutes::getOutputDeparture(transportable->getParameter(),
+                                                                                      transportable->getDeparture());
                     OutputDevice_String od(1);
                     transportable->routeOutput(od, oc.getBool("vehroute-output.route-length"));
                     MSDevice_Vehroutes::writeSortedOutput(&myRouteInfos,
@@ -243,7 +244,7 @@ MSTransportableControl::checkWaiting(MSNet* net, const SUMOTime time) {
                         isPerson ? MSNet::TransportableState::PERSON_DEPARTED : MSNet::TransportableState::CONTAINER_DEPARTED);
                 const OptionsCont& oc = OptionsCont::getOptions();
                 if (oc.getBool("vehroute-output.sorted")) {
-                    const SUMOTime departure = oc.getBool("vehroute-output.intended-depart") ? t->getParameter().depart : time;
+                    const SUMOTime departure = MSDevice_Vehroutes::getOutputDeparture(t->getParameter(), time);
                     if (oc.isSet("personroute-output")) {
                         myRouteInfos.departureCounts[departure]++;
                     } else {

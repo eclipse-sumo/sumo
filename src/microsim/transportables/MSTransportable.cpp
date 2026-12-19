@@ -34,6 +34,7 @@
 #include <microsim/MSEventControl.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSTransportableDevice.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPerson.h>
@@ -283,12 +284,22 @@ MSTransportable::routeOutput(OutputDevice& os, const bool withRouteLength) const
     const std::string typeID = (
                                    (isPerson() && getVehicleType().getID() == DEFAULT_PEDTYPE_ID)
                                    || (isContainer() && getVehicleType().getID() == DEFAULT_CONTAINERTYPE_ID)) ? "" : getVehicleType().getID();
-    myParameter->write(os, OptionsCont::getOptions(), isPerson() ? SUMO_TAG_PERSON : SUMO_TAG_CONTAINER, typeID);
+    const OptionsCont& oc = OptionsCont::getOptions();
+    const SumoXMLTag tag = isPerson() ? SUMO_TAG_PERSON : SUMO_TAG_CONTAINER;
+    const SUMOTime departure = MSDevice_Vehroutes::useActualTriggeredDeparture(*myParameter) ? getDeparture() : -1;
+    if (departure >= 0) {
+        SUMOVehicleParameter pars = *myParameter;
+        pars.depart = departure;
+        pars.departProcedure = DepartDefinition::GIVEN;
+        pars.write(os, oc, tag, typeID);
+    } else {
+        myParameter->write(os, oc, tag, typeID);
+    }
     if (hasArrived()) {
         os.writeAttr("arrival", time2string(MSNet::getInstance()->getCurrentTimeStep()));
     }
     const MSStage* previous = nullptr;
-    const bool withTiming = OptionsCont::getOptions().getBool("vehroute-output.exit-times");
+    const bool withTiming = oc.getBool("vehroute-output.exit-times");
     for (const MSStage* const stage : *myPlan) {
         stage->routeOutput(myAmPerson, os, withRouteLength, previous, withTiming);
         previous = stage;
@@ -719,7 +730,15 @@ MSTransportable::loadState(const std::string& state) {
     std::istringstream iss(state);
     double step;
     iss >> myParameter->parametersSet >> step;
-    myPlan->front()->setDeparted(myParameter->depart);
+    SUMOTime departure = myParameter->depart;
+    // A triggered departure keeps its actual time on the first ride in the snapshot.
+    if (myParameter->departProcedure == DepartDefinition::TRIGGERED && myPlan->size() > 1) {
+        const MSStage* const firstStage = (*myPlan)[1];
+        if (firstStage->getStageType() == MSStageType::DRIVING && firstStage->getDeparted() >= 0) {
+            departure = firstStage->getDeparted();
+        }
+    }
+    myPlan->front()->setDeparted(departure);
     if (step != floor(step)) {
         // we are in an access stage
         int priorIndex = (int)(step - 0.5);
