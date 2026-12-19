@@ -31,6 +31,7 @@
 #include <ctime>
 #include <mutex>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/ToString.h>
 #include "Element.h"
 #include "Node.h"
@@ -54,16 +55,14 @@ Node* Circuit::addNode(std::string name) {
         tNode->setGround(true);
     }
     this->lastId++;
-    circuit_lock.lock();
+    ScopedLocker<std::mutex, true> lock(circuit_lock);
     this->nodes->push_back(tNode);
-    circuit_lock.unlock();
     return tNode;
 }
 
 void Circuit::eraseNode(Node* node) {
-    circuit_lock.lock();
+    ScopedLocker<std::mutex, true> lock(circuit_lock);
     this->nodes->erase(std::remove(this->nodes->begin(), this->nodes->end(), node), this->nodes->end());
-    circuit_lock.unlock();
 }
 
 double Circuit::getCurrent(std::string name) {
@@ -810,13 +809,11 @@ Element* Circuit::addElement(std::string name, double value, Node* pNode, Node* 
     if (e->getType() == Element::ElementType::VOLTAGE_SOURCE_traction_wire) {
         e->setId(lastId);
         lastId++;
-        circuit_lock.lock();
+        ScopedLocker<std::mutex, true> lock(circuit_lock);
         this->voltageSources->push_back(e);
-        circuit_lock.unlock();
     } else {
-        circuit_lock.lock();
+        ScopedLocker<std::mutex, true> lock(circuit_lock);
         this->elements->push_back(e);
-        circuit_lock.unlock();
     }
 
     e->setPosNode(pNode);
@@ -830,9 +827,8 @@ Element* Circuit::addElement(std::string name, double value, Node* pNode, Node* 
 void Circuit::eraseElement(Element* element) {
     element->getPosNode()->eraseElement(element);
     element->getNegNode()->eraseElement(element);
-    circuit_lock.lock();
+    ScopedLocker<std::mutex, true> lock(circuit_lock);
     this->elements->erase(std::remove(this->elements->begin(), this->elements->end(), element), this->elements->end());
-    circuit_lock.unlock();
 }
 
 void Circuit::replaceAndDeleteNode(Node* unusedNode, Node* newNode) {

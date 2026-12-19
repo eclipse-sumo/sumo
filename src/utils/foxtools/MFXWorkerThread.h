@@ -33,6 +33,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #endif
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/UtilExceptions.h>
 
 
@@ -165,59 +166,59 @@ public:
          * @param[in] tasks the tasks to add
          */
         void addFinished(std::list<Task*>& tasks) {
-            myMutex.lock();
+            ScopedLocker<> lock(myMutex);
             myFinishedTasks.splice(myFinishedTasks.end(), tasks);
             myCondition.signal();
-            myMutex.unlock();
         }
 
         void setException(ProcessError& e) {
-            myMutex.lock();
+            ScopedLocker<> lock(myMutex);
             if (myException == nullptr) {
                 myException = new ProcessError(e);
             }
-            myMutex.unlock();
         }
 
         /// @brief waits for all tasks to be finished
         void waitAll(const bool deleteFinished = true) {
-            myMutex.lock();
-            while ((int)myFinishedTasks.size() < myRunningIndex) {
-                myCondition.wait(myMutex);
-            }
+            ProcessError* toRaise = nullptr;
+            {
+                ScopedLocker<> lock(myMutex);
+                while ((int)myFinishedTasks.size() < myRunningIndex) {
+                    myCondition.wait(myMutex);
+                }
 #ifdef WORKLOAD_PROFILING
-            if (myRunningIndex > 0) {
-                const auto end = std::chrono::high_resolution_clock::now();
-                const long long int elapsed = std::chrono::duration_cast<std::chrono::microseconds>(end - myProfileStart).count();
-                double minLoad = std::numeric_limits<double>::max();
-                double maxLoad = 0.;
-                for (MFXWorkerThread* const worker : myWorkers) {
-                    const double load = worker->endProfile(elapsed);
-                    minLoad = MIN2(minLoad, load);
-                    maxLoad = MAX2(maxLoad, load);
-                }
+                if (myRunningIndex > 0) {
+                    const auto end = std::chrono::high_resolution_clock::now();
+                    const long long int elapsed = std::chrono::duration_cast<std::chrono::microseconds>(end - myProfileStart).count();
+                    double minLoad = std::numeric_limits<double>::max();
+                    double maxLoad = 0.;
+                    for (MFXWorkerThread* const worker : myWorkers) {
+                        const double load = worker->endProfile(elapsed);
+                        minLoad = MIN2(minLoad, load);
+                        maxLoad = MAX2(maxLoad, load);
+                    }
 #ifdef WORKLOAD_INTERVAL
-                myTotalMaxLoad += maxLoad;
-                myTotalSpread += maxLoad / minLoad;
-                myNumBatches++;
-                if (myNumBatches % WORKLOAD_INTERVAL == 0) {
-                    WRITE_MESSAGE(toString(myFinishedTasks.size()) + " tasks, average maximum load: " + toString(myTotalMaxLoad / WORKLOAD_INTERVAL) + ", average spread: " + toString(myTotalSpread / WORKLOAD_INTERVAL));
-                    myTotalMaxLoad = 0.;
-                    myTotalSpread = 0.;
+                    myTotalMaxLoad += maxLoad;
+                    myTotalSpread += maxLoad / minLoad;
+                    myNumBatches++;
+                    if (myNumBatches % WORKLOAD_INTERVAL == 0) {
+                        WRITE_MESSAGE(toString(myFinishedTasks.size()) + " tasks, average maximum load: " + toString(myTotalMaxLoad / WORKLOAD_INTERVAL) + ", average spread: " + toString(myTotalSpread / WORKLOAD_INTERVAL));
+                        myTotalMaxLoad = 0.;
+                        myTotalSpread = 0.;
+                    }
+#endif
                 }
 #endif
-            }
-#endif
-            if (deleteFinished) {
-                for (Task* task : myFinishedTasks) {
-                    delete task;
+                if (deleteFinished) {
+                    for (Task* task : myFinishedTasks) {
+                        delete task;
+                    }
                 }
+                toRaise = myException;
+                myException = nullptr;
+                myFinishedTasks.clear();
+                myRunningIndex = 0;
             }
-            ProcessError* toRaise = myException;
-            myException = nullptr;
-            myFinishedTasks.clear();
-            myRunningIndex = 0;
-            myMutex.unlock();
             if (toRaise != nullptr) {
                 ProcessError err = *toRaise;
                 delete toRaise;
@@ -319,10 +320,9 @@ public:
      * @param[in] t the task to add
      */
     void add(Task* t) {
-        myMutex.lock();
+        ScopedLocker<> lock(myMutex);
         myTasks.push_back(t);
         myCondition.signal();
-        myMutex.unlock();
     }
 
     /** @brief Main execution method of this thread.
@@ -333,16 +333,16 @@ public:
      */
     FXint run() {
         while (!myStopped) {
-            myMutex.lock();
-            while (!myStopped && myTasks.empty()) {
-                myCondition.wait(myMutex);
+            {
+                ScopedLocker<> lock(myMutex);
+                while (!myStopped && myTasks.empty()) {
+                    myCondition.wait(myMutex);
+                }
+                if (myStopped) {
+                    break;
+                }
+                myCurrentTasks.splice(myCurrentTasks.end(), myTasks);
             }
-            if (myStopped) {
-                myMutex.unlock();
-                break;
-            }
-            myCurrentTasks.splice(myCurrentTasks.end(), myTasks);
-            myMutex.unlock();
             try {
                 for (Task* const t : myCurrentTasks) {
 #ifdef WORKLOAD_PROFILING
@@ -368,10 +368,11 @@ public:
      * The currently running task will be finished but all further tasks are discarded.
      */
     void stop() {
-        myMutex.lock();
-        myStopped = true;
-        myCondition.signal();
-        myMutex.unlock();
+        {
+            ScopedLocker<> lock(myMutex);
+            myStopped = true;
+            myCondition.signal();
+        }
         join();
     }
 

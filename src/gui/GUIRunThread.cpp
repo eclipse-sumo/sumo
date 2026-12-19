@@ -39,6 +39,7 @@
 #include <utils/common/SysUtils.h>
 #include <utils/common/MsgRetrievingFunction.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <traci-server/TraCIServer.h>
@@ -107,7 +108,7 @@ GUIRunThread::init(GUINet* net, SUMOTime start, SUMOTime end) {
         MsgHandler::getWarningInstance()->addRetriever(myWarningRetriever);
     }
     // preload the routes especially for TraCI
-    mySimulationLock.lock();
+    ScopedLocker<> lock(mySimulationLock);
     try {
         net->setCurrentTimeStep(start);
         net->loadRoutes();
@@ -127,7 +128,6 @@ GUIRunThread::init(GUINet* net, SUMOTime start, SUMOTime end) {
         mySimulationInProgress = false;
 #endif
     }
-    mySimulationLock.unlock();
     return myOk;
 }
 
@@ -157,9 +157,11 @@ GUIRunThread::tryStep() {
             getNet().setIdleDuration((int)(beg - myLastEndMillis));
         }
         // check whether we shall stop at this step
-        myBreakpointLock.lock();
-        const bool haltAfter = std::find(myBreakpoints.begin(), myBreakpoints.end(), myNet->getCurrentTimeStep()) != myBreakpoints.end();
-        myBreakpointLock.unlock();
+        bool haltAfter = false;
+        {
+            ScopedLocker<> lock(myBreakpointLock);
+            haltAfter = std::find(myBreakpoints.begin(), myBreakpoints.end(), myNet->getCurrentTimeStep()) != myBreakpoints.end();
+        }
         // stop after this step if wished
         if (haltAfter) {
             stop();
@@ -209,10 +211,11 @@ GUIRunThread::makeStep() {
     mySimulationInProgress = true;
     // execute a single step
     try {
-        mySimulationLock.lock();
-        myNet->simulationStep();
-        myNet->guiSimulationStep();
-        mySimulationLock.unlock();
+        {
+            ScopedLocker<> lock(mySimulationLock);
+            myNet->simulationStep();
+            myNet->guiSimulationStep();
+        }
 
         // inform parent that a step has been performed
         e = new GUIEvent_SimulationStep();
@@ -251,7 +254,6 @@ GUIRunThread::makeStep() {
             WRITE_ERROR(e2.what());
         }
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
-        mySimulationLock.unlock();
         mySimulationInProgress = false;
         e = new GUIEvent_SimulationEnded(MSNet::SIMSTATE_ERROR_IN_SIM, myNet->getCurrentTimeStep());
         myEventQue.push_back(e);
@@ -261,7 +263,6 @@ GUIRunThread::makeStep() {
 #ifndef _DEBUG
     } catch (...) {
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
-        mySimulationLock.unlock();
         mySimulationInProgress = false;
         e = new GUIEvent_SimulationEnded(MSNet::SIMSTATE_ERROR_IN_SIM, myNet->getCurrentTimeStep());
         myEventQue.push_back(e);
@@ -318,18 +319,19 @@ GUIRunThread::deleteSim() {
     MsgHandler::getWarningInstance()->removeRetriever(myWarningRetriever);
     MsgHandler::getMessageInstance()->removeRetriever(myMessageRetriever);
     //
-    mySimulationLock.lock();
-    if (myNet != nullptr) {
-        myNet->closeSimulation(mySimStartTime, MSNet::getStateMessage((MSNet::SimulationState)myEndState));
+    {
+        ScopedLocker<> lock(mySimulationLock);
+        if (myNet != nullptr) {
+            myNet->closeSimulation(mySimStartTime, MSNet::getStateMessage((MSNet::SimulationState)myEndState));
+        }
+        while (mySimulationInProgress) {
+            sleep(50);
+        }
+        delete myNet;
+        GUIGlObjectStorage::gIDStorage.clear();
+        myNet = nullptr;
+        OutputDevice::closeAll();
     }
-    while (mySimulationInProgress) {
-        sleep(50);
-    }
-    delete myNet;
-    GUIGlObjectStorage::gIDStorage.clear();
-    myNet = nullptr;
-    OutputDevice::closeAll();
-    mySimulationLock.unlock();
     MsgHandler::cleanupOnEnd();
 }
 

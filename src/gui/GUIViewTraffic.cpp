@@ -50,6 +50,7 @@
 #include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
 #include <utils/common/RGBColor.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/foxwidgets/MFXCheckableButton.h>
 #include <utils/foxtools/MFXImageHelper.h>
@@ -375,11 +376,12 @@ GUIViewTraffic::doPaintGL(int mode, const Boundary& bound) {
     // Draw additional objects
     if (myAdditionallyDrawn.size() > 0) {
         glTranslated(0, 0, -.01);
-        GUINet::getGUIInstance()->lock();
-        for (auto i : myAdditionallyDrawn) {
-            i.first->drawGLAdditional(this, *myVisualizationSettings);
+        {
+            ScopedLocker<GUINet, true> lock(*GUINet::getGUIInstance());
+            for (auto i : myAdditionallyDrawn) {
+                i.first->drawGLAdditional(this, *myVisualizationSettings);
+            }
         }
-        GUINet::getGUIInstance()->unlock();
         glTranslated(0, 0, .01);
     }
     GLHelper::popMatrix();

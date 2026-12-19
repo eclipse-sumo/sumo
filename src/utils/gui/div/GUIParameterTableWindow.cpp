@@ -28,6 +28,7 @@
 #include "GUIParameterTableWindow.h"
 #include <utils/gui/globjects/GUIGlObject.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/ToString.h>
 #include <utils/common/Parameterised.h>
 #include <utils/gui/div/GUIParam_PopupMenu.h>
@@ -89,9 +90,10 @@ GUIParameterTableWindow::GUIParameterTableWindow(GUIMainWindow& app, GUIGlObject
     header->setItemJustify(2, JUSTIFY_CENTER_X);
     header->setItemSize(2, 60);
     setIcon(GUIIconSubSys::getIcon(GUIIcon::APP_TABLE));
-    myLock.lock();
-    myObject->addParameterTable(this);
-    myLock.unlock();
+    {
+        ScopedLocker<> locker(myLock);
+        myObject->addParameterTable(this);
+    }
     FXMutexLock locker(myGlobalContainerLock);
     myContainer.push_back(this);
     // Table cannot be editable
@@ -104,14 +106,15 @@ GUIParameterTableWindow::GUIParameterTableWindow(GUIMainWindow& app, GUIGlObject
 
 GUIParameterTableWindow::~GUIParameterTableWindow() {
     myApplication->removeChild(this);
-    myLock.lock();
-    for (std::vector<GUIParameterTableItemInterface*>::iterator i = myItems.begin(); i != myItems.end(); ++i) {
-        delete (*i);
+    {
+        ScopedLocker<> locker(myLock);
+        for (std::vector<GUIParameterTableItemInterface*>::iterator i = myItems.begin(); i != myItems.end(); ++i) {
+            delete (*i);
+        }
+        if (myObject != nullptr) {
+            myObject->removeParameterTable(this);
+        }
     }
-    if (myObject != nullptr) {
-        myObject->removeParameterTable(this);
-    }
-    myLock.unlock();
     FXMutexLock locker(myGlobalContainerLock);
     std::vector<GUIParameterTableWindow*>::iterator i = std::find(myContainer.begin(), myContainer.end(), this);
     if (i != myContainer.end()) {

@@ -30,6 +30,7 @@
 #include <utils/foxtools/MFXUtils.h>
 #include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 #include <utils/common/RGBColor.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringUtils.h>
@@ -1005,11 +1006,10 @@ GUIDialog_ViewSettings::loadSettings(const std::string& file) {
     }
     if (handler.hasDecals()) {
         myParent->clearDecals();
-        myParent->getDecalsLockMutex().lock();
+        ScopedLocker<> lock(myParent->getDecalsLockMutex());
         myParent->getDecals() = handler.getDecals();
         myDecalsTable->fillTable();
         myParent->update();
-        myParent->getDecalsLockMutex().unlock();
     }
     if (handler.getDelay() >= 0) {
         myParent->setDelay(handler.getDelay());
@@ -1058,9 +1058,8 @@ GUIDialog_ViewSettings::loadDecals(const std::string& file) {
     myParent->clearDecals();
     GUISettingsHandler handler(getApp(), file);
     if (handler.hasDecals()) {
-        myParent->getDecalsLockMutex().lock();
+        ScopedLocker<> lock(myParent->getDecalsLockMutex());
         myParent->getDecals() = handler.getDecals();
-        myParent->getDecalsLockMutex().unlock();
     }
     myDecalsTable->fillTable();
     myParent->update();

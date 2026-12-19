@@ -22,6 +22,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#ifdef HAVE_FOX
+#include <utils/common/ScopedLocker.h>
+#endif
 #include <utils/common/StringTokenizer.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
@@ -193,17 +196,15 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
     std::vector<MSTransportableRouter::TripItem> minResult;
     SUMOVehicle* minVehicle = nullptr;
     // pre-collect candidate vehicles under lock (buildVehicle touches shared counters)
+    std::vector<SUMOVehicle*> vehicles;
+    {
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
-    myVehCtrlMutex.lock();
+        ScopedLocker<> lock(myVehCtrlMutex);
 #endif
 #endif
-    std::vector<SUMOVehicle*> vehicles = getVehicles(vehControl, transportable, origin);
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-    myVehCtrlMutex.unlock();
-#endif
-#endif
+        vehicles = getVehicles(vehControl, transportable, origin);
+    }
     for (SUMOVehicle* vehicle : vehicles) {
         std::vector<MSTransportableRouter::TripItem> result;
         double departPos = previous->getArrivalPos();
@@ -227,16 +228,11 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         if (vehicle != nullptr) {
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
-            myVehCtrlMutex.lock();
+            ScopedLocker<> lock(myVehCtrlMutex);
 #endif
 #endif
             vehControl.deleteVehicle(vehicle, true);
             vehControl.discountRoutingVehicle();
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-            myVehCtrlMutex.unlock();
-#endif
-#endif
         }
     }
     if (minCost != std::numeric_limits<double>::max()) {
@@ -333,16 +329,11 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         if (minVehicle != nullptr && (isTaxi || !carUsed)) {
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
-            myVehCtrlMutex.lock();
+            ScopedLocker<> lock(myVehCtrlMutex);
 #endif
 #endif
             vehControl.deleteVehicle(minVehicle, true);
             vehControl.discountRoutingVehicle();
-#ifndef THREAD_POOL
-#ifdef HAVE_FOX
-            myVehCtrlMutex.unlock();
-#endif
-#endif
         }
     } else {
         // append stage so the GUI won't crash due to inconsistent state
