@@ -197,11 +197,135 @@ def _prefix_keyword(name, warn=False):
     return result
 
 
+class _CompoundObject:
+    def getAttributes(self):
+        return [(k, getattr(self, k)) for k in self._fields]
+
+    def hasAttribute(self, name):
+        return name in self._fields
+
+    def getAttribute(self, name):
+        if self.hasAttribute(name):
+            return self.__dict__[name]
+        raise AttributeError
+
+    def getAttributeSecure(self, name, default=None):
+        if self.hasAttribute(name):
+            return self.__dict__[name]
+        return default
+
+    def hasChild(self, name):
+        return name in self._child_dict
+
+    def getChild(self, name):
+        return self._child_dict[name]
+
+    def addChild(self, name, attrs=None, sortAttrs=True):
+        if attrs is None:
+            attrs = {}
+        clazz = compound_object(name, attrs.keys(), sort=sortAttrs)
+        child = clazz([attrs.get(a) for a in (sorted(attrs.keys()) if sortAttrs else attrs.keys())])
+        self._child_dict.setdefault(name, []).append(child)
+        self._child_list.append(child)
+        return child
+
+    def removeChild(self, child):
+        self._child_dict[child.name].remove(child)
+        self._child_list.remove(child)
+
+    def setChildList(self, childs):
+        for c in self._child_list:
+            self._child_dict[c.name].remove(c)
+        for c in childs:
+            self._child_dict.setdefault(c.name, []).append(c)
+        self._child_list = childs
+
+    def getChildList(self, withComments=False):
+        if withComments:
+            return self._child_list
+        else:
+            return [c for c in self._child_list if not c.isComment()]
+
+    def getText(self):
+        return self._text
+
+    def setText(self, text):
+        self._text = text
+
+    def isComment(self):
+        return "function Comment" in str(self.name)
+
+    def setCommented(self, commented=True, recurse=False):
+        self._commented = commented
+        if commented or recurse:
+            for c in self._child_list:
+                c.setCommented(False, True)
+
+    def isCommented(self):
+        return self._commented
+
+    def __getattr__(self, name):
+        if name[:2] != "__":
+            return self._child_dict.get(name, None)
+        raise AttributeError
+
+    def __setattr__(self, name, value):
+        if name != "_child_dict" and name in self._child_dict:
+            # this could be optimized by using the child_list only if there are different children
+            for c in self._child_dict[name]:
+                self._child_list.remove(c)
+            self._child_dict[name] = value
+            for c in value:
+                self._child_list.append(c)
+        else:
+            self.__dict__[name] = value
+
+    def __getitem__(self, name):
+        return self._child_dict[name]
+
+    def __str__(self):
+        nodeText = '' if self._text is None else ",text=%s" % self._text
+        return "<%s,child_dict=%s%s>" % (self.getAttributes(), dict(self._child_dict), nodeText)
+
+    def toXML(self, initialIndent="", indent="    ", withComments=False):
+        fields = [' %s="%s"' % (self._original_fields[i], xmlescape(getattr(self, k)))
+                  for i, k in enumerate(self._fields) if getattr(self, k) is not None and
+                  # see #3454
+                  '{' not in self._original_fields[i]]
+        if self.isComment():
+            if withComments:
+                return initialIndent + "<!-- %s -->\n" % self._text
+            else:
+                return ""
+        commentStart = ""
+        commentEnd = ""
+        if self._commented:
+            commentStart = "!--"
+            commentEnd = "--"
+        if not self._child_dict and self._text is None:
+            return initialIndent + "<%s%s%s/%s>\n" % (commentStart, self.name, "".join(fields), commentEnd)
+        else:
+            s = initialIndent + "<%s%s%s>\n" % (commentStart, self.name, "".join(fields))
+            for i, c in enumerate(self._child_list):
+                if i > 0 and c.isComment() and withComments == "inline":
+                    s = s[:-1]
+                s += c.toXML(initialIndent + indent, indent=indent, withComments=withComments)
+            if self._text is not None and self._text.strip():
+                s += self._text.strip(" ")
+            return s + "%s</%s%s>\n" % (initialIndent, self.name, commentEnd)
+
+    def __repr__(self):
+        return str(self)
+
+    def __lt__(self, other):
+        return str(self) < str(other)
+
+
 def compound_object(element_name, attrnames, warn=False, sort=False):
     """return a class which delegates bracket access to an internal dict.
        Missing attributes are delegated to the child dict for convenience.
        @note: Care must be taken when child nodes and attributes have the same names"""
-    class CompoundObject():
+    class CompoundObject(_CompoundObject):
         _original_fields = sorted(attrnames) if sort else tuple(attrnames)
         _fields = [_prefix_keyword(a, warn) for a in _original_fields]
 
@@ -213,22 +337,6 @@ def compound_object(element_name, attrnames, warn=False, sort=False):
             self._text = text
             self._child_list = child_list if child_list else []
             self._commented = False
-
-        def getAttributes(self):
-            return [(k, getattr(self, k)) for k in self._fields]
-
-        def hasAttribute(self, name):
-            return name in self._fields
-
-        def getAttribute(self, name):
-            if self.hasAttribute(name):
-                return self.__dict__[name]
-            raise AttributeError
-
-        def getAttributeSecure(self, name, default=None):
-            if self.hasAttribute(name):
-                return self.__dict__[name]
-            return default
 
         def setAttribute(self, name, value):
             if name in self._fields:
@@ -244,47 +352,6 @@ def compound_object(element_name, attrnames, warn=False, sort=False):
                     self._fields.append(_prefix_keyword(name, warn))
                 self.__dict__[_prefix_keyword(name, warn)] = value
 
-        def hasChild(self, name):
-            return name in self._child_dict
-
-        def getChild(self, name):
-            return self._child_dict[name]
-
-        def addChild(self, name, attrs=None, sortAttrs=True):
-            if attrs is None:
-                attrs = {}
-            clazz = compound_object(name, attrs.keys(), sort=sortAttrs)
-            child = clazz([attrs.get(a) for a in (sorted(attrs.keys()) if sortAttrs else attrs.keys())])
-            self._child_dict.setdefault(name, []).append(child)
-            self._child_list.append(child)
-            return child
-
-        def removeChild(self, child):
-            self._child_dict[child.name].remove(child)
-            self._child_list.remove(child)
-
-        def setChildList(self, childs):
-            for c in self._child_list:
-                self._child_dict[c.name].remove(c)
-            for c in childs:
-                self._child_dict.setdefault(c.name, []).append(c)
-            self._child_list = childs
-
-        def getChildList(self, withComments=False):
-            if withComments:
-                return self._child_list
-            else:
-                return [c for c in self._child_list if not c.isComment()]
-
-        def getText(self):
-            return self._text
-
-        def setText(self, text):
-            self._text = text
-
-        def isComment(self):
-            return "function Comment" in str(self.name)
-
         def getComments(self):
             if not supports_comments:
                 sys.stderr.write("Comment parsing is only supported with version 3.8 or higher by sumolib.xml\n")
@@ -292,31 +359,6 @@ def compound_object(element_name, attrnames, warn=False, sort=False):
                 if "function Comment" in str(name):
                     return [c.getText() for c in children]
             return []
-
-        def setCommented(self, commented=True, recurse=False):
-            self._commented = commented
-            if commented or recurse:
-                for c in self._child_list:
-                    c.setCommented(False, True)
-
-        def isCommented(self):
-            return self._commented
-
-        def __getattr__(self, name):
-            if name[:2] != "__":
-                return self._child_dict.get(name, None)
-            raise AttributeError
-
-        def __setattr__(self, name, value):
-            if name != "_child_dict" and name in self._child_dict:
-                # this could be optimized by using the child_list only if there are different children
-                for c in self._child_dict[name]:
-                    self._child_list.remove(c)
-                self._child_dict[name] = value
-                for c in value:
-                    self._child_list.append(c)
-            else:
-                self.__dict__[name] = value
 
         def __delattr__(self, name):
             if name in self._child_dict:
@@ -328,46 +370,6 @@ def compound_object(element_name, attrnames, warn=False, sort=False):
                     del self.__dict__[name]
                 self._original_fields.remove(name)
                 self._fields.remove(_prefix_keyword(name, False))
-
-        def __getitem__(self, name):
-            return self._child_dict[name]
-
-        def __str__(self):
-            nodeText = '' if self._text is None else ",text=%s" % self._text
-            return "<%s,child_dict=%s%s>" % (self.getAttributes(), dict(self._child_dict), nodeText)
-
-        def toXML(self, initialIndent="", indent="    ", withComments=False):
-            fields = [' %s="%s"' % (self._original_fields[i], xmlescape(getattr(self, k)))
-                      for i, k in enumerate(self._fields) if getattr(self, k) is not None and
-                      # see #3454
-                      '{' not in self._original_fields[i]]
-            if self.isComment():
-                if withComments:
-                    return initialIndent + "<!-- %s -->\n" % self._text
-                else:
-                    return ""
-            commentStart = ""
-            commentEnd = ""
-            if self._commented:
-                commentStart = "!--"
-                commentEnd = "--"
-            if not self._child_dict and self._text is None:
-                return initialIndent + "<%s%s%s/%s>\n" % (commentStart, self.name, "".join(fields), commentEnd)
-            else:
-                s = initialIndent + "<%s%s%s>\n" % (commentStart, self.name, "".join(fields))
-                for i, c in enumerate(self._child_list):
-                    if i > 0 and c.isComment() and withComments == "inline":
-                        s = s[:-1]
-                    s += c.toXML(initialIndent + indent, indent=indent, withComments=withComments)
-                if self._text is not None and self._text.strip():
-                    s += self._text.strip(" ")
-                return s + "%s</%s%s>\n" % (initialIndent, self.name, commentEnd)
-
-        def __repr__(self):
-            return str(self)
-
-        def __lt__(self, other):
-            return str(self) < str(other)
 
     return CompoundObject
 
