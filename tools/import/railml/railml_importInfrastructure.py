@@ -920,8 +920,8 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf, elementNames, crossingRoadNodes):
-    splits = []
+               speedChanges, splitIdOf, elementNames, crossingRoadNodes, curvatureSplits):
+    splits = list(curvatureSplits)
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
     # split at switches and track-crossings
@@ -1180,6 +1180,35 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s"%s/>\n' % (sId, nodeB, sId, common))
 
     return splits
+
+
+def readCurvatures(track, beginPos, endPos):
+    changes = {}
+    if track.trackElements and track.trackElements[0].radiusChanges:
+        for change in track.trackElements[0].radiusChanges[0].radiusChange or []:
+            try:
+                pos, radius = float(change.pos), float(change.radius)
+            except (TypeError, ValueError):
+                continue
+            if change.id is not None and beginPos <= pos < endPos and math.isfinite(radius):
+                curvature = 1 / radius if radius else 0
+                if math.isfinite(curvature):
+                    changes.setdefault(pos, (change.id, curvature))
+
+    splits = []
+    up = {}
+    down = {}
+    # The reverse edge after a split enters the interval below that position.
+    reverseCurvature = 0
+    for pos, (changeID, curvature) in sorted(changes.items()):
+        up[pos] = ' curvature="%s"' % curvature
+        if pos > beginPos:
+            splits.append((pos, changeID, ""))
+            down[pos] = ' curvature="%s"' % reverseCurvature
+        reverseCurvature = -curvature if curvature else 0
+    if reverseCurvature:
+        down[endPos] = ' curvature="%s"' % reverseCurvature
+    return splits, up, down
 
 
 def getCrossingRoadElevations(netFile, crossingRoadNodes):
@@ -1722,13 +1751,16 @@ def main(options):
                                 setNodeName(nodeID, elementNames.get(element.id), 2)
 
                 closures = getClosures(track, options)
+                curvatureSplits, upCurvature, downCurvature = readCurvatures(track, startOffset, endOffset)
+                startUpCurvature = upCurvature.pop(startOffset, '')
+                startDownCurvature = downCurvature.pop(endOffset, '')
                 ftmp = StringIO()
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 try:
                     splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
                                         useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes)
+                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes, curvatureSplits)
                     if useGeo and not needsRoadElevations and any(
                             sId in crossingRoadNodes for _, sId, _, _ in splits):
                         needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
@@ -1777,7 +1809,7 @@ def main(options):
                                                         (-pos for pos in reversed(positions)), backwardAnchors)
 
                 if writeUp:
-                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s>\n' % (
+                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s%s>\n' % (
                                track.id, fromNode, toNode,
                                ' '.join([writeCoord(p) for p in shape]),
                                track.type,
@@ -1785,6 +1817,7 @@ def main(options):
                                name,
                                getDistanceAttr(forwardMileage.get(startOffset, kilometrage)),
                                ' length="%s"' % length if length else '',
+                               startUpCurvature,
                                getStartSpeedAttr(options, speedChanges['up'], startOffset, False, trackSpeeds,
                                                  (track.id, 'up'), track.id)))
 
@@ -1803,7 +1836,8 @@ def main(options):
                         if 1 <= pos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
                         splitAttrs = (attrs + getSpeedAttr(speedChanges['up'], splitPos, False, track.id)
-                                      + getDistanceAttr(forwardMileage.get(splitPos)))
+                                      + getDistanceAttr(forwardMileage.get(splitPos))
+                                      + upCurvature.get(splitPos, ''))
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, pos, idAfterAttr, splitAttrs))
                         if signalDir.get(sId) == "down":
                             if pos < 1:
@@ -1834,7 +1868,7 @@ def main(options):
                 if writeDown:
                     nID = "-" + track.id
                     endMileage = -kilometrage - length if kilometrage is not None else None
-                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s>\n' % (
+                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s%s>\n' % (
                                nID, toNode, fromNode,
                                ' '.join([writeCoord(p) for p in reversed(shape)]),
                                track.type,
@@ -1842,6 +1876,7 @@ def main(options):
                                name,
                                getDistanceAttr(backwardMileage.get(-endOffset, endMileage)),
                                ' length="%s"' % length if length else '',
+                               startDownCurvature,
                                getStartSpeedAttr(options, speedChanges['down'], startOffset + length, True, trackSpeeds,
                                                  (track.id, 'down'), nID)))
 
@@ -1860,7 +1895,8 @@ def main(options):
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
                         splitAttrs = (attrs + getSpeedAttr(speedChanges['down'], splitPos, True, nID)
-                                      + getDistanceAttr(backwardMileage.get(-splitPos)))
+                                      + getDistanceAttr(backwardMileage.get(-splitPos))
+                                      + downCurvature.get(splitPos, ''))
                         fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, nPos, idAfterAttr, splitAttrs))
                         if signalDir.get(sId) == "up":
                             if nPos < 1:
