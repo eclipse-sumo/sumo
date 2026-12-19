@@ -147,16 +147,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_w6_0" index="0" allow="pedestrian" speed="2.78" length="13.41" width="4.50" customShape="1" shape="286.91,146.71 270.07,139.68 286.28,131.38"/>
     </edge>
     <edge id=":E_w0" function="walkingarea">
-        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.31" width="3.00" shape="402.71,150.56 402.22,129.33 405.12,128.58 405.62,149.81"/>
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="21.31" width="3.00" shape="402.71,150.56 402.22,129.33 405.12,128.58 405.62,149.81"/>
     </edge>
     <edge id=":N_w0" function="walkingarea">
-        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.47" width="3.00" shape="289.50,237.06 308.70,246.57 307.89,249.45 288.69,239.95"/>
+        <lane id=":N_w0_0" index="0" allow="pedestrian" speed="2.78" length="21.47" width="3.00" shape="289.50,237.06 308.70,246.57 307.89,249.45 288.69,239.95"/>
     </edge>
     <edge id=":S_w0" function="walkingarea">
-        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="17.70" width="3.00" shape="310.01,35.69 289.52,36.99 288.34,34.24 308.82,32.93"/>
+        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="20.70" width="3.00" shape="310.01,35.69 289.52,36.99 288.34,34.24 308.82,32.93"/>
     </edge>
     <edge id=":W_w0" function="walkingarea">
-        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="18.80" width="3.00" shape="199.93,129.10 200.03,150.90 197.03,150.92 196.93,129.12"/>
+        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="21.80" width="3.00" shape="199.93,129.10 200.03,150.90 197.03,150.92 196.93,129.12"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="2" shape="318.84,135.12 376.09,135.03 400.00,140.00">

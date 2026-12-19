@@ -3757,7 +3757,25 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                 }
             }
         }
-        if (isTurnaround && !connectsCrossing && count != (int)normalizedLanes.size() && rectangleShape.size() > 3) {
+        // apply custom shapes
+        bool hasCustomGeometry = false;
+        if (myWalkingAreaCustomShapes.size() > 0) {
+            for (auto wacs : myWalkingAreaCustomShapes) {
+                // every edge in wasc.edges must be part of connected
+                if ((wacs.shape.size() != 0 || wacs.width != NBEdge::UNSPECIFIED_WIDTH) && includes(connected, wacs.edges)) {
+                    if (wacs.shape.size() != 0) {
+                        wa.shape = wacs.shape;
+                        hasCustomGeometry = true;
+                    }
+                    if (wacs.width != NBEdge::UNSPECIFIED_WIDTH) {
+                        wa.width = wacs.width;
+                    }
+                    wa.hasCustomShape = true;
+                }
+            }
+        }
+        if (isTurnaround && !connectsCrossing && !hasCustomGeometry
+                && count != (int)normalizedLanes.size() && rectangleShape.size() > 3) {
             // we have a turnaround with a street and sidewalks, make sure the walkingarea is a wide enough rectangle connecting them
             const PositionVector& laneShape = normalizedLanes[waIndices[i].first].second.shape;
             Position away = laneShape[0] - laneShape[1];
@@ -3768,21 +3786,6 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
             wa.shape.push_back(rectangleShape[-2]);
             wa.shape.push_back(rectangleShape[-2] + away);
             wa.shape.push_back(rectangleShape[1] + away);
-        }
-        // apply custom shapes
-        if (myWalkingAreaCustomShapes.size() > 0) {
-            for (auto wacs : myWalkingAreaCustomShapes) {
-                // every edge in wasc.edges must be part of connected
-                if ((wacs.shape.size() != 0 || wacs.width != NBEdge::UNSPECIFIED_WIDTH) && includes(connected, wacs.edges)) {
-                    if (wacs.shape.size() != 0) {
-                        wa.shape = wacs.shape;
-                    }
-                    if (wacs.width != NBEdge::UNSPECIFIED_WIDTH) {
-                        wa.width = wacs.width;
-                    }
-                    wa.hasCustomShape = true;
-                }
-            }
         }
         // determine length (average of all possible connections)
         double lengthSum = 0;
@@ -3801,6 +3804,27 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         wa.length = POSITION_EPS;
         if (combinations > 0) {
             wa.length = MAX2(POSITION_EPS, lengthSum / combinations);
+        }
+        const bool roadEnd = !connectsCrossing && count == 2 && count < (int)normalizedLanes.size()
+                             && myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                             && myIncomingEdges.front()->getFromNode() == myOutgoingEdges.front()->getToNode()
+                             && wa.prevSidewalks.size() == 1 && wa.nextSidewalks.size() == 1
+                             && normalizedLanes[startIdx].second.permissions == SVC_PEDESTRIAN
+                             && normalizedLanes[lastIdx].second.permissions == SVC_PEDESTRIAN;
+        if (roadEnd) {
+            const double firstSidewalkOffset = normalizedLanes[startIdx].second.width / 2;
+            const double lastSidewalkOffset = normalizedLanes[lastIdx].second.width / 2;
+            const double crossingLength = wa.length - firstSidewalkOffset - lastSidewalkOffset;
+            const double crossingWidth = OptionsCont::getOptions().getFloat("default.crossing-width");
+            if (crossingLength > 0 && crossingWidth > 0) {
+                // Model a crossing at a straight continuation of the road. Each
+                // approach area connects two aligned sidewalk endpoints and the
+                // crossing endpoint halfway between them, at the road boundary.
+                const double crossingHalfWidth = crossingWidth / 2;
+                const double firstApproach = (crossingWidth + 2 * std::hypot(crossingHalfWidth, firstSidewalkOffset)) / 3;
+                const double lastApproach = (crossingWidth + 2 * std::hypot(crossingHalfWidth, lastSidewalkOffset)) / 3;
+                wa.length = MAX2(wa.length, firstApproach + crossingLength + lastApproach);
+            }
         }
         myWalkingAreas.push_back(wa);
     }

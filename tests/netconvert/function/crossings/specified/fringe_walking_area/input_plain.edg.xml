@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="-E0" from="J1" to="J0" priority="-1" numLanes="2" speed="13.890000">
+        <lane index="0" allow="pedestrian" width="2.000000" speed="13.890000" shape="-23.849849,0.389278 -56.160414,0.539954"/>
+        <lane index="1" disallow="pedestrian" speed="13.890000" shape="-23.861973,-2.210693 -56.172539,-2.060017"/>
+    </edge>
+    <edge id="-E1" from="J2" to="J1" priority="-1" numLanes="2" speed="13.890000">
+        <lane index="0" allow="pedestrian" width="2.000000" speed="13.890000" shape="13.900000,0.380000 -19.870544,0.380000"/>
+        <lane index="1" disallow="pedestrian" speed="13.890000" shape="13.900000,-2.220000 -19.870544,-2.220000"/>
+    </edge>
+    <edge id="E0" from="J0" to="J1" priority="-1" numLanes="2" speed="13.890000">
+        <lane index="0" allow="pedestrian" width="2.000000" speed="13.890000" shape="-56.199586,-7.859954 -23.889021,-8.010630"/>
+        <lane index="1" disallow="pedestrian" speed="13.890000" shape="-56.187461,-5.259983 -23.876896,-5.410659"/>
+    </edge>
+    <edge id="E1" from="J1" to="J2" priority="-1" numLanes="2" speed="13.890000">
+        <lane index="0" allow="pedestrian" width="2.000000" speed="13.890000" shape="-19.870544,-8.020000 13.900000,-8.020000"/>
+        <lane index="1" disallow="pedestrian" speed="13.890000" shape="-19.870544,-5.420000 13.900000,-5.420000"/>
+    </edge>
+</edges>
