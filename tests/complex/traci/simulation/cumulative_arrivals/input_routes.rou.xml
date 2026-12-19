@@ -1,0 +1,5 @@
+<routes>
+    <route id="r" edges="2fi"/>
+    <vehicle id="a" route="r" depart="0"/>
+    <vehicle id="b" route="r" depart="30"/>
+</routes>

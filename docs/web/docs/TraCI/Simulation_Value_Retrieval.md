@@ -247,6 +247,7 @@ The retrievable values are those described at [statistic-output](../Simulation/O
 
 - stats.vehicles.loaded
 - stats.vehicles.inserted
+- stats.vehicles.arrived (cumulative arrivals, as in [summary output](../Simulation/Output/Summary.md))
 - stats.vehicles.running
 - stats.vehicles.waiting
 - stats.teleports.total
