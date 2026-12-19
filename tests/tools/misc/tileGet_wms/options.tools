@@ -1,0 +1,1 @@
+--bbox 11.57,48.14,11.57005,48.14005 --zoom 18 --url https://example.invalid/wms?extra=value&service=old --wms-layer by_dop20c --simulate tools/tileGet.py
