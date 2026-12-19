@@ -1,0 +1,10 @@
+* parsing road  1 : 10
+* + parsing signal  1 : sig_inner
+: INFO : default signal validity for all lanes
+* + parsing signal  2 : sig_outer
+: INFO : default signal validity for all lanes
+* + parsing signal  3 : sig_roadside
+: INFO : default signal validity for all lanes
+* parsing road  2 : 20
+---
+? write sumo additionals file with POIs ([N] / y):

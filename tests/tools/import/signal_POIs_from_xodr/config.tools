@@ -1,0 +1,7 @@
+copy_test_path:opendrive.xodr
+
+[collate_file]
+additional:signals.add.xml
+
+[run_dependent_text]
+output:\): *(-----)? *${REPLACE ):\1}

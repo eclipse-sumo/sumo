@@ -1,0 +1,4 @@
+<configuration>
+    <xodr_file value="opendrive.xodr"/>
+    <net_file value="input_net.net.xml"/>
+</configuration>

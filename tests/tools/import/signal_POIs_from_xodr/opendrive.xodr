@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE xmlns="http://www.opendrive.org">
+    <header revMajor="1" revMinor="4" name="signal_test" version="1.00" date="2026-01-01T00:00:00" north="10.0" south="-10.0" east="80.0" west="0.0"/>
+    <road name="main" length="50.0" id="10" junction="-1">
+        <link>
+            <successor elementType="road" elementId="20" contactPoint="start"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="0.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link>
+                            <successor id="-2"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="20.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                        <width sOffset="5.0" a="3.5" b="0.02" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link>
+                            <predecessor id="-2"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <signals>
+            <signal s="10.0" t="-1.75" id="sig_inner" name="inner_tls" dynamic="yes" orientation="+" zOffset="5.0" country="OpenDRIVE" type="1000001" subtype="-1" value="0" width="0.6" height="1.2"/>
+            <signal s="35.0" t="-5.35" id="sig_outer" name="speed_50" dynamic="no" orientation="+" zOffset="2.2" country="OpenDRIVE" type="274" subtype="50" value="50" unit="km/h"/>
+            <signal s="40.0" t="-8.50" id="sig_roadside" name="stop_sign" dynamic="no" orientation="+" zOffset="2.0" country="OpenDRIVE" type="206" subtype="-1"/>
+        </signals>
+    </road>
+    <road name="tail" length="25.0" id="20" junction="-1">
+        <link>
+            <predecessor elementType="road" elementId="10" contactPoint="end"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="50.0" y="0.0" hdg="0.0" length="25.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.7" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+</OpenDRIVE>
