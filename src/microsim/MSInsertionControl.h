@@ -179,6 +179,9 @@ public:
     /// @brief return parameters for the given flow
     const SUMOVehicleParameter* getFlowPars(const std::string& id) const;
 
+    /// @brief return the flow parameters and departure of a future vehicle in a fixed schedule
+    const SUMOVehicleParameter* getFlowVehiclePars(const std::string& id, SUMOTime& depart) const;
+
     /// @brief return the last vehicle for the given flow
     SUMOVehicle* getLastFlowVehicle(const std::string& id) const;
 

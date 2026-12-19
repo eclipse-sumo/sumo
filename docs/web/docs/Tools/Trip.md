@@ -52,6 +52,12 @@ By default, all edges without successors or without predecessors are considered 
 If the value *10* is given, edges that such edges will be 10 times more likely to be chosen as start- or endpoint of a trip.
 The special value **--fringe-factor max** may be used to force all traffic to enter and exit at the fringe.
 
+When generating routed public transport plans with **--persontrips** and **--route-file**,
+people generated at the fringe can enter the network aboard their assigned vehicle.
+This applies when their plan boards at the first stop of a scheduled service.
+Pass the same schedules and stops to SUMO via **--additional-files** so that they
+are loaded before the riders in the routed file.
+
 Use **--fringe-probability 0.7** to assign 70% of each independent departure or arrival draw to the network fringe. The tool applies this share after computing the edge weights. Each group assigned a positive probability needs at least one edge with positive weight. Trip validation and distance restrictions may change the fringe share in the output.
 
 Further options relating to the fringe:

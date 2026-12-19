@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 07:32:39.755417 by Eclipse SUMO randomTrips.py v1_28_0+1054-fa211b11424d
+<configuration>
+    <net-file value="net.net.xml"/>
+    <additional-files value="input_additional.add.xml"/>
+    <route-file value="out.rou.xml"/>
+    <persons value="True"/>
+    <persontrip.modes value="public"/>
+    <fringe-factor value="max"/>
+    <end value="61.0"/>
+    <period value="60.0"/>
+</configuration>
+-->
+
+<!-- generated on 2026-12-03T07:32:39.693425+00:00 by Eclipse SUMO duarouter v1_28_0+1050-61fcd72db
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+        <route-files value="trips.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <processing>
+        <routing-threads value="6"/>
+    </processing>
+
+    <report>
+        <aggregate-warnings value="0"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="0" depart="triggered">
+        <ride busStop="last" lines="service.line.0"/>
+        <walk edges="exit"/>
+    </person>
+    <person id="1" depart="triggered">
+        <ride busStop="last" lines="service.line.1"/>
+        <walk edges="exit"/>
+    </person>
+</routes>

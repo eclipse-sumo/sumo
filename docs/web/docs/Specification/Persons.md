@@ -272,6 +272,7 @@ It is possible to start the person simulation simultaneously with the start of a
 To start the simulation of a person while riding in a vehicle, the `depart` attribute of the person must be set to `triggered`.
 Additionally the first stage of the plan must be a `ride`. The `from` attribute is not necessary, since the vehicle start position is already defined and used.
 The vehicle is indicated by using only the vehicle ID for the `lines` attribute of the ride. Alternatively, the lines attribute may hold the id of a flow. In this case, most recent vehicle belonging to that flow will receive the person.
+A future vehicle from an unscaled flow with a fixed route and fixed departure times can be selected by its generated vehicle ID, such as 'busFlow.1'.
 
 ## Starting multiple persons in a vehicle
 To start the simulation of multiple persons with the same plan while riding in a vehicle, `personFlow` can be used. This works by setting the attribute `begin="triggered"`.
