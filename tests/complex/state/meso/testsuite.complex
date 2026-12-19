@@ -15,3 +15,6 @@ tripinfo_state
 
 # the tripinfo device's reminder state survives loading state
 tripinfo_vss
+
+# the junction approach information of meso vehicles (also of rerouted vehicles behind the queue leader) is kept when loading state
+junction_approach
