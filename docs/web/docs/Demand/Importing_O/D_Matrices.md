@@ -299,6 +299,8 @@ of the whole. There are two ways of defining the amounts the matrix
 shall be split into. In both cases, the probabilities are automatically
 normed.
 
+Intervals with zero weight contribute no demand, including in an all-zero timeline.
+
 ## Free Range Definitions
 
 The first possibility is to use the option **--timeline** directly. In this
