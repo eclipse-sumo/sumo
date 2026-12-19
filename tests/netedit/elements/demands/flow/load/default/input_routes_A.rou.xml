@@ -53,4 +53,5 @@
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <flow id="flow_0" begin="20.00" end="500.00" number="100" from="Edge0" to="Edge2"/>
+    <flow id="flow_1" begin="01:02:03.50" end="01:12:03.50" period="00:01:30" from="Edge0" to="Edge2"/>
 </routes>
