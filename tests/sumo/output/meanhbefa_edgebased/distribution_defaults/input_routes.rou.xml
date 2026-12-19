@@ -1,0 +1,6 @@
+<routes>
+    <vTypeDistribution id="DEFAULT_VEHTYPE">
+        <vType id="combustion" emissionClass="HBEFA3/PC_G_EU4" probability="1"/>
+        <vType id="zero" emissionClass="Zero" probability="3"/>
+    </vTypeDistribution>
+</routes>

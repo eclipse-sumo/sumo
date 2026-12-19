@@ -4,6 +4,9 @@ no_empty
 # no traffic, just plain output with defaults for empty edges
 print_defaults
 
+# Estimate empty-edge and empty-lane emissions for a default type distribution
+distribution_defaults
+
 # no traffic, just plain output
 no_vehicles
 

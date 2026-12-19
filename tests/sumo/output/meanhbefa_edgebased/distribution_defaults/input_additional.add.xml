@@ -1,0 +1,4 @@
+<additional>
+    <edgeData id="edge" type="emissions" period="1" file="aggregated.xml" edges="0/0to0/1" excludeEmpty="defaults"/>
+    <laneData id="lane" type="emissions" period="1" file="aggregated_1.xml" edges="0/0to0/1" excludeEmpty="defaults"/>
+</additional>
