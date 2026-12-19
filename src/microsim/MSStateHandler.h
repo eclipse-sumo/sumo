@@ -126,6 +126,15 @@ private:
     std::vector<SUMOSAXAttributes*> myReminderAttrs;
     SUMOSAXAttributes* myCFMAttrs;
 
+    /// @brief Distribution that can be reused while parsing a duplicate checkpoint entry.
+    const RandomDistributor<ConstMSRoutePtr>* myPreloadedRouteDistribution = nullptr;
+    std::vector<double> myDeferredRouteProbabilities;
+
+    void openRouteDistribution(const SUMOSAXAttributes& attrs) override;
+    void openRoute(const SUMOSAXAttributes& attrs) override;
+    void closeRouteDistribution() override;
+    bool deferPreloadedRouteDistribution(const SUMOSAXAttributes& attrs);
+
     /// @brief the last object that potentially carries parameters
     Parameterised* myLastParameterised;
 

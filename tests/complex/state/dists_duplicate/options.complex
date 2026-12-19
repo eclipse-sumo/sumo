@@ -1,0 +1,8 @@
+--no-step-log --no-duration-log --net-file net.net.xml
+--additional-files input_additional.add.xml --route-files input_routes.rou.xml
+--save-state.times 5 --save-state.files checkpoint.xml --save-state.rng --end 6
+:
+--no-step-log --no-duration-log --net-file net.net.xml
+--additional-files input_additional.add.xml --load-state checkpoint.xml --end 150
+--vehroute-output vehroutes2.xml
+tests/complex/state/runner.py

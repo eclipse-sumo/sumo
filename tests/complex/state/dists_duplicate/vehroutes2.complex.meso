@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="veh.0" depart="0.00" arrival="22.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.1" depart="8.00" arrival="34.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.2" depart="17.00" arrival="43.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+
+    <vehicle id="veh.3" depart="25.00" arrival="48.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.4" depart="34.00" arrival="59.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.5" depart="43.00" arrival="74.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+
+    <vehicle id="veh.6" depart="51.00" arrival="77.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.7" depart="60.00" arrival="88.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+
+    <vehicle id="veh.8" depart="69.00" arrival="91.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.9" depart="77.00" arrival="100.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.10" depart="86.00" arrival="114.00">
+        <route edges="beg middle end"/>
+    </vehicle>
+
+    <vehicle id="veh.11" depart="95.00" arrival="118.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.12" depart="103.00" arrival="127.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+    <vehicle id="veh.13" depart="112.00" arrival="137.00">
+        <route edges="beg middle"/>
+    </vehicle>
+
+</routes>
