@@ -191,6 +191,8 @@ as the special value *random*.
 python tools/route/route2poly.py <net-file> <route-file>
 ```
 
+Use **--from-taz** and **--to-taz** to filter routes by origin and destination TAZ. Each option accepts a comma-separated list of TAZ IDs. The filter uses a vehicle's declared TAZ at each endpoint. Pass **--taz-files** to infer missing endpoint TAZs from the first and last route edges.
+
 # route2sel.py
 
 Transform routes into an edge selection file which contains all edges
