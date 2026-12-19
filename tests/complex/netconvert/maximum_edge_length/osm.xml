@@ -1,0 +1,11 @@
+<osm version="0.6">
+    <node id="1" lat="52.0" lon="13.0"/>
+    <node id="2" lat="52.002" lon="13.0"/>
+    <way id="10">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="parking:right" v="parallel"/>
+    </way>
+</osm>

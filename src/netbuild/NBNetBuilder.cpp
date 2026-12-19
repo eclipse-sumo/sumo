@@ -24,8 +24,12 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <string>
+#include <algorithm>
+#include <cmath>
 #include <fstream>
+#include <limits>
+#include <map>
+#include <string>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
@@ -413,13 +417,66 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     // check whether any not previously setable connections may be set now
     myEdgeCont.recheckPostProcessConnections();
 
+    std::vector<EdgeVector> automaticSplits;
+    const double maxEdgeLength = oc.getFloat("max-edge-length");
+    if (mayAddOrRemove && maxEdgeLength > 0) {
+        before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Splitting long edges"));
+        automaticSplits = splitLongEdges(maxEdgeLength);
+        NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
+        PROGRESS_TIME_MESSAGE(before);
+    }
+
     // remap ids if wished
     if (mayAddOrRemove) {
         const bool numericalIDs = oc.getBool("numerical-ids");
         const bool reservedIDs = oc.isSet("reserved-ids");
         const bool keptIDs = oc.isSet("kept-ids");
-        int numChangedEdges = myEdgeCont.remapIDs(numericalIDs, reservedIDs, keptIDs, oc.getString("prefix.edge"), myPTStopCont);
+        const std::string prefix = oc.getString("prefix.edge");
+        std::map<std::string, const NBEdge*> oldEdges;
+        std::vector<std::pair<std::shared_ptr<NBPTStop>, const NBEdge*> > stopsOnRenamedEdges;
+        std::vector<std::pair<NBEdge*, const NBEdge*> > oppositeEdges;
+        if (maxEdgeLength > 0 && (numericalIDs || reservedIDs || !prefix.empty() || !oc.isDefault("numerical-ids.edge-start"))) {
+            const bool hasAdditions = !myParkingCont.empty() || !myPTStopCont.getStops().empty();
+            for (const auto& item : myEdgeCont) {
+                if (hasAdditions) {
+                    oldEdges.emplace(item.first, item.second);
+                }
+                const std::string& oppositeID = item.second->getLanes().back().oppositeID;
+                if (!oppositeID.empty()) {
+                    const NBEdge* opposite = myEdgeCont.getByID(SUMOXMLDefinitions::getEdgeIDFromLane(oppositeID));
+                    if (opposite != nullptr && oppositeID == opposite->getLaneID(opposite->getNumLanes() - 1)) {
+                        oppositeEdges.emplace_back(item.second, opposite);
+                    }
+                }
+            }
+            if (!prefix.empty()) {
+                for (const auto& item : myPTStopCont.getStops()) {
+                    const auto edge = oldEdges.find(item.second->getEdgeId());
+                    if (edge != oldEdges.end()) {
+                        stopsOnRenamedEdges.emplace_back(item.second, edge->second);
+                    }
+                }
+            }
+        }
+        int numChangedEdges = myEdgeCont.remapIDs(numericalIDs, reservedIDs, keptIDs, prefix, myPTStopCont);
         int numChangedNodes = myNodeCont.remapIDs(numericalIDs, reservedIDs, keptIDs, oc.getString("prefix.junction"), myTLLCont);
+        for (const auto& item : oppositeEdges) {
+            item.first->getLaneStruct(item.first->getNumLanes() - 1).oppositeID = item.second->getLaneID(item.second->getNumLanes() - 1);
+        }
+        if (!oldEdges.empty()) {
+            for (const auto& item : stopsOnRenamedEdges) {
+                item.first->findLaneAndComputeBusStopExtent(item.second);
+            }
+            for (NBParking& parking : myParkingCont) {
+                const auto edge = oldEdges.find(parking.getEdgeID());
+                if (edge != oldEdges.end()) {
+                    parking.setEdgeID(edge->second->getID());
+                }
+            }
+            for (const auto& stop : myPTStopCont.getStops()) {
+                stop.second->remapAccessEdges(oldEdges);
+            }
+        }
         if (numChangedEdges + numChangedNodes > 0) {
             WRITE_MESSAGEF(TL("Remapped % edge IDs and % node IDs."), toString(numChangedEdges), toString(numChangedNodes));
         }
@@ -629,6 +686,16 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     // FINISHING INNER EDGES
     std::set<NBTrafficLightDefinition*> largeNodeTLS;
     if (!oc.getBool("no-internal-links")) {
+        // A continuation at an artificial split has no separate waiting position.
+        for (const EdgeVector& parts : automaticSplits) {
+            for (size_t i = 1; i < parts.size(); ++i) {
+                for (NBEdge::Connection& c : parts[i - 1]->getConnections()) {
+                    if (c.toEdge == parts[i]) {
+                        c.contPos = 0;
+                    }
+                }
+            }
+        }
         before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Building inner edges"));
         // walking areas shall only be built if crossings are wished as well
         for (const auto& item : myNodeCont) {
@@ -654,7 +721,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     if (myEdgeCont.getNumEdgeSplits() > 0 && !oc.getBool("no-internal-links")) {
         // edges with custom lengths were split, this has to take into account
         // internal edge lengths (after geometry computation)
-        myEdgeCont.fixSplitCustomLength();
+        myEdgeCont.fixSplitCustomLength(automaticSplits);
     }
     // recheck phases for large junctions
     for (NBTrafficLightDefinition* def : largeNodeTLS) {
@@ -846,6 +913,291 @@ NBNetBuilder::transformCoordinate(Position& from, bool includeInBoundary, GeoCon
     const double eps = 1e-6;
     from.set(std::round(from.x() / eps) * eps, std::round(from.y() / eps) * eps, std::round(from.z() / eps) * eps);
     return ok;
+}
+
+
+std::vector<EdgeVector>
+NBNetBuilder::splitLongEdges(double maximum) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    const bool fixOppositeLengths = oc.getBool("opposites.guess.fix-lengths");
+    const bool noInternalLinks = oc.getBool("no-internal-links");
+    std::vector<EdgeVector> automaticSplits;
+    EdgeVector edges;
+    for (const auto& item : myEdgeCont) {
+        item.second->recheckOppositeLane(myEdgeCont, fixOppositeLengths, false);
+        edges.push_back(item.second);
+    }
+
+    // Lane neighbors must continue to reverse-connect the same nodes after splitting.
+    std::map<const NBEdge*, NBEdge*> oppositeLanes;
+    std::map<const NBEdge*, EdgeVector> neighbors;
+    bool needFinalizedLengths = false;
+    for (NBEdge* edge : edges) {
+        const std::string& id = edge->getLanes().back().oppositeID;
+        if (id.empty() || id == "-") {
+            continue;
+        }
+        NBEdge* opposite = myEdgeCont.retrieve(SUMOXMLDefinitions::getEdgeIDFromLane(id));
+        if (opposite != nullptr && opposite != edge) {
+            oppositeLanes.emplace(edge, opposite);
+            neighbors[edge].push_back(opposite);
+            neighbors[opposite].push_back(edge);
+            const bool hasImplicitLength = !edge->hasLoadedLength() || !opposite->hasLoadedLength();
+            const bool mixedLengths = edge->hasLoadedLength() != opposite->hasLoadedLength();
+            needFinalizedLengths = needFinalizedLengths || (hasImplicitLength && (!noInternalLinks || mixedLengths)
+                                                           && std::max(edge->getLoadedLength(), opposite->getLoadedLength()) > maximum);
+        }
+    }
+    std::map<const NBEdge*, double> finalizedLengths;
+    if (needFinalizedLengths) {
+        // Measure the lanes after clipping them at the original junctions.
+        // Strict validation uses these lengths when the input only declares one length.
+        const double smoothing = oc.getBool("geometry.max-grade.fix") ? oc.getFloat("geometry.max-grade") / 100 : -1;
+        const bool checkGeometry = oc.exists("geometry.max-angle");
+        const bool fixAngle = checkGeometry && oc.getBool("geometry.max-angle.fix");
+        const bool fixRadius = checkGeometry && oc.getBool("geometry.min-radius.fix");
+        const bool fixRailRadius = checkGeometry && oc.getBool("geometry.min-radius.fix.railways");
+        std::vector<double> originalLengths;
+        std::vector<std::pair<NBEdge*, PositionVector>> originalGeometries;
+        for (NBEdge* edge : edges) {
+            originalLengths.push_back(edge->getLength());
+            if (fixAngle || fixRadius || (fixRailRadius && isRailway(edge->getPermissions()))
+                    || (smoothing > 0 && edge->getGeometry().hasElevation())) {
+                originalGeometries.emplace_back(edge, edge->getGeometry());
+            }
+        }
+        if (fixAngle || fixRadius || fixRailRadius) {
+            myEdgeCont.checkGeometries(DEG2RAD(oc.getFloat("geometry.max-angle")), fixAngle,
+                                      oc.getFloat("geometry.min-radius"), fixRadius, fixRailRadius, true);
+        }
+        NBNodesEdgesSorter::sortNodesEdges(myNodeCont);
+        myEdgeCont.computeLaneShapes();
+        myNodeCont.computeNodeShapes(-1);
+        myEdgeCont.computeEdgeShapes(smoothing);
+        for (NBEdge* edge : edges) {
+            finalizedLengths.emplace(edge, edge->getLength());
+        }
+        for (const auto& [edge, geometry] : originalGeometries) {
+            if (edge->getGeometry() != geometry) {
+                edge->setGeometry(geometry);
+            }
+        }
+        myEdgeCont.computeLaneShapes();
+        for (size_t i = 0; i < edges.size(); ++i) {
+            edges[i]->setAverageLengthWithOpposite(originalLengths[i]);
+        }
+    }
+
+    std::set<const NBEdge*> processed;
+    for (NBEdge* edge : edges) {
+        if (!processed.insert(edge).second) {
+            continue;
+        }
+        // Record which members run in the opposite direction to the first edge.
+        std::vector<std::pair<NBEdge*, bool>> members{{edge, false}};
+        if (neighbors.count(edge) != 0) {
+            for (size_t i = 0; i < members.size(); ++i) {
+                const auto [member, reversed] = members[i];
+                for (NBEdge* opposite : neighbors.at(member)) {
+                    if (processed.insert(opposite).second) {
+                        members.emplace_back(opposite, !reversed);
+                    }
+                }
+            }
+        } else {
+            NBEdge* reverse = edge->getTurnDestination(true);
+            if (reverse != nullptr && reverse != edge && myEdgeCont.retrieve(reverse->getID()) == reverse
+                    && processed.count(reverse) == 0 && neighbors.count(reverse) == 0
+                    && reverse->getTurnDestination(true) == edge && reverse->getGeometry() == edge->getGeometry().reverse()
+                    && (edge->getBidiEdge() == reverse
+                        || std::ceil(edge->getLoadedLength() / maximum) == std::ceil(reverse->getLoadedLength() / maximum))) {
+                members.emplace_back(reverse, true);
+                processed.insert(reverse);
+            }
+        }
+
+        NBEdge* bidi = members.size() == 2 && edge->getBidiEdge() == members[1].first ? members[1].first : nullptr;
+        const bool hasImplicitLength = std::any_of(members.begin(), members.end(), [](const auto& member) {
+            return !member.first->hasLoadedLength();
+        });
+        const bool useFinalLengths = bidi == nullptr && neighbors.count(edge) != 0 && needFinalizedLengths
+            && hasImplicitLength && (!noInternalLinks || std::any_of(members.begin(), members.end(), [](const auto& member) {
+                return member.first->hasLoadedLength();
+            }));
+        double lengthForCount = 0;
+        if (bidi != nullptr) {
+            // SUMO exports a common length for both directions of a bidirectional edge.
+            lengthForCount = (edge->getLoadedLength() + bidi->getLoadedLength()) / 2;
+        } else {
+            for (const auto& member : members) {
+                const double length = useFinalLengths && !member.first->hasLoadedLength()
+                    ? finalizedLengths.at(member.first) : member.first->getLoadedLength();
+                lengthForCount = std::max(lengthForCount, length);
+            }
+        }
+        if (lengthForCount <= maximum) {
+            continue;
+        }
+        if (bidi != nullptr) {
+            edge->setLoadedLength(lengthForCount);
+            bidi->setLoadedLength(lengthForCount);
+        } else if (neighbors.count(edge) != 0) {
+            if (useFinalLengths) {
+                for (const auto& member : members) {
+                    member.first->setAverageLengthWithOpposite(finalizedLengths.at(member.first));
+                }
+                // Preserve the distinction between declared and inferred lengths during validation.
+                for (const auto& member : members) {
+                    member.first->recheckOppositeLane(myEdgeCont, fixOppositeLengths);
+                }
+            }
+            double totalGeometryLength = 0;
+            for (const auto& member : members) {
+                totalGeometryLength += member.first->getLength();
+            }
+            // Neighbor lengths normally become equal when edge shapes are computed.
+            const double implicitLength = totalGeometryLength / static_cast<double>(members.size());
+            for (const auto& member : members) {
+                if (!member.first->hasLoadedLength()) {
+                    member.first->setLoadedLength(useFinalLengths ? member.first->getLength() : implicitLength);
+                }
+            }
+            lengthForCount = 0;
+            for (const auto& member : members) {
+                lengthForCount = std::max(lengthForCount, member.first->getLoadedLength());
+            }
+        }
+        const double count = std::ceil(lengthForCount / maximum);
+        if (count <= 1) {
+            continue;
+        }
+        if (count > std::numeric_limits<int>::max()) {
+            throw ProcessError(TLF("Option 'max-edge-length' would create too many parts for edge '%'.", edge->getID()));
+        }
+
+        std::vector<double> geometryLengths;
+        for (const auto& member : members) {
+            geometryLengths.push_back(member.first->getGeometry().length());
+        }
+        std::vector<NBNode*> nodes;
+        for (int i = 1; i < static_cast<int>(count); ++i) {
+            // Use a common junction between the independently split centerlines.
+            Position center = members.front().first->getGeometry().positionAtOffset(geometryLengths.front() * i / count);
+            for (size_t j = 1; j < members.size(); ++j) {
+                const auto [member, reversed] = members[j];
+                const double segment = reversed ? count - i : i;
+                center.add(member->getGeometry().positionAtOffset(geometryLengths[j] * segment / count));
+            }
+            center.mul(1. / static_cast<double>(members.size()));
+            const std::string nodeID = myNodeCont.createUnusedID(edge->getID() + "." + toString(i), ".");
+            myNodeCont.insert(nodeID, center);
+            NBNode* node = myNodeCont.retrieve(nodeID);
+            myNodeCont.markAsSplit(node);
+            nodes.push_back(node);
+        }
+
+        const std::vector<NBNode*> reverseNodes(nodes.rbegin(), nodes.rend());
+        std::map<const NBEdge*, EdgeVector> splitParts;
+        for (const auto& [member, reversed] : members) {
+            EdgeVector parts = splitEdgeAtNodes(member, reversed ? reverseNodes : nodes);
+            if (reversed && member->getGeometry() == edge->getGeometry().reverse()) {
+                const EdgeVector& forward = splitParts.at(edge);
+                for (size_t i = 0; i < parts.size(); ++i) {
+                    // A split close to an existing vertex can snap differently in the reverse direction.
+                    const PositionVector reversedGeometry = forward[parts.size() - 1 - i]->getGeometry().reverse();
+                    if (reversedGeometry != parts[i]->getGeometry()) {
+                        parts[i]->setGeometry(reversedGeometry);
+                    }
+                }
+            }
+            splitParts.emplace(member, std::move(parts));
+        }
+        for (const auto& [member, parts] : splitParts) {
+            const auto opposite = oppositeLanes.find(member);
+            if (opposite != oppositeLanes.end()
+                    && member->getLanes().back().oppositeID == opposite->second->getLaneID(opposite->second->getNumLanes() - 1)) {
+                const EdgeVector& otherParts = splitParts.at(opposite->second);
+                for (size_t i = 0; i < parts.size(); ++i) {
+                    NBEdge* part = parts[i];
+                    const NBEdge* otherPart = otherParts[parts.size() - 1 - i];
+                    part->getLaneStruct(part->getNumLanes() - 1).oppositeID = otherPart->getLaneID(otherPart->getNumLanes() - 1);
+                }
+            } else if (member->getLanes().back().oppositeID == "-") {
+                for (NBEdge* part : parts) {
+                    part->getLaneStruct(part->getNumLanes() - 1).oppositeID = "-";
+                }
+            }
+        }
+        for (const auto& member : members) {
+            automaticSplits.push_back(std::move(splitParts.at(member.first)));
+        }
+    }
+    return automaticSplits;
+}
+
+
+EdgeVector
+NBNetBuilder::splitEdgeAtNodes(NBEdge* edge, const std::vector<NBNode*>& nodes) {
+    const NBEdge* original = edge;
+    const std::string id = edge->getID();
+    const double partLength = edge->getLoadedLength() / static_cast<double>(nodes.size() + 1);
+    const double distance = edge->getDistance();
+    const int lanes = edge->getNumLanes();
+    std::vector<std::pair<NBDistrict*, double>> sources;
+    std::vector<std::pair<NBDistrict*, double>> sinks;
+    for (const auto& item : myDistrictCont) {
+        NBDistrict* district = item.second;
+        const auto& sourceEdges = district->getSourceEdges();
+        const auto source = std::find(sourceEdges.begin(), sourceEdges.end(), edge);
+        if (source != sourceEdges.end()) {
+            sources.emplace_back(district, district->getSourceWeights()[source - sourceEdges.begin()]);
+        }
+        const auto& sinkEdges = district->getSinkEdges();
+        const auto sink = std::find(sinkEdges.begin(), sinkEdges.end(), edge);
+        if (sink != sinkEdges.end()) {
+            sinks.emplace_back(district, district->getSinkWeights()[sink - sinkEdges.begin()]);
+        }
+    }
+    EdgeVector parts;
+    for (size_t i = 0; i < nodes.size(); ++i) {
+        const std::string beforeID = edge->getID();
+        const std::string afterID = myEdgeCont.createUnusedID(id + "#" + toString(i + 1), ".");
+        const double geometryOffset = edge->getGeometry().length() / static_cast<double>(nodes.size() + 1 - i);
+        if (!myEdgeCont.splitAt(myDistrictCont, edge, partLength, nodes[i], beforeID, afterID, lanes, lanes,
+                                -1., -1., 0, geometryOffset)) {
+            throw ProcessError(TLF("Could not split edge '%' at the requested maximum length.", id));
+        }
+        parts.push_back(myEdgeCont.retrieve(beforeID));
+        edge = myEdgeCont.retrieve(afterID);
+    }
+    parts.push_back(edge);
+    for (size_t i = 0; i < parts.size(); ++i) {
+        parts[i]->setLoadedLength(partLength);
+        if (i + 1 < parts.size()) {
+            parts[i]->setEndOffset(-1, 0);
+            parts[i]->setEdgeStopOffset(-1, StopOffset(), true);
+            for (int lane = 0; lane < lanes; ++lane) {
+                parts[i]->setEdgeStopOffset(lane, StopOffset(), true);
+            }
+        } else {
+            for (int lane = 0; lane < lanes; ++lane) {
+                parts[i]->setEdgeStopOffset(lane, original->getLaneStopOffset(lane), true);
+            }
+        }
+        if (distance != 0) {
+            parts[i]->setDistance(distance + static_cast<double>(i) * partLength);
+        }
+    }
+    for (const auto& source : sources) {
+        source.first->addSource(parts.front(), source.second);
+    }
+    for (const auto& sink : sinks) {
+        sink.first->addSink(parts.back(), sink.second);
+    }
+    myPTStopCont.replaceEdge(id, parts, true);
+    myPTLineCont.replaceEdge(id, parts);
+    myParkingCont.splitEdge(id, parts);
+    return parts;
 }
 
 

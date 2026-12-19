@@ -3228,7 +3228,7 @@ NBEdge::recheckLanes() {
 }
 
 
-void NBEdge::recheckOpposite(const NBEdgeCont& ec, bool fixOppositeLengths) {
+void NBEdge::recheckOppositeLane(const NBEdgeCont& ec, bool fixOppositeLengths, bool checkImplicitLengths) {
     if (getNumLanes() == 0) {
         return;
     }
@@ -3287,7 +3287,8 @@ void NBEdge::recheckOpposite(const NBEdgeCont& ec, bool fixOppositeLengths) {
                         }
                     }
                 }
-                if (fabs(oppEdge->getLoadedLength() - getLoadedLength()) > NUMERICAL_EPS) {
+                if ((checkImplicitLengths || (hasLoadedLength() && oppEdge->hasLoadedLength()))
+                        && fabs(oppEdge->getLoadedLength() - getLoadedLength()) > NUMERICAL_EPS) {
                     if (fixOppositeLengths) {
                         const double avgLength = 0.5 * (getFinalLength() + oppEdge->getFinalLength());
                         WRITE_WARNINGF(TL("Averaging edge lengths for lane '%' (length %) and edge '%' (length %)."),
@@ -3304,6 +3305,14 @@ void NBEdge::recheckOpposite(const NBEdgeCont& ec, bool fixOppositeLengths) {
             }
         }
     }
+}
+
+
+void NBEdge::recheckOpposite(const NBEdgeCont& ec, bool fixOppositeLengths) {
+    if (getNumLanes() == 0) {
+        return;
+    }
+    recheckOppositeLane(ec, fixOppositeLengths);
     // check for matching bidi lane shapes (at least for the simple case of 1-lane edges)
     const NBEdge* bidi = getBidiEdge();
     if (bidi != nullptr && getNumLanes() == 1 && bidi->getNumLanes() == 1 && getID() < bidi->getID()) {
