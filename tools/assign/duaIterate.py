@@ -89,7 +89,8 @@ def addGenericOptions(argParser):
                            default=0, help="Delay before blocked vehicles are teleported on wrong highway lanes")
     argParser.add_argument("--measure-vtypes", dest="measureVTypes", type=str,
                            help="Restrict edgeData measurements to the given vehicle types")
-    argParser.add_argument("-7", "--zip", action="store_true",
+    # no short option: '-7' would make argparse reject negative values such as '--time-to-teleport -1'
+    argParser.add_argument("--zip", action="store_true",
                            default=False, help="zip old iterations (non-functional, kept for backwards compatibility)")
     argParser.add_argument("-s", "--method-of-successive-average", action="store_true", dest="MSA",
                            default=False, help="apply the method of successive average as the swapping algorithm")
@@ -568,7 +569,7 @@ def main(args=None):
     sys.stdout = sumolib.TeeFile(sys.stdout, open(options.log, "w+"))
     log = open(options.dualog, "w+")
     if options.zip:
-        print("Warning: Option -7/--zip is deprecated and has no effect.", file=sys.stderr)
+        print("Warning: Option --zip is deprecated and has no effect.", file=sys.stderr)
     if options.incBase > 0 and options.maxTeleportRatio >= 0 and options.noSummary:
         print("Warning: Enabling summary output because --max-teleport-ratio is active.", file=sys.stderr)
         options.noSummary = False
