@@ -57,6 +57,8 @@ Access information is added automatically for railway stops when
 [importing public transport information from
 OSM](../Tutorials/PT_from_OpenStreetMap.md#initial_network_and_public_transit_information_extraction).
 
+When loading stop files with **--ptstop-files** or exporting stops with **--ptstop-output**, netconvert warns if a railway stop has no pedestrian access and a pedestrian edge lies within 10 km of the stop. The option **--railway.access-distance** controls the search radius for automatically adding access.
+
 | Attribute Name | Value Type | Value Range         | Description                                                    |
 | -------------- | ---------- | ------------------- | -------------------------------------------------------------- |
 | **lane**       | string     | id                  | The name of the lane from which this stop may also be accessed |

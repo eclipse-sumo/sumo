@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T08:10:03.308216+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <ptstop-files value="input_ptstops.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <ptstop-output value="additional.xml"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,9200.00,9000.00" origBoundary="0.00,0.00,9200.00,9000.00" projParameter="!"/>
+
+    <edge id="bus" from="busA" to="busB" priority="-1">
+        <lane id="bus_0" index="0" allow="bus" speed="13.89" length="200.00" shape="0.00,2998.40 200.00,2998.40"/>
+    </edge>
+    <edge id="manual" from="manualA" to="manualB" priority="-1">
+        <lane id="manual_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,1998.40 200.00,1998.40"/>
+    </edge>
+    <edge id="near" from="goodA" to="goodB" priority="-1">
+        <lane id="near_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,48.40 200.00,48.40"/>
+    </edge>
+    <edge id="remote" from="diagA" to="diagB" priority="-1">
+        <lane id="remote_0" index="0" allow="rail" speed="13.89" length="200.00" shape="9000.00,8998.40 9200.00,8998.40"/>
+    </edge>
+    <edge id="unlinked" from="missA" to="missB" priority="-1">
+        <lane id="unlinked_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,998.40 200.00,998.40"/>
+    </edge>
+    <edge id="walk" from="walkA" to="walkB" priority="-1">
+        <lane id="walk_0" index="0" allow="pedestrian" speed="13.89" length="200.00" shape="0.00,-1.60 200.00,-1.60"/>
+    </edge>
+
+    <junction id="busA" type="dead_end" x="0.00" y="3000.00" incLanes="" intLanes="" shape="0.00,3000.00 0.00,2996.80"/>
+    <junction id="busB" type="dead_end" x="200.00" y="3000.00" incLanes="bus_0" intLanes="" shape="200.00,2996.80 200.00,3000.00"/>
+    <junction id="diagA" type="dead_end" x="9000.00" y="9000.00" incLanes="" intLanes="" shape="9000.00,9000.00 9000.00,8996.80"/>
+    <junction id="diagB" type="dead_end" x="9200.00" y="9000.00" incLanes="remote_0" intLanes="" shape="9200.00,8996.80 9200.00,9000.00"/>
+    <junction id="goodA" type="dead_end" x="0.00" y="50.00" incLanes="" intLanes="" shape="0.00,50.00 0.00,46.80"/>
+    <junction id="goodB" type="dead_end" x="200.00" y="50.00" incLanes="near_0" intLanes="" shape="200.00,46.80 200.00,50.00"/>
+    <junction id="manualA" type="dead_end" x="0.00" y="2000.00" incLanes="" intLanes="" shape="0.00,2000.00 0.00,1996.80"/>
+    <junction id="manualB" type="dead_end" x="200.00" y="2000.00" incLanes="manual_0" intLanes="" shape="200.00,1996.80 200.00,2000.00"/>
+    <junction id="missA" type="dead_end" x="0.00" y="1000.00" incLanes="" intLanes="" shape="0.00,1000.00 0.00,996.80"/>
+    <junction id="missB" type="dead_end" x="200.00" y="1000.00" incLanes="unlinked_0" intLanes="" shape="200.00,996.80 200.00,1000.00"/>
+    <junction id="walkA" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="walkB" type="dead_end" x="200.00" y="0.00" incLanes="walk_0" intLanes="" shape="200.00,-3.20 200.00,0.00"/>
+
+</net>

@@ -1,0 +1,14 @@
+<nodes>
+    <node id="walkA" x="0" y="0"/>
+    <node id="walkB" x="200" y="0"/>
+    <node id="goodA" x="0" y="50"/>
+    <node id="goodB" x="200" y="50"/>
+    <node id="missA" x="0" y="1000"/>
+    <node id="missB" x="200" y="1000"/>
+    <node id="manualA" x="0" y="2000"/>
+    <node id="manualB" x="200" y="2000"/>
+    <node id="diagA" x="9000" y="9000"/>
+    <node id="diagB" x="9200" y="9000"/>
+    <node id="busA" x="0" y="3000"/>
+    <node id="busB" x="200" y="3000"/>
+</nodes>
