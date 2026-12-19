@@ -164,7 +164,7 @@ public:
                                    double haltingSpeedThreshold, SUMOTime haltingTimeThreshold,
                                    const std::string name, const std::string& vTypes,
                                    const std::string& nextEdges,
-                                   int detectPersons, bool openEntry, bool expectArrival);
+                                   int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength);
 
 
     /** @brief Builds an entry point of an e3 detector
@@ -336,7 +336,7 @@ public:
             double haltingSpeedThreshold, SUMOTime haltingTimeThreshold,
             const std::string name, const std::string& vTypes,
             const std::string& nextEdges,
-            int detectPersons, bool openEntry, bool expectArrival);
+            int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength);
 
 
     /** @brief Creates edge based mean data collector using the given specification
@@ -394,7 +394,7 @@ protected:
                              SUMOTime haltingTimeThreshold, SUMOTime splInterval,
                              const std::string name, const std::string& vTypes,
                              const std::string& nextEdges,
-                             int detectPersons, bool openEntry, bool expectArrival);
+                             int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength);
 
         /// @brief Destructor
         virtual ~E3DetectorDefinition();
@@ -425,6 +425,8 @@ protected:
         bool myOpenEntry;
         /// @brief Whether the detector expects vehicles to arrive inside (and doesn't issue a warning in this case)
         bool myExpectArrival;
+        /// @brief Length downstream of an entry in which departures are detected
+        double myDetectInsertedLength;
         //@}
 
     private:

@@ -56,9 +56,13 @@
  * MSE3Collector::MSE3EntryReminder - definitions
  * ----------------------------------------------------------------------- */
 MSE3Collector::MSE3EntryReminder::MSE3EntryReminder(
-    const MSCrossSection& crossSection, MSE3Collector& collector) :
+    const MSCrossSection& crossSection, MSE3Collector& collector, double detectInsertedLength) :
     MSMoveReminder(collector.getID() + "_entry", crossSection.myLane),
     myCollector(collector), myPosition(crossSection.myPosition) {
+    if (detectInsertedLength == INVALID_DOUBLE) {
+        detectInsertedLength = myLane->getIncomingLanes().empty() ? -1 : 0;
+    }
+    myInsertedEndPos = detectInsertedLength == -1 ? myLane->getLength() : MIN2(myPosition + detectInsertedLength, myLane->getLength());
 }
 
 
@@ -76,13 +80,18 @@ MSE3Collector::MSE3EntryReminder::notifyEnter(SUMOTrafficObject& veh, Notificati
 #endif
     if (reason != NOTIFICATION_JUNCTION) {
         const double posOnLane = veh.getBackPositionOnLane(enteredLane) + veh.getVehicleType().getLength();
-        if (myLane == enteredLane && posOnLane > myPosition) {
+        if (myLane == enteredLane && posOnLane >= myPosition) {
 #ifdef HAVE_FOX
             ScopedLocker<> lock(myCollector.myContainerMutex, MSGlobals::gNumSimThreads > 1);
 #endif
             const auto& itVeh = myCollector.myEnteredContainer.find(&veh);
-            if (itVeh == myCollector.myEnteredContainer.end() ||
-                    itVeh->second.entryReminder != this) {
+            if (reason == NOTIFICATION_DEPARTED && veh.isVehicle() && posOnLane <= myInsertedEndPos
+                    && itVeh == myCollector.myEnteredContainer.end()) {
+                myCollector.enter(veh, SIMTIME, 0, this);
+                return true;
+            }
+            if (posOnLane > myPosition && (itVeh == myCollector.myEnteredContainer.end() ||
+                    itVeh->second.entryReminder != this)) {
 #ifdef DEBUG_E3_NOTIFY_ENTER
                 if (DEBUG_COND(myCollector) && DEBUG_COND_VEH(veh)) {
                     std::cout << "  assume already known\n";
@@ -317,7 +326,7 @@ MSE3Collector::MSE3Collector(const std::string& id,
                              const std::string name, const std::string& vTypes,
                              const std::string& nextEdges,
                              int detectPersons,
-                             bool openEntry, bool expectArrival) :
+                             bool openEntry, bool expectArrival, double detectInsertedLength) :
     MSDetectorFileOutput(id, vTypes, nextEdges, detectPersons),
     myName(name),
     myEntries(entries),
@@ -328,7 +337,7 @@ MSE3Collector::MSE3Collector(const std::string& id,
     myLastResetTime(-1), myOpenEntry(openEntry), myExpectArrival(expectArrival) {
     // Set MoveReminders to entries and exits
     for (CrossSectionVectorConstIt crossSec1 = entries.begin(); crossSec1 != entries.end(); ++crossSec1) {
-        myEntryReminders.push_back(new MSE3EntryReminder(*crossSec1, *this));
+        myEntryReminders.push_back(new MSE3EntryReminder(*crossSec1, *this, detectInsertedLength));
     }
     for (CrossSectionVectorConstIt crossSec2 = exits.begin(); crossSec2 != exits.end(); ++crossSec2) {
         myLeaveReminders.push_back(new MSE3LeaveReminder(*crossSec2, *this));

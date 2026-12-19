@@ -1,4 +1,4 @@
-TraCITestClient output file. Date: Sun Sep  8 08:50:01 2024
+TraCITestClient output file. Date: Sun Dec  6 16:17:42 2026
 
 
 -> Command sent: <SimulationStep>:
@@ -7,17 +7,17 @@ TraCITestClient output file. Date: Sun Sep  8 08:50:01 2024
 -> Command sent: <GetVariable>:
   domID=161 varID=16 objID=4/1to3/1
 .. Command acknowledged (161), [description: ]
-  CommandID=177  VariableID=16  ObjectID=4/1to3/1 valueDataType=9 Int value: 0
+  CommandID=177  VariableID=16  ObjectID=4/1to3/1 valueDataType=9 Int value: 1
 
 -> Command sent: <GetVariable>:
   domID=161 varID=17 objID=4/1to3/1
 .. Command acknowledged (161), [description: ]
-  CommandID=177  VariableID=17  ObjectID=4/1to3/1 valueDataType=11 Double value: -1.00
+  CommandID=177  VariableID=17  ObjectID=4/1to3/1 valueDataType=11 Double value: 10.00
 
 -> Command sent: <GetVariable>:
   domID=161 varID=18 objID=4/1to3/1
 .. Command acknowledged (161), [description: ]
-  CommandID=177  VariableID=18  ObjectID=4/1to3/1 valueDataType=14 string list value: [  ]
+  CommandID=177  VariableID=18  ObjectID=4/1to3/1 valueDataType=14 string list value: [ "0" ]
 
 -> Command sent: <SimulationStep>:
 .. Command acknowledged (2), [description: ]

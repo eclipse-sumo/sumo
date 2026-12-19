@@ -262,6 +262,7 @@ public:
      * @param[in] name E2 detector name
      * @param[in] timeThreshold The time-based threshold that describes how much time has to pass until a vehicle is recognized as halting
      * @param[in] speedThreshold The speed-based threshold that describes how slow a vehicle has to be to be recognized as halting
+     * @param[in] detectInsertedLength Distance downstream of each entry that detects departures
      * @param[in] openEntry enable or disable open Entry
      * @param[in] expectedArrival Whether no warning should be issued when a vehicle arrives within the detector area
      * @param[in] parameters generic parameters
@@ -269,7 +270,7 @@ public:
     bool buildDetectorE3(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id, const Position& pos, const SUMOTime period,
                          const std::string& filename, const std::vector<std::string>& vehicleTypes, const std::vector<std::string>& nextEdges,
                          const std::string& detectPersons, const std::string& name, const SUMOTime timeThreshold, const double speedThreshold,
-                         const bool openEntry, const bool expectedArrival, const Parameterised::Map& parameters);
+                         const bool openEntry, const bool expectedArrival, const double detectInsertedLength, const Parameterised::Map& parameters);
 
     /**@brief Builds a entry detector (E3)
      * @param[in] sumoBaseObject sumo base object used for build
