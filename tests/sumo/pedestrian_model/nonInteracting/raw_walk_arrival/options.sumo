@@ -1,0 +1,2 @@
+-n net.net.xml -r input_routes.rou.xml --step-length 0.25 -e 2.50 --no-step-log --no-duration-log
+--netstate-dump rawdump.xml --netstate-dump.empty-edges false --tripinfo-output tripinfos.xml

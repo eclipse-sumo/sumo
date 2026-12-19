@@ -23,6 +23,11 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+#include <tuple>
+#include <unordered_map>
+#include <vector>
+
 #include <utils/geom/GeomHelper.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSEdge.h>
@@ -40,6 +45,36 @@
 #include <mesosim/MESegment.h>
 
 
+namespace {
+
+struct TransportableSample {
+    std::string id;
+    double position;
+    double angle;
+    std::string stage;
+};
+
+std::unordered_map<const MSEdge*, std::vector<TransportableSample> > walkArrivals;
+
+TransportableSample
+sampleTransportable(const MSTransportable& person) {
+    return {person.getID(), person.getEdgePos(), GeomHelper::naviDegree(person.getAngle()),
+            person.getCurrentStageDescription()};
+}
+
+void
+writeSample(OutputDevice& of, SumoXMLTag tag, const std::string& id,
+            double position, double angle, const std::string& stage) {
+    of.openTag(tag);
+    of.writeAttr(SUMO_ATTR_ID, id);
+    of.writeAttr(SUMO_ATTR_POSITION, position);
+    of.writeAttr(SUMO_ATTR_ANGLE, angle);
+    of.writeAttr(SUMO_ATTR_STAGE, stage);
+    of.closeTag();
+}
+
+}
+
 // ===========================================================================
 // method definitions
 // ===========================================================================
@@ -54,6 +89,19 @@ MSXMLRawOut::write(OutputDevice& of, const MSEdgeControl& ec,
     }
     of.setPrecision(gPrecision);
     of.closeTag();
+    clearState();
+}
+
+
+void
+MSXMLRawOut::recordWalkArrival(const MSEdge& edge, const std::string& id, double position, double angle) {
+    walkArrivals[&edge].push_back({id, position, GeomHelper::naviDegree(angle), "walking"});
+}
+
+
+void
+MSXMLRawOut::clearState() {
+    walkArrivals.clear();
 }
 
 
@@ -87,7 +135,8 @@ MSXMLRawOut::writeEdge(OutputDevice& of, const MSEdge& edge, SUMOTime timestep) 
     //en
     const std::vector<MSTransportable*>& persons = edge.getSortedPersons(timestep);
     const std::vector<MSTransportable*>& containers = edge.getSortedContainers(timestep);
-    if (dump || persons.size() > 0 || containers.size() > 0) {
+    const auto arrivals = walkArrivals.find(&edge);
+    if (dump || !persons.empty() || !containers.empty() || arrivals != walkArrivals.end()) {
         of.openTag("edge") << " id=\"" << edge.getID() << "\"";
         if (dump) {
             if (MSGlobals::gUseMesoSim) {
@@ -103,9 +152,23 @@ MSXMLRawOut::writeEdge(OutputDevice& of, const MSEdge& edge, SUMOTime timestep) 
                 }
             }
         }
-        // write persons
-        for (std::vector<MSTransportable*>::const_iterator it_p = persons.begin(); it_p != persons.end(); ++it_p) {
-            writeTransportable(of, *it_p, SUMO_TAG_PERSON);
+        if (arrivals == walkArrivals.end()) {
+            for (const MSTransportable* person : persons) {
+                writeTransportable(of, person, SUMO_TAG_PERSON);
+            }
+        } else {
+            // Include the arrived walkers in the usual position and ID order.
+            auto& samples = arrivals->second;
+            samples.reserve(samples.size() + persons.size());
+            for (const MSTransportable* person : persons) {
+                samples.push_back(sampleTransportable(*person));
+            }
+            std::sort(samples.begin(), samples.end(), [](const TransportableSample& a, const TransportableSample& b) {
+                return std::tie(a.position, a.id) < std::tie(b.position, b.id);
+            });
+            for (const TransportableSample& sample : samples) {
+                writeSample(of, SUMO_TAG_PERSON, sample.id, sample.position, sample.angle, sample.stage);
+            }
         }
         // write containers
         for (std::vector<MSTransportable*>::const_iterator it_c = containers.begin(); it_c != containers.end(); ++it_c) {
@@ -168,12 +231,8 @@ MSXMLRawOut::writeVehicle(OutputDevice& of, const MSBaseVehicle& veh) {
 
 void
 MSXMLRawOut::writeTransportable(OutputDevice& of, const MSTransportable* p, SumoXMLTag tag) {
-    of.openTag(tag);
-    of.writeAttr(SUMO_ATTR_ID, p->getID());
-    of.writeAttr(SUMO_ATTR_POSITION, p->getEdgePos());
-    of.writeAttr(SUMO_ATTR_ANGLE, GeomHelper::naviDegree(p->getAngle()));
-    of.writeAttr(SUMO_ATTR_STAGE, p->getCurrentStageDescription());
-    of.closeTag();
+    writeSample(of, tag, p->getID(), p->getEdgePos(), GeomHelper::naviDegree(p->getAngle()),
+                p->getCurrentStageDescription());
 }
 
 

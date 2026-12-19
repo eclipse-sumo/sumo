@@ -7,6 +7,9 @@ use_crossing
 # tests related to pedestrians interacting with each other
 pedestrian_interactions
 
+# final walking position in the raw dump
+raw_walk_arrival
+
 # test for subsecond behavior
 subsecond
 errors
