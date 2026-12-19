@@ -93,6 +93,12 @@ Each of these values is multiplied with the 'tau' configure in the vehicle type 
 The value taujj configures the speed with which the jam front moves
 upstream when a multi-segment jam clears.
 
+When junction control evaluates a road traffic light and a vehicle has to stop at red,
+the discharge headway can increase from **meso-tauff** toward **meso-taujf** even
+when the queue is below the jam threshold. The increase depends on how early each
+vehicle would have reached the signal before it turned green. Later arrivals use
+the existing headway rules.
+
 Backward-moving jams are possible due to the headway effects when
 meso-tauff is lower than meso-taujf.
 

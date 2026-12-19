@@ -1,0 +1,5 @@
+<routes>
+    <vType id="test" maxSpeed="10" speedFactor="1.0" sigma="0"/>
+    <route id="r" edges="WC CE"/>
+    <flow id="f" type="test" route="r" begin="0" number="5" period="3" departSpeed="max" departPos="0"/>
+    </routes>

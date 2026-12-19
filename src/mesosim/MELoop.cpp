@@ -25,6 +25,7 @@
 #include <cmath>
 
 #include <microsim/MSNet.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSGlobals.h>
@@ -201,6 +202,10 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
     }
     if ((ps & MESegment::PROCEED_NO) != 0) {
         if ((ps & MESegment::PROCEED_NO_TLS) != 0) {
+            MSLink* const link = onSegment->getLink(veh);
+            if (link != nullptr) {
+                link->notifyMesoBlockedBySignal();
+            }
             // recheck on the step grid: link states only change between steps, so keeping the sub-step phase of the
             // arrival would release the car up to one step before the link opened, depending on that phase alone
             return entry == SIMSTEP ? SIMSTEP + DELTA_T : SIMSTEP;

@@ -496,6 +496,9 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             }
             // might not be set if the phase happens to match and there are multiple programs
             tl->loadState(tlc, myTime, phase, spentDuration, nextSwitch, timeInCycle, active);
+            if (MSGlobals::gUseMesoSim && active) {
+                tl->loadMesoRedState(attrs.hasAttribute(SUMO_ATTR_STATE) ? attrs.getString(SUMO_ATTR_STATE) : "", myOffset);
+            }
             break;
         }
         case SUMO_TAG_WAUT_SWITCH:
