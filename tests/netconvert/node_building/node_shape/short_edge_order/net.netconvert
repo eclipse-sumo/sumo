@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T10:33:52.774954+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="46.00,28.90" convBoundary="0.00,0.00,77.60,51.20" origBoundary="-46.00,-28.90,31.60,22.30" projParameter="!"/>
+
+    <edge id="eastIn" from="a" to="j" priority="-1" spreadType="center" shape="77.60,50.50 70.10,40.80">
+        <lane id="eastIn_0" index="0" allow="tram" speed="13.89" length="34.45" shape="77.60,50.50 71.08,42.07"/>
+    </edge>
+    <edge id="eastOut" from="j" to="b" priority="-1" spreadType="center" shape="70.10,40.80 69.70,40.40">
+        <lane id="eastOut_0" index="0" allow="tram" speed="13.89" length="22.04" shape="69.40,40.10 69.26,39.96"/>
+    </edge>
+    <edge id="road" from="e" to="j" priority="-1" spreadType="center" shape="0.00,51.20 40.50,23.70">
+        <lane id="road_0" index="0" allow="passenger" speed="13.89" length="62.87" width="3.20" shape="0.00,51.20 40.50,23.70"/>
+    </edge>
+    <edge id="westIn" from="c" to="j" priority="-1" spreadType="center" shape="58.50,25.70 51.80,16.90">
+        <lane id="westIn_0" index="0" allow="tram" speed="13.89" length="16.81" shape="58.50,25.70 52.71,18.09"/>
+    </edge>
+    <edge id="westOut" from="j" to="d" priority="-1" spreadType="center" shape="51.80,16.90 50.20,14.80 43.60,5.40 39.90,0.00">
+        <lane id="westOut_0" index="0" allow="tram" speed="13.89" length="29.31" shape="51.80,16.90 50.20,14.80 43.60,5.40 39.90,0.00"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="77.60" y="50.50" incLanes="" intLanes="" shape="78.87,49.52 76.33,51.48"/>
+    <junction id="b" type="dead_end" x="69.70" y="40.40" incLanes="eastOut_0" intLanes="" shape="68.57,41.53 70.83,39.27"/>
+    <junction id="c" type="dead_end" x="58.50" y="25.70" incLanes="" intLanes="" shape="59.77,24.73 57.23,26.67"/>
+    <junction id="d" type="dead_end" x="39.90" y="0.00" incLanes="westOut_0" intLanes="" shape="38.58,0.90 41.22,-0.90"/>
+    <junction id="e" type="dead_end" x="0.00" y="51.20" incLanes="" intLanes="" shape="0.90,52.52 -0.90,49.88"/>
+    <junction id="j" type="priority" x="62.80" y="26.30" incLanes="westIn_0 road_0 eastIn_0" intLanes="" shape="51.44,19.06 53.98,17.12 51.38,16.39 49.25,16.95 46.58,18.14 43.37,19.95 39.60,22.38 41.40,25.02 70.10,38.54 67.84,40.80 69.81,43.05 72.35,41.09 53.07,15.93 50.53,17.87">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+
+    <connection from="eastIn" to="eastOut" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="westIn" to="westOut" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
