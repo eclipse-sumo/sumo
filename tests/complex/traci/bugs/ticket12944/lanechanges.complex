@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2023-03-31 11:43:47 by Eclipse SUMO sumo Version v1_16_0+1824-b67c22f
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<!-- generated on 2026-12-15T03:29:51.728918+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="input_net.net.xml"/>
@@ -14,6 +14,8 @@
 
     <processing>
         <lateral-resolution value="0.875"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
     </processing>
 
     <report>
@@ -21,13 +23,13 @@
     </report>
 
     <traci_server>
-        <remote-port value="51794"/>
+        <remote-port value="40027"/>
     </traci_server>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <lanechanges>
     <change id="ego" type="DEFAULT_VEHTYPE" time="3.00" from="-9#1_0" to="-9#1_1" dir="1" speed="5.00" pos="230.53" reason="strategic|traci|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
-    <change id="ego" type="DEFAULT_VEHTYPE" time="9.00" from="-9#1_1" to="-9#1_2" dir="1" speed="16.87" pos="299.48" reason="traci" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
+    <change id="ego" type="DEFAULT_VEHTYPE" time="8.00" from="-9#1_1" to="-9#1_2" dir="1" speed="14.34" pos="282.61" reason="traci" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
 </lanechanges>
