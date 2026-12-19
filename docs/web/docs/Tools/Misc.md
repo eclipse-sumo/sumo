@@ -377,6 +377,12 @@ python tools/tileGet.py -n test.net.xml -t 10 --url maps.googleapis.com/maps/api
 python tools/tileGet.py -n test.net.xml -t 10 --url www.mapquestapi.com/staticmap/v5/map --key YOURKEY
 ```
 
+- Retrieving satellite data from Apple Maps Web Snapshots using either an Apple Developer private key (`.p8` with `--team-id` and `--key-id`, requiring `cryptography`, `ecdsa`, or `openssl`) or a Maps token:
+```
+python tools/tileGet.py -n test.net.xml -t 4 --url apple --team-id TEAMID --key-id KEYID --key AuthKey_KEYID.p8
+python tools/tileGet.py -n test.net.xml -t 4 --url apple --key YOURTOKEN
+```
+
 The generated setting file can be loaded in sumo-gui with:
 ```
 sumo-gui -n test.net.xml -g settings.xml

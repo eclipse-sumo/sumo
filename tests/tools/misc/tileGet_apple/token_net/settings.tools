@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15 03:51:37.581773 by Eclipse SUMO tileGet.py v1_29_0+0377-15e7d32dd20
+<configuration>
+    <tiles value="4"/>
+    <net value="input_net.net.xml"/>
+    <key value="TEST_TOKEN"/>
+    <maptype value="hybrid"/>
+    <url value="apple"/>
+    <simulate value="True"/>
+    <retina value="True"/>
+</configuration>
+-->
+
+<viewsettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/viewsettings_file.xsd">
+    <decal file="tile0_0.png" centerX="1032.5084341765614" centerY="440.80229810159653" width="264.90101170085836" height="225.0220920741558" layer="0"/>
+    <decal file="tile0_1.png" centerX="1028.0570252237958" centerY="221.23615421680734" width="264.91297113802284" height="225.0319561129436" layer="0"/>
+    <decal file="tile1_0.png" centerX="1301.747025102115" centerY="435.3511543413624" width="264.9131675577373" height="225.00742797739804" layer="0"/>
+    <decal file="tile1_1.png" centerX="1297.3076504586497" centerY="215.78491130005568" width="264.92512718529906" height="225.0172917265445" layer="0"/>
+</viewsettings>
