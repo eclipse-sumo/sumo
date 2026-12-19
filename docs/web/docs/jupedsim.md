@@ -23,10 +23,28 @@ For [route planning](https://www.jupedsim.org/stable/concepts/routing.html) a jo
 
 ## Installation
 
-If you want to use JuPedSim as a pedestrian model make sure you have the python module installed
-using `pip install -r $SUMO_HOME/tools/requirements.txt` and `pip install --no-deps jupedsim`.
+The `jupedsim` pedestrian model uses a Python service. Run `sumo --version` and check that the build features include `JuPedSim_gRPC`. From the SUMO installation directory, install the runtime packages in the Python environment that will run the service.
 
-There is also a JuPedSim legacy module compiled directly into SUMO which will be removed in a future version.
+```sh
+python -m pip install -r tools/requirements.txt
+python -m pip install --no-deps jupedsim
+```
+
+Set `SUMO_HOME` to the SUMO directory that contains `tools/jupedsim_grpc`. If SUMO was built with Boost.Process support, it starts the service with `python` from `PATH` by default. Activate your Python environment before launching SUMO, or set `PYTHON` to the command for that interpreter.
+
+To start the service manually, run this command from the SUMO installation directory.
+
+```sh
+python "tools/jupedsim_grpc/servicer.py" --port 50051
+```
+
+In a separate terminal, set **--pedestrian.jupedsim.address** to connect to that service.
+
+```sh
+sumo -c scenario.sumocfg --pedestrian.model jupedsim --pedestrian.jupedsim.address localhost:50051
+```
+
+The `jupedsim_legacy` pedestrian model uses a native JuPedSim library linked into SUMO. Builds with this integration list `JuPedSim_legacy` in `sumo --version`. See the legacy build instructions for [Linux](Installing/Linux_Build.md#how_to_build_jupedsim_and_then_build_sumo_with_jupedsim) and [Windows](Installing/Windows_Build.md#how_to_build_jupedsim_and_then_build_sumo_with_jupedsim).
 
 ## What is it for?
 
