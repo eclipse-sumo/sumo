@@ -27,7 +27,7 @@ Statistics (avg of 2):
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 10 rides):
  WaitingTime: 289.60
- RouteLength: 1597.60
+ RouteLength: 880.48
  Duration: 76.60
  Taxi: 10
 DijkstraRouter answered 96 queries and explored 22.14 edges on average.

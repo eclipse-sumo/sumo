@@ -50,13 +50,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <personinfo id="0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="102.00" waitingTime="8.00" timeLoss="0.00" traveltime="94.00">
-        <ride waitingTime="8.00" vehicle="taxi" depart="8.00" arrival="102.00" arrivalPos="95.20" duration="94.00" routeLength="2380.00" timeLoss="0.00"/>
+        <ride waitingTime="8.00" vehicle="taxi" depart="8.00" arrival="102.00" arrivalPos="95.20" duration="94.00" routeLength="1295.20" timeLoss="0.00"/>
     </personinfo>
     <personinfo id="1" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="102.00" waitingTime="8.00" timeLoss="0.00" traveltime="94.00">
-        <ride waitingTime="8.00" vehicle="taxi" depart="8.00" arrival="102.00" arrivalPos="95.20" duration="94.00" routeLength="2380.00" timeLoss="0.00"/>
+        <ride waitingTime="8.00" vehicle="taxi" depart="8.00" arrival="102.00" arrivalPos="95.20" duration="94.00" routeLength="1295.20" timeLoss="0.00"/>
     </personinfo>
     <personinfo id="2" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="378.00" waitingTime="284.00" timeLoss="0.00" traveltime="94.00">
-        <ride waitingTime="284.00" vehicle="taxi" depart="284.00" arrival="378.00" arrivalPos="95.20" duration="94.00" routeLength="2380.00" timeLoss="0.00"/>
+        <ride waitingTime="284.00" vehicle="taxi" depart="284.00" arrival="378.00" arrivalPos="95.20" duration="94.00" routeLength="1295.20" timeLoss="0.00"/>
     </personinfo>
     <tripinfo id="taxi" depart="0.00" departLane="A2A1_1" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="379.00" routeLength="4369.27" waitingTime="0.00" waitingCount="0" stopTime="123.00" timeLoss="60.00" rerouteNo="5" devices="tripinfo_taxi routing_taxi taxi_taxi person_taxi" vType="taxi" speedFactor="1.00" vaporized="">
         <taxi customers="3" occupiedDistance="2590.40" occupiedTime="188.50"/>
