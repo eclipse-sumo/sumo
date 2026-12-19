@@ -24,6 +24,7 @@
 
 #include <string>
 #include <map>
+#include <optional>
 #include <utils/common/Parameterised.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/SUMOTime.h>
@@ -471,6 +472,9 @@ public:
 
     /// @brief return the default parameters, this is a function due to the http://www.parashift.com/c++-faq/static-init-order.html
     static const SUMOVTypeParameter& getDefault();
+
+    /// @brief Return the class of a DEFAULT_<CLASS> type when the ID matches
+    static std::optional<SUMOVehicleClass> getVClassForDefaultID(const std::string& id);
 
     /** @brief Parses and validates a given latAlignment value
      * @param[in] val The latAlignment value to parse

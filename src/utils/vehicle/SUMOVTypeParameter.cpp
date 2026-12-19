@@ -1057,6 +1057,25 @@ SUMOVTypeParameter::getDefaultImperfection(const SUMOVehicleClass vc) {
     }
 }
 
+
+std::optional<SUMOVehicleClass>
+SUMOVTypeParameter::getVClassForDefaultID(const std::string& id) {
+    static const std::string prefix = "DEFAULT_";
+    if (!StringUtils::startsWith(id, prefix)) {
+        return std::nullopt;
+    }
+    const std::string suffix = id.substr(prefix.size());
+    const std::string name = StringUtils::to_lower_case(suffix);
+    if (SumoVehicleClassStrings.hasString(name)) {
+        const auto vc = SumoVehicleClassStrings.get(name);
+        if (suffix == StringUtils::to_upper_case(SumoVehicleClassStrings.getString(vc))) {
+            return vc;
+        }
+    }
+    return std::nullopt;
+}
+
+
 const SUMOVTypeParameter&
 SUMOVTypeParameter::getDefault() {
     static SUMOVTypeParameter defaultParams("");

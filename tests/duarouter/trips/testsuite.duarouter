@@ -135,3 +135,6 @@ max-traveltime
 
 # loop back to departEdge to reach arrivalPos before departPos
 singleEdge_loop
+
+# Route trips using a default type by vehicle class
+class_defaults
