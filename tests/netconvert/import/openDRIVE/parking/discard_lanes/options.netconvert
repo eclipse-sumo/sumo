@@ -1,0 +1,1 @@
+--opendrive opendrive.xodr --type-files $SUMO_HOME/data/typemap/opendriveNetconvert.typ.xml,input_types.typ.xml --geometry.remove --parking-output additional.xml --output net.net.xml
