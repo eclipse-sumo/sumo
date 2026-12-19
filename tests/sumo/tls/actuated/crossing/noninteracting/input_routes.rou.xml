@@ -1,0 +1,6 @@
+<routes>
+    <person id="walker" depart="0" departPos="5">
+        <walk edges="NC CS" speed="1" arrivalPos="5"/>
+        <stop lane="CS_0" endPos="5" duration="1"/>
+    </person>
+</routes>

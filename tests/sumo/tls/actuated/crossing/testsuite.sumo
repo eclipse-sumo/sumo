@@ -6,3 +6,9 @@ intersection
 
 # actuated crossing at a road intersection, the target phase for the crossing is "hidden" behind an intermediate green phase (left turns)
 intersection_hidden_target
+
+# non-interacting pedestrians request the crossing phase
+noninteracting
+
+# a non-interacting pedestrian requests the signal for the reverse crossing direction
+noninteracting_reverse

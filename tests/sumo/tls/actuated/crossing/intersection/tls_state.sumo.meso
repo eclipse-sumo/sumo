@@ -46,4 +46,40 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
     <tlsState time="0.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
+    <tlsState time="70.00" id="C" programID="custom" phase="1" state="rrrrrrgGgGGgrrrrrrgGgGGgrrrr"/>
+    <tlsState time="75.00" id="C" programID="custom" phase="2" state="rrrrrryyyyyyrrrrrryyyyyyrrrr"/>
+    <tlsState time="78.00" id="C" programID="custom" phase="3" state="gGgGGgrrrrrrgGgGGgrrrrrrrGrG"/>
+    <tlsState time="88.00" id="C" programID="custom" phase="4" state="gGgGGgrrrrrrgGgGGgrrrrrrrrrr"/>
+    <tlsState time="93.00" id="C" programID="custom" phase="5" state="yyyyyyrrrrrryyyyyyrrrrrrrrrr"/>
+    <tlsState time="96.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
+    <tlsState time="242.00" id="C" programID="custom" phase="1" state="rrrrrrgGgGGgrrrrrrgGgGGgrrrr"/>
+    <tlsState time="247.00" id="C" programID="custom" phase="2" state="rrrrrryyyyyyrrrrrryyyyyyrrrr"/>
+    <tlsState time="250.00" id="C" programID="custom" phase="3" state="gGgGGgrrrrrrgGgGGgrrrrrrrGrG"/>
+    <tlsState time="260.00" id="C" programID="custom" phase="4" state="gGgGGgrrrrrrgGgGGgrrrrrrrrrr"/>
+    <tlsState time="265.00" id="C" programID="custom" phase="5" state="yyyyyyrrrrrryyyyyyrrrrrrrrrr"/>
+    <tlsState time="268.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
+    <tlsState time="278.00" id="C" programID="custom" phase="1" state="rrrrrrgGgGGgrrrrrrgGgGGgrrrr"/>
+    <tlsState time="283.00" id="C" programID="custom" phase="2" state="rrrrrryyyyyyrrrrrryyyyyyrrrr"/>
+    <tlsState time="286.00" id="C" programID="custom" phase="3" state="gGgGGgrrrrrrgGgGGgrrrrrrrGrG"/>
+    <tlsState time="296.00" id="C" programID="custom" phase="4" state="gGgGGgrrrrrrgGgGGgrrrrrrrrrr"/>
+    <tlsState time="301.00" id="C" programID="custom" phase="5" state="yyyyyyrrrrrryyyyyyrrrrrrrrrr"/>
+    <tlsState time="304.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
+    <tlsState time="314.00" id="C" programID="custom" phase="1" state="rrrrrrgGgGGgrrrrrrgGgGGgrrrr"/>
+    <tlsState time="319.00" id="C" programID="custom" phase="2" state="rrrrrryyyyyyrrrrrryyyyyyrrrr"/>
+    <tlsState time="322.00" id="C" programID="custom" phase="3" state="gGgGGgrrrrrrgGgGGgrrrrrrrGrG"/>
+    <tlsState time="332.00" id="C" programID="custom" phase="4" state="gGgGGgrrrrrrgGgGGgrrrrrrrrrr"/>
+    <tlsState time="337.00" id="C" programID="custom" phase="5" state="yyyyyyrrrrrryyyyyyrrrrrrrrrr"/>
+    <tlsState time="340.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
+    <tlsState time="350.00" id="C" programID="custom" phase="1" state="rrrrrrgGgGGgrrrrrrgGgGGgrrrr"/>
+    <tlsState time="355.00" id="C" programID="custom" phase="2" state="rrrrrryyyyyyrrrrrryyyyyyrrrr"/>
+    <tlsState time="358.00" id="C" programID="custom" phase="3" state="gGgGGgrrrrrrgGgGGgrrrrrrrGrG"/>
+    <tlsState time="368.00" id="C" programID="custom" phase="4" state="gGgGGgrrrrrrgGgGGgrrrrrrrrrr"/>
+    <tlsState time="373.00" id="C" programID="custom" phase="5" state="yyyyyyrrrrrryyyyyyrrrrrrrrrr"/>
+    <tlsState time="376.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
+    <tlsState time="386.00" id="C" programID="custom" phase="1" state="rrrrrrgGgGGgrrrrrrgGgGGgrrrr"/>
+    <tlsState time="391.00" id="C" programID="custom" phase="2" state="rrrrrryyyyyyrrrrrryyyyyyrrrr"/>
+    <tlsState time="394.00" id="C" programID="custom" phase="3" state="gGgGGgrrrrrrgGgGGgrrrrrrrGrG"/>
+    <tlsState time="404.00" id="C" programID="custom" phase="4" state="gGgGGgrrrrrrgGgGGgrrrrrrrrrr"/>
+    <tlsState time="409.00" id="C" programID="custom" phase="5" state="yyyyyyrrrrrryyyyyyrrrrrrrrrr"/>
+    <tlsState time="412.00" id="C" programID="custom" phase="0" state="rrrrrrgGgGGgrrrrrrgGgGGgGrGr"/>
 </tlsStates>

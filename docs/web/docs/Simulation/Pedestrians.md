@@ -260,6 +260,8 @@ the edges with a fixed speed. No interaction between pedestrians and
 vehicles or other pedestrians takes place. This model has a very high
 execution speed and may be useful if the pedestrian dynamics are not
 important.
+At actuated pedestrian crossings, pedestrians request a green signal
+and wait for it before they cross.
 
 ## Model *striping*
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
+    <tlsState time="0.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+    <tlsState time="39.00" id="C" programID="custom" phase="1" state="yyyyr"/>
+    <tlsState time="43.00" id="C" programID="custom" phase="2" state="rrrrG"/>
+    <tlsState time="53.00" id="C" programID="custom" phase="3" state="rrrrr"/>
+    <tlsState time="63.00" id="C" programID="custom" phase="0" state="GGGGr"/>
+</tlsStates>
