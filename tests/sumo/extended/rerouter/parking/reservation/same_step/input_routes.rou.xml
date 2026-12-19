@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="v" sigma="0">
+        <param key="parking.knowledge" value="1"/>
+    </vType>
+    <route id="toParking" edges="E1 E2 E3 E4"/>
+    <vehicle id="first" type="v" depart="0" departPos="12" route="toParking">
+        <stop parkingArea="pa_0" duration="200"/>
+    </vehicle>
+    <vehicle id="second" type="v" depart="0" departPos="42" route="toParking">
+        <stop parkingArea="pa_0" duration="200"/>
+    </vehicle>
+</routes>
