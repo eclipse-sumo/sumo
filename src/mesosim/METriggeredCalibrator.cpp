@@ -27,6 +27,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/output/MSRouteProbe.h>
 #include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/MsgHandler.h>
@@ -213,6 +214,7 @@ METriggeredCalibrator::execute(SUMOTime currentTime) {
                     // let the vehicle move to the next edge
                     atDest = vehicle->moveRoutePointer();
                 }
+                MSDevice_Vehroutes::calibratorDeparture(*vehicle);
                 // insert vehicle into the net
                 if (atDest || !tryEmit(mySegment, vehicle)) {
                     //std::cout << "F ";

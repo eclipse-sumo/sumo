@@ -37,48 +37,48 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="calibtest.0.0" depart="0.00" arrival="10.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.0" depart="0.00" departPos="5.10" arrival="10.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.1" depart="2.00" arrival="13.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.1" depart="2.00" departPos="5.10" arrival="13.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.2" depart="4.00" arrival="15.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.2" depart="4.00" departPos="5.10" arrival="15.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.4" depart="8.00" arrival="20.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.4" depart="8.00" departPos="5.10" arrival="20.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.9" depart="22.00" arrival="23.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.9" depart="22.00" departPos="5.10" arrival="23.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.2" depart="17.00" arrival="26.00">
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.3" depart="6.00" arrival="27.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.3" depart="6.00" departPos="5.10" arrival="27.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.5" depart="10.00" arrival="29.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.5" depart="10.00" departPos="5.10" arrival="29.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.12" depart="30.00" arrival="31.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.12" depart="30.00" departPos="5.10" arrivalPos="48.48" arrival="31.00">
+        <route edges="middle"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.13" depart="34.00" arrival="35.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.13" depart="34.00" departPos="5.10" arrivalPos="62.44" arrival="35.00">
+        <route edges="middle"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.6" depart="14.00" arrival="35.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.6" depart="14.00" departPos="5.10" arrival="35.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.0" depart="0.00" arrival="37.00">
@@ -97,28 +97,28 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.8" depart="21.00" arrival="42.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.8" depart="21.00" departPos="5.10" arrival="42.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.16" depart="43.00" arrival="44.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.16" depart="43.00" departPos="5.10" arrival="44.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.3" depart="12.00" arrival="45.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.18" depart="46.00" arrival="47.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.18" depart="46.00" departPos="5.10" arrival="47.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.7" depart="16.00" arrival="48.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.7" depart="16.00" departPos="5.10" arrival="48.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.15" depart="38.00" arrival="49.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.15" depart="38.00" departPos="5.10" arrival="49.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.4" depart="15.00" arrival="50.00">
@@ -133,28 +133,28 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.10" depart="24.00" arrival="53.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.10" depart="24.00" departPos="5.10" arrival="53.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.17" depart="45.00" arrival="53.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.17" depart="45.00" departPos="5.10" arrival="53.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.20" depart="52.00" arrival="53.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.20" depart="52.00" departPos="5.10" arrival="53.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.14" depart="36.00" arrival="55.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.14" depart="36.00" departPos="5.10" arrival="55.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.3" depart="25.00" arrival="57.00">
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.11" depart="28.00" arrival="57.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.11" depart="28.00" departPos="5.10" arrival="57.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.6" depart="22.00" arrival="60.00">
@@ -169,8 +169,8 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.19" depart="50.00" arrival="65.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.19" depart="50.00" departPos="5.10" arrival="65.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.8" depart="30.00" arrival="66.00">
@@ -181,12 +181,12 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.23" depart="60.00" arrival="68.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.23" depart="60.00" departPos="5.10" arrivalPos="52.67" arrival="68.00">
+        <route edges="middle"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.21" depart="54.00" arrival="69.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.21" depart="54.00" departPos="5.10" arrival="69.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.9" depart="35.00" arrival="70.00">
@@ -197,16 +197,16 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.22" depart="58.00" arrival="73.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.22" depart="58.00" departPos="5.10" arrival="73.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.6" depart="47.00" arrival="74.00">
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.26" depart="69.00" arrival="75.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.26" depart="69.00" departPos="5.10" arrivalPos="26.22" arrival="75.00">
+        <route edges="middle"/>
     </vehicle>
 
     <vehicle id="flow_left.11" depart="42.00" arrival="77.00">
@@ -217,36 +217,36 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.24" depart="64.00" arrival="79.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.24" depart="64.00" departPos="5.10" arrival="79.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.7" depart="55.00" arrival="80.00">
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.25" depart="66.00" arrival="80.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.25" depart="66.00" departPos="5.10" arrival="80.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.28" depart="74.00" arrival="81.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.28" depart="74.00" departPos="5.10" arrival="81.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.13" depart="50.00" arrival="82.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.29" depart="76.00" arrival="84.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.29" depart="76.00" departPos="5.10" arrivalPos="25.34" arrival="84.00">
+        <route edges="middle"/>
     </vehicle>
 
     <vehicle id="flow_left.14" depart="52.00" arrival="86.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.27" depart="72.00" arrival="88.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.27" depart="72.00" departPos="5.10" arrival="88.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.8" depart="62.00" arrival="90.00">
@@ -265,24 +265,24 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.30" depart="80.00" arrival="98.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.30" depart="80.00" departPos="5.10" arrival="98.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.9" depart="70.00" arrival="99.00">
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.31" depart="83.00" arrival="99.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.31" depart="83.00" departPos="5.10" arrival="99.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.18" depart="67.00" arrival="101.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.32" depart="89.00" arrival="103.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.32" depart="89.00" departPos="5.10" arrival="103.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_right.10" depart="77.00" arrival="105.00">
@@ -293,24 +293,24 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.33" depart="91.00" arrival="106.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.33" depart="91.00" departPos="5.10" arrival="106.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.34" depart="92.00" arrival="107.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.34" depart="92.00" departPos="5.10" arrivalPos="62.96" arrival="107.00">
+        <route edges="middle"/>
     </vehicle>
 
     <vehicle id="flow_left.20" depart="75.00" arrival="110.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.35" depart="97.00" arrival="111.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.35" depart="97.00" departPos="5.10" arrivalPos="35.56" arrival="111.00">
+        <route edges="middle"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.36" depart="98.00" arrival="112.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.36" depart="98.00" departPos="5.10" arrivalPos="16.95" arrival="112.00">
+        <route edges="middle"/>
     </vehicle>
 
     <vehicle id="flow_right.11" depart="85.00" arrival="113.00">

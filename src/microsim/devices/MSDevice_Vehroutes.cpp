@@ -175,6 +175,9 @@ MSDevice_Vehroutes::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notifica
         }
         myDepartSpeed = veh.getSpeed();
         myDepartPos = veh.getPositionOnLane();
+        if (myCalibratorDepartIndex >= 0) {
+            myCalibratorDepartIndex = myHolder.getRoutePosition();
+        }
     }
     if (myWriteStopPriorEdges) {
         if (MSGlobals::gUseMesoSim) {
@@ -193,6 +196,11 @@ MSDevice_Vehroutes::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notifica
 
 bool
 MSDevice_Vehroutes::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
+    if (reason == NOTIFICATION_VAPORIZED_CALIBRATOR && myCalibratorArrivalIndex < 0) {
+        myCalibratorArrivalIndex = myHolder.getRoutePosition();
+        myCalibratorArrivalPos = veh.getPositionOnLane();
+        myCalibratorArrivalDistance = myHolder.getOdometer();
+    }
     if (mySaveExits && reason != NOTIFICATION_LANE_CHANGE && reason != NOTIFICATION_PARKING && reason != NOTIFICATION_SEGMENT) {
         const MSEdge* edge = myWriteInternal ? dynamic_cast<MSBaseVehicle&>(veh).getCurrentEdge() : veh.getEdge();
         if (myLastSavedAt != edge) {
@@ -304,28 +312,43 @@ MSDevice_Vehroutes::writeXMLRoute(OutputDevice& os, int index) const {
         OutputDevice_String edgesD;
         int numWritten = 0;
         int start = 0;
+        bool reachedDeparture = false;
+        const int departureIndex = myCalibratorDepartIndex >= 0 ? myCalibratorDepartIndex
+                                   : (myCalibratorArrivalIndex >= 0 ? myHolder.getDepartEdge() : 0);
         if (myHolder.getNumberReroutes() > 0) {
             assert((int)myReplacedRoutes.size() <= myHolder.getNumberReroutes());
             for (int i = routesToSkip; i < (int)myReplacedRoutes.size(); i++) {
                 if (myReplacedRoutes[i].edge != nullptr) {
-                    int end = myReplacedRoutes[i].lastRouteIndex;
+                    const int end = myReplacedRoutes[i].lastRouteIndex;
+                    if (!reachedDeparture && departureIndex > 0) {
+                        start = MIN2(MAX2(start, departureIndex), end);
+                    }
                     numWritten += myReplacedRoutes[i].route->writeEdgeIDs(edgesD, start, end, myWriteInternal, myHolder.getVClass());
+                    reachedDeparture = true;
                 }
                 start = myReplacedRoutes[i].newRouteIndex;
             }
         }
-        numWritten += myCurrentRoute->writeEdgeIDs(edgesD, start, -1, myWriteInternal, myHolder.getVClass());
+        const int end = myCalibratorArrivalIndex >= 0 ? myCalibratorArrivalIndex + 1 : myCurrentRoute->size();
+        if (!reachedDeparture && departureIndex > 0) {
+            start = MIN2(MAX2(start, departureIndex), end - 1);
+        }
+        numWritten += myCurrentRoute->writeEdgeIDs(edgesD, start, end, myWriteInternal, myHolder.getVClass());
         std::string edgesS = edgesD.getString();
         edgesS.pop_back(); // remove last ' '
         os.writeAttr(SUMO_ATTR_EDGES, edgesS);
 
         if (mySaveExits) {
+            // If last-route output dropped an earlier part of the route, retain the exits on the written part.
+            const bool calibrated = myCalibratorDepartIndex >= 0 || myCalibratorArrivalIndex >= 0;
+            const int numExits = (int)myExits.size();
+            assert(calibrated || numWritten >= numExits);
+            const int firstExit = calibrated ? MAX2(0, numExits - numWritten) : 0;
             std::vector<std::string> exits;
-            for (SUMOTime t : myExits) {
-                exits.push_back(time2string(t));
+            for (int i = firstExit; i < numExits; ++i) {
+                exits.push_back(time2string(myExits[i]));
             }
-            assert(numWritten >= (int)myExits.size());
-            std::vector<std::string> missing(numWritten - (int)myExits.size(), "-1");
+            std::vector<std::string> missing(numWritten - (int)exits.size(), "-1");
             exits.insert(exits.end(), missing.begin(), missing.end());
             os.writeAttr(SUMO_ATTR_EXITTIMES, exits);
         }
@@ -380,6 +403,26 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
         tmp.speedFactor = myHolder.getChosenSpeedFactor();
     }
 
+    const bool calibratedArrival = myCalibratorArrivalIndex >= 0;
+    const int departureIndex = myCalibratorDepartIndex >= 0 ? myCalibratorDepartIndex
+                               : (calibratedArrival ? myHolder.getDepartEdge() : 0);
+    const bool calibratedDeparture = departureIndex > 0 || (myCalibratorDepartIndex >= 0
+                                     && (tmp.wasSet(VEHPARS_DEPARTEDGE_SET) || (MSGlobals::gUseMesoSim && myDepartPos > 0)));
+    if (calibratedDeparture) {
+        tmp.parametersSet &= ~VEHPARS_DEPARTEDGE_SET;
+        tmp.parametersSet |= VEHPARS_DEPARTPOS_SET;
+        tmp.departPosProcedure = DepartPosDefinition::GIVEN;
+        tmp.departPos = myDepartPos;
+    }
+    if (calibratedArrival) {
+        tmp.parametersSet &= ~(VEHPARS_ARRIVALEDGE_SET | VEHPARS_ARRIVALLANE_SET | VEHPARS_ARRIVALSPEED_SET | VEHPARS_ARRIVALPOSLAT_SET);
+        tmp.parametersSet |= VEHPARS_ARRIVALPOS_SET;
+        tmp.arrivalPosProcedure = ArrivalPosDefinition::GIVEN;
+        tmp.arrivalPos = myCalibratorArrivalPos;
+    } else if (calibratedDeparture && tmp.arrivalEdge >= 0) {
+        tmp.arrivalEdge = MAX2(0, tmp.arrivalEdge - departureIndex);
+    }
+
     const std::string typeID = myHolder.getVehicleType().getID() != DEFAULT_VTYPE_ID ? myHolder.getVehicleType().getID() : "";
     tmp.write(od, oc, SUMO_TAG_VEHICLE, typeID);
     if (hasArrived) {
@@ -388,11 +431,22 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     if (myRouteLength) {
         const bool includeInternalLengths = MSGlobals::gUsingInternalLanes && MSNet::getInstance()->hasInternalLinks();
         const double finalPos = hasArrived ? myHolder.getArrivalPos() : myHolder.getPositionOnLane();
-        const double routeLength = myHolder.getRoute().getDistanceBetween(myHolder.getDepartPos(), finalPos,
-                                   myHolder.getRoute().begin(), myHolder.getCurrentRouteEdge(), includeInternalLengths);
+        const MSRoute& route = myHolder.getRoute();
+        double routeLength;
+        if (calibratedArrival) {
+            routeLength = myCalibratorArrivalDistance;
+        } else if (calibratedDeparture) {
+            routeLength = myHolder.getOdometer();
+        } else {
+            routeLength = route.getDistanceBetween(myHolder.getDepartPos(), finalPos,
+                                                  route.begin(), myHolder.getCurrentRouteEdge(), includeInternalLengths);
+        }
         od.writeAttr("routeLength", routeLength);
     }
-    if (myDUAStyle) {
+    if ((myDUAStyle && (calibratedDeparture || calibratedArrival))
+            || (myLastRouteOnly && myCalibratorDepartIndex >= 0)) {
+        writeXMLRoute(od);
+    } else if (myDUAStyle) {
         const RandomDistributor<ConstMSRoutePtr>* const routeDist = MSRoute::distDictionary("!" + myHolder.getID());
         if (routeDist != nullptr) {
             const std::vector<ConstMSRoutePtr>& routes = routeDist->getVals();
@@ -465,7 +519,7 @@ MSDevice_Vehroutes::getRoute(int index) const {
 
 void
 MSDevice_Vehroutes::addRoute(const std::string& info) {
-    if (myMaxRoutes > 0) {
+    if (myMaxRoutes > 0 || myCalibratorDepartIndex >= 0) {
         //std::cout << SIMTIME << " " << getID() << " departed=" << myHolder.hasDeparted() << " lastIndex=" << myLastRouteIndex << " start=" << myHolder.getRoutePosition() << "\n";
         myReplacedRoutes.push_back(RouteReplaceInfo(
                                        myHolder.hasDeparted() ?  myHolder.getEdge() : nullptr,
@@ -473,7 +527,7 @@ MSDevice_Vehroutes::addRoute(const std::string& info) {
                                        myLastRouteIndex,
                                        myHolder.hasDeparted() ? myHolder.getRoutePosition() : 0,
                                        myCurrentValid));
-        if ((int)myReplacedRoutes.size() > myMaxRoutes) {
+        if (myMaxRoutes > 0 && (int)myReplacedRoutes.size() > myMaxRoutes) {
             myReplacedRoutes.erase(myReplacedRoutes.begin());
         }
     }
@@ -544,6 +598,15 @@ MSDevice_Vehroutes::writePendingOutput(const bool includeUnfinished) {
 
 
 void
+MSDevice_Vehroutes::calibratorDeparture(SUMOVehicle& vehicle) {
+    auto* const device = static_cast<MSDevice_Vehroutes*>(vehicle.getDevice(typeid(MSDevice_Vehroutes)));
+    if (device != nullptr) {
+        device->myCalibratorDepartIndex = vehicle.getRoutePosition();
+    }
+}
+
+
+void
 MSDevice_Vehroutes::registerTransportableDepart(SUMOTime depart) {
     myRouteInfos.departureCounts[depart]++;
 }
@@ -590,6 +653,9 @@ MSDevice_Vehroutes::saveState(OutputDevice& out) const {
         internals.push_back(toString(myReplacedRoutes[i].newRouteIndex));
         internals.push_back(toString(myReplacedRoutes[i].isValid));
     }
+    if (myCalibratorDepartIndex >= 0) {
+        internals.push_back(toString(myCalibratorDepartIndex));
+    }
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     if (mySaveExits && myExits.size() > 0) {
         out.writeAttr(SUMO_ATTR_EXITTIMES, myExits);
@@ -630,6 +696,10 @@ MSDevice_Vehroutes::loadState(const SUMOSAXAttributes& attrs) {
         if (route != nullptr) {
             myReplacedRoutes.push_back(RouteReplaceInfo(MSEdge::dictionary(edgeID), time, route, info, lastIndex, newIndex, myCurrentValid));
         }
+    }
+    int calibratorDepartIndex;
+    if (bis >> calibratorDepartIndex) {
+        myCalibratorDepartIndex = calibratorDepartIndex;
     }
     if (mySaveExits && attrs.hasAttribute(SUMO_ATTR_EXITTIMES)) {
         bool ok = true;

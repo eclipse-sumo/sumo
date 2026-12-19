@@ -22,6 +22,8 @@ options affecting this output are listed at
 
 ## Generated Output
 
+The final route starts where a calibrator inserted the vehicle and ends where a calibrator removed it. The export records the actual position for an adjusted endpoint.
+
 The generated file look like this:
 
 ```xml

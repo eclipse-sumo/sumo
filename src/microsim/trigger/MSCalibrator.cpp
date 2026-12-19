@@ -30,6 +30,7 @@
 #include <microsim/MSLane.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/output/MSRouteProbe.h>
 #include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/ToString.h>
@@ -477,6 +478,7 @@ MSCalibrator::execute(SUMOTime currentTime) {
             }
 #endif
             vehicle->resetRoutePosition(routeIndex, pars->departLaneProcedure);
+            MSDevice_Vehroutes::calibratorDeparture(*vehicle);
             bool success = false;
             try {
                 success = myEdge->insertVehicle(*vehicle, currentTime);
