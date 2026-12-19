@@ -39,13 +39,13 @@
 /* -------------------------------------------------------------------------
  * GUIMEInductLoop-methods
  * ----------------------------------------------------------------------- */
-GUIMEInductLoop::GUIMEInductLoop(const std::string& id, MESegment* s,
+GUIMEInductLoop::GUIMEInductLoop(const std::string& id, MESegment* s, const MSLane& lane,
                                  double position,
                                  const std::string name, const std::string& vTypes,
                                  const std::string& nextEdges,
                                  int detectPersons,
                                  bool /*show*/):
-    MEInductLoop(id, s, position, name, vTypes, nextEdges, detectPersons)
+    MEInductLoop(id, s, lane, position, name, vTypes, nextEdges, detectPersons)
 {}
 
 
@@ -64,7 +64,7 @@ GUIMEInductLoop::buildDetectorGUIRepresentation() {
 GUIMEInductLoop::MyWrapper::MyWrapper(GUIMEInductLoop& detector, double pos)
     : GUIDetectorWrapper(GLO_E1DETECTOR_ME, detector.getID(), GUIIconSubSys::getIcon(GUIIcon::E1)),
       myDetector(detector), myPosition(pos) {
-    const MSLane* lane = detector.mySegment->getEdge().getLanes()[0];
+    const MSLane* lane = detector.myLane == nullptr ? detector.getEdge().getLanes()[0] : detector.myLane;
     myFGPosition = lane->geometryPositionAtOffset(pos);
     myBoundary.add(myFGPosition.x() + (double) 5.5, myFGPosition.y() + (double) 5.5);
     myBoundary.add(myFGPosition.x() - (double) 5.5, myFGPosition.y() - (double) 5.5);
@@ -114,7 +114,7 @@ GUIMEInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
             */
     //
     ret->mkItem("position [m]", false, myPosition);
-    ret->mkItem("lane", false, myDetector.mySegment->getID());
+    ret->mkItem("lane", false, myDetector.myLane == nullptr ? myDetector.mySegment->getID() : myDetector.myLane->getID());
     // close building
     ret->closeBuilding();
     return ret;

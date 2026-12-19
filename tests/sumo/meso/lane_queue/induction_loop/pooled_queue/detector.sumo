@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T16:54:17.805317+00:00 by Eclipse SUMO sumo 1.29.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <time>
+        <end value="12"/>
+    </time>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
+    <interval begin="0.00" end="6.00" id="loop0" sampledSeconds="11.00" density="18.00" laneDensity="9.00" occupancy="4.50" waitingTime="0.00" timeLoss="2.99" speed="10.02" speedRelative="0.36" departed="3" arrived="0" entered="0" left="0" flow="649.12" distance="110.22"/>
+    <interval begin="0.00" end="6.00" id="loop1" sampledSeconds="11.00" density="18.00" laneDensity="9.00" occupancy="4.50" waitingTime="0.00" timeLoss="2.99" speed="10.02" speedRelative="0.36" departed="3" arrived="0" entered="0" left="0" flow="649.12" distance="110.22"/>
+    <interval begin="6.00" end="12.00" id="loop0" sampledSeconds="17.07" density="27.93" laneDensity="13.97" occupancy="6.98" waitingTime="0.00" timeLoss="5.10" speed="10.98" speedRelative="0.40" departed="0" arrived="0" entered="0" left="2" flow="1104.54" distance="187.55"/>
+    <interval begin="6.00" end="12.00" id="loop1" sampledSeconds="17.07" density="27.93" laneDensity="13.97" occupancy="6.98" waitingTime="0.00" timeLoss="5.10" speed="10.98" speedRelative="0.40" departed="0" arrived="0" entered="0" left="2" flow="1104.54" distance="187.55"/>
+</detector>
