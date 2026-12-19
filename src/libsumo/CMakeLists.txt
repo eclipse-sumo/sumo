@@ -182,6 +182,9 @@ if (SWIG_FOUND)
                 set_property(SOURCE libsumo.i PROPERTY GENERATED_COMPILE_OPTIONS "-Wno-strict-aliasing")
             endif()
             SWIG_ADD_LIBRARY(libsumojni LANGUAGE java SOURCES libsumo.i)
+            set_property(TARGET libsumojni APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+                "${CMAKE_SWIG_OUTDIR}"
+                "${CMAKE_CURRENT_BINARY_DIR}/src/main/java/org/eclipse/sumo/libsumo")
             target_link_libraries(libsumojni ${sumo_link_libraries})
             if (MVN_EXECUTABLE)
                 ADD_CUSTOM_COMMAND(TARGET libsumojni POST_BUILD
@@ -212,6 +215,7 @@ if (SWIG_FOUND)
             set_property(SOURCE libsumo.i PROPERTY GENERATED_COMPILE_OPTIONS "-Wno-strict-aliasing")
         endif()
         SWIG_ADD_LIBRARY(libsumocs LANGUAGE CSharp SOURCES libsumo.i)
+        set_property(TARGET libsumocs APPEND PROPERTY ADDITIONAL_CLEAN_FILES "${CMAKE_SWIG_OUTDIR}")
         target_link_libraries(libsumocs ${sumo_link_libraries})
         ADD_CUSTOM_COMMAND(TARGET libsumocs POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E tar "cf" "$<TARGET_FILE_DIR:libsumocs>/libsumocs-sources.zip" --format=zip "${CS_NAMESPACE}"
