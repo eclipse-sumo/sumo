@@ -116,6 +116,9 @@ public:
 
     const MSEdge* getEdge() const;
 
+    /// @brief return the edge in the route direction for an opposite-side stop
+    const MSEdge* getRouteEdge() const;
+
     /// @brief return flags as used by Vehicle::getStopState
     int getStateFlagsOld() const;
 

@@ -91,7 +91,8 @@ public:
     static MSStoppingPlace* getStoppingPlace(const std::string& id, const SumoXMLTag type);
 
     static SUMOVehicleParameter::Stop buildStopParameters(const std::string& edgeOrStoppingPlaceID,
-            double pos, int laneIndex, double startPos, int flags, double duration, double until);
+            double pos, int laneIndex, double startPos, int flags, double duration, double until,
+            bool allowOpposite = false);
 
     static TraCINextStopData buildStopData(const SUMOVehicleParameter::Stop& stopPar);
 
