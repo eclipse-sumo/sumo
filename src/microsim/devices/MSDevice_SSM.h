@@ -112,8 +112,11 @@ public:
         ENCOUNTER_TYPE_MERGING_PASSED = 19, //!< ENCOUNTER_TYPE_FOLLOWING_PASSED
         // Ego vehicle and foe are driving in opposite directions towards each other on the same lane (or sequence of consecutive lanes)
         ENCOUNTER_TYPE_ONCOMING = 20,
-        // Collision (currently unused, might be differentiated further)
-        ENCOUNTER_TYPE_COLLISION = 111 //!< ENCOUNTER_TYPE_COLLISION
+        // Collision without a more specific encounter geometry
+        ENCOUNTER_TYPE_COLLISION = 111,
+        ENCOUNTER_TYPE_COLLISION_FOLLOWING = 112,
+        ENCOUNTER_TYPE_COLLISION_MERGING = 113,
+        ENCOUNTER_TYPE_COLLISION_CROSSING = 114
     };
 
     static std::string encounterToString(EncounterType type) {
@@ -162,11 +165,24 @@ public:
                 return ("ONCOMING");
             case (ENCOUNTER_TYPE_COLLISION):
                 return ("COLLISION");
+            case (ENCOUNTER_TYPE_COLLISION_FOLLOWING):
+                return ("COLLISION_FOLLOWING");
+            case (ENCOUNTER_TYPE_COLLISION_MERGING):
+                return ("COLLISION_MERGING");
+            case (ENCOUNTER_TYPE_COLLISION_CROSSING):
+                return ("COLLISION_CROSSING");
         }
         return ("UNKNOWN");
     };
 
 private:
+    static bool isCollision(EncounterType type) {
+        return type >= ENCOUNTER_TYPE_COLLISION && type <= ENCOUNTER_TYPE_COLLISION_CROSSING;
+    }
+
+    /// @brief Retain the original encounter geometry when classifying an overlap.
+    static EncounterType getCollisionType(EncounterType type);
+
     /// @brief An encounter is an episode involving two vehicles,
     ///        which are closer to each other than some specified distance.
     class Encounter {
