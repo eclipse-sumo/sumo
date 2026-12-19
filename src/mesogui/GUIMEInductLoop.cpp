@@ -40,12 +40,12 @@
  * GUIMEInductLoop-methods
  * ----------------------------------------------------------------------- */
 GUIMEInductLoop::GUIMEInductLoop(const std::string& id, MESegment* s,
-                                 double position,
+                                 double position, double length,
                                  const std::string name, const std::string& vTypes,
                                  const std::string& nextEdges,
                                  int detectPersons,
                                  bool /*show*/):
-    MEInductLoop(id, s, position, name, vTypes, nextEdges, detectPersons)
+    MEInductLoop(id, s, position, length, name, vTypes, nextEdges, detectPersons)
 {}
 
 

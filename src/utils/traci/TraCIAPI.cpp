@@ -744,6 +744,11 @@ TraCIAPI::InductionLoopScope::getPosition(const std::string& loopID) const {
     return getDouble(libsumo::VAR_POSITION, loopID);
 }
 
+double
+TraCIAPI::InductionLoopScope::getLength(const std::string& loopID) const {
+    return getDouble(libsumo::VAR_LENGTH, loopID);
+}
+
 std::string
 TraCIAPI::InductionLoopScope::getLaneID(const std::string& loopID) const {
     return getString(libsumo::VAR_LANE_ID, loopID);

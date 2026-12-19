@@ -53,6 +53,12 @@ InductionLoop::getPosition(const std::string& loopID) {
 }
 
 
+double
+InductionLoop::getLength(const std::string& loopID) {
+    return Dom::getDouble(libsumo::VAR_LENGTH, loopID);
+}
+
+
 std::string
 InductionLoop::getLaneID(const std::string& loopID) {
     return Dom::getString(libsumo::VAR_LANE_ID, loopID);
