@@ -1,0 +1,4 @@
+<configuration>
+    <xodr_file value="None" type="string" help="file path of open drive file" category="input" required="true" positional="true"/>
+    <net_file value="None" type="string" help="file path of net file" category="input" required="true" positional="true"/>
+</configuration>
