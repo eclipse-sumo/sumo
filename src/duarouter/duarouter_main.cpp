@@ -253,7 +253,7 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
                 oc.getFloat("railway.max-train-length"),
                 oc.getFloat("weights.reversal-penalty"));
     }
-    RORouterProvider provider(router, new PedestrianRouter<ROEdge, ROLane, RONode, ROVehicle>(),
+    RORouterProvider provider(router, nullptr,
                               new ROIntermodalRouter(RONet::adaptIntermodalRouter, carWalk, taxiWait, routingAlgorithm),
                               railRouter);
     // process route definitions
