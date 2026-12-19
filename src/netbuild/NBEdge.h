@@ -613,6 +613,9 @@ public:
     /// @brief get length that will be assigned to the lanes in the final network
     double getFinalLength() const;
 
+    /// @brief Returns the uncut geometric edge length (before intersection clipping)
+    double getUncutLength() const;
+
     /** @brief Returns whether a length was set explicitly
      * @return Whether the edge's length was specified
      */
@@ -1873,6 +1876,13 @@ private:
 
     /// @brief An optional length to use (-1 if not valid)
     double myLoadedLength;
+
+    /// @brief Average length of uncut lane shapes computed in computeLaneShapes()
+    double myUncutLength = 0.;
+
+    /// @brief Whether the from- or to-node was replaced by a joined junction at a different position
+    bool myFromNodeJoined = false;
+    bool myToNodeJoined = false;
 
     /// @brief Information whether this is lies within a joined tls
     bool myAmInTLS;
