@@ -11,3 +11,6 @@ period
 
 # Testing error cases
 errors
+
+# Peak lane queues in full and partial time windows
+maximum_period

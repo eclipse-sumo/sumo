@@ -1,0 +1,2 @@
+Error: Options 'queue-output.max-period' and 'queue-output.aggregation' cannot be used together.
+Quitting (on error).

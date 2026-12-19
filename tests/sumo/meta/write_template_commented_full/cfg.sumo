@@ -207,6 +207,9 @@
         <!-- Save vehicle queues with the given period -->
         <queue-output.period value="-1" type="TIME"/>
 
+        <!-- Write each lane queue at its maximum length within the given period -->
+        <queue-output.max-period value="-1" type="TIME"/>
+
         <!-- Write aggregated queue length statistics (max, median, 95th percentile) per edge for the given period (e.g. a traffic light cycle) instead of per-timestep data -->
         <queue-output.aggregation value="-1" type="TIME"/>
 

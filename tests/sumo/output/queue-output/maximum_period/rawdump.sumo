@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<queue-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/queue_file.xsd">
+    <data timestep="0.00">
+        <lanes/>
+    </data>
+    <data timestep="51.00">
+        <lanes>
+            <lane id="4/1to3/1_0" queueing_time="10.00" queueing_length="33.41" queueing_length_experimental="33.41"/>
+        </lanes>
+    </data>
+    <data timestep="57.00">
+        <lanes>
+            <lane id="4/1to3/1_0" queueing_time="16.00" queueing_length="48.41" queueing_length_experimental="48.41"/>
+        </lanes>
+    </data>
+    <data timestep="81.00">
+        <lanes>
+            <lane id="4/1to3/1_0" queueing_time="37.00" queueing_length="48.41" queueing_length_experimental="48.41"/>
+        </lanes>
+    </data>
+</queue-export>
