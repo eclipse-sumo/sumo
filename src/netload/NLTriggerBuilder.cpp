@@ -681,21 +681,21 @@ NLTriggerBuilder::parseAndBuildCalibrator(MSNet& net, const SUMOSAXAttributes& a
             throw InvalidArgument("The routeProbe '" + routeProbe + "' to use within the calibrator '" + id + "' is not known.");
         }
     }
+    MSCalibrator* calibrator;
     if (MSGlobals::gUseMesoSim) {
         if (lane != nullptr && edge->getLanes().size() > 1) {
             WRITE_WARNING("Meso calibrator '" + id
                           + "' defined for lane '" + lane->getID()
                           + "' will collect data for all lanes of edge '" + edge->getID() + "'.");
         }
-        METriggeredCalibrator* trigger = buildMECalibrator(id, edge, pos, file, outfile, period, probe, invalidJamThreshold, vTypes);
-        if (file == "") {
-            trigger->registerParent(SUMO_TAG_CALIBRATOR, myHandler);
-        }
+        calibrator = buildMECalibrator(id, edge, pos, file, outfile, period, probe, invalidJamThreshold, vTypes);
     } else {
-        MSCalibrator* trigger = buildCalibrator(id, edge, lane, node, pos, file, outfile, period, probe, invalidJamThreshold, vTypes, local);
-        if (file == "") {
-            trigger->registerParent(SUMO_TAG_CALIBRATOR, myHandler);
-        }
+        calibrator = buildCalibrator(id, edge, lane, node, pos, file, outfile, period, probe, invalidJamThreshold, vTypes, local);
+    }
+    if (file.empty()) {
+        // The previous loader has returned control to NLHandler before the next calibrator starts.
+        myCalibratorLoader = calibrator->makeLoader();
+        myCalibratorLoader->registerParent(SUMO_TAG_CALIBRATOR, myHandler);
     }
 }
 
