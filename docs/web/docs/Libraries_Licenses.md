@@ -151,8 +151,8 @@ are distributed under GPL and are not part of the SUMO download.
 
 ### [JuPedSim](https://jupedsim.org/) - Pedestrian Simulator
 
-- Version: 1.3.0
-- [LGPL3+](https://www.gnu.org/licenses/lgpl-3.0)
+- Version: 1.4.3 in the [Linux and macOS dependency installer](https://github.com/eclipse-sumo/sumo/blob/main/build_config/install_dependencies.sh).
+- [LGPL-3.0-or-later](https://github.com/PedestrianDynamics/jupedsim/blob/v1.4.3/LICENSE)
 
 ## Data and Documentation
 
