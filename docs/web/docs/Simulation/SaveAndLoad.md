@@ -81,6 +81,8 @@ The second function faster (or much faster) than the first, depending on the siz
 
 # Details
 
+Checkpoints saved during a yellow signal preserve the preceding green priority for clearing the junction.
+
 Vehicles that have not yet departed are not included in the simulation
 state and must be loaded from input files. When loading vehicles from an
 input file that are already present in the simulation state, these

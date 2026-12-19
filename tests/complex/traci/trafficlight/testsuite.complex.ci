@@ -32,3 +32,6 @@ actuated_conditions
 
 # Overwrite signal program with TraCI-generated phases twice
 setLogic_repeated
+
+# Preserve precedence when conflicting green streams turn yellow
+yellow_clearance_priority
