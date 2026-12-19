@@ -513,7 +513,7 @@ MSRouteHandler::closeRoute(const bool mayBeDisconnected) {
                 myActiveRouteStops.back().jump = -1;
             }
         }
-        MSRoute* const route = new MSRoute(myActiveRouteID, myActiveRoute,
+        auto route = std::make_shared<MSRoute>(myActiveRouteID, myActiveRoute,
                                            myAmLoadingState ? myActiveRoutePermanent : myVehicleParameter == nullptr,
                                            myActiveRouteColor, myActiveRouteStops,
                                            myActiveRouteReplacedAtTime, myActiveRouteReplacedIndex);
@@ -521,7 +521,7 @@ MSRouteHandler::closeRoute(const bool mayBeDisconnected) {
         route->setCosts(myCurrentCosts);
         route->setReroute(mustReroute);
         myActiveRoute.clear();
-        ConstMSRoutePtr constRoute = std::shared_ptr<const MSRoute>(route);
+        ConstMSRoutePtr constRoute = std::move(route);
         if (!MSRoute::dictionary(myActiveRouteID, constRoute)) {
             if (!MSGlobals::gStateLoaded) {
                 if (myVehicleParameter != nullptr) {
