@@ -155,13 +155,19 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
     } else {
         parseEdges(attrs.getOpt<std::string>(SUMO_ATTR_FROM, myVehicleParameter->id.c_str(), ok), myActiveRoute, rid, ok);
     }
-    if (!attrs.hasAttribute(SUMO_ATTR_VIA) && !attrs.hasAttribute(SUMO_ATTR_VIALONLAT) && !attrs.hasAttribute(SUMO_ATTR_VIAXY)) {
+    const bool hasVia = attrs.hasAttribute(SUMO_ATTR_VIA) || attrs.hasAttribute(SUMO_ATTR_VIALONLAT) || attrs.hasAttribute(SUMO_ATTR_VIAXY);
+    const bool ignoreVia = RORouteDef::isUsingJTRR() && (tag == SUMO_TAG_FLOW || tag == SUMO_TAG_TRIP);
+    if (ignoreVia || !hasVia) {
         myInsertStopEdgesAt = (int)myActiveRoute.size();
     }
 
     // via-attributes
     ConstROEdgeVector viaEdges;
-    if (attrs.hasAttribute(SUMO_ATTR_VIAXY)) {
+    if (ignoreVia) {
+        if (hasVia || attrs.hasAttribute(SUMO_ATTR_VIAJUNCTIONS)) {
+            WRITE_WARNINGF(TL("Ignoring via waypoints for % '%' in jtrrouter."), element, myVehicleParameter->id);
+        }
+    } else if (attrs.hasAttribute(SUMO_ATTR_VIAXY)) {
         parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_VIAXY, myVehicleParameter->id.c_str(), ok), false, vClass, viaEdges, rid, false, ok);
     } else if (attrs.hasAttribute(SUMO_ATTR_VIALONLAT)) {
         parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_VIALONLAT, myVehicleParameter->id.c_str(), ok), true, vClass, viaEdges, rid, false, ok);

@@ -10,6 +10,9 @@ straight_only
 # straight only with sinks
 straight_only_sinks
 
+# Ignore via waypoints on flows and trips
+via_waypoints
+
 # straight only with sinks which are defined in defs
 straight_only_sinks_in_defs
 
