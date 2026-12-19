@@ -632,6 +632,10 @@ The following data is imported:
 - Public transport stops
 - Public transport lines that service these stops
 
+Netconvert uses the order of ways in a public transport route relation to infer the direction of travel along each way. List the ways in the order the vehicle travels them. [OSM bus route mapping](https://wiki.openstreetmap.org/wiki/Buses#Adding_streets_to_the_relation)
+
+Netconvert may grant the line's vehicle class access to an existing lane used by the route. For example, a reverse edge imported for bicycles from `oneway:bicycle=no` may also allow buses when the mapped bus route uses that direction.
+
 Public transport schedules which are needed to make use of the above data
 are generated with a user-defined service period based on a simulation
 of the lines.
