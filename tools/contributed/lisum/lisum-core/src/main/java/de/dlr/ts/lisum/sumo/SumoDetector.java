@@ -42,7 +42,7 @@ class SumoDetector {
      * @param name
      * @param conn
      */
-    public SumoDetector(String name /*, VehicleTypes vehicleTypes*/, SumoTraciConnection conn) {
+    public SumoDetector(String name, SumoTraciConnection conn) {
         this.conn = conn;
         this.name = name;
     }

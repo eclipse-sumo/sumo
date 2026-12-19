@@ -23,7 +23,6 @@ import de.dlr.ts.commons.logger.DLRLogger;
 //import de.dlr.ts.lisum.GlobalConfig;
 import de.dlr.ts.lisum.interfaces.DetectorInterface;
 import de.dlr.ts.lisum.simulation.LisumSimulation;
-import de.dlr.ts.lisum.simulation.VehicleTypes;
 import de.tudresden.sumo.cmd.Inductionloop;
 import de.tudresden.sumo.cmd.Simulation;
 import de.tudresden.sumo.cmd.Trafficlight;
@@ -47,7 +46,6 @@ public class Sumo {
     private LisumSimulation lisumSimulation;
     private SumoControlUnits sumoControlUnits;
     private SumoDetectors sumoDetectors;
-    private VehicleTypes vehicleTypes;
     private long vehiclesCount;
     private long stepsPerSecond = 0L;
     private final String sumoExec;
@@ -73,9 +71,6 @@ public class Sumo {
     public void initBeforePlay() {
         sumoControlUnits = new SumoControlUnits();
         sumoControlUnits.load(lisumSimulation.getSimulationFiles().getSumoNetFile());
-
-        vehicleTypes = new VehicleTypes();
-        vehicleTypes.load(lisumSimulation.getSimulationFiles().getSumoRouFile());
     }
 
     /**
