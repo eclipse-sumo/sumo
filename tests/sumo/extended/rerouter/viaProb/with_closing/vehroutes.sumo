@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.0" depart="5.00" arrival="196.00">
+    <vehicle id="b.0" depart="5.00" arrival="194.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -74,7 +74,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.1" depart="35.00" arrival="226.00">
+    <vehicle id="b.1" depart="35.00" arrival="224.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -85,7 +85,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.2" depart="65.00" arrival="256.00">
+    <vehicle id="b.2" depart="65.00" arrival="254.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -96,7 +96,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.3" depart="95.00" arrival="286.00">
+    <vehicle id="b.3" depart="95.00" arrival="284.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -107,7 +107,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.4" depart="125.00" arrival="316.00">
+    <vehicle id="b.4" depart="125.00" arrival="314.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -118,7 +118,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.5" depart="155.00" arrival="346.00">
+    <vehicle id="b.5" depart="155.00" arrival="344.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -129,7 +129,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.6" depart="185.00" arrival="376.00">
+    <vehicle id="b.6" depart="185.00" arrival="374.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
@@ -140,15 +140,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="b.7" depart="215.00" arrival="406.00">
+    <vehicle id="b.7" depart="215.00" arrival="404.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
-    <vehicle id="b.8" depart="245.00" arrival="436.00">
+    <vehicle id="b.8" depart="245.00" arrival="434.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 
-    <vehicle id="b.9" depart="275.00" arrival="466.00">
+    <vehicle id="b.9" depart="275.00" arrival="464.00">
         <route edges="beg beg2left left left2end end"/>
     </vehicle>
 

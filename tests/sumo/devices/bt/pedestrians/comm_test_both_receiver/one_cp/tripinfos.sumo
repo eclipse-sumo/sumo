@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <personinfo id="right" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="2596.00" waitingTime="0.00" timeLoss="256.00" traveltime="2596.00">
         <walk depart="0.00" departPos="0.00" arrival="2596.00" arrivalPos="250.00" duration="2596.00" routeLength="3250.00" timeLoss="256.00" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="left" depart="3.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="2609.00" waitingTime="0.00" timeLoss="260.10" traveltime="2609.00">
-        <walk depart="3.00" departPos="0.00" arrival="2612.00" arrivalPos="250.00" duration="2609.00" routeLength="3262.36" timeLoss="260.10" maxSpeed="1.39" waitingTime="0.00"/>
+    <personinfo id="left" depart="3.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="2600.00" waitingTime="0.00" timeLoss="260.00" traveltime="2600.00">
+        <walk depart="3.00" departPos="0.00" arrival="2603.00" arrivalPos="250.00" duration="2600.00" routeLength="3250.00" timeLoss="260.00" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>

@@ -52,7 +52,7 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="beg beg2left left left2end end rend"/>
     </vehicle>
 
-    <vehicle id="insertedWhileClosed" depart="60.00" arrival="259.00">
+    <vehicle id="insertedWhileClosed" depart="60.00" arrival="258.00">
         <route edges="beg beg2left left left2end end rend"/>
     </vehicle>
 
