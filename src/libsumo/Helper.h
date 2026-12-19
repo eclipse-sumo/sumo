@@ -61,6 +61,9 @@ public:
 
     static void handleSubscriptions(const SUMOTime t);
 
+    /// @brief Whether the subscription only reads parameters of a flow that remains active.
+    static bool hasActiveVehicleFlowSubscription(const Subscription& s);
+
     static bool needNewSubscription(libsumo::Subscription& s, std::vector<Subscription>& subscriptions, libsumo::Subscription*& modifiedSubscription);
     static std::vector<Subscription>::iterator eraseSubscription(std::vector<Subscription>& subscriptions,
             std::vector<Subscription>::iterator position, Subscription*& lastContextSubscription);
