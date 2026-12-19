@@ -9,3 +9,12 @@ split_containers
 
 # split a train into two parts. Containers must end up in the correct part without loading/unloading delay. This must even work when the split-off part doesn't have a stop.
 split_containers_noStop
+
+# join two train parts and adapt personCapacity, containerCapacity, and mass
+join_properties
+
+# join front train part to rear part and adapt personCapacity, containerCapacity, and mass
+join_front_properties
+
+# split a train into two parts and adapt personCapacity, containerCapacity, and mass
+split_properties

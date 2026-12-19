@@ -125,6 +125,7 @@ MSDevice_Transportable::transferAtSplitOrJoin(MSBaseVehicle* otherVeh) {
             if (stage->canLeaveVehicle(t, myHolder, stop, true)) {
                 MSStageDriving* const stage2 = dynamic_cast<MSStageDriving*>(t->getNextStage(1));
                 if (stage2 && stage2->isWaitingFor(otherVeh)) {
+                    myHolder.removeTransportableMass(t);
                     auto locker = myHolder.getScopeLock();
                     it = myTransportables.erase(it);
                     // proceeding registers t as waiting on edge
