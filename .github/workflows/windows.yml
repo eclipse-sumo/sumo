@@ -140,7 +140,7 @@ jobs:
       run: |
         7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . \
           -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies' \
-          -x'!docs/web/docs/images'
+          -xr'!.sccache' -x'!docs/web/docs/images'
 
     - name: Uploading build for test jobs
       uses: actions/upload-artifact@v7
