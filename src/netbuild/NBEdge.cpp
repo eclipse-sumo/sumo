@@ -911,13 +911,33 @@ NBEdge::cutAtIntersection(const PositionVector& old) const {
 #endif
             } else {
                 const double midpoint = shape.length() / 2;
-                // cut to size and reverse
-                shape = shape.getSubpart(midpoint - POSITION_EPS, midpoint + POSITION_EPS);
-                if (shape.length() < POSITION_EPS) {
-                    assert(false);
-                    // the shape has a sharp turn near the midpoint
+                const double originalLength = old.length2D();
+                const double originalOffset = old.nearest_offset_to_point2D(shape.positionAtOffset(midpoint), false);
+                const bool nearStart = originalOffset < POSITION_EPS;
+                const NBNode* endpoint = nearStart ? myFrom : myTo;
+                const NBNode* otherEndpoint = nearStart ? myTo : myFrom;
+                const auto connectsOtherEndpoint = [otherEndpoint](const NBEdge * const edge) {
+                    return edge->getFromNode() == otherEndpoint || edge->getToNode() == otherEndpoint;
+                };
+                if (isBikepath(getPermissions())
+                        && (nearStart || originalOffset > originalLength - POSITION_EPS)
+                        && std::all_of(endpoint->getEdges().begin(), endpoint->getEdges().end(), connectsOtherEndpoint)) {
+                    // Keep the cycle path at its mapped dead end when the junction overlaps it.
+                    if (originalLength <= 2 * POSITION_EPS) {
+                        shape = old;
+                    } else {
+                        const double begin = nearStart ? 0 : originalLength - 2 * POSITION_EPS;
+                        shape = old.getSubpart2D(begin, begin + 2 * POSITION_EPS);
+                    }
+                } else {
+                    // cut to size and reverse
+                    shape = shape.getSubpart(midpoint - POSITION_EPS, midpoint + POSITION_EPS);
+                    if (shape.length() < POSITION_EPS) {
+                        assert(false);
+                        // the shape has a sharp turn near the midpoint
+                    }
+                    shape = shape.reverse();
                 }
-                shape = shape.reverse();
 #ifdef DEBUG_CUT_LANES
                 if (DEBUGCOND) {
                     std::cout << getID() << " fallBackReversed2=" << shape << " mid=" << midpoint << "\n";
