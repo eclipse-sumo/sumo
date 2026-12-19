@@ -1,0 +1,3 @@
+Warning: Vehicle 'numeric' is not allowed to stop on lane '3fi_0'.
+Warning: stop for vehicle 'recovered' on lane '3fi_0' is not downstream the current route.
+Warning: stop for vehicle 'ordered' on lane '3fi_0' is not downstream the current route.

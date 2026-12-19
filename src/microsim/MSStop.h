@@ -63,6 +63,8 @@ public:
     MSStoppingPlace* overheadWireSegment = nullptr;
     /// @brief The stop parameter
     const SUMOVehicleParameter::Stop pars;
+    /// @brief Input order of a vehicle stop, zero for route stops, or -1 for dynamic stops
+    int declarationOrder = -1;
     /// @brief The stopping duration
     SUMOTime duration = -1;
     /// @brief whether an arriving person lets the vehicle continue
