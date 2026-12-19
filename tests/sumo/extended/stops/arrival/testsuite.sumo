@@ -10,6 +10,9 @@ premature_slowDown_limit
 # vehicle slows down to match scheduled arrival
 premature_slowDown_longDistance
 
+# the final-lane arrival estimate keeps scheduled slowing active during approach
+premature_slowdown_final_lane
+
 # vehicle arrives ahead of time
 premature_flexArrival
 

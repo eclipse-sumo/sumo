@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T05:30:28.140931+00:00 by Eclipse SUMO sumo v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="speed,arrivalDelay"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="train" speed="33.00" arrivalDelay="-20.91"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="train" speed="31.92" arrivalDelay="-20.81"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="train" speed="30.83" arrivalDelay="-20.53"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="train" speed="29.76" arrivalDelay="-20.08"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="train" speed="28.68" arrivalDelay="-19.45"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="train" speed="27.61" arrivalDelay="-18.66"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="train" speed="26.55" arrivalDelay="-17.70"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="train" speed="25.48" arrivalDelay="-16.57"/>
+    </timestep>
+    <timestep time="8.00">
+        <vehicle id="train" speed="24.42" arrivalDelay="-15.28"/>
+    </timestep>
+    <timestep time="9.00">
+        <vehicle id="train" speed="23.36" arrivalDelay="-13.82"/>
+    </timestep>
+    <timestep time="10.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-13.11"/>
+    </timestep>
+    <timestep time="11.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-12.80"/>
+    </timestep>
+    <timestep time="12.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-12.50"/>
+    </timestep>
+    <timestep time="13.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-12.20"/>
+    </timestep>
+    <timestep time="14.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-11.90"/>
+    </timestep>
+    <timestep time="15.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-11.59"/>
+    </timestep>
+    <timestep time="16.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-11.30"/>
+    </timestep>
+    <timestep time="17.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-11.00"/>
+    </timestep>
+    <timestep time="18.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-10.71"/>
+    </timestep>
+    <timestep time="19.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-10.42"/>
+    </timestep>
+    <timestep time="20.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-10.13"/>
+    </timestep>
+    <timestep time="21.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-9.85"/>
+    </timestep>
+    <timestep time="22.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-9.57"/>
+    </timestep>
+    <timestep time="23.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-9.29"/>
+    </timestep>
+    <timestep time="24.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-9.02"/>
+    </timestep>
+    <timestep time="25.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-8.75"/>
+    </timestep>
+    <timestep time="26.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-8.48"/>
+    </timestep>
+    <timestep time="27.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-8.22"/>
+    </timestep>
+    <timestep time="28.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-7.96"/>
+    </timestep>
+    <timestep time="29.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-7.70"/>
+    </timestep>
+    <timestep time="30.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-7.45"/>
+    </timestep>
+    <timestep time="31.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-7.20"/>
+    </timestep>
+    <timestep time="32.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-6.96"/>
+    </timestep>
+    <timestep time="33.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-6.71"/>
+    </timestep>
+    <timestep time="34.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-6.48"/>
+    </timestep>
+    <timestep time="35.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-6.24"/>
+    </timestep>
+    <timestep time="36.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-6.01"/>
+    </timestep>
+    <timestep time="37.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-5.79"/>
+    </timestep>
+    <timestep time="38.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-5.56"/>
+    </timestep>
+    <timestep time="39.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-5.35"/>
+    </timestep>
+    <timestep time="40.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-5.13"/>
+    </timestep>
+    <timestep time="41.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-4.92"/>
+    </timestep>
+    <timestep time="42.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-4.72"/>
+    </timestep>
+    <timestep time="43.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-4.52"/>
+    </timestep>
+    <timestep time="44.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-4.32"/>
+    </timestep>
+    <timestep time="45.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-4.13"/>
+    </timestep>
+    <timestep time="46.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-3.94"/>
+    </timestep>
+    <timestep time="47.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-3.76"/>
+    </timestep>
+    <timestep time="48.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-3.59"/>
+    </timestep>
+    <timestep time="49.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-3.41"/>
+    </timestep>
+    <timestep time="50.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-3.25"/>
+    </timestep>
+    <timestep time="51.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-3.08"/>
+    </timestep>
+    <timestep time="52.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.93"/>
+    </timestep>
+    <timestep time="53.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.77"/>
+    </timestep>
+    <timestep time="54.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.63"/>
+    </timestep>
+    <timestep time="55.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.49"/>
+    </timestep>
+    <timestep time="56.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.35"/>
+    </timestep>
+    <timestep time="57.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.22"/>
+    </timestep>
+    <timestep time="58.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-2.10"/>
+    </timestep>
+    <timestep time="59.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.98"/>
+    </timestep>
+    <timestep time="60.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.87"/>
+    </timestep>
+    <timestep time="61.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.76"/>
+    </timestep>
+    <timestep time="62.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.66"/>
+    </timestep>
+    <timestep time="63.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.57"/>
+    </timestep>
+    <timestep time="64.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.48"/>
+    </timestep>
+    <timestep time="65.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.40"/>
+    </timestep>
+    <timestep time="66.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.33"/>
+    </timestep>
+    <timestep time="67.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.26"/>
+    </timestep>
+    <timestep time="68.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.20"/>
+    </timestep>
+    <timestep time="69.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.15"/>
+    </timestep>
+    <timestep time="70.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.10"/>
+    </timestep>
+    <timestep time="71.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.07"/>
+    </timestep>
+    <timestep time="72.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.04"/>
+    </timestep>
+    <timestep time="73.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.02"/>
+    </timestep>
+    <timestep time="74.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.00"/>
+    </timestep>
+    <timestep time="75.00">
+        <vehicle id="train" speed="23.02" arrivalDelay="-1.93"/>
+    </timestep>
+    <timestep time="76.00">
+        <vehicle id="train" speed="22.50" arrivalDelay="-5.22"/>
+    </timestep>
+    <timestep time="77.00">
+        <vehicle id="train" speed="21.50" arrivalDelay="-5.11"/>
+    </timestep>
+    <timestep time="78.00">
+        <vehicle id="train" speed="20.50" arrivalDelay="-5.00"/>
+    </timestep>
+    <timestep time="79.00">
+        <vehicle id="train" speed="19.50" arrivalDelay="-4.89"/>
+    </timestep>
+    <timestep time="80.00">
+        <vehicle id="train" speed="18.50" arrivalDelay="-4.77"/>
+    </timestep>
+    <timestep time="81.00">
+        <vehicle id="train" speed="17.50" arrivalDelay="-4.65"/>
+    </timestep>
+    <timestep time="82.00">
+        <vehicle id="train" speed="16.50" arrivalDelay="-4.53"/>
+    </timestep>
+    <timestep time="83.00">
+        <vehicle id="train" speed="15.50" arrivalDelay="-4.41"/>
+    </timestep>
+    <timestep time="84.00">
+        <vehicle id="train" speed="14.50" arrivalDelay="-4.27"/>
+    </timestep>
+    <timestep time="85.00">
+        <vehicle id="train" speed="13.50" arrivalDelay="-4.14"/>
+    </timestep>
+    <timestep time="86.00">
+        <vehicle id="train" speed="12.50" arrivalDelay="-4.00"/>
+    </timestep>
+    <timestep time="87.00">
+        <vehicle id="train" speed="11.50" arrivalDelay="-3.85"/>
+    </timestep>
+    <timestep time="88.00">
+        <vehicle id="train" speed="10.50" arrivalDelay="-3.70"/>
+    </timestep>
+    <timestep time="89.00">
+        <vehicle id="train" speed="9.50" arrivalDelay="-3.54"/>
+    </timestep>
+    <timestep time="90.00">
+        <vehicle id="train" speed="8.50" arrivalDelay="-3.37"/>
+    </timestep>
+    <timestep time="91.00">
+        <vehicle id="train" speed="7.50" arrivalDelay="-3.19"/>
+    </timestep>
+    <timestep time="92.00">
+        <vehicle id="train" speed="6.50" arrivalDelay="-3.00"/>
+    </timestep>
+    <timestep time="93.00">
+        <vehicle id="train" speed="5.50" arrivalDelay="-2.79"/>
+    </timestep>
+    <timestep time="94.00">
+        <vehicle id="train" speed="4.50" arrivalDelay="-2.56"/>
+    </timestep>
+    <timestep time="95.00">
+        <vehicle id="train" speed="3.50" arrivalDelay="-2.30"/>
+    </timestep>
+    <timestep time="96.00">
+        <vehicle id="train" speed="2.50" arrivalDelay="-2.00"/>
+    </timestep>
+    <timestep time="97.00">
+        <vehicle id="train" speed="1.50" arrivalDelay="-1.62"/>
+    </timestep>
+    <timestep time="98.00">
+        <vehicle id="train" speed="0.50" arrivalDelay="-0.75"/>
+    </timestep>
+    <timestep time="99.00">
+        <vehicle id="train" speed="0.00" arrivalDelay="0.00"/>
+    </timestep>
+    <timestep time="100.00"/>
+</fcd-export>
