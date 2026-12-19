@@ -75,6 +75,18 @@ and click on artifacts where a bin.zip should be available.
 | sumo    | macOS x64 clang     | 00:00         | 3h                 |
 | sumo    | macOS ARM clang     | 00:00         | 5h                 |
 
+## Static analysis and coverage
+
+The scheduled and manually started Linux workflows capture compiler commands from a full GCC build for SonarQube Cloud. Use the dashboard to inspect C++ and Python analysis results. Use the nightly LCOV report to see which lines and functions the tests execute. [Linux workflow]({{Source}}.github/workflows/linux.yml) | [SonarQube dashboard](https://sonarcloud.io/dashboard?id=org.eclipse.sumo) | [LCOV report](https://sumo.dlr.de/daily/lcov/html/)
+
+The alternatives cover these parts of the workflow.
+
+- Code Climate Quality moved to Qlty. Qlty can run Ruff and Flake8 on Python. Its C/C++ plug-in list covers dependency scanning. Build-aware C++ source checks would use an additional analyzer. [Qlty migration guide](https://docs.qlty.sh/migration/overview) | [Qlty tool catalog](https://github.com/qltysh/qlty)
+- Codecov can use LCOV to show which changed lines a pull request tests. Compare the same build configuration and test selection at base and head. SUMO's nightly report supplies a snapshot. Patch reporting would also require coverage from the PR head. [Codecov patch and project coverage](https://docs.codecov.com/docs/coverage-percentages) | [Comparable coverage reports](https://docs.codecov.com/docs/unexpected-coverage-changes)
+- Codacy supports Cppcheck for C++ and Pylint for Python. Clang-Tidy runs as a client-side check. These analyzers would add their own rules for languages that SonarQube already covers for SUMO. [Codacy supported tools](https://docs.codacy.com/getting-started/supported-languages-and-tools/)
+
+The existing workflow supplies build-aware analysis and a nightly coverage report. The clearest additional capability is coverage reporting for changed lines in a pull request.
+
 ## Scenario tests
 
 - "scenario" refers to the internal tests available at
