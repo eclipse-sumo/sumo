@@ -39,6 +39,9 @@ class AGBusLine {
 public:
     AGBusLine(std::string lineNr) :
         lineNumber(lineNr) {};
+    const std::string& getID() const {
+        return lineNumber;
+    }
     void setMaxTripTime(int time);
     void setBusNames();
     int nbrBuses();

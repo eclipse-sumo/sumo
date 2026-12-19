@@ -1,0 +1,53 @@
+first completed in getStreet() of City: Consolidation of data not needed in ActivityGen any more
+--> work position:
+  |-> in city: 26
+  |-> out city: 4
+  |-> in+out city: 30
+--> population:
+  |-> city households: 12
+  |-> city people: 24
+    |-> city single: 6 / (in) couple: 12
+    |-> city adults: 18
+      |-> estimation: 18
+      |-> retired: 3
+    |-> city children: 6
+      |-> estimation: 6
+  |-> working people: 21
+    |-> working people in city: 17
+    |-> working people from outside: 4
+no problem during bus line trip generation...
+after public transportation: 4
+no problem during households' trips generation...
+after household activities: 44
+no problem during in/out traffic generation...
+after incoming/outgoing traffic: 52
+Before Random traffic generation (days are still entire):
+- Total number of trips: 86
+- Total daily trips: 34
+- Total one-day trips: 18
+added uniform random trips: 36
+no problem during random traffic generation...
+after random traffic: 88
+total trips generated: 88
+total trips finally taken: 65
+...sorted by departure time.
+
+first real trip: 1, 0:33:3
+last real trip: 1, 23:55:43
+histogram[ hour 0 ] = 1
+histogram[ hour 2 ] = 1
+histogram[ hour 3 ] = 3
+histogram[ hour 4 ] = 1
+histogram[ hour 7 ] = 1
+histogram[ hour 8 ] = 16
+histogram[ hour 9 ] = 6
+histogram[ hour 14 ] = 1
+histogram[ hour 15 ] = 2
+histogram[ hour 16 ] = 3
+histogram[ hour 17 ] = 7
+histogram[ hour 18 ] = 8
+histogram[ hour 19 ] = 2
+histogram[ hour 21 ] = 2
+histogram[ hour 22 ] = 3
+histogram[ hour 23 ] = 8
+Success.
