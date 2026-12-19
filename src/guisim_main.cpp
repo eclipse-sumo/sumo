@@ -31,6 +31,7 @@
 #include <iostream>
 #include <microsim/MSFrame.h>
 #include <microsim/MSNet.h>
+#include <utils/foxtools/MFXUtils.h>
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
@@ -90,7 +91,7 @@ main(int argc, char** argv) {
         application.addSignal(SIGINT, window, MID_HOTKEY_CTRL_Q_CLOSE);
         application.create();
         // Load configuration given on command line
-        if (argc > 1) {
+        if (!MFXUtils::onlyWindowGeometryOptions(argc, argv)) {
             window->loadOnStartup();
         }
         // Run
