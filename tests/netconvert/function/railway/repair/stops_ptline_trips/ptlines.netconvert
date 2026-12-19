@@ -56,7 +56,7 @@ SPDX-License-Identifier: EPL-2.0
 <ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
     <ptLine id="light_rail_S46:0" name="Testline" line="S46:0" type="light_rail" vClass="rail_urban" completeness="0.50">
         <route edges="c a"/>
-        <busStop id="-stopC" name="Kolonnenbrücke"/>
-        <busStop id="-stopA" name="Dudenstraße"/>
+        <busStop id="stopC" name="Kolonnenbrücke"/>
+        <busStop id="stopA" name="Dudenstraße"/>
     </ptLine>
 </ptLines>

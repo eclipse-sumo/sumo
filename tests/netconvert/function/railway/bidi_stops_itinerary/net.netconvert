@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T01:02:49.005995+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+        <ptstop-files value="input_ptstops.xml"/>
+        <ptline-files value="input_ptlines.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <ptstop-output value="additional.xml"/>
+        <ptline-output value="ptlines.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,100.00" origBoundary="0.00,0.00,200.00,100.00" projParameter="!"/>
+
+    <edge id="-e1" from="b" to="a" priority="-1" spreadType="center" bidi="e1">
+        <lane id="-e1_0" index="0" allow="rail" speed="30.00" length="141.42" shape="98.87,98.87 3.79,3.79"/>
+    </edge>
+    <edge id="-e2" from="c" to="b" priority="-1" spreadType="center" bidi="e2">
+        <lane id="-e2_0" index="0" allow="rail" speed="30.00" length="141.42" shape="196.21,3.79 101.13,98.87"/>
+    </edge>
+    <edge id="ac" from="a" to="c" priority="-1" spreadType="center">
+        <lane id="ac_0" index="0" allow="rail" speed="30.00" length="200.00" shape="5.36,0.00 194.64,0.00"/>
+    </edge>
+    <edge id="e1" from="a" to="b" priority="-1" spreadType="center" bidi="-e1">
+        <lane id="e1_0" index="0" allow="rail" speed="1.00" length="141.42" shape="3.79,3.79 98.87,98.87"/>
+    </edge>
+    <edge id="e2" from="b" to="c" priority="-1" spreadType="center" bidi="-e2">
+        <lane id="e2_0" index="0" allow="rail" speed="1.00" length="141.42" shape="101.13,98.87 196.21,3.79"/>
+    </edge>
+
+    <junction id="a" type="priority" x="0.00" y="0.00" incLanes="-e1_0" intLanes="" shape="2.66,4.92 4.92,2.66 4.50,2.07 4.50,1.87 4.65,1.72 4.93,1.63 5.36,1.60 5.36,-1.60 2.73,-1.42 0.96,-0.88 0.07,0.03 0.06,1.30 0.92,2.93">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="b" type="priority" x="100.00" y="100.00" incLanes="-e2_0 e1_0" intLanes="" shape="102.26,100.00 100.00,97.74 97.74,100.00 99.25,101.01 100.00,101.13 100.75,101.01 101.51,100.63">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="c" type="priority" x="200.00" y="0.00" incLanes="ac_0 e2_0" intLanes="" shape="194.64,-1.60 194.64,1.60 195.35,1.72 195.50,1.87 195.50,2.07 195.36,2.34 195.08,2.66 197.34,4.92 199.08,2.93 199.94,1.30 199.93,0.03 199.04,-0.88 197.27,-1.42">
+        <request index="0" response="00" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+
+    <connection from="-e1" to="ac" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="-e1" to="e1" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="-e2" to="-e1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="ac" to="-e2" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="e1" to="e2" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="e2" to="-e2" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>
