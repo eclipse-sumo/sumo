@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<network version="100">
+    <links>
+        <link no="1" name="WestApproach" linkBehavType="1" surch1="0.0" surch2="0.0">
+            <lanes>
+                <lane width="3.50"/>
+            </lanes>
+            <geometry>
+                <linkPolyPts>
+                    <linkPolyPoint x="0.0" y="0.0" zOffset="0.0"/>
+                    <linkPolyPoint x="25.0" y="0.0" z=""/>
+                    <linkPolyPoint x="50.0" y="0.0"/>
+                </linkPolyPts>
+            </geometry>
+        </link>
+        <link no="2" name="NorthRamp" linkBehavType="1" surch1="0.0" surch2="0.0">
+            <lanes>
+                <lane width="3.50"/>
+            </lanes>
+            <geometry>
+                <linkPolyPts>
+                    <linkPolyPoint x="55.0" y="5.0" z="0.0"/>
+                    <linkPolyPoint x="55.0" y="30.0" z="2.5"/>
+                    <linkPolyPoint x="55.0" y="60.0" z="5.0"/>
+                </linkPolyPts>
+            </geometry>
+        </link>
+        <link no="10001" linkBehavType="1" surch1="0.0" surch2="0.0">
+            <lanes>
+                <lane width="3.50"/>
+            </lanes>
+            <fromLinkEndPt lane="1 1" pos="50.0"/>
+            <toLinkEndPt lane="2 1" pos="0.0"/>
+            <geometry>
+                <linkPolyPts>
+                    <linkPolyPoint x="50.0" y="0.0" z="0.0"/>
+                    <linkPolyPoint x="53.5" y="1.5"/>
+                    <linkPolyPoint x="55.0" y="5.0" z="0.0"/>
+                </linkPolyPts>
+            </geometry>
+        </link>
+    </links>
+</network>
