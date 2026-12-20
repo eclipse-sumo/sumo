@@ -163,6 +163,8 @@ if (GNU_COMPILER OR CLANG_COMPILER)
     if (GNU_COMPILER)
         # see https://stackoverflow.com/questions/23499909/adjust-variable-tracking-assignment-length
         add_compile_options(--param=max-vartrack-size=5000000)
+        # false positives from inlined std::vector code (e.g. in MSLane.cpp and the SWIG wrappers)
+        add_compile_options(-Wno-free-nonheap-object)
         if (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 9.9 AND CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
             # see the last bulletpoint about ABI at https://gcc.gnu.org/gcc-10/changes.html#cxx
             add_compile_options(-Wno-psabi)
@@ -182,6 +184,10 @@ if (GNU_COMPILER OR CLANG_COMPILER)
     endif ()
 elseif (MSVC)
     add_compile_options(/Wall)
+    if (MSVC_VERSION LESS 1920)
+        # VS 2017: hide warnings caused by the standard library headers, which flood the CI log
+        add_compile_options(/wd4571 /wd4774 /wd4619 /wd4625 /wd4626 /wd5026 /wd5027)
+    endif ()
     # enabling /WX is not possible due to warnings in external headers
     if (CMAKE_BUILD_TYPE STREQUAL "Debug")
         # netedit hits the 4GB limit with incremental linking
@@ -420,6 +426,7 @@ if (SUMO_LIBRARIES AND WIN32)
                              "${SUMO_LIBRARIES}/dependencies/compression/minizip-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/compression/zlib-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/pcre2-*/bin/pcre2-8*.dll"
+                             "${GEOS_PATH}/bin/*.dll"  # GDAL depends on geos_c
                              "${GDAL_PATH}/bin/gdal*.exe"  # for tileGet.py
                              )
         list(APPEND SUMO_LIBRARIES_DLL ${_GDAL_DLLS})
