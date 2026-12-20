@@ -40,6 +40,10 @@ Input Options:
   --itsumo-files FILE                  Read ITSUMO-net from FILE
   --heightmap.shapefiles FILE          Read heightmap from ArcGIS shapefile
   --heightmap.geotiff FILE             Read heightmap from GeoTIFF
+  -q, --plain-input-prefix STR         Read plain XML input files
+                                        PREFIX.nod.xml, PREFIX.edg.xml,
+                                        PREFIX.con.xml, PREFIX.tll.xml and
+                                        PREFIX.typ.xml
 
 Output Options:
   --write-license                      Include license info into every output
@@ -746,6 +750,7 @@ Report Options:
   -W, --no-warnings                    Disables output of warnings
   --aggregate-warnings INT             Aggregate warnings of the same type
                                         whenever more than INT occur
+  --create-folders                     Create missing output directories
   -l, --log FILE                       Writes all messages to FILE (implies
                                         verbose)
   --message-log FILE                   Writes all non-error messages to FILE

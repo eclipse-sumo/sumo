@@ -6,6 +6,104 @@ title: ChangeLog
 ### Bugfixes
 
 - sumo
+  - Reduced unrealistic default acceleration and deceleration values for subway, rail_urban, tram and cable_car #20125
+  - Fixed routing crash #18698
+  - Option **--weights.tls-penalty** now gives connection-specific penalties for networks with internal lanes #16889
+  - Fixed bug where pedestrians walked outside walkingarea shape #15041
+  - Fixed crash when multiple collisions happen on the same lane #8842
+  - Actuated traffic lights no longer enforce the initial `minDur` when simulation begins after step 0 #19339
+  - Actuated traffic lights no enforce initial `maxDur` when simulation begins after stop 0 #20662
+  - Fixed invalid routes when the loaded network does not use permissions but rerouters (or TraCI) set permissions #5261
+
+- netedit
+  - Fixed crash when attempting to create an overheadWire #20180
+  - Fixed rendering of poly lineWidth and shape names #20802
+
+- duarouter
+  - Loaded stops with attribute 'trainStop' are no longer written as 'busStop' (also applies to sumo) #20383
+
+- meso
+  - fixed positioning of vehicles in sumo-gui without option **--meso-interpolate-pos** #20196 (regression in 1.29.0)
+  - The effect of option **--meso-tls-penalty** is now updated when switching tls programs #2245
+  - The effect of option **--meso-tls-penalty** now updates correctly over time for edges without vehicles #20386
+  - Fixed bug in computation of **--meso-tls-penalty** #20384
+  - Option **--weights.tls-penalty** now takes effect (in the absence of meso penalties) #19941
+
+- netconvert
+  - OSM: Fixed import of rail_crossing from crossing:ligh tag #19411
+  - Edge removal and edge splitting now longer result in invalid pedestrian crossings #20336
+  - Fixed walking area shape at dead ends #15038
+  - Fixed invalid connection shape when loading custom shape for a turn-around #20389
+  - Attribute allow="all" is now used to avoid loss of permissions from applying edge type defaults #5861
+
+- TraCI
+  - Context subscription to vehicle id list or count now takes into account the context radius #3473
+  - Fixed crash on `person.appendStage` and `person.eplaceStage` with an invalid stage type #20722
+  - Fixed crash on `trafficlight.getNextSwitch` when called on a rail signal #20810
+  - Fixed crash on `person.setType` with the person's current type #20812
+  - Fixed freeze on `vehicletype.setSpeedFactor` or `setSpeedDeviation` when the resulting distribution is not viable #20814
+  - Fixed bug where `vehicle.moveToXY` does not map to the opposite direction lane #2835
+
+- tools
+  - randomTrips.py: Option **--error-log** now preserves routing errors from the initial random sampling #20161
+  - gtfs2pt.py: Fixed invalid filtering of GTFS stops by network boundary #20766
+
+### Enhancements
+
+- sumo
+  - CarFollowModel "Rail" now supports driver imperfect (vType attribute "sigma") #19968  
+  - Edges now support attribute 'grade' to override the slope computed from z-coordinates #20160
+  - Edges now support attribute 'curvature' to override curvature computed from geometry (i.e. for abstract networks) #18139
+  - Custom connection permissions now take effect in networks without internal lanes #14604
+  - Custom connection speeds now take effect in networks without internal lanes #20806
+  - Added option **--lower-departspeed** which ensures vehicles with a numerical departSpeed value can depart if static limits (i.e. road speed) require a lower value #17852
+  - speedup #11433, #19388, #19398, #19597, #20341, #19818, #19586, #19538, #19594, #19565
+ 
+- netedit
+  - Added support for edge attributes 'grade' and 'curvature' #20495
+ 
+- netconvert
+  - OSM now parsing maxspeed:lanes #6879
+  - OSM import now considers option **--construction-date** when deciding on feature import #8555
+  - now supporting edge attributes 'curvature' and 'grade' #20160, #18139
+  - VISUM import now supports public transport stops that are defined independent of roads #8412
+
+- duarouter
+  - Added option **--repair.backtrack-stepwise** for fine-grained backtracking when repairing route #17374
+
+- meso
+  - Now supports option **--weights.separate-turns** #19943
+  - speedup #20879
+
+- sumo-gui
+  - Added vehicle context menu function 'show stops' to list all past and upcoming stops and their attributes in tabular form #20357
+  - Added vehicle coloring schemes 'by time since departure' and 'by distance traveled' #3311
+  - Lane-to-lane connection arrows are now drawn with an outline to ensure contrast on all backgrounds #20776
+  - Lane-to-lane-connection arrows are now shifted when drawing bidi-edges in 'spread' mode #20774
+  - Now support attribute 'name' for POIs and polys #12673
+  - Added open-recent menu for view settings files in the view settings dialog #20770
+  - POIs with an image file and undefined color now default to 'white' to avoid tainting the image #1974
+
+- TraCI
+  - [traci.rerouter.setParameter](TraCI/Change_Rerouter_State.md) can now be used to change the probabilities for `<routeProbReroute>` #13214
+
+- tools
+  - gtfs2pt.py: GTFS extension vehicle_categories.txt is now supported #17931
+  - gtfs2pt.py: Speed up GTFS parsing #20594
+  - gtfs2pt.py: Now supports loading multiple GTFS (zip) files at once #18676
+  - osmCheck.py: New tool for for pre-import OSM tag consistency and continuity checks #20300
+  - inferVehicleCategories.py: New tool that synthesizes GTFS vehicle_category data based on service names #20334
+  - generateRailSignalConstraints.py: Now recognizes order change (plan vs actual) in bidi section #14559
+  - all tools now resolve relative paths in a config file relative to the config #13479
+
+- all applications
+  - Added option **--create-folders**. If this is set, output paths with missing folders will create the folders automatically #11977
+
+## Version 1.29.0 (03.12.2026)
+
+### Bugfixes
+
+- sumo
   - Fixed invalid routes after delayed departure from a TAZ when using the rerouting device #18408
   - Fixed deadlock on a short lane when using the sublane model #18379 (regression in 1.24.0)
   - Fixed lane-changing deadlock with carFollowModel IDM #17483
@@ -84,9 +182,9 @@ title: ChangeLog
   - Fixed invalid track direction when processing OSM data with option **--railway.topology.repair** #18349
   - Options **--railway.topology.repair.stop-turn** now takes effect during initial network import #18452
   - OSM: fixed missing public transport stops #18454
-  - OSM: various minor fixes when parsing turn restriction, speed units and busway lane counts #19410
+  - OSM: various minor fixes when parsing turn restriction, speed units, directional speeds, oneway streets and busway lane counts #19410, #19415
   - OSM: Disallow pedestrians on sidewalk:left=separate #19412
-  - Fixed non-deterministic roundabout guessing #18375  
+  - Fixed non-deterministic roundabout guessing #18375
   - Fixed missing traffic light signal at pedestrian crossing #18599
   - Fixed misidentification of roundabouts #18695
   - Option **--ignore-errors** now works when loading ptlines with a reduced network #8528
@@ -119,9 +217,9 @@ title: ChangeLog
   - Fixed crash in `simulation.loadState` with meso #18389 (regression in 1.28.0)
   - Fixed crash on `vehicle.remove` and `vehicle.replaceStop` when using meso (partially a regression in 1.28.0) #19194
   - Fixed simulation failure when replacing a person stage with a negative index. #18508
-  - Fixed a crash in `vehicle.moveToXY` when keeping a route whose lanes prohibit the vehicle class. #18497  
+  - Fixed a crash in `vehicle.moveToXY` when keeping a route whose lanes prohibit the vehicle class. #18497
   - Fixed invalid event time after adding a stop with default duration in meso #18392
-  - Fixed libsumo crash when using `vehicle.moveToXY` and repeatedly restarting the simulation #18457  
+  - Fixed libsumo crash when using `vehicle.moveToXY` and repeatedly restarting the simulation #18457
   - the python parts of libsumo and libtraci live now in pysrc intead of tools avoiding conflicts in the search path #18523
   - several consistency fixes when working with subsriptions #18498, #18499, #18496, #18506
   - Fixed handling of invalid moveToXY angles #18500
@@ -146,7 +244,7 @@ title: ChangeLog
 ### Enhancements
 
 - sumo
-  - When setting option **--vehroute-output.cost**, the initial route cost is now included #18378  
+  - When setting option **--vehroute-output.cost**, the initial route cost is now included #18378
   - The JuPedSim coupling has been redone, giving direct access to the JuPedSim Python module #18128
     - Make sure you have an active python environment with the jupedsim module installed, when running the model.
   - Added simulation option category 'persons' #6374
@@ -154,7 +252,7 @@ title: ChangeLog
   - vType attribute 'acceleration' can now be used to scale the acceleration computed from traction and resistance for carFollowModel 'Rail' #13054
   - Option **--device.fcd-replay.file** is now officially supported for replaying recored trajectories (though experimental support started in 1.20.0) #1922
   - speedup
-    - Improved speed of computing safety interlocks when loading new train routes #18387- 
+    - Improved speed of computing safety interlocks when loading new train routes #18387-
     - Taxi dispatch algorithm "greedyClosest" now runs much faster #7668
     - Improvement in running time in the junction model (~8% simulation speed) #18776
     - Improvement in parallel running time #18777 (still experimental)
@@ -166,6 +264,7 @@ title: ChangeLog
   - Added exit help text to Full Screen Mode #7610
   - Keyboard <kbd>Ctrl+Shift+W</kbd> now toggles status line and message window (also in netedit) #15141
   - Add guiShape values "drone", "cable_car" and "wheelchair" #14647
+  - There is now a news feed available in the help menu and every 30 days it also notifies the user in the status bar if news are available #19346
 
 - meso
   - vType-specific timeToTeleport now takes effect #18359
@@ -177,6 +276,7 @@ title: ChangeLog
   - Added options for setting default actuated tls params #10836
   - OSM: default typemap now imports railway=narrow_gauge #18447
   - OSM: now importing ETCS2 block signals. When setting option **--osm.etcs-moving-block** the corresponding tracks default to moving-block behavior. #18492
+  - OSM: now warning about inconsistent lane number information, using the lower value #10315
   - Option **--railway.signal.guess.by-stops** no longer creates useless signals at terminal stops #18531
   - Added option **--keep-edges.components.keep-ptstops**. Settings this to `false` allows dropping rail components despite having public transport stops #18535
   - Connections and crossings now support user-defined params #4360
@@ -214,6 +314,8 @@ title: ChangeLog
   - netdiff.py: added option **--ignore-attributes** to limit difference detection #11824
   - xml2csv.py: added option **--decimal-separator** to simplify output that the German version of Excel can read #1497
   - randomTrips.py: avoid superfluous calls to duarouter to speed up processing #18113
+  - randomTrips.py: Added option **--fringe-probability** to generate a defined proportion of trips on the network boundary (**--fringe-factor** is relative to the total number of fringe edges so it may require multiple attempts to set a proportion#19685
+  - randomTrips.py: Added option **--edge-type-probability-file** to generate a defined proportion of trips on specific edge types (or routingTypes). This is the same simplification as for **--fringe-probability** #15882
   - duaIterate.py: Added option **--max-teleport-ratio** which adapts traffic scaling to congestion and avoids gridlook #1408
   - cutRoutes.py: now compatible with persons #12246
   - osmMapReview.py: new tool to help prepare OpenStreetMap review reports from SUMO diagnostics #19153
@@ -236,6 +338,7 @@ title: ChangeLog
 - CI builds on GitHub only run a reduced set of platforms and python versions for PRs now #18694
 - local docs avoid internet access until user request #17247
 - We do not provide [manylinux2014](https://github.com/pypa/manylinux#manylinux2014-centos-7-based-glibc-217) wheels anymore #18438
+- Added [tutorial](Tutorials/Cutting_a_Scenario.md) for cutting a smaller scenario from a bigger one #19722
 
 
 ## Version 1.28.0 (08.10.2026)
