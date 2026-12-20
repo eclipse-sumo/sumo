@@ -15,6 +15,7 @@
 # @author  Mark Colley
 # @date    2026-12-14
 
+import contextlib
 import os
 import socket
 import struct
@@ -24,9 +25,10 @@ import threading
 import time
 
 if "SUMO_HOME" in os.environ:
-    sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
+    TOOLS = os.path.join(os.environ["SUMO_HOME"], "tools")
 else:
-    sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "tools"))
+    TOOLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "tools")
+sys.path.append(TOOLS)
 
 import sumolib  # noqa
 
@@ -108,7 +110,9 @@ def find_client_binary(sumo_binary):
     return sumolib.checkBinary(client_name, bindir=binary_dir if binary_dir else None)
 
 
-def check_client_invalid_length(client_binary, def_file, declared_len):
+@contextlib.contextmanager
+def mock_server(declared_len):
+    """Accept one client, read its first message and answer with the given length."""
     done = threading.Event()
     server_errors = []
 
@@ -140,25 +144,29 @@ def check_client_invalid_length(client_binary, def_file, declared_len):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen(1)
-        port = listener.getsockname()[1]
         thread = threading.Thread(target=serve, args=(listener,), daemon=True)
         thread.start()
-        cmd = [
-            client_binary, "-def", def_file, "-p", str(port), "-h", "127.0.0.1", "-o", "testclient_out.txt",
-        ]
         try:
-            with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
-                try:
-                    _, stderr_bytes = proc.communicate(timeout=15)
-                except BaseException:
-                    proc.kill()
-                    proc.communicate()
-                    raise
+            yield listener.getsockname()[1]
         finally:
             done.set()
             thread.join(timeout=5.0)
     if server_errors:
         raise RuntimeError("Mock TraCI server failed: %s" % server_errors[0])
+
+
+def check_client_invalid_length(client_binary, def_file, declared_len):
+    with mock_server(declared_len) as port:
+        cmd = [
+            client_binary, "-def", def_file, "-p", str(port), "-h", "127.0.0.1", "-o", "testclient_out.txt",
+        ]
+        with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+            try:
+                _, stderr_bytes = proc.communicate(timeout=15)
+            except BaseException:
+                proc.kill()
+                proc.communicate()
+                raise
     stderr = stderr_bytes.decode("utf-8", errors="replace")
     expected = "tcpip::Socket::receiveExact: invalid message length %d" % declared_len
     if proc.returncode == 0 or expected not in stderr:
@@ -167,6 +175,37 @@ def check_client_invalid_length(client_binary, def_file, declared_len):
             % (expected, declared_len, proc.returncode, stderr)
         )
     print("client TraCITestClient length %d: rejected" % declared_len)
+
+
+# traci is the Python client and libtraci in the complex.libtraci variant. The client
+# runs in its own process because libtraci holds the GIL while it waits for an answer.
+TRACI_CLIENT = """
+import sys
+sys.path.append(sys.argv[2])
+import traci
+try:
+    traci.init(port=int(sys.argv[1]), numRetries=0, host="127.0.0.1")
+    print("accepted")
+except traci.FatalTraCIError as exc:
+    print("rejected" if "invalid message length" in str(exc).lower() else "FatalTraCIError: %s" % exc)
+except Exception as exc:
+    print("%s: %s" % (type(exc).__name__, exc))
+"""
+
+
+def check_traci_client_invalid_length(declared_len):
+    with mock_server(declared_len) as port:
+        cmd = [sys.executable, "-c", TRACI_CLIENT, str(port), TOOLS]
+        with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+            try:
+                stdout_bytes, stderr_bytes = proc.communicate(timeout=15)
+            except BaseException:
+                proc.kill()
+                proc.communicate()
+                raise
+    sys.stderr.write(stderr_bytes.decode("utf-8", errors="replace"))
+    lines = stdout_bytes.decode("utf-8", errors="replace").splitlines()
+    print("client traci length %d: %s" % (declared_len, lines[-1] if lines else "no result"))
 
 
 def main():
@@ -184,6 +223,9 @@ def main():
         pass
     for declared_len in (-1, 0, 3, 4):
         check_client_invalid_length(client_binary, def_file, declared_len)
+
+    for declared_len in (-1, 0, 1, 3, 4):
+        check_traci_client_invalid_length(declared_len)
 
 
 if __name__ == "__main__":
