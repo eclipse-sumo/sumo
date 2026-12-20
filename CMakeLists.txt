@@ -184,6 +184,10 @@ if (GNU_COMPILER OR CLANG_COMPILER)
     endif ()
 elseif (MSVC)
     add_compile_options(/Wall)
+    if (MSVC_VERSION LESS 1920)
+        # VS 2017: hide warnings caused by the standard library headers, which flood the CI log
+        add_compile_options(/wd4571 /wd4774 /wd4619 /wd4625 /wd4626 /wd5026 /wd5027)
+    endif ()
     # enabling /WX is not possible due to warnings in external headers
     if (CMAKE_BUILD_TYPE STREQUAL "Debug")
         # netedit hits the 4GB limit with incremental linking
@@ -422,6 +426,7 @@ if (SUMO_LIBRARIES AND WIN32)
                              "${SUMO_LIBRARIES}/dependencies/compression/minizip-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/compression/zlib-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/pcre2-*/bin/pcre2-8*.dll"
+                             "${GEOS_PATH}/bin/*.dll"  # GDAL depends on geos_c
                              "${GDAL_PATH}/bin/gdal*.exe"  # for tileGet.py
                              )
         list(APPEND SUMO_LIBRARIES_DLL ${_GDAL_DLLS})

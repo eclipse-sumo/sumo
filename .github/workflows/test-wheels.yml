@@ -110,6 +110,9 @@ jobs:
           $TEXTTEST_CALL -a activitygen,duarouter,jtrrouter,marouter,od2trips,polyconvert
           $TEXTTEST_CALL -a netconvert,netgen
           $TEXTTEST_CALL -a sumo,traci
+          if [[ "$OS" != "macos" ]]; then
+            $TEXTTEST_CALL -a sumo.gui,netedit.internal
+          fi
         else
           $TEXTTEST_CALL -a complex,tools
         fi

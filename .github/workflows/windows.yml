@@ -175,11 +175,6 @@ jobs:
       shell: bash
       run: 7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z
 
-    - name: Fetching SUMO Libraries
-      # The complex shard uses the development bundle for its protobuf test.
-      if: github.event_name != 'pull_request' || matrix.shard == 'complex'
-      uses: ./.github/actions/fetch-sumo-libraries
-
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
