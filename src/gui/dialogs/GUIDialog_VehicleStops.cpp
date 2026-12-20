@@ -30,6 +30,10 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4355) // mask warning about "this" in initializers
+#endif
 GUIDialog_VehicleStops::GUIDialog_VehicleStops(FXWindow* owner, const std::string& vehicleID,
         const std::vector<std::pair<SUMOVehicleParameter::Stop, const char*>>& stops,
         int nPastStops) :
@@ -86,6 +90,9 @@ GUIDialog_VehicleStops::GUIDialog_VehicleStops(FXWindow* owner, const std::strin
     GUIDesigns::buildFXButton(buttons, TL("Close"), "", "", nullptr, this, FXDialogBox::ID_ACCEPT, GUIDesignButtonDialog);
     loadWindowPos();
 }
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 
 
 void
