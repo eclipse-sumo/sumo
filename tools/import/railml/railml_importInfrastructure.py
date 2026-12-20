@@ -1417,6 +1417,7 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
 def formatSpeed(speed):
     return "%.2f" % (speed / 3.6) if speed is not None else None
 
+
 def setSpeed(element, changes, pos, down, inherited, inheritMissing=False):
     """Set the speed in driving direction, or record an element that needs the upstream speed."""
     if down:
@@ -1703,8 +1704,8 @@ def main(options):
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 try:
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir, speedChanges,
-                                        splitIdOf, elementNames, crossingRoadNodes)
+                                                    useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
+                                                    speedChanges, splitIdOf, elementNames, crossingRoadNodes)
                     if useGeo and not needsRoadElevations and any(
                             sId in crossingRoadNodes for _, sId, _, _ in splits):
                         needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
@@ -1750,7 +1751,8 @@ def main(options):
 
                 if writeUp:
                     edge = TrackEdge((track.id, fromNode, toNode, ' '.join(writeCoord(p) for p in shape),
-                                      str(track.type), upRoutingType, name, forwardMileage.get(startOffset, kilometrage),
+                                      str(track.type), upRoutingType, name,
+                                      forwardMileage.get(startOffset, kilometrage),
                                       length or None, None),
                                      text="")
                     inherited = recordTrackSpeed(edge, speedChanges['up'], startOffset, False,
