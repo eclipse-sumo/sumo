@@ -181,37 +181,38 @@ jobs:
         python-version: '3.12'
 
     - name: Setup Python dependencies
+      shell: bash
       run: |
-        $shard = '${{ matrix.shard }}'
-        $requirements = @('texttest')
-        $installJuPedSim = $false
+        shard='${{ matrix.shard }}'
+        requirements=(texttest)
+        install_jupedsim=false
 
-        if ($shard -in @('sumo', 'routers-netbuild', 'meso-extra-gdal')) {
+        if [[ "$shard" =~ ^(sumo|routers-netbuild|meso-extra-gdal)$ ]]; then
           # SUMO and NETCONVERT Parquet outputs use pandas and PyArrow for collation.
-          $requirements += @('pandas', 'pyarrow')
-          $pattern = '^(numpy|pandas|pyarrow)[<>=!~;]'
-          if ($shard -eq 'meso-extra-gdal') {
+          requirements+=(pandas pyarrow)
+          pattern='^(numpy|pandas|pyarrow)[<>=!~;]'
+          if [ "$shard" = meso-extra-gdal ]; then
             # The extra shard starts the Python JuPedSim gRPC service.
-            $requirements += @('deprecated', 'grpcio', 'protobuf', 'shapely')
-            $pattern = '^(deprecated|numpy|pandas|pyarrow|shapely)[<>=!~;]'
-            $installJuPedSim = $true
-          }
-          $requirements += @(Select-String -LiteralPath tools/req_ci.txt -Pattern $pattern |
-            ForEach-Object { $_.Line })
-          $constraints = 'tools/req_ci_binary_constraints.txt'
-          if (Test-Path -LiteralPath $constraints) {
-            $requirements += @('-c', $constraints)
-          }
-        } elseif ($shard -ne 'traci') {
-          $requirements = @('-r', 'tools/req_ci.txt', 'texttest')
-          $installJuPedSim = $true
-        }
+            requirements+=(deprecated grpcio protobuf shapely)
+            pattern='^(deprecated|numpy|pandas|pyarrow|shapely)[<>=!~;]'
+            install_jupedsim=true
+          fi
+          # add the pinned lines of these packages, each line as one argument
+          mapfile -t pins < <(grep -iE "$pattern" tools/req_ci.txt | tr -d '\r')
+          requirements+=("${pins[@]}")
+          constraints=tools/req_ci_binary_constraints.txt
+          if [ -f "$constraints" ]; then
+            requirements+=(-c "$constraints")
+          fi
+        elif [ "$shard" != traci ]; then
+          requirements=(-r tools/req_ci.txt texttest)
+          install_jupedsim=true
+        fi
 
-        python -m pip install @requirements
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        if ($installJuPedSim) {
+        python -m pip install "${requirements[@]}"
+        if [ "$install_jupedsim" = true ]; then
           python -m pip install -U --no-deps jupedsim
-        }
+        fi
 
     - name: Tests
       run: |
