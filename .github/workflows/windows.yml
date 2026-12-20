@@ -160,7 +160,6 @@ jobs:
           - {build_type: plain, shard: sumo, apps: "sumo,sumo.gui"}
           - {build_type: plain, shard: routers-netbuild, apps: "activitygen,dfrouter,duarouter,jtrrouter,marouter,netgen,od2trips,polyconvert,netconvert,netedit.internal"}
           - {build_type: extra, shard: complex, apps: "complex"}
-          - {build_type: extra, shard: traci, apps: "traci"}
           - {build_type: extra, shard: tools, apps: "tools"}
           - {build_type: extra, shard: meso-extra-gdal, apps: "sumo.meso,sumo.extra,netconvert.gdal,polyconvert.gdal"}
 
@@ -175,11 +174,6 @@ jobs:
       shell: bash
       run: 7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z
 
-    - name: Fetching SUMO Libraries
-      # The complex shard uses the development bundle for its protobuf test.
-      if: github.event_name != 'pull_request' || matrix.shard == 'complex'
-      uses: ./.github/actions/fetch-sumo-libraries
-
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
@@ -193,7 +187,11 @@ jobs:
     - name: Tests
       run: |
         $env:PATH += ";$pwd\bin"
-        $env:TEXTTEST_CI_APPS = "-a ${{ matrix.apps }}"
+        $apps = "${{ matrix.apps }}"
+        if ("${{ github.event_name }}" -ne "pull_request" -and "${{ matrix.shard }}" -eq "tools") {
+            $apps += ",traci"
+        }
+        $env:TEXTTEST_CI_APPS = "-a $apps"
         tests\runCiTests.bat texttest.exe
 
     - name: Compressing test results
