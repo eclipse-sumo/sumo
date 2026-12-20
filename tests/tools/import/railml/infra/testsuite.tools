@@ -52,6 +52,12 @@ speed_change_direction
 # speed levels (infraAttributes profileRef) are ignored without --train-category, vMax is used
 speed_profile_vmax
 
+# speedChanges with unknown profileRef are not filtered, vMax is used
+speed_profile_unknown
+
+# with --train-category, a profileRef that gives no speed for the category warns once and vMax is used
+speed_profile_category_unknown
+
 # special characters in names and descriptions are escaped
 xml_escape
 
