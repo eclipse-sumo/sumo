@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="rail" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="railBegin" pos="0" absPos="0"><bufferStop id="bufferBegin"/></trackBegin>
+                    <trackEnd id="railEnd" pos="300" absPos="300"><bufferStop id="bufferEnd"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <levelCrossings>
+                        <levelCrossing id="lx" name="Lx" pos="100" absPos="100"/>
+                    </levelCrossings>
+                </trackElements>
+            </track>
+        </tracks>
+        <infrastructureVisualizations>
+            <visualization>
+                <trackVis ref="rail">
+                    <trackElementVis ref="railBegin"><position x="0" y="50"/></trackElementVis>
+                    <trackElementVis ref="railEnd"><position x="300" y="50"/></trackElementVis>
+                </trackVis>
+            </visualization>
+        </infrastructureVisualizations>
+    </infrastructure>
+</railml>
