@@ -22,10 +22,10 @@
 #include <config.h>
 
 #include <utils/common/MsgHandler.h>
-#include <utils/foxtools/MFXButtonTooltip.h>
-#include <utils/foxtools/MFXCheckableButton.h>
-#include <utils/foxtools/MFXMenuButtonTooltip.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
+#include <utils/gui/foxwidgets/MFXButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXMenuButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/images/GUIIconSubSys.h>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18T16:37:48.325600+01:00 by Eclipse SUMO netconvert v1_29_0+0657-07eae40b14a
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="net.tmp.net.xml"/>
+        <connection-files value="net.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-6.60,-100.00,300.00,100.00" origBoundary="-6.60,-100.00,300.00,100.00" projParameter="!"/>
+
+    <edge id=":oblique_0" function="internal" bidi=":oblique_2">
+        <lane id=":oblique_0_0" index="0" allow="rail" speed="13.89" length="21.34" shape="90.67,0.00 69.33,0.00"/>
+    </edge>
+    <edge id=":oblique_1" function="internal">
+        <lane id=":oblique_1_0" index="0" allow="passenger" speed="13.89" length="20.48" shape="89.67,-3.74 71.93,6.51"/>
+    </edge>
+    <edge id=":oblique_2" function="internal" bidi=":oblique_0">
+        <lane id=":oblique_2_0" index="0" allow="rail" speed="13.89" length="21.34" shape="69.33,0.00 90.67,0.00"/>
+    </edge>
+    <edge id=":oblique_3" function="internal">
+        <lane id=":oblique_3_0" index="0" allow="passenger" speed="13.89" length="20.48" shape="70.33,3.74 88.07,-6.51"/>
+    </edge>
+    <edge id=":oblique_sideA_0" function="internal">
+        <lane id=":oblique_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="-5.80,51.39 -7.24,51.29 -7.99,50.80 -8.04,49.91 -7.40,48.61"/>
+    </edge>
+    <edge id=":oblique_sideB_0" function="internal">
+        <lane id=":oblique_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="165.80,-51.39 167.24,-51.29 167.99,-50.80 168.04,-49.91 167.40,-48.61"/>
+    </edge>
+    <edge id=":perpendicular_0" function="internal">
+        <lane id=":perpendicular_0_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="218.40,3.10 218.40,-3.10"/>
+    </edge>
+    <edge id=":perpendicular_1" function="internal" bidi=":perpendicular_3">
+        <lane id=":perpendicular_1_0" index="0" allow="rail" speed="13.89" length="9.40" shape="224.70,0.00 215.30,0.00"/>
+    </edge>
+    <edge id=":perpendicular_2" function="internal">
+        <lane id=":perpendicular_2_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="221.60,-3.10 221.60,3.10"/>
+    </edge>
+    <edge id=":perpendicular_3" function="internal" bidi=":perpendicular_1">
+        <lane id=":perpendicular_3_0" index="0" allow="rail" speed="13.89" length="9.40" shape="215.30,0.00 224.70,0.00"/>
+    </edge>
+    <edge id=":perpendicular_sideA_0" function="internal">
+        <lane id=":perpendicular_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="218.40,-100.00 219.20,-101.20 220.00,-101.60 220.80,-101.20 221.60,-100.00"/>
+    </edge>
+    <edge id=":perpendicular_sideB_0" function="internal">
+        <lane id=":perpendicular_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="221.60,100.00 220.80,101.20 220.00,101.60 219.20,101.20 218.40,100.00"/>
+    </edge>
+    <edge id=":railBegin_0" function="internal">
+        <lane id=":railBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":railEnd_0" function="internal">
+        <lane id=":railEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="300.00,0.00 300.00,0.00"/>
+    </edge>
+
+    <edge id="-oblique_roadA" from="oblique_sideA" to="oblique" priority="-1" spreadType="right">
+        <lane id="-oblique_roadA_0" index="0" allow="passenger" speed="13.89" length="89.76" shape="-7.40,48.61 70.33,3.74"/>
+    </edge>
+    <edge id="-oblique_roadB" from="oblique_sideB" to="oblique" priority="-1" spreadType="right">
+        <lane id="-oblique_roadB_0" index="0" allow="passenger" speed="13.89" length="89.76" shape="167.40,-48.61 89.67,-3.74"/>
+    </edge>
+    <edge id="-perpendicular_roadA" from="perpendicular_sideA" to="perpendicular" priority="-1" spreadType="right">
+        <lane id="-perpendicular_roadA_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="221.60,-100.00 221.60,-3.10"/>
+    </edge>
+    <edge id="-perpendicular_roadB" from="perpendicular_sideB" to="perpendicular" priority="-1" spreadType="right">
+        <lane id="-perpendicular_roadB_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="218.40,100.00 218.40,3.10"/>
+    </edge>
+    <edge id="-rail" from="railEnd" to="perpendicular" priority="-1" type="None" routingType="0" length="75.25" bidi="rail.220" distance="-300.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="75.25" shape="300.00,0.00 224.70,0.00"/>
+    </edge>
+    <edge id="-rail.220" from="oblique" to="railBegin" priority="-1" type="None" routingType="0" length="69.28" bidi="rail" distance="-80.00">
+        <lane id="-rail.220_0" index="0" allow="rail" speed="13.89" length="69.28" shape="69.33,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="-rail.80" from="perpendicular" to="oblique" priority="-1" type="None" routingType="0" length="124.63" bidi="rail.80" distance="-220.00">
+        <lane id="-rail.80_0" index="0" allow="rail" speed="13.89" length="124.63" shape="215.30,0.00 90.67,0.00"/>
+    </edge>
+    <edge id="oblique_roadA" from="oblique" to="oblique_sideA" priority="-1" spreadType="right">
+        <lane id="oblique_roadA_0" index="0" allow="passenger" speed="13.89" length="89.76" shape="71.93,6.51 -5.80,51.39"/>
+    </edge>
+    <edge id="oblique_roadB" from="oblique" to="oblique_sideB" priority="-1" spreadType="right">
+        <lane id="oblique_roadB_0" index="0" allow="passenger" speed="13.89" length="89.76" shape="88.07,-6.51 165.80,-51.39"/>
+    </edge>
+    <edge id="perpendicular_roadA" from="perpendicular" to="perpendicular_sideA" priority="-1" spreadType="right">
+        <lane id="perpendicular_roadA_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="218.40,-3.10 218.40,-100.00"/>
+    </edge>
+    <edge id="perpendicular_roadB" from="perpendicular" to="perpendicular_sideB" priority="-1" spreadType="right">
+        <lane id="perpendicular_roadB_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="221.60,3.10 221.60,100.00"/>
+    </edge>
+    <edge id="rail" from="railBegin" to="oblique" priority="-1" type="None" routingType="4" length="69.28" bidi="-rail.220">
+        <lane id="rail_0" index="0" allow="rail" speed="13.89" length="69.28" shape="0.00,0.00 69.33,0.00"/>
+    </edge>
+    <edge id="rail.220" from="perpendicular" to="railEnd" priority="-1" type="None" routingType="4" length="75.25" bidi="-rail">
+        <lane id="rail.220_0" index="0" allow="rail" speed="13.89" length="75.25" shape="224.70,0.00 300.00,0.00"/>
+    </edge>
+    <edge id="rail.80" from="oblique" to="perpendicular" priority="-1" type="None" routingType="4" length="124.63" bidi="-rail.80">
+        <lane id="rail.80_0" index="0" allow="rail" speed="13.89" length="124.63" shape="90.67,0.00 215.30,0.00"/>
+    </edge>
+
+    <junction id="oblique" type="rail_crossing" x="80.00" y="0.00" incLanes="-rail.80_0 -oblique_roadB_0 rail_0 -oblique_roadA_0" intLanes=":oblique_0_0 :oblique_1_0 :oblique_2_0 :oblique_3_0" shape="90.67,1.60 90.67,-1.60 90.47,-2.35 87.27,-7.89 83.74,-5.78 81.07,-4.15 78.78,-2.96 76.38,-2.18 73.39,-1.74 69.33,-1.60 69.33,1.60 69.53,2.35 72.73,7.89 76.26,5.78 78.93,4.15 81.22,2.96 83.62,2.18 86.61,1.74" name="Oblique">
+        <request index="0" response="0000" foes="1010" cont="0"/>
+        <request index="1" response="0101" foes="0101" cont="0"/>
+        <request index="2" response="0000" foes="1010" cont="0"/>
+        <request index="3" response="0101" foes="0101" cont="0"/>
+    </junction>
+    <junction id="oblique_sideA" type="priority" x="-6.60" y="50.00" incLanes="oblique_roadA_0" intLanes=":oblique_sideA_0_0" shape="-6.60,50.00 -5.00,52.77 -6.60,50.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="oblique_sideB" type="priority" x="166.60" y="-50.00" incLanes="oblique_roadB_0" intLanes=":oblique_sideB_0_0" shape="166.60,-50.00 165.00,-52.77 166.60,-50.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="perpendicular" type="rail_crossing" x="220.00" y="0.00" incLanes="-perpendicular_roadB_0 -rail_0 -perpendicular_roadA_0 rail.80_0" intLanes=":perpendicular_0_0 :perpendicular_1_0 :perpendicular_2_0 :perpendicular_3_0" shape="216.80,3.10 223.20,3.10 223.37,2.27 223.57,1.97 223.87,1.77 224.24,1.64 224.70,1.60 224.70,-1.60 223.87,-1.77 223.57,-1.98 223.37,-2.27 223.24,-2.64 223.20,-3.10 216.80,-3.10 216.63,-2.27 216.43,-1.97 216.13,-1.77 215.76,-1.64 215.30,-1.60 215.30,1.60 216.13,1.77 216.43,1.98 216.63,2.27 216.76,2.64" name="Perpendicular">
+        <request index="0" response="0000" foes="1010" cont="0"/>
+        <request index="1" response="0101" foes="0101" cont="0"/>
+        <request index="2" response="0000" foes="1010" cont="0"/>
+        <request index="3" response="0101" foes="0101" cont="0"/>
+    </junction>
+    <junction id="perpendicular_sideA" type="priority" x="220.00" y="-100.00" incLanes="perpendicular_roadA_0" intLanes=":perpendicular_sideA_0_0" shape="220.00,-100.00 216.80,-100.00 220.00,-100.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="perpendicular_sideB" type="priority" x="220.00" y="100.00" incLanes="perpendicular_roadB_0" intLanes=":perpendicular_sideB_0_0" shape="220.00,100.00 223.20,100.00 220.00,100.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="railBegin" type="priority" x="0.00" y="0.00" incLanes="-rail.220_0" intLanes=":railBegin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="railEnd" type="priority" x="300.00" y="0.00" incLanes="rail.220_0" intLanes=":railEnd_0_0" shape="300.00,-1.60 300.00,1.60 300.00,-1.60 300.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-oblique_roadA" to="oblique_roadB" fromLane="0" toLane="0" via=":oblique_3_0" tl="oblique" linkIndex="1" dir="s" state="o"/>
+    <connection from="-oblique_roadB" to="oblique_roadA" fromLane="0" toLane="0" via=":oblique_1_0" tl="oblique" linkIndex="0" dir="s" state="o"/>
+    <connection from="-perpendicular_roadA" to="perpendicular_roadB" fromLane="0" toLane="0" via=":perpendicular_2_0" tl="perpendicular" linkIndex="1" dir="s" state="O"/>
+    <connection from="-perpendicular_roadB" to="perpendicular_roadA" fromLane="0" toLane="0" via=":perpendicular_0_0" tl="perpendicular" linkIndex="0" dir="s" state="O"/>
+    <connection from="-rail" to="-rail.80" fromLane="0" toLane="0" via=":perpendicular_1_0" tl="perpendicular" linkIndex="-1" dir="s" state="M"/>
+    <connection from="-rail.220" to="rail" fromLane="0" toLane="0" speed="0.10" via=":railBegin_0_0" dir="t" state="M"/>
+    <connection from="-rail.80" to="-rail.220" fromLane="0" toLane="0" via=":oblique_0_0" tl="oblique" linkIndex="-1" dir="s" state="M"/>
+    <connection from="oblique_roadA" to="-oblique_roadA" fromLane="0" toLane="0" via=":oblique_sideA_0_0" dir="t" state="M"/>
+    <connection from="oblique_roadB" to="-oblique_roadB" fromLane="0" toLane="0" via=":oblique_sideB_0_0" dir="t" state="M"/>
+    <connection from="perpendicular_roadA" to="-perpendicular_roadA" fromLane="0" toLane="0" via=":perpendicular_sideA_0_0" dir="t" state="M"/>
+    <connection from="perpendicular_roadB" to="-perpendicular_roadB" fromLane="0" toLane="0" via=":perpendicular_sideB_0_0" dir="t" state="M"/>
+    <connection from="rail" to="rail.80" fromLane="0" toLane="0" via=":oblique_2_0" tl="oblique" linkIndex="-1" dir="s" state="M"/>
+    <connection from="rail.220" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":railEnd_0_0" dir="t" state="M"/>
+    <connection from="rail.80" to="rail.220" fromLane="0" toLane="0" via=":perpendicular_3_0" tl="perpendicular" linkIndex="-1" dir="s" state="M"/>
+
+    <connection from=":oblique_0" to="-rail.220" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":oblique_1" to="oblique_roadA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":oblique_2" to="rail.80" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":oblique_3" to="oblique_roadB" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":oblique_sideA_0" to="-oblique_roadA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":oblique_sideB_0" to="-oblique_roadB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":perpendicular_0" to="perpendicular_roadA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":perpendicular_1" to="-rail.80" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":perpendicular_2" to="perpendicular_roadB" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":perpendicular_3" to="rail.220" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":perpendicular_sideA_0" to="-perpendicular_roadA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":perpendicular_sideB_0" to="-perpendicular_roadB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":railBegin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":railEnd_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

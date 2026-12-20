@@ -166,7 +166,7 @@ structure](SUMO_ID_Commands_Structure.md).
     traffic lights' state
   - [Change Charging Station State](Change_ChargingStation_State.md) change a charging stations's attributes
   - [Change Parking Area State](Change_ParkingArea_State.md) change parking area attributes
-  - [Change Rerouter State](Change_Rerouter_State.md) change a rerouter's probability
+  - [Change Rerouter State](Change_Rerouter_State.md) change a rerouter's probabilities
 - Misc
   - [Change Simulation
     State](Change_Simulation_State.md) change the
