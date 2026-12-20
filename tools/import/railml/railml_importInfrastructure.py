@@ -178,11 +178,32 @@ def process_options(options):
 TRANSFORMERS = {}
 
 
+def getEPSGCode(value):
+    codes = re.findall(r"\d+", value or "")
+    return codes[-1] if codes else None
+
+
+def applyTrackCRS(track, defaults):
+    refs = {ref.ref for group in (track.infraAttrGroupRefs or []) for ref in (group.infraAttrGroupRef or [])}
+    refs.add(track.infraAttrGroupRef)
+    codes = {defaults[ref] for ref in refs if ref in defaults}
+    if len(codes) > 1:
+        print("Warning: Conflicting default coordinate systems on track '%s'." % track.id, file=sys.stderr)
+    if len(codes) != 1:
+        return
+    code = codes.pop()
+    elements = [track]
+    while elements:
+        element = elements.pop()
+        if element.name == "geoCoord" and not element.epsgCode:
+            element.setAttribute("epsgCode", code)
+        elements.extend(element.getChildList())
+
+
 def getLonLat(geoCoord):
     """returns (lon, lat), by default coord is "lat lon" in WGS84, otherwise epsgCode defines the (projected) CRS"""
     coord = geoCoord.coord.split()
-    epsg = re.findall(
-        r"\d+", geoCoord.epsgCode)[-1] if geoCoord.epsgCode and re.search(r"\d", geoCoord.epsgCode) else None
+    epsg = getEPSGCode(geoCoord.epsgCode)
     if epsg is None or epsg == "4326":
         return float(coord[1]), float(coord[0])
     if epsg not in TRANSFORMERS:
@@ -559,11 +580,15 @@ def parseOCPs(options):
     return ocps
 
 
-def parseSpeedProfiles(options):
-    """read speeds per train category from infraAttributes (as exported by OpenTrack)"""
+def parseInfraAttributes(options):
+    """Read speed profiles and geographic coordinate defaults from referenced infrastructure groups."""
     profiles = dict()  # infraAttributes id -> {trainCategory: vMax}
+    coordinateSystems = defaultdict(dict)  # input file -> {infraAttributes id: EPSG code}
     for infile in options.infile:
         for ia in parse(infile, 'infraAttributes', ignoreXmlns=True):
+            code = getEPSGCode(ia.epsgCode[0].default) if ia.epsgCode else None
+            if code is not None:
+                coordinateSystems[infile][ia.id] = code
             if ia.speeds and ia.speeds[0].speed:
                 for speed in ia.speeds[0].speed:
                     category = speed.trainCategory or speed.etcsTrainCategory
@@ -574,7 +599,7 @@ def parseSpeedProfiles(options):
         if options.trainCategory not in categories:
             print("Warning: train category '%s' is not defined in any speed profile (known: %s)" %
                   (options.trainCategory, ', '.join(sorted(categories))), file=sys.stderr)
-    return profiles
+    return profiles, coordinateSystems
 
 
 def getCategorySpeed(options, categorySpeeds):
@@ -1495,7 +1520,7 @@ def getStopPositions(options, track, direction, endPos):
 def main(options):
 
     ocps = parseOCPs(options)
-    options.speedProfiles = parseSpeedProfiles(options)
+    options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
      crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
     elementNames = parseElementNames(options)
@@ -1551,7 +1576,10 @@ def main(options):
                 nodeNamePriorities[nodeID] = priority
 
         for infile in options.infile:
+            defaultCRS = coordinateSystems.get(infile) if useGeo else None
             for track in parseTracks(infile, options):
+                if defaultCRS:
+                    applyTrackCRS(track, defaultCRS)
                 if options.verbose:
                     print("Parsing track %s" % track.id)
 
