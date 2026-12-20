@@ -226,7 +226,7 @@ export SUMO_HOME="/Library/Frameworks/{framework_name}.framework/Versions/Curren
     launcher_path = os.path.join(app_output_dir, f"{app_name}.app", "Contents", "MacOS", app_name)
     with open(launcher_path, "w") as launcher:
         launcher.write(launcher_content)
-    os.chmod(launcher_path, 0o755)
+    os.chmod(launcher_path, 0o755)  # NOSONAR: S2612 setting the usual executable permissions is safe here
 
     # Copy the icons
     print("   . Copying icons")
@@ -444,7 +444,7 @@ echo "Eclipse SUMO has been successfully uninstalled!"
 exit 0
 """)
     # Make the script executable
-    os.chmod(uninstall_script_path, 0o755)
+    os.chmod(uninstall_script_path, 0o755)  # NOSONAR: S2612 setting the usual executable permissions is safe here
 
     # Collect all files and add to the dmg
     print(" - Collecting files and calculating file size")

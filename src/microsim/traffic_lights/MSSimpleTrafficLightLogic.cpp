@@ -46,13 +46,14 @@
 MSSimpleTrafficLightLogic::MSSimpleTrafficLightLogic(MSTLLogicControl& tlcontrol,
         const std::string& id, const std::string& programID, const SUMOTime offset, const TrafficLightType logicType, const Phases& phases,
         int step, SUMOTime delay,
-        const Parameterised::Map& parameters) :
+        const Parameterised::Map& parameters,
+        const SUMOTime initialPhaseSpent) :
     MSTrafficLightLogic(tlcontrol, id, programID, offset, logicType, delay, parameters),
     myPhases(phases),
     myStep(step) {
     myDefaultCycleTime = computeCycleTime(myPhases);
     if (myStep < (int)myPhases.size()) {
-        myPhases[myStep]->myLastSwitch = SIMSTEP;
+        myPhases[myStep]->myLastSwitch = SIMSTEP - initialPhaseSpent;
     }
     // the following initializations are only used by 'actuated' and 'delay_based' but do not affect 'static'
     if (hasParameter(toString(SUMO_ATTR_CYCLETIME))) {
