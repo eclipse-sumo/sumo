@@ -138,9 +138,14 @@ jobs:
     - name: Packaging build for test jobs
       shell: bash
       run: |
+        excluded_suites=()
+        if [[ '${{ matrix.build_type }}' == 'plain' ]]; then
+          # The extra build supplies the Complex, tools, and TraCI test suites.
+          excluded_suites=(--exclude='./tests/complex' --exclude='./tests/tools' --exclude='./tests/traci')
+        fi
         /usr/bin/tar.exe --ignore-case --exclude=.git --exclude=build_msvc --exclude=build_msvc_debug \
-          --exclude='SUMOLibraries*' --exclude=Dependencies \
-          --anchored --exclude='./docs/web/docs/images' -cf - . |
+          --exclude='SUMOLibraries*' --exclude=Dependencies --exclude=.sccache \
+          --anchored --exclude='./docs/web/docs/images' "${excluded_suites[@]}" -cf - . |
           zstd.exe -q -T0 -9 -o "D:/windows-${{ matrix.build_type }}-build.tar.zst"
 
     - name: Uploading build for test jobs
@@ -173,7 +178,16 @@ jobs:
 
     - name: Unpacking build
       shell: bash
-      run: zstd.exe -q -dc "windows-${{ matrix.build_type }}-build.tar.zst" | /usr/bin/tar.exe -xf -
+      run: |
+        netedit_exclude=()
+        # The router and tools shards use the Netedit fixtures.
+        case '${{ matrix.shard }}' in
+          sumo|complex|meso-extra-gdal)
+            netedit_exclude=(--exclude='./tests/netedit')
+            ;;
+        esac
+        zstd.exe -q -dc "windows-${{ matrix.build_type }}-build.tar.zst" |
+          /usr/bin/tar.exe --ignore-case --anchored "${netedit_exclude[@]}" -xf -
 
     - name: Set up Python
       uses: actions/setup-python@v7
