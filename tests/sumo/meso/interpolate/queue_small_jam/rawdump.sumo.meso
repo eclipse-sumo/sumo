@@ -435,7 +435,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lanes/>
     </data>
     <data timestep="80.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="0.00" queueing_length="22.09" queueing_count="4"/>
+        </lanes>
     </data>
     <data timestep="81.00">
         <lanes/>
