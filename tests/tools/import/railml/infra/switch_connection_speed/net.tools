@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T23:30:12.539737+00:00 by Eclipse SUMO netconvert v1_29_0+0597-7a0ae24c7
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,1600.00,40.00" origBoundary="0.00,0.00,1600.00,40.00" projParameter="!"/>
+
+    <edge id=":branchInBegin_0" function="internal">
+        <lane id=":branchInBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="500.00,0.00 500.00,0.00"/>
+    </edge>
+    <edge id=":branchOutEnd_0" function="internal">
+        <lane id=":branchOutEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1000.00,40.00 1000.00,40.00"/>
+    </edge>
+    <edge id=":continuationEnd_0" function="internal">
+        <lane id=":continuationEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1600.00,20.00 1600.00,20.00"/>
+    </edge>
+    <edge id=":facing_0" function="internal" bidi=":facing_3">
+        <lane id=":facing_0_0" index="0" allow="rail" speed="15.00" length="67.08" shape="665.46,23.27 598.46,20.00"/>
+    </edge>
+    <edge id=":facing_1" function="internal" bidi=":facing_2">
+        <lane id=":facing_1_0" index="0" allow="rail" speed="13.89" length="67.08" shape="665.54,20.00 598.46,20.00"/>
+    </edge>
+    <edge id=":facing_2" function="internal" bidi=":facing_1">
+        <lane id=":facing_2_0" index="0" allow="rail" speed="13.89" length="67.08" shape="598.46,20.00 665.54,20.00"/>
+    </edge>
+    <edge id=":facing_3" function="internal" bidi=":facing_0">
+        <lane id=":facing_3_0" index="0" allow="rail" speed="10.00" length="67.08" shape="598.46,20.00 665.46,23.27"/>
+    </edge>
+    <edge id=":mainBegin_0" function="internal">
+        <lane id=":mainBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,20.00 0.00,20.00"/>
+    </edge>
+    <edge id=":mainEnd_0" function="internal" bidi=":mainEnd_1">
+        <lane id=":mainEnd_0_0" index="0" allow="rail" speed="17.50" length="0.10" shape="1200.00,20.00 1200.00,20.00"/>
+    </edge>
+    <edge id=":mainEnd_1" function="internal" bidi=":mainEnd_0">
+        <lane id=":mainEnd_1_0" index="0" allow="rail" speed="12.50" length="0.10" shape="1200.00,20.00 1200.00,20.00"/>
+    </edge>
+    <edge id=":mainEnd_2" function="internal">
+        <lane id=":mainEnd_2_0" index="0" allow="rail" speed="0.01" length="0.10" shape="1200.00,20.00 1200.00,20.00"/>
+    </edge>
+    <edge id=":trailing_0" function="internal" bidi=":trailing_3">
+        <lane id=":trailing_0_0" index="0" allow="rail" speed="13.89" length="67.08" shape="901.54,20.00 834.46,20.00"/>
+    </edge>
+    <edge id=":trailing_1" function="internal" bidi=":trailing_2">
+        <lane id=":trailing_1_0" index="0" allow="rail" speed="7.50" length="67.08" shape="901.54,20.00 834.54,16.73"/>
+    </edge>
+    <edge id=":trailing_2" function="internal" bidi=":trailing_1">
+        <lane id=":trailing_2_0" index="0" allow="rail" speed="7.50" length="67.08" shape="834.54,16.73 901.54,20.00"/>
+    </edge>
+    <edge id=":trailing_3" function="internal" bidi=":trailing_0">
+        <lane id=":trailing_3_0" index="0" allow="rail" speed="13.89" length="67.08" shape="834.46,20.00 901.54,20.00"/>
+    </edge>
+
+    <edge id="-branchIn" from="trailing" to="branchInBegin" priority="-1" type="None" routingType="2" length="400.00" bidi="branchIn" distance="-900.00">
+        <lane id="-branchIn_0" index="0" allow="rail" speed="13.89" length="400.00" shape="834.54,16.73 500.00,0.00"/>
+    </edge>
+    <edge id="-branchOut" from="branchOutEnd" to="facing" priority="-1" type="None" routingType="2" length="400.00" bidi="branchOut" distance="-1000.00">
+        <lane id="-branchOut_0" index="0" allow="rail" speed="13.89" length="400.00" shape="1000.00,40.00 665.46,23.27"/>
+    </edge>
+    <edge id="-continuation" from="continuationEnd" to="mainEnd" priority="-1" type="None" routingType="2" length="400.00" bidi="continuation" distance="-1600.00">
+        <lane id="-continuation_0" index="0" allow="rail" speed="13.89" length="400.00" shape="1600.00,20.00 1200.00,20.00"/>
+    </edge>
+    <edge id="-main" from="mainEnd" to="trailing" priority="-1" type="mainTrack" routingType="2" length="266.41" bidi="main.900" distance="-1200.00">
+        <lane id="-main_0" index="0" allow="rail" speed="13.89" length="266.41" shape="1200.00,20.00 901.54,20.00"/>
+    </edge>
+    <edge id="-main.300" from="trailing" to="facing" priority="-1" type="mainTrack" routingType="2" length="232.92" bidi="main.600" distance="-900.00">
+        <lane id="-main.300_0" index="0" allow="rail" speed="13.89" length="232.92" shape="834.46,20.00 665.54,20.00"/>
+    </edge>
+    <edge id="-main.600" from="facing" to="mainBegin" priority="-1" type="mainTrack" routingType="2" length="566.41" bidi="main" distance="-600.00">
+        <lane id="-main.600_0" index="0" allow="rail" speed="13.89" length="566.41" shape="598.46,20.00 0.00,20.00"/>
+    </edge>
+    <edge id="branchIn" from="branchInBegin" to="trailing" priority="-1" type="None" routingType="2" length="400.00" bidi="-branchIn" distance="500.00">
+        <lane id="branchIn_0" index="0" allow="rail" speed="13.89" length="400.00" shape="500.00,0.00 834.54,16.73"/>
+    </edge>
+    <edge id="branchOut" from="facing" to="branchOutEnd" priority="-1" type="None" routingType="2" length="400.00" bidi="-branchOut" distance="600.00">
+        <lane id="branchOut_0" index="0" allow="rail" speed="13.89" length="400.00" shape="665.46,23.27 1000.00,40.00"/>
+    </edge>
+    <edge id="continuation" from="mainEnd" to="continuationEnd" priority="-1" type="None" routingType="2" length="400.00" bidi="-continuation" distance="1200.00">
+        <lane id="continuation_0" index="0" allow="rail" speed="13.89" length="400.00" shape="1200.00,20.00 1600.00,20.00"/>
+    </edge>
+    <edge id="main" from="mainBegin" to="facing" priority="-1" type="mainTrack" routingType="2" length="566.41" bidi="-main.600">
+        <lane id="main_0" index="0" allow="rail" speed="13.89" length="566.41" shape="0.00,20.00 598.46,20.00"/>
+    </edge>
+    <edge id="main.600" from="facing" to="trailing" priority="-1" type="mainTrack" routingType="2" length="232.92" bidi="-main.300">
+        <lane id="main.600_0" index="0" allow="rail" speed="13.89" length="232.92" shape="665.54,20.00 834.46,20.00"/>
+    </edge>
+    <edge id="main.900" from="trailing" to="mainEnd" priority="-1" type="mainTrack" routingType="2" length="266.41" bidi="-main">
+        <lane id="main.900_0" index="0" allow="rail" speed="13.89" length="266.41" shape="901.54,20.00 1200.00,20.00"/>
+    </edge>
+
+    <junction id="branchInBegin" type="priority" x="500.00" y="0.00" incLanes="-branchIn_0" intLanes=":branchInBegin_0_0" shape="499.92,1.60 500.08,-1.60 499.92,1.60 500.08,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="branchOutEnd" type="priority" x="1000.00" y="40.00" incLanes="branchOut_0" intLanes=":branchOutEnd_0_0" shape="1000.08,38.40 999.92,41.60 1000.08,38.40 999.92,41.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="continuationEnd" type="priority" x="1600.00" y="20.00" incLanes="continuation_0" intLanes=":continuationEnd_0_0" shape="1600.00,18.40 1600.00,21.60 1600.00,18.40 1600.00,21.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="facing" type="priority" x="600.00" y="20.00" incLanes="-branchOut_0 -main.300_0 main_0" intLanes=":facing_0_0 :facing_1_0 :facing_2_0 :facing_3_0" shape="665.38,24.87 665.54,21.67 665.54,18.40 598.46,18.40 598.46,21.60">
+        <request index="0" response="0010" foes="0010" cont="0"/>
+        <request index="1" response="0000" foes="1001" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0010" foes="0010" cont="0"/>
+    </junction>
+    <junction id="mainBegin" type="priority" x="0.00" y="20.00" incLanes="-main.600_0" intLanes=":mainBegin_0_0" shape="0.00,21.60 0.00,18.40 0.00,21.60 0.00,18.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="mainEnd" type="rail_signal" x="1200.00" y="20.00" incLanes="-continuation_0 main.900_0" intLanes=":mainEnd_0_0 :mainEnd_1_0 :mainEnd_2_0" shape="1200.00,21.60 1200.00,18.40 1200.00,21.60">
+        <request index="0" response="000" foes="100" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="001" foes="001" cont="0"/>
+    </junction>
+    <junction id="trailing" type="priority" x="900.00" y="20.00" incLanes="-main_0 branchIn_0 main.600_0" intLanes=":trailing_0_0 :trailing_1_0 :trailing_2_0 :trailing_3_0" shape="901.54,21.60 901.54,18.40 834.62,15.13 834.46,18.33 834.46,21.60">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="1000" foes="1000" cont="0"/>
+        <request index="2" response="1000" foes="1000" cont="0"/>
+        <request index="3" response="0000" foes="0110" cont="0"/>
+    </junction>
+
+    <connection from="-branchIn" to="branchIn" fromLane="0" toLane="0" speed="0.10" via=":branchInBegin_0_0" dir="t" state="M"/>
+    <connection from="-branchOut" to="-main.600" fromLane="0" toLane="0" speed="15.00" via=":facing_0_0" dir="s" state="M"/>
+    <connection from="-continuation" to="-main" fromLane="0" toLane="0" speed="17.50" via=":mainEnd_0_0" tl="mainEnd" linkIndex="0" dir="s" state="O"/>
+    <connection from="-main" to="-main.300" fromLane="0" toLane="0" via=":trailing_0_0" dir="s" state="M"/>
+    <connection from="-main" to="-branchIn" fromLane="0" toLane="0" speed="7.50" via=":trailing_1_0" dir="s" state="M"/>
+    <connection from="-main.300" to="-main.600" fromLane="0" toLane="0" via=":facing_1_0" dir="s" state="M"/>
+    <connection from="-main.600" to="main" fromLane="0" toLane="0" speed="0.10" via=":mainBegin_0_0" dir="t" state="M"/>
+    <connection from="branchIn" to="main.900" fromLane="0" toLane="0" speed="7.50" via=":trailing_2_0" dir="s" state="M"/>
+    <connection from="branchOut" to="-branchOut" fromLane="0" toLane="0" speed="0.10" via=":branchOutEnd_0_0" dir="t" state="M"/>
+    <connection from="continuation" to="-continuation" fromLane="0" toLane="0" speed="0.10" via=":continuationEnd_0_0" dir="t" state="M"/>
+    <connection from="main" to="main.600" fromLane="0" toLane="0" via=":facing_2_0" dir="s" state="M"/>
+    <connection from="main" to="branchOut" fromLane="0" toLane="0" speed="10.00" via=":facing_3_0" dir="s" state="M"/>
+    <connection from="main.600" to="main.900" fromLane="0" toLane="0" via=":trailing_3_0" dir="s" state="M"/>
+    <connection from="main.900" to="continuation" fromLane="0" toLane="0" speed="12.50" uncontrolled="1" via=":mainEnd_1_0" dir="s" state="M"/>
+    <connection from="main.900" to="-main" fromLane="0" toLane="0" uncontrolled="1" via=":mainEnd_2_0" dir="t" state="M"/>
+
+    <connection from=":branchInBegin_0" to="branchIn" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":branchOutEnd_0" to="-branchOut" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":continuationEnd_0" to="-continuation" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":facing_0" to="-main.600" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":facing_1" to="-main.600" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":facing_2" to="main.600" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":facing_3" to="branchOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":mainBegin_0" to="main" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":mainEnd_0" to="-main" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":mainEnd_1" to="continuation" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":mainEnd_2" to="-main" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":trailing_0" to="-main.300" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":trailing_1" to="-branchIn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":trailing_2" to="main.900" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":trailing_3" to="main.900" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
