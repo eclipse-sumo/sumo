@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-28 02:31:33.537925 by Eclipse SUMO gtfs2pt.py v1_28_0+0281-645e02eb1b8
+<!-- generated on 2026-12-15 12:35:23.935864 by Eclipse SUMO gtfs2pt.py v1_29_0+0419-7906fcda378
 <configuration>
     <gtfs value="data/GTFS_VBB_Mitte_20190713.zip"/>
     <date value="20190713"/>
@@ -16,12 +16,12 @@
         <access friendlyPos="true" lane="272757274_0" pos="12.07" length="8.37"/>
         <access friendlyPos="true" lane="272757297_0" pos="12.03" length="17.36"/>
         <access friendlyPos="true" lane="272757266_0" pos="12.01" length="20.40"/>
-        <access friendlyPos="true" lane="1455477963_0" pos="0.00" length="28.65"/>
+        <access friendlyPos="true" lane="1455477963_0" pos="0.00" length="28.18"/>
+        <access friendlyPos="true" lane="687966677#0_0" pos="6.50" length="29.00"/>
         <access friendlyPos="true" lane="272757308_0" pos="0.00" length="29.56"/>
-        <access friendlyPos="true" lane="687966677#0_0" pos="6.44" length="29.76"/>
         <access friendlyPos="true" lane="272757259_0" pos="0.00" length="30.24"/>
-        <access friendlyPos="true" lane="687966677#1_0" pos="0.00" length="31.44"/>
-        <access friendlyPos="true" lane="-687966677#0_0" pos="0.00" length="32.75"/>
+        <access friendlyPos="true" lane="687966677#1_0" pos="0.00" length="30.73"/>
+        <access friendlyPos="true" lane="-687966677#0_0" pos="0.00" length="33.50"/>
     </trainStop>
     <trainStop id="000008011306_0" lane="25946656#1_0" startPos="6.97" endPos="116.97" name="S+U Friedrichstr. Bhf (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="254523901#1_0" pos="19.03" length="8.13"/>
@@ -91,12 +91,12 @@
         <access friendlyPos="true" lane="272757274_0" pos="12.07" length="8.37"/>
         <access friendlyPos="true" lane="272757297_0" pos="12.03" length="17.36"/>
         <access friendlyPos="true" lane="272757266_0" pos="12.01" length="20.40"/>
-        <access friendlyPos="true" lane="1455477963_0" pos="0.00" length="28.65"/>
+        <access friendlyPos="true" lane="1455477963_0" pos="0.00" length="28.18"/>
+        <access friendlyPos="true" lane="687966677#0_0" pos="6.50" length="29.00"/>
         <access friendlyPos="true" lane="272757308_0" pos="0.00" length="29.56"/>
-        <access friendlyPos="true" lane="687966677#0_0" pos="6.44" length="29.76"/>
         <access friendlyPos="true" lane="272757259_0" pos="0.00" length="30.24"/>
-        <access friendlyPos="true" lane="687966677#1_0" pos="0.00" length="31.44"/>
-        <access friendlyPos="true" lane="-687966677#0_0" pos="0.00" length="32.75"/>
+        <access friendlyPos="true" lane="687966677#1_0" pos="0.00" length="30.73"/>
+        <access friendlyPos="true" lane="-687966677#0_0" pos="0.00" length="33.50"/>
     </trainStop>
     <trainStop id="060100004704_0" lane="32590416_0" startPos="0.00" endPos="110.00" name="S+U Jannowitzbrücke (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="82652397#1_0" pos="70.09" length="1.79"/>
@@ -111,25 +111,25 @@
         <access friendlyPos="true" lane="343965609_0" pos="4.36" length="100.08"/>
     </trainStop>
     <trainStop id="060100007431_0" lane="230976793#1_0" startPos="0.00" endPos="110.00" name="S Oranienburger Str. (Berlin)" friendlyPos="true">
-        <access friendlyPos="true" lane="1095407477#5_0" pos="8.02" length="0.80"/>
+        <access friendlyPos="true" lane="1095407477#6_0" pos="8.02" length="0.80"/>
         <access friendlyPos="true" lane="225400596_0" pos="9.18" length="12.32"/>
-        <access friendlyPos="true" lane="1095407477#4_0" pos="3.14" length="19.88"/>
+        <access friendlyPos="true" lane="1095407477#5_0" pos="3.14" length="19.88"/>
         <access friendlyPos="true" lane="1192156002_0" pos="0.20" length="17.86"/>
         <access friendlyPos="true" lane="225400588#0_0" pos="7.09" length="21.01"/>
         <access friendlyPos="true" lane="465398530#3_0" pos="0.20" length="21.29"/>
-        <access friendlyPos="true" lane="1095407477#3_0" pos="29.89" length="24.07"/>
+        <access friendlyPos="true" lane="1095407477#4_0" pos="29.89" length="24.07"/>
         <access friendlyPos="true" lane="1069997461#1_0" pos="0.00" length="28.85"/>
         <access friendlyPos="true" lane="1192156005_0" pos="0.00" length="31.34"/>
         <access friendlyPos="true" lane="1070124288_0" pos="7.72" length="33.97"/>
     </trainStop>
     <trainStop id="060100007432_0" lane="463462760_0" startPos="0.00" endPos="110.00" name="S Oranienburger Str. (Berlin)" friendlyPos="true">
-        <access friendlyPos="true" lane="1095407477#5_0" pos="8.02" length="0.80"/>
+        <access friendlyPos="true" lane="1095407477#6_0" pos="8.02" length="0.80"/>
         <access friendlyPos="true" lane="225400596_0" pos="9.18" length="12.32"/>
-        <access friendlyPos="true" lane="1095407477#4_0" pos="3.14" length="19.88"/>
+        <access friendlyPos="true" lane="1095407477#5_0" pos="3.14" length="19.88"/>
         <access friendlyPos="true" lane="1192156002_0" pos="0.20" length="17.86"/>
         <access friendlyPos="true" lane="225400588#0_0" pos="7.09" length="21.01"/>
         <access friendlyPos="true" lane="465398530#3_0" pos="0.20" length="21.29"/>
-        <access friendlyPos="true" lane="1095407477#3_0" pos="29.89" length="24.07"/>
+        <access friendlyPos="true" lane="1095407477#4_0" pos="29.89" length="24.07"/>
         <access friendlyPos="true" lane="1069997461#1_0" pos="0.00" length="28.85"/>
         <access friendlyPos="true" lane="1192156005_0" pos="0.00" length="31.34"/>
         <access friendlyPos="true" lane="1070124288_0" pos="7.72" length="33.97"/>
@@ -574,7 +574,7 @@
     </busStop>
     <busStop id="070101006653_0" lane="82652397#1_2" startPos="57.09" endPos="70.09" name="S+U Jannowitzbrücke (Berlin)" friendlyPos="true"/>
     <busStop id="070101006711_0" lane="156364559#0_2" startPos="0.00" endPos="13.00" name="S+U Jannowitzbrücke (Berlin)" friendlyPos="true"/>
-    <busStop id="070101006736_0" lane="112128419#2_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
+    <busStop id="070101006736_0" lane="112128419#1_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="1113401735#1_0" pos="56.95" length="1.64"/>
         <access friendlyPos="true" lane="171829099#1_0" pos="0.00" length="17.61"/>
         <access friendlyPos="true" lane="-687966679#0_0" pos="15.61" length="21.31"/>
@@ -646,9 +646,9 @@
         <access friendlyPos="true" lane="-43139878#3_0" pos="0.00" length="41.65"/>
         <access friendlyPos="true" lane="1199398237_0" pos="0.00" length="42.19"/>
     </busStop>
-    <busStop id="070101007113_0" lane="112128419#1_0" startPos="0.00" endPos="13.00" name="Berlin, Memhardstr." friendlyPos="true">
+    <busStop id="070101007113_0" lane="112128419#0_0" startPos="0.00" endPos="13.00" name="Berlin, Memhardstr." friendlyPos="true">
         <access friendlyPos="true" lane="1212779630#1_0" pos="0.00" length="2.19"/>
-        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="13.06"/>
+        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="14.05"/>
         <access friendlyPos="true" lane="1212779631#2_0" pos="0.00" length="16.90"/>
         <access friendlyPos="true" lane="473149638#3_0" pos="0.75" length="13.95"/>
         <access friendlyPos="true" lane="473149638#2_0" pos="19.37" length="16.98"/>
@@ -660,7 +660,7 @@
     </busStop>
     <busStop id="070101007113_1" lane="783042668_0" startPos="38.24" endPos="51.24" name="Berlin, Memhardstr." friendlyPos="true">
         <access friendlyPos="true" lane="1212779630#1_0" pos="0.00" length="2.19"/>
-        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="13.06"/>
+        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="14.05"/>
         <access friendlyPos="true" lane="1212779631#2_0" pos="0.00" length="16.90"/>
         <access friendlyPos="true" lane="473149638#3_0" pos="0.75" length="13.95"/>
         <access friendlyPos="true" lane="473149638#2_0" pos="19.37" length="16.98"/>
@@ -670,7 +670,7 @@
         <access friendlyPos="true" lane="832173068#10_0" pos="1.67" length="43.85"/>
         <access friendlyPos="true" lane="1212779635#1_0" pos="10.40" length="48.29"/>
     </busStop>
-    <busStop id="070101007153_0" lane="112128419#2_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
+    <busStop id="070101007153_0" lane="112128419#1_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="1113401735#1_0" pos="56.95" length="1.64"/>
         <access friendlyPos="true" lane="171829099#1_0" pos="0.00" length="17.61"/>
         <access friendlyPos="true" lane="-687966679#0_0" pos="15.61" length="21.31"/>
@@ -694,7 +694,7 @@
         <access friendlyPos="true" lane="890972133_0" pos="0.14" length="70.68"/>
         <access friendlyPos="true" lane="1426051869_0" pos="0.20" length="71.19"/>
     </busStop>
-    <busStop id="070101007156_0" lane="112128419#2_0" startPos="81.20" endPos="94.20" name="S+U Alexanderplatz (Bln) [Bus K.-Liebknecht-Str]" friendlyPos="true">
+    <busStop id="070101007156_0" lane="112128419#1_0" startPos="81.20" endPos="94.20" name="S+U Alexanderplatz (Bln) [Bus K.-Liebknecht-Str]" friendlyPos="true">
         <access friendlyPos="true" lane="312392974#5_0" pos="3.81" length="19.32"/>
         <access friendlyPos="true" lane="-687787219_0" pos="96.50" length="25.10"/>
         <access friendlyPos="true" lane="312392974#4_0" pos="25.86" length="25.59"/>
@@ -778,7 +778,7 @@
         <access friendlyPos="true" lane="1212793334_0" pos="1.11" length="52.10"/>
         <access friendlyPos="true" lane="1212793336#1_0" pos="0.00" length="46.82"/>
     </busStop>
-    <busStop id="070101007174_0" lane="112128419#2_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
+    <busStop id="070101007174_0" lane="112128419#1_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="1113401735#1_0" pos="56.95" length="1.64"/>
         <access friendlyPos="true" lane="171829099#1_0" pos="0.00" length="17.61"/>
         <access friendlyPos="true" lane="-687966679#0_0" pos="15.61" length="21.31"/>
@@ -791,7 +791,7 @@
         <access friendlyPos="true" lane="1212782002#1_0" pos="0.20" length="28.42"/>
     </busStop>
     <busStop id="070101007175_0" lane="1113401735#1_1" startPos="43.95" endPos="56.95" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true"/>
-    <busStop id="070101007175_1" lane="112128419#2_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
+    <busStop id="070101007175_1" lane="112128419#1_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="1113401735#1_0" pos="56.95" length="1.64"/>
         <access friendlyPos="true" lane="171829099#1_0" pos="0.00" length="17.61"/>
         <access friendlyPos="true" lane="-687966679#0_0" pos="15.61" length="21.31"/>
@@ -803,7 +803,7 @@
         <access friendlyPos="true" lane="1212782003#1_0" pos="0.26" length="26.21"/>
         <access friendlyPos="true" lane="1212782002#1_0" pos="0.20" length="28.42"/>
     </busStop>
-    <busStop id="070101007177_0" lane="112128419#2_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
+    <busStop id="070101007177_0" lane="112128419#1_0" startPos="0.00" endPos="13.00" name="Berlin, S+U Alexanderplatz Bhf/Memhardstr. (Berlin)" friendlyPos="true">
         <access friendlyPos="true" lane="1113401735#1_0" pos="56.95" length="1.64"/>
         <access friendlyPos="true" lane="171829099#1_0" pos="0.00" length="17.61"/>
         <access friendlyPos="true" lane="-687966679#0_0" pos="15.61" length="21.31"/>
@@ -830,7 +830,7 @@
     </busStop>
     <busStop id="070101007186_0" lane="783042668_0" startPos="38.24" endPos="51.24" name="Berlin, Memhardstr." friendlyPos="true">
         <access friendlyPos="true" lane="1212779630#1_0" pos="0.00" length="2.19"/>
-        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="13.06"/>
+        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="14.05"/>
         <access friendlyPos="true" lane="1212779631#2_0" pos="0.00" length="16.90"/>
         <access friendlyPos="true" lane="473149638#3_0" pos="0.75" length="13.95"/>
         <access friendlyPos="true" lane="473149638#2_0" pos="19.37" length="16.98"/>
@@ -864,7 +864,7 @@
         <access friendlyPos="true" lane="274524361#1_0" pos="0.00" length="23.93"/>
         <access friendlyPos="true" lane="254339586_0" pos="12.97" length="27.96"/>
     </busStop>
-    <busStop id="070101007309_0" lane="171826985#2_1" startPos="54.04" endPos="67.04" name="Berlin, Spandauer Str./Marienkirche" friendlyPos="true">
+    <busStop id="070101007309_0" lane="171826985#1_1" startPos="54.04" endPos="67.04" name="Berlin, Spandauer Str./Marienkirche" friendlyPos="true">
         <access friendlyPos="true" lane="375901784_0" pos="0.20" length="43.44"/>
         <access friendlyPos="true" lane="375901768#0_0" pos="0.20" length="41.18"/>
         <access friendlyPos="true" lane="1212793340#1_0" pos="0.80" length="34.88"/>
@@ -945,7 +945,7 @@
         <access friendlyPos="true" lane="272795489#1_0" pos="0.98" length="16.31"/>
         <access friendlyPos="true" lane="272795489#0_0" pos="21.96" length="24.10"/>
         <access friendlyPos="true" lane="272795503#0_0" pos="0.00" length="23.02"/>
-        <access friendlyPos="true" lane="-346206377#1_0" pos="20.89" length="36.19"/>
+        <access friendlyPos="true" lane="-346206377#1_0" pos="20.29" length="36.19"/>
     </trainStop>
     <trainStop id="070201054002_1" lane="438860770_0" startPos="398.92" endPos="508.92" name="S+U Alexanderplatz (Berlin) [U5]" friendlyPos="true">
         <access friendlyPos="true" lane="346206381#0_0" pos="21.31" length="0.14"/>
@@ -957,7 +957,7 @@
         <access friendlyPos="true" lane="272795489#1_0" pos="0.98" length="16.31"/>
         <access friendlyPos="true" lane="272795489#0_0" pos="21.96" length="24.10"/>
         <access friendlyPos="true" lane="272795503#0_0" pos="0.00" length="23.02"/>
-        <access friendlyPos="true" lane="-346206377#1_0" pos="20.89" length="36.19"/>
+        <access friendlyPos="true" lane="-346206377#1_0" pos="20.29" length="36.19"/>
     </trainStop>
     <trainStop id="070201063401_0" lane="378664954_0" startPos="0.00" endPos="110.00" name="U Naturkundemuseum (Berlin)" friendlyPos="true"/>
     <trainStop id="070201063402_0" lane="295376548_0" startPos="1339.33" endPos="1449.33" name="U Naturkundemuseum (Berlin)" friendlyPos="true"/>
@@ -1065,7 +1065,7 @@
         <access friendlyPos="true" lane="-346206356#0_0" pos="0.20" length="45.90"/>
         <access friendlyPos="true" lane="346206356#0_0" pos="0.00" length="46.12"/>
         <access friendlyPos="true" lane="660510097_0" pos="25.82" length="46.78"/>
-        <access friendlyPos="true" lane="-1306330470#6_0" pos="14.16" length="49.14"/>
+        <access friendlyPos="true" lane="-1306330470#6_0" pos="14.44" length="49.14"/>
         <access friendlyPos="true" lane="-1306330470#5_0" pos="0.00" length="50.03"/>
         <access friendlyPos="true" lane="1224670636#0_0" pos="0.00" length="51.16"/>
         <access friendlyPos="true" lane="1426051869_0" pos="0.00" length="51.51"/>
@@ -1149,7 +1149,7 @@
         <access friendlyPos="true" lane="-346206356#0_0" pos="0.20" length="45.90"/>
         <access friendlyPos="true" lane="346206356#0_0" pos="0.00" length="46.12"/>
         <access friendlyPos="true" lane="660510097_0" pos="25.82" length="46.78"/>
-        <access friendlyPos="true" lane="-1306330470#6_0" pos="14.16" length="49.14"/>
+        <access friendlyPos="true" lane="-1306330470#6_0" pos="14.44" length="49.14"/>
         <access friendlyPos="true" lane="-1306330470#5_0" pos="0.00" length="50.03"/>
         <access friendlyPos="true" lane="1224670636#0_0" pos="0.00" length="51.16"/>
         <access friendlyPos="true" lane="1426051869_0" pos="0.00" length="51.51"/>
@@ -1171,7 +1171,7 @@
     </trainStop>
     <trainStop id="070301008815_0" lane="331114772#2_0" startPos="74.26" endPos="134.26" name="Berlin, Memhardstr." friendlyPos="true">
         <access friendlyPos="true" lane="1212779630#1_0" pos="0.00" length="2.19"/>
-        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="13.06"/>
+        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="14.05"/>
         <access friendlyPos="true" lane="1212779631#2_0" pos="0.00" length="16.90"/>
         <access friendlyPos="true" lane="473149638#3_0" pos="0.75" length="13.95"/>
         <access friendlyPos="true" lane="473149638#2_0" pos="19.37" length="16.98"/>
@@ -1187,9 +1187,9 @@
         <access friendlyPos="true" lane="-687966676#1_0" pos="0.00" length="15.81"/>
         <access friendlyPos="true" lane="346212661#2_0" pos="0.00" length="28.19"/>
         <access friendlyPos="true" lane="272757259_0" pos="7.56" length="25.61"/>
-        <access friendlyPos="true" lane="-687966677#0_0" pos="6.44" length="29.72"/>
-        <access friendlyPos="true" lane="1455477963_0" pos="0.64" length="27.24"/>
-        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.09"/>
+        <access friendlyPos="true" lane="-687966677#0_0" pos="6.50" length="29.60"/>
+        <access friendlyPos="true" lane="1455477963_0" pos="0.37" length="27.51"/>
+        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.14"/>
         <access friendlyPos="true" lane="272757308_0" pos="7.56" length="28.67"/>
         <access friendlyPos="true" lane="346206368#5_0" pos="0.20" length="43.31"/>
     </trainStop>
@@ -1199,9 +1199,9 @@
         <access friendlyPos="true" lane="-687966676#1_0" pos="0.00" length="15.81"/>
         <access friendlyPos="true" lane="346212661#2_0" pos="0.00" length="28.19"/>
         <access friendlyPos="true" lane="272757259_0" pos="7.56" length="25.61"/>
-        <access friendlyPos="true" lane="-687966677#0_0" pos="6.44" length="29.72"/>
-        <access friendlyPos="true" lane="1455477963_0" pos="0.64" length="27.24"/>
-        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.09"/>
+        <access friendlyPos="true" lane="-687966677#0_0" pos="6.50" length="29.60"/>
+        <access friendlyPos="true" lane="1455477963_0" pos="0.37" length="27.51"/>
+        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.14"/>
         <access friendlyPos="true" lane="272757308_0" pos="7.56" length="28.67"/>
         <access friendlyPos="true" lane="346206368#5_0" pos="0.20" length="43.31"/>
     </trainStop>
@@ -1211,15 +1211,15 @@
         <access friendlyPos="true" lane="-687966676#1_0" pos="0.00" length="15.81"/>
         <access friendlyPos="true" lane="346212661#2_0" pos="0.00" length="28.19"/>
         <access friendlyPos="true" lane="272757259_0" pos="7.56" length="25.61"/>
-        <access friendlyPos="true" lane="-687966677#0_0" pos="6.44" length="29.72"/>
-        <access friendlyPos="true" lane="1455477963_0" pos="0.64" length="27.24"/>
-        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.09"/>
+        <access friendlyPos="true" lane="-687966677#0_0" pos="6.50" length="29.60"/>
+        <access friendlyPos="true" lane="1455477963_0" pos="0.37" length="27.51"/>
+        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.14"/>
         <access friendlyPos="true" lane="272757308_0" pos="7.56" length="28.67"/>
         <access friendlyPos="true" lane="346206368#5_0" pos="0.20" length="43.31"/>
     </trainStop>
     <trainStop id="070301008818_0" lane="4791000#8_0" startPos="0.00" endPos="60.00" name="Berlin, Memhardstr." friendlyPos="true">
         <access friendlyPos="true" lane="1212779630#1_0" pos="0.00" length="2.19"/>
-        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="13.06"/>
+        <access friendlyPos="true" lane="1212779632_0" pos="0.20" length="14.05"/>
         <access friendlyPos="true" lane="1212779631#2_0" pos="0.00" length="16.90"/>
         <access friendlyPos="true" lane="473149638#3_0" pos="0.75" length="13.95"/>
         <access friendlyPos="true" lane="473149638#2_0" pos="19.37" length="16.98"/>
@@ -1235,9 +1235,9 @@
         <access friendlyPos="true" lane="-687966676#1_0" pos="0.00" length="15.81"/>
         <access friendlyPos="true" lane="346212661#2_0" pos="0.00" length="28.19"/>
         <access friendlyPos="true" lane="272757259_0" pos="7.56" length="25.61"/>
-        <access friendlyPos="true" lane="-687966677#0_0" pos="6.44" length="29.72"/>
-        <access friendlyPos="true" lane="1455477963_0" pos="0.64" length="27.24"/>
-        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.09"/>
+        <access friendlyPos="true" lane="-687966677#0_0" pos="6.50" length="29.60"/>
+        <access friendlyPos="true" lane="1455477963_0" pos="0.37" length="27.51"/>
+        <access friendlyPos="true" lane="687966677#0_0" pos="0.00" length="30.14"/>
         <access friendlyPos="true" lane="272757308_0" pos="7.56" length="28.67"/>
         <access friendlyPos="true" lane="346206368#5_0" pos="0.20" length="43.31"/>
     </trainStop>

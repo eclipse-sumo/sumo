@@ -1,0 +1,6 @@
+--device.rerouting.probability 1 --no-step-log --net-file=net2.net.xml -a=input_routes.rou.xml --device.rerouting.output weights.xml
+--weights.tls-penalty 1
+--device.rerouting.adaptation-weight 0.5
+--vehroute-output vehroutes.xml
+--vehroute-output.cost
+--device.rerouting.adaptation-interval 100
