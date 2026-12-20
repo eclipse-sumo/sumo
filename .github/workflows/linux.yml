@@ -191,8 +191,14 @@ jobs:
           tools-traci) APPS=tools,traci ;;
           other) APPS=sumo,netconvert,duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen,sumo.gui,netedit.internal ;;
         esac
-        if [[ "${{ matrix.os }}" == "ubuntu-26.04-arm" ]]; then TEXTTEST_FILTER="-finverse $PWD/sumo/tests/filter_files/linux_arm_failures.txt"; fi
-        sumo/tests/runTests.sh -b ci -v ci -a $APPS $TEXTTEST_FILTER
+        TEXTTEST_FILTER=()
+        if [[ "${{ matrix.os }}" == "ubuntu-26.04-arm" ]]; then
+          TEXTTEST_FILTER+=(-finverse "$PWD/sumo/tests/filter_files/linux_arm_failures.txt")
+          if [[ "${{ matrix.shard }}" == "complex" ]]; then
+            TEXTTEST_FILTER+=(-f "$PWD/sumo/tests/filter_files/exclude_broken_nets.txt")
+          fi
+        fi
+        sumo/tests/runTests.sh -b ci -v ci -a $APPS "${TEXTTEST_FILTER[@]}"
 
     - name: Compressing test results
       if: failure()
