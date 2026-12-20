@@ -1518,7 +1518,6 @@ def getStopPositions(options, track, direction, endPos):
         return track.length - endPos + shift
 
 
-<<<<<<< HEAD
 def writeLineTAZs(options, origTrack):
     lines = defaultdict(set)
     for infile in options.infile:
@@ -1548,8 +1547,6 @@ def writeLineTAZs(options, origTrack):
     return taz
 
 
-=======
->>>>>>> origin/main
 def main(options):
 
     ocps = parseOCPs(options)
@@ -2195,17 +2192,10 @@ def main(options):
                                                   '--fringe-start-attributes', 'departSpeed="max"',
                                                   '--validate', '--remove-loops']))
         subprocess.call([SUMO, '-C', options.sumocfg,
-<<<<<<< HEAD
-            '-n', options.net,
-            '-r', options.basename + '.rou.xml',
-            '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
-                           + ([options.taz] if options.taz else []))])
-
-=======
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
->>>>>>> origin/main
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
+                                        + ([options.taz] if options.taz else []))])
 
     return True
 
