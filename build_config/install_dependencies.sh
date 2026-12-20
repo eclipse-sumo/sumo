@@ -55,7 +55,7 @@ case "$ID" in
         export DEBIAN_FRONTEND=noninteractive
         retry apt-get -qq update
         build_requirements=$(cat "$SCRIPT_DIR/build_req_deb.txt")
-        if [[ "${SKIP_JAVA_BUILD:-}" == "1" ]]; then
+        if [[ "${SKIP_JAVA:-}" == "1" ]]; then
             build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
         fi
         retry apt-get -y install curl $build_requirements "$@"
