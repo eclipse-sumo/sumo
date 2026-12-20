@@ -741,7 +741,8 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
                                    MSPModel::UNSPECIFIED_POS_LAT, hasArrivalPos, arrivalPos);
         }
         default:
-            return nullptr;
+            // waiting for departure, access and tranship stages are created by the simulation itself
+            throw TraCIException("Stage type " + toString(stage.type) + " cannot be added to the plan of person '" + personID + "'.");
     }
 }
 

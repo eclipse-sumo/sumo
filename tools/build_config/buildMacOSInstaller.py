@@ -226,7 +226,7 @@ export SUMO_HOME="/Library/Frameworks/{framework_name}.framework/Versions/Curren
     launcher_path = os.path.join(app_output_dir, f"{app_name}.app", "Contents", "MacOS", app_name)
     with open(launcher_path, "w") as launcher:
         launcher.write(launcher_content)
-    os.chmod(launcher_path, 0o755)
+    os.chmod(launcher_path, 0o755)  # NOSONAR: S2612 setting the usual executable permissions is safe here
 
     # Copy the icons
     print("   . Copying icons")
@@ -444,7 +444,7 @@ echo "Eclipse SUMO has been successfully uninstalled!"
 exit 0
 """)
     # Make the script executable
-    os.chmod(uninstall_script_path, 0o755)
+    os.chmod(uninstall_script_path, 0o755)  # NOSONAR: S2612 setting the usual executable permissions is safe here
 
     # Collect all files and add to the dmg
     print(" - Collecting files and calculating file size")
@@ -478,11 +478,17 @@ def main():
     default_pkg_name = f"sumo-{version}.pkg"
     default_dmg_name = f"sumo-{version}.dmg"
 
+    # Without XQuartz the X11 programs would fail without any message when started from Finder
+    xquartz_check = (
+        "[ -x /opt/X11/bin/xquartz ] || "
+        "{ osascript -e 'display alert \"SUMO needs XQuartz\" message \"https://www.xquartz.org\"'; exit 1; }\n"
+    )
+
     # Which launcher apps do we have?
     app_list = [
         (
             "SUMO sumo-gui",
-            'exec "$SUMO_HOME/bin/sumo-gui" "$@" &',
+            xquartz_check + 'exec "$SUMO_HOME/bin/sumo-gui" "$@"',
             default_framework_name,
             f"{base_id}.apps.sumo-gui",
             version,
@@ -491,7 +497,7 @@ def main():
         ),
         (
             "SUMO netedit",
-            'exec "$SUMO_HOME/bin/netedit" "$@" &',
+            xquartz_check + 'exec "$SUMO_HOME/bin/netedit" "$@"',
             default_framework_name,
             f"{base_id}.apps.netedit",
             version,
@@ -501,8 +507,10 @@ def main():
         (
             "SUMO Scenario Wizard",
             (
-                "python  $SUMO_HOME/tools/osmWebWizard.py ||"
-                "python3 $SUMO_HOME/tools/osmWebWizard.py  &"
+                # Apps started from Finder only get /usr/bin:/bin:/usr/sbin:/sbin, so add the Homebrew Python
+                'export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"\n'
+                "PYTHON=$(command -v python3 || command -v python)\n"
+                'exec "$PYTHON" "$SUMO_HOME/tools/osmWebWizard.py"'
             ),
             default_framework_name,
             f"{base_id}.apps.scenario-wizard",

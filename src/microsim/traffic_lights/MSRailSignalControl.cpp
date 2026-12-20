@@ -109,7 +109,7 @@ MSRailSignalControl::addSignal(MSRailSignal* signal) {
     mySignals.push_back(signal);
     for (const auto& links : signal->getLinks()) {
         for (const MSLink* link : links) {
-            mySignalizedClasses |= (link->getPermissions() & myMBClasses);
+            mySignalizedClasses |= (link->getPermissions(true) & myMBClasses);
         }
     }
 }

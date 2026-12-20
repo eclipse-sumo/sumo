@@ -12,10 +12,11 @@ run through successfully.
 
 # Windows Setup
 
-Please clone the
-[SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries) and set the
-environment variable `SUMO_LIBRARIES` to the checkout directory. Google
-Test should be found and set up automatically then.
+Please download the
+[SUMOLibraries](https://github.com/DLR-TS/SUMOLibraries/releases) and set the
+environment variable `SUMO_LIBRARIES` to the unzipped directory. If you place
+them beside or inside the sumo folder they get picked up automatically.
+Google Test should be found and set up automatically then.
 
 # Linux setup
 
