@@ -994,29 +994,25 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
-        profileRef = dict()  # dir -> first profileRef (speedChanges are directional)
         uniquePos = defaultdict(set)  # dir -> positions
         validChanges = defaultdict(list)  # dir -> [(pos, speedChange, categorySpeeds), ...]
-        # process in driving direction so that the first profileRef of each direction is the one at its start
-        for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
-                                  key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
+        for speedChange in track.trackElements[0].speedChanges[0].speedChange:
             if not isActive(speedChange, options):
                 continue
             if speedChange.dir is None:
                 print("Warning: Ignoring speedChange '%s' on track '%s' because it has no direction."
                       % (speedChange.id, track.id), file=sys.stderr)
                 continue
-            # profileRef to infraAttributes with category speeds denotes a speed level (not an alternative profile)
-            # (without --train-category the speed levels are ignored and vMax is used)
+            # profileRef to infraAttributes with category speeds denotes a speed level
+            # (without --train-category or for unknown profiles vMax is used)
             categorySpeeds = options.speedProfiles.get(speedChange.profileRef)
-            if speedChange.profileRef and categorySpeeds is None:
-                if speedChange.dir not in profileRef:
-                    profileRef[speedChange.dir] = speedChange.profileRef
-                elif profileRef[speedChange.dir] != speedChange.profileRef:
-                    if options.verbose:
-                        print("Ignoring additional speed profile '%s' for track '%s' (using %s)" %
-                              (speedChange.profileRef, track.id, profileRef[speedChange.dir]), file=sys.stderr)
-                    continue
+            if (options.trainCategory and speedChange.profileRef
+                    and speedChange.profileRef not in options.warnedProfiles
+                    and (categorySpeeds is None or getCategorySpeed(options, categorySpeeds) is None)):
+                options.warnedProfiles.add(speedChange.profileRef)
+                print("Warning: Cannot determine the speed of train category '%s' from profile '%s' "
+                      "of speedChange '%s' on track '%s', using vMax." %
+                      (options.trainCategory, speedChange.profileRef, speedChange.id, track.id), file=sys.stderr)
             if speedChange.pos in uniquePos[speedChange.dir]:
                 print("Ignoring duplicate speedChange at %s for track '%s'" %
                       (speedChange.pos, track.id), file=sys.stderr)
@@ -1521,6 +1517,7 @@ def main(options):
 
     ocps = parseOCPs(options)
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
+    options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
      crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
     elementNames = parseElementNames(options)
