@@ -8,8 +8,8 @@ client TraCITestClient length -1: rejected
 client TraCITestClient length 0: rejected
 client TraCITestClient length 3: rejected
 client TraCITestClient length 4: rejected
-client traci length -1: error: unpack requires a buffer of 3 bytes
-client traci length 0: error: unpack requires a buffer of 3 bytes
-client traci length 1: error: unpack requires a buffer of 3 bytes
-client traci length 3: error: unpack requires a buffer of 3 bytes
-client traci length 4: error: unpack requires a buffer of 3 bytes
+client traci length -1: rejected
+client traci length 0: rejected
+client traci length 1: rejected
+client traci length 3: rejected
+client traci length 4: rejected
