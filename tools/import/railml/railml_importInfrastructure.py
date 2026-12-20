@@ -1523,16 +1523,10 @@ def getStopPositions(options, track, direction, endPos):
 
 def main(options):
 
-<<<<<<< HEAD
     ocps, ocpTracks = parseOCPs(options)
-    options.speedProfiles = parseSpeedProfiles(options)
-    con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked, crossingThrough, doubleCrossings, crossingCons = parseConnections(options)
-=======
-    ocps = parseOCPs(options)
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
      crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
->>>>>>> origin/main
     elementNames = parseElementNames(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
@@ -1901,14 +1895,10 @@ def main(options):
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
 
-<<<<<<< HEAD
                 for pieces in (upPieces if writeUp else [], downPieces if writeDown else []):
                     trackEdges[track.id].update(edgeID for _, edgeID in pieces if edgeID not in removedEdges)
 
-                fedg.write(ftmp.getvalue())
-=======
                 edges.extend(crossingEdges)
->>>>>>> origin/main
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
 
