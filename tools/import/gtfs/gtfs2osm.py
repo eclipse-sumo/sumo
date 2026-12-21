@@ -512,9 +512,9 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
     # -----------------------   Save missing data ------------------
     if any([missing_stops, missing_lines, sequence_errors]):
         missing_stop_map = gtfsutils.getOutputIDMap({s[0] for s in missing_stops}, id_origins.get("stop_id", {}))
-        missing_route_map = gtfsutils.getOutputIDMap({l[0] for l in missing_lines}, id_origins.get("route_id", {}))
+        missing_route_map = gtfsutils.getOutputIDMap({li[0] for li in missing_lines}, id_origins.get("route_id", {}))
         out_missing_stops = sorted({(missing_stop_map.get(s[0], s[0]),) + s[1:] for s in missing_stops})
-        out_missing_lines = sorted({(missing_route_map.get(l[0], l[0]),) + l[1:] for l in missing_lines})
+        out_missing_lines = sorted({(missing_route_map.get(li[0], li[0]),) + li[1:] for li in missing_lines})
         print("Not all given gtfs elements have been mapped, see %s for more information" % options.warning_output)
         with io.open(options.warning_output, 'w', encoding="utf8") as output_file:
             sumolib.xml.writeHeader(output_file, root="missingElements", rootAttrs=None, options=options)

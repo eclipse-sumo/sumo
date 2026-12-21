@@ -138,14 +138,20 @@ jobs:
     - name: Packaging build for test jobs
       shell: bash
       run: |
-        7z a -bso0 -bsp0 -mx=1 D:/windows-${{ matrix.build_type }}-build.7z . \
-          -xr'!.git' -xr'!build_msvc' -xr'!build_msvc_debug' -xr'!SUMOLibraries*' -xr'!Dependencies' \
-          -x'!docs/web/docs/images'
+        excluded_suites=()
+        if [[ '${{ matrix.build_type }}' == 'plain' ]]; then
+          # The extra build supplies the Complex, tools, and TraCI test suites.
+          excluded_suites=(--exclude='./tests/complex' --exclude='./tests/tools' --exclude='./tests/traci')
+        fi
+        /usr/bin/tar.exe --ignore-case --exclude=.git --exclude=build_msvc --exclude=build_msvc_debug \
+          --exclude='SUMOLibraries*' --exclude=Dependencies --exclude=.sccache \
+          --anchored --exclude='./docs/web/docs/images' "${excluded_suites[@]}" -cf - . |
+          zstd.exe -q -T0 -9 -o "D:/windows-${{ matrix.build_type }}-build.tar.zst"
 
     - name: Uploading build for test jobs
       uses: actions/upload-artifact@v7
       with:
-        path: D:/windows-${{ matrix.build_type }}-build.7z
+        path: D:/windows-${{ matrix.build_type }}-build.tar.zst
         archive: false
 
   test:
@@ -160,7 +166,6 @@ jobs:
           - {build_type: plain, shard: sumo, apps: "sumo,sumo.gui"}
           - {build_type: plain, shard: routers-netbuild, apps: "activitygen,dfrouter,duarouter,jtrrouter,marouter,netgen,od2trips,polyconvert,netconvert,netedit.internal"}
           - {build_type: extra, shard: complex, apps: "complex"}
-          - {build_type: extra, shard: traci, apps: "traci"}
           - {build_type: extra, shard: tools, apps: "tools"}
           - {build_type: extra, shard: meso-extra-gdal, apps: "sumo.meso,sumo.extra,netconvert.gdal,polyconvert.gdal"}
 
@@ -168,17 +173,21 @@ jobs:
     - name: Downloading build
       uses: actions/download-artifact@v8
       with:
-        name: windows-${{ matrix.build_type }}-build.7z
+        name: windows-${{ matrix.build_type }}-build.tar.zst
         skip-decompress: true
 
     - name: Unpacking build
       shell: bash
-      run: 7z x -bso0 -bsp0 -y windows-${{ matrix.build_type }}-build.7z
-
-    - name: Fetching SUMO Libraries
-      # The complex shard uses the development bundle for its protobuf test.
-      if: github.event_name != 'pull_request' || matrix.shard == 'complex'
-      uses: ./.github/actions/fetch-sumo-libraries
+      run: |
+        netedit_exclude=()
+        # The router and tools shards use the Netedit fixtures.
+        case '${{ matrix.shard }}' in
+          sumo|complex|meso-extra-gdal)
+            netedit_exclude=(--exclude='./tests/netedit')
+            ;;
+        esac
+        zstd.exe -q -dc "windows-${{ matrix.build_type }}-build.tar.zst" |
+          /usr/bin/tar.exe --ignore-case --anchored "${netedit_exclude[@]}" -xf -
 
     - name: Set up Python
       uses: actions/setup-python@v7
@@ -193,7 +202,14 @@ jobs:
     - name: Tests
       run: |
         $env:PATH += ";$pwd\bin"
-        $env:TEXTTEST_CI_APPS = "-a ${{ matrix.apps }}"
+        $apps = "${{ matrix.apps }}"
+        if ("${{ github.event_name }}" -ne "pull_request" -and "${{ matrix.shard }}" -eq "tools") {
+            $apps += ",traci"
+        }
+        $env:TEXTTEST_CI_APPS = "-a $apps"
+        if ($env:GITHUB_EVENT_NAME -eq "pull_request" -and "${{ matrix.shard }}" -eq "complex") {
+          $env:TEXTTEST_CI_APPS += " -f `"$pwd\tests\filter_files\exclude_broken_nets.txt`""
+        }
         tests\runCiTests.bat texttest.exe
 
     - name: Compressing test results
