@@ -43,5 +43,4 @@ dxf:FINGERPRINTGUID{LINES 3}
 dxf:VERSIONGUID{LINES 3}
 
 [bug_system_location]
-trac:https://sumo.dlr.de/trac.wsgi/
 github:https://api.github.com/repos/eclipse/sumo/
