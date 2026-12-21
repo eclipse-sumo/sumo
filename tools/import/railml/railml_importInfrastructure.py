@@ -1783,7 +1783,7 @@ def main(options):
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
-        needsRoadElevations = False
+        elevatedSplits = set()
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1961,9 +1961,8 @@ def main(options):
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                                                     speedChanges, splitIdOf, elementNames, crossingRoadNodes)
-                    if useGeo and not needsRoadElevations and any(
-                            sId in crossingRoadNodes for _, sId, _, _ in splits):
-                        needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
+                    if useGeo and splits and any(len(coord) == 3 and coord[2] != 0 for coord in shape):
+                        elevatedSplits.update(sId for _, sId, _, _ in splits)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -2348,8 +2347,8 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
-    if needsRoadElevations:
-        # Measure the projected rail splits before exposing the synthetic road grades.
+    if not elevatedSplits.isdisjoint(crossingRoadNodes):
+        # A crossing can share a split with another track that supplies its elevation.
         withoutRoads = [prefix + crossing + "_road" + side
                         for crossing in crossingRoadNodes for side in ("A", "B") for prefix in ("", "-")]
         with TemporaryDirectory() as tmpDir:
