@@ -1,1 +1,1 @@
-Bulk routing raised KeyError for the returned C to B route.
+The mismatched request uses fallback routing. The valid route is cached and the unreturned request stays unreachable.
