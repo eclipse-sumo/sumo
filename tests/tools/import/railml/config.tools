@@ -1,0 +1,5 @@
+[collate_file]
+tazlines:out_lines.taz.xml
+
+[run_dependent_text]
+tazlines:<!-- generated on{[->]}-->
