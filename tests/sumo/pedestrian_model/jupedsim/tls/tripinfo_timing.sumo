@@ -1,0 +1,4 @@
+    <personinfo duration="67.00" timeLoss="13.63" traveltime="67.00">
+        <walk arrival="77.00" duration="67.00" timeLoss="13.63"/>
+    <personinfo duration="86.00" timeLoss="32.63" traveltime="86.00">
+        <walk arrival="96.00" duration="86.00" timeLoss="32.63"/>

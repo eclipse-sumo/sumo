@@ -1,0 +1,12 @@
+[collate_file]
+tripinfo_timing:tripinfos.xml
+
+[run_dependent_text]
+# A one-step crossing delay can change arrival and its associated travel times.
+tripinfos:\s+(?:arrival|duration|timeLoss|traveltime)="[^"]*"{REPLACE }
+tripinfo_timing:^(?!.*\s(?:arrival|duration|timeLoss|traveltime)=")
+tripinfo_timing:\s+(?!(?:arrival|duration|timeLoss|traveltime)=)[A-Za-z0-9_.:-]+="[^"]*"{REPLACE }
+
+[floating_point_tolerance]
+tripinfos:0
+tripinfo_timing:1.0001
