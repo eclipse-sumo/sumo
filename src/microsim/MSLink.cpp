@@ -87,7 +87,12 @@ MSLink::ConflictInfo::getFoeLengthBehindCrossing(const MSLink* foeExitLink) cons
     if (flag == CONFLICT_DUMMY_MERGE) {
         return 0;
     } else if (foeConflictIndex >= 0) {
-        return foeExitLink->myConflicts[foeConflictIndex].lengthBehindCrossing;
+        const ConflictInfo& foeConflict = foeExitLink->myConflicts[foeConflictIndex];
+        if (nearIntersection && foeConflict.flag == CONFLICT_NO_INTERSECTION) {
+            // Estimate the overlap from the foe's waiting position and the crossing lane width.
+            return foeConflict.conflictSize / 2;
+        }
+        return foeConflict.lengthBehindCrossing;
     } else {
         return -NO_INTERSECTION;
     }
@@ -370,6 +375,7 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                     std::sort(intersections2.begin(), intersections2.end());
                 }
 
+                bool nearIntersection = false;
                 // check for near-intersection (internal junctions for a side road which are only relevant when they have stranded vehicles))
                 if (!haveIntersection && foeLane->getLinkCont()[0]->getViaLane() != nullptr) {
                     const Position waitPos = foeLane->getShape().back();
@@ -381,6 +387,7 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                         intersections1.push_back(lane->getShape().nearest_offset_to_point2D(waitPos));
                         intersections2.push_back(foeLane->getShape().length());
                         haveIntersection = true;
+                        nearIntersection = true;
 #ifdef MSLink_DEBUG_CROSSING_POINTS_DETAILS
                         std::cout << "    link=" << myIndex << " " << getDescription() << " almostIntersection with foeLane " << foeLane->getID() << " offset=" << intersections1.back() << "\n";
 #endif
@@ -421,6 +428,7 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                 myConflicts.push_back(ConflictInfo(
                                           lane->getLength() - intersections1.back(),
                                           conflictSize, flag));
+                myConflicts.back().nearIntersection = nearIntersection;
 
 #ifdef MSLink_DEBUG_CROSSING_POINTS
                 std::cout
