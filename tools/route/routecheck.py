@@ -21,7 +21,7 @@
 This script does simple checks for the routes on a given network.
 Warnings will be issued if there is an unknown edge in the route,
 if the route is disconnected,
-or if the route definition does not use the edges attribute.
+or if a route uses legacy text edges. SUMO resolves routes defined only by stops.
 If one specifies -f or --fix all route files will be fixed
 (if possible). At the moment this means adding an intermediate edge
 if just one link is missing in a disconnected route, or adding an edges
@@ -68,6 +68,9 @@ camelCase = {"departlane": "departLane",
 deletedKeys = defaultdict(list)
 deletedKeys["route"] = ["edges", "multi_ref"]
 
+STOP_LOCATION_ATTRS = ("edge", "lane", "busStop", "bus_stop", "trainStop", "containerStop",
+                       "chargingStation", "parkingArea", "overheadWireSegment")
+
 
 class NetReader(handler.ContentHandler):
 
@@ -98,6 +101,7 @@ class RouteReader(handler.ContentHandler):
 
     def __init__(self, net, outFileName):
         self._vID = ''
+        self._inVehicle = False
         self._routeID = ''
         self._routeString = ''
         self._addedString = ''
@@ -110,6 +114,7 @@ class RouteReader(handler.ContentHandler):
         self._preRouteOut = None
         self._routeAttrs = None
         self._hasEdgesAttr = False
+        self._routeStopsHaveLocation = []
         self._hasNestedInRoute = False
         self._pendingStartTag = False
         self._invalidRoutes = set()
@@ -157,6 +162,7 @@ class RouteReader(handler.ContentHandler):
     def startElement(self, name, attrs):
         self.finishStartTag()
         if name in ('vehicle', 'flow'):
+            self._inVehicle = True
             if 'route' not in attrs:
                 self.condOutputRedirect()
                 self._vID = attrs['id']
@@ -179,9 +185,7 @@ class RouteReader(handler.ContentHandler):
             self._hasEdgesAttr = 'edges' in attrs
             if self._hasEdgesAttr:
                 self._routeString = attrs['edges']
-            else:
-                self._changed = True
-                print("Warning: No edges attribute in route " + self._routeID)
+            self._routeStopsHaveLocation = []
             self._routeAttrs = dict(attrs)
             self._hasNestedInRoute = False
             if self._out:
@@ -190,6 +194,11 @@ class RouteReader(handler.ContentHandler):
             return
         elif self._routeID:
             self._hasNestedInRoute = True
+            if name == 'stop' and not self._hasEdgesAttr and not self._inVehicle:
+                self._routeStopsHaveLocation.append(
+                    any(attrs.get(key) for key in STOP_LOCATION_ATTRS)
+                    or all(attrs.get(key) for key in ('x', 'y'))
+                    or all(attrs.get(key) for key in ('lon', 'lat')))
             if name not in ("stop", "param"):
                 print(
                     "Warning: This script does not handle nested '%s' elements properly." % name)
@@ -218,12 +227,20 @@ class RouteReader(handler.ContentHandler):
                 self._out.write('>')
 
     def endElement(self, name):
+        if name in ('vehicle', 'flow'):
+            self._inVehicle = False
         if self._pendingStartTag:
             self._out.write('/>')
             self._pendingStartTag = False
             return
         if name == 'route':
-            self._isRouteValid = self.testRoute()
+            # SUMO resolves the stop locations and the path between them.
+            inferFromStops = (bool(self._routeStopsHaveLocation) and all(self._routeStopsHaveLocation)
+                              and not self._routeString.strip())
+            if not self._hasEdgesAttr and not inferFromStops:
+                self._changed = True
+                print("Warning: No edges attribute in route " + self._routeID)
+            self._isRouteValid = inferFromStops or self.testRoute()
             if not self._isRouteValid and self._routeAttrs and 'id' in self._routeAttrs:
                 self._invalidRoutes.add(self._routeAttrs['id'])
             childrenStr = ''
@@ -240,11 +257,13 @@ class RouteReader(handler.ContentHandler):
                         self._changed = True
                     if key not in deletedKeys['route']:
                         self._out.write(' %s=%s' % (key, saxutils.quoteattr(value)))
-                edgeAttr = saxutils.quoteattr(' '.join(self._routeString.split()))
+                if not inferFromStops:
+                    edgeAttr = saxutils.quoteattr(' '.join(self._routeString.split()))
+                    self._out.write(' edges=%s' % edgeAttr)
                 if self._hasNestedInRoute:
-                    self._out.write(' edges=%s>%s</route>' % (edgeAttr, childrenStr))
+                    self._out.write('>%s</route>' % childrenStr)
                 else:
-                    self._out.write(' edges=%s/>' % edgeAttr)
+                    self._out.write('/>')
             self._routeID = ''
             self._routeString = ''
             self._routeAttrs = None
