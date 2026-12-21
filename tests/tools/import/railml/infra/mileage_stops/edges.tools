@@ -11,10 +11,10 @@
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
     <edge id="jump" from="begin" to="end" shape="1000.0,0.0 1500.0,0.0 2000.0,0.0" type="None" routingType="2" distance="1000.0" length="1000.0">
-        <split id="reverse" pos="500.0"  distance="-3000.0"/>
+        <split id="reverse" pos="500.0" distance="-3000.0"/>
     </edge>
     <edge id="-jump" from="end" to="begin" shape="2000.0,0.0 1500.0,0.0 1000.0,0.0" type="None" routingType="2" distance="2500.0" length="1000.0">
-        <split id="reverse" pos="500.0"  distance="-1500.0"/>
+        <split id="reverse" pos="500.0" distance="-1500.0"/>
     </edge>
     <edge id="noise" from="nbegin" to="nend" shape="0.0,200.0 1000.3,200.0" type="None" routingType="2" distance="0.0" length="1000.0">
     </edge>
