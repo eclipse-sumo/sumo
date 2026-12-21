@@ -41,9 +41,9 @@ def check_zoom():
                 assert math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-8), (before, after)
 
 
-traci.start([sumolib.checkBinary("sumo-gui"), "-n", "input_net.net.xml",
+traci.start([sumolib.checkBinary("sumo-gui"), "-S", "-n", "input_net.net.xml",
              "--window-size", "800,500", "--window-pos", "50,50",
-             "--no-step-log", "--end", "100"])
+             "--no-step-log", "--duration-log.disable", "--end", "100"])
 traci.simulationStep()
 time.sleep(1)
 initial = traci.gui.getBoundary(traci.gui.DEFAULT_VIEW)
