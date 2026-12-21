@@ -963,7 +963,7 @@ def writeParam(f, key, value):
 
 
 def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs,
-               vis, signalDir, speedChanges, splitIdOf, elementNames, crossingRoadNodes, gradients):
+               vis, signalDir, speedChanges, splitIdOf, elementNames, crossingRoadNodes):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -1154,10 +1154,6 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
             writeParam(fpoi, "absPos", levelCrossing.absPos)
             fpoi.write('    </poi>\n')
 
-    # A colocated grade change uses the existing split and its node identity.
-    splitPositions = {pos for pos, _, _ in splits}
-    splits.extend((pos, changeID, "") for pos, (changeID, _) in gradients.items()
-                  if pos > beginPos and pos not in splitPositions)
     splits.sort()
 
     # merge duplicates
@@ -1789,18 +1785,24 @@ def main(options):
                 try:
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                                    speedChanges, splitIdOf, elementNames,
-                                                    crossingRoadNodes, gradients)
+                                                    speedChanges, splitIdOf, elementNames, crossingRoadNodes)
                     if useGeo and not needsRoadElevations and any(
                             sId in crossingRoadNodes for _, sId, _, _ in splits):
                         needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
-                    if mileageChanges:
+                    if mileageChanges or gradients:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
                             if pos in splitIDs:
                                 splitIDs[pos].append(change.id)
                             else:
-                                splits.append((pos, change.id, "", [change.id]))
+                                splitIDs[pos] = [change.id]
+                                splits.append((pos, change.id, "", splitIDs[pos]))
+                        # Keep the identity of an existing split, including a mileage change.
+                        for pos, (changeID, _) in gradients.items():
+                            if pos > startOffset and pos not in splitIDs:
+                                splits.append((pos, changeID, "", [changeID]))
+                                if changeID in elementNames:
+                                    splitNames[changeID] = elementNames[changeID]
                         splits.sort(key=lambda split: split[0])
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
