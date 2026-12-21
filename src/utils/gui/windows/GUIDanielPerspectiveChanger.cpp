@@ -37,8 +37,7 @@
 GUIDanielPerspectiveChanger::GUIDanielPerspectiveChanger(
     GUISUMOAbstractView& callBack, const Boundary& viewPort) :
     GUIPerspectiveChanger(callBack, viewPort),
-    myOrigWidth(viewPort.getWidth()),
-    myOrigHeight(viewPort.getHeight()),
+    myOrigViewport(viewPort),
     myRotation(0),
     myMouseButtonState(MOUSEBTN_NONE),
     myMoveOnClick(false),
@@ -104,25 +103,25 @@ GUIDanielPerspectiveChanger::getYPos() const {
 
 double
 GUIDanielPerspectiveChanger::getZoom() const {
-    return myOrigWidth / myViewPort.getWidth() * 100;
+    return patchedViewPort(myOrigViewport).getWidth() / getViewport().getWidth() * 100;
 }
 
 
 double
 GUIDanielPerspectiveChanger::getZPos() const {
-    return myViewPort.getWidth();
+    return getViewport().getWidth();
 }
 
 
 double
 GUIDanielPerspectiveChanger::zoom2ZPos(double zoom) const {
-    return myOrigWidth / (zoom / 100);
+    return patchedViewPort(myOrigViewport).getWidth() / (zoom / 100);
 }
 
 
 double
 GUIDanielPerspectiveChanger::zPos2Zoom(double zPos) const {
-    return (myOrigWidth / zPos) * 100;
+    return (patchedViewPort(myOrigViewport).getWidth() / zPos) * 100;
 }
 
 
@@ -282,10 +281,11 @@ void
 GUIDanielPerspectiveChanger::setViewport(double zoom,
         double xPos, double yPos) {
     const double zoomFactor = zoom / 50; // /100 to normalize, *2 because growth is added on both sides
+    const Boundary origViewport = patchedViewPort(myOrigViewport);
     myViewPort = Boundary();
     myViewPort.add(Position(xPos, yPos));
-    myViewPort.growHeight(myOrigHeight / zoomFactor);
-    myViewPort.growWidth(myOrigWidth / zoomFactor);
+    myViewPort.growHeight(origViewport.getHeight() / zoomFactor);
+    myViewPort.growWidth(origViewport.getWidth() / zoomFactor);
     myCallback.update();
 }
 
