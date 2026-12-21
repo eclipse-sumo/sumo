@@ -1078,8 +1078,6 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                     speedChanges[d].append((pos, speed))
                 speeds.append(speed)
 
-    splits.extend((pos, changeID, "") for pos, (changeID, _) in gradients.items() if pos > beginPos)
-
     # split at signals
     if track.ocsElements and track.ocsElements[0].signals:
         signals = sorted([(float(s.pos), s) for s in track.ocsElements[0].signals[0].signal
@@ -1155,6 +1153,10 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
             writeParam(fpoi, "absPos", levelCrossing.absPos)
             fpoi.write('    </poi>\n')
 
+    # A colocated grade change uses the existing split and its node identity.
+    splitPositions = {pos for pos, _, _ in splits}
+    splits.extend((pos, changeID, "") for pos, (changeID, _) in gradients.items()
+                  if pos > beginPos and pos not in splitPositions)
     splits.sort()
 
     # merge duplicates
