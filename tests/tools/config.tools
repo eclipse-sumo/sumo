@@ -412,6 +412,8 @@ gtfs_missing:<!-- generated on{[->]}-->
 
 [floating_point_tolerance]
 net:0.0101
+nodes:0.0001
+edges:0.0001
 image:1.001
 image-600:1.001
 image-800:1.001

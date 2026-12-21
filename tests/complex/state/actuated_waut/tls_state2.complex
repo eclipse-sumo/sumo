@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T08:39:57.680391+01:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional2.add.xml"/>
+        <load-state value="state.xml"/>
+    </input>
+
+    <time>
+        <begin value="90.00"/>
+        <end value="200"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tlsStates xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tlsstates_file.xsd">
+    <tlsState time="90.00" id="C" programID="b" phase="3" state="rrryyyrrryyy"/>
+    <tlsState time="92.00" id="C" programID="a" phase="0" state="GGgrrrGGgrrr"/>
+    <tlsState time="101.00" id="C" programID="a" phase="1" state="yyyrrryyyrrr"/>
+    <tlsState time="104.00" id="C" programID="a" phase="2" state="rrrGGgrrrGGg"/>
+    <tlsState time="114.00" id="C" programID="a" phase="3" state="rrryyyrrryyy"/>
+    <tlsState time="117.00" id="C" programID="a" phase="0" state="GGgrrrGGgrrr"/>
+    <tlsState time="127.00" id="C" programID="a" phase="1" state="yyyrrryyyrrr"/>
+    <tlsState time="130.00" id="C" programID="a" phase="2" state="rrrGGgrrrGGg"/>
+    <tlsState time="140.00" id="C" programID="a" phase="3" state="rrryyyrrryyy"/>
+    <tlsState time="143.00" id="C" programID="b" phase="0" state="GGgrrrGGgrrr"/>
+    <tlsState time="158.00" id="C" programID="b" phase="1" state="yyyrrryyyrrr"/>
+    <tlsState time="161.00" id="C" programID="b" phase="2" state="rrrGGgrrrGGg"/>
+    <tlsState time="181.00" id="C" programID="b" phase="3" state="rrryyyrrryyy"/>
+    <tlsState time="184.00" id="C" programID="a" phase="0" state="GGgrrrGGgrrr"/>
+    <tlsState time="192.00" id="C" programID="a" phase="1" state="yyyrrryyyrrr"/>
+    <tlsState time="195.00" id="C" programID="a" phase="2" state="rrrGGgrrrGGg"/>
+</tlsStates>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="track" mainDir="up">
+        <trackTopology>
+          <trackBegin id="begin" pos="0" absPos="0"><bufferStop id="west"/></trackBegin>
+          <trackEnd id="end" pos="2000" absPos="2000"><bufferStop id="east"/></trackEnd>
+          <crossSections>
+            <crossSection id="cs1" ocpRef="root" pos="200"/>
+            <crossSection id="cs2" ocpRef="section" pos="700"/>
+            <crossSection id="cs3" ocpRef="platform" pos="1200"/>
+            <crossSection id="cs4" ocpRef="independent" pos="1700"/>
+          </crossSections>
+        </trackTopology>
+      </track>
+    </tracks>
+    <operationControlPoints>
+      <ocp id="root" name="Root"><propOperational operationalType="station"/></ocp>
+      <ocp id="section" name="Section" parentOcpRef="root"><propOperational operationalType="station"/></ocp>
+      <ocp id="platform" name="Platform" parentOcpRef="section"><propOperational operationalType="station"/></ocp>
+      <ocp id="independent" name="Independent"><propOperational operationalType="station"/></ocp>
+    </operationControlPoints>
+  </infrastructure>
+</railml>

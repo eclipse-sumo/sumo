@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <rollingstock id="stock">
+        <vehicles>
+            <vehicle id="unit" length="40" speed="144" bruttoWeight="50">
+                <engine>
+                    <propulsion id="traction" powerType="electric" power="1200000" maxTractEffort="120000"/>
+                </engine>
+            </vehicle>
+            <vehicle id="trailer" length="20" speed="108" tareWeight="20" nettoWeight="5" numberDrivenAxles="0"/>
+        </vehicles>
+        <formations>
+            <formation id="main" name="ICE 3" length="115" speed="126" bruttoWeight="225">
+                <trainOrder>
+                    <vehicleRef orderNumber="1" vehicleRef="unit" vehicleCount="2"/>
+                    <vehicleRef orderNumber="2" vehicleRef="trailer"/>
+                </trainOrder>
+                <trainBrakes brakeType="compressedAir" meanDeceleration="0.65"/>
+            </formation>
+            <formation id="derived">
+                <trainOrder>
+                    <vehicleRef orderNumber="1" vehicleRef="unit" vehicleCount="2"/>
+                    <vehicleRef orderNumber="2" vehicleRef="trailer"/>
+                </trainOrder>
+            </formation>
+        </formations>
+    </rollingstock>
+</railml>
