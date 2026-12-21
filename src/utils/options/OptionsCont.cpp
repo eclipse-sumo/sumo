@@ -691,7 +691,7 @@ OptionsCont::processMetaOptions(bool missingOptions) {
         std::cout << "This program and the accompanying materials\n";
         std::cout << "are made available under the terms of the Eclipse Public License v2.0\n";
         std::cout << "which accompanies this distribution, and is available at\n";
-        std::cout << "http://www.eclipse.org/legal/epl-v20.html\n";
+        std::cout << "https://www.eclipse.org/legal/epl-v20.html\n";
         std::cout << "This program may also be made available under the following Secondary\n";
         std::cout << "Licenses when the conditions for such availability set forth in the Eclipse\n";
         std::cout << "Public License 2.0 are satisfied: GNU General Public License, version 2\n";

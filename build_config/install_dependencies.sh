@@ -31,9 +31,10 @@ else
 fi
 
 # network access to package mirrors is flaky, so retry a few times and stop if it keeps failing
+# RETRY_TIMEOUT (seconds, optional) aborts attempts that hang or crawl, e.g. on a stalled mirror download
 retry() {
     for attempt in 1 2 3; do
-        "$@" && return 0
+        ${RETRY_TIMEOUT:+timeout "$RETRY_TIMEOUT"} "$@" && return 0
         echo "Command failed (attempt $attempt): $*" >&2
         sleep $((attempt * 20))
     done
@@ -53,8 +54,14 @@ case "$ID" in
         ;;
     ubuntu|debian)
         export DEBIAN_FRONTEND=noninteractive
+        # a normal install takes a few minutes; downloaded packages are kept, so a retry resumes
+        RETRY_TIMEOUT=${RETRY_TIMEOUT:-600}
         retry apt-get -qq update
-        retry apt-get -y install curl $(cat $SCRIPT_DIR/build_req_deb.txt) "$@"
+        build_requirements=$(cat "$SCRIPT_DIR/build_req_deb.txt")
+        if [[ "${SKIP_JAVA:-}" == "1" ]]; then
+            build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
+        fi
+        retry apt-get -y install curl $build_requirements "$@"
         apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
@@ -83,14 +90,14 @@ case "$ID" in
         retry dnf -y update
         retry dnf install -y ccache xerces-c-devel proj-devel bzip2-devel gl2ps-devel swig gdal-devel eigen3-devel geos-devel
         # fox dependencies
-        retry dnf install -y libX11-devel libXft-devel libXcursor-devel libXrandr-devel libXinerama-devel mesa-libGL-devel mesa-libGLU-devel freetype-devel fontconfig-devel libjpeg-turbo-devel libpng-devel
+        retry dnf install -y libX11-devel libXft-devel libXcursor-devel libXrandr-devel libXinerama-devel mesa-libGL-devel mesa-libGLU-devel freetype-devel fontconfig-devel libjpeg-turbo-devel libpng-devel libtiff-devel
         # installing arrow / parquet
         retry dnf install -y https://packages.apache.org/artifactory/arrow/almalinux/$(echo $VERSION_ID | cut -f1 -d.)/apache-arrow-release-latest.rpm
         PARQUET_VERSION=$(dnf --showduplicates list parquet-devel | grep -o '23[0-9.-]*el[0-9]*' | tail -1)
         retry dnf install -y arrow-devel-$PARQUET_VERSION parquet-devel-$PARQUET_VERSION
         cd /opt
         # building fox from source
-        if curl -LOs http://fox-toolkit.org/ftp/fox-$FOX_VERSION.tar.gz; then
+        if curl -LOs http://fox-toolkit.org/ftp/fox-$FOX_VERSION.tar.gz; then  # NOSONAR: S5332 fox does not provide https
             tar xf fox-$FOX_VERSION.tar.gz
             rm -f fox-$FOX_VERSION.tar.gz
         else
@@ -100,7 +107,8 @@ case "$ID" in
             rm -f $FOX_VERSION.zip
         fi
         cd fox-$FOX_VERSION
-        ./configure --disable-static --enable-shared
+        # libtool and the FOX makefiles honour CC / CXX, so ccache can be used as a compiler prefix
+        ./configure --disable-static --enable-shared CC="ccache ${CC:-gcc}" CXX="ccache ${CXX:-g++}"
         make -j$(nproc)
         make install
         cd ..
@@ -115,12 +123,16 @@ esac
 if [[ -z "$SKIP_JUPEDSIM" ]]; then
     retry curl -fLOs --proto =https https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v$JUPEDSIM_VERSION.tar.gz
     jupedsim_status=0
-    {
+    (
+        # An explicitly empty launcher disables compiler caching.
+        if [[ -z "${CMAKE_CXX_COMPILER_LAUNCHER+x}" ]] && command -v ccache >/dev/null; then
+            export CMAKE_CXX_COMPILER_LAUNCHER=ccache
+        fi
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
             cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "jupedsim-$JUPEDSIM_VERSION" &&
             cmake --build jupedsim-build -j2 &&
             $SUDO cmake --install jupedsim-build
-    } || jupedsim_status=$?
+    ) || jupedsim_status=$?
     rm -rf "v$JUPEDSIM_VERSION.tar.gz" "jupedsim-$JUPEDSIM_VERSION" jupedsim-build
     if (( jupedsim_status != 0 )); then
         exit "$jupedsim_status"

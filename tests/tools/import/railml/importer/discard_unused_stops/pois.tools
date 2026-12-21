@@ -10,4 +10,7 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="originOnMain" type="crossSection" x="300.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="throughOnMain" type="crossSection" x="950.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="destinationOnMain" type="crossSection" x="1650.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
 </additional>

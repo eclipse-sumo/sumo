@@ -31,6 +31,7 @@ if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 import railml_common
+from railml_rollingstock import RollingStock
 from sumolib.xml import parse, quoteattr
 
 
@@ -181,7 +182,8 @@ def resolveDates(spec, minDate, maxDate):
             start = datetime.strptime(parts[0], "%Y%m%d")
             end = datetime.strptime(parts[-1], "%Y%m%d")
     except ValueError:
-        print("Error: Invalid value '%s' for option --date. Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
+        print("Error: Invalid value '%s' for option --date. "
+              "Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
               spec, file=sys.stderr)
         sys.exit(1)
     if end < start:
@@ -277,18 +279,10 @@ def readTrains(options, trainParts):
         if nOnRequest:
             print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
         if canceledTrains or nPartlyCanceled:
-            print("Excluded %s canceled trains and the canceled parts of %s trains (use --include-canceled to import them)" %
+            print("Excluded %s canceled trains and the canceled parts of %s trains "
+                  "(use --include-canceled to import them)" %
                   (len(canceledTrains), nPartlyCanceled))
     return trains, canceledTrains
-
-
-def readCategories(options):
-    """returns a dict of category id -> vType id"""
-    categories = dict()
-    for infile in options.infile:
-        for cat in parse(infile, 'category', ignoreXmlns=True):
-            categories[cat.id] = (cat.attr_name or cat.id).replace(' ', '_')
-    return categories
 
 
 def getTrainType(options, train, trainParts, categories):
@@ -515,10 +509,13 @@ def collectTrains(options, trains, trainParts, stops):
     return trainList, nSkipped
 
 
-def writeTrains(options, periods, stops, ocpInfos, categories):
+def writeTrains(options, periods, stops, ocpInfos, rollingStock):
     nSkipped = 0
     nUnconnected = 0
     nTooSlow = 0
+    categories = rollingStock.categories
+    rollingStock.used_ids.update(categories.values())
+    rollingStock.used_ids.add(options.vtype)
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
@@ -531,7 +528,8 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
             trains, canceledTrains = readTrains(options, trainParts)
             trainList, skipped = collectTrains(options, trains, trainParts, stops)
             nSkipped += skipped
-            unconnected, tooSlow = writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
+            unconnected, tooSlow = writeDay(
+                options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock)
             nUnconnected += unconnected
             nTooSlow += tooSlow
         for trainID in canceledTrains:
@@ -548,15 +546,18 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
               file=sys.stderr)
 
 
-def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories):
+def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock=None):
     nUnconnected = 0
     nTooSlow = 0
     suffix = date2suffix(options, day)
     for depart, trainID, t, ocps in trainList:
         line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
         lineAttr = ' line=%s' % quoteattr(line) if line else ''
-        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
-            trainID, suffix, dayTime(depart, day), getTrainType(options, t, trainParts, categories), lineAttr))
+        typeID = getTrainType(options, t, trainParts, categories)
+        if rollingStock is not None:
+            typeID = rollingStock.train_type(fout, typeID, t, trainParts)
+        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type=%s%s>\n' % (
+            trainID, suffix, dayTime(depart, day), quoteattr(typeID), lineAttr))
 
         for i, ocp in enumerate(ocps):
             actual = ''
@@ -666,6 +667,11 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 stopParams.append(("commercial", "false"))
                 if stopDescription.operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
+            elif stopDescription is not None:
+                if stopDescription.onOff == "on":
+                    passengerAccess = ' unboardingClasses=""'
+                elif stopDescription.onOff == "off":
+                    passengerAccess = ' boardingClasses=""'
 
             extra = '  <!-- %s -->' % railml_common.comment(ocpInfos[ocp.ocpRef].attr_name)
             stopAttrs = arrival + until + actual + speed + lineAttr + jumpAttr + onDemand + passengerAccess
@@ -700,8 +706,8 @@ def main(options):
     periods = readPeriods(options)
     stops = readStops(options)
     ocpInfos = readOCPS(options)
-    categories = readCategories(options)
-    writeTrains(options, periods, stops, ocpInfos, categories)
+    rollingStock = RollingStock(options.infile)
+    writeTrains(options, periods, stops, ocpInfos, rollingStock)
     if options.writeRoutes:
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),
