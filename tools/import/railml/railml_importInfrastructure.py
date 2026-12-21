@@ -998,16 +998,10 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
-<<<<<<< HEAD
-        uniquePos = defaultdict(set)  # dir -> positions
-        validChanges = defaultdict(list)  # dir -> [(pos, speedChange, categorySpeeds), ...]
+        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
         # process in driving direction so that the first profileRef of each direction is the one at its start
         for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
                                   key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
-=======
-        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
-        for speedChange in track.trackElements[0].speedChanges[0].speedChange:
->>>>>>> origin/main
             if not isActive(speedChange, options):
                 continue
             if speedChange.dir is None:
