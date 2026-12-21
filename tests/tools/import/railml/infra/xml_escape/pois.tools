@@ -20,6 +20,7 @@
         <param key="pos" value="2000"/>
         <param key="absPos" value="2000"/>
     </poi>
+    <poi id="cs1" type="crossSection" x="500.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
     <poly id="br1" shape="1000.000000,100.000000 1000.000000,-100.000000" geo="False" type="river" color="0,64,255" lineWidth="3" layer="-2">
         <param key="name" value="Bekk &amp; &quot;Bach&quot;"/>
     </poly>
