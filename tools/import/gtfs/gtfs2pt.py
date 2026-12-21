@@ -216,7 +216,7 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
     outf = open(tripfile, 'w')
     sumolib.writeXMLHeader(outf, "$Id$", "routes", options=options)
     nTripSources = 0
-    disconnected = set()
+    pendingRoutes = []
     for time, mode in enumerate(sorted(geoRoutes.keys())):
         seen = set()
         seenSources = set()
@@ -258,7 +258,7 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
                             if (src, dest) in seen:
                                 continue
                             seen.add((src, dest))
-                            disconnected.add((src, dest, mode))
+                            pendingRoutes.append((src, dest, mode))
                             outf.write('    <trip id="%s" depart="%s" from="%s" to="%s" type="%s"/>\n' % (
                                 tripIndex, 3600 * time, src.getID(), dest.getID(), mode))
                             tripIndex += 1
@@ -294,21 +294,32 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
     net.initRoutingCache(nTripSources)
 
     lastMode = None
+    returnedKeys = set()
     for vehicle, route in sumolib.xml.parse_fast_nested(routefile, 'vehicle', ['id', 'type'], 'route', ['edges']):
-        if lastMode != vehicle.type:
+        try:
+            requestIndex = int(vehicle.id)
+        except ValueError:
+            continue
+        if not 0 <= requestIndex < len(pendingRoutes) or str(requestIndex) != vehicle.id:
+            continue
+        requested = pendingRoutes[requestIndex]
+        if requested is None:
+            continue
+        fromEdge, toEdge, mode = requested
+        vClass = OSM2SUMO_MODES[mode]
+        returnedKeys.add((fromEdge, toEdge, vClass))
+        edgeIDs = route.edges.split()
+        if (vehicle.type != mode or len(edgeIDs) < 2
+                or edgeIDs[0] != fromEdge.getID() or edgeIDs[-1] != toEdge.getID()):
+            continue
+        if lastMode != mode:
             #  cache costs because the vehicles are grouped by mode
-            lastMode = vehicle.type
-            prefs = modePreferences[vehicle.type]
+            lastMode = mode
+            prefs = modePreferences[mode]
             for e in net.getEdges():
                 e._costCache = e.getLength() / (prefs.get(e.getRoutingType(), 1.0) * e.getSpeed())
 
-        vClass = OSM2SUMO_MODES[vehicle.type]
-        edgeIDs = route.edges.split()
         edges = [net.getEdge(e) for e in edgeIDs]
-        assert len(edges) >= 2
-        fromEdge = edges[0]
-        toEdge = edges[-1]
-        disconnected.remove((fromEdge, toEdge, vehicle.type))
         # getOptimalPath computes raw costs from end of origin edge
         # to end of destination edge (see finalizeCosts)
         cost = -edges[0]._costCache
@@ -319,10 +330,17 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
                 cost += options.reversalPenalty
             prev = edge
         net.cacheRoute(fromEdge, toEdge, True, vClass, cost, edges)
+        pendingRoutes[requestIndex] = None
 
-    for fromEdge, toEdge, mode in disconnected:
+    # Modes sharing a vehicle class also share cache entries. Preserve valid results
+    # and leave requests with mismatched results available for fallback routing.
+    for requested in pendingRoutes:
+        if requested is None:
+            continue
+        fromEdge, toEdge, mode = requested
         vClass = OSM2SUMO_MODES[mode]
-        net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None)
+        if (fromEdge, toEdge, vClass) not in returnedKeys:
+            net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None)
 
 
 @benchmark
