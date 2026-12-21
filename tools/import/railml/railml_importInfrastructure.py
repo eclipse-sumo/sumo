@@ -160,6 +160,7 @@ def process_options(options):
     options.det = options.basename + ".det.add.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
+    options.lines_taz = options.basename + "_lines.taz.xml"
     options.sumocfg = options.basename + ".sumocfg"
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
@@ -1524,7 +1525,7 @@ def writeLineTAZs(options, origTrack):
                 if line.id:
                     lines[line.id].update(ref.ref for ref in line.trackRef or [] if ref.ref)
     if not lines:
-        return None
+        return
 
     trackEdges = defaultdict(set)
     for edge in parse(options.net, 'edge'):
@@ -1532,8 +1533,7 @@ def writeLineTAZs(options, origTrack):
         if track is not None:
             trackEdges[track].add(edge.id)
 
-    taz = options.basename + ".taz.xml"
-    with sumolib.openz(taz, 'w') as fout:
+    with sumolib.openz(options.lines_taz, 'w') as fout:
         sumolib.writeXMLHeader(fout, root="additional", options=options)
         for index, (line, tracks) in enumerate(sorted(lines.items())):
             edges = set().union(*(trackEdges[track] for track in tracks))
@@ -1542,7 +1542,6 @@ def writeLineTAZs(options, origTrack):
                 fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
                            (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
         fout.write("</additional>\n")
-    return taz
 
 
 def main(options):
@@ -2172,7 +2171,7 @@ def main(options):
     else:
         subprocess.call(args2)
 
-    options.taz = writeLineTAZs(options, origTrack)
+    writeLineTAZs(options, origTrack)
 
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
