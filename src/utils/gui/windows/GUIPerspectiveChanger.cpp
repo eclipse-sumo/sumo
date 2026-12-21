@@ -121,9 +121,9 @@ GUIPerspectiveChanger::getMouseYPosition() const {
 
 
 Boundary
-GUIPerspectiveChanger::getViewport(bool fixRatio) {
+GUIPerspectiveChanger::getViewport(bool fixRatio) const {
     if (fixRatio) {
-        return patchedViewPort();
+        return patchedViewPort(myViewPort);
     } else {
         return myViewPort;
     }
@@ -137,15 +137,15 @@ GUIPerspectiveChanger::setViewport(const Boundary& viewPort) {
 
 
 Boundary
-GUIPerspectiveChanger::patchedViewPort() {
+GUIPerspectiveChanger::patchedViewPort(const Boundary& viewPort) const {
     // avoid division by zero
     if (myCallback.getHeight() == 0 ||
             myCallback.getWidth() == 0 ||
-            myViewPort.getHeight() == 0 ||
-            myViewPort.getWidth() == 0) {
-        return myViewPort;
+            viewPort.getHeight() == 0 ||
+            viewPort.getWidth() == 0) {
+        return viewPort;
     }
-    Boundary result = myViewPort;
+    Boundary result = viewPort;
     double canvasRatio = (double)myCallback.getWidth() / myCallback.getHeight();
     double ratio = result.getWidth() / result.getHeight();
     if (ratio < canvasRatio) {

@@ -129,8 +129,8 @@ private:
     void rotate(int diff);
 
 private:
-    /// the original viewport dimensions in m which serve as the reference point for 100% zoom
-    double myOrigWidth, myOrigHeight;
+    /// the network bounds, adjusted to the canvas aspect ratio as the reference for 100% zoom
+    const Boundary myOrigViewport;
 
     /// the current rotation
     double myRotation;
