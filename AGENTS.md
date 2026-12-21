@@ -57,6 +57,22 @@ Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation 
 - Keep the C++ and Python TraCI interfaces consistent when changing a shared command. Check the server, client, and binding paths that the change affects.
 - Update the relevant [schemas](data/xsd) and user documentation when changing an XML format or an option. The [configuration generator](tools/build_config/rebuildConfigDocsAndXsd.py) updates application option documentation and configuration schemas.
 
+## Notes on Preserving Compatibility
+
+Unless given as an explicit design request, a changeset should abide by the
+following compatibility constraints:
+
+- Older input files must be loadable. The exception are state files which need
+  not be loadable (and not compapatibility code should be written for state files)
+- Appplication features that change behavior should be optional. This should be
+  accomplished with an option that restores old behavior or activates the new behavior. The choice is guided by what would be useful to the majority of users.
+  If the change reflects a bugfix rather than a feature, the change should generally not be optional.
+- TraCI scripts should still work. Whenever a method signature changes, new
+  parameters should be appended and made optional in the protocol.
+- If possible newer network files should still be loadable by older SUMO versions.
+  There is some tradeoff between readability (of files and code) and compatibility that must be carefully evaluated in such cases
+- Any break in compatibility (forward or backward) must be carefully documented
+
 ## Submit changes
 
 - Break oversized issues and broad tasks into smaller, well-scoped issues and atomic, single-topic pull requests that can be reviewed and merged independently.
