@@ -2240,6 +2240,7 @@ def main(options):
             "--ptstop-output.no-bidi",
             "--default.allow", "rail",
             "--default.spreadtype", "center",
+            "--railway.access-distance", "1",
             "--plain.extend-edge-shape",  # helps if geoMapping does not extend to the terminal node / switch
             # "--no-internal-links",
             "--ignore-errors.edge-type"]
