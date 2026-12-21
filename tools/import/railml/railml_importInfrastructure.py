@@ -1594,6 +1594,8 @@ def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
         for ocpID, refs in ocpTracks.items() if refs
     }
     ocpEdges = {ocpID: edges for ocpID, edges in ocpEdges.items() if edges}
+    if not ocpEdges:
+        return
 
     with sumolib.openz(options.ocp_taz, 'w') as fout:
         sumolib.writeXMLHeader(fout, root="tazs", schemaPath="taz_file.xsd", options=options)
@@ -2262,8 +2264,7 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
-                                        + [options.ocp_taz])])
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
 
     return True
 
