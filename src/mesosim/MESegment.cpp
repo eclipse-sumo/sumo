@@ -394,21 +394,8 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
 }
 
 
-SUMOTime
-MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init) const {
-    SUMOTime earliestEntry = SUMOTime_MAX;
-    qIdx = 0;
-    if (myNumVehicles == 0 && myQueues.size() == 1 && (init || !hasTravelingGaps(0, entryTime))) {
-        // we have always space for at least one vehicle
-        if (myQueues.front().allows(veh->getVClass())) {
-            return entryTime;
-        }  else {
-            return earliestEntry;
-        }
-    }
-    const SUMOVehicleClass svc = veh->getVClass();
-    int minSize = std::numeric_limits<int>::max();
-    // the queues leading to the next edges of the vehicle's route
+int
+MESegment::getRouteQueues(const MEVehicle* veh) const {
     int usable = -1;
     if (!myFollowerMap.empty()) {
         // the lane chain to a later route edge may run through lanes the vehicle may not use
@@ -416,7 +403,7 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
         if (myLookahead > 1) {
             permitted = 0;
             for (int i = 0; i < (int)myQueues.size(); i++) {
-                if (myQueues[i].allows(svc)) {
+                if (myQueues[i].allows(veh->getVClass())) {
                     permitted |= 1 << i;
                 }
             }
@@ -433,27 +420,101 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
             }
         }
     }
-    for (int i = 0; i < (int)myQueues.size(); i++) {
-        const Queue& q = myQueues[i];
-        const double newOccupancy = q.size() == 0 ? 0. : q.getOccupancy() + veh->getVehicleType().getLengthWithGap();
-        if (newOccupancy <= myQueueCapacity) { // we must ensure that occupancy remains below capacity
-            if ((usable & (1 << i)) != 0) {
-                if (q.allows(svc) && q.size() < minSize) {
-                    if (init) {
-                        // regular insertions and initial insertions must respect different constraints:
-                        if (veh->getInsertionChecks() == (int)InsertionCheck::NONE || hasSpaceForInsertion(q, i, newOccupancy, entryTime)) {
-                            qIdx = i;
-                            minSize = q.size();
-                        }
-                    } else if (entryTime >= q.getEntryBlockTime()) {
-                        qIdx = i;
-                        minSize = q.size();
-                    } else {
-                        earliestEntry = MIN2(earliestEntry, q.getEntryBlockTime());
-                    }
-                }
+    return usable;
+}
+
+
+std::vector<const MEVehicle*>
+MESegment::reserveMergeSpace(const std::vector<const MEVehicle*>& waiting, const std::vector<const MEVehicle*>& incoming) const {
+    std::vector<double> shortest(myQueues.size(), std::numeric_limits<double>::max());
+    for (const MEVehicle* veh : incoming) {
+        const int usable = getRouteQueues(veh);
+        for (int i = 0; i < (int)myQueues.size(); ++i) {
+            if ((usable & (1 << i)) != 0 && myQueues[i].allows(veh->getVClass())) {
+                shortest[i] = MIN2(shortest[i], veh->getVehicleType().getLengthWithGap());
             }
         }
+    }
+    std::vector<const MEVehicle*> reservations(myQueues.size(), nullptr);
+    for (const MEVehicle* veh : waiting) {
+        const int usable = getRouteQueues(veh);
+        const double length = veh->getVehicleType().getLengthWithGap();
+        int best = -1;
+        for (int i = 0; i < (int)myQueues.size(); ++i) {
+            if (shortest[i] < length && (usable & (1 << i)) != 0 && myQueues[i].allows(veh->getVClass())
+                    && reservations[i] == nullptr && (best == -1 || myQueues[i].getOccupancy() < myQueues[best].getOccupancy())) {
+                best = i;
+            }
+        }
+        if (best != -1) {
+            reservations[best] = veh;
+        }
+    }
+    return reservations;
+}
+
+
+SUMOTime
+MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init,
+                      const std::vector<const MEVehicle*>& reservations, bool* capacityBlocked) const {
+    SUMOTime earliestEntry = SUMOTime_MAX;
+    qIdx = 0;
+    if (capacityBlocked != nullptr) {
+        *capacityBlocked = false;
+    }
+    const double length = veh->getVehicleType().getLengthWithGap();
+    const auto reservationTime = [&](int index) {
+        const MEVehicle* const leader = reservations.empty() ? nullptr : reservations[index];
+        if (leader == nullptr || leader == veh) {
+            return entryTime;
+        }
+        // Retry after the owner or by the next step, including when the reserved queue is empty.
+        const SUMOTime retry = MIN2(MAX2(entryTime, leader->getEventTime()) + 1, entryTime + DELTA_T);
+        const SUMOTime teleport = veh->getVehicleType().getParameter().getTimeToTeleport(MSGlobals::gTimeToGridlock);
+        if (teleport > 0 && veh->getBlockTime() != SUMOTime_MAX && veh->getBlockTime() + teleport >= entryTime) {
+            return MIN2(retry, veh->getBlockTime() + teleport + 1);
+        }
+        return retry;
+    };
+    if (myNumVehicles == 0 && myQueues.size() == 1 && (init || !hasTravelingGaps(0, entryTime))) {
+        // An empty queue may accept even a vehicle longer than the queue.
+        return myQueues.front().allows(veh->getVClass()) ? reservationTime(0) : earliestEntry;
+    }
+    int minSize = std::numeric_limits<int>::max();
+    bool compatible = false;
+    bool hasCapacity = false;
+    const int usable = getRouteQueues(veh);
+    for (int i = 0; i < (int)myQueues.size(); i++) {
+        const Queue& q = myQueues[i];
+        if ((usable & (1 << i)) == 0 || !q.allows(veh->getVClass())) {
+            continue;
+        }
+        compatible = true;
+        const double newOccupancy = q.size() == 0 ? 0. : q.getOccupancy() + length;
+        if (newOccupancy > myQueueCapacity) {
+            continue;
+        }
+        hasCapacity = true;
+        if (q.size() >= minSize) {
+            continue;
+        }
+        if (init) {
+            if (veh->getInsertionChecks() == (int)InsertionCheck::NONE || hasSpaceForInsertion(q, i, newOccupancy, entryTime)) {
+                qIdx = i;
+                minSize = q.size();
+            }
+        } else {
+            const SUMOTime available = MAX2(q.getEntryBlockTime(), reservationTime(i));
+            if (entryTime >= available) {
+                qIdx = i;
+                minSize = q.size();
+            } else {
+                earliestEntry = MIN2(earliestEntry, available);
+            }
+        }
+    }
+    if (capacityBlocked != nullptr) {
+        *capacityBlocked = compatible && !hasCapacity;
     }
     if (minSize == std::numeric_limits<int>::max()) {
         return earliestEntry;
@@ -710,6 +771,13 @@ MESegment::isOpen(const MEVehicle* veh) const {
 
 
 bool
+MESegment::canReserveMergeSpace(const MEVehicle* veh) const {
+    const MSLink* const link = getLink(veh);
+    return myTLSPenalty || link == nullptr || !link->haveRed() || limitedControlOverride(link);
+}
+
+
+bool
 MESegment::limitedControlOverride(const MSLink* link) const {
     assert(link != nullptr);
     if (!MSGlobals::gMesoLimitedJunctionControl) {
@@ -829,6 +897,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     veh->setSegment(this); // for arrival checking
     veh->setLastEntryTime(time);
     veh->setBlockTime(SUMOTime_MAX);
+    veh->setMergeWaitingSince(SUMOTime_MAX);
     if (!isDepart && (
                 // arrival on entering a new edge
                 (newEdge && myEdge.isNormal() && veh->moveRoutePointer())
@@ -870,6 +939,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
             if (!isDepart && leaderOut > tleave && overtake(veh)) {
                 if (cars.size() == 1) {
                     // the overtaken car is no longer the leader and must not block foes
+                    cars[0]->setMergeWaitingSince(SUMOTime_MAX);
                     MSLink* const link = getLink(cars[0]);
                     if (link != nullptr) {
                         link->removeApproaching(cars[0]);

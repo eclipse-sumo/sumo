@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <queue>
 #include <vector>
 #include <map>
@@ -46,7 +47,10 @@ long long int MELoop::LeaderEvent::myEventCounter(0);
 // ===========================================================================
 // method definitions
 // ===========================================================================
-MELoop::MELoop(const SUMOTime recheckInterval) : myFullRecheckInterval(recheckInterval), myLinkRecheckInterval(TIME2STEPS(1)) {
+MELoop::MELoop(const SUMOTime recheckInterval) :
+    myFullRecheckInterval(recheckInterval),
+    myLinkRecheckInterval(TIME2STEPS(1)),
+    myReserveMergeSpace(!OptionsCont::getOptions().getBool("meso-ltm")) {
     myInterpolateMesoPos = MSGlobals::gMesoInterpolatePos && (
                                OptionsCont::getOptions().isSet("fcd-output") ||
                                OptionsCont::getOptions().isSet("queue-output"));
@@ -126,6 +130,61 @@ MELoop::wasInvalidated(const LeaderEvent& e) {
 }
 
 
+static bool
+canWaitAtMerge(const MEVehicle* veh) {
+    if (veh->isStopped()) {
+        return false;
+    }
+    const MSEdge* const successor = veh->succEdge(1);
+    if (successor == nullptr) {
+        return false;
+    }
+    return veh->getSegment()->canReserveMergeSpace(veh)
+           && veh->getEdge()->allowedLanes(*successor, veh->getVClass()) != nullptr;
+}
+
+
+std::vector<const MEVehicle*>
+MELoop::getMergeReservations(const MESegment* target) const {
+    const auto visitLeaders = [&](const auto& visit) {
+        for (const MSEdge* predecessor : target->getEdge().getPredecessors()) {
+            const int edgeIndex = predecessor->getNumericalID();
+            const MESegment* segment = edgeIndex < (int)myEdges2LastSegments.size() ? myEdges2LastSegments[edgeIndex] : nullptr;
+            if (segment == nullptr) {
+                continue;
+            }
+            for (int q = 0; q < segment->numQueues(); ++q) {
+                const auto& queue = segment->getQueue(q);
+                if (!queue.empty()) {
+                    visit(segment, queue.back());
+                }
+            }
+        }
+    };
+    std::vector<const MEVehicle*> waiting;
+    visitLeaders([&](const MESegment* segment, const MEVehicle* leader) {
+        if (leader->getMergeWaitingSince() != SUMOTime_MAX && nextSegment(segment, leader) == target
+                && canWaitAtMerge(leader)) {
+            waiting.push_back(leader);
+        }
+    });
+    if (waiting.empty()) {
+        return {};
+    }
+    std::sort(waiting.begin(), waiting.end(), [](const MEVehicle* a, const MEVehicle* b) {
+        return std::make_pair(a->getMergeWaitingSince(), a->getNumericalID())
+               < std::make_pair(b->getMergeWaitingSince(), b->getNumericalID());
+    });
+    std::vector<const MEVehicle*> incoming;
+    visitLeaders([&](const MESegment* segment, const MEVehicle* leader) {
+        if (nextSegment(segment, leader) == target && canWaitAtMerge(leader)) {
+            incoming.push_back(leader);
+        }
+    });
+    return target->reserveMergeSpace(waiting, incoming);
+}
+
+
 SUMOTime
 MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSegment, MSMoveReminder::Notification reason, const bool ignoreLink) const {
     int qIdx = 0;
@@ -162,7 +221,18 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         return leaveTime + myLinkRecheckInterval;
     }
     toSegment->updateEntryBlockTime(leaveTime);
-    const SUMOTime entry = toSegment->hasSpaceFor(veh, leaveTime, qIdx);
+    const bool reserveAtMerge = myReserveMergeSpace && !ignoreLink && onSegment != nullptr
+                                && veh->getQueIndex() != MESegment::PARKING_QUEUE
+                                && &onSegment->getEdge() != &toSegment->getEdge()
+                                && toSegment->getIndex() == 0
+                                && (toSegment->getEdge().getPredecessors().size() > 1 || onSegment->numQueues() > 1);
+    bool capacityBlocked = false;
+    const SUMOTime entry = reserveAtMerge
+                           ? toSegment->hasSpaceFor(veh, leaveTime, qIdx, false, getMergeReservations(toSegment), &capacityBlocked)
+                           : toSegment->hasSpaceFor(veh, leaveTime, qIdx);
+    if (capacityBlocked && veh->getMergeWaitingSince() == SUMOTime_MAX && canWaitAtMerge(veh)) {
+        veh->setMergeWaitingSince(leaveTime);
+    }
     int ps = MESegment::PROCEED_UNKNOWN;
     if (entry == leaveTime) {
         if (ignoreLink) {
@@ -200,6 +270,7 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         }
     }
     if ((ps & MESegment::PROCEED_NO) != 0) {
+        veh->setMergeWaitingSince(SUMOTime_MAX);
         if ((ps & MESegment::PROCEED_NO_TLS) != 0) {
             // recheck on the step grid: link states only change between steps, so keeping the sub-step phase of the
             // arrival would release the car up to one step before the link opened, depending on that phase alone
@@ -266,6 +337,7 @@ MELoop::checkCar(MEVehicle* veh) {
 
 void
 MELoop::teleportVehicle(MEVehicle* veh, MESegment* const toSegment, bool disconnected) {
+    veh->setMergeWaitingSince(SUMOTime_MAX);
     const SUMOTime leaveTime = veh->getEventTime();
     MESegment* const onSegment = veh->getSegment();
     if (MSGlobals::gRemoveGridlocked) {
@@ -359,7 +431,7 @@ MELoop::vaporizeCar(MEVehicle* v, MSMoveReminder::Notification reason) {
 
 
 MESegment*
-MELoop::nextSegment(MESegment* s, MEVehicle* v) {
+MELoop::nextSegment(const MESegment* s, const MEVehicle* v) const {
     if (s != nullptr) { // vehicle is not teleporting
         MESegment* next = s->getNextSegment();
         if (next != nullptr) {
@@ -402,6 +474,7 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
     const double slength = length / (double)numSegments;
     MESegment* newSegment = nullptr;
     MESegment* nextSegment = nullptr;
+    MESegment* lastSegment = nullptr;
     const bool laneQueue = oc.getBool("meso-lane-queue");
     const bool lift = oc.getBool("meso-ltm");
     bool multiQueue = laneQueue || (oc.getBool("meso-multi-queue") && e.getLanes().size() > 1 && e.getNumSuccessors() > 1);
@@ -411,13 +484,18 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
                      ? new MELSegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType)
                      : new MESegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType);
         newSegment->setStartOffset(slength * s);
+        if (lastSegment == nullptr) {
+            lastSegment = newSegment;
+        }
         multiQueue = laneQueue;
         nextSegment = newSegment;
     }
     while (e.getNumericalID() >= static_cast<int>(myEdges2FirstSegments.size())) {
         myEdges2FirstSegments.push_back(0);
+        myEdges2LastSegments.push_back(nullptr);
     }
     myEdges2FirstSegments[e.getNumericalID()] = newSegment;
+    myEdges2LastSegments[e.getNumericalID()] = lastSegment;
     for (MSLane* lane : e.getLanes()) {
         lane->updateMesoGUISegments();
     }
