@@ -1,6 +1,8 @@
 # Ordered list of tests in test suite. Add as appropriate
 geo_element_positions
 
+lines
+
 mileage_direction
 
 # measured elevations at geographic mapping points
@@ -48,6 +50,9 @@ speed_end
 
 # speed changes that round to the same written speed do not cause splits
 speed_redundant
+
+# colocated speed changes use the highest vMax per direction
+speed_duplicate
 
 # speed changes without a direction are skipped with a warning
 speed_change_direction
