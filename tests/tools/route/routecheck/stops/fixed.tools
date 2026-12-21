@@ -20,6 +20,8 @@
       </stop>
    </route><!-- added edges: end -->
    <route id="r_2" edges="absBeg beg2left left left2end end absEnd"/>
+   <route id="r_inferred"><stop duration="10" edge="beg2left"/><stop duration="10" lane="absEnd_0"/></route>
+   <!-- <route id="r_unlocated" edges=""><stop duration="10"/></route> -->
 
    <vehicle depart="0" id="0_0" type="0">
       <route edges="absBeg beg2left left left2end end absEnd"/>
@@ -32,4 +34,6 @@
    <vehicle depart="0" id="3_0" route="r_2" type="0">
       <stop duration="10" edge="left"/>
    </vehicle>
+   <vehicle depart="0" id="4_0" route="r_inferred" type="0"></vehicle>
+   <!-- <vehicle depart="0" id="5_0" route="r_unlocated" type="0"></vehicle> -->
 </routes>

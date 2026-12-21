@@ -10,6 +10,13 @@
       </stop>
    </route>
    <route id="r_2" edges="absBeg beg2left left left2end end absEnd"/>
+   <route id="r_inferred">
+      <stop edge="beg2left" duration="10"/>
+      <stop lane="absEnd_0" duration="10"/>
+   </route>
+   <route id="r_unlocated">
+      <stop duration="10"/>
+   </route>
 
    <vehicle id="0_0" type="0" depart="0">
       <route edges="absBeg beg2left left2end end absEnd"/>
@@ -22,4 +29,6 @@
    <vehicle id="3_0" type="0" depart="0" route="r_2">
       <stop edge="left" duration="10"/>
    </vehicle>
+   <vehicle id="4_0" type="0" depart="0" route="r_inferred"/>
+   <vehicle id="5_0" type="0" depart="0" route="r_unlocated"/>
 </routes>
