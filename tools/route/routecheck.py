@@ -103,7 +103,7 @@ class RouteReader(handler.ContentHandler):
         self._addedString = ''
         self._net = net
         if outFileName:
-            self._out = open(outFileName, 'w')
+            self._out = open(outFileName, 'w', encoding='utf-8')
         else:
             self._out = None
         self._fileOut = None
@@ -111,6 +111,7 @@ class RouteReader(handler.ContentHandler):
         self._routeAttrs = None
         self._hasEdgesAttr = False
         self._hasNestedInRoute = False
+        self._pendingStartTag = False
         self._invalidRoutes = set()
         self._hasInvalidRef = False
         self._isRouteValid = True
@@ -148,7 +149,13 @@ class RouteReader(handler.ContentHandler):
             self._fileOut = None
             self._isRouteValid = True
 
+    def finishStartTag(self):
+        if self._pendingStartTag:
+            self._out.write('>')
+            self._pendingStartTag = False
+
     def startElement(self, name, attrs):
+        self.finishStartTag()
         if name in ('vehicle', 'flow'):
             if 'route' not in attrs:
                 self.condOutputRedirect()
@@ -205,14 +212,15 @@ class RouteReader(handler.ContentHandler):
                     key = camelCase[key]
                     self._changed = True
                 if key not in deletedKeys[name]:
-                    self._out.write(' %s="%s"' % (key, saxutils.escape(value)))
-            if name != 'route':
-                if name in ["ride", "stop", "walk", "param"]:
-                    self._out.write('/')
+                    self._out.write(' %s=%s' % (key, saxutils.quoteattr(value)))
+            self._pendingStartTag = name in ("ride", "stop", "walk", "param")
+            if not self._pendingStartTag:
                 self._out.write('>')
 
     def endElement(self, name):
-        if name in ["ride", "stop", "walk", "param"]:
+        if self._pendingStartTag:
+            self._out.write('/>')
+            self._pendingStartTag = False
             return
         if name == 'route':
             self._isRouteValid = self.testRoute()
@@ -231,12 +239,12 @@ class RouteReader(handler.ContentHandler):
                         key = camelCase[key]
                         self._changed = True
                     if key not in deletedKeys['route']:
-                        self._out.write(' %s="%s"' % (key, saxutils.escape(value)))
-                cleanEdges = ' '.join(self._routeString.split())
+                        self._out.write(' %s=%s' % (key, saxutils.quoteattr(value)))
+                edgeAttr = saxutils.quoteattr(' '.join(self._routeString.split()))
                 if self._hasNestedInRoute:
-                    self._out.write(' edges="%s">%s</route>' % (cleanEdges, childrenStr))
+                    self._out.write(' edges=%s>%s</route>' % (edgeAttr, childrenStr))
                 else:
-                    self._out.write(' edges="%s"/>' % cleanEdges)
+                    self._out.write(' edges=%s/>' % edgeAttr)
             self._routeID = ''
             self._routeString = ''
             self._routeAttrs = None
@@ -255,6 +263,7 @@ class RouteReader(handler.ContentHandler):
             self._out.write('</%s>' % camelCase.get(name, name))
 
     def characters(self, content):
+        self.finishStartTag()
         if self._routeID != '' and not self._hasEdgesAttr:
             self._routeString += content
         elif self._out:
@@ -303,6 +312,7 @@ class RouteReader(handler.ContentHandler):
 
     def processingInstruction(self, target, data):
         if self._out:
+            self.finishStartTag()
             self._out.write('<?%s %s?>' % (target, data))
 
 
