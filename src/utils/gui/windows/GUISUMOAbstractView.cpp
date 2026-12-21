@@ -1043,6 +1043,7 @@ GUISUMOAbstractView::centerTo(GUIGlID id, bool applyZoom, double zoomDist) {
         if (b.getCenter() != Position::INVALID) {
             if (applyZoom && zoomDist < 0) {
                 myChanger->setViewport(b);
+                myChanger->setViewport(myChanger->getViewport());
                 update(); // only update when centering onto an object once
             } else {
                 // called during tracking. update is triggered somewhere else
