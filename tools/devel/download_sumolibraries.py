@@ -71,7 +71,7 @@ for asset in release["assets"]:
         print("  expected zip but found", name)
         continue
     target = os.path.join(dest, name)
-    if os.path.exists(target) and not args.force:  # NOSONAR: S6549 local check, no data is leaking
+    if os.path.exists(target) and not args.force:
         print("  warning: %s exists, skipping (use --force to overwrite)" % target)
         continue
     size = asset["size"]
