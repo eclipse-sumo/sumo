@@ -99,8 +99,8 @@
     <connection from="-A" to="-A.500" fromLane="0" toLane="0" via=":switch_1_0" tl="switch" linkIndex="1" dir="s" state="O"/>
     <connection from="-A.500" to="A" fromLane="0" toLane="0" speed="0.10" via=":beginA_0_0" dir="t" state="M"/>
     <connection from="-B" to="-A.500" fromLane="0" toLane="0" via=":switch_0_0" tl="switch" linkIndex="0" dir="s" state="o"/>
-    <connection from="A" to="A.1500" fromLane="0" toLane="0" uncontrolled="1" via=":switch_2_0" dir="s" state="M"/>
-    <connection from="A" to="B" fromLane="0" toLane="0" via=":switch_3_0" tl="switch" linkIndex="2" dir="s" state="o"/>
+    <connection from="A" to="A.1500" fromLane="0" toLane="0" via=":switch_2_0" tl="switch" linkIndex="2" dir="s" state="O"/>
+    <connection from="A" to="B" fromLane="0" toLane="0" via=":switch_3_0" tl="switch" linkIndex="3" dir="s" state="o"/>
     <connection from="A.1500" to="-A" fromLane="0" toLane="0" speed="0.10" via=":endA_0_0" dir="t" state="M"/>
     <connection from="B" to="-B" fromLane="0" toLane="0" speed="0.10" via=":endB_0_0" dir="t" state="M"/>
 

@@ -10,5 +10,4 @@
 -->
 
 <connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
-    <connection from="A" fromLane="0" to="A.1500" toLane="0" uncontrolled="true"/>
 </connections>
