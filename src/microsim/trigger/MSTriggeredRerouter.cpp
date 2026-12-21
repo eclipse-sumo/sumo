@@ -685,12 +685,13 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
     const MSEdge* newEdge = lastEdge;
     // ok, try using a new destination
     double newArrivalPos = -1;
-    const MSEdgeVector closed = rerouteDef->getClosedEdges();
+    // edges closed with allow/disallow stay open for the permitted classes
+    const MSEdgeVector closed = rerouteDef->getClosedEdges(tObject.getVClass());
     const bool destUnreachable = std::find(closed.begin(), closed.end(), lastEdge) != closed.end();
     bool keepDestination = false;
     // if we have a closingReroute, only assign new destinations to vehicles which cannot reach their original destination
     // if we have a closingLaneReroute, no new destinations should be assigned
-    if (closed.empty() || destUnreachable || (rerouteDef->isVia && affected(tObject.getUpcomingEdgeIDs(), closed))) {
+    if (rerouteDef->closed.empty() || destUnreachable || (rerouteDef->isVia && affected(tObject.getUpcomingEdgeIDs(), closed))) {
         newEdge = rerouteDef->edgeProbs.getOverallProb() > 0 ? rerouteDef->edgeProbs.get() : lastEdge;
         assert(newEdge != nullptr);
         if (newEdge == &mySpecialDest_terminateRoute) {
