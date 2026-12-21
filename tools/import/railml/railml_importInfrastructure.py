@@ -20,6 +20,7 @@
 from __future__ import print_function
 from __future__ import absolute_import
 import itertools
+import colorsys
 import os
 import sys
 import subprocess
@@ -160,6 +161,7 @@ def process_options(options):
     options.taz = options.basename + ".taz.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
+    options.lines_taz = options.basename + "_lines.taz.xml"
     options.sumocfg = options.basename + ".sumocfg"
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
@@ -1521,6 +1523,33 @@ def getStopPositions(options, track, direction, endPos):
         return track.length - endPos + shift
 
 
+def writeLineTAZs(options, origTrack):
+    lines = defaultdict(set)
+    for infile in options.infile:
+        for group in parse(infile, 'trackGroups', ignoreXmlns=True):
+            for line in group.line or []:
+                if line.id:
+                    lines[line.id].update(ref.ref for ref in line.trackRef or [] if ref.ref)
+    if not lines:
+        return
+
+    trackEdges = defaultdict(set)
+    for edge in parse(options.net, 'edge'):
+        track = origTrack.get(edge.id)
+        if track is not None:
+            trackEdges[track].add(edge.id)
+
+    with sumolib.openz(options.lines_taz, 'w') as fout:
+        sumolib.writeXMLHeader(fout, root="additional", options=options)
+        for index, (line, tracks) in enumerate(sorted(lines.items())):
+            edges = set().union(*(trackEdges[track] for track in tracks))
+            if edges:
+                color = ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(index / len(lines), 0.8, 1))
+                fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
+                           (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
+        fout.write("</additional>\n")
+
+
 def main(options):
 
     ocps, ocpTracks = parseOCPs(options)
@@ -2164,6 +2193,8 @@ def main(options):
                                (quoteattr(ocpID), quoteattr(' '.join(sorted(edges))), nameAttr))
         ftaz.write("</tazs>\n")
 
+    writeLineTAZs(options, origTrack)
+
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
             sumolib.writeXMLHeader(fdet, root="additional", options=options)
@@ -2185,7 +2216,8 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
+                                        + ([options.taz] if options.taz else []))])
 
     return True
 
