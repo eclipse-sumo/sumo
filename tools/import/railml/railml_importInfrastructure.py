@@ -998,11 +998,16 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
+<<<<<<< HEAD
         uniquePos = defaultdict(set)  # dir -> positions
         validChanges = defaultdict(list)  # dir -> [(pos, speedChange, categorySpeeds), ...]
         # process in driving direction so that the first profileRef of each direction is the one at its start
         for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
                                   key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
+=======
+        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
+        for speedChange in track.trackElements[0].speedChanges[0].speedChange:
+>>>>>>> origin/main
             if not isActive(speedChange, options):
                 continue
             if speedChange.dir is None:
@@ -1019,27 +1024,27 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 print("Warning: Cannot determine the speed of train category '%s' from profile '%s' "
                       "of speedChange '%s' on track '%s', using vMax." %
                       (options.trainCategory, speedChange.profileRef, speedChange.id, track.id), file=sys.stderr)
-            if speedChange.pos in uniquePos[speedChange.dir]:
-                print("Ignoring duplicate speedChange at %s for track '%s'" %
-                      (speedChange.pos, track.id), file=sys.stderr)
-                continue
-            uniquePos[speedChange.dir].add(speedChange.pos)
             if speedChange.dir == 'both':
                 dirs = ['up', 'down']
             elif speedChange.dir == 'down':
                 dirs = ['down']
             else:
                 dirs = ['up']
+            pos = float(speedChange.pos)
             for d in dirs:
-                validChanges[d].append((float(speedChange.pos), speedChange, categorySpeeds))
+                previous = validChanges[d].get(pos)
+                if (previous is None or
+                    (speedChange.vMax != "end" and
+                     (previous[0].vMax == "end" or float(speedChange.vMax) < float(previous[0].vMax)))):
+                    validChanges[d][pos] = (speedChange, categorySpeeds)
 
         for d, changes in validChanges.items():
             speeds = []
             startPos = beginPos if d == 'up' else endPos
             # a first speedChange behind the track start leaves the upstream speed valid before it
-            startsWithoutSpeed = min(abs(c[0] - startPos) for c in changes) > 0 if changes else False
+            startsWithoutSpeed = min(abs(pos - startPos) for pos in changes) > 0 if changes else False
             # process in driving direction
-            for pos, speedChange, categorySpeeds in sorted(changes, key=lambda c: c[0], reverse=(d == 'down')):
+            for pos, (speedChange, categorySpeeds) in sorted(changes.items(), reverse=(d == 'down')):
                 if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
                     speed = getCategorySpeed(options, categorySpeeds)
                 elif speedChange.vMax == "end" or float(speedChange.vMax) >= 999:
@@ -1387,6 +1392,9 @@ def getGeoTrackShape(track, posCoords, geoMappings):
 
 
 def getTrackEquipment(track):
+    if track.trackTopology and track.trackTopology[0].crossSections:
+        for crossSection in track.trackTopology[0].crossSections[0].crossSection or []:
+            yield "crossSection", crossSection
     if track.trackElements and track.trackElements[0].tunnels:
         for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
             yield "tunnel", tunnel
