@@ -10,4 +10,5 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="isolated_section" type="crossSection" x="225.00000000000003" y="600.0" color="0,128,255" width="3" height="3" layer="10"/>
 </additional>

@@ -13,6 +13,8 @@
     <poi id="distant" x="1050.0" y="0.0" type="signal:distant" color="255,255,128" width="2" height="2" layer="10.3">
         <param key="name" value="signal"/>
     </poi>
+    <poi id="section" type="crossSection" x="1075.0" y="0.0" color="0,128,255" width="3" height="3" layer="10" name="Cross &amp; section"/>
+    <poi id="sectionGeo" type="crossSection" x="1300.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
     <poly id="tunnel" type="tunnel" shape="1070.0,0.0 1330.0,0.0" geo="false" color="80,80,80" lineWidth="3" layer="-1" fill="false" name="Hill &amp; Woods"/>
     <poi id="tunnelMarker" type="tunnel" x="1400.0" y="0.0" color="80,80,80" width="3" height="3" layer="-1"/>
     <poi id="detector" type="trainDetector" x="1125.0" y="0.0" color="255,128,0" width="2" height="2" layer="10.3" name="Exit &amp; entrance"/>
