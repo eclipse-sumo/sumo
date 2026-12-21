@@ -45,25 +45,45 @@
     <edge id=":end_0" function="internal">
         <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="120.00,0.00 120.00,0.00"/>
     </edge>
-
-    <edge id="-rail" from="end" to="begin" priority="-1" type="mainTrack" routingType="2" length="120.00" bidi="rail" distance="-120.00">
-        <lane id="-rail_0" index="0" allow="rail" speed="20.00" length="120.00" shape="120.00,0.00 0.00,0.00"/>
+    <edge id=":limit_0" function="internal" bidi=":limit_1">
+        <lane id=":limit_0_0" index="0" allow="rail" speed="20.00" length="0.10" shape="60.00,0.00 60.00,0.00"/>
     </edge>
-    <edge id="rail" from="begin" to="end" priority="-1" type="mainTrack" routingType="2" length="120.00" bidi="-rail">
-        <lane id="rail_0" index="0" allow="rail" speed="20.00" length="120.00" shape="0.00,0.00 120.00,0.00"/>
+    <edge id=":limit_1" function="internal" bidi=":limit_0">
+        <lane id=":limit_1_0" index="0" allow="rail" speed="15.00" length="0.10" shape="60.00,0.00 60.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <edge id="-rail" from="end" to="limit" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="rail.60" distance="-120.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="20.00" length="59.90" shape="120.00,0.00 60.00,0.00"/>
+    </edge>
+    <edge id="-rail.60" from="limit" to="begin" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="rail" distance="-60.00">
+        <lane id="-rail.60_0" index="0" allow="rail" speed="20.00" length="59.90" shape="60.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="rail" from="begin" to="limit" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-rail.60">
+        <lane id="rail_0" index="0" allow="rail" speed="20.00" length="59.90" shape="0.00,0.00 60.00,0.00"/>
+    </edge>
+    <edge id="rail.60" from="limit" to="end" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-rail">
+        <lane id="rail.60_0" index="0" allow="rail" speed="10.00" length="59.90" shape="60.00,0.00 120.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail.60_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail_0" intLanes=":end_0_0" shape="120.00,-1.60 120.00,1.60 120.00,-1.60 120.00,1.60">
+    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail.60_0" intLanes=":end_0_0" shape="120.00,-1.60 120.00,1.60 120.00,-1.60 120.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
+    <junction id="limit" type="priority" x="60.00" y="0.00" incLanes="-rail_0 rail_0" intLanes=":limit_0_0 :limit_1_0" shape="60.00,1.60 60.00,-1.60 60.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
 
-    <connection from="-rail" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
-    <connection from="rail" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="-rail" to="-rail.60" fromLane="0" toLane="0" via=":limit_0_0" dir="s" state="M"/>
+    <connection from="-rail.60" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="rail" to="rail.60" fromLane="0" toLane="0" via=":limit_1_0" dir="s" state="M"/>
+    <connection from="rail.60" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
 
     <connection from=":begin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":end_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":limit_0" to="-rail.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":limit_1" to="rail.60" fromLane="0" toLane="0" dir="s" state="M"/>
 
 </net>
