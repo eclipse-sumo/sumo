@@ -20,6 +20,7 @@
 from __future__ import print_function
 from __future__ import absolute_import
 import itertools
+import colorsys
 import os
 import sys
 import subprocess
@@ -1533,6 +1534,35 @@ def getStopPositions(options, track, direction, endPos):
         return track.length - endPos + shift
 
 
+def writeLineTAZs(options, origTrack):
+    lines = defaultdict(set)
+    for infile in options.infile:
+        for group in parse(infile, 'trackGroups', ignoreXmlns=True):
+            for line in group.line or []:
+                if line.id:
+                    lines[line.id].update(ref.ref for ref in line.trackRef or [] if ref.ref)
+    if not lines:
+        return None
+
+    trackEdges = defaultdict(set)
+    for edge in parse(options.net, 'edge'):
+        track = origTrack.get(edge.id)
+        if track is not None:
+            trackEdges[track].add(edge.id)
+
+    taz = options.basename + ".taz.xml"
+    with sumolib.openz(taz, 'w') as fout:
+        sumolib.writeXMLHeader(fout, root="additional", options=options)
+        for index, (line, tracks) in enumerate(sorted(lines.items())):
+            edges = set().union(*(trackEdges[track] for track in tracks))
+            if edges:
+                color = ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(index / len(lines), 0.8, 1))
+                fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
+                           (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
+        fout.write("</additional>\n")
+    return taz
+
+
 def main(options):
 
     ocps = parseOCPs(options)
@@ -2170,6 +2200,8 @@ def main(options):
     else:
         subprocess.call(args2)
 
+    options.taz = writeLineTAZs(options, origTrack)
+
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
             sumolib.writeXMLHeader(fdet, root="additional", options=options)
@@ -2191,7 +2223,8 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
+                                        + ([options.taz] if options.taz else []))])
 
     return True
 
