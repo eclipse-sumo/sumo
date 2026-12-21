@@ -1,0 +1,27 @@
+init: Connection closed by SUMO.
+  active after failure: retry
+  default still registered: default
+  failed socket closed: True
+  version writes: 1
+  terminated process: False
+  waited for process: False
+  retry: Connection 'retry' is already active.
+  active after retry: retry
+start: version request could not be sent
+  active after failure: None
+  default still registered: default
+  failed socket closed: True
+  version writes: 1
+  terminated process: True
+  waited for process: True
+  retry: connected
+  active after retry: retry
+init without switching: Connection closed by SUMO.
+  active after failure: original
+  default still registered: default
+  failed socket closed: True
+  version writes: 1
+  terminated process: False
+  waited for process: False
+  retry: Connection 'retry' is already active.
+  active after retry: original
