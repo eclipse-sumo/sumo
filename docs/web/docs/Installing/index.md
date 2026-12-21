@@ -183,4 +183,4 @@ For more details check out [the documentation on dockerized SUMO](../Developer/D
 
 # using pip
 
-see the [Download information](../Downloads.md#python_packages__virtual_environments).
+see the [Download information](../Downloads.md#python_packages_virtual_environments).
