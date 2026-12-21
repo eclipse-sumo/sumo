@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="rail" mainDir="up">
+        <trackTopology>
+          <trackBegin id="begin" pos="0" absPos="0"/>
+          <trackEnd id="end" pos="200" absPos="200"/>
+          <connections>
+            <crossing id="shared" pos="100" absPos="100" type="simpleCrossing">
+              <connection id="cA" orientation="outgoing" course="straight" passable="false" ref="cB"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping id="point0" pos="0"><geoCoord coord="52 13 350" epsgCode="4326"/></geoMapping>
+            <geoMapping id="point1" pos="200"><geoCoord coord="52 13.0029 350" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+      <track id="branch" mainDir="up">
+        <trackTopology>
+          <trackBegin id="branchBegin" pos="0" absPos="0"/>
+          <trackEnd id="branchEnd" pos="200" absPos="200"/>
+          <connections>
+            <crossing id="common" pos="100" absPos="100" type="simpleCrossing">
+              <connection id="cB" orientation="incoming" course="straight" passable="false" ref="cA"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+        <trackElements>
+          <levelCrossings>
+            <levelCrossing id="raisedCrossing" pos="100" absPos="100" angle="30" protection="true"/>
+          </levelCrossings>
+          <geoMappings>
+            <geoMapping id="point2" pos="0"><geoCoord coord="51.9991 13.00145" epsgCode="4326"/></geoMapping>
+            <geoMapping id="point3" pos="200"><geoCoord coord="52.0009 13.00145" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
