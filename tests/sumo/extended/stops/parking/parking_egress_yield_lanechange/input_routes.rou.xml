@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" lcKeepRight="0" lcSpeedGain="0"/>
+    <vType id="slow" sigma="0" maxSpeed="0.5" lcKeepRight="0" lcSpeedGain="0"/>
+    <route id="r0" edges="beg"/>
+    <vehicle id="park0" type="car" route="r0" depart="0" departLane="0" departPos="180" departSpeed="0">
+        <stop parkingArea="pa0" duration="10"/>
+    </vehicle>
+    <vehicle id="park1" type="car" route="r0" depart="1" departLane="0" departPos="170" departSpeed="0">
+        <stop parkingArea="pa0" duration="60"/>
+    </vehicle>
+    <vehicle id="slowLead" type="slow" route="r0" depart="12" departLane="0" departPos="215" departSpeed="0.5"/>
+    <flow id="stream" type="car" route="r0" begin="13" end="25" period="1.5" departLane="0" departPos="150" departSpeed="10"/>
+</routes>
