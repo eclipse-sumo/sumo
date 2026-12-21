@@ -27,6 +27,7 @@
 #include <bitset>
 #include <utility>
 #include <utils/foxtools/fxheader.h>
+#include <utils/gui/globjects/GLIncludes.h>
 #include <fx3d.h>
 #include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>

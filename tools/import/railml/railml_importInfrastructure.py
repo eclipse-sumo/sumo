@@ -563,7 +563,7 @@ def computeNodePositions(options, trackOffsets):
 
 
 def parseOCPs(options):
-    ocps = dict()  # id -> (code, name, type)
+    ocps = dict()  # id -> (code, name, type, parent)
     ocpTracks = dict()  # id -> referenced track IDs
     stops = set()
     for infile in options.infile:
@@ -578,7 +578,7 @@ def parseOCPs(options):
                 ocpType = ocp.propOperational[0].operationalType
             if ocpType is None and ocp.id in stops:
                 ocpType = 'stoppingPoint'
-            ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType)
+            ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType, ocp.parentOcpRef)
             ocpTracks[ocp.id] = {ref.ref for equipment in (ocp.propEquipment or [])
                                  for ref in (equipment.trackRef or []) if ref.ref}
     return ocps, ocpTracks
@@ -998,7 +998,6 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
-        profileRef = dict()  # dir -> first profileRef (speedChanges are directional)
         uniquePos = defaultdict(set)  # dir -> positions
         validChanges = defaultdict(list)  # dir -> [(pos, speedChange, categorySpeeds), ...]
         # process in driving direction so that the first profileRef of each direction is the one at its start
@@ -1010,17 +1009,16 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 print("Warning: Ignoring speedChange '%s' on track '%s' because it has no direction."
                       % (speedChange.id, track.id), file=sys.stderr)
                 continue
-            # profileRef to infraAttributes with category speeds denotes a speed level (not an alternative profile)
-            # (without --train-category the speed levels are ignored and vMax is used)
+            # profileRef to infraAttributes with category speeds denotes a speed level
+            # (without --train-category or for unknown profiles vMax is used)
             categorySpeeds = options.speedProfiles.get(speedChange.profileRef)
-            if speedChange.profileRef and categorySpeeds is None:
-                if speedChange.dir not in profileRef:
-                    profileRef[speedChange.dir] = speedChange.profileRef
-                elif profileRef[speedChange.dir] != speedChange.profileRef:
-                    if options.verbose:
-                        print("Ignoring additional speed profile '%s' for track '%s' (using %s)" %
-                              (speedChange.profileRef, track.id, profileRef[speedChange.dir]), file=sys.stderr)
-                    continue
+            if (options.trainCategory and speedChange.profileRef
+                    and speedChange.profileRef not in options.warnedProfiles
+                    and (categorySpeeds is None or getCategorySpeed(options, categorySpeeds) is None)):
+                options.warnedProfiles.add(speedChange.profileRef)
+                print("Warning: Cannot determine the speed of train category '%s' from profile '%s' "
+                      "of speedChange '%s' on track '%s', using vMax." %
+                      (options.trainCategory, speedChange.profileRef, speedChange.id, track.id), file=sys.stderr)
             if speedChange.pos in uniquePos[speedChange.dir]:
                 print("Ignoring duplicate speedChange at %s for track '%s'" %
                       (speedChange.pos, track.id), file=sys.stderr)
@@ -1525,6 +1523,7 @@ def main(options):
 
     ocps, ocpTracks = parseOCPs(options)
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
+    options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
      crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
     elementNames = parseElementNames(options)
@@ -1929,7 +1928,7 @@ def main(options):
                         splits = [0] + splits
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
-                            ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
+                            ocpCode, ocpName, ocpType, parentOcp = ocps[crossSection.ocpRef]
                             if ocpType in STOP_OCPS or options.waypoints:
                                 endPos = float(crossSection.pos) - startOffset
                                 if isClosed(closures, startOffset, endPos, endPos):
@@ -1943,6 +1942,8 @@ def main(options):
                                 params = []
                                 if ocpName and ocpName != stationName:
                                     params.append(('ocpName', ocpName))
+                                if parentOcp:
+                                    params.append(('parentOcpRef', parentOcp))
                                 if options.allParams:
                                     params.append(('ocp', crossSection.ocpRef))
                                     params.append(('ocpType', ocpType))
@@ -2148,7 +2149,6 @@ def main(options):
             subprocess.call(args2 + ["-n", nodePatch])
     else:
         subprocess.call(args2)
-
     with sumolib.openz(options.taz, 'w') as ftaz:
         sumolib.writeXMLHeader(ftaz, root="tazs", schemaPath="taz_file.xsd", options=options)
         if any(ocpTracks.values()):
