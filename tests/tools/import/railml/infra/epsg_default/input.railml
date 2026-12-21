@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"><geoCoord coord="594847.14512 6592106.47161"/></trackBegin>
+          <trackEnd id="te1" pos="2000" absPos="2000"><geoCoord coord="594847.14512 6594106.47161"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping pos="0" absPos="0"><geoCoord coord="594847.14512 6592106.47161"/></geoMapping>
+            <geoMapping pos="2000" absPos="2000"><geoCoord coord="59.474705937557914 10.674099106073115" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+        <infraAttrGroupRefs>
+          <infraAttrGroupRef ref="grid"/>
+        </infraAttrGroupRefs>
+      </track>
+    </tracks>
+    <infraAttrGroups>
+      <infraAttributes id="grid"><epsgCode default="EPSG:25832"/></infraAttributes>
+    </infraAttrGroups>
+  </infrastructure>
+</railml>

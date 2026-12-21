@@ -209,7 +209,8 @@ def main(options, platform="x64"):
             gameArchive = os.path.join(buildDir, "sumo-game.zip")
             if os.path.isfile(gameArchive):
                 os.remove(gameArchive)
-            result = status.log_subprocess(["cmake", "--build", ".", "--config", "Release", "--target", "game"], cwd=buildDir)
+            result = status.log_subprocess(["cmake", "--build", ".", "--config", "Release", "--target", "game"],
+                                           cwd=buildDir)
             if result != 0:
                 raise RuntimeError("Game build exited with status %s" % result)
             shutil.move(gameArchive, gameZip)

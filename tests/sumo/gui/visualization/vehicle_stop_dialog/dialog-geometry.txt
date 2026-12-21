@@ -1,0 +1,2 @@
+Reopening restores the position from step 2.
+Reopening restores the size from step 2.
