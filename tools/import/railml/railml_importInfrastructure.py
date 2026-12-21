@@ -38,6 +38,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
+from sumolib.geomhelper import move2side
 from sumolib.xml import parse, parse_fast, quoteattr
 from sumolib.xml.parsing import compound_object
 import randomTrips
@@ -50,6 +51,7 @@ TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routi
                                      "distance", "length", "speed", "grade"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
 CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType"))
+PlatformEdge = compound_object("edge", ("id", "from", "to", "allow", "shape", "name", "length"))
 TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name", "grade"))
 MARKER_STYLES = {
     "switch":             ("128,128,128", 1,   11.4),
@@ -158,8 +160,10 @@ def process_options(options):
     options.explicitCon = options.basename + ".explicit.con.xml"
     options.poi = options.basename + ".poi.xml"
     options.det = options.basename + ".det.add.xml"
+    options.ocp_taz = options.basename + "_ocp.taz.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
+    options.lines_taz = options.basename + "_lines.taz.xml"
     options.sumocfg = options.basename + ".sumocfg"
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
@@ -564,6 +568,7 @@ def computeNodePositions(options, trackOffsets):
 
 def parseOCPs(options):
     ocps = dict()  # id -> (code, name, type, parent)
+    ocpTracks = dict()  # id -> referenced track IDs
     stops = set()
     for infile in options.infile:
         for ocpTT in parse(infile, "ocpTT", ignoreXmlns=True):
@@ -578,7 +583,9 @@ def parseOCPs(options):
             if ocpType is None and ocp.id in stops:
                 ocpType = 'stoppingPoint'
             ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType, ocp.parentOcpRef)
-    return ocps
+            ocpTracks[ocp.id] = {ref.ref for equipment in (ocp.propEquipment or [])
+                                 for ref in (equipment.trackRef or []) if ref.ref}
+    return ocps, ocpTracks
 
 
 def parseInfraAttributes(options):
@@ -1010,7 +1017,9 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
         validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
-        for speedChange in track.trackElements[0].speedChanges[0].speedChange:
+        # process in driving direction so that the first profileRef of each direction is the one at its start
+        for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
+                                  key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
             if not isActive(speedChange, options):
                 continue
             if speedChange.dir is None:
@@ -1096,6 +1105,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
 
             if signal.type is not None:
                 coordAttrs = poiAttrs
+                lateralAttr = ""
                 coord = getCoordinate(signal, options.scale, useGeo, trackOffset, vis)
                 if coord is None:
                     if lastSplit is not None:
@@ -1103,12 +1113,18 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                     else:
                         coord = ("%s_0" % track.id, pos - beginPos)
                     coordAttrs = ('lane', 'pos')
+                    if signal.dir in ("up", "down"):
+                        lateralAttr = ' posLat="%s"' % (-0.7 if signal.dir == "up" else 0.7)
+                else:
+                    coord = offsetTrackEquipment(coord, pos * (options.scale if vis is not None else 1),
+                                                 posCoords, signal.dir, useGeo)
 
-                fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s" %s>\n' %
-                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type,
+                fpoi.write('    <poi id="%s" %s="%s" %s="%s"%s type="signal:%s" %s>\n' %
+                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], lateralAttr, signal.type,
                             markerStyle("signal:" + signal.type)))
                 writeParam(fpoi, "description", signal.description)
                 writeParam(fpoi, "name", signal.name)
+                writeParam(fpoi, "dir", signal.dir or "unknown")
                 fpoi.write('    </poi>\n')
 
     # split at road crossings
@@ -1412,6 +1428,28 @@ def getTrackEquipment(track):
                     yield kind, element
 
 
+def offsetTrackEquipment(coord, pos, posCoords, direction, useGeo):
+    if direction not in ("up", "down"):
+        return coord
+    segment = None
+    for (_, start), (endPos, end) in zip(posCoords, posCoords[1:]):
+        if start != end:
+            segment = start, end
+            if pos < endPos:
+                break
+    if segment is None:
+        return coord
+    start, end = segment
+    sign = 1 if direction == "up" else -1
+    if useGeo:
+        geod = pyproj.Geod(ellps="WGS84")
+        azimuth = geod.inv(start[0], start[1], end[0], end[1])[0]
+        return geod.fwd(coord[0], coord[1], azimuth + sign * 90, 0.7)[:2]
+    length = euclidean(start, end)
+    return (coord[0] + sign * 0.7 * (end[1] - start[1]) / length,
+            coord[1] - sign * 0.7 * (end[0] - start[0]) / length)
+
+
 def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale):
     elements = list(getTrackEquipment(track))
     if not elements or not posCoords:
@@ -1448,8 +1486,59 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
-                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
+        directional = kind in ("balise", "trackCircuitBorder", "derailer")
+        if directional:
+            coord = offsetTrackEquipment(coord, pos, posCoords, element.dir, useGeo)
+        writeDirParam = directional and element.dir
+        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s%s\n' %
+                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name,
+                    ">" if writeDirParam else "/>"))
+        if writeDirParam:
+            writeParam(fpoi, "dir", element.dir or "unknown")
+            fpoi.write('    </poi>\n')
+
+
+def writePlatforms(edges, fnod, track, posCoords, useGeo, posScale, options):
+    if not track.trackElements or not track.trackElements[0].platformEdges or not posCoords:
+        return
+    positions, coords = zip(*posCoords)
+    for platform in track.trackElements[0].platformEdges[0].platformEdge or []:
+        if not platform.id or not isActive(platform, options):
+            continue
+        try:
+            pos = float(platform.pos) * posScale
+            length = float(platform.length) if platform.length is not None else options.stopLength
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(length) or length <= 0 or not positions[0] <= pos <= positions[-1]:
+            continue
+        end = pos + (-length if platform.dir == "down" else length) * posScale
+        start, end = max(min(pos, end), positions[0]), min(max(pos, end), positions[-1])
+        if start >= end:
+            start, end = max(pos - length * posScale, positions[0]), min(pos + length * posScale, positions[-1])
+            if start >= end:
+                continue
+        section = ([interpolateTrackPosition(start, positions, coords)]
+                   + list(coords[bisect_right(positions, start):bisect_left(positions, end)])
+                   + [interpolateTrackPosition(end, positions, coords)])
+        if useGeo:
+            proj = pyproj.Proj(projparams="+proj=merc")
+            section = [proj(*coord) for coord in section]
+        section = move2side(section, -3 if platform.side == "left" else 3)
+        if len(section) < 2 or section[0] == section[-1]:
+            continue
+        if useGeo:
+            section = [proj(*coord, inverse=True) for coord in section]
+        fromNode, toNode = platform.id + ".begin", platform.id + ".end"
+        for nodeID, coord in ((fromNode, section[0]), (toNode, section[-1])):
+            fnod.write('    <node id=%s x="%s" y="%s"/>\n' % (quoteattr(nodeID), coord[0], coord[1]))
+        edge = PlatformEdge((platform.id, fromNode, toNode, "pedestrian", ' '.join(map(writeCoord, section)),
+                             platform.attr_name, length if platform.length is not None else None), text="")
+        for key in ("code", "dir", "description"):
+            value = getattr(platform, key)
+            if value is not None:
+                edge.addChild("param", {"key": key, "value": value}, sortAttrs=False)
+        edges.append(edge)
 
 
 def formatSpeed(speed):
@@ -1538,7 +1627,7 @@ def writeLineTAZs(options, origTrack):
                 if line.id:
                     lines[line.id].update(ref.ref for ref in line.trackRef or [] if ref.ref)
     if not lines:
-        return None
+        return
 
     trackEdges = defaultdict(set)
     for edge in parse(options.net, 'edge'):
@@ -1546,8 +1635,7 @@ def writeLineTAZs(options, origTrack):
         if track is not None:
             trackEdges[track].add(edge.id)
 
-    taz = options.basename + ".taz.xml"
-    with sumolib.openz(taz, 'w') as fout:
+    with sumolib.openz(options.lines_taz, 'w') as fout:
         sumolib.writeXMLHeader(fout, root="additional", options=options)
         for index, (line, tracks) in enumerate(sorted(lines.items())):
             edges = set().union(*(trackEdges[track] for track in tracks))
@@ -1556,12 +1644,33 @@ def writeLineTAZs(options, origTrack):
                 fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
                            (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
         fout.write("</additional>\n")
-    return taz
+
+
+def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
+    networkEdges = {edge.id for edge in parse(options.net, "edge")}
+    ocpEdges = {
+        ocpID: set().union(*(trackEdges[track] for track in refs)) & networkEdges
+        for ocpID, refs in ocpTracks.items() if refs
+    }
+    ocpEdges = {ocpID: edges for ocpID, edges in ocpEdges.items() if edges}
+    if not ocpEdges:
+        return
+
+    with sumolib.openz(options.ocp_taz, 'w') as fout:
+        sumolib.writeXMLHeader(fout, root="tazs", schemaPath="taz_file.xsd", options=options)
+        for index, ocpID in enumerate(sorted(ocpEdges)):
+            color = ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(
+                index / len(ocpEdges), 0.8, 1))
+            name = ocps[ocpID][1]
+            nameAttr = ' name=%s' % quoteattr(name) if name else ''
+            fout.write('    <taz id=%s edges=%s color="%s"%s/>\n' %
+                       (quoteattr(ocpID), quoteattr(' '.join(sorted(ocpEdges[ocpID]))), color, nameAttr))
+        fout.write("</tazs>\n")
 
 
 def main(options):
 
-    ocps = parseOCPs(options)
+    ocps, ocpTracks = parseOCPs(options)
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
     options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
@@ -1610,6 +1719,7 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        trackEdges = defaultdict(set)  # trackID -> split edge IDs
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
 
@@ -1949,9 +2059,24 @@ def main(options):
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
 
+                for pieces in (upPieces if writeUp else [], downPieces if writeDown else []):
+                    trackEdges[track.id].update(edgeID for _, edgeID in pieces if edgeID not in removedEdges)
+
                 edges.extend(crossingEdges)
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
+                platformCoords = posCoords
+                if vis is not None:
+                    platformCoords = sorted((float(te.pos) * options.scale, nodePositions[te.id])
+                                            for te in getAllElements(track)
+                                            if te.id in nodePositions and te.pos is not None)
+                    if len(platformCoords) > 1:
+                        start, end = platformCoords[0][1], platformCoords[-1][1]
+                        direction = (end[0] - start[0], end[1] - start[1])
+                        platformCoords.sort(key=lambda pc: (pc[0], (pc[1][0] - start[0]) * direction[0]
+                                                            + (pc[1][1] - start[1]) * direction[1]))
+                writePlatforms(edges, fnod, track, platformCoords, useGeo,
+                               options.scale if vis is not None else 1, options)
 
                 if options.detectors:
                     for kind, element in getTrackEquipment(track):
@@ -2145,6 +2270,7 @@ def main(options):
             "--ptstop-output.no-bidi",
             "--default.allow", "rail",
             "--default.spreadtype", "center",
+            "--railway.access-distance", "1",
             "--plain.extend-edge-shape",  # helps if geoMapping does not extend to the terminal node / switch
             # "--no-internal-links",
             "--ignore-errors.edge-type"]
@@ -2201,8 +2327,9 @@ def main(options):
             subprocess.call(args2 + ["-n", nodePatch])
     else:
         subprocess.call(args2)
+    writeOcpTAZs(options, ocps, ocpTracks, trackEdges)
 
-    options.taz = writeLineTAZs(options, origTrack)
+    writeLineTAZs(options, origTrack)
 
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
@@ -2225,8 +2352,7 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
-                                        + ([options.taz] if options.taz else []))])
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
 
     return True
 
