@@ -406,11 +406,14 @@ class Connection(StepManager):
         self._sendCmd(tc.CMD_SETORDER, None, None, "I", order)
 
     def close(self, wait=True):
+        self._close(wait, sendClose=True)
+
+    def _close(self, wait, sendClose):
         try:
-            StepManager.close(self, True)
+            StepManager.close(self, sendClose)
             for listenerID in list(self._stepListeners.keys()):
                 self.removeStepListener(listenerID)
-            if self._socket is not None:
+            if sendClose and self._socket is not None:
                 self._sendCmd(tc.CMD_CLOSE, None, None)
         finally:
             if self._socket is not None:

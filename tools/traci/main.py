@@ -114,9 +114,18 @@ def init(port=8813, numRetries=tc.DEFAULT_NUM_RETRIES, host="localhost", label="
     pool concurrently.
     """
     con = connect(port, numRetries, host, proc, 1, traceFile, traceGetters, label)
+    try:
+        version = con.getVersion()
+    except BaseException:
+        try:
+            con._close(wait=False, sendClose=False)
+        except Exception:
+            # A cleanup callback must not replace the handshake error.
+            pass
+        raise
     if doSwitch:
         switch(label)
-    return con.getVersion()
+    return version
 
 
 def _cleanupStartup(process, label):
