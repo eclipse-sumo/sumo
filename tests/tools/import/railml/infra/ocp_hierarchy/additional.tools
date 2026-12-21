@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T14:22:10.628901+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="out.nod.xml"/>
+        <edge-files value="out.edg.xml"/>
+        <connection-files value="out.explicit.con.xml"/>
+        <ptstop-files value="out_unsplit_stop.add.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.tmp.net.xml"/>
+        <ptstop-output value="out_stop.add.xml"/>
+    </output>
+
+    <processing>
+        <plain.extend-edge-shape value="true"/>
+        <ptstop-output.no-bidi value="true"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+        <default.allow value="rail"/>
+    </building_defaults>
+
+    <junctions>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <ignore-errors.edge-type value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="-track@independent" name="Independent" lane="-track_0" startPos="300.00" endPos="500.00" friendlyPos="true"/>
+    <trainStop id="-track@platform" name="Platform" lane="-track_0" startPos="800.00" endPos="1000.00" friendlyPos="true">
+        <param key="parentOcpRef" value="section"/>
+    </trainStop>
+    <trainStop id="-track@root" name="Root" lane="-track_0" startPos="1800.00" endPos="2000.00" friendlyPos="true"/>
+    <trainStop id="-track@section" name="Section" lane="-track_0" startPos="1300.00" endPos="1500.00" friendlyPos="true">
+        <param key="parentOcpRef" value="root"/>
+    </trainStop>
+    <trainStop id="track@independent" name="Independent" lane="track_0" startPos="1500.00" endPos="1700.00" friendlyPos="true"/>
+    <trainStop id="track@platform" name="Platform" lane="track_0" startPos="1000.00" endPos="1200.00" friendlyPos="true">
+        <param key="parentOcpRef" value="section"/>
+    </trainStop>
+    <trainStop id="track@root" name="Root" lane="track_0" startPos="0.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="track@section" name="Section" lane="track_0" startPos="500.00" endPos="700.00" friendlyPos="true">
+        <param key="parentOcpRef" value="root"/>
+    </trainStop>
+</additional>

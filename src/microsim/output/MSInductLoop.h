@@ -27,6 +27,7 @@
 
 #include <string>
 #include <deque>
+#include <atomic>
 #include <map>
 #include <queue>
 #include <functional>
@@ -39,6 +40,7 @@
 // ===========================================================================
 class MSLane;
 class MESegment;
+class MEVehicle;
 class MSVehicle;
 class OutputDevice;
 
@@ -229,6 +231,9 @@ public:
      */
     double getTimeSinceLastDetection() const;
 
+    /// @brief Return the most recent detection gap without updating live vehicle positions from the GUI.
+    double getDisplayTimeSinceLastDetection() const;
+
     /** @brief Returns the time of continous occupation by the same vehicle in seconds
      * or 0 if there is no vehicle on the detector
      */
@@ -418,6 +423,22 @@ protected:
     double mySegmentPos;
 
 private:
+    struct MesoPositionSample {
+        double position;
+        double time;
+    };
+
+    /// @brief Update a vehicle position and return whether its rear is still upstream of the detector end.
+    bool sampleMesoPosition(const MEVehicle& vehicle, MesoPositionSample& sample, double position, double time) const;
+
+    /// @brief Refresh detector occupancy from the trajectory of each approaching mesoscopic vehicle.
+    void sampleMesoVehicles(SUMOTime now) const;
+
+    mutable std::map<const MEVehicle*, MesoPositionSample> myMesoPositionSamples;
+    mutable SUMOTime myLastMesoSampleStep = SUMOTime_MIN;
+    mutable double myMesoSampleLeaveTime = -3600.;
+    std::atomic<double> myMesoDisplayGap{3600.};
+
     /// @brief Invalidated copy constructor.
     MSInductLoop(const MSInductLoop&);
 
