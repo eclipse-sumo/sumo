@@ -128,3 +128,6 @@ geo_level_crossing
 
 # Preserve electric permissions on an automatically generated reverse edge
 electrification_crossing
+
+# Preserve explicitly declared electrical characteristics under --all-params
+electrification_metadata
