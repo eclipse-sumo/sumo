@@ -49,6 +49,10 @@ closing_with_disallow_unaffected
 # edges where permissions are still compatible must remain usable
 closing_with_disallow_detour_unaffected
 
+# closing an edge with modifying permissions,
+# vehicles with unaffected permissions keep their destination on the closed edge
+closing_with_disallow_dest_unaffected
+
 # closing an edge with modifying permissions
 closing_with_disallow_teleport
 
