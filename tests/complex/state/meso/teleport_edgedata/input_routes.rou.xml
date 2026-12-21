@@ -1,0 +1,15 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- the trucks block edge 1/1to2/1 so that c teleports across 2/1to3/1 between 101 and 141 -->
+    <vType id="truck" length="190" sigma="0"/>
+    <vType id="car" sigma="0"/>
+    <vehicle id="t1" type="truck" depart="0" departPos="last">
+        <route edges="1/1to2/1 2/1to3/1"/>
+        <stop lane="1/1to2/1_0" endPos="390" duration="1000" parking="false"/>
+    </vehicle>
+    <vehicle id="t2" type="truck" depart="0">
+        <route edges="1/1to2/1 2/1to3/1"/>
+    </vehicle>
+    <vehicle id="c" type="car" depart="0">
+        <route edges="0/1to1/1 1/1to2/1 2/1to3/1 3/1to4/1"/>
+    </vehicle>
+</routes>

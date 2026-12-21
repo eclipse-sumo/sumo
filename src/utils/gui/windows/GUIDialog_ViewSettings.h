@@ -240,7 +240,7 @@ public:
     long onCmdImportSetting(FXObject*, FXSelector, void* data);
 
     /// @brief Called if a recent settings file shall be read
-    long onCmdImportRecentSetting(FXObject*, FXSelector, void* data);
+    long onCmdImportRecentSetting(FXObject*, FXSelector, void* fileData);
 
     /// @brief Called when updating the button that allows to read settings from a file
     long onUpdImportSetting(FXObject*, FXSelector, void* data);

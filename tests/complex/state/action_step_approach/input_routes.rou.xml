@@ -1,0 +1,12 @@
+<routes>
+    <vType id="car" actionStepLength="2" speedFactor="1" maxSpeed="18" sigma="0" tau="2.2" />
+    <vType id="long" actionStepLength="2" speedFactor="1" maxSpeed="18" sigma="0" tau="2.2" length="9" />
+    <route id="chain" edges="e0 e1 e2 e3 e4 e5 e6 e7"/>
+    <route id="side" edges="x y"/>
+    <vehicle id="lead" type="long" route="chain" depart="0" departSpeed="8" departLane="1">
+        <stop lane="e5_1" endPos="14" duration="3"/>
+    </vehicle>
+    <vehicle id="ego" type="car" route="chain" depart="0.5" departSpeed="8" departLane="0"/>
+    <vehicle id="foe" type="car" route="side" depart="1" departSpeed="5"/>
+    <vehicle id="follower" type="car" route="chain" depart="3" departSpeed="8" departLane="0"/>
+</routes>

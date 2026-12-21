@@ -17,11 +17,11 @@
     <edge id="-tr2" from="tb3" to="tb2" shape="2000.0,0.0 1000.0,0.0" type="None" routingType="2" distance="-2000.0" length="1000.0" speed="13.89">
     </edge>
     <edge id="tr3" from="tb3" to="te3" shape="2000.0,0.0 2001.0,0.0 2500.0,0.0 3000.0,0.0" type="None" routingType="2" distance="2000.0" length="1000.0" speed="27.78">
-        <split id="sc3_sc3" pos="1.0"  speed="13.89"/>
-        <split id="sc4_sc4" pos="500.0"  speed="22.22"/>
+        <split id="sc3_sc3" pos="1.0" speed="13.89"/>
+        <split id="sc4_sc4" pos="500.0" speed="22.22"/>
     </edge>
     <edge id="-tr3" from="te3" to="tb3" shape="3000.0,0.0 2500.0,0.0 2001.0,0.0 2000.0,0.0" type="None" routingType="2" distance="-3000.0" length="1000.0">
-        <split id="sc4_sc4" pos="500.0"  speed="22.22"/>
-        <split id="sc3_sc3" pos="999.0"  speed="13.89"/>
+        <split id="sc4_sc4" pos="500.0" speed="22.22"/>
+        <split id="sc3_sc3" pos="999.0" speed="13.89"/>
     </edge>
 </edges>
