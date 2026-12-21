@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18T02:50:54.634753+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <load-state value="input_state.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="lane,pos,speed"/>
+    </output>
+
+    <time>
+        <end value="6.6"/>
+        <step-length value="0.2"/>
+    </time>
+
+    <processing>
+        <step-method.ballistic value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.action-step-length value="1.0"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="4.40">
+        <vehicle id="ego" speed="10.23" pos="47.39" lane="e0_0"/>
+        <vehicle id="foe" speed="11.54" pos="7.72" lane=":n4_0_0"/>
+        <vehicle id="follower" speed="10.27" pos="17.88" lane="e0_0"/>
+        <vehicle id="lead" speed="6.79" pos="0.07" lane="e2_1"/>
+    </timestep>
+    <timestep time="4.60">
+        <vehicle id="ego" speed="9.90" pos="49.40" lane="e0_0"/>
+        <vehicle id="foe" speed="11.73" pos="10.05" lane=":n4_0_0"/>
+        <vehicle id="follower" speed="10.60" pos="19.97" lane="e0_0"/>
+        <vehicle id="lead" speed="5.89" pos="1.34" lane="e2_1"/>
+    </timestep>
+    <timestep time="4.80">
+        <vehicle id="ego" speed="9.00" pos="1.19" lane="e1_0"/>
+        <vehicle id="foe" speed="11.92" pos="12.41" lane=":n4_0_0"/>
+        <vehicle id="follower" speed="10.93" pos="22.12" lane="e0_0"/>
+        <vehicle id="lead" speed="4.99" pos="2.42" lane="e2_1"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="ego" speed="8.10" pos="2.90" lane="e1_0"/>
+        <vehicle id="foe" speed="12.11" pos="0.41" lane="y_0"/>
+        <vehicle id="follower" speed="11.26" pos="24.34" lane="e0_0"/>
+        <vehicle id="lead" speed="4.09" pos="3.33" lane="e2_1"/>
+    </timestep>
+    <timestep time="5.20">
+        <vehicle id="ego" speed="7.20" pos="4.43" lane="e1_0"/>
+        <vehicle id="foe" speed="12.11" pos="2.84" lane="y_0"/>
+        <vehicle id="follower" speed="10.97" pos="26.56" lane="e0_0"/>
+        <vehicle id="lead" speed="3.19" pos="4.06" lane="e2_1"/>
+    </timestep>
+    <timestep time="5.40">
+        <vehicle id="ego" speed="6.30" pos="0.68" lane="e2_0"/>
+        <vehicle id="foe" speed="12.11" pos="5.26" lane="y_0"/>
+        <vehicle id="follower" speed="10.68" pos="28.73" lane="e0_0"/>
+        <vehicle id="lead" speed="2.29" pos="4.61" lane="e2_1"/>
+    </timestep>
+    <timestep time="5.60">
+        <vehicle id="ego" speed="5.40" pos="1.85" lane="e2_0"/>
+        <vehicle id="foe" speed="12.11" pos="7.68" lane="y_0"/>
+        <vehicle id="follower" speed="10.39" pos="30.83" lane="e0_0"/>
+        <vehicle id="lead" speed="1.39" pos="4.98" lane="e2_1"/>
+    </timestep>
+    <timestep time="5.80">
+        <vehicle id="ego" speed="4.50" pos="2.84" lane="e2_0"/>
+        <vehicle id="foe" speed="12.12" pos="10.10" lane="y_0"/>
+        <vehicle id="follower" speed="10.09" pos="32.88" lane="e0_0"/>
+        <vehicle id="lead" speed="0.49" pos="0.16" lane="e3_1"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="ego" speed="3.60" pos="3.65" lane="e2_0"/>
+        <vehicle id="foe" speed="12.12" pos="12.53" lane="y_0"/>
+        <vehicle id="follower" speed="9.80" pos="34.87" lane="e0_0"/>
+        <vehicle id="lead" speed="0.00" pos="0.19" lane="e3_1"/>
+    </timestep>
+    <timestep time="6.20">
+        <vehicle id="ego" speed="2.70" pos="4.29" lane="e2_0"/>
+        <vehicle id="foe" speed="12.12" pos="14.95" lane="y_0"/>
+        <vehicle id="follower" speed="9.51" pos="36.80" lane="e0_0"/>
+        <vehicle id="lead" speed="0.00" pos="0.19" lane="e3_1"/>
+    </timestep>
+    <timestep time="6.40">
+        <vehicle id="ego" speed="1.81" pos="4.74" lane="e2_0"/>
+        <vehicle id="foe" speed="12.12" pos="17.38" lane="y_0"/>
+        <vehicle id="follower" speed="9.22" pos="38.68" lane="e0_0"/>
+        <vehicle id="lead" speed="0.00" pos="0.19" lane="e3_1"/>
+    </timestep>
+</fcd-export>

@@ -22,6 +22,8 @@
 #pragma once
 #include <config.h>
 
+#include <vector>
+
 #include <utils/foxtools/fxheader.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/gui/div/GUIPersistentWindowPos.h>
@@ -237,6 +239,9 @@ public:
     /// @brief Called if the settings shall be read from a file
     long onCmdImportSetting(FXObject*, FXSelector, void* data);
 
+    /// @brief Called if a recent settings file shall be read
+    long onCmdImportRecentSetting(FXObject*, FXSelector, void* fileData);
+
     /// @brief Called when updating the button that allows to read settings from a file
     long onUpdImportSetting(FXObject*, FXSelector, void* data);
 
@@ -269,6 +274,9 @@ public:
     }
 
 protected:
+    /// @brief Update recent settings menu items and recalculate menu size
+    void updateRecentSettingsMenu();
+
     /// @brief The parent view (which settings are changed)
     GUISUMOAbstractView* myParent = nullptr;
 
@@ -277,6 +285,11 @@ protected:
 
     /// @brief A backup of the settings (used if the "Cancel" button is pressed)
     GUIVisualizationSettings myBackup;
+
+    /// @brief Recently imported settings files
+    FXRecentFiles myRecentSettings;
+    std::vector<FXMenuCommand*> myRecentSettingsMenuItems;
+    FXMenuPane* myRecentSettingsMenu = nullptr;
 
     /// @name Dialog elements
     /// @{
@@ -524,9 +537,11 @@ protected:
     NamePanel* myAddNamePanel = nullptr;
     NamePanel* myAddFullNamePanel = nullptr;
     NamePanel* myPOINamePanel = nullptr;
+    NamePanel* myPOIFullNamePanel = nullptr;
     NamePanel* myPOITypePanel = nullptr;
     NamePanel* myPOITextPanel = nullptr;
     NamePanel* myPolyNamePanel = nullptr;
+    NamePanel* myPolyFullNamePanel = nullptr;
     NamePanel* myPolyTypePanel = nullptr;
     NamePanel* myDataValuePanel = nullptr;
     NamePanel* myGeometryIndicesPanel = nullptr;
