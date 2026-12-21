@@ -46,7 +46,7 @@ def runTests(options, env, gitrev, debugSuffix=""):
     env["TEXTTEST_HOME"] = os.path.join(options.rootDir, options.testsDir)
     if not os.path.exists(env["SUMO_REPORT"]):
         os.makedirs(env["SUMO_REPORT"])
-    status.killall(debugSuffix, BINARIES)
+    status.killall((debugSuffix,), BINARIES)
     for name in BINARIES:
         binary = os.path.join(options.rootDir, options.binDir, name + debugSuffix + ".exe")
         if os.path.exists(binary):

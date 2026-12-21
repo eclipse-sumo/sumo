@@ -20,6 +20,7 @@
 from __future__ import print_function
 from __future__ import absolute_import
 import itertools
+import colorsys
 import os
 import sys
 import subprocess
@@ -33,17 +34,13 @@ import pyproj
 import math
 import re
 import glob
-try:
-    from StringIO import StringIO  # for Python 2
-except ImportError:
-    from io import StringIO  # for Python 3
-
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
 from sumolib.xml import parse, parse_fast, quoteattr
+from sumolib.xml.parsing import compound_object
 import randomTrips
 
 NETCONVERT = sumolib.checkBinary('netconvert')
@@ -51,6 +48,11 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 ELECTRIFICATION_TYPES = {"overhead", "3rdRail", "sideRail"}
+TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routingType", "name",
+                                     "distance", "length", "speed"))
+JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
+CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType"))
+TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name"))
 MARKER_STYLES = {
     "switch":             ("128,128,128", 1,   11.4),
     "crossing":           ("160,128,128", 1,   10.4),
@@ -179,11 +181,32 @@ def process_options(options):
 TRANSFORMERS = {}
 
 
+def getEPSGCode(value):
+    codes = re.findall(r"\d+", value or "")
+    return codes[-1] if codes else None
+
+
+def applyTrackCRS(track, defaults):
+    refs = {ref.ref for group in (track.infraAttrGroupRefs or []) for ref in (group.infraAttrGroupRef or [])}
+    refs.add(track.infraAttrGroupRef)
+    codes = {defaults[ref] for ref in refs if ref in defaults}
+    if len(codes) > 1:
+        print("Warning: Conflicting default coordinate systems on track '%s'." % track.id, file=sys.stderr)
+    if len(codes) != 1:
+        return
+    code = codes.pop()
+    elements = [track]
+    while elements:
+        element = elements.pop()
+        if element.name == "geoCoord" and not element.epsgCode:
+            element.setAttribute("epsgCode", code)
+        elements.extend(element.getChildList())
+
+
 def getLonLat(geoCoord):
     """returns (lon, lat), by default coord is "lat lon" in WGS84, otherwise epsgCode defines the (projected) CRS"""
     coord = geoCoord.coord.split()
-    epsg = re.findall(
-        r"\d+", geoCoord.epsgCode)[-1] if geoCoord.epsgCode and re.search(r"\d", geoCoord.epsgCode) else None
+    epsg = getEPSGCode(geoCoord.epsgCode)
     if epsg is None or epsg == "4326":
         return float(coord[1]), float(coord[0])
     if epsg not in TRANSFORMERS:
@@ -542,7 +565,7 @@ def computeNodePositions(options, trackOffsets):
 
 
 def parseOCPs(options):
-    ocps = dict()  # id -> (code, name, type)
+    ocps = dict()  # id -> (code, name, type, parent)
     stops = set()
     for infile in options.infile:
         for ocpTT in parse(infile, "ocpTT", ignoreXmlns=True):
@@ -556,15 +579,19 @@ def parseOCPs(options):
                 ocpType = ocp.propOperational[0].operationalType
             if ocpType is None and ocp.id in stops:
                 ocpType = 'stoppingPoint'
-            ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType)
+            ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType, ocp.parentOcpRef)
     return ocps
 
 
-def parseSpeedProfiles(options):
-    """read speeds per train category from infraAttributes (as exported by OpenTrack)"""
+def parseInfraAttributes(options):
+    """Read speed profiles and geographic coordinate defaults from referenced infrastructure groups."""
     profiles = dict()  # infraAttributes id -> {trainCategory: vMax}
+    coordinateSystems = defaultdict(dict)  # input file -> {infraAttributes id: EPSG code}
     for infile in options.infile:
         for ia in parse(infile, 'infraAttributes', ignoreXmlns=True):
+            code = getEPSGCode(ia.epsgCode[0].default) if ia.epsgCode else None
+            if code is not None:
+                coordinateSystems[infile][ia.id] = code
             if ia.speeds and ia.speeds[0].speed:
                 for speed in ia.speeds[0].speed:
                     category = speed.trainCategory or speed.etcsTrainCategory
@@ -575,7 +602,7 @@ def parseSpeedProfiles(options):
         if options.trainCategory not in categories:
             print("Warning: train category '%s' is not defined in any speed profile (known: %s)" %
                   (options.trainCategory, ', '.join(sorted(categories))), file=sys.stderr)
-    return profiles
+    return profiles, coordinateSystems
 
 
 def getCategorySpeed(options, categorySpeeds):
@@ -832,8 +859,10 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
         addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                midCons, splitIdOf, splitEdges, switchSpeeds)
         for (fromID, toID), speed in movements.items():
+            speedValue = formatSpeed(speed)
+            speedAttr = " speed=%s" % quoteattr(speedValue) if speedValue is not None else ""
             fexp.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"%s/>\n' % (
-                fromID, toID, formatSpeed(speed) or ''))
+                fromID, toID, speedAttr))
         fexp.write("</connections>\n")
 
 
@@ -951,8 +980,8 @@ def writeParam(f, key, value):
         f.write('        <param key=%s value=%s/>\n' % (quoteattr(key), quoteattr(str(value))))
 
 
-def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-               speedChanges, splitIdOf, elementNames, crossingRoadNodes, electrification):
+def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs,
+               vis, signalDir, speedChanges, splitIdOf, elementNames, crossingRoadNodes):
     splits = []
     # switches and crossings are referenced as nodes by connections of other tracks
     nodeSplits = set()
@@ -995,56 +1024,48 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             if pos != beginPos and pos != endPos:
                 splits.append((pos, "%s_closed%s_%s" % (track.id, i, suffix), ""))
 
-    # split where electric access changes in the track interior
-    splits.extend((pos, changeID, "") for pos, changeID, _ in electrification if pos > beginPos)
-
-    # split at speedChanges (the speed per direction is written later, see getSpeedAttr)
+    # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
-        profileRef = dict()  # dir -> first profileRef (speedChanges are directional)
-        uniquePos = defaultdict(set)  # dir -> positions
-        validChanges = defaultdict(list)  # dir -> [(pos, speedChange, categorySpeeds), ...]
-        # process in driving direction so that the first profileRef of each direction is the one at its start
-        for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
-                                  key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
+        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
+        for speedChange in track.trackElements[0].speedChanges[0].speedChange:
             if not isActive(speedChange, options):
                 continue
             if speedChange.dir is None:
                 print("Warning: Ignoring speedChange '%s' on track '%s' because it has no direction."
                       % (speedChange.id, track.id), file=sys.stderr)
                 continue
-            # profileRef to infraAttributes with category speeds denotes a speed level (not an alternative profile)
-            # (without --train-category the speed levels are ignored and vMax is used)
+            # profileRef to infraAttributes with category speeds denotes a speed level
+            # (without --train-category or for unknown profiles vMax is used)
             categorySpeeds = options.speedProfiles.get(speedChange.profileRef)
-            if speedChange.profileRef and categorySpeeds is None:
-                if speedChange.dir not in profileRef:
-                    profileRef[speedChange.dir] = speedChange.profileRef
-                elif profileRef[speedChange.dir] != speedChange.profileRef:
-                    if options.verbose:
-                        print("Ignoring additional speed profile '%s' for track '%s' (using %s)" %
-                              (speedChange.profileRef, track.id, profileRef[speedChange.dir]), file=sys.stderr)
-                    continue
-            if speedChange.pos in uniquePos[speedChange.dir]:
-                print("Ignoring duplicate speedChange at %s for track '%s'" %
-                      (speedChange.pos, track.id), file=sys.stderr)
-                continue
-            uniquePos[speedChange.dir].add(speedChange.pos)
+            if (options.trainCategory and speedChange.profileRef
+                    and speedChange.profileRef not in options.warnedProfiles
+                    and (categorySpeeds is None or getCategorySpeed(options, categorySpeeds) is None)):
+                options.warnedProfiles.add(speedChange.profileRef)
+                print("Warning: Cannot determine the speed of train category '%s' from profile '%s' "
+                      "of speedChange '%s' on track '%s', using vMax." %
+                      (options.trainCategory, speedChange.profileRef, speedChange.id, track.id), file=sys.stderr)
             if speedChange.dir == 'both':
                 dirs = ['up', 'down']
             elif speedChange.dir == 'down':
                 dirs = ['down']
             else:
                 dirs = ['up']
+            pos = float(speedChange.pos)
             for d in dirs:
-                validChanges[d].append((float(speedChange.pos), speedChange, categorySpeeds))
+                previous = validChanges[d].get(pos)
+                if (previous is None or
+                    (speedChange.vMax != "end" and
+                     (previous[0].vMax == "end" or float(speedChange.vMax) < float(previous[0].vMax)))):
+                    validChanges[d][pos] = (speedChange, categorySpeeds)
 
         for d, changes in validChanges.items():
             speeds = []
             startPos = beginPos if d == 'up' else endPos
             # a first speedChange behind the track start leaves the upstream speed valid before it
-            startsWithoutSpeed = min(abs(c[0] - startPos) for c in changes) > 0 if changes else False
+            startsWithoutSpeed = min(abs(pos - startPos) for pos in changes) > 0 if changes else False
             # process in driving direction
-            for pos, speedChange, categorySpeeds in sorted(changes, key=lambda c: c[0], reverse=(d == 'down')):
+            for pos, (speedChange, categorySpeeds) in sorted(changes.items(), reverse=(d == 'down')):
                 if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
                     speed = getCategorySpeed(options, categorySpeeds)
                 elif speedChange.vMax == "end" or float(speedChange.vMax) >= 999:
@@ -1088,7 +1109,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                     continue
                 if not options.noSignals:
                     lastSplit = pos
-                    splits.append((lastSplit, signal.id, 'type="rail_signal"'))
+                    splits.append((lastSplit, signal.id, "rail_signal"))
                     signalDir[signal.id] = signal.dir
 
             if signal.type is not None:
@@ -1114,7 +1135,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
     if track.trackElements and track.trackElements[0].levelCrossings:
         for levelCrossing in track.trackElements[0].levelCrossings[0].levelCrossing:
             if not options.noCrossings:
-                splits.append((float(levelCrossing.pos), levelCrossing.id, 'type="rail_crossing"'))
+                splits.append((float(levelCrossing.pos), levelCrossing.id, "rail_crossing"))
                 # add roads or the rail_crossing will be removed as "invalid"
                 coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
                 coord2 = getClosest(posCoords, coord, float(levelCrossing.pos) * options.scale)
@@ -1171,15 +1192,12 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
             mergedSplits[-1][1] = newID
             mergedSplits[-1][3].append(split[1])
             curType = mergedSplits[-1][2]
-            if curType == "":
-                curType = split[2]
-            elif "type" in split[2] and "type" in curType:
-                if split[2] not in curType:
-                    print("Ignoring secondary type '%s' for split on edge '%s' at '%s' with type '%s'" %
-                          (split[2], track.id, split[0], curType), file=sys.stderr)
-            else:
-                curType += " " + split[2]
-            mergedSplits[-1][2] = curType
+            if not curType:
+                mergedSplits[-1][2] = split[2]
+            elif split[2] and split[2] != curType:
+                print("Ignoring secondary type 'type=\"%s\"' for split on edge '%s' at '%s'"
+                      " with type 'type=\"%s\"'" %
+                      (split[2], track.id, split[0], curType), file=sys.stderr)
             if prev[1] in crossingIds or prev[1] in mergedCrossings:
                 mergedCrossings[newID] = prev[1]
             elif split[1] in crossingIds:
@@ -1188,6 +1206,7 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
         prev = split
 
     # ensure merged splits are found later
+    splitNames = {}
     for split in mergedSplits:
         for componentID in split[3]:
             if componentID in signalDir:
@@ -1195,26 +1214,23 @@ def findSplits(options, track, posCoords, ftmp, fpoi, fnod, useGeo, trackOffset,
                 break
         name = next((elementNames[i] for i in [split[1]] + split[3] if i in elementNames), None)
         if name:
-            split[2] += ' name=%s' % quoteattr(name)
+            splitNames[split[1]] = name
 
-    splits = [(pos, sId, attrs, ids) for pos, sId, attrs, ids in mergedSplits]
+    splits = [(pos, sId, nodeType, ids) for pos, sId, nodeType, ids in mergedSplits]
 
     # add roads or the rail_crossing will be removed as "invalid" (after merge)
-    for pos, sId, attrs, ids in splits:
+    for _, sId, _, _ in splits:
         if sId in mergedCrossings or sId in crossingIds:
             origId = mergedCrossings.get(sId, sId)
-            nodeA = "%s_sideA" % origId
-            nodeB = "%s_sideB" % origId
+            roadNodes = ("%s_sideA" % origId, "%s_sideB" % origId)
             if useGeo:
-                crossingRoadNodes[sId] = (nodeA, nodeB)
-            # explicitly set spreadType becausee we set the default to 'center'
-            common = ' allow="passenger" spreadType="right"'
-            ftmp.write('    <edge id="%s_roadA" from="%s" to="%s"%s/>\n' % (sId, sId, nodeA, common))
-            ftmp.write('    <edge id="-%s_roadA" from="%s" to="%s"%s/>\n' % (sId, nodeA, sId, common))
-            ftmp.write('    <edge id="%s_roadB" from="%s" to="%s"%s/>\n' % (sId, sId, nodeB, common))
-            ftmp.write('    <edge id="-%s_roadB" from="%s" to="%s"%s/>\n' % (sId, nodeB, sId, common))
+                crossingRoadNodes[sId] = roadNodes
+            for side, node in zip(("A", "B"), roadNodes):
+                edgeID = "%s_road%s" % (sId, side)
+                crossingEdges.append(CrossingEdge((edgeID, sId, node, "passenger", "right")))
+                crossingEdges.append(CrossingEdge(("-" + edgeID, node, sId, "passenger", "right")))
 
-    return splits
+    return splits, splitNames
 
 
 def getCrossingRoadElevations(netFile, crossingRoadNodes):
@@ -1343,10 +1359,6 @@ def getSplitDistances(start, positions, anchors):
     return distances
 
 
-def getDistanceAttr(distance):
-    return ' distance="%s"' % distance if distance is not None else ''
-
-
 def interpolateTrackPosition(pos, positions, coords):
     index = bisect_left(positions, pos)
     if index == len(positions):
@@ -1401,6 +1413,9 @@ def getGeoTrackShape(track, posCoords, geoMappings):
 
 
 def getTrackEquipment(track):
+    if track.trackTopology and track.trackTopology[0].crossSections:
+        for crossSection in track.trackTopology[0].crossSections[0].crossSection or []:
+            yield "crossSection", crossSection
     if track.trackElements and track.trackElements[0].tunnels:
         for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
             yield "tunnel", tunnel
@@ -1456,38 +1471,33 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
 
 
 def formatSpeed(speed):
-    return ' speed="%.2f"' % (speed / 3.6) if speed is not None else None
+    return "%.2f" % (speed / 3.6) if speed is not None else None
 
 
-def getSpeedAttr(changes, pos, down, firstEdgeID=None):
-    """speed attribute valid after pos in driving direction (changes: [(pos, speed in km/h), ...]);
-    a speed of None restores the speed of the upstream track, see getStartSpeedAttr"""
-
+def setSpeed(element, changes, pos, down, inherited, inheritMissing=False):
+    """Set the speed in driving direction, or record an element that needs the upstream speed."""
     if down:
         passed = [(p, s) for p, s in changes if p >= pos]
         speed = min(passed)[1] if passed else None
     else:
         passed = [(p, s) for p, s in changes if p <= pos]
         speed = max(passed)[1] if passed else None
-    if speed is None:
-        return ' speed="@INHERIT:%s@"' % firstEdgeID if passed else ''
-    return formatSpeed(speed)
+    if speed is not None:
+        element.speed = formatSpeed(speed)
+    elif passed or inheritMissing:
+        inherited.append(element)
 
 
-def getStartSpeedAttr(options, changes, pos, down, trackSpeeds, key, edgeID):
-    """speed attribute of the first edge of a track direction; tracks without a speed at their start
-    get a placeholder that is replaced by the exit speed of the preceding track (see resolveInheritedSpeeds)"""
-    attr = getSpeedAttr(changes, pos, down, edgeID)
-    # speed at the end of the track in driving direction (None if it is the one of the upstream track)
-    trackSpeeds[key] = (edgeID, attr != '' and 'INHERIT' not in attr, changes[-1][1] if changes else None)
-    if attr == '' and not options.noSpeeds:
-        return ' speed="@INHERIT:%s@"' % edgeID
-    return attr
+def recordTrackSpeed(edge, changes, pos, down, trackSpeeds, key, noSpeeds):
+    # The final track definition supplies defaults for every occurrence of this ID.
+    inherited = trackSpeeds[key][2] if key in trackSpeeds else []
+    setSpeed(edge, changes, pos, down, inherited, not noSpeeds)
+    trackSpeeds[key] = (edge.speed is not None, changes[-1][1] if changes else None, inherited)
+    return inherited
 
 
-def resolveInheritedSpeeds(options, trackSpeeds, con2End, conRefs, endTerminalCon, switchBranchOrientation):
-    """replace the placeholders of getStartSpeedAttr by the speed at the end of the preceding track
-    (directly connected tracks only) or remove them if no speed is known"""
+def resolveInheritedSpeeds(trackSpeeds, con2End, conRefs, endTerminalCon, switchBranchOrientation):
+    """Apply the upstream track's exit speed where the track has no speed at its start."""
     def predecessor(key):
         track, direction = key
         # driving up enters the track at its begin, driving down at its end
@@ -1507,30 +1517,19 @@ def resolveInheritedSpeeds(options, trackSpeeds, con2End, conRefs, endTerminalCo
             return None
         visited.add(key)
         # speed at the end of the track
-        _, hasStart, exitSpeed = info
+        hasStart, exitSpeed, _ = info
         if exitSpeed is not None:
             return exitSpeed
         pred = predecessor(key)
         return entrySpeed(pred, visited) if pred is not None and not hasStart else None
 
-    inherited = {}
-    for key, (edgeID, hasStart, _) in trackSpeeds.items():
-        if not hasStart:
+    for key, (hasStart, _, inherited) in trackSpeeds.items():
+        if not hasStart and inherited:
             pred = predecessor(key)
             speed = entrySpeed(pred, {key}) if pred is not None else None
-            inherited[edgeID] = formatSpeed(speed) if speed is not None else ''
-    if not inherited:
-        return
-    with sumolib.openz(options.edg, 'r') as fin:
-        content = fin.read()
-    content = re.sub(r' speed="@INHERIT:([^@]*)@"', lambda m: inherited.get(m.group(1), ''), content)
-    with sumolib.openz(options.edg, 'w') as fout:
-        fout.write(content)
-
-
-def writeJumpEdge(fedg, jump, trackType):
-    jumpEdgeCommon = ' type="%s" length="0.01" width="0.01" speed="1000"/>\n' % trackType
-    fedg.write(('    <edge id="%s" from="%s" to="%s"' % jump) + jumpEdgeCommon)
+            if speed is not None:
+                for element in inherited:
+                    element.speed = formatSpeed(speed)
 
 
 def getStopPositions(options, track, direction, endPos):
@@ -1549,10 +1548,40 @@ def getStopPositions(options, track, direction, endPos):
         return track.length - endPos + shift
 
 
+def writeLineTAZs(options, origTrack):
+    lines = defaultdict(set)
+    for infile in options.infile:
+        for group in parse(infile, 'trackGroups', ignoreXmlns=True):
+            for line in group.line or []:
+                if line.id:
+                    lines[line.id].update(ref.ref for ref in line.trackRef or [] if ref.ref)
+    if not lines:
+        return None
+
+    trackEdges = defaultdict(set)
+    for edge in parse(options.net, 'edge'):
+        track = origTrack.get(edge.id)
+        if track is not None:
+            trackEdges[track].add(edge.id)
+
+    taz = options.basename + ".taz.xml"
+    with sumolib.openz(taz, 'w') as fout:
+        sumolib.writeXMLHeader(fout, root="additional", options=options)
+        for index, (line, tracks) in enumerate(sorted(lines.items())):
+            edges = set().union(*(trackEdges[track] for track in tracks))
+            if edges:
+                color = ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(index / len(lines), 0.8, 1))
+                fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
+                           (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
+        fout.write("</additional>\n")
+    return taz
+
+
 def main(options):
 
     ocps = parseOCPs(options)
-    options.speedProfiles = parseSpeedProfiles(options)
+    options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
+    options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
      crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
     elementNames = parseElementNames(options)
@@ -1571,12 +1600,11 @@ def main(options):
             nodePositions = computeNodePositions(options, trackOffsets)
         poiAttrs = ['x', 'y']
 
-    with (sumolib.openz(options.edg, 'w') as fedg,
-          sumolib.openz(options.nod, 'w') as fnod,
+    edges = []
+    with (sumolib.openz(options.nod, 'w') as fnod,
           sumolib.openz(options.con, 'w') as fcon,
           sumolib.openz(options.poi, 'w') as fpoi,
           sumolib.openz(options.stp_unsplit, 'w') as fstp):
-        sumolib.writeXMLHeader(fedg, root="edges", options=options)
         sumolib.writeXMLHeader(fnod, root="nodes", options=options)
         sumolib.writeXMLHeader(fcon, root="connections", options=options)
         sumolib.writeXMLHeader(fpoi, root="additional", options=options)
@@ -1593,7 +1621,7 @@ def main(options):
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
         needsRoadElevations = False
         splitComponents = dict()  # sId -> merged ids
-        trackSpeeds = dict()  # (track, 'up' | 'down') -> (first edge, has speed at start, speed at end)
+        trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
         removedEdges = set()  # edges that are closed by partial states
         jumps = []  # [(edgeID, fromNode, toNode), ...]
@@ -1610,7 +1638,10 @@ def main(options):
                 nodeNamePriorities[nodeID] = priority
 
         for infile in options.infile:
+            defaultCRS = coordinateSystems.get(infile) if useGeo else None
             for track in parseTracks(infile, options):
+                if defaultCRS:
+                    applyTrackCRS(track, defaultCRS)
                 if options.verbose:
                     print("Parsing track %s" % track.id)
 
@@ -1723,11 +1754,11 @@ def main(options):
                                 if writeUp:
                                     jump = ('jump_%s_end' % track.id, toNode, toNode2)
                                     jumps.append(jump)
-                                    writeJumpEdge(fedg, jump, track.type)
+                                    edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                                 if writeDown:
                                     jump = ('-jump_%s_end' % track.id, toNode2, toNode)
                                     jumps.append(jump)
-                                    writeJumpEdge(fedg, jump, track.type)
+                                    edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                             else:
                                 toNode = toNode2
                         else:
@@ -1736,11 +1767,11 @@ def main(options):
                                 if writeUp:
                                     jump = ('jump_%s_start' % track.id, fromNode2, fromNode)
                                     jumps.append(jump)
-                                    writeJumpEdge(fedg, jump, track.type)
+                                    edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                                 if writeDown:
                                     jump = ('-jump_%s_start' % track.id, fromNode, fromNode2)
                                     jumps.append(jump)
-                                    writeJumpEdge(fedg, jump, track.type)
+                                    edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                             else:
                                 fromNode = fromNode2
 
@@ -1758,24 +1789,31 @@ def main(options):
                                 setNodeName(nodeID, elementNames.get(element.id), 2)
 
                 closures = getClosures(track, options)
-                ftmp = StringIO()
+                crossingEdges = []
                 signalDir = dict()  # id -> dir
                 speedChanges = defaultdict(list)  # dir -> [(pos, speed), ...]
                 electrification = readElectrification(track, startOffset, endOffset)
                 try:
-                    splits = findSplits(options, track, posCoords, ftmp, fpoi, fnod,
-                                        useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
-                                        speedChanges, splitIdOf, elementNames, crossingRoadNodes, electrification)
+                    splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
+                                                    useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
+                                                    speedChanges, splitIdOf, elementNames, crossingRoadNodes)
                     if useGeo and not needsRoadElevations and any(
                             sId in crossingRoadNodes for _, sId, _, _ in splits):
                         needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
-                    if mileageChanges:
+                    if mileageChanges or electrification:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
                             if pos in splitIDs:
                                 splitIDs[pos].append(change.id)
                             else:
-                                splits.append((pos, change.id, "", [change.id]))
+                                splitIDs[pos] = [change.id]
+                                splits.append((pos, change.id, "", splitIDs[pos]))
+                        # Keep the node identity of an existing split at the same position.
+                        for pos, changeID, _ in electrification:
+                            if pos > startOffset and pos not in splitIDs:
+                                splits.append((pos, changeID, "", [changeID]))
+                                if changeID in elementNames:
+                                    splitNames[changeID] = elementNames[changeID]
                         splits.sort(key=lambda split: split[0])
                     for pos, sId, _, ids in splits:
                         coord = shape[0] if pos == 0 else None
@@ -1799,11 +1837,7 @@ def main(options):
                     shape = [(x + kilometrageSign * (pos * options.scale - startOffset), y) for pos, _, _, _ in splits]
                     shape = [nodePositions[fromNode]] + shape + [nodePositions[toNode]]
 
-                name = ''
-                if track.code:
-                    name = ' name=%s' % quoteattr(track.code)
-                elif track.attr_name:
-                    name = ' name=%s' % quoteattr(track.attr_name)
+                name = track.code or track.attr_name or None
 
                 forwardMileage, backwardMileage = {}, {}
                 if mileageChanges:
@@ -1814,35 +1848,34 @@ def main(options):
                                                         (-pos for pos in reversed(positions)), backwardAnchors)
 
                 if writeUp:
-                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s>\n' % (
-                               track.id, fromNode, toNode,
-                               ' '.join([writeCoord(p) for p in shape]),
-                               track.type,
-                               quoteattr(upRoutingType),
-                               name,
-                               getDistanceAttr(forwardMileage.get(startOffset, kilometrage)),
-                               ' length="%s"' % length if length else '',
-                               getStartSpeedAttr(options, speedChanges['up'], startOffset, False, trackSpeeds,
-                                                 (track.id, 'up'), track.id)))
+                    edge = TrackEdge((track.id, fromNode, toNode, ' '.join(writeCoord(p) for p in shape),
+                                      str(track.type), upRoutingType, name,
+                                      forwardMileage.get(startOffset, kilometrage),
+                                      length or None, None),
+                                     text="")
+                    inherited = recordTrackSpeed(edge, speedChanges['up'], startOffset, False,
+                                                 trackSpeeds, (track.id, 'up'), options.noSpeeds)
+                    children = []
 
                     idBefore = track.id
                     pieceStart = 0
                     edgeStarts = [(track.id, startOffset)]
                     upPieces = [(0, track.id)]
-                    for splitPos, sId, attrs, ids in splits:
+                    for splitPos, sId, nodeType, _ in splits:
                         pos = splitPos - startOffset  # position on the edge
                         # default id after split assigned by netconvert
                         idAfter = "%s.%i" % (track.id, pos)
-                        idAfterAttr = ""
+                        idAfterAttr = None
                         if idAfter == idBefore:
                             idAfter = "%s%.3f" % (track.id, pos)
-                            idAfterAttr = ' idAfter="%s" ' % idAfter
+                            idAfterAttr = idAfter
                         origTrack[idAfter] = track.id
                         if 1 <= pos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['up'] = (idBefore, idAfter)
-                        splitAttrs = (attrs + getSpeedAttr(speedChanges['up'], splitPos, False, track.id)
-                                      + getDistanceAttr(forwardMileage.get(splitPos)))
-                        fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, pos, idAfterAttr, splitAttrs))
+                        split = TrackSplit((sId, pos, idAfterAttr, nodeType or None, None,
+                                            forwardMileage.get(splitPos), splitNames.get(sId)))
+                        setSpeed(split, speedChanges['up'], splitPos, False, inherited)
+                        children.append(split)
                         if electrification and 0 < pos < length:
                             edgeStarts.append((idAfter, splitPos))
                         if signalDir.get(sId) == "down":
@@ -1865,7 +1898,8 @@ def main(options):
 
                     if isClosed(closures, startOffset, pieceStart, length):
                         removedEdges.add(idBefore)
-                    fedg.write('    </edge>\n')
+                    edge.setChildList(children)
+                    edges.append(edge)
                     incomingEdges[toNode].append(idBefore)
                     trackEnds[(track.id, "end")] = (toNode, idBefore, None)
                     trackEnds[(track.id, "begin")] = (fromNode, None, track.id)
@@ -1875,36 +1909,34 @@ def main(options):
 
                 if writeDown:
                     nID = "-" + track.id
-                    endMileage = -kilometrage - length if kilometrage is not None else None
-                    fedg.write('    <edge id="%s" from="%s" to="%s" shape="%s" type="%s" routingType=%s%s%s%s%s>\n' % (
-                               nID, toNode, fromNode,
-                               ' '.join([writeCoord(p) for p in reversed(shape)]),
-                               track.type,
-                               quoteattr(downRoutingType),
-                               name,
-                               getDistanceAttr(backwardMileage.get(-endOffset, endMileage)),
-                               ' length="%s"' % length if length else '',
-                               getStartSpeedAttr(options, speedChanges['down'], startOffset + length, True, trackSpeeds,
-                                                 (track.id, 'down'), nID)))
+                    distance = -kilometrage - length if kilometrage is not None else None
+                    edge = TrackEdge((nID, toNode, fromNode, ' '.join(writeCoord(p) for p in reversed(shape)),
+                                      str(track.type), downRoutingType, name, backwardMileage.get(-endOffset, distance),
+                                      length or None, None),
+                                     text="")
+                    inherited = recordTrackSpeed(edge, speedChanges['down'], startOffset + length, True,
+                                                 trackSpeeds, (track.id, 'down'), options.noSpeeds)
+                    children = []
 
                     idBefore = nID
                     edgeStarts = [(nID, endOffset)]
                     pieceStart = 0
                     downPieces = [(0, nID)]
-                    for splitPos, sId, attrs, ids in reversed(splits):
+                    for splitPos, sId, nodeType, _ in reversed(splits):
                         nPos = length - (splitPos - startOffset)
                         # default id after split assigned by netconvert
                         idAfter = "%s.%i" % (nID, nPos)
-                        idAfterAttr = ""
+                        idAfterAttr = None
                         if idAfter == idBefore:
                             idAfter = "%s%.3f" % (nID, nPos)
-                            idAfterAttr = ' idAfter="%s" ' % idAfter
+                            idAfterAttr = idAfter
                         origTrack[idAfter] = track.id
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
-                        splitAttrs = (attrs + getSpeedAttr(speedChanges['down'], splitPos, True, nID)
-                                      + getDistanceAttr(backwardMileage.get(-splitPos)))
-                        fedg.write('        <split id="%s" pos="%s" %s%s/>\n' % (sId, nPos, idAfterAttr, splitAttrs))
+                        split = TrackSplit((sId, nPos, idAfterAttr, nodeType or None, None,
+                                            backwardMileage.get(-splitPos), splitNames.get(sId)))
+                        setSpeed(split, speedChanges['down'], splitPos, True, inherited)
+                        children.append(split)
                         if electrification and 0 < nPos < length:
                             edgeStarts.append((idAfter, splitPos))
                         if signalDir.get(sId) == "up":
@@ -1927,7 +1959,8 @@ def main(options):
 
                     if isClosed(closures, startOffset, 0, length - pieceStart):
                         removedEdges.add(idBefore)
-                    fedg.write('    </edge>\n')
+                    edge.setChildList(children)
+                    edges.append(edge)
                     incomingEdges[fromNode].append(idBefore)
                     _, inEnd, outEnd = trackEnds.get((track.id, "end"), (toNode, None, None))
                     trackEnds[(track.id, "end")] = (toNode, inEnd, nID)
@@ -1937,7 +1970,7 @@ def main(options):
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
 
-                fedg.write(ftmp.getvalue())
+                edges.extend(crossingEdges)
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
 
@@ -1968,7 +2001,7 @@ def main(options):
                         splits = [0] + splits
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
-                            ocpCode, ocpName, ocpType = ocps[crossSection.ocpRef]
+                            ocpCode, ocpName, ocpType, parentOcp = ocps[crossSection.ocpRef]
                             if ocpType in STOP_OCPS or options.waypoints:
                                 endPos = float(crossSection.pos) - startOffset
                                 if isClosed(closures, startOffset, endPos, endPos):
@@ -1982,6 +2015,8 @@ def main(options):
                                 params = []
                                 if ocpName and ocpName != stationName:
                                     params.append(('ocpName', ocpName))
+                                if parentOcp:
+                                    params.append(('parentOcpRef', parentOcp))
                                 if options.allParams:
                                     params.append(('ocp', crossSection.ocpRef))
                                     params.append(('ocpType', ocpType))
@@ -2109,13 +2144,17 @@ def main(options):
             for outID in outgoingEdges[toNode]:
                 fcon.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (edgeID, outID))
 
-        fedg.write("</edges>\n")
         fnod.write("</nodes>\n")
         fcon.write("</connections>\n")
         fpoi.write("</additional>\n")
         fstp.write("</additional>\n")
 
-    resolveInheritedSpeeds(options, trackSpeeds, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+    resolveInheritedSpeeds(trackSpeeds, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+    with sumolib.openz(options.edg, 'w') as fedg:
+        sumolib.writeXMLHeader(fedg, root="edges", options=options)
+        for edge in edges:
+            fedg.write(edge.toXML("    "))
+        fedg.write("</edges>\n")
 
     # build network
     netTmp = options.basename + ".tmp.net.xml"
@@ -2202,6 +2241,8 @@ def main(options):
     else:
         subprocess.call(args2)
 
+    options.taz = writeLineTAZs(options, origTrack)
+
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
             sumolib.writeXMLHeader(fdet, root="additional", options=options)
@@ -2223,7 +2264,8 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
+                                        + ([options.taz] if options.taz else []))])
 
     return True
 

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <states>
+          <state disabled="true">
+            <from pos="100"/>
+            <to pos="200"/>
+          </state>
+        </states>
+        <trackTopology>
+          <trackBegin id="b1" pos="0" absPos="0"/>
+          <trackEnd id="e1" pos="300" absPos="300"/>
+        </trackTopology>
+        <ocsElements>
+          <signals>
+            <signal id="sig" type="main" dir="up" pos="250"/>
+          </signals>
+        </ocsElements>
+      </track>
+      <track id="tr2" mainDir="down">
+        <trackTopology>
+          <trackBegin id="b2" pos="0" absPos="0"/>
+          <trackEnd id="e2" pos="100" absPos="100"/>
+        </trackTopology>
+      </track>
+      <track id="unused">
+        <trackTopology>
+          <trackBegin id="b3" pos="0" absPos="0"/>
+          <trackEnd id="e3" pos="100" absPos="100"/>
+        </trackTopology>
+      </track>
+      <track id="closed">
+        <states><state disabled="true"/></states>
+        <trackTopology>
+          <trackBegin id="b4" pos="0" absPos="0"/>
+          <trackEnd id="e4" pos="100" absPos="100"/>
+        </trackTopology>
+      </track>
+    </tracks>
+    <trackGroups>
+      <line id="line&amp;1" name="Line 1">
+        <trackRef ref="tr1"/>
+        <trackRef ref="tr2"/>
+        <trackRef ref="tr1"/>
+        <trackRef ref="closed"/>
+        <trackRef ref="missing"/>
+      </line>
+      <line id="shared"><trackRef ref="tr1"/></line>
+      <line id="empty"><trackRef ref="closed"/></line>
+    </trackGroups>
+  </infrastructure>
+  <timetable id="tt"><lines><line id="notInfrastructure"><trackRef ref="unused"/></line></lines></timetable>
+</railml>
