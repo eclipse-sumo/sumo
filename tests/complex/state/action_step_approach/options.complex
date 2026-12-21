@@ -1,0 +1,8 @@
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml -e 5
+--step-length 0.2 --step-method.ballistic
+--save-state.times 4.4 --save-state.files checkpoint.xml
+:
+--no-step-log --no-duration-log -n net.net.xml -e 6.6
+--step-length 0.2 --step-method.ballistic --load-state checkpoint.xml
+--fcd-output fcd.xml --fcd-output.attributes lane,pos,speed
+tests/complex/state/runner.py

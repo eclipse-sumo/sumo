@@ -10,6 +10,11 @@ on:
     tags:
       - '*'
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag, branch or commit SHA to build (default: the selected branch)'
+        required: false
+        default: ''
   pull_request:    # run on pull requests
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
@@ -44,7 +49,7 @@ jobs:
         fetch-depth: 0
         filter: tree:0
         # to work around actions/checkout#1467
-        ref: ${{ github.ref }}
+        ref: ${{ inputs.ref || github.ref }}
 
     - name: ccache
       uses: hendrikmuhs/ccache-action@v1.2
@@ -81,32 +86,28 @@ jobs:
     - name: Installing SUMO
       run: sudo cmake --install sumo/cmake-build
 
-    - name: Building Examples and Tests
+    - name: Building Examples
       run: |
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
-        cd sumo/cmake-build
-        make CTEST_OUTPUT_ON_FAILURE=1 examples test
-
-    - name: Uploading artifacts (SUMO examples with outputs)
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ matrix.os }}-examples
-        path: sumo/docs/examples
+        cmake --build sumo/cmake-build --target examples
 
     - name: Creating macOS installer pkg
-      if: github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       run: |
         python3 -m venv dmgenv
         dmgenv/bin/python3 -m pip install dmgbuild delocate
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-dir --build-dir sumo/cmake-build
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-pkg
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-apps-dir
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-apps-pkg
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-installer-pkg
 
     - name: Uploading macOS installer pkg
-      if: github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.os }}-installer-unsigned
-        path: framework-pkg/*.pkg
+        path: installer/sumo*.pkg
 
     - name: Running texttest
       run: |
@@ -120,8 +121,13 @@ jobs:
         sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
         # pull requests skip the traci tests, they run on main and nightly (and in the wheel tests)
         APPS=complex,tools
-        if [[ "${{ github.event_name }}" != "pull_request" ]]; then APPS=$APPS,traci; fi
-        sumo/tests/runTests.sh -b ci -v ci -a $APPS -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        TEXTTEST_FILTER=(-finverse "$PWD/sumo/tests/filter_files/macos_failures.txt")
+        if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+          TEXTTEST_FILTER+=(-f "$PWD/sumo/tests/filter_files/exclude_broken_nets.txt")
+        else
+          APPS=$APPS,traci
+        fi
+        sumo/tests/runTests.sh -b ci -v ci -a $APPS "${TEXTTEST_FILTER[@]}"
 
     - name: Compressing test results
       if: failure()

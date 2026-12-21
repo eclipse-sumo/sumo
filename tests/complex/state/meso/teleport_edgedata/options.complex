@@ -1,0 +1,9 @@
+--no-step-log --no-duration-log -n input_net.net.xml -r input_routes.rou.xml -a input_additional.add.xml
+--mesosim --time-to-teleport 20 -e 240
+--save-state.times 120 --save-state.files state.xml --save-state.rng --save-state.precision 9
+:
+--no-step-log --no-duration-log -n input_net.net.xml -r input_routes.rou.xml -a input_additional2.add.xml
+--mesosim --time-to-teleport 20 -e 240
+--load-state state.xml
+--compare detector:11:3
+tests/complex/state/runner.py
