@@ -478,7 +478,7 @@ class ArgumentParser(argparse.ArgumentParser):
                             os.path.dirname(cfg_file), path) for path in paths)
                     if option.name in pos_map and option.name != 'remaining_args':
                         if file_action is not None:
-                            value = [value] if _filename_type(file_action).endswith("_list") else values
+                            value = [value] if file_action.nargs in (None, "?") else values
                         elif ',' in value:
                             value = value.split(',')
                         else:
@@ -487,8 +487,8 @@ class ArgumentParser(argparse.ArgumentParser):
                             pos_args[pos_map[option.name]] = v
                             if i + 1 < len(value):
                                 # shift pos_map
-                                pos_args.append(None)
                                 curPos = pos_map[option.name]
+                                pos_args.insert(curPos + 1, None)
                                 for o, pos in pos_map.items():
                                     if pos >= curPos:
                                         pos_map[o] += 1
