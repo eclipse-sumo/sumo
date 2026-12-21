@@ -1023,7 +1023,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 previous = validChanges[d].get(pos)
                 if (previous is None or
                     (speedChange.vMax != "end" and
-                     (previous[0].vMax == "end" or float(speedChange.vMax) > float(previous[0].vMax)))):
+                     (previous[0].vMax == "end" or float(speedChange.vMax) < float(previous[0].vMax)))):
                     validChanges[d][pos] = (speedChange, categorySpeeds)
 
         for d, changes in validChanges.items():
