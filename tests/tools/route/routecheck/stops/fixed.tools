@@ -15,7 +15,9 @@
       <stop duration="10" edge="beg2left"/>
    </route> -->
    <route id="r_1" edges="absBeg beg2left left left2end end absEnd">
-      <stop duration="10" edge="left"/>
+      <stop duration="10" edge="left">
+         <param key="stopMetadata" value="Platform &quot;Å&quot; &amp; its stop's sign"/>
+      </stop>
    </route><!-- added edges: end -->
    <route id="r_2" edges="absBeg beg2left left left2end end absEnd"/>
 
