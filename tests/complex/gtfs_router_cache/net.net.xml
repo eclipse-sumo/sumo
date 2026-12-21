@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,72.00,10.00" origBoundary="0.00,0.00,72.00,10.00" projParameter="EPSG:3857" />
+    <edge id="A" from="a" to="j" priority="-1">
+        <lane id="A_0" index="0" speed="13.89" length="12.00" shape="0.00,-1.60 5.50,-1.60" />
+    </edge>
+    <edge id="B" from="j" to="b" priority="-1">
+        <lane id="B_0" index="0" speed="13.89" length="12.00" shape="13.50,-1.60 24.00,-1.60" />
+    </edge>
+    <edge id="C" from="c" to="j" priority="-1">
+        <lane id="C_0" index="0" speed="13.89" length="15.62" shape="-1.02,8.77 6.87,2.19" />
+    </edge>
+    <edge id="D" from="d" to="k" priority="-1">
+        <lane id="D_0" index="0" speed="13.89" length="12.00" shape="36.00,-1.60 48.00,-1.60" />
+    </edge>
+    <edge id="E" from="k" to="e" priority="-1">
+        <lane id="E_0" index="0" speed="13.89" length="12.00" shape="48.00,-1.60 60.00,-1.60" />
+    </edge>
+    <edge id="F" from="e" to="f" priority="-1">
+        <lane id="F_0" index="0" speed="13.89" length="12.00" shape="60.00,-1.60 72.00,-1.60" />
+    </edge>
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20" />
+    <junction id="b" type="dead_end" x="24.00" y="0.00" incLanes="B_0" intLanes="" shape="24.00,-3.20 24.00,0.00" />
+    <junction id="c" type="dead_end" x="0.00" y="10.00" incLanes="" intLanes="" shape="0.00,10.00 -2.05,7.54" />
+    <junction id="d" type="dead_end" x="36.00" y="0.00" incLanes="" intLanes="" shape="36.00,0.00 36.00,-3.20" />
+    <junction id="e" type="priority" x="60.00" y="0.00" incLanes="E_0" intLanes="" shape="60.00,0.00 60.00,-3.20 60.00,0.00">
+        <request index="0" response="0" foes="0" />
+    </junction>
+    <junction id="f" type="dead_end" x="72.00" y="0.00" incLanes="F_0" intLanes="" shape="72.00,-3.20 72.00,0.00" />
+    <junction id="j" type="priority" x="12.00" y="0.00" incLanes="A_0 C_0" intLanes="" shape="13.50,0.00 13.50,-3.20 5.50,-3.20 5.50,0.00 6.21,0.11 6.34,0.24 6.32,0.43 6.16,0.67 5.85,0.96 7.90,3.42 9.74,1.60 10.41,0.92 11.15,0.42 12.12,0.11">
+        <request index="0" response="00" foes="10" />
+        <request index="1" response="01" foes="01" />
+    </junction>
+    <junction id="k" type="priority" x="48.00" y="0.00" incLanes="D_0" intLanes="" shape="48.00,0.00 48.00,-3.20 48.00,0.00">
+        <request index="0" response="0" foes="0" />
+    </junction>
+    <connection from="A" to="B" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="C" to="B" fromLane="0" toLane="0" dir="s" state="m" />
+    <connection from="D" to="E" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="E" to="F" fromLane="0" toLane="0" dir="s" state="M" />
+</net>
