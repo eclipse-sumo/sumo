@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17 23:30:11.268056 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
+<!-- generated on 2026-12-21 15:20:54.771039 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0754-edaaf707264
 <configuration>
     <output-basename value="out"/>
     <infile value="input.railml"/>
@@ -11,8 +11,9 @@
     <poi id="facing" x="600.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
     <poi id="trailing" x="900.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
     <poi id="through" x="1200.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
-    <poi id="endDownSignal" x="1200.0" y="20.0" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
+    <poi id="endDownSignal" x="1200.0" y="20.7" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
         <param key="name" value="signal"/>
+        <param key="dir" value="down"/>
     </poi>
     <poi id="reverseFacing" x="600.0" y="40.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
     <poi id="reverseThrough" x="1200.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
