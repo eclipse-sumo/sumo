@@ -13,9 +13,9 @@
 
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
     <edge id="tr" from="begin" to="end" shape="100.0,0.0 200.0,0.0 320.0,0.0 350.0,0.0 400.0,0.0" type="None" routingType="4" distance="100.0" length="300.0">
-        <split id="speed" pos="100.0"  speed="11.11"/>
-        <split id="tr_closed0_from" pos="220.0"  speed="11.11"/>
-        <split id="tr_closed0_to" pos="250.0"  speed="11.11"/>
+        <split id="speed" pos="100.0" speed="11.11"/>
+        <split id="tr_closed0_from" pos="220.0" speed="11.11"/>
+        <split id="tr_closed0_to" pos="250.0" speed="11.11"/>
     </edge>
     <edge id="-reverse" from="rend" to="rbegin" shape="100.0,200.0 0.0,200.0" type="None" routingType="4" distance="-100.0" length="100.0">
     </edge>
