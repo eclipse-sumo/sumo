@@ -10,4 +10,6 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="cs1" type="crossSection" x="1200.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="cs2" type="crossSection" x="1700.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
 </additional>

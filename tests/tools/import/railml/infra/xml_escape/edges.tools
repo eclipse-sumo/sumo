@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 20:52:54.742192 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<!-- generated on 2026-12-18 16:37:47.579211 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0657-07eae40b14a
 <configuration>
     <output-basename value="out"/>
     <bidi value="True"/>
@@ -18,8 +18,8 @@
         <split id="lc1" pos="1000.0" type="rail_crossing" name="Crossing &lt;north&gt; &amp; south"/>
         <split id="sig1" pos="1500.0" type="rail_signal" name="S &amp; 1"/>
     </edge>
-    <edge id="lc1_roadA" from="lc1" to="lc1_sideA" allow="passenger"/>
-    <edge id="-lc1_roadA" from="lc1_sideA" to="lc1" allow="passenger"/>
-    <edge id="lc1_roadB" from="lc1" to="lc1_sideB" allow="passenger"/>
-    <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" allow="passenger"/>
+    <edge id="lc1_roadA" from="lc1" to="lc1_sideA" allow="passenger" spreadType="right"/>
+    <edge id="-lc1_roadA" from="lc1_sideA" to="lc1" allow="passenger" spreadType="right"/>
+    <edge id="lc1_roadB" from="lc1" to="lc1_sideB" allow="passenger" spreadType="right"/>
+    <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" allow="passenger" spreadType="right"/>
 </edges>

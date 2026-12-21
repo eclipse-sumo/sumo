@@ -1,0 +1,4 @@
+Warning: train category 'Normal' is not defined in any speed profile (known: Other)
+Warning: Cannot determine the speed of train category 'Normal' from profile 'a' of speedChange 'upStart' on track 'rail', using vMax.
+Warning: Cannot determine the speed of train category 'Normal' from profile 'b' of speedChange 'upFast' on track 'rail', using vMax.
+Warning: Cannot determine the speed of train category 'Normal' from profile 'c' of speedChange 'upOther' on track 'rail', using vMax.
