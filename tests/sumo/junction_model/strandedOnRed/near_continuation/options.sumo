@@ -1,0 +1,2 @@
+-n net.net.xml -r input_routes.rou.xml --no-step-log --no-duration-log
+--collision.check-junctions --collision.action warn --collision-output collisions.xml --tripinfo-output tripinfos.xml

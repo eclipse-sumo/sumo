@@ -11,3 +11,6 @@ not_obstructing_turn
 
 # the stranded vehicle is not obstructing all lanes of flow. Vehicles should nevertheless yield
 not_obstructing_behind
+
+# A vehicle waits at an internal junction close to the crossing lane.
+near_continuation
