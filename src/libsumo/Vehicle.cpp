@@ -1852,7 +1852,7 @@ Vehicle::moveToXY(const std::string& vehID, const std::string& edgeID, const int
         found = Helper::moveToXYMap(pos, maxRouteDistance, mayLeaveNetwork, origID, angle,
                                     speed, veh->getRoute().getEdges(), veh->getRoutePosition(), veh->getLane(), veh->getPositionOnLane(), veh->isOnRoad(),
                                     vClass, GeomHelper::naviDegree(veh->getAngle()), setLateralPos,
-                                    bestDistance, &lane, lanePos, routeOffset, edges);
+                                    bestDistance, &lane, lanePos, routeOffset, edges, veh->getVehicleType().getWidth());
     }
     if ((found && bestDistance <= maxRouteDistance) || mayLeaveNetwork) {
         // optionally compute lateral offset

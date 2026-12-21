@@ -109,6 +109,7 @@ The importers preserve the following railML information as SUMO `<param>` elemen
 | --- | --- | --- |
 | Platform edge | `code`, `dir`, `description` | Source platform attributes when present |
 | Train stop | `ocpName` | OCP name when it differs from the stop's display name |
+| Train stop | `parentOcpRef` | Identifier of the source OCP's parent when part of an OCP hierarchy |
 | Train stop | `ocp` | Source OCP identifier, with `--all-params` |
 | Train stop | `trackCode` | Source track code when present, with `--all-params` |
 | Train stop | `trackName` | Source track name when present, with `--all-params` |

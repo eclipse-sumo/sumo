@@ -24,7 +24,7 @@
 
 #include <vector>
 #include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
-// fx3d includes windows.h so we need to guard against macro pollution
+#include <utils/gui/globjects/GLIncludes.h>
 #include <fx3d.h>
 #include <utils/gui/globjects/GUIGlObject.h>
 #include <utils/gui/div/GLObjectValuePassConnector.h>

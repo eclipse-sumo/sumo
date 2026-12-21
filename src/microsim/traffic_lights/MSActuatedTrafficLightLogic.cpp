@@ -82,8 +82,9 @@ MSActuatedTrafficLightLogic::MSActuatedTrafficLightLogic(MSTLLogicControl& tlcon
         const std::string& basePath,
         const ConditionMap& conditions,
         const AssignmentMap& assignments,
-        const FunctionMap& functions) :
-    MSSimpleTrafficLightLogic(tlcontrol, id, programID, offset, TrafficLightType::ACTUATED, phases, step, delay, parameter),
+        const FunctionMap& functions,
+        const SUMOTime initialPhaseSpent) :
+    MSSimpleTrafficLightLogic(tlcontrol, id, programID, offset, TrafficLightType::ACTUATED, phases, step, delay, parameter, initialPhaseSpent),
     myHasMultiTarget(false),
     myLastTrySwitchTime(0),
     myConditions(conditions),
@@ -815,6 +816,12 @@ MSActuatedTrafficLightLogic::loadState(MSTLLogicControl& tlcontrol, SUMOTime t, 
     MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(mySwitchCommand, nextSwitch);
     if (myAmActive) {
         setTrafficLightSignals(lastSwitch);
+        // make this the current program of its traffic light (as in MSTrafficLightLogic::loadState),
+        // otherwise WAUT switches after loading start from the wrong program
+        tlcontrol.get(getID()).switchToLoaded(this);
+        if (MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0) {
+            initMesoTLSPenalties();
+        }
     }
     tlcontrol.get(getID()).executeOnSwitchActions();
 }
