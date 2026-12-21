@@ -1,0 +1,65 @@
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 59
+    permissions:
+      contents: read
+    steps:
+      - name: Check out SUMO
+        uses: actions/checkout@v4
+
+      - name: Export development environment
+        run: |
+          echo "SUMO_HOME=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          echo "CCACHE_DIR=$HOME/.ccache" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.venvs/sumo-copilot/bin" >> "$GITHUB_PATH"
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build ccache g++ libxerces-c-dev libproj-dev python3-venv
+          python3 -m venv "$HOME/.venvs/sumo-copilot"
+          "$HOME/.venvs/sumo-copilot/bin/python" -m pip install texttest==4.5.0
+
+      - name: Restore and save compiler cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: copilot-sumo-ccache-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
+          restore-keys: |
+            copilot-sumo-ccache-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Configure headless SUMO
+        run: |
+          ccache --max-size=500M
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCCACHE_SUPPORT=ON \
+            -DENABLE_GUI=OFF \
+            -DENABLE_FOX=OFF \
+            -DENABLE_NETEDIT=OFF \
+            -DCHECK_OPTIONAL_LIBS=OFF \
+            -DENABLE_FMI=OFF \
+            -DENABLE_PYTHON_BINDINGS=OFF \
+            -DENABLE_JAVA_BINDINGS=OFF \
+            -DENABLE_CS_BINDINGS=OFF
+
+      - name: Build command-line tools
+        run: ninja -C build -j2
+
+      - name: Verify development environment
+        run: |
+          sumo --version
+          netconvert --version
+          texttest -d "$SUMO_HOME/tests" -a sumo -help
+          ccache --show-stats
