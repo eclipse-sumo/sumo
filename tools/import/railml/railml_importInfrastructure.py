@@ -956,6 +956,18 @@ def writeParam(f, key, value):
         f.write('        <param key=%s value=%s/>\n' % (quoteattr(key), quoteattr(str(value))))
 
 
+def writeBufferStopPOI(fpoi, stop, track, terminal, nodeID, coord, poiAttrs):
+    fpoi.write('    <poi id=%s %s="%s" %s="%s" type="bufferStop" %s>\n' %
+               (quoteattr(stop.id), poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle("bufferStop")))
+    writeParam(fpoi, "name", stop.attr_name)
+    writeParam(fpoi, "description", stop.description)
+    writeParam(fpoi, "track", track.id)
+    writeParam(fpoi, "node", nodeID)
+    writeParam(fpoi, "pos", terminal.pos)
+    writeParam(fpoi, "absPos", terminal.absPos)
+    fpoi.write('    </poi>\n')
+
+
 def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, trackOffset, poiAttrs, crossingIDs,
                vis, signalDir, speedChanges, splitIdOf, elementNames, crossingRoadNodes):
     splits = []
@@ -1868,24 +1880,15 @@ def main(options):
                     if terminal.bufferStop:
                         bufferStopNodes.add(nodeID)
                         for stop in terminal.bufferStop:
-                            if not stop.id:
-                                continue
-                            if vis is not None:
-                                coord = vis.get(terminal.id, fallbackCoord)
-                            else:
-                                coord = getCoordinate(terminal, options.scale, useGeo, trackOffset, posCoords=posCoords)
-                            if coord is None:
-                                coord = fallbackCoord
-                            fpoi.write('    <poi id=%s %s="%s" %s="%s" type="bufferStop" %s>\n' %
-                                       (quoteattr(stop.id), poiAttrs[0], coord[0], poiAttrs[1], coord[1],
-                                        markerStyle("bufferStop")))
-                            writeParam(fpoi, "name", stop.attr_name)
-                            writeParam(fpoi, "description", stop.description)
-                            writeParam(fpoi, "track", track.id)
-                            writeParam(fpoi, "node", nodeID)
-                            writeParam(fpoi, "pos", terminal.pos)
-                            writeParam(fpoi, "absPos", terminal.absPos)
-                            fpoi.write('    </poi>\n')
+                            if stop.id:
+                                if vis is not None:
+                                    coord = vis.get(terminal.id, fallbackCoord)
+                                else:
+                                    coord = getCoordinate(terminal, options.scale, useGeo, trackOffset,
+                                                          posCoords=posCoords)
+                                if coord is None:
+                                    coord = fallbackCoord
+                                writeBufferStopPOI(fpoi, stop, track, terminal, nodeID, coord, poiAttrs)
                     connections = track.trackTopology[0].connections
                     for elements in ([connections[0].switch, connections[0].crossing] if connections else []):
                         for element in elements or []:
@@ -2216,14 +2219,13 @@ def main(options):
                 shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
             fringe = ' fringe="outer"' if nodeID in openEndNodes and nodeID not in bufferStopNodes else ''
-            if nodeID in bufferStopNodes:
-                fnod.write('    <node id="%s" x="%s" y="%s"%s%s%s>\n' %
-                           (nodeID, coord[0], coord[1], shape, name, fringe))
+            hasBufferStop = nodeID in bufferStopNodes
+            nodeEnd = '>' if hasBufferStop else '/>'
+            fnod.write('    <node id="%s" x="%s" y="%s"%s%s%s%s\n' %
+                       (nodeID, coord[0], coord[1], shape, name, fringe, nodeEnd))
+            if hasBufferStop:
                 writeParam(fnod, "buffer_stop", "true")
                 fnod.write('    </node>\n')
-            else:
-                fnod.write('    <node id="%s" x="%s" y="%s"%s%s%s/>\n' %
-                           (nodeID, coord[0], coord[1], shape, name, fringe))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,
