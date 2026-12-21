@@ -9,7 +9,7 @@
 
 <nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
     <node id="mainBegin" x="0.0" y="20.0"/>
-    <node id="mainEnd" x="1200.0" y="20.0"/>
+    <node id="mainEnd" x="1200.0" y="20.0" type="rail_signal"/>
     <node id="branchOutEnd" x="1000.0" y="40.0"/>
     <node id="branchInBegin" x="500.0" y="0.0"/>
     <node id="continuationEnd" x="1600.0" y="20.0"/>

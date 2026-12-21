@@ -15,10 +15,10 @@
     <edge id="-west" from="midBegin" to="westBegin" shape="100.0,0.0 0.0,0.0" type="mainTrack" routingType="2" distance="-100.0" length="100.0" speed="50.00">
     </edge>
     <edge id="mid" from="midBegin" to="eastBegin" shape="100.0,0.0 100.0,0.0 150.0,0.0 200.0,0.0 200.0,0.0" type="mainTrack" routingType="2" distance="100.0" length="100.0" speed="20.00">
-        <split id="downInterior_interior_upInterior" pos="50.0" type="rail_signal"  speed="25.00"/>
+        <split id="downInterior_interior_upInterior" pos="50.0" type="rail_signal" speed="25.00"/>
     </edge>
     <edge id="-mid" from="eastBegin" to="midBegin" shape="200.0,0.0 200.0,0.0 150.0,0.0 100.0,0.0 100.0,0.0" type="mainTrack" routingType="2" distance="-200.0" length="100.0" speed="40.00">
-        <split id="downInterior_interior_upInterior" pos="50.0" type="rail_signal"  speed="35.00"/>
+        <split id="downInterior_interior_upInterior" pos="50.0" type="rail_signal" speed="35.00"/>
     </edge>
     <edge id="east" from="eastBegin" to="eastEnd" shape="200.0,0.0 300.0,0.0" type="mainTrack" routingType="2" distance="200.0" length="100.0" speed="30.00">
     </edge>
