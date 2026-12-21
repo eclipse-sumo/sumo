@@ -1467,10 +1467,11 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
         directional = kind in ("balise", "trackCircuitBorder", "derailer")
         if directional:
             coord = offsetTrackEquipment(coord, pos, posCoords, element.dir, useGeo)
+        writeDirParam = directional and element.dir
         fpoi.write('    <poi %s %s="%s" %s="%s" %s%s%s\n' %
                    (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name,
-                    ">" if directional else "/>"))
-        if directional:
+                    ">" if writeDirParam else "/>"))
+        if writeDirParam:
             writeParam(fpoi, "dir", element.dir or "unknown")
             fpoi.write('    </poi>\n')
 
