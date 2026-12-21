@@ -109,6 +109,9 @@ public:
         SUMOTime lastBlockedWaitingTime;
         ///@}
 
+        /// @brief parking vehicles on this lane blocked from re-entering, sorted ascending by position
+        std::vector<MSVehicle*> parkingBlocked;
+
     };
 
 public:

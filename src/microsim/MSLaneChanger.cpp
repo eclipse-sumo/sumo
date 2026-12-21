@@ -221,6 +221,7 @@ MSLaneChanger::initChanger() {
         ce->dens = 0;
         ce->lastBlockedBackPos = -1;
         ce->lastBlockedWaitingTime = -1;
+        ce->parkingBlocked = ce->lane->getBlockedParkingVehicles();
         ce->lane->getVehiclesSecure();
 
         //std::cout << SIMTIME << " initChanger lane=" << ce->lane->getID() << " vehicles=" << toString(ce->lane->myVehicles) << "\n";
@@ -262,6 +263,10 @@ MSLaneChanger::updateLanes(SUMOTime t) {
         if (ce->firstBlocked != nullptr) {
             ce->lastBlockedBackPos = ce->firstBlocked->getBackPositionOnLane();
             ce->lastBlockedWaitingTime = ce->firstBlocked->getWaitingTime();
+        } else if (!ce->parkingBlocked.empty()) {
+            MSVehicle* pv = ce->parkingBlocked.back();
+            ce->lastBlockedBackPos = pv->getBackPositionOnLane();
+            ce->lastBlockedWaitingTime = pv->getWaitingTime();
         }
         //std::cout << SIMTIME << " updateLanes lane=" << ce->lane->getID() << " myVehicles=" << toString(ce->lane->myVehicles) << " myTmpVehicles=" << toString(ce->lane->myTmpVehicles) << " firstBlocked=" << Named::getIDSecure(ce->firstBlocked) << " wt=" << ce->lastBlockedWaitingTime << "\n";
     }
@@ -303,6 +308,16 @@ MSLaneChanger::findCandidate() {
     }
     assert(max != myChanger.end());
     assert(veh(max) != 0);
+    MSVehicle* cand = veh(max);
+    while (!max->parkingBlocked.empty()
+            && cand->getBackPositionOnLane() <= max->parkingBlocked.back()->getPositionOnLane() + max->parkingBlocked.back()->getVehicleType().getMinGap()) {
+        MSVehicle* pv = max->parkingBlocked.back();
+        max->parkingBlocked.pop_back();
+        max->lastBlocked = pv;
+        if (max->firstBlocked == nullptr) {
+            max->firstBlocked = pv;
+        }
+    }
     return max;
 }
 
