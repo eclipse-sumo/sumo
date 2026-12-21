@@ -21,20 +21,28 @@ configuration file changes; when needed, use `cmake -S . -B build`.
 
 ## Headless regression tests
 
-Run focused TextTest suites in batch/console mode, never the GUI:
+Run focused TextTest suites in batch/console mode, never the GUI.
+
+For direct invocation, export the selected application's `*_BINARY` variable
+(SUMO and netconvert are shown below).
 
 ```sh
 export TEXTTEST_HOME="$SUMO_HOME/tests"
 export SUMO_BINARY="$SUMO_HOME/bin/sumo"
 export NETCONVERT_BINARY="$SUMO_HOME/bin/netconvert"
-texttest -a <app> -b local -con -t <test_path>
+export SUMO_BATCH_RESULT="$(mktemp -d)"
+texttest -a <app> -b local -con -t <test_name>
 ```
 
-Use the application's test path relative to its suite. The existing launcher
-sets these variables and all other application binary variables automatically:
+Use a fresh temporary batch-results directory for each run to avoid run-name
+collisions and keep test artifacts outside the checkout.
+`-t` matches test names; for a path relative to the application's suite, use
+`-ts <test_path>` instead. The existing launcher sets `TEXTTEST_HOME` and all
+application binary variables automatically:
 
 ```sh
-"$SUMO_HOME/tests/runTests.sh" -a sumo -b local -con -t basic/routes
+export SUMO_BATCH_RESULT="$(mktemp -d)"
+"$SUMO_HOME/tests/runTests.sh" -a sumo -b local -con -ts basic/routes/simtime_fractional
 ```
 
 Select the smallest relevant test path, inspect differences before updating
