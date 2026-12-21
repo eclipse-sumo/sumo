@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18 10:36:00.804025 by Eclipse SUMO gtfs2pt.py v1_29_0+0643-1c60eeab0fa
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <merged-csv-output value="out.csv"/>
+    <date value="20260319"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml.gz"/>
+    <infer-vehicle-categories value="True"/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="100" edges="256337251#1 256337261 37449931 37449932 892659970 892659969#0 892659969#1 892659969#2 54182559 149141269 264513777#0 264513777#1 259018097#0 259018097#1 259018097#2 23964582 23970948 28703703#0 28703703#1 1464947027 256267223#0 256267223#1 41134181 695986863 925407495 -41134171 925407496 -140637875#2 -140637875#1 -140637875#0 -1555165464">
+        <stop busStop="100.0" duration="10" until="0"/> <!-- Rehau -->
+        <stop busStop="100.1" duration="10" until="600"/> <!-- Oberkotzau -->
+        <stop busStop="100.2" duration="10" until="1140"/> <!-- Hof Hbf -->
+    </route>
+    <route id="200" edges="256337251#1 256337261 37449931 37449932 892659970 892659969#0 892659969#1 892659969#2 54182559 149141269 264513777#0 264513777#1 259018097#0 259018097#1 259018097#2 23964582 23970948 28703703#0 28703703#1 1464947027 256267223#0 256267223#1 41134181 695986863 925407495 -41134171 925407496 -140637875#2 -140637875#1 -140637875#0 -1555165464">
+        <stop busStop="100.0" duration="10" until="0"/> <!-- Rehau -->
+        <stop busStop="100.1" duration="10" until="600"/> <!-- Oberkotzau -->
+        <stop busStop="100.2" duration="10" until="1140"/> <!-- Hof Hbf -->
+    </route>
+    <vehicle id="100.0" route="100" type="RB628" depart="28850" line="RB95">
+        <param key="gtfs.route_name" value="RB95"/>
+        <param key="gtfs.trip_headsign" value="Hof Hbf"/>
+    </vehicle>
+    <vehicle id="101.0" route="100" type="train_coupled" depart="32450" line="RB95">
+        <param key="gtfs.route_name" value="RB95"/>
+        <param key="gtfs.trip_headsign" value="Hof Hbf"/>
+    </vehicle>
+    <vehicle id="200.0" route="200" type="inferred_regional_rail" depart="36050" line="RB96">
+        <param key="gtfs.route_name" value="RB96"/>
+        <param key="gtfs.trip_headsign" value="Hof Hbf"/>
+    </vehicle>
+</routes>

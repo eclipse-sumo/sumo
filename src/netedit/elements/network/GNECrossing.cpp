@@ -273,7 +273,7 @@ GNECrossing::drawTLSLinkNo(const GUIVisualizationSettings& s, const NBNode::Cros
         // push matrix
         GLHelper::pushMatrix();
         // move to GLO_Crossing
-        glTranslated(0, 0, GLO_CROSSING + 0.5);
+        glTranslated(0, 0, (double)GLO_CROSSING + 0.5);
         // make a copy of shape
         PositionVector shape = crossing->shape;
         // extrapolate

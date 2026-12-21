@@ -15,3 +15,6 @@ tripinfo_state
 
 # the tripinfo device's reminder state survives loading state
 tripinfo_vss
+
+# a vehicle that is teleporting when saving state keeps the edgeData reminders of the edge it teleports across
+teleport_edgedata
