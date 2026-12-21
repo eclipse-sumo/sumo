@@ -1026,7 +1026,6 @@ MSVehicle::MSVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     myHaveStoppedFor(nullptr),
     myInfluencer(nullptr) {
     myCFVariables = type->getCarFollowModel().createVehicleVariables();
-    myNextDriveItem = myLFLinkLanes.begin();
 }
 
 
@@ -2192,8 +2191,6 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
             std::cout << STEPS2TIME(t) << " vehicle '" << getID() << "' skips action." << std::endl;
         }
 #endif
-        // During non-action passed drive items still need to be removed
-        // @todo rather work with updating myCurrentDriveItem (refs #3714)
         removePassedDriveItems();
         return;
     } else {
@@ -2221,7 +2218,7 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
         }
 #endif
         checkRewindLinkLanes(lengthsInFront, myLFLinkLanes);
-        myNextDriveItem = myLFLinkLanes.begin();
+        myNextDriveItem = 0;
         // ideally would only do this with the call inside planMoveInternal - but that needs a const method
         //   so this is a kludge here - nuisance as it adds an extra check in a busy loop
         if (MSGlobals::gModelParkingManoeuver) {
@@ -4099,20 +4096,22 @@ MSVehicle::removePassedDriveItems() {
             }
         }
         std::cout << "\n    myNextDriveItem: ";
-        if (myLFLinkLanes.size() != 0) {
-            if (myNextDriveItem->myLink == 0) {
-                std::cout << "\n    Stop at distance " << myNextDriveItem->myDistance;
+        if (myNextDriveItem < myLFLinkLanes.size()) {
+            const auto& next = myLFLinkLanes[myNextDriveItem];
+            if (next.myLink == 0) {
+                std::cout << "\n    Stop at distance " << next.myDistance;
             } else {
-                const MSLane* to = myNextDriveItem->myLink->getViaLaneOrLane();
-                const MSLane* from = myNextDriveItem->myLink->getLaneBefore();
-                std::cout << "\n    Link at distance " << myNextDriveItem->myDistance << ": '"
+                const MSLane* to = next.myLink->getViaLaneOrLane();
+                const MSLane* from = next.myLink->getLaneBefore();
+                std::cout << "\n    Link at distance " << next.myDistance << ": '"
                           << (from == 0 ? "NONE" : from->getID()) << "' -> '" << (to == 0 ? "NONE" : to->getID()) << "'";
             }
         }
         std::cout << std::endl;
     }
 #endif
-    for (auto j = myLFLinkLanes.begin(); j != myNextDriveItem; ++j) {
+    const auto next = myLFLinkLanes.begin() + myNextDriveItem;
+    for (auto j = myLFLinkLanes.begin(); j != next; ++j) {
 #ifdef DEBUG_ACTIONSTEPS
         if (DEBUG_COND) {
             std::cout << "    Removing item: ";
@@ -4131,8 +4130,8 @@ MSVehicle::removePassedDriveItems() {
             j->myLink->removeApproaching(this);
         }
     }
-    myLFLinkLanes.erase(myLFLinkLanes.begin(), myNextDriveItem);
-    myNextDriveItem = myLFLinkLanes.begin();
+    myLFLinkLanes.discardFront(myNextDriveItem);
+    myNextDriveItem = 0;
 }
 
 
@@ -4149,7 +4148,10 @@ MSVehicle::updateDriveItems() {
                     << " request=" << dpi.mySetRequest
                     << "\n";
         }
-        std::cout << " myNextDriveItem's linked lane: " << (myNextDriveItem->myLink == 0 ? "NULL" : myNextDriveItem->myLink->getViaLaneOrLane()->getID()) << std::endl;
+        if (myNextDriveItem < myLFLinkLanes.size()) {
+            const auto& next = myLFLinkLanes[myNextDriveItem];
+            std::cout << " myNextDriveItem's linked lane: " << (next.myLink == nullptr ? "NULL" : next.myLink->getViaLaneOrLane()->getID()) << std::endl;
+        }
     }
 #endif
     if (myLFLinkLanes.size() == 0) {
@@ -4157,8 +4159,7 @@ MSVehicle::updateDriveItems() {
         return;
     }
     const MSLink* nextPlannedLink = nullptr;
-//    auto i = myLFLinkLanes.begin();
-    auto i = myNextDriveItem;
+    auto i = myLFLinkLanes.begin() + myNextDriveItem;
     while (i != myLFLinkLanes.end() && nextPlannedLink == nullptr) {
         nextPlannedLink = i->myLink;
         ++i;
@@ -4206,8 +4207,7 @@ MSVehicle::updateDriveItems() {
     }
 #endif
     // Trace link sequence along current best lanes and transfer drive items to the corresponding links
-//        DriveItemVector::iterator driveItemIt = myLFLinkLanes.begin();
-    DriveItemVector::iterator driveItemIt = myNextDriveItem;
+    auto driveItemIt = myLFLinkLanes.begin() + myNextDriveItem;
     // In the loop below, lane holds the currently considered lane on the vehicles continuation (including internal lanes)
     const MSLane* lane = myLane;
     assert(myLane == parallelLink->getLaneBefore());
@@ -4522,11 +4522,11 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
         if (myCurrEdge != myRoute->end() - 1) {
             MSLane* approachedLane = myLane;
             // move the vehicle forward
-            myNextDriveItem = myLFLinkLanes.begin();
-            while (myNextDriveItem != myLFLinkLanes.end() && approachedLane != nullptr && myState.myPos > approachedLane->getLength()) {
-                const MSLink* link = myNextDriveItem->myLink;
-                const double linkDist = myNextDriveItem->myDistance;
-                ++myNextDriveItem;
+            myNextDriveItem = 0;
+            while (myNextDriveItem < myLFLinkLanes.size() && approachedLane != nullptr && myState.myPos > approachedLane->getLength()) {
+                const auto& next = myLFLinkLanes[myNextDriveItem++];
+                const MSLink* link = next.myLink;
+                const double linkDist = next.myDistance;
                 // check whether the vehicle was allowed to enter lane
                 //  otherwise it is decelerated and we do not need to test for it's
                 //  approach on the following lanes when a lane changing is performed
@@ -4632,10 +4632,10 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                     passedLanes.push_back(approachedLane);
                 }
             }
-            // NOTE: Passed drive items will be erased in the next simstep's planMove()
+            // Passed drive items are unregistered in the next step's planMove().
 
 #ifdef DEBUG_ACTIONSTEPS
-            if (DEBUG_COND && myNextDriveItem != myLFLinkLanes.begin()) {
+            if (DEBUG_COND && myNextDriveItem != 0) {
                 std::cout << "Updated drive items:" << std::endl;
                 for (DriveItemVector::iterator i = myLFLinkLanes.begin(); i != myLFLinkLanes.end(); ++i) {
                     std::cout
