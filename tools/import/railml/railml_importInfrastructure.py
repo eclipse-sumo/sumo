@@ -38,6 +38,7 @@ if 'SUMO_HOME' in os.environ:
 import sumolib  # noqa
 import railml_common
 from sumolib.miscutils import euclidean
+from sumolib.geomhelper import move2side
 from sumolib.xml import parse, parse_fast, quoteattr
 from sumolib.xml.parsing import compound_object
 import randomTrips
@@ -50,6 +51,7 @@ TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routi
                                      "distance", "length", "speed"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
 CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType"))
+PlatformEdge = compound_object("edge", ("id", "from", "to", "allow", "shape", "name", "length"))
 TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name"))
 MARKER_STYLES = {
     "switch":             ("128,128,128", 1,   11.4),
@@ -1482,6 +1484,49 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             fpoi.write('    </poi>\n')
 
 
+def writePlatforms(edges, fnod, track, posCoords, useGeo, posScale, options):
+    if not track.trackElements or not track.trackElements[0].platformEdges or not posCoords:
+        return
+    positions, coords = zip(*posCoords)
+    for platform in track.trackElements[0].platformEdges[0].platformEdge or []:
+        if not platform.id or not isActive(platform, options):
+            continue
+        try:
+            pos = float(platform.pos) * posScale
+            length = float(platform.length) if platform.length is not None else options.stopLength
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(length) or length <= 0 or not positions[0] <= pos <= positions[-1]:
+            continue
+        end = pos + (-length if platform.dir == "down" else length) * posScale
+        start, end = max(min(pos, end), positions[0]), min(max(pos, end), positions[-1])
+        if start >= end:
+            start, end = max(pos - length * posScale, positions[0]), min(pos + length * posScale, positions[-1])
+            if start >= end:
+                continue
+        section = ([interpolateTrackPosition(start, positions, coords)]
+                   + list(coords[bisect_right(positions, start):bisect_left(positions, end)])
+                   + [interpolateTrackPosition(end, positions, coords)])
+        if useGeo:
+            proj = pyproj.Proj(projparams="+proj=merc")
+            section = [proj(*coord) for coord in section]
+        section = move2side(section, -3 if platform.side == "left" else 3)
+        if len(section) < 2 or section[0] == section[-1]:
+            continue
+        if useGeo:
+            section = [proj(*coord, inverse=True) for coord in section]
+        fromNode, toNode = platform.id + ".begin", platform.id + ".end"
+        for nodeID, coord in ((fromNode, section[0]), (toNode, section[-1])):
+            fnod.write('    <node id=%s x="%s" y="%s"/>\n' % (quoteattr(nodeID), coord[0], coord[1]))
+        edge = PlatformEdge((platform.id, fromNode, toNode, "pedestrian", ' '.join(map(writeCoord, section)),
+                             platform.attr_name, length if platform.length is not None else None), text="")
+        for key in ("code", "dir", "description"):
+            value = getattr(platform, key)
+            if value is not None:
+                edge.addChild("param", {"key": key, "value": value}, sortAttrs=False)
+        edges.append(edge)
+
+
 def formatSpeed(speed):
     return "%.2f" % (speed / 3.6) if speed is not None else None
 
@@ -1990,6 +2035,18 @@ def main(options):
                 edges.extend(crossingEdges)
                 writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis,
                                     options.scale if vis is not None else 1)
+                platformCoords = posCoords
+                if vis is not None:
+                    platformCoords = sorted((float(te.pos) * options.scale, nodePositions[te.id])
+                                            for te in getAllElements(track)
+                                            if te.id in nodePositions and te.pos is not None)
+                    if len(platformCoords) > 1:
+                        start, end = platformCoords[0][1], platformCoords[-1][1]
+                        direction = (end[0] - start[0], end[1] - start[1])
+                        platformCoords.sort(key=lambda pc: (pc[0], (pc[1][0] - start[0]) * direction[0]
+                                                            + (pc[1][1] - start[1]) * direction[1]))
+                writePlatforms(edges, fnod, track, platformCoords, useGeo,
+                               options.scale if vis is not None else 1, options)
 
                 if options.detectors:
                     for kind, element in getTrackEquipment(track):

@@ -52,6 +52,7 @@ Names of railML elements that become network nodes are retained as node names.
 
 The importer converts tracks to rail edges and builds train stops from cross sections that reference an operational control point (OCP) of type `station` or `stoppingPoint`. Use `--waypoints` to include block posts. The default stop length is 200 m. Set `--stop-length` to use another default. The forward stop ID is `track@ocp` and the reverse stop ID is `-track@ocp`.
 
+Track `platformEdge` elements are imported as pedestrian edges beside their tracks, with their railML ID, name and physical length. When no length is given, the default stop length is used for the geometry. Geometry is limited to the track, while a declared length is retained as the edge's custom length.
 The importer also writes `infrastructure_ocp.taz.xml`, containing a [TAZ](../../Demand/Importing_O/D_Matrices.md#describing_the_taz) for each OCP with imported tracks in its `propEquipment/trackRef` list. Each TAZ uses the OCP ID and includes all available directed edge segments of those tracks. References to missing or inactive tracks and closed segments are omitted; OCPs without any remaining edges are not written.
 
 The importer creates both directions of every track. `mainDir` is only a preferred direction. The edge `routingType` is set according to `mainDir`: the preferred direction gets `4`, the opposite direction gets `0`, and both directions get `2` when the direction is unknown or `4` when it is `both`. Use `--routingTypes` to customize these three values in preferred, unknown, unpreferred order (default `4,2,0`). Use `--maindir-oneway` to import tracks with `mainDir` `up` or `down` in that direction only (`--dir-unknown` sets the direction for tracks without a usable `mainDir`), or `--bidi` to make all tracks bidirectional. The edge `distance` follows the declared kilometrage, also on the reverse edges.
@@ -111,6 +112,7 @@ The importers preserve the following railML information as SUMO `<param>` elemen
 
 | Output element | Parameter | Meaning |
 | --- | --- | --- |
+| Platform edge | `code`, `dir`, `description` | Source platform attributes when present |
 | Train stop | `ocpName` | OCP name when it differs from the stop's display name |
 | Train stop | `parentOcpRef` | Identifier of the source OCP's parent when part of an OCP hierarchy |
 | Train stop | `ocp` | Source OCP identifier, with `--all-params` |
