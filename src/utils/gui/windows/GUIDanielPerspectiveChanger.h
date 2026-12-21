@@ -129,7 +129,7 @@ private:
     void rotate(int diff);
 
 private:
-    /// the network bounds, adjusted to the canvas aspect ratio as the reference for 100% zoom
+    /// the network bounds, fitted to the canvas on use as the reference for 100% zoom
     const Boundary myOrigViewport;
 
     /// the current rotation

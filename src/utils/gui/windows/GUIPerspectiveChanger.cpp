@@ -138,20 +138,19 @@ GUIPerspectiveChanger::setViewport(const Boundary& viewPort) {
 
 Boundary
 GUIPerspectiveChanger::patchedViewPort(const Boundary& viewPort) const {
-    // avoid division by zero
-    if (myCallback.getHeight() == 0 ||
-            myCallback.getWidth() == 0 ||
-            viewPort.getHeight() == 0 ||
+    if (myCallback.getHeight() > 0 && myCallback.getWidth() > 0) {
+        myCanvasRatio = (double)myCallback.getWidth() / myCallback.getHeight();
+    }
+    if (myCanvasRatio == 0 || viewPort.getHeight() == 0 ||
             viewPort.getWidth() == 0) {
         return viewPort;
     }
     Boundary result = viewPort;
-    double canvasRatio = (double)myCallback.getWidth() / myCallback.getHeight();
     double ratio = result.getWidth() / result.getHeight();
-    if (ratio < canvasRatio) {
-        result.growWidth(result.getWidth() * (canvasRatio / ratio - 1) / 2);
+    if (ratio < myCanvasRatio) {
+        result.growWidth(result.getWidth() * (myCanvasRatio / ratio - 1) / 2);
     } else {
-        result.growHeight(result.getHeight() * (ratio / canvasRatio - 1) / 2);
+        result.growHeight(result.getHeight() * (ratio / myCanvasRatio - 1) / 2);
     }
     return result;
 }

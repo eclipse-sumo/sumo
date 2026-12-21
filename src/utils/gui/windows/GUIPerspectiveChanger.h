@@ -166,6 +166,10 @@ protected:
     /// @brief patched viewPort with the same aspect ratio as the canvas
     Boundary patchedViewPort(const Boundary& viewPort) const;
 
+private:
+    /// @brief last valid canvas aspect ratio
+    mutable double myCanvasRatio = 0;
+
 
 private:
     /// @brief Invalidated copy constructor.
