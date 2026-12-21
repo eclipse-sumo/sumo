@@ -158,7 +158,7 @@ def process_options(options):
     options.explicitCon = options.basename + ".explicit.con.xml"
     options.poi = options.basename + ".poi.xml"
     options.det = options.basename + ".det.add.xml"
-    options.taz = options.basename + ".taz.xml"
+    options.ocp_taz = options.basename + "_ocp.taz.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
     options.lines_taz = options.basename + "_lines.taz.xml"
@@ -1550,6 +1550,26 @@ def writeLineTAZs(options, origTrack):
         fout.write("</additional>\n")
 
 
+def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
+    networkEdges = {edge.id for edge in parse(options.net, "edge")}
+    ocpEdges = {
+        ocpID: set().union(*(trackEdges[track] for track in refs)) & networkEdges
+        for ocpID, refs in ocpTracks.items() if refs
+    }
+    ocpEdges = {ocpID: edges for ocpID, edges in ocpEdges.items() if edges}
+
+    with sumolib.openz(options.ocp_taz, 'w') as fout:
+        sumolib.writeXMLHeader(fout, root="tazs", schemaPath="taz_file.xsd", options=options)
+        for index, ocpID in enumerate(sorted(ocpEdges)):
+            color = ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(
+                index / len(ocpEdges), 0.8, 1))
+            name = ocps[ocpID][1]
+            nameAttr = ' name=%s' % quoteattr(name) if name else ''
+            fout.write('    <taz id=%s edges=%s color="%s"%s/>\n' %
+                       (quoteattr(ocpID), quoteattr(' '.join(sorted(ocpEdges[ocpID]))), color, nameAttr))
+        fout.write("</tazs>\n")
+
+
 def main(options):
 
     ocps, ocpTracks = parseOCPs(options)
@@ -2180,18 +2200,7 @@ def main(options):
             subprocess.call(args2 + ["-n", nodePatch])
     else:
         subprocess.call(args2)
-    with sumolib.openz(options.taz, 'w') as ftaz:
-        sumolib.writeXMLHeader(ftaz, root="tazs", schemaPath="taz_file.xsd", options=options)
-        if any(ocpTracks.values()):
-            networkEdges = {edge.id for edge in parse(options.net, "edge")}
-            for ocpID, refs in ocpTracks.items():
-                edges = set().union(*(trackEdges[ref] for ref in refs)) & networkEdges
-                if edges:
-                    name = ocps[ocpID][1]
-                    nameAttr = ' name=%s' % quoteattr(name) if name else ''
-                    ftaz.write('    <taz id=%s edges=%s%s/>\n' %
-                               (quoteattr(ocpID), quoteattr(' '.join(sorted(edges))), nameAttr))
-        ftaz.write("</tazs>\n")
+    writeOcpTAZs(options, ocps, ocpTracks, trackEdges)
 
     writeLineTAZs(options, origTrack)
 
@@ -2217,7 +2226,7 @@ def main(options):
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
                          '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
-                                        + ([options.taz] if options.taz else []))])
+                                        + [options.ocp_taz])])
 
     return True
 

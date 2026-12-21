@@ -1,1 +1,1 @@
--o case --no-validate --no-geo --maindir-oneway
+-o out --no-validate --no-geo --maindir-oneway

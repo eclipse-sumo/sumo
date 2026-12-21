@@ -11,6 +11,6 @@
 -->
 
 <tazs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/taz_file.xsd">
-    <taz id="ocp&amp;1" edges="-reverse tr tr.100 tr.150" name="Station &amp; One"/>
-    <taz id="second" edges="-reverse"/>
+    <taz id="ocp&amp;1" edges="-reverse tr tr.100 tr.150" color="255,51,51" name="Station &amp; One"/>
+    <taz id="second" edges="-reverse" color="51,255,255"/>
 </tazs>
