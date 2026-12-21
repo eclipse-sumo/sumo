@@ -117,6 +117,9 @@ speed_inherit_end
 # kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
 mileage_stops
 
+# OCP track references become traffic assignment zones
+ocp_taz
+
 # parent OCP references on stops in a hierarchy
 ocp_hierarchy
 
