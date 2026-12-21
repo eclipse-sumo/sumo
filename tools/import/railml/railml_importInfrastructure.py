@@ -20,6 +20,7 @@
 from __future__ import print_function
 from __future__ import absolute_import
 import itertools
+import colorsys
 import os
 import sys
 import subprocess
@@ -159,6 +160,7 @@ def process_options(options):
     options.det = options.basename + ".det.add.xml"
     options.stp = options.basename + "_stop.add.xml"
     options.stp_unsplit = options.basename + "_unsplit_stop.add.xml"
+    options.lines_taz = options.basename + "_lines.taz.xml"
     options.sumocfg = options.basename + ".sumocfg"
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
@@ -994,8 +996,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
-        uniquePos = defaultdict(set)  # dir -> positions
-        validChanges = defaultdict(list)  # dir -> [(pos, speedChange, categorySpeeds), ...]
+        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
         for speedChange in track.trackElements[0].speedChanges[0].speedChange:
             if not isActive(speedChange, options):
                 continue
@@ -1013,27 +1014,27 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 print("Warning: Cannot determine the speed of train category '%s' from profile '%s' "
                       "of speedChange '%s' on track '%s', using vMax." %
                       (options.trainCategory, speedChange.profileRef, speedChange.id, track.id), file=sys.stderr)
-            if speedChange.pos in uniquePos[speedChange.dir]:
-                print("Ignoring duplicate speedChange at %s for track '%s'" %
-                      (speedChange.pos, track.id), file=sys.stderr)
-                continue
-            uniquePos[speedChange.dir].add(speedChange.pos)
             if speedChange.dir == 'both':
                 dirs = ['up', 'down']
             elif speedChange.dir == 'down':
                 dirs = ['down']
             else:
                 dirs = ['up']
+            pos = float(speedChange.pos)
             for d in dirs:
-                validChanges[d].append((float(speedChange.pos), speedChange, categorySpeeds))
+                previous = validChanges[d].get(pos)
+                if (previous is None or
+                    (speedChange.vMax != "end" and
+                     (previous[0].vMax == "end" or float(speedChange.vMax) < float(previous[0].vMax)))):
+                    validChanges[d][pos] = (speedChange, categorySpeeds)
 
         for d, changes in validChanges.items():
             speeds = []
             startPos = beginPos if d == 'up' else endPos
             # a first speedChange behind the track start leaves the upstream speed valid before it
-            startsWithoutSpeed = min(abs(c[0] - startPos) for c in changes) > 0 if changes else False
+            startsWithoutSpeed = min(abs(pos - startPos) for pos in changes) > 0 if changes else False
             # process in driving direction
-            for pos, speedChange, categorySpeeds in sorted(changes, key=lambda c: c[0], reverse=(d == 'down')):
+            for pos, (speedChange, categorySpeeds) in sorted(changes.items(), reverse=(d == 'down')):
                 if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
                     speed = getCategorySpeed(options, categorySpeeds)
                 elif speedChange.vMax == "end" or float(speedChange.vMax) >= 999:
@@ -1082,6 +1083,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
 
             if signal.type is not None:
                 coordAttrs = poiAttrs
+                lateralAttr = ""
                 coord = getCoordinate(signal, options.scale, useGeo, trackOffset, vis)
                 if coord is None:
                     if lastSplit is not None:
@@ -1089,12 +1091,18 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                     else:
                         coord = ("%s_0" % track.id, pos - beginPos)
                     coordAttrs = ('lane', 'pos')
+                    if signal.dir in ("up", "down"):
+                        lateralAttr = ' posLat="%s"' % (-0.7 if signal.dir == "up" else 0.7)
+                else:
+                    coord = offsetTrackEquipment(coord, pos * (options.scale if vis is not None else 1),
+                                                 posCoords, signal.dir, useGeo)
 
-                fpoi.write('    <poi id="%s" %s="%s" %s="%s" type="signal:%s" %s>\n' %
-                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], signal.type,
+                fpoi.write('    <poi id="%s" %s="%s" %s="%s"%s type="signal:%s" %s>\n' %
+                           (signal.id, coordAttrs[0], coord[0], coordAttrs[1], coord[1], lateralAttr, signal.type,
                             markerStyle("signal:" + signal.type)))
                 writeParam(fpoi, "description", signal.description)
                 writeParam(fpoi, "name", signal.name)
+                writeParam(fpoi, "dir", signal.dir or "unknown")
                 fpoi.write('    </poi>\n')
 
     # split at road crossings
@@ -1381,6 +1389,9 @@ def getGeoTrackShape(track, posCoords, geoMappings):
 
 
 def getTrackEquipment(track):
+    if track.trackTopology and track.trackTopology[0].crossSections:
+        for crossSection in track.trackTopology[0].crossSections[0].crossSection or []:
+            yield "crossSection", crossSection
     if track.trackElements and track.trackElements[0].tunnels:
         for tunnel in track.trackElements[0].tunnels[0].tunnel or []:
             yield "tunnel", tunnel
@@ -1394,6 +1405,28 @@ def getTrackEquipment(track):
             if collection:
                 for element in getattr(collection[0], kind) or []:
                     yield kind, element
+
+
+def offsetTrackEquipment(coord, pos, posCoords, direction, useGeo):
+    if direction not in ("up", "down"):
+        return coord
+    segment = None
+    for (_, start), (endPos, end) in zip(posCoords, posCoords[1:]):
+        if start != end:
+            segment = start, end
+            if pos < endPos:
+                break
+    if segment is None:
+        return coord
+    start, end = segment
+    sign = 1 if direction == "up" else -1
+    if useGeo:
+        geod = pyproj.Geod(ellps="WGS84")
+        azimuth = geod.inv(start[0], start[1], end[0], end[1])[0]
+        return geod.fwd(coord[0], coord[1], azimuth + sign * 90, 0.7)[:2]
+    length = euclidean(start, end)
+    return (coord[0] + sign * 0.7 * (end[1] - start[1]) / length,
+            coord[1] - sign * 0.7 * (end[0] - start[0]) / length)
 
 
 def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale):
@@ -1432,16 +1465,17 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        params = [('trainLength', getattr(element, "trainLength", None))] if kind == "stopPost" else []
-        if any(value is not None for _, value in params):
-            fpoi.write('    <poi %s %s="%s" %s="%s" %s%s>\n' %
-                       (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
-            for key, value in params:
-                writeParam(fpoi, key, value)
+        directional = kind in ("balise", "trackCircuitBorder", "derailer", "stopPost")
+        if directional:
+            coord = offsetTrackEquipment(coord, pos, posCoords, element.dir, useGeo)
+        fpoi.write('    <poi %s %s="%s" %s="%s" %s%s%s\n' %
+                   (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name,
+                    ">" if directional else "/>"))
+        if directional:
+            writeParam(fpoi, "dir", element.dir or "unknown")
+            if kind == "stopPost":
+                writeParam(fpoi, "trainLength", getattr(element, "trainLength", None))
             fpoi.write('    </poi>\n')
-        else:
-            fpoi.write('    <poi %s %s="%s" %s="%s" %s%s/>\n' %
-                       (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name))
 
 
 def formatSpeed(speed):
@@ -1521,6 +1555,31 @@ def getStopPositions(options, track, direction, endPos):
     else:
         return track.length - endPos + shift
 
+def writeLineTAZs(options, origTrack):
+    lines = defaultdict(set)
+    for infile in options.infile:
+        for group in parse(infile, 'trackGroups', ignoreXmlns=True):
+            for line in group.line or []:
+                if line.id:
+                    lines[line.id].update(ref.ref for ref in line.trackRef or [] if ref.ref)
+    if not lines:
+        return
+
+    trackEdges = defaultdict(set)
+    for edge in parse(options.net, 'edge'):
+        track = origTrack.get(edge.id)
+        if track is not None:
+            trackEdges[track].add(edge.id)
+
+    with sumolib.openz(options.lines_taz, 'w') as fout:
+        sumolib.writeXMLHeader(fout, root="additional", options=options)
+        for index, (line, tracks) in enumerate(sorted(lines.items())):
+            edges = set().union(*(trackEdges[track] for track in tracks))
+            if edges:
+                color = ','.join(str(round(c * 255)) for c in colorsys.hsv_to_rgb(index / len(lines), 0.8, 1))
+                fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
+                           (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
+        fout.write("</additional>\n")
 
 def main(options):
 
@@ -2148,6 +2207,7 @@ def main(options):
             subprocess.call(args2 + ["-n", nodePatch])
     else:
         subprocess.call(args2)
+    writeLineTAZs(options, origTrack)
 
     if options.detectors:
         with sumolib.openz(options.det, 'w') as fdet:
@@ -2170,7 +2230,8 @@ def main(options):
         subprocess.call([SUMO, '-C', options.sumocfg,
                          '-n', options.net,
                          '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
+                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else [])
+                                        + ([options.taz] if options.taz else []))])
 
     return True
 
