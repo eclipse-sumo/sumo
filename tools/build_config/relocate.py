@@ -62,7 +62,8 @@ def relink_macos(binary, data_libs):
             name = os.path.basename(lib)
             if not os.path.exists(os.path.join(data_libs, name)):
                 sys.exit("Missing shared lib %s for %s." % (name, binary))
-            set_install_name(binary, dependers[binary], "@loader_path/../sumo_data/.libs/" + name)
+            set_install_name(binary, dependers[binary], "@loader_path/../sumo_data/.libs/" + name,
+                             ad_hoc_sign=False)
 
 
 def fix_links_and_strip(binaries, lib_dir_prefix, up_levels=1):
@@ -76,7 +77,7 @@ def fix_links_and_strip(binaries, lib_dir_prefix, up_levels=1):
         for bin in binaries:
             for lib in get_install_names(bin):
                 if lib.startswith(("@loader_path/.dylibs", "@loader_path/../.dylibs")):
-                    set_install_name(bin, lib, lib.replace(".dylibs", "../sumo_data/.libs"))
+                    set_install_name(bin, lib, lib.replace(".dylibs", "../sumo_data/.libs"), ad_hoc_sign=False)
         lib_dir = os.path.join(lib_dir_prefix, ".dylibs")
         subprocess.check_call(["strip", "-S", "-x"] + binaries + glob.glob(lib_dir + "/*"))
         subprocess.check_call(["codesign", "--force", "--sign", "-"] + binaries + glob.glob(lib_dir + "/*"))
