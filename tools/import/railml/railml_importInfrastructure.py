@@ -219,7 +219,7 @@ def getLonLat(geoCoord):
 
 
 def writeCoord(coord):
-    return ','.join(map(str, coord))
+    return '%.9g,%.9g' % coord if len(coord) == 2 else '%.9g,%.9g,%.9g' % coord
 
 
 def getClosest(posCoords, coord, pos2):
@@ -1135,8 +1135,8 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
 
                 nodeA = "%s_sideA" % levelCrossing.id
                 nodeB = "%s_sideB" % levelCrossing.id
-                fnod.write('    <node id="%s" x="%s" y="%s"/>\n' % (nodeA, rotVec1[0], rotVec1[1]))
-                fnod.write('    <node id="%s" x="%s" y="%s"/>\n' % (nodeB, rotVec2[0], rotVec2[1]))
+                fnod.write('    <node id="%s" x="%.9g" y="%.9g"/>\n' % (nodeA, rotVec1[0], rotVec1[1]))
+                fnod.write('    <node id="%s" x="%.9g" y="%.9g"/>\n' % (nodeB, rotVec2[0], rotVec2[1]))
 
                 if levelCrossing.id in crossingIds:
                     if not hadWarning:
@@ -2183,12 +2183,12 @@ def main(options):
                 coord = allSplits.get(nodeID, coord)
                 if coord is None:
                     continue
-            shape = ' z="%s"' % coord[2] if len(coord) == 3 else ''
+            shape = ' z="%.9g"' % coord[2] if len(coord) == 3 else ''
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
-                shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
+                shape = ' shape="%s %s"' % (writeCoord(coord), writeCoord(coord))
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
-            fnod.write('    <node id="%s" x="%s" y="%s"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
+            fnod.write('    <node id="%s" x="%.9g" y="%.9g"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,
