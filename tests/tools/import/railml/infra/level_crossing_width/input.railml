@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="rail" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="railBegin" pos="0" absPos="0"><bufferStop id="bufferBegin"/></trackBegin>
+                    <trackEnd id="railEnd" pos="300" absPos="300"><bufferStop id="bufferEnd"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <levelCrossings>
+                        <levelCrossing id="wide" pos="80" absPos="80" roadWidth="10" angle="30"/>
+                        <levelCrossing id="default" pos="150" absPos="150"/>
+                        <levelCrossing id="merged" pos="220" absPos="220" roadWidth="7"/>
+                    </levelCrossings>
+                    <speedChanges>
+                        <speedChange id="speed" pos="220" dir="up" vMax="72"/>
+                        <speedChange id="speedDown" pos="220" dir="down" vMax="54"/>
+                    </speedChanges>
+                </trackElements>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>
