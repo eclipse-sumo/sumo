@@ -123,7 +123,7 @@ jobs:
       - name: Building wheel eclipse-sumo
         uses: pypa/cibuildwheel@v4.4.0
         env:
-          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache
+          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
@@ -158,7 +158,7 @@ jobs:
       - name: Building wheel libsumo
         uses: pypa/cibuildwheel@v4.4.0
         env:
-          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache
+          CIBW_ENVIRONMENT_LINUX: CCACHE_DIR=/host/home/runner/work/sumo/sumo/.ccache LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
