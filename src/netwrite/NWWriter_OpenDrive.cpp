@@ -448,7 +448,7 @@ NWWriter_OpenDrive::writeInternalEdge(OutputDevice& device, OutputDevice& juncti
     fallBackShape.push_back(endShape.front());
     const bool turnaround = inEdge->isTurningDirectionAt(outEdge);
     bool ok = true;
-    PositionVector init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh);
+    PositionVector init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh, 0, OptionsCont::getOptions().getFloat("junctions.curve-scale"));
     if (init.size() == 0) {
         length = fallBackShape.length2D();
         // problem with turnarounds is known, method currently returns 'ok' (#2539)
@@ -459,7 +459,7 @@ NWWriter_OpenDrive::writeInternalEdge(OutputDevice& device, OutputDevice& juncti
             // side as reference line and shift
             begShape = getOuterLaneBorder(inEdge, cLeft.fromLane);
             endShape = getOuterLaneBorder(outEdge, cLeft.toLane);
-            init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh);
+            init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh, 0, OptionsCont::getOptions().getFloat("junctions.curve-scale"));
             if (init.size() != 0) {
                 length = init.bezier(12).length2D();
                 laneOffset = outEdge->getLaneWidth(cLeft.toLane);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-01-07 09:56:03 by Eclipse SUMO netconvert Version v1_21_0+1697-7fb9a6a7246
+<!-- generated on 2026-12-22T20:27:17.901924+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -42,7 +42,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":A0_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="0.00,21.60 -1.20,20.80 -1.60,20.00 -1.20,19.20 0.00,18.40"/>
     </edge>
     <edge id=":A0_w0" function="walkingarea">
-        <lane id=":A0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.00,16.80 0.00,14.80 0.00,25.20 0.00,23.20"/>
+        <lane id=":A0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.00,14.80 0.00,25.20 -2.00,25.20 -2.00,14.80"/>
     </edge>
     <edge id=":B0_0" function="internal">
         <lane id=":B0_0_0" index="0" disallow="pedestrian" speed="13.89" length="4.00" shape="102.00,21.60 98.00,21.60"/>
@@ -63,34 +63,34 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C0_0_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="207.20,21.60 192.80,21.60"/>
     </edge>
     <edge id=":C0_1" function="internal">
-        <lane id=":C0_1_0" index="0" disallow="pedestrian" speed="8.00" length="4.07" shape="207.20,21.60 203.35,21.05 203.20,20.96"/>
+        <lane id=":C0_1_0" index="0" disallow="pedestrian" speed="8.03" length="4.21" shape="207.20,21.60 203.26,21.08 203.06,20.96"/>
     </edge>
     <edge id=":C0_2" function="internal">
         <lane id=":C0_2_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="207.20,21.60 206.00,20.80"/>
     </edge>
     <edge id=":C0_9" function="internal">
-        <lane id=":C0_9_0" index="0" disallow="pedestrian" speed="8.00" length="10.13" shape="203.20,20.96 200.60,19.40 198.95,16.65 198.40,12.80"/>
+        <lane id=":C0_9_0" index="0" disallow="pedestrian" speed="8.03" length="10.08" shape="203.06,20.96 200.52,19.48 198.92,16.74 198.40,12.80"/>
     </edge>
     <edge id=":C0_10" function="internal">
         <lane id=":C0_10_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="206.00,20.80 205.60,20.00 206.00,19.20 207.20,18.40"/>
     </edge>
     <edge id=":C0_3" function="internal">
-        <lane id=":C0_3_0" index="0" disallow="pedestrian" speed="6.51" length="4.75" shape="201.60,12.80 201.95,15.25 203.00,17.00 203.20,17.12"/>
+        <lane id=":C0_3_0" index="0" disallow="pedestrian" speed="6.53" length="4.84" shape="201.60,12.80 201.93,15.31 202.95,17.05 203.20,17.20"/>
     </edge>
     <edge id=":C0_4" function="internal">
-        <lane id=":C0_4_0" index="0" disallow="pedestrian" speed="8.00" length="10.13" shape="201.60,12.80 201.05,16.65 199.40,19.40 196.80,20.96"/>
+        <lane id=":C0_4_0" index="0" disallow="pedestrian" speed="8.03" length="10.32" shape="201.60,12.80 201.08,16.74 199.48,19.48 196.74,21.08"/>
     </edge>
     <edge id=":C0_5" function="internal">
         <lane id=":C0_5_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="201.60,12.80 200.80,14.00 200.00,14.40 199.20,14.00 198.40,12.80"/>
     </edge>
     <edge id=":C0_11" function="internal">
-        <lane id=":C0_11_0" index="0" disallow="pedestrian" speed="6.51" length="4.28" shape="203.20,17.12 204.75,18.05 207.20,18.40"/>
+        <lane id=":C0_11_0" index="0" disallow="pedestrian" speed="6.53" length="4.26" shape="203.20,17.20 204.69,18.07 207.20,18.40"/>
     </edge>
     <edge id=":C0_12" function="internal">
-        <lane id=":C0_12_0" index="0" disallow="pedestrian" speed="8.00" length="4.06" shape="196.80,20.96 196.65,21.05 192.80,21.60"/>
+        <lane id=":C0_12_0" index="0" disallow="pedestrian" speed="8.03" length="3.97" shape="196.74,21.08 192.80,21.60"/>
     </edge>
     <edge id=":C0_6" function="internal">
-        <lane id=":C0_6_0" index="0" disallow="pedestrian" speed="6.51" length="4.75" shape="192.80,18.40 195.25,18.05 197.00,17.00 197.12,16.80"/>
+        <lane id=":C0_6_0" index="0" disallow="pedestrian" speed="6.53" length="4.84" shape="192.80,18.40 195.31,18.07 197.05,17.05 197.20,16.80"/>
     </edge>
     <edge id=":C0_7" function="internal">
         <lane id=":C0_7_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="192.80,18.40 207.20,18.40"/>
@@ -99,7 +99,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C0_8_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="192.80,18.40 194.00,19.20"/>
     </edge>
     <edge id=":C0_13" function="internal">
-        <lane id=":C0_13_0" index="0" disallow="pedestrian" speed="6.51" length="4.28" shape="197.12,16.80 198.05,15.25 198.40,12.80"/>
+        <lane id=":C0_13_0" index="0" disallow="pedestrian" speed="6.53" length="4.26" shape="197.20,16.80 198.07,15.31 198.40,12.80"/>
     </edge>
     <edge id=":C0_14" function="internal">
         <lane id=":C0_14_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="194.00,19.20 194.40,20.00 194.00,20.80 192.80,21.60"/>
@@ -141,7 +141,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":E0_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="400.00,18.40 401.20,19.20 401.60,20.00 401.20,20.80 400.00,21.60"/>
     </edge>
     <edge id=":E0_w0" function="walkingarea">
-        <lane id=":E0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="400.00,23.20 400.00,25.20 400.00,14.80 400.00,16.80"/>
+        <lane id=":E0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="400.00,25.20 400.00,14.80 402.00,14.80 402.00,25.20"/>
     </edge>
     <edge id=":bottom2_0" function="internal">
         <lane id=":bottom2_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="198.40,0.00 199.20,-1.20 200.00,-1.60 200.80,-1.20 201.60,0.00"/>
@@ -239,11 +239,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":C0_9_0" type="internal" x="203.20" y="20.96" incLanes=":C0_1_0 B0C0_1" intLanes=":C0_4_0 :C0_5_0 :C0_6_0 :C0_7_0 :C0_c0_0 :C0_c1_0"/>
+    <junction id=":C0_9_0" type="internal" x="203.06" y="20.96" incLanes=":C0_1_0 B0C0_1" intLanes=":C0_4_0 :C0_5_0 :C0_6_0 :C0_7_0 :C0_c0_0 :C0_c1_0"/>
     <junction id=":C0_10_0" type="internal" x="206.00" y="20.80" incLanes=":C0_2_0 B0C0_1 bottom2C0_1" intLanes=":C0_3_0 :C0_7_0 :C0_c0_0 :C0_c0_0"/>
-    <junction id=":C0_11_0" type="internal" x="203.20" y="17.12" incLanes=":C0_3_0" intLanes=":C0_2_0 :C0_7_0 :C0_c0_0 :C0_c1_0"/>
-    <junction id=":C0_12_0" type="internal" x="196.80" y="20.96" incLanes=":C0_4_0" intLanes=":C0_0_0 :C0_1_0 :C0_7_0 :C0_8_0 :C0_c1_0 :C0_c2_0"/>
-    <junction id=":C0_13_0" type="internal" x="197.12" y="16.80" incLanes=":C0_6_0" intLanes=":C0_1_0 :C0_5_0 :C0_c1_0 :C0_c2_0"/>
+    <junction id=":C0_11_0" type="internal" x="203.20" y="17.20" incLanes=":C0_3_0" intLanes=":C0_2_0 :C0_7_0 :C0_c0_0 :C0_c1_0"/>
+    <junction id=":C0_12_0" type="internal" x="196.74" y="21.08" incLanes=":C0_4_0" intLanes=":C0_0_0 :C0_1_0 :C0_7_0 :C0_8_0 :C0_c1_0 :C0_c2_0"/>
+    <junction id=":C0_13_0" type="internal" x="197.20" y="16.80" incLanes=":C0_6_0" intLanes=":C0_1_0 :C0_5_0 :C0_c1_0 :C0_c2_0"/>
     <junction id=":C0_14_0" type="internal" x="194.00" y="19.20" incLanes=":C0_8_0 D0C0_1 bottom2C0_1" intLanes=":C0_0_0 :C0_4_0 :C0_c2_0 :C0_c2_0"/>
 
     <connection from="A0B0" to="B0C0" fromLane="1" toLane="1" via=":B0_1_0" tl="aow" linkIndex="1" dir="s" state="o"/>

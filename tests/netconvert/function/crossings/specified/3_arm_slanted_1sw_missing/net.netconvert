@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T14:50:39.267501+01:00 by Eclipse SUMO netconvert v1_27_1+0586-eedfd8e7fd0
+<!-- generated on 2026-12-22T20:27:30.381778+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,15 +35,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="273.42,-295.82" convBoundary="0.00,0.00,158.84,267.90" origBoundary="-882.72,-1528.66,912.78,899.36" projParameter="!"/>
 
     <edge id=":1092_0" function="internal">
-        <lane id=":1092_0_0" index="0" allow="passenger" speed="6.45" length="3.12" shape="45.72,142.85 44.82,144.68 44.70,145.75"/>
-        <lane id=":1092_0_1" index="1" allow="passenger" speed="7.97" length="7.97" shape="43.08,141.05 41.63,143.96 41.33,146.75 41.90,148.58"/>
+        <lane id=":1092_0_0" index="0" allow="passenger" speed="6.48" length="3.28" shape="45.72,142.85 44.73,144.74 44.58,145.88"/>
+        <lane id=":1092_0_1" index="1" allow="passenger" speed="8.02" length="8.16" shape="43.08,141.05 41.49,144.06 41.13,146.77 41.78,148.70"/>
     </edge>
     <edge id=":1092_2" function="internal">
-        <lane id=":1092_2_0" index="0" allow="passenger" speed="6.85" length="15.82" shape="40.43,139.25 37.40,142.60 34.79,143.11 32.59,140.79 30.81,135.64"/>
+        <lane id=":1092_2_0" index="0" allow="passenger" speed="6.26" length="12.94" shape="40.43,139.25 38.07,141.04 35.19,140.95 32.54,139.11 30.81,135.64"/>
     </edge>
     <edge id=":1092_3" function="internal">
-        <lane id=":1092_3_0" index="0" allow="passenger" speed="6.45" length="4.48" shape="44.70,145.75 44.63,146.43 45.15,148.12 46.39,149.73"/>
-        <lane id=":1092_3_1" index="1" allow="passenger" speed="7.97" length="4.13" shape="41.90,148.58 42.16,149.43 44.14,152.01"/>
+        <lane id=":1092_3_0" index="0" allow="passenger" speed="6.48" length="4.42" shape="44.58,145.88 44.50,146.44 45.05,148.07 46.39,149.73"/>
+        <lane id=":1092_3_1" index="1" allow="passenger" speed="8.02" length="4.10" shape="41.78,148.70 42.01,149.36 44.14,152.01"/>
     </edge>
     <edge id=":1092_c0" function="crossing" crossingEdges="1342">
         <lane id=":1092_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="46.09,147.19 41.59,151.73" outlineShape="47.51,148.60 43.01,153.14 42.94,153.21 43.01,153.14 40.04,150.46 40.17,150.33 44.67,145.78 46.56,144.62 46.31,145.45 46.27,146.27 46.46,147.07 46.88,147.84"/>
@@ -81,8 +81,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="1198" type="dead_end" x="0.00" y="0.00" incLanes="1343_0 1343_1" intLanes="" shape="-5.06,1.21 0.00,0.00"/>
 
-    <junction id=":1092_3_0" type="internal" x="44.70" y="145.75" incLanes=":1092_0_0" intLanes=":1092_c0_0"/>
-    <junction id=":1092_3_1" type="internal" x="41.90" y="148.58" incLanes=":1092_0_1" intLanes=":1092_c0_0"/>
+    <junction id=":1092_3_0" type="internal" x="44.58" y="145.88" incLanes=":1092_0_0" intLanes=":1092_c0_0"/>
+    <junction id=":1092_3_1" type="internal" x="41.78" y="148.70" incLanes=":1092_0_1" intLanes=":1092_c0_0"/>
 
     <connection from="1093" to="1342" fromLane="1" toLane="1" via=":1092_0_0" dir="r" state="m"/>
     <connection from="1093" to="1342" fromLane="2" toLane="2" via=":1092_0_1" dir="r" state="m"/>

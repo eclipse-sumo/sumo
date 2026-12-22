@@ -109,17 +109,32 @@ MSRoutingEngine::initWeightUpdate(SUMOTime lastAdaptation) {
         myAdaptationWeight = oc.getFloat("device.rerouting.adaptation-weight");
         const SUMOTime period = string2time(oc.getString("device.rerouting.period"));
         if (myAdaptationWeight < 1. && myAdaptationInterval > 0) {
-            SUMOTime nextAdaptation = -1;
-            if (lastAdaptation >= 0) {
-                nextAdaptation = lastAdaptation + myAdaptationInterval;
-            }
-            myEdgeWeightSettingCommand = new StaticCommand<MSRoutingEngine>(&MSRoutingEngine::adaptEdgeEfforts);
-            MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(myEdgeWeightSettingCommand, nextAdaptation);
+            scheduleWeightUpdate(lastAdaptation);
         } else if (period > 0) {
             WRITE_WARNING(TL("Rerouting is useless if the edge weights do not get updated!"));
         }
         OptionsCont::createDeviceByOption("device.rerouting.output", "weights", "meandata_file.xsd");
+    } else if (lastAdaptation >= 0 && myAdaptationWeight < 1. && myAdaptationInterval > 0) {
+        // Loading a state: the vehicles (and their routing devices) are parsed
+        // before the routingEngine element, so the update may already be
+        // scheduled for the load time. Restore the phase of the saved run.
+        // (When reloading into a running simulation, the update was deleted with the cleared events.)
+        if (myEdgeWeightSettingCommand != nullptr) {
+            static_cast<StaticCommand<MSRoutingEngine>*>(myEdgeWeightSettingCommand)->deschedule();
+        }
+        scheduleWeightUpdate(lastAdaptation);
     }
+}
+
+
+void
+MSRoutingEngine::scheduleWeightUpdate(SUMOTime lastAdaptation) {
+    SUMOTime nextAdaptation = -1;
+    if (lastAdaptation >= 0) {
+        nextAdaptation = lastAdaptation + myAdaptationInterval;
+    }
+    myEdgeWeightSettingCommand = new StaticCommand<MSRoutingEngine>(&MSRoutingEngine::adaptEdgeEfforts);
+    MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(myEdgeWeightSettingCommand, nextAdaptation);
 }
 
 
@@ -428,6 +443,25 @@ MSRoutingEngine::buildCCHRefVehicle(const MSVehicleType* type, int slot) {
     }
     return new MSVehicle(pars, route, const_cast<MSVehicleType*>(type),
                          type->getSpeedFactor().getParameter(0));
+}
+
+
+void
+MSRoutingEngine::applyTimePenalty(const MSEdge* e) {
+    const int id = e->getNumericalID();
+    if (MSGlobals::gUseMesoSim && !e->isDelayed() && id < (int)myEdgeSpeeds.size()) {
+        // edges without vehicles are not adapted, but in meso their speed includes the penalty
+        myEdgeSpeeds[id] = e->getMeanSpeed();
+        if (myAdaptationSteps > 0) {
+            myPastEdgeSpeeds[id].assign(myAdaptationSteps, myEdgeSpeeds[id]);
+        }
+        if (id < (int)myEdgeBikeSpeeds.size()) {
+            myEdgeBikeSpeeds[id] = myEdgeSpeeds[id];
+            if (myAdaptationSteps > 0) {
+                myPastEdgeBikeSpeeds[id].assign(myAdaptationSteps, myEdgeSpeeds[id]);
+            }
+        }
+    }
 }
 
 

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T14:18:16.066432+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <edge-files value="out.tunnel.edg.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <edge_removal>
+        <remove-edges.explicit value="-tr.170,tr.200"/>
+    </edge_removal>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="100.00,0.00,500.00,0.00" origBoundary="100.00,0.00,500.00,0.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="500.00,0.00 500.00,0.00"/>
+    </edge>
+    <edge id=":s1_0" function="internal" bidi=":s1_1">
+        <lane id=":s1_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="180.00,0.00 180.00,0.00"/>
+    </edge>
+    <edge id=":s1_1" function="internal" bidi=":s1_0">
+        <lane id=":s1_1_0" index="0" allow="rail" speed="12.50" length="0.10" shape="180.00,0.00 180.00,0.00"/>
+    </edge>
+    <edge id=":s2_0" function="internal" bidi=":s2_1">
+        <lane id=":s2_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="260.00,0.00 260.00,0.00"/>
+    </edge>
+    <edge id=":s2_1" function="internal" bidi=":s2_0">
+        <lane id=":s2_1_0" index="0" allow="rail" speed="12.50" length="0.10" shape="260.00,0.00 260.00,0.00"/>
+    </edge>
+    <edge id=":s3_0" function="internal" bidi=":s3_1">
+        <lane id=":s3_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="360.00,0.00 360.00,0.00"/>
+    </edge>
+    <edge id=":s3_1" function="internal" bidi=":s3_0">
+        <lane id=":s3_1_0" index="0" allow="rail" speed="15.28" length="0.10" shape="360.00,0.00 360.00,0.00"/>
+    </edge>
+    <edge id=":s4_0" function="internal" bidi=":s4_1">
+        <lane id=":s4_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="420.00,0.00 420.00,0.00"/>
+    </edge>
+    <edge id=":s4_1" function="internal" bidi=":s4_0">
+        <lane id=":s4_1_0" index="0" allow="rail" speed="18.05" length="0.10" shape="420.00,0.00 420.00,0.00"/>
+    </edge>
+
+    <edge id="-tr" from="end" to="s4" priority="-1" type="None" routingType="0" length="79.90" bidi="tr.320" distance="-500.00">
+        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="79.90" shape="500.00,0.00 420.00,0.00"/>
+    </edge>
+    <edge id="-tr.140" from="s3" to="tr_closed0_to" priority="-1" type="None" routingType="0" length="29.90" bidi="tr.230" distance="-360.00">
+        <lane id="-tr.140_0" index="0" allow="rail" speed="13.89" length="29.90" shape="360.00,0.00 330.00,0.00"/>
+        <param key="tunnel" value="t2"/>
+    </edge>
+    <edge id="-tr.200" from="tr_closed0_from" to="s2" priority="-1" type="None" routingType="0" length="39.90" bidi="tr.160" distance="-300.00">
+        <lane id="-tr.200_0" index="0" allow="rail" speed="13.89" length="39.90" shape="300.00,0.00 260.00,0.00"/>
+        <param key="tunnel" value="t1 t2"/>
+    </edge>
+    <edge id="-tr.240" from="s2" to="s1" priority="-1" type="None" routingType="0" length="79.90" bidi="tr.80" distance="-260.00">
+        <lane id="-tr.240_0" index="0" allow="rail" speed="13.89" length="79.90" shape="260.00,0.00 180.00,0.00"/>
+        <param key="tunnel" value="t1"/>
+    </edge>
+    <edge id="-tr.320" from="s1" to="begin" priority="-1" type="None" routingType="0" length="79.90" bidi="tr" distance="-180.00">
+        <lane id="-tr.320_0" index="0" allow="rail" speed="13.89" length="79.90" shape="180.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="-tr.80" from="s4" to="s3" priority="-1" type="None" routingType="0" length="59.90" bidi="tr.260" distance="-420.00">
+        <lane id="-tr.80_0" index="0" allow="rail" speed="13.89" length="59.90" shape="420.00,0.00 360.00,0.00"/>
+    </edge>
+    <edge id="tr" from="begin" to="s1" priority="-1" type="None" routingType="4" length="79.90" bidi="-tr.320" distance="100.00">
+        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="79.90" shape="100.00,0.00 180.00,0.00"/>
+    </edge>
+    <edge id="tr.160" from="s2" to="tr_closed0_from" priority="-1" type="None" routingType="4" length="39.90" bidi="-tr.200" distance="260.00">
+        <lane id="tr.160_0" index="0" allow="rail" speed="13.89" length="39.90" shape="260.00,0.00 300.00,0.00"/>
+        <param key="tunnel" value="t1 t2"/>
+    </edge>
+    <edge id="tr.230" from="tr_closed0_to" to="s3" priority="-1" type="None" routingType="4" length="29.90" bidi="-tr.140" distance="330.00">
+        <lane id="tr.230_0" index="0" allow="rail" speed="13.89" length="29.90" shape="330.00,0.00 360.00,0.00"/>
+        <param key="tunnel" value="t2"/>
+    </edge>
+    <edge id="tr.260" from="s3" to="s4" priority="-1" type="None" routingType="4" length="59.90" bidi="-tr.80" distance="360.00">
+        <lane id="tr.260_0" index="0" allow="rail" speed="16.67" length="59.90" shape="360.00,0.00 420.00,0.00"/>
+    </edge>
+    <edge id="tr.320" from="s4" to="end" priority="-1" type="None" routingType="4" length="79.90" bidi="-tr" distance="420.00">
+        <lane id="tr.320_0" index="0" allow="rail" speed="19.44" length="79.90" shape="420.00,0.00 500.00,0.00"/>
+    </edge>
+    <edge id="tr.80" from="s1" to="s2" priority="-1" type="None" routingType="4" length="79.90" bidi="-tr.240" distance="180.00">
+        <lane id="tr.80_0" index="0" allow="rail" speed="11.11" length="79.90" shape="180.00,0.00 260.00,0.00"/>
+        <param key="tunnel" value="t1"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.320_0" intLanes=":begin_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="500.00" y="0.00" incLanes="tr.320_0" intLanes=":end_0_0" shape="500.00,-1.60 500.00,1.60 500.00,-1.60 500.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="s1" type="priority" x="180.00" y="0.00" incLanes="-tr.240_0 tr_0" intLanes=":s1_0_0 :s1_1_0" shape="180.00,1.60 180.00,-1.60 180.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="s2" type="priority" x="260.00" y="0.00" incLanes="-tr.200_0 tr.80_0" intLanes=":s2_0_0 :s2_1_0" shape="260.00,1.60 260.00,-1.60 260.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="s3" type="priority" x="360.00" y="0.00" incLanes="-tr.80_0 tr.230_0" intLanes=":s3_0_0 :s3_1_0" shape="360.00,1.60 360.00,-1.60 360.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="s4" type="priority" x="420.00" y="0.00" incLanes="-tr_0 tr.260_0" intLanes=":s4_0_0 :s4_1_0" shape="420.00,1.60 420.00,-1.60 420.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="tr_closed0_from" type="dead_end" x="300.00" y="0.00" incLanes="tr.160_0" intLanes="" shape="300.00,-1.60 300.00,1.60 300.00,-1.60 300.00,1.60"/>
+    <junction id="tr_closed0_to" type="dead_end" x="330.00" y="0.00" incLanes="-tr.140_0" intLanes="" shape="330.00,1.60 330.00,-1.60 330.00,1.60 330.00,-1.60"/>
+
+    <connection from="-tr" to="-tr.80" fromLane="0" toLane="0" via=":s4_0_0" dir="s" state="M"/>
+    <connection from="-tr.200" to="-tr.240" fromLane="0" toLane="0" via=":s2_0_0" dir="s" state="M"/>
+    <connection from="-tr.240" to="-tr.320" fromLane="0" toLane="0" via=":s1_0_0" dir="s" state="M"/>
+    <connection from="-tr.320" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-tr.80" to="-tr.140" fromLane="0" toLane="0" via=":s3_0_0" dir="s" state="M"/>
+    <connection from="tr" to="tr.80" fromLane="0" toLane="0" via=":s1_1_0" dir="s" state="M"/>
+    <connection from="tr.230" to="tr.260" fromLane="0" toLane="0" via=":s3_1_0" dir="s" state="M"/>
+    <connection from="tr.260" to="tr.320" fromLane="0" toLane="0" via=":s4_1_0" dir="s" state="M"/>
+    <connection from="tr.320" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="tr.80" to="tr.160" fromLane="0" toLane="0" via=":s2_1_0" dir="s" state="M"/>
+
+    <connection from=":begin_0" to="tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-tr" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":s1_0" to="-tr.320" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s1_1" to="tr.80" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s2_0" to="-tr.240" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s2_1" to="tr.160" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s3_0" to="-tr.140" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s3_1" to="tr.260" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s4_0" to="-tr.80" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":s4_1" to="tr.320" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

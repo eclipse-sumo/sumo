@@ -26,6 +26,7 @@
 #include <vector>
 #include <string>
 #include <functional>
+#include <mutex>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
@@ -35,6 +36,7 @@
 #include <utils/gui/globjects/GLIncludes.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/gui/windows/GUIAppEnum.h>
+#include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/images/GUITexturesHelper.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/div/GLHelper.h>
@@ -54,6 +56,7 @@
 #include <microsim/devices/MSDevice_Transportable.h>
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <microsim/trigger/MSStoppingPlaceRerouter.h>
+#include <gui/dialogs/GUIDialog_VehicleStops.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -89,6 +92,7 @@ FXDEFMAP(GUIBaseVehicle::GUIBaseVehiclePopupMenu) GUIBaseVehiclePopupMenuMap[] =
     FXMAPFUNC(SEL_COMMAND, MID_HIDE_LFLINKITEMS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdHideLFLinkItems),
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_FOES, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowFoes),
     FXMAPFUNC(SEL_COMMAND, MID_SELECT_TRANSPORTED, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdSelectTransported),
+    FXMAPFUNC(SEL_COMMAND, MID_SHOW_STOPS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops),
     FXMAPFUNC(SEL_COMMAND, MID_REMOVE_OBJECT, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdRemoveObject),
     FXMAPFUNC(SEL_COMMAND, MID_TOGGLE_STOP, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdToggleStop),
 };
@@ -253,6 +257,36 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdSelectTransported(FXObject*, FXSel
 }
 
 long
+GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, void*) {
+    std::string vehicleID;
+    std::vector<std::pair<SUMOVehicleParameter::Stop, const char*>> stops;
+    int nPastStops = 0;
+    {
+        std::unique_lock<GUINet> lock(*GUINet::getGUIInstance(), std::try_to_lock);
+        if (!lock) {
+            FXMessageBox::information(myApplication, MBOX_OK, TL("Show Stops"), "%s",
+                                      TL("The simulation is busy. Try again after the current step."));
+            return 1;
+        }
+        const MSBaseVehicle& vehicle = static_cast<GUIBaseVehicle*>(myObject)->getVehicle();
+        vehicleID = vehicle.getID();
+        nPastStops = (int)vehicle.getPastStops().size();
+        stops.reserve(nPastStops + vehicle.getStops().size());
+        for (const auto& stop : vehicle.getPastStops()) {
+            stops.emplace_back(stop, TL("Completed"));
+        }
+        for (const MSStop& stop : vehicle.getStops()) {
+            stops.emplace_back(stop.pars, stop.reached ? TL("Current") : TL("Planned"));
+        }
+    }
+
+    GUIDialog_VehicleStops dialog(myApplication, vehicleID, stops, nPastStops);
+    dialog.open();
+    return 1;
+}
+
+
+long
 GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdRemoveObject(FXObject*, FXSelector, void*) {
     GUIBaseVehicle* baseVeh = static_cast<GUIBaseVehicle*>(myObject);
     MSVehicle* microVeh = dynamic_cast<MSVehicle*>(&baseVeh->myVehicle);
@@ -389,6 +423,11 @@ GUIBaseVehicle::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
     GUIDesigns::buildFXMenuCommand(ret, TL("Select Foes"), nullptr, ret, MID_SHOW_FOES);
     if (myVehicle.getPersons().size() + myVehicle.getContainers().size() > 0) {
         GUIDesigns::buildFXMenuCommand(ret, TL("Select transported"), nullptr, ret, MID_SELECT_TRANSPORTED);
+    }
+
+    FXMenuCommand* showStops = GUIDesigns::buildFXMenuCommand(ret, TL("Show Stops"), GUIIconSubSys::getIcon(GUIIcon::APP_TABLE), ret, MID_SHOW_STOPS);
+    if (myVehicle.getPastStops().size() + myVehicle.getStops().size() == 0) {
+        showStops->disable();
     }
     GUIDesigns::buildFXMenuCommand(ret, myVehicle.isStopped() ? TL("Abort stop") : TL("Stop"), nullptr, ret, MID_TOGGLE_STOP);
     GUIDesigns::buildFXMenuCommand(ret, TL("Remove"), nullptr, ret, MID_REMOVE_OBJECT);
@@ -675,7 +714,7 @@ GUIBaseVehicle::drawGLAdditional(GUISUMOAbstractView* const parent, const GUIVis
     }
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
-    glTranslated(0, 0, getType() - .1); // don't draw on top of other cars
+    glTranslated(0, 0, (double)getType() - .1); // don't draw on top of other cars
     if (hasActiveAddVisualisation(parent, VO_SHOW_BEST_LANES)) {
         drawBestLanes();
     }

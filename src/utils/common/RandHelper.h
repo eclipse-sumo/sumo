@@ -105,7 +105,7 @@ private:
 
 
 //class SumoRNG : public XoShiRo256PlusPlus {
-class SumoRNG : public std::mt19937 {
+class SumoRNG : public std::mt19937 { // NOSONAR S2245 no security critical random numbers here
 public:
     SumoRNG(const std::string& _id) : id(_id) {}
 
