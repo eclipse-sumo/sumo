@@ -46,5 +46,5 @@ also included in this dissertation.
 
 ## Complete Thesis
 
-["iTranSIM - Simulation-based Vehicle Location"](https://www.cs.tcd.ie/publications/tech-reports/reports.07/TCD-CS-2007-56.pdf)
+["iTranSIM - Simulation-based Vehicle Location"](https://www.researchgate.net/publication/224364941_An_Estimation-based_Automatic_Vehicle_Location_System_for_Public_Transport_Vehicles)
 by Tino Morenz

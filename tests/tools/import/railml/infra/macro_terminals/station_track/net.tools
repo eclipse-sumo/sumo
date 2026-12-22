@@ -40,7 +40,7 @@
     <location netOffset="0.00,0.00" convBoundary="-4.00,0.00,754.00,600.00" origBoundary="-4.00,0.00,754.00,600.00" projParameter="!"/>
 
     <edge id=":east_begin_0" function="internal">
-        <lane id=":east_begin_0_0" index="0" allow="rail" speed="506.94" length="6.19" shape="2.92,203.77 1.94,202.12 1.92,200.94 2.86,200.24 4.77,200.00"/>
+        <lane id=":east_begin_0_0" index="0" allow="rail" speed="506.94" length="5.26" shape="2.92,203.77 2.38,202.48 2.58,201.26 3.42,200.36 4.77,200.00"/>
     </edge>
     <edge id=":east_begin_1" function="internal">
         <lane id=":east_begin_1_0" index="0" allow="rail" speed="0.10" length="0.10" shape="4.77,200.00 4.77,200.00"/>
@@ -52,7 +52,7 @@
         <lane id=":platform_begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1.21,600.00 1.21,600.00"/>
     </edge>
     <edge id=":platform_begin_1" function="internal">
-        <lane id=":platform_begin_1_0" index="0" allow="rail" speed="506.94" length="4.14" shape="1.90,596.33 1.14,597.94 0.78,599.08 0.80,599.77 1.21,600.00"/>
+        <lane id=":platform_begin_1_0" index="0" allow="rail" speed="506.94" length="4.25" shape="1.90,596.33 1.19,597.73 0.72,598.90 0.67,599.70 1.21,600.00"/>
     </edge>
     <edge id=":platform_end_0" function="internal">
         <lane id=":platform_end_0_0" index="0" allow="rail" speed="506.94" length="2.36" shape="1.41,600.00 2.08,597.74"/>
@@ -64,19 +64,19 @@
         <lane id=":railml_macro_A_exit_0_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="4.00,0.00 4.00,0.00"/>
     </edge>
     <edge id=":railml_macro_B_entry_0" function="internal">
-        <lane id=":railml_macro_B_entry_0_0" index="0" allow="rail" speed="1000.00" length="6.54" shape="121.28,356.22 119.35,357.87 118.64,359.06 119.15,359.76 120.88,360.00"/>
+        <lane id=":railml_macro_B_entry_0_0" index="0" allow="rail" speed="1000.00" length="4.81" shape="121.28,356.22 120.17,357.44 119.81,358.67 120.08,359.62 120.88,360.00"/>
     </edge>
     <edge id=":railml_macro_B_entry_1" function="internal">
-        <lane id=":railml_macro_B_entry_1_0" index="0" allow="rail" speed="1000.00" length="9.96" shape="111.16,361.73 113.96,360.79 115.92,360.26 117.94,360.05 120.88,360.00"/>
+        <lane id=":railml_macro_B_entry_1_0" index="0" allow="rail" speed="1000.00" length="9.94" shape="111.16,361.73 113.75,360.89 115.94,360.36 118.17,360.08 120.88,360.00"/>
     </edge>
     <edge id=":railml_macro_B_entry_2" function="internal">
-        <lane id=":railml_macro_B_entry_2_0" index="0" allow="rail" speed="1000.00" length="8.98" shape="113.89,364.80 115.20,362.70 116.79,361.20 118.69,360.30 120.88,360.00"/>
+        <lane id=":railml_macro_B_entry_2_0" index="0" allow="rail" speed="1000.00" length="9.11" shape="113.89,364.80 115.15,362.59 116.58,361.10 118.42,360.26 120.88,360.00"/>
     </edge>
     <edge id=":railml_macro_B_exit_0" function="internal">
-        <lane id=":railml_macro_B_exit_0_0" index="0" allow="rail" speed="1000.00" length="5.22" shape="121.08,360.00 122.26,359.76 122.69,359.06 122.36,357.88 121.28,356.23"/>
+        <lane id=":railml_macro_B_exit_0_0" index="0" allow="rail" speed="1000.00" length="4.64" shape="121.08,360.00 121.93,359.67 122.27,358.81 122.06,357.60 121.28,356.23"/>
     </edge>
     <edge id=":railml_macro_B_exit_1" function="internal">
-        <lane id=":railml_macro_B_exit_1_0" index="0" allow="rail" speed="1000.00" length="5.06" shape="121.08,360.00 122.33,360.23 122.95,360.92 122.94,362.06 122.30,363.67"/>
+        <lane id=":railml_macro_B_exit_1_0" index="0" allow="rail" speed="1000.00" length="4.72" shape="121.08,360.00 122.13,360.30 122.70,361.10 122.78,362.27 122.30,363.67"/>
     </edge>
     <edge id=":railml_macro_C_entry_0" function="internal">
         <lane id=":railml_macro_C_entry_0_0" index="0" allow="rail" speed="1000.00" length="0.10" shape="596.00,200.00 596.00,200.00"/>
@@ -100,7 +100,7 @@
         <lane id=":west_begin_1_0" index="0" allow="rail" speed="506.94" length="0.10" shape="0.00,0.00 0.00,0.00"/>
     </edge>
     <edge id=":west_end_0" function="internal">
-        <lane id=":west_end_0_0" index="0" allow="rail" speed="506.94" length="7.42" shape="593.67,0.00 596.12,0.24 597.15,0.94 596.75,2.13 594.92,3.78"/>
+        <lane id=":west_end_0_0" index="0" allow="rail" speed="506.94" length="5.19" shape="593.67,0.00 594.95,0.42 595.67,1.43 595.70,2.68 594.92,3.78"/>
     </edge>
 
     <edge id="-east" from="east_end" to="east_begin" priority="-1" type="mainTrack" routingType="0" length="600.00" bidi="east" distance="-600.00">

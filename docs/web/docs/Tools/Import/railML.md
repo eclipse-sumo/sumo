@@ -69,6 +69,8 @@ The importer uses geographic track mappings when it detects them. For an abstrac
 
 Tunnel polygons preserve `crossSection` and resistance factor attributes as parameters. A `resistanceFactors` child is stored as XML in a parameter of the same name. Network edges overlapping a positive-length tunnel have a `tunnel` parameter listing its IDs, separated by spaces. Tunnel boundaries do not cause additional edge splits.
 
+When multiple infrastructure visualizations are available, the importer warns and uses the first one for the abstract layout. Use `--visualization ID` to select a different visualization. This option is also available in the combined importer.
+
 ### Macroscopic stations
 
 Track terminals that reference the same `macroscopicNode` OCP connect through short synthetic rail edges. The importer respects the terminal's `flowDirection` even when you use `--bidi` for the physical tracks. At a scheduled station without a connected through platform, the importer places a stop on the synthetic station edge. It uses the configured stop length for a station track whose recorded length is zero.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:12 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:31.522840+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -41,10 +41,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ1_0_0" index="0" allow="taxi rail" speed="13.89" length="15.16" shape="210.78,100.00 195.62,100.00"/>
     </edge>
     <edge id=":gneJ1_1" function="internal" bidi=":gneJ1_2">
-        <lane id=":gneJ1_1_0" index="0" allow="taxi rail" speed="13.89" length="14.96" shape="209.64,95.18 206.27,96.88 202.83,98.43 199.29,99.56 195.62,100.00"/>
+        <lane id=":gneJ1_1_0" index="0" allow="taxi rail" speed="13.89" length="15.02" shape="209.64,95.18 205.97,97.12 202.89,98.64 199.68,99.64 195.62,100.00"/>
     </edge>
     <edge id=":gneJ1_2" function="internal" bidi=":gneJ1_1">
-        <lane id=":gneJ1_2_0" index="0" allow="taxi rail" speed="13.89" length="14.96" shape="195.62,100.00 199.29,99.56 202.83,98.43 206.27,96.88 209.64,95.18"/>
+        <lane id=":gneJ1_2_0" index="0" allow="taxi rail" speed="13.89" length="15.02" shape="195.62,100.00 199.68,99.64 202.89,98.64 205.97,97.12 209.64,95.18"/>
     </edge>
     <edge id=":gneJ1_3" function="internal" bidi=":gneJ1_0">
         <lane id=":gneJ1_3_0" index="0" allow="taxi rail" speed="13.89" length="15.16" shape="195.62,100.00 210.78,100.00"/>
