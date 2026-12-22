@@ -1,0 +1,9 @@
+<configuration>
+    <route-file value="None" type="string" help="define the input route file (mandatory)" category="processing"/>
+    <taz-files value="None" type="string" help="define the files to load TAZ (districts); it is mandatory when generating taz-based OD file" category="processing"/>
+    <output-file value="None" type="string" help="define the output filename (mandatory)" category="processing"/>
+    <interval value="None" type="string" help="define the output aggregation interval" category="processing"/>
+    <id value="DEFAULT_VEHTYPE" type="string" help="define the output aggregation interval" category="processing"/>
+    <seed value="42" type="int" help="random seed" category="processing"/>
+    <edge-relations value="False" type="bool" help="generate edgeRelations instead of tazRelations" category="processing"/>
+</configuration>
