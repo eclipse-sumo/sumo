@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- generated on 2026-12-22T19:59:31.859387+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -11,6 +21,7 @@
     </input>
 
     <output>
+        <write-license value="true"/>
         <output-file value="net.net.xml"/>
     </output>
 
@@ -25,6 +36,10 @@
         <no-turnarounds value="true"/>
     </junctions>
 
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
 </netconvertConfiguration>
 -->
 
@@ -33,7 +48,7 @@
     <location netOffset="0.00,0.00" convBoundary="-120.00,-120.00,120.00,0.00" origBoundary="-120.00,0.00,120.00,120.00" projParameter="!"/>
 
     <edge id=":B_0" function="internal">
-        <lane id=":B_0_0" index="0" allow="rail" speed="40.00" length="5.00" shape="-4.70,-1.60 -3.34,-1.79 -2.38,-2.38 -1.79,-3.34 -1.60,-4.70"/>
+        <lane id=":B_0_0" index="0" allow="rail" speed="40.00" length="5.03" shape="-4.70,-1.60 -3.31,-1.78 -2.35,-2.35 -1.78,-3.31 -1.60,-4.70"/>
     </edge>
     <edge id=":B_1" function="internal">
         <lane id=":B_1_0" index="0" allow="rail" speed="5.75" length="6.20" shape="-4.70,-1.60 1.50,-1.60"/>
