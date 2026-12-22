@@ -245,6 +245,12 @@ private:
     /// @brief Stack depth of a discarded transportable, or zero during normal parsing.
     std::size_t myDiscardedTransportableDepth = 0;
 
+    /// @brief Parameter-stack size before the discarded transportable was opened.
+    std::size_t myDiscardedTransportableParamDepth = 0;
+
+    /// @brief Report a disconnected stage and discard its person plan when permitted.
+    void handleDisconnectedPersonPlan(const std::string& message);
+
     /// @brief delete already created MSTransportablePlans if error occurs before handing over responsibility to a MSTransportable.
     void deleteActivePlanAndVehicleParameter();
 
