@@ -25,6 +25,8 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <memory>
+#include <utility>
 #include <utils/common/StringUtils.h>
 #include <utils/common/Translation.h>
 #include <utils/common/iodevices/OutputDevice.h>
@@ -119,15 +121,20 @@ public:
     /// @brief Removes pending handler
     static void cleanupOnEnd();
 
-    /// @brief adds a new error to the list
-    virtual void inform(std::string msg, bool addType = true);
+    /// @brief Report a message unless its warning text matches a configured filter.
+    void inform(std::string msg, bool addType = true);
 
     /// @brief adds a new formatted message
     // variadic function
     template<typename T, typename... Targs>
     void informf(const std::string& format, T value, Targs... Fargs) {
-        if (!aggregationThresholdReached(format)) {
-            inform(StringUtils::format(format, value, Fargs...), true);
+        if (const auto filters = getWarningFilters()) {
+            std::string msg = StringUtils::format(format, value, Fargs...);
+            if (!matchesWarningFilter(*filters, msg) && !aggregationThresholdReached(format)) {
+                emit(std::move(msg), true);
+            }
+        } else if (!aggregationThresholdReached(format)) {
+            emit(StringUtils::format(format, value, Fargs...), true);
         }
     }
 
@@ -173,6 +180,9 @@ public:
         return *this;
     }
 
+    /// @brief Set substrings that suppress warning output.
+    void setWarningFilters(const std::vector<std::string>& filters);
+
     void setAggregationThreshold(const int thresh) {
         myAggregationThreshold = thresh;
     }
@@ -182,6 +192,9 @@ public:
     }
 
 protected:
+
+    /// @brief Send a selected message to its retrievers.
+    virtual void emit(std::string msg, bool addType);
 
     std::string buildProcessIdPrefix() const;
 
@@ -244,8 +257,18 @@ private:
     static bool myAmProcessingProcess;
 
 private:
+    /// @brief Return a snapshot of the filters when handling a warning.
+    std::shared_ptr<const std::vector<std::string>> getWarningFilters() const {
+        return myType == MsgType::MT_WARNING ? std::atomic_load(&myWarningFilters) : nullptr;
+    }
+
+    static bool matchesWarningFilter(const std::vector<std::string>& filters, const std::string& msg);
+
     /// @brief The type of the instance
     MsgType myType;
+
+    /// @brief Keep filter snapshots valid when a GUI reload changes reporting options.
+    std::shared_ptr<const std::vector<std::string>> myWarningFilters;
 
     /// @brief information whether an output occurred at all
     bool myWasInformed;
