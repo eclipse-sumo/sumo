@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-24T11:10:27.477518+01:00 by Eclipse SUMO netconvert v1_26_0+0793-810e0a12553
+<!-- generated on 2026-12-22T20:27:29.373973+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -43,25 +43,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="27.78" length="26.75" shape="108.15,116.86 85.41,130.94"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_1" function="internal">
-        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.85" length="3.28" shape="108.15,116.86 105.05,117.93"/>
+        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.95" length="3.61" shape="108.15,116.86 104.77,118.11"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_7" function="internal">
-        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.85" length="16.88" shape="105.05,117.93 104.09,118.26 99.90,117.60 95.59,114.88 91.16,110.09"/>
+        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.95" length="17.01" shape="104.77,118.11 103.27,118.67 99.08,117.84 95.18,114.83 91.16,110.09"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_2" function="internal">
-        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.57" length="22.69" shape="83.78,128.18 89.74,123.80 92.96,119.33 93.43,114.75 91.16,110.09"/>
+        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.60" length="22.87" shape="83.78,128.18 89.53,124.11 92.94,119.82 93.62,115.19 91.16,110.09"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_3" function="internal">
         <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="27.78" length="26.71" shape="83.78,128.18 106.49,114.13"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_4" function="internal">
-        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.83" length="19.10" shape="97.49,137.81 96.75,132.11 94.49,129.07 90.71,128.68 85.41,130.94"/>
+        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.46" length="17.21" shape="97.49,137.81 96.46,133.31 93.71,130.44 89.83,129.54 85.41,130.94"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_5" function="internal">
-        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="19.45" length="28.70" shape="97.49,137.81 96.95,129.81 95.49,121.68 93.45,114.68 91.16,110.09"/>
+        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="19.45" length="29.16" shape="97.49,137.81 97.54,129.65 97.07,122.91 95.23,116.68 91.16,110.09"/>
     </edge>
     <edge id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_6" function="internal">
-        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="12.77" length="25.61" shape="100.69,137.82 100.17,129.31 100.97,122.53 103.07,117.46 106.49,114.13"/>
+        <lane id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="12.88" length="26.07" shape="100.69,137.82 99.86,130.05 100.01,123.60 101.95,118.33 106.49,114.13"/>
     </edge>
 
     <edge id="-165217827#3" from="cluster_32124393_4012961890_4013037941_4024319740_#1more" to="618066350" priority="11" type="highway.secondary" shape="88.43,127.29 46.43,152.11 20.23,164.06">
@@ -202,7 +202,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="6" response="0001011" foes="0001011" cont="0"/>
     </junction>
 
-    <junction id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_7_0" type="internal" x="105.05" y="117.93" incLanes=":cluster_32124393_4012961890_4013037941_4024319740_#1more_1_0 165217827#3_0" intLanes=":cluster_32124393_4012961890_4013037941_4024319740_#1more_2_0 :cluster_32124393_4012961890_4013037941_4024319740_#1more_3_0 :cluster_32124393_4012961890_4013037941_4024319740_#1more_5_0 :cluster_32124393_4012961890_4013037941_4024319740_#1more_6_0"/>
+    <junction id=":cluster_32124393_4012961890_4013037941_4024319740_#1more_7_0" type="internal" x="104.77" y="118.11" incLanes=":cluster_32124393_4012961890_4013037941_4024319740_#1more_1_0 165217827#3_0" intLanes=":cluster_32124393_4012961890_4013037941_4024319740_#1more_2_0 :cluster_32124393_4012961890_4013037941_4024319740_#1more_3_0 :cluster_32124393_4012961890_4013037941_4024319740_#1more_5_0 :cluster_32124393_4012961890_4013037941_4024319740_#1more_6_0"/>
 
     <connection from="-48680975#1" to="-165217827#3" fromLane="0" toLane="0" via=":cluster_32124393_4012961890_4013037941_4024319740_#1more_0_0" tl="cluster_32124393_4012961890_4013037941_4024319740_#1more" linkIndex="0" dir="s" state="O"/>
     <connection from="-48680975#1" to="330153470#1" fromLane="0" toLane="0" via=":cluster_32124393_4012961890_4013037941_4024319740_#1more_1_0" tl="cluster_32124393_4012961890_4013037941_4024319740_#1more" linkIndex="1" dir="l" state="o"/>

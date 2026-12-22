@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: sumo\n"
 "Report-Msgid-Bugs-To: sumo-dev@eclipse.org\n"
 "POT-Creation-Date: 2026-12-02 16:54+0100\n"
-"PO-Revision-Date: 2026-11-10 18:15+0000\n"
+"PO-Revision-Date: 2026-12-06 15:51+0000\n"
 "Last-Translator: Mirko Barthauer <m-kro@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/eclipse-sumo/"
 "applications/it/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: src/activitygen/AGActivityGen.cpp:46
 msgid "Reading input"
@@ -830,6 +830,8 @@ msgid ""
 "Routing algorithm '%' does not support dynamic edge or lane closures. Use "
 "'dijkstra', 'astar' or 'CCH'."
 msgstr ""
+"L'algoritmo di instradamento '%' non considera archi e corsie chiusi in modo "
+"dinamico. Usa ''dijkstra', 'astar' oppure 'CCH'."
 
 #: src/duarouter/duarouter_main.cpp:279
 msgid ""
@@ -1444,6 +1446,8 @@ msgid ""
 "Vehicle '%' ignores arrivalPos % when driving from edge '%' to edge '%' with "
 "departPos %."
 msgstr ""
+"Il veicolo '%' ignora la posizione di arrivo % sul tragitto tra gli archi % "
+"e % partendo dalla posizione %."
 
 #: src/microsim/MSBaseVehicle.cpp:467
 msgid "Vehicle '%' has no valid route from edge '%' to stop edge '%'."
@@ -2777,6 +2781,8 @@ msgstr "La distanza dal punto di arrivo JuPedSim da accettare (in metri)"
 #: src/microsim/MSFrame.cpp:640
 msgid "The submodel to use in JuPedSim (default: 'CollisionFreeSpeedModel')"
 msgstr ""
+"Il sottomodello da usare in JuPedSim (valore standard "
+"'CollisionFreeSpeedModel')"
 
 #: src/microsim/MSFrame.cpp:642
 msgid "The neighbor repulsion strength of the JuPedSim model"
@@ -2813,7 +2819,7 @@ msgstr ""
 
 #: src/microsim/MSFrame.cpp:657
 msgid "The address to connect to the JuPedSim gRPC server"
-msgstr ""
+msgstr "L'indirizzo per collegarsi al server JuPedSim gRPC"
 
 #: src/microsim/MSFrame.cpp:662
 msgid ""
@@ -2932,6 +2938,8 @@ msgstr "Determina da dove caricare le definizioni PHEMlight"
 #: src/tools/emissionsMap_main.cpp:176
 msgid "Enable fleet age modeling with the given reference year in PHEMlight5"
 msgstr ""
+"Attiva l'invecchiamento della flotta in PHEMlight5 con l'indicazione "
+"dell'anno di riferimento"
 
 #: src/microsim/MSFrame.cpp:751 src/router/ROFrame.cpp:96
 #: src/tools/emissionsDrivingCycle_main.cpp:141

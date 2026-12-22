@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-26T11:33:05.726345+01:00 by Eclipse SUMO netconvert v1_24_0+1017-55edef68438
+<!-- generated on 2026-12-22T20:27:32.606832+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,31 +55,31 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_259404814_9945733960_9945733961_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="4.67" shape="78.03,78.61 78.63,79.92 78.55,80.81 77.79,81.28 76.35,81.33"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_0" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_0_0" index="0" allow="bicycle" speed="6.95" length="8.17" width="1.00" shape="58.79,71.79 55.71,70.43 52.89,70.32 51.08,71.12"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_0_0" index="0" allow="bicycle" speed="6.95" length="8.32" width="1.00" shape="58.79,71.79 55.64,70.34 52.87,70.17 50.98,71.04"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_1" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_1_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="9.75" length="16.77" shape="59.37,70.85 54.21,68.61 49.49,68.52 45.21,70.59 44.09,71.83"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_1_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="9.79" length="16.97" shape="59.37,70.85 54.07,68.46 49.42,68.32 45.24,70.43 44.04,71.80"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_2" function="internal">
         <lane id=":cluster_261705708_8243171049_987195315_9945733967_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="4.67" shape="59.37,70.85 58.76,69.55 58.83,68.65 59.59,68.18 61.03,68.12"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_9" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_9_0" index="0" allow="bicycle" speed="6.95" length="4.15" width="1.00" shape="51.08,71.12 50.32,71.45 48.01,73.83"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_9_0" index="0" allow="bicycle" speed="6.95" length="4.11" width="1.00" shape="50.98,71.04 50.37,71.33 48.01,73.83"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_10" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_10_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="9.75" length="4.04" shape="44.09,71.83 41.37,74.82"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_10_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="9.79" length="4.03" shape="44.04,71.80 41.37,74.82"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_3" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_3_0" index="0" allow="bicycle" speed="6.94" length="7.76" width="1.00" shape="60.81,56.87 58.92,60.00 58.42,62.76 58.88,63.98"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_3_0" index="0" allow="bicycle" speed="6.94" length="7.78" width="1.00" shape="60.81,56.87 58.96,59.90 58.40,62.63 58.87,63.99"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_4" function="internal">
         <lane id=":cluster_261705708_8243171049_987195315_9945733967_4_0" index="0" allow="bicycle" speed="5.56" length="21.25" width="1.00" shape="60.81,56.87 48.01,73.83"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_11" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_11_0" index="0" allow="bicycle" speed="6.94" length="4.31" width="1.00" shape="58.88,63.98 59.32,65.15 61.61,67.18"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_11_0" index="0" allow="bicycle" speed="6.94" length="4.31" width="1.00" shape="58.87,63.99 59.25,65.07 61.61,67.18"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_5" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_5_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="8.39" length="12.90" shape="57.22,54.11 55.18,57.95 55.13,61.56 57.08,64.95 57.89,65.60"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_5_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="8.39" length="12.93" shape="57.22,54.11 55.13,58.08 55.15,61.72 57.16,65.05 57.87,65.62"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_6" function="internal">
         <lane id=":cluster_261705708_8243171049_987195315_9945733967_6_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="26.26" shape="57.22,54.11 41.37,74.82"/>
@@ -87,7 +87,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_261705708_8243171049_987195315_9945733967_6_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="26.26" shape="52.15,50.21 36.08,71.21"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_12" function="internal">
-        <lane id=":cluster_261705708_8243171049_987195315_9945733967_12_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="8.39" length="4.03" shape="57.89,65.60 61.03,68.12"/>
+        <lane id=":cluster_261705708_8243171049_987195315_9945733967_12_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="8.39" length="4.02" shape="57.87,65.62 61.03,68.12"/>
     </edge>
     <edge id=":cluster_261705708_8243171049_987195315_9945733967_c0" function="crossing" crossingEdges="-23925119#3 23925119#3">
         <lane id=":cluster_261705708_8243171049_987195315_9945733967_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="60.17,65.70 56.83,71.16" outlineShape="61.87,66.75 58.53,72.21 56.57,71.23 54.73,70.77 59.17,63.49 59.35,64.18 60.32,65.55"/>
@@ -278,10 +278,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="origId" value="261705708 8243171049 987195315 9945733967"/>
     </junction>
 
-    <junction id=":cluster_261705708_8243171049_987195315_9945733967_9_0" type="internal" x="51.08" y="71.12" incLanes=":cluster_261705708_8243171049_987195315_9945733967_0_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_4_0 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c4_0"/>
-    <junction id=":cluster_261705708_8243171049_987195315_9945733967_10_0" type="internal" x="44.09" y="71.83" incLanes=":cluster_261705708_8243171049_987195315_9945733967_1_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_4_0 :cluster_261705708_8243171049_987195315_9945733967_6_0 :cluster_261705708_8243171049_987195315_9945733967_6_1 :cluster_261705708_8243171049_987195315_9945733967_6_2 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c3_0"/>
-    <junction id=":cluster_261705708_8243171049_987195315_9945733967_11_0" type="internal" x="58.88" y="63.98" incLanes=":cluster_261705708_8243171049_987195315_9945733967_3_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_2_0 :cluster_261705708_8243171049_987195315_9945733967_5_0 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c1_0"/>
-    <junction id=":cluster_261705708_8243171049_987195315_9945733967_12_0" type="internal" x="57.89" y="65.60" incLanes=":cluster_261705708_8243171049_987195315_9945733967_5_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_2_0 :cluster_261705708_8243171049_987195315_9945733967_3_0 :cluster_261705708_8243171049_987195315_9945733967_4_0 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c2_0"/>
+    <junction id=":cluster_261705708_8243171049_987195315_9945733967_9_0" type="internal" x="50.98" y="71.04" incLanes=":cluster_261705708_8243171049_987195315_9945733967_0_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_4_0 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c4_0"/>
+    <junction id=":cluster_261705708_8243171049_987195315_9945733967_10_0" type="internal" x="44.04" y="71.80" incLanes=":cluster_261705708_8243171049_987195315_9945733967_1_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_4_0 :cluster_261705708_8243171049_987195315_9945733967_6_0 :cluster_261705708_8243171049_987195315_9945733967_6_1 :cluster_261705708_8243171049_987195315_9945733967_6_2 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c3_0"/>
+    <junction id=":cluster_261705708_8243171049_987195315_9945733967_11_0" type="internal" x="58.87" y="63.99" incLanes=":cluster_261705708_8243171049_987195315_9945733967_3_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_2_0 :cluster_261705708_8243171049_987195315_9945733967_5_0 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c1_0"/>
+    <junction id=":cluster_261705708_8243171049_987195315_9945733967_12_0" type="internal" x="57.87" y="65.62" incLanes=":cluster_261705708_8243171049_987195315_9945733967_5_0" intLanes=":cluster_261705708_8243171049_987195315_9945733967_2_0 :cluster_261705708_8243171049_987195315_9945733967_3_0 :cluster_261705708_8243171049_987195315_9945733967_4_0 :cluster_261705708_8243171049_987195315_9945733967_c0_0 :cluster_261705708_8243171049_987195315_9945733967_c2_0"/>
 
     <connection from="-23925119#3" to="23925119#3" fromLane="0" toLane="0" via=":cluster_259404814_9945733960_9945733961_0_0" dir="t" state="M"/>
     <connection from="1102336903#0" to="-23925119#3" fromLane="0" toLane="0" via=":cluster_261705708_8243171049_987195315_9945733967_5_0" tl="cluster_261705708_8243171049_987195315_9945733967" linkIndex="5" dir="r" state="o"/>
