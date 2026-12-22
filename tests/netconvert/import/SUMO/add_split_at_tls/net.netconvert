@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:46 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:22.676021+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,19 +28,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -60,7 +54,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":32to41.48_0_0" index="0" speed="13.89" length="0.10" shape="148.55,98.40 148.55,98.40"/>
     </edge>
     <edge id=":n13_0" function="internal">
-        <lane id=":n13_0_0" index="0" speed="13.89" length="9.03" shape="98.40,207.20 98.05,204.75 97.00,203.00 95.25,201.95 92.80,201.60"/>
+        <lane id=":n13_0_0" index="0" speed="13.89" length="9.09" shape="98.40,207.20 98.07,204.69 97.05,202.95 95.31,201.93 92.80,201.60"/>
     </edge>
     <edge id=":n13_1" function="internal">
         <lane id=":n13_1_0" index="0" speed="13.89" length="11.20" shape="98.40,207.20 98.40,196.00"/>
@@ -69,10 +63,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n13_2_0" index="0" speed="13.89" length="11.20" shape="104.00,201.60 92.80,201.60"/>
     </edge>
     <edge id=":n13_3" function="internal">
-        <lane id=":n13_3_0" index="0" speed="13.89" length="9.03" shape="104.00,201.60 101.55,201.25 99.80,200.20 98.75,198.45 98.40,196.00"/>
+        <lane id=":n13_3_0" index="0" speed="13.89" length="9.09" shape="104.00,201.60 101.49,201.27 99.75,200.25 98.73,198.51 98.40,196.00"/>
     </edge>
     <edge id=":n22_0" function="internal">
-        <lane id=":n22_0_0" index="0" speed="13.89" length="9.03" shape="207.20,201.60 204.75,201.95 203.00,203.00 201.95,204.75 201.60,207.20"/>
+        <lane id=":n22_0_0" index="0" speed="13.89" length="9.09" shape="207.20,201.60 204.69,201.93 202.95,202.95 201.93,204.69 201.60,207.20"/>
     </edge>
     <edge id=":n22_1" function="internal">
         <lane id=":n22_1_0" index="0" speed="13.89" length="11.20" shape="207.20,201.60 196.00,201.60"/>
@@ -81,28 +75,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n22_2_0" index="0" speed="13.89" length="11.20" shape="201.60,196.00 201.60,207.20"/>
     </edge>
     <edge id=":n22_3" function="internal">
-        <lane id=":n22_3_0" index="0" speed="13.89" length="4.11" shape="201.60,196.00 201.25,198.45 200.41,199.85"/>
+        <lane id=":n22_3_0" index="0" speed="13.89" length="4.09" shape="201.60,196.00 201.27,198.51 200.48,199.86"/>
     </edge>
     <edge id=":n22_4" function="internal">
-        <lane id=":n22_4_0" index="0" speed="13.89" length="4.93" shape="200.41,199.85 200.20,200.20 198.45,201.25 196.00,201.60"/>
+        <lane id=":n22_4_0" index="0" speed="13.89" length="5.00" shape="200.48,199.86 200.25,200.25 198.51,201.27 196.00,201.60"/>
     </edge>
     <edge id=":n32_0" function="internal">
         <lane id=":n32_0_0" index="0" speed="13.89" length="11.20" shape="98.40,104.00 98.40,92.80"/>
     </edge>
     <edge id=":n32_1" function="internal">
-        <lane id=":n32_1_0" index="0" speed="13.89" length="4.11" shape="98.40,104.00 98.75,101.55 99.59,100.15"/>
+        <lane id=":n32_1_0" index="0" speed="13.89" length="4.09" shape="98.40,104.00 98.73,101.49 99.52,100.14"/>
     </edge>
     <edge id=":n32_4" function="internal">
-        <lane id=":n32_4_0" index="0" speed="13.89" length="4.93" shape="99.59,100.15 99.80,99.80 101.55,98.75 104.00,98.40"/>
+        <lane id=":n32_4_0" index="0" speed="13.89" length="5.00" shape="99.52,100.14 99.75,99.75 101.49,98.73 104.00,98.40"/>
     </edge>
     <edge id=":n32_2" function="internal">
-        <lane id=":n32_2_0" index="0" speed="13.89" length="9.03" shape="92.80,98.40 95.25,98.05 97.00,97.00 98.05,95.25 98.40,92.80"/>
+        <lane id=":n32_2_0" index="0" speed="13.89" length="9.09" shape="92.80,98.40 95.31,98.07 97.05,97.05 98.07,95.31 98.40,92.80"/>
     </edge>
     <edge id=":n32_3" function="internal">
         <lane id=":n32_3_0" index="0" speed="13.89" length="11.20" shape="92.80,98.40 104.00,98.40"/>
     </edge>
     <edge id=":n41_0" function="internal">
-        <lane id=":n41_0_0" index="0" speed="13.89" length="9.03" shape="201.60,92.80 201.95,95.25 203.00,97.00 204.75,98.05 207.20,98.40"/>
+        <lane id=":n41_0_0" index="0" speed="13.89" length="9.09" shape="201.60,92.80 201.93,95.31 202.95,97.05 204.69,98.07 207.20,98.40"/>
     </edge>
     <edge id=":n41_1" function="internal">
         <lane id=":n41_1_0" index="0" speed="13.89" length="11.20" shape="201.60,92.80 201.60,104.00"/>
@@ -111,7 +105,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":n41_2_0" index="0" speed="13.89" length="11.20" shape="196.00,98.40 207.20,98.40"/>
     </edge>
     <edge id=":n41_3" function="internal">
-        <lane id=":n41_3_0" index="0" speed="13.89" length="9.03" shape="196.00,98.40 198.45,98.75 200.20,99.80 201.25,101.55 201.60,104.00"/>
+        <lane id=":n41_3_0" index="0" speed="13.89" length="9.09" shape="196.00,98.40 198.51,98.73 200.25,99.75 201.27,101.49 201.60,104.00"/>
     </edge>
 
     <edge id="11to13" from="n11" to="n13" priority="1">
@@ -209,8 +203,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="n42" type="dead_end" x="300.00" y="100.00" incLanes="41to42_0" intLanes="" shape="300.00,96.80 300.00,100.00"/>
     <junction id="n43" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 203.20,0.00"/>
 
-    <junction id=":n22_4_0" type="internal" x="200.41" y="199.85" incLanes=":n22_3_0 23to22_0" intLanes=":n22_1_0"/>
-    <junction id=":n32_4_0" type="internal" x="99.59" y="100.15" incLanes=":n32_1_0 31to32_0" intLanes=":n32_3_0"/>
+    <junction id=":n22_4_0" type="internal" x="200.48" y="199.86" incLanes=":n22_3_0 23to22_0" intLanes=":n22_1_0"/>
+    <junction id=":n32_4_0" type="internal" x="99.52" y="100.14" incLanes=":n32_1_0 31to32_0" intLanes=":n32_3_0"/>
 
     <connection from="11to13" to="13to12" fromLane="0" toLane="0" via=":n13_0_0" tl="n13" linkIndex="0" dir="r" state="O"/>
     <connection from="11to13" to="13to32" fromLane="0" toLane="0" via=":n13_1_0" tl="n13" linkIndex="1" dir="s" state="O"/>

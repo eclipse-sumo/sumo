@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-02-21 15:02:34 by Eclipse SUMO netconvert Version v1_22_0+0440-9af1eda2b59
+<!-- generated on 2026-12-22T20:27:32.467131+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -51,28 +51,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_4673135617_4673135618_4673135619_588181295_0_0" index="0" allow="tram" speed="13.89" length="6.97" shape="114.01,99.94 107.04,100.20"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_1" function="internal">
-        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_1_0" index="0" allow="tram" speed="13.89" length="25.93" shape="114.01,99.94 109.14,98.38 102.94,94.19 96.89,89.38 92.47,85.94"/>
+        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_1_0" index="0" allow="tram" speed="13.89" length="26.07" shape="114.01,99.94 108.96,98.69 103.45,94.92 97.83,90.15 92.47,85.94"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_2" function="internal">
-        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_2_0" index="0" allow="tram" speed="13.89" length="25.66" shape="114.01,99.94 110.66,97.47 104.18,91.88 97.75,86.15 94.53,83.25"/>
+        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_2_0" index="0" allow="tram" speed="13.89" length="25.69" shape="114.01,99.94 110.70,97.80 104.82,92.70 98.66,87.05 94.53,83.25"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_3" function="internal">
         <lane id=":cluster_4673135617_4673135618_4673135619_588181295_3_0" index="0" allow="tram" speed="13.89" length="6.97" shape="114.01,99.94 107.04,100.20"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_4" function="internal">
-        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_4_0" index="0" allow="tram" speed="13.89" length="25.93" shape="114.01,99.94 109.14,98.38 102.94,94.19 96.89,89.38 92.47,85.94"/>
+        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_4_0" index="0" allow="tram" speed="13.89" length="26.07" shape="114.01,99.94 108.96,98.69 103.45,94.92 97.83,90.15 92.47,85.94"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_5" function="internal">
-        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_5_0" index="0" allow="tram" speed="13.89" length="25.66" shape="114.01,99.94 110.66,97.47 104.18,91.88 97.75,86.15 94.53,83.25"/>
+        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_5_0" index="0" allow="tram" speed="13.89" length="25.69" shape="114.01,99.94 110.70,97.80 104.82,92.70 98.66,87.05 94.53,83.25"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_6" function="internal">
         <lane id=":cluster_4673135617_4673135618_4673135619_588181295_6_0" index="0" allow="tram" speed="13.89" length="6.97" shape="114.01,99.94 107.04,100.20"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_7" function="internal">
-        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_7_0" index="0" allow="tram" speed="13.89" length="25.93" shape="114.01,99.94 109.14,98.38 102.94,94.19 96.89,89.38 92.47,85.94"/>
+        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_7_0" index="0" allow="tram" speed="13.89" length="26.07" shape="114.01,99.94 108.96,98.69 103.45,94.92 97.83,90.15 92.47,85.94"/>
     </edge>
     <edge id=":cluster_4673135617_4673135618_4673135619_588181295_8" function="internal">
-        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_8_0" index="0" allow="tram" speed="13.89" length="25.66" shape="114.01,99.94 110.66,97.47 104.18,91.88 97.75,86.15 94.53,83.25"/>
+        <lane id=":cluster_4673135617_4673135618_4673135619_588181295_8_0" index="0" allow="tram" speed="13.89" length="25.69" shape="114.01,99.94 110.70,97.80 104.82,92.70 98.66,87.05 94.53,83.25"/>
     </edge>
 
     <edge id="101694131#0" from="1661927181" to="cluster_4673135617_4673135618_4673135619_588181295" priority="17" type="railway.tram" spreadType="center">

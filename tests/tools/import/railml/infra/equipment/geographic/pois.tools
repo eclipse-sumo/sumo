@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-21 15:35:44.207574 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0755-4b6d4505c11
+<!-- generated on 2026-12-22 10:17:52.424639 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0790-1c37409cd42
 <configuration>
     <output-basename value="out"/>
     <infile value="input.railml"/>
@@ -9,15 +9,15 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <poi id="distant" lane="tr_0" pos="50.0" posLat="-0.7" type="signal:distant" color="255,255,128" width="2" height="2" layer="10.3">
+    <poi id="distant" lane="tr_0" pos="50.0" posLat="-0.7" type="signal:distant" color="255,255,128" width="1" height="1" layer="10.4">
         <param key="name" value="signal"/>
         <param key="dir" value="up"/>
     </poi>
-    <poi id="distantDown" lane="tr_0" pos="100.0" posLat="0.7" type="signal:distant" color="255,255,128" width="2" height="2" layer="10.3">
+    <poi id="distantDown" lane="tr_0" pos="100.0" posLat="0.7" type="signal:distant" color="255,255,128" width="1" height="1" layer="10.4">
         <param key="name" value="signal"/>
         <param key="dir" value="down"/>
     </poi>
-    <poi id="distantBoth" lane="tr_0" pos="150.0" type="signal:distant" color="255,255,128" width="2" height="2" layer="10.3">
+    <poi id="distantBoth" lane="tr_0" pos="150.0" type="signal:distant" color="255,255,128" width="1" height="1" layer="10.4">
         <param key="name" value="signal"/>
         <param key="dir" value="both"/>
     </poi>
@@ -27,17 +27,17 @@
     </poi>
     <poi id="section" type="crossSection" lon="13.401125" lat="52.5" color="0,128,255" width="3" height="3" layer="10" name="Cross &amp; section"/>
     <poi id="sectionGeo" type="crossSection" lon="13.405" lat="52.501" color="0,128,255" width="3" height="3" layer="10"/>
-    <poly id="tunnel" type="tunnel" shape="13.40105,52.5 13.403,52.5 13.404300000000001,52.50086666666667" geo="true" color="80,80,80" lineWidth="3" layer="-1" fill="false" name="Hill &amp; Woods"/>
+    <poly id="tunnel" type="tunnel" shape="13.40105,52.5 13.403,52.5 13.4043,52.5008667" geo="true" color="80,80,80" lineWidth="3" layer="-1" fill="false" name="Hill &amp; Woods"/>
     <poi id="tunnelMarker" type="tunnel" lon="13.405000000000001" lat="52.501333333333335" color="80,80,80" width="3" height="3" layer="-1"/>
     <poi id="detector" type="trainDetector" lon="13.401875" lat="52.5" color="255,128,0" width="2" height="2" layer="10.3" name="Exit &amp; entrance"/>
-    <poi id="border" type="trackCircuitBorder" lon="13.403" lat="52.5" color="128,255,128" width="1.5" height="1.5" layer="10.2"/>
-    <poi id="borderUp" type="trackCircuitBorder" lon="13.40000000021409" lat="52.49999370938243" color="128,255,128" width="1.5" height="1.5" layer="10.2">
+    <poi id="border" type="trackCircuitBorder" lon="13.403" lat="52.5" color="128,255,128" width="1.5" height="1.5" layer="10.35"/>
+    <poi id="borderUp" type="trackCircuitBorder" lon="13.40000000021409" lat="52.49999370938243" color="128,255,128" width="1.5" height="1.5" layer="10.35">
         <param key="dir" value="up"/>
     </poi>
-    <poi id="borderDown" type="trackCircuitBorder" lon="13.402992396684398" lat="52.50000424743854" color="128,255,128" width="1.5" height="1.5" layer="10.2">
+    <poi id="borderDown" type="trackCircuitBorder" lon="13.402992396684398" lat="52.50000424743854" color="128,255,128" width="1.5" height="1.5" layer="10.35">
         <param key="dir" value="down"/>
     </poi>
-    <poi id="borderBoth" type="trackCircuitBorder" lon="13.403500000000001" lat="52.50033333333333" color="128,255,128" width="1.5" height="1.5" layer="10.2">
+    <poi id="borderBoth" type="trackCircuitBorder" lon="13.403500000000001" lat="52.50033333333333" color="128,255,128" width="1.5" height="1.5" layer="10.35">
         <param key="dir" value="both"/>
     </poi>
     <poi id="balise" type="balise" lon="13.404" lat="52.5005" color="128,128,255" width="2.5" height="2.5" layer="10.1"/>
@@ -59,5 +59,12 @@
     </poi>
     <poi id="derailerBoth" type="derailer" lon="13.4055" lat="52.501666666666665" color="255,0,0" width="3" height="3" layer="10.0">
         <param key="dir" value="both"/>
+    </poi>
+    <poi id="stopPost" type="stopPost" lon="13.40187500021409" lat="52.49999370938243" color="120,25,255" width="2.25" height="2.25" layer="10.2">
+        <param key="dir" value="up"/>
+        <param key="trainLength" value="200"/>
+    </poi>
+    <poi id="stopPostDown" type="stopPost" lon="13.40187499978591" lat="52.50000629061755" color="120,25,255" width="2.25" height="2.25" layer="10.2">
+        <param key="dir" value="down"/>
     </poi>
 </additional>

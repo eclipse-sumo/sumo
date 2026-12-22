@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:02 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:21.354060+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -29,7 +29,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -37,13 +37,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-400692.34,-5810395.37" convBoundary="0.00,0.00,200.00,51.60" origBoundary="13.455920,52.416195,13.575739,52.459222" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":J2_0" function="internal">
-        <lane id=":J2_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.33" length="11.73" shape="148.40,10.40 148.05,6.55 147.00,3.80 145.25,2.15 142.80,1.60"/>
+        <lane id=":J2_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.40" length="11.97" shape="148.40,10.40 148.20,6.72 147.40,3.95 145.70,2.21 142.80,1.60"/>
     </edge>
     <edge id=":J2_1" function="internal">
-        <lane id=":J2_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.00" length="14.19" shape="148.40,10.40 148.95,6.55 150.60,3.80 153.35,2.15 157.20,1.60"/>
+        <lane id=":J2_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.03" length="14.29" shape="148.40,10.40 148.92,6.46 150.52,3.72 153.26,2.12 157.20,1.60"/>
     </edge>
     <edge id=":J2_2" function="internal">
-        <lane id=":J2_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.51" length="9.03" shape="157.20,4.80 154.75,5.15 153.00,6.20 151.95,7.95 151.60,10.40"/>
+        <lane id=":J2_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.53" length="9.09" shape="157.20,4.80 154.69,5.13 152.95,6.15 151.93,7.89 151.60,10.40"/>
     </edge>
     <edge id=":J2_3" function="internal" bidi=":J2_5">
         <lane id=":J2_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="14.40" shape="157.20,4.80 142.80,4.80"/>
@@ -54,10 +54,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J2_5_1" index="1" disallow="pedestrian ship" speed="13.89" length="14.40" shape="142.80,1.60 157.20,1.60"/>
     </edge>
     <edge id=":J2_7" function="internal">
-        <lane id=":J2_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.00" length="4.07" shape="142.80,1.60 146.65,2.15 146.80,2.24"/>
+        <lane id=":J2_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.03" length="4.21" shape="142.80,1.60 146.74,2.12 146.94,2.24"/>
     </edge>
     <edge id=":J2_8" function="internal">
-        <lane id=":J2_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.00" length="10.13" shape="146.80,2.24 149.40,3.80 151.05,6.55 151.60,10.40"/>
+        <lane id=":J2_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.03" length="10.08" shape="146.94,2.24 149.48,3.72 151.08,6.46 151.60,10.40"/>
     </edge>
 
     <edge id="-E0" from="J2" to="J0" priority="-1" shape="150.00,0.00 100.00,0.00 0.00,0.00" bidi="E0">
@@ -97,7 +97,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="J3" type="dead_end" x="200.00" y="1.60" incLanes="E2_0 E2_1" intLanes="" shape="200.00,0.00 200.00,-3.20 200.00,3.20"/>
     <junction id="J5" type="dead_end" x="150.00" y="51.60" incLanes="E4_0" intLanes="" shape="150.00,51.60 153.20,51.60 150.00,51.60"/>
 
-    <junction id=":J2_8_0" type="internal" x="146.80" y="2.24" incLanes=":J2_7_0 -E2_0 -E2_1" intLanes=":J2_0_0 :J2_1_0 :J2_2_0 :J2_3_0 :J2_3_1"/>
+    <junction id=":J2_8_0" type="internal" x="146.94" y="2.24" incLanes=":J2_7_0 -E2_0 -E2_1" intLanes=":J2_0_0 :J2_1_0 :J2_2_0 :J2_3_0 :J2_3_1"/>
 
     <connection from="-E2" to="E4" fromLane="0" toLane="0" via=":J2_2_0" dir="r" state="M"/>
     <connection from="-E2" to="-E0" fromLane="0" toLane="0" via=":J2_3_0" dir="s" state="M"/>

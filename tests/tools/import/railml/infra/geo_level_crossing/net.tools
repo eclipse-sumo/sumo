@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T16:37:49.314748+01:00 by Eclipse SUMO netconvert v1_29_0+0657-07eae40b14a
+<!-- generated on 2026-12-22T20:34:54.860707+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="net.tmp.net.xml"/>
-        <node-files value="/tmp/tmpyvprd7i4/crossing-roads.nod.xml"/>
+        <node-files value="/tmp/tmpfhdxudx8/crossing-roads.nod.xml"/>
         <connection-files value="net.con.xml"/>
     </input>
 
@@ -37,64 +37,64 @@
 
 <net version="1.20" spreadType="center" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="-362702.85,-5762893.14" convBoundary="0.00,0.00,201.84,64.60" origBoundary="12.999947,51.999723,13.002900,52.000277" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+    <location netOffset="-362702.84,-5762893.15" convBoundary="0.00,0.00,201.85,64.59" origBoundary="12.999947,51.999723,13.002900,52.000277" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":raisedCrossing_0" function="internal">
-        <lane id=":raisedCrossing_0_0" index="0" allow="rail" speed="13.89" length="25.34" shape="109.55,30.73,98.03 84.23,31.43,97.83"/>
+        <lane id=":raisedCrossing_0_0" index="0" allow="rail" speed="13.89" length="25.35" shape="109.57,30.73,98.03 84.23,31.43,97.83"/>
     </edge>
     <edge id=":raisedCrossing_1" function="internal">
-        <lane id=":raisedCrossing_1_0" index="0" allow="passenger" speed="11.69" length="21.61" shape="104.15,27.60,97.83 102.85,29.95,97.83 99.37,32.46,97.83 93.70,35.15,97.83 85.85,38.01,97.83"/>
+        <lane id=":raisedCrossing_1_0" index="0" allow="passenger" speed="11.72" length="21.72" shape="104.17,27.59,97.83 102.40,30.62,97.83 98.22,33.31,97.83 92.44,35.74,97.83 85.85,38.01,97.83"/>
     </edge>
     <edge id=":raisedCrossing_2" function="internal">
-        <lane id=":raisedCrossing_2_0" index="0" allow="rail" speed="13.89" length="25.34" shape="84.23,31.43,97.83 109.55,30.73,97.83"/>
+        <lane id=":raisedCrossing_2_0" index="0" allow="rail" speed="13.89" length="25.35" shape="84.23,31.42,97.83 109.57,30.72,97.83"/>
     </edge>
     <edge id=":raisedCrossing_3" function="internal">
-        <lane id=":raisedCrossing_3_0" index="0" allow="passenger" speed="10.73" length="18.10" shape="84.85,34.97,97.83 91.82,32.53,97.83 96.83,30.44,97.83 99.88,28.70,97.83 100.97,27.31,97.83"/>
+        <lane id=":raisedCrossing_3_0" index="0" allow="passenger" speed="10.69" length="17.96" shape="84.85,34.97,97.83 89.28,33.34,97.83 94.58,31.09,97.83 99.05,28.87,97.83 100.98,27.30,97.83"/>
     </edge>
     <edge id=":raisedCrossing_sideA_0" function="internal">
-        <lane id=":raisedCrossing_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="0.50,66.12,97.83 -0.89,65.74,97.83 -1.52,65.10,97.83 -1.39,64.22,97.83 -0.50,63.08,97.83"/>
+        <lane id=":raisedCrossing_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="0.50,66.11,97.83 -0.89,65.73,97.83 -1.52,65.09,97.83 -1.39,64.21,97.83 -0.50,63.07,97.83"/>
     </edge>
     <edge id=":raisedCrossing_sideB_0" function="internal">
-        <lane id=":raisedCrossing_sideB_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="103.51,-0.15,97.83 104.41,-1.27,97.83 105.25,-1.59,97.83 106.01,-1.12,97.83 106.69,0.15,97.83"/>
+        <lane id=":raisedCrossing_sideB_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="103.52,-0.15,97.83 104.42,-1.27,97.83 105.26,-1.59,97.83 106.02,-1.12,97.83 106.70,0.15,97.83"/>
     </edge>
 
     <edge id="-rail" from="end" to="raisedCrossing" priority="-1" type="None" routingType="0" length="87.33" distance="-200.00">
-        <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="87.33" shape="201.84,28.19,100.50 109.55,30.73,98.03"/>
+        <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="87.33" shape="201.85,28.19,100.50 109.57,30.73,98.03"/>
     </edge>
-    <edge id="-rail.100" from="raisedCrossing" to="begin" priority="-1" type="None" routingType="0" length="87.33" shape="102.24,30.93,97.83 52.55,32.30,96.50 2.79,33.67,92.50" distance="-100.00">
-        <lane id="-rail.100_0" index="0" allow="rail" speed="13.89" length="87.33" shape="84.23,31.43,97.83 52.55,32.30,96.50 2.79,33.67,92.50"/>
+    <edge id="-rail.100" from="raisedCrossing" to="begin" priority="-1" type="None" routingType="0" length="87.33" shape="102.25,30.93,97.83 52.55,32.30,96.50 2.79,33.66,92.50" distance="-100.00">
+        <lane id="-rail.100_0" index="0" allow="rail" speed="13.89" length="87.33" shape="84.23,31.43,97.83 52.55,32.30,96.50 2.79,33.66,92.50"/>
     </edge>
     <edge id="-raisedCrossing_roadA" from="raisedCrossing_sideA" to="raisedCrossing" priority="-1" spreadType="right">
-        <lane id="-raisedCrossing_roadA_0" index="0" allow="passenger" speed="13.89" length="89.86" shape="-0.50,63.08,97.83 84.85,34.97,97.83"/>
+        <lane id="-raisedCrossing_roadA_0" index="0" allow="passenger" speed="13.89" length="89.86" shape="-0.50,63.07,97.83 84.85,34.97,97.83"/>
     </edge>
     <edge id="-raisedCrossing_roadB" from="raisedCrossing_sideB" to="raisedCrossing" priority="-1" spreadType="right">
-        <lane id="-raisedCrossing_roadB_0" index="0" allow="passenger" speed="13.89" length="27.57" shape="106.69,0.15,97.83 104.15,27.60,97.83"/>
+        <lane id="-raisedCrossing_roadB_0" index="0" allow="passenger" speed="13.89" length="27.56" shape="106.70,0.15,97.83 104.17,27.59,97.83"/>
     </edge>
-    <edge id="rail" from="begin" to="raisedCrossing" priority="-1" type="None" routingType="4" length="87.33" shape="2.79,33.67,92.50 52.55,32.30,96.50 102.07,30.94,97.83">
-        <lane id="rail_0" index="0" allow="rail" speed="13.89" length="87.33" shape="2.79,33.67,92.50 52.55,32.30,96.50 84.23,31.43,97.83"/>
+    <edge id="rail" from="begin" to="raisedCrossing" priority="-1" type="None" routingType="4" length="87.33" shape="2.79,33.66,92.50 52.55,32.30,96.50 102.07,30.93,97.83">
+        <lane id="rail_0" index="0" allow="rail" speed="13.89" length="87.33" shape="2.79,33.66,92.50 52.55,32.30,96.50 84.23,31.42,97.83"/>
     </edge>
-    <edge id="rail.100" from="raisedCrossing" to="end" priority="-1" type="None" routingType="4" length="87.33" shape="102.07,30.94,97.83 201.84,28.19,100.50">
-        <lane id="rail.100_0" index="0" allow="rail" speed="13.89" length="87.33" shape="109.55,30.73,97.83 201.84,28.19,100.50"/>
+    <edge id="rail.100" from="raisedCrossing" to="end" priority="-1" type="None" routingType="4" length="87.33" shape="102.07,30.93,97.83 201.85,28.19,100.50">
+        <lane id="rail.100_0" index="0" allow="rail" speed="13.89" length="87.33" shape="109.57,30.72,97.83 201.85,28.19,100.50"/>
     </edge>
     <edge id="raisedCrossing_roadA" from="raisedCrossing" to="raisedCrossing_sideA" priority="-1" spreadType="right">
-        <lane id="raisedCrossing_roadA_0" index="0" allow="passenger" speed="13.89" length="89.86" shape="85.85,38.01,97.83 0.50,66.12,97.83"/>
+        <lane id="raisedCrossing_roadA_0" index="0" allow="passenger" speed="13.89" length="89.86" shape="85.85,38.01,97.83 0.50,66.11,97.83"/>
     </edge>
     <edge id="raisedCrossing_roadB" from="raisedCrossing" to="raisedCrossing_sideB" priority="-1" spreadType="right">
-        <lane id="raisedCrossing_roadB_0" index="0" allow="passenger" speed="13.89" length="27.57" shape="100.97,27.31,97.83 103.51,-0.15,97.83"/>
+        <lane id="raisedCrossing_roadB_0" index="0" allow="passenger" speed="13.89" length="27.56" shape="100.98,27.30,97.83 103.52,-0.15,97.83"/>
     </edge>
 
-    <junction id="begin" type="dead_end" x="2.79" y="33.67" z="92.50" incLanes="-rail.100_0" intLanes="" shape="2.83,35.27,92.50 2.75,32.07,92.50 2.83,35.27,92.50 2.75,32.07,92.50"/>
-    <junction id="end" type="dead_end" x="201.84" y="28.19" z="100.50" incLanes="rail.100_0" intLanes="" shape="201.80,26.59,100.50 201.88,29.79,100.50 201.80,26.59,100.50 201.88,29.79,100.50"/>
-    <junction id="raisedCrossing" type="rail_crossing" x="102.24" y="30.93" z="97.83" incLanes="-rail_0 -raisedCrossing_roadB_0 rail_0 -raisedCrossing_roadA_0" intLanes=":raisedCrossing_0_0 :raisedCrossing_1_0 :raisedCrossing_2_0 :raisedCrossing_3_0" shape="109.60,32.33,97.83 109.51,29.13,97.83 107.36,29.03,97.83 106.62,28.84,97.83 106.10,28.57,97.83 105.81,28.20,97.83 105.75,27.75,97.83 99.38,27.16,97.83 97.59,28.46,97.83 95.47,28.96,97.83 92.53,29.35,97.83 88.77,29.64,97.83 84.18,29.83,97.83 84.27,33.03,97.83 84.35,33.45,97.83 86.35,39.53,97.83 91.24,37.70,97.83 94.81,36.05,97.83 97.75,34.63,97.83 100.73,33.50,97.83 104.45,32.71,97.83">
+    <junction id="begin" type="dead_end" x="2.79" y="33.66" z="92.50" incLanes="-rail.100_0" intLanes="" shape="2.83,35.26,92.50 2.75,32.06,92.50 2.83,35.26,92.50 2.75,32.06,92.50"/>
+    <junction id="end" type="dead_end" x="201.85" y="28.19" z="100.50" incLanes="rail.100_0" intLanes="" shape="201.81,26.59,100.50 201.89,29.79,100.50 201.81,26.59,100.50 201.89,29.79,100.50"/>
+    <junction id="raisedCrossing" type="rail_crossing" x="102.25" y="30.93" z="97.83" incLanes="-rail_0 -raisedCrossing_roadB_0 rail_0 -raisedCrossing_roadA_0" intLanes=":raisedCrossing_0_0 :raisedCrossing_1_0 :raisedCrossing_2_0 :raisedCrossing_3_0" shape="109.61,32.33,97.83 109.52,29.12,97.83 107.37,29.02,97.83 106.63,28.83,97.83 106.12,28.56,97.83 105.82,28.19,97.83 105.76,27.74,97.83 99.39,27.15,97.83 97.60,28.45,97.83 95.48,28.95,97.83 92.54,29.34,97.83 88.77,29.63,97.83 84.19,29.82,97.83 84.27,33.03,97.83 84.35,33.45,97.83 86.35,39.53,97.83 91.24,37.70,97.83 94.82,36.05,97.83 97.75,34.63,97.83 100.74,33.50,97.83 104.47,32.71,97.83">
         <request index="0" response="0000" foes="1010" cont="0"/>
         <request index="1" response="0101" foes="0101" cont="0"/>
         <request index="2" response="0000" foes="1010" cont="0"/>
         <request index="3" response="0101" foes="0101" cont="0"/>
     </junction>
-    <junction id="raisedCrossing_sideA" type="priority" x="0.00" y="64.60" z="97.83" incLanes="raisedCrossing_roadA_0" intLanes=":raisedCrossing_sideA_0_0" shape="0.00,64.60,97.83 1.00,67.64,97.83 0.00,64.60,97.83">
+    <junction id="raisedCrossing_sideA" type="priority" x="0.00" y="64.59" z="97.83" incLanes="raisedCrossing_roadA_0" intLanes=":raisedCrossing_sideA_0_0" shape="-0.00,64.59,97.83 1.00,67.63,97.83 0.00,64.59,97.83">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="raisedCrossing_sideB" type="priority" x="105.10" y="0.00" z="97.83" incLanes="raisedCrossing_roadB_0" intLanes=":raisedCrossing_sideB_0_0" shape="105.10,0.00,97.83 101.91,-0.29,97.83 105.10,0.00,97.83">
+    <junction id="raisedCrossing_sideB" type="priority" x="105.11" y="0.00" z="97.83" incLanes="raisedCrossing_roadB_0" intLanes=":raisedCrossing_sideB_0_0" shape="105.11,0.00,97.83 101.92,-0.29,97.83 105.11,0.00,97.83">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

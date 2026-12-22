@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-06-13 12:57:48 by Eclipse SUMO netconvert Version v1_20_0+0506-4e6ee93087e
+<!-- generated on 2026-12-22T20:27:17.657537+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,24 +39,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-446859.91,-3674570.62" convBoundary="0.00,0.00,110.87,108.79" origBoundary="-87.774814,32.937960,-86.973201,33.436019" projParameter="+proj=utm +zone=16 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs +north"/>
 
     <edge id=":3459661227_0" function="internal">
-        <lane id=":3459661227_0_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="6.41" length="9.04" shape="57.43,72.06 56.87,74.48 57.23,76.48 58.53,78.03 60.76,79.15"/>
+        <lane id=":3459661227_0_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="6.42" length="9.07" shape="57.43,72.06 56.84,74.51 57.20,76.49 58.50,78.03 60.76,79.15"/>
     </edge>
     <edge id=":3459661227_1" function="internal">
-        <lane id=":3459661227_1_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="13.44" shape="54.44,70.90 52.93,74.81 51.79,77.46 50.40,79.97 48.13,83.49"/>
-        <lane id=":3459661227_1_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="13.44" shape="51.46,69.74 50.02,73.46 48.94,75.98 47.62,78.37 45.46,81.72"/>
-        <lane id=":3459661227_1_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="13.44" shape="48.48,68.59 47.11,72.12 46.09,74.50 44.84,76.77 42.80,79.95"/>
+        <lane id=":3459661227_1_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="13.43" shape="54.44,70.90 53.02,74.49 51.71,77.41 50.19,80.22 48.13,83.49"/>
+        <lane id=":3459661227_1_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="13.43" shape="51.46,69.74 50.10,73.16 48.86,75.94 47.42,78.61 45.46,81.72"/>
+        <lane id=":3459661227_1_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="13.43" shape="48.48,68.59 47.19,71.83 46.02,74.47 44.65,77.00 42.80,79.95"/>
     </edge>
     <edge id=":3459661227_4" function="internal">
         <lane id=":3459661227_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="27.78" length="23.96" shape="37.93,71.79 60.76,79.15"/>
         <lane id=":3459661227_4_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="27.78" length="23.96" shape="36.98,74.84 59.74,82.19"/>
     </edge>
     <edge id=":3459661227_6" function="internal">
-        <lane id=":3459661227_6_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="6.83" length="12.24" shape="36.98,74.84 41.57,76.53 44.51,78.24 45.81,79.97 45.46,81.72"/>
-        <lane id=":3459661227_6_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="5.89" length="8.79" shape="36.98,74.84 40.20,76.05 42.25,77.30 43.11,78.60 42.80,79.95"/>
+        <lane id=":3459661227_6_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="6.94" length="12.67" shape="36.98,74.84 41.22,76.22 44.39,77.67 45.98,79.43 45.46,81.72"/>
+        <lane id=":3459661227_6_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="5.99" length="9.13" shape="36.98,74.84 39.98,75.82 42.20,76.88 43.27,78.19 42.80,79.95"/>
     </edge>
     <edge id=":cluster_5816827040_8934321409_0" function="internal">
-        <lane id=":cluster_5816827040_8934321409_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="13.00" length="59.92" shape="48.89,91.65 27.26,84.09 9.43,76.64 -1.11,69.98 -0.85,64.77"/>
-        <lane id=":cluster_5816827040_8934321409_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="12.38" length="54.18" shape="49.90,88.62 29.75,81.76 13.21,75.56 2.75,70.60 0.85,67.49"/>
+        <lane id=":cluster_5816827040_8934321409_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="12.99" length="59.84" shape="48.89,91.65 27.56,84.19 9.69,76.73 -1.01,70.01 -0.85,64.77"/>
+        <lane id=":cluster_5816827040_8934321409_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="12.30" length="53.53" shape="49.90,88.62 37.10,83.91 20.26,77.15 5.97,70.84 0.85,67.49"/>
     </edge>
     <edge id=":cluster_5816827040_8934321409_2" function="internal">
         <lane id=":cluster_5816827040_8934321409_2_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="12.15" length="63.83" shape="42.69,80.12 27.49,92.65 15.45,94.72 6.57,86.34 0.85,67.49"/>
@@ -129,7 +129,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="965779701_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="73.58" shape="77.92,1.01 56.66,65.17 54.44,70.90">
             <param key="origId" value="965779701"/>
         </lane>
-        <lane id="965779701_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="73.58" shape="74.88,-0.00 53.65,64.09 51.46,69.74">
+        <lane id="965779701_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="73.58" shape="74.88,0.00 53.65,64.09 51.46,69.74">
             <param key="origId" value="965779701"/>
         </lane>
         <lane id="965779701_3" index="3" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship" speed="20.12" length="73.58" shape="71.84,-1.01 50.64,63.01 48.48,68.59">

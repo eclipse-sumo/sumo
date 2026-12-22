@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:53 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:29.493468+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,21 +27,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
         <edges.join value="true"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.join-same value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
+        <junctions.join-same value="0.1"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <verbose value="true"/>
@@ -60,16 +52,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="highway.tertiary" priority="10" numLanes="1" speed="22.22" disallow="tram rail_urban rail rail_electric rail_fast ship" oneway="1"/>
 
     <edge id=":cluster_56455689_s56455689_0" function="internal">
-        <lane id=":cluster_56455689_s56455689_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.08" length="5.48" shape="1921.35,840.92 1920.76,842.42 1920.22,843.40 1919.48,844.25 1918.30,845.35"/>
+        <lane id=":cluster_56455689_s56455689_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.05" length="5.46" shape="1921.35,840.92 1920.78,842.29 1920.16,843.36 1919.37,844.31 1918.30,845.35"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_1" function="internal">
-        <lane id=":cluster_56455689_s56455689_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.31" length="3.95" shape="1916.14,842.99 1917.00,842.20 1917.53,841.59 1917.92,840.88 1918.35,839.80"/>
+        <lane id=":cluster_56455689_s56455689_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.29" length="3.93" shape="1916.14,842.99 1916.92,842.24 1917.49,841.56 1917.94,840.79 1918.35,839.80"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0" function="internal">
-        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.52" length="8.56" shape="1803.53,820.02 1801.23,819.68 1799.32,820.14 1797.81,821.38 1796.70,823.42"/>
+        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.55" length="8.65" shape="1803.53,820.02 1801.16,819.63 1799.28,820.05 1797.82,821.29 1796.70,823.42"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_1" function="internal">
-        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.02" length="13.46" shape="1793.70,822.29 1795.46,819.09 1797.83,817.13 1800.83,816.42 1804.44,816.96"/>
+        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.06" length="13.59" shape="1793.70,822.29 1795.46,818.95 1797.76,816.99 1800.72,816.35 1804.44,816.96"/>
     </edge>
 
     <edge id="-239924883" from="cluster_56455689_s56455689" to="cluster_cluster_32444587_6273887394_scluster_32444587_6273887394" name="Stadionstraße" priority="10" type="highway.tertiary" shape="1919.06,842.49 1914.11,847.01 1906.74,847.81 1898.68,846.48 1891.37,844.20 1797.56,816.60">
