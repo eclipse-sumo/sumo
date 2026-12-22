@@ -1,6 +1,12 @@
 # checks using basic vtype distribution
 vtype_basic
 
+# per-type departure and arrival parameters
+vtype_depart_arrival
+
+# scaled vehicles resampling a type distribution
+vtype_depart_arrival_scale
+
 # checks using  vtype distribution with existing types
 vtypeDist_useExisting
 

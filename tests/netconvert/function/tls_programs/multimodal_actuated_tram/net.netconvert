@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T14:50:37.230181+01:00 by Eclipse SUMO netconvert v1_27_1+0586-eedfd8e7fd0
+<!-- generated on 2026-12-22T20:27:27.302528+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -44,87 +44,87 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":468444799_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.33" length="0.30" shape="121.02,180.20 120.81,179.99"/>
     </edge>
     <edge id=":468444799_1" function="internal">
-        <lane id=":468444799_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.33" length="0.44" shape="122.94,177.55 123.02,177.66 123.07,177.73 123.13,177.80 123.22,177.89"/>
+        <lane id=":468444799_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.33" length="0.44" shape="122.94,177.55 123.01,177.65 123.08,177.73 123.14,177.80 123.22,177.89"/>
     </edge>
     <edge id=":5689801350_0" function="internal">
         <lane id=":5689801350_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="4.67" shape="319.39,363.28 319.72,364.69 319.47,365.54 318.63,365.85 317.21,365.62"/>
     </edge>
     <edge id=":Gueldenstr_0" function="internal">
-        <lane id=":Gueldenstr_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.22" length="17.56" shape="85.58,146.33 81.39,143.77 77.63,143.44 74.30,145.33 71.39,149.44"/>
+        <lane id=":Gueldenstr_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.16" length="17.28" shape="85.58,146.33 81.50,143.95 77.66,143.71 74.25,145.55 71.39,149.44"/>
     </edge>
     <edge id=":Gueldenstr_1" function="internal">
-        <lane id=":Gueldenstr_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="33.56" shape="85.58,146.33 80.96,142.48 74.17,136.47 67.17,129.44 61.91,122.50"/>
-        <lane id=":Gueldenstr_1_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="33.56" shape="85.58,146.33 81.36,142.17 75.45,135.48 69.33,127.77 64.47,120.53"/>
+        <lane id=":Gueldenstr_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="33.72" shape="85.58,146.33 78.30,140.52 72.32,135.63 67.06,130.13 61.91,122.50"/>
+        <lane id=":Gueldenstr_1_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="33.72" shape="85.58,146.33 78.73,140.22 73.61,134.62 69.20,128.42 64.47,120.53"/>
     </edge>
     <edge id=":Gueldenstr_3" function="internal">
-        <lane id=":Gueldenstr_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="26.60" shape="85.58,146.33 79.52,137.71 81.11,129.34 86.18,123.76"/>
+        <lane id=":Gueldenstr_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="25.65" shape="85.58,146.33 80.30,138.36 81.80,129.91 86.56,124.11"/>
     </edge>
     <edge id=":Gueldenstr_4" function="internal">
         <lane id=":Gueldenstr_4_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.33" length="19.40" shape="85.58,146.33 102.62,137.05"/>
     </edge>
     <edge id=":Gueldenstr_21" function="internal">
-        <lane id=":Gueldenstr_21_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="17.41" shape="86.18,123.76 88.53,121.18 99.96,113.23"/>
+        <lane id=":Gueldenstr_21_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="17.35" shape="86.56,124.11 88.79,121.40 99.96,113.23"/>
     </edge>
     <edge id=":Gueldenstr_5" function="internal">
-        <lane id=":Gueldenstr_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.97" length="8.80" shape="109.97,132.65 107.18,133.57 105.03,134.61 103.51,135.77 102.62,137.05"/>
+        <lane id=":Gueldenstr_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.02" length="8.90" shape="109.97,132.65 107.44,133.37 105.37,134.17 103.76,135.31 102.62,137.05"/>
     </edge>
     <edge id=":Gueldenstr_6" function="internal">
-        <lane id=":Gueldenstr_6_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.82" shape="108.47,129.75 94.37,134.24 83.49,139.02 75.83,144.09 71.39,149.44"/>
-        <lane id=":Gueldenstr_6_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="44.78" shape="106.97,126.84 92.53,131.50 81.31,136.57 73.31,142.06 68.55,147.98"/>
+        <lane id=":Gueldenstr_6_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="43.35" shape="108.47,129.75 96.12,133.06 85.78,136.54 77.52,141.54 71.39,149.44"/>
+        <lane id=":Gueldenstr_6_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="45.33" shape="106.97,126.84 94.16,130.33 83.52,134.05 75.00,139.45 68.55,147.98"/>
     </edge>
     <edge id=":Gueldenstr_8" function="internal">
-        <lane id=":Gueldenstr_8_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="22.14" shape="105.47,123.94 95.79,124.98 83.39,124.69"/>
+        <lane id=":Gueldenstr_8_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="21.96" shape="105.47,123.94 95.79,124.98 83.58,124.69"/>
     </edge>
     <edge id=":Gueldenstr_9" function="internal">
-        <lane id=":Gueldenstr_9_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="14.13" shape="105.47,123.94 100.08,123.33 97.36,121.34 97.32,117.98 98.27,116.26"/>
+        <lane id=":Gueldenstr_9_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="14.10" shape="105.47,123.94 100.08,123.33 97.36,121.34 97.32,117.98 98.26,116.28"/>
     </edge>
     <edge id=":Gueldenstr_22" function="internal">
-        <lane id=":Gueldenstr_22_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="19.54" shape="83.39,124.69 82.65,124.67 70.67,123.14 64.47,120.53"/>
+        <lane id=":Gueldenstr_22_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="19.73" shape="83.58,124.69 82.65,124.67 70.67,123.14 64.47,120.53"/>
     </edge>
     <edge id=":Gueldenstr_23" function="internal">
-        <lane id=":Gueldenstr_23_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="3.47" shape="98.27,116.26 99.96,113.23"/>
+        <lane id=":Gueldenstr_23_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.45" length="3.49" shape="98.26,116.28 99.96,113.23"/>
     </edge>
     <edge id=":Gueldenstr_10" function="internal">
-        <lane id=":Gueldenstr_10_0" index="0" allow="tram" speed="13.89" length="36.33" shape="104.04,121.16 94.31,127.71 87.36,134.36 83.19,141.14 81.80,148.02"/>
+        <lane id=":Gueldenstr_10_0" index="0" allow="tram" speed="13.89" length="36.90" shape="104.04,121.16 94.79,126.77 87.79,132.38 83.35,139.09 81.80,148.02"/>
     </edge>
     <edge id=":Gueldenstr_11" function="internal">
-        <lane id=":Gueldenstr_11_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.31" length="21.27" shape="80.26,108.34 83.20,112.31 87.22,113.98 92.32,113.33 98.48,110.38"/>
+        <lane id=":Gueldenstr_11_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.35" length="21.42" shape="80.26,108.34 83.47,112.64 87.61,114.17 92.63,113.30 98.48,110.38"/>
     </edge>
     <edge id=":Gueldenstr_12" function="internal">
         <lane id=":Gueldenstr_12_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="11.11" length="36.55" shape="77.67,110.34 102.62,137.05"/>
     </edge>
     <edge id=":Gueldenstr_13" function="internal">
-        <lane id=":Gueldenstr_13_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="21.48" shape="75.07,112.34 77.60,120.54 77.82,129.46 76.99,133.35"/>
-        <lane id=":Gueldenstr_13_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="16.23" shape="72.48,114.35 74.62,121.55 74.68,129.56 74.52,130.25"/>
+        <lane id=":Gueldenstr_13_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="23.45" shape="75.07,112.34 78.48,122.32 78.66,130.95 77.45,135.05"/>
+        <lane id=":Gueldenstr_13_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="18.44" shape="72.48,114.35 75.48,123.40 75.44,131.21 75.11,132.25"/>
     </edge>
     <edge id=":Gueldenstr_15" function="internal">
-        <lane id=":Gueldenstr_15_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="6.67" shape="69.88,116.35 70.09,119.43 69.26,121.15 67.61,121.47"/>
+        <lane id=":Gueldenstr_15_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="6.72" shape="69.88,116.35 70.09,119.43 69.26,121.15 67.57,121.48"/>
     </edge>
     <edge id=":Gueldenstr_24" function="internal">
-        <lane id=":Gueldenstr_24_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="17.10" shape="76.99,133.35 75.76,139.09 71.39,149.44"/>
-        <lane id=":Gueldenstr_24_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="18.78" shape="74.52,130.25 72.66,138.37 68.55,147.98"/>
+        <lane id=":Gueldenstr_24_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="15.65" shape="77.45,135.05 76.12,139.55 71.39,149.44"/>
+        <lane id=":Gueldenstr_24_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="17.08" shape="75.11,132.25 72.94,139.00 68.55,147.98"/>
     </edge>
     <edge id=":Gueldenstr_25" function="internal">
-        <lane id=":Gueldenstr_25_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="3.31" shape="67.61,121.47 67.39,121.52 64.47,120.53"/>
+        <lane id=":Gueldenstr_25_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.90" length="3.27" shape="67.57,121.48 67.39,121.52 64.47,120.53"/>
     </edge>
     <edge id=":Gueldenstr_16" function="internal">
-        <lane id=":Gueldenstr_16_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.80" length="8.93" shape="60.73,130.47 62.30,128.82 63.02,126.94 62.89,124.84 61.91,122.50"/>
+        <lane id=":Gueldenstr_16_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.84" length="9.04" shape="60.73,130.47 62.45,128.72 63.17,126.88 62.96,124.84 61.91,122.50"/>
     </edge>
     <edge id=":Gueldenstr_17" function="internal">
-        <lane id=":Gueldenstr_17_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="62.68,133.00 73.76,125.06 83.33,119.08 91.52,114.40 98.48,110.38"/>
-        <lane id=":Gueldenstr_17_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="64.63,135.54 75.64,127.64 85.04,121.77 93.07,117.21 99.96,113.23"/>
+        <lane id=":Gueldenstr_17_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="62.68,133.00 72.07,126.22 80.19,121.11 88.51,116.29 98.48,110.38"/>
+        <lane id=":Gueldenstr_17_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="42.10" shape="64.63,135.54 73.89,128.85 81.90,123.81 90.11,119.06 99.96,113.23"/>
     </edge>
     <edge id=":Gueldenstr_19" function="internal">
-        <lane id=":Gueldenstr_19_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="19.64" shape="66.59,138.07 75.68,134.48 85.42,132.95"/>
+        <lane id=":Gueldenstr_19_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="15.39" shape="66.59,138.07 75.68,134.48 81.22,133.61"/>
     </edge>
     <edge id=":Gueldenstr_20" function="internal">
-        <lane id=":Gueldenstr_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="6.11" shape="66.59,138.07 70.79,139.81 71.75,141.05"/>
+        <lane id=":Gueldenstr_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="5.91" shape="66.59,138.07 70.79,139.81 71.62,140.89"/>
     </edge>
     <edge id=":Gueldenstr_26" function="internal">
-        <lane id=":Gueldenstr_26_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="19.22" shape="85.42,132.95 88.55,132.46 99.45,133.00 102.62,137.05"/>
+        <lane id=":Gueldenstr_26_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="9.73" length="23.47" shape="81.22,133.61 88.55,132.46 99.45,133.00 102.62,137.05"/>
     </edge>
     <edge id=":Gueldenstr_27" function="internal">
-        <lane id=":Gueldenstr_27_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="8.63" shape="71.75,141.05 72.52,142.05 71.77,144.77 68.55,147.98"/>
+        <lane id=":Gueldenstr_27_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.13" length="8.84" shape="71.62,140.89 72.52,142.05 71.77,144.77 68.55,147.98"/>
     </edge>
 
     <edge id="-39140174#4" from="5689801350" to="468444799" name="Neuer Weg" priority="3" type="highway.residential" shape="318.30,364.45 288.41,336.51 255.46,305.08 195.78,248.24 158.02,213.06 149.26,204.91 121.78,178.72">
@@ -238,14 +238,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="cluster_28201752_3801334753" type="dead_end" x="40.64" y="0.13" incLanes="" intLanes="" shape="40.49,0.10 56.26,2.82"/>
 
-    <junction id=":Gueldenstr_21_0" type="internal" x="86.18" y="123.76" incLanes=":Gueldenstr_3_0 376743572#0_0 376743572#0_1" intLanes=":Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_9_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_12_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0"/>
-    <junction id=":Gueldenstr_22_0" type="internal" x="83.39" y="124.69" incLanes=":Gueldenstr_8_0 60922609#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_12_0 :Gueldenstr_13_0 :Gueldenstr_13_1 :Gueldenstr_15_0 :Gueldenstr_16_0 :Gueldenstr_17_0 :Gueldenstr_17_1"/>
-    <junction id=":Gueldenstr_23_0" type="internal" x="98.27" y="116.26" incLanes=":Gueldenstr_9_0 292614141#5_0 376743572#0_0 5134789#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_17_0 :Gueldenstr_17_1"/>
-    <junction id=":Gueldenstr_24_0" type="internal" x="76.99" y="133.35" incLanes=":Gueldenstr_13_0 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0 :Gueldenstr_20_0"/>
-    <junction id=":Gueldenstr_24_1" type="internal" x="74.52" y="130.25" incLanes=":Gueldenstr_13_1 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0 :Gueldenstr_20_0"/>
-    <junction id=":Gueldenstr_25_0" type="internal" x="67.61" y="121.47" incLanes=":Gueldenstr_15_0 320399276_3 5134789#0_0 60922609#0_0" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_8_0 :Gueldenstr_16_0"/>
-    <junction id=":Gueldenstr_26_0" type="internal" x="85.42" y="132.95" incLanes=":Gueldenstr_19_0 320399276_0 320399276_1 320399276_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_4_0 :Gueldenstr_5_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_10_0 :Gueldenstr_12_0 :Gueldenstr_13_0 :Gueldenstr_13_1"/>
-    <junction id=":Gueldenstr_27_0" type="internal" x="71.75" y="141.05" incLanes=":Gueldenstr_20_0 320399276_1 320399276_2 376743572#0_2 376743572#0_3 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_13_0 :Gueldenstr_13_1"/>
+    <junction id=":Gueldenstr_21_0" type="internal" x="86.56" y="124.11" incLanes=":Gueldenstr_3_0 376743572#0_0 376743572#0_1" intLanes=":Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_9_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_12_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0"/>
+    <junction id=":Gueldenstr_22_0" type="internal" x="83.58" y="124.69" incLanes=":Gueldenstr_8_0 60922609#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_12_0 :Gueldenstr_13_0 :Gueldenstr_13_1 :Gueldenstr_15_0 :Gueldenstr_16_0 :Gueldenstr_17_0 :Gueldenstr_17_1"/>
+    <junction id=":Gueldenstr_23_0" type="internal" x="98.26" y="116.28" incLanes=":Gueldenstr_9_0 292614141#5_0 376743572#0_0 5134789#0_0 60922609#0_1 60922609#0_2" intLanes=":Gueldenstr_3_0 :Gueldenstr_10_0 :Gueldenstr_11_0 :Gueldenstr_17_0 :Gueldenstr_17_1"/>
+    <junction id=":Gueldenstr_24_0" type="internal" x="77.45" y="135.05" incLanes=":Gueldenstr_13_0 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0 :Gueldenstr_20_0"/>
+    <junction id=":Gueldenstr_24_1" type="internal" x="75.11" y="132.25" incLanes=":Gueldenstr_13_1 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_8_0 :Gueldenstr_17_0 :Gueldenstr_17_1 :Gueldenstr_19_0 :Gueldenstr_20_0"/>
+    <junction id=":Gueldenstr_25_0" type="internal" x="67.57" y="121.48" incLanes=":Gueldenstr_15_0 320399276_3 5134789#0_0 60922609#0_0" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_8_0 :Gueldenstr_16_0"/>
+    <junction id=":Gueldenstr_26_0" type="internal" x="81.22" y="133.61" incLanes=":Gueldenstr_19_0 320399276_0 320399276_1 320399276_2" intLanes=":Gueldenstr_1_0 :Gueldenstr_1_1 :Gueldenstr_3_0 :Gueldenstr_4_0 :Gueldenstr_5_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_10_0 :Gueldenstr_12_0 :Gueldenstr_13_0 :Gueldenstr_13_1"/>
+    <junction id=":Gueldenstr_27_0" type="internal" x="71.62" y="140.89" incLanes=":Gueldenstr_20_0 320399276_1 320399276_2 376743572#0_2 376743572#0_3 5134789#0_0" intLanes=":Gueldenstr_0_0 :Gueldenstr_6_0 :Gueldenstr_6_1 :Gueldenstr_13_0 :Gueldenstr_13_1"/>
 
     <connection from="-39140174#4" to="5134789#0" fromLane="0" toLane="0" via=":468444799_0_0" dir="s" state="M"/>
     <connection from="292614141#5" to="292614141#12" fromLane="0" toLane="0" via=":Gueldenstr_10_0" tl="Gueldenstr" linkIndex="10" dir="r" state="o"/>

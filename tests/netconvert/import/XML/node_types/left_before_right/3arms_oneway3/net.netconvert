@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-06-12 00:21:08 by Eclipse SUMO netconvert Version v1_23_1+0514-ec38a240294
+<!-- generated on 2026-12-22T20:27:17.331475+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,13 +39,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="100.00,100.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" speed="10.77" length="10.63" shape="101.60,92.80 101.81,95.87 102.42,98.53 103.45,100.78 104.90,102.63"/>
+        <lane id=":C_0_0" index="0" speed="10.83" length="10.75" shape="101.60,92.80 101.67,95.79 102.06,98.22 103.04,100.39 104.90,102.63"/>
     </edge>
     <edge id=":C_1" function="internal">
-        <lane id=":C_1_0" index="0" speed="6.51" length="9.03" shape="92.80,98.40 95.25,98.05 97.00,97.00 98.05,95.25 98.40,92.80"/>
+        <lane id=":C_1_0" index="0" speed="6.53" length="9.09" shape="92.80,98.40 95.31,98.07 97.05,97.05 98.07,95.31 98.40,92.80"/>
     </edge>
     <edge id=":C_2" function="internal">
-        <lane id=":C_2_0" index="0" speed="11.94" length="13.14" shape="92.80,98.40 96.50,98.66 99.76,99.46 102.55,100.78 104.90,102.63"/>
+        <lane id=":C_2_0" index="0" speed="11.99" length="13.28" shape="92.80,98.40 96.48,98.51 99.46,99.05 102.13,100.32 104.90,102.63"/>
     </edge>
 
     <edge id="CN" from="C" to="N" priority="-1">

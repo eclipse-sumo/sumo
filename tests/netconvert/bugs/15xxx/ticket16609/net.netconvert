@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:31 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-22T20:27:32.688208+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,14 +27,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
 
     <pedestrian>
@@ -64,13 +60,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":5451501354_0_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="2247.07,2590.84 2248.21,2589.96 2249.10,2589.83 2249.73,2590.46 2250.11,2591.86"/>
     </edge>
     <edge id=":5451501356_0" function="internal">
-        <lane id=":5451501356_0_0" index="0" allow="delivery bicycle" speed="4.59" length="3.85" shape="2245.03,2607.09 2244.66,2608.48 2244.56,2609.53 2244.74,2610.26 2245.21,2610.65"/>
+        <lane id=":5451501356_0_0" index="0" allow="delivery bicycle" speed="4.63" length="3.95" shape="2245.03,2607.09 2244.64,2608.34 2244.44,2609.38 2244.59,2610.16 2245.21,2610.65"/>
     </edge>
     <edge id=":5451501356_1" function="internal">
         <lane id=":5451501356_1_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="2245.03,2607.09 2243.89,2607.98 2243.01,2608.10 2242.38,2607.47 2241.99,2606.08"/>
     </edge>
     <edge id=":5451501356_2" function="internal">
-        <lane id=":5451501356_2_0" index="0" allow="delivery bicycle" speed="5.00" length="5.04" shape="2238.04,2607.98 2239.40,2608.27 2240.51,2608.06 2241.37,2607.33 2241.99,2606.08"/>
+        <lane id=":5451501356_2_0" index="0" allow="delivery bicycle" speed="5.01" length="5.07" shape="2238.04,2607.98 2239.41,2608.29 2240.52,2608.08 2241.37,2607.35 2241.99,2606.08"/>
     </edge>
     <edge id=":5451501356_3" function="internal">
         <lane id=":5451501356_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="7.65" shape="2238.04,2607.98 2245.21,2610.65"/>
@@ -85,28 +81,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_1791264882_1791264883_5451501353_0_0" index="0" allow="tram" speed="13.89" length="12.23" shape="2255.77,2612.81 2244.27,2608.66"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_1" function="internal">
-        <lane id=":cluster_1791264882_1791264883_5451501353_1_0" index="0" allow="bicycle" speed="4.65" length="4.53" width="2.00" shape="2254.28,2609.79 2253.92,2611.11 2254.00,2612.18 2254.52,2613.01 2255.47,2613.59"/>
+        <lane id=":cluster_1791264882_1791264883_5451501353_1_0" index="0" allow="bicycle" speed="4.67" length="4.58" width="2.00" shape="2254.28,2609.79 2253.90,2611.08 2253.94,2612.14 2254.44,2612.97 2255.47,2613.59"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_2" function="internal">
         <lane id=":cluster_1791264882_1791264883_5451501353_2_0" index="0" allow="pedestrian bicycle" speed="2.78" length="2.92" width="2.00" shape="2254.28,2609.79 2253.54,2610.30 2252.98,2610.35 2252.61,2609.93 2252.42,2609.05"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_3" function="internal">
-        <lane id=":cluster_1791264882_1791264883_5451501353_3_0" index="0" allow="bicycle" speed="5.55" length="8.12" width="2.00" shape="2245.39,2610.72 2247.91,2611.39 2249.92,2611.33 2251.42,2610.55 2252.42,2609.05"/>
+        <lane id=":cluster_1791264882_1791264883_5451501353_3_0" index="0" allow="bicycle" speed="5.55" length="8.26" width="2.00" shape="2245.39,2610.72 2247.79,2611.44 2249.75,2611.53 2251.29,2610.80 2252.42,2609.05"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_4" function="internal">
         <lane id=":cluster_1791264882_1791264883_5451501353_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.33" length="10.48" shape="2245.39,2610.72 2255.47,2613.59"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_5" function="internal">
-        <lane id=":cluster_1791264882_1791264883_5451501353_5_0" index="0" allow="delivery bicycle" speed="5.06" length="4.43" shape="2245.39,2610.72 2247.22,2611.52 2248.42,2612.32 2249.00,2613.13"/>
+        <lane id=":cluster_1791264882_1791264883_5451501353_5_0" index="0" allow="delivery bicycle" speed="5.12" length="4.84" shape="2245.39,2610.72 2247.10,2611.38 2248.37,2612.06 2249.05,2612.88 2249.01,2613.39"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_9" function="internal">
-        <lane id=":cluster_1791264882_1791264883_5451501353_9_0" index="0" allow="delivery bicycle" speed="5.06" length="0.81" shape="2249.00,2613.13 2248.96,2613.94"/>
+        <lane id=":cluster_1791264882_1791264883_5451501353_9_0" index="0" allow="delivery bicycle" speed="5.12" length="0.55" shape="2249.01,2613.39 2248.96,2613.94"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_6" function="internal">
-        <lane id=":cluster_1791264882_1791264883_5451501353_6_0" index="0" allow="bicycle" speed="4.17" length="7.79" width="2.00" shape="2246.02,2612.68 2247.44,2611.16 2249.25,2610.88 2251.05,2610.58 2252.42,2609.05"/>
+        <lane id=":cluster_1791264882_1791264883_5451501353_6_0" index="0" allow="bicycle" speed="4.17" length="7.73" width="2.00" shape="2246.02,2612.68 2247.41,2611.24 2249.25,2610.89 2251.07,2610.52 2252.42,2609.05"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_7" function="internal">
-        <lane id=":cluster_1791264882_1791264883_5451501353_7_0" index="0" allow="delivery bicycle" speed="6.91" length="10.03" shape="2246.02,2612.68 2246.99,2611.85 2248.89,2611.72 2251.72,2612.30 2255.47,2613.59"/>
+        <lane id=":cluster_1791264882_1791264883_5451501353_7_0" index="0" allow="delivery bicycle" speed="6.95" length="10.21" shape="2246.02,2612.68 2247.26,2611.56 2249.36,2611.56 2252.15,2612.34 2255.47,2613.59"/>
     </edge>
     <edge id=":cluster_1791264882_1791264883_5451501353_8" function="internal">
         <lane id=":cluster_1791264882_1791264883_5451501353_8_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="2246.02,2612.68 2247.23,2611.89 2248.12,2611.84 2248.70,2612.52 2248.96,2613.94"/>
@@ -235,7 +231,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="origId" value="1791264885 27411228 5451501357 5534476047 588181343 860313203"/>
     </junction>
 
-    <junction id=":cluster_1791264882_1791264883_5451501353_9_0" type="internal" x="2249.00" y="2613.13" incLanes=":cluster_1791264882_1791264883_5451501353_5_0 153424801_0" intLanes=":cluster_1791264882_1791264883_5451501353_0_0 :cluster_1791264882_1791264883_5451501353_6_0 :cluster_1791264882_1791264883_5451501353_7_0 :cluster_1791264882_1791264883_5451501353_8_0 :cluster_1791264882_1791264883_5451501353_c0_0"/>
+    <junction id=":cluster_1791264882_1791264883_5451501353_9_0" type="internal" x="2249.01" y="2613.39" incLanes=":cluster_1791264882_1791264883_5451501353_5_0 153424801_0" intLanes=":cluster_1791264882_1791264883_5451501353_0_0 :cluster_1791264882_1791264883_5451501353_6_0 :cluster_1791264882_1791264883_5451501353_7_0 :cluster_1791264882_1791264883_5451501353_8_0 :cluster_1791264882_1791264883_5451501353_c0_0"/>
 
     <connection from="-474154191#0" to="577274550" fromLane="0" toLane="0" via=":1937657607_0_0" dir="t" state="M"/>
     <connection from="153424801" to="143931934" fromLane="0" toLane="0" via=":cluster_1791264882_1791264883_5451501353_0_0" dir="s" state="M"/>

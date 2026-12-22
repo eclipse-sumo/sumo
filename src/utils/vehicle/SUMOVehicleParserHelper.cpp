@@ -417,7 +417,7 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
     const std::string element = toString(tag);
     //ret->refid = attrs.getStringSecure(SUMO_ATTR_REFID, "");
     // parse route information
-    if (attrs.hasAttribute(SUMO_ATTR_ROUTE)) {
+    if (tag != SUMO_TAG_VTYPE && attrs.hasAttribute(SUMO_ATTR_ROUTE)) {
         bool ok = true;
         std::string routeID = attrs.get<std::string>(SUMO_ATTR_ROUTE, ret->id.c_str(), ok);
         if (!allowInternalRoutes && isInternalRouteID(routeID)) {
@@ -431,7 +431,7 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
         }
     }
     // parse type information
-    if (attrs.hasAttribute(SUMO_ATTR_TYPE)) {
+    if (tag != SUMO_TAG_VTYPE && attrs.hasAttribute(SUMO_ATTR_TYPE)) {
         bool ok = true;
         ret->vtypeid = attrs.get<std::string>(SUMO_ATTR_TYPE, ret->id.c_str(), ok);
         if (ok) {
@@ -441,7 +441,7 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
         }
     }
     // parse line information
-    if (attrs.hasAttribute(SUMO_ATTR_LINE)) {
+    if (tag != SUMO_TAG_VTYPE && attrs.hasAttribute(SUMO_ATTR_LINE)) {
         bool ok = true;
         ret->line = attrs.get<std::string>(SUMO_ATTR_LINE, ret->id.c_str(), ok);
         if (ok) {
@@ -451,7 +451,7 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
         }
     }
     // parse zone information
-    if (attrs.hasAttribute(SUMO_ATTR_FROM_TAZ)) {
+    if (tag != SUMO_TAG_VTYPE && attrs.hasAttribute(SUMO_ATTR_FROM_TAZ)) {
         bool ok = true;
         ret->fromTaz = attrs.get<std::string>(SUMO_ATTR_FROM_TAZ, ret->id.c_str(), ok);
         if (ok) {
@@ -460,7 +460,7 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
             handleVehicleError(true, ret);
         }
     }
-    if (attrs.hasAttribute(SUMO_ATTR_TO_TAZ)) {
+    if (tag != SUMO_TAG_VTYPE && attrs.hasAttribute(SUMO_ATTR_TO_TAZ)) {
         bool ok = true;
         ret->toTaz = attrs.get<std::string>(SUMO_ATTR_TO_TAZ, ret->id.c_str(), ok);
         if (ok) {
@@ -470,7 +470,7 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
         }
     }
     // parse reroute information
-    if (attrs.hasAttribute(SUMO_ATTR_REROUTE)) {
+    if (tag != SUMO_TAG_VTYPE && attrs.hasAttribute(SUMO_ATTR_REROUTE)) {
         bool ok = true;
         if (attrs.get<bool>(SUMO_ATTR_REROUTE, ret->id.c_str(), ok)) {
             if (ok) {
@@ -630,6 +630,9 @@ SUMOVehicleParserHelper::parseCommonAttributes(const SUMOSAXAttributes& attrs, S
             handleVehicleError(true, ret, error);
         }
     }
+    if (tag == SUMO_TAG_VTYPE) {
+        return;
+    }
     // parse color
     if (attrs.hasAttribute(SUMO_ATTR_COLOR)) {
         bool ok = true;
@@ -769,6 +772,15 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
             vType->id = id;
             vType->vehicleClass = vClass;
         }
+        SUMOVehicleParameter* vehicleDefaults = new SUMOVehicleParameter(vType->defaultVehicleParameters);
+        vehicleDefaults->id = id;
+        try {
+            parseCommonAttributes(attrs, vehicleDefaults, SUMO_TAG_VTYPE);
+        } catch (ProcessError& e) {
+            return handleVehicleTypeError(hardFail, vType, e.what());
+        }
+        vType->defaultVehicleParameters = *vehicleDefaults;
+        delete vehicleDefaults;
         // parse attributes
         if (attrs.hasAttribute(SUMO_ATTR_VCLASS)) {
             vType->parametersSet |= VTYPEPARS_VEHICLECLASS_SET;
@@ -1468,6 +1480,7 @@ SUMOVehicleParserHelper::getAllowedCFModelAttrs() {
         allParams.insert(w99Params.begin(), w99Params.end());
         // Rail
         std::set<SumoXMLAttr> railParams(genericParams);
+        railParams.insert(SUMO_ATTR_SIGMA);
         railParams.insert(SUMO_ATTR_TRAIN_TYPE);
         railParams.insert(SUMO_ATTR_TRACTION_TABLE);
         railParams.insert(SUMO_ATTR_RESISTANCE_TABLE);

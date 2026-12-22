@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:02 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:21.077814+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -47,7 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_C_gneJ2_gneJ4_9_0" index="0" allow="bicycle" speed="2.04" length="0.73" width="1.00" shape="7.70,110.11 7.95,110.24 8.20,110.62"/>
     </edge>
     <edge id=":cluster_C_gneJ2_gneJ4_2" function="internal">
-        <lane id=":cluster_C_gneJ2_gneJ4_2_0" index="0" disallow="bicycle" speed="7.33" length="11.74" shape="10.59,101.95 8.06,102.49 6.25,104.11 5.16,106.82 4.80,110.61"/>
+        <lane id=":cluster_C_gneJ2_gneJ4_2_0" index="0" disallow="bicycle" speed="7.39" length="11.95" shape="10.59,101.95 7.65,102.54 5.89,104.25 5.03,106.97 4.80,110.61"/>
     </edge>
     <edge id=":cluster_C_gneJ2_gneJ4_3" function="internal">
         <lane id=":cluster_C_gneJ2_gneJ4_3_0" index="0" disallow="bicycle" speed="3.65" length="4.67" shape="10.59,101.95 9.39,101.15 8.99,100.35 9.39,99.55 10.59,98.75"/>
@@ -62,7 +62,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_C_gneJ2_gneJ4_10_0" index="0" allow="bicycle" speed="2.04" length="0.73" width="1.00" shape="7.92,92.50 7.67,92.38 7.41,92.01"/>
     </edge>
     <edge id=":cluster_C_gneJ2_gneJ4_6" function="internal">
-        <lane id=":cluster_C_gneJ2_gneJ4_6_0" index="0" disallow="bicycle" speed="6.84" length="10.08" shape="4.80,92.05 5.16,94.98 6.25,97.07 8.06,98.33 10.59,98.75"/>
+        <lane id=":cluster_C_gneJ2_gneJ4_6_0" index="0" disallow="bicycle" speed="6.87" length="10.17" shape="4.80,92.05 5.11,94.97 6.11,97.06 7.90,98.33 10.59,98.75"/>
     </edge>
     <edge id=":cluster_C_gneJ2_gneJ4_7" function="internal">
         <lane id=":cluster_C_gneJ2_gneJ4_7_0" index="0" disallow="bicycle" speed="13.89" length="18.53" shape="4.80,92.05 4.80,110.61"/>

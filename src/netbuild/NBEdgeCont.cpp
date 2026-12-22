@@ -556,6 +556,16 @@ NBEdgeCont::processSplits(NBEdge* e, std::vector<Split> splits,
             }
         } else {
             WRITE_WARNINGF(TL("Split at '%' lies beyond the edge's length (edge '%')."), toString(exp.pos), origID);
+            continue;
+        }
+        if (exp.distance) {
+            e->setDistance(*exp.distance);
+        }
+        if (exp.curvature) {
+            e->setCurvature(*exp.curvature);
+        }
+        if (exp.grade) {
+            e->setGrade(*exp.grade);
         }
     }
     // patch lane offsets
@@ -666,6 +676,8 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     // build and insert the edges
     NBEdge* one = new NBEdge(firstEdgeName, edge->myFrom, node, edge, geoms.first, noLanesFirstEdge);
     NBEdge* two = new NBEdge(secondEdgeName, node, edge->myTo, edge, geoms.second, noLanesSecondEdge);
+    one->setRoutingType(edge->getRoutingType());
+    two->setRoutingType(edge->getRoutingType());
     if (OptionsCont::getOptions().getBool("output.original-names")) {
         const std::string origID = edge->getLaneStruct(0).getParameter(SUMO_PARAM_ORIGID, edge->getID());
         if (firstEdgeName != origID) {
@@ -1024,6 +1036,7 @@ NBEdgeCont::joinSameNodeConnectingEdges(NBDistrictCont& dc,
         NBEdge* newEdge = new NBEdge(id, from, to, "", speed, NBEdge::UNSPECIFIED_FRICTION, nolanes, priority,
                                      NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
                                      tpledge->myLaneSpreadFunction, tpledge->getStreetName());
+        newEdge->setGrade(tpledge->getGrade());
         newEdge->setRoundaboutGuessExcluded(std::any_of(edges.begin(), edges.end(), [](const NBEdge* edge) {
             return edge->isRoundaboutGuessExcluded();
         }));
