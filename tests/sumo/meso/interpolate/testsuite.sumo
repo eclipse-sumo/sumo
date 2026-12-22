@@ -3,3 +3,6 @@ fcd-geo
 
 # small jam to have a valid queue in front of a tls
 queue_small_jam
+
+# effect of interpolation on actuated-tls induction loops (#20817)
+actuated

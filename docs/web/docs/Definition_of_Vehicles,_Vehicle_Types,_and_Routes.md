@@ -270,6 +270,11 @@ Using the `depart...` and
 `arrival...`-attributes, it is possible to
 control how a vehicle is inserted into the network and how it leaves it.
 
+Except for the departure time itself, these attributes may also be set on a
+`vType`. They then act as defaults for vehicles using that type, including
+vehicles sampled from a `vTypeDistribution`. Explicit attributes on a vehicle,
+trip or flow take precedence over the type defaults.
+
 ### depart
 
 Determines the time at which the vehicle enters the network (for `<flow>` the
@@ -323,7 +328,7 @@ inserted at the end of the lane instead. When departSpeed="max" is set, vehicle 
 
 Determines the speed of the vehicle at insertion, where maxDepartSpeed = MIN(speedLimit * speedFactor, vType_desiredMaxSpeed * speedFactor, vType_maxSpeed);
 
-- `≥0`: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed.
+- `≥0`: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed. Setting option **--lower-departspeed** allows lowering numerical values when they clash with unavoidable conditions such as upcoming stops, speed limits, or minor links.
 - "`random`": A random speed between 0 and maxDepartSpeed is used, the speed may be adapted to accommodate a leader or intersection ensure a safe distance to the leader vehicle.
 - "`max`": The maxDeparSpeed is used when possible, the speed may be lowered to accommodate a leader vehicle or intersections.
 - "`desired`": The maxDepartSpeed is used. If that speed is unsafe, departure is delayed.
@@ -469,7 +474,7 @@ These values have the following meanings:
 | apparentDecel     | float                             | `==decel`                                                           | The apparent deceleration of the vehicle as used by the standard model (in m/s^2). The follower uses this value as expected maximal deceleration of the leader.                                                        |
 | emergencyDecel    | float                             | 9.0                                                                 | The maximal physically possible deceleration for the vehicle (in m/s^2).                                                                                                                                               |
 | startupDelay      | float >= 0                        | 0                                                                   | The extra delay time before starting to drive after having had to stop. This is not applied after a scheduled `<stop>` except for `carFollowModel="Rail"`                                      |
-| sigma             | float                             | 0.5                                                                 | [Car-following model](#car-following_models) parameter, see below                                                                                          |
+| sigma             | float                             | 0.5 (0 for Rail)                                                    | [Car-following model](#car-following_models) parameter, see below                                                                                          |
 | tau               | float                             | 1.0                                                                 | [Car-following model](#car-following_models) parameter, see below                                                                                          |
 | length            | float                             | 5.0                                                                 | The vehicle's **netto**-length (length) (in m)                                                                                                                                                                         |
 | minGap            | float                             | 2.5                                                                 | Empty space after leader \[m\]                                                                                                                                                                                         |
@@ -830,7 +835,7 @@ lists which parameter are used by which model(s). [Details on car-following mode
 | tractionTable                | `trainType`-specific  | list of float >= 0| The traction force in kN corresponding to the same index in `speedTable` (in m/s m/s^2)       | Rail |
 | resistanceTable              | `trainType`-specific  | list of float >= 0| The braking resistance force in kN corresponding to the same index in `speedTable` (in m/s m/s^2)       | Rail |
 | startupDelay                 | 0 | >=0  | The extra delay time before starting to drive after having had to stop. This is not applied after a scheduled `<stop>` except for `carFollowModel="Rail"`      | all models except "Daniel1" |
-| sigma                        | 0.5                                                   | [0,1]    | The driver imperfection (0 denotes perfect driving)                                             | Krauss, SKOrig, PWagner2009 |
+| sigma                        | 0.5 (0 for Rail)                                      | [0,1]    | The driver imperfection (0 denotes perfect driving)                                             | Krauss, SKOrig, PWagner2009, Rail |
 | sigmaStep                    | step-length                                           | > 0      | The frequency for updating the acceleration associated with driver imperfection. If set to a constant value (i.e *1*), this decouples the driving imperfection from the simulation step-length                                             | Krauss, SKOrig, PWagner2009 |
 | tau                          | 1                                                     | >= 0     | The driver's desired (minimum) time headway. Exact interpretation varies by model. For the default model *Krauss* this is based on the net space between leader back and follower front). For limitations, see [Car-Following-Models\#tau](Car-Following-Models/index.md#tau)). | all models                                        |
 | k                            |                                                       |          |                                                                                                           | Kerner    |
@@ -1237,6 +1242,8 @@ Stops can be children of vehicles, routes, persons or containers.
 | extension          | float(s) or HH:MM:SS | ≥0                                                                                           | \-                 | the maximum time by which to extend the stop duration due to boarding persons and when waiting for expected persons / triggered stopping
 | index              | int, "end", "fit" | 0≤index≤number of stops in the route                                                         | "end"              | Where to insert the stop in the vehicle's list of stops. If an index is given that is larger than the previous number of stops and the route loops over the stop edge multiple times, each increment of the index skips over one occurrence of the stop edge |
 | triggered          | string list              | "person", "container", "join", "true", "false"   | "false"   | List of necessary conditions for ending a stop ([see below](#triggered_stops))                                                                                      |
+| boardingClasses    | string            | list of [vehicle classes](Simulation/VehiclePermissions.md) or `all`                            | `all`              | person classes allowed to board at the stop. An empty list prevents boarding. |
+| unboardingClasses  | string            | list of [vehicle classes](Simulation/VehiclePermissions.md) or `all`                            | `all`              | person classes allowed to leave at the stop. An empty list prevents alighting. |
 | expected           | string            | list of person IDs                                                                           |                    | list of persons that must board the vehicle before it may continue (only takes effect for triggered stops)             |
 | expectedContainers | string            | list of container IDs                                                                        |                    | list of containers that must be loaded onto the vehicle before it may continue (only takes effect for triggered stops) |
 | permitted | string            | list of person and container IDs                                                                        |                    | list of transportables that are permitted to enter the vehicle at this stop |

@@ -337,7 +337,6 @@ joinedjunctions_B_xml_gz:joinedjunctions_B.xml.gz
 joinedjunctions_B_txt:joinedjunctions_B.txt
 
 # OTHER
-guisettings:guisettings.xml
 log:log.txt
 selection:selection.txt
 errorScreenshot:errorScreenshot.png
@@ -590,9 +589,6 @@ joinedjunctions_B_xml:\\{REPLACE /}
 joinedjunctions_B_xml_gz:
 joinedjunctions_B_txt:<!--{[->]}-->
 joinedjunctions_B_txt:\\{REPLACE /}
-
-# OTHER
-guisettings:<scheme{[->]}</scheme>
 
 # OUTPUT
 output:\[log\]

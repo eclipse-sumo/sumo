@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 12:41:30 by Eclipse SUMO netconvert Version v1_22_0+1808-f189571dda8
+<!-- generated on 2026-12-22T20:33:27.851212+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -19,19 +19,11 @@
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
 </netconvertConfiguration>
 -->
@@ -82,7 +74,7 @@
         <lane id=":5055609931_0_0" index="0" allow="rail" speed="44.44" length="38.79" shape="69760.72,39717.74 69736.07,39687.78"/>
     </edge>
     <edge id=":5055609931_1" function="internal">
-        <lane id=":5055609931_1_0" index="0" allow="rail" speed="44.44" length="38.79" shape="69763.20,39715.51 69757.92,39710.22 69749.50,39701.76 69741.15,39693.25 69736.07,39687.78"/>
+        <lane id=":5055609931_1_0" index="0" allow="rail" speed="44.44" length="38.82" shape="69763.20,39715.51 69755.61,39708.08 69749.21,39702.02 69743.03,39695.78 69736.07,39687.78"/>
     </edge>
     <edge id=":6004923984_0" function="internal">
         <lane id=":6004923984_0_0" index="0" allow="rail" speed="44.44" length="3.04" shape="69023.69,38418.38 69026.33,38419.88"/>
@@ -103,13 +95,13 @@
         <lane id=":6004928215_1_0" index="0" allow="rail rail_electric rail_fast" speed="44.44" length="39.14" shape="69285.43,38885.27 69300.08,38921.56"/>
     </edge>
     <edge id=":709048055_0" function="internal">
-        <lane id=":709048055_0_0" index="0" allow="rail" speed="44.44" length="30.18" shape="69682.52,39530.97 69680.13,39525.34 69676.92,39516.97 69673.83,39508.54 69671.78,39502.77"/>
+        <lane id=":709048055_0_0" index="0" allow="rail" speed="44.44" length="30.20" shape="69682.52,39530.97 69679.05,39523.48 69676.58,39517.11 69674.39,39510.61 69671.78,39502.77"/>
     </edge>
     <edge id=":709048055_1" function="internal">
-        <lane id=":709048055_1_0" index="0" allow="rail" speed="44.44" length="30.17" shape="69685.53,39529.61 69682.58,39524.24 69678.35,39516.33 69674.27,39508.35 69671.78,39502.77"/>
+        <lane id=":709048055_1_0" index="0" allow="rail" speed="44.44" length="30.22" shape="69685.53,39529.61 69681.37,39522.45 69677.89,39516.54 69674.79,39510.45 69671.78,39502.77"/>
     </edge>
     <edge id=":709048058_0" function="internal">
-        <lane id=":709048058_0_0" index="0" allow="rail" speed="44.44" length="48.82" shape="69284.00,40532.62 69288.41,40524.73 69295.65,40511.17 69302.78,40497.55 69306.86,40489.49"/>
+        <lane id=":709048058_0_0" index="0" allow="rail" speed="44.44" length="48.86" shape="69284.00,40532.62 69290.96,40521.21 69296.31,40511.53 69301.22,40501.60 69306.86,40489.49"/>
     </edge>
     <edge id=":709048058_1" function="internal">
         <lane id=":709048058_1_0" index="0" allow="rail" speed="44.44" length="48.91" shape="69284.00,40532.62 69309.83,40491.08"/>
@@ -118,7 +110,7 @@
         <lane id=":709048058_2_0" index="0" allow="rail" speed="44.44" length="57.40" shape="69282.41,40541.42 69306.86,40489.49"/>
     </edge>
     <edge id=":709048058_3" function="internal">
-        <lane id=":709048058_3_0" index="0" allow="rail" speed="44.44" length="57.33" shape="69282.41,40541.42 69287.24,40532.25 69295.95,40516.16 69304.75,40500.11 69309.83,40491.08"/>
+        <lane id=":709048058_3_0" index="0" allow="rail" speed="44.44" length="57.36" shape="69282.41,40541.42 69289.29,40527.32 69295.30,40515.80 69301.72,40504.50 69309.83,40491.08"/>
     </edge>
     <edge id=":709048062_0" function="internal" bidi=":709048062_1">
         <lane id=":709048062_0_0" index="0" allow="rail rail_electric rail_fast" speed="34.72" length="0.10" shape="69607.18,39575.33 69607.18,39575.33"/>
@@ -136,19 +128,19 @@
         <lane id=":709048090_0_0" index="0" allow="rail" speed="44.44" length="35.99" shape="69338.83,40380.52 69350.15,40346.35"/>
     </edge>
     <edge id=":709048090_1" function="internal">
-        <lane id=":709048090_1_0" index="0" allow="rail" speed="44.44" length="35.99" shape="69342.05,40381.41 69343.56,40374.54 69345.92,40363.83 69348.38,40353.15 69350.15,40346.35"/>
+        <lane id=":709048090_1_0" index="0" allow="rail" speed="44.44" length="36.01" shape="69342.05,40381.41 69344.05,40371.76 69345.57,40363.74 69347.36,40355.78 69350.15,40346.35"/>
     </edge>
     <edge id=":709048098_0" function="internal">
         <lane id=":709048098_0_0" index="0" allow="rail" speed="44.44" length="22.32" shape="69257.44,40633.80 69247.14,40653.60"/>
     </edge>
     <edge id=":709048098_1" function="internal">
-        <lane id=":709048098_1_0" index="0" allow="rail" speed="3.95" length="4.82" shape="69244.22,40651.78 69245.28,40651.18 69246.44,40651.48 69247.21,40652.39 69247.14,40653.60"/>
+        <lane id=":709048098_1_0" index="0" allow="rail" speed="3.98" length="4.91" shape="69244.22,40651.78 69245.31,40651.15 69246.47,40651.43 69247.23,40652.35 69247.14,40653.60"/>
     </edge>
     <edge id=":709048112_0" function="internal">
         <lane id=":709048112_0_0" index="0" allow="rail" speed="44.44" length="35.47" shape="69847.33,39722.61 69812.31,39717.00"/>
     </edge>
     <edge id=":709048112_1" function="internal">
-        <lane id=":709048112_1_0" index="0" allow="rail" speed="44.44" length="35.46" shape="69847.68,39719.29 69840.74,39718.95 69829.96,39718.42 69819.20,39717.75 69812.31,39717.00"/>
+        <lane id=":709048112_1_0" index="0" allow="rail" speed="44.44" length="35.51" shape="69847.68,39719.29 69837.96,39719.00 69829.89,39718.97 69821.87,39718.53 69812.31,39717.00"/>
     </edge>
     <edge id=":709048114_0" function="internal">
         <lane id=":709048114_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="69630.57,39382.29 69630.57,39382.29"/>
@@ -160,7 +152,7 @@
         <lane id=":709048206_0_0" index="0" allow="rail" speed="44.44" length="2.93" shape="69234.45,40632.77 69235.57,40630.06"/>
     </edge>
     <edge id=":709048247_0" function="internal">
-        <lane id=":709048247_0_0" index="0" allow="rail" speed="44.44" length="37.18" shape="69405.45,40176.93 69402.40,40183.47 69397.59,40193.79 69392.88,40204.14 69390.11,40210.80"/>
+        <lane id=":709048247_0_0" index="0" allow="rail" speed="44.44" length="37.21" shape="69405.45,40176.93 69401.02,40186.10 69397.20,40193.63 69393.68,40201.28 69390.11,40210.80"/>
     </edge>
     <edge id=":709048247_1" function="internal">
         <lane id=":709048247_1_0" index="0" allow="rail" speed="44.44" length="37.19" shape="69402.36,40175.68 69390.11,40210.80"/>
@@ -175,7 +167,7 @@
         <lane id=":709048277_0_0" index="0" allow="rail" speed="44.44" length="29.72" shape="69487.29,39080.00 69510.12,39099.01"/>
     </edge>
     <edge id=":709048277_1" function="internal">
-        <lane id=":709048277_1_0" index="0" allow="rail" speed="44.44" length="29.71" shape="69487.29,39080.00 69491.67,39084.15 69497.73,39090.53 69503.71,39097.01 69507.81,39101.47"/>
+        <lane id=":709048277_1_0" index="0" allow="rail" speed="44.44" length="29.75" shape="69487.29,39080.00 69493.40,39085.33 69498.01,39090.24 69502.39,39095.39 69507.81,39101.47"/>
     </edge>
     <edge id=":709048316_0" function="internal">
         <lane id=":709048316_0_0" index="0" allow="rail" speed="44.44" length="3.01" shape="69411.42,40164.30 69412.41,40161.46"/>
@@ -190,7 +182,7 @@
         <lane id=":709048322_0_0" index="0" allow="rail" speed="44.44" length="30.74" shape="69272.17,40551.69 69285.49,40523.98"/>
     </edge>
     <edge id=":709048322_1" function="internal">
-        <lane id=":709048322_1_0" index="0" allow="rail" speed="44.44" length="22.25" shape="69272.17,40551.69 69274.54,40547.43 69277.85,40542.13 69281.24,40536.89 69283.90,40532.79"/>
+        <lane id=":709048322_1_0" index="0" allow="rail" speed="44.44" length="22.27" shape="69272.17,40551.69 69275.00,40546.31 69277.68,40542.04 69280.54,40537.87 69283.90,40532.79"/>
     </edge>
     <edge id=":709048329_0" function="internal" bidi=":709048329_1">
         <lane id=":709048329_0_0" index="0" allow="rail rail_electric rail_fast" speed="34.72" length="0.10" shape="69622.78,39602.06 69622.78,39602.06"/>
@@ -205,7 +197,7 @@
         <lane id=":709048330_1_0" index="0" allow="rail" speed="44.44" length="0.10" shape="69505.98,39930.38 69505.89,39930.34"/>
     </edge>
     <edge id=":709048354_0" function="internal">
-        <lane id=":709048354_0_0" index="0" allow="rail" speed="2.78" length="1.47" shape="69325.69,40419.77 69325.58,40420.30 69325.57,40420.49 69325.66,40420.32 69325.84,40419.80"/>
+        <lane id=":709048354_0_0" index="0" allow="rail" speed="44.44" length="0.23" shape="69325.69,40419.77 69325.70,40419.82 69325.75,40419.85 69325.80,40419.85 69325.84,40419.80"/>
     </edge>
     <edge id=":709048354_1" function="internal">
         <lane id=":709048354_1_0" index="0" allow="rail" speed="44.44" length="2.78" shape="69324.95,40422.43 69325.84,40419.80"/>
@@ -214,7 +206,7 @@
         <lane id=":709048389_0_0" index="0" allow="rail" speed="44.44" length="34.23" shape="69734.66,39686.06 69712.82,39659.70"/>
     </edge>
     <edge id=":709048389_1" function="internal">
-        <lane id=":709048389_1_0" index="0" allow="rail" speed="44.44" length="34.23" shape="69737.13,39683.79 69732.27,39679.09 69724.83,39671.87 69717.46,39664.59 69712.82,39659.70"/>
+        <lane id=":709048389_1_0" index="0" allow="rail" speed="44.44" length="34.25" shape="69737.13,39683.79 69730.32,39677.35 69724.58,39672.11 69719.04,39666.69 69712.82,39659.70"/>
     </edge>
     <edge id=":709048391_0" function="internal">
         <lane id=":709048391_0_0" index="0" allow="rail rail_electric rail_fast" speed="44.44" length="2.98" shape="69304.03,38932.19 69305.10,38934.96"/>
@@ -238,7 +230,7 @@
         <lane id=":709048443_2_0" index="0" allow="rail rail_electric rail_fast" speed="34.72" length="3.00" shape="69363.39,39095.41 69364.57,39098.16"/>
     </edge>
     <edge id=":709048449_0" function="internal">
-        <lane id=":709048449_0_0" index="0" allow="rail" speed="44.44" length="39.25" shape="69219.24,40672.42 69222.18,40665.50 69226.49,40654.21 69230.69,40642.87 69233.30,40635.79"/>
+        <lane id=":709048449_0_0" index="0" allow="rail" speed="44.44" length="39.30" shape="69219.24,40672.42 69223.88,40662.76 69226.99,40654.43 69229.74,40645.94 69233.30,40635.79"/>
     </edge>
     <edge id=":709048449_1" function="internal">
         <lane id=":709048449_1_0" index="0" allow="rail" speed="44.44" length="39.26" shape="69219.24,40672.42 69236.36,40637.10"/>
@@ -253,13 +245,13 @@
         <lane id=":709048455_2_0" index="0" allow="rail rail_electric rail_fast" speed="25.00" length="2.96" shape="69915.66,39882.23 69918.08,39883.95"/>
     </edge>
     <edge id=":709048470_0" function="internal">
-        <lane id=":709048470_0_0" index="0" allow="rail" speed="44.44" length="32.81" shape="69336.43,40371.36 69334.80,40377.67 69332.66,40387.31 69330.61,40396.97 69329.27,40403.37"/>
+        <lane id=":709048470_0_0" index="0" allow="rail" speed="44.44" length="32.83" shape="69336.43,40371.36 69333.90,40379.96 69332.32,40387.22 69331.01,40394.55 69329.27,40403.37"/>
     </edge>
     <edge id=":709048470_1" function="internal">
         <lane id=":709048470_1_0" index="0" allow="rail" speed="44.44" length="32.81" shape="69336.43,40371.36 69326.03,40402.48"/>
     </edge>
     <edge id=":709048487_0" function="internal">
-        <lane id=":709048487_0_0" index="0" allow="rail" speed="44.44" length="49.54" shape="69339.86,40413.33 69337.68,40422.22 69333.98,40437.40 69330.39,40452.60 69328.53,40461.55"/>
+        <lane id=":709048487_0_0" index="0" allow="rail" speed="44.44" length="49.59" shape="69339.86,40413.33 69336.41,40426.45 69333.31,40437.27 69330.66,40448.18 69328.53,40461.55"/>
     </edge>
     <edge id=":709048487_1" function="internal">
         <lane id=":709048487_1_0" index="0" allow="rail" speed="44.44" length="49.54" shape="69336.63,40412.67 69328.53,40461.55"/>
@@ -268,10 +260,10 @@
         <lane id=":709048492_0_0" index="0" allow="rail" speed="44.44" length="2.93" shape="69340.87,40386.60 69341.53,40383.74"/>
     </edge>
     <edge id=":709048534_0" function="internal">
-        <lane id=":709048534_0_0" index="0" allow="rail" speed="44.44" length="2.99" shape="69638.87,39459.59 69638.84,39460.47 69638.79,39461.08 69638.70,39461.68 69638.56,39462.56"/>
+        <lane id=":709048534_0_0" index="0" allow="rail" speed="44.44" length="2.99" shape="69638.87,39459.59 69638.83,39460.40 69638.78,39461.08 69638.69,39461.75 69638.56,39462.56"/>
     </edge>
     <edge id=":709048534_1" function="internal">
-        <lane id=":709048534_1_0" index="0" allow="rail" speed="2.87" length="1.69" shape="69638.77,39462.56 69638.78,39461.94 69638.75,39461.73 69638.68,39461.93 69638.56,39462.56"/>
+        <lane id=":709048534_1_0" index="0" allow="rail" speed="44.44" length="0.31" shape="69638.77,39462.56 69638.74,39462.49 69638.68,39462.46 69638.60,39462.48 69638.56,39462.56"/>
     </edge>
     <edge id=":7954400586_0" function="internal">
         <lane id=":7954400586_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="69058.31,38441.04 69058.26,38441.11"/>
@@ -301,7 +293,7 @@
         <lane id=":8758195514_0_0" index="0" allow="rail" speed="44.44" length="0.10" shape="69259.19,38783.75 69259.19,38783.75"/>
     </edge>
     <edge id=":8758203617_0" function="internal">
-        <lane id=":8758203617_0_0" index="0" allow="rail rail_electric rail_fast" speed="44.44" length="28.90" shape="69276.30,38834.00 69277.43,38839.81 69279.05,38848.19 69280.75,38856.55 69282.12,38862.31"/>
+        <lane id=":8758203617_0_0" index="0" allow="rail rail_electric rail_fast" speed="44.44" length="28.92" shape="69276.30,38834.00 69277.73,38841.78 69278.82,38848.25 69280.10,38854.67 69282.12,38862.31"/>
     </edge>
     <edge id=":8758203617_1" function="internal">
         <lane id=":8758203617_1_0" index="0" allow="rail rail_electric rail_fast" speed="44.44" length="28.90" shape="69273.07,38834.86 69282.12,38862.31"/>

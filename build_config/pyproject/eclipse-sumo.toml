@@ -11,7 +11,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "eclipse-sumo"
 version = "0.0.0"
-dependencies = ["sumo-data>=0.0.0"]
+dependencies = ["sumo-data==0.0.0"]
 authors = [{name = "DLR and contributors", email = "sumo@dlr.de"}]
 license = "EPL-2.0 OR GPL-2.0-or-later"
 description = "A microscopic, multi-modal traffic simulation package"
@@ -46,8 +46,7 @@ netgenerate = "sumo:netgenerate"
 od2trips = "sumo:od2trips"
 polyconvert = "sumo:polyconvert"
 sumo = "sumo:sumo"
-
-[project.gui-scripts]
+# not gui-scripts: that would give a Windows launcher without console and lose the stdout / stderr of the GUI apps
 netedit = "sumo:netedit"
 sumo-gui = "sumo:sumo_gui"
 
@@ -63,9 +62,18 @@ CMAKE_CXX_SCAN_FOR_MODULES = "OFF"
 ENABLE_FFMPEG = "OFF"
 ENABLE_OSG = "OFF"
 
+[[tool.scikit-build.overrides]]
+# the GUI binaries are called from console entry points, they need the console subsystem to keep stdout / stderr
+if.platform-system = "^win32"
+cmake.define.CONSOLE_RELEASE = "ON"
+
 [tool.cibuildwheel]
 before-all = "build_config/install_dependencies.sh"
 build = ["cp312*manylinux_x86_64", "cp312*manylinux_aarch64", "cp312-win_amd64", "cp312-macosx_arm64"]
+
+[tool.cibuildwheel.linux]
+# use the system fontconfig, a bundled older version warns about newer system config files ("unknown element reset-dirs")
+repair-wheel-command = "auditwheel repair --exclude libfontconfig.so.1 -w {dest_dir} {wheel}"
 
 [tool.cibuildwheel.windows]
 before-all = ""

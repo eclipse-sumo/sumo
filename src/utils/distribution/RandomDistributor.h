@@ -84,6 +84,33 @@ public:
         return true;
     }
 
+    /** @brief Sets the probability of an existing value or adds it if not present.
+     *
+     * The probability has to be non-negative. The total probability is recomputed
+     * from all entries to avoid floating-point drift.
+     *
+     * @param[in] val The value whose probability to set
+     * @param[in] prob The new probability assigned to the value
+     * @return true if a new value was added, false if an existing value was updated
+     */
+    bool setProb(T val, double prob) {
+        assert(prob >= 0);
+        for (int i = 0; i < (int)myVals.size(); i++) {
+            if (val == myVals[i]) {
+                myProbs[i] = prob;
+                myProb = 0;
+                for (double p : myProbs) {
+                    myProb += p;
+                }
+                return false;
+            }
+        }
+        myVals.push_back(val);
+        myProbs.push_back(prob);
+        myProb += prob;
+        return true;
+    }
+
     /** @brief Removes a value with an assigned probability from the distribution.
      *
      * @param[in] val The value to remove from the distribution

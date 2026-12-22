@@ -16,9 +16,9 @@ Warning: Could not find corresponding edge or compatible lane for free-floating 
 Warning: Shape for junction '296403298' has distance 25.13 to its given position.
 Warning: Shape for junction '410195758' has distance 80.52 to its given position.
 Warning: Shape for junction '410195764' has distance 44.39 to its given position.
-Warning: Speed of straight connection '669499122#1_1->284801760#0_2' reduced by 6.53 due to turning radius of 24.16 (length=15.99, angle=54.22).
-Warning: Speed of straight connection '669499122#1_1->284801760#0_3' reduced by 7.11 due to turning radius of 21.78 (length=14.37, angle=54.22).
-Warning: Speed of straight connection '78488919_0->124764208#0_1' reduced by 12.44 due to turning radius of 17.40 (length=8.52, angle=44.42).
-Warning: Speed of straight connection '78488919_1->124764208#0_2' reduced by 11.38 due to turning radius of 21.36 (length=10.56, angle=44.42).
+Warning: Speed of straight connection '669499122#1_1->284801760#0_2' reduced by 6.46 due to turning radius of 24.46 (length=16.20, angle=54.22).
+Warning: Speed of straight connection '669499122#1_1->284801760#0_3' reduced by 7.05 due to turning radius of 22.04 (length=14.54, angle=54.22).
+Warning: Speed of straight connection '78488919_0->124764208#0_1' reduced by 12.49 due to turning radius of 17.20 (length=8.42, angle=44.42).
+Warning: Speed of straight connection '78488919_1->124764208#0_2' reduced by 11.43 due to turning radius of 21.17 (length=10.46, angle=44.42).
 Warning: 15 total messages of type: Could not find corresponding edge or compatible lane for free-floating pt stop '%' (%). Thus, it will be removed!
 Warning: 15 total messages of type: Removing pt stop '%' on non existing edge '%'.
