@@ -54,3 +54,6 @@ noconflict_parkingArea
 # need to cross 2 opposite lanes.
 # stops is near the end of the route
 2lanes_opposite_late_arrivalLane_continuous
+
+# Keep waypoint speed on the opposite lane for the full interval.
+opposite_waypoint

@@ -1,0 +1,22 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <route id="r0" edges="a"/>
+
+    <vehicle id="ego" route="r0" departPos="0"  depart="0">
+        <stop lane="a_1" startPos="40" duration="0" speed="7.5" endPos="80"/>
+    </vehicle>
+
+    <vehicle id="forward" route="r0" departPos="0" depart="30">
+        <stop lane="a_0" startPos="40" duration="0" speed="7.5" endPos="80"/>
+    </vehicle>
+    <vehicle id="opposite_point" route="r0" departPos="0" depart="60">
+        <stop lane="a_1" duration="0" speed="7.5" endPos="80"/>
+    </vehicle>
+    <vehicle id="opposite_early_until" route="r0" departPos="0" depart="90">
+        <stop lane="a_1" startPos="40" duration="0" speed="7.5" endPos="80" until="97"/>
+    </vehicle>
+    <vehicle id="opposite_late_until" route="r0" departPos="0" depart="120">
+        <stop lane="a_1" startPos="40" duration="0" speed="7.5" endPos="80" until="150"/>
+    </vehicle>
+</routes>
