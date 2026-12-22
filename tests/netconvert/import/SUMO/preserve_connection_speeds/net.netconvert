@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T19:59:31.827599+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-22T19:59:31.859387+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="input_net.net.xml"/>
+        <sumo-net.preserve-connection-speeds value="true"/>
         <node-files value="input_nodes.nod.xml"/>
         <edge-files value="input_edges.edg.xml"/>
     </input>
@@ -32,10 +33,10 @@
     <location netOffset="0.00,0.00" convBoundary="-120.00,-120.00,120.00,0.00" origBoundary="-120.00,0.00,120.00,120.00" projParameter="!"/>
 
     <edge id=":B_0" function="internal">
-        <lane id=":B_0_0" index="0" allow="rail" speed="5.75" length="5.00" shape="-4.70,-1.60 -3.34,-1.79 -2.38,-2.38 -1.79,-3.34 -1.60,-4.70"/>
+        <lane id=":B_0_0" index="0" allow="rail" speed="40.00" length="5.00" shape="-4.70,-1.60 -3.34,-1.79 -2.38,-2.38 -1.79,-3.34 -1.60,-4.70"/>
     </edge>
     <edge id=":B_1" function="internal">
-        <lane id=":B_1_0" index="0" allow="rail" speed="40.00" length="6.20" shape="-4.70,-1.60 1.50,-1.60"/>
+        <lane id=":B_1_0" index="0" allow="rail" speed="5.75" length="6.20" shape="-4.70,-1.60 1.50,-1.60"/>
     </edge>
     <edge id=":approach.60_0" function="internal">
         <lane id=":approach.60_0_0" index="0" allow="rail" speed="40.00" length="0.10" shape="-60.00,-1.60 -60.00,-1.60"/>
@@ -66,8 +67,8 @@
     </junction>
 
     <connection from="approach" to="approachEnd" fromLane="0" toLane="0" via=":approach.60_0_0" dir="s" state="M"/>
-    <connection from="approachEnd" to="straight" fromLane="0" toLane="0" via=":B_0_0" dir="r" state="M"/>
-    <connection from="approachEnd" to="turn" fromLane="0" toLane="0" via=":B_1_0" dir="s" state="M"/>
+    <connection from="approachEnd" to="straight" fromLane="0" toLane="0" speed="40.00" via=":B_0_0" dir="r" state="M"/>
+    <connection from="approachEnd" to="turn" fromLane="0" toLane="0" speed="5.75" via=":B_1_0" dir="s" state="M"/>
 
     <connection from=":B_0" to="straight" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":B_1" to="turn" fromLane="0" toLane="0" dir="s" state="M"/>

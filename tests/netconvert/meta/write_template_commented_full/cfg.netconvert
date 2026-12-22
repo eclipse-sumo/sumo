@@ -30,6 +30,9 @@
         <!-- Read SUMO-net from FILE -->
         <sumo-net-file value="" synonymes="net-file s sumo-net" deprecated="sumo-net" type="FILE"/>
 
+        <!-- Preserve connection speeds when reading a SUMO network -->
+        <sumo-net.preserve-connection-speeds value="false" type="BOOL"/>
+
         <!-- Read XML-node defs from FILE -->
         <node-files value="" synonymes="n nodes xml-node-files xml-nodes" deprecated="xml-node-files xml-nodes" type="FILE"/>
 

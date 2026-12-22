@@ -17,6 +17,8 @@ Configuration Options:
 
 Input Options:
   -s, --sumo-net-file FILE             Read SUMO-net from FILE
+  --sumo-net.preserve-connection-speeds  Preserve connection speeds when
+                                        reading a SUMO network
   -n, --node-files FILE                Read XML-node defs from FILE
   -e, --edge-files FILE                Read XML-edge defs from FILE
   -x, --connection-files FILE          Read XML-connection defs from FILE
