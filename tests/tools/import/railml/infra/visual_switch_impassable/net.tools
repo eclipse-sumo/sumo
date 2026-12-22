@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T18:29:16.844615+00:00 by Eclipse SUMO netconvert v1_29_0+0792-6202600af
+<!-- generated on 2026-12-22T18:41:26.124956+00:00 by Eclipse SUMO netconvert v1_29_0+0792-6202600af
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -48,23 +48,11 @@
     <edge id=":A1_1" function="internal" bidi=":A1_0">
         <lane id=":A1_1_0" index="0" allow="rail" speed="506.94" length="0.10" width="0.01" shape="100.00,50.00 100.00,50.00"/>
     </edge>
-    <edge id=":B0_0" function="internal" bidi=":B0_5">
-        <lane id=":B0_0_0" index="0" allow="rail" speed="1000.00" length="0.10" width="0.01" shape="120.00,50.00 120.00,50.00"/>
+    <edge id=":B0_0" function="internal" bidi=":B0_1">
+        <lane id=":B0_0_0" index="0" allow="rail" speed="506.94" length="0.10" width="0.01" shape="120.00,50.00 120.00,50.00"/>
     </edge>
-    <edge id=":B0_1" function="internal" bidi=":B0_2">
+    <edge id=":B0_1" function="internal" bidi=":B0_0">
         <lane id=":B0_1_0" index="0" allow="rail" speed="506.94" length="0.10" shape="120.00,50.00 120.00,50.00"/>
-    </edge>
-    <edge id=":B0_2" function="internal" bidi=":B0_1">
-        <lane id=":B0_2_0" index="0" allow="rail" speed="506.94" length="0.10" width="0.01" shape="120.00,50.00 120.00,50.00"/>
-    </edge>
-    <edge id=":B0_3" function="internal" bidi=":B0_4">
-        <lane id=":B0_3_0" index="0" allow="rail" speed="506.94" length="0.10" width="0.01" shape="120.00,50.00 120.00,50.00"/>
-    </edge>
-    <edge id=":B0_4" function="internal" bidi=":B0_3">
-        <lane id=":B0_4_0" index="0" allow="rail" speed="506.94" length="0.10" shape="120.00,50.00 120.00,50.00"/>
-    </edge>
-    <edge id=":B0_5" function="internal" bidi=":B0_0">
-        <lane id=":B0_5_0" index="0" allow="rail" speed="1000.00" length="0.10" width="0.01" shape="120.00,50.00 120.00,50.00"/>
     </edge>
     <edge id=":B1_0" function="internal">
         <lane id=":B1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="220.00,50.00 220.00,50.00"/>
@@ -117,13 +105,9 @@
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="B0" type="priority" x="120.00" y="50.00" incLanes="-jump_C_start_0 -B_0 jump_A_end_0" intLanes=":B0_0_0 :B0_1_0 :B0_2_0 :B0_3_0 :B0_4_0 :B0_5_0" shape="120.00,50.00 120.00,50.00" customShape="1">
-        <request index="0" response="000000" foes="001000" cont="0"/>
-        <request index="1" response="110000" foes="111000" cont="0"/>
-        <request index="2" response="100000" foes="100000" cont="0"/>
-        <request index="3" response="100011" foes="100011" cont="0"/>
-        <request index="4" response="000000" foes="000010" cont="0"/>
-        <request index="5" response="000000" foes="001110" cont="0"/>
+    <junction id="B0" type="priority" x="120.00" y="50.00" incLanes="-jump_C_start_0 -B_0 jump_A_end_0" intLanes=":B0_0_0 :B0_1_0" shape="120.00,50.00 120.00,50.00" customShape="1">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
     </junction>
     <junction id="B1" type="priority" x="220.00" y="50.00" incLanes="B_0" intLanes=":B1_0_0" shape="220.00,48.40 220.00,51.60 220.00,48.40 220.00,51.60">
         <request index="0" response="0" foes="0" cont="0"/>
@@ -137,28 +121,20 @@
     </junction>
 
     <connection from="-A" to="A" fromLane="0" toLane="0" speed="0.10" via=":A0_0_0" dir="t" state="M"/>
-    <connection from="-B" to="jump_C_start" fromLane="0" toLane="0" via=":B0_2_0" dir="r" state="M"/>
-    <connection from="-B" to="-jump_A_end" fromLane="0" toLane="0" via=":B0_3_0" dir="s" state="M"/>
+    <connection from="-B" to="-jump_A_end" fromLane="0" toLane="0" via=":B0_0_0" dir="s" state="M"/>
     <connection from="-C" to="-jump_C_start" fromLane="0" toLane="0" via=":C0_0_0" dir="l" state="M"/>
     <connection from="-jump_A_end" to="-A" fromLane="0" toLane="0" via=":A1_0_0" dir="s" state="M"/>
-    <connection from="-jump_C_start" to="-jump_A_end" fromLane="0" toLane="0" via=":B0_0_0" dir="r" state="M"/>
-    <connection from="-jump_C_start" to="B" fromLane="0" toLane="0" via=":B0_1_0" dir="l" state="M"/>
     <connection from="A" to="jump_A_end" fromLane="0" toLane="0" via=":A1_1_0" dir="s" state="M"/>
     <connection from="B" to="-B" fromLane="0" toLane="0" speed="0.10" via=":B1_0_0" dir="t" state="M"/>
     <connection from="C" to="-C" fromLane="0" toLane="0" speed="0.10" via=":C1_0_0" dir="t" state="M"/>
-    <connection from="jump_A_end" to="B" fromLane="0" toLane="0" via=":B0_4_0" dir="s" state="M"/>
-    <connection from="jump_A_end" to="jump_C_start" fromLane="0" toLane="0" via=":B0_5_0" dir="l" state="M"/>
+    <connection from="jump_A_end" to="B" fromLane="0" toLane="0" via=":B0_1_0" dir="s" state="M"/>
     <connection from="jump_C_start" to="C" fromLane="0" toLane="0" via=":C0_1_0" dir="r" state="M"/>
 
     <connection from=":A0_0" to="A" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":A1_0" to="-A" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":A1_1" to="jump_A_end" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B0_0" to="-jump_A_end" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":B0_1" to="B" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":B0_2" to="jump_C_start" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":B0_3" to="-jump_A_end" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B0_4" to="B" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B0_5" to="jump_C_start" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":B0_0" to="-jump_A_end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B0_1" to="B" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":B1_0" to="-B" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":C0_0" to="-jump_C_start" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":C0_1" to="C" fromLane="0" toLane="0" dir="r" state="M"/>
