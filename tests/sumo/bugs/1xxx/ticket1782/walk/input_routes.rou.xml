@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <personFlow id="badWalk" begin="1" period="2" number="2">
+        <walk edges="1fi" arrivalPos="5"/>
+        <walk edges="1o">
+            <param key="proof" value="nested"/>
+        </walk>
+        <walk edges="1fi"/>
+    </personFlow>
+    <person id="control" depart="30">
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+</routes>
