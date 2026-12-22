@@ -125,8 +125,9 @@ with fileinput.FileInput(os.path.join(SUMO_HOME, "docs", "web", "mkdocs.yml"), i
 
 with fileinput.FileInput(os.path.join(SUMO_HOME, "docs", "web", "docs", "ChangeLog.md"), inplace=True) as mkdocs:
     for line in mkdocs:
-        if "## Git Main" in line:
-            print(line.replace("Git Main", date.strftime("Version " + version + " (%d.%m.%Y)")), end='')
+        if line.startswith("## Git Main"):
+            print(f"## Version {version} ({date:%d.%m.%Y})\n")
+            print(f"[Downloads](https://sumo.dlr.de/releases/{version}/)")
         else:
             print(line, end='')
 
