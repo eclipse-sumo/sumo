@@ -1,0 +1,3 @@
+Warning: Split at '100.00' lies beyond the edge's length (edge 'A').
+Warning: Connection '-C_0->-jump_C_start_0' is only 0.00m short.
+Warning: Connection 'jump_C_start_0->C_0' is only 0.00m short.

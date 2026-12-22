@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="A" mainDir="none">
+        <trackTopology>
+          <trackBegin id="A0" pos="0" absPos="0"><bufferStop id="bufA"/></trackBegin>
+          <trackEnd id="A1" pos="100" absPos="100"><connection id="terminalA" ref="terminalB"/></trackEnd>
+          <connections>
+            <switch id="S" pos="100" absPos="100" trackContinueCourse="straight">
+              <connection id="switchA" ref="terminalC" orientation="outgoing" course="left" passable="1" maxSpeed="20"/>
+            </switch>
+          </connections>
+        </trackTopology>
+        <ocsElements>
+          <signals>
+            <signal id="Sdown" pos="100" absPos="100" type="main" dir="down" switchable="true"/>
+          </signals>
+        </ocsElements>
+      </track>
+      <track id="B" mainDir="none" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="B0" pos="0" absPos="100"><connection id="terminalB" ref="terminalA"/></trackBegin>
+          <trackEnd id="B1" pos="100" absPos="200"><bufferStop id="bufB"/></trackEnd>
+        </trackTopology>
+      </track>
+      <track id="C" mainDir="none">
+        <trackTopology>
+          <trackBegin id="C0" pos="0" absPos="100"><connection id="terminalC" ref="switchA"/></trackBegin>
+          <trackEnd id="C1" pos="100" absPos="200"><bufferStop id="bufC"/></trackEnd>
+        </trackTopology>
+      </track>
+    </tracks>
+    <infrastructureVisualizations>
+      <visualization>
+        <trackVis ref="A">
+          <trackElementVis ref="A0"><position x="0" y="50"/></trackElementVis>
+          <trackElementVis ref="A1"><position x="100" y="50"/></trackElementVis>
+          <trackElementVis ref="Sdown"><position x="100" y="50"/></trackElementVis>
+        </trackVis>
+        <trackVis ref="B">
+          <trackElementVis ref="B0"><position x="120" y="50"/></trackElementVis>
+          <trackElementVis ref="B1"><position x="220" y="50"/></trackElementVis>
+        </trackVis>
+        <trackVis ref="C">
+          <trackElementVis ref="C0"><position x="60" y="52"/></trackElementVis>
+          <trackElementVis ref="C1"><position x="160" y="52"/></trackElementVis>
+        </trackVis>
+      </visualization>
+    </infrastructureVisualizations>
+  </infrastructure>
+</railml>

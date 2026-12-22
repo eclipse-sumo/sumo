@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="A" mainDir="none" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="A0" pos="0" absPos="0"><bufferStop id="bufA"/></trackBegin>
+          <trackEnd id="A1" pos="100" absPos="100"><openEnd id="openA"/></trackEnd>
+          <connections>
+            <switch id="S" pos="100" absPos="100" trackContinueCourse="straight">
+              <connection id="switchA" ref="terminalB" orientation="outgoing" course="straight" passable="0"/>
+            </switch>
+          </connections>
+        </trackTopology>
+        <ocsElements>
+          <signals>
+            <signal id="Sdown" pos="100" absPos="100" type="main" dir="down" switchable="true"/>
+          </signals>
+        </ocsElements>
+      </track>
+      <track id="B" mainDir="none" type="sidingTrack">
+        <trackTopology>
+          <trackBegin id="B0" pos="0" absPos="100"><connection id="terminalB" ref="switchA"/></trackBegin>
+          <trackEnd id="B1" pos="100" absPos="200"><bufferStop id="bufB"/></trackEnd>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
