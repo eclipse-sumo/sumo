@@ -47,6 +47,7 @@ configuration: [sumoConfiguration.xsd](https://sumo.dlr.de/xsd/neteditConfigurat
 | **--selection-file** {{DT_FILE}} | Load element selection |
 | **--test-file** {{DT_FILE}} | Test file |
 | **-s** {{DT_FILE}}<br> **--sumo-net-file** {{DT_FILE}} | Read SUMO-net from FILE |
+| **--sumo-net.preserve-connection-speeds** {{DT_BOOL}} | Preserve connection speeds when reading a SUMO network; *default:* **false** |
 | **-n** {{DT_FILE}}<br> **--node-files** {{DT_FILE}} | Read XML-node defs from FILE |
 | **-e** {{DT_FILE}}<br> **--edge-files** {{DT_FILE}} | Read XML-edge defs from FILE |
 | **-x** {{DT_FILE}}<br> **--connection-files** {{DT_FILE}} | Read XML-connection defs from FILE |

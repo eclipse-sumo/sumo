@@ -352,6 +352,9 @@ private:
     /// @brief Loaded edge definitions
     std::map<std::string, EdgeAttrs*> myEdges;
 
+    /// @brief Loaded speeds for internal lanes
+    std::map<std::string, double> myInternalLaneSpeeds;
+
     /// @brief Loaded prohibitions
     std::vector<Prohibition> myProhibitions;
 
@@ -393,6 +396,9 @@ private:
 
     /// @brief the loaded network version
     MMVersion myNetworkVersion;
+
+    /// @brief whether to preserve imported internal lane speeds
+    const bool myPreserveConnectionSpeeds;
 
     /// @brief whether the loaded network contains internal lanes
     bool myHaveSeenInternalEdge;

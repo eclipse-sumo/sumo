@@ -74,6 +74,7 @@ NIImporter_SUMO::NIImporter_SUMO(NBNetBuilder& nb)
       myCurrentTL(nullptr),
       myLocation(nullptr),
       myNetworkVersion(0, 0),
+      myPreserveConnectionSpeeds(OptionsCont::getOptions().getBool("sumo-net.preserve-connection-speeds")),
       myHaveSeenInternalEdge(false),
       myAmLefthand(false),
       myChangeLefthand(false),
@@ -698,6 +699,12 @@ NIImporter_SUMO::addLane(const SUMOSAXAttributes& attrs) {
         }
         return;
     } else if (myCurrentEdge->func == SumoXMLEdgeFunc::INTERNAL) {
+        if (myPreserveConnectionSpeeds) {
+            const double speed = attrs.get<double>(SUMO_ATTR_SPEED, id.c_str(), ok);
+            if (speed > 0) {
+                myInternalLaneSpeeds[id] = speed;
+            }
+        }
         return; // skip internal edges
     }
     if (attrs.hasAttribute("maxspeed")) {
@@ -868,6 +875,12 @@ NIImporter_SUMO::addConnection(const SUMOSAXAttributes& attrs) {
         std::swap(conn.changeLeft, conn.changeRight);
     }
     conn.speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, NBEdge::UNSPECIFIED_SPEED);
+    if (myPreserveConnectionSpeeds && conn.speed == NBEdge::UNSPECIFIED_SPEED) {
+        const auto via = myInternalLaneSpeeds.find(attrs.getOpt<std::string>(SUMO_ATTR_VIA, nullptr, ok, ""));
+        if (via != myInternalLaneSpeeds.end()) {
+            conn.speed = via->second;
+        }
+    }
     conn.friction = attrs.getOpt<double>(SUMO_ATTR_FRICTION, nullptr, ok, NBEdge::UNSPECIFIED_FRICTION);
     conn.customLength = attrs.getOpt<double>(SUMO_ATTR_LENGTH, nullptr, ok, NBEdge::UNSPECIFIED_LOADED_LENGTH);
     conn.customShape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nullptr, ok, PositionVector::EMPTY);
