@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 14:00:06.421016 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <output-basename value="crossing"/>
+    <road-length value="40.0"/>
+    <no-geo value="True"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="wide_sideA" x="45.35898384862245" y="19.999999999999996"/>
+    <node id="wide_sideB" x="114.64101615137756" y="-19.999999999999996"/>
+    <node id="default_sideA" x="150.0" y="40.0"/>
+    <node id="default_sideB" x="150.0" y="-40.0"/>
+    <node id="merged_sideA" x="220.0" y="-40.0"/>
+    <node id="merged_sideB" x="220.0" y="40.0"/>
+    <node id="railBegin" x="0.0" y="0.0"/>
+    <node id="railEnd" x="300.0" y="0.0"/>
+</nodes>

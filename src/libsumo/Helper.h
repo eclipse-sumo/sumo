@@ -179,7 +179,8 @@ public:
     static bool moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveNetwork, const std::string& origID,
                             const double angle, double speed, const ConstMSEdgeVector& currentRoute, const int routePosition,
                             const MSLane* currentLane, double currentLanePos, bool onRoad, SUMOVehicleClass vClass, double currentAngle, bool setLateralPos,
-                            double& bestDistance, MSLane** lane, double& lanePos, int& routeOffset, ConstMSEdgeVector& edges);
+                            double& bestDistance, MSLane** lane, double& lanePos, int& routeOffset, ConstMSEdgeVector& edges,
+                            double vehicleWidth = -1);
 
     static bool moveToXYMap_matchingRoutePosition(const Position& pos, const std::string& origID,
             const ConstMSEdgeVector& currentRoute, int routeIndex,
@@ -196,9 +197,9 @@ public:
     class LaneUtility {
     public:
         LaneUtility(double dist_, double perpendicularDist_, double lanePos_, double angleDiff_, bool ID_,
-                    bool onRoute_, bool sameEdge_, const MSEdge* prevEdge_, const MSEdge* nextEdge_) :
+                    bool onRoute_, bool sameEdge_, bool withinLane_, const MSEdge* prevEdge_, const MSEdge* nextEdge_) :
             dist(dist_), perpendicularDist(perpendicularDist_), lanePos(lanePos_), angleDiff(angleDiff_), ID(ID_),
-            onRoute(onRoute_), sameEdge(sameEdge_), prevEdge(prevEdge_), nextEdge(nextEdge_) {}
+            onRoute(onRoute_), sameEdge(sameEdge_), withinLane(withinLane_), prevEdge(prevEdge_), nextEdge(nextEdge_) {}
         ~LaneUtility() {}
 
         double dist;
@@ -208,6 +209,7 @@ public:
         bool ID;
         bool onRoute;
         bool sameEdge;
+        bool withinLane;
         const MSEdge* prevEdge;
         const MSEdge* nextEdge;
     };
