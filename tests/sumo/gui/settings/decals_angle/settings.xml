@@ -1,0 +1,5 @@
+<viewsettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/viewsettings_file.xsd">
+    <decal file="dlr.gif" centerX="720" centerY="1180" width="60" height="82" rotation="23"/>
+    <decal file="dlr.gif" centerX="740" centerY="1180" width="60" height="82" angle="-31"/>
+    <decal file="dlr.gif" centerX="760" centerY="1180" width="60" height="82" angle="12" rotation="90"/>
+</viewsettings>

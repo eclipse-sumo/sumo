@@ -1,0 +1,3 @@
+Error: attribute 'angle' is not declared for element 'decal'
+ In file 'settings.xml'
+ At line/column 4/92.
