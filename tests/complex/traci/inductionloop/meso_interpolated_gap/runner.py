@@ -12,7 +12,9 @@
 # https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
-
+# @file    runner.py
+# @author  Mark Colley
+# @date    2026-12-21
 
 import os
 import sys
@@ -32,7 +34,8 @@ def sample(loop):
     return values
 
 
-args = ["-c", "sumo.sumocfg", "--meso-interpolate-pos", "--meso-edgelength", "10", "--step-length", "0.1", "--no-step-log", "--no-duration-log"]
+args = ["-c", "sumo.sumocfg", "--meso-interpolate-pos", "--meso-edgelength", "10",
+        "--step-length", "0.1", "--no-step-log", "--no-duration-log"]
 traci.start([sumolib.checkBinary("sumo"), *args, *sys.argv[1:]])
 try:
     loop, = (detector for detector in traci.inductionloop.getIDList()
