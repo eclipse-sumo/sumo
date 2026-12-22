@@ -244,14 +244,7 @@ std::string
 InductionLoop::getParameter(const std::string& loopID, const std::string& param) {
     MSInductLoop* il = getDetector(loopID);
     if (!MSGlobals::gUseMesoSim && param == "nVehContrib") {
-        const double stepBegin = STEPS2TIME(SIMSTEP - DELTA_T);
-        int contrib = 0;
-        for (const MSInductLoop::VehicleData& vd : il->collectVehiclesOnDet(SIMSTEP - DELTA_T, false, true)) {
-            if (vd.leaveTimeM >= 0 && vd.leaveTimeM > stepBegin) {
-                contrib++;
-            }
-        }
-        return toString(contrib);
+        return toString(il->getLastStepContribution());
     }
     return il->getParameter(param, "");
 }

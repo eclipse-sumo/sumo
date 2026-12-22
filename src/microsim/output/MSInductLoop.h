@@ -220,6 +220,9 @@ public:
      */
     std::vector<std::string> getVehicleIDs(const int offset) const;
 
+    /// @brief Returns the number of complete passages recorded during the last simulation step.
+    int getLastStepContribution() const;
+
     double getIntervalOccupancy(bool lastInterval = false) const;
     double getIntervalMeanSpeed(bool lastInterval = false) const;
     int getIntervalVehicleNumber(bool lastInterval = false) const;
@@ -400,6 +403,15 @@ protected:
 
     /// @brief The number of entered vehicles
     int myEnteredVehicleNumber;
+
+    /// @brief Simulation step in which the most recent complete passage was recorded.
+    SUMOTime myContributionStep = SUMOTime_MIN;
+
+    /// @brief Complete passages recorded in myContributionStep.
+    int myStepContributions = 0;
+
+    /// @brief Previous count retained while TraCI has executed only the current step's movement.
+    int myPreviousStepContributions = 0;
 
     /// @brief Type of myVehicleDataCont.
     typedef std::deque< VehicleData > VehicleDataCont;
