@@ -19,6 +19,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 import os
 import sys
+from xml.etree import ElementTree
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
     sys.path.append(tools)
@@ -32,3 +33,8 @@ xmlTree = list(sumolib.xml.parse(infile, outputLevel=0))[0]
 
 with open(outfile, 'w') as outf:
     outf.write(xmlTree.toXML(indent='  '))
+
+
+label = "one\ttwo\nthree\rfour"
+edge = sumolib.xml.compound_object("edge", ("name",))((label,))
+print(repr(ElementTree.fromstring(edge.toXML()).get("name")))

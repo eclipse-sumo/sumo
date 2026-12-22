@@ -43,13 +43,13 @@
 #include <netbuild/NBOwnTLDef.h>
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netbuild/NBTrafficLightLogicCont.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/geom/GeomConvHelper.h>
 #include <foreign/eulerspiral/odrSpiral.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/FileHelpers.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/geom/Boundary.h>
 #include "NILoader.h"

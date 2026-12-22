@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21T09:37:04.201292+01:00 by Eclipse SUMO netedit v1_29_0+0731-9e0b4c484ba
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Vehicles, persons and containers (sorted by depart) -->
+    <flow id="f_0" begin="0.00" end="3600.00" period="exp(0.25)">
+        <route edges="left0A0 A0right0"/>
+    </flow>
+    <flow id="f_1" begin="0.00" end="3600.00" period="exp(0.25)">
+        <route edges="bottom0A0 A0top0"/>
+    </flow>
+</routes>

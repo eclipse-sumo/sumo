@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:36:51 by Eclipse SUMO netgenerate Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:14.541452+01:00 by Eclipse SUMO netgenerate v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
 
     <grid_network>
         <grid value="true"/>
@@ -35,7 +35,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netgenerateConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -45,43 +45,43 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="a" priority="3" allow="rail" oneway="1"/>
 
     <edge id=":A0_0" function="internal" bidi=":A0_1">
-        <lane id=":A0_0_0" index="0" allow="rail" speed="4.38" length="2.58" shape="0.00,1.60 0.10,0.90 0.40,0.40 0.90,0.10 1.60,0.00"/>
+        <lane id=":A0_0_0" index="0" allow="rail" speed="4.39" length="2.60" shape="0.00,1.60 0.09,0.88 0.39,0.39 0.88,0.09 1.60,0.00"/>
     </edge>
     <edge id=":A0_1" function="internal" bidi=":A0_0">
-        <lane id=":A0_1_0" index="0" allow="rail" speed="4.38" length="2.58" shape="1.60,0.00 0.90,0.10 0.40,0.40 0.10,0.90 0.00,1.60"/>
+        <lane id=":A0_1_0" index="0" allow="rail" speed="4.39" length="2.60" shape="1.60,0.00 0.88,0.09 0.39,0.39 0.09,0.88 0.00,1.60"/>
     </edge>
     <edge id=":A1_0" function="internal" bidi=":A1_5">
         <lane id=":A1_0_0" index="0" allow="rail" speed="13.89" length="6.20" shape="0.00,103.10 0.00,96.90"/>
     </edge>
     <edge id=":A1_1" function="internal" bidi=":A1_2">
-        <lane id=":A1_1_0" index="0" allow="rail" speed="5.75" length="5.00" shape="0.00,103.10 0.19,101.74 0.77,100.77 1.74,100.19 3.10,100.00"/>
+        <lane id=":A1_1_0" index="0" allow="rail" speed="5.77" length="5.03" shape="0.00,103.10 0.18,101.71 0.75,100.75 1.71,100.18 3.10,100.00"/>
     </edge>
     <edge id=":A1_2" function="internal" bidi=":A1_1">
-        <lane id=":A1_2_0" index="0" allow="rail" speed="5.75" length="5.00" shape="3.10,100.00 1.74,100.19 0.77,100.78 0.19,101.74 0.00,103.10"/>
+        <lane id=":A1_2_0" index="0" allow="rail" speed="5.77" length="5.03" shape="3.10,100.00 1.71,100.18 0.75,100.75 0.18,101.71 0.00,103.10"/>
     </edge>
     <edge id=":A1_3" function="internal" bidi=":A1_4">
-        <lane id=":A1_3_0" index="0" allow="rail" speed="5.75" length="5.00" shape="3.10,100.00 1.74,99.81 0.77,99.22 0.19,98.26 0.00,96.90"/>
+        <lane id=":A1_3_0" index="0" allow="rail" speed="5.77" length="5.03" shape="3.10,100.00 1.71,99.82 0.75,99.25 0.18,98.29 0.00,96.90"/>
     </edge>
     <edge id=":A1_4" function="internal" bidi=":A1_3">
-        <lane id=":A1_4_0" index="0" allow="rail" speed="5.75" length="5.00" shape="0.00,96.90 0.19,98.26 0.77,99.23 1.74,99.81 3.10,100.00"/>
+        <lane id=":A1_4_0" index="0" allow="rail" speed="5.77" length="5.03" shape="0.00,96.90 0.18,98.29 0.75,99.25 1.71,99.82 3.10,100.00"/>
     </edge>
     <edge id=":A1_5" function="internal" bidi=":A1_0">
         <lane id=":A1_5_0" index="0" allow="rail" speed="13.89" length="6.20" shape="0.00,96.90 0.00,103.10"/>
     </edge>
     <edge id=":A2_0" function="internal" bidi=":A2_1">
-        <lane id=":A2_0_0" index="0" allow="rail" speed="4.38" length="2.58" shape="1.60,200.00 0.90,199.90 0.40,199.60 0.10,199.10 0.00,198.40"/>
+        <lane id=":A2_0_0" index="0" allow="rail" speed="4.39" length="2.60" shape="1.60,200.00 0.88,199.91 0.39,199.61 0.09,199.12 0.00,198.40"/>
     </edge>
     <edge id=":A2_1" function="internal" bidi=":A2_0">
-        <lane id=":A2_1_0" index="0" allow="rail" speed="4.38" length="2.58" shape="0.00,198.40 0.10,199.10 0.40,199.60 0.90,199.90 1.60,200.00"/>
+        <lane id=":A2_1_0" index="0" allow="rail" speed="4.39" length="2.60" shape="0.00,198.40 0.09,199.12 0.39,199.61 0.88,199.91 1.60,200.00"/>
     </edge>
     <edge id=":B0_0" function="internal" bidi=":B0_5">
-        <lane id=":B0_0_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,3.10 99.81,1.74 99.22,0.77 98.26,0.19 96.90,0.00"/>
+        <lane id=":B0_0_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,3.10 99.82,1.71 99.25,0.75 98.29,0.18 96.90,0.00"/>
     </edge>
     <edge id=":B0_1" function="internal" bidi=":B0_2">
-        <lane id=":B0_1_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,3.10 100.19,1.74 100.78,0.77 101.74,0.19 103.10,0.00"/>
+        <lane id=":B0_1_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,3.10 100.18,1.71 100.75,0.75 101.71,0.18 103.10,0.00"/>
     </edge>
     <edge id=":B0_2" function="internal" bidi=":B0_1">
-        <lane id=":B0_2_0" index="0" allow="rail" speed="5.75" length="5.00" shape="103.10,0.00 101.74,0.19 100.77,0.77 100.19,1.74 100.00,3.10"/>
+        <lane id=":B0_2_0" index="0" allow="rail" speed="5.77" length="5.03" shape="103.10,0.00 101.71,0.18 100.75,0.75 100.18,1.71 100.00,3.10"/>
     </edge>
     <edge id=":B0_3" function="internal" bidi=":B0_4">
         <lane id=":B0_3_0" index="0" allow="rail" speed="13.89" length="6.20" shape="103.10,0.00 96.90,0.00"/>
@@ -90,70 +90,70 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":B0_4_0" index="0" allow="rail" speed="13.89" length="6.20" shape="96.90,0.00 103.10,0.00"/>
     </edge>
     <edge id=":B0_5" function="internal" bidi=":B0_0">
-        <lane id=":B0_5_0" index="0" allow="rail" speed="5.75" length="5.00" shape="96.90,0.00 98.26,0.19 99.23,0.77 99.81,1.74 100.00,3.10"/>
+        <lane id=":B0_5_0" index="0" allow="rail" speed="5.77" length="5.03" shape="96.90,0.00 98.29,0.18 99.25,0.75 99.82,1.71 100.00,3.10"/>
     </edge>
     <edge id=":B1_0" function="internal" bidi=":B1_11">
-        <lane id=":B1_0_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,103.10 99.81,101.74 99.22,100.77 98.26,100.19 96.90,100.00"/>
+        <lane id=":B1_0_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,103.10 99.82,101.71 99.25,100.75 98.29,100.18 96.90,100.00"/>
     </edge>
     <edge id=":B1_1" function="internal" bidi=":B1_7">
         <lane id=":B1_1_0" index="0" allow="rail" speed="13.89" length="6.20" shape="100.00,103.10 100.00,96.90"/>
     </edge>
     <edge id=":B1_2" function="internal" bidi=":B1_3">
-        <lane id=":B1_2_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,103.10 100.19,101.74 100.78,100.78 101.74,100.19 103.10,100.00"/>
+        <lane id=":B1_2_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,103.10 100.18,101.71 100.75,100.75 101.71,100.18 103.10,100.00"/>
     </edge>
     <edge id=":B1_3" function="internal" bidi=":B1_2">
-        <lane id=":B1_3_0" index="0" allow="rail" speed="5.75" length="5.00" shape="103.10,100.00 101.74,100.19 100.78,100.78 100.19,101.74 100.00,103.10"/>
+        <lane id=":B1_3_0" index="0" allow="rail" speed="5.77" length="5.03" shape="103.10,100.00 101.71,100.18 100.75,100.75 100.18,101.71 100.00,103.10"/>
     </edge>
     <edge id=":B1_4" function="internal" bidi=":B1_10">
         <lane id=":B1_4_0" index="0" allow="rail" speed="13.89" length="6.20" shape="103.10,100.00 96.90,100.00"/>
     </edge>
     <edge id=":B1_5" function="internal" bidi=":B1_6">
-        <lane id=":B1_5_0" index="0" allow="rail" speed="5.75" length="5.00" shape="103.10,100.00 101.74,99.81 100.77,99.22 100.19,98.26 100.00,96.90"/>
+        <lane id=":B1_5_0" index="0" allow="rail" speed="5.77" length="5.03" shape="103.10,100.00 101.71,99.82 100.75,99.25 100.18,98.29 100.00,96.90"/>
     </edge>
     <edge id=":B1_6" function="internal" bidi=":B1_5">
-        <lane id=":B1_6_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,96.90 100.19,98.26 100.78,99.23 101.74,99.81 103.10,100.00"/>
+        <lane id=":B1_6_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,96.90 100.18,98.29 100.75,99.25 101.71,99.82 103.10,100.00"/>
     </edge>
     <edge id=":B1_7" function="internal" bidi=":B1_1">
         <lane id=":B1_7_0" index="0" allow="rail" speed="13.89" length="6.20" shape="100.00,96.90 100.00,103.10"/>
     </edge>
     <edge id=":B1_8" function="internal" bidi=":B1_9">
-        <lane id=":B1_8_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,96.90 99.81,98.26 99.22,99.23 98.26,99.81 96.90,100.00"/>
+        <lane id=":B1_8_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,96.90 99.82,98.29 99.25,99.25 98.29,99.82 96.90,100.00"/>
     </edge>
     <edge id=":B1_9" function="internal" bidi=":B1_8">
-        <lane id=":B1_9_0" index="0" allow="rail" speed="5.75" length="5.00" shape="96.90,100.00 98.26,99.81 99.23,99.22 99.81,98.26 100.00,96.90"/>
+        <lane id=":B1_9_0" index="0" allow="rail" speed="5.77" length="5.03" shape="96.90,100.00 98.29,99.82 99.25,99.25 99.82,98.29 100.00,96.90"/>
     </edge>
     <edge id=":B1_10" function="internal" bidi=":B1_4">
         <lane id=":B1_10_0" index="0" allow="rail" speed="13.89" length="6.20" shape="96.90,100.00 103.10,100.00"/>
     </edge>
     <edge id=":B1_11" function="internal" bidi=":B1_0">
-        <lane id=":B1_11_0" index="0" allow="rail" speed="5.75" length="5.00" shape="96.90,100.00 98.26,100.19 99.23,100.78 99.81,101.74 100.00,103.10"/>
+        <lane id=":B1_11_0" index="0" allow="rail" speed="5.77" length="5.03" shape="96.90,100.00 98.29,100.18 99.25,100.75 99.82,101.71 100.00,103.10"/>
     </edge>
     <edge id=":B2_0" function="internal" bidi=":B2_5">
         <lane id=":B2_0_0" index="0" allow="rail" speed="13.89" length="6.20" shape="103.10,200.00 96.90,200.00"/>
     </edge>
     <edge id=":B2_1" function="internal" bidi=":B2_2">
-        <lane id=":B2_1_0" index="0" allow="rail" speed="5.75" length="5.00" shape="103.10,200.00 101.74,199.81 100.78,199.22 100.19,198.26 100.00,196.90"/>
+        <lane id=":B2_1_0" index="0" allow="rail" speed="5.77" length="5.03" shape="103.10,200.00 101.71,199.82 100.75,199.25 100.18,198.29 100.00,196.90"/>
     </edge>
     <edge id=":B2_2" function="internal" bidi=":B2_1">
-        <lane id=":B2_2_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,196.90 100.19,198.26 100.78,199.22 101.74,199.81 103.10,200.00"/>
+        <lane id=":B2_2_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,196.90 100.18,198.29 100.75,199.25 101.71,199.82 103.10,200.00"/>
     </edge>
     <edge id=":B2_3" function="internal" bidi=":B2_4">
-        <lane id=":B2_3_0" index="0" allow="rail" speed="5.75" length="5.00" shape="100.00,196.90 99.81,198.26 99.22,199.22 98.26,199.81 96.90,200.00"/>
+        <lane id=":B2_3_0" index="0" allow="rail" speed="5.77" length="5.03" shape="100.00,196.90 99.82,198.29 99.25,199.25 98.29,199.82 96.90,200.00"/>
     </edge>
     <edge id=":B2_4" function="internal" bidi=":B2_3">
-        <lane id=":B2_4_0" index="0" allow="rail" speed="5.75" length="5.00" shape="96.90,200.00 98.26,199.81 99.22,199.22 99.81,198.26 100.00,196.90"/>
+        <lane id=":B2_4_0" index="0" allow="rail" speed="5.77" length="5.03" shape="96.90,200.00 98.29,199.82 99.25,199.25 99.82,198.29 100.00,196.90"/>
     </edge>
     <edge id=":B2_5" function="internal" bidi=":B2_0">
         <lane id=":B2_5_0" index="0" allow="rail" speed="13.89" length="6.20" shape="96.90,200.00 103.10,200.00"/>
     </edge>
     <edge id=":C0_0" function="internal" bidi=":C0_1">
-        <lane id=":C0_0_0" index="0" allow="rail" speed="4.38" length="2.58" shape="200.00,1.60 199.90,0.90 199.60,0.40 199.10,0.10 198.40,0.00"/>
+        <lane id=":C0_0_0" index="0" allow="rail" speed="4.39" length="2.60" shape="200.00,1.60 199.91,0.88 199.61,0.39 199.12,0.09 198.40,0.00"/>
     </edge>
     <edge id=":C0_1" function="internal" bidi=":C0_0">
-        <lane id=":C0_1_0" index="0" allow="rail" speed="4.38" length="2.58" shape="198.40,0.00 199.10,0.10 199.60,0.40 199.90,0.90 200.00,1.60"/>
+        <lane id=":C0_1_0" index="0" allow="rail" speed="4.39" length="2.60" shape="198.40,0.00 199.12,0.09 199.61,0.39 199.91,0.88 200.00,1.60"/>
     </edge>
     <edge id=":C1_0" function="internal" bidi=":C1_5">
-        <lane id=":C1_0_0" index="0" allow="rail" speed="5.75" length="5.00" shape="200.00,103.10 199.81,101.74 199.22,100.78 198.26,100.19 196.90,100.00"/>
+        <lane id=":C1_0_0" index="0" allow="rail" speed="5.77" length="5.03" shape="200.00,103.10 199.82,101.71 199.25,100.75 198.29,100.18 196.90,100.00"/>
     </edge>
     <edge id=":C1_1" function="internal" bidi=":C1_2">
         <lane id=":C1_1_0" index="0" allow="rail" speed="13.89" length="6.20" shape="200.00,103.10 200.00,96.90"/>
@@ -162,19 +162,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C1_2_0" index="0" allow="rail" speed="13.89" length="6.20" shape="200.00,96.90 200.00,103.10"/>
     </edge>
     <edge id=":C1_3" function="internal" bidi=":C1_4">
-        <lane id=":C1_3_0" index="0" allow="rail" speed="5.75" length="5.00" shape="200.00,96.90 199.81,98.26 199.22,99.22 198.26,99.81 196.90,100.00"/>
+        <lane id=":C1_3_0" index="0" allow="rail" speed="5.77" length="5.03" shape="200.00,96.90 199.82,98.29 199.25,99.25 198.29,99.82 196.90,100.00"/>
     </edge>
     <edge id=":C1_4" function="internal" bidi=":C1_3">
-        <lane id=":C1_4_0" index="0" allow="rail" speed="5.75" length="5.00" shape="196.90,100.00 198.26,99.81 199.22,99.22 199.81,98.26 200.00,96.90"/>
+        <lane id=":C1_4_0" index="0" allow="rail" speed="5.77" length="5.03" shape="196.90,100.00 198.29,99.82 199.25,99.25 199.82,98.29 200.00,96.90"/>
     </edge>
     <edge id=":C1_5" function="internal" bidi=":C1_0">
-        <lane id=":C1_5_0" index="0" allow="rail" speed="5.75" length="5.00" shape="196.90,100.00 198.26,100.19 199.22,100.78 199.81,101.74 200.00,103.10"/>
+        <lane id=":C1_5_0" index="0" allow="rail" speed="5.77" length="5.03" shape="196.90,100.00 198.29,100.18 199.25,100.75 199.82,101.71 200.00,103.10"/>
     </edge>
     <edge id=":C2_0" function="internal" bidi=":C2_1">
-        <lane id=":C2_0_0" index="0" allow="rail" speed="4.38" length="2.58" shape="200.00,198.40 199.90,199.10 199.60,199.60 199.10,199.90 198.40,200.00"/>
+        <lane id=":C2_0_0" index="0" allow="rail" speed="4.39" length="2.60" shape="200.00,198.40 199.91,199.12 199.61,199.61 199.12,199.91 198.40,200.00"/>
     </edge>
     <edge id=":C2_1" function="internal" bidi=":C2_0">
-        <lane id=":C2_1_0" index="0" allow="rail" speed="4.38" length="2.58" shape="198.40,200.00 199.10,199.90 199.60,199.60 199.90,199.10 200.00,198.40"/>
+        <lane id=":C2_1_0" index="0" allow="rail" speed="4.39" length="2.60" shape="198.40,200.00 199.12,199.91 199.61,199.61 199.91,199.12 200.00,198.40"/>
     </edge>
 
     <edge id="A0A1" from="A0" to="A1" priority="3" type="a" spreadType="center" bidi="A1A0">

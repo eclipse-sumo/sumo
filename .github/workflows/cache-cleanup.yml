@@ -1,0 +1,61 @@
+name: cache-cleanup
+
+# hendrikmuhs/ccache-action saves a new cache entry (key + timestamp) on every run and never removes the
+# superseded ones. They fill up the repository quota, so that GitHub evicts useful entries.
+# This keeps only the newest entries per cache key prefix. It runs after the linux workflow (the post step of
+# the ccache action has finished by then, and the cleanup is generic, so it also covers the other workflows)
+# and once a day for the remaining ones.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'only list what would be deleted'
+        type: boolean
+        default: false
+  workflow_run:
+    workflows: [linux]
+    types: [completed]
+    branches: [main]
+  schedule:
+  - cron: '30 5 * * *' # daily at 05:30 UTC, after the nightly builds
+
+concurrency:
+  group: cache-cleanup
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Delete superseded caches
+      shell: python3 {0}
+      env:
+        GH_TOKEN: ${{ github.token }}
+        DRY_RUN: ${{ inputs.dry-run && 'true' || 'false' }}
+      run: |
+        import json, os, re, subprocess
+        repo = os.environ["GITHUB_REPOSITORY"]
+        dry = os.environ["DRY_RUN"] == "true"
+        caches = json.loads(subprocess.check_output(
+            ["gh", "cache", "list", "--repo", repo, "--limit", "1000",
+             "--json", "id,key,ref,createdAt,sizeInBytes"], text=True))
+        groups = {}
+        for c in caches:
+            # strip the trailing ISO timestamp (ccache-action) or run id so that all generations share a prefix
+            prefix = re.sub(r"-(\d{4}-\d\d-\d\dT[\d:.]+Z|\d+)$", "-", c["key"])
+            groups.setdefault((c["ref"], prefix), []).append(c)
+        freed = 0
+        for (ref, prefix), entries in sorted(groups.items()):
+            entries.sort(key=lambda c: c["createdAt"], reverse=True)
+            for c in entries[1:]:
+                freed += c["sizeInBytes"]
+                print(f"{'would delete' if dry else 'deleting'} {c['key']} ({c['sizeInBytes'] / 2**20:.0f} MiB, {ref})")
+                if not dry:
+                    subprocess.run(["gh", "cache", "delete", str(c["id"]), "--repo", repo], check=True)
+        total = sum(c["sizeInBytes"] for c in caches)
+        print(f"{len(caches)} caches, {total / 2**30:.2f} GiB; {'would free' if dry else 'freed'} {freed / 2**30:.2f} GiB")
