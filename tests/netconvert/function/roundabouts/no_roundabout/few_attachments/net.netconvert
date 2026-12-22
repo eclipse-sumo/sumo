@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:52 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:28.679840+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,19 +28,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
         <roundabouts.guess value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -54,19 +48,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-593345.09,-5779253.43" convBoundary="12285.02,9416.51,12314.02,9476.48" origBoundary="1036887.000000,5215434.000000,1076426.000000,5239923.000000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":54540025_0" function="internal">
-        <lane id=":54540025_0_0" index="0" speed="8.33" length="9.42" shape="12294.14,9454.24 12293.74,9451.48 12293.76,9449.53 12293.68,9447.61 12292.95,9444.95"/>
+        <lane id=":54540025_0_0" index="0" speed="8.33" length="9.40" shape="12294.14,9454.24 12293.77,9451.69 12293.73,9449.54 12293.59,9447.42 12292.95,9444.95"/>
     </edge>
     <edge id=":54540025_1" function="internal">
-        <lane id=":54540025_1_0" index="0" speed="8.33" length="7.87" shape="12300.46,9447.11 12298.66,9448.22 12297.53,9449.65 12297.06,9451.41 12297.26,9453.51"/>
+        <lane id=":54540025_1_0" index="0" speed="8.33" length="7.97" shape="12300.46,9447.11 12298.55,9448.22 12297.41,9449.59 12297.00,9451.32 12297.26,9453.51"/>
     </edge>
     <edge id=":54540025_2" function="internal">
-        <lane id=":54540025_2_0" index="0" speed="8.33" length="8.99" shape="12300.46,9447.11 12297.83,9447.93 12295.71,9447.84 12294.08,9446.84 12292.95,9444.95"/>
+        <lane id=":54540025_2_0" index="0" speed="8.33" length="9.05" shape="12300.46,9447.11 12297.91,9447.95 12295.81,9447.94 12294.15,9446.98 12292.95,9444.95"/>
     </edge>
     <edge id=":54540027_0" function="internal">
-        <lane id=":54540027_0_0" index="0" speed="8.33" length="2.64" shape="12304.79,9417.05 12305.50,9416.91 12306.08,9417.04 12306.53,9417.43 12306.84,9418.08"/>
+        <lane id=":54540027_0_0" index="0" speed="8.33" length="2.65" shape="12304.79,9417.05 12305.51,9416.90 12306.09,9417.02 12306.53,9417.42 12306.84,9418.08"/>
     </edge>
     <edge id=":54540028_0" function="internal">
-        <lane id=":54540028_0_0" index="0" speed="8.33" length="2.38" shape="12313.60,9439.79 12313.70,9440.42 12313.59,9440.95 12313.26,9441.39 12312.71,9441.73"/>
+        <lane id=":54540028_0_0" index="0" speed="8.33" length="2.40" shape="12313.60,9439.79 12313.72,9440.44 12313.62,9440.97 12313.29,9441.39 12312.71,9441.73"/>
     </edge>
     <edge id=":644616169_0" function="internal">
         <lane id=":644616169_0_0" index="0" speed="8.33" length="4.67" shape="12302.53,9476.12 12302.02,9477.47 12301.33,9478.04 12300.46,9477.83 12299.41,9476.84"/>

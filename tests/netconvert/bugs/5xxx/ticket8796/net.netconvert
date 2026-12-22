@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:13 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:32.365263+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -35,14 +35,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-98.99,-95.69" convBoundary="0.00,0.00,102.83,21.41" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":gneJ2_0" function="internal">
-        <lane id=":gneJ2_0_0" index="0" speed="5.83" length="13.55" shape="49.79,6.78 45.01,7.53 43.36,8.54 44.82,9.82 49.41,11.35"/>
+        <lane id=":gneJ2_0_0" index="0" speed="4.28" length="6.38" shape="49.79,6.78 48.29,7.51 47.69,8.91 48.05,10.39 49.41,11.35"/>
     </edge>
     <edge id=":gneJ2_1" function="internal">
-        <lane id=":gneJ2_1_0" index="0" speed="13.89" length="31.77" shape="17.73,3.86 26.20,4.19 35.48,4.21 43.82,4.00 49.48,3.67"/>
+        <lane id=":gneJ2_1_0" index="0" speed="13.89" length="31.80" shape="17.73,3.86 26.41,4.40 33.62,4.60 40.82,4.38 49.48,3.67"/>
     </edge>
     <edge id=":gneJ2_2" function="internal">
-        <lane id=":gneJ2_2_0" index="0" speed="13.89" length="32.29" shape="17.73,3.86 25.53,4.96 33.69,6.89 41.79,9.18 49.41,11.35"/>
-        <lane id=":gneJ2_2_1" index="1" speed="13.89" length="32.29" shape="17.51,7.06 25.21,8.13 33.16,10.03 41.05,12.28 48.57,14.44"/>
+        <lane id=":gneJ2_2_0" index="0" speed="13.89" length="32.32" shape="17.73,3.86 26.57,4.93 33.74,6.63 40.83,8.81 49.41,11.35"/>
+        <lane id=":gneJ2_2_1" index="1" speed="13.89" length="32.32" shape="17.51,7.06 26.17,8.11 33.21,9.79 40.16,11.94 48.57,14.44"/>
     </edge>
     <edge id=":gneJ3_0" function="internal">
         <lane id=":gneJ3_0_0" index="0" speed="3.65" length="4.67" shape="102.67,-1.59 103.94,-0.91 104.42,-0.16 104.10,0.68 102.99,1.59"/>
@@ -51,11 +51,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ4_0_0" index="0" speed="3.65" length="4.67" shape="101.94,14.67 103.18,15.41 103.62,16.19 103.26,17.01 102.11,17.87"/>
     </edge>
     <edge id=":gneJ5_0" function="internal">
-        <lane id=":gneJ5_0_0" index="0" speed="13.89" length="10.57" shape="62.70,19.97 59.72,20.47 57.65,21.33 55.52,22.15 52.35,22.53"/>
-        <lane id=":gneJ5_0_1" index="1" speed="13.89" length="10.57" shape="62.70,19.97 59.70,19.97 57.59,19.73 55.43,19.45 52.33,19.33"/>
+        <lane id=":gneJ5_0_0" index="0" speed="13.89" length="10.55" shape="62.70,19.97 59.82,20.46 57.53,21.32 55.24,22.15 52.35,22.53"/>
+        <lane id=":gneJ5_0_1" index="1" speed="13.89" length="10.55" shape="62.70,19.97 59.86,19.96 57.51,19.72 55.17,19.45 52.33,19.33"/>
     </edge>
     <edge id=":gneJ5_2" function="internal">
-        <lane id=":gneJ5_2_0" index="0" speed="13.89" length="11.44" shape="52.26,12.13 55.45,13.50 57.56,15.05 59.59,16.29 62.54,16.68"/>
+        <lane id=":gneJ5_2_0" index="0" speed="13.89" length="11.43" shape="52.26,12.13 55.12,13.40 57.30,14.97 59.52,16.25 62.54,16.68"/>
     </edge>
     <edge id=":gneJ5_3" function="internal">
         <lane id=":gneJ5_3_0" index="0" speed="4.04" length="2.33" shape="52.29,15.45 53.75,16.41 54.02,16.93"/>
