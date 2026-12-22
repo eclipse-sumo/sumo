@@ -35,6 +35,7 @@ traci.start([
 ] + extra_args)
 
 traci_contrib = []
+boundary_contrib = []
 for step in range(1, 16):
     if step == 12 and "v_early_lc" in traci.vehicle.getIDList():
         traci.vehicle.changeLane("v_early_lc", 1, 10.0)
@@ -42,10 +43,14 @@ for step in range(1, 16):
     last_num = traci.inductionloop.getLastStepVehicleNumber("e1_0")
     contrib = int(traci.inductionloop.getParameter("e1_0", "nVehContrib"))
     traci_contrib.append(contrib)
+    boundary_contrib.append(int(traci.inductionloop.getParameter("e1_boundary", "nVehContrib")))
     if last_num > 0 or contrib > 0:
         print("t=%d lastStepVehNum=%d nVehContrib=%d" % (step, last_num, contrib))
 
 traci.close()
 
-xml_contrib = [int(iv.nVehContrib) for iv in sumolib.xml.parse("e1.xml", "interval")][:15]
-print("matches XML nVehContrib:", traci_contrib == xml_contrib)
+xml_contrib = {loop: [] for loop in ("e1_0", "e1_boundary")}
+for interval in sumolib.xml.parse("e1.xml", "interval"):
+    xml_contrib[interval.id].append(int(interval.nVehContrib))
+print("matches XML nVehContrib:", traci_contrib == xml_contrib["e1_0"][:15])
+print("boundary detector matches XML nVehContrib:", boundary_contrib == xml_contrib["e1_boundary"][:15])
