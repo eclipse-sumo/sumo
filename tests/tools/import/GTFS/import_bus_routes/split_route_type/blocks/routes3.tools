@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22 22:00:37.406912 by Eclipse SUMO gtfs2pt.py v1.29.0
+<!-- generated on 2026-12-22 21:56:28.942336 by Eclipse SUMO gtfs2pt.py v1.29.0
 <configuration>
     <gtfs value="gtfs.zip"/>
     <date value="20201111"/>
@@ -23,10 +23,6 @@
         <stop busStop="A.5" duration="10" until="360" tripId="a3"/> <!-- Braunschweig Goslarsche Straße -->
     </route>
     <vehicle id="A.0" route="A" type="bus" depart="18890" line="418">
-        <param key="gtfs.route_name" value="418"/>
-        <param key="gtfs.trip_headsign" value="Westpark"/>
-    </vehicle>
-    <vehicle id="B.0" route="A" type="bus" depart="18890" line="418">
         <param key="gtfs.route_name" value="418"/>
         <param key="gtfs.trip_headsign" value="Westpark"/>
     </vehicle>
