@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:52 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:28.680761+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,19 +28,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
         <roundabouts.guess value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -57,10 +51,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":54544854_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="8.33" length="9.56" shape="22650.44,17307.54 22651.31,17317.06"/>
     </edge>
     <edge id=":552609822_0" function="internal">
-        <lane id=":552609822_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="8.33" length="10.10" shape="22558.78,17301.05 22559.01,17298.00 22559.96,17295.79 22561.64,17294.40 22564.04,17293.85"/>
+        <lane id=":552609822_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="8.33" length="10.21" shape="22558.78,17301.05 22558.94,17298.05 22559.77,17295.84 22561.42,17294.43 22564.04,17293.85"/>
     </edge>
     <edge id=":552609822_1" function="internal">
-        <lane id=":552609822_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="8.33" length="12.17" shape="22552.89,17298.16 22555.65,17296.29 22558.12,17295.01 22560.76,17294.22 22564.04,17293.85"/>
+        <lane id=":552609822_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="8.33" length="12.17" shape="22552.89,17298.16 22555.66,17296.27 22558.11,17294.99 22560.73,17294.21 22564.04,17293.85"/>
     </edge>
     <edge id=":662904038_0" function="internal">
         <lane id=":662904038_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="8.33" length="0.10" shape="22617.93,17291.07 22617.93,17291.07"/>

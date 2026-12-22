@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:08 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:26.914455+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_nodes.nod.xml"/>
@@ -31,7 +31,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -43,10 +43,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":15030102_0_1" index="1" speed="13.89" length="9.39" shape="231.95,150.09 239.81,155.23"/>
     </edge>
     <edge id=":15030102_2" function="internal">
-        <lane id=":15030102_2_0" index="0" speed="6.10" length="7.77" shape="231.95,150.09 234.14,151.76 235.47,153.32 235.93,154.79 235.52,156.15"/>
+        <lane id=":15030102_2_0" index="0" speed="6.19" length="8.03" shape="231.95,150.09 234.07,151.53 235.54,152.91 236.11,154.39 235.52,156.15"/>
     </edge>
     <edge id=":15030102_3" function="internal">
-        <lane id=":15030102_3_0" index="0" speed="6.07" length="7.78" shape="232.83,154.42 233.90,153.48 235.42,153.30 237.39,153.89 239.81,155.23"/>
+        <lane id=":15030102_3_0" index="0" speed="6.17" length="8.04" shape="232.83,154.42 234.19,153.14 235.77,153.06 237.62,153.86 239.81,155.23"/>
     </edge>
     <edge id=":15030102_4" function="internal">
         <lane id=":15030102_4_0" index="0" speed="3.65" length="4.67" shape="232.83,154.42 234.15,153.84 235.04,153.94 235.50,154.70 235.52,156.15"/>

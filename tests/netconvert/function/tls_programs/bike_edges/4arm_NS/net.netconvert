@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-26T11:32:58.062435+01:00 by Eclipse SUMO netconvert v1_24_0+1017-55edef68438
+<!-- generated on 2026-12-22T20:27:26.971344+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,39 +46,39 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":W_0_0" index="0" disallow="bicycle" speed="3.65" length="4.67" shape="0.00,103.20 -1.20,102.40 -1.60,101.60 -1.20,100.80 0.00,100.00"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_0" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_0_0" index="0" disallow="bicycle" speed="8.76" length="17.20" shape="93.60,113.63 92.74,110.46 90.17,108.21 85.89,106.85 79.90,106.40"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_0_0" index="0" disallow="bicycle" speed="8.89" length="17.78" shape="93.60,113.63 92.62,109.50 89.85,107.35 85.52,106.53 79.90,106.40"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_1" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_1_0" index="0" disallow="bicycle" speed="13.89" length="27.31" shape="93.60,113.63 93.60,86.34"/>
         <lane id=":clusterC_J1_J2_J5_#1more_1_1" index="1" disallow="bicycle" speed="13.89" length="27.31" shape="96.80,113.68 96.80,86.34"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_3" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_3_0" index="0" disallow="bicycle" speed="11.49" length="4.16" shape="100.00,113.73 100.71,109.63"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_3_0" index="0" disallow="bicycle" speed="11.54" length="4.33" shape="100.00,113.73 100.71,109.46"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_4" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_4_0" index="0" disallow="bicycle" speed="3.65" length="1.44" shape="100.00,113.73 100.82,112.54"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_24" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_24_0" index="0" disallow="bicycle" speed="11.49" length="26.19" shape="100.71,109.63 101.29,106.32 105.16,101.03 111.61,97.86 120.63,96.80"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_24_0" index="0" disallow="bicycle" speed="11.54" length="26.31" shape="100.71,109.46 101.33,105.76 105.26,100.53 111.73,97.67 120.63,96.80"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_25" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_25_0" index="0" disallow="bicycle" speed="3.65" length="3.23" shape="100.82,112.54 101.63,112.15 102.42,112.57 103.20,113.78"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_5" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_5_0" index="0" disallow="bicycle" speed="8.90" length="17.81" shape="120.63,106.40 114.41,106.86 109.96,108.26 107.29,110.58 106.40,113.83"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_5_0" index="0" disallow="bicycle" speed="9.05" length="18.43" shape="120.63,106.40 114.79,106.52 110.30,107.35 107.42,109.56 106.40,113.83"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_6" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_6_0" index="0" disallow="bicycle" speed="13.89" length="40.74" shape="120.63,106.40 79.90,106.40"/>
         <lane id=":clusterC_J1_J2_J5_#1more_6_1" index="1" disallow="bicycle" speed="13.89" length="40.74" shape="120.63,103.20 79.90,103.20"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_8" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_8_0" index="0" disallow="bicycle" speed="11.55" length="8.62" shape="120.63,100.00 112.05,99.30"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_8_0" index="0" disallow="bicycle" speed="11.70" length="11.31" shape="120.63,100.00 110.77,99.64 109.37,99.32"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_9" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_9_0" index="0" disallow="bicycle" speed="3.65" length="1.44" shape="120.63,100.00 119.43,99.20"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_26" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_26_0" index="0" disallow="bicycle" speed="11.55" length="22.06" shape="112.05,99.30 110.21,99.15 102.76,96.59 98.29,92.32 96.80,86.34"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_26_0" index="0" disallow="bicycle" speed="11.70" length="20.21" shape="109.37,99.32 103.26,97.90 98.48,93.80 96.80,86.34"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_27" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_27_0" index="0" disallow="bicycle" speed="3.65" length="3.23" shape="119.43,99.20 119.03,98.40 119.43,97.60 120.63,96.80"/>
@@ -87,45 +87,45 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":clusterC_J1_J2_J5_#1more_10_0" index="0" allow="bicycle" speed="13.89" length="27.62" shape="114.58,86.35 114.94,113.97"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_11" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_11_0" index="0" allow="bicycle" speed="9.20" length="4.89" shape="114.58,86.35 111.86,90.42"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_11_0" index="0" allow="bicycle" speed="9.20" length="5.49" shape="114.58,86.35 111.53,90.92"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_28" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_28_0" index="0" allow="bicycle" speed="9.20" length="36.94" shape="111.86,90.42 107.41,97.09 100.25,100.67 93.09,97.08 85.93,86.34"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_28_0" index="0" allow="bicycle" speed="9.20" length="36.35" shape="111.53,90.92 107.41,97.09 100.25,100.67 93.09,97.08 85.93,86.34"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_12" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_12_0" index="0" disallow="bicycle" speed="8.87" length="17.69" shape="106.40,86.35 107.29,89.52 109.96,91.79 114.41,93.15 120.63,93.60"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_12_0" index="0" disallow="bicycle" speed="9.02" length="18.31" shape="106.40,86.35 107.42,90.54 110.31,92.69 114.81,93.49 120.63,93.60"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_13" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_13_0" index="0" disallow="bicycle" speed="13.89" length="27.46" shape="106.40,86.35 106.40,113.83"/>
         <lane id=":clusterC_J1_J2_J5_#1more_13_1" index="1" disallow="bicycle" speed="13.89" length="27.46" shape="103.20,86.35 103.20,113.78"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_15" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_15_0" index="0" disallow="bicycle" speed="11.39" length="4.24" shape="100.00,86.35 99.29,90.53"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_15_0" index="0" disallow="bicycle" speed="11.44" length="4.42" shape="100.00,86.35 99.29,90.71"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_16" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_16_0" index="0" disallow="bicycle" speed="3.65" length="1.44" shape="100.00,86.35 99.20,87.55"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_29" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_29_0" index="0" disallow="bicycle" speed="11.39" length="25.60" shape="99.29,90.53 98.74,93.72 94.97,98.99 88.69,102.15 79.90,103.20"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_29_0" index="0" disallow="bicycle" speed="11.44" length="25.70" shape="99.29,90.71 98.71,94.23 94.90,99.44 88.61,102.32 79.90,103.20"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_30" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_30_0" index="0" disallow="bicycle" speed="3.65" length="3.23" shape="99.20,87.55 98.40,87.95 97.60,87.54 96.80,86.34"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_17" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_17_0" index="0" disallow="bicycle" speed="8.76" length="17.22" shape="79.90,93.60 85.89,93.15 90.17,91.79 92.74,89.52 93.60,86.34"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_17_0" index="0" disallow="bicycle" speed="8.90" length="17.80" shape="79.90,93.60 85.53,93.47 89.85,92.64 92.62,90.48 93.60,86.34"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_18" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_18_0" index="0" disallow="bicycle" speed="13.89" length="40.74" shape="79.90,93.60 120.63,93.60"/>
         <lane id=":clusterC_J1_J2_J5_#1more_18_1" index="1" disallow="bicycle" speed="13.89" length="40.74" shape="79.90,96.80 120.63,96.80"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_20" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_20_0" index="0" disallow="bicycle" speed="11.48" length="8.35" shape="79.90,100.00 88.22,100.70"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_20_0" index="0" disallow="bicycle" speed="11.62" length="10.84" shape="79.90,100.00 89.57,100.40 90.69,100.68"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_21" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_21_0" index="0" disallow="bicycle" speed="3.65" length="1.44" shape="79.90,100.00 81.10,100.80"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_31" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_31_0" index="0" disallow="bicycle" speed="11.48" length="21.94" shape="88.22,100.70 90.09,100.86 97.37,103.44 101.74,107.75 103.20,113.78"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_31_0" index="0" disallow="bicycle" speed="11.62" length="20.22" shape="90.69,100.68 96.91,102.22 101.57,106.38 103.20,113.78"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_32" function="internal">
         <lane id=":clusterC_J1_J2_J5_#1more_32_0" index="0" disallow="bicycle" speed="3.65" length="3.23" shape="81.10,100.80 81.50,101.60 81.10,102.40 79.90,103.20"/>
@@ -134,10 +134,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":clusterC_J1_J2_J5_#1more_22_0" index="0" allow="bicycle" speed="13.89" length="27.16" shape="85.46,113.50 85.93,86.34"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_23" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_23_0" index="0" allow="bicycle" speed="9.32" length="4.81" shape="85.46,113.50 88.20,109.54"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_23_0" index="0" allow="bicycle" speed="9.32" length="5.35" shape="85.46,113.50 88.50,109.09"/>
     </edge>
     <edge id=":clusterC_J1_J2_J5_#1more_33" function="internal">
-        <lane id=":clusterC_J1_J2_J5_#1more_33_0" index="0" allow="bicycle" speed="9.32" length="38.24" shape="88.20,109.54 93.01,102.56 100.44,98.99 107.75,102.79 114.94,113.97"/>
+        <lane id=":clusterC_J1_J2_J5_#1more_33_0" index="0" allow="bicycle" speed="9.32" length="37.70" shape="88.50,109.09 93.01,102.56 100.44,98.99 107.75,102.79 114.94,113.97"/>
     </edge>
 
     <edge id="CE" from="clusterC_J1_J2_J5_#1more" to="E" priority="2" spreadType="roadCenter" shape="100.00,100.00 200.00,100.00">
@@ -243,16 +243,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="23" response="000100000110010000101111" foes="000100000110010000101111" cont="1"/>
     </junction>
 
-    <junction id=":clusterC_J1_J2_J5_#1more_24_0" type="internal" x="100.71" y="109.63" incLanes=":clusterC_J1_J2_J5_#1more_3_0 E0_0 SC_0 SC_1" intLanes=":clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_9_0 :clusterC_J1_J2_J5_#1more_10_0 :clusterC_J1_J2_J5_#1more_12_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1 :clusterC_J1_J2_J5_#1more_20_0 :clusterC_J1_J2_J5_#1more_23_0"/>
+    <junction id=":clusterC_J1_J2_J5_#1more_24_0" type="internal" x="100.71" y="109.46" incLanes=":clusterC_J1_J2_J5_#1more_3_0 E0_0 SC_0 SC_1" intLanes=":clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_9_0 :clusterC_J1_J2_J5_#1more_10_0 :clusterC_J1_J2_J5_#1more_12_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1 :clusterC_J1_J2_J5_#1more_20_0 :clusterC_J1_J2_J5_#1more_23_0"/>
     <junction id=":clusterC_J1_J2_J5_#1more_25_0" type="internal" x="100.82" y="112.54" incLanes=":clusterC_J1_J2_J5_#1more_4_0 EC_0 SC_0 SC_1 WC_2" intLanes=":clusterC_J1_J2_J5_#1more_5_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_20_0"/>
-    <junction id=":clusterC_J1_J2_J5_#1more_26_0" type="internal" x="112.05" y="99.30" incLanes=":clusterC_J1_J2_J5_#1more_8_0 WC_0 WC_1" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_10_0 :clusterC_J1_J2_J5_#1more_11_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_16_0 :clusterC_J1_J2_J5_#1more_17_0 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1"/>
+    <junction id=":clusterC_J1_J2_J5_#1more_26_0" type="internal" x="109.37" y="99.32" incLanes=":clusterC_J1_J2_J5_#1more_8_0 WC_0 WC_1" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_10_0 :clusterC_J1_J2_J5_#1more_11_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_16_0 :clusterC_J1_J2_J5_#1more_17_0 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1"/>
     <junction id=":clusterC_J1_J2_J5_#1more_27_0" type="internal" x="119.43" y="99.20" incLanes=":clusterC_J1_J2_J5_#1more_9_0 NC_2 SC_0 WC_0 WC_1" intLanes=":clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_12_0 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1"/>
-    <junction id=":clusterC_J1_J2_J5_#1more_28_0" type="internal" x="111.86" y="90.42" incLanes=":clusterC_J1_J2_J5_#1more_11_0 E2_0 EC_2 NC_0 NC_1 SC_0 SC_1 SC_2 WC_0" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_12_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_17_0 :clusterC_J1_J2_J5_#1more_22_0"/>
-    <junction id=":clusterC_J1_J2_J5_#1more_29_0" type="internal" x="99.29" y="90.53" incLanes=":clusterC_J1_J2_J5_#1more_15_0 E2_0 NC_0 NC_1" intLanes=":clusterC_J1_J2_J5_#1more_0_0 :clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_11_0 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1 :clusterC_J1_J2_J5_#1more_20_0 :clusterC_J1_J2_J5_#1more_21_0 :clusterC_J1_J2_J5_#1more_22_0"/>
+    <junction id=":clusterC_J1_J2_J5_#1more_28_0" type="internal" x="111.53" y="90.92" incLanes=":clusterC_J1_J2_J5_#1more_11_0 E2_0 EC_2 NC_0 NC_1 SC_0 SC_1 SC_2 WC_0" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_12_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_17_0 :clusterC_J1_J2_J5_#1more_22_0"/>
+    <junction id=":clusterC_J1_J2_J5_#1more_29_0" type="internal" x="99.29" y="90.71" incLanes=":clusterC_J1_J2_J5_#1more_15_0 E2_0 NC_0 NC_1" intLanes=":clusterC_J1_J2_J5_#1more_0_0 :clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_11_0 :clusterC_J1_J2_J5_#1more_18_0 :clusterC_J1_J2_J5_#1more_18_1 :clusterC_J1_J2_J5_#1more_20_0 :clusterC_J1_J2_J5_#1more_21_0 :clusterC_J1_J2_J5_#1more_22_0"/>
     <junction id=":clusterC_J1_J2_J5_#1more_30_0" type="internal" x="99.20" y="87.55" incLanes=":clusterC_J1_J2_J5_#1more_16_0 EC_2 NC_0 NC_1 WC_0" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_17_0"/>
-    <junction id=":clusterC_J1_J2_J5_#1more_31_0" type="internal" x="88.22" y="100.70" incLanes=":clusterC_J1_J2_J5_#1more_20_0 EC_0 EC_1" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_4_0 :clusterC_J1_J2_J5_#1more_5_0 :clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_22_0 :clusterC_J1_J2_J5_#1more_23_0"/>
+    <junction id=":clusterC_J1_J2_J5_#1more_31_0" type="internal" x="90.69" y="100.68" incLanes=":clusterC_J1_J2_J5_#1more_20_0 EC_0 EC_1" intLanes=":clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_4_0 :clusterC_J1_J2_J5_#1more_5_0 :clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_22_0 :clusterC_J1_J2_J5_#1more_23_0"/>
     <junction id=":clusterC_J1_J2_J5_#1more_32_0" type="internal" x="81.10" y="100.80" incLanes=":clusterC_J1_J2_J5_#1more_21_0 EC_0 EC_1 NC_0 SC_2" intLanes=":clusterC_J1_J2_J5_#1more_0_0 :clusterC_J1_J2_J5_#1more_6_0 :clusterC_J1_J2_J5_#1more_6_1 :clusterC_J1_J2_J5_#1more_15_0"/>
-    <junction id=":clusterC_J1_J2_J5_#1more_33_0" type="internal" x="88.20" y="109.54" incLanes=":clusterC_J1_J2_J5_#1more_23_0 E0_0 EC_0 NC_0 NC_1 NC_2 SC_0 SC_1 WC_2" intLanes=":clusterC_J1_J2_J5_#1more_0_0 :clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_5_0 :clusterC_J1_J2_J5_#1more_10_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_20_0"/>
+    <junction id=":clusterC_J1_J2_J5_#1more_33_0" type="internal" x="88.50" y="109.09" incLanes=":clusterC_J1_J2_J5_#1more_23_0 E0_0 EC_0 NC_0 NC_1 NC_2 SC_0 SC_1 WC_2" intLanes=":clusterC_J1_J2_J5_#1more_0_0 :clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_3_0 :clusterC_J1_J2_J5_#1more_5_0 :clusterC_J1_J2_J5_#1more_10_0 :clusterC_J1_J2_J5_#1more_13_0 :clusterC_J1_J2_J5_#1more_13_1 :clusterC_J1_J2_J5_#1more_20_0"/>
 
     <connection from="CE" to="EC" fromLane="1" toLane="2" via=":E_0_0" dir="t" state="M"/>
     <connection from="CN" to="NC" fromLane="1" toLane="2" via=":N_0_0" dir="t" state="M"/>
