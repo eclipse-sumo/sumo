@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-21T21:24:15.045828+01:00 by Eclipse SUMO netconvert v1_29_0+0778-9a218b387ce0
+<!-- generated on 2026-12-22T20:34:54.860707+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="net.tmp.net.xml"/>
-        <node-files value="/tmp/tmpqs5k_8lb/crossing-roads.nod.xml"/>
+        <node-files value="/tmp/tmpfhdxudx8/crossing-roads.nod.xml"/>
         <connection-files value="net.con.xml"/>
     </input>
 
@@ -43,13 +43,13 @@
         <lane id=":raisedCrossing_0_0" index="0" allow="rail" speed="13.89" length="25.35" shape="109.57,30.73,98.03 84.23,31.43,97.83"/>
     </edge>
     <edge id=":raisedCrossing_1" function="internal">
-        <lane id=":raisedCrossing_1_0" index="0" allow="passenger" speed="11.69" length="21.63" shape="104.17,27.59,97.83 102.86,29.94,97.83 99.38,32.46,97.83 93.71,35.15,97.83 85.85,38.01,97.83"/>
+        <lane id=":raisedCrossing_1_0" index="0" allow="passenger" speed="11.72" length="21.72" shape="104.17,27.59,97.83 102.40,30.62,97.83 98.22,33.31,97.83 92.44,35.74,97.83 85.85,38.01,97.83"/>
     </edge>
     <edge id=":raisedCrossing_2" function="internal">
         <lane id=":raisedCrossing_2_0" index="0" allow="rail" speed="13.89" length="25.35" shape="84.23,31.42,97.83 109.57,30.72,97.83"/>
     </edge>
     <edge id=":raisedCrossing_3" function="internal">
-        <lane id=":raisedCrossing_3_0" index="0" allow="passenger" speed="10.73" length="18.11" shape="84.85,34.97,97.83 91.82,32.53,97.83 96.83,30.44,97.83 99.89,28.69,97.83 100.98,27.30,97.83"/>
+        <lane id=":raisedCrossing_3_0" index="0" allow="passenger" speed="10.69" length="17.96" shape="84.85,34.97,97.83 89.28,33.34,97.83 94.58,31.09,97.83 99.05,28.87,97.83 100.98,27.30,97.83"/>
     </edge>
     <edge id=":raisedCrossing_sideA_0" function="internal">
         <lane id=":raisedCrossing_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="0.50,66.11,97.83 -0.89,65.73,97.83 -1.52,65.09,97.83 -1.39,64.21,97.83 -0.50,63.07,97.83"/>
