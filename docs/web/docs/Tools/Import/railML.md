@@ -59,6 +59,8 @@ The importer creates both directions of every track. `mainDir` is only a preferr
 
 The importer follows the railML connections explicitly instead of letting netconvert guess them. Tracks that continue straight at a switch are joined, and switches and crossings within a track are connected according to their definition: `simpleCrossing` passes straight, `simpleSwitchCrossing` follows only its declared connections, `doubleSwitchCrossing` connects all sides, and connections with `passable="false"` are omitted.
 
+At level crossings, the importer creates a road with one lane in each direction. The railML `roadWidth` is divided equally between the lanes; if it is missing or invalid, the default lane width is used. Each road arm extends 100 m from the crossing by default; use `--road-length` to change this distance.
+
 The speed of a `speedChange` is applied per direction. `vMax="end"` and the pre-2.3 value `999.9` restore the speed valid before the restriction. A track whose speed is not defined at its start inherits the speed at the end of the preceding track. Use `--train-category` to select the speed of a train category from the `infraAttributes` that `profileRef` refers to (`max` uses the maximum).
 
 Tracks, signals, and speed changes with a `states/state` that is `disabled` or whose `status` is not in `--states` (default `operational`) are skipped, together with their connections. Use `--date` to evaluate temporal restrictions of states (`startDateTime`/`endDateTime` or `operatingPeriodRef`) for a day (`YYYYMMDD`) or a moment (`YYYYMMDDTHH:MM[:SS]`). Without it, states with temporal restrictions are ignored. A state with `from` and `to` closes only that part of the track.

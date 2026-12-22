@@ -11,6 +11,9 @@ geo_elevations
 # road geometry at an oblique level crossing
 level_crossing_angle
 
+# road widths at level crossings
+level_crossing_width
+
 # level crossing that is missing in the visualization
 vis_missing_element
 
