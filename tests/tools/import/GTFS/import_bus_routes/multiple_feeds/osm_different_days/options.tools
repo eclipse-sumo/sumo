@@ -1,0 +1,1 @@
+-n net.net.xml --gtfs "data/feed A.zip,data/feed B different days.zip" --date 20201111 --osm-routes ptlines.xml --bbox 10.509219,52.256458,10.530758,52.270119 --modes bus --begin 3600 --end 90000 --vtype-output vehtypes.xml tools/import/gtfs/gtfs2pt.py
