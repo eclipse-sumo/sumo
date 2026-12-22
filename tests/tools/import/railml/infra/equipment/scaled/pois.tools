@@ -62,4 +62,11 @@
     <poi id="derailerBoth" type="derailer" x="2900.0" y="0.0" color="255,0,0" width="3" height="3" layer="10.0">
         <param key="dir" value="both"/>
     </poi>
+    <poi id="stopPost" type="stopPost" x="2250.0" y="-0.7" color="0,128,255" width="3" height="3" layer="10">
+        <param key="dir" value="up"/>
+        <param key="trainLength" value="200"/>
+    </poi>
+    <poi id="stopPostDown" type="stopPost" x="2250.0" y="0.7" color="0,128,255" width="3" height="3" layer="10">
+        <param key="dir" value="down"/>
+    </poi>
 </additional>

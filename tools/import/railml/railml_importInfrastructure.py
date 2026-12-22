@@ -1408,7 +1408,8 @@ def getTrackEquipment(track):
         ocs = track.ocsElements[0]
         for group, kind in (("trainDetectionElements", "trainDetector"),
                             ("trainDetectionElements", "trackCircuitBorder"),
-                            ("balises", "balise"), ("derailers", "derailer")):
+                            ("balises", "balise"), ("derailers", "derailer"),
+                            ("stopPosts", "stopPost")):
             collection = getattr(ocs, group)
             if collection:
                 for element in getattr(collection[0], kind) or []:
@@ -1516,15 +1517,21 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        directional = kind in ("balise", "trackCircuitBorder", "derailer")
+        directional = kind in ("balise", "trackCircuitBorder", "derailer", "stopPost")
         if directional:
             coord = offsetTrackEquipment(coord, pos, posCoords, element.dir, useGeo)
         writeDirParam = directional and element.dir
+        trainLength = getattr(element, "trainLength", None) if kind == "stopPost" else None
+        writeTrainLength = trainLength is not None
+        hasParams = writeDirParam or writeTrainLength
         fpoi.write('    <poi %s %s="%s" %s="%s" %s%s%s\n' %
                    (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name,
-                    ">" if writeDirParam else "/>"))
+                    ">" if hasParams else "/>"))
         if writeDirParam:
             writeParam(fpoi, "dir", element.dir or "unknown")
+        if writeTrainLength:
+            writeParam(fpoi, "trainLength", trainLength)
+        if hasParams:
             fpoi.write('    </poi>\n')
 
 
@@ -1651,7 +1658,6 @@ def getStopPositions(options, track, direction, endPos):
     else:
         return track.length - endPos + shift
 
-
 def writeLineTAZs(options, origTrack):
     lines = defaultdict(set)
     for infile in options.infile:
@@ -1677,7 +1683,6 @@ def writeLineTAZs(options, origTrack):
                 fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
                            (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
         fout.write("</additional>\n")
-
 
 def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
     networkEdges = {edge.id for edge in parse(options.net, "edge")}
