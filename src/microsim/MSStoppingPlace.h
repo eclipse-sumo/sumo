@@ -356,7 +356,7 @@ protected:
 
 private:
     double getWaitingLength() const;
-    void getWaitingLanePosition(MSTransportable* t, MSLane*& lane, double& pos) const;
+    void getWaitingLanePosition(MSTransportable* t, const MSLane*& lane, double& pos) const;
 
     /// @brief Invalidated copy constructor.
     MSStoppingPlace(const MSStoppingPlace&);

@@ -290,7 +290,7 @@ MSStoppingPlace::getWaitingLength() const {
 
 
 void
-MSStoppingPlace::getWaitingLanePosition(MSTransportable* t, MSLane*& lane, double& pos) const {
+MSStoppingPlace::getWaitingLanePosition(MSTransportable* t, const MSLane*& lane, double& pos) const {
     auto it = myWaitingTransportables.find(t);
     const double positionFromEnd = it != myWaitingTransportables.end() && it->second >= 0
                                    ? (0.5 + it->second % getTransportablesAbreast()) * myTransportableWidth
@@ -317,7 +317,7 @@ MSStoppingPlace::getWaitingLanePosition(MSTransportable* t, MSLane*& lane, doubl
 
 const MSLane&
 MSStoppingPlace::getWaitingLane(MSTransportable* t) const {
-    MSLane* lane = nullptr;
+    const MSLane* lane = nullptr;
     double pos = 0;
     getWaitingLanePosition(t, lane, pos);
     return *lane;
@@ -326,7 +326,7 @@ MSStoppingPlace::getWaitingLane(MSTransportable* t) const {
 
 double
 MSStoppingPlace::getWaitingPositionOnLane(MSTransportable* t) const {
-    MSLane* lane = nullptr;
+    const MSLane* lane = nullptr;
     double pos = 0;
     getWaitingLanePosition(t, lane, pos);
     return pos;
@@ -345,7 +345,7 @@ MSStoppingPlace::getTransportablesAbreast() const {
 
 Position
 MSStoppingPlace::getWaitPosition(MSTransportable* t) const {
-    MSLane* lane = nullptr;
+    const MSLane* lane = nullptr;
     double lanePos = 0;
     getWaitingLanePosition(t, lane, lanePos);
     int row = 0;
