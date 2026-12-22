@@ -81,6 +81,7 @@
 #include "dialogs/GUIDialog_AppSettings.h"
 #include "dialogs/GUIDialog_Breakpoints.h"
 #include "dialogs/GUIDialog_HallOfFame.h"
+#include "dialogs/GUIDialog_SimulationInputs.h"
 
 
 #define MIN_DRAW_DELAY 20
@@ -105,6 +106,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_N_NEWWINDOW,                  GUIApplicationWindow::onCmdNewWindow),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_O_OPENSIMULATION_OPENNETWORK,       GUIApplicationWindow::onCmdOpenConfiguration),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_N_OPENNETWORK_NEWNETWORK,           GUIApplicationWindow::onCmdOpenNetwork),
+    FXMAPFUNC(SEL_COMMAND,  MID_LOAD_SIMULATION_INPUTS,                         GUIApplicationWindow::onCmdLoadSimulationInputs),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_P_OPENSHAPES,                       GUIApplicationWindow::onCmdOpenShapes),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_U_OPENEDGEDATA,                     GUIApplicationWindow::onCmdOpenEdgeData),
     FXMAPFUNC(SEL_COMMAND,  MID_RECENTFILE,                                     GUIApplicationWindow::onCmdOpenRecent),
@@ -163,6 +165,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     // since those events are invoked through pseudo key events (?), the same key shortcuts as in cmd must be supplied as well
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_O_OPENSIMULATION_OPENNETWORK,               GUIApplicationWindow::onUpdOpen),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_N_OPENNETWORK_NEWNETWORK,                   GUIApplicationWindow::onUpdOpen),
+    FXMAPFUNC(SEL_UPDATE,   MID_LOAD_SIMULATION_INPUTS,                                 GUIApplicationWindow::onUpdLoadSimulationInputs),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_P_OPENSHAPES,                               GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_U_OPENEDGEDATA,                             GUIApplicationWindow::onUpdNeedsNetwork),
     FXMAPFUNC(SEL_UPDATE,   MID_HOTKEY_CTRL_R_RELOAD,                                   GUIApplicationWindow::onUpdReload),
@@ -530,6 +533,10 @@ GUIApplicationWindow::fillMenuBar() {
     GUIDesigns::buildFXMenuCommandShortcut(myFileMenu,
                                            TL("Open &Network..."), "Ctrl+N", TL("Open a network."),
                                            GUIIconSubSys::getIcon(GUIIcon::OPEN_NET), this, MID_HOTKEY_CTRL_N_OPENNETWORK_NEWNETWORK);
+    GUIDesigns::buildFXMenuCommandShortcut(myFileMenu,
+                                           TL("Load Simulation &Inputs..."), "Ctrl+Shift+I",
+                                           TL("Choose route and additional files for the current network."),
+                                           GUIIconSubSys::getIcon(GUIIcon::OPEN), this, MID_LOAD_SIMULATION_INPUTS);
     GUIDesigns::buildFXMenuCommandShortcut(myFileMenu,
                                            TL("Open Shapes "), "Ctrl+P", TL("Load POIs and Polygons for visualization."),
                                            GUIIconSubSys::getIcon(GUIIcon::OPEN_SHAPES), this, MID_HOTKEY_CTRL_P_OPENSHAPES);
@@ -1172,6 +1179,26 @@ GUIApplicationWindow::onCmdOpenNetwork(FXObject*, FXSelector, void*) {
 
 
 long
+GUIApplicationWindow::onCmdLoadSimulationInputs(FXObject* sender, FXSelector sel, void* ptr) {
+    if (!canLoadSimulationInputs()) {
+        return 1;
+    }
+    const OptionsCont& oc = OptionsCont::getOptions();
+    const std::string routeFiles = oc.getString("route-files");
+    const std::string additionalFiles = oc.getString("additional-files");
+    GUIDialog_SimulationInputs dialog(this, routeFiles, additionalFiles, gCurrentFolder);
+    if (dialog.execute(PLACEMENT_OWNER)) {
+        gCurrentFolder = dialog.getFolder();
+        if (myInputLoadFailed || dialog.getRouteFiles() != routeFiles || dialog.getAdditionalFiles() != additionalFiles) {
+            myLoadThread->setInputFiles(dialog.getRouteFiles(), dialog.getAdditionalFiles());
+            return onCmdReload(sender, sel, ptr);
+        }
+    }
+    return 1;
+}
+
+
+long
 GUIApplicationWindow::onCmdOpenShapes(FXObject*, FXSelector, void*) {
     // get the shape file name
     FXFileDialog opendialog(this, TL("Open Shapes"));
@@ -1239,6 +1266,7 @@ GUIApplicationWindow::onCmdReload(FXObject* sender, FXSelector sel, void*) {
         // without a loaded simulation (failed load or closed simulation) this behaves like a fresh load
         myIsReload = (sender != nullptr && myRunThread->networkAvailable()) || sel == 1;
         closeAllWindows();
+        myWasStarted = false;
         myLoadThread->start();
         if (sender == nullptr) {
             setStatusBarText(sel == 1 ? TL("Auto-Reloading.") : TL("TraCI-Loading."));
@@ -1301,6 +1329,7 @@ GUIApplicationWindow::onCmdSaveConfig(FXObject*, FXSelector, void*) {
 
 long
 GUIApplicationWindow::onCmdClose(FXObject*, FXSelector, void*) {
+    myInputLoadFailed = false;
     closeAllWindows();
     return 1;
 }
@@ -1311,6 +1340,13 @@ GUIApplicationWindow::onUpdOpen(FXObject* sender, FXSelector, void* ptr) {
     sender->handle(this,
                    myAmLoading ? FXSEL(SEL_COMMAND, ID_DISABLE) : FXSEL(SEL_COMMAND, ID_ENABLE),
                    ptr);
+    return 1;
+}
+
+
+long
+GUIApplicationWindow::onUpdLoadSimulationInputs(FXObject* sender, FXSelector, void* ptr) {
+    sender->handle(this, FXSEL(SEL_COMMAND, canLoadSimulationInputs() ? ID_ENABLE : ID_DISABLE), ptr);
     return 1;
 }
 
@@ -1977,18 +2013,24 @@ void
 GUIApplicationWindow::handleEvent_SimulationLoaded(GUIEvent* e) {
     myAmLoading = false;
     GUIEvent_SimulationLoaded* ec = static_cast<GUIEvent_SimulationLoaded*>(e);
+    const bool canCorrectInputs = !myWasStarted && myLoadThread->hasInputFileOverrides();
+    myInputLoadFailed = ec->myNet == nullptr && canCorrectInputs;
     // check whether the loading was successful
     if (ec->myNet == nullptr) {
         // report failure
         setStatusBarText(TLF("Loading of '%' failed!", ec->myFile));
-        if (GUIGlobals::gQuitOnEnd) {
+        if (GUIGlobals::gQuitOnEnd && !myInputLoadFailed) {
             closeAllWindows();
             getApp()->exit(1);
         }
     } else {
         // initialise simulation thread
         if (!myRunThread->init(ec->myNet, ec->myBegin, ec->myEnd)) {
-            if (GUIGlobals::gQuitOnEnd) {
+            myInputLoadFailed = canCorrectInputs;
+            if (myInputLoadFailed) {
+                myRunThread->deleteSim();
+                setStatusBarText(TLF("Loading of '%' failed!", ec->myFile));
+            } else if (GUIGlobals::gQuitOnEnd) {
                 closeAllWindows();
                 getApp()->exit(1);
             }
@@ -2376,12 +2418,21 @@ GUIApplicationWindow::loadConfigOrNet(const std::string& file) {
         getApp()->beginWaitCursor();
         myAmLoading = true;
         myIsReload = false;
+        myInputLoadFailed = false;
         closeAllWindows();
         gSchemeStorage.saveViewport(0, 0, -1, 0); // recenter view
         myLoadThread->loadConfigOrNet(file);
         setStatusBarText(TLF("Loading '%'.", file));
         update();
     }
+}
+
+
+bool
+GUIApplicationWindow::canLoadSimulationInputs() const {
+    return !myAmLoading && !myWasStarted && (myRunThread->networkAvailable() || myInputLoadFailed)
+           && !OptionsCont::getOptions().isSet("configuration-file")
+           && !OptionsCont::getOptions().isSet("load-state") && TraCIServer::getInstance() == nullptr;
 }
 
 

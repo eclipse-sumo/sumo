@@ -142,6 +142,9 @@ public:
     /// @brief Called on menu File->Open Network
     long onCmdOpenNetwork(FXObject*, FXSelector, void*);
 
+    /// @brief Called on menu File->Load Simulation Inputs.
+    long onCmdLoadSimulationInputs(FXObject*, FXSelector, void*);
+
     /// @brief Called on menu File->Load Shapes
     long onCmdOpenShapes(FXObject*, FXSelector, void*);
 
@@ -286,6 +289,9 @@ public:
     /// @brief Determines whether opening is enabled
     long onUpdOpen(FXObject*, FXSelector, void*);
 
+    /// @brief Enables simulation inputs for an unstarted network.
+    long onUpdLoadSimulationInputs(FXObject*, FXSelector, void*);
+
     /// @brief Determines whether reloading is enabled
     long onUpdReload(FXObject*, FXSelector, void*);
 
@@ -414,6 +420,9 @@ protected:
 
     /// @brief whether we are reloading the simulation
     bool myIsReload = false;
+
+    /// Whether the interactive input selection can be corrected after a failed load.
+    bool myInputLoadFailed = false;
 
     /// @brief last modification time of the gui setting file
     long long  myGuiSettingsFileMTime = -2;
@@ -618,6 +627,9 @@ protected:
 private:
     /// @brief starts to load a simulation
     void loadConfigOrNet(const std::string& file);
+
+    /// @brief Whether a bare network can be reloaded with different input files.
+    bool canLoadSimulationInputs() const;
 
     /// @brief this method closes all windows and deletes the current simulation
     void closeAllWindows();

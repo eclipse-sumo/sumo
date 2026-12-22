@@ -475,6 +475,8 @@ enum {
     MID_SHOW_GEOPOSITION_ONLINE,
     /// @brief open additional dialog (used in netedit)
     MID_OPEN_ADDITIONAL_DIALOG,
+    /// @brief Open route and additional file selection in SUMO-GUI
+    MID_LOAD_SIMULATION_INPUTS,
     /// @brief Show object parameter - popup entry
     MID_SHOWPARS,
     /// @brief Show object parent parameter - popup entry

@@ -61,6 +61,12 @@ using the "open network"-icon (![icon_opennet.png](images/icon_opennet.png "Open
 [extension](Other/File_Extensions.md) *".net.xml"*, but also
 accepts other extensions.
 
+Choose **File > Load Simulation Inputs...** to add demand and other inputs to
+an open network before starting or stepping the simulation. The dialog has
+separate fields for route and additional files. Select files with the browse
+buttons or enter a comma-separated list in either field. **Load** reloads the
+network with both lists.
+
 Both, the loaded simulation or the loaded network may be reloaded using
 the "reload" button (![icon_reload.png](images/icon_reload.png "Reload"))
 or the menu entry "File-\>Reload".
@@ -134,6 +140,7 @@ disabled in gaming mode.
 |:---:|:---:|
 | <kbd>Ctrl</kbd> + <kbd>O</kbd> | <span style="color:orange">Open simulation (*.sumocfg) |
 | <kbd>Ctrl</kbd> + <kbd>N</kbd> | <span style="color:orange">Open network |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> | <span style="color:orange">Load simulation inputs |
 | <kbd>Ctrl</kbd> + <kbd>P</kbd> | <span style="color:orange">Open shapes |
 | <kbd>Ctrl</kbd> + <kbd>U</kbd> | <span style="color:orange">Open edgeData |
 | <kbd>Ctrl</kbd> + <kbd>R</kbd> | <span style="color:orange">Reload simulation |
