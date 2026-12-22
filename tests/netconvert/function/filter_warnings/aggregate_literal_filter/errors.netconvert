@@ -1,6 +1,3 @@
-Error: On processing option '--filter-warnings':
- No option with the name 'filter-warnings' exists.
-Error: The parameter '%' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).
+Warning: Ignoring self-looped edge 'drop_alpha' at junction 'start'
+Error: Edge's 'drop_alpha_error' from-node 'unknown' is not known.
+Warning: 5 total messages of type: Ignoring self-looped edge '%' at junction '%'
