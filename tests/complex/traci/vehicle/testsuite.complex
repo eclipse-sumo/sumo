@@ -125,6 +125,9 @@ driverstate
 # test setRoute with internal edges
 setRoute_internal
 
+# Replace a route containing an earlier part of the driven route (#2289)
+setRoute_travelled_prefix
+
 # test ignoring specific foes ids and foe types
 junctionModel.ignore
 

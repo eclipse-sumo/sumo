@@ -1,0 +1,2 @@
+Warning: Invalid route replacement for vehicle 'probe'. No connection between edge '1si' and edge '1si'.
+Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'probe' (No connection between edge '1si' and edge '1si'.).
