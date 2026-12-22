@@ -20,6 +20,7 @@
                         <platformEdge id="nearA" ocpRef="a" name="Main &amp; West" pos="600" length="120" side="right" height="550"/>
                         <platformEdge id="farA" ocpRef="a" pos="1600" length="75"/>
                         <platformEdge id="upB" ocpRef="b" dir="up" pos="1290" length="85" side="left"/>
+                        <platformEdge id="downB" ocpRef="b" dir="down" pos="1400" length="130" side="left"/>
                     </platformEdges>
                 </trackElements>
             </track>

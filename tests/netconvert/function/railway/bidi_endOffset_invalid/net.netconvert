@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-08-30 12:51:13 by Eclipse SUMO netconvert Version v1_20_0+1808-24980b48140
+<!-- generated on 2026-12-22T20:27:31.526923+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,10 +40,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ1_0_0" index="0" allow="rail" speed="13.89" length="208.28" shape="208.28,100.00 198.12,100.00 0.00,100.00"/>
     </edge>
     <edge id=":gneJ1_1" function="internal" bidi=":gneJ1_2">
-        <lane id=":gneJ1_1_0" index="0" allow="rail" speed="13.89" length="208.31" shape="207.40,96.30 204.77,97.82 202.96,98.99 201.05,99.74 198.12,100.00 0.00,100.00"/>
+        <lane id=":gneJ1_1_0" index="0" allow="rail" speed="13.89" length="208.26" shape="207.40,96.30 204.96,97.67 202.94,98.86 200.84,99.69 198.12,100.00 0.00,100.00"/>
     </edge>
     <edge id=":gneJ1_2" function="internal" bidi=":gneJ1_1">
-        <lane id=":gneJ1_2_0" index="0" allow="rail" speed="13.89" length="208.31" shape="0.00,100.00 198.12,100.00 201.05,99.74 202.96,98.99 204.77,97.82 207.40,96.30"/>
+        <lane id=":gneJ1_2_0" index="0" allow="rail" speed="13.89" length="208.26" shape="0.00,100.00 198.12,100.00 200.84,99.69 202.94,98.86 204.96,97.67 207.40,96.30"/>
     </edge>
     <edge id=":gneJ1_3" function="internal" bidi=":gneJ1_0">
         <lane id=":gneJ1_3_0" index="0" allow="rail" speed="13.89" length="208.28" shape="0.00,100.00 198.12,100.00 208.28,100.00"/>

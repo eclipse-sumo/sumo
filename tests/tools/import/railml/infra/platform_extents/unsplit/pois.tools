@@ -12,4 +12,7 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="crossA" type="crossSection" x="1635.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="crossB" type="crossSection" x="2350.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="crossC" type="crossSection" x="3000.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
 </additional>

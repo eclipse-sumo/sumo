@@ -51,12 +51,13 @@
         <param key="platformName" value="Main &amp; West"/>
         <param key="platformSide" value="right"/>
     </trainStop>
-    <trainStop id="-tr@b" name="B" lane="-tr_0" startPos="1150.00" endPos="1350.00" friendlyPos="true">
+    <trainStop id="-tr@b" name="B" lane="-tr_0" startPos="1100.00" endPos="1230.00" friendlyPos="true">
         <param key="km" value="2350"/>
         <param key="kmDir" value="down"/>
         <param key="ocp" value="b"/>
         <param key="ocpName" value="Station B"/>
         <param key="ocpType" value="station"/>
+        <param key="platformSide" value="left"/>
     </trainStop>
     <trainStop id="-tr@c" name="C" lane="-tr_0" startPos="500.00" endPos="700.00" friendlyPos="true">
         <param key="km" value="3000"/>
