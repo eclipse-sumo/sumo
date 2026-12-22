@@ -1496,7 +1496,10 @@ def writePlatforms(edges, fnod, track, posCoords, useGeo, posScale, options):
             length = float(platform.length) if platform.length is not None else options.stopLength
         except (TypeError, ValueError):
             continue
-        if not math.isfinite(pos) or not math.isfinite(length) or length <= 0 or not positions[0] <= pos <= positions[-1]:
+        if any((not math.isfinite(pos),
+                not math.isfinite(length),
+                length <= 0,
+                not positions[0] <= pos <= positions[-1])):
             continue
         end = pos + (-length if platform.dir == "down" else length) * posScale
         start, end = max(min(pos, end), positions[0]), min(max(pos, end), positions[-1])
