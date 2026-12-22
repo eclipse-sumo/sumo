@@ -37,8 +37,8 @@
 //  inline function (4514 4710 4711), reinterpret_cast (4946) in protobuf and
 //  pop/push in different files (5031), missing virtual destructors (5204),
 //  overrides (4266), casts (4191), 'this' in initializers (4355) in boost
-//  and deprecations in grpc (4996)
-#pragma warning(disable: 4191 4266 4267 4355 4371 4514 4710 4711 4946 4996 5031 5204)
+//  deprecations in grpc (4996) and unreachable code in protobuf (4702)
+#pragma warning(disable: 4191 4266 4267 4355 4371 4514 4702 4710 4711 4946 4996 5031 5204)
 #endif
 #ifdef HAVE_BOOST
 #if __has_include(<boost/process/v1.hpp>)  // Boost 1.86+
@@ -228,6 +228,8 @@ private:
     /// @brief The JPS polygon representing the largest connected component plus carriages and ramps.
     int64_t myJPSGeometryWithTrainsAndRamps = -1;
     std::string myJPSModel;
+    /// @brief major version of the JuPedSim server (0 if unknown)
+    int myJPSMajorVersion = 0;
     int64_t myJPSSimulation;
 #ifdef HAVE_BOOST
     std::unique_ptr<bp::child> myJuPedSimServer = nullptr;

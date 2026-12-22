@@ -20,14 +20,14 @@
 #pragma once
 #include <config.h>
 
+#include <string.h>
 #include "CC_Const.h"
 #include <microsim/cfmodels/MSCFModel.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleType.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <microsim/cfmodels/MSCFModel_Krauss.h>
-#include <string.h>
 
 #include <microsim/engine/GenericEngineModel.h>
 #include <microsim/engine/FirstOrderLagModel.h>

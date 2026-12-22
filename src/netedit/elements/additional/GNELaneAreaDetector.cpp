@@ -19,6 +19,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/GNENet.h>
 #include <netedit/GNESegment.h>
 #include <netedit/GNETagProperties.h>
@@ -127,7 +129,7 @@ GNELaneAreaDetector::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_SHOW_DETECTOR, myShow);
     }
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -419,7 +421,7 @@ GNELaneAreaDetector::isValid(SumoXMLAttr key, const std::string& value) {
             return canParse<double>(value);
         case SUMO_ATTR_TLID:
             // temporal
-            return SUMOXMLDefinitions::isValidNetID(value);
+            return StringUtils::isValidNetID(value);
         case SUMO_ATTR_LENGTH:
             return (canParse<double>(value) && (parse<double>(value) >= 0));
         case SUMO_ATTR_HALTING_TIME_THRESHOLD:
@@ -488,7 +490,7 @@ GNELaneAreaDetector::drawE2PartialLane(const GUIVisualizationSettings& s, const 
     // push layer matrix
     GLHelper::pushMatrix();
     // Start with the drawing of the area translating matrix to origin
-    glTranslated(0, 0, getType() + offsetFront);
+    glTranslated(0, 0, (double)getType() + offsetFront);
     // Set color
     GLHelper::setColor(E2Color);
     // draw geometry
@@ -526,7 +528,7 @@ GNELaneAreaDetector::drawE2PartialLane(const GUIVisualizationSettings& s, const 
         // Start pushing matrix
         GLHelper::pushMatrix();
         // Translate to position
-        glTranslated(pos.x(), pos.y(), getType() + offsetFront + 0.1);
+        glTranslated(pos.x(), pos.y(), (double)getType() + offsetFront + 0.1);
         // rotate
         glRotated(rot, 0, 0, 1);
         // move
@@ -551,7 +553,7 @@ GNELaneAreaDetector::drawE2PartialJunction(const GUIVisualizationSettings& s, co
     // Add a draw matrix
     GLHelper::pushMatrix();
     // Start with the drawing of the area translating matrix to origin
-    glTranslated(0, 0, getType() + offsetFront);
+    glTranslated(0, 0, (double)getType() + offsetFront);
     // Set color of the base
     if (drawUsingSelectColor()) {
         GLHelper::setColor(s.colorSettings.selectedAdditionalColor);
