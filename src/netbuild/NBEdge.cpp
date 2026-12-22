@@ -1767,6 +1767,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
     double lengthSum = 0; // total shape length of all lanes that share the same edge
     int avoidedIntersectingLeftOriginLane = std::numeric_limits<int>::max();
     bool averageLength = true;
+    bool previousBikeTurnaround = false;
     double maxCross = 0.;
     for (std::vector<Connection>::iterator i = myConnections.begin(); i != myConnections.end(); ++i) {
         Connection& con = *i;
@@ -1777,8 +1778,12 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         LinkDirection dir = n.getDirection(this, con.toEdge);
         const bool isRightTurn = (dir == LinkDirection::RIGHT || dir == LinkDirection::PARTRIGHT);
         const bool isTurn = (isRightTurn || dir == LinkDirection::LEFT || dir == LinkDirection::PARTLEFT);
-        // put turning internal lanes on separate edges
-        if (con.toEdge != toEdge) {
+        const SVCPermissions conPermissions = getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane);
+        const bool bikeTurnaround = conPermissions == SVC_BICYCLE
+                                    && (con.permissions == SVC_UNSPECIFIED || (con.permissions & SVC_BICYCLE) != 0)
+                                    && (dir == LinkDirection::TURN || dir == LinkDirection::TURN_LEFTHAND);
+        // Keep dedicated bicycle turnarounds separate from other lanes with a different turn radius.
+        if (con.toEdge != toEdge || bikeTurnaround != previousBikeTurnaround) {
             // skip indices to keep some correspondence between edge ids and link indices:
             // internalEdgeIndex + internalLaneIndex = linkIndex
             edgeIndex = linkIndex;
@@ -1789,7 +1794,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
             lengthSum = 0;
         }
         averageLength = !isTurn || joinTurns; // legacy behavior
-        SVCPermissions conPermissions = getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane);
+        previousBikeTurnaround = bikeTurnaround;
         const int conShapeFlag = (conPermissions & ~SVC_PEDESTRIAN) != 0 ? 0 : NBNode::SCURVE_IGNORE;
         PositionVector shape = n.computeInternalLaneShape(this, con, numPoints, myTo, conShapeFlag);
         std::vector<int> foeInternalLinks;
@@ -3793,23 +3798,15 @@ NBEdge::appendTurnaround(bool noTLSControlled, bool noFringe, bool onlyDeadends,
         }
     }
     const int toLane = myTurnDestination->getFirstAllowedLaneIndex(NBNode::BACKWARD);
-    if (checkPermissions) {
-        if ((getPermissions(fromLane) & myTurnDestination->getPermissions(toLane)) == 0) {
-            // exclude connection if fromLane and toEdge have no common permissions
-            return;
-        }
-        if ((getPermissions(fromLane) & myTurnDestination->getPermissions(toLane)) == SVC_PEDESTRIAN) {
-            // exclude connection if the only commonly permitted class are pedestrians
-            // these connections are later built in NBNode::buildWalkingAreas
-            return;
-        }
-    }
+    const SVCPermissions turnaroundPermissions = getPermissions(fromLane) & myTurnDestination->getPermissions(toLane);
+    // Pedestrian-only connections are built in NBNode::buildWalkingAreas.
+    const bool allowRegularTurnaround = !checkPermissions || (turnaroundPermissions & ~SVC_PEDESTRIAN) != 0;
     // avoid railway turn-arounds
     if (isRailway(getPermissions() & myTurnDestination->getPermissions())
             && fabs(NBHelpers::normRelAngle(getAngleAtNode(myTo), myTurnDestination->getAngleAtNode(myTo))) > 90) {
         // except at dead-ends on bidi-edges where they model a reversal in train direction
         // @todo #4382: once the network fringe is tagged, it also should not receive turn-arounds)
-        if (isBidiRail() && isRailDeadEnd()) {
+        if (allowRegularTurnaround && isBidiRail() && isRailDeadEnd()) {
             // add a slow connection because direction-reversal implies stopping
             setConnection(fromLane, myTurnDestination, toLane, Lane2LaneInfoType::VALIDATED, false, false, KEEPCLEAR_UNSPECIFIED, UNSPECIFIED_CONTPOS, UNSPECIFIED_VISIBILITY_DISTANCE, SUMO_const_haltingSpeed);
             return;
@@ -3832,7 +3829,18 @@ NBEdge::appendTurnaround(bool noTLSControlled, bool noFringe, bool onlyDeadends,
             }
         }
     }
-    setConnection(fromLane, myTurnDestination, toLane, Lane2LaneInfoType::VALIDATED);
+    if (allowRegularTurnaround) {
+        setConnection(fromLane, myTurnDestination, toLane, Lane2LaneInfoType::VALIDATED);
+    }
+    if (checkPermissions && (turnaroundPermissions & SVC_BICYCLE) == 0) {
+        // Use the regular lane where it admits bicycles or a dedicated bicycle lane.
+        const int fromBike = (getPermissions(fromLane) & SVC_BICYCLE) != 0 ? fromLane : getSpecialLane(SVC_BICYCLE);
+        const int toBike = (myTurnDestination->getPermissions(toLane) & SVC_BICYCLE) != 0
+                           ? toLane : myTurnDestination->getSpecialLane(SVC_BICYCLE);
+        if (fromBike >= 0 && toBike >= 0) {
+            setConnection(fromBike, myTurnDestination, toBike, Lane2LaneInfoType::VALIDATED, true);
+        }
+    }
 }
 
 
@@ -3965,6 +3973,7 @@ void
 NBEdge::clearControllingTLInformation() {
     for (std::vector<Connection>::iterator it = myConnections.begin(); it != myConnections.end(); it++) {
         it->tlID = "";
+        it->straightBicycleTurnaround = false;
     }
 }
 

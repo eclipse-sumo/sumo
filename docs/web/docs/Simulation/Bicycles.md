@@ -178,6 +178,10 @@ Sometimes, bicycles/motorpads do not wait side by side properly. The following p
 - latAlignment="nice"
 - minGapLat="0.1"
 
+## Turnarounds
+
+When turnarounds are enabled, NETCONVERT can connect bicycle lanes when the regular turnaround lanes exclude bicycles. A generated single-junction static signal with a default cycle length can serve a straight bicycle turnaround beside a priority pedestrian crossing on the same road arm. Where the bicycle path and crosswalk have separate space, NETCONVERT adds a protected phase with a permissive bicycle signal and a pedestrian green. The bicycle signal has its own index and a yellow interval before the all-red clearance.
+
 ## Short overview
 
 | Input                                           | Desired output                 | Options to use        |
