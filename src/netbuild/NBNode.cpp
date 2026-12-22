@@ -30,6 +30,7 @@
 #include <deque>
 #include <set>
 #include <cmath>
+#include <limits>
 #include <iterator>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -92,6 +93,7 @@ const int NBNode::FOUR_CONTROL_POINTS(4);
 const int NBNode::AVOID_INTERSECTING_LEFT_TURNS(8);
 const int NBNode::SCURVE_IGNORE(16);
 const int NBNode::INDIRECT_LEFT(32);
+const int NBNode::HOBBY_CURVE(64);
 
 SVCPermissions NBNode::myHaveRailSignalClasses;
 SVCPermissions NBNode::myPermitUnsignalizedClasses;
@@ -591,6 +593,72 @@ NBNode::isSimpleContinuation(bool checkLaneNumbers, bool checkWidth) const {
 }
 
 
+/// @brief smooth transition from 0 (x <= lo) to 1 (x >= hi)
+static double
+smoothstepHobby(double lo, double hi, double x) {
+    const double t = MIN2(1., MAX2(0., (x - lo) / (hi - lo)));
+    return t * t * (3. - 2. * t);
+}
+
+/** @brief Add the two control points of a cubic bezier curve whose handles follow Hobby's formula
+ * @param[in] scale scale of the handles (1: tangent arc)
+ * @param[in] maxBeg, maxEnd upper limits for the handle lengths (left turn rules), applied with weight maxWeight
+ * Straight lines (almost straight, no tangent intersection ...) are decided by the caller (legacy rules).
+ * This function only has to approach them continuously:
+ *  - the handles are limited to the chord length (rho diverges for reversing tangents)
+ *  - the scale fades to 1 between 90 and 150 degrees of total turn (literature fit favors smaller scales for large turns)
+ *  - between 30 and 60 degrees of total turn, the handles are blended into a regime where they stay inside the triangle
+ *    beg - tangent intersection - end (like the legacy quadratic curve) and fade out if the intersection approaches
+ *    one of the end points or disappears (diverging tangents), which ends in a straight line
+ */
+static void
+addHobbyControlPoints(PositionVector& init, const PositionVector& begShape, const PositionVector& endShape, double scale,
+                      double maxBeg = std::numeric_limits<double>::max(), double maxEnd = std::numeric_limits<double>::max(),
+                      double maxWeight = 1) {
+    const auto rho = [](double a, double b) {
+        return (2 + sqrt(2.) * (sin(a) - sin(b) / 16) * (sin(b) - sin(a) / 16) * (cos(a) - cos(b)))
+               / (1 + 0.5 * (sqrt(5.) - 1) * cos(a) + 0.5 * (3 - sqrt(5.)) * cos(b));
+    };
+    const Position& beg = begShape.back();
+    const Position& end = endShape.front();
+    const double dist = beg.distanceTo2D(end);
+    const double t0 = begShape.angleAt2D(-2);
+    const double t1 = endShape.angleAt2D(0);
+    const double chord = beg.angleTo2D(end);
+    // angles from the chord to the start tangent and from the end tangent to the chord
+    const double theta = GeomHelper::angleDiff(chord, t0);
+    const double phi = GeomHelper::angleDiff(t1, chord);
+    const double turn = fabs(atan2(sin(theta + phi), cos(theta + phi)));
+    const double fadedScale = scale > 1 ? 1 + (scale - 1) * (1 - smoothstepHobby(DEG2RAD(90), DEG2RAD(150), turn)) : scale;
+    // handle lengths relative to the chord
+    double relBeg = MIN2(1., fadedScale * rho(theta, phi) / 3.);
+    double relEnd = MIN2(1., fadedScale * rho(phi, theta) / 3.);
+    const double sinSum = sin(theta + phi);
+    // law of sines for the triangle beg - tangent intersection - end (relative to the chord)
+    const bool intersects = theta * phi > 0 && fabs(theta + phi) < M_PI && fabs(sinSum) > NUMERICAL_EPS;
+    const double inside = smoothstepHobby(DEG2RAD(30), DEG2RAD(60), turn);
+    double weight = 1;
+    if (intersects) {
+        const double capBeg = fabs(sin(phi) / sinSum);
+        const double capEnd = fabs(sin(theta) / sinSum);
+        relBeg += inside * (MIN2(relBeg, capBeg) - relBeg);
+        relEnd += inside * (MIN2(relEnd, capEnd) - relEnd);
+        weight += inside * (smoothstepHobby(0, 0.25, MIN2(capBeg, capEnd)) - 1);
+    } else {
+        // reversing turns (the end point lies behind the start) need the loop, not a straight line.
+        // The loop fades out when a tangent approaches the chord (same limit as for intersecting tangents)
+        const double loop = smoothstepHobby(DEG2RAD(90), DEG2RAD(120), turn) * smoothstepHobby(0, 0.25, MIN2(fabs(sin(theta)), fabs(sin(phi))));
+        weight -= inside * (1 - loop);
+    }
+    // the caps are blended in by maxWeight
+    const double freeBeg = relBeg * weight * dist;
+    const double freeEnd = relEnd * weight * dist;
+    const double lenBeg = freeBeg + maxWeight * (MIN2(freeBeg, maxBeg) - freeBeg);
+    const double lenEnd = freeEnd + maxWeight * (MIN2(freeEnd, maxEnd) - freeEnd);
+    init.push_back(Position(beg.x() + lenBeg * cos(t0), beg.y() + lenBeg * sin(t0), beg.z()));
+    init.push_back(Position(end.x() - lenEnd * cos(t1), end.y() - lenEnd * sin(t1), end.z()));
+}
+
 PositionVector
 NBNode::computeSmoothShape(const PositionVector& begShape,
                            const PositionVector& endShape,
@@ -605,7 +673,8 @@ NBNode::computeSmoothShape(const PositionVector& begShape,
     if ((shapeFlag & INDIRECT_LEFT) != 0) {
         return indirectLeftShape(begShape, endShape, numPoints);
     }
-    PositionVector init = bezierControlPoints(begShape, endShape, isTurnaround, extrapolateBeg, extrapolateEnd, ok, recordError, DEG2RAD(5), shapeFlag);
+    const double hobbyScale = (shapeFlag & HOBBY_CURVE) != 0 ? OptionsCont::getOptions().getFloat("junctions.curve-scale") : 0;
+    PositionVector init = bezierControlPoints(begShape, endShape, isTurnaround, extrapolateBeg, extrapolateEnd, ok, recordError, DEG2RAD(5), shapeFlag, hobbyScale);
 #ifdef DEBUG_SMOOTH_GEOM
     if (DEBUGCOND) {
         std::cout << "computeSmoothShape node " << getID() << " begShape=" << begShape << " endShape=" << endShape << " init=" << init << " shapeFlag=" << shapeFlag << "\n";
@@ -631,7 +700,8 @@ NBNode::bezierControlPoints(
     bool& ok,
     NBNode* recordError,
     double straightThresh,
-    int shapeFlag) {
+    int shapeFlag,
+    double hobbyScale) {
 
     const Position beg = begShape.back();
     const Position end = endShape.front();
@@ -696,6 +766,8 @@ NBNode::bezierControlPoints(
                         recordError->myDisplacementError = MAX2(recordError->myDisplacementError, (double)fabs(sin(displacementAngle) * dist));
                     }
                     return PositionVector();
+                } else if (hobbyScale > 0) {
+                    addHobbyControlPoints(init, begShape, endShape, hobbyScale);
                 } else {
                     const double endLength = begShape[-2].distanceTo2D(begShape[-1]);
                     const double off1 = endLength + MIN2(extrapolateBeg, halfDistance);
@@ -769,6 +841,20 @@ NBNode::bezierControlPoints(
                     }
                     ok = false;
                     return PositionVector();
+                } else if (hobbyScale > 0) {
+                    // the flags for wide and intersecting left turns limit the handle lengths as in the legacy shape
+                    // (blended in smoothly instead of the legacy switch at 95 degrees and 20m)
+                    double maxBeg = std::numeric_limits<double>::max();
+                    double maxEnd = maxBeg;
+                    double maxWeight = 0;
+                    if ((shapeFlag & AVOID_WIDE_LEFT_TURN) != 0) {
+                        maxWeight = ((shapeFlag & AVOID_INTERSECTING_LEFT_TURNS) != 0 ? 1
+                                     : smoothstepHobby(DEG2RAD(90), DEG2RAD(100), angle) * smoothstepHobby(15, 25, MAX2(distBeg, distEnd)));
+                        const double factor = ((shapeFlag & AVOID_INTERSECTING_LEFT_TURNS) == 0 ? 1 : MIN2(0.6, 16 / dist));
+                        maxBeg = MIN2(distBeg * factor / 1.2, dist * factor / 1.8);
+                        maxEnd = MIN2(distEnd * factor / 1.2, dist * factor / 1.8);
+                    }
+                    addHobbyControlPoints(init, begShape, endShape, hobbyScale, maxBeg, maxEnd, maxWeight);
                 } else if ((shapeFlag & FOUR_CONTROL_POINTS)) {
                     init.push_back(begShapeEndLineRev.positionAtOffset2D(EXT - extrapolateBeg));
                     init.push_back(endShapeBegLine.positionAtOffset2D(EXT - extrapolateEnd));
@@ -923,7 +1009,8 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
 #endif
         ret = computeSmoothShape(fromShape, toShape,
                                  numPoints, fromE->getTurnDestination() == con.toEdge,
-                                 extrapolateBeg, extrapolateEnd, recordError, shapeFlag);
+                                 extrapolateBeg, extrapolateEnd, recordError,
+                                 shapeFlag | HOBBY_CURVE);
     }
     const NBEdge::Lane& lane = fromE->getLaneStruct(con.fromLane);
     if (lane.endOffset > 0) {

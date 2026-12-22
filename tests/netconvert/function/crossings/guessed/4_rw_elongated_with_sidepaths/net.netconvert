@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:28 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-22T20:27:30.739973+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -62,8 +62,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2008877542_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.00" width="2.00" shape="183.05,126.78 181.73,125.27 179.47,127.24 180.79,128.75"/>
     </edge>
     <edge id=":246758619_0" function="internal">
-        <lane id=":246758619_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.36" shape="166.02,158.26 165.06,157.52 164.19,157.31 163.30,157.11 162.28,156.43"/>
-        <lane id=":246758619_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.36" shape="168.42,156.14 167.42,155.35 166.51,155.10 165.58,154.87 164.52,154.14"/>
+        <lane id=":246758619_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.34" shape="166.02,158.26 165.11,157.58 164.18,157.31 163.23,157.05 162.28,156.43"/>
+        <lane id=":246758619_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="4.34" shape="168.42,156.14 167.47,155.41 166.50,155.10 165.51,154.81 164.52,154.14"/>
     </edge>
     <edge id=":283017407_w0" function="walkingarea">
         <lane id=":283017407_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.00" width="4.00" shape="-0.00,269.78 -0.85,267.97 0.85,271.59 -0.00,269.78"/>
@@ -89,7 +89,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":8123931267_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.17" width="4.00" shape="173.69,131.48 175.15,130.11 175.24,129.00 173.91,126.54 173.14,127.00 172.76,127.04 172.40,126.96 172.04,126.76 171.70,126.43 170.24,127.80 170.67,128.53 170.71,128.88 170.64,129.23 170.45,129.57 170.14,129.90 171.47,131.39 172.23,130.94 172.61,130.90 172.97,130.97 173.34,131.17"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_0" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_0_0" index="0" allow="bicycle" speed="9.72" length="20.15" width="1.60" shape="162.61,161.24 160.52,158.07 158.91,153.96 156.74,149.10 152.94,143.68"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_0_0" index="0" allow="bicycle" speed="9.72" length="20.19" width="1.60" shape="162.61,161.24 159.32,156.88 157.59,152.61 155.96,148.27 152.94,143.68"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_1" function="internal">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_1_0" index="0" allow="bicycle" speed="5.56" length="19.84" width="1.60" shape="162.61,161.24 149.28,146.54"/>
@@ -101,7 +101,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_18_0" index="0" allow="bicycle" speed="6.54" length="7.27" width="1.60" shape="171.82,150.71 176.60,145.24"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_3" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_3_0" index="0" allow="bicycle" speed="9.72" length="14.54" width="2.00" shape="172.75,129.03 174.68,131.76 175.98,134.60 177.60,137.71 180.51,141.23"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_3_0" index="0" allow="bicycle" speed="9.72" length="14.53" width="2.00" shape="172.75,129.03 175.11,132.21 176.56,135.20 178.04,138.15 180.51,141.23"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_4" function="internal">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_4_0" index="0" allow="pedestrian bicycle" speed="5.56" length="15.21" width="2.00" shape="172.75,129.03 183.24,140.05"/>
@@ -110,29 +110,29 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_5_0" index="0" allow="bicycle" speed="5.56" length="29.49" width="1.60" shape="172.90,128.89 149.28,146.54"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_6" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_6_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.08" length="10.47" shape="170.28,130.30 172.66,132.37 174.98,133.34 177.25,133.19 179.45,131.94"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_6_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.12" length="10.61" shape="170.28,130.30 172.57,132.40 174.79,133.45 177.04,133.34 179.45,131.94"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_7" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="15.58" shape="170.28,130.30 172.95,134.01 174.16,137.02 175.43,139.98 178.28,143.52"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="15.54" shape="170.28,130.30 172.73,133.75 174.18,137.00 175.67,140.21 178.28,143.52"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_8" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_8_0" index="0" allow="bicycle" speed="9.72" length="17.31" width="2.00" shape="167.92,132.47 172.25,135.82 176.40,137.31 180.14,138.28 183.24,140.05"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_8_0" index="0" allow="bicycle" speed="9.72" length="17.31" width="2.00" shape="167.92,132.47 171.68,135.22 175.48,136.38 179.33,137.48 183.24,140.05"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_9" function="internal">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.72" length="14.74" shape="165.57,134.63 153.54,143.15"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_10" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_10_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.96" length="9.61" shape="147.04,157.25 150.44,153.83 152.25,150.69 152.35,149.54"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_10_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="8.05" length="10.20" shape="147.04,157.25 150.39,154.15 152.46,151.26 152.73,149.20"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_11" function="internal">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_11_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="16.67" length="41.21" shape="147.04,157.25 179.45,131.94"/>
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_11_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="16.67" length="41.21" shape="149.03,159.76 181.58,134.33"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_13" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_13_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="12.48" length="33.44" shape="151.05,162.25 162.04,153.16 170.25,147.01 175.66,143.80 178.28,143.52"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_13_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="12.42" length="33.11" shape="151.05,162.25 157.17,157.50 166.09,151.05 174.30,145.51 178.28,143.52"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_19" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_19_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.96" length="4.60" shape="152.35,149.54 152.49,147.84 151.14,145.27"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_19_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="8.05" length="4.37" shape="152.73,149.20 152.84,148.37 151.14,145.27"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_14" function="internal">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_14_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="15.57" shape="162.13,156.29 151.14,145.27"/>
@@ -141,13 +141,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_15_0" index="0" allow="bicycle" speed="9.72" length="16.06" width="1.60" shape="161.57,156.86 149.28,146.54"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_16" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_16_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.46" length="16.19" shape="164.37,154.00 164.44,151.20 167.85,146.73 173.44,141.34"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_16_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.40" length="16.08" shape="164.37,154.00 165.10,150.95 169.32,145.77 173.78,141.37"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_17" function="internal">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_17_0" index="0" allow="bicycle" speed="7.02" length="23.46" width="2.00" shape="164.37,154.00 183.24,140.05"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_20" function="internal">
-        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_20_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.46" length="10.74" shape="173.44,141.34 173.83,140.97 181.58,134.33"/>
+        <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_20_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.40" length="10.51" shape="173.78,141.37 175.37,139.79 181.58,134.33"/>
     </edge>
     <edge id=":cluster_2008877556_2008877559_206191834_283017357_#4more_c0" function="crossing" crossingEdges="872241219#6">
         <lane id=":cluster_2008877556_2008877559_206191834_283017357_#4more_c0_0" index="0" allow="pedestrian" speed="2.78" length="1.60" width="4.00" shape="161.74,159.27 160.62,160.41" outlineShape="163.17,160.67 162.05,161.81 159.19,159.01 159.42,160.09 159.19,159.01 160.31,157.87 163.17,160.67 182.54,140.76 183.93,139.33 161.87,156.64"/>
@@ -476,8 +476,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <junction id=":cluster_2008877556_2008877559_206191834_283017357_#4more_18_0" type="internal" x="171.82" y="150.71" incLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_2_0 26547169_1 26547171#0_0 26547171#0_1 872231975#1_0" intLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_3_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_4_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_7_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_8_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_13_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_17_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_c0_0"/>
-    <junction id=":cluster_2008877556_2008877559_206191834_283017357_#4more_19_0" type="internal" x="152.35" y="149.54" incLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_10_0" intLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_0_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_9_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_14_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_c3_0"/>
-    <junction id=":cluster_2008877556_2008877559_206191834_283017357_#4more_20_0" type="internal" x="173.44" y="141.34" incLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_16_0 26547171#0_0 26547171#0_1" intLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_0_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_1_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_3_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_4_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_6_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_7_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_8_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_11_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_11_1 :cluster_2008877556_2008877559_206191834_283017357_#4more_13_0"/>
+    <junction id=":cluster_2008877556_2008877559_206191834_283017357_#4more_19_0" type="internal" x="152.73" y="149.20" incLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_10_0" intLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_0_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_9_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_14_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_c3_0"/>
+    <junction id=":cluster_2008877556_2008877559_206191834_283017357_#4more_20_0" type="internal" x="173.78" y="141.37" incLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_16_0 26547171#0_0 26547171#0_1" intLanes=":cluster_2008877556_2008877559_206191834_283017357_#4more_0_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_1_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_3_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_4_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_6_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_7_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_8_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_11_0 :cluster_2008877556_2008877559_206191834_283017357_#4more_11_1 :cluster_2008877556_2008877559_206191834_283017357_#4more_13_0"/>
 
     <connection from="-1185319465" to="-25944409" fromLane="0" toLane="0" via=":10211110904_1_0" dir="s" state="M"/>
     <connection from="22917228#0" to="26547169" fromLane="1" toLane="0" via=":246758619_0_0" dir="s" state="M"/>

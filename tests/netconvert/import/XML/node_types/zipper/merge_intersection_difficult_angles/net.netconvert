@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:55:55 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:17.414538+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -35,11 +35,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="16.08,-39.20" convBoundary="0.00,0.00,144.97,13.02" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":z_0" function="internal">
-        <lane id=":z_0_0" index="0" speed="13.89" length="16.22" shape="59.05,11.42 61.47,9.61 62.50,5.40 64.00,1.14 67.86,-0.84"/>
+        <lane id=":z_0_0" index="0" speed="13.89" length="16.84" shape="59.05,11.42 62.80,9.67 63.62,5.46 64.35,1.16 67.86,-0.84"/>
     </edge>
     <edge id=":z_1" function="internal">
-        <lane id=":z_1_0" index="0" speed="13.89" length="8.56" shape="59.74,-3.97 67.83,-4.04"/>
-        <lane id=":z_1_1" index="1" speed="13.89" length="8.56" shape="59.60,-0.77 62.13,-1.29 63.71,-2.41 65.29,-3.52 67.83,-4.04"/>
+        <lane id=":z_1_0" index="0" speed="13.89" length="8.54" shape="59.74,-3.97 67.83,-4.04"/>
+        <lane id=":z_1_1" index="1" speed="13.89" length="8.54" shape="59.60,-0.77 61.96,-1.29 63.71,-2.41 65.47,-3.52 67.83,-4.04"/>
     </edge>
 
     <edge id="in" from="gneJ2" to="z" priority="-1" shape="1.38,10.43 58.97,13.02">

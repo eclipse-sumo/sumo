@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-08 13:01:36 by Eclipse SUMO netedit Version v1_24_0+0689-21c089ef92c
+<!-- generated on 2026-12-22T20:50:28.260635+01:00 by Eclipse SUMO netedit v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,7 +14,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
-        <additional-files value="C:\Users\alva_pa\.texttest\tmp\netedit.external.08Sep130100.25400\netedit.external\basic\files\save\additional\input_additionalsB.add.xml"/>
+        <sumocfg-file value="sumo.sumocfg"/>
+        <additional-files value="/home/micha/.texttest/tmp/netedit.internal.22Dec205018.1240735/netedit.internal/basic/files/save_unified/additional/txt/input_additionals_B.txt"/>
+        <route-files value="input_routes_A.rou.xml"/>
+        <data-files value="input_datas_A.dat.xml"/>
+        <meandata-files value="input_meandatas_A.add.xml"/>
         <sumo-net-file value="input_net_A.net.xml"/>
     </input>
 
@@ -28,34 +32,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <netedit>
         <ignore-supermode-question value="true"/>
-        <ignore.additionalelements value="0"/>
-        <ignore.routeelements value="0"/>
         <force-saving value="true"/>
     </netedit>
 
-    <visualisation>
-        <gui-settings-file value="gui-settings.xml"/>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
         <window-size value="1280, 720"/>
         <window-pos value="50,50"/>
         <gui-testing value="true"/>
-        <gui-testing.setting-output value="guisettingsoutput.xml"/>
-    </visualisation>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
 
     <report>
         <no-warnings value="true"/>
@@ -70,28 +64,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-60.00,-30.00,60.00,30.00" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"/>
 
     <edge id=":Junction0_0" function="internal">
-        <lane id=":Junction0_0_0" index="0" disallow="pedestrian" speed="7.94" length="13.95" width="3.00" shape="-36.60,-13.00 -36.05,-16.72 -34.40,-19.38 -31.65,-20.97 -27.80,-21.50"/>
+        <lane id=":Junction0_0_0" index="0" disallow="pedestrian" speed="7.96" length="14.05" width="3.00" shape="-36.60,-13.00 -36.07,-16.83 -34.45,-19.48 -31.71,-21.01 -27.80,-21.50"/>
     </edge>
     <edge id=":Junction0_1" function="internal">
-        <lane id=":Junction0_1_0" index="0" disallow="pedestrian" speed="6.46" length="8.95" shape="-27.80,-18.50 -30.25,-18.16 -32.00,-17.12 -33.05,-15.41 -33.40,-13.00"/>
+        <lane id=":Junction0_1_0" index="0" disallow="pedestrian" speed="6.48" length="9.01" shape="-27.80,-18.50 -30.30,-18.18 -32.04,-17.18 -33.07,-15.47 -33.40,-13.00"/>
     </edge>
     <edge id=":Junction1_0" function="internal">
-        <lane id=":Junction1_0_0" index="0" disallow="pedestrian" speed="5.28" length="5.64" width="3.00" shape="33.50,-15.00 33.28,-16.53 32.62,-17.62 31.53,-18.28 30.00,-18.50"/>
+        <lane id=":Junction1_0_0" index="0" disallow="pedestrian" speed="5.29" length="5.68" width="3.00" shape="33.50,-15.00 33.29,-16.57 32.66,-17.66 31.57,-18.29 30.00,-18.50"/>
     </edge>
     <edge id=":Junction1_1" function="internal">
-        <lane id=":Junction1_1_0" index="0" disallow="pedestrian" speed="6.94" length="10.48" width="3.00" shape="30.00,-21.50 32.84,-21.09 34.88,-19.88 36.09,-17.84 36.50,-15.00"/>
+        <lane id=":Junction1_1_0" index="0" disallow="pedestrian" speed="6.96" length="10.56" width="3.00" shape="30.00,-21.50 32.91,-21.12 34.93,-19.93 36.12,-17.91 36.50,-15.00"/>
     </edge>
     <edge id=":Junction2_0" function="internal">
-        <lane id=":Junction2_0_0" index="0" disallow="pedestrian" speed="6.94" length="10.48" width="3.00" shape="36.50,15.00 36.09,17.84 34.88,19.87 32.84,21.09 30.00,21.50"/>
+        <lane id=":Junction2_0_0" index="0" disallow="pedestrian" speed="6.96" length="10.56" width="3.00" shape="36.50,15.00 36.12,17.91 34.93,19.93 32.91,21.12 30.00,21.50"/>
     </edge>
     <edge id=":Junction2_1" function="internal">
-        <lane id=":Junction2_1_0" index="0" disallow="pedestrian" speed="5.28" length="5.64" width="3.00" shape="30.00,18.50 31.53,18.28 32.62,17.62 33.28,16.53 33.50,15.00"/>
+        <lane id=":Junction2_1_0" index="0" disallow="pedestrian" speed="5.29" length="5.68" width="3.00" shape="30.00,18.50 31.57,18.29 32.66,17.66 33.29,16.57 33.50,15.00"/>
     </edge>
     <edge id=":Junction3_0" function="internal">
-        <lane id=":Junction3_0_0" index="0" disallow="pedestrian" speed="7.92" length="13.95" shape="-27.80,21.50 -31.65,20.97 -34.40,19.38 -36.05,16.72 -36.60,13.00"/>
+        <lane id=":Junction3_0_0" index="0" disallow="pedestrian" speed="7.95" length="14.05" shape="-27.80,21.50 -31.71,21.01 -34.45,19.48 -36.07,16.83 -36.60,13.00"/>
     </edge>
     <edge id=":Junction3_1" function="internal">
-        <lane id=":Junction3_1_0" index="0" disallow="pedestrian" speed="6.48" length="8.95" width="3.00" shape="-33.40,13.00 -33.05,15.41 -32.00,17.12 -30.25,18.16 -27.80,18.50"/>
+        <lane id=":Junction3_1_0" index="0" disallow="pedestrian" speed="6.50" length="9.01" width="3.00" shape="-33.40,13.00 -33.07,15.47 -32.04,17.18 -30.30,18.18 -27.80,18.50"/>
     </edge>
     <edge id=":JunctionExtern0_0" function="internal">
         <lane id=":JunctionExtern0_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="-60.00,1.50 -61.12,0.75 -61.50,0.00 -61.12,-0.75 -60.00,-1.50"/>
