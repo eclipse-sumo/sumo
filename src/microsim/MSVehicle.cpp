@@ -5113,7 +5113,7 @@ MSVehicle::canAdvanceWithType(const MSVehicleType& type, const MSLane* nextLane)
         return true;
     }
     // These lane choices were planned with the current class, before the type change.
-    auto drive = myNextDriveItem;
+    auto drive = myLFLinkLanes.begin() + myNextDriveItem;
     double remaining = myState.myPos - myLane->getLength();
     while (nextLane != nullptr) {
         if (!nextLane->allowsVehicleClass(vClass)) {
