@@ -1085,7 +1085,7 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
             const double boardingThreshold = attrs.get<double>(SUMO_ATTR_BOARDING_THRESHOLD, vType->id.c_str(), ok);
             if (!ok) {
                 return handleVehicleTypeError(hardFail, vType);
-            } else if (boardingThreshold < 0 || boardingThreshold > 1) {
+            } else if (!(boardingThreshold >= 0 && boardingThreshold <= 1)) {
                 return handleVehicleTypeError(hardFail, vType, toString(SUMO_ATTR_BOARDING_THRESHOLD) + " must be between 0 and 1");
             } else {
                 vType->boardingThreshold = boardingThreshold;
