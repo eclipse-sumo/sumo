@@ -210,10 +210,10 @@ public:
     const std::set<SUMOTrafficObject::NumericalID> getUpcomingEdgeIDs() const;
 
     /** @brief Returns whether the vehicle stops at the given stopping place */
-    bool stopsAt(MSStoppingPlace* stop) const;
+    bool stopsAt(MSStoppingPlace* stop, SUMOVehicleClass personClass = SVC_IGNORING) const;
 
     /** @brief Returns whether the vehicle stops at the given edge */
-    bool stopsAtEdge(const MSEdge* edge) const;
+    bool stopsAtEdge(const MSEdge* edge, SUMOVehicleClass personClass = SVC_IGNORING) const;
 
     /// @brief returns the next edge (possibly an internal edge)
     virtual const MSEdge* getNextEdgePtr() const {

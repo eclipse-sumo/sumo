@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 14:08:38.683450 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0745-fcaa40bcf48
+<configuration>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <infile value="input.railml"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <taz id="line&amp;1" edges="-tr1 -tr1.200 -tr1.50 -tr2 tr1 tr1.200 tr1.250 tr2" color="51,255,51"/>
+    <taz id="shared" edges="-tr1 -tr1.200 -tr1.50 tr1 tr1.200 tr1.250" color="51,51,255"/>
+</additional>

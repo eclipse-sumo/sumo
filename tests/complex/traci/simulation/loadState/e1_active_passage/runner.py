@@ -36,7 +36,7 @@ if "--mesosim" in sys.argv:
 
 cmd = [sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-a", "input_additional.add.xml",
        "-r", "input_routes.rou.xml", "--no-step-log", "--save-state.precision", "9"] + sys.argv[1:]
-for detector, checkpoint, completion in [("point", 4, 8), ("area", 8, 16), ("at_exit", 42, 45)]:
+for detector, checkpoint, completion in [("point&west", 4, 8), ("area", 8, 16), ("at_exit", 42, 45)]:
     traci.start(cmd)
     traci.simulationStep(checkpoint)
     print(detector, traci.vehicle.getLaneID("v"), checkpoint)

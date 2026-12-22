@@ -1,4 +1,4 @@
-point 1fi_0 4
+point&west 1fi_0 4
 Checkpoint [('v', 3.0, -1.0)]
 Uninterrupted completion [('v', 3.0, 7.0)]
 Quick reload [('v', 3.0, -1.0)]
