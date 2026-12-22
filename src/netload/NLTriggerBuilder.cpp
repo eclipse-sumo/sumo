@@ -583,12 +583,8 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
             }
         }
         double stopLength = -frompos + topos;
-        double transportableLength = -frompos + topos;
         for (size_t i = 0; i + 1 < lanes.size(); ++i) {
             stopLength += lanes[i]->getLength();
-            if (lanes[i]->isNormal()) {
-                transportableLength += lanes[i]->getLength();
-            }
             if (!MSGlobals::gUsingInternalLanes && !lanes[i]->isInternal() && !lanes[i + 1]->isInternal()) {
                 const MSLink* connection = lanes[i]->getLinkTo(lanes[i + 1]);
                 if (connection != nullptr) {
@@ -602,8 +598,12 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
         throw InvalidArgument("Invalid position for " + toString(element) + " '" + id + "'.");
     }
     double stopLength = -frompos + topos;
+    double transportableLength = stopLength;
     for (size_t i = 0; i + 1 < lanes.size(); ++i) {
         stopLength += lanes[i]->getLength();
+        if (lanes[i]->isNormal()) {
+            transportableLength += lanes[i]->getLength();
+        }
         if (!MSGlobals::gUsingInternalLanes && !lanes[i]->isInternal() && !lanes[i + 1]->isInternal()) {
             const MSLink* connection = lanes[i]->getLinkTo(lanes[i + 1]);
             if (connection != nullptr) {
