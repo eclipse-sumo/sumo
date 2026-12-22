@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21T09:36:10.567682+01:00 by Eclipse SUMO netgenerate v1_29_0+0731-9e0b4c484ba
+<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+
+    <grid_network>
+        <grid value="true"/>
+        <grid.number value="1"/>
+        <grid.attach-length value="200"/>
+    </grid_network>
+
+    <processing>
+        <bidi-probability value="0"/>
+    </processing>
+
+    <building_defaults>
+        <default.junctions.type value="traffic_light"/>
+    </building_defaults>
+
+    <tls_building>
+        <tls.default-type value="actuated"/>
+    </tls_building>
+
+</netgenerateConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,400.00" origBoundary="0.00,0.00,400.00,400.00" projParameter="!"/>
+
+    <edge id=":A0_0" function="internal">
+        <lane id=":A0_0_0" index="0" speed="6.51" length="9.03" shape="201.60,192.80 201.95,195.25 203.00,197.00 204.75,198.05 207.20,198.40"/>
+    </edge>
+    <edge id=":A0_1" function="internal">
+        <lane id=":A0_1_0" index="0" speed="13.89" length="11.20" shape="201.60,192.80 201.60,204.00"/>
+    </edge>
+    <edge id=":A0_2" function="internal">
+        <lane id=":A0_2_0" index="0" speed="13.89" length="11.20" shape="196.00,198.40 207.20,198.40"/>
+    </edge>
+    <edge id=":A0_3" function="internal">
+        <lane id=":A0_3_0" index="0" speed="6.51" length="9.03" shape="196.00,198.40 198.45,198.75 200.20,199.80 201.25,201.55 201.60,204.00"/>
+    </edge>
+
+    <edge id="A0right0" from="A0" to="right0" priority="-1">
+        <lane id="A0right0_0" index="0" speed="13.89" length="192.80" shape="207.20,198.40 400.00,198.40"/>
+    </edge>
+    <edge id="A0top0" from="A0" to="top0" priority="-1">
+        <lane id="A0top0_0" index="0" speed="13.89" length="196.00" shape="201.60,204.00 201.60,400.00"/>
+    </edge>
+    <edge id="bottom0A0" from="bottom0" to="A0" priority="-1">
+        <lane id="bottom0A0_0" index="0" speed="13.89" length="192.80" shape="201.60,0.00 201.60,192.80"/>
+    </edge>
+    <edge id="left0A0" from="left0" to="A0" priority="-1">
+        <lane id="left0A0_0" index="0" speed="13.89" length="196.00" shape="0.00,198.40 196.00,198.40"/>
+    </edge>
+
+    <tlLogic id="A0" type="actuated" programID="0" offset="0">
+        <phase duration="42" state="GGrr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yyrr"/>
+        <phase duration="42" state="rrGG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="rryy"/>
+    </tlLogic>
+
+    <junction id="A0" type="traffic_light" x="200.00" y="200.00" incLanes="bottom0A0_0 left0A0_0" intLanes=":A0_0_0 :A0_1_0 :A0_2_0 :A0_3_0" shape="200.00,204.00 203.20,204.00 203.64,201.78 204.20,201.00 204.98,200.44 205.98,200.11 207.20,200.00 207.20,196.80 204.98,196.36 204.20,195.80 203.64,195.02 203.31,194.02 203.20,192.80 200.00,192.80 199.56,195.02 199.00,195.80 198.22,196.36 197.22,196.69 196.00,196.80 196.00,200.00 198.22,200.44 199.00,201.00 199.56,201.78 199.89,202.78">
+        <request index="0" response="0000" foes="0100" cont="0"/>
+        <request index="1" response="0000" foes="1100" cont="0"/>
+        <request index="2" response="0011" foes="0011" cont="0"/>
+        <request index="3" response="0010" foes="0010" cont="0"/>
+    </junction>
+    <junction id="bottom0" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 203.20,0.00" fringe="outer"/>
+    <junction id="left0" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,200.00 0.00,196.80" fringe="outer"/>
+    <junction id="right0" type="dead_end" x="400.00" y="200.00" incLanes="A0right0_0" intLanes="" shape="400.00,196.80 400.00,200.00" fringe="outer"/>
+    <junction id="top0" type="dead_end" x="200.00" y="400.00" incLanes="A0top0_0" intLanes="" shape="203.20,400.00 200.00,400.00" fringe="outer"/>
+
+    <connection from="bottom0A0" to="A0right0" fromLane="0" toLane="0" via=":A0_0_0" tl="A0" linkIndex="0" dir="r" state="O"/>
+    <connection from="bottom0A0" to="A0top0" fromLane="0" toLane="0" via=":A0_1_0" tl="A0" linkIndex="1" dir="s" state="O"/>
+    <connection from="left0A0" to="A0right0" fromLane="0" toLane="0" via=":A0_2_0" tl="A0" linkIndex="2" dir="s" state="o"/>
+    <connection from="left0A0" to="A0top0" fromLane="0" toLane="0" via=":A0_3_0" tl="A0" linkIndex="3" dir="l" state="o"/>
+
+    <connection from=":A0_0" to="A0right0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":A0_1" to="A0top0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":A0_2" to="A0right0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":A0_3" to="A0top0" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>

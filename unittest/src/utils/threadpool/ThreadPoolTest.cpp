@@ -41,9 +41,9 @@ inline void LoadCPUForRandomTime() {
 
     srand(0); // random sequences should be identical
 
-    volatile auto delay = rand() % static_cast<int>(1e5);
+    volatile auto delay = rand() % static_cast<int>(1e5); // NOSONAR S2245 no security critical random numbers here
     while (delay != 0) {
-        delay--;
+        delay = delay - 1;
     }
 }
 
