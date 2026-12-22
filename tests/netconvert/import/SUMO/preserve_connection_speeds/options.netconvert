@@ -1,0 +1,2 @@
+-s input_net.net.xml -n input_nodes.nod.xml -e input_edges.edg.xml -o net.net.xml
+--sumo-net.preserve-connection-speeds

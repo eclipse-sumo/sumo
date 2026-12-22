@@ -129,6 +129,9 @@ limit-turn-speed
 # re-import limited speed on junctions based on radius and overwrite with a new limit argument
 limit-turn-speed_overwrite
 
+# preserve imported junction speeds when splitting and reshaping edges
+preserve_connection_speeds
+
 # import check-lane-foes options from .net.xml
 checkLaneFoes
 
