@@ -6,3 +6,6 @@ save_and_load_vtype_params
 
 # Different ways of defining, setting and getting the vehicle (type) mass
 mass
+
+# a speed factor distribution which cannot be sampled is rejected
+setSpeedFactor_invalid

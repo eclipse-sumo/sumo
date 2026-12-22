@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T09:02:25.088299+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <processing>
+        <lateral-resolution value="0"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-lane-queue value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="edge" depart="3.00" departLane="end_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="7.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="27.80" duration="4.00" routeLength="100.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_edge" vType="edge" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="car" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="22.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="27.80" duration="22.00" routeLength="600.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_car" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="override" depart="1.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="27.00" arrivalLane="end_0" arrivalPos="200.00" arrivalSpeed="27.80" duration="26.00" routeLength="700.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_override" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="inline" depart="4.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="30.00" arrivalLane="end_0" arrivalPos="120.00" arrivalSpeed="27.80" duration="26.00" routeLength="620.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_inline" vType="inlineCar" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="mixed.0" depart="10.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="32.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="27.80" duration="22.00" routeLength="600.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_mixed.0" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="plain" depart="2.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="38.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="36.00" routeLength="1000.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_plain" vType="plain" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="mixed.2" depart="30.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="52.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="27.80" duration="22.00" routeLength="600.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_mixed.2" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="mixed.4" depart="50.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="72.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="27.80" duration="22.00" routeLength="600.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_mixed.4" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="overrideFlow.1" depart="90.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="119.00" arrivalLane="end_0" arrivalPos="250.00" arrivalSpeed="27.80" duration="29.00" routeLength="750.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_overrideFlow.1" vType="car" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="random.1" depart="120.00" departLane="beg_0" departPos="200.00" departSpeed="27.80" departDelay="0.00" arrival="135.00" arrivalLane="end_0" arrivalPos="22.74" arrivalSpeed="27.80" duration="15.00" routeLength="322.84" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_random.1" vType="random" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="random.0" depart="110.00" departLane="beg_0" departPos="300.00" departSpeed="27.80" departDelay="0.00" arrival="136.00" arrivalLane="end_0" arrivalPos="445.50" arrivalSpeed="27.80" duration="26.00" routeLength="645.60" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_random.0" vType="random" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="mixed.1" depart="20.00" departLane="beg_0" departPos="0.00" departSpeed="5.56" departDelay="0.00" arrival="147.00" arrivalLane="end_0" arrivalPos="150.00" arrivalSpeed="5.56" duration="127.00" routeLength="650.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_mixed.1" vType="bike" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="mixed.3" depart="40.00" departLane="beg_0" departPos="0.00" departSpeed="5.56" departDelay="0.00" arrival="167.00" arrivalLane="end_0" arrivalPos="150.00" arrivalSpeed="5.56" duration="127.00" routeLength="650.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_mixed.3" vType="bike" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="mixed.5" depart="60.00" departLane="beg_0" departPos="0.00" departSpeed="5.56" departDelay="0.00" arrival="187.00" arrivalLane="end_0" arrivalPos="150.00" arrivalSpeed="5.56" duration="127.00" routeLength="650.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_mixed.5" vType="bike" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="overrideFlow.0" depart="80.00" departLane="beg_0" departPos="0.00" departSpeed="5.56" departDelay="0.00" arrival="225.00" arrivalLane="end_0" arrivalPos="250.00" arrivalSpeed="5.56" duration="145.00" routeLength="750.10" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_overrideFlow.0" vType="bike" speedFactor="1.00" vaporized=""/>
+</tripinfos>

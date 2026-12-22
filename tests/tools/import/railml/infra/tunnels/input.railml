@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" xmlns:nor="http://www.jernbanedirektoratet.no/railml" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="tr" mainDir="up">
+        <states>
+          <state disabled="true"><from pos="300"/><to pos="330"/></state>
+        </states>
+        <trackTopology>
+          <trackBegin id="begin" pos="100" absPos="100"/>
+          <trackEnd id="end" pos="500" absPos="500"/>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="s1" pos="180" dir="up" vMax="40"/>
+            <speedChange id="s2" pos="260" dir="up" vMax="50"/>
+            <speedChange id="s3" pos="360" dir="up" vMax="60"/>
+            <speedChange id="s4" pos="420" dir="up" vMax="70"/>
+          </speedChanges>
+          <tunnels>
+            <tunnel id="t1" pos="180" length="120" crossSection="45.5" nor:resistanceFactorA="1.5">
+              <resistanceFactors factorA="1.2" factorB="2.3"/>
+            </tunnel>
+            <tunnel id="t2" pos="360" dir="down" length="100" crossSection="30"/>
+            <tunnel id="marker" pos="400"/>
+          </tunnels>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

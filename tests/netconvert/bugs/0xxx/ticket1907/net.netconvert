@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:30 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-22T20:27:32.181278+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,19 +27,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -62,10 +56,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1553017429_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="3.23" shape="230.34,504.53 229.47,504.33 229.10,503.51 229.25,502.08"/>
     </edge>
     <edge id=":1553017429_2" function="internal">
-        <lane id=":1553017429_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="14.10" shape="216.90,508.28 220.85,506.81 223.77,506.07 226.35,504.88 229.25,502.08"/>
+        <lane id=":1553017429_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="14.03" shape="216.90,508.28 220.53,506.90 223.65,505.95 226.48,504.62 229.25,502.08"/>
     </edge>
     <edge id=":1553017429_3" function="internal">
-        <lane id=":1553017429_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="9.48" shape="224.20,510.07 225.85,507.81 226.74,506.09 227.62,504.36 229.25,502.08"/>
+        <lane id=":1553017429_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="9.47" shape="224.20,510.07 225.71,507.97 226.74,506.09 227.76,504.19 229.25,502.08"/>
     </edge>
     <edge id=":1553017429_4" function="internal">
         <lane id=":1553017429_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="1.18" shape="224.20,510.07 225.21,510.67"/>
@@ -92,14 +86,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1553017429_w2_0" index="0" allow="pedestrian" speed="2.78" length="3.37" width="4.00" shape="221.21,508.02 217.60,509.75 220.60,507.20 222.89,509.14 222.41,508.25 226.12,506.76"/>
     </edge>
     <edge id=":1865620718_0" function="internal">
-        <lane id=":1865620718_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.09" shape="154.32,484.49 155.89,486.30 156.73,487.77"/>
+        <lane id=":1865620718_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.07" shape="154.32,484.49 155.76,486.17 156.74,487.75"/>
     </edge>
     <edge id=":1865620718_1" function="internal">
-        <lane id=":1865620718_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="8.09" shape="154.32,484.49 156.03,486.11 157.16,487.25 158.25,488.44 159.80,490.21"/>
-        <lane id=":1865620718_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="8.09" shape="152.12,486.81 153.89,488.50 155.07,489.70 156.19,490.94 157.80,492.78"/>
+        <lane id=":1865620718_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="8.09" shape="154.32,484.49 155.88,485.99 157.15,487.27 158.37,488.59 159.80,490.21"/>
+        <lane id=":1865620718_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="8.09" shape="152.12,486.81 153.74,488.38 155.05,489.71 156.31,491.09 157.80,492.78"/>
     </edge>
     <edge id=":1865620718_3" function="internal">
-        <lane id=":1865620718_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.04" shape="156.73,487.77 157.61,489.18 159.34,490.81"/>
+        <lane id=":1865620718_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.04" shape="156.74,487.75 157.76,489.28 159.34,490.81"/>
     </edge>
     <edge id=":1865620718_c0" function="crossing" crossingEdges="175999152">
         <lane id=":1865620718_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="158.72,488.32 156.78,490.87" outlineShape="160.37,489.45 158.31,492.16 155.19,489.66 157.12,487.11"/>
@@ -114,7 +108,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1865620843_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="10.08" shape="206.66,535.97 200.21,543.71"/>
     </edge>
     <edge id=":1865620843_1" function="internal">
-        <lane id=":1865620843_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="16.29" shape="200.11,528.19 200.77,533.05 201.97,536.62 202.26,539.86 200.21,543.71"/>
+        <lane id=":1865620843_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="15.95" shape="200.11,528.19 200.59,532.27 201.46,536.35 201.68,540.23 200.21,543.71"/>
     </edge>
     <edge id=":1865620843_2" function="internal">
         <lane id=":1865620843_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="10.05" shape="197.74,541.67 204.32,534.07"/>
@@ -147,19 +141,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1912278054_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.67" shape="217.14,543.60 216.22,542.49 216.07,541.61 216.68,540.96 218.06,540.54"/>
     </edge>
     <edge id=":1912278054_w0" function="walkingarea">
-        <lane id=":1912278054_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="218.52,539.00 219.09,537.09 216.11,547.05 216.68,545.14"/>
+        <lane id=":1912278054_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="219.09,537.09 216.11,547.05 214.19,546.48 217.17,536.51"/>
     </edge>
     <edge id=":1921719392_0" function="internal">
         <lane id=":1921719392_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="2.99" shape="208.59,533.43 206.79,535.82"/>
     </edge>
     <edge id=":1921719392_1" function="internal">
-        <lane id=":1921719392_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="12.72" shape="208.59,533.43 206.05,534.79 203.71,533.49 200.99,531.46 197.32,530.61"/>
+        <lane id=":1921719392_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="12.02" shape="208.59,533.43 206.24,534.06 203.05,532.92 199.81,531.32 197.32,530.61"/>
     </edge>
     <edge id=":1921719392_2" function="internal">
         <lane id=":1921719392_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.67" shape="208.59,533.43 207.20,533.83 206.33,533.62 205.98,532.79 206.15,531.36"/>
     </edge>
     <edge id=":1921719392_3" function="internal">
-        <lane id=":1921719392_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="10.49" shape="204.44,533.91 205.25,532.13 204.33,530.98 201.69,530.47 197.32,530.61"/>
+        <lane id=":1921719392_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="9.66" shape="204.44,533.91 204.85,532.30 203.48,531.18 200.81,530.60 197.32,530.61"/>
     </edge>
     <edge id=":1921719392_4" function="internal">
         <lane id=":1921719392_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="3.07" shape="204.44,533.91 206.15,531.36"/>
@@ -196,7 +190,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1921719395_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="6.93" shape="130.84,478.12 126.02,473.54"/>
     </edge>
     <edge id=":1921719395_2" function="internal">
-        <lane id=":1921719395_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="6.97" shape="130.29,478.96 128.76,477.65 128.01,476.43 127.34,475.12 126.02,473.54"/>
+        <lane id=":1921719395_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="6.95" shape="130.29,478.96 128.88,477.71 128.03,476.40 127.23,475.00 126.02,473.54"/>
     </edge>
     <edge id=":1921719395_c0" function="crossing" crossingEdges="176906141#0">
         <lane id=":1921719395_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.42" width="4.00" shape="130.50,475.58 126.49,480.61" outlineShape="129.38,480.18 127.99,481.93 124.92,479.36 128.93,474.34 132.06,476.83 128.29,481.96 129.39,480.29"/>
@@ -211,13 +205,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2108790991_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="4.67" shape="152.33,543.31 152.27,544.75 151.79,545.51 150.90,545.58 149.59,544.97"/>
     </edge>
     <edge id=":2108790991_w0" function="walkingarea">
-        <lane id=":2108790991_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="148.23,545.80 146.52,546.84 155.40,541.44 153.69,542.48"/>
+        <lane id=":2108790991_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="146.52,546.84 155.40,541.44 156.44,543.15 147.55,548.55"/>
     </edge>
     <edge id=":2108790992_0" function="internal">
         <lane id=":2108790992_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="4.67" shape="-1.16,313.17 -1.41,311.75 -1.10,310.91 -0.25,310.65 1.16,310.97"/>
     </edge>
     <edge id=":2108790992_w0" function="walkingarea">
-        <lane id=":2108790992_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="2.32,309.86 3.77,308.48 -3.77,315.66 -2.32,314.28"/>
+        <lane id=":2108790992_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3.77,308.48 -3.77,315.66 -5.15,314.21 2.39,307.04"/>
     </edge>
     <edge id=":3314305186_0" function="internal">
         <lane id=":3314305186_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="0.75" shape="227.64,513.08 226.60,513.32"/>
@@ -227,14 +221,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":3314305186_w0_0" index="0" allow="pedestrian" speed="2.78" length="1.61" width="2.00" shape="225.82,511.93 224.83,510.19 226.57,509.65 227.16,511.55"/>
     </edge>
     <edge id=":337270654_0" function="internal">
-        <lane id=":337270654_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="5.37" shape="173.78,525.11 173.31,523.77 173.10,522.78 172.76,521.88 171.87,520.85"/>
-        <lane id=":337270654_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="5.37" shape="176.68,523.76 176.05,522.09 175.71,520.87 175.19,519.77 174.03,518.49"/>
+        <lane id=":337270654_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="5.35" shape="173.78,525.11 173.34,523.88 173.07,522.81 172.68,521.83 171.87,520.85"/>
+        <lane id=":337270654_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="5.35" shape="176.68,523.76 176.08,522.22 175.66,520.91 175.08,519.71 174.03,518.49"/>
     </edge>
     <edge id=":337270654_w0" function="walkingarea">
         <lane id=":337270654_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.47" width="3.00" shape="170.79,522.04 168.77,524.25 170.51,526.62 172.33,525.78"/>
     </edge>
     <edge id=":337272586_w0" function="walkingarea">
-        <lane id=":337272586_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="343.57,332.86 346.14,334.41 335.52,328.01 338.09,329.56"/>
+        <lane id=":337272586_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="346.14,334.41 335.52,328.01 337.06,325.44 347.69,331.84"/>
     </edge>
     <edge id=":337745510_c0" function="crossing" crossingEdges="-181961196 181961196">
         <lane id=":337745510_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="146.13,612.08 151.68,615.28" outlineShape="147.05,610.30 150.68,617.01 147.12,610.32 150.68,617.01 145.13,613.81 147.13,610.35 147.05,610.58 144.49,609.01 144.97,612.60"/>
@@ -249,34 +243,34 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":338535930_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.67" shape="282.34,559.77 283.26,560.88 283.41,561.76 282.80,562.41 281.42,562.83"/>
     </edge>
     <edge id=":338535930_w0" function="walkingarea">
-        <lane id=":338535930_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="280.96,564.37 280.39,566.28 283.37,556.32 282.80,558.23"/>
+        <lane id=":338535930_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="280.39,566.28 283.37,556.32 285.29,556.89 282.31,566.86"/>
     </edge>
     <edge id=":3526736114_0" function="internal">
         <lane id=":3526736114_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="16.41" shape="222.55,516.97 211.93,529.48"/>
     </edge>
     <edge id=":3526736114_1" function="internal">
-        <lane id=":3526736114_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="0.18" shape="222.55,516.97 222.43,516.84"/>
+        <lane id=":3526736114_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="0.13" shape="222.55,516.97 222.46,516.87"/>
     </edge>
     <edge id=":3526736114_2" function="internal">
-        <lane id=":3526736114_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="6.62" shape="222.55,516.97 222.46,517.46 223.40,517.50 225.39,517.07 228.41,516.19"/>
+        <lane id=":3526736114_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="6.72" shape="222.55,516.97 222.51,517.59 223.85,517.49 226.00,516.93 228.41,516.19"/>
     </edge>
     <edge id=":3526736114_9" function="internal">
-        <lane id=":3526736114_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="9.92" shape="222.43,516.84 220.40,514.71 219.94,512.84 221.16,511.34 224.07,510.22"/>
+        <lane id=":3526736114_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="9.97" shape="222.46,516.87 220.40,514.71 219.94,512.84 221.16,511.34 224.07,510.22"/>
     </edge>
     <edge id=":3526736114_3" function="internal">
-        <lane id=":3526736114_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="20.66" shape="206.22,517.37 210.57,518.33 215.00,517.45 219.49,514.75 224.07,510.22"/>
+        <lane id=":3526736114_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="21.10" shape="206.22,517.37 211.54,518.70 215.92,517.72 219.91,514.77 224.07,510.22"/>
     </edge>
     <edge id=":3526736114_4" function="internal">
-        <lane id=":3526736114_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="22.63" shape="206.22,517.37 212.27,518.98 216.68,518.08 221.17,515.77 227.45,513.14"/>
+        <lane id=":3526736114_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="22.15" shape="206.22,517.37 211.12,518.26 216.19,517.28 221.58,515.29 227.45,513.14"/>
     </edge>
     <edge id=":3526736114_5" function="internal">
-        <lane id=":3526736114_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="12.05" shape="205.68,521.19 209.67,523.35 212.04,525.44 212.80,527.49 211.93,529.48"/>
+        <lane id=":3526736114_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="12.36" shape="205.68,521.19 209.42,523.05 212.01,524.96 213.00,527.05 211.93,529.48"/>
     </edge>
     <edge id=":3526736114_6" function="internal">
         <lane id=":3526736114_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="22.54" shape="209.49,527.41 224.07,510.22"/>
     </edge>
     <edge id=":3526736114_7" function="internal">
-        <lane id=":3526736114_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="22.48" shape="209.49,527.41 213.70,522.91 217.44,520.18 221.94,518.26 228.41,516.19"/>
+        <lane id=":3526736114_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="22.40" shape="209.49,527.41 213.75,523.04 217.88,520.18 222.54,518.12 228.41,516.19"/>
     </edge>
     <edge id=":3526736114_8" function="internal">
         <lane id=":3526736114_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="1.44" shape="209.49,527.41 210.88,527.02"/>
@@ -300,7 +294,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":3526736114_w3_0" index="0" allow="pedestrian" speed="2.78" length="10.47" width="4.00" shape="215.74,527.47 213.15,530.52 215.44,532.46 226.06,519.94 223.77,518.00 224.47,519.32 220.49,519.74"/>
     </edge>
     <edge id=":cluster_1865620626_3314305185_0" function="internal">
-        <lane id=":cluster_1865620626_3314305185_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="47.96" shape="197.12,530.62 192.88,528.98 185.14,523.62 173.89,514.54 159.13,501.74"/>
+        <lane id=":cluster_1865620626_3314305185_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="48.16" shape="197.12,530.62 189.37,527.65 179.03,519.78 168.24,510.12 159.13,501.74"/>
     </edge>
     <edge id=":cluster_1865620626_3314305185_1" function="internal">
         <lane id=":cluster_1865620626_3314305185_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="12.68" shape="197.12,530.62 205.50,521.11"/>
@@ -309,11 +303,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_1865620626_3314305185_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="3.99" shape="197.12,530.62 200.11,527.99"/>
     </edge>
     <edge id=":cluster_1865620626_3314305185_3" function="internal">
-        <lane id=":cluster_1865620626_3314305185_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="47.14" shape="164.58,495.68 173.29,502.98 183.85,508.48 195.14,512.99 206.03,517.29"/>
+        <lane id=":cluster_1865620626_3314305185_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="47.39" shape="164.58,495.68 174.03,504.27 183.41,509.15 193.75,512.70 206.03,517.29"/>
     </edge>
     <edge id=":cluster_1865620626_3314305185_4" function="internal">
-        <lane id=":cluster_1865620626_3314305185_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="49.36" shape="164.58,495.68 174.33,503.39 186.14,510.45 196.05,518.20 200.11,527.99"/>
-        <lane id=":cluster_1865620626_3314305185_4_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="46.46" shape="162.43,498.08 172.01,505.24 183.47,511.10 193.02,517.66 196.93,526.90"/>
+        <lane id=":cluster_1865620626_3314305185_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="49.33" shape="164.58,495.68 173.90,502.91 185.75,510.06 195.90,518.10 200.11,527.99"/>
+        <lane id=":cluster_1865620626_3314305185_4_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="46.31" shape="162.43,498.08 171.33,504.56 182.85,510.68 192.79,517.71 196.93,526.90"/>
     </edge>
     <edge id=":cluster_1865620626_3314305185_6" function="internal">
         <lane id=":cluster_1865620626_3314305185_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="6.93" shape="162.43,498.08 162.96,499.77 162.22,501.36 160.76,502.22 159.13,501.74"/>
@@ -550,8 +544,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id=":1553017429_5_0" type="internal" x="230.34" y="504.53" incLanes=":1553017429_1_0 -324751734#0_1 175999152_1" intLanes=":1553017429_2_0 :1553017429_3_0 :1553017429_c0_0 :1553017429_c0_0"/>
     <junction id=":1553017429_6_0" type="internal" x="225.21" y="510.67" incLanes=":1553017429_4_0 324751736_1" intLanes=":1553017429_0_0 :1553017429_c2_0 :1553017429_c2_0"/>
-    <junction id=":1865620718_3_0" type="internal" x="156.73" y="487.77" incLanes=":1865620718_0_0" intLanes=":1865620718_c0_0"/>
-    <junction id=":3526736114_9_0" type="internal" x="222.43" y="516.84" incLanes=":3526736114_1_0 -324751734#1_1 175999143#0_1" intLanes=":3526736114_3_0 :3526736114_4_0 :3526736114_6_0 :3526736114_7_0 :3526736114_c1_0 :3526736114_c1_0"/>
+    <junction id=":1865620718_3_0" type="internal" x="156.74" y="487.75" incLanes=":1865620718_0_0" intLanes=":1865620718_c0_0"/>
+    <junction id=":3526736114_9_0" type="internal" x="222.46" y="516.87" incLanes=":3526736114_1_0 -324751734#1_1 175999143#0_1" intLanes=":3526736114_3_0 :3526736114_4_0 :3526736114_6_0 :3526736114_7_0 :3526736114_c1_0 :3526736114_c1_0"/>
     <junction id=":3526736114_10_0" type="internal" x="210.88" y="527.02" incLanes=":3526736114_8_0 175999143#0_2 182175776_1" intLanes=":3526736114_0_0 :3526736114_5_0"/>
 
     <connection from="-180762426" to="180762426" fromLane="1" toLane="1" via=":1912278054_0_0" dir="t" state="M"/>

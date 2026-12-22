@@ -55,3 +55,7 @@ SET(guisim_STAT_SRCS
 
 add_library(guisim STATIC ${guisim_STAT_SRCS})
 set_property(TARGET guisim PROPERTY PROJECT_LABEL "z_guisim")
+target_link_libraries(guisim PUBLIC gui mesogui mesosim microsim microsim_devices microsim_lcmodels microsim_output
+                      microsim_traffic_lights microsim_transportables microsim_trigger utils_common utils_emissions
+                      utils_foxtools utils_geom utils_gui utils_options utils_shapes utils_traction_wire utils_vehicle utils_xml
+                      ${OPENSCENEGRAPH_LIBRARIES})

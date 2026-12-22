@@ -128,7 +128,7 @@ In order to facilitate PR review please try to structure pull requests that modi
 If you wish to change multiple aspects of an application (i.e. fix two different
 bugs), please do a distinct pull request with the above structure for each individual change.
 
-If those changes are connected to a common topic, [create a new issue](https://github.com/eclipse-sumo/sumo/issues/new) and reference the pull requests along with a description 
+If those changes are connected to a common topic, [create a new issue](https://github.com/eclipse-sumo/sumo/issues/new) and reference the pull requests along with a description
 
 ### How do I contribute to the documentation?
 
@@ -431,8 +431,10 @@ and simply type `git pull`.
 
 ### Which platforms are supported?
 
-  We compile regularly under Windows 10 using Visual Studio 2019 and have daily builds on
-  Linux. SUMO can also be installed on macOS via Homebrew (or built from source).
+  We support the platforms GitHub covers with its free action runners (Windows, macOS, ubuntu Linux on x64 and ARM).
+  There are also builds on the [open build service](https://build.opensuse.org/package/show/science:dlr/sumo) and
+  on [launchpad](https://launchpad.net/~sumo/+archive/ubuntu/stable) for other Linux distributions
+  and platforms but they usually do not run our test suites, so we cannot say anything about their real status.
 
 #### Which python version and package manager should I use?
 
@@ -447,8 +449,9 @@ and simply type `git pull`.
   Different versions of SUMO generally do not interfere with each
   other. When setting environment variables such as *SUMO_HOME* or
   *PATH*, care must be taken to reference the desired directory. On
-  linux, the package manager will generally only offer a single
-  version. [All other versions must be built from source](Installing/Linux_Build.md).
+  Linux, the package manager will generally only offer a single
+  version. The recommended way of having multiple versions side by side
+  is to use [Python's virtual environments](Downloads.md#python_packages_virtual_environments).
 
 ### Letters and words are represented as squares in sumo-gui and netedit
 
@@ -1237,6 +1240,12 @@ Set a higher gui delay to avoid desynchronization of gui and simulation (drawing
 
 Install the [Noto Fonts](https://en.wikipedia.org/wiki/Noto_fonts) package for your distribution.
 
+### OpenGL problems on macOS (like an offset between mouse click position and mouse cursor)
+
+This is a [known XQuartz bug](https://github.com/XQuartz/XQuartz/issues/505).
+Try updating XQuartz or `export GALLIUM_DRIVER=llvmpipe` in the same shell you run
+sumo-gui or netedit from. This switches to software rendering for OpenGL and may help with other problems too.
+
 ### How can I change the color theme of sumo-gui or netedit?
 
 SUMO uses the fox-toolkit which permits [system-wide and per-application settings](http://www.fox-toolkit.org/registry.html) that can be customized by the user.
@@ -1265,8 +1274,16 @@ In older versions the fox-registry (see above) must be used to change the 'norma
   ensure that the correct version of the application is called from
   the command line (see
   [Basics/Basic_Computer_Skills\#Configuring_Path_Settings](Basics/Basic_Computer_Skills.md#configuring_path_settings)).
-  Confirm that the values are update correctly by calling `echo %SUMO_HOME%` (Linux: `echo $SUMO_HOME`)
+  Confirm that `SUMO_HOME` points to the intended installation by calling `echo %SUMO_HOME%` (Linux: `echo $SUMO_HOME`)
   from a command line that you wish to use for calling applications and traci scripts.
+
+  If Windows still runs an older version after an upgrade, open Command Prompt
+  and run `where sumo` and `where sumo-gui`. These commands list matching
+  executables in the current directory and on `PATH`. If the older installation
+  comes first on `PATH`, put the intended installation's `bin` directory before it.
+  Set `SUMO_HOME` to the same installation's base directory. Open a new Command
+  Prompt outside the old installation and run `sumo --version` and
+  `sumo-gui --version` to confirm that both commands use the intended version.
 
 ### [sumo](sumo.md) warns about deprecated networks or fails to load them
 
