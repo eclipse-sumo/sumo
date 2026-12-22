@@ -48,6 +48,7 @@
         <xsd:attribute name="width" type="floatType" use="optional"/>
         <xsd:attribute name="height" type="floatType" use="optional"/>
         <xsd:attribute name="altitude" type="floatType" use="optional"/>
+        <xsd:attribute name="angle" type="floatType" use="optional"/>
         <xsd:attribute name="rotation" type="floatType" use="optional"/>
         <xsd:attribute name="tilt" type="floatType" use="optional"/>
         <xsd:attribute name="roll" type="floatType" use="optional"/>

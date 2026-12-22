@@ -833,7 +833,7 @@ be loaded by pressing the "Load XML Decals" button.
 When defining decals in XML a single line which looks like this:
 
 ```xml
-<decal file="background.gif" centerX="550.00" centerY="1530.00" width="64.00" height="64.00" rotation="0.00"/>
+<decal file="background.gif" centerX="550.00" centerY="1530.00" width="64.00" height="64.00" angle="0.00"/>
 ```
 
 The following attributes are supported
@@ -845,7 +845,7 @@ The following attributes are supported
 | **centerY**    | float         | *center y*, the y-position of the center of the image in network coordinates (in meters)                                        |
 | **width**      | float         | The width of the image in network coordinates (in meters)                                                                       |
 | **height**     | float         | The height of the image in network coordinates (in meters)                                                                      |
-| rotation       | float         | The angle of the image in degrees                                                                                               |
+| angle          | float         | The angle of the image in degrees. Existing files can use `rotation`. If both are set, `angle` takes precedence.               |
 | layer          | float         | The layer at which the image is drawn in meters over ground                                                                     |
 | screenRelative | bool          | *relative*, whether the position and size are pixel coordinates relative to the screen rather then the network coordinates      |
 | centerZ        | float         | The z-position of the center of the object in network coordinates (in meters), only used in 3D visualization instead of *layer* |
@@ -936,7 +936,7 @@ decals if the corresponding check-boxes are activated before saving.
 
         <viewport zoom="200" x="100" y="-100" angle="0.00"/>
         <delay value="42"/>
-        <decal file="background.gif" centerX="550.00" centerY="1530.00" width="64.00" height="64.00" rotation="0.00"/>
+        <decal file="background.gif" centerX="550.00" centerY="1530.00" width="64.00" height="64.00" angle="0.00"/>
         <breakpoint value="42"/>
         <breakpoint value="1337"/>
     </viewsettings>
