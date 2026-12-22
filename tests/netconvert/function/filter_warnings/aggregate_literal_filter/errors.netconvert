@@ -1,0 +1,6 @@
+Error: On processing option '--filter-warnings':
+ No option with the name 'filter-warnings' exists.
+Error: The parameter '%' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).

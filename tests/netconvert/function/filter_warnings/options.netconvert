@@ -1,0 +1,2 @@
+--node-files input_nodes.nod.xml --edge-files input_edges.edg.xml
+--output-file warning-check.net.xml --ignore-errors --log log.txt
