@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-21 15:20:54.771039 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0754-edaaf707264
+<!-- generated on 2026-12-22 10:32:10.551646 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <infile value="input.railml"/>
@@ -8,6 +8,12 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="mainBuffer" x="0.0" y="20.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="main"/>
+        <param key="node" value="mainBegin"/>
+        <param key="pos" value="0"/>
+        <param key="absPos" value="0"/>
+    </poi>
     <poi id="facing" x="600.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
     <poi id="trailing" x="900.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
     <poi id="through" x="1200.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
@@ -15,6 +21,24 @@
         <param key="name" value="signal"/>
         <param key="dir" value="down"/>
     </poi>
+    <poi id="branchOutBuffer" x="1000.0" y="40.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="branchOut"/>
+        <param key="node" value="branchOutEnd"/>
+        <param key="pos" value="400"/>
+        <param key="absPos" value="1000"/>
+    </poi>
     <poi id="reverseFacing" x="600.0" y="40.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
+    <poi id="branchInBuffer" x="500.0" y="0.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="branchIn"/>
+        <param key="node" value="branchInBegin"/>
+        <param key="pos" value="0"/>
+        <param key="absPos" value="500"/>
+    </poi>
+    <poi id="continuationBuffer" x="1600.0" y="20.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="continuation"/>
+        <param key="node" value="continuationEnd"/>
+        <param key="pos" value="400"/>
+        <param key="absPos" value="1600"/>
+    </poi>
     <poi id="reverseThrough" x="1200.0" y="20.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
 </additional>

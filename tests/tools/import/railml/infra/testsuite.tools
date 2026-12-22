@@ -11,6 +11,9 @@ geo_elevations
 # road geometry at an oblique level crossing
 level_crossing_angle
 
+# road widths at level crossings
+level_crossing_width
+
 # level crossing that is missing in the visualization
 vis_missing_element
 
@@ -33,6 +36,9 @@ equipment
 
 # open ends and buffer stops have distinct junction and marker semantics
 track_ends
+
+# tunnel attributes and edge associations across splits
+tunnels
 
 # platform edges become pedestrian edges
 platforms
