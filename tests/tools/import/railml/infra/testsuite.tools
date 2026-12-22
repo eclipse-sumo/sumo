@@ -31,6 +31,9 @@ mileage_changes
 # tunnels and track equipment annotations
 equipment
 
+# tunnel attributes and edge associations across splits
+tunnels
+
 # platform edges become pedestrian edges
 platforms
 
