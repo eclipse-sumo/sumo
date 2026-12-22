@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-22 10:14:25.653028 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0790-1c37409cd42
+<configuration>
+    <output-basename value="out"/>
+    <infile value="input.railml"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="distant" lane="tr_0" pos="50.0" posLat="-0.7" type="signal:distant" color="255,255,128" width="1" height="1" layer="10.4">
+        <param key="name" value="signal"/>
+        <param key="dir" value="up"/>
+    </poi>
+    <poly id="tunnel" type="tunnel" shape="13.40105,52.5 13.403,52.5 13.4043,52.5008667" geo="true" color="80,80,80" lineWidth="3" layer="-1" fill="false" name="Hill &amp; Woods"/>
+    <poi id="tunnelMarker" type="tunnel" lon="13.405000000000001" lat="52.501333333333335" color="80,80,80" width="3" height="3" layer="-1"/>
+    <poi id="detector" type="trainDetector" lon="13.401875" lat="52.5" color="255,128,0" width="2" height="2" layer="10.3" name="Exit &amp; entrance"/>
+    <poi id="border" type="trackCircuitBorder" lon="13.403" lat="52.5" color="128,255,128" width="1.5" height="1.5" layer="10.35"/>
+    <poi id="balise" type="balise" lon="13.404" lat="52.5005" color="128,128,255" width="2.5" height="2.5" layer="10.1"/>
+    <poi id="derailer" type="derailer" lon="13.406" lat="52.502" color="255,0,0" width="3" height="3" layer="10.0"/>
+</additional>

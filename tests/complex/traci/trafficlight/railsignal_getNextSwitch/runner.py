@@ -27,7 +27,8 @@ if "SUMO_HOME" in os.environ:
 import sumolib  # noqa
 import traci  # noqa
 
-traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-r", "input_routes.rou.xml", "--no-step-log"] + sys.argv[1:])
+traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml",
+             "-r", "input_routes.rou.xml", "--no-step-log"] + sys.argv[1:])
 for step in range(5):
     traci.simulationStep()
     print(traci.simulation.getTime(), "N1 next switch", traci.trafficlight.getNextSwitch("N1"))
