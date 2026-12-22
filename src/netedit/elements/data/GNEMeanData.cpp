@@ -350,9 +350,9 @@ bool
 GNEMeanData::isValid(SumoXMLAttr key, const std::string& value) {
     switch (key) {
         case SUMO_ATTR_ID:
-            return SUMOXMLDefinitions::isValidNetID(value) && (myNet->getAttributeCarriers()->retrieveMeanData(myTagProperty->getTag(), value, false) == nullptr);
+            return StringUtils::isValidNetID(value) && (myNet->getAttributeCarriers()->retrieveMeanData(myTagProperty->getTag(), value, false) == nullptr);
         case SUMO_ATTR_FILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_TYPE:
             return SUMOXMLDefinitions::MeanDataTypes.hasString(value);
         case SUMO_ATTR_PERIOD:
@@ -396,7 +396,7 @@ GNEMeanData::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_EDGES:
             return canParse<std::vector<GNEEdge*> >(myNet, value, false);
         case SUMO_ATTR_EDGESFILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_AGGREGATE: {
             const auto& discreteValues = myTagProperty->getAttributeProperties(SUMO_ATTR_AGGREGATE)->getDiscreteValues();
             return std::find(discreteValues.begin(), discreteValues.end(), value) != discreteValues.end();

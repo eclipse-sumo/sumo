@@ -31,6 +31,6 @@ set(router_STAT_SRCS
 )
 
 add_library(router STATIC ${router_STAT_SRCS})
-target_link_libraries(router PUBLIC foreign_routingkit utils_common utils_options utils_xml utils_geom
-                      utils_iodevices utils_vehicle utils_distribution utils_emissions)
+target_link_libraries(router PUBLIC foreign_routingkit utils_sysframe utils_common utils_options utils_xml utils_geom
+                      utils_vehicle utils_distribution utils_emissions)
 set_property(TARGET router PROPERTY PROJECT_LABEL "z_router")

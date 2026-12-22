@@ -29,7 +29,7 @@
 #include <utils/router/SUMOAbstractRouter.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/vehicle/SUMOTrafficObject.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================
@@ -330,10 +330,10 @@ public:
     virtual bool isStoppedInRange(const double pos, const double tolerance, bool checkFuture = false) const = 0;
 
     /** @brief Returns whether the vehicle stops at the given stopping place */
-    virtual bool stopsAt(MSStoppingPlace* stop) const = 0;
+    virtual bool stopsAt(MSStoppingPlace* stop, SUMOVehicleClass personClass = SVC_IGNORING) const = 0;
 
     /** @brief Returns whether the vehicle stops at the given edge */
-    virtual bool stopsAtEdge(const MSEdge* edge) const = 0;
+    virtual bool stopsAtEdge(const MSEdge* edge, SUMOVehicleClass personClass = SVC_IGNORING) const = 0;
 
     /** @brief Returns whether the vehicle has to stop somewhere
      * @return Whether the vehicle has to stop somewhere

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:13 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:32.192691+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -29,7 +29,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -43,14 +43,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_2459197191_2459197195_294153466_74947181_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="4.76" length="9.54" shape="66.44,153.38 64.71,155.77 63.04,156.52 61.44,155.64 59.91,153.13"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_0" function="internal">
-        <lane id=":cluster_294152029_560899595_593898177_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="32.87" shape="56.51,125.09 54.19,117.68 50.18,110.42 45.30,103.56 40.32,97.35"/>
-        <lane id=":cluster_294152029_560899595_593898177_0_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="32.87" shape="59.54,123.76 57.13,116.24 52.93,108.74 47.86,101.64 42.80,95.32"/>
+        <lane id=":cluster_294152029_560899595_593898177_0_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="33.10" shape="56.51,125.09 54.26,116.55 50.82,110.12 46.18,104.24 40.32,97.35"/>
+        <lane id=":cluster_294152029_560899595_593898177_0_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="33.10" shape="59.54,123.76 57.20,114.99 53.64,108.41 48.84,102.39 42.80,95.32"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_2" function="internal">
-        <lane id=":cluster_294152029_560899595_593898177_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="29.14" shape="58.90,92.99 60.59,93.61 62.90,98.23 65.83,106.83 69.38,119.42"/>
+        <lane id=":cluster_294152029_560899595_593898177_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="28.44" shape="58.90,92.99 60.53,97.12 64.14,106.21 67.74,115.29 69.38,119.42"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_3" function="internal">
-        <lane id=":cluster_294152029_560899595_593898177_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.82" length="18.76" shape="58.90,92.99 54.17,96.84 49.91,98.51 46.12,98.00 42.80,95.32"/>
+        <lane id=":cluster_294152029_560899595_593898177_3_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.87" length="18.95" shape="58.90,92.99 54.46,96.76 50.33,98.64 46.47,98.28 42.80,95.32"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_4" function="internal">
         <lane id=":cluster_294152029_560899595_593898177_4_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="1.44" shape="58.90,92.99 57.48,93.27"/>
@@ -59,12 +59,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_294152029_560899595_593898177_9_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="3.23" shape="57.48,93.27 56.63,92.98 56.35,92.13 56.64,90.72"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_5" function="internal">
-        <lane id=":cluster_294152029_560899595_593898177_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.32" length="9.05" shape="48.88,90.34 50.75,92.03 52.66,92.65 54.63,92.22 56.64,90.72"/>
+        <lane id=":cluster_294152029_560899595_593898177_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.33" length="9.05" shape="48.88,90.34 50.75,92.03 52.66,92.66 54.62,92.22 56.64,90.72"/>
     </edge>
     <edge id=":cluster_294152029_560899595_593898177_6" function="internal">
-        <lane id=":cluster_294152029_560899595_593898177_6_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="35.31" shape="48.88,90.34 54.24,96.09 60.09,102.33 65.46,109.84 69.38,119.42"/>
-        <lane id=":cluster_294152029_560899595_593898177_6_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="35.31" shape="48.88,90.34 53.78,96.30 58.61,102.98 62.96,110.95 66.42,120.73"/>
-        <lane id=":cluster_294152029_560899595_593898177_6_2" index="2" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="35.31" shape="46.41,92.37 51.23,98.21 55.89,104.65 60.07,112.36 63.45,122.03"/>
+        <lane id=":cluster_294152029_560899595_593898177_6_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="35.37" shape="48.88,90.34 55.59,97.71 61.28,103.74 65.90,110.34 69.38,119.42"/>
+        <lane id=":cluster_294152029_560899595_593898177_6_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="35.37" shape="48.88,90.34 55.07,97.88 59.77,104.43 63.41,111.54 66.42,120.73"/>
+        <lane id=":cluster_294152029_560899595_593898177_6_2" index="2" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="35.37" shape="46.41,92.37 52.44,99.72 57.00,106.13 60.52,113.07 63.45,122.03"/>
     </edge>
 
     <edge id="-26815091#2" from="597703133" to="cluster_294152029_560899595_593898177" name="Olmweg" priority="4" type="highway.residential" shape="97.11,0.00 88.55,45.97 76.83,72.92 55.48,94.13">

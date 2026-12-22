@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-16T16:33:04.589157+01:00 by Eclipse SUMO sumo v1_28_0+0575-efd1a5bcdbe
+<!-- generated on 2026-12-11T23:46:37.762896+01:00 by Eclipse SUMO sumo v1_29_0+0261-3af0ae24d1a
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -21,6 +21,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <output>
         <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="pos,edge"/>
         <queue-output value="rawdump.xml"/>
     </output>
 
@@ -112,242 +114,325 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lanes/>
     </data>
     <data timestep="20.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="1.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="21.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="2.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="22.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="3.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="23.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="4.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="24.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="5.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="25.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="6.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="26.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="7.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="27.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="8.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="28.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="9.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="29.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="10.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="30.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="11.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="31.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="12.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="32.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="13.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="33.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="14.00" queueing_length="5.00" queueing_count="1"/>
+        </lanes>
     </data>
     <data timestep="34.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="15.00" queueing_length="99.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="35.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="0.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="16.00" queueing_length="95.24" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="36.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="1.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="17.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="37.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="2.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="18.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="38.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="3.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="19.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="39.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="4.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="20.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="40.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="5.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="21.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="41.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="6.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="22.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="42.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="7.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="23.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="43.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="8.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="24.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="44.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="9.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="25.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="45.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="10.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="26.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="46.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="11.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="27.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="47.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="12.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="28.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="48.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="13.56" queueing_length="5.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="29.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="49.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="14.56" queueing_length="42.50" queueing_count="6"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="30.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="50.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="15.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="31.00" queueing_length="95.00" queueing_count="13"/>
+        </lanes>
     </data>
     <data timestep="51.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="1.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="16.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="32.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="52.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="2.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="17.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="33.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="53.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="3.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="18.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="34.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="54.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="4.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="19.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="35.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="55.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="5.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="20.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="36.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="56.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="6.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="21.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="37.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="57.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="7.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="22.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="38.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="58.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="8.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="23.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="39.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="59.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="9.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="24.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="40.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="60.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="10.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="25.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="41.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="61.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="11.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="26.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="42.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="62.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="12.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="27.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="43.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="63.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="13.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="28.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="44.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="64.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="14.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="29.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="45.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="65.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="15.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="30.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="46.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="66.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="16.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="31.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="47.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="67.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="17.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="32.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="48.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="68.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="18.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="33.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="49.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="69.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="19.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="34.56" queueing_length="50.00" queueing_count="7"/>
+            <lane id="4/1to3/1_0" segment="3" queueing_time="50.00" queueing_length="95.00" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="70.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="20.85" queueing_length="3.00" queueing_count="1"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="35.56" queueing_length="50.00" queueing_count="7"/>
         </lanes>
     </data>
     <data timestep="71.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="21.85" queueing_length="3.00" queueing_count="1"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="72.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="22.85" queueing_length="23.47" queueing_count="5"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="0.60" queueing_length="42.50" queueing_count="6"/>
         </lanes>
     </data>
     <data timestep="73.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="23.85" queueing_length="23.00" queueing_count="5"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="74.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="24.85" queueing_length="23.00" queueing_count="5"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="75.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="25.85" queueing_length="23.00" queueing_count="5"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="76.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="26.85" queueing_length="23.00" queueing_count="5"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="77.00">
         <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="27.85" queueing_length="23.00" queueing_count="5"/>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="0.60" queueing_length="27.50" queueing_count="4"/>
         </lanes>
     </data>
     <data timestep="78.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="28.85" queueing_length="23.00" queueing_count="5"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="79.00">
-        <lanes>
-            <lane id="4/1to3/1_0" segment="3" queueing_time="29.85" queueing_length="23.00" queueing_count="5"/>
-        </lanes>
+        <lanes/>
     </data>
     <data timestep="80.00">
         <lanes/>
@@ -356,7 +441,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lanes/>
     </data>
     <data timestep="82.00">
-        <lanes/>
+        <lanes>
+            <lane id="4/1to3/1_0" segment="2" queueing_time="0.60" queueing_length="12.50" queueing_count="2"/>
+        </lanes>
     </data>
     <data timestep="83.00">
         <lanes/>

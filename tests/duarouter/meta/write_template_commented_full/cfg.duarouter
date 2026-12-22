@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-25T07:05:17.108215+01:00 by Eclipse SUMO duarouter v1_28_0+0202-00ab3302464d
+<!-- generated on 2026-12-07T01:32:38.642974+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
 -->
 
 <duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
@@ -170,6 +170,9 @@
 
         <!-- Backtrack on route if the detour is longer than the gap by FACTOR -->
         <repair.max-detour-factor value="10" type="FLOAT"/>
+
+        <!-- Backtrack in single-edge increments when repairing a route -->
+        <repair.backtrack-stepwise value="false" type="BOOL"/>
 
         <!-- Maximum distance when mapping input coordinates (fromXY etc.) to the road network -->
         <mapmatch.distance value="100" type="FLOAT"/>
@@ -362,6 +365,9 @@
 
         <!-- Aggregate warnings of the same type whenever more than INT occur -->
         <aggregate-warnings value="-1" type="INT"/>
+
+        <!-- Create missing output directories -->
+        <create-folders value="false" type="BOOL"/>
 
         <!-- Writes all messages to FILE (implies verbose) -->
         <log value="" synonymes="l log-file" type="FILE"/>

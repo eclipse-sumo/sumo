@@ -386,8 +386,8 @@ private:
 
     std::vector<VehicleEvent> myVehicleEvents;
     std::vector<MSDriveWay*> myFoes;
-    std::map<const MSDriveWay*, std::vector<Siding>, ComparatorIdLess> mySidings;
-    std::vector<std::set <const MSDriveWay*> > myDeadlocks;
+    std::map<const MSDriveWay*, std::vector<Siding>, ComparatorNumericalIdLess> mySidings;
+    std::vector<std::set <const MSDriveWay*, ComparatorNumericalIdLess> > myDeadlocks;
 
     /* @brief shortened versions of this driveway to be used as foes instead of the long original
      * (ends as soon as the train has left a particular conflict section)

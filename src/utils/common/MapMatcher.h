@@ -20,7 +20,7 @@
 #pragma once
 #include <config.h>
 
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include "NamedRTree.h"
 #include "RandHelper.h"

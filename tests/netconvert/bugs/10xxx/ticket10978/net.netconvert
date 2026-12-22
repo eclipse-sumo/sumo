@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:13 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:32.442853+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -38,73 +38,73 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2972382261_0_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="3.65" length="4.67" shape="70.11,42.13 71.22,43.04 71.54,43.88 71.07,44.63 69.79,45.31"/>
     </edge>
     <edge id=":30223042_0" function="internal">
-        <lane id=":30223042_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.99" length="14.59" shape="45.73,45.73 40.47,45.33 36.63,45.86 34.21,47.33 33.20,49.73"/>
+        <lane id=":30223042_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="8.12" length="15.09" shape="45.73,45.73 40.86,45.11 37.03,45.19 34.41,46.54 33.20,49.73"/>
     </edge>
     <edge id=":30223042_1" function="internal">
         <lane id=":30223042_1_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="13.89" length="23.87" shape="46.06,42.54 22.43,39.18"/>
     </edge>
     <edge id=":30223042_2" function="internal">
-        <lane id=":30223042_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="10.20" length="6.11" shape="46.06,42.54 40.15,40.99"/>
+        <lane id=":30223042_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="10.26" length="6.75" shape="46.06,42.54 39.70,41.05 39.51,40.94"/>
     </edge>
     <edge id=":30223042_3" function="internal">
         <lane id=":30223042_3_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="3.65" length="1.44" shape="46.06,42.54 44.95,41.62"/>
     </edge>
     <edge id=":30223042_16" function="internal">
-        <lane id=":30223042_16_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="10.20" length="16.07" shape="40.15,40.99 39.67,40.86 35.21,37.96 32.68,33.82 32.08,28.46"/>
+        <lane id=":30223042_16_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="10.26" length="15.71" shape="39.51,40.94 35.22,38.44 32.66,34.37 32.08,28.46"/>
     </edge>
     <edge id=":30223042_17" function="internal">
         <lane id=":30223042_17_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="3.65" length="3.23" shape="44.95,41.62 44.63,40.78 45.11,40.03 46.39,39.36"/>
     </edge>
     <edge id=":30223042_4" function="internal">
-        <lane id=":30223042_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.71" length="12.45" shape="41.65,29.15 41.67,33.31 42.46,36.41 44.04,38.42 46.39,39.36"/>
+        <lane id=":30223042_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.80" length="12.78" shape="41.65,29.15 41.48,33.08 41.93,36.14 43.43,38.26 46.39,39.36"/>
     </edge>
     <edge id=":30223042_5" function="internal">
-        <lane id=":30223042_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="11.11" length="21.53" shape="38.46,28.92 37.35,35.98 35.71,41.47 34.12,45.88 33.20,49.73"/>
+        <lane id=":30223042_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="11.11" length="21.53" shape="38.46,28.92 37.47,34.70 35.91,39.33 34.32,43.96 33.20,49.73"/>
     </edge>
     <edge id=":30223042_6" function="internal">
-        <lane id=":30223042_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="8.94" length="7.95" shape="35.27,28.69 34.19,34.01 32.73,36.07"/>
+        <lane id=":30223042_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="8.94" length="6.29" shape="35.27,28.69 34.19,33.99 33.69,34.71"/>
     </edge>
     <edge id=":30223042_7" function="internal">
         <lane id=":30223042_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="1.44" shape="35.27,28.69 34.38,29.83"/>
     </edge>
     <edge id=":30223042_18" function="internal">
-        <lane id=":30223042_18_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="8.94" length="11.42" shape="32.73,36.07 31.69,37.54 27.77,39.26 22.43,39.18"/>
+        <lane id=":30223042_18_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="8.94" length="13.08" shape="33.69,34.71 31.70,37.52 27.78,39.25 22.43,39.18"/>
     </edge>
     <edge id=":30223042_19" function="internal">
         <lane id=":30223042_19_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="3.23" shape="34.38,29.83 33.56,30.17 32.79,29.71 32.08,28.46"/>
     </edge>
     <edge id=":30223042_8" function="internal">
-        <lane id=":30223042_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="6.92" length="11.15" shape="23.48,32.87 27.11,33.09 29.76,32.43 31.41,30.89 32.08,28.46"/>
+        <lane id=":30223042_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="6.95" length="11.26" shape="23.48,32.87 26.94,33.16 29.59,32.65 31.34,31.15 32.08,28.46"/>
     </edge>
     <edge id=":30223042_9" function="internal">
         <lane id=":30223042_9_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="13.89" length="23.67" shape="22.96,36.03 46.39,39.36"/>
     </edge>
     <edge id=":30223042_10" function="internal">
-        <lane id=":30223042_10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.43" length="4.38" shape="22.96,36.03 27.13,37.34"/>
+        <lane id=":30223042_10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.48" length="4.78" shape="22.96,36.03 27.54,37.39"/>
     </edge>
     <edge id=":30223042_11" function="internal">
         <lane id=":30223042_11_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="3.65" length="1.44" shape="22.96,36.03 24.01,37.01"/>
     </edge>
     <edge id=":30223042_20" function="internal">
-        <lane id=":30223042_20_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.43" length="14.90" shape="27.13,37.34 27.90,37.58 31.26,40.38 33.03,44.43 33.20,49.73"/>
+        <lane id=":30223042_20_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.48" length="14.68" shape="27.54,37.39 28.11,37.56 31.45,40.28 33.11,44.30 33.20,49.73"/>
     </edge>
     <edge id=":30223042_21" function="internal">
         <lane id=":30223042_21_0" index="0" disallow="rail_urban rail rail_electric rail_fast ship" speed="3.65" length="3.23" shape="24.01,37.01 24.27,37.87 23.75,38.59 22.43,39.18"/>
     </edge>
     <edge id=":30223042_12" function="internal">
-        <lane id=":30223042_12_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.53" length="11.92" shape="26.84,48.97 26.92,45.01 26.21,42.06 24.71,40.12 22.43,39.18"/>
+        <lane id=":30223042_12_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="7.62" length="12.21" shape="26.84,48.97 27.08,45.23 26.68,42.31 25.25,40.27 22.43,39.18"/>
     </edge>
     <edge id=":30223042_13" function="internal">
-        <lane id=":30223042_13_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="11.11" length="21.22" shape="26.84,48.97 28.06,42.27 29.74,36.86 31.28,32.37 32.08,28.46"/>
+        <lane id=":30223042_13_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="11.11" length="21.24" shape="26.84,48.97 27.98,43.29 29.61,38.73 31.16,34.17 32.08,28.46"/>
     </edge>
     <edge id=":30223042_14" function="internal">
-        <lane id=":30223042_14_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.70" length="6.47" shape="30.02,49.35 31.52,44.16 32.25,43.39"/>
+        <lane id=":30223042_14_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.74" length="5.95" shape="30.02,49.35 31.61,43.78 31.72,43.67"/>
     </edge>
     <edge id=":30223042_15" function="internal">
         <lane id=":30223042_15_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="1.44" shape="30.02,49.35 30.96,48.25"/>
     </edge>
     <edge id=":30223042_22" function="internal">
-        <lane id=":30223042_22_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.70" length="15.52" shape="32.25,43.39 34.75,40.76 39.71,39.16 46.39,39.36"/>
+        <lane id=":30223042_22_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="9.74" length="16.21" shape="31.72,43.67 34.91,40.44 39.86,39.05 46.39,39.36"/>
     </edge>
     <edge id=":30223042_23" function="internal">
         <lane id=":30223042_23_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="3.23" shape="30.96,48.25 31.80,47.95 32.55,48.44 33.20,49.73"/>
@@ -189,13 +189,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":30223042_16_0" type="internal" x="40.15" y="40.99" incLanes=":30223042_2_0 -511268013#2_0 -511268013#2_1" intLanes=":30223042_5_0 :30223042_6_0 :30223042_7_0 :30223042_8_0 :30223042_9_0 :30223042_13_0 :30223042_14_0"/>
+    <junction id=":30223042_16_0" type="internal" x="39.51" y="40.94" incLanes=":30223042_2_0 -511268013#2_0 -511268013#2_1" intLanes=":30223042_5_0 :30223042_6_0 :30223042_7_0 :30223042_8_0 :30223042_9_0 :30223042_13_0 :30223042_14_0"/>
     <junction id=":30223042_17_0" type="internal" x="44.95" y="41.62" incLanes=":30223042_3_0 -35919683#3_1 -511268013#2_1 511268009#0_0" intLanes=":30223042_4_0 :30223042_9_0 :30223042_14_0"/>
-    <junction id=":30223042_18_0" type="internal" x="32.73" y="36.07" incLanes=":30223042_6_0 -35919683#3_0" intLanes=":30223042_1_0 :30223042_2_0 :30223042_9_0 :30223042_10_0 :30223042_11_0 :30223042_12_0 :30223042_13_0"/>
+    <junction id=":30223042_18_0" type="internal" x="33.69" y="34.71" incLanes=":30223042_6_0 -35919683#3_0" intLanes=":30223042_1_0 :30223042_2_0 :30223042_9_0 :30223042_10_0 :30223042_11_0 :30223042_12_0 :30223042_13_0"/>
     <junction id=":30223042_19_0" type="internal" x="34.38" y="29.83" incLanes=":30223042_7_0 -35919683#3_0 -511268013#2_0 511268012#0_1" intLanes=":30223042_2_0 :30223042_8_0 :30223042_13_0"/>
-    <junction id=":30223042_20_0" type="internal" x="27.13" y="37.34" incLanes=":30223042_10_0 511268012#0_0 511268012#0_1" intLanes=":30223042_0_0 :30223042_1_0 :30223042_5_0 :30223042_6_0 :30223042_13_0 :30223042_14_0 :30223042_15_0"/>
+    <junction id=":30223042_20_0" type="internal" x="27.54" y="37.39" incLanes=":30223042_10_0 511268012#0_0 511268012#0_1" intLanes=":30223042_0_0 :30223042_1_0 :30223042_5_0 :30223042_6_0 :30223042_13_0 :30223042_14_0 :30223042_15_0"/>
     <junction id=":30223042_21_0" type="internal" x="24.01" y="37.01" incLanes=":30223042_11_0 -35919683#3_0 511268009#0_2 511268012#0_1" intLanes=":30223042_1_0 :30223042_6_0 :30223042_12_0"/>
-    <junction id=":30223042_22_0" type="internal" x="32.25" y="43.39" incLanes=":30223042_14_0 511268009#0_0 511268009#0_1" intLanes=":30223042_1_0 :30223042_2_0 :30223042_3_0 :30223042_4_0 :30223042_5_0 :30223042_9_0 :30223042_10_0"/>
+    <junction id=":30223042_22_0" type="internal" x="31.72" y="43.67" incLanes=":30223042_14_0 511268009#0_0 511268009#0_1" intLanes=":30223042_1_0 :30223042_2_0 :30223042_3_0 :30223042_4_0 :30223042_5_0 :30223042_9_0 :30223042_10_0"/>
     <junction id=":30223042_23_0" type="internal" x="30.96" y="48.25" incLanes=":30223042_15_0 -511268013#2_1 511268009#0_1 511268012#0_0" intLanes=":30223042_0_0 :30223042_5_0 :30223042_10_0"/>
 
     <connection from="-35919683#3" to="511268013#0" fromLane="0" toLane="0" via=":30223042_12_0" tl="30223042" linkIndex="12" dir="r" state="o"/>

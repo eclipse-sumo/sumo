@@ -1,0 +1,4 @@
+<routes>
+    <vType id="car" vClass="passenger"/>
+    <vType id="bus" vClass="bus"/>
+</routes>

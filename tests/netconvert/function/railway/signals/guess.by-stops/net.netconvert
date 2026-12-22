@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-31T23:57:49.634011+01:00 by Eclipse SUMO netconvert v1_26_0+0915-c030b39bdd3
+<!-- generated on 2026-12-22T20:27:31.409027+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -22,6 +22,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <output>
         <write-license value="true"/>
         <output-file value="net.net.xml"/>
+        <ptstop-output value="additional.xml"/>
     </output>
 
     <railway>
@@ -43,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J0_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
     </edge>
     <edge id=":J1_0" function="internal" bidi=":J1_3">
-        <lane id=":J1_0_0" index="0" allow="rail" speed="13.89" length="7.19" shape="103.79,3.79 102.00,2.13 100.41,0.95 99.02,0.24 97.84,0.00"/>
+        <lane id=":J1_0_0" index="0" allow="rail" speed="13.89" length="7.28" shape="103.79,3.79 102.31,2.28 100.98,1.08 99.57,0.29 97.84,0.00"/>
     </edge>
     <edge id=":J1_1" function="internal" bidi=":J1_2">
         <lane id=":J1_1_0" index="0" allow="rail" speed="13.89" length="7.53" shape="105.36,0.00 97.84,0.00"/>
@@ -52,10 +53,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J1_2_0" index="0" allow="rail" speed="13.89" length="7.53" shape="97.84,0.00 105.36,0.00"/>
     </edge>
     <edge id=":J1_3" function="internal" bidi=":J1_0">
-        <lane id=":J1_3_0" index="0" allow="rail" speed="13.89" length="7.19" shape="97.84,0.00 99.02,0.24 100.41,0.95 102.00,2.13 103.79,3.79"/>
+        <lane id=":J1_3_0" index="0" allow="rail" speed="13.89" length="7.28" shape="97.84,0.00 99.57,0.29 100.98,1.08 102.31,2.28 103.79,3.79"/>
     </edge>
     <edge id=":J2_0" function="internal" bidi=":J2_3">
-        <lane id=":J2_0_0" index="0" allow="rail" speed="13.89" length="7.19" shape="302.16,0.00 300.98,0.24 299.59,0.95 298.00,2.13 296.21,3.79"/>
+        <lane id=":J2_0_0" index="0" allow="rail" speed="13.89" length="7.28" shape="302.16,0.00 300.43,0.29 299.02,1.08 297.69,2.28 296.21,3.79"/>
     </edge>
     <edge id=":J2_1" function="internal" bidi=":J2_2">
         <lane id=":J2_1_0" index="0" allow="rail" speed="13.89" length="7.53" shape="302.16,0.00 294.64,0.00"/>
@@ -64,22 +65,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J2_2_0" index="0" allow="rail" speed="13.89" length="7.53" shape="294.64,0.00 302.16,0.00"/>
     </edge>
     <edge id=":J2_3" function="internal" bidi=":J2_0">
-        <lane id=":J2_3_0" index="0" allow="rail" speed="13.89" length="7.19" shape="296.21,3.79 298.00,2.13 299.59,0.95 300.98,0.24 302.16,0.00"/>
+        <lane id=":J2_3_0" index="0" allow="rail" speed="13.89" length="7.28" shape="296.21,3.79 297.69,2.28 299.02,1.08 300.43,0.29 302.16,0.00"/>
     </edge>
     <edge id=":J3_0" function="internal">
         <lane id=":J3_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="400.00,0.00 400.00,0.00"/>
     </edge>
     <edge id=":J4_0" function="internal" bidi=":J4_1">
-        <lane id=":J4_0_0" index="0" allow="rail" speed="6.63" length="1.26" shape="150.66,50.00 150.34,49.97 150.05,49.88 149.78,49.74 149.53,49.53"/>
+        <lane id=":J4_0_0" index="0" allow="rail" speed="6.66" length="1.27" shape="150.66,50.00 150.31,49.98 150.04,49.91 149.79,49.76 149.53,49.53"/>
     </edge>
     <edge id=":J4_1" function="internal" bidi=":J4_0">
-        <lane id=":J4_1_0" index="0" allow="rail" speed="6.63" length="1.26" shape="149.53,49.53 149.78,49.74 150.05,49.88 150.34,49.97 150.66,50.00"/>
+        <lane id=":J4_1_0" index="0" allow="rail" speed="6.66" length="1.27" shape="149.53,49.53 149.79,49.76 150.04,49.91 150.31,49.98 150.66,50.00"/>
     </edge>
     <edge id=":J5_0" function="internal" bidi=":J5_1">
-        <lane id=":J5_0_0" index="0" allow="rail" speed="6.63" length="1.26" shape="250.47,49.53 250.22,49.74 249.95,49.88 249.66,49.97 249.34,50.00"/>
+        <lane id=":J5_0_0" index="0" allow="rail" speed="6.66" length="1.27" shape="250.47,49.53 250.21,49.76 249.96,49.91 249.69,49.98 249.34,50.00"/>
     </edge>
     <edge id=":J5_1" function="internal" bidi=":J5_0">
-        <lane id=":J5_1_0" index="0" allow="rail" speed="6.63" length="1.26" shape="249.34,50.00 249.66,49.97 249.95,49.88 250.22,49.74 250.47,49.53"/>
+        <lane id=":J5_1_0" index="0" allow="rail" speed="6.66" length="1.27" shape="249.34,50.00 249.69,49.98 249.96,49.91 250.21,49.76 250.47,49.53"/>
     </edge>
 
     <edge id="-E0" from="J1" to="J0" priority="-1" spreadType="center" bidi="E0">
