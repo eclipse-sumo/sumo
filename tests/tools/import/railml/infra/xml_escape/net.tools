@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T20:52:55.148248+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-18T16:37:48.429608+01:00 by Eclipse SUMO netconvert v1_29_0+0657-07eae40b14a
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -38,7 +38,7 @@
 
 <net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="0.00,0.00" convBoundary="0.00,-100.03,3000.00,100.03" origBoundary="0.00,-100.00,3000.00,100.00" projParameter="!"/>
+    <location netOffset="0.00,0.00" convBoundary="0.00,-100.00,3000.00,100.00" origBoundary="0.00,-100.00,3000.00,100.00" projParameter="!"/>
 
     <edge id=":lc1_0" function="internal">
         <lane id=":lc1_0_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="1998.40,3.10 1998.40,-3.10"/>
@@ -53,10 +53,10 @@
         <lane id=":lc1_3_0" index="0" allow="rail" speed="13.89" length="9.40" shape="1995.30,0.00 2004.70,0.00"/>
     </edge>
     <edge id=":lc1_sideA_0" function="internal">
-        <lane id=":lc1_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="1998.40,-100.03 1999.20,-101.23 2000.00,-101.63 2000.80,-101.23 2001.60,-100.03"/>
+        <lane id=":lc1_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="1998.40,-100.00 1999.20,-101.20 2000.00,-101.60 2000.80,-101.20 2001.60,-100.00"/>
     </edge>
     <edge id=":lc1_sideB_0" function="internal">
-        <lane id=":lc1_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="2001.60,100.03 2000.80,101.23 2000.00,101.63 1999.20,101.23 1998.40,100.03"/>
+        <lane id=":lc1_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="2001.60,100.00 2000.80,101.20 2000.00,101.60 1999.20,101.20 1998.40,100.00"/>
     </edge>
     <edge id=":sig1_0" function="internal" bidi=":sig1_1">
         <lane id=":sig1_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1500.00,0.00 1500.00,0.00"/>
@@ -71,11 +71,11 @@
         <lane id=":te1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="3000.00,0.00 3000.00,0.00"/>
     </edge>
 
-    <edge id="-lc1_roadA" from="lc1_sideA" to="lc1" priority="-1" shape="2001.60,-100.03 2001.60,0.00">
-        <lane id="-lc1_roadA_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="2001.60,-100.03 2001.60,-3.10"/>
+    <edge id="-lc1_roadA" from="lc1_sideA" to="lc1" priority="-1" spreadType="right">
+        <lane id="-lc1_roadA_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="2001.60,-100.00 2001.60,-3.10"/>
     </edge>
-    <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" priority="-1" shape="1998.40,100.03 1998.40,0.00">
-        <lane id="-lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="1998.40,100.03 1998.40,3.10"/>
+    <edge id="-lc1_roadB" from="lc1_sideB" to="lc1" priority="-1" spreadType="right">
+        <lane id="-lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="1998.40,100.00 1998.40,3.10"/>
     </edge>
     <edge id="-tr1" from="te1" to="lc1" name="Track &amp; Co" priority="-1" type="None" routingType="0" length="995.25" bidi="tr1.2000" distance="-3000.00">
         <lane id="-tr1_0" index="0" allow="rail" speed="13.89" length="995.25" shape="3000.00,0.00 2004.70,0.00"/>
@@ -86,11 +86,11 @@
     <edge id="-tr1.1500" from="sig1" to="tb1" name="Track &amp; Co" priority="-1" type="None" routingType="0" length="1499.90" bidi="tr1" distance="-1500.00">
         <lane id="-tr1.1500_0" index="0" allow="rail" speed="13.89" length="1499.90" shape="1500.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="lc1_roadA" from="lc1" to="lc1_sideA" priority="-1" shape="1998.40,0.00 1998.40,-100.03">
-        <lane id="lc1_roadA_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="1998.40,-3.10 1998.40,-100.03"/>
+    <edge id="lc1_roadA" from="lc1" to="lc1_sideA" priority="-1" spreadType="right">
+        <lane id="lc1_roadA_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="1998.40,-3.10 1998.40,-100.00"/>
     </edge>
-    <edge id="lc1_roadB" from="lc1" to="lc1_sideB" priority="-1" shape="2001.60,0.00 2001.60,100.03">
-        <lane id="lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="2001.60,3.10 2001.60,100.03"/>
+    <edge id="lc1_roadB" from="lc1" to="lc1_sideB" priority="-1" spreadType="right">
+        <lane id="lc1_roadB_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="2001.60,3.10 2001.60,100.00"/>
     </edge>
     <edge id="tr1" from="tb1" to="sig1" name="Track &amp; Co" priority="-1" type="None" routingType="4" length="1499.90" bidi="-tr1.1500">
         <lane id="tr1_0" index="0" allow="rail" speed="13.89" length="1499.90" shape="0.00,0.00 1500.00,0.00"/>

@@ -1525,7 +1525,15 @@ NLHandler::addConnection(const SUMOSAXAttributes& attrs) {
             myNet.setPermissionsFound();
             permissions = custom;
         }
-        myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, foeVisibilityDistance, keepClear, logic, tlLinkIdx, indirect, permissions);
+        const double customSpeed = via == nullptr ? attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, -1.) : -1.;
+        if (!ok) {
+            return;
+        }
+        if (customSpeed >= 0.) {
+            myNet.setCustomLinkSpeedsFound();
+        }
+        myCurrentLink = new MSLink(fromLane, toLane, via, dir, state, length, customSpeed, foeVisibilityDistance,
+                                   keepClear, logic, tlLinkIdx, indirect, permissions);
         if (via != nullptr) {
             via->addIncomingLane(fromLane, myCurrentLink);
         } else {
