@@ -55,6 +55,10 @@
                         <derailer id="derailerDown" dir="down" pos="400"/>
                         <derailer id="derailerBoth" dir="both" pos="450"/>
                     </derailers>
+                    <stopPosts>
+                        <stopPost id="stopPost" pos="125" dir="up" trainLength="200"/>
+                        <stopPost id="stopPostDown" pos="125" dir="down"/>
+                    </stopPosts>
                 </ocsElements>
             </track>
         </tracks>
