@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:00 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:19.488432+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_nodes.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -35,9 +35,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,1.60" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
 
     <edge id=":1.50_0" function="internal">
-        <lane id=":1.50_0_0" index="0" speed="28.00" length="8.27" shape="46.00,0.00 48.46,-0.50 50.00,-1.60 51.54,-2.70 54.00,-3.20"/>
-        <lane id=":1.50_0_1" index="1" speed="28.00" length="8.27" shape="46.00,0.00 54.00,0.00"/>
-        <lane id=":1.50_0_2" index="2" speed="28.00" length="8.27" shape="46.00,3.20 54.00,3.20"/>
+        <lane id=":1.50_0_0" index="0" speed="28.00" length="8.25" shape="46.00,0.00 48.30,-0.50 50.00,-1.60 51.70,-2.70 54.00,-3.20"/>
+        <lane id=":1.50_0_1" index="1" speed="28.00" length="8.25" shape="46.00,0.00 54.00,0.00"/>
+        <lane id=":1.50_0_2" index="2" speed="28.00" length="8.25" shape="46.00,3.20 54.00,3.20"/>
     </edge>
 
     <edge id="1" from="0" to="1.50" priority="-1" spreadType="center" shape="0.00,1.60 50.00,1.60">

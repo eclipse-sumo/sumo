@@ -242,19 +242,12 @@ InductionLoop::getMEDetector(const std::string& id) {
 
 std::string
 InductionLoop::getParameter(const std::string& loopID, const std::string& param) {
-    if (MSGlobals::gUseMesoSim) {
-        MEInductLoop* il = getMEDetector(loopID);
-        if (param == "nVehContrib") {
-            return toString(il->getMeanData().nVehDeparted + il->getMeanData().nVehEntered);
-        }
-        return il->getParameter(param, "");
-    }
     MSInductLoop* il = getDetector(loopID);
-    if (param == "nVehContrib") {
+    if (!MSGlobals::gUseMesoSim && param == "nVehContrib") {
         const double stepBegin = STEPS2TIME(SIMSTEP - DELTA_T);
         int contrib = 0;
         for (const MSInductLoop::VehicleData& vd : il->collectVehiclesOnDet(SIMSTEP - DELTA_T, false, true)) {
-            if (vd.leaveTimeM > stepBegin) {
+            if (vd.leaveTimeM >= 0 && vd.leaveTimeM > stepBegin) {
                 contrib++;
             }
         }

@@ -22,19 +22,19 @@
 
 #include <ctime>
 #include "NWWriter_OpenDrive.h"
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/common/MsgHandler.h>
 #include <netbuild/NBEdgeCont.h>
 #include <netbuild/NBNode.h>
 #include <netbuild/NBNodeCont.h>
 #include <netbuild/NBNetBuilder.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <regex>
 
 #define INVALID_ID -1
@@ -79,7 +79,7 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     StringBijection<int> nodeMap;
     //
     OutputDevice& device = OutputDevice::getDevice(oc.getString("opendrive-output"));
-    OutputDevice::createDeviceByOption("opendrive-output", "OpenDRIVE");
+    OptionsCont::createDeviceByOption("opendrive-output", "OpenDRIVE");
     time_t now = time(nullptr);
     std::string dstr(ctime(&now));
     const Boundary& b = GeoConvHelper::getFinal().getConvBoundary();
@@ -448,7 +448,7 @@ NWWriter_OpenDrive::writeInternalEdge(OutputDevice& device, OutputDevice& juncti
     fallBackShape.push_back(endShape.front());
     const bool turnaround = inEdge->isTurningDirectionAt(outEdge);
     bool ok = true;
-    PositionVector init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh);
+    PositionVector init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh, 0, OptionsCont::getOptions().getFloat("junctions.curve-scale"));
     if (init.size() == 0) {
         length = fallBackShape.length2D();
         // problem with turnarounds is known, method currently returns 'ok' (#2539)
@@ -459,7 +459,7 @@ NWWriter_OpenDrive::writeInternalEdge(OutputDevice& device, OutputDevice& juncti
             // side as reference line and shift
             begShape = getOuterLaneBorder(inEdge, cLeft.fromLane);
             endShape = getOuterLaneBorder(outEdge, cLeft.toLane);
-            init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh);
+            init = NBNode::bezierControlPoints(begShape, endShape, turnaround, 25, 25, ok, nullptr, straightThresh, 0, OptionsCont::getOptions().getFloat("junctions.curve-scale"));
             if (init.size() != 0) {
                 length = init.bezier(12).length2D();
                 laneOffset = outEdge->getLaneWidth(cLeft.toLane);

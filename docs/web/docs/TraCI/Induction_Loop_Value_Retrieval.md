@@ -47,6 +47,11 @@ value is also shown in the table.
 | last interval number (0x29)  |int | The number of vehicles (or persons, if so configured) that passed the detector during the previous interval | [getLastIntervalVehicleNumber](https://sumo.dlr.de/pydoc/traci/_inductionloop.html#InductionLoopDomain.getLastIntervalVehicleNumber)  |
 | last interval ids (0x2a)   | stringList | The ids of vehicles (or persons, if so configured) that passed the detector during the previous interval | [getLastIntervalVehicleIDs](https://sumo.dlr.de/pydoc/traci/_inductionloop.html#InductionLoopDomain.getLastIntervalVehicleIDs)  |
 
+For microscopic simulation, `traci.inductionloop.getParameter(loopID, "nVehContrib")`
+returns the number of vehicles that completed passage over the loop in the last
+simulation step as a string. It matches the E1 XML `nVehContrib` count when the
+detector period equals the simulation step length.
+
 ## Response 0xb0: Induction Loop Variable
 
 |  ubyte   |      string       |            ubyte            |  <return_type\>   |

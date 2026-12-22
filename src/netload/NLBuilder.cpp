@@ -28,7 +28,7 @@
 
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
@@ -360,7 +360,7 @@ NLBuilder::init(const bool isLibsumo) {
         MsgHandler::setFactory(&MsgHandlerSynchronized::create);
     }
 #endif
-    MsgHandler::initOutputOptions();
+    SystemFrame::initOutputOptions();
     initRandomness();
     MSFrame::setMSGlobals(oc);
     MSVehicleControl* vc = nullptr;
@@ -398,12 +398,12 @@ NLBuilder::init(const bool isLibsumo) {
 
 void
 NLBuilder::initRandomness() {
-    RandHelper::initRandGlobal();
-    RandHelper::initRandGlobal(MSRouteHandler::getParsingRNG());
-    RandHelper::initRandGlobal(MSDevice::getEquipmentRNG());
-    RandHelper::initRandGlobal(OUProcess::getRNG());
-    RandHelper::initRandGlobal(MSDevice_ToC::getResponseTimeRNG());
-    RandHelper::initRandGlobal(MSDevice_BTreceiver::getRecognitionRNG());
+    SystemFrame::initRandGlobal();
+    SystemFrame::initRandGlobal(MSRouteHandler::getParsingRNG());
+    SystemFrame::initRandGlobal(MSDevice::getEquipmentRNG());
+    SystemFrame::initRandGlobal(OUProcess::getRNG());
+    SystemFrame::initRandGlobal(MSDevice_ToC::getResponseTimeRNG());
+    SystemFrame::initRandGlobal(MSDevice_BTreceiver::getRecognitionRNG());
     MSLane::initRNGs(OptionsCont::getOptions());
 }
 

@@ -22,13 +22,14 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <netbuild/NBDistrict.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netbuild/NBPTStop.h>
@@ -1166,52 +1167,124 @@ void NIImporter_VISUM::parse_LanesConnections() {
 
 
 void NIImporter_VISUM::parse_stopPoints() {
-    std::string id = NBHelpers::normalIDRepresentation(myLineParser.get(KEYS.getString(VISUM_NO)));
-    std::string name = StringUtils::latin1_to_utf8(myLineParser.get(KEYS.getString(VISUM_NAME)));
-    SVCPermissions permissions = getPermissions(KEYS.getString(VISUM_TYPES), id, myDefaultPermissions);
-    NBNode* from = getNamedNodeSecure(KEYS.getString(VISUM_FROMNODE));
-    NBNode* to = getNamedNodeSecure(KEYS.getString(VISUM_FROMNODENO));
-    const std::string edgeID = myLineParser.get(KEYS.getString(VISUM_LINKNO));
+    myCurrentID = NBHelpers::normalIDRepresentation(myLineParser.get(KEYS.getString(VISUM_NO)));
+    const std::string& id = myCurrentID;
+    const std::string name = myLineParser.know(KEYS.getString(VISUM_NAME))
+                             ? StringUtils::latin1_to_utf8(myLineParser.get(KEYS.getString(VISUM_NAME)))
+                             : "";
+    const SVCPermissions permissions = myLineParser.know(KEYS.getString(VISUM_TYPES))
+                                       ? getPermissions(KEYS.getString(VISUM_TYPES), id, myDefaultPermissions)
+                                       : myDefaultPermissions;
+    NBNode* from = myLineParser.know(KEYS.getString(VISUM_FROMNODE))
+                   ? getNamedNodeSecure(KEYS.getString(VISUM_FROMNODE))
+                   : nullptr;
+    NBNode* to = myLineParser.know(KEYS.getString(VISUM_FROMNODENO))
+                 ? getNamedNodeSecure(KEYS.getString(VISUM_FROMNODENO))
+                 : nullptr;
+    const std::string edgeID = myLineParser.know(KEYS.getString(VISUM_LINKNO))
+                               ? myLineParser.get(KEYS.getString(VISUM_LINKNO))
+                               : "";
+    const double length = OptionsCont::getOptions().getFloat("osm.stop-output.length");
+    NBEdge* edge = nullptr;
+    Position pos = Position::INVALID;
     if (edgeID == "") {
-        WRITE_WARNINGF(TL("Ignoring stopping place '%' without edge id"), id);
+        NBNode* node = to != nullptr ? to : from;
+        if (node == nullptr) {
+            WRITE_WARNINGF(TL("Ignoring stopping place '%' without edge or node information"), id);
+            return;
+        }
+        pos = node->getPosition();
+        auto findBestEdge = [&](const EdgeVector& edges, SVCPermissions required) -> NBEdge* {
+            NBEdge* best = nullptr;
+            for (NBEdge* cand : edges) {
+                if (cand->isMacroscopicConnector()) {
+                    continue;
+                }
+                if (required != 0 && (cand->getPermissions() & required) == 0) {
+                    continue;
+                }
+                if (best == nullptr) {
+                    best = cand;
+                } else {
+                    const bool candFits = cand->getLength() >= length;
+                    const bool bestFits = best->getLength() >= length;
+                    if (candFits != bestFits) {
+                        if (candFits) {
+                            best = cand;
+                        }
+                    } else if (cand->getLength() > best->getLength() + POSITION_EPS
+                               || (fabs(cand->getLength() - best->getLength()) <= POSITION_EPS && cand->getID() < best->getID())) {
+                        best = cand;
+                    }
+                }
+            }
+            return best;
+        };
+        const SVCPermissions ptPerms = (permissions & ~SVC_PEDESTRIAN) != 0 ? (permissions & ~SVC_PEDESTRIAN) : permissions;
+        edge = findBestEdge(node->getIncomingEdges(), ptPerms);
+        if (edge == nullptr || edge->getLength() < length) {
+            NBEdge* outEdge = findBestEdge(node->getOutgoingEdges(), ptPerms);
+            if (outEdge != nullptr && (edge == nullptr || outEdge->getLength() > edge->getLength())) {
+                edge = outEdge;
+            }
+        }
+        if (edge == nullptr && ptPerms != permissions) {
+            edge = findBestEdge(node->getIncomingEdges(), permissions);
+            if (edge == nullptr) {
+                edge = findBestEdge(node->getOutgoingEdges(), permissions);
+            }
+        }
     } else if (from == nullptr && to == nullptr) {
         WRITE_WARNINGF(TL("Ignoring stopping place '%' without node information"), id);
+        return;
     } else {
-        NBEdge* edge = getNamedEdge(KEYS.getString(VISUM_LINKNO));
+        edge = myNetBuilder.getEdgeCont().retrieve(NBHelpers::normalIDRepresentation(edgeID));
         if (edge == nullptr) {
             WRITE_WARNINGF(TL("Ignoring stopping place '%' with invalid edge reference '%'"), id, edgeID);
             return;
-        } else if (from != nullptr) {
-            if (edge->getToNode() == from) {
+        }
+        if (from != nullptr) {
+            if (edge->getFromNode() != from) {
                 NBEdge* edge2 = myNetBuilder.getEdgeCont().retrieve("-" + edge->getID());
-                if (edge2 == nullptr) {
+                if (edge2 != nullptr && edge2->getFromNode() == from) {
+                    edge = edge2;
+                } else if (edge->getToNode() == from) {
                     WRITE_WARNINGF(TL("Could not find edge with from-node '%' and base id '%' for stopping place '%'"), from->getID(), edge->getID(), id);
                 } else {
-                    edge = edge2;
+                    WRITE_WARNINGF(TL("Unexpected from-node '%' for edge '%' of stopping place '%'"), from->getID(), edge->getID(), id);
                 }
-            } else if (edge->getFromNode() != from) {
-                WRITE_WARNINGF(TL("Unexpected from-node '%' for edge '%' of stopping place '%'"), from->getID(), edge->getID(), id);
             }
         } else {
-            if (edge->getFromNode() == to) {
+            if (edge->getToNode() != to) {
                 NBEdge* edge2 = myNetBuilder.getEdgeCont().retrieve("-" + edge->getID());
-                if (edge2 == nullptr) {
+                if (edge2 != nullptr && edge2->getToNode() == to) {
+                    edge = edge2;
+                } else if (edge->getFromNode() == to) {
                     WRITE_WARNINGF(TL("Could not find edge with to-node '%' and base id '%' for stopping place '%'"), to->getID(), edge->getID(), id);
                 } else {
-                    edge = edge2;
+                    WRITE_WARNINGF(TL("Unexpected to-node '%' for edge '%' of stopping place '%'"), to->getID(), edge->getID(), id);
                 }
-            } else if (edge->getToNode() != to) {
-                WRITE_WARNINGF(TL("Unexpected to-node '%' for edge '%' of stopping place '%'"), to->getID(), edge->getID(), id);
             }
         }
-        double relPos = StringUtils::toDouble(myLineParser.get(KEYS.getString(VISUM_RELPOS)));
+        double relPos = 0.5;
+        if (myLineParser.know(KEYS.getString(VISUM_RELPOS)) && myLineParser.get(KEYS.getString(VISUM_RELPOS)) != "") {
+            relPos = MAX2(0.0, MIN2(1.0, StringUtils::toDouble(myLineParser.get(KEYS.getString(VISUM_RELPOS)))));
+        }
         /// @note could also retrieve Xkoord, ykoord from $HALTESTELLE
-        Position pos = edge->getGeometry().positionAtOffset(edge->getLength() * relPos);
+        pos = edge->getGeometry().positionAtOffset(edge->getGeometry().length() * relPos);
+    }
 
-        const double length = OptionsCont::getOptions().getFloat("osm.stop-output.length");
-        SumoXMLTag element = isRailway(permissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
-        std::shared_ptr<NBPTStop> ptStop = std::make_shared<NBPTStop>(element, id, pos, edge->getID(), edge->getID(), length, name, permissions);
-        myNetBuilder.getPTStopCont().insert(ptStop);
+    SVCPermissions stopPermissions = edge != nullptr && (permissions & edge->getPermissions()) != 0
+                                     ? (permissions & edge->getPermissions())
+                                     : permissions;
+    if ((stopPermissions & ~SVC_PEDESTRIAN) != 0) {
+        stopPermissions &= ~SVC_PEDESTRIAN;
+    }
+    const SumoXMLTag element = isRailway(stopPermissions) ? SUMO_TAG_TRAIN_STOP : SUMO_TAG_BUS_STOP;
+    const std::string stopEdgeID = edge != nullptr ? edge->getID() : "";
+    std::shared_ptr<NBPTStop> ptStop = std::make_shared<NBPTStop>(element, id, pos, stopEdgeID, stopEdgeID, length, name, stopPermissions);
+    if (!myNetBuilder.getPTStopCont().insert(ptStop, edge == nullptr)) {
+        WRITE_WARNINGF(TL("Ignoring duplicate stopping place '%'"), id);
     }
 }
 

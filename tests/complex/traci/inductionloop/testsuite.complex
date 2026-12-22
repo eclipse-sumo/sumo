@@ -16,5 +16,8 @@ persons_walk_wrongType
 # Tests the inductionloop API, detector for persons is on walkingArea
 persons_internalDet
 
+# Use interpolated position across a mesoscopic segment boundary
+meso_interpolated_gap
+
 # Retrieve nVehContrib via getParameter (#9029)
 nVehContrib

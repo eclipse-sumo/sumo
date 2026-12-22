@@ -31,7 +31,7 @@
 #include <utils/common/RandHelper.h>
 #include <utils/common/ToString.h>
 #include <utils/common/SUMOTime.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include "ROFrame.h"
 
 
@@ -161,6 +161,9 @@ ROFrame::fillOptions(OptionsCont& oc, const bool isDUA, const bool isMA) {
 
         oc.doRegister("repair.max-detour-factor", new Option_Float(10));
         oc.addDescription("repair.max-detour-factor", "Processing", TL("Backtrack on route if the detour is longer than the gap by FACTOR"));
+
+        oc.doRegister("repair.backtrack-stepwise", new Option_Bool(false));
+        oc.addDescription("repair.backtrack-stepwise", "Processing", TL("Backtrack in single-edge increments when repairing a route"));
 
         oc.doRegister("mapmatch.distance", new Option_Float(100));
         oc.addDescription("mapmatch.distance", "Processing", TL("Maximum distance when mapping input coordinates (fromXY etc.) to the road network"));
