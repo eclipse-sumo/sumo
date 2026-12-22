@@ -791,7 +791,9 @@ def main(options):
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
             return
-        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged)
+        routeTypes = {}
+        vehicles, geoRoutes = gtfs2fcd.groupRoutes(
+            options, full_data_merged, routeTypes if options.splitByRouteType else None)
 
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
@@ -821,11 +823,6 @@ def main(options):
             stops = map_stops(options, orignet, routes, aout, fixedStops, stopLookup, geoRoutes,
                               tripOrigins, stopOrigins)
             aout.write(u'</additional>\n')
-        routeTypes = {}
-        if options.splitByRouteType:
-            # Joined blocks use the last leg's type, as in groupRoutes.
-            lastStops = full_data_merged.sort_values('stop_sequence').drop_duplicates('trip_id', keep='last')
-            routeTypes = lastStops.set_index('trip_id')['route_type'].to_dict()
         with gtfsutils.routeOutputs(options, os.path.basename(__file__)) as routeOutput:
             writtenRoutes = []
             for vehID, (edges, indices) in routes.items():
