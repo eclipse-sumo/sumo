@@ -885,7 +885,7 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
             const double actionStepSkipProb = attrs.get<double>(SUMO_ATTR_ACTIONSTEPSKIPPROB, vType->id.c_str(), ok);
             if (!ok) {
                 return handleVehicleTypeError(hardFail, vType);
-            } else if (actionStepSkipProb < 0 || actionStepSkipProb > 1) {
+            } else if (!(actionStepSkipProb >= 0 && actionStepSkipProb <= 1)) {
                 return handleVehicleTypeError(hardFail, vType, toString(SUMO_ATTR_ACTIONSTEPSKIPPROB) + " must be between 0 and 1");
             } else {
                 vType->actionStepSkipProb = actionStepSkipProb;
