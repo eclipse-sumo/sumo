@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Extracted from ../bus_stop_direction_single_stop_pos_two_platforms/osm.xml.
+     Retain way 412820207, stop area 5990374, platform 905659723 and their referenced nodes. -->
+<osm version="0.6" generator="SUMO test fixture subset">
+  <node id="18916104" lat="49.0348536" lon="8.4536373" />
+  <node id="905659723" lat="49.03482415956" lon="8.45331987528">
+    <tag k="bus" v="yes" />
+    <tag k="highway" v="bus_stop" />
+    <tag k="name" v="Hallesche Allee" />
+    <tag k="network" v="Karlsruher Verkehrsverbund" />
+    <tag k="operator" v="Verkehrsbetriebe Karlsruhe GmbH" />
+    <tag k="public_transport" v="platform" />
+    <tag k="wheelchair" v="no" />
+  </node>
+  <node id="1182713938" lat="49.0348484" lon="8.4529682" />
+  <node id="4014639411" lat="49.0348514" lon="8.4533527">
+    <tag k="bus" v="yes" />
+    <tag k="name" v="Hallesche Allee" />
+    <tag k="network" v="Karlsruher Verkehrsverbund" />
+    <tag k="operator" v="Verkehrsbetriebe Karlsruhe GmbH" />
+    <tag k="public_transport" v="stop_position" />
+  </node>
+  <way id="412820207">
+    <nd ref="1182713938" />
+    <nd ref="4014639411" />
+    <nd ref="18916104" />
+    <tag k="change:lanes:backward" v="no" />
+    <tag k="change:lanes:forward" v="not_left|not_right" />
+    <tag k="hgv" v="destination" />
+    <tag k="highway" v="primary" />
+    <tag k="lanes" v="3" />
+    <tag k="lanes:backward" v="1" />
+    <tag k="lanes:forward" v="2" />
+    <tag k="lit" v="yes" />
+    <tag k="maxspeed" v="50" />
+    <tag k="name" v="Beuthener Straße" />
+    <tag k="note" v="im SHP des NVK: I" />
+    <tag k="ref" v="K 9659" />
+    <tag k="sidewalk" v="separate" />
+    <tag k="source:maxspeed" v="DE:urban" />
+    <tag k="turn:lanes:forward" v="left|through;right" />
+    <tag k="zone:traffic" v="DE:urban" />
+  </way>
+  <relation id="5990374">
+    <member type="node" ref="4014639411" role="stop" />
+    <member type="node" ref="905659723" role="platform" />
+    <tag k="name" v="Hallesche Allee" />
+    <tag k="network" v="Karlsruher Verkehrsverbund" />
+    <tag k="operator" v="Verkehrsbetriebe Karlsruhe GmbH" />
+    <tag k="public_transport" v="stop_area" />
+    <tag k="type" v="public_transport" />
+  </relation>
+</osm>
