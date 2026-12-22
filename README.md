@@ -90,9 +90,11 @@ For [detailed build instructions, have a look at our documentation](https://sumo
 Getting started
 ---------------
 
-To get started with SUMO, take a look at the [tutorials](https://sumo.dlr.de/docs/Tutorials/index.html). The 
-repository contains the [tutorial source files](docs/web/docs/Tutorials) and 
-[example scenarios](tests/complex/tutorial) with networks, routes, and configuration files.
+To get started with SUMO, take a look at the [tutorials](https://sumo.dlr.de/docs/Tutorials/index.html).
+
+The release download contains example scenarios in docs/examples. If you build SUMO yourself, 
+run `make examples` in the build directory to get them. Many further examples can be found in the tests folder. 
+To extract them, see [test extraction](https://sumo.dlr.de/docs/Tutorials/index.html#using_examples_from_the_test_suite).
 
 Documentation
 ---------------
