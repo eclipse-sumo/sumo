@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "tests/tools/sumolib/incoming_connections/runner.py", line 35, in <module>
-    print(" connections:", [c.getFromLane().getID() for c in lane.getIncomingConnections(onlyDirect)])
-                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "tools/sumolib/net/lane.py", line 293, in getIncomingConnections
-    return [c for c in cons if c.getFromLane()[0] == ":" and
-                               ~~~~~~~~~~~~~~~^^^
-TypeError: 'Lane' object is not subscriptable
