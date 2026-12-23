@@ -80,10 +80,11 @@ jobs:
         export PATH=/opt/X11/bin:$PATH
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         echo $PATH
+        export GALLIUM_DRIVER=softpipe
         defaults write org.xquartz.X11 enable_iglx -bool true
-        GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 /opt/X11/bin/Xquartz :0 +iglx &
-        sleep 10
-        DISPLAY=:0 /opt/X11/bin/glxinfo -B
+        open -a XQuartz; sleep 10
+        export DISPLAY=:0
+        /opt/X11/bin/glxinfo -B | head -20
 
     - name: Building SUMO
       run: |
