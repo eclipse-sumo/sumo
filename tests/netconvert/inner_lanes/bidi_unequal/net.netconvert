@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-02-21 16:15:21 by Eclipse SUMO netconvert Version v1_22_0+0441-086a4a97432
+<!-- generated on 2026-12-22T20:27:16.819146+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -37,16 +37,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":30731492_0_0" index="0" allow="tram" speed="0.10" length="0.10" shape="48.24,0.00 48.24,0.00"/>
     </edge>
     <edge id=":4213903960_0" function="internal" bidi=":4213903960_3">
-        <lane id=":4213903960_0_0" index="0" allow="tram" speed="13.89" length="6.20" shape="34.13,10.17 32.42,10.86 31.26,11.37 30.07,11.78 28.28,12.18"/>
+        <lane id=":4213903960_0_0" index="0" allow="tram" speed="13.89" length="6.20" shape="34.13,10.17 32.55,10.80 31.25,11.33 29.92,11.79 28.28,12.18"/>
     </edge>
     <edge id=":4213903960_1" function="internal" bidi=":4213903960_2">
-        <lane id=":4213903960_1_0" index="0" allow="tram" speed="13.89" length="11.79" shape="34.13,10.17 31.04,10.88 28.43,10.71 25.77,10.16 22.51,9.71"/>
+        <lane id=":4213903960_1_0" index="0" allow="tram" speed="13.89" length="11.79" shape="34.13,10.17 31.04,10.87 28.41,10.70 25.74,10.15 22.51,9.71"/>
     </edge>
     <edge id=":4213903960_2" function="internal" bidi=":4213903960_1">
-        <lane id=":4213903960_2_0" index="0" allow="tram" speed="13.89" length="11.79" shape="22.51,9.71 25.77,10.16 28.43,10.71 31.04,10.88 34.13,10.17"/>
+        <lane id=":4213903960_2_0" index="0" allow="tram" speed="13.89" length="11.79" shape="22.51,9.71 25.74,10.15 28.41,10.70 31.04,10.87 34.13,10.17"/>
     </edge>
     <edge id=":4213903960_3" function="internal" bidi=":4213903960_0">
-        <lane id=":4213903960_3_0" index="0" allow="tram" speed="13.89" length="6.20" shape="28.28,12.18 30.07,11.78 31.26,11.37 32.42,10.86 34.13,10.17"/>
+        <lane id=":4213903960_3_0" index="0" allow="tram" speed="13.89" length="6.20" shape="28.28,12.18 29.92,11.79 31.25,11.33 32.55,10.80 34.13,10.17"/>
     </edge>
     <edge id=":4673135620_0" function="internal">
         <lane id=":4673135620_0_0" index="0" allow="tram" speed="0.10" length="0.10" shape="0.00,14.74 0.00,14.74"/>
@@ -55,7 +55,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":588181297_0_0" index="0" allow="tram" speed="0.10" length="0.10" shape="20.45,9.58 20.45,9.58"/>
     </edge>
     <edge id=":588181300_0" function="internal" bidi=":588181300_3">
-        <lane id=":588181300_0_0" index="0" allow="tram" speed="13.89" length="14.08" shape="33.83,14.47 30.27,13.84 26.85,13.46 23.42,13.38 19.83,13.64"/>
+        <lane id=":588181300_0_0" index="0" allow="tram" speed="13.89" length="14.10" shape="33.83,14.47 30.03,13.75 26.86,13.36 23.67,13.31 19.83,13.64"/>
     </edge>
     <edge id=":588181300_1" function="internal" bidi=":588181300_2">
         <lane id=":588181300_1_0" index="0" allow="tram" speed="13.89" length="8.37" shape="28.08,12.21 19.83,13.64"/>
@@ -64,7 +64,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":588181300_2_0" index="0" allow="tram" speed="13.89" length="8.37" shape="19.83,13.64 28.08,12.21"/>
     </edge>
     <edge id=":588181300_3" function="internal" bidi=":588181300_0">
-        <lane id=":588181300_3_0" index="0" allow="tram" speed="13.89" length="14.08" shape="19.83,13.64 23.42,13.38 26.85,13.46 30.27,13.84 33.83,14.47"/>
+        <lane id=":588181300_3_0" index="0" allow="tram" speed="13.89" length="14.10" shape="19.83,13.64 23.67,13.31 26.86,13.36 30.03,13.75 33.83,14.47"/>
     </edge>
     <edge id=":cluster_5534476068_5534476069_0" function="internal">
         <lane id=":cluster_5534476068_5534476069_0_0" index="0" allow="tram" speed="0.10" length="0.10" shape="50.15,27.98 50.15,27.98"/>

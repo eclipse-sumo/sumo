@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T14:26:06.557087+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <edge_removal>
+        <remove-edges.explicit value="-tr1.100,tr1.100"/>
+    </edge_removal>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,300.00,400.00" origBoundary="0.00,0.00,300.00,400.00" projParameter="!"/>
+
+    <edge id=":b1_0" function="internal">
+        <lane id=":b1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":b2_0" function="internal">
+        <lane id=":b2_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,200.00 0.00,200.00"/>
+    </edge>
+    <edge id=":b3_0" function="internal">
+        <lane id=":b3_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,400.00 0.00,400.00"/>
+    </edge>
+    <edge id=":e1_0" function="internal">
+        <lane id=":e1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="300.00,0.00 300.00,0.00"/>
+    </edge>
+    <edge id=":e2_0" function="internal">
+        <lane id=":e2_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,200.00 100.00,200.00"/>
+    </edge>
+    <edge id=":e3_0" function="internal">
+        <lane id=":e3_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="100.00,400.00 100.00,400.00"/>
+    </edge>
+    <edge id=":sig_0" function="internal" bidi=":sig_1">
+        <lane id=":sig_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="250.00,0.00 250.00,0.00"/>
+    </edge>
+    <edge id=":sig_1" function="internal" bidi=":sig_0">
+        <lane id=":sig_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="250.00,0.00 250.00,0.00"/>
+    </edge>
+
+    <edge id="-tr1" from="e1" to="sig" priority="-1" type="None" routingType="0" length="49.90" bidi="tr1.250" distance="-300.00">
+        <lane id="-tr1_0" index="0" allow="rail" speed="13.89" length="49.90" shape="300.00,0.00 250.00,0.00"/>
+    </edge>
+    <edge id="-tr1.200" from="tr1_closed0_from" to="b1" priority="-1" type="None" routingType="0" length="99.90" bidi="tr1" distance="-100.00">
+        <lane id="-tr1.200_0" index="0" allow="rail" speed="13.89" length="99.90" shape="100.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="-tr1.50" from="sig" to="tr1_closed0_to" priority="-1" type="None" routingType="0" length="49.90" bidi="tr1.200" distance="-250.00">
+        <lane id="-tr1.50_0" index="0" allow="rail" speed="13.89" length="49.90" shape="250.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id="-tr2" from="e2" to="b2" priority="-1" type="None" routingType="4" length="100.00" bidi="tr2" distance="-100.00">
+        <lane id="-tr2_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,200.00 0.00,200.00"/>
+    </edge>
+    <edge id="-unused" from="e3" to="b3" priority="-1" type="None" routingType="2" length="100.00" bidi="unused" distance="-100.00">
+        <lane id="-unused_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,400.00 0.00,400.00"/>
+    </edge>
+    <edge id="tr1" from="b1" to="tr1_closed0_from" priority="-1" type="None" routingType="4" length="99.90" bidi="-tr1.200">
+        <lane id="tr1_0" index="0" allow="rail" speed="13.89" length="99.90" shape="0.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="tr1.200" from="tr1_closed0_to" to="sig" priority="-1" type="None" routingType="4" length="49.90" bidi="-tr1.50">
+        <lane id="tr1.200_0" index="0" allow="rail" speed="13.89" length="49.90" shape="200.00,0.00 250.00,0.00"/>
+    </edge>
+    <edge id="tr1.250" from="sig" to="e1" priority="-1" type="None" routingType="4" length="49.90" bidi="-tr1">
+        <lane id="tr1.250_0" index="0" allow="rail" speed="13.89" length="49.90" shape="250.00,0.00 300.00,0.00"/>
+    </edge>
+    <edge id="tr2" from="b2" to="e2" priority="-1" type="None" routingType="0" length="100.00" bidi="-tr2">
+        <lane id="tr2_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,200.00 100.00,200.00"/>
+    </edge>
+    <edge id="unused" from="b3" to="e3" priority="-1" type="None" routingType="2" length="100.00" bidi="-unused">
+        <lane id="unused_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,400.00 100.00,400.00"/>
+    </edge>
+
+    <junction id="b1" type="priority" x="0.00" y="0.00" incLanes="-tr1.200_0" intLanes=":b1_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="b2" type="priority" x="0.00" y="200.00" incLanes="-tr2_0" intLanes=":b2_0_0" shape="0.00,201.60 0.00,198.40 0.00,201.60 0.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="b3" type="priority" x="0.00" y="400.00" incLanes="-unused_0" intLanes=":b3_0_0" shape="0.00,401.60 0.00,398.40 0.00,401.60 0.00,398.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="e1" type="priority" x="300.00" y="0.00" incLanes="tr1.250_0" intLanes=":e1_0_0" shape="300.00,-1.60 300.00,1.60 300.00,-1.60 300.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="e2" type="priority" x="100.00" y="200.00" incLanes="tr2_0" intLanes=":e2_0_0" shape="100.00,198.40 100.00,201.60 100.00,198.40 100.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="e3" type="priority" x="100.00" y="400.00" incLanes="unused_0" intLanes=":e3_0_0" shape="100.00,398.40 100.00,401.60 100.00,398.40 100.00,401.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="sig" type="rail_signal" x="250.00" y="0.00" incLanes="-tr1_0 tr1.200_0" intLanes=":sig_0_0 :sig_1_0" shape="250.00,1.60 250.00,-1.60 250.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="tr1_closed0_from" type="dead_end" x="100.00" y="0.00" incLanes="tr1_0" intLanes="" shape="100.00,-1.60 100.00,1.60 100.00,-1.60 100.00,1.60"/>
+    <junction id="tr1_closed0_to" type="dead_end" x="200.00" y="0.00" incLanes="-tr1.50_0" intLanes="" shape="200.00,1.60 200.00,-1.60 200.00,1.60 200.00,-1.60"/>
+
+    <connection from="-tr1" to="-tr1.50" fromLane="0" toLane="0" uncontrolled="1" via=":sig_0_0" dir="s" state="M"/>
+    <connection from="-tr1.200" to="tr1" fromLane="0" toLane="0" speed="0.10" via=":b1_0_0" dir="t" state="M"/>
+    <connection from="-tr2" to="tr2" fromLane="0" toLane="0" speed="0.10" via=":b2_0_0" dir="t" state="M"/>
+    <connection from="-unused" to="unused" fromLane="0" toLane="0" speed="0.10" via=":b3_0_0" dir="t" state="M"/>
+    <connection from="tr1.200" to="tr1.250" fromLane="0" toLane="0" via=":sig_1_0" tl="sig" linkIndex="0" dir="s" state="O"/>
+    <connection from="tr1.250" to="-tr1" fromLane="0" toLane="0" speed="0.10" via=":e1_0_0" dir="t" state="M"/>
+    <connection from="tr2" to="-tr2" fromLane="0" toLane="0" speed="0.10" via=":e2_0_0" dir="t" state="M"/>
+    <connection from="unused" to="-unused" fromLane="0" toLane="0" speed="0.10" via=":e3_0_0" dir="t" state="M"/>
+
+    <connection from=":b1_0" to="tr1" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":b2_0" to="tr2" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":b3_0" to="unused" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":e1_0" to="-tr1" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":e2_0" to="-tr2" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":e3_0" to="-unused" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":sig_0" to="-tr1.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":sig_1" to="tr1.250" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

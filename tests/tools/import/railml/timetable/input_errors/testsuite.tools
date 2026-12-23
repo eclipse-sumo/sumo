@@ -1,0 +1,4 @@
+# input files that are not valid railML 2.x files are reported
+not_railml
+wrong_version
+missing_elements

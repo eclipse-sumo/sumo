@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="k1" depart="0">
+        <route edges="A2toA1 A1toA0 A0toB0 B0toB1 B1toC1 C1toC2 C2toB2"/>
+    </vehicle>
+    <vehicle id="k2" depart="1">
+        <route edges="B2toA2 A2toA1 A1toA0 A0toB0 B0toB1 B1toB2 B2toB1 B1toC1 C1toC2 C2toB2"/>
+    </vehicle>
+    <vehicle id="clamp_left" depart="2">
+        <route edges="B0toB1 B1toC1 B1toA1 B2toC2 C2toC1 C1toB1 B1toB0"/>
+    </vehicle>
+    <vehicle id="with_stop" depart="3">
+        <route edges="A2toA1 A1toA0 A0toB0 B0toB1 B1toC1 C1toC2 C2toB2"/>
+        <stop lane="A0toB0_0" endPos="10" duration="10"/>
+    </vehicle>
+    <vehicle id="absent_stop" depart="4">
+        <route edges="A2toA1 A1toA0 A0toB0 B0toB1 B1toC1 C1toC2 C2toB2"/>
+        <stop lane="B0toC0_0" endPos="10" duration="10"/>
+    </vehicle>
+    <vehicle id="mandatory_only" depart="5">
+        <route edges="B0toB1 B1toC1"/>
+    </vehicle>
+</routes>
