@@ -773,10 +773,18 @@ NBNode::bezierControlPoints(
                     addHobbyControlPoints(init, begShape, endShape, hobbyScale, std::numeric_limits<double>::max(), std::numeric_limits<double>::max(), 1, 1 - extremeness);
                 } else {
                     const double endLength = begShape[-2].distanceTo2D(begShape[-1]);
-                    const double off1 = endLength + MIN2(extrapolateBeg, halfDistance);
-                    init.push_back(PositionVector::positionAtOffset2D(begShapeEndLineRev[1], begShapeEndLineRev[0], off1));
-                    const double off2 = EXT - MIN2(extrapolateEnd, halfDistance);
-                    init.push_back(PositionVector::positionAtOffset2D(endShapeBegLine[0], endShapeBegLine[1], off2));
+                    double lenBeg = MIN2(extrapolateBeg, halfDistance);
+                    double lenEnd = MIN2(extrapolateEnd, halfDistance);
+                    // towards the turning branch (45 degrees) the handles approach the cubic equivalent of the
+                    // quadratic curve through the tangent intersection to avoid a jump of the shape
+                    const Position intersect = endShapeBegLine.intersectionPosition2D(begShapeEndLineRev);
+                    if (intersect != Position::INVALID && (shapeFlag & FOUR_CONTROL_POINTS) == 0) {
+                        const double w = smoothstepHobby(DEG2RAD(44), M_PI / 4., fabs(angle));
+                        lenBeg += w * (2. / 3. * intersect.distanceTo2D(beg) - lenBeg);
+                        lenEnd += w * (2. / 3. * intersect.distanceTo2D(end) - lenEnd);
+                    }
+                    init.push_back(PositionVector::positionAtOffset2D(begShapeEndLineRev[1], begShapeEndLineRev[0], endLength + lenBeg));
+                    init.push_back(PositionVector::positionAtOffset2D(endShapeBegLine[0], endShapeBegLine[1], EXT - lenEnd));
 #ifdef DEBUG_SMOOTH_GEOM
                     if (DEBUGCOND2(recordError)) std::cout << "   bezierControlPoints found s-curve beg=" << beg << " end=" << end
                                                                << " angle=" << RAD2DEG(angle) << " displacementAngle=" << RAD2DEG(displacementAngle)
