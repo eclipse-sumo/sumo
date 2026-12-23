@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-01 20:00:41 by Eclipse SUMO netconvert Version v1_24_0+0537-7db11dde4fd
+<!-- generated on 2026-12-23T10:08:00.255663+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -19,20 +19,12 @@
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-internal-links value="true"/>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
 </netconvertConfiguration>
 -->
@@ -398,7 +390,7 @@
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0010" foes="0010"/>
     </junction>
-    <junction id="284149561" type="priority" x="-54.20" y="20.00" incLanes="-38145105_0 26027335_0 26027338_0" intLanes="" shape="-52.04,21.60 -52.04,18.40 -59.56,18.40 -59.56,21.60 -58.85,21.72 -58.70,21.87 -58.70,22.07 -58.84,22.34 -59.12,22.66 -56.86,24.92 -55.34,23.14 -54.77,22.49 -54.13,22.00 -53.27,21.70">
+    <junction id="284149561" type="priority" x="-54.20" y="20.00" incLanes="-38145105_0 26027335_0 26027338_0" intLanes="" shape="-52.04,21.60 -52.04,18.40 -59.56,18.40 -59.56,21.60 -58.85,21.72 -58.70,21.87 -58.70,22.07 -58.84,22.34 -59.12,22.66 -56.86,24.92 -54.85,23.08 -53.99,22.43 -53.24,21.97 -52.59,21.69">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="1000"/>
         <request index="2" response="0000" foes="1000"/>

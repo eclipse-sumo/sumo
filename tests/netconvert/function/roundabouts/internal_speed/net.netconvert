@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:10 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-23T07:42:26.038146+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -28,7 +28,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -43,53 +43,53 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":6817745691_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="3.27" length="3.17" shape="110.27,103.75 107.73,101.84"/>
     </edge>
     <edge id=":J1_0" function="internal">
-        <lane id=":J1_0_0" index="0" speed="8.05" length="6.98" shape="112.89,65.45 112.42,64.14 111.50,62.88 110.11,61.67 108.26,60.50"/>
+        <lane id=":J1_0_0" index="0" speed="8.10" length="7.07" shape="112.89,65.45 112.34,63.74 111.38,62.50 110.03,61.50 108.26,60.50"/>
     </edge>
     <edge id=":J1_1" function="internal">
-        <lane id=":J1_1_0" index="0" speed="13.89" length="7.66" shape="112.89,65.45 112.49,63.21 112.31,61.65 112.41,60.09 112.85,57.88"/>
-        <lane id=":J1_1_1" index="1" speed="13.89" length="7.66" shape="116.04,64.91 115.68,62.67 115.59,61.11 115.77,59.55 116.25,57.34"/>
+        <lane id=":J1_1_0" index="0" speed="13.89" length="7.64" shape="112.89,65.45 112.55,63.38 112.40,61.65 112.48,59.93 112.85,57.88"/>
+        <lane id=":J1_1_1" index="1" speed="13.89" length="7.64" shape="116.04,64.91 115.75,62.84 115.68,61.11 115.84,59.39 116.25,57.34"/>
     </edge>
     <edge id=":J3_0" function="internal">
-        <lane id=":J3_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.88" length="3.93" shape="148.44,78.27 147.28,78.14 146.47,78.08 145.68,78.17 144.55,78.45"/>
+        <lane id=":J3_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.86" length="3.92" shape="148.44,78.27 147.37,78.16 146.48,78.13 145.60,78.21 144.55,78.45"/>
     </edge>
     <edge id=":J3_1" function="internal">
-        <lane id=":J3_1_0" index="0" speed="8.36" length="4.94" shape="147.27,73.89 144.55,78.45"/>
+        <lane id=":J3_1_0" index="0" speed="8.36" length="4.94" shape="147.27,73.89 146.85,74.61 145.92,76.17 144.98,77.73 144.55,78.45"/>
         <lane id=":J3_1_1" index="1" speed="7.80" length="4.94" shape="145.29,71.09 143.68,75.37"/>
     </edge>
     <edge id=":J4_0" function="internal">
-        <lane id=":J4_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.95" length="6.94" shape="153.53,51.41 152.22,52.61 151.39,54.02 151.02,55.65 151.13,57.50"/>
-        <lane id=":J4_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.55" length="10.87" shape="151.73,48.77 149.70,50.63 148.41,52.85 147.85,55.42 148.03,58.34"/>
+        <lane id=":J4_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.99" length="7.04" shape="153.53,51.41 152.07,52.67 151.23,54.00 150.95,55.56 151.13,57.50"/>
+        <lane id=":J4_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.61" length="11.03" shape="151.73,48.77 149.44,50.74 148.16,52.83 147.74,55.28 148.03,58.34"/>
     </edge>
     <edge id=":J4_2" function="internal">
-        <lane id=":J4_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.15" length="7.30" shape="141.29,44.13 142.96,44.81 144.66,44.94 146.40,44.53 148.17,43.57"/>
-        <lane id=":J4_2_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.98" length="9.28" shape="141.29,44.13 144.23,45.63 146.65,46.48 148.57,46.68 149.98,46.21"/>
+        <lane id=":J4_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.19" length="7.41" shape="141.29,44.13 143.14,44.94 144.77,45.09 146.39,44.62 148.17,43.57"/>
+        <lane id=":J4_2_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.03" length="9.39" shape="141.29,44.13 143.85,45.55 146.12,46.54 148.15,46.85 149.98,46.21"/>
     </edge>
     <edge id=":J4_4" function="internal">
-        <lane id=":J4_4_0" index="0" speed="12.59" length="15.88" shape="141.29,44.13 145.03,46.76 147.91,49.86 149.95,53.44 151.13,57.50"/>
-        <lane id=":J4_4_1" index="1" speed="11.65" length="15.88" shape="139.70,46.90 142.85,49.13 145.29,51.78 147.02,54.85 148.03,58.34"/>
+        <lane id=":J4_4_0" index="0" speed="12.66" length="16.05" shape="141.29,44.13 145.31,46.74 148.10,49.50 149.95,52.91 151.13,57.50"/>
+        <lane id=":J4_4_1" index="1" speed="11.71" length="16.05" shape="139.70,46.90 143.11,49.14 145.47,51.49 147.03,54.42 148.03,58.34"/>
     </edge>
     <edge id=":J5_0" function="internal">
-        <lane id=":J5_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.50" length="8.99" shape="116.69,42.10 118.46,43.83 120.35,44.57 122.37,44.34 124.51,43.14"/>
-        <lane id=":J5_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="9.60" length="13.09" shape="114.16,44.06 115.96,45.50 118.63,46.30 122.18,46.45 126.59,45.95"/>
+        <lane id=":J5_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.52" length="9.06" shape="116.69,42.10 118.48,43.88 120.34,44.64 122.34,44.40 124.51,43.14"/>
+        <lane id=":J5_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="9.66" length="13.27" shape="114.16,44.06 116.45,45.98 119.26,46.69 122.63,46.56 126.59,45.95"/>
     </edge>
     <edge id=":J5_2" function="internal">
-        <lane id=":J5_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="9.51" length="9.66" shape="113.46,55.17 113.79,52.63 113.59,50.26 112.87,48.05 111.62,46.01"/>
+        <lane id=":J5_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="9.56" length="9.76" shape="113.46,55.17 113.90,52.51 113.81,50.31 113.09,48.25 111.62,46.01"/>
     </edge>
     <edge id=":J5_3" function="internal">
-        <lane id=":J5_3_0" index="0" speed="13.89" length="16.26" shape="113.46,55.17 115.03,50.63 117.23,48.03 120.30,46.00 124.51,43.14"/>
-        <lane id=":J5_3_1" index="1" speed="9.86" length="16.26" shape="116.46,56.41 117.86,52.34 120.02,49.25 122.93,47.11 126.59,45.95"/>
+        <lane id=":J5_3_0" index="0" speed="13.89" length="16.27" shape="113.46,55.17 114.99,51.26 117.41,48.42 120.62,45.96 124.51,43.14"/>
+        <lane id=":J5_3_1" index="1" speed="9.93" length="16.27" shape="116.46,56.41 117.75,52.18 119.64,49.15 122.47,47.13 126.59,45.95"/>
     </edge>
     <edge id=":J6_0" function="internal">
-        <lane id=":J6_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.18" length="6.17" shape="131.87,81.22 130.64,81.43 129.43,82.08 128.23,83.17 127.05,84.69"/>
-        <lane id=":J6_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.03" length="7.85" shape="131.87,81.22 129.03,81.31 126.84,81.62 125.30,82.15 124.40,82.90"/>
+        <lane id=":J6_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.24" length="6.26" shape="131.87,81.22 130.28,81.45 129.09,82.12 128.08,83.22 127.05,84.69"/>
+        <lane id=":J6_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.06" length="7.92" shape="131.87,81.22 129.41,81.23 127.28,81.39 125.58,81.89 124.40,82.90"/>
     </edge>
     <edge id=":J6_2" function="internal">
-        <lane id=":J6_2_0" index="0" speed="13.89" length="14.22" shape="131.87,81.22 127.70,80.88 124.95,79.91 122.37,78.29 118.71,76.01"/>
-        <lane id=":J6_2_1" index="1" speed="13.89" length="14.22" shape="133.11,78.03 129.06,77.73 126.37,76.88 123.84,75.39 120.29,73.23"/>
+        <lane id=":J6_2_0" index="0" speed="13.89" length="14.15" shape="131.87,81.22 128.01,80.81 124.99,79.71 122.12,78.07 118.71,76.01"/>
+        <lane id=":J6_2_1" index="1" speed="13.89" length="14.15" shape="133.11,78.03 129.36,77.67 126.41,76.69 123.60,75.18 120.29,73.23"/>
     </edge>
     <edge id=":J6_4" function="internal">
-        <lane id=":J6_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="4.74" length="4.30" shape="119.63,79.67 120.08,78.55 120.07,77.56 119.62,76.72 118.71,76.01"/>
-        <lane id=":J6_4_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.71" length="9.67" shape="122.29,81.47 123.30,78.93 123.31,76.71 122.30,74.81 120.29,73.23"/>
+        <lane id=":J6_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="4.76" length="4.33" shape="119.63,79.67 120.10,78.54 120.11,77.57 119.65,76.73 118.71,76.01"/>
+        <lane id=":J6_4_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="6.74" length="9.74" shape="122.29,81.47 123.34,78.92 123.39,76.73 122.39,74.85 120.29,73.23"/>
     </edge>
     <edge id=":cluster_317837289_3566825590_0" function="internal">
         <lane id=":cluster_317837289_3566825590_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="4.67" shape="195.60,-1.07 197.00,-1.42 197.86,-1.18 198.19,-0.35 197.97,1.08"/>

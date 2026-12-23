@@ -1,0 +1,9 @@
+ Retrying in 1 seconds
+routing mode 0 [('1fi', '1si', '2o')]
+routing mode 1 [('1fi', '1si', '2o')]
+routing mode 2 [('1fi', '1o', '2o')]
+routing mode 3 [('1fi', '1si', '2o')]
+routing mode 4: Routing mode 4 is not supported by the intermodal router.
+routing mode 8: Routing mode 8 is not supported by the intermodal router.
+routing mode 9: Routing mode 9 is not supported by the intermodal router.
+routing mode -1: Routing mode -1 is not supported by the intermodal router.
