@@ -6,6 +6,7 @@ SUMO_BIN=$(cd "$(dirname "$0")/../../bin" && pwd)
 export PATH=/opt/X11/bin:$PATH
 export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
 echo "=== variant $variant"
+sw_vers | tr "\n" " "; defaults read /Applications/Utilities/XQuartz.app/Contents/Info CFBundleShortVersionString
 
 # clean slate
 for n in xinit startx X11.bin Xquartz Xvfb; do pkill -x $n; done; sleep 3; rm -f /tmp/.X11-unix/X*
@@ -80,6 +81,10 @@ case $variant in
     *) echo "unknown variant"; exit 2 ;;
 esac
 
+if [ "$D" = ":0" ] && ! wait_display :0; then
+    L=$(launchctl getenv DISPLAY)
+    [ -n "$L" ] && wait_display "$L" && D=$L
+fi
 if ! wait_display "$D"; then
     echo "display $D never came up"
     cat xquartz.log xvfb.log 2>/dev/null
@@ -88,12 +93,7 @@ if ! wait_display "$D"; then
 fi
 export DISPLAY=$D
 echo "display $D is up"
-xdpyinfo | grep -i -E "GLX|version number"
 export LIBGL_DEBUG=verbose
-glxinfo -B 2>&1 | grep -v 'unknown fbconfig' | head -30
-rc=$?
-diag
-
 # the real test: does sumo-gui start with an OpenGL visual?
 mkdir -p probe && cd probe
 "$SUMO_BIN/netgenerate" --grid --grid.number 2 -o net.net.xml
@@ -101,4 +101,14 @@ mkdir -p probe && cd probe
 gui=$!
 for i in $(seq 60); do kill -0 $gui 2>/dev/null || break; sleep 1; done
 if kill -0 $gui 2>/dev/null; then echo "sumo-gui still running after 60s (probably OK, GUI is up)"; kill $gui; else wait $gui; echo "sumo-gui exit code $?"; fi
-pgrep -fl -i "xquartz|xvfb" || echo "X process gone after sumo-gui"
+pgrep -fl -i "xquartz|xvfb|X11.bin" || echo "X process gone after sumo-gui"
+cd ..
+echo "--- glxinfo (after sumo-gui)"
+xdpyinfo | grep -i -E "GLX|version number"
+export LIBGL_DEBUG=verbose
+glxinfo -B 2>&1 | grep -v 'unknown fbconfig' | head -30
+sleep 2
+pgrep -fl -i "xquartz|xvfb|X11.bin" || echo "X process gone after glxinfo"
+diag
+f=$(ls -t ~/Library/Logs/DiagnosticReports/X11.bin*.ips 2>/dev/null | head -1)
+[ -n "$f" ] && { echo "--- crash report $f"; head -c 6000 "$f"; }
