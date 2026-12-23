@@ -734,6 +734,9 @@ void
 MSTransportable::loadState(const SUMOSAXAttributes& attrs) {
     if (attrs.hasAttribute(SUMO_ATTR_TRIPINFO)) {
         myTripinfoSelection = attrs.getBool(SUMO_ATTR_TRIPINFO);
+    } else {
+        // Older checkpoints and default-selection checkpoints report every person.
+        myTripinfoSelection.reset();
     }
     std::istringstream iss(attrs.getString(SUMO_ATTR_STATE));
     double step;
