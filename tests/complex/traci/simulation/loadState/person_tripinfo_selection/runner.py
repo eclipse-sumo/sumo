@@ -58,3 +58,14 @@ print("Before loading", ids(tripinfo, "personinfo"))
 traci.start(base + ["--load-state", "snapshot.xml", "--person-device.tripinfo.probability", "0"])
 finish()
 print("After loading", ids(tripinfo, "personinfo"))
+
+
+traci.start(base + routes + ["--save-state.transportables"])
+traci.simulationStep(1)
+traci.simulation.saveState("default-snapshot.xml")
+finish()
+print("Default before loading", ids(tripinfo, "personinfo"))
+
+traci.start(base + ["--load-state", "default-snapshot.xml", "--person-device.tripinfo.probability", "0"])
+finish()
+print("Default after loading", ids(tripinfo, "personinfo"))
