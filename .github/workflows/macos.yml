@@ -113,8 +113,9 @@ jobs:
       run: |
         sysctl -n hw.ncpu
         sysctl machdep.cpu.brand_string hw.physicalcpu hw.logicalcpu hw.cpufrequency kern.hv_vmm_present 2>/dev/null
-        export PATH=/opt/X11/bin:PATH
+        export PATH=/opt/X11/bin:$PATH
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
+        echo $PATH
         python3 -m venv testenv
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
