@@ -1,6 +1,9 @@
 # Tests the gui API
 gui
 
+# Test viewport zoom and aspect ratio changes
+viewport_zoom
+
 # Tests adding polygon dynamics with gui enabled
 polygon_dynamics_gui
 
@@ -9,3 +12,9 @@ polygon_dynamics_remove
 
 # Test for many screenshots
 b50
+
+# Color vehicles by time and distance since departure
+vehicle_trip_colors
+
+# Draw POI and polygon names independently from IDs
+shape_names

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-10T08:26:49.388950+01:00 by Eclipse SUMO netconvert v1_26_0+0486-49ec0de4dff
+<!-- generated on 2026-12-22T20:27:24.399484+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -45,7 +45,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="highway.tertiary" priority="10" numLanes="1" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0" sidewalkWidth="3.00"/>
 
     <edge id=":1877290319_0" function="internal">
-        <lane id=":1877290319_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.70" length="15.61" shape="10.31,3.48 12.44,7.91 12.18,10.62 9.51,11.61 4.45,10.88"/>
+        <lane id=":1877290319_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.97" length="12.06" shape="10.31,3.48 11.09,6.44 10.07,9.08 7.71,10.78 4.45,10.88"/>
     </edge>
 
     <edge id="-177272023" from="1877289102" to="1877290319" name="Rue de l&amp;apos;Amiral de Ruyter" priority="10" type="highway.tertiary" spreadType="roadCenter" shape="0.00,9.74 6.23,11.33 9.30,12.68 11.48,13.91 27.15,26.05 30.61,28.58 33.91,30.89 37.94,33.50 50.32,41.13">

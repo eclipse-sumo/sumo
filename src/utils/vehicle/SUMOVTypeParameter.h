@@ -30,6 +30,7 @@
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/LinearApproxHelpers.h>
 #include <utils/distribution/Distribution_Parameterized.h>
+#include "SUMOVehicleParameter.h"
 
 // ===========================================================================
 // class declarations
@@ -275,6 +276,9 @@ public:
 
     /// @brief The vehicle type's id
     std::string id;
+
+    /// @brief Default departure and arrival parameters for vehicles of this type
+    SUMOVehicleParameter defaultVehicleParameters;
 
     /// @brief The physical vehicle length
     double length;

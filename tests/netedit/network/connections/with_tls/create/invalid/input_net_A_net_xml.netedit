@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-01-10 11:21:32 by Eclipse SUMO netedit Version v1_21_0+1795-43a3ca5d6da
+<!-- generated on 2026-12-22T21:03:52.146658+01:00 by Eclipse SUMO netedit v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,52 +14,46 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
-        <additional-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\input_additionals_A.add.xml"/>
-        <route-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\input_routes_A.rou.xml"/>
-        <data-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\input_datas_A.dat.xml"/>
-        <meandata-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\input_meandatas_A.add.xml"/>
-        <sumo-net-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\input_net_A.net.xml"/>
+        <sumocfg-file value="sumo.sumocfg"/>
+        <additional-files value="input_additionals_A.add.xml"/>
+        <route-files value="input_routes_A.rou.xml"/>
+        <data-files value="input_datas_A.dat.xml"/>
+        <meandata-files value="input_meandatas_A.add.xml"/>
+        <sumo-net-file value="input_net_A.net.xml"/>
     </input>
 
     <output>
         <write-license value="true"/>
-        <output-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\input_net_A.net.xml"/>
+        <output-file value="input_net_A.net.xml"/>
     </output>
 
     <processing>
         <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <netedit>
         <ignore-supermode-question value="true"/>
         <force-saving value="true"/>
     </netedit>
 
-    <visualisation>
-        <gui-settings-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\gui-settings.xml"/>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
         <window-size value="1280, 720"/>
         <window-pos value="50,50"/>
         <gui-testing value="true"/>
-        <gui-testing.setting-output value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\guisettingsoutput.xml"/>
-    </visualisation>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
 
     <report>
         <no-warnings value="true"/>
-        <error-log value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.10Jan111940.7884\netedit.gui\network\connections\with_tls\create\invalid\log.txt"/>
+        <error-log value="log.txt"/>
     </report>
 
 </neteditConfiguration>
@@ -79,7 +73,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":Junction5_2_0" index="0" allow="ship" speed="13.89" length="14.00" width="3.00" shape="1.50,-7.00 1.50,7.00"/>
     </edge>
     <edge id=":Junction5_3" function="internal">
-        <lane id=":Junction5_3_0" index="0" disallow="all" speed="6.43" length="8.87" width="3.00" shape="-7.00,-1.50 -4.59,-1.84 -2.88,-2.87 -1.84,-4.59 -1.50,-7.00"/>
+        <lane id=":Junction5_3_0" index="0" disallow="all" speed="6.45" length="8.93" width="3.00" shape="-7.00,-1.50 -4.54,-1.83 -2.83,-2.83 -1.83,-4.54 -1.50,-7.00"/>
     </edge>
     <edge id=":Junction5_4" function="internal">
         <lane id=":Junction5_4_0" index="0" allow="bus" speed="13.89" length="14.00" width="3.00" shape="-7.00,-1.50 7.00,-1.50"/>

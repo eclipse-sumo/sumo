@@ -24,15 +24,16 @@
 #include <string>
 #include <algorithm>
 #include <utils/foxtools/fxheader.h>
-// fx3d includes windows.h so we need to guard against macro pollution
+// Load the OpenGL declarations before FOX supplies its fallback macros.
+#include <utils/gui/globjects/GLIncludes.h>
 #include <fx3d.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/foxtools/MFXImageHelper.h>
-#include <utils/foxtools/MFXLinkLabel.h>
-#include <utils/foxtools/MFXStaticToolTip.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXStaticToolTip.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/images/GUITexturesHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -40,6 +41,7 @@
 #include <regex>
 #include "GUIMainWindow.h"
 #include "GUIGlChildWindow.h"
+#include "GUINewsFeed.h"
 #include "GUISUMOAbstractView.h"
 
 
@@ -90,6 +92,7 @@ GUIMainWindow::GUIMainWindow(FXApp* app) :
 
 
 GUIMainWindow::~GUIMainWindow() {
+    delete myNewsFeed;
     delete myStaticTooltipMenu;
     delete myStaticTooltipView;
     delete myNormalFont;
@@ -100,6 +103,29 @@ GUIMainWindow::~GUIMainWindow() {
     delete myLeftDock;
     delete myRightDock;
     myInstance = nullptr;
+}
+
+
+void
+GUIMainWindow::checkNews() {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (oc.exists("gui-testing") && oc.getBool("gui-testing")) {
+        return;
+    }
+    if (myNewsFeed == nullptr) {
+        myNewsFeed = new GUINewsFeed(getApp(), this, myStatusbar);
+    }
+    myNewsFeed->startCheck();
+}
+
+
+long
+GUIMainWindow::onCmdNews(FXObject*, FXSelector, void*) {
+    if (myNewsFeed == nullptr) {
+        myNewsFeed = new GUINewsFeed(getApp(), this, myStatusbar);
+    }
+    myNewsFeed->showLatest();
+    return 1;
 }
 
 

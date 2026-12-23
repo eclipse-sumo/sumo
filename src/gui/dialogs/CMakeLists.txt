@@ -11,8 +11,11 @@ set(gui_dialogs_STAT_SRCS
    GUIDialog_HallOfFame.h
    GUIDialog_GLObjChooser.cpp
    GUIDialog_GLObjChooser.h
+   GUIDialog_VehicleStops.cpp
+   GUIDialog_VehicleStops.h
 )
 
 add_library(gui_dialogs STATIC ${gui_dialogs_STAT_SRCS})
 set_property(TARGET gui_dialogs PROPERTY PROJECT_LABEL "z_gui_dialogs")
+target_link_libraries(gui_dialogs PUBLIC gui utils_common utils_foxtools utils_gui utils_options)
 add_dependencies(gui_dialogs generate-version-h)
