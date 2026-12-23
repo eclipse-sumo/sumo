@@ -5,9 +5,6 @@ on:
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
       - '**/*.md'
-      - 'src/gui*/**'
-      - 'src/netedit/**'
-      - 'tests/netedit/**'
     branches:  # other branches are built via their pull request
       - main
     tags:
