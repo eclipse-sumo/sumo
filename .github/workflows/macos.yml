@@ -91,26 +91,6 @@ jobs:
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         cmake --build sumo/cmake-build --target examples
 
-    - name: X probe open-default
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh open-default
-
-    - name: X probe open-indirect
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh open-indirect
-
-    - name: X probe open-softpipe
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh open-softpipe
-
-    - name: X probe open-applegl
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh open-applegl
-
-    - name: X probe xquartz-direct
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh xquartz-direct
-
     - name: Creating macOS installer pkg
       if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
       run: |
@@ -129,24 +109,31 @@ jobs:
         name: ${{ matrix.os }}-installer-unsigned
         path: installer/sumo*.pkg
 
+    - name: Starting XQuartz
+      run: |
+        # indirect GLX is the only mode that works on the headless runner (direct rendering fails with GLXBadFBConfig)
+        defaults write org.xquartz.X11 enable_iglx -bool true
+        open -a XQuartz
+        for i in $(seq 60); do /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1 && break; sleep 1; done
+        /opt/X11/bin/xdpyinfo -display :0 | head -3
+        echo "DISPLAY=:0" >> "$GITHUB_ENV"
+        echo "LIBGL_ALWAYS_INDIRECT=1" >> "$GITHUB_ENV"
+        echo "/opt/X11/bin" >> "$GITHUB_PATH"
+
+    - name: Running GUI tests
+      run: |
+        export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
+        python3 -m venv testenv
+        source testenv/bin/activate
+        python -m pip install texttest -r sumo/tools/req_ci.txt
+        sumo/tests/runTests.sh -b ci -v ci -a sumo.gui,netedit.internal -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+
     - name: Running texttest
       if: false
       run: |
         sysctl -n hw.ncpu
         sysctl machdep.cpu.brand_string hw.physicalcpu hw.logicalcpu hw.cpufrequency kern.hv_vmm_present 2>/dev/null
-        export PATH=/opt/X11/bin:$PATH
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
-        echo $PATH
-        export GALLIUM_DRIVER=softpipe
-        export LIBGL_ALWAYS_INDIRECT=1
-        defaults write org.xquartz.X11 enable_iglx -bool true
-        open -a XQuartz
-        sleep 10
-        export DISPLAY=:0
-        for i in $(seq 60); do /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1 && break; sleep 1; done
-        pgrep -fl -i xquartz || echo "no xquartz process"
-        ls -la /tmp/.X11-unix/ 2>&1
-        launchctl getenv DISPLAY
         python3 -m venv testenv
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
@@ -163,11 +150,11 @@ jobs:
         sumo/tests/runTests.sh -b ci -v ci -a $APPS "${TEXTTEST_FILTER[@]}"
 
     - name: Compressing test results
-      if: false
+      if: failure()
       run: 7z a -bso0 -bsp0 texttesttmp-${{ matrix.os }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
-      if: false
+      if: failure()
       uses: actions/upload-artifact@v7
       with:
         path: texttesttmp-${{ matrix.os }}.zip
