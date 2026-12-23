@@ -63,7 +63,7 @@ MARKER_STYLES = {
     "signal":             ("255,255,128", 1,   10.4),
     "trackCircuitBorder": ("128,255,128", 1.5, 10.35),
     "trainDetector":      ("255,128,0",   2,   10.3),
-    "stopPost":           ("120,25,255",  2.25,10.2),
+    "stopPost":           ("120,25,255",  2.25, 10.2),
     "balise":             ("128,128,255", 2.5, 10.1),
     "derailer":           ("255,0,0",     3,   10.0),
 
@@ -1691,6 +1691,7 @@ def getStopPositions(options, track, direction, endPos):
     else:
         return track.length - endPos + shift
 
+
 def writeLineTAZs(options, origTrack):
     lines = defaultdict(set)
     for infile in options.infile:
@@ -1716,6 +1717,7 @@ def writeLineTAZs(options, origTrack):
                 fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
                            (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
         fout.write("</additional>\n")
+
 
 def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
     networkEdges = {edge.id for edge in parse(options.net, "edge")}
