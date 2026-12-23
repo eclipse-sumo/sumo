@@ -1,0 +1,5 @@
+onlyDirect=False
+ lanes: ['WC_0', ':C_0_0']
+ connections: ['WC_0', ':C_0_0']
+onlyDirect=True
+ lanes: [':C_0_0']
