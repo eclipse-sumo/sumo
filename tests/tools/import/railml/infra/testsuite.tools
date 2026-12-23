@@ -105,6 +105,9 @@ simple_slip_at_end
 # see #20771
 positive_begin
 
+# abstract layout of several input files
+abstract_two_files
+
 # the speed at the start of a track is taken from the preceding track
 speed_inherit
 
@@ -126,6 +129,9 @@ speed_inherit_end
 # kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
 mileage_stops
 
+# select one abstract infrastructure visualization
+visualizations
+
 # OCP track references become traffic assignment zones
 ocp_taz
 
@@ -137,3 +143,6 @@ speed_changes_disabled
 
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
+
+# A geographic level crossing can share an elevated split with another track
+geo_level_crossing_shared_split

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-18T14:34:13.443364+01:00 by Eclipse SUMO netconvert v1_24_0+0880-a00ea00ce9e
+<!-- generated on 2026-12-22T20:27:31.317390+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -26,19 +26,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <railway>
         <railway.topology.direction-priority value="true"/>
@@ -75,7 +68,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ11_1_0" index="0" allow="rail" speed="27.78" length="0.26" shape="208.71,-66.55 208.97,-66.55"/>
     </edge>
     <edge id=":gneJ14_0" function="internal">
-        <lane id=":gneJ14_0_0" index="0" allow="rail" speed="27.78" length="0.95" shape="-7.99,-34.60 -8.22,-34.45 -8.40,-34.37 -8.59,-34.34 -8.87,-34.33"/>
+        <lane id=":gneJ14_0_0" index="0" allow="rail" speed="27.78" length="0.94" shape="-7.99,-34.60 -8.21,-34.46 -8.41,-34.38 -8.62,-34.34 -8.87,-34.33"/>
     </edge>
     <edge id=":gneJ19_0" function="internal">
         <lane id=":gneJ19_0_0" index="0" allow="rail" speed="27.78" length="0.30" shape="40.02,-152.46 40.32,-152.46"/>
@@ -84,28 +77,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ2_0_0" index="0" allow="rail" speed="27.78" length="8.16" shape="128.38,53.32 120.22,53.22"/>
     </edge>
     <edge id=":gneJ2_1" function="internal" bidi=":gneJ2_2">
-        <lane id=":gneJ2_1_0" index="0" allow="rail" speed="27.78" length="8.10" shape="128.38,53.32 126.10,53.06 124.66,52.31 123.38,51.10 121.60,49.45"/>
+        <lane id=":gneJ2_1_0" index="0" allow="rail" speed="27.78" length="8.01" shape="128.38,53.32 126.38,53.01 124.80,52.18 123.32,50.95 121.60,49.45"/>
     </edge>
     <edge id=":gneJ2_2" function="internal" bidi=":gneJ2_1">
-        <lane id=":gneJ2_2_0" index="0" allow="rail" speed="27.78" length="8.10" shape="121.60,49.45 123.38,51.10 124.66,52.31 126.10,53.06 128.38,53.32"/>
+        <lane id=":gneJ2_2_0" index="0" allow="rail" speed="27.78" length="8.01" shape="121.60,49.45 123.32,50.95 124.80,52.18 126.38,53.01 128.38,53.32"/>
     </edge>
     <edge id=":gneJ2_3" function="internal" bidi=":gneJ2_0">
         <lane id=":gneJ2_3_0" index="0" allow="rail" speed="27.78" length="8.16" shape="120.22,53.22 128.38,53.32"/>
     </edge>
     <edge id=":gneJ20_0" function="internal" bidi=":gneJ20_2">
-        <lane id=":gneJ20_0_0" index="0" allow="rail" speed="27.78" length="8.20" shape="140.01,-152.45 137.69,-152.21 136.22,-151.48 134.90,-150.29 133.05,-148.68"/>
+        <lane id=":gneJ20_0_0" index="0" allow="rail" speed="27.78" length="8.12" shape="140.01,-152.45 137.96,-152.16 136.35,-151.35 134.83,-150.15 133.05,-148.68"/>
     </edge>
     <edge id=":gneJ20_1" function="internal">
         <lane id=":gneJ20_1_0" index="0" allow="rail" speed="27.78" length="8.25" shape="131.76,-152.46 140.01,-152.45"/>
     </edge>
     <edge id=":gneJ20_2" function="internal" bidi=":gneJ20_0">
-        <lane id=":gneJ20_2_0" index="0" allow="rail" speed="27.78" length="8.20" shape="133.05,-148.68 134.90,-150.29 136.22,-151.48 137.69,-152.21 140.01,-152.45"/>
+        <lane id=":gneJ20_2_0" index="0" allow="rail" speed="27.78" length="8.12" shape="133.05,-148.68 134.83,-150.15 136.35,-151.35 137.96,-152.16 140.01,-152.45"/>
     </edge>
     <edge id=":gneJ22_0" function="internal" bidi=":gneJ22_1">
-        <lane id=":gneJ22_0_0" index="0" allow="rail" speed="27.78" length="1.06" shape="86.02,-112.44 85.77,-112.26 85.57,-112.16 85.36,-112.12 85.05,-112.11"/>
+        <lane id=":gneJ22_0_0" index="0" allow="rail" speed="27.78" length="1.06" shape="86.02,-112.44 85.78,-112.28 85.57,-112.18 85.33,-112.12 85.05,-112.11"/>
     </edge>
     <edge id=":gneJ22_1" function="internal" bidi=":gneJ22_0">
-        <lane id=":gneJ22_1_0" index="0" allow="rail" speed="27.78" length="1.06" shape="85.05,-112.11 85.36,-112.12 85.57,-112.16 85.77,-112.26 86.02,-112.44"/>
+        <lane id=":gneJ22_1_0" index="0" allow="rail" speed="27.78" length="1.06" shape="85.05,-112.11 85.33,-112.12 85.57,-112.18 85.78,-112.28 86.02,-112.44"/>
     </edge>
     <edge id=":gneJ23_0" function="internal" bidi=":gneJ23_1">
         <lane id=":gneJ23_0_0" index="0" allow="rail" speed="27.78" length="0.30" shape="-6.71,-112.11 -7.01,-112.11"/>
@@ -120,7 +113,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ3_1_0" index="0" allow="rail" speed="27.78" length="10.67" shape="189.22,53.69 199.89,53.77"/>
     </edge>
     <edge id=":gneJ3_2" function="internal">
-        <lane id=":gneJ3_2_0" index="0" allow="rail" speed="27.78" length="10.70" shape="190.00,57.37 192.77,55.93 194.78,54.77 196.88,54.01 199.89,53.77"/>
+        <lane id=":gneJ3_2_0" index="0" allow="rail" speed="27.78" length="10.66" shape="190.00,57.37 192.63,56.03 194.79,54.86 197.03,54.04 199.89,53.77"/>
     </edge>
     <edge id=":gneJ31_0" function="internal">
         <lane id=":gneJ31_0_0" index="0" allow="rail" speed="27.78" length="0.30" shape="30.95,-267.85 31.25,-267.85"/>
@@ -132,34 +125,34 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ36_0_0" index="0" allow="rail" speed="27.78" length="0.30" shape="366.36,-262.26 366.66,-262.26"/>
     </edge>
     <edge id=":gneJ4_0" function="internal" bidi=":gneJ4_1">
-        <lane id=":gneJ4_0_0" index="0" allow="rail" speed="27.78" length="1.04" shape="76.21,12.29 75.97,12.10 75.78,11.99 75.57,11.95 75.27,11.93"/>
+        <lane id=":gneJ4_0_0" index="0" allow="rail" speed="27.78" length="1.03" shape="76.21,12.29 75.98,12.12 75.78,12.01 75.55,11.95 75.27,11.93"/>
     </edge>
     <edge id=":gneJ4_1" function="internal" bidi=":gneJ4_0">
-        <lane id=":gneJ4_1_0" index="0" allow="rail" speed="27.78" length="1.04" shape="75.27,11.93 75.57,11.95 75.78,11.99 75.97,12.10 76.21,12.29"/>
+        <lane id=":gneJ4_1_0" index="0" allow="rail" speed="27.78" length="1.03" shape="75.27,11.93 75.55,11.95 75.78,12.01 75.98,12.12 76.21,12.29"/>
     </edge>
     <edge id=":gneJ5_0" function="internal" bidi=":gneJ5_2">
-        <lane id=":gneJ5_0_0" index="0" allow="rail" speed="27.78" length="10.62" shape="-12.84,7.84 -15.84,8.00 -17.91,8.73 -19.89,9.90 -22.64,11.36"/>
+        <lane id=":gneJ5_0_0" index="0" allow="rail" speed="27.78" length="10.58" shape="-12.84,7.84 -15.68,8.04 -17.90,8.84 -20.04,10.01 -22.64,11.36"/>
     </edge>
     <edge id=":gneJ5_1" function="internal">
         <lane id=":gneJ5_1_0" index="0" allow="rail" speed="27.78" length="10.59" shape="-23.43,7.67 -12.84,7.84"/>
     </edge>
     <edge id=":gneJ5_2" function="internal" bidi=":gneJ5_0">
-        <lane id=":gneJ5_2_0" index="0" allow="rail" speed="27.78" length="10.62" shape="-22.64,11.36 -19.89,9.90 -17.91,8.73 -15.84,8.00 -12.84,7.84"/>
+        <lane id=":gneJ5_2_0" index="0" allow="rail" speed="27.78" length="10.58" shape="-22.64,11.36 -20.04,10.01 -17.90,8.84 -15.68,8.04 -12.84,7.84"/>
     </edge>
     <edge id=":gneJ6_0" function="internal" bidi=":gneJ6_3">
-        <lane id=":gneJ6_0_0" index="0" allow="rail" speed="27.78" length="8.27" shape="263.54,57.07 261.27,56.11 259.71,55.40 258.10,54.95 255.68,54.76"/>
+        <lane id=":gneJ6_0_0" index="0" allow="rail" speed="27.78" length="8.25" shape="263.54,57.07 261.44,56.21 259.70,55.49 257.91,54.98 255.68,54.76"/>
     </edge>
     <edge id=":gneJ6_1" function="internal" bidi=":gneJ6_2">
-        <lane id=":gneJ6_1_0" index="0" allow="rail" speed="27.78" length="8.27" shape="263.73,53.12 261.38,53.83 259.76,54.36 258.12,54.68 255.68,54.76"/>
+        <lane id=":gneJ6_1_0" index="0" allow="rail" speed="27.78" length="8.26" shape="263.73,53.12 261.56,53.76 259.76,54.29 257.93,54.65 255.68,54.76"/>
     </edge>
     <edge id=":gneJ6_2" function="internal" bidi=":gneJ6_1">
-        <lane id=":gneJ6_2_0" index="0" allow="rail" speed="27.78" length="8.27" shape="255.68,54.76 258.12,54.68 259.76,54.36 261.38,53.83 263.73,53.12"/>
+        <lane id=":gneJ6_2_0" index="0" allow="rail" speed="27.78" length="8.26" shape="255.68,54.76 257.93,54.65 259.76,54.29 261.56,53.76 263.73,53.12"/>
     </edge>
     <edge id=":gneJ6_3" function="internal" bidi=":gneJ6_0">
-        <lane id=":gneJ6_3_0" index="0" allow="rail" speed="27.78" length="8.27" shape="255.68,54.76 258.10,54.95 259.71,55.40 261.27,56.11 263.54,57.07"/>
+        <lane id=":gneJ6_3_0" index="0" allow="rail" speed="27.78" length="8.25" shape="255.68,54.76 257.91,54.98 259.70,55.49 261.44,56.21 263.54,57.07"/>
     </edge>
     <edge id=":gneJ9_0" function="internal">
-        <lane id=":gneJ9_0_0" index="0" allow="rail" speed="27.78" length="8.68" shape="44.23,-67.71 41.76,-67.46 40.18,-66.73 38.72,-65.57 36.64,-64.01"/>
+        <lane id=":gneJ9_0_0" index="0" allow="rail" speed="27.78" length="8.62" shape="44.23,-67.71 41.96,-67.41 40.23,-66.61 38.60,-65.43 36.64,-64.01"/>
     </edge>
     <edge id=":gneJ9_1" function="internal">
         <lane id=":gneJ9_1_0" index="0" allow="rail" speed="27.78" length="8.69" shape="35.54,-67.79 44.23,-67.71"/>

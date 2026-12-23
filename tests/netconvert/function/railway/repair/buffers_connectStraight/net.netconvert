@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:55 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:31.152755+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,19 +27,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <railway>
         <railway.topology.repair value="true"/>
@@ -62,10 +55,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ39_0_0" index="0" allow="rail" speed="27.78" length="14.48" shape="33.45,-352.13 18.97,-352.03"/>
     </edge>
     <edge id=":gneJ39_1" function="internal" bidi=":gneJ39_2">
-        <lane id=":gneJ39_1_0" index="0" allow="rail" speed="27.78" length="14.48" shape="32.92,-355.68 29.42,-354.50 26.02,-353.30 22.59,-352.39 18.97,-352.03"/>
+        <lane id=":gneJ39_1_0" index="0" allow="rail" speed="27.78" length="14.51" shape="32.92,-355.68 29.15,-354.37 26.05,-353.19 22.90,-352.34 18.97,-352.03"/>
     </edge>
     <edge id=":gneJ39_2" function="internal" bidi=":gneJ39_1">
-        <lane id=":gneJ39_2_0" index="0" allow="rail" speed="27.78" length="14.48" shape="18.97,-352.03 22.59,-352.39 26.02,-353.30 29.42,-354.50 32.92,-355.68"/>
+        <lane id=":gneJ39_2_0" index="0" allow="rail" speed="27.78" length="14.51" shape="18.97,-352.03 22.90,-352.34 26.05,-353.19 29.15,-354.37 32.92,-355.68"/>
     </edge>
     <edge id=":gneJ39_3" function="internal" bidi=":gneJ39_0">
         <lane id=":gneJ39_3_0" index="0" allow="rail" speed="27.78" length="14.48" shape="18.97,-352.03 33.45,-352.13"/>
