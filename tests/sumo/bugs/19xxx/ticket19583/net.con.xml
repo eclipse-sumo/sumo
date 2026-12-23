@@ -1,7 +1,0 @@
-<connections>
-    <connection from="westApproach" fromLane="0" to="westIn" toLane="0"/>
-    <connection from="westApproach" fromLane="1" to="westIn" toLane="1"/>
-    <connection from="northIn" fromLane="0" to="eastOut" toLane="0"/>
-    <connection from="westIn" fromLane="0" to="eastOut" toLane="0"/>
-    <connection from="westIn" fromLane="1" to="eastOut" toLane="0" allow="bus"/>
-</connections>
