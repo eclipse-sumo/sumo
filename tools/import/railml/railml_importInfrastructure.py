@@ -63,7 +63,7 @@ MARKER_STYLES = {
     "signal":             ("255,255,128", 1,   10.4),
     "trackCircuitBorder": ("128,255,128", 1.5, 10.35),
     "trainDetector":      ("255,128,0",   2,   10.3),
-    "stopPost":           ("120,25,255",  2.25,10.2),
+    "stopPost":           ("120,25,255",  2.25, 10.2),
     "balise":             ("128,128,255", 2.5, 10.1),
     "derailer":           ("255,0,0",     3,   10.0),
 
@@ -100,6 +100,8 @@ def get_parser(date_default=None, **kwargs):
                     default=20.0, help="default offset between parallel tracks")
     op.add_argument("--scale", type=float, metavar="FLOAT", dest="scale",
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
+    op.add_argument("--visualization", category="input",
+                    help="ID of the infrastructure visualization to use for the abstract layout (default: first)")
     op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
                     "that are imported (elements with other states or with disabled=true are skipped)")
     op.add_argument("--date", category="input", default=date_default,
@@ -1250,17 +1252,40 @@ def setCrossingRoadElevations(nodeFile, elevations):
         os.replace(corrected, nodeFile)
 
 
+def getTrackVis(element):
+    for child in element.getChildList():
+        if child.name == "trackVis":
+            yield child
+        else:
+            yield from getTrackVis(child)
+
+
 def parseTrackVis(options):
     nodePositions = dict()
     trackElementIDs = dict()
+    visualizations = []
+    selected = None
     for infile in options.infile:
-        for tr in parse(infile, 'trackVis', ignoreXmlns=True):
-            te = []
-            for tev in tr.trackElementVis:
-                te.append(tev.ref)
-                pos = tev.position[0]
-                nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
-            trackElementIDs[tr.ref] = te
+        for visualization in parse(infile, 'infrastructureVisualization', ignoreXmlns=True):
+            visualizations.append(visualization.id or "(no id)")
+            if selected is None and (options.visualization is None or visualization.id == options.visualization):
+                selected = visualization
+    if options.visualization is not None and selected is None:
+        print("Error: infrastructure visualization '%s' not found. Available IDs: %s." %
+              (options.visualization, ", ".join(visualizations) or "(none)"), file=sys.stderr)
+        sys.exit(1)
+    if options.visualization is None and len(visualizations) > 1:
+        print("Warning: multiple infrastructure visualizations available: %s; using '%s'." %
+              (", ".join(visualizations), visualizations[0]), file=sys.stderr)
+    tracks = (getTrackVis(selected) if selected is not None else
+              (tr for infile in options.infile for tr in parse(infile, 'trackVis', ignoreXmlns=True)))
+    for tr in tracks:
+        te = []
+        for tev in tr.trackElementVis or []:
+            te.append(tev.ref)
+            pos = tev.position[0]
+            nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
+        trackElementIDs[tr.ref] = te
     if not nodePositions:
         return None, None
     else:
@@ -1669,6 +1694,7 @@ def getStopPositions(options, track, direction, endPos):
     else:
         return track.length - endPos + shift
 
+
 def writeLineTAZs(options, origTrack):
     lines = defaultdict(set)
     for infile in options.infile:
@@ -1694,6 +1720,7 @@ def writeLineTAZs(options, origTrack):
                 fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
                            (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
         fout.write("</additional>\n")
+
 
 def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
     networkEdges = {edge.id for edge in parse(options.net, "edge")}
@@ -1759,7 +1786,7 @@ def main(options):
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
-        needsRoadElevations = False
+        elevatedSplits = set()
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1937,9 +1964,8 @@ def main(options):
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                                                     speedChanges, splitIdOf, elementNames, crossingRoadNodes)
-                    if useGeo and not needsRoadElevations and any(
-                            sId in crossingRoadNodes for _, sId, _, _ in splits):
-                        needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
+                    if useGeo and splits and any(len(coord) == 3 and coord[2] != 0 for coord in shape):
+                        elevatedSplits.update(sId for _, sId, _, _ in splits)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -2324,8 +2350,8 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
-    if needsRoadElevations:
-        # Measure the projected rail splits before exposing the synthetic road grades.
+    if not elevatedSplits.isdisjoint(crossingRoadNodes):
+        # A crossing can share a split with another track that supplies its elevation.
         withoutRoads = [prefix + crossing + "_road" + side
                         for crossing in crossingRoadNodes for side in ("A", "B") for prefix in ("", "-")]
         with TemporaryDirectory() as tmpDir:

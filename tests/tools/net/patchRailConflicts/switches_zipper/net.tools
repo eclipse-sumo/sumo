@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-01-19T12:52:52.458892+01:00 by Eclipse SUMO netconvert v1_25_0+1075-5d7cce700e5
+<!-- generated on 2026-12-22T20:33:30.700438+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="input_net.net.xml"/>
         <node-files value="net.nod.xml"/>
         <edge-files value="net.edg.xml"/>
+        <connection-files value="net.con.xml"/>
     </input>
 
     <output>
@@ -18,19 +19,11 @@
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
 </netconvertConfiguration>
 -->
@@ -43,7 +36,7 @@
         <lane id=":J1_0_0" index="0" allow="tram" speed="13.89" length="10.16" shape="-1.88,0.00 8.28,0.00"/>
     </edge>
     <edge id=":J1_1" function="internal">
-        <lane id=":J1_1_0" index="0" allow="tram" speed="13.89" length="10.19" shape="-1.88,0.00 1.05,0.26 2.96,1.01 4.77,2.18 7.40,3.70"/>
+        <lane id=":J1_1_0" index="0" allow="tram" speed="13.89" length="10.14" shape="-1.88,0.00 0.84,0.31 2.94,1.14 4.96,2.33 7.40,3.70"/>
     </edge>
     <edge id=":J2_0" function="internal">
         <lane id=":J2_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="100.00,0.00 100.00,0.00"/>
@@ -55,13 +48,13 @@
         <lane id=":J4_0_0" index="0" allow="tram" speed="13.89" length="10.16" shape="291.72,0.00 301.88,0.00"/>
     </edge>
     <edge id=":J4_1" function="internal">
-        <lane id=":J4_1_0" index="0" allow="tram" speed="13.89" length="10.19" shape="292.60,3.70 295.23,2.18 297.04,1.01 298.95,0.26 301.88,0.00"/>
+        <lane id=":J4_1_0" index="0" allow="tram" speed="13.89" length="10.14" shape="292.60,3.70 295.04,2.33 297.06,1.14 299.16,0.31 301.88,0.00"/>
     </edge>
     <edge id=":J6_0" function="internal">
-        <lane id=":J6_0_0" index="0" allow="tram" speed="13.89" length="0.75" shape="99.66,49.83 99.86,49.93 100.01,49.98 100.16,50.00 100.38,50.00"/>
+        <lane id=":J6_0_0" index="0" allow="tram" speed="13.89" length="0.74" shape="99.66,49.83 99.85,49.92 100.01,49.97 100.17,49.99 100.38,50.00"/>
     </edge>
     <edge id=":J7_0" function="internal">
-        <lane id=":J7_0_0" index="0" allow="tram" speed="13.89" length="0.75" shape="199.62,50.00 199.84,50.00 199.99,49.98 200.14,49.93 200.34,49.83"/>
+        <lane id=":J7_0_0" index="0" allow="tram" speed="13.89" length="0.74" shape="199.62,50.00 199.83,49.99 199.99,49.97 200.15,49.92 200.34,49.83"/>
     </edge>
 
     <edge id="E0" from="J0" to="J1" priority="-1" spreadType="center">

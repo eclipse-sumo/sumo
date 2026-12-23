@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-20T22:29:43.055412+00:00 by Eclipse SUMO netconvert v1_29_0+0725-33e6c5ccc
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="net.tmp.net.xml"/>
+        <node-files value="/tmp/tmpa3gadz_j/crossing-roads.nod.xml"/>
+        <connection-files value="net.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762823.99" convBoundary="0.00,0.00,199.06,200.17" origBoundary="13.000000,51.999100,13.002900,52.000900" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,102.82,350.00 0.00,102.82,350.00"/>
+    </edge>
+    <edge id=":branchBegin_0" function="internal">
+        <lane id=":branchBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="96.78,0.00 96.78,0.00"/>
+    </edge>
+    <edge id=":branchEnd_0" function="internal">
+        <lane id=":branchEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="102.28,200.17 102.28,200.17"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="199.06,97.35,350.00 199.06,97.35,350.00"/>
+    </edge>
+    <edge id=":raisedCrossing_sideA_0" function="internal">
+        <lane id=":raisedCrossing_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="65.87,48.37,350.00 65.92,46.93,350.00 66.39,46.17,350.00 67.28,46.09,350.00 68.59,46.69,350.00"/>
+    </edge>
+    <edge id=":raisedCrossing_sideB_0" function="internal">
+        <lane id=":raisedCrossing_sideB_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="133.19,151.80,350.00 133.14,153.24,350.00 132.67,154.00,350.00 131.78,154.08,350.00 130.47,153.48,350.00"/>
+    </edge>
+    <edge id=":shared_0" function="internal" bidi=":shared_3">
+        <lane id=":shared_0_0" index="0" allow="rail" speed="13.89" length="21.34" shape="99.82,110.76 99.24,89.42"/>
+    </edge>
+    <edge id=":shared_1" function="internal">
+        <lane id=":shared_1_0" index="0" allow="passenger" speed="13.89" length="20.48" shape="103.53,109.65,350.00 92.80,92.20,350.00"/>
+    </edge>
+    <edge id=":shared_2" function="internal" bidi=":shared_5">
+        <lane id=":shared_2_0" index="0" allow="rail" speed="13.89" length="12.24" shape="105.65,99.92,350.00 93.41,100.26,350.00"/>
+    </edge>
+    <edge id=":shared_3" function="internal" bidi=":shared_0">
+        <lane id=":shared_3_0" index="0" allow="rail" speed="13.89" length="21.34" shape="99.24,89.42 99.82,110.76"/>
+    </edge>
+    <edge id=":shared_4" function="internal">
+        <lane id=":shared_4_0" index="0" allow="passenger" speed="13.89" length="20.48" shape="95.53,90.53,350.00 106.26,107.98,350.00"/>
+    </edge>
+    <edge id=":shared_5" function="internal" bidi=":shared_2">
+        <lane id=":shared_5_0" index="0" allow="rail" speed="13.89" length="12.24" shape="93.41,100.26,350.00 105.65,99.92,350.00"/>
+    </edge>
+
+    <edge id="-branch" from="branchEnd" to="shared" priority="-1" type="None" routingType="0" length="89.28" shape="102.28,200.17 99.53,100.09" bidi="branch.100" distance="-200.00">
+        <lane id="-branch_0" index="0" allow="rail" speed="13.89" length="89.28" shape="102.28,200.17 99.82,110.76"/>
+    </edge>
+    <edge id="-branch.100" from="shared" to="branchBegin" priority="-1" type="None" routingType="0" length="89.28" shape="99.53,100.09 96.78,0.00" bidi="branch" distance="-100.00">
+        <lane id="-branch.100_0" index="0" allow="rail" speed="13.89" length="89.28" shape="99.24,89.42 96.78,0.00"/>
+    </edge>
+    <edge id="-rail" from="end" to="shared" priority="-1" type="None" routingType="0" length="93.83" bidi="rail.100" distance="-200.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="93.83" shape="199.06,97.35,350.00 105.65,99.92,350.00"/>
+    </edge>
+    <edge id="-rail.100" from="shared" to="begin" priority="-1" type="None" routingType="0" length="93.83" bidi="rail" distance="-100.00">
+        <lane id="-rail.100_0" index="0" allow="rail" speed="13.89" length="93.83" shape="93.41,100.26,350.00 0.00,102.82,350.00"/>
+    </edge>
+    <edge id="-shared_roadA" from="raisedCrossing_sideA" to="shared" priority="-1" spreadType="right">
+        <lane id="-shared_roadA_0" index="0" allow="passenger" speed="13.89" length="51.45" shape="68.59,46.69,350.00 95.53,90.53,350.00"/>
+    </edge>
+    <edge id="-shared_roadB" from="raisedCrossing_sideB" to="shared" priority="-1" spreadType="right">
+        <lane id="-shared_roadB_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="130.47,153.48,350.00 103.53,109.65,350.00"/>
+    </edge>
+    <edge id="branch" from="branchBegin" to="shared" priority="-1" type="None" routingType="4" length="89.28" shape="96.78,0.00 99.53,100.09" bidi="-branch.100">
+        <lane id="branch_0" index="0" allow="rail" speed="13.89" length="89.28" shape="96.78,0.00 99.24,89.42"/>
+    </edge>
+    <edge id="branch.100" from="shared" to="branchEnd" priority="-1" type="None" routingType="4" length="89.28" shape="99.53,100.09 102.28,200.17" bidi="-branch">
+        <lane id="branch.100_0" index="0" allow="rail" speed="13.89" length="89.28" shape="99.82,110.76 102.28,200.17"/>
+    </edge>
+    <edge id="rail" from="begin" to="shared" priority="-1" type="None" routingType="4" length="93.83" bidi="-rail.100">
+        <lane id="rail_0" index="0" allow="rail" speed="13.89" length="93.83" shape="0.00,102.82,350.00 93.41,100.26,350.00"/>
+    </edge>
+    <edge id="rail.100" from="shared" to="end" priority="-1" type="None" routingType="4" length="93.83" bidi="-rail">
+        <lane id="rail.100_0" index="0" allow="rail" speed="13.89" length="93.83" shape="105.65,99.92,350.00 199.06,97.35,350.00"/>
+    </edge>
+    <edge id="shared_roadA" from="shared" to="raisedCrossing_sideA" priority="-1" spreadType="right">
+        <lane id="shared_roadA_0" index="0" allow="passenger" speed="13.89" length="51.45" shape="92.80,92.20,350.00 65.87,48.37,350.00"/>
+    </edge>
+    <edge id="shared_roadB" from="shared" to="raisedCrossing_sideB" priority="-1" spreadType="right">
+        <lane id="shared_roadB_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="106.26,107.98,350.00 133.19,151.80,350.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="0.00" y="102.82" z="350.00" incLanes="-rail.100_0" intLanes=":begin_0_0" shape="0.04,104.42,350.00 -0.04,101.22,350.00 0.04,104.42,350.00 -0.04,101.22,350.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="branchBegin" type="priority" x="96.78" y="0.00" incLanes="-branch.100_0" intLanes=":branchBegin_0_0" shape="95.18,0.04 98.38,-0.04 95.18,0.04 98.38,-0.04">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="branchEnd" type="priority" x="102.28" y="200.17" incLanes="branch.100_0" intLanes=":branchEnd_0_0" shape="103.88,200.13 100.68,200.21 103.88,200.13 100.68,200.21">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="199.06" y="97.35" z="350.00" incLanes="rail.100_0" intLanes=":end_0_0" shape="199.02,95.75,350.00 199.10,98.95,350.00 199.02,95.75,350.00 199.10,98.95,350.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="raisedCrossing_sideA" type="priority" x="67.23" y="47.53" z="350.00" incLanes="shared_roadA_0" intLanes=":raisedCrossing_sideA_0_0" shape="67.23,47.53,350.00 64.50,49.21,350.00 67.23,47.53,350.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="raisedCrossing_sideB" type="priority" x="131.83" y="152.64" z="350.00" incLanes="shared_roadB_0" intLanes=":raisedCrossing_sideB_0_0" shape="131.83,152.64,350.00 134.56,150.96,350.00 131.83,152.64,350.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="shared" type="rail_crossing" x="99.53" y="100.09" z="350.00" incLanes="-branch_0 -shared_roadB_0 -rail_0 branch_0 -shared_roadA_0 rail_0" intLanes=":shared_0_0 :shared_1_0 :shared_2_0 :shared_3_0 :shared_4_0 :shared_5_0" shape="98.22,110.80,350.00 101.42,110.71,350.00 102.17,110.49,350.00 107.62,107.14,350.00 105.88,104.04,350.00 105.42,102.95,350.00 105.24,102.16,350.00 105.33,101.69,350.00 105.69,101.52,350.00 105.60,98.32,350.00 103.07,97.38,350.00 102.15,96.15,350.00 101.48,94.40,350.00 101.04,92.15,350.00 100.84,89.38,350.00 97.64,89.47,350.00 96.89,89.69,350.00 91.44,93.04,350.00 93.18,96.14,350.00 93.64,97.23,350.00 93.82,98.02,350.00 93.73,98.49,350.00 93.37,98.66,350.00 93.46,101.86,350.00 95.99,102.80,350.00 96.91,104.03,350.00 97.58,105.78,350.00 98.02,108.03,350.00">
+        <request index="0" response="000000" foes="110110" cont="0"/>
+        <request index="1" response="101001" foes="101101" cont="0"/>
+        <request index="2" response="001011" foes="011011" cont="0"/>
+        <request index="3" response="000000" foes="110110" cont="0"/>
+        <request index="4" response="001101" foes="101101" cont="0"/>
+        <request index="5" response="011001" foes="011011" cont="0"/>
+    </junction>
+
+    <connection from="-branch" to="-branch.100" fromLane="0" toLane="0" via=":shared_0_0" tl="shared" linkIndex="-1" dir="s" state="M"/>
+    <connection from="-branch.100" to="branch" fromLane="0" toLane="0" speed="0.10" via=":branchBegin_0_0" dir="t" state="M"/>
+    <connection from="-rail" to="-rail.100" fromLane="0" toLane="0" via=":shared_2_0" tl="shared" linkIndex="-1" dir="s" state="M"/>
+    <connection from="-rail.100" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-shared_roadA" to="shared_roadB" fromLane="0" toLane="0" via=":shared_4_0" tl="shared" linkIndex="1" dir="s" state="o"/>
+    <connection from="-shared_roadB" to="shared_roadA" fromLane="0" toLane="0" via=":shared_1_0" tl="shared" linkIndex="0" dir="s" state="o"/>
+    <connection from="branch" to="branch.100" fromLane="0" toLane="0" via=":shared_3_0" tl="shared" linkIndex="-1" dir="s" state="M"/>
+    <connection from="branch.100" to="-branch" fromLane="0" toLane="0" speed="0.10" via=":branchEnd_0_0" dir="t" state="M"/>
+    <connection from="rail" to="rail.100" fromLane="0" toLane="0" via=":shared_5_0" tl="shared" linkIndex="-1" dir="s" state="M"/>
+    <connection from="rail.100" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="shared_roadA" to="-shared_roadA" fromLane="0" toLane="0" via=":raisedCrossing_sideA_0_0" dir="t" state="M"/>
+    <connection from="shared_roadB" to="-shared_roadB" fromLane="0" toLane="0" via=":raisedCrossing_sideB_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":branchBegin_0" to="branch" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":branchEnd_0" to="-branch" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":raisedCrossing_sideA_0" to="-shared_roadA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":raisedCrossing_sideB_0" to="-shared_roadB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":shared_0" to="-branch.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_1" to="shared_roadA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_2" to="-rail.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_3" to="branch.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_4" to="shared_roadB" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":shared_5" to="rail.100" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

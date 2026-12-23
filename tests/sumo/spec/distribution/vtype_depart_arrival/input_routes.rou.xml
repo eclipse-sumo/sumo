@@ -1,0 +1,24 @@
+<routes>
+    <vType id="car" sigma="0" departLane="1" departPos="20" departSpeed="5"
+           arrivalLane="1" arrivalPos="100" arrivalSpeed="0" departPosLat="0.2" arrivalPosLat="0.2"/>
+    <vType id="bike" vClass="bicycle" sigma="0" departLane="2" departPos="30" departSpeed="3"
+           arrivalLane="2" arrivalPos="150" arrivalSpeed="1" departPosLat="-0.2" arrivalPosLat="-0.2"/>
+    <vType id="plain" sigma="0"/>
+    <vType id="edge" refId="car" departEdge="1" arrivalEdge="1"/>
+    <vType id="random" sigma="0" departPos="random" arrivalPos="random"/>
+    <vTypeDistribution id="mixed" vTypes="car bike"/>
+    <vTypeDistribution id="inline">
+        <vType id="inlineCar" refId="car" departPos="40" arrivalPos="120"/>
+    </vTypeDistribution>
+    <route id="route" edges="beg end"/>
+    <vehicle id="car" type="car" depart="0" route="route"/>
+    <vehicle id="override" type="car" depart="1" route="route" departLane="0" departPos="50" departSpeed="0"
+             arrivalLane="0" arrivalPos="200" arrivalSpeed="2" departPosLat="0" arrivalPosLat="0"/>
+    <vehicle id="plain" type="plain" depart="2" route="route"/>
+    <vehicle id="edge" type="edge" depart="3" route="route"/>
+    <vehicle id="inline" type="inline" depart="4" route="route"/>
+    <flow id="mixed" type="mixed" begin="10" period="10" number="6" route="route"/>
+    <flow id="overrideFlow" type="mixed" begin="80" period="10" number="2" route="route"
+          departLane="0" departPos="60" arrivalLane="0" arrivalPos="250"/>
+    <flow id="random" type="random" begin="110" period="10" number="2" route="route"/>
+</routes>
