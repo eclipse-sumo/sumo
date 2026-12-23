@@ -95,6 +95,10 @@ jobs:
       continue-on-error: true
       run: sumo/.github/workflows/xquartz_probe.sh open-default
 
+    - name: X probe open-indirect
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh open-indirect
+
     - name: X probe open-softpipe
       continue-on-error: true
       run: sumo/.github/workflows/xquartz_probe.sh open-softpipe
@@ -103,25 +107,9 @@ jobs:
       continue-on-error: true
       run: sumo/.github/workflows/xquartz_probe.sh open-applegl
 
-    - name: X probe privstart-open
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh privstart-open
-
-    - name: X probe privstart-launchd
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh privstart-launchd
-
     - name: X probe xquartz-direct
       continue-on-error: true
       run: sumo/.github/workflows/xquartz_probe.sh xquartz-direct
-
-    - name: X probe xvfb-softpipe
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh xvfb-softpipe
-
-    - name: X probe xvfb-llvmpipe
-      continue-on-error: true
-      run: sumo/.github/workflows/xquartz_probe.sh xvfb-llvmpipe
 
     - name: Creating macOS installer pkg
       if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'

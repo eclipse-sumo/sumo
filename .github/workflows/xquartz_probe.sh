@@ -8,7 +8,7 @@ export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
 echo "=== variant $variant"
 
 # clean slate
-pkill -x Xquartz; pkill -x Xvfb; pkill -x XQuartz; sleep 2
+for n in xinit startx X11.bin Xquartz Xvfb; do pkill -x $n; done; sleep 3; rm -f /tmp/.X11-unix/X*
 unset DISPLAY GALLIUM_DRIVER LIBGL_ALWAYS_INDIRECT MESA_LOADER_DRIVER_OVERRIDE
 
 wait_display() {
@@ -31,6 +31,11 @@ case $variant in
     open-default)
         defaults write org.xquartz.X11 enable_iglx -bool true
         open -a XQuartz
+        D=:0 ;;
+    open-indirect)
+        defaults write org.xquartz.X11 enable_iglx -bool true
+        open -a XQuartz
+        export LIBGL_ALWAYS_INDIRECT=1
         D=:0 ;;
     open-softpipe)
         defaults write org.xquartz.X11 enable_iglx -bool true
@@ -85,13 +90,15 @@ export DISPLAY=$D
 echo "display $D is up"
 xdpyinfo | grep -i -E "GLX|version number"
 export LIBGL_DEBUG=verbose
-glxinfo -B 2>&1 | head -30
+glxinfo -B 2>&1 | grep -v 'unknown fbconfig' | head -30
 rc=$?
 diag
 
 # the real test: does sumo-gui start with an OpenGL visual?
 mkdir -p probe && cd probe
 "$SUMO_BIN/netgenerate" --grid --grid.number 2 -o net.net.xml
-timeout 90 "$SUMO_BIN/sumo-gui" -n net.net.xml --start --quit-on-end --no-step-log -e 5
-echo "sumo-gui exit code $?"
+"$SUMO_BIN/sumo-gui" -n net.net.xml --start --quit-on-end --no-step-log -e 5 &
+gui=$!
+for i in $(seq 60); do kill -0 $gui 2>/dev/null || break; sleep 1; done
+if kill -0 $gui 2>/dev/null; then echo "sumo-gui still running after 60s (probably OK, GUI is up)"; kill $gui; else wait $gui; echo "sumo-gui exit code $?"; fi
 pgrep -fl -i "xquartz|xvfb" || echo "X process gone after sumo-gui"
