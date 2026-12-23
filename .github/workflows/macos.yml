@@ -75,6 +75,16 @@ jobs:
         touch install.marker
         sumo/build_config/install_dependencies.sh
 
+    - name: Testing X
+      run: |
+        export PATH=/opt/X11/bin:$PATH
+        export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
+        echo $PATH
+        defaults write org.xquartz.X11 enable_iglx -bool true
+        GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 /opt/X11/bin/Xquartz :0 +iglx &
+        sleep 10
+        DISPLAY=:0 /opt/X11/bin/glxinfo -B
+
     - name: Building SUMO
       run: |
         cmake -B sumo/cmake-build sumo
@@ -116,11 +126,6 @@ jobs:
         export PATH=/opt/X11/bin:$PATH
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         echo $PATH
-        defaults write org.xquartz.X11 enable_iglx -bool true
-        open -a XQuartz; sleep 10
-        export DISPLAY=:0
-        /opt/X11/bin/glxinfo -B | head -20
-
         python3 -m venv testenv
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
