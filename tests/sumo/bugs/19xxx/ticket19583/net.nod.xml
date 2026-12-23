@@ -1,0 +1,7 @@
+<nodes>
+    <node id="farWest" x="-100" y="0" type="priority"/>
+    <node id="west" x="0" y="0" type="priority"/>
+    <node id="crossing" x="50" y="0" type="priority"/>
+    <node id="east" x="150" y="0" type="priority"/>
+    <node id="north" x="50" y="100" type="priority"/>
+</nodes>

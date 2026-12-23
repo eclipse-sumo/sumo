@@ -1,0 +1,14 @@
+<routes>
+    <vType id="long" length="45" minGap="0" maxSpeed="5" sigma="0"/>
+    <vType id="normal" length="10" maxSpeed="5" sigma="0"/>
+
+    <route id="straight" edges="westIn eastOut"/>
+    <route id="left" edges="northIn eastOut"/>
+    <route id="blocker" edges="eastOut"/>
+
+    <vehicle id="A" type="long" route="straight" depart="0" departLane="1" departPos="last" departSpeed="0"/>
+    <vehicle id="B" type="normal" route="left" depart="0" departLane="0" departPos="last" departSpeed="max"/>
+    <vehicle id="C" type="normal" route="blocker" depart="0" departLane="0" departPos="10" departSpeed="0">
+        <stop lane="eastOut_0" endPos="10" duration="100"/>
+    </vehicle>
+</routes>

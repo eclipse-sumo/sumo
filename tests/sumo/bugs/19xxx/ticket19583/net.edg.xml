@@ -1,0 +1,6 @@
+<edges>
+    <edge id="westApproach" from="farWest" to="west" numLanes="2" speed="13.89" priority="1"/>
+    <edge id="westIn" from="west" to="crossing" numLanes="2" speed="13.89" priority="1"/>
+    <edge id="eastOut" from="crossing" to="east" numLanes="1" speed="13.89" priority="1"/>
+    <edge id="northIn" from="north" to="crossing" numLanes="1" speed="13.89" priority="2"/>
+</edges>

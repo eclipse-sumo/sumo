@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-23T16:24:29.648251+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="net.nod.xml"/>
+        <edge-files value="net.edg.xml"/>
+        <connection-files value="net.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,0.00" convBoundary="0.00,0.00,250.00,100.00" origBoundary="-100.00,0.00,150.00,100.00" projParameter="!"/>
+
+    <edge id=":crossing_0" function="internal">
+        <lane id=":crossing_0_0" index="0" speed="6.53" length="9.09" shape="148.40,4.00 148.73,1.49 149.75,-0.25 151.49,-1.27 154.00,-1.60"/>
+    </edge>
+    <edge id=":crossing_1" function="internal">
+        <lane id=":crossing_1_0" index="0" speed="13.89" length="11.47" shape="142.80,-4.80 145.94,-4.30 148.40,-3.20 150.86,-2.10 154.00,-1.60"/>
+        <lane id=":crossing_1_1" index="1" allow="bus" speed="13.89" length="11.47" shape="142.80,-1.60 154.00,-1.60"/>
+    </edge>
+    <edge id=":west_0" function="internal">
+        <lane id=":west_0_0" index="0" speed="13.89" length="0.10" shape="100.00,-4.80 100.00,-4.80"/>
+        <lane id=":west_0_1" index="1" speed="13.89" length="0.10" shape="100.00,-1.60 100.00,-1.60"/>
+    </edge>
+
+    <edge id="eastOut" from="crossing" to="east" priority="1">
+        <lane id="eastOut_0" index="0" speed="13.89" length="96.00" shape="154.00,-1.60 250.00,-1.60"/>
+    </edge>
+    <edge id="northIn" from="north" to="crossing" priority="2">
+        <lane id="northIn_0" index="0" speed="13.89" length="96.00" shape="148.40,100.00 148.40,4.00"/>
+    </edge>
+    <edge id="westApproach" from="farWest" to="west" priority="1">
+        <lane id="westApproach_0" index="0" speed="13.89" length="100.00" shape="0.00,-4.80 100.00,-4.80"/>
+        <lane id="westApproach_1" index="1" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="westIn" from="west" to="crossing" priority="1">
+        <lane id="westIn_0" index="0" speed="13.89" length="42.80" shape="100.00,-4.80 142.80,-4.80"/>
+        <lane id="westIn_1" index="1" speed="13.89" length="42.80" shape="100.00,-1.60 142.80,-1.60"/>
+    </edge>
+
+    <junction id="crossing" type="priority" x="150.00" y="0.00" incLanes="northIn_0 westIn_0 westIn_1" intLanes=":crossing_0_0 :crossing_1_0 :crossing_1_1" shape="146.80,4.00 150.00,4.00 150.44,1.78 151.00,1.00 151.78,0.44 152.78,0.11 154.00,0.00 154.00,-3.20 151.55,-3.44 149.80,-4.03 147.00,-5.57 145.25,-6.16 142.80,-6.40 142.80,0.00 145.02,0.44 145.80,1.00 146.36,1.78 146.69,2.78">
+        <request index="0" response="000" foes="110" cont="0"/>
+        <request index="1" response="101" foes="101" cont="0"/>
+        <request index="2" response="001" foes="011" cont="0"/>
+    </junction>
+    <junction id="east" type="dead_end" x="250.00" y="0.00" incLanes="eastOut_0" intLanes="" shape="250.00,-3.20 250.00,0.00"/>
+    <junction id="farWest" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="north" type="dead_end" x="150.00" y="100.00" incLanes="" intLanes="" shape="150.00,100.00 146.80,100.00"/>
+    <junction id="west" type="priority" x="100.00" y="0.00" incLanes="westApproach_0 westApproach_1" intLanes=":west_0_0 :west_0_1" shape="100.00,0.00 100.00,-6.40 100.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="northIn" to="eastOut" fromLane="0" toLane="0" via=":crossing_0_0" dir="l" state="M"/>
+    <connection from="westApproach" to="westIn" fromLane="0" toLane="0" via=":west_0_0" dir="s" state="M"/>
+    <connection from="westApproach" to="westIn" fromLane="1" toLane="1" via=":west_0_1" dir="s" state="M"/>
+    <connection from="westIn" to="eastOut" fromLane="0" toLane="0" via=":crossing_1_0" dir="s" state="m"/>
+    <connection from="westIn" to="eastOut" fromLane="1" toLane="0" allow="bus" via=":crossing_1_1" dir="s" state="m"/>
+
+    <connection from=":crossing_0" to="eastOut" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":crossing_1" to="eastOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":crossing_1" to="eastOut" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from=":west_0" to="westIn" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":west_0" to="westIn" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>
