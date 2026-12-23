@@ -127,6 +127,8 @@ jobs:
         export PATH=/opt/X11/bin:$PATH
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         echo $PATH
+        export GALLIUM_DRIVER=softpipe
+        defaults write org.xquartz.X11 enable_iglx -bool true
         python3 -m venv testenv
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
