@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:27.043044+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:42:24.017163+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -243,7 +243,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_1470621150_292446797_8355008067_11_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="11.28" shape="104.88,130.51 107.72,129.10 110.13,128.00 112.58,127.46 115.53,127.68"/>
     </edge>
     <edge id=":cluster_1470621150_292446797_8355008067_12" function="internal">
-        <lane id=":cluster_1470621150_292446797_8355008067_12_0" index="0" allow="pedestrian bicycle" speed="5.56" length="16.02" width="2.00" shape="104.88,130.51 116.10,141.95"/>
+        <lane id=":cluster_1470621150_292446797_8355008067_12_0" index="0" allow="pedestrian bicycle" speed="5.56" length="16.68" width="2.00" shape="104.88,130.51 107.61,131.88 110.41,136.38 113.24,140.80 116.10,141.95"/>
     </edge>
     <edge id=":cluster_1470621150_292446797_8355008067_13" function="internal">
         <lane id=":cluster_1470621150_292446797_8355008067_13_0" index="0" allow="delivery" speed="11.12" length="31.13" shape="104.88,130.51 111.55,131.57 112.60,140.31 113.68,149.00 120.44,149.92"/>

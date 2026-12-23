@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:25.229871+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:42:21.698272+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -158,13 +158,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":371188594_0_0" index="0" allow="bicycle" speed="4.17" length="4.48" width="1.00" shape="551.59,179.97 551.95,181.12 552.02,182.12 551.93,183.15 551.79,184.38"/>
     </edge>
     <edge id=":371188594_1" function="internal">
-        <lane id=":371188594_1_0" index="0" allow="bicycle" speed="2.04" length="1.27" width="1.00" shape="551.59,179.97 551.51,180.41 551.32,180.62 551.05,180.60 550.83,180.46"/>
+        <lane id=":371188594_1_0" index="0" allow="bicycle" speed="2.04" length="1.01" width="1.00" shape="551.59,179.97 551.51,180.41 551.32,180.62 551.05,180.60"/>
     </edge>
     <edge id=":371188594_3" function="internal">
-        <lane id=":371188594_3_0" index="0" allow="bicycle" speed="2.04" length="0.19" width="1.00" shape="550.83,180.46 550.67,180.35"/>
+        <lane id=":371188594_3_0" index="0" allow="bicycle" speed="2.04" length="0.45" width="1.00" shape="551.05,180.60 550.67,180.35"/>
     </edge>
     <edge id=":371188594_2" function="internal">
-        <lane id=":371188594_2_0" index="0" allow="bicycle" speed="4.17" length="3.96" width="1.00" shape="549.80,184.22 550.67,180.35"/>
+        <lane id=":371188594_2_0" index="0" allow="bicycle" speed="4.17" length="4.02" width="1.00" shape="549.80,184.22 550.04,183.30 550.44,182.27 550.74,181.25 550.67,180.35"/>
     </edge>
     <edge id=":371188597_0" function="internal">
         <lane id=":371188597_0_0" index="0" allow="bicycle" speed="2.78" length="10.24" width="1.00" shape="543.19,160.34 542.97,157.55 542.75,155.24 542.45,152.94 542.01,150.18"/>
@@ -428,7 +428,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":923228375_1_0" index="0" allow="bicycle" speed="2.04" length="1.46" width="1.00" shape="540.22,118.54 540.44,118.16 540.69,118.02 540.94,118.13 541.21,118.49"/>
     </edge>
     <edge id=":923228375_2" function="internal">
-        <lane id=":923228375_2_0" index="0" allow="bicycle" speed="2.78" length="3.28" width="1.00" shape="542.81,115.62 541.21,118.49"/>
+        <lane id=":923228375_2_0" index="0" allow="bicycle" speed="2.78" length="3.32" width="1.00" shape="542.81,115.62 542.36,116.28 541.82,117.01 541.38,117.77 541.21,118.49"/>
     </edge>
     <edge id=":923228375_3" function="internal">
         <lane id=":923228375_3_0" index="0" allow="bicycle" speed="2.04" length="1.46" width="1.00" shape="542.81,115.62 542.41,115.82 542.13,115.80 541.97,115.57 541.95,115.12"/>
@@ -1735,7 +1735,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="0001" foes="0001" cont="0"/>
     </junction>
 
-    <junction id=":371188594_3_0" type="internal" x="550.83" y="180.46" incLanes=":371188594_1_0 407197807#1_0" intLanes=":371188594_2_0"/>
+    <junction id=":371188594_3_0" type="internal" x="551.05" y="180.60" incLanes=":371188594_1_0 407197807#1_0" intLanes=":371188594_2_0"/>
     <junction id=":371188597_6_0" type="internal" x="543.66" y="159.81" incLanes=":371188597_1_0 -496730533#2_1" intLanes=":371188597_4_0"/>
     <junction id=":371188597_7_0" type="internal" x="542.59" y="150.59" incLanes=":371188597_5_0 496730533#1_1" intLanes=":371188597_0_0"/>
     <junction id=":371188599_7_0" type="internal" x="541.33" y="126.91" incLanes=":371188599_1_0 -496730533#5_1" intLanes=":371188599_2_0"/>

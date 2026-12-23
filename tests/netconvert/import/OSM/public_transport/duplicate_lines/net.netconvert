@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:23.975607+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:42:19.876341+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -218,8 +218,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":1919940018_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.29" length="8.07" shape="409.43,1098.01 407.88,1100.31 406.46,1102.05 405.09,1102.97 403.70,1102.78"/>
     </edge>
     <edge id=":1919940018_2" function="internal">
-        <lane id=":1919940018_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.73" length="4.70" shape="405.33,1100.03 406.12,1100.76 406.46,1101.63 406.66,1102.62 407.03,1103.71"/>
-        <lane id=":1919940018_2_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="9.72" length="4.70" shape="405.33,1100.03 404.16,1105.12"/>
+        <lane id=":1919940018_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="8.73" length="5.06" shape="405.33,1100.03 406.12,1100.76 406.46,1101.63 406.66,1102.62 407.03,1103.71"/>
+        <lane id=":1919940018_2_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="10.32" length="5.06" shape="405.33,1100.03 406.16,1101.26 405.45,1102.56 404.38,1103.86 404.16,1105.12"/>
     </edge>
     <edge id=":1919940018_4" function="internal">
         <lane id=":1919940018_4_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.65" length="4.67" shape="405.33,1100.03 405.96,1101.32 405.89,1102.22 405.14,1102.70 403.70,1102.78"/>

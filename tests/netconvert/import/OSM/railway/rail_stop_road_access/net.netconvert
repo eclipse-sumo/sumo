@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:23.858252+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:42:19.569193+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -3064,7 +3064,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":3239724583_0_0" index="0" allow="pedestrian bicycle" speed="2.78" length="5.00" width="5.00" shape="950.06,2668.34 955.02,2667.72"/>
     </edge>
     <edge id=":3239724585_0" function="internal">
-        <lane id=":3239724585_0_0" index="0" allow="tram" speed="13.89" length="2.77" shape="275.59,3098.29 273.45,3100.04"/>
+        <lane id=":3239724585_0_0" index="0" allow="tram" speed="13.89" length="2.80" shape="275.59,3098.29 275.05,3098.71 274.56,3099.26 274.05,3099.76 273.45,3100.04"/>
     </edge>
     <edge id=":3239724586_0" function="internal">
         <lane id=":3239724586_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric ship" speed="13.89" length="5.00" shape="282.48,3109.00 278.37,3111.83"/>

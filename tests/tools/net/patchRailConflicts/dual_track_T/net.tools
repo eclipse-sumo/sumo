@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:33:30.792757+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:46:07.558087+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -110,7 +110,7 @@
         <lane id=":cluster_1684175608_35304331_2_0" index="0" allow="tram" speed="13.89" length="5.62" shape="2928.04,4198.70 2928.70,4200.01 2928.52,4201.32 2928.27,4202.66 2928.75,4204.05"/>
     </edge>
     <edge id=":cluster_1684175608_35304331_3" function="internal">
-        <lane id=":cluster_1684175608_35304331_3_0" index="0" allow="tram" speed="13.89" length="5.61" shape="2925.75,4201.27 2931.30,4202.08"/>
+        <lane id=":cluster_1684175608_35304331_3_0" index="0" allow="tram" speed="13.89" length="5.66" shape="2925.75,4201.27 2926.83,4201.55 2928.56,4201.60 2930.27,4201.69 2931.30,4202.08"/>
     </edge>
     <edge id=":cluster_1684175608_35304331_4" function="internal" bidi=":cluster_1684175608_35304331_0">
         <lane id=":cluster_1684175608_35304331_4_0" index="0" allow="tram" speed="13.89" length="4.10" shape="2925.75,4201.27 2926.61,4201.99 2927.34,4202.58 2928.02,4203.20 2928.75,4204.05"/>
@@ -122,7 +122,7 @@
         <lane id=":cluster_1684175609_388137720_88136350_1_0" index="0" allow="tram" speed="13.89" length="1.21" shape="2988.67,4200.15 2988.98,4200.04 2989.25,4200.03 2989.53,4200.03 2989.86,4199.99"/>
     </edge>
     <edge id=":cluster_260806012_2634305184_0" function="internal">
-        <lane id=":cluster_260806012_2634305184_0_0" index="0" allow="tram" speed="13.89" length="4.61" shape="2908.33,4263.47 2908.05,4268.07"/>
+        <lane id=":cluster_260806012_2634305184_0_0" index="0" allow="tram" speed="13.89" length="4.61" shape="2908.33,4263.47 2908.24,4264.22 2908.18,4265.77 2908.13,4267.31 2908.05,4268.07"/>
     </edge>
     <edge id=":cluster_260806012_2634305184_1" function="internal" bidi=":cluster_260806012_2634305184_2">
         <lane id=":cluster_260806012_2634305184_1_0" index="0" allow="tram" speed="13.89" length="3.32" shape="2908.33,4263.47 2905.80,4265.61"/>
