@@ -118,7 +118,7 @@ jobs:
         /opt/X11/bin/xdpyinfo -display :0 | head -3
         echo "DISPLAY=:0" >> "$GITHUB_ENV"
         echo "LIBGL_ALWAYS_INDIRECT=1" >> "$GITHUB_ENV"
-        echo "/opt/X11/bin" >> "$GITHUB_PATH"
+        # /opt/X11/bin stays off the PATH: otherwise texttest starts the XQuartz Xvfb (no usable GLX) instead of using DISPLAY
 
     - name: Running GUI tests
       run: |
