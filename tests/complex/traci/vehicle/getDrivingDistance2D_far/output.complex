@@ -1,0 +1,17 @@
+ Retrying in 1 seconds
+to 0,0:
+  vehicle 963.73
+  person error (Edge '1fi' does not occur within the remaining walk of person 'p'.)
+  road 0.00
+to 1000000000.0,122:
+  vehicle -1073741824.00
+  person error (Edge '2o' does not occur within the remaining walk of person 'p'.)
+  road 974.30
+to -1000000000.0,2:
+  vehicle 963.73
+  person error (Edge '1fi' does not occur within the remaining walk of person 'p'.)
+  road 0.00
+to 122,-1000000000.0:
+  vehicle 1938.03
+  person error (Edge '3o' does not occur within the remaining walk of person 'p'.)
+  road 974.30
