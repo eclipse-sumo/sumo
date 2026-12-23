@@ -137,3 +137,6 @@ speed_changes_disabled
 
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
+
+# Keep crossing roads level when another track supplies the elevation
+geo_level_crossing_cross_track

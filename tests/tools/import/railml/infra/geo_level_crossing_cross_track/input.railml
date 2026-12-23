@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="elevated" mainDir="up">
+        <trackTopology>
+          <trackBegin id="eBegin" pos="0" absPos="0"><bufferStop id="eBeginBuf"/></trackBegin>
+          <trackEnd id="eEnd" pos="200" absPos="200"><bufferStop id="eEndBuf"/></trackEnd>
+          <connections>
+            <crossing id="sharedX" pos="100" absPos="100" type="simpleCrossing">
+              <connection id="ce" orientation="outgoing" course="straight" ref="cf"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping id="e0" pos="0"><geoCoord coord="51.9991 13.00145 350" epsgCode="4326" heightEpsgCode="5783"/></geoMapping>
+            <geoMapping id="e1" pos="100"><geoCoord coord="52.0000 13.00145 350" epsgCode="4326" heightEpsgCode="5783"/></geoMapping>
+            <geoMapping id="e2" pos="200"><geoCoord coord="52.0009 13.00145 350" epsgCode="4326" heightEpsgCode="5783"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+      <track id="flat" mainDir="up">
+        <trackTopology>
+          <trackBegin id="fBegin" pos="0" absPos="0"><bufferStop id="fBeginBuf"/></trackBegin>
+          <trackEnd id="fEnd" pos="200" absPos="200"><bufferStop id="fEndBuf"/></trackEnd>
+          <connections>
+            <crossing id="flatX" pos="100" absPos="100" type="simpleCrossing">
+              <connection id="cf" orientation="incoming" course="straight" ref="ce"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+        <trackElements>
+          <levelCrossings>
+            <levelCrossing id="roadCross" pos="100" absPos="100" protection="true"/>
+          </levelCrossings>
+          <geoMappings>
+            <geoMapping id="f0" pos="0"><geoCoord coord="52.0000 13.0000" epsgCode="4326"/></geoMapping>
+            <geoMapping id="f1" pos="100"><geoCoord coord="52.0000 13.00145" epsgCode="4326"/></geoMapping>
+            <geoMapping id="f2" pos="200"><geoCoord coord="52.0000 13.00290" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
