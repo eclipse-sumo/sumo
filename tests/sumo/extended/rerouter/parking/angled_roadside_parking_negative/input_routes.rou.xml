@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="a" edges="a"/>
+    <vehicle id="negative" depart="0" route="a" departPos="stop">
+        <stop parkingArea="negative" duration="10"/>
+    </vehicle>
+    <vehicle id="positive" depart="0" route="a" departPos="stop">
+        <stop parkingArea="positive" duration="10"/>
+    </vehicle>
+</routes>
