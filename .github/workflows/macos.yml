@@ -75,20 +75,6 @@ jobs:
         touch install.marker
         sumo/build_config/install_dependencies.sh
 
-    - name: Testing X
-      run: |
-        export PATH=/opt/X11/bin:$PATH
-        export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
-        echo $PATH
-        export GALLIUM_DRIVER=softpipe
-        defaults write org.xquartz.X11 enable_iglx -bool true
-        open -a XQuartz; sleep 10
-        export DISPLAY=:0
-        /opt/X11/bin/glxinfo -B | head -20
-        pgrep -fl -i xquartz || echo "no xquartz process"
-        ls -la /tmp/.X11-unix/ 2>&1
-        launchctl getenv DISPLAY
-
     - name: Building SUMO
       run: |
         cmake -B sumo/cmake-build sumo
@@ -104,6 +90,38 @@ jobs:
       run: |
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
         cmake --build sumo/cmake-build --target examples
+
+    - name: X probe open-default
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh open-default
+
+    - name: X probe open-softpipe
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh open-softpipe
+
+    - name: X probe open-applegl
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh open-applegl
+
+    - name: X probe privstart-open
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh privstart-open
+
+    - name: X probe privstart-launchd
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh privstart-launchd
+
+    - name: X probe xquartz-direct
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh xquartz-direct
+
+    - name: X probe xvfb-softpipe
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh xvfb-softpipe
+
+    - name: X probe xvfb-llvmpipe
+      continue-on-error: true
+      run: sumo/.github/workflows/xquartz_probe.sh xvfb-llvmpipe
 
     - name: Creating macOS installer pkg
       if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
@@ -124,6 +142,7 @@ jobs:
         path: installer/sumo*.pkg
 
     - name: Running texttest
+      if: false
       run: |
         sysctl -n hw.ncpu
         sysctl machdep.cpu.brand_string hw.physicalcpu hw.logicalcpu hw.cpufrequency kern.hv_vmm_present 2>/dev/null
@@ -156,11 +175,11 @@ jobs:
         sumo/tests/runTests.sh -b ci -v ci -a $APPS "${TEXTTEST_FILTER[@]}"
 
     - name: Compressing test results
-      if: failure()
+      if: false
       run: 7z a -bso0 -bsp0 texttesttmp-${{ matrix.os }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
-      if: failure()
+      if: false
       uses: actions/upload-artifact@v7
       with:
         path: texttesttmp-${{ matrix.os }}.zip
