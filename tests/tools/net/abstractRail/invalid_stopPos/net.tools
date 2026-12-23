@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-02 10:08:50 by Eclipse SUMO netconvert Version v1_24_0+0537-7db11dde4fd
+<!-- generated on 2026-12-23T10:08:02.497569+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -19,20 +19,12 @@
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-internal-links value="true"/>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
 </netconvertConfiguration>
 -->
@@ -344,7 +336,7 @@
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707147" type="priority" x="1682.68" y="1318.02" incLanes="26030949#4_0 1183931786_0 -26030949#5_0" intLanes="" shape="1685.20,1317.07 1682.51,1315.34 1681.04,1316.88 1680.28,1317.15 1679.42,1317.28 1678.38,1317.38 1677.10,1317.59 1677.78,1320.72 1678.50,1320.68 1678.67,1320.80 1678.72,1321.00 1678.64,1321.29 1678.43,1321.66 1681.12,1323.40">
+    <junction id="10994707147" type="priority" x="1682.68" y="1318.02" incLanes="26030949#4_0 1183931786_0 -26030949#5_0" intLanes="" shape="1685.20,1317.07 1682.51,1315.34 1681.54,1316.15 1680.75,1316.53 1679.74,1316.90 1678.53,1317.25 1677.10,1317.59 1677.78,1320.72 1678.50,1320.68 1678.67,1320.80 1678.72,1321.00 1678.64,1321.29 1678.43,1321.66 1681.12,1323.40">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="100" foes="100"/>
         <request index="2" response="000" foes="010"/>
@@ -404,7 +396,7 @@
         <request index="2" response="0000" foes="0001"/>
         <request index="3" response="0000" foes="0001"/>
     </junction>
-    <junction id="284149562" type="priority" x="1655.04" y="1324.01" incLanes="-606800279#0_0 25916920#1_0" intLanes="" shape="1660.62,1324.44 1659.94,1321.31 1659.22,1321.35 1659.05,1321.23 1659.00,1321.03 1659.08,1320.74 1659.29,1320.37 1656.60,1318.63 1652.52,1324.96 1655.21,1326.69 1656.68,1325.15 1657.44,1324.88 1658.30,1324.75 1659.34,1324.65">
+    <junction id="284149562" type="priority" x="1655.04" y="1324.01" incLanes="-606800279#0_0 25916920#1_0" intLanes="" shape="1660.62,1324.44 1659.94,1321.31 1659.22,1321.35 1659.05,1321.23 1659.00,1321.03 1659.08,1320.74 1659.29,1320.37 1656.60,1318.63 1652.52,1324.96 1655.21,1326.69 1656.18,1325.88 1656.97,1325.50 1657.98,1325.13 1659.19,1324.78">
         <request index="0" response="000" foes="100"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="001" foes="001"/>

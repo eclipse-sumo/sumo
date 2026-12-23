@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:16.914452+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T10:14:38.831880+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -224,7 +224,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE9_0" index="0" speed="13.89" length="1.09" shape="4.17,28.10 3.39,28.87"/>
     </edge>
 
-    <junction id="gneJ0" type="priority" x="10.00" y="20.00" incLanes="B1_0 B1_1 gneE11_0 gneE8_0" intLanes=":gneJ0_0_0 :gneJ0_1_0 :gneJ0_2_0 :gneJ0_3_0 :gneJ0_4_0 :gneJ0_5_0 :gneJ0_6_0 :gneJ0_7_0 :gneJ0_8_0" shape="12.13,26.40 12.13,13.60 9.59,13.29 8.42,12.89 7.31,12.34 6.27,11.64 5.30,10.77 0.77,15.30 2.08,16.86 2.86,18.43 3.12,20.00 2.86,21.57 2.08,23.14 0.77,24.70 5.30,29.23 7.41,27.33 8.31,26.83 9.29,26.55 10.52,26.43">
+    <junction id="gneJ0" type="priority" x="10.00" y="20.00" incLanes="B1_0 B1_1 gneE11_0 gneE8_0" intLanes=":gneJ0_0_0 :gneJ0_1_0 :gneJ0_2_0 :gneJ0_3_0 :gneJ0_4_0 :gneJ0_5_0 :gneJ0_6_0 :gneJ0_7_0 :gneJ0_8_0" shape="12.13,26.40 12.13,13.60 9.59,13.29 8.42,12.89 7.31,12.34 6.27,11.64 5.30,10.77 0.77,15.30 2.08,16.86 2.86,18.43 3.12,20.00 2.86,21.57 2.08,23.14 0.77,24.70 5.30,29.23 7.31,27.66 8.42,27.11 9.59,26.71 10.82,26.48">
         <request index="0" response="000000000" foes="100010000" cont="0"/>
         <request index="1" response="000000000" foes="011110000" cont="0"/>
         <request index="2" response="010000000" foes="010000000" cont="0"/>
@@ -260,7 +260,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="gneJ5" type="priority" x="60.00" y="40.00" incLanes="gneE15_0 A2_0 A2_1 A2_2" intLanes=":gneJ5_0_0 :gneJ5_0_1 :gneJ5_0_2 :gneJ5_3_0" shape="70.77,33.75 66.25,29.23 65.41,29.88 64.95,30.11 64.47,30.27 63.96,30.37 63.42,30.40 63.42,49.60 66.57,48.86 67.83,46.86 68.05,43.99 68.06,40.61 68.69,37.07">
+    <junction id="gneJ5" type="priority" x="60.00" y="40.00" incLanes="gneE15_0 A2_0 A2_1 A2_2" intLanes=":gneJ5_0_0 :gneJ5_0_1 :gneJ5_0_2 :gneJ5_3_0" shape="70.77,33.75 66.25,29.23 65.41,29.88 64.95,30.11 64.47,30.27 63.96,30.37 63.42,30.40 63.42,49.60 65.49,47.84 65.26,45.64 65.43,42.56 66.95,38.60">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0000" cont="0"/>
         <request index="2" response="0000" foes="0000" cont="0"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:10 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-23T10:14:54.935059+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -37,7 +37,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -115,7 +115,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="2149919303" type="dead_end" x="844.87" y="251.32" incLanes="" intLanes="" shape="843.28,251.15 846.46,251.49"/>
     <junction id="2844510655" type="dead_end" x="813.80" y="245.94" incLanes="205013609#0_0" intLanes="" shape="812.20,245.98 815.40,245.90"/>
     <junction id="324041278#5-AddedOnRampNode" type="dead_end" x="890.73" y="382.98" incLanes="" intLanes="" shape="891.78,381.77 889.68,384.19"/>
-    <junction id="335691176" type="priority" x="797.58" y="318.01" incLanes="30534383#2_0 30534383#2_1 30417941#6_0 30417941#6_1 30417941#6_2" intLanes="" shape="811.55,317.30 806.95,308.35 806.21,308.34 806.01,308.21 805.94,307.98 805.98,307.67 806.15,307.27 803.50,305.41 800.65,310.35 797.88,313.60 794.87,315.68 791.31,317.13 786.88,318.48 781.26,320.27 783.35,326.32 784.07,326.19 784.25,326.29 784.32,326.48 784.28,326.78 784.12,327.18 791.40,334.16 793.93,329.63 796.79,325.79 799.98,322.64 803.51,320.17 807.36,318.39">
+    <junction id="335691176" type="priority" x="797.58" y="318.01" incLanes="30534383#2_0 30534383#2_1 30417941#6_0 30417941#6_1 30417941#6_2" intLanes="" shape="811.55,317.30 806.95,308.35 806.21,308.34 806.01,308.21 805.94,307.98 805.98,307.67 806.15,307.27 803.50,305.41 800.89,309.86 798.16,312.98 795.08,315.16 791.40,316.84 786.87,318.40 781.26,320.27 783.35,326.32 784.07,326.19 784.25,326.29 784.32,326.48 784.28,326.78 784.12,327.18 791.40,334.16 793.93,329.63 796.79,325.79 799.98,322.64 803.51,320.17 807.36,318.39">
         <request index="0" response="0001000" foes="0001000"/>
         <request index="1" response="0011000" foes="0011000"/>
         <request index="2" response="0111000" foes="0111000"/>
