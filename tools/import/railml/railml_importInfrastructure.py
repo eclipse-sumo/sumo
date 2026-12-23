@@ -1783,7 +1783,7 @@ def main(options):
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
-        needsRoadElevations = False
+        hasElevatedTrack = False
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1905,6 +1905,8 @@ def main(options):
                     print("Ignoring track %s with invalid shape in file %s." %
                           (track.id, infile), file=sys.stderr)
                     continue
+                if useGeo and not hasElevatedTrack:
+                    hasElevatedTrack = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
 
                 fromNode = trackBegin.id
                 toNode = trackEnd.id
@@ -1961,9 +1963,6 @@ def main(options):
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                                                     speedChanges, splitIdOf, elementNames, crossingRoadNodes)
-                    if useGeo and not needsRoadElevations and any(
-                            sId in crossingRoadNodes for _, sId, _, _ in splits):
-                        needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -2348,7 +2347,7 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
-    if needsRoadElevations:
+    if hasElevatedTrack and crossingRoadNodes:
         # Measure the projected rail splits before exposing the synthetic road grades.
         withoutRoads = [prefix + crossing + "_road" + side
                         for crossing in crossingRoadNodes for side in ("A", "B") for prefix in ("", "-")]
