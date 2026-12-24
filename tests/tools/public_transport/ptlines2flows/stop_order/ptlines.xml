@@ -1,0 +1,9 @@
+<additional>
+  <ptLine id="unordered" line="1" type="bus">
+    <busStop id="begin"/><busStop id="late"/><busStop id="early"/>
+  </ptLine>
+  <ptLine id="loop" line="2" type="bus">
+    <route edges="110450334#1 110450334#2 338412122 391493949 391493947 391493950#0 391493950#1 391493952#0 391493952#1 391493952#2 391493954#0 391493954#1 391493954#2 391493954#3 -391493954#3 391493954#3"/>
+    <busStop id="begin"/><busStop id="late"/><busStop id="early"/>
+  </ptLine>
+</additional>
