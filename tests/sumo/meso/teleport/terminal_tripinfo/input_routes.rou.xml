@@ -1,0 +1,11 @@
+<routes>
+    <vType id="blocking" length="800" maxSpeed="10" speedFactor="1"/>
+    <vType id="car" maxSpeed="10" speedFactor="1"/>
+    <vehicle id="blocker" type="blocking" depart="0">
+        <route edges="2si"/>
+        <stop lane="2si_0" endPos="100" duration="100"/>
+    </vehicle>
+    <vehicle id="teleports" type="car" depart="0">
+        <route edges="2fi 2si"/>
+    </vehicle>
+</routes>
