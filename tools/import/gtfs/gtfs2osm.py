@@ -424,8 +424,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
     if not has_cat:
         gtfsutils.write_vtypes(options)
 
-    with sumolib.openz(options.route_output, mode='w') as output_file:
-        sumolib.xml.writeHeader(output_file, root="routes", options=options)
+    with gtfsutils.routeOutputs(options) as routeOutput:
         shapes_written = set()
 
         for day, row, main_shape, line_trip, first_edge, last_edge in vehicles:
@@ -440,11 +439,14 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                 row.person_capacity if has_cap else "",
                 row.vehicle_category_name if has_cat_name else "",
             ) if vtypes is not None else pt_type
+            output_file = routeOutput(row.route_type)
             out_shape = shape_ids.get(main_shape, main_shape)
+            if options.splitByRouteType:
+                out_shape = "type%s.%s" % (row.route_type, out_shape)
 
-            if main_shape not in shapes_written:
+            if out_shape not in shapes_written:
                 output_file.write(u'    <route id="%s" edges="%s"/>\n' % (out_shape, " ".join(edges_list)))
-                shapes_written.add(main_shape)
+                shapes_written.add(out_shape)
 
             # determine departure from first valid stop
             depart = None
@@ -505,7 +507,6 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                                             out_trip))
 
             output_file.write(u'    </vehicle>\n')
-        output_file.write(u'</routes>\n')
     if vtypes is not None:
         gtfsutils.write_vtypes(options, vtypes or None)
 

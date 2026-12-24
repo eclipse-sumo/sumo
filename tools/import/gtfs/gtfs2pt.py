@@ -56,6 +56,8 @@ def get_options(args=None):
                     help="sumo network to use")
     ap.add_argument("--route-output", category="output", type=ap.route_file,
                     help="file to write the generated public transport vehicles to")
+    ap.add_argument("--split-by-route-type", dest="splitByRouteType", action="store_true", category="output",
+                    help="write one route output file per GTFS route_type")
     ap.add_argument("--additional-output", category="output", type=ap.additional_file,
                     help="file to write the generated public transport stops and routes to")
     ap.add_argument("--duration", default=10, category="input",
@@ -710,11 +712,12 @@ def getTripAliases(stops, writtenRoutes, vehDeparts, tripOrigins, joinBlocks):
     return gtfsutils.getOutputIDMap(tripIDs, tripOrigins)
 
 
-def writeVehicles(options, outf, vehDeparts, routeAliases, tripAliases):
+def writeVehicles(options, routeOutput, routeTypes, vehDeparts, routeAliases, tripAliases):
     for depart, vehs in vehDeparts:
         for vtype, vehicleID, routeID, orig_depart, line, params in vehs:
             tripID, day = vehicleID.rsplit('.', 1)
             outVehicleID = "%s.%s" % (tripAliases.get(tripID, tripID), day)
+            outf = routeOutput(routeTypes.get(routeID))
             outf.write(u'    <vehicle id="%s" route="%s" type="%s" depart="%s" line="%s">\n' %
                        (outVehicleID, routeAliases.get(routeID, routeID),
                         vtype, options.ft(depart), line))
@@ -788,7 +791,9 @@ def main(options):
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
             return
-        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged)
+        routeTypes = {}
+        vehicles, geoRoutes = gtfs2fcd.groupRoutes(
+            options, full_data_merged, routeTypes if options.splitByRouteType else None)
 
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
@@ -818,8 +823,7 @@ def main(options):
             stops = map_stops(options, orignet, routes, aout, fixedStops, stopLookup, geoRoutes,
                               tripOrigins, stopOrigins)
             aout.write(u'</additional>\n')
-        with sumolib.openz(options.route_output, mode='w') as rout:
-            sumolib.xml.writeHeader(rout, os.path.basename(__file__), "routes", options=options)
+        with gtfsutils.routeOutputs(options, os.path.basename(__file__)) as routeOutput:
             writtenRoutes = []
             for vehID, (edges, indices) in routes.items():
                 if edges:
@@ -833,9 +837,9 @@ def main(options):
             vehDeparts = filter_trips(options, routes, stops, options.begin, options.end, vehicles, tripOrigins)
             tripAliases = getTripAliases(stops, writtenRoutes, vehDeparts, tripOrigins, options.joinBlocks)
             for vehID in writtenRoutes:
-                writeRoute(options, rout, vehID, routes[vehID][0], stops, routeAliases.get(vehID, vehID), tripAliases)
-            writeVehicles(options, rout, vehDeparts, routeAliases, tripAliases)
-            rout.write(u'</routes>\n')
+                writeRoute(options, routeOutput(routeTypes.get(vehID)), vehID, routes[vehID][0],
+                           stops, routeAliases.get(vehID, vehID), tripAliases)
+            writeVehicles(options, routeOutput, routeTypes, vehDeparts, routeAliases, tripAliases)
 
 
 def writeRoute(options, rout, vehID, edges, stops, routeID, tripAliases):

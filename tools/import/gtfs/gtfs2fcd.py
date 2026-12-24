@@ -104,7 +104,7 @@ def dataAvailable(options):
     return False
 
 
-def groupRoutes(options, full_data_merged):
+def groupRoutes(options, full_data_merged, routeTypes=None):
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
@@ -119,7 +119,8 @@ def groupRoutes(options, full_data_merged):
     timeIndex = 0
     lines = set()  # unique line ids
     for _, trip_data in full_data_merged.groupby('route_id'):
-        seqs = {}  # stop sequence -> routeID, lineID
+        lineIDs = {}
+        routeIDs = {}
         for trip_id, data in trip_data.groupby('trip_id'):
             stopSeq = []
             currentRoute = []
@@ -177,7 +178,7 @@ def groupRoutes(options, full_data_merged):
             mode = GTFS2OSM_MODES[d.route_type]
             if mode in modes:
                 stopSeq = tuple(stopSeq)
-                if stopSeq not in seqs:
+                if stopSeq not in lineIDs:
                     lineID = d.route_short_name.replace(" ", "_")
                     if not options.origLines:
                         baseLine = lineID
@@ -186,13 +187,20 @@ def groupRoutes(options, full_data_merged):
                             i += 1
                             lineID = "%s#%s" % (baseLine, i)
                     lines.add(lineID)
-                    seqs[stopSeq] = trip_id, lineID
+                    lineIDs[stopSeq] = lineID
+                # Split files need a route in each raw type while keeping the same passenger line.
+                routeKey = stopSeq if routeTypes is None else (stopSeq, d.route_type)
+                if routeKey not in routeIDs:
+                    routeIDs[routeKey] = trip_id
                     routes[mode][trip_id] = currentRoute
+                    if routeTypes is not None:
+                        routeTypes[trip_id] = d.route_type
                     timeIndex = arrivalSec
                 # The `line` attribute shall hold the line short name that can be used to determine person rides
                 # as per https://sumo.dlr.de/docs/Specification/Persons.html#rides
                 # The spaces in the route name are replaced by underscores to allow for space-separated lists of lines.
-                routeID, lineID = seqs[stopSeq]
+                routeID = routeIDs[routeKey]
+                lineID = lineIDs[stopSeq]
                 params = [("gtfs.route_name", d.route_short_name)]
                 if d.trip_headsign:
                     params.append(("gtfs.trip_headsign", d.trip_headsign))
