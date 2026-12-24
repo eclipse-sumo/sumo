@@ -52,6 +52,7 @@ class PlatoonManager(traci.StepListener):
         if rp.VERBOSITY >= 2:
             report("Initializing simpla.PlatoonManager...", True)
         # Load parameters from config
+        self._maxVehicles = cfg.MAX_VEHICLES
         # vehicle type filter
         self._typeSubstrings = cfg.VEH_SELECTORS
         if self._typeSubstrings == [""] and rp.VERBOSITY >= 1:
@@ -81,6 +82,7 @@ class PlatoonManager(traci.StepListener):
         # platoons currently in the simulation
         # map: platoon ID -> platoon objects
         self._platoons = dict()
+        self._pendingSizeSplits = set()
 
         # IDs of all potential platoon members currently in the simulation
         # map: ID -> vehicle
@@ -199,6 +201,14 @@ class PlatoonManager(traci.StepListener):
             traci.vehicle.unsubscribe(veh.getID())
         self._connectedVehicles = dict()
         simpla._platoon.Platoon._nextID = 0
+
+    def setMaxVehicles(self, maxVehicles):
+        """Apply a new size limit to current and future platoons."""
+        if type(maxVehicles) is not int or maxVehicles < 1:
+            raise ValueError("maxVehicles must be a positive integer")
+        self._maxVehicles = maxVehicles
+        for platoon in self._platoons.values():
+            platoon.setMaxVehicles(maxVehicles)
 
     def getAveragePlatoonLength(self):
         '''getAveragePlatoonLength() -> float
@@ -425,7 +435,9 @@ class PlatoonManager(traci.StepListener):
         if rp.VERBOSITY >= 2:
             report("Adding vehicle '%s'" % vehID)
         self._connectedVehicles[vehID] = veh
-        self._platoons[veh.getPlatoon().getID()] = veh.getPlatoon()
+        platoon = veh.getPlatoon()
+        platoon.setMaxVehicles(self._maxVehicles)
+        self._platoons[platoon.getID()] = platoon
 
     def _manageFollowers(self):
         '''_manageFollowers()
@@ -434,13 +446,15 @@ class PlatoonManager(traci.StepListener):
         1) checks whether a Platoon has to be split due to incoherence persisting over some time
         '''
         newPlatoons = []
+        pendingSizeSplits = set()
         for pltnID, pltn in self._platoons.items():
             # encourage all vehicles to adopt the current mode of the platoon
             # NOTE: for switching between platoon modes, there may be vehicles not
             #       complying immediately. They are asked to do so, here in each turn.
             pltn.adviseMemberModes()
             # splitIndices: indices of vehicles that request a split
-            splitIndices = []
+            sizeSplits = range(self._maxVehicles, pltn.size(), self._maxVehicles)
+            splitIndices = set(sizeSplits)
             for ix, veh in enumerate(pltn.getVehicles()[1:]):
                 # check whether to split the platoon at index ix
                 leaderInfo = veh.state.leaderInfo
@@ -470,10 +484,10 @@ class PlatoonManager(traci.StepListener):
                     # eventually increase isolation time
                     timeUntilSplit = veh.splitCountDown(self._timeSinceLastControl)
                     if timeUntilSplit <= 0:
-                        splitIndices.append(ix + 1)
+                        splitIndices.add(ix + 1)
             # try to split at the collected splitIndices
-            for ix in reversed(splitIndices):
-                newPlatoon = pltn.split(ix)
+            for ix in sorted(splitIndices, reverse=True):
+                newPlatoon = pltn.split(ix, openGap=ix in sizeSplits)
                 if newPlatoon is not None:
                     # if the platoon was split, register the splitted platoons
                     newPlatoons.append(newPlatoon)
@@ -482,6 +496,13 @@ class PlatoonManager(traci.StepListener):
                                "    Platoon '%s': %s\n    Platoon '%s': %s" % (
                             pltn.getID(), str([veh.getID() for veh in pltn.getVehicles()]),
                             newPlatoon.getID(), str([veh.getID() for veh in newPlatoon.getVehicles()])))
+                elif ix in sizeSplits:
+                    pendingSizeSplits.add(pltn[ix])
+        for veh in self._pendingSizeSplits - pendingSizeSplits:
+            # A higher limit or a change of membership can cancel a pending split.
+            if veh.getID() in self._connectedVehicles:
+                veh.resetSwitchWaitingTime()
+        self._pendingSizeSplits = pendingSizeSplits
         for pltn in newPlatoons:
             self._platoons[pltn.getID()] = pltn
 
@@ -534,7 +555,7 @@ class PlatoonManager(traci.StepListener):
             leader = self._connectedVehicles[leaderID]
 
             if (pltnLeader.getCurrentPlatoonMode() == PlatoonMode.CATCHUP and
-                    leader.getPlatoon().size() + pltn.size() > cfg.MAX_VEHICLES):
+                    leader.getPlatoon().size() + pltn.size() > self._maxVehicles):
                 if pltn.size() == 1:
                     pltn.setModeWithImpatience(PlatoonMode.NONE, self._controlInterval)
                 else:
@@ -580,7 +601,7 @@ class PlatoonManager(traci.StepListener):
                                 str([veh.getID() for veh in leader.getPlatoon().getVehicles()])))
             else:
                 # Join failed due to too large distance. Try to get closer (change to CATCHUP mode).
-                if (leader.getPlatoon().size() + pltn.size() <= cfg.MAX_VEHICLES and
+                if (leader.getPlatoon().size() + pltn.size() <= self._maxVehicles and
                         not pltn.setMode(PlatoonMode.CATCHUP)):
                     if rp.VERBOSITY >= 3:
                         report(("Switch to catchup mode would not be safe for platoon '%s' (%s) chasing " +
