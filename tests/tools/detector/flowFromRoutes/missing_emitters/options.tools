@@ -1,0 +1,2 @@
+{CLEAR}
+--detector-file input_detectors.det.xml --routes input_routes.rou.xml
