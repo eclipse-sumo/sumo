@@ -54,7 +54,7 @@ def main():
             except Exception:
                 pass
     # maybe we should sort the timeline here
-    with open(options.outfile, 'w') as outf:
+    with sumolib.openz(options.outfile, 'w') as outf:
         sumolib.xml.writeHeader(outf, root="additional", options=options)
         for det, times in timeline.items():
             if detectors:
