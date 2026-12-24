@@ -3,6 +3,7 @@ moveTo_detector
 
 # test vehicle.getDistance
 odometer
+odometer_across_edges
 
 # continously correct vehicle positions
 controller_loop
