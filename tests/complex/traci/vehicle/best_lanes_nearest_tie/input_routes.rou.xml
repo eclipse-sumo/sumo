@@ -1,0 +1,11 @@
+<routes>
+    <vType id="barrier" length="45" sigma="0" speedDev="0" lcStrategic="0" lcSpeedGain="0" lcKeepRight="0"/>
+    <vType id="long" length="24" sigma="0" speedDev="0" lcSpeedGain="0" lcKeepRight="0"/>
+    <vehicle id="barrier" type="barrier" depart="0" departLane="3" departPos="182" arrivalLane="3">
+        <route edges="approach"/>
+        <stop lane="approach_3" endPos="182" duration="100"/>
+    </vehicle>
+    <vehicle id="ego" type="long" depart="1" departLane="2" departPos="164" departSpeed="5">
+        <route edges="approach out"/>
+    </vehicle>
+</routes>
