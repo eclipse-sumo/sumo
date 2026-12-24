@@ -203,6 +203,13 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
                 assert(entryTime <= leaveTime);
                 myVehicleDataCont.push_back(VehicleData(veh, entryTime, leaveTime, false, myEndPosition - myPosition));
                 myLastLeaveTime = leaveTime;
+                const SUMOTime step = SIMSTEP;
+                if (myContributionStep != step) {
+                    myPreviousStepContributions = myContributionStep == step - DELTA_T ? myStepContributions : 0;
+                    myContributionStep = step;
+                    myStepContributions = 0;
+                }
+                ++myStepContributions;
 #ifdef DEBUG_E1_NOTIFY_MOVE
                 if (DEBUG_COND) {
                     std::cout << SIMTIME << " det=" << getID() << " leftVeh=" << veh.getID() << " oldBackPos=" << oldBackPos << " newBackPos=" << newBackPos << "\n";
@@ -316,6 +323,19 @@ double
 MSInductLoop::getVehicleLength(const int offset) const {
     const std::vector<VehicleData>& d = collectVehiclesOnDet(SIMSTEP - offset);
     return d.empty() ? -1. : std::accumulate(d.begin(), d.end(), 0.0, lengthSum) / (double)d.size();
+}
+
+
+int
+MSInductLoop::getLastStepContribution() const {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, myNeedLock);
+#endif
+    const SUMOTime step = SIMSTEP;
+    if (myContributionStep == step) {
+        return myPreviousStepContributions;
+    }
+    return myContributionStep == step - DELTA_T ? myStepContributions : 0;
 }
 
 
@@ -770,6 +790,9 @@ void
 MSInductLoop::clearState(SUMOTime time) {
     myLastLeaveTime = STEPS2TIME(time);
     myEnteredVehicleNumber = 0;
+    myContributionStep = SUMOTime_MIN;
+    myStepContributions = 0;
+    myPreviousStepContributions = 0;
     myLastVehicleDataCont.clear();
     myVehicleDataCont.clear();
     myVehiclesOnDet.clear();
