@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:51 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:27.807959+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,7 +28,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <edge_removal>
@@ -39,12 +38,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <verbose value="true"/>
@@ -82,8 +76,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":-2_0_0" index="0" speed="27.78" length="4.67" shape="0.68,823.58 -0.69,823.13 -1.28,822.46 -1.11,821.58 -0.16,820.50"/>
     </edge>
     <edge id=":-26_0" function="internal">
-        <lane id=":-26_0_0" index="0" speed="27.78" length="2.46" shape="498.25,407.03 498.30,407.87 498.29,408.46 498.22,409.04 498.06,409.87"/>
-        <lane id=":-26_0_1" index="1" speed="27.78" length="2.46" shape="495.06,407.22 495.09,407.82 495.09,408.24 495.03,408.65 494.92,409.25"/>
+        <lane id=":-26_0_0" index="0" speed="27.78" length="2.45" shape="498.25,407.03 498.29,407.81 498.27,408.46 498.20,409.10 498.06,409.87"/>
+        <lane id=":-26_0_1" index="1" speed="27.78" length="2.45" shape="495.06,407.22 495.08,407.77 495.07,408.24 495.02,408.70 494.92,409.25"/>
     </edge>
     <edge id=":-26_2" function="internal">
         <lane id=":-26_2_0" index="0" speed="27.78" length="1.44" shape="495.06,407.22 494.33,408.46"/>
@@ -92,8 +86,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":-26_6_0" index="0" speed="27.78" length="3.23" shape="494.33,408.46 493.56,408.91 492.73,408.56 491.86,407.40"/>
     </edge>
     <edge id=":-26_3" function="internal">
-        <lane id=":-26_3_0" index="0" speed="27.78" length="0.82" shape="488.64,408.00 488.66,407.88 488.68,407.80 488.68,407.72 488.67,407.59"/>
-        <lane id=":-26_3_1" index="1" speed="27.78" length="0.82" shape="491.78,408.62 491.85,408.27 491.88,408.02 491.88,407.77 491.86,407.40"/>
+        <lane id=":-26_3_0" index="0" speed="27.78" length="0.82" shape="488.64,408.00 488.66,407.89 488.67,407.80 488.67,407.71 488.67,407.59"/>
+        <lane id=":-26_3_1" index="1" speed="27.78" length="0.82" shape="491.78,408.62 491.84,408.29 491.87,408.02 491.88,407.74 491.86,407.40"/>
     </edge>
     <edge id=":-26_5" function="internal">
         <lane id=":-26_5_0" index="0" speed="27.78" length="1.44" shape="491.78,408.62 492.80,407.60"/>

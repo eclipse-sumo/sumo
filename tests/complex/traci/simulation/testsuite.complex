@@ -20,3 +20,5 @@ findRoute
 
 # Tests findRoute to internal edges (#13791)
 findRoute_internal
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode

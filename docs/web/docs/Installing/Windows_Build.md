@@ -11,7 +11,7 @@ may also [download pre-built Windows binaries](../Downloads.md).
 
 ## Prerequisites
 
-- A [Visual Studio Community, Professional or Enterprise 2017 or later](https://www.visualstudio.com) installation
+- A [Visual Studio Community, Professional or Enterprise 2022 or later](https://www.visualstudio.com) installation
 - [CMake for Windows](https://cmake.org/download)
 - Python 3.X
 - SUMO sources (either an unpacked src zip or a git clone, see
@@ -59,7 +59,7 @@ Editing the CMake settings using Visual Studio
 
 ## Further notes
 
-If you need a different python version or want to test with multiple Pythons you can either install them directly from Visual Studio or [Download Python for Windows](https://www.python.org/download/) and install it. Most SUMO tools should work with Python 2 and 3. Please make sure that you install the recommended python modules as explained above and that the `PATH` environment variable contains the directory where the desired Python interpreter is.
+If you need a different Python version or want to test with multiple Pythons you can either install them directly from Visual Studio or [Download Python for Windows](https://www.python.org/download/) and install it. Most SUMO tools need Python 3, some selected ones still work with Python 2. Please make sure that you install the recommended python modules as explained above and that the `PATH` environment variable contains the directory where the desired Python interpreter is.
 
 If you want to build SUMO in Debug mode, then you will need the *Python Debug binaries*. The Python interpreter that comes with Visual Studio doesn't install these libraries by default (at least in the case of Visual Studio Community 2022); you need to install the *Data Science stack* in addition to the *Python and C++ development stacks* mentioned above. More precisely, the component you need is called *Python native development tools*, make sure you check the correct box.
 
@@ -67,6 +67,8 @@ If you want to clone / checkout a special SUMO version, you can of course do it 
 using `git clone --recursive https://github.com/eclipse-sumo/sumo` or download and extract a source package, see [Downloads](../Downloads.md).
 
 If you don't want to download the [Libraries](#libraries) manually, do: `python tools/devel/download_sumolibraries.py`. If you do not place the libraries in the same folder as SUMO, you will need to set the **SUMO_LIBRARIES** environment variable to the directory.
+
+If you have MSVC 2017 or 2019, you can probably still compile SUMO but without JuPedSim support (`-DENABLE_JUPEDSIM=OFF` on the CMake command line or untick the relevant box in the CMake config editor).
 
 If Visual Studio fails at first try, it is probably because the SUMOLibraries are not there or are in an unusual location. The errors are due to Xerces not being found. Try:
 
