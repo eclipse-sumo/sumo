@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18 10:14:09.712386 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0640-23e41a1cd32
+<configuration>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <bidi value="True"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+</additional>

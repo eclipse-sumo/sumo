@@ -685,12 +685,13 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
     const MSEdge* newEdge = lastEdge;
     // ok, try using a new destination
     double newArrivalPos = -1;
-    const MSEdgeVector closed = rerouteDef->getClosedEdges();
+    // edges closed with allow/disallow stay open for the permitted classes
+    const MSEdgeVector closed = rerouteDef->getClosedEdges(tObject.getVClass());
     const bool destUnreachable = std::find(closed.begin(), closed.end(), lastEdge) != closed.end();
     bool keepDestination = false;
     // if we have a closingReroute, only assign new destinations to vehicles which cannot reach their original destination
     // if we have a closingLaneReroute, no new destinations should be assigned
-    if (closed.empty() || destUnreachable || (rerouteDef->isVia && affected(tObject.getUpcomingEdgeIDs(), closed))) {
+    if (rerouteDef->closed.empty() || destUnreachable || (rerouteDef->isVia && affected(tObject.getUpcomingEdgeIDs(), closed))) {
         newEdge = rerouteDef->edgeProbs.getOverallProb() > 0 ? rerouteDef->edgeProbs.get() : lastEdge;
         assert(newEdge != nullptr);
         if (newEdge == &mySpecialDest_terminateRoute) {
@@ -897,6 +898,55 @@ MSTriggeredRerouter::getProbability() const {
 double
 MSTriggeredRerouter::getUserProbability() const {
     return myUserProbability;
+}
+
+
+double
+MSTriggeredRerouter::getRouteProbability(SUMOTime time, const std::string& routeID) const {
+    for (const RerouteInterval& ri : myIntervals) {
+        if (ri.begin <= time && ri.end > time) {
+            const std::vector<ConstMSRoutePtr>& vals = ri.routeProbs.getVals();
+            const std::vector<double>& probs = ri.routeProbs.getProbs();
+            for (int i = 0; i < (int)vals.size(); i++) {
+                if (vals[i]->getID() == routeID) {
+                    return probs[i];
+                }
+            }
+        }
+    }
+    return -1.;
+}
+
+
+bool
+MSTriggeredRerouter::setRouteProbability(SUMOTime time, ConstMSRoutePtr route, double prob) {
+    RerouteInterval* activeRouteInterval = nullptr;
+    RerouteInterval* firstActiveInterval = nullptr;
+    for (RerouteInterval& ri : myIntervals) {
+        if (ri.begin <= time && ri.end > time) {
+            if (firstActiveInterval == nullptr) {
+                firstActiveInterval = &ri;
+            }
+            const std::vector<ConstMSRoutePtr>& vals = ri.routeProbs.getVals();
+            if (!vals.empty()) {
+                if (activeRouteInterval == nullptr) {
+                    activeRouteInterval = &ri;
+                }
+                for (const ConstMSRoutePtr& cand : vals) {
+                    if (cand == route) {
+                        ri.routeProbs.setProb(route, prob);
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    RerouteInterval* target = activeRouteInterval != nullptr ? activeRouteInterval : firstActiveInterval;
+    if (target == nullptr) {
+        return false;
+    }
+    target->routeProbs.setProb(route, prob);
+    return true;
 }
 
 

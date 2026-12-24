@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:13 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:32.546046+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -27,7 +27,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -35,18 +35,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-603646.88,-5793052.21" convBoundary="0.00,0.00,50.33,135.98" origBoundary="10.393336,52.146862,10.787296,52.408126" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":3351857317_0" function="internal">
-        <lane id=":3351857317_0_0" index="0" allow="tram" speed="13.89" length="8.00" shape="33.25,54.19 34.00,51.94 34.34,50.34 34.68,48.74 35.44,46.50"/>
+        <lane id=":3351857317_0_0" index="0" allow="tram" speed="13.89" length="8.00" shape="33.25,54.19 33.93,52.11 34.34,50.34 34.75,48.57 35.44,46.50"/>
     </edge>
     <edge id=":3351857317_1" function="internal">
-        <lane id=":3351857317_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="8.35" shape="28.74,52.38 28.99,49.93 28.85,48.19 28.84,46.49 29.48,44.15"/>
-        <lane id=":3351857317_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="8.35" shape="31.76,53.59 32.00,51.13 31.85,49.38 31.83,47.67 32.46,45.32"/>
+        <lane id=":3351857317_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="8.33" shape="28.74,52.38 28.96,50.12 28.89,48.21 28.92,46.33 29.48,44.15"/>
+        <lane id=":3351857317_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="8.33" shape="31.76,53.59 31.98,51.31 31.89,49.40 31.91,47.51 32.46,45.32"/>
     </edge>
     <edge id=":5671614353_0" function="internal">
         <lane id=":5671614353_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="3.75" shape="18.21,83.37 19.32,80.50"/>
         <lane id=":5671614353_0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="3.75" shape="18.21,83.37 22.30,81.66"/>
     </edge>
     <edge id=":5671614353_2" function="internal">
-        <lane id=":5671614353_2_0" index="0" allow="tram" speed="13.89" length="3.13" shape="21.20,84.51 21.62,83.69 22.04,83.20 22.45,82.70 22.86,81.88"/>
+        <lane id=":5671614353_2_0" index="0" allow="tram" speed="13.89" length="3.12" shape="21.20,84.51 21.59,83.76 22.03,83.20 22.47,82.64 22.86,81.88"/>
     </edge>
 
     <edge id="121709566#3" from="cluster_3351857325_3351857326" to="5671614353" name="Hamburger Straße" priority="12" spreadType="center" shape="2.09,129.96 16.41,92.58 20.24,82.54">
@@ -74,7 +74,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="507114919#0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="48.72" shape="29.48,44.15 47.35,-1.17">
             <param key="origId" value="507114919"/>
         </lane>
-        <lane id="507114919#0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="48.72" shape="32.46,45.32 50.33,-0.00">
+        <lane id="507114919#0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="48.72" shape="32.46,45.32 50.33,0.00">
             <param key="origId" value="507114919"/>
         </lane>
         <lane id="507114919#0_2" index="2" disallow="pedestrian rail_urban rail rail_electric rail_fast ship" speed="13.89" length="48.72" shape="35.44,46.50 53.31,1.17">
