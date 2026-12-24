@@ -101,3 +101,6 @@ shape_filter
 skipEmpty
 begin
 period_begin
+
+# write data rows with no CSV header
+csv_headerless
