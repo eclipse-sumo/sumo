@@ -26,7 +26,7 @@ type:
 <vehicle type="bike" .../>
 ```
 
-Note, that that the `guiShape="bicycle"` along with [sensible default
+Note, that the `guiShape="bicycle"` along with [sensible default
 parameters](../Vehicle_Type_Parameter_Defaults.md) are
 automatically used when specifying `vClass="bicycle"`. By adapting [vType-parameters for
 acceleration,deceleration,maximumSpeed,etc..](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#vehicle_types)
@@ -56,7 +56,7 @@ The values of some other parameters for bicycles are different from those for ve
 
 ### Speed limits
 
-Bicycles are usually not limited by the road speed limit but rather by individual preferences. This cannot easily be modeled by vType attribute `maxSpeed` because it is not subject the the randomly chosen personal `speedFactor` (unless `carFollowModel="KraussPS"` is set). Instead, bicycle speed is limited by `desiredMaxSpeed` (multiplied by the individual speedFactor). For this reason, the `desiredMaxSpeed < maxSpeed` by default.
+Bicycles are usually not limited by the road speed limit but rather by individual preferences. This cannot easily be modeled by vType attribute `maxSpeed` because it is not subject to the randomly chosen personal `speedFactor` (unless `carFollowModel="KraussPS"` is set). Instead, bicycle speed is limited by `desiredMaxSpeed` (multiplied by the individual speedFactor). For this reason, the `desiredMaxSpeed < maxSpeed` by default.
 
 To model the effect of slopes on bicycle speed (only with `carFollowModel="KraussPS"`), it is necessary that the `desiredMaxSpeed` is above the "power limit" (`maxSpeed`).
 The slope-dependent speed is scaled according to `maxSpeed * speedFactor` which results in the follow behavior:
@@ -168,7 +168,7 @@ In reality, left-turning bicycles may move in two stages:
 
 By default, [netconvert](../netconvert.md) generates a wide curve rather than going straight twice as above. To change this behavior, connection attribute `indirect="true"` may be set by the user.
 
-If fine grained control of the the geometry of the indirect left turn is needed, it is also possible to set [custom shapes for these internal lanes](../Netedit/editModesNetwork.md#edit_connections). To adjust the waiting position of the bicycle (the point where the first stage ends), [connection attribute 'contPos' must be set](../Netedit/editModesNetwork.md#edit_connections).
+If fine grained control of the geometry of the indirect left turn is needed, it is also possible to set [custom shapes for these internal lanes](../Netedit/editModesNetwork.md#edit_connections). To adjust the waiting position of the bicycle (the point where the first stage ends), [connection attribute 'contPos' must be set](../Netedit/editModesNetwork.md#edit_connections).
 
 To define a controlled indirect turn where both stages respect the traffic light corresponding to the current movement direction another custom setting is needed. The first part of the left-turn connection will be controlled automatically by the traffic light according to the 'linkIndex' attribute of the connection.
 The second part can be controlled by [setting the optional attribute 'linkIndex2'](../Netedit/editModesNetwork.md#edit_connections). The easiest setup is to copy the linkIndex that controls the movement of vehicles (or pedestrians) going straight from right to left. In addition, parallel waiting of bicycles/motorpads in front of an intersection can be achieved by activating the [Sublane-Model](../Simulation/SublaneModel.md).

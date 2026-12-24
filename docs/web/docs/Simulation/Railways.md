@@ -63,7 +63,7 @@ This will lead to compound edge type ids such as
 #### Railway line numbers
 
 Line numbers from OSM tag `ref` are exported as 'name' attribute of an edge when option **--output.street-names** is set during import.
-They can can be visualized in sumo-gui with '*Show street name*'.
+They can be visualized in sumo-gui with '*Show street name*'.
 
 #### Track numbers
 
