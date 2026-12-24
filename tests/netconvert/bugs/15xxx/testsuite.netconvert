@@ -4,6 +4,9 @@ ticket15111
 # custom node shape projected twice
 ticket15137
 
+# Balance additions when a widening has no downstream turn context
+ticket15160
+
 # net has superfluous edge, bidi connections not found 
 ticket15514
 

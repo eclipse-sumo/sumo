@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T16:21:25.343107+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,300.00,200.00" origBoundary="0.00,0.00,300.00,200.00" projParameter="!"/>
+
+    <edge id="drop_in" from="drop0" to="drop1" priority="-1">
+        <lane id="drop_in_0" index="0" speed="20.00" length="100.00" shape="0.00,195.20 96.00,195.20"/>
+        <lane id="drop_in_1" index="1" speed="20.00" length="100.00" shape="0.00,198.40 96.00,198.40"/>
+    </edge>
+    <edge id="drop_next" from="drop2" to="drop3" priority="-1">
+        <lane id="drop_next_0" index="0" speed="20.00" length="100.00" shape="204.00,198.40 300.00,198.40"/>
+    </edge>
+    <edge id="drop_out" from="drop1" to="drop2" priority="-1">
+        <lane id="drop_out_0" index="0" speed="20.00" length="100.00" shape="104.00,188.80 196.00,188.80"/>
+        <lane id="drop_out_1" index="1" speed="20.00" length="100.00" shape="104.00,192.00 196.00,192.00"/>
+        <lane id="drop_out_2" index="2" speed="20.00" length="100.00" shape="104.00,195.20 196.00,195.20"/>
+        <lane id="drop_out_3" index="3" speed="20.00" length="100.00" shape="104.00,198.40 196.00,198.40"/>
+    </edge>
+    <edge id="even_in" from="even0" to="even1" priority="-1">
+        <lane id="even_in_0" index="0" speed="20.00" length="100.00" shape="0.00,-4.80 96.00,-4.80"/>
+        <lane id="even_in_1" index="1" speed="20.00" length="100.00" shape="0.00,-1.60 96.00,-1.60"/>
+    </edge>
+    <edge id="even_out" from="even1" to="even2" priority="-1">
+        <lane id="even_out_0" index="0" speed="20.00" length="100.00" shape="104.00,-11.20 200.00,-11.20"/>
+        <lane id="even_out_1" index="1" speed="20.00" length="100.00" shape="104.00,-8.00 200.00,-8.00"/>
+        <lane id="even_out_2" index="2" speed="20.00" length="100.00" shape="104.00,-4.80 200.00,-4.80"/>
+        <lane id="even_out_3" index="3" speed="20.00" length="100.00" shape="104.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="odd_in" from="odd0" to="odd1" priority="-1">
+        <lane id="odd_in_0" index="0" speed="20.00" length="100.00" shape="0.00,95.20 96.00,95.20"/>
+        <lane id="odd_in_1" index="1" speed="20.00" length="100.00" shape="0.00,98.40 96.00,98.40"/>
+    </edge>
+    <edge id="odd_out" from="odd1" to="odd2" priority="-1">
+        <lane id="odd_out_0" index="0" speed="20.00" length="100.00" shape="104.00,85.60 200.00,85.60"/>
+        <lane id="odd_out_1" index="1" speed="20.00" length="100.00" shape="104.00,88.80 200.00,88.80"/>
+        <lane id="odd_out_2" index="2" speed="20.00" length="100.00" shape="104.00,92.00 200.00,92.00"/>
+        <lane id="odd_out_3" index="3" speed="20.00" length="100.00" shape="104.00,95.20 200.00,95.20"/>
+        <lane id="odd_out_4" index="4" speed="20.00" length="100.00" shape="104.00,98.40 200.00,98.40"/>
+    </edge>
+
+    <junction id="drop0" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,200.00 0.00,193.60"/>
+    <junction id="drop1" type="priority" x="100.00" y="200.00" incLanes="drop_in_0 drop_in_1" intLanes="" shape="104.00,200.00 104.00,187.20 101.98,187.67 100.79,188.86 99.21,191.94 98.02,193.13 96.00,193.60 96.00,200.00">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+    <junction id="drop2" type="priority" x="200.00" y="200.00" incLanes="drop_out_0 drop_out_1 drop_out_2 drop_out_3" intLanes="" shape="204.00,200.00 204.00,196.80 201.67,196.09 200.54,194.31 199.46,189.69 198.33,187.91 196.00,187.20 196.00,200.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="drop3" type="dead_end" x="300.00" y="200.00" incLanes="drop_next_0" intLanes="" shape="300.00,196.80 300.00,200.00"/>
+    <junction id="even0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="even1" type="priority" x="100.00" y="0.00" incLanes="even_in_0 even_in_1" intLanes="" shape="104.00,0.00 104.00,-12.80 101.98,-12.33 100.79,-11.14 99.21,-8.06 98.02,-6.87 96.00,-6.40 96.00,0.00">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+    <junction id="even2" type="dead_end" x="200.00" y="0.00" incLanes="even_out_0 even_out_1 even_out_2 even_out_3" intLanes="" shape="200.00,-12.80 200.00,0.00"/>
+    <junction id="odd0" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,93.60"/>
+    <junction id="odd1" type="priority" x="100.00" y="100.00" incLanes="odd_in_0 odd_in_1" intLanes="" shape="104.00,100.00 104.00,84.00 101.67,84.71 100.54,86.49 99.46,91.11 98.33,92.89 96.00,93.60 96.00,100.00">
+        <request index="0" response="00000" foes="00000"/>
+        <request index="1" response="00000" foes="00000"/>
+        <request index="2" response="00000" foes="00000"/>
+        <request index="3" response="00000" foes="00000"/>
+        <request index="4" response="00000" foes="00000"/>
+    </junction>
+    <junction id="odd2" type="dead_end" x="200.00" y="100.00" incLanes="odd_out_0 odd_out_1 odd_out_2 odd_out_3 odd_out_4" intLanes="" shape="200.00,84.00 200.00,100.00"/>
+
+    <connection from="drop_in" to="drop_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="drop_in" to="drop_out" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="drop_in" to="drop_out" fromLane="0" toLane="2" dir="s" state="M"/>
+    <connection from="drop_in" to="drop_out" fromLane="1" toLane="3" dir="s" state="M"/>
+    <connection from="drop_out" to="drop_next" fromLane="3" toLane="0" dir="s" state="M"/>
+    <connection from="even_in" to="even_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="even_in" to="even_out" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="even_in" to="even_out" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="even_in" to="even_out" fromLane="1" toLane="3" dir="s" state="M"/>
+    <connection from="odd_in" to="odd_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="odd_in" to="odd_out" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="odd_in" to="odd_out" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="odd_in" to="odd_out" fromLane="1" toLane="3" dir="s" state="M"/>
+    <connection from="odd_in" to="odd_out" fromLane="1" toLane="4" dir="s" state="M"/>
+
+</net>
