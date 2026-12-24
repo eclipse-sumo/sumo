@@ -34,6 +34,7 @@
 #include <microsim/MSStop.h>
 #include <microsim/MSInsertionControl.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/MSParkingArea.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSTrainHelper.h>
 #include <microsim/MSVehicleType.h>
@@ -451,8 +452,76 @@ MSStageDriving::isWaitingFor(const SUMOVehicle* vehicle, SUMOVehicleClass person
                 // even if the line matches we still have to check for stops (#14526)
                 (myDestinationStop == nullptr
                  ? vehicle->stopsAtEdge(myDestination, personClass)
-                 : vehicle->stopsAt(myDestinationStop, personClass)))
+                 : vehicle->stopsAt(myDestinationStop, personClass)) &&
+                !revisitsOriginBeforeDestination(vehicle, personClass))
             || MSDevice_Taxi::compatibleLine(vehicle->getParameter().line, *myLines.begin()));
+}
+
+
+bool
+MSStageDriving::matchesBoardingStop(const MSStop& stop, const MSStop& currentStop) const {
+    if (myWaitingEdge != nullptr && myWaitingPos >= 0) {
+        return stop.getEdge() == myWaitingEdge && stop.isInRange(myWaitingPos, MSGlobals::gStopTolerance);
+    }
+    return (currentStop.busstop != nullptr && stop.busstop == currentStop.busstop)
+           || (currentStop.containerstop != nullptr && stop.containerstop == currentStop.containerstop)
+           || (currentStop.parkingarea != nullptr && stop.parkingarea == currentStop.parkingarea)
+           || (currentStop.chargingStation != nullptr && stop.chargingStation == currentStop.chargingStation);
+}
+
+
+bool
+MSStageDriving::revisitsOriginBeforeDestination(const SUMOVehicle* vehicle, SUMOVehicleClass personClass) const {
+    if (!vehicle->hasDeparted()
+            && (vehicle->getParameter().departProcedure == DepartDefinition::TRIGGERED
+                || vehicle->getParameter().departProcedure == DepartDefinition::CONTAINER_TRIGGERED)) {
+        return false;
+    }
+    const std::list<MSStop>& stops = vehicle->getStops();
+    if (stops.size() < 2) {
+        return false;
+    }
+    const MSStop& currentStop = stops.front();
+    if (currentStop.triggered || currentStop.containerTriggered) {
+        return false;
+    }
+    if (!vehicle->isStopped()
+            && (myWaitingEdge == nullptr || myWaitingPos < 0
+                || currentStop.getEdge() != myWaitingEdge
+                || !currentStop.isInRange(myWaitingPos, MSGlobals::gStopTolerance))) {
+        return false;
+    }
+    const bool anyLine = myLines.count(LINE_ANY) > 0;
+    std::string activeLine = vehicle->getParameter().line;
+    auto it = stops.begin();
+    for (++it; it != stops.end(); ++it) {
+        const MSStop& s = *it;
+        if (!s.pars.line.empty()) {
+            activeLine = s.pars.line;
+        }
+        const bool unboardingAllowed = (personClass == SVC_IGNORING || (s.pars.unboardingClasses & personClass) != 0);
+        if (unboardingAllowed) {
+            if (myDestinationStop == nullptr) {
+                if (s.getEdge() == myDestination && s.getSpeed() <= 0) {
+                    return false;
+                }
+            } else if (s.busstop == myDestinationStop
+                       || s.containerstop == myDestinationStop
+                       || s.parkingarea == myDestinationStop
+                       || s.chargingStation == myDestinationStop) {
+                return false;
+            }
+        }
+        if (s.edge != currentStop.edge
+                && s.getSpeed() <= 0
+                && (personClass == SVC_IGNORING || (s.pars.boardingClasses & personClass) != 0)
+                && (s.pars.permitted.empty() || s.pars.permitted == currentStop.pars.permitted)
+                && (anyLine || myLines.count(activeLine) > 0)
+                && matchesBoardingStop(s, currentStop)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 

@@ -1,0 +1,29 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p_direct" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <personTrip busStop="bs_3" modes="public"/>
+    </person>
+    <person id="p_wait_last_loop" depart="0">
+        <stop busStop="bs_1" duration="0"/>
+        <personTrip busStop="bs_3" modes="public"/>
+    </person>
+    <person id="p_ring" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <personTrip busStop="bs_2" modes="public"/>
+    </person>
+    <person id="p_edge_dest" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <ride to="d" lines="ANY"/>
+    </person>
+    <person id="p_edge_wait" depart="0" departPos="35">
+        <ride from="a" to="d" busStop="bs_3" lines="ANY"/>
+    </person>
+    <person id="p_circular" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <ride to="a" busStop="bs_0" lines="ANY"/>
+    </person>
+    <person id="p_no_reboard" depart="900">
+        <stop busStop="bs_0" duration="0"/>
+        <ride to="d" busStop="bs_3" lines="noreboard"/>
+    </person>
+</routes>
