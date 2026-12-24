@@ -33,6 +33,16 @@
 #include "RouteHandler.h"
 
 
+namespace {
+
+bool
+isVehicleOrFlow(const CommonXMLStructure::SumoBaseObject* object) {
+    return object != nullptr && (object->getTag() == SUMO_TAG_VEHICLE || object->getTag() == SUMO_TAG_FLOW);
+}
+
+}
+
+
 // ===========================================================================
 // method definitions
 // ===========================================================================
@@ -71,10 +81,10 @@ RouteHandler::beginParseAttributes(SumoXMLTag tag, const SUMOSAXAttributes& attr
             // routes
             case SUMO_TAG_ROUTE: {
                 // continue depeding if we're parsing a basic route, an embedded route, or a distribution ref
-                const auto parentTag = myCommonXMLStructure.getSumoBaseObjectRoot()->getTag();
-                // this is temporal, until #16476
+                const auto parent = myCommonXMLStructure.getCurrentSumoBaseObject()->getParentSumoBaseObject();
+                const auto parentTag = parent != nullptr ? parent->getTag() : SUMO_TAG_ROOTFILE;
                 if (parentTag != SUMO_TAG_ERROR) {
-                    if ((parentTag == SUMO_TAG_VEHICLE) || (parentTag == SUMO_TAG_FLOW)) {
+                    if (isVehicleOrFlow(parent)) {
                         parseRouteEmbedded(attrs);
                     } else if ((parentTag == SUMO_TAG_ROUTE_DISTRIBUTION) && attrs.hasAttribute(SUMO_ATTR_REFID)) {
                         parseRouteRef(attrs);
@@ -570,8 +580,10 @@ void
 RouteHandler::parseRoute(const SUMOSAXAttributes& attrs) {
     // declare Ok Flag
     bool parsedOk = true;
-    // needed attributes
-    const std::string id = attrs.get<std::string>(SUMO_ATTR_ID, "", parsedOk);
+    const auto parent = myCommonXMLStructure.getCurrentSumoBaseObject()->getParentSumoBaseObject();
+    const bool embedded = parent != nullptr && parent->getTag() == SUMO_TAG_ROUTE_DISTRIBUTION
+                          && isVehicleOrFlow(parent->getParentSumoBaseObject());
+    const std::string id = embedded ? "" : attrs.get<std::string>(SUMO_ATTR_ID, "", parsedOk);
     const std::vector<std::string> edges = attrs.get<std::vector<std::string> >(SUMO_ATTR_EDGES, id.c_str(), parsedOk);
     // optional attributes
     SUMOVehicleClass vClass = SUMOVehicleParserHelper::parseVehicleClass(attrs, id);
@@ -666,8 +678,8 @@ void
 RouteHandler::parseRouteDistribution(const SUMOSAXAttributes& attrs) {
     // declare Ok Flag
     bool parsedOk = true;
-    // needed attributes
-    const std::string id = attrs.get<std::string>(SUMO_ATTR_ID, "", parsedOk);
+    const auto parent = myCommonXMLStructure.getCurrentSumoBaseObject()->getParentSumoBaseObject();
+    const std::string id = isVehicleOrFlow(parent) ? "" : attrs.get<std::string>(SUMO_ATTR_ID, "", parsedOk);
     // optional attributes
     std::vector<std::string> routes = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_ROUTES, id.c_str(), parsedOk);
     std::vector<double> probabilities = attrs.getOpt<std::vector<double> >(SUMO_ATTR_PROBS, id.c_str(), parsedOk);
