@@ -29,6 +29,9 @@ keepRoute2_junction
 # move person within the current route across a walkingarea and crossing
 keepRoute2_junction_offroad
 
+# move person from a junction to the next edge in a network without walkingareas, then let it walk
+keepRoute2_leave_junction
+
 # move person to an edge not on it's route
 leaveRoute
 

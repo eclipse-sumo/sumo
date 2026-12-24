@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/tmp/up/sumo/tests/../tests/complex/traci/person/moveToXY/keepRoute2_leave_junction/runner.py", line 39, in <module>
+    traci.simulationStep()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/up/sumo/tools/traci/main.py", line 200, in simulationStep
+    connection.check().simulationStep(step)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/up/sumo/tools/traci/connection.py", line 379, in simulationStep
+    result = self._sendCmd(tc.CMD_SIMSTEP, None, None, "D", step)
+  File "/tmp/up/sumo/tools/traci/connection.py", line 235, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "/tmp/up/sumo/tools/traci/connection.py", line 139, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
