@@ -40,3 +40,9 @@ debug
 
 # test handling of lane-based flows
 lane_based
+
+# use lane-based counts on a motorway weaving section to resolve off-ramp ambiguity
+lane_based_offramp
+
+# keep detectors close to a junction lane-based and aggregate distant detectors
+lane_based_distance
