@@ -22,6 +22,10 @@ tls
 # Testing jtrrouter files
 jtrrouter
 
+# Testing vehicle and pedestrian summaries
+summaries
+summaries_human_readable
+
 # Testing simulation outputs
 sim_outputs
 
