@@ -6,3 +6,9 @@ Warning: Encountered unknown vehicle category '5' in type '83' (guessed 'bus' ba
 Warning: Encountered unknown vehicle category 'g' in type '82' (description: 'pendler gesamt')
 Warning: Encountered unknown vehicle category 'r' in type '82' (description: 'pendler arbeiten wohnen')
 Warning: 8 total messages of type: Encountered unknown vehicle category '%' in type '%' (guessed '%' based on description '%')
+Warning: TAZ '1058279604' has no sources and no sinks.
+Warning: TAZ '1058279935' has no sources and no sinks.
+Warning: TAZ '1058279993' has no sources and no sinks.
+Warning: TAZ '1058280068' has no sources and no sinks.
+Warning: TAZ '1058286622' has no sources and no sinks.
+Warning: 29 total messages of type: TAZ '%' has no sources and no sinks.
