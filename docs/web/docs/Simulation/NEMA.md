@@ -177,6 +177,10 @@ The values are given as `NEMA.splits` / `NEMA.maxGreens` (8 space-separated numb
 
 The parameter *coordinate-mode* is only read when the program is loaded; changing it with `setParameter` has no effect. One way to switch between coordinated and free operation is to define two programs and switch with `traci.trafficlight.setProgram`. As for other traffic light types, the switch is immediate (no yellow), and the other program has kept running while inactive, so it continues from its own current phase.
 
+# Saving and loading a simulation
+
+[Simulation checkpoints](SaveAndLoad.md) store the active phases in both NEMA rings, the phase timers, latched detector calls, and pending timing changes. Load the checkpoint with the same NEMA program definition. The controller resumes the same signal sequence when detector inputs match.
+
 # Configuration Errors
 
 The following errors may be raised:
