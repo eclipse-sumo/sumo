@@ -1354,6 +1354,81 @@ MSLink::hasApproachingFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double speed
 }
 
 
+bool
+MSLink::hasCommittedFoe(SUMOTime arrivalTime, SUMOTime leaveTime, double arrivalSpeed, double leaveSpeed,
+                        double decel, const SUMOTrafficObject* ego, const MSLink* origLink) const {
+    auto checkFoeLink = [&](const MSLink* foeLink) -> bool {
+        if (foeLink == nullptr || foeLink == this || foeLink->havePriority()
+                || foeLink->getState() == LINKSTATE_ALLWAY_STOP) {
+            return false;
+        }
+        for (const auto& it : foeLink->getApproaching()) {
+            const SUMOVehicle* foe = it.first;
+            const ApproachingVehicleInformation& avi = it.second;
+            if (foe == ego || !avi.willPass) {
+                continue;
+            }
+            const double foeSpeed = foe->getSpeed();
+            if (foeSpeed <= SUMO_const_haltingSpeed) {
+                continue;
+            }
+            double foeDist = avi.dist;
+            if (foe->getLane() == foeLink->getLaneBefore()) {
+                foeDist = foeLink->getLaneBefore()->getLength() - foe->getPositionOnLane();
+            } else {
+                const MSVehicle* msFoe = dynamic_cast<const MSVehicle*>(foe);
+                if (msFoe != nullptr) {
+                    foeDist = MAX2(0., avi.dist - msFoe->getLastStepDist());
+                }
+            }
+            const MSCFModel& foeCFM = foe->getVehicleType().getCarFollowModel();
+            const bool foeCanBrake = (foeDist > foeCFM.brakeGap(foeSpeed, foeCFM.getMaxDecel(), 0.)
+                                      || (MSGlobals::gSemiImplicitEulerUpdate
+                                          && foeSpeed < ACCEL2SPEED(foeCFM.getMaxDecel())));
+            if (foeCanBrake) {
+                continue;
+            }
+            if (foeLink->blockedByFoe(foe, avi, arrivalTime, leaveTime, arrivalSpeed, leaveSpeed,
+                                      myLane == foeLink->getLane(), 0., decel, 0, ego)) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    if (MSGlobals::gUsingInternalLanes) {
+        for (const MSLane* const foeLane : myFoeLanes) {
+            if (foeLane->isInternal() && !foeLane->isCrossing()) {
+                if (origLink != nullptr
+                        && std::find(origLink->myFoeLanes.begin(), origLink->myFoeLanes.end(), foeLane) != origLink->myFoeLanes.end()) {
+                    continue;
+                }
+                if (checkFoeLink(foeLane->getEntryLink())) {
+                    return true;
+                }
+            }
+        }
+    } else if (myIndex >= 0 && myJunction != nullptr && myJunction->getLogic() != nullptr) {
+        const MSLogicJunction::LinkBits& foes = myJunction->getLogic()->getFoesFor(myIndex);
+        const MSLogicJunction::LinkBits* origFoes = (origLink != nullptr && origLink->getIndex() >= 0 && origLink->getJunction() == myJunction)
+                ? &myJunction->getLogic()->getFoesFor(origLink->getIndex())
+                : nullptr;
+        for (const MSEdge* const edge : myJunction->getIncoming()) {
+            for (const MSLane* const lane : edge->getLanes()) {
+                for (const MSLink* const foeLink : lane->getLinkCont()) {
+                    if (foeLink->getIndex() >= 0 && foes.test(foeLink->getIndex())
+                            && (origFoes == nullptr || !origFoes->test(foeLink->getIndex()))
+                            && checkFoeLink(foeLink)) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+
 std::pair<const SUMOVehicle*, const MSLink*>
 MSLink::getFirstApproachingFoe(const MSLink* wrapAround) const {
     double closetDist = std::numeric_limits<double>::max();
