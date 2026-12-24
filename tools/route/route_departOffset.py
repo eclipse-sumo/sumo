@@ -68,16 +68,14 @@ def get_options(args=None):
 
     options = op.parse_args(args=args)
     if options.infile is None or options.outfile is None:
-        op.print_help()
-        sys.exit()
+        sys.exit("Options --input-file and --output-file are required")
 
     given = [options.offset is not None,
              options.interval is not None,
              options.random_offset is not None]
     if sum(given) != 1:
-        print("Exactly one of the options --depart-offset, --depart-interval and " +
-              "--random-depart-offset must be given")
-        sys.exit()
+        sys.exit("Exactly one of the options --depart-offset, --depart-interval and "
+                 "--random-depart-offset must be given")
 
     if options.offset is not None:
         options.name_suffix = "_%s" % intIfPossible(options.offset)
@@ -88,8 +86,7 @@ def get_options(args=None):
         options.random_offset = tuple(map(parseTime, options.random_offset.split(',')))
         if (len(options.random_offset) != 2 or
                 options.random_offset[0] > options.random_offset[1]):
-            print("--random-depart-offset requires two values MIN,MAX with MIN <= MAX")
-            sys.exit()
+            sys.exit("--random-depart-offset requires two values MIN,MAX with MIN <= MAX")
         options.name_suffix = "_rand_%s_%s" % tuple(
             intIfPossible(v) for v in options.random_offset)
 

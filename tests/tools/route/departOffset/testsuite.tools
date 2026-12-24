@@ -30,3 +30,5 @@ offset_random
 
 # negative offsets clamp departures to 0
 offset_negative
+
+invalid_options
