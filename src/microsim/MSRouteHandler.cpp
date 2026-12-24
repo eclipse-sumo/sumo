@@ -1636,6 +1636,7 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
             modeSet = myVehicleParameter->modes;
         }
         const std::string group = attrs.getOpt<std::string>(SUMO_ATTR_GROUP, id, ok, OptionsCont::getOptions().getString("persontrip.default.group"));
+        const std::string lines = attrs.getOpt<std::string>(SUMO_ATTR_LINES, id, ok, "");
         MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
         const std::string types = attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, myVehicleParameter->vTypes);
         for (StringTokenizer st(types); st.hasNext();) {
@@ -1664,7 +1665,7 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
             MSStoppingPlace* fromStop = myActiveTransportablePlan->empty() ? nullptr : myActiveTransportablePlan->back()->getDestinationStop();
             myActiveTransportablePlan->push_back(new MSStageTrip(from, fromStop, to == nullptr ? &stoppingPlace->getLane().getEdge() : to,
                                                  stoppingPlace, duration, modeSet, types, speed, walkFactor, group,
-                                                 departPosLat, attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS), arrivalPos));
+                                                 departPosLat, attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS), arrivalPos, lines));
             myParamStack.push_back(myActiveTransportablePlan->back());
             if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS)) {
                 myActiveTransportablePlan->back()->markSet(VEHPARS_ARRIVALPOS_SET);

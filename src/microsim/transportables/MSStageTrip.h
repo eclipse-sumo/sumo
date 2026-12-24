@@ -50,7 +50,8 @@ public:
                 const SUMOTime duration, const SVCPermissions modeSet,
                 const std::string& vTypes, const double speed, const double walkFactor,
                 const std::string& group,
-                const double departPosLat, const bool hasArrivalPos, const double arrivalPos);
+                const double departPosLat, const bool hasArrivalPos, const double arrivalPos,
+                const std::string& lines = "");
 
     /// destructor
     virtual ~MSStageTrip();
@@ -146,8 +147,14 @@ private:
     /// @brief The allowed modes of transportation
     const SVCPermissions myModeSet;
 
+    /// @brief Returns the taxi line to use for generated taxi rides
+    std::string getTaxiLine(const MSTransportable* transportable) const;
+
     /// @brief The possible vehicles to use
     const std::string myVTypes;
+
+    /// @brief The possible lines to use
+    const std::string myLines;
 
     /// @brief The walking speed
     const double mySpeed;

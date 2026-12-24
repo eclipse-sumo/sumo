@@ -30,6 +30,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/Named.h>
 #include <utils/common/SUMOTime.h>
+#include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/geom/Position.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
@@ -700,8 +701,10 @@ public:
                 }
             }
         }
-        if (validStops.size() < 2 && pars.line != "taxi") {
-            WRITE_WARNINGF(TL("Not using public transport line '%' for routing persons. It has less than two usable stops."), pars.line);
+        if (validStops.size() < 2) {
+            if (pars.line != "taxi" && !StringUtils::startsWith(pars.line, "taxi:")) {
+                WRITE_WARNINGF(TL("Not using public transport line '%' for routing persons. It has less than two usable stops."), pars.line);
+            }
             return;
         }
 
@@ -749,7 +752,7 @@ public:
                 lastStop = currStop;
                 lastPos = stopPos;
             }
-            if (pars.line != "taxi" && validStops.front().busstop == validStops.back().busstop) {
+            if (pars.line != "taxi" && !StringUtils::startsWith(pars.line, "taxi:") && validStops.front().busstop == validStops.back().busstop) {
                 myLoopedLines.insert(pars.line);
             }
         } else {

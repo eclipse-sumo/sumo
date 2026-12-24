@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
 #include <utils/geom/GeomHelper.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
@@ -67,13 +68,15 @@ MSStageTrip::MSStageTrip(const MSEdge* origin, MSStoppingPlace* fromStop,
                          const SUMOTime duration, const SVCPermissions modeSet,
                          const std::string& vTypes, const double speed, const double walkFactor,
                          const std::string& group,
-                         const double departPosLat, const bool hasArrivalPos, const double arrivalPos):
+                         const double departPosLat, const bool hasArrivalPos, const double arrivalPos,
+                         const std::string& lines):
     MSStage(MSStageType::TRIP, destination, toStop, arrivalPos, 0.0, group),
     myOrigin(origin),
     myOriginStop(fromStop),
     myDuration(duration),
     myModeSet(modeSet),
     myVTypes(vTypes),
+    myLines(lines),
     mySpeed(speed),
     myWalkFactor(walkFactor),
     myDepartPosLat(departPosLat),
@@ -88,7 +91,7 @@ MSStageTrip::clone() const {
     MSStage* const clon = new MSStageTrip(myOrigin, const_cast<MSStoppingPlace*>(myOriginStop),
                                           myDestination, myDestinationStop, myDuration,
                                           myModeSet, myVTypes, mySpeed, myWalkFactor, myGroup,
-                                          myDepartPosLat, myHaveArrivalPos, myArrivalPos);
+                                          myDepartPosLat, myHaveArrivalPos, myArrivalPos, myLines);
     clon->setParameters(*this);
     return clon;
 }
@@ -120,6 +123,25 @@ MSStageTrip::getEdgePos(SUMOTime /* now */) const {
 }
 
 
+std::string
+MSStageTrip::getTaxiLine(const MSTransportable* transportable) const {
+    std::string taxiLine = "taxi";
+    bool found = false;
+    for (StringTokenizer st(myLines); st.hasNext();) {
+        const std::string line = st.next();
+        if (StringUtils::startsWith(line, "taxi:")) {
+            if (!found) {
+                taxiLine = line;
+                found = true;
+            } else {
+                WRITE_WARNINGF(TL("Ignoring additional taxi line '%' in personTrip for person '%'."), line, transportable->getID());
+            }
+        }
+    }
+    return taxiLine;
+}
+
+
 std::vector<SUMOVehicle*>
 MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin) {
     std::vector<SUMOVehicleParameter*> pars;
@@ -137,11 +159,12 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
             pars.back()->departProcedure = DepartDefinition::TRIGGERED;
         }
         if ((myModeSet & SVC_TAXI) != 0) {
+            const std::string taxiLine = getTaxiLine(transportable);
             for (const auto& item : MSDevice_Taxi::getTaxiTypes()) {
                 pars.push_back(new SUMOVehicleParameter());
                 pars.back()->vtypeid = item.second;
                 pars.back()->id = transportable->getID() + "_taxi_" + item.second;
-                pars.back()->line = "taxi";
+                pars.back()->line = taxiLine;
             }
         }
         if ((myModeSet & SVC_BICYCLE) != 0) {
@@ -154,7 +177,7 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
     ConstMSRoutePtr const routeDummy = std::make_shared<MSRoute>(transportable->getID() + "_0", ConstMSEdgeVector({ origin }), false, nullptr, StopParVector());
     std::vector<SUMOVehicle*> result;
     for (SUMOVehicleParameter* vehPar : pars) {
-        const bool isTaxi = vehPar->line == "taxi" && (myModeSet & SVC_TAXI) != 0;
+        const bool isTaxi = (myModeSet & SVC_TAXI) != 0 && (vehPar->line == "taxi" || StringUtils::startsWith(vehPar->line, "taxi:"));
         if (myDepartPos != 0) {
             vehPar->departPosProcedure = DepartPosDefinition::GIVEN;
             vehPar->departPos = myDepartPos;
@@ -240,7 +263,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         }
     }
     if (minCost != std::numeric_limits<double>::max()) {
-        const bool isTaxi = minVehicle != nullptr && (myModeSet & SVC_TAXI) != 0 && minVehicle->getParameter().line == "taxi";
+        const bool isTaxi = minVehicle != nullptr && (myModeSet & SVC_TAXI) != 0 && (minVehicle->getParameter().line == "taxi" || StringUtils::startsWith(minVehicle->getParameter().line, "taxi:"));
         bool carUsed = false;
         for (std::vector<MSTransportableRouter::TripItem>::iterator it = minResult.begin(); it != minResult.end(); ++it) {
             if (!it->edges.empty()) {
@@ -298,7 +321,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
                             previous->setArrivalPos(MAX2(0.0, last->getLength() - 10));
                         }
                     }
-                    previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ "taxi" }), myGroup);
+                    previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ minVehicle->getParameter().line }), myGroup);
                     previous->setParameters(*this);
                     previous->setCosts(it->cost);
                     previous->setTrip(this);
@@ -443,8 +466,9 @@ MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /
     if (myArrived < 0) {
         const bool walkFactorSet = myWalkFactor != OptionsCont::getOptions().getFloat("persontrip.walkfactor");
         const bool groupSet = myGroup != OptionsCont::getOptions().getString("persontrip.default.group");
+        const bool linesSet = !myLines.empty() && myLines != LINE_ANY;
         // could still be a persontrip but most likely it was a walk in the input
-        SumoXMLTag tag = myModeSet == 0 && !walkFactorSet && !groupSet ? SUMO_TAG_WALK : SUMO_TAG_PERSONTRIP;
+        SumoXMLTag tag = myModeSet == 0 && !walkFactorSet && !groupSet && !linesSet ? SUMO_TAG_WALK : SUMO_TAG_PERSONTRIP;
         os.openTag(tag);
         if (previous == nullptr || previous->getStageType() == MSStageType::WAITING_FOR_DEPART) {
             os.writeAttr(SUMO_ATTR_FROM, myOrigin->getID());
@@ -472,6 +496,9 @@ MSStageTrip::routeOutput(const bool /*isPerson*/, OutputDevice& os, const bool /
         }
         if (modes.size() > 0) {
             os.writeAttr(SUMO_ATTR_MODES, modes);
+        }
+        if (linesSet) {
+            os.writeAttr(SUMO_ATTR_LINES, myLines);
         }
         if (myVTypes.size() > 0) {
             os.writeAttr(SUMO_ATTR_VTYPES, myVTypes);
