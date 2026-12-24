@@ -1,0 +1,9 @@
+<additional>
+    <tlLogic id="C" type="actuated" programID="directionDemand" offset="0">
+        <phase duration="30" minDur="10" state="gGGgrrrrgGGgrrrrrrrrrr" next="0 1"/>
+        <phase duration="4" state="yyygrrrryyygrrrrrrrrrr"/>
+        <phase duration="10" state="rrrrrrrrrrrrrrrrrrGrrr"/>
+        <phase duration="10" state="rrrrrrrrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <timedEvent type="SaveTLSSwitchStates" dest="tls_state.xml"/>
+</additional>

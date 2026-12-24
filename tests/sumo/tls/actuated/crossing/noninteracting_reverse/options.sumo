@@ -1,0 +1,8 @@
+--net-file=$SUMO_HOME/tests/sumo/pedestrian_model/striping/tls/tlIndex2/net.net.xml
+--route-files=input_routes.rou.xml
+--additional-files=input_additional.add.xml
+--pedestrian.model=nonInteracting
+--end=65
+--tripinfo-output=tripinfos.xml
+--tripinfo-output.write-unfinished
+--no-step-log
