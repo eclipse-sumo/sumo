@@ -340,6 +340,8 @@ GNECrossing::getAttribute(SumoXMLAttr key) const {
             return toString(crossing->customWidth);
         case SUMO_ATTR_PRIORITY:
             return crossing->priority ? "true" : "false";
+        case SUMO_ATTR_UNCONTROLLED:
+            return toString(crossing->uncontrolled);
         case SUMO_ATTR_EDGES:
             return toString(crossing->edges);
         case SUMO_ATTR_TLLINKINDEX:
@@ -390,6 +392,7 @@ GNECrossing::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList
         case SUMO_ATTR_EDGES:
         case SUMO_ATTR_WIDTH:
         case SUMO_ATTR_PRIORITY:
+        case SUMO_ATTR_UNCONTROLLED:
         case SUMO_ATTR_TLLINKINDEX:
         case SUMO_ATTR_TLLINKINDEX2:
         case SUMO_ATTR_SHAPE:
@@ -411,7 +414,7 @@ GNECrossing::isAttributeEnabled(SumoXMLAttr key) const {
             return false;
         case SUMO_ATTR_TLLINKINDEX:
         case SUMO_ATTR_TLLINKINDEX2:
-            return (getNBCrossing()->tlID != "");
+            return !getNBCrossing()->uncontrolled && !getNBCrossing()->tlID.empty();
         default:
             return true;
     }
@@ -448,6 +451,7 @@ GNECrossing::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_WIDTH:
             return canParse<double>(value) && ((parse<double>(value) > 0) || (parse<double>(value) == -1)); // can not be 0, or -1 (it means default)
         case SUMO_ATTR_PRIORITY:
+        case SUMO_ATTR_UNCONTROLLED:
             return canParse<bool>(value);
         case SUMO_ATTR_TLLINKINDEX:
         case SUMO_ATTR_TLLINKINDEX2:
@@ -653,6 +657,9 @@ GNECrossing::setAttribute(SumoXMLAttr key, const std::string& value) {
             break;
         case SUMO_ATTR_PRIORITY:
             crossing->priority = parse<bool>(value);
+            break;
+        case SUMO_ATTR_UNCONTROLLED:
+            crossing->uncontrolled = parse<bool>(value);
             break;
         case SUMO_ATTR_TLLINKINDEX:
             crossing->customTLIndex = parse<int>(value);

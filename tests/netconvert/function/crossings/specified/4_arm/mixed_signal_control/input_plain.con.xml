@@ -1,0 +1,4 @@
+<connections>
+    <crossing node="C" edges="CE EC" priority="0" uncontrolled="true"/>
+    <crossing node="C" edges="CS SC"/>
+</connections>
