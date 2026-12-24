@@ -599,16 +599,16 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
         } else {
             if (isCrossing) {
                 // draw internal lanes on top of junctions
-                glTranslated(0, 0, GLO_JUNCTION + 0.1);
+                glTranslated(0, 0, (double)GLO_JUNCTION + 0.1);
             } else if (isWalkingArea) {
                 // draw internal lanes on top of junctions
-                glTranslated(0, 0, GLO_JUNCTION + 0.3);
+                glTranslated(0, 0, (double)GLO_JUNCTION + 0.3);
             } else if (isWaterway(myPermissions)) {
                 // draw waterways below normal roads
-                glTranslated(0, 0, getType() - 0.2);
+                glTranslated(0, 0, (double)getType() - 0.2);
             } else if (myPermissions == SVC_SUBWAY) {
                 // draw subways further below
-                glTranslated(0, 0, getType() - 0.4);
+                glTranslated(0, 0, (double)getType() - 0.4);
             } else {
                 glTranslated(0, 0, getType());
             }
@@ -905,7 +905,7 @@ GUILane::drawBikeMarkings(const RGBColor& color) const {
     const double mw = myHalfLaneWidth;
     for (int i = 0; i < e; ++i) {
         GLHelper::pushMatrix();
-        glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), GLO_JUNCTION + 0.4);
+        glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), (double)GLO_JUNCTION + 0.4);
         glRotated(getShapeRotations(s2)[i], 0, 0, 1);
         for (double t = 0; t < getShapeLengths(s2)[i]; t += 0.5) {
             // left and right marking
@@ -963,7 +963,7 @@ GUILane::drawJunctionChangeProhibitions(const RGBColor& color) const {
         int e = (int) getShape(s2).size() - 1;
         for (int i = 0; i < e; ++i) {
             GLHelper::pushMatrix();
-            glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), GLO_JUNCTION + 0.4);
+            glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), (double)GLO_JUNCTION + 0.4);
             glRotated(getShapeRotations(s2)[i], 0, 0, 1);
             for (double t = 0; t < getShapeLengths(s2)[i]; t += 6) {
                 const double lengthSolid = MIN2(6.0, getShapeLengths(s2)[i] - t);
