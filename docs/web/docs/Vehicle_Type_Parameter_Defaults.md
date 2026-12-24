@@ -86,11 +86,13 @@ Please note that according to the HBEFA city buses with three axes are more freq
 
 | `vClass` | example | `guiShape` | `length`<br>`width`<br>`height` | `mass` | `minGap` | `accel` | `decel` | `emer`<br>`gency`<br>`Decel` | `maxSpeed` | `desired`<br>`MaxSpeed` | `person`<br>`Capacity` | `emission`<br>`Class` | `speed`<br>`Dev` |
 |--|--|--|--|--|--|--|--|--|--|--|--|--|--|
-|tram|<img src="images/Wikicommons_lightrail.jpg" width="180" title="" alt="Tram" /><br><small>[(C) Kurt Rasmussen, custom license](https://commons.wikimedia.org/wiki/File:Berlin-bvg-sl-m10-gt6-12zrk-961796.jpg)</small>|rail/railcar<br><img src="images/rail-railcar.PNG" width="80" alt="Tram" />|22m<sup>(7)</sup><br>2.4m<sup>(7)</sup><br>3.2m<sup>(7)</sup>|37900kg|2.5m|1.0m/s<sup>2(18)</sup>|3.0m/s<sup>2(27)</sup>|7m/s<sup>2</sup>|80km/h<sup>(36)</sup>|-|120<sup>(7\*)</sup>|zero|0|
-|rail_urban|<img src="images/Wikicommons_rail_city.jpg" width="180" title="" alt="S-Bahn" /><br><small>[(C) Andreas Lippold](https://commons.wikimedia.org/wiki/File:Bahnhof_Berlin-Wannsee,_S-Bahn-Bereitstellung.jpg)<br>[CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en)</small>|rail/railcar<br><img src="images/rail.PNG" width="80" alt="S-Bahn" />|3\*36.5m<sup>(4)</sup><br>3.0m<sup>(4)</sup><br>3.6m<sup>(4)</sup>|59000kg|5m|1.0m/s<sup>2(4)</sup>|3.0m/s<sup>2(27)</sup>|7m/s<sup>2</sup>|100km/h<sup>(4)</sup>|-|3\*100|zero|0|
+|tram|<img src="images/Wikicommons_lightrail.jpg" width="180" title="" alt="Tram" /><br><small>[(C) Kurt Rasmussen, custom license](https://commons.wikimedia.org/wiki/File:Berlin-bvg-sl-m10-gt6-12zrk-961796.jpg)</small>|rail/railcar<br><img src="images/rail-railcar.PNG" width="80" alt="Tram" />|22m<sup>(7)</sup><br>2.4m<sup>(7)</sup><br>3.2m<sup>(7)</sup>|37900kg|2.5m|1.0m/s|1.5m/s|3m/s|80km/h<sup>(36)</sup>|-|120<sup>(7\*)</sup>|zero|0|
+|rail_urban|<img src="images/Wikicommons_rail_city.jpg" width="180" title="" alt="S-Bahn" /><br><small>[(C) Andreas Lippold](https://commons.wikimedia.org/wiki/File:Bahnhof_Berlin-Wannsee,_S-Bahn-Bereitstellung.jpg)<br>[CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en)</small>|rail/railcar<br><img src="images/rail.PNG" width="80" alt="S-Bahn" />|3\*36.5m<sup>(4)</sup><br>3.0m<sup>(4)</sup><br>3.6m<sup>(4)</sup>|59000kg|5m|1.0m/s<sup>2(4)</sup>|1.3m/s|2m/s|100km/h<sup>(4)</sup>|-|3\*100|zero|0|
+|subway| |rail/railcar<br><img src="images/rail.PNG" width="80" alt="S-Bahn" />|3\*36.5m<sup>(4)</sup><br>3.0m<sup>(4)</sup><br>3.6m<sup>(4)</sup>|59000kg|5m|1.0m/s<sup>2(4)</sup>|1.3m/s|2m/s|100km/h<sup>(4)</sup>|-|3\*100|zero|0|
 |rail|<img src="images/Wikicommons_rail_slow.jpg" width="180" title="" alt="Rail" /><br><small>[(C) Philip Halling](https://commons.wikimedia.org/wiki/File:Arriva_Trains_Wales_train_in_Hereford_Station_-_geograph.org.uk_-_5709854.jpg)<br>[CC-BY-SA-2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.en)</small>|rail<br><img src="images/rail.PNG" width="80" alt="Rail" />|2\*67.5m<sup>(11)</sup><br>2.84m<sup>(11)</sup><br>3.75m<sup>(11)</sup>|79500kg<sup>(42)</sup>|5m|0.25m/s<sup>2(34)</sup>|1.3m/s<sup>2(33)</sup>|5m/s<sup>2</sup>|160km/h<sup>(11)</sup>|-|434<sup>(11)</sup>|[HBEFA3/<br>HDV_D_EU0](Models/Emissions/HBEFA3-based.md#hbefa3_heavy_duty_emission_classes)|0|
 |rail_electric|<img src="images/Wikicommons_rail_electric.jpg" width="180" title="" alt="Rail" /><br><small>[(C) Rob Dammers](https://commons.wikimedia.org/wiki/File:426_027-9_Regio_DB_Wesel_-_Emmerich_(8661340238).jpg)<br>[CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/deed.en)</small>|rail<br><img src="images/rail.PNG" width="80" alt="Rail" />|8*25m<sup>(12)</sup><br>2.95m<sup>(12)</sup><br>3.89m<sup>(12)</sup>|83000kg<sup>(42)</sup>|5m|0.5m/s<sup>2(33)</sup>|1.3m/s<sup>2(33)</sup>|5m/s<sup>2</sup>|220km/h<sup>(12)</sup>|-|425<sup>(12)</sup>|zero|0|
 |rail_fast|<img src="images/Wikicommons_rail_fast.jpg" width="180" title="" alt="ICE" /><br><small>[(C) Rob Dammers](https://commons.wikimedia.org/wiki/File:Praest_DB_ICE_4610_ICE_123_Frankfurt_(51335112115).jpg)<br>[CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/deed.en)</small>|rail<br><img src="images/rail.PNG" width="80" alt="ICE" />|8\*25m<sup>(12)</sup><br>2.95m<sup>(12)</sup><br>3.89m<sup>(12)</sup>|409000kg|5m|0.5m/s<sup>2(33)</sup>|1.3m/s<sup>2(33)</sup>|5m/s<sup>2</sup>|330km/h<sup>(12)</sup>|-|425<sup>(12)</sup>|zero|0|
+|cable_car| |cable_car|2.4m<br>1.5m<br>2.2m|1500kg|2.5m|0.5m/s|0.5m/s|1m/s|200km/h|-|4|zero|0|
 
 ### Recommended subclass settings
 
@@ -129,7 +131,7 @@ Please note that according to the HBEFA city buses with three axes are more freq
 - (17): Fußgeher- und Fahrradverkehr: Planungsprinzipien; Hermann Knoflacher; Böhlau Verlag Wien, 1995
 - (18): RiLSA 2010
 - (19): <https://www.colliseum.eu/wiki/images/b/bf/Geschwindigkeiten%2C_Verz%C3%B6gerungen_und_Beschleunigungen_nicht_motorisierter%2C_ungesch%C3%BCtzter_Verkehrsteilnehmer_am_Beispiel_Fahrrad_und_Inlineskates.pdf>
-- (20): <https://tuprints.ulb.tu-darmstadt.de/905/1/Schroeder_Frank_FZD_Diss.pdf>
+- (20): <https://tuprints.ulb.tu-darmstadt.de/entities/publication/adf9b72f-1285-48a7-bb4c-90d3b2f6dc1e>
 - (21): <https://www.unfallrekonstruktion.de/pdf/nickel.pdf>
 - (22): <https://web.archive.org/web/20250226125258/https://www.trb.org/publications/nchrp/nchrp_rpt_505.pdf> (p48)
 - (23): `https://jml2012.indexcopernicus.com/fulltxt.php?ICID=1022800` (dead link) (pdf p.229-230)
@@ -147,7 +149,7 @@ Please note that according to the HBEFA city buses with three axes are more freq
 - (35): https://www.researchgate.net/publication/311633504_Improving_Road_Safety_of_Tank_Truck_in_Indonesia_by_Speed_Limiter_Installation
 - (36): <https://ka.stadtwiki.net/H%C3%B6chstgeschwindigkeit_(Bahn)>
 - (37): <https://www.brk.de/angebote/bevoelkerungsschutz-und-rettung/rettungsdienst/beschaffung/rettungswagen/rtw-by-2010.html>
-- (39): <https://electric-scooter.guide/comparisons/electric-scooter-performance-tests/>
+- (39): `https://electric-scooter.guide/comparisons/electric-scooter-performance-tests/` (dead link)
 - (40): <https://www.chip.de/artikel/E-Scooter-Test-Die-besten-Elektro-Scooter-mit-Strassenzulassung_165587317.html>
 - (41): Average speed on the 100m man's world record
 - (42): Locomotive only

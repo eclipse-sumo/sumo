@@ -27,7 +27,7 @@
 #include <string>
 #include <vector>
 #include <utils/common/NamedObjectCont.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <microsim/output/MSE2Collector.h>
 #include <microsim/output/MSE3Collector.h>
 #include <microsim/output/MSInductLoop.h>

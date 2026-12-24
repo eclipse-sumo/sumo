@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T06:05:40.582214+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <visum-file value="visum.net"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <ptstop-output value="additional.xml"/>
+    </output>
+
+    <processing>
+        <geometry.junction-mismatch-threshold value="100"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="-10" name="Link Forward" lane="-1_0" startPos="135.63" endPos="160.63" friendlyPos="true"/>
+    <busStop id="-11" name="Link Reverse" lane="-1_0" startPos="135.63" endPos="160.63" friendlyPos="true"/>
+    <busStop id="-12" name="Link ToNode" lane="-1_0" startPos="83.77" endPos="108.77" friendlyPos="true"/>
+    <busStop id="-13" name="Link ToNode Reverse" lane="-1_0" startPos="31.90" endPos="56.90" friendlyPos="true"/>
+    <busStop id="-20" name="Node Bus" lane="-2_0" startPos="175.00" endPos="200.00" friendlyPos="true"/>
+    <trainStop id="-21" name="Node Rail" lane="-4_0" startPos="0.00" endPos="25.00" friendlyPos="true"/>
+    <busStop id="-23" name="Node Floating" lane="-1_0" startPos="83.77" endPos="108.77" friendlyPos="true"/>
+    <busStop id="10" name="Link Forward" lane="1_0" startPos="39.37" endPos="64.37" friendlyPos="true"/>
+    <busStop id="11" name="Link Reverse" lane="1_0" startPos="39.37" endPos="64.37" friendlyPos="true"/>
+    <busStop id="12" name="Link ToNode" lane="1_0" startPos="91.23" endPos="116.23" friendlyPos="true"/>
+    <busStop id="13" name="Link ToNode Reverse" lane="1_0" startPos="143.10" endPos="168.10" friendlyPos="true"/>
+    <busStop id="20" name="Node Bus" lane="2_0" startPos="0.00" endPos="25.00" friendlyPos="true"/>
+    <trainStop id="21" name="Node Rail" lane="4_0" startPos="175.00" endPos="200.00" friendlyPos="true"/>
+    <busStop id="22" name="Node Outgoing" lane="5_0" startPos="0.00" endPos="25.00" friendlyPos="true"/>
+</additional>

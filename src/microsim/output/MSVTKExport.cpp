@@ -22,7 +22,7 @@
 /****************************************************************************/
 #include <config.h>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSJunctionControl.h>
 #include <microsim/MSVehicle.h>

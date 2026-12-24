@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log --net-file net.net.xml --route-files input_routes.rou.xml
+--end 24 --fcd-output fcd.xml --fcd-output.attributes speed
