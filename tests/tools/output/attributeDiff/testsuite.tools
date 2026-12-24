@@ -16,6 +16,9 @@ attribute
 # specify element and attribute
 element_attribute
 
+# use an importable sumolib with SUMO_HOME unset
+without_sumo_home
+
 # group attributes by some other (id) attributes
 id_attribute
 
