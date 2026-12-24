@@ -255,6 +255,9 @@ private:
 
 
 private:
+    /// @brief The edge function from the network file controls how this edge is drawn.
+    const SumoXMLEdgeFunc myDrawFunction;
+
     /// The mutex used to avoid concurrent updates of myPersons/ myContainers
     mutable FXMutex myLock;
 
