@@ -1,2 +1,5 @@
 # missing the bus and rerouting
 missed_bus
+
+# Periodic rerouting of an intermediate personTrip
+intermediate_trip

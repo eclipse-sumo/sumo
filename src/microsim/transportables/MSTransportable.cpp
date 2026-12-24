@@ -408,7 +408,7 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
     }
     std::vector<MSStage*> stages;
     MSStageWaiting start(getEdge(), getCurrentStage()->getOriginStop(), -1, t, getEdgePos(), "start", true);
-    if (trip->reroute(t, router, this, &start, getEdge(), getRerouteDestination(), stages) == "") {
+    if (trip->reroute(t, router, this, &start, getEdge(), trip->getDestination(), stages) == "") {
         // check whether the new plan actually differs
         while (tripEndOffset >= 0 && !stages.empty() && stages.back()->equals(*getNextStage(tripEndOffset))) {
             delete stages.back();
