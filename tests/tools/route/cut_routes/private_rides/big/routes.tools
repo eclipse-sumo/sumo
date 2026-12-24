@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 08:53:15.937236 by Eclipse SUMO cutRoutes.py v1_28_0+1054-d1b1754cb77c
+<configuration>
+    <routes-output value="out.rou.xml"/>
+    <big value="True"/>
+    <network value="input_net.net.xml"/>
+    <routeFiles value="input_routes.rou.xml input_routes2.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="shared" edges="left2end end"/>
+    <vehicle type="DEFAULT_VEHTYPE" id="entering" depart="5.00" departLane="best" departSpeed="max">
+        <route edges="middle end"/>
+    </vehicle>
+    <vehicle type="DEFAULT_VEHTYPE" id="referenceFirst" route="shared" depart="5.00"/>
+    <person id="enters" depart="triggered">
+        <ride from="middle" to="end" lines="entering" intended="entering" depart="5.00"/>
+    </person>
+    <vehicle type="DEFAULT_VEHTYPE" id="namedCar" route="shared" depart="6.00">
+        <stop lane="left2end_0" endPos="20" duration="30"/>
+    </vehicle>
+    <vehicle type="DEFAULT_VEHTYPE" id="exiting" depart="7.00">
+        <route edges="left2end end"/>
+        <stop lane="left2end_0" endPos="20" duration="30"/>
+    </vehicle>
+    <person id="within" depart="8.00" departPos="20">
+        <ride from="left2end" to="end" lines="namedCar" intended="namedCar" depart="8"/>
+    </person>
+    <person id="crosses" depart="9.00" departPos="20">
+        <ride from="left2end" to="end" lines="exiting" intended="exiting" depart="9"/>
+    </person>
+</routes>
