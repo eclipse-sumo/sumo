@@ -179,6 +179,12 @@ public:
     /// @brief return parameters for the given flow
     const SUMOVehicleParameter* getFlowPars(const std::string& id) const;
 
+    /// @brief return flow parameter value for the given flow
+    double getFlowParameter(const std::string& id, const std::string& param) const;
+
+    /// @brief set flow parameter value for the given flow or turn vehicle into a flow
+    void setFlowParameter(const std::string& id, const std::string& param, double value);
+
     /// @brief Returns the id of a flow which still inserts vehicles on the given route (empty if there is none)
     std::string getFlowUsingRoute(const std::string& routeID) const;
 

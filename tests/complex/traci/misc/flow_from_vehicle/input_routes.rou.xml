@@ -1,0 +1,30 @@
+<routes>
+    <vTypeDistribution id="types">
+        <vType id="t0" departPos="50" probability="1"/>
+        <vType id="t1" departPos="100" probability="1"/>
+    </vTypeDistribution>
+    <vehicle id="modified" depart="0">
+        <route edges="1si"/>
+    </vehicle>
+    <vehicle id="typed" type="types" depart="30">
+        <route edges="1si"/>
+    </vehicle>
+    <vehicle id="dotted.id" depart="60">
+        <route edges="1si"/>
+    </vehicle>
+    <vehicle id="distributed" depart="90">
+        <routeDistribution>
+            <route edges="1si" probability="1"/>
+        </routeDistribution>
+    </vehicle>
+    <flow id="short" begin="130" end="140" period="20">
+        <routeDistribution>
+            <route edges="1si" probability="1"/>
+        </routeDistribution>
+    </flow>
+    <flow id="long" begin="150" end="300" period="110">
+        <routeDistribution>
+            <route edges="1si" probability="1"/>
+        </routeDistribution>
+    </flow>
+</routes>

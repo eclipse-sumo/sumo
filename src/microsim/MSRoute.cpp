@@ -208,6 +208,25 @@ MSRoute::checkDist(const std::string& id) {
 
 
 void
+MSRoute::setPermanent(const std::string& id) {
+#ifdef HAVE_FOX
+    FXMutexLock f(myDictMutex);
+#endif
+    RouteDict::iterator it = myDict.find(id);
+    if (it != myDict.end()) {
+        it->second->myAmPermanent = true;
+    }
+    RouteDistDict::iterator itDist = myDistDict.find(id);
+    if (itDist != myDistDict.end()) {
+        itDist->second.second = true;
+        for (const ConstMSRoutePtr& route : itDist->second.first->getVals()) {
+            route->myAmPermanent = true;
+        }
+    }
+}
+
+
+void
 MSRoute::insertIDs(std::vector<std::string>& into) {
 #ifdef HAVE_FOX
     FXMutexLock f(myDictMutex);

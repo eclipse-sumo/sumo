@@ -280,6 +280,12 @@ public:
     /// Checks the distribution whether it is permanent and deletes it if not
     static void checkDist(const std::string& id);
 
+    /** @brief Keeps the route or the route distribution including its routes until the end of the simulation
+     *
+     * @param[in] id    the id of the route or route distribution
+     */
+    static void setPermanent(const std::string& id);
+
     static void insertIDs(std::vector<std::string>& into);
 
 private:
@@ -287,7 +293,7 @@ private:
     ConstMSEdgeVector myEdges;
 
     /// whether the route may be deleted after the last vehicle abandoned it
-    const bool myAmPermanent;
+    mutable bool myAmPermanent;
 
     /// The color
     const RGBColor* const myColor;
