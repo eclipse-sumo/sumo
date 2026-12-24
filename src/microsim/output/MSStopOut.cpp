@@ -43,7 +43,7 @@ MSStopOut* MSStopOut::myInstance = nullptr;
 void
 MSStopOut::init() {
     if (OptionsCont::getOptions().isSet("stop-output")) {
-        myInstance = new MSStopOut(OutputDevice::getDeviceByOption("stop-output"));
+        myInstance = new MSStopOut(OptionsCont::getDeviceByOption("stop-output"));
     }
 }
 
@@ -198,7 +198,7 @@ MSStopOut::stopEnded(const SUMOVehicle* veh, const MSStop& stop, bool simEnd) {
         myDevice.writeAttr(SUMO_ATTR_TRIP_ID, pars.tripId);
     }
     if (pars.line != "") {
-        myDevice.writeAttr(SUMO_ATTR_LINE, pars.line);
+        myDevice.writeAttr(SUMO_ATTR_LINE, pars.line, false, true);
     }
     if (pars.split != "") {
         myDevice.writeAttr(SUMO_ATTR_SPLIT, pars.split);

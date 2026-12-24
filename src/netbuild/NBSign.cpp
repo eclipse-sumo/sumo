@@ -25,7 +25,7 @@
 #include <utils/common/RGBColor.h>
 #include <utils/common/ToString.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "NBEdge.h"
 #include "NBSign.h"
 
