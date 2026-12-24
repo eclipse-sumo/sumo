@@ -417,7 +417,7 @@ GNEAdditionalHandler::buildParkingSpace(const CommonXMLStructure::SumoBaseObject
 
 
 bool
-GNEAdditionalHandler::buildE1Detector(const CommonXMLStructure::SumoBaseObject* /*sumoBaseObject*/, const std::string& id, const std::string& laneID,
+GNEAdditionalHandler::buildE1Detector(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id, const std::string& laneID,
                                       const double position, const SUMOTime period, const std::string& file, const std::vector<std::string>& vehicleTypes,
                                       const std::vector<std::string>& nextEdges, const std::string& detectPersons, const std::string& name,
                                       const bool friendlyPos, const Parameterised::Map& parameters) {
@@ -443,8 +443,9 @@ GNEAdditionalHandler::buildE1Detector(const CommonXMLStructure::SumoBaseObject* 
             return false;
         } else {
             // build E1
+            const SUMOTime begin = sumoBaseObject->hasTimeAttribute(SUMO_ATTR_BEGIN) ? sumoBaseObject->getTimeAttribute(SUMO_ATTR_BEGIN) : -1;
             GNEAdditional* detectorE1 = new GNEInductionLoopDetector(id, myNet, myFileBucket, lane, position, period, file, vehicleTypes,
-                    nextEdges, detectPersons, name, friendlyPos, parameters);
+                    nextEdges, detectPersons, name, friendlyPos, begin, parameters);
             // insert depending of allowUndoRedo
             if (myAllowUndoRedo) {
                 myNet->getUndoList()->begin(detectorE1, TL("add induction loop '") + id + "'");

@@ -97,7 +97,7 @@ NLDetectorBuilder::~NLDetectorBuilder() {
 
 Parameterised*
 NLDetectorBuilder::buildInductLoop(const std::string& id,
-                                   const std::string& lane, double pos, double length, SUMOTime splInterval,
+                                   const std::string& lane, double pos, double length, SUMOTime splInterval, SUMOTime begin,
                                    const std::string& device, bool friendlyPos,
                                    const std::string name,
                                    const std::string& vTypes,
@@ -122,7 +122,7 @@ NLDetectorBuilder::buildInductLoop(const std::string& id,
     // build the loop
     MSDetectorFileOutput* loop = createInductLoop(id, clane, pos, length, name, vTypes, nextEdges, detectPersons, true, mesoTLS);
     // add the file output
-    myNet.getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop, device, splInterval);
+    myNet.getDetectorControl().add(SUMO_TAG_INDUCTION_LOOP, loop, device, splInterval, begin);
     return loop;
 }
 

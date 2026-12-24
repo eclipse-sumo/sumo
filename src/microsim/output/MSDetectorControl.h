@@ -212,6 +212,8 @@ protected:
 
     /// @brief The map that holds the last call for each sample interval
     std::map<IntervalsKey, SUMOTime> myLastCalls;
+    /// @brief Induction loops that discard samples before their first output interval
+    std::map<IntervalsKey, std::vector<MSDetectorFileOutput*> > myInductionLoopWarmup;
 
     /// @brief List of meanData detectors
     std::map<std::string, std::vector<MSMeanData*> > myMeanData;

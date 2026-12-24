@@ -82,6 +82,7 @@ public:
      * @param[in] pos The definition of the position on the lane the detector shall be placed at
      * @param[in] length The optional length of the detector
      * @param[in] splInterval The aggregation time span the detector shall use
+     * @param[in] begin The earliest output time or -1 to use the simulation start time
      * @param[in] device The output device the detector shall write into
      * @param[in] friendlyPos Whether the position information shall be used "friendly" (see user docs)
      * @param[in] vTypes which vehicle types are considered
@@ -89,7 +90,7 @@ public:
      * @return The created detector
      */
     Parameterised* buildInductLoop(const std::string& id,
-                                   const std::string& lane, double pos, double length, SUMOTime splInterval,
+                                   const std::string& lane, double pos, double length, SUMOTime splInterval, SUMOTime begin,
                                    const std::string& device, bool friendlyPos,
                                    const std::string name, const std::string& vTypes, const std::string& nextEdges,
                                    bool mesoTLS, int detectPersons);
