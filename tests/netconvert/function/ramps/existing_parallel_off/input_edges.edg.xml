@@ -1,0 +1,5 @@
+<edges>
+    <edge id="incoming" from="west" to="junction" speed="30" numLanes="2" width="3.2" spreadType="center" allow="passenger"/>
+    <edge id="outgoing" from="junction" to="east" speed="30" numLanes="2" width="3.2" spreadType="center" allow="passenger"/>
+    <edge id="ramp" from="junction" to="ramp" speed="20" numLanes="1" width="3.2" spreadType="center" allow="passenger" shape="0,0,0 25,-4.8,0 100,-4.8,0 240,-4.8,0 400,-45,0"/>
+</edges>
