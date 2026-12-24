@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,550.00,0.00" origBoundary="0.00,0.00,550.00,0.00" projParameter="!"/>
+
+    <edge id="in" from="a" to="b" priority="-1">
+        <lane id="in_0" index="0" speed="12.00" length="250.00" shape="0.00,-4.80 246.00,-4.80"/>
+        <lane id="in_1" index="1" speed="12.00" length="250.00" shape="0.00,-1.60 246.00,-1.60"/>
+    </edge>
+    <edge id="out" from="b" to="c" priority="-1">
+        <lane id="out_0" index="0" speed="12.00" length="300.00" shape="254.00,-1.60 550.00,-1.60"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="b" type="priority" x="250.00" y="0.00" incLanes="in_0 in_1" intLanes="" shape="254.00,0.00 254.00,-3.20 250.97,-4.03 249.03,-5.57 247.79,-6.16 246.00,-6.40 246.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="c" type="dead_end" x="550.00" y="0.00" incLanes="out_0" intLanes="" shape="550.00,-3.20 550.00,0.00"/>
+
+    <connection from="in" to="out" fromLane="1" toLane="0" dir="s" state="M"/>
+
+</net>

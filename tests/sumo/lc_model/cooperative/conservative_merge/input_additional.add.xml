@@ -1,0 +1,4 @@
+<additional>
+    <vType id="through" sigma="0" speedFactor="1" lcKeepRight="0" lcSpeedGain="0"/>
+    <vType id="merger" sigma="0" speedFactor="1" lcKeepRight="0" lcSpeedGain="0" lcAssertive="0.35"/>
+</additional>

@@ -1,0 +1,8 @@
+--no-step-log
+--net-file=net.net.xml
+--routes=input_routes.rou.xml -a input_additional.add.xml
+--lanechange-output lanechanges.xml
+--tripinfo-output tripinfos.xml
+--duration-log.statistics
+--step-length 0.5
+-e 60

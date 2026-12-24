@@ -555,6 +555,7 @@ MSLCM_SL2015::informLeader(int blocked,
     }
 #endif
 
+    const double gapFactor = MAX2(1.0, getSafetyFactor());
     if ((blocked & LCA_BLOCKED_BY_LEADER) != 0 && neighLead.first != 0) {
         const MSVehicle* nv = neighLead.first;
         if (MSLCHelper::divergentRoute(myVehicle, *nv)) {
@@ -567,11 +568,12 @@ MSLCM_SL2015::informLeader(int blocked,
 #endif
         // decide whether we want to overtake the leader or follow it
         const double dv = plannedSpeed - nv->getSpeed();
+        const double secureGap = nv->getCarFollowModel().getSecureGap(
+                                     nv, &myVehicle, nv->getSpeed(), myVehicle.getSpeed(), myVehicle.getCarFollowModel().getMaxDecel());
         const double overtakeDist = (neighLead.second // drive to back of follower
                                      + nv->getVehicleType().getLengthWithGap() // drive to front of follower
                                      + myVehicle.getVehicleType().getLength() // ego back reaches follower front
-                                     + nv->getCarFollowModel().getSecureGap( // save gap to follower
-                                         nv, &myVehicle, nv->getSpeed(), myVehicle.getSpeed(), myVehicle.getCarFollowModel().getMaxDecel()));
+                                     + MSLCHelper::getCooperativeSecureGap(secureGap, gapFactor));
 
         if ((dv < myOvertakeDeltaSpeedFactor * myVehicle.getLane()->getSpeedLimit() + NUMERICAL_EPS
                 // overtaking on the right on an uncongested highway is forbidden (noOvertakeLCLeft)
@@ -584,8 +586,8 @@ MSLCM_SL2015::informLeader(int blocked,
             // cannot overtake
             msg(neighLead, -1, dir | LCA_AMBLOCKINGLEADER);
             // slow down smoothly to follow leader
-            const double targetSpeed = getCarFollowModel().followSpeed(
-                                           &myVehicle, myVehicle.getSpeed(), neighLead.second, nv->getSpeed(), nv->getCarFollowModel().getMaxDecel());
+            const double targetSpeed = MSLCHelper::getCooperativeFollowSpeed(
+                                           myVehicle, *nv, neighLead.second, nv->getSpeed(), gapFactor);
             if (targetSpeed < myVehicle.getSpeed()) {
                 // slow down smoothly to follow leader
                 const double decel = ACCEL2SPEED(MIN2(myVehicle.getCarFollowModel().getMaxDecel(),
@@ -657,8 +659,8 @@ MSLCM_SL2015::informLeader(int blocked,
             // Estimated gap reduction until next action step if own speed stays constant
             dv = SPEED2DIST(myVehicle.getSpeed() - nextNVSpeed);
         }
-        const double targetSpeed = getCarFollowModel().followSpeed(
-                                       &myVehicle, myVehicle.getSpeed(), neighLead.second - dv, nextNVSpeed, nv->getCarFollowModel().getMaxDecel());
+        const double targetSpeed = MSLCHelper::getCooperativeFollowSpeed(
+                                       myVehicle, *nv, neighLead.second - dv, nextNVSpeed, gapFactor);
         addLCSpeedAdvice(targetSpeed, dir);
 #ifdef DEBUG_INFORM
         if (gDebugFlag2) {
@@ -699,6 +701,7 @@ MSLCM_SL2015::informFollower(int blocked,
     }
 
     if ((blocked & LCA_BLOCKED_BY_FOLLOWER) != 0 && neighFollow.first != 0) {
+        const double gapFactor = MAX2(1.0, getSafetyFactor());
         if (MSLCHelper::divergentRoute(myVehicle, *nv)) {
             //std::cout << SIMTIME << " ego=" << myVehicle.getID() << " ignoresDivergentBlockingFollower=" << nv->getID() << "\n";
             return;
@@ -710,7 +713,8 @@ MSLCM_SL2015::informFollower(int blocked,
 
         // are we fast enough to cut in without any help?
         if (plannedSpeed - nv->getSpeed() >= HELP_OVERTAKE) {
-            const double neededGap = nv->getCarFollowModel().getSecureGap(nv, &myVehicle, nv->getSpeed(), plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel());
+            const double neededGap = MSLCHelper::getCooperativeSecureGap(nv->getCarFollowModel().getSecureGap(
+                                         nv, &myVehicle, nv->getSpeed(), plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel()), gapFactor);
             if ((neededGap - neighFollow.second) / remainingSeconds < (plannedSpeed - nv->getSpeed())) {
 #ifdef DEBUG_INFORM
                 if (gDebugFlag2) {
@@ -736,7 +740,8 @@ MSLCM_SL2015::informFollower(int blocked,
         const double dv = plannedSpeed - neighNewSpeed1s;
         // new gap between follower and self in case the follower does brake for 1s
         const double decelGap = neighFollow.second + dv;
-        const double secureGap = nv->getCarFollowModel().getSecureGap(nv, &myVehicle, neighNewSpeed1s, plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel());
+        const double secureGap = MSLCHelper::getCooperativeSecureGap(nv->getCarFollowModel().getSecureGap(
+                                     nv, &myVehicle, neighNewSpeed1s, plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel()), gapFactor);
 #ifdef DEBUG_INFORM
         if (gDebugFlag2) {
             std::cout << SIMTIME
@@ -756,10 +761,10 @@ MSLCM_SL2015::informFollower(int blocked,
             // to be safe in the next step the following equation has to hold:
             //   vsafe <= followSpeed(gap=currentGap - SPEED2DIST(vsafe), ...)
             // we compute an upper bound on vsafe by doing the computation twice
-            const double vsafe1 = MAX2(neighNewSpeed, nv->getCarFollowModel().followSpeed(
-                                           nv, nv->getSpeed(), neighFollow.second + SPEED2DIST(plannedSpeed), plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel()));
-            const double vsafe = MAX2(neighNewSpeed, nv->getCarFollowModel().followSpeed(
-                                          nv, nv->getSpeed(), neighFollow.second + SPEED2DIST(plannedSpeed - vsafe1), plannedSpeed, myVehicle.getCarFollowModel().getMaxDecel()));
+            const double vsafe1 = MAX2(neighNewSpeed, MSLCHelper::getCooperativeFollowSpeed(
+                                           *nv, myVehicle, neighFollow.second + SPEED2DIST(plannedSpeed), plannedSpeed, gapFactor));
+            const double vsafe = MAX2(neighNewSpeed, MSLCHelper::getCooperativeFollowSpeed(
+                                          *nv, myVehicle, neighFollow.second + SPEED2DIST(plannedSpeed - vsafe1), plannedSpeed, gapFactor));
             // the following assertion cannot be guaranteed because the CFModel handles small gaps differently, see MSCFModel::maximumSafeStopSpeed
             // assert(vsafe <= vsafe1);
             msg(neighFollow, vsafe, dir | LCA_AMBLOCKINGFOLLOWER);
@@ -816,11 +821,12 @@ MSLCM_SL2015::informFollower(int blocked,
             }
             msg(neighFollow, vhelp, dir | LCA_AMBLOCKINGFOLLOWER);
             // this follower is supposed to overtake us. slow down smoothly to allow this
+            const double gapAfterOvertake = myVehicle.getCarFollowModel().getSecureGap(
+                                                &myVehicle, nv, plannedSpeed, vhelp, nv->getCarFollowModel().getMaxDecel());
             const double overtakeDist = (neighFollow.second // follower reaches ego back
                                          + myVehicle.getVehicleType().getLengthWithGap() // follower reaches ego front
                                          + nv->getVehicleType().getLength() // follower back at ego front
-                                         + myVehicle.getCarFollowModel().getSecureGap( // follower has safe dist to ego
-                                             &myVehicle, nv, plannedSpeed, vhelp, nv->getCarFollowModel().getMaxDecel()));
+                                         + MSLCHelper::getCooperativeSecureGap(gapAfterOvertake, gapFactor));
             // speed difference to create a sufficiently large gap
             const double needDV = overtakeDist / remainingSeconds;
             // make sure the deceleration is not to strong
