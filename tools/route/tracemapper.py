@@ -113,27 +113,29 @@ if __name__ == "__main__":
         print("Reading traces ...")
 
     tracefiles = options.trace.split(',')
+    multiple = len(tracefiles) > 1
+    prefixCounts = {}
     for t in tracefiles:
-        if len(tracefiles) == 1:
-            outfile = options.output
+        if multiple:
+            prefix = os.path.basename(t).split('.')[0]
+            key = prefix.casefold()
+            count = prefixCounts.get(key, 0) + 1
+            prefixCounts[key] = count
+            if count > 1:
+                prefix += '.%s' % count
+            outfile = prefix + '.tc.xml'
         else:
-            outfile = os.path.basename(t).split('.')[0] + '.tc.xml'
+            outfile = options.output
         with open(outfile, "w") as outf:
             sumolib.xml.writeHeader(outf, root='routes')
             poiOut = None
             if options.poi_output is not None:
-                if len(tracefiles) == 1:
-                    poi_output = options.poi_output
-                else:
-                    poi_output = os.path.basename(t).split('.')[0] + '.poi.xml'
+                poi_output = prefix + '.poi.xml' if multiple else options.poi_output
                 poiOut = open(poi_output, "w")
                 sumolib.xml.writeHeader(poiOut, root='additional')
             polyOut = None
             if options.polygon_output is not None:
-                if len(tracefiles) == 1:
-                    polygon_output = options.polygon_output
-                else:
-                    polygon_output = os.path.basename(t).split('.')[0] + '.poly.xml'
+                polygon_output = prefix + '.poly.xml' if multiple else options.polygon_output
                 polyOut = open(polygon_output, "w")
                 sumolib.xml.writeHeader(polyOut, root='additional')
                 colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))

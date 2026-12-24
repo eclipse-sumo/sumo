@@ -1,0 +1,24 @@
+[collate_file]
+routesA:trace.tc.xml
+poisA:trace.poi.xml
+polygonsA:trace.poly.xml
+routesB:trace.2.tc.xml
+poisB:trace.2.poi.xml
+polygonsB:trace.2.poly.xml
+routesC:TRACE.3.tc.xml
+poisC:TRACE.3.poi.xml
+polygonsC:TRACE.3.poly.xml
+
+[run_dependent_text]
+routesA:<!-- generated on{[->]}-->
+poisA:<!-- generated on{[->]}-->
+polygonsA:<!-- generated on{[->]}-->
+routesB:<!-- generated on{[->]}-->
+poisB:<!-- generated on{[->]}-->
+polygonsB:<!-- generated on{[->]}-->
+routesC:<!-- generated on{[->]}-->
+poisC:<!-- generated on{[->]}-->
+polygonsC:<!-- generated on{[->]}-->
+polygonsA:color="[^"]+"{REPLACE color="<COLOR>"}
+polygonsB:color="[^"]+"{REPLACE color="<COLOR>"}
+polygonsC:color="[^"]+"{REPLACE color="<COLOR>"}
