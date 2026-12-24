@@ -63,6 +63,7 @@ jobs:
         touch jupedsim.marker
         # libunwind-dev is needed to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
         sudo SKIP_JUPEDSIM="$SKIP_JUPEDSIM" sumo/build_config/install_dependencies.sh libunwind-dev
+        sudo ldconfig
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
@@ -109,6 +110,9 @@ jobs:
         cd sumo/cmake-build
         make -j4
         sudo make install
+
+    - name: Test installed C++ libsumo
+      run: ctest --test-dir sumo/cmake-build --no-tests=error --output-on-failure -R '^libsumo_out_of_tree$'
 
     - name: Building Examples
       if: matrix.build_type == 'full'

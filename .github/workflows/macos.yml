@@ -86,6 +86,11 @@ jobs:
     - name: Installing SUMO
       run: sudo cmake --install sumo/cmake-build
 
+    - name: Test installed C++ libsumo
+      run: |
+        export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
+        ctest --test-dir sumo/cmake-build --no-tests=error --output-on-failure -R '^libsumo_out_of_tree$'
+
     - name: Building Examples
       run: |
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
