@@ -151,6 +151,9 @@ public:
      */
     void determineCandidates(SUMOTime time);
 
+    /// @brief Build due flow vehicles. Sample per-step departures only when a simulation step runs.
+    void buildFlowVehicles(SUMOTime time, bool sampleProbabilistic);
+
     /// @brief return the number of pending emits for the given lane
     int getPendingEmits(const MSLane* lane);
 

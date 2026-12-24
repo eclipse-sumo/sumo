@@ -230,11 +230,22 @@ MSInsertionControl::checkCandidates(SUMOTime time, const bool preCheck) {
 
 void
 MSInsertionControl::determineCandidates(SUMOTime time) {
+    buildFlowVehicles(time, true);
+    checkCandidates(time, MSRoutingEngine::isEnabled());
+}
+
+
+void
+MSInsertionControl::buildFlowVehicles(SUMOTime time, bool sampleProbabilistic) {
     MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
     // for equidistant vehicles, up-scaling is done via repetitionOffset
     for (std::vector<Flow>::iterator i = myFlows.begin(); i != myFlows.end();) {
         MSVehicleType* vtype = nullptr;
         SUMOVehicleParameter* const pars = i->pars;
+        if (!sampleProbabilistic && (pars->repetitionProbability >= 0 || pars->depart + pars->repetitionTotalOffset > time)) {
+            ++i;
+            continue;
+        }
         double typeScale = i->scale;
         if (typeScale < 0) {
             // must sample from distribution to determine scale value
@@ -310,7 +321,6 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
             ++i;
         }
     }
-    checkCandidates(time, MSRoutingEngine::isEnabled());
 }
 
 
