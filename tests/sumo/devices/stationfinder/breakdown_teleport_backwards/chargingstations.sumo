@@ -44,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 </sumoConfiguration>
 -->
 
-<chargingstations-export>
+<chargingstations-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/chargingstations_file.xsd">
     <chargingStation id="CS1" totalEnergyCharged="255.44" chargingSteps="44">
         <vehicle id="veh_tow" type="ElectricVehicle1" totalEnergyChargedIntoVehicle="255.44" chargingBegin="35.00" chargingEnd="78.00">
             <step time="35.00" chargingStatus="chargingStopped" energyCharged="5.81" partialCharge="5.81" power="22000.00" efficiency="0.95" actualBatteryCapacity="1752.89" maximumBatteryCapacity="35000.00"/>

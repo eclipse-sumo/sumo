@@ -43,7 +43,7 @@ SPDX-License-Identifier: EPL-2.0
 </configuration>
 -->
 
-<chargingstations-export>
+<chargingstations-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/chargingstations_file.xsd">
     <chargingStation id="cS_17to2_0a" totalEnergyCharged="0.00" chargingSteps="0"/>
     <chargingStation id="cS_17to2_1a" totalEnergyCharged="0.00" chargingSteps="0"/>
     <chargingStation id="cS_2to19_0a" totalEnergyCharged="0.00" chargingSteps="0"/>
