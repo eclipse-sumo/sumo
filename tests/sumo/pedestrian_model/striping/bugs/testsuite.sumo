@@ -67,3 +67,6 @@ ticket15808
 
 # pedestrian collision on crossing
 ticket15837
+
+# degenerate crossing shape between two walking areas
+zero_length_crossing

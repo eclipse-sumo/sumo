@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T10:15:49.861984+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="x,y,angle,edge"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+    </output>
+
+    <time>
+        <end value="55"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="striping"/>
+        <pedestrian.striping.dawdling value="0"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="43"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <person id="p0" x="4.80" y="0.00" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="1.00">
+        <person id="p0" x="4.80" y="1.39" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="2.00">
+        <person id="p1" x="-3.52" y="18.00" angle="0.00" edge="CS"/>
+        <person id="p0" x="4.80" y="2.78" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="3.00">
+        <person id="p1" x="-5.24" y="17.61" angle="180.00" edge=":C_w0"/>
+        <person id="p0" x="4.80" y="4.17" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="4.00">
+        <person id="p1" x="-5.24" y="16.22" angle="180.00" edge=":C_w0"/>
+        <person id="p0" x="4.80" y="5.56" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="5.00">
+        <person id="p1" x="-4.20" y="16.00" angle="90.00" edge=":C_c0"/>
+        <person id="p0" x="4.80" y="6.94" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="6.00">
+        <person id="p1" x="-4.20" y="16.00" angle="90.00" edge=":C_c0"/>
+        <person id="p0" x="4.80" y="8.33" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="7.00">
+        <person id="p1" x="-4.20" y="16.00" angle="90.00" edge=":C_c0"/>
+        <person id="p0" x="4.80" y="9.72" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="8.00">
+        <person id="p1" x="-4.20" y="16.00" angle="90.00" edge=":C_c0"/>
+        <person id="p0" x="4.80" y="11.11" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="9.00">
+        <person id="p1" x="-4.20" y="16.00" angle="90.00" edge=":C_c0"/>
+        <person id="p0" x="4.80" y="12.50" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="10.00">
+        <person id="p1" x="-4.20" y="16.00" angle="90.00" edge=":C_c0"/>
+        <person id="p0" x="4.80" y="13.89" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="11.00">
+        <person id="p1" x="-2.83" y="15.68" angle="64.54" edge=":C_w1"/>
+        <person id="p0" x="4.80" y="15.28" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="12.00">
+        <person id="p1" x="-1.57" y="16.28" angle="64.54" edge=":C_w1"/>
+        <person id="p0" x="4.80" y="16.67" angle="0.00" edge="SC"/>
+    </timestep>
+    <timestep time="13.00">
+        <person id="p0" x="4.44" y="18.06" angle="0.00" edge=":C_w1"/>
+        <person id="p1" x="-0.32" y="16.87" angle="64.54" edge=":C_w1"/>
+    </timestep>
+    <timestep time="14.00">
+        <person id="p0" x="4.44" y="19.44" angle="0.00" edge=":C_w1"/>
+        <person id="p1" x="0.93" y="17.47" angle="64.54" edge=":C_w1"/>
+    </timestep>
+    <timestep time="15.00">
+        <person id="p0" x="3.34" y="19.86" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="2.43" y="17.57" angle="86.34" edge=":C_w1"/>
+    </timestep>
+    <timestep time="16.00">
+        <person id="p0" x="2.09" y="19.26" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="3.72" y="18.09" angle="68.02" edge=":C_w1"/>
+    </timestep>
+    <timestep time="17.00">
+        <person id="p0" x="0.84" y="18.66" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="5.16" y="20.13" angle="338.20" edge=":C_w1"/>
+    </timestep>
+    <timestep time="18.00">
+        <person id="p0" x="-0.42" y="18.07" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="4.61" y="21.52" angle="338.20" edge=":C_w1"/>
+    </timestep>
+    <timestep time="19.00">
+        <person id="p0" x="-1.67" y="17.47" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="4.80" y="22.91" angle="353.07" edge="CN"/>
+    </timestep>
+    <timestep time="20.00">
+        <person id="p0" x="-2.93" y="16.87" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="4.80" y="24.30" angle="0.00" edge="CN"/>
+    </timestep>
+    <timestep time="21.00">
+        <person id="p0" x="-4.18" y="16.28" angle="244.54" edge=":C_w1"/>
+        <person id="p1" x="4.80" y="25.69" angle="0.00" edge="CN"/>
+    </timestep>
+    <timestep time="22.00">
+        <person id="p0" x="-4.20" y="16.00" angle="270.00" edge=":C_c0"/>
+        <person id="p1" x="4.80" y="27.07" angle="0.00" edge="CN"/>
+    </timestep>
+    <timestep time="23.00">
+        <person id="p0" x="-4.20" y="16.00" angle="270.00" edge=":C_c0"/>
+        <person id="p1" x="4.80" y="28.46" angle="0.00" edge="CN"/>
+    </timestep>
+    <timestep time="24.00">
+        <person id="p0" x="-4.20" y="16.00" angle="270.00" edge=":C_c0"/>
+        <person id="p1" x="4.80" y="29.85" angle="0.00" edge="CN"/>
+    </timestep>
+    <timestep time="25.00">
+        <person id="p0" x="-4.20" y="16.00" angle="270.00" edge=":C_c0"/>
+    </timestep>
+    <timestep time="26.00">
+        <person id="p0" x="-4.20" y="16.00" angle="270.00" edge=":C_c0"/>
+    </timestep>
+    <timestep time="27.00">
+        <person id="p0" x="-4.20" y="16.00" angle="270.00" edge=":C_c0"/>
+    </timestep>
+    <timestep time="28.00">
+        <person id="p0" x="-3.80" y="17.19" angle="0.00" edge=":C_w0"/>
+    </timestep>
+    <timestep time="29.00">
+        <person id="p0" x="-3.80" y="18.57" angle="0.00" edge=":C_w0"/>
+    </timestep>
+    <timestep time="30.00">
+        <person id="p0" x="-3.80" y="19.96" angle="0.00" edge=":C_w0"/>
+    </timestep>
+    <timestep time="31.00">
+        <person id="p0" x="-3.80" y="21.35" angle="0.00" edge=":C_w0"/>
+    </timestep>
+    <timestep time="32.00">
+        <person id="p0" x="-4.16" y="22.74" angle="0.00" edge="NC"/>
+    </timestep>
+    <timestep time="33.00">
+        <person id="p0" x="-4.16" y="24.13" angle="0.00" edge="NC"/>
+    </timestep>
+    <timestep time="34.00">
+        <person id="p0" x="-4.16" y="25.52" angle="0.00" edge="NC"/>
+    </timestep>
+    <timestep time="35.00">
+        <person id="p0" x="-4.16" y="26.91" angle="0.00" edge="NC"/>
+    </timestep>
+    <timestep time="36.00">
+        <person id="p0" x="-4.16" y="28.30" angle="0.00" edge="NC"/>
+    </timestep>
+    <timestep time="37.00">
+        <person id="p0" x="-4.16" y="29.69" angle="0.00" edge="NC"/>
+    </timestep>
+    <timestep time="38.00"/>
+    <timestep time="39.00"/>
+    <timestep time="40.00"/>
+    <timestep time="41.00"/>
+    <timestep time="42.00"/>
+    <timestep time="43.00"/>
+    <timestep time="44.00"/>
+    <timestep time="45.00"/>
+    <timestep time="46.00"/>
+    <timestep time="47.00"/>
+    <timestep time="48.00"/>
+    <timestep time="49.00"/>
+    <timestep time="50.00"/>
+    <timestep time="51.00"/>
+    <timestep time="52.00"/>
+    <timestep time="53.00"/>
+    <timestep time="54.00"/>
+</fcd-export>

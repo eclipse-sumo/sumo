@@ -279,6 +279,17 @@ MSPModel_Striping::insertWalkArePaths(const MSEdge* edge, WalkingAreaPaths& into
                 }
             }
         }
+        const auto extendEndpoint = [](const PositionVector& shape, bool atEnd, double distance) {
+            const Position& endpoint = atEnd ? shape.back() : shape.front();
+            if (shape.size() > 1) {
+                const Position& adjacent = shape[atEnd ? -2 : 1];
+                const double length = endpoint.distanceTo(adjacent);
+                if (length > 0) {
+                    return endpoint + (endpoint - adjacent) * (distance / length);
+                }
+            }
+            return endpoint;
+        };
         // build all combinations
         for (int j = 0; j < (int)lanes.size(); ++j) {
             for (int k = 0; k < (int)lanes.size(); ++k) {
@@ -296,19 +307,20 @@ MSPModel_Striping::insertWalkArePaths(const MSEdge* edge, WalkingAreaPaths& into
                     // assemble shape
                     shape.push_back(fromPos);
                     if (extrapolateBy > POSITION_EPS) {
-                        PositionVector fromShp = from->getShape();
-                        fromShp.extrapolate(extrapolateBy);
-                        shape.push_back_noDoublePos(fromDir == FORWARD ? fromShp.back() : fromShp.front());
-                        PositionVector nextShp = to->getShape();
-                        nextShp.extrapolate(extrapolateBy);
-                        shape.push_back_noDoublePos(toDir == FORWARD ? nextShp.front() : nextShp.back());
+                        shape.push_back_noDoublePos(extendEndpoint(from->getShape(), fromDir == FORWARD, extrapolateBy));
+                        shape.push_back_noDoublePos(extendEndpoint(to->getShape(), toDir == BACKWARD, extrapolateBy));
                     }
                     shape.push_back_noDoublePos(toPos);
                     if (shape.size() < 2) {
-                        PositionVector fromShp = from->getShape();
-                        fromShp.extrapolate(1.5 * POSITION_EPS); // noDoublePos requires a difference of POSITION_EPS in at least one coordinate
-                        shape.push_back_noDoublePos(fromDir == FORWARD ? fromShp.back() : fromShp.front());
-                        assert(shape.size() == 2);
+                        const double minExtension = 1.5 * POSITION_EPS;
+                        shape.push_back_noDoublePos(extendEndpoint(from->getShape(), fromDir == FORWARD, minExtension));
+                        if (shape.size() < 2) {
+                            shape.push_back_noDoublePos(extendEndpoint(to->getShape(), toDir == BACKWARD, minExtension));
+                        }
+                        if (shape.size() < 2) {
+                            // Keep a traversable path between coincident lanes without a tangent.
+                            shape.push_back(fromPos + Position(minExtension, 0));
+                        }
                     } else if (myWalkingAreaDetail > 4) {
                         shape = shape.bezier(myWalkingAreaDetail);
                     }
@@ -2187,7 +2199,14 @@ MSPModel_Striping::PState::getPosition(const MSStageMoving& stage, SUMOTime) con
     }
     const double lateral_offset = -getLatOffset();  // the minus is hunting me in my dreams but seems to be here for historical reasons
     if (myWalkingAreaPath == nullptr) {
-        return stage.getLanePosition(myLane, myEdgePos, lateral_offset);
+        const Position position = stage.getLanePosition(myLane, myEdgePos, lateral_offset);
+        if (myLane->isCrossing() && position == Position::INVALID) {
+            const PositionVector& shape = myLane->getShape();
+            if (!shape.empty() && shape.length() == 0) {
+                return shape.front();
+            }
+        }
+        return position;
     } else {
         //if DEBUGCOND(*this) {
         //    std::cout << SIMTIME
