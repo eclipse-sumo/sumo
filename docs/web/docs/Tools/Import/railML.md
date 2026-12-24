@@ -69,6 +69,8 @@ The importer uses geographic track mappings when it detects them. For an abstrac
 
 Tunnel polygons preserve `crossSection` and resistance factor attributes as parameters. A `resistanceFactors` child is stored as XML in a parameter of the same name. Network edges overlapping a positive-length tunnel have a `tunnel` parameter listing its IDs, separated by spaces. Tunnel boundaries do not cause additional edge splits.
 
+When multiple infrastructure visualizations are available, the importer warns and uses the first one for the abstract layout. Use `--visualization ID` to select a different visualization. This option is also available in the combined importer.
+
 ## Build train demand
 
 Use `railml_importTimetable.py` to generate trips. Pass `--write-routes` to run [duarouter](../../duarouter.md) and write complete routes. This option requires the network and the stops file.

@@ -63,7 +63,7 @@ MARKER_STYLES = {
     "signal":             ("255,255,128", 1,   10.4),
     "trackCircuitBorder": ("128,255,128", 1.5, 10.35),
     "trainDetector":      ("255,128,0",   2,   10.3),
-    "stopPost":           ("120,25,255",  2.25,10.2),
+    "stopPost":           ("120,25,255",  2.25, 10.2),
     "balise":             ("128,128,255", 2.5, 10.1),
     "derailer":           ("255,0,0",     3,   10.0),
 
@@ -100,6 +100,8 @@ def get_parser(date_default=None, **kwargs):
                     default=20.0, help="default offset between parallel tracks")
     op.add_argument("--scale", type=float, metavar="FLOAT", dest="scale",
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
+    op.add_argument("--visualization", category="input",
+                    help="ID of the infrastructure visualization to use for the abstract layout (default: first)")
     op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
                     "that are imported (elements with other states or with disabled=true are skipped)")
     op.add_argument("--date", category="input", default=date_default,
@@ -445,52 +447,55 @@ def computeTrackOffsets(options, trackRelations):
 
     # compute distinct track groups to separate them (on the y-axis)
     trackGroups = dict()
+    trackIndices = dict()  # track -> index
     for infile in options.infile:
-        for i, track in enumerate(parseTracks(infile, options)):
-            trackGroups[track.id] = i
+        for track in parseTracks(infile, options):
+            trackGroups[track.id] = len(trackGroups)
 
-        for track, rels in trackRelations.items():
-            connected = set()
-            for side in rels:
-                for t in side:
-                    connected.add(t)
+    for track, rels in trackRelations.items():
+        connected = set()
+        for side in rels:
+            for t in side:
+                connected.add(t)
 
-            group = trackGroups[track]
-            toMerge = set([trackGroups[t] for t in connected])
-            for t, g in trackGroups.items():
-                if g in toMerge:
-                    trackGroups[t] = group
-
-        # normalize groups to a sequential range
-        relabel = dict([(g, i) for i, g in enumerate(sorted(list(set(trackGroups.values()))))])
+        if track not in trackGroups:
+            continue
+        group = trackGroups[track]
+        toMerge = set([trackGroups[t] for t in connected if t in trackGroups])
         for t, g in trackGroups.items():
-            trackGroups[t] = relabel[g]
+            if g in toMerge:
+                trackGroups[t] = group
 
-        # print('trackGroups')
-        # print('\n'.join(map(str, trackGroups.items())))
+    # normalize groups to a sequential range
+    relabel = dict([(g, i) for i, g in enumerate(sorted(list(set(trackGroups.values()))))])
+    for t, g in trackGroups.items():
+        trackGroups[t] = relabel[g]
 
-        groups = defaultdict(list)  # groupIndex -> tracks
-        for t, g in trackGroups.items():
-            groups[g].append(t)
+    groups = defaultdict(list)  # groupIndex -> tracks
+    for t, g in trackGroups.items():
+        groups[g].append(t)
 
-        trackIndices = dict()  # track -> index
-        for g, tracks in groups.items():
-            tracks.sort()
-            trackIndices[tracks[0]] = 0
-            unknown = set(tracks[1:])
-            # prefer finding indices via straight connection before looking at ambiguous side tracks
-            onlyStraight = True
-            while unknown:
-                # print(sorted(unknown), onlyStraight)
-                foundOne = False
-                for t in sorted(unknown):
-                    index = findIndex(t, trackRelations, trackIndices, onlyStraight)
-                    if index is not None:
-                        trackIndices[t] = index
-                        unknown.remove(t)
-                        foundOne = True
-                        break
-                onlyStraight = foundOne
+    for g, tracks in groups.items():
+        tracks.sort()
+        trackIndices[tracks[0]] = 0
+        unknown = set(tracks[1:])
+        # prefer finding indices via straight connection before looking at ambiguous side tracks
+        onlyStraight = True
+        while unknown:
+            foundOne = False
+            for t in sorted(unknown):
+                index = findIndex(t, trackRelations, trackIndices, onlyStraight)
+                if index is not None:
+                    trackIndices[t] = index
+                    unknown.remove(t)
+                    foundOne = True
+                    break
+            if not foundOne and not onlyStraight:
+                # no relation to a known track, start a new index to guarantee termination
+                t = min(unknown)
+                trackIndices[t] = 0
+                unknown.remove(t)
+            onlyStraight = foundOne
 
         # print('trackRelations')
         # print('\n'.join(map(str, trackRelations.items())))
@@ -502,7 +507,7 @@ def computeTrackOffsets(options, trackRelations):
         for track in parseTracks(infile, options):
             trackBegin = track.trackTopology[0].trackBegin[0]
             kilometrageSign = -1 if trackBegin.absDir == 'falling' else 1
-            trackOffset = (findXOffset(track, kilometrageSign),
+            trackOffset = (findXOffset(track, kilometrageSign) or 0,
                            options.minorOffset * trackIndices[track.id] +
                            options.majorOffset * trackGroups[track.id], kilometrageSign)
             trackOffsets[track.id] = trackOffset
@@ -1247,17 +1252,40 @@ def setCrossingRoadElevations(nodeFile, elevations):
         os.replace(corrected, nodeFile)
 
 
+def getTrackVis(element):
+    for child in element.getChildList():
+        if child.name == "trackVis":
+            yield child
+        else:
+            yield from getTrackVis(child)
+
+
 def parseTrackVis(options):
     nodePositions = dict()
     trackElementIDs = dict()
+    visualizations = []
+    selected = None
     for infile in options.infile:
-        for tr in parse(infile, 'trackVis', ignoreXmlns=True):
-            te = []
-            for tev in tr.trackElementVis:
-                te.append(tev.ref)
-                pos = tev.position[0]
-                nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
-            trackElementIDs[tr.ref] = te
+        for visualization in parse(infile, 'infrastructureVisualization', ignoreXmlns=True):
+            visualizations.append(visualization.id or "(no id)")
+            if selected is None and (options.visualization is None or visualization.id == options.visualization):
+                selected = visualization
+    if options.visualization is not None and selected is None:
+        print("Error: infrastructure visualization '%s' not found. Available IDs: %s." %
+              (options.visualization, ", ".join(visualizations) or "(none)"), file=sys.stderr)
+        sys.exit(1)
+    if options.visualization is None and len(visualizations) > 1:
+        print("Warning: multiple infrastructure visualizations available: %s; using '%s'." %
+              (", ".join(visualizations), visualizations[0]), file=sys.stderr)
+    tracks = (getTrackVis(selected) if selected is not None else
+              (tr for infile in options.infile for tr in parse(infile, 'trackVis', ignoreXmlns=True)))
+    for tr in tracks:
+        te = []
+        for tev in tr.trackElementVis or []:
+            te.append(tev.ref)
+            pos = tev.position[0]
+            nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
+        trackElementIDs[tr.ref] = te
     if not nodePositions:
         return None, None
     else:
@@ -1666,6 +1694,7 @@ def getStopPositions(options, track, direction, endPos):
     else:
         return track.length - endPos + shift
 
+
 def writeLineTAZs(options, origTrack):
     lines = defaultdict(set)
     for infile in options.infile:
@@ -1691,6 +1720,7 @@ def writeLineTAZs(options, origTrack):
                 fout.write('    <taz id=%s edges=%s color="%s"/>\n' %
                            (quoteattr(line), quoteattr(' '.join(sorted(edges))), color))
         fout.write("</additional>\n")
+
 
 def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
     networkEdges = {edge.id for edge in parse(options.net, "edge")}
@@ -1756,7 +1786,7 @@ def main(options):
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
-        needsRoadElevations = False
+        elevatedSplits = set()
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1934,9 +1964,8 @@ def main(options):
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                                                     speedChanges, splitIdOf, elementNames, crossingRoadNodes)
-                    if useGeo and not needsRoadElevations and any(
-                            sId in crossingRoadNodes for _, sId, _, _ in splits):
-                        needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
+                    if useGeo and splits and any(len(coord) == 3 and coord[2] != 0 for coord in shape):
+                        elevatedSplits.update(sId for _, sId, _, _ in splits)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -2321,8 +2350,8 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
-    if needsRoadElevations:
-        # Measure the projected rail splits before exposing the synthetic road grades.
+    if not elevatedSplits.isdisjoint(crossingRoadNodes):
+        # A crossing can share a split with another track that supplies its elevation.
         withoutRoads = [prefix + crossing + "_road" + side
                         for crossing in crossingRoadNodes for side in ("A", "B") for prefix in ("", "-")]
         with TemporaryDirectory() as tmpDir:
