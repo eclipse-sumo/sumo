@@ -55,6 +55,7 @@ getWalkingDistance
 
 # Reject invalid stage replacement indices without changing the plan
 replaceStage_invalid_index
+replaceStage_rideDestination
 
 # Reject stage types which cannot be appended instead of adding an empty stage (crashed, see #20722)
 appendStage_unsupported_type
