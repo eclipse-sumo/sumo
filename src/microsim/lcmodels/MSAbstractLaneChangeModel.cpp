@@ -277,7 +277,7 @@ MSAbstractLaneChangeModel::primaryLaneChanged(MSLane* source, MSLane* target, in
     initLastLaneChangeOffset(direction);
     myVehicle.leaveLane(MSMoveReminder::NOTIFICATION_LANE_CHANGE, target);
     source->leftByLaneChange(&myVehicle);
-    laneChangeOutput("change", source, target, direction); // record position on the source edge in case of opposite change
+    laneChangeOutput("change", source, target, direction, myOwnState); // record position on the source edge in case of opposite change
     if (&source->getEdge() != &target->getEdge()) {
         changedToOpposite();
 #ifdef DEBUG_OPPOSITE
@@ -311,7 +311,7 @@ MSAbstractLaneChangeModel::primaryLaneChanged(MSLane* source, MSLane* target, in
 }
 
 void
-MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist) {
+MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, int state, double maneuverDist) {
     if (myLCOutput) {
         OutputDevice& of = OptionsCont::getDeviceByOption("lanechange-output");
         of.openTag(tag);
@@ -323,7 +323,7 @@ MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* sour
         of.writeAttr(SUMO_ATTR_DIR, direction);
         of.writeAttr(SUMO_ATTR_SPEED, myVehicle.getSpeed());
         of.writeAttr(SUMO_ATTR_POSITION, myVehicle.getPositionOnLane());
-        of.writeAttr("reason", toString((LaneChangeAction)(myOwnState & ~(
+        of.writeAttr("reason", toString((LaneChangeAction)(state & ~(
                                             LCA_RIGHT | LCA_LEFT
                                             | LCA_AMBLOCKINGLEADER | LCA_AMBLOCKINGFOLLOWER
                                             | LCA_MRIGHT | LCA_MLEFT
