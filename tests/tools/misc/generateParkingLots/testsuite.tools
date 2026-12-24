@@ -5,3 +5,6 @@ shape
 
 # use boundary shape copied from a shape attribute
 shapeSpaces
+
+# generate parking spaces with sumolib available on the Python path
+without_sumo_home
