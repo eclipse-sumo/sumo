@@ -8,6 +8,9 @@ left_turn_noblocking_double_intersection
 # then import the constructed sumo net and check for idempotency
 osm_roundtrip
 
+# Preserve the junction shape on the first reload when an OSM crossing was guessed.
+osm_guessed_crossing_roundtrip
+
 # export sumo.net.xml as dlr-navteq then reimport and check for consistency with the original net.xml
 dlr-navteq_roundtrip
 
