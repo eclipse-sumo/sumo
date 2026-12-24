@@ -25,6 +25,10 @@ parameter which must be given are also shown in the table.
 
 The message contents are as following:
 
+### Vehicle class permissions (0x34 and 0x35)
+
+Use `setAllowed` (0x34) or `setDisallowed` (0x35) to set vehicle class permissions on every lane of an edge. Each command accepts a string list. To mark a change as temporary, pass `transient=True`. The client then sends a compound containing the string list and an unsigned byte with value 1. Routing mode 8 ignores the temporary change. Passing an empty list to `setDisallowed` with the flag removes the TraCI restriction.
+
 ### change edge travel time information (0x58)
 
 |         byte          |              int              |        byte         |      double       |        byte         |     double      |        byte         |          double          |

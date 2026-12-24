@@ -181,6 +181,14 @@ class Domain:
                                   % (response, retVarID, objectID, self._cmdGetID, varID, objID))
         return r
 
+    def _setPermissions(self, varID, objectID, classes, transient):
+        if isinstance(classes, str):
+            classes = [classes]
+        if transient:
+            self._setCmd(varID, objectID, "tlB", 2, classes, 1)
+        else:
+            self._setCmd(varID, objectID, "l", classes)
+
     def _setCmd(self, varID, objectID, format="", *values):
         if self._connection is None:
             raise FatalTraCIError("Not connected.")

@@ -76,13 +76,13 @@ TraCIServerAPI_Lane::processSet(TraCIServer& server, tcpip::Storage& inputStorag
                 break;
             }
             case libsumo::LANE_ALLOWED: {
-                const std::vector<std::string> classes = StoHelp::readTypedStringList(inputStorage, "Allowed vehicle classes must be given as a list of strings.");
-                libsumo::Lane::setAllowed(id, classes);
+                const auto permissions = StoHelp::readPermissions(inputStorage, "Allowed vehicle classes must be given as a list of strings.");
+                libsumo::Lane::setAllowed(id, permissions.first, permissions.second);
                 break;
             }
             case libsumo::LANE_DISALLOWED: {
-                const std::vector<std::string> classes = StoHelp::readTypedStringList(inputStorage, "Not allowed vehicle classes must be given as a list of strings.");
-                libsumo::Lane::setDisallowed(id, classes);
+                const auto permissions = StoHelp::readPermissions(inputStorage, "Not allowed vehicle classes must be given as a list of strings.");
+                libsumo::Lane::setDisallowed(id, permissions.first, permissions.second);
                 break;
             }
             case libsumo::LANE_CHANGES: {

@@ -152,6 +152,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myRadius(std::numeric_limits<double>::max()),
     myPermissions(permissions),
     myOriginalPermissions(permissions),
+    myPermanentPermissions(permissions),
     myJunction(nullptr) 
 {
     if (MSGlobals::gLateralResolution > 0) {
@@ -184,10 +185,17 @@ MSLink::~MSLink() {
 
 
 void
-MSLink::updatePermissions() {
-    myPermissions = myLaneBefore->getPermissions() & myLane->getPermissions();
-    if (myInternalLane != nullptr) {
-         myPermissions &= myInternalLane->getPermissions();
+MSLink::updatePermissions(bool permanentChange) {
+    const auto lanePermissions = [this](bool original) {
+        SVCPermissions permissions = myLaneBefore->getPermissions(original) & myLane->getPermissions(original);
+        if (myInternalLane != nullptr) {
+            permissions &= myInternalLane->getPermissions(original);
+        }
+        return permissions;
+    };
+    myPermissions = lanePermissions(false);
+    if (permanentChange) {
+        myPermanentPermissions = lanePermissions(true);
     }
 }
 

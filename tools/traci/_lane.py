@@ -309,23 +309,21 @@ class LaneDomain(Domain):
         """
         return self._getUniversal(tc.VAR_BIDI, laneID)
 
-    def setAllowed(self, laneID, allowedClasses):
-        """setAllowed(string, list) -> None
+    def setAllowed(self, laneID, allowedClasses, transient=False):
+        """setAllowed(string, list, bool) -> None
 
-        Sets a list of allowed vehicle classes. Setting an empty list means all vehicles are allowed.
+        Sets the allowed vehicle classes. An empty list prohibits every class.
+        Routing mode 8 ignores a transient change. Passing ["all"] with the flag clears it.
         """
-        if isinstance(allowedClasses, str):
-            allowedClasses = [allowedClasses]
-        self._setCmd(tc.LANE_ALLOWED, laneID, "l", allowedClasses)
+        self._setPermissions(tc.LANE_ALLOWED, laneID, allowedClasses, transient)
 
-    def setDisallowed(self, laneID, disallowedClasses):
-        """setDisallowed(string, list) -> None
+    def setDisallowed(self, laneID, disallowedClasses, transient=False):
+        """setDisallowed(string, list, bool) -> None
 
         Sets a list of disallowed vehicle classes.
+        Routing mode 8 ignores a transient change. Passing an empty list with the flag clears it.
         """
-        if isinstance(disallowedClasses, str):
-            disallowedClasses = [disallowedClasses]
-        self._setCmd(tc.LANE_DISALLOWED, laneID, "l", disallowedClasses)
+        self._setPermissions(tc.LANE_DISALLOWED, laneID, disallowedClasses, transient)
 
     def setChangePermissions(self, laneID, allowedClasses, direction):
         """setChangePermissions(string, list, int) -> None

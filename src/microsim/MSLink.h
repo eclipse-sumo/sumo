@@ -715,7 +715,12 @@ public:
         return includeLanes ? myOriginalPermissions & myLaneBefore->getOriginalPermissions() & myLane->getOriginalPermissions() : myOriginalPermissions;
     }
 
-    void updatePermissions();
+    /// @brief State of the connection without temporary lane closures.
+    SVCPermissions getPermanentPermissions() const {
+        return myPermanentPermissions;
+    }
+
+    void updatePermissions(bool permanentChange);
 
     /// @brief initialize parallel links (to be called after all links are loaded)
     void initParallelLinks();
@@ -930,6 +935,8 @@ private:
     SVCPermissions myPermissions;
     /// The original permissions for this link (before temporary modifications)
     SVCPermissions myOriginalPermissions;
+    /// Permission state for routing with temporary closures ignored.
+    SVCPermissions myPermanentPermissions;
 
     /// @brief the junction to which this link belongs
     MSJunction* myJunction;

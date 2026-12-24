@@ -226,26 +226,30 @@ LIBTRACI_PARAMETER_IMPLEMENTATION(Edge, EDGE)
 
 
 void
-Edge::setAllowed(const std::string& edgeID, std::string allowedClasses) {
-    setAllowed(edgeID, std::vector<std::string>({allowedClasses}));
+Edge::setAllowed(const std::string& edgeID, std::string allowedClasses, bool transient) {
+    setAllowed(edgeID, std::vector<std::string>({allowedClasses}), transient);
 }
 
 
 void
-Edge::setAllowed(const std::string& edgeID, std::vector<std::string> allowedClasses) {
-    Dom::setStringVector(libsumo::LANE_ALLOWED, edgeID, allowedClasses);
+Edge::setAllowed(const std::string& edgeID, std::vector<std::string> allowedClasses, bool transient) {
+    tcpip::Storage content;
+    StoHelp::writePermissions(content, allowedClasses, transient);
+    Dom::set(libsumo::LANE_ALLOWED, edgeID, &content);
 }
 
 
 void
-Edge::setDisallowed(const std::string& edgeID, std::string disallowedClasses) {
-    setDisallowed(edgeID, std::vector<std::string>({disallowedClasses}));
+Edge::setDisallowed(const std::string& edgeID, std::string disallowedClasses, bool transient) {
+    setDisallowed(edgeID, std::vector<std::string>({disallowedClasses}), transient);
 }
 
 
 void
-Edge::setDisallowed(const std::string& edgeID, std::vector<std::string> disallowedClasses) {
-    Dom::setStringVector(libsumo::LANE_DISALLOWED, edgeID, disallowedClasses);
+Edge::setDisallowed(const std::string& edgeID, std::vector<std::string> disallowedClasses, bool transient) {
+    tcpip::Storage content;
+    StoHelp::writePermissions(content, disallowedClasses, transient);
+    Dom::set(libsumo::LANE_DISALLOWED, edgeID, &content);
 }
 
 

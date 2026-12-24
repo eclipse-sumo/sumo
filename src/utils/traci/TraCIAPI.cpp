@@ -20,6 +20,7 @@
 ///
 // C++ TraCI client API implementation
 /****************************************************************************/
+#include <libsumo/StorageHelper.h>
 #include "TraCIAPI.h"
 
 
@@ -1020,13 +1021,19 @@ TraCIAPI::LaneScope::getInternalFoes(const std::string& laneID) const {
 
 
 void
-TraCIAPI::LaneScope::setAllowed(const std::string& laneID, const std::vector<std::string>& allowedClasses) const {
-    setStringVector(libsumo::LANE_ALLOWED, laneID, allowedClasses);
+TraCIAPI::LaneScope::setAllowed(const std::string& laneID, const std::vector<std::string>& allowedClasses, bool transient) const {
+    tcpip::Storage content;
+    libsumo::StorageHelper::writePermissions(content, allowedClasses, transient);
+    myParent.createCommand(libsumo::CMD_SET_LANE_VARIABLE, libsumo::LANE_ALLOWED, laneID, &content);
+    myParent.processSet(libsumo::CMD_SET_LANE_VARIABLE);
 }
 
 void
-TraCIAPI::LaneScope::setDisallowed(const std::string& laneID, const std::vector<std::string>& disallowedClasses) const {
-    setStringVector(libsumo::LANE_DISALLOWED, laneID, disallowedClasses);
+TraCIAPI::LaneScope::setDisallowed(const std::string& laneID, const std::vector<std::string>& disallowedClasses, bool transient) const {
+    tcpip::Storage content;
+    libsumo::StorageHelper::writePermissions(content, disallowedClasses, transient);
+    myParent.createCommand(libsumo::CMD_SET_LANE_VARIABLE, libsumo::LANE_DISALLOWED, laneID, &content);
+    myParent.processSet(libsumo::CMD_SET_LANE_VARIABLE);
 }
 
 void
