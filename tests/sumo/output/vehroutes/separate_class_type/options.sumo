@@ -1,0 +1,2 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --vehroute-output vehroutes.xml
+--vehroute-output.separate-vclass bicycle,pedestrian --vehroute-output.separate-type cargo --vehroute-output.sorted --no-step-log --no-duration-log

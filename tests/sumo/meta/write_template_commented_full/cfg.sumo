@@ -255,6 +255,12 @@
         <!-- Write the last route only -->
         <vehroute-output.last-route value="false" synonymes="vehroutes.last-route" type="BOOL"/>
 
+        <!-- Write separate route files for the given vehicle classes -->
+        <vehroute-output.separate-vclass value="" type="STR[]"/>
+
+        <!-- Write separate route files for the given vehicle types -->
+        <vehroute-output.separate-type value="" type="STR[]"/>
+
         <!-- Sorts the output by departure time -->
         <vehroute-output.sorted value="false" synonymes="vehroutes.sorted" type="BOOL"/>
 

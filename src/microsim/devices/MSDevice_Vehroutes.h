@@ -143,6 +143,15 @@ public:
     */
     void loadState(const SUMOSAXAttributes& attrs);
 
+    /// @brief Select the route file for a vehicle, person or container
+    static OutputDevice& getRouteOutput(const SUMOTrafficObject& object, OutputDevice& fallback);
+
+    struct SortedRecord {
+        OutputDevice* out;
+        std::string xml;
+        void write() const;
+    };
+
     /// @brief Information needed to sort vehicle / transportable output by departure time
     struct SortedRouteInfo {
         /// @brief route output device
@@ -152,11 +161,13 @@ public:
         std::map<const SUMOTime, int> departureCounts;
 
         /// @brief pregenerated route output sorted by time and creation
-        std::map<const SUMOTime, std::map<const SUMOTrafficObject::NumericalID, std::string> > routeXML;
+        std::map<const SUMOTime, std::multimap<SUMOTrafficObject::NumericalID, SortedRecord> > routeXML;
+
+        void writePending() const;
     };
 
     static void registerTransportableDepart(SUMOTime depart);
-    static void writeSortedOutput(SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, const std::string& xmlOutput);
+    static void writeSortedOutput(SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, OutputDevice& out, const std::string& xmlOutput);
 
 private:
     /** @brief Constructor
@@ -246,6 +257,10 @@ private:
 
     /// @brief Information needed to sort vehicles by departure time
     static SortedRouteInfo myRouteInfos;
+    static std::map<std::string, OutputDevice*> myTypeOutputs;
+    static std::map<SUMOVehicleClass, OutputDevice*> myClassOutputs;
+
+    static void initSeparateOutputs(const OptionsCont& oc);
 
 
     /**
