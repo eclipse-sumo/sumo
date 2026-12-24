@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T15:56:22.977129+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-24T13:15:06.102349+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="out.tmp.net.xml"/>
-        <edge-files value="/tmp/tmpx5a3e7gj/electrification.edg.xml"/>
+        <edge-files value="out.tunnel.edg.xml,/tmp/tmpbyh1pios/electrification.edg.xml"/>
         <connection-files value="out.con.xml"/>
     </input>
 
@@ -76,6 +76,7 @@
     </edge>
     <edge id="-tr.1000" from="none" to="speed" priority="-1" type="None" routingType="0" length="399.90" bidi="tr.600" distance="-1100.00">
         <lane id="-tr.1000_0" index="0" allow="rail rail_electric" speed="13.89" length="399.90" shape="1100.00,0.00 700.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
     <edge id="-tr.1400" from="speed" to="overhead" priority="-1" type="None" routingType="0" length="199.90" bidi="tr.400" distance="-700.00">
         <lane id="-tr.1400_0" index="0" allow="rail rail_electric" speed="13.89" length="199.90" shape="700.00,0.00 500.00,0.00"/>
@@ -100,6 +101,7 @@
     </edge>
     <edge id="tr.600" from="speed" to="none" priority="-1" type="None" routingType="4" length="399.90" bidi="-tr.1000" distance="700.00">
         <lane id="tr.600_0" index="0" allow="rail rail_electric" speed="22.22" length="399.90" shape="700.00,0.00 1100.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
 
     <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.1600_0" intLanes=":begin_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
