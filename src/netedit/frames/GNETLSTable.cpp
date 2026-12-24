@@ -22,9 +22,9 @@
 #include <netedit/GNEViewNet.h>
 #include <netedit/GNEViewParent.h>
 #include <netedit/elements/GNEAttributeCarrier.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
-#include <utils/foxtools/MFXMenuButtonTooltip.h>
-#include <utils/foxtools/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXMenuButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/windows/GUIAppEnum.h>

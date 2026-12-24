@@ -23,7 +23,7 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEOptionsEditorRow.h"
@@ -698,7 +698,7 @@ GNEOptionsEditorRow::OptionFilename::onCmdOpenDialog(FXObject*, FXSelector, void
 
 long
 GNEOptionsEditorRow::OptionFilename::onCmdSetOption(FXObject*, FXSelector, void*) {
-    if (SUMOXMLDefinitions::isValidFilename(myFilenameTextField->getText().text())) {
+    if (StringUtils::isValidFilename(myFilenameTextField->getText().text())) {
         myOptionsEditor->myOptionsContainer.resetWritable();
         // check if reset or set
         if (myFilenameTextField->getText().text() == myOptionsEditor->myOriginalOptionsContainer.getValueString(myName)) {
