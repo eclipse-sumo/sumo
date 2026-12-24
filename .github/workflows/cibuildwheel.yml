@@ -38,7 +38,18 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          filter: tree:0
+          # Version generation requires tags, and both packages need only these source files.
+          sparse-checkout: |
+            /*
+            !/*/
+            /build_config/
+            /include/version.h
+            /src/config.h.cmake
+            /tools/build_config/version.py
+            /tools/simpla/
+            /tools/sumolib/
+            /tools/traci/
+          sparse-checkout-cone-mode: false
           # to work around actions/checkout#1467
           ref: ${{ github.ref }}
 
