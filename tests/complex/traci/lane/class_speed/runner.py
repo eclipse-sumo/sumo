@@ -77,6 +77,7 @@ try:
 finally:
     traci.close()
 
+
 def check_meso_progress():
     traci.start([sumolib.checkBinary("sumo"), "-n", "input_net3.net.xml", "--meso-edgelength", "1000",
                  "--meso-interpolate-pos", "--no-warnings", "--no-step-log"] + sys.argv[1:])
