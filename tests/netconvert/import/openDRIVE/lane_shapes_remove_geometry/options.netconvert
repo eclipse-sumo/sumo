@@ -1,0 +1,5 @@
+--opendrive opendrive.xodr
+--opendrive.lane-shapes
+--geometry.remove
+--geometry.remove.width-tolerance 2.0
+--offset.disable-normalization
