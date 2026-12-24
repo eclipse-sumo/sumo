@@ -1,0 +1,6 @@
+<routes>
+    <vehicle id="caf&#233;-parking_a" depart="0">
+        <route edges="a b"/>
+    </vehicle>
+    <trip id="caf&#233;" depart="0" from="a" to="b"/>
+</routes>

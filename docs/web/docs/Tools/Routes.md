@@ -301,6 +301,8 @@ Declares a vehicle to stop in one or more parking areas (separated by comma).
 python tools/addParkingAreaStops2Routes.py -r <route-file> -p <parking-areas> -d <duration in seconds> [-o <output-file>]
 ```
 
+Use a `.gz` suffix for **--output-file** to compress the result.
+
 The stop will be added to the vehicles route, if the id of the given parking area is part of the vehicle id. Example:
 
 ```xml
@@ -341,6 +343,8 @@ Add a stop over parking in all trips given in input file
 ```
 python tools/route/addParkingAreaStops2Trips.py -r <route-file> -p <parking-areas> -d <duration in seconds> [-o <output-file>]
 ```
+
+Use a `.gz` suffix for **--output-file** to compress the result.
 
 The stop will be added to the trip route.
 
