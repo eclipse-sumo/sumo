@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 20:01:11.526617 by Eclipse SUMO instantOutDiff.py v1_28_0+1061-f384b1fbf7b6
+<configuration>
+    <orig value="input_data.xml"/>
+    <new value="input_data2.xml"/>
+    <output value="diff.xml"/>
+    <filter-ids value="A0B0_0"/>
+</configuration>
+-->
+
+<instantOutDiff>
+    <statistic description="A0B0_0" delta="0" count="11" min="0.25" minLabel="22.31" max="4.99" maxLabel="109.45" mean="1.15" Q1="0.28" median="0.64" Q3="1.33" meanAbs="1.15" medianAbs="0.64"/>
+</instantOutDiff>

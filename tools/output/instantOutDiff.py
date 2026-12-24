@@ -26,7 +26,10 @@ import os
 import sys
 import bisect
 from collections import defaultdict
-sys.path.append(os.path.join(os.environ["SUMO_HOME"], 'tools'))
+
+if 'SUMO_HOME' in os.environ:
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+
 import sumolib  # noqa
 from sumolib.miscutils import Statistics, parseTime  # noqa
 from sumolib.options import ArgumentParser  # noqa
