@@ -1197,6 +1197,20 @@ flowStopsAt(const SUMOVehicleParameter* pars, const ConstMSRoutePtr& route,
 }
 
 
+static int
+getFlowDepartEdge(const SUMOVehicleParameter* pars, MSVehicleControl& vehControl) {
+    // the default of the vehicle type is only applied when building the vehicle.
+    // (the type of a flow with a type distribution is not known before insertion)
+    if (!pars->wasSet(VEHPARS_DEPARTEDGE_SET) && !vehControl.hasVTypeDistribution(pars->vtypeid)) {
+        const MSVehicleType* const type = vehControl.getVType(pars->vtypeid, nullptr, true);
+        if (type != nullptr && type->getParameter().defaultVehicleParameters.wasSet(VEHPARS_DEPARTEDGE_SET)) {
+            return type->getParameter().defaultVehicleParameters.departEdge;
+        }
+    }
+    return pars->departEdge;
+}
+
+
 void
 MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXMLTag modeTag) {
     if (myVehicleParameter == nullptr) {
@@ -1295,8 +1309,9 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
                             continue;
                         }
                         const ConstMSEdgeVector& edges = route->getEdges();
-                        const MSEdge* const candFrom = (fPars->departEdge >= 0 && fPars->departEdge < (int)edges.size())
-                                                       ? edges[fPars->departEdge] : edges.front();
+                        const int departEdge = getFlowDepartEdge(fPars, vehControl);
+                        const MSEdge* const candFrom = (departEdge >= 0 && departEdge < (int)edges.size())
+                                                       ? edges[departEdge] : edges.front();
                         if (fPars->departProcedure == DepartDefinition::TRIGGERED
                                 || (isContainer && fPars->departProcedure == DepartDefinition::CONTAINER_TRIGGERED)) {
                             if (triggeredPars == nullptr) {
