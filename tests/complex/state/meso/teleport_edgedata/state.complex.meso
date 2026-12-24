@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T08:38:59.364438+01:00 by Eclipse SUMO sumo v1_28_0+1717-571b908e759
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <save-state.times value="120"/>
+        <save-state.files value="state.xml"/>
+        <save-state.rng value="true"/>
+        <save-state.precision value="9"/>
+    </output>
+
+    <time>
+        <end value="240"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="20"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="meso" version="v1_28_0+1717-571b908e759" count="18" time="120.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <rngState default="0" routeHandler="6" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
+        <rngLane index="0" state="0"/>
+        <rngLane index="1" state="0"/>
+        <rngLane index="2" state="0"/>
+        <rngLane index="3" state="0"/>
+        <rngLane index="4" state="0"/>
+        <rngLane index="5" state="0"/>
+        <rngLane index="6" state="0"/>
+        <rngLane index="7" state="0"/>
+        <rngLane index="8" state="0"/>
+        <rngLane index="9" state="0"/>
+        <rngLane index="10" state="0"/>
+        <rngLane index="11" state="0"/>
+        <rngLane index="12" state="0"/>
+        <rngLane index="13" state="0"/>
+        <rngLane index="14" state="0"/>
+        <rngLane index="15" state="0"/>
+        <rngLane index="16" state="0"/>
+        <rngLane index="17" state="0"/>
+        <rngLane index="18" state="0"/>
+        <rngLane index="19" state="0"/>
+        <rngLane index="20" state="0"/>
+        <rngLane index="21" state="0"/>
+        <rngLane index="22" state="0"/>
+        <rngLane index="23" state="0"/>
+        <rngLane index="24" state="0"/>
+        <rngLane index="25" state="0"/>
+        <rngLane index="26" state="0"/>
+        <rngLane index="27" state="0"/>
+        <rngLane index="28" state="0"/>
+        <rngLane index="29" state="0"/>
+        <rngLane index="30" state="0"/>
+        <rngLane index="31" state="0"/>
+        <rngLane index="32" state="0"/>
+        <rngLane index="33" state="0"/>
+        <rngLane index="34" state="0"/>
+        <rngLane index="35" state="0"/>
+        <rngLane index="36" state="0"/>
+        <rngLane index="37" state="0"/>
+        <rngLane index="38" state="0"/>
+        <rngLane index="39" state="0"/>
+        <rngLane index="40" state="0"/>
+        <rngLane index="41" state="0"/>
+        <rngLane index="42" state="0"/>
+        <rngLane index="43" state="0"/>
+        <rngLane index="44" state="0"/>
+        <rngLane index="45" state="0"/>
+        <rngLane index="46" state="0"/>
+        <rngLane index="47" state="0"/>
+        <rngLane index="48" state="0"/>
+        <rngLane index="49" state="0"/>
+        <rngLane index="50" state="0"/>
+        <rngLane index="51" state="0"/>
+        <rngLane index="52" state="0"/>
+        <rngLane index="53" state="0"/>
+        <rngLane index="54" state="0"/>
+        <rngLane index="55" state="0"/>
+        <rngLane index="56" state="0"/>
+        <rngLane index="57" state="0"/>
+        <rngLane index="58" state="0"/>
+        <rngLane index="59" state="0"/>
+        <rngLane index="60" state="0"/>
+        <rngLane index="61" state="0"/>
+        <rngLane index="62" state="0"/>
+        <rngLane index="63" state="0"/>
+    </rngState>
+    <route id="!c" state="0" edges="0/1to1/1 1/1to2/1 2/1to3/1 3/1to4/1"/>
+    <route id="!t1" state="0" edges="1/1to2/1 2/1to3/1"/>
+    <delay number="2" begin="3" end="1" depart="10.000000000" time="62.000000000" speedFactor="1.060000000" decel="4.500000000"/>
+    <vType id="car" sigma="0"/>
+    <vType id="truck" length="190.000000000" sigma="0"/>
+    <vehicle id="t1" type="truck" depart="0.000" departPos="last" route="!t1" distance="0.000000000 0" speedFactor="1.060000000" state="10 0 0 0 3 0 1037736 28302 9223372036854774807 1 0 0 7 1037736">
+        <stop lane="1/1to2/1_0" endPos="390.000000000" duration="1000.000" parking="0" started="28.302"/>
+        <rem id="meandata_ed|1/1to2/1" time="119000" pos="308.985035178"/>
+    </vehicle>
+    <vehicle id="c" type="car" depart="0.000" route="!c" distance="800.000000000 0" speedFactor="1.010400000" state="2 0 2 0 -1 0 141030 71132 81029 0 0 0 17 81029"/>
+    <segment id="0/1to1/1:0">
+        <vehicles time="11777" blockTime="-9223372036854775808" value=""/>
+    </segment>
+    <segment id="0/1to1/1:1">
+        <vehicles time="21674" blockTime="11776" value=""/>
+    </segment>
+    <segment id="0/1to1/1:2">
+        <vehicles time="31571" blockTime="21673" value=""/>
+    </segment>
+    <segment id="0/1to1/1:3">
+        <vehicles time="41468" blockTime="31570" value=""/>
+    </segment>
+    <segment id="1/1to2/1:0">
+        <vehicles time="52074" blockTime="41467" value=""/>
+    </segment>
+    <segment id="1/1to2/1:1">
+        <vehicles time="73012" blockTime="52073" value=""/>
+    </segment>
+    <segment id="1/1to2/1:2">
+        <vehicles time="101030" blockTime="73011" value=""/>
+    </segment>
+    <segment id="1/1to2/1:3">
+        <vehicles time="-1" blockTime="48681" value="t1"/>
+    </segment>
+    <tlLogic id="0/0" programID="0" phase="2" duration="18000" until="133000" cycleTime="52000" active="1"/>
+    <tlLogic id="0/1" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="0/2" programID="0" phase="2" duration="18000" until="133000" cycleTime="52000" active="1"/>
+    <tlLogic id="1/0" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="1/1" programID="0" phase="1" duration="3000" until="120000" cycleTime="34000" active="1"/>
+    <tlLogic id="1/2" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="2/0" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="2/1" programID="0" phase="1" duration="3000" until="120000" cycleTime="34000" active="1"/>
+    <tlLogic id="2/2" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="3/0" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="3/1" programID="0" phase="1" duration="3000" until="120000" cycleTime="34000" active="1"/>
+    <tlLogic id="3/2" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="4/0" programID="0" phase="2" duration="18000" until="133000" cycleTime="52000" active="1"/>
+    <tlLogic id="4/1" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>
+    <tlLogic id="4/2" programID="0" phase="2" duration="18000" until="133000" cycleTime="52000" active="1"/>
+</snapshot>
