@@ -1,0 +1,1 @@
+-n net.net.xml -e 12 --weights-prefix weights --direction-candidates 16
