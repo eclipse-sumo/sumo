@@ -6,6 +6,7 @@
     <version>1.1</version>
     <packaging>jar</packaging>
     <properties>
+        <sumo.traas.build.directory>${project.basedir}/target</sumo.traas.build.directory>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
@@ -21,6 +22,7 @@
     </dependencies>
 
     <build>
+        <directory>${sumo.traas.build.directory}</directory>
         <plugins>
 
             <plugin>
