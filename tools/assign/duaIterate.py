@@ -408,8 +408,9 @@ def filterTripinfo(step, attrs):
         os.rename(out.name, inFile)
 
 
-def assign_remaining_args(application, prefix, args):
+def assign_remaining_args(application, prefix, args, prefixed_options=()):
     # assign remaining args [ prefix--o1 a1 prefix--o2 prefix--o3 a3  ...]
+    # and the new style options [--prefix-o1 a1 ...] as parsed by sumolib.options
     # only handles long options!
     assigned = []
     # split into options and arguments
@@ -430,6 +431,7 @@ def assign_remaining_args(application, prefix, args):
             item.append(arg)
     if item is not None:
         items.append(item)
+    items += [[prefix + "--" + option[0]] + option[1:] for option in prefixed_options]
 
     # assign to programs
     valid_options = set(get_long_option_names(application))
@@ -563,8 +565,11 @@ def main(args=None):
             ("Error: Could not locate sumo (%s).\nMake sure its on the search path or set environment " +
              "variable SUMO_BINARY\n") % sumoBinary)
 
-    sumo_args = assign_remaining_args(sumoBinary, 'sumo', options.remaining_args)
-    dua_args = assign_remaining_args(duaBinary, 'duarouter', options.remaining_args)
+    prefixed_options = sumolib.options.get_prefixed_options(options)
+    sumo_args = assign_remaining_args(sumoBinary, 'sumo', options.remaining_args,
+                                      prefixed_options.get('sumo', []))
+    dua_args = assign_remaining_args(duaBinary, 'duarouter', options.remaining_args,
+                                     prefixed_options.get('duarouter', []))
     sys.stdout = sumolib.TeeFile(sys.stdout, open(options.log, "w+"))
     log = open(options.dualog, "w+")
     if options.zip:
