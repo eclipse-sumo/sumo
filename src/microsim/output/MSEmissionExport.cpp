@@ -51,7 +51,7 @@ MSEmissionExport::write(OutputDevice& of, SUMOTime timestep) {
     }
     const SumoXMLAttrMask mask = MSDevice_Emissions::getWrittenAttributes();
 
-    of.openTag("timestep").writeAttr("time", time2string(timestep));
+    of.openTag("timestep").writeTime(SUMO_ATTR_TIME, timestep);
     MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
     for (MSVehicleControl::constVehIt it = vc.loadedVehBegin(); it != vc.loadedVehEnd(); ++it) {
         const SUMOVehicle* veh = it->second;
