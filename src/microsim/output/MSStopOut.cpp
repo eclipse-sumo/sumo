@@ -235,8 +235,13 @@ MSStopOut::stopEnded(const SUMOVehicle* veh, const MSStop& stop, bool simEnd) {
 void
 MSStopOut::generateOutputForUnfinished() {
     while (!myStopped.empty()) {
-        const auto& item = *myStopped.begin();
-        const SUMOVehicle* veh = item.first;
+        const auto item = myStopped.begin();
+        // Blocked stops have no initial passenger count until the vehicle starts the stop.
+        if (item->second.initialNumPersons < 0) {
+            myStopped.erase(item);
+            continue;
+        }
+        const SUMOVehicle* veh = item->first;
         assert(veh->isStopped());
         const MSStop& stop = veh->getNextStop();
         // erases item from myStopped

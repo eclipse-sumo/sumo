@@ -4,6 +4,9 @@ early_end
 # simulation ends before stop is finished
 early_end_write
 
+# simulation ends while a vehicle is waiting for space to start its stop
+early_end_blocked
+
 # used attribute 'ended'
 use_ended
 
