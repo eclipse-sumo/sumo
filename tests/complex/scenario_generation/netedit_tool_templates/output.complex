@@ -1,0 +1,6 @@
+detector/analyzeFlows.py registered
+detector/flow2POI.py registered
+detector/flowConservation.py registered
+net/diffMerge.py registered
+net/netdiff.py registered
+osmWebWizard.py absent

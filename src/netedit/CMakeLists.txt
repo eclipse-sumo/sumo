@@ -95,7 +95,10 @@ install(TARGETS netedit RUNTIME DESTINATION bin COMPONENT runtime)
 
 # templates.h is generated from the --help output of sumo, netconvert and netgenerate and from the python tools.
 # Source files which define options or are used when running the tools
-file(GLOB_RECURSE SUMO_TEMPLATE_DEPS "${SUMO_TOOLS_DIR}/*.py"
+if (CMAKE_VERSION VERSION_GREATER_EQUAL 3.12)
+    set(SUMO_TEMPLATE_GLOB_OPTIONS CONFIGURE_DEPENDS)
+endif ()
+file(GLOB_RECURSE SUMO_TEMPLATE_DEPS ${SUMO_TEMPLATE_GLOB_OPTIONS} "${SUMO_TOOLS_DIR}/*.py"
      "${CMAKE_SOURCE_DIR}/src/microsim/devices/*.cpp"
      "${CMAKE_SOURCE_DIR}/src/net*/*Frame.cpp")
 list(APPEND SUMO_TEMPLATE_DEPS
