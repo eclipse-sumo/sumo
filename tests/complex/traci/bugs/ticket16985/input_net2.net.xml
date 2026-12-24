@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T15:36:13.041420+00:00 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="internal-weave.nod.xml"/>
+        <edge-files value="weave.edg.xml"/>
+        <connection-files value="split-internal.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="split-internal.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,70.00" convBoundary="0.00,0.00,720.00,95.00" origBoundary="0.00,-70.00,720.00,25.00" projParameter="!"/>
+
+    <edge id=":merge_0" function="internal">
+        <lane id=":merge_0_0" index="0" allow="passenger truck" speed="20.00" length="18.00" shape="238.00,65.20 262.00,65.20"/>
+        <lane id=":merge_0_1" index="1" allow="passenger truck" speed="20.00" length="18.00" shape="238.00,68.40 250.00,68.40"/>
+    </edge>
+    <edge id=":merge_2" function="internal">
+        <lane id=":merge_2_0" index="0" allow="passenger truck" speed="20.00" length="12.00" shape="250.00,68.40 262.00,68.40"/>
+    </edge>
+    <edge id=":split_0" function="internal">
+        <lane id=":split_0_0" index="0" allow="passenger truck" speed="10.64" length="4.59" shape="552.80,65.20 554.16,65.21 555.11,65.15 556.00,64.89 557.22,64.30"/>
+    </edge>
+    <edge id=":split_1" function="internal">
+        <lane id=":split_1_0" index="0" allow="passenger truck" speed="20.00" length="3.31" shape="552.80,68.40 553.76,68.50 554.39,68.74 555.02,69.03 555.97,69.26"/>
+    </edge>
+
+    <edge id="a" from="start" to="merge" priority="-1">
+        <lane id="a_0" index="0" allow="passenger truck" speed="20.00" length="238.00" shape="0.00,65.20 238.00,65.20"/>
+        <lane id="a_1" index="1" allow="passenger truck" speed="20.00" length="238.00" shape="0.00,68.40 238.00,68.40"/>
+    </edge>
+    <edge id="b" from="merge" to="split" priority="-1">
+        <lane id="b_0" index="0" allow="passenger truck" speed="20.00" length="290.80" shape="262.00,65.20 552.80,65.20" changeLeft="truck"/>
+        <lane id="b_1" index="1" allow="passenger truck" speed="20.00" length="290.80" shape="262.00,68.40 552.80,68.40"/>
+    </edge>
+    <edge id="c" from="split" to="continue" priority="-1">
+        <lane id="c_0" index="0" allow="passenger truck" speed="20.00" length="166.03" shape="555.97,69.26 720.23,93.42"/>
+    </edge>
+    <edge id="d" from="split" to="exit" priority="-1">
+        <lane id="d_0" index="0" allow="passenger truck" speed="20.00" length="138.59" shape="557.22,64.30 679.24,-1.41"/>
+    </edge>
+
+    <junction id="continue" type="dead_end" x="720.00" y="95.00" incLanes="c_0" intLanes="" shape="720.47,91.83 720.00,95.00"/>
+    <junction id="exit" type="dead_end" x="680.00" y="0.00" incLanes="d_0" intLanes="" shape="678.48,-2.82 680.00,0.00"/>
+    <junction id="merge" type="priority" x="250.00" y="70.00" incLanes="a_0 a_1" intLanes=":merge_0_0 :merge_2_0" shape="262.00,70.00 262.00,63.60 238.00,63.60 238.00,70.00" radius="12.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="1"/>
+    </junction>
+    <junction id="split" type="priority" x="550.00" y="70.00" incLanes="b_0 b_1" intLanes=":split_0_0 :split_1_0" shape="555.74,70.84 556.20,67.68 555.74,67.36 555.90,67.08 556.33,66.70 557.02,66.25 557.97,65.71 556.46,62.89 555.19,63.47 554.71,63.58 554.21,63.61 553.60,63.61 552.80,63.60 552.80,70.00 553.90,70.17 554.27,70.34 554.64,70.53 555.10,70.70">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="start" type="dead_end" x="0.00" y="70.00" incLanes="" intLanes="" shape="0.00,70.00 0.00,63.60"/>
+
+    <junction id=":merge_2_0" type="internal" x="250.00" y="68.40" incLanes=":merge_0_1" intLanes=""/>
+
+    <connection from="a" to="b" fromLane="0" toLane="0" via=":merge_0_0" dir="s" state="M"/>
+    <connection from="a" to="b" fromLane="1" toLane="1" contPos="12.00" via=":merge_0_1" dir="s" state="M"/>
+    <connection from="b" to="d" fromLane="0" toLane="0" via=":split_0_0" dir="R" state="M"/>
+    <connection from="b" to="c" fromLane="1" toLane="0" via=":split_1_0" dir="s" state="M"/>
+
+    <connection from=":merge_0" to="b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":merge_0" to="b" fromLane="1" toLane="1" via=":merge_2_0" dir="s" state="m"/>
+    <connection from=":merge_2" to="b" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":split_0" to="d" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":split_1" to="c" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

@@ -383,6 +383,18 @@ public:
     /// Replaces the current route by the given one
     bool replaceRoute(ConstMSRoutePtr route,  const std::string& info, bool onInit = false, int offset = 0, bool addRouteStops = true, bool removeStops = true, std::string* msgReturn = nullptr);
 
+    /** @brief Returns feasible queues for the route edge entered by the vehicle.
+     * @param[in] edge The edge containing the segment to enter
+     * @param[in] last Whether the segment is the final one on this edge
+     */
+    const std::vector<bool>* getLaneQueuePlan(const MSEdge& edge, bool last) const;
+
+    /// @brief Check the link and all lanes of its junction connector for this vehicle class.
+    bool allowsLaneQueueLink(const MSLink& link) const;
+
+    /// @brief Add all lanes reachable through permitted changes from the given lanes.
+    static void expandLaneQueueReach(const MSEdge& edge, SUMOVehicleClass vClass, std::vector<bool>& reachable, bool backwards);
+
     /** @brief Returns whether the vehicle is allowed to pass the next junction, checks also for triggered stops
      * @return MESegment::PROCEED_YES iff the vehicle may drive over the next junction
      */
@@ -431,6 +443,18 @@ public:
 
 
 protected:
+    void buildLaneQueuePlan() const;
+
+    struct LaneQueuePlan {
+        std::vector<bool> exit;
+        std::vector<bool> reachable;
+    };
+
+    /// @brief Plans are cached until the route, vehicle class or lane permissions change.
+    mutable std::vector<LaneQueuePlan> myLaneQueuePlan;
+    mutable int myLaneQueuePlanVersion = 0;
+    mutable SUMOVehicleClass myLaneQueuePlanClass = SVC_IGNORING;
+
     /// @brief The segment the vehicle is at
     MESegment* mySegment;
 
