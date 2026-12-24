@@ -18,10 +18,12 @@
 // A constraint on rail signal switching
 /****************************************************************************/
 #include <config.h>
+
 #include <cassert>
 #include <utility>
 
 #include <utils/xml/SUMOSAXAttributes.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
@@ -335,7 +337,7 @@ MSRailSignalConstraint_Predecessor::write(OutputDevice& out, const std::string& 
     if (!myAmActive) {
         out.writeAttr(SUMO_ATTR_ACTIVE, myAmActive);
     }
-    writeParams(out);
+    XMLHelpers::writeParams(out, *this);
     out.closeTag();
 }
 
