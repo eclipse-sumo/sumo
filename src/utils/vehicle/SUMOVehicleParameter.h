@@ -28,6 +28,7 @@
 #include <utils/common/RGBColor.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/distribution/Distribution_Parameterized.h>
 
 
@@ -103,6 +104,7 @@ const int STOP_ONDEMAND_SET = 2 << 19;
 const int STOP_JUMP_SET = 2 << 20;
 const int STOP_JUMP_UNTIL_SET = 2 << 21;
 const int STOP_PRIORITY_SET = 2 << 22;
+const int STOP_TRAIN_STOP_SET = 2 << 23;
 
 const double MIN_STOP_LENGTH = 2 * POSITION_EPS;
 
@@ -362,6 +364,9 @@ public:
          */
         void write(OutputDevice& dev, const bool close = true, const bool writeTagAndParents = true) const;
 
+        /// @brief Return the stop attributes as display values
+        std::vector<std::pair<SumoXMLAttr, std::string>> getAttributes() const;
+
         /// @brief return list of stopping place ids
         std::vector<std::string> getStoppingPlaceIDs() const;
 
@@ -429,6 +434,10 @@ public:
         /// @brief IDs of persons or containers that may board/load at this stop
         std::set<std::string> permitted;
 
+        /// @brief Person vehicle classes allowed to enter or leave the vehicle
+        SVCPermissions boardingClasses = SVCAll;
+        SVCPermissions unboardingClasses = SVCAll;
+
         /// @brief IDs of containers the vehicle has to wait for until departing
         std::set<std::string> awaitedContainers;
 
@@ -494,6 +503,10 @@ public:
 
         /// @brief return flags as per Vehicle::getStops
         int getFlags() const;
+
+    private:
+        template<class WriteAttribute>
+        void writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const;
     };
 
     /** @brief Returns whether the given parameter was set
@@ -833,6 +846,12 @@ public:
 public:
     /// @brief increment flow
     void incrementFlow(double scale, SumoRNG* rng = nullptr);
+
+    /// @brief Apply explicitly specified departure and arrival defaults
+    void applyDepartArrivalDefaults(const SUMOVehicleParameter& defaults);
+
+    /// @brief Write explicitly specified departure and arrival attributes
+    void writeDepartArrivalAttributes(OutputDevice& dev) const;
 
 protected:
     /// @brief obtain depart parameter in string format
