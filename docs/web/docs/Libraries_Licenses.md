@@ -30,7 +30,7 @@ license files but we strive to list them here as well:
 ### [JSON for Modern C++](https://github.com/nlohmann/json) - JSON parsing for PHEMlight
 
  - Version: 3.12.0 (the single json.hpp file)
- - License: [MIT](http://opensource.org/licenses/MIT)
+ - License: [MIT](https://opensource.org/licenses/MIT)
 
 ### [Font Stash](https://github.com/memononen/fontstash) - Text rendering in openGL
 

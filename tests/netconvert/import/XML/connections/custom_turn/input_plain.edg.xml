@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T08:51:16.035661+01:00 by Eclipse SUMO netconvert v1_29_0+0178-38b1abbee2f
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="net.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net2.net.xml"/>
+        <plain-output-prefix value="input_plain"/>
+        <prefix.junction value="J"/>
+        <prefix.edge value="E"/>
+    </output>
+
+    <processing>
+        <numerical-ids value="true"/>
+        <numerical-ids.node-start value="0"/>
+        <numerical-ids.edge-start value="0"/>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="E0" from="J5" to="J0" priority="-1" numLanes="2" speed="20.00" shape="62.99,34.91 0.33,23.05" length="63.78">
+        <lane index="0" shape="62.01,40.07 -0.65,28.21"/>
+        <lane index="1" shape="62.67,36.63 0.00,24.77"/>
+    </edge>
+    <edge id="E1" from="J1" to="J5" priority="-1" numLanes="2" speed="20.00" shape="77.31,0.17 75.06,22.74" length="22.67">
+        <lane index="0" shape="82.53,0.69 80.29,23.26"/>
+        <lane index="1" shape="79.05,0.35 76.81,22.91"/>
+    </edge>
+    <edge id="E2" from="J2" to="J5" priority="-1" numLanes="2" speed="20.00" shape="111.81,44.50 89.86,40.14" length="22.38">
+        <lane index="0" shape="110.59,50.63 88.64,46.27"/>
+        <lane index="1" shape="111.27,47.20 89.33,42.84"/>
+    </edge>
+    <edge id="E3" from="J3" to="J5" priority="-1" numLanes="2" speed="20.00" shape="0.33,23.05 62.99,34.91" length="63.78">
+        <lane index="0" shape="1.30,17.89 63.97,29.75"/>
+        <lane index="1" shape="0.65,21.33 63.32,33.19"/>
+    </edge>
+    <edge id="E4" from="J5" to="J4" priority="-1" numLanes="1" speed="20.00" shape="75.06,22.74 77.31,0.17" length="22.67">
+        <lane index="0" shape="73.32,22.56 75.57,0.00"/>
+    </edge>
+    <edge id="E5" from="J5" to="J6" priority="-1" numLanes="2" speed="20.00" shape="89.86,40.14 111.81,44.50" length="22.38">
+        <lane index="0" shape="91.08,34.01 113.03,38.37"/>
+        <lane index="1" shape="90.40,37.44 112.35,41.81"/>
+    </edge>
+</edges>
