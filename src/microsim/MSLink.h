@@ -79,7 +79,9 @@ public:
         /// @brief link leader is coming from the same (normal) lane
         LL_SAME_SOURCE = 1 << 2,
         /// @brief link leader is targeting the same outgoing lane
-        LL_SAME_TARGET = 1 << 3
+        LL_SAME_TARGET = 1 << 3,
+        /// @brief crossing leader's rear may remain until a strategic lane change
+        LL_BLOCKED_CROSSING = 1 << 4
     };
 
     struct LinkLeader {
@@ -101,6 +103,9 @@ public:
         }
         inline bool sameSource() const {
             return (llFlags & LL_SAME_SOURCE) != 0;
+        }
+        inline bool blockedCrossing() const {
+            return (llFlags & LL_BLOCKED_CROSSING) != 0;
         }
 
         std::pair<MSVehicle*, double> vehAndGap;

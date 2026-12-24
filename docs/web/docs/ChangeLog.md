@@ -14,6 +14,7 @@ title: ChangeLog
   - Actuated traffic lights no longer enforce the initial `minDur` when simulation begins after step 0 #19339
   - Actuated traffic lights no enforce initial `maxDur` when simulation begins after stop 0 #20662
   - Fixed invalid routes when the loaded network does not use permissions but rerouters (or TraCI) set permissions #5261
+  - Fixed a junction deadlock where a crossing vehicle blocked a strategic lane change #19583
 
 - netedit
   - Fixed crash when attempting to create an overheadWire #20180

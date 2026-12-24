@@ -1,0 +1,5 @@
+# B turns along the default connection
+default_turn
+
+# B crosses the lane A needs before turning past A's rear
+late_turn
