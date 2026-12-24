@@ -90,6 +90,14 @@ edges. Alternatively, the flow for a single edge can be restricted with an input
 <FLOW1> <EDGE1>
 ```
 
+To limit flow between an origin edge and a destination edge, specify the two edge IDs.
+
+```
+<FLOW1> <ORIGIN_EDGE> <DESTINATION_EDGE>
+```
+
+The routes between those edges share the limit, including in **--lane-based** mode. A restriction of zero excludes all routes between the two edges.
+
 The tool [implausibleRoutes.py](Routes.md#implausibleroutespy) can be used to generate restrictions for routes that are implausible according to a configurable heuristic.
 
 # flowFromRoutes.py
