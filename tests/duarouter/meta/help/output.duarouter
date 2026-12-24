@@ -118,6 +118,8 @@ Processing Options:
   --mapmatch.junctions                Match positions to junctions instead of
                                        edges
   --mapmatch.taz                      Match positions to taz instead of edges
+  --mapmatch.edgepos                  Use the mapmatched position on the edge
+                                       as default departPos and arrivalPos
   --bulk-routing                      Aggregate routing queries with the same
                                        origin
   --routing-threads INT               The number of parallel execution threads
