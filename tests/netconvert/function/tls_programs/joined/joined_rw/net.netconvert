@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T14:50:37.084301+01:00 by Eclipse SUMO netconvert v1_27_1+0586-eedfd8e7fd0
+<!-- generated on 2026-12-22T20:27:27.066727+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -41,7 +41,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":249296949_0_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="0.10" shape="322.21,383.91 322.28,383.97"/>
     </edge>
     <edge id=":262797985_0" function="internal">
-        <lane id=":262797985_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.01" length="14.98" shape="231.43,291.78 234.89,294.75 238.27,296.57 241.55,297.22 244.75,296.72"/>
+        <lane id=":262797985_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.10" length="15.26" shape="231.43,291.78 234.60,294.80 237.55,296.76 240.78,297.47 244.75,296.72"/>
     </edge>
     <edge id=":262797985_1" function="internal">
         <lane id=":262797985_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="14.63" shape="231.43,291.78 241.81,302.05"/>
@@ -49,13 +49,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":262797985_1_2" index="2" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="14.63" shape="226.88,296.28 237.30,306.59"/>
     </edge>
     <edge id=":262797998_0" function="internal">
-        <lane id=":262797998_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="18.05" length="9.58" shape="269.99,401.22 267.98,403.23 266.56,404.58 265.27,406.04 263.64,408.35"/>
+        <lane id=":262797998_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="18.05" length="9.57" shape="269.99,401.22 268.15,403.08 266.60,404.61 265.17,406.23 263.64,408.35"/>
     </edge>
     <edge id=":262797998_1" function="internal">
-        <lane id=":262797998_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="18.05" length="9.59" shape="266.65,399.33 266.02,402.12 265.65,404.07 265.03,405.91 263.64,408.35"/>
+        <lane id=":262797998_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="18.05" length="9.57" shape="266.65,399.33 266.05,401.90 265.57,404.03 264.89,406.07 263.64,408.35"/>
     </edge>
     <edge id=":262798000_0" function="internal">
-        <lane id=":262798000_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="9.39" length="9.18" shape="295.95,393.47 294.14,392.14 292.12,391.29 289.87,390.90 287.41,390.99"/>
+        <lane id=":262798000_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="9.44" length="9.28" shape="295.95,393.47 293.95,391.91 292.06,391.07 289.97,390.80 287.41,390.99"/>
     </edge>
     <edge id=":262798000_1" function="internal">
         <lane id=":262798000_1_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="9.75" shape="295.95,393.47 288.81,386.74"/>
@@ -67,114 +67,114 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":27978463_0_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="7.83" shape="231.85,320.97 226.52,315.24"/>
     </edge>
     <edge id=":27978463_2" function="internal">
-        <lane id=":27978463_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="8.26" length="7.50" shape="225.40,324.58 225.62,322.27 225.49,320.31 225.01,318.69 224.17,317.42"/>
+        <lane id=":27978463_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="8.32" length="7.60" shape="225.40,324.58 225.71,322.43 225.75,320.64 225.30,319.03 224.17,317.42"/>
     </edge>
     <edge id=":27978467_0" function="internal">
         <lane id=":27978467_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="23.49" shape="205.41,374.43 215.77,353.35"/>
     </edge>
     <edge id=":27978467_1" function="internal">
-        <lane id=":27978467_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="23.66" shape="205.41,374.43 208.33,368.67 211.48,364.43 215.14,360.50 219.56,355.66"/>
-        <lane id=":27978467_1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="22.67" shape="208.37,375.66 211.20,370.03 214.18,366.09 217.65,362.45 221.99,357.75"/>
+        <lane id=":27978467_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="23.66" shape="205.41,374.43 208.32,368.70 211.50,364.43 215.18,360.47 219.56,355.66"/>
+        <lane id=":27978467_1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="22.65" shape="208.37,375.66 211.17,370.18 214.24,366.11 217.78,362.34 221.99,357.75"/>
     </edge>
     <edge id=":27989672_0" function="internal">
-        <lane id=":27989672_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="10.40" shape="261.72,287.55 263.99,285.52 265.66,284.11 267.15,282.56 268.88,280.08"/>
+        <lane id=":27989672_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="10.39" shape="261.72,287.55 263.83,285.63 265.61,284.07 267.23,282.38 268.88,280.08"/>
     </edge>
     <edge id=":27989672_1" function="internal">
-        <lane id=":27989672_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="10.39" shape="264.86,289.63 265.88,286.77 266.55,284.70 267.39,282.71 268.88,280.08"/>
+        <lane id=":27989672_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="10.39" shape="264.86,289.63 265.82,286.96 266.60,284.73 267.50,282.56 268.88,280.08"/>
     </edge>
     <edge id=":28089476_0" function="internal">
-        <lane id=":28089476_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="9.91" length="13.33" shape="309.78,360.83 309.69,364.54 310.19,367.65 311.28,370.17 312.95,372.09"/>
-        <lane id=":28089476_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.37" length="13.33" shape="306.57,361.34 306.96,365.68 307.14,368.86 308.12,371.59 310.91,374.56"/>
+        <lane id=":28089476_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="9.99" length="13.32" shape="309.78,360.83 309.52,364.33 309.70,367.19 310.72,369.69 312.95,372.09"/>
+        <lane id=":28089476_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.27" length="13.32" shape="306.57,361.34 307.09,365.45 307.60,368.94 308.68,371.94 310.91,374.56"/>
     </edge>
     <edge id=":28089476_2" function="internal">
         <lane id=":28089476_2_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="13.36" shape="303.04,363.25 312.95,372.09"/>
         <lane id=":28089476_2_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="13.36" shape="300.88,365.62 310.91,374.56"/>
     </edge>
     <edge id=":28449350_0" function="internal">
-        <lane id=":28449350_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="15.26" shape="324.03,319.40 322.12,323.44 321.11,326.33 320.22,329.28 318.72,333.50"/>
-        <lane id=":28449350_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="15.26" shape="321.19,317.92 319.24,322.05 318.19,325.00 317.28,328.01 315.74,332.33"/>
+        <lane id=":28449350_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="15.25" shape="324.03,319.40 322.30,323.14 321.15,326.35 320.11,329.62 318.72,333.50"/>
+        <lane id=":28449350_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="15.25" shape="321.19,317.92 319.42,321.74 318.24,325.02 317.17,328.36 315.74,332.33"/>
     </edge>
     <edge id=":28449350_2" function="internal">
-        <lane id=":28449350_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="15.30" shape="321.19,317.92 318.76,322.15 316.53,325.12 314.21,327.40 311.52,329.57"/>
+        <lane id=":28449350_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="15.30" shape="321.19,317.92 319.15,321.58 317.14,324.40 314.74,326.90 311.52,329.57"/>
     </edge>
     <edge id=":A391_AS_Weststadt_0" function="internal">
-        <lane id=":A391_AS_Weststadt_0_0" index="0" allow="tram" speed="13.89" length="59.95" shape="285.45,367.25 277.64,359.83 263.96,346.36 250.34,332.83 242.71,325.22"/>
+        <lane id=":A391_AS_Weststadt_0_0" index="0" allow="tram" speed="13.89" length="59.98" shape="285.45,367.25 273.13,356.44 263.49,346.88 254.14,337.00 242.71,325.22"/>
     </edge>
     <edge id=":A391_AS_Weststadt_1" function="internal">
-        <lane id=":A391_AS_Weststadt_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.80" length="19.89" shape="287.45,341.26 285.32,342.74 285.93,345.74 289.30,350.26 295.41,356.31"/>
+        <lane id=":A391_AS_Weststadt_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.93" length="20.60" shape="287.45,341.26 284.67,343.24 285.95,346.73 289.97,351.24 295.41,356.31"/>
     </edge>
     <edge id=":A391_AS_Weststadt_2" function="internal">
-        <lane id=":A391_AS_Weststadt_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="41.72" shape="287.45,341.26 282.92,344.31 278.77,351.53 274.98,362.92 271.57,378.48"/>
+        <lane id=":A391_AS_Weststadt_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="42.07" shape="287.45,341.26 281.51,345.24 277.29,353.54 274.19,365.00 271.57,378.48"/>
     </edge>
     <edge id=":A391_AS_Weststadt_3" function="internal">
-        <lane id=":A391_AS_Weststadt_3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="35.77" shape="287.45,341.26 272.86,342.84 259.93,341.26 252.49,338.14"/>
+        <lane id=":A391_AS_Weststadt_3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="35.43" shape="287.45,341.26 272.75,343.47 260.68,342.73 252.89,339.39"/>
     </edge>
     <edge id=":A391_AS_Weststadt_4" function="internal">
-        <lane id=":A391_AS_Weststadt_4_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="12.09" length="38.13" shape="287.45,341.26 279.32,338.69 270.02,330.64 262.57,320.59 261.18,316.00"/>
+        <lane id=":A391_AS_Weststadt_4_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="12.09" length="37.50" shape="287.45,341.26 279.32,338.69 270.02,330.64 262.57,320.59 261.36,316.60"/>
     </edge>
     <edge id=":A391_AS_Weststadt_21" function="internal">
-        <lane id=":A391_AS_Weststadt_21_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="16.61" shape="252.49,338.14 248.64,336.53 239.01,328.66"/>
+        <lane id=":A391_AS_Weststadt_21_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="17.67" shape="252.89,339.39 249.88,338.11 239.01,328.66"/>
     </edge>
     <edge id=":A391_AS_Weststadt_22" function="internal">
-        <lane id=":A391_AS_Weststadt_22_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="12.09" length="4.12" shape="261.18,316.00 259.98,312.06"/>
+        <lane id=":A391_AS_Weststadt_22_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="12.09" length="4.74" shape="261.36,316.60 259.98,312.06"/>
     </edge>
     <edge id=":A391_AS_Weststadt_5" function="internal">
-        <lane id=":A391_AS_Weststadt_5_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="5.43" length="8.95" shape="254.34,314.42 256.47,316.02 258.12,316.16 259.29,314.84 259.98,312.06"/>
+        <lane id=":A391_AS_Weststadt_5_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="5.09" length="7.66" shape="254.34,314.42 256.04,315.35 257.78,315.19 259.22,314.05 259.98,312.06"/>
     </edge>
     <edge id=":A391_AS_Weststadt_6" function="internal">
         <lane id=":A391_AS_Weststadt_6_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="58.80" shape="254.34,314.42 295.41,356.31"/>
         <lane id=":A391_AS_Weststadt_6_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="58.80" shape="251.99,316.60 293.25,358.67"/>
     </edge>
     <edge id=":A391_AS_Weststadt_8" function="internal">
-        <lane id=":A391_AS_Weststadt_8_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="12.06" shape="249.64,318.78 257.42,327.99"/>
+        <lane id=":A391_AS_Weststadt_8_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="10.89" shape="249.64,318.78 256.99,326.81"/>
     </edge>
     <edge id=":A391_AS_Weststadt_9" function="internal">
         <lane id=":A391_AS_Weststadt_9_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.75" length="17.83" shape="249.64,318.78 250.69,325.23 249.27,329.03 245.37,330.17 242.29,329.44"/>
     </edge>
     <edge id=":A391_AS_Weststadt_23" function="internal">
-        <lane id=":A391_AS_Weststadt_23_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="54.21" shape="257.42,327.99 261.45,332.78 269.04,347.40 272.42,362.63 271.57,378.48"/>
+        <lane id=":A391_AS_Weststadt_23_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="56.24" shape="256.99,326.81 262.27,332.58 270.05,345.70 273.10,360.29 271.57,378.48"/>
     </edge>
     <edge id=":A391_AS_Weststadt_24" function="internal">
         <lane id=":A391_AS_Weststadt_24_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="6.75" length="3.37" shape="242.29,329.44 239.01,328.66"/>
     </edge>
     <edge id=":A391_AS_Weststadt_10" function="internal">
-        <lane id=":A391_AS_Weststadt_10_0" index="0" allow="tram" speed="13.89" length="59.65" shape="245.28,322.83 252.88,330.41 266.43,343.87 280.04,357.27 287.81,364.66"/>
+        <lane id=":A391_AS_Weststadt_10_0" index="0" allow="tram" speed="13.89" length="59.69" shape="245.28,322.83 256.65,334.55 265.95,344.39 275.55,353.90 287.81,364.66"/>
     </edge>
     <edge id=":A391_AS_Weststadt_11" function="internal">
-        <lane id=":A391_AS_Weststadt_11_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.58" length="16.29" shape="241.08,344.21 243.02,342.51 242.93,339.72 240.82,335.83 236.67,330.83"/>
+        <lane id=":A391_AS_Weststadt_11_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="7.72" length="16.96" shape="241.08,344.21 243.69,342.02 243.24,338.98 240.61,335.21 236.67,330.83"/>
     </edge>
     <edge id=":A391_AS_Weststadt_12" function="internal">
-        <lane id=":A391_AS_Weststadt_12_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="39.08" shape="241.08,344.21 248.08,339.94 253.57,333.17 257.54,323.87 259.98,312.06"/>
+        <lane id=":A391_AS_Weststadt_12_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="39.84" shape="241.08,344.21 250.25,339.03 255.52,332.20 258.29,323.35 259.98,312.06"/>
     </edge>
     <edge id=":A391_AS_Weststadt_13" function="internal">
-        <lane id=":A391_AS_Weststadt_13_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="39.60" shape="241.08,344.21 255.27,340.79 269.05,341.66 279.49,345.70"/>
-        <lane id=":A391_AS_Weststadt_13_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="37.31" shape="241.63,347.42 255.18,344.13 268.31,344.91 277.85,348.55"/>
+        <lane id=":A391_AS_Weststadt_13_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="39.65" shape="241.08,344.21 256.77,339.91 269.99,340.53 279.27,344.64"/>
+        <lane id=":A391_AS_Weststadt_13_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="37.49" shape="241.63,347.42 256.54,343.31 269.11,343.81 277.77,347.59"/>
     </edge>
     <edge id=":A391_AS_Weststadt_15" function="internal">
-        <lane id=":A391_AS_Weststadt_15_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="11.79" length="44.28" shape="241.63,347.42 250.03,349.69 260.31,358.47 268.73,369.49 271.19,377.30"/>
+        <lane id=":A391_AS_Weststadt_15_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="11.79" length="43.08" shape="241.63,347.42 250.03,349.69 260.31,358.47 268.73,369.49 270.83,376.15"/>
     </edge>
     <edge id=":A391_AS_Weststadt_25" function="internal">
-        <lane id=":A391_AS_Weststadt_25_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="19.22" shape="279.49,345.70 282.43,346.84 295.41,356.31"/>
-        <lane id=":A391_AS_Weststadt_25_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="18.53" shape="277.85,348.55 281.00,349.76 293.25,358.67"/>
+        <lane id=":A391_AS_Weststadt_25_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="20.00" shape="279.27,344.64 282.34,346.00 295.41,356.31"/>
+        <lane id=":A391_AS_Weststadt_25_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="19.13" shape="277.77,347.59 280.85,348.93 293.25,358.67"/>
     </edge>
     <edge id=":A391_AS_Weststadt_26" function="internal">
-        <lane id=":A391_AS_Weststadt_26_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="11.79" length="1.24" shape="271.19,377.30 271.57,378.48"/>
+        <lane id=":A391_AS_Weststadt_26_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="11.79" length="2.44" shape="270.83,376.15 271.57,378.48"/>
     </edge>
     <edge id=":A391_AS_Weststadt_16" function="internal">
-        <lane id=":A391_AS_Weststadt_16_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="5.53" length="8.98" shape="277.48,376.01 275.37,374.51 273.68,374.42 272.41,375.74 271.57,378.48"/>
+        <lane id=":A391_AS_Weststadt_16_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="5.26" length="7.96" shape="277.48,376.01 275.72,375.05 273.93,375.22 272.44,376.40 271.57,378.48"/>
     </edge>
     <edge id=":A391_AS_Weststadt_17" function="internal">
         <lane id=":A391_AS_Weststadt_17_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="60.75" shape="277.48,376.01 236.67,330.83"/>
         <lane id=":A391_AS_Weststadt_17_1" index="1" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="60.75" shape="279.64,373.64 239.01,328.66"/>
     </edge>
     <edge id=":A391_AS_Weststadt_19" function="internal">
-        <lane id=":A391_AS_Weststadt_19_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="10.95" shape="281.79,371.27 274.65,362.97"/>
+        <lane id=":A391_AS_Weststadt_19_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="9.99" shape="281.79,371.27 275.01,363.93"/>
     </edge>
     <edge id=":A391_AS_Weststadt_20" function="internal">
         <lane id=":A391_AS_Weststadt_20_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="7.23" length="21.55" shape="281.79,371.27 279.93,363.82 281.22,359.24 285.66,357.52 289.97,358.18"/>
     </edge>
     <edge id=":A391_AS_Weststadt_27" function="internal">
-        <lane id=":A391_AS_Weststadt_27_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="54.61" shape="274.65,362.97 270.59,358.24 263.22,344.03 259.68,328.64 259.98,312.06"/>
+        <lane id=":A391_AS_Weststadt_27_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="13.89" length="56.35" shape="275.01,363.93 269.36,357.82 261.98,344.82 259.05,330.25 259.98,312.06"/>
     </edge>
     <edge id=":A391_AS_Weststadt_28" function="internal">
         <lane id=":A391_AS_Weststadt_28_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="7.23" length="3.32" shape="289.97,358.18 293.25,358.67"/>
@@ -473,7 +473,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0"  response="010000110000100001000" foes="110000111001100001100" cont="0"/>
         <request index="1"  response="000000000000011000000" foes="000000110000011000000" cont="0"/>
         <request index="2"  response="011110000010111000001" foes="011111110010111000001" cont="0"/>
-        <request index="3"  response="011100011010111000001" foes="011100011011111000001" cont="1"/>
+        <request index="3"  response="011100111010111000001" foes="011100111011111000001" cont="1"/>
         <request index="4"  response="010000001000000100000" foes="010000001000000100000" cont="1"/>
         <request index="5"  response="000000000000000010000" foes="010000001000000010000" cont="0"/>
         <request index="6"  response="000000010000000001000" foes="110000111000000001110" cont="0"/>
@@ -484,7 +484,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="11" response="001100000000000000000" foes="001100000000000000000" cont="0"/>
         <request index="12" response="011100000010111100001" foes="011100000010111111001" cont="0"/>
         <request index="13" response="011100000010111000111" foes="111100000010111001111" cont="1"/>
-        <request index="14" response="011100000010111000111" foes="111100000010111000111" cont="1"/>
+        <request index="14" response="011100000010111000111" foes="111100000010111001111" cont="1"/>
         <request index="15" response="000010000000100000100" foes="000010000000100000100" cont="1"/>
         <request index="16" response="000001000000000000000" foes="000001000000100000100" cont="0"/>
         <request index="17" response="000000110000000000000" foes="000000111101100001100" cont="0"/>
@@ -494,14 +494,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="cluster_255864423_255864438_27978474_27978494_3144419500_3144419501_416838797_59708187" type="dead_end" x="0.00" y="75.24" incLanes="27571138#3_0" intLanes="" shape="-2.18,77.91 -0.16,75.44"/>
 
-    <junction id=":A391_AS_Weststadt_21_0" type="internal" x="252.49" y="338.14" incLanes=":A391_AS_Weststadt_3_0 24271244#0_0" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_9_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_11_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0"/>
-    <junction id=":A391_AS_Weststadt_22_0" type="internal" x="261.18" y="316.00" incLanes=":A391_AS_Weststadt_4_0 24271244#0_0" intLanes=":A391_AS_Weststadt_5_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_19_0"/>
-    <junction id=":A391_AS_Weststadt_23_0" type="internal" x="257.42" y="327.99" incLanes=":A391_AS_Weststadt_8_0 32905536_0 32905536_1 :A391_AS_Weststadt_19_0" intLanes=":A391_AS_Weststadt_27_0 :A391_AS_Weststadt_0_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_13_1 :A391_AS_Weststadt_15_0 :A391_AS_Weststadt_16_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0"/>
+    <junction id=":A391_AS_Weststadt_21_0" type="internal" x="252.89" y="339.39" incLanes=":A391_AS_Weststadt_3_0 24271244#0_0" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_9_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_11_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_13_1 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0"/>
+    <junction id=":A391_AS_Weststadt_22_0" type="internal" x="261.36" y="316.60" incLanes=":A391_AS_Weststadt_4_0 24271244#0_0" intLanes=":A391_AS_Weststadt_5_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_19_0"/>
+    <junction id=":A391_AS_Weststadt_23_0" type="internal" x="256.99" y="326.81" incLanes=":A391_AS_Weststadt_8_0 32905536_0 32905536_1 :A391_AS_Weststadt_19_0" intLanes=":A391_AS_Weststadt_27_0 :A391_AS_Weststadt_0_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_13_1 :A391_AS_Weststadt_15_0 :A391_AS_Weststadt_16_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0"/>
     <junction id=":A391_AS_Weststadt_24_0" type="internal" x="242.29" y="329.44" incLanes=":A391_AS_Weststadt_9_0 24271242#0_0 24271244#0_0 27571138#1_0 309123999#6_0 32905536_0 32905536_1" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_11_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1"/>
-    <junction id=":A391_AS_Weststadt_25_0" type="internal" x="279.49" y="345.70" incLanes=":A391_AS_Weststadt_13_0 24271242#0_0" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_1_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0 :A391_AS_Weststadt_20_0"/>
-    <junction id=":A391_AS_Weststadt_25_1" type="internal" x="277.85" y="348.55" incLanes=":A391_AS_Weststadt_13_1 24271242#0_0" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_1_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0 :A391_AS_Weststadt_20_0"/>
-    <junction id=":A391_AS_Weststadt_26_0" type="internal" x="271.19" y="377.30" incLanes=":A391_AS_Weststadt_15_0 24271242#0_0" intLanes=":A391_AS_Weststadt_2_0 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_16_0"/>
-    <junction id=":A391_AS_Weststadt_27_0" type="internal" x="274.65" y="362.97" incLanes=":A391_AS_Weststadt_19_0 325528576_0 325528576_1" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_4_0 :A391_AS_Weststadt_5_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_13_1"/>
+    <junction id=":A391_AS_Weststadt_25_0" type="internal" x="279.27" y="344.64" incLanes=":A391_AS_Weststadt_13_0 24271242#0_0" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_1_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0 :A391_AS_Weststadt_20_0"/>
+    <junction id=":A391_AS_Weststadt_25_1" type="internal" x="277.77" y="347.59" incLanes=":A391_AS_Weststadt_13_1 24271242#0_0" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_1_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_17_0 :A391_AS_Weststadt_17_1 :A391_AS_Weststadt_19_0 :A391_AS_Weststadt_20_0"/>
+    <junction id=":A391_AS_Weststadt_26_0" type="internal" x="270.83" y="376.15" incLanes=":A391_AS_Weststadt_15_0 24271242#0_0" intLanes=":A391_AS_Weststadt_2_0 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_16_0"/>
+    <junction id=":A391_AS_Weststadt_27_0" type="internal" x="275.01" y="363.93" incLanes=":A391_AS_Weststadt_19_0 325528576_0 325528576_1" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_2_0 :A391_AS_Weststadt_3_0 :A391_AS_Weststadt_4_0 :A391_AS_Weststadt_5_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_8_0 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_12_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_13_1"/>
     <junction id=":A391_AS_Weststadt_28_0" type="internal" x="289.97" y="358.18" incLanes=":A391_AS_Weststadt_20_0 24271242#0_0 24271244#0_0 24271244#0_1 27571138#1_0 309123999#6_0 325528576_0 325528576_1" intLanes=":A391_AS_Weststadt_0_0 :A391_AS_Weststadt_1_0 :A391_AS_Weststadt_6_0 :A391_AS_Weststadt_6_1 :A391_AS_Weststadt_10_0 :A391_AS_Weststadt_13_0 :A391_AS_Weststadt_13_1"/>
 
     <connection from="24271242#0" to="32755914" fromLane="0" toLane="0" via=":A391_AS_Weststadt_1_0" tl="joinedS_12" linkIndex="9" dir="r" state="o"/>

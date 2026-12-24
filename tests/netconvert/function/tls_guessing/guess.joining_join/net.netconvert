@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-24T11:10:25.324917+01:00 by Eclipse SUMO netconvert v1_26_0+0793-810e0a12553
+<!-- generated on 2026-12-23T10:14:53.515387+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -802,7 +802,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="201166130" type="priority" x="493.60" y="290.47" incLanes="47795943#4_0 47795943#4_1" intLanes="" shape="492.25,302.32 498.66,301.58 497.89,299.09 497.11,297.14 496.51,295.49 496.28,293.89 496.60,292.11 497.67,289.88 492.16,286.62 490.62,289.23 489.52,291.18 488.65,292.81 487.83,294.46 486.88,296.48 485.59,299.22 491.25,302.22 491.65,301.63 491.82,301.57 491.98,301.66 492.12,301.92">
+    <junction id="201166130" type="priority" x="493.60" y="290.47" incLanes="47795943#4_0 47795943#4_1" intLanes="" shape="492.25,302.32 498.66,301.58 497.94,298.84 497.33,296.57 496.91,294.65 496.77,292.97 496.99,291.41 497.67,289.88 492.16,286.62 490.62,289.23 489.52,291.18 488.65,292.81 487.83,294.46 486.88,296.48 485.59,299.22 491.25,302.22 491.65,301.63 491.82,301.57 491.98,301.66 492.12,301.92">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>

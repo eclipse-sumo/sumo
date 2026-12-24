@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:02 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:21.324743+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -28,7 +28,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -36,10 +36,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="100.00,0.00" convBoundary="0.00,0.00,400.00,0.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":J0_0" function="internal">
-        <lane id=":J0_0_0" index="0" speed="13.89" length="3.52" shape="101.50,0.00 100.55,0.25 100.00,0.80 99.45,1.35 98.50,1.60"/>
+        <lane id=":J0_0_0" index="0" speed="13.89" length="3.49" shape="101.50,0.00 100.61,0.25 100.00,0.80 99.39,1.35 98.50,1.60"/>
     </edge>
     <edge id=":J0_1" function="internal">
-        <lane id=":J0_1_0" index="0" speed="13.89" length="3.52" width="4.00" shape="98.50,-1.60 99.45,-1.35 100.00,-0.80 100.55,-0.25 101.50,0.00"/>
+        <lane id=":J0_1_0" index="0" speed="13.89" length="3.49" width="4.00" shape="98.50,-1.60 99.39,-1.35 100.00,-0.80 100.61,-0.25 101.50,0.00"/>
     </edge>
     <edge id=":J1_0" function="internal" bidi=":J1_1">
         <lane id=":J1_0_0" index="0" speed="13.89" length="0.10" width="4.00" shape="200.00,0.00 200.00,0.00"/>
@@ -51,10 +51,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J2_0_0" index="0" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
     </edge>
     <edge id=":J3_0" function="internal">
-        <lane id=":J3_0_0" index="0" speed="13.89" length="3.52" width="4.00" shape="301.50,1.60 300.55,1.35 300.00,0.80 299.45,0.25 298.50,0.00"/>
+        <lane id=":J3_0_0" index="0" speed="13.89" length="3.49" width="4.00" shape="301.50,1.60 300.61,1.35 300.00,0.80 299.39,0.25 298.50,0.00"/>
     </edge>
     <edge id=":J3_1" function="internal">
-        <lane id=":J3_1_0" index="0" speed="13.89" length="3.52" shape="298.50,0.00 299.45,-0.25 300.00,-0.80 300.55,-1.35 301.50,-1.60"/>
+        <lane id=":J3_1_0" index="0" speed="13.89" length="3.49" shape="298.50,0.00 299.39,-0.25 300.00,-0.80 300.61,-1.35 301.50,-1.60"/>
     </edge>
     <edge id=":J4_0" function="internal">
         <lane id=":J4_0_0" index="0" speed="3.65" length="4.67" shape="400.00,-1.60 401.20,-0.80 401.60,0.00 401.20,0.80 400.00,1.60"/>
