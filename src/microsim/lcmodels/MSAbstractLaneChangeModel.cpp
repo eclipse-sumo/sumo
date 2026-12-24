@@ -1052,6 +1052,18 @@ MSAbstractLaneChangeModel::addLCSpeedAdvice(const double vSafe, int flag) {
 }
 
 
+void
+MSAbstractLaneChangeModel::addNoOvertakeRightSpeedAdvice(double vSafe, int flag) {
+    const double decel = getCarFollowModel().getMaxDecel();
+    // Preserve full braking without converting the speed back to acceleration.
+    if (vSafe == myVehicle.getSpeed() - ACCEL2SPEED(decel)) {
+        myLCAccelerationAdvices.emplace_back(-decel, flag);
+    } else {
+        addLCSpeedAdvice(vSafe, flag);
+    }
+}
+
+
 bool
 MSAbstractLaneChangeModel::canOvertakeRight(const MSVehicle* const nv, const double dist, const double maxSpeedDiff, const double helpOvertakeSpeed, double& vSafe, double& deltaV) const {
     deltaV = MAX2(maxSpeedDiff, myVehicle.getSpeed() - nv->getSpeed());
