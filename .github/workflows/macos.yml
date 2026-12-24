@@ -97,7 +97,7 @@ jobs:
         cmake --build sumo/cmake-build --target examples
 
     - name: Creating macOS installer pkg
-      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+      if: (github.ref == 'refs/heads/main' && matrix.os == 'macos-15') || github.event_name == 'workflow_dispatch'
       run: |
         python3 -m venv dmgenv
         dmgenv/bin/python3 -m pip install dmgbuild delocate
@@ -108,11 +108,30 @@ jobs:
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-installer-pkg
 
     - name: Uploading macOS installer pkg
-      if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+      if: (github.ref == 'refs/heads/main' && matrix.os == 'macos-15') || github.event_name == 'workflow_dispatch'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.os }}-installer-unsigned
         path: installer/sumo*.pkg
+
+    - name: Starting XQuartz
+      run: |
+        # indirect GLX is the only mode that works on the headless runner (direct rendering fails with GLXBadFBConfig)
+        defaults write org.xquartz.X11 enable_iglx -bool true
+        x_up() { /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1; }
+        for attempt in 1 2 3; do
+          open -a XQuartz
+          for i in $(seq 40); do x_up && break; sleep 1; done
+          # the display has been seen to vanish right after coming up, so require it to be stable
+          sleep 5
+          x_up && break
+          echo "XQuartz not stable on attempt $attempt, restarting"
+          pkill -x X11.bin; pkill -x Xquartz; pkill -x xinit; sleep 3
+        done
+        x_up
+        echo "DISPLAY=:0" >> "$GITHUB_ENV"
+        echo "LIBGL_ALWAYS_INDIRECT=1" >> "$GITHUB_ENV"
+        # /opt/X11/bin stays off the PATH: otherwise texttest starts the XQuartz Xvfb (no usable GLX) instead of using DISPLAY
 
     - name: Running texttest
       run: |
@@ -123,7 +142,7 @@ jobs:
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
         sumo/tests/runTests.sh -b ci -v ci -a duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
-        sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert,sumo.gui,netedit.internal -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
         # pull requests skip the traci tests, they run on main and nightly (and in the wheel tests)
         APPS=complex,tools
         TEXTTEST_FILTER=(-finverse "$PWD/sumo/tests/filter_files/macos_failures.txt")
