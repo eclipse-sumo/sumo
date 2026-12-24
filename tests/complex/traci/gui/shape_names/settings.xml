@@ -1,0 +1,14 @@
+<viewsettings>
+    <scheme name="hidden">
+        <pois poiFullName_show="false"/>
+        <polys polyFullName_show="false"/>
+    </scheme>
+    <scheme name="names">
+        <pois poiFullName_show="true" poiFullName_size="40" poiFullName_constantSize="true" poiFullName_bgColor="19,73,151"/>
+        <polys polyFullName_show="true" polyFullName_size="40" polyFullName_constantSize="true" polyFullName_bgColor="173,41,83"/>
+    </scheme>
+    <scheme name="selected">
+        <pois poiFullName_onlySelected="true"/>
+        <polys polyFullName_onlySelected="true"/>
+    </scheme>
+</viewsettings>

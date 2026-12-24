@@ -30,7 +30,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/sysframe/XMLHelpers.h>
 
@@ -465,6 +465,7 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
     dev.openTag(SUMO_TAG_VTYPE);
     // write ID (always needed)
     dev.writeAttr(SUMO_ATTR_ID, id);
+    defaultVehicleParameters.writeDepartArrivalAttributes(dev);
     // write parameters depending if is set
     if (wasSet(VTYPEPARS_LENGTH_SET)) {
         dev.writeAttr(SUMO_ATTR_LENGTH, length);
@@ -936,11 +937,14 @@ SUMOVTypeParameter::getDefaultAccel(const SUMOVehicleClass vc) {
         case SVC_TRAM:
             return 1.;
         case SVC_RAIL_URBAN:
+        case SVC_SUBWAY:
             return 1.;
         case SVC_RAIL:
             return 0.25;
         case SVC_RAIL_ELECTRIC:
         case SVC_RAIL_FAST:
+            return 0.5;
+        case SVC_CABLE_CAR:
             return 0.5;
         case SVC_SHIP:
             return 0.1;
@@ -969,12 +973,15 @@ SUMOVTypeParameter::getDefaultDecel(const SUMOVehicleClass vc) {
         case SVC_COACH:
             return 4.;
         case SVC_TRAM:
+            return 1.5;
         case SVC_RAIL_URBAN:
-            return 3.;
+        case SVC_SUBWAY:
         case SVC_RAIL:
         case SVC_RAIL_ELECTRIC:
         case SVC_RAIL_FAST:
             return 1.3;
+        case SVC_CABLE_CAR:
+            return 0.5;
         case SVC_SHIP:
             return 0.15;
         default:
@@ -1004,16 +1011,20 @@ SUMOVTypeParameter::getDefaultEmergencyDecel(const SUMOVehicleClass vc, double d
             case SVC_TRAILER:
             case SVC_BUS:
             case SVC_COACH:
-            case SVC_TRAM:
-            case SVC_RAIL_URBAN:
                 vcDecel = 7.;
+                break;
+            case SVC_TRAM:
+                vcDecel = 3.;
                 break;
             case SVC_RAIL:
             case SVC_RAIL_ELECTRIC:
             case SVC_RAIL_FAST:
-                vcDecel = 5.;
+            case SVC_RAIL_URBAN:
+            case SVC_SUBWAY:
+                vcDecel = 2.;
                 break;
             case SVC_SHIP:
+            case SVC_CABLE_CAR:
                 vcDecel = 1.;
                 break;
             default:
@@ -1038,6 +1049,8 @@ SUMOVTypeParameter::getDefaultImperfection(const SUMOVehicleClass vc) {
         case SVC_RAIL:
         case SVC_RAIL_ELECTRIC:
         case SVC_RAIL_FAST:
+        case SVC_SUBWAY:
+        case SVC_CABLE_CAR:
         case SVC_SHIP:
             return 0.;
         default:
@@ -1108,6 +1121,8 @@ SUMOVTypeParameter::getDefaultMaxAccelProfile(const SUMOVehicleClass vc, double 
         case SVC_RAIL:
         case SVC_RAIL_ELECTRIC:
         case SVC_RAIL_FAST:
+        case SVC_SUBWAY:
+        case SVC_CABLE_CAR:
         case SVC_SHIP:
         default:
             return result;
@@ -1132,6 +1147,8 @@ SUMOVTypeParameter::getDefaultDesAccelProfile(const SUMOVehicleClass vc, double 
         case SVC_RAIL:
         case SVC_RAIL_ELECTRIC:
         case SVC_RAIL_FAST:
+        case SVC_SUBWAY:
+        case SVC_CABLE_CAR:
         case SVC_SHIP:
         default:
             return result;

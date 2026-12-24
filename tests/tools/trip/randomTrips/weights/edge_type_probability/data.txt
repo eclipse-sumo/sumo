@@ -1,0 +1,5 @@
+# Target endpoint shares
+routingTypeA 0.4
+
+highway.primary 0
+missing.zero 0

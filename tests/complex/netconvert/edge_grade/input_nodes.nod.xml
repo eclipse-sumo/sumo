@@ -1,0 +1,14 @@
+<nodes>
+    <node id="before" x="-80" y="0"/>
+    <node id="a" x="0" y="0"/>
+    <node id="b" x="120" y="0"/>
+    <node id="c" x="200" y="0"/>
+    <node id="trimStart" x="0" y="20" shape="-2,18 10,18 10,22 -2,22"/>
+    <node id="trimEnd" x="100" y="20"/>
+    <node id="zeroStart" x="0" y="40" z="0"/>
+    <node id="zeroEnd" x="100" y="40" z="8"/>
+    <node id="elevatedStart" x="0" y="60" z="0"/>
+    <node id="elevatedEnd" x="100" y="60" z="8"/>
+    <node id="curveStart" x="0" y="80"/>
+    <node id="curveEnd" x="40" y="180"/>
+</nodes>

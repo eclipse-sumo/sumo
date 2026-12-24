@@ -28,7 +28,7 @@
 #include <iostream>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXHandler.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
