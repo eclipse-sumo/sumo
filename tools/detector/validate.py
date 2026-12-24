@@ -27,7 +27,11 @@ import collections
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa
-sys.path.append(os.path.join(os.environ["SUMO_HOME"], 'tools'))
+if "SUMO_HOME" in os.environ:
+    sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
+else:
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import sumolib  # noqa
 
 parser = sumolib.options.ArgumentParser(usage="usage: %(prog)s [options] <input_flows.csv>")
