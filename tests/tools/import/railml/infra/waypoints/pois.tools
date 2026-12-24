@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16 13:38:53.462188 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0520-21b6d5b7005
+<configuration>
+    <output-basename value="out"/>
+    <bidi value="True"/>
+    <infile value="input.railml"/>
+    <waypoints value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="cs1" type="crossSection" x="200.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="cs2" type="crossSection" x="1000.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="cs3" type="crossSection" x="2000.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="cs4" type="crossSection" x="2800.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+</additional>

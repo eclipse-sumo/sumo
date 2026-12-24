@@ -57,21 +57,23 @@ and click on artifacts where a bin.zip should be available.
 
 - "sumo" refers to the vanilla Eclipse SUMO version without optional libraries
 - "extra" means the variant with GDAL, OSG and FFMPEG
-  running mesoscopic and python3 tests
-- the clang build has debugging code enabled via the configure option
-  "--enable-debug"
+  running mesoscopic and jupedsim tests
+- the debug build builds the cmake Debug configuration
+- msvc18 refers to Visual Studio 2026
+- on ubuntu we usually update to the latest LTS a half year after the initial release and use the stock compilers
 - all start times are local Berlin time
 
 | variant | platform / compiler | start time    | estimated duration |
 | ------- | ------------------- | ------------- | ------------------ |
-| sumo    | Win32 msvc12        | 01:00         | 1h                 |
-| sumo    | Win64 msvc12        | (after 32bit) | 4h                 |
-| extra   | Win64 msvc12        | 07:00         | 2h                 |
+| sumo    | Win64 msvc18        | 01:00         | 4h                 |
+| debug   | Win64 msvc18        | (after plain) | 4h                 |
+| extra   | Win64 msvc18        | 08:00         | 2h                 |
 | sumo    | ubuntu64 gcc        | 00:00         | 3h                 |
-| extra   | ubuntu64 gcc        | 07:00         | 1h                 |
-| sumo    | ubuntu64 clang      | 03:00         | 4h                 |
-| extra   | ubuntu64 clang      | 08:00         | 1.5h               |
-| sumo    | macOS clang         | 00:00         | 1h                 |
+| extra   | ubuntu64 gcc        | 09:00         | 1h                 |
+| debug   | ubuntu64 clang      | 07:00         | 2h                 |
+| extra+debug   | ubuntu64 clang      | 11:00         | 2h                 |
+| sumo    | macOS x64 clang     | 00:00         | 3h                 |
+| sumo    | macOS ARM clang     | 00:00         | 5h                 |
 
 ## Scenario tests
 
