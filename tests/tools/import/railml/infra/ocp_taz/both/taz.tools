@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 14:25:39.641121 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <output-basename value="case"/>
+    <no-geo value="True"/>
+    <infile value="input.railml"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<tazs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/taz_file.xsd">
+    <taz id="ocp&amp;1" edges="-reverse -tr -tr.180 -tr.200 reverse tr tr.100 tr.150" color="255,51,51" name="Station &amp; One"/>
+    <taz id="second" edges="-reverse reverse" color="51,255,255"/>
+</tazs>

@@ -32,7 +32,7 @@ shows the integration of fleets of automated vehicles in public transport, deman
 Monitoring intersections to identify accident spots
 - [Digitaler Knoten 4.0](https://www.dlr.de/en/ts/research-transfer/projects/digitaler-knoten-4-0)
 Investigation of networked, efficient and safe organization of mixed traffic situations
-- [UrMo Digital](http://web.archive.org/web/20240424063206/https://verkehrsforschung.dlr.de/de/projekte/urmo-digital)
+- [UrMo Digital](https://web.archive.org/web/20240424063206/https://verkehrsforschung.dlr.de/de/projekte/urmo-digital)
 Investigation of mobility and logistics concepts under the influence of digitalization
 - [Local Traffic Safety Analyzer (LTSA)](https://www.dlr.de/en/ts/research-transfer/projects/ltsa)
 In terms of infrastructure, it recognizes and analyzes the road and provides movement lines (trajectories) as well as messages describing the situation for road users
@@ -59,7 +59,7 @@ Development of guidance for decision-makers
   innovative traffic light control with V2X Communication.
 - [VABENE](https://www.dlr.de/en/ts/research-transfer/projects/vabene). SUMO simulates and predicts
   large-scale traffic for disaster and public event management
-- [I.MoVe](http://web.archive.org/web/20240722035725/https://verkehrsforschung.dlr.de/de/projekte/imove)
+- [I.MoVe](https://web.archive.org/web/20240722035725/https://verkehrsforschung.dlr.de/de/projekte/imove)
   developing additional car following models
 - [Urban Mobility](https://web.archive.org/web/20180329070141/http://www.urmo.info/) Intermodal routing and
   modeling of transfer between vehicles in SUMO
@@ -69,7 +69,7 @@ Development of guidance for decision-makers
   autonomous public transport in rural areas
 - [VEU](https://web.archive.org/web/20220802080754/https://verkehrsforschung.dlr.de/de/projekte/veu). In this project, SUMO is used to
   simulated the traffic of Berlin
-- [COLOMBO](http://web.archive.org/web/20240722054138/https://verkehrsforschung.dlr.de/en/projects/colombo) Cooperative Self-Organizing
+- [COLOMBO](https://web.archive.org/web/20240722054138/https://verkehrsforschung.dlr.de/en/projects/colombo) Cooperative Self-Organizing
   System for low Carbon Mobility at low Penetration Rates
 - [AMITRAN](https://web.archive.org/web/20180815190303/https://www.amitran.eu/)
 CO2 Assessment Methodology for ICT in Transport
@@ -184,7 +184,7 @@ Addresses the environmental footprint in the transport sector by developing a ne
   publications: [Karnadi, Mo, Lan,
   2005](../Publications.md#publications_using_sumo)
 - ["iTranSIM - Simulation-based Vehicle
-  Location"](https://www.cs.tcd.ie/publications/tech-reports/reports.07/TCD-CS-2007-56.pdf)
+  Location"](https://www.researchgate.net/publication/224364941_An_Estimation-based_Automatic_Vehicle_Location_System_for_Public_Transport_Vehicles)
   by Tino Morenz; Master thesis; 2008
 - "Analyse und Simulation von Verkettbarkeitsmaßen in pseudonymer,
   mobiler

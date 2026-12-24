@@ -261,7 +261,7 @@ FXIMPLEMENT(GUIApplicationWindow, FXMainWindow, GUIApplicationWindowMap, ARRAYNU
 // ===========================================================================
 // static members
 // ===========================================================================
-std::mt19937 GUIApplicationWindow::myGamingRNG;
+std::mt19937 GUIApplicationWindow::myGamingRNG; // NOSONAR S2245 no security critical random numbers here
 
 
 // ===========================================================================
