@@ -1,0 +1,5 @@
+<routes>
+    <vType id="bike" vClass="motorcycle" length="2" width="0.65" sigma="0" minGap="1" maxSpeed="8" speedFactor="1" lcSublane="0" latAlignment="arbitrary"/>
+    <vehicle id="left-to-right" type="bike" depart="0" departPos="91" departPosLat="1.05" departSpeed="4"><route edges="WC CS"/></vehicle>
+    <vehicle id="right-to-left" type="bike" depart="0" departPos="91" departPosLat="-1.05" departSpeed="4"><route edges="WC CN"/></vehicle>
+</routes>

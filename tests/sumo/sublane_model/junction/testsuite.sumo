@@ -54,3 +54,6 @@ indirect_left_moped
 # see #11467
 width_change
 overlapping_internal_wrongAlignment
+
+# riders taking opposing turns from the same lane
+opposing_turns

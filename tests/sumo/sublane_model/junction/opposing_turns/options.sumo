@@ -1,0 +1,3 @@
+--net-file net.net.xml --route-files input_routes.rou.xml
+--lateral-resolution 0.4 --collision.check-junctions --collision.action warn
+--collision-output collisions.xml --tripinfo-output tripinfos.xml --end 30 --no-step-log
