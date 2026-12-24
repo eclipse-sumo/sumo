@@ -31,6 +31,7 @@ import math
 import time
 import scipy.optimize as opt
 from collections import defaultdict
+from heapq import heappush, heappop
 SUMO_HOME = os.environ.get('SUMO_HOME',
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.append(os.path.join(SUMO_HOME, 'tools'))
@@ -48,6 +49,14 @@ INTERSECT_RANGE = 1e5
 COMPRESSION_WEIGHT = 0.01
 STRAIGHT_WEIGHT = 2
 OTHER_WEIGHT = 1
+REGION_ALIGN_WEIGHT = 10.0
+REGION_BRANCH_PERP_WEIGHT = 1.0
+REGION_OTHER_PERP_WEIGHT = 1.5
+REGION_SPACING_WEIGHT = 1.0
+REGION_EVEN_WEIGHT = 0.5
+REGION_MAX_GAP_WEIGHT = 0.5
+REGION_ANCHOR_WEIGHT = 1e-3
+REGION_OVERLAP_MAX_ITERS = 20
 
 NETCONVERT = sumolib.checkBinary('netconvert')
 STATION_DISTRICTS = os.path.join(SUMO_HOME, 'tools', 'district', 'stationDistricts.py')
@@ -76,6 +85,12 @@ def get_options():
                     help="keep original regions outside the filtered regions")
     ap.add_argument("--horizontal", action="store_true", dest="horizontal", default=False,
                     help="output shapes roughly aligned along the horizontal")
+    ap.add_argument("--optimize-regions", action="store_true", dest="optimizeRegions", default=False,
+                    help="optimize positions and angles of split regions")
+    ap.add_argument("--region-angle", type=float, default=45, dest="regionAngle",
+                    help="angle step in degrees for rounding region orientations when optimizing regions")
+    ap.add_argument("--region-spacing", type=float, default=100, dest="regionSpacing",
+                    help="minimum spacing between adjacent regions when optimizing regions")
     ap.add_argument("--track-offset", type=float, default=20, dest="trackOffset",
                     help="default distance between parallel tracks")
     ap.add_argument("--track-length", type=float, default=20, dest="trackLength",
@@ -97,6 +112,10 @@ def get_options():
     if options.regionfile and options.split:
         ap.print_help()
         ap.exit("Error! Only one of the options --split or --region-file may be given")
+    if options.regionAngle < 0:
+        ap.exit("Error! --region-angle must be non-negative")
+    if options.regionSpacing < 0:
+        ap.exit("Error! --region-spacing must be non-negative")
 
     if options.mainStops:
         options.mainStops = set(options.mainStops.split(','))
@@ -550,6 +569,462 @@ def getIndexOfClosestToZero(values):
     return result
 
 
+def canonicalAxis(angle):
+    """Reduce an orientation angle modulo pi into [0, pi)."""
+    a = angle % math.pi
+    if math.pi - a < 1e-9:
+        a = 0.0
+    return a
+
+
+def angleDiffModPi(a, b):
+    d = abs(canonicalAxis(a) - canonicalAxis(b))
+    return min(d, math.pi - d)
+
+
+def roundRegionAngle(origAngle, options):
+    if options.horizontal:
+        return 0.0
+    if options.regionAngle > 0:
+        step = math.radians(options.regionAngle)
+        return round(origAngle / step) * step
+    return origAngle
+
+
+def directionalExtent(pts, mid, direction):
+    dx, dy = direction
+    mx, my = mid
+    projs = [(p[0] - mx) * dx + (p[1] - my) * dy for p in pts]
+    return min(projs), max(projs)
+
+
+def regionsSeparated(ptsI, centerI, midI, ptsJ, centerJ, midJ, axes, margin):
+    for ax in axes:
+        minI, maxI = directionalExtent(ptsI, midI, ax)
+        minJ, maxJ = directionalExtent(ptsJ, midJ, ax)
+        piLo = centerI[0] * ax[0] + centerI[1] * ax[1] + minI
+        piHi = centerI[0] * ax[0] + centerI[1] * ax[1] + maxI
+        pjLo = centerJ[0] * ax[0] + centerJ[1] * ax[1] + minJ
+        pjHi = centerJ[0] * ax[0] + centerJ[1] * ax[1] + maxJ
+        if piHi + margin <= pjLo + 1e-5 or pjHi + margin <= piLo + 1e-5:
+            return True
+    return False
+
+
+def findRegionAdjacencies(net, regions, regData):
+    """Find adjacent region pairs via shared nodes and unassigned connecting tracks."""
+    nodeToRegs = defaultdict(list)
+    assignedEdgeIDs = set()
+    for idx, data in enumerate(regData):
+        for nid in sorted(data["rotNC"].keys()):
+            nodeToRegs[nid].append(idx)
+        for edge in regions[data["name"]]:
+            assignedEdgeIDs.add(edge.getID())
+            if edge.getBidi():
+                assignedEdgeIDs.add(edge.getBidi().getID())
+
+    adjShared = defaultdict(list)
+    for nid in sorted(nodeToRegs.keys()):
+        rlist = nodeToRegs[nid]
+        if len(rlist) > 1:
+            for a in range(len(rlist)):
+                for b in range(a + 1, len(rlist)):
+                    i, j = min(rlist[a], rlist[b]), max(rlist[a], rlist[b])
+                    adjShared[(i, j)].append(nid)
+
+    # Multi-source Dijkstra across unassigned edges detects adjacency for sparse region files
+    nodeOwner = {}
+    heap = []
+    for nid, rlist in sorted(nodeToRegs.items()):
+        if len(rlist) == 1:
+            nodeOwner[nid] = rlist[0]
+            node = net.getNode(nid)
+            hasUnassigned = any(
+                e.getID() not in assignedEdgeIDs
+                for e in list(node.getOutgoing()) + list(node.getIncoming())
+            )
+            if hasUnassigned:
+                heappush(heap, (0.0, nid, rlist[0]))
+
+    visited = set()
+    while heap:
+        dist, nid, owner = heappop(heap)
+        if nid in visited:
+            continue
+        visited.add(nid)
+        node = net.getNode(nid)
+        for edge in list(node.getOutgoing()) + list(node.getIncoming()):
+            if edge.getID() in assignedEdgeIDs:
+                continue
+            other = edge.getToNode() if edge.getFromNode() == node else edge.getFromNode()
+            otherID = other.getID()
+            if otherID in nodeToRegs:
+                for otherReg in nodeToRegs[otherID]:
+                    if otherReg != owner:
+                        pair = (min(owner, otherReg), max(owner, otherReg))
+                        if pair not in adjShared:
+                            adjShared[pair] = []
+            elif otherID not in nodeOwner:
+                nodeOwner[otherID] = owner
+                heappush(heap, (dist + edge.getLength(), otherID, owner))
+            elif nodeOwner[otherID] != owner:
+                otherReg = nodeOwner[otherID]
+                pair = (min(owner, otherReg), max(owner, otherReg))
+                if pair not in adjShared:
+                    adjShared[pair] = []
+
+    return adjShared
+
+
+def selectAlignedRegionPairs(regData, adjPairs):
+    """Select mutual best-aligned longitudinal neighbors for regions sharing a canonical axis."""
+    bestSide = {}
+    candidates = {}
+    for i, j in adjPairs:
+        di, dj = regData[i], regData[j]
+        if angleDiffModPi(di["axis"], dj["axis"]) >= 1e-6:
+            continue
+        u = (math.cos(di["axis"]), math.sin(di["axis"]))
+        n = (-math.sin(di["axis"]), math.cos(di["axis"]))
+        ox = dj["origCenter"][0] - di["origCenter"][0]
+        oy = dj["origCenter"][1] - di["origCenter"][1]
+        alongU = ox * u[0] + oy * u[1]
+        alongN = ox * n[0] + oy * n[1]
+        if abs(alongU) < 1e-6 or abs(alongU) < abs(alongN):
+            continue
+        slope = abs(alongN) / abs(alongU)
+        dist = math.hypot(ox, oy)
+        sgn = 1 if alongU > 0 else -1
+        candidates[(i, j)] = (u, n, sgn)
+        if (i, sgn) not in bestSide or (slope, dist, j) < bestSide[(i, sgn)]:
+            bestSide[(i, sgn)] = (slope, dist, j)
+        if (j, -sgn) not in bestSide or (slope, dist, i) < bestSide[(j, -sgn)]:
+            bestSide[(j, -sgn)] = (slope, dist, i)
+
+    alignedMap = {}
+    for (i, j), val in candidates.items():
+        sgn = val[2]
+        if (bestSide.get((i, sgn), (None, None, None))[2] == j
+                and bestSide.get((j, -sgn), (None, None, None))[2] == i):
+            alignedMap[(i, j)] = val
+    return alignedMap
+
+
+def nonAdjacentSepDirection(di, dj):
+    ox = dj["origCenter"][0] - di["origCenter"][0]
+    oy = dj["origCenter"][1] - di["origCenter"][1]
+    odist = math.hypot(ox, oy)
+    if odist < 1e-6:
+        return (1.0, 0.0)
+    if angleDiffModPi(di["axis"], dj["axis"]) < 1e-6:
+        u = (math.cos(di["axis"]), math.sin(di["axis"]))
+        n = (-math.sin(di["axis"]), math.cos(di["axis"]))
+        alongU = ox * u[0] + oy * u[1]
+        alongN = ox * n[0] + oy * n[1]
+        if abs(alongN) > 1e-6 and abs(alongN) >= 0.5 * abs(alongU):
+            sgn = 1.0 if alongN > 0 else -1.0
+            return (sgn * n[0], sgn * n[1])
+        if abs(alongU) > 1e-6:
+            sgn = 1.0 if alongU > 0 else -1.0
+            return (sgn * u[0], sgn * u[1])
+    return (ox / odist, oy / odist)
+
+
+def solveRegionPositions(options, regData, adjShared, alignedMap, extraSepPairs):
+    """Solve a linear program for region center positions with alignment and spacing constraints."""
+    R = len(regData)
+    adjPairs = sorted(adjShared.keys())
+    spacing = options.regionSpacing
+
+    # Union-find over aligned chains so same-chain shortcut edges are not pushed sideways
+    parent = list(range(R))
+
+    def findComp(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i, j in alignedMap:
+        parent[findComp(i)] = findComp(j)
+
+    adjSpecs = []
+    extraHard = []
+    for i, j in adjPairs:
+        di, dj = regData[i], regData[j]
+        ox = dj["origCenter"][0] - di["origCenter"][0]
+        oy = dj["origCenter"][1] - di["origCenter"][1]
+        odist = math.hypot(ox, oy)
+        if odist < 1e-6:
+            ox, oy, odist = 1.0, 0.0, 1.0
+        shared = adjShared[(i, j)]
+        if shared:
+            bi = (
+                sum(di["rotNC"][v][0] - di["rotMid"][0] for v in shared) / len(shared),
+                sum(di["rotNC"][v][1] - di["rotMid"][1] for v in shared) / len(shared),
+            )
+            bj = (
+                sum(dj["rotNC"][v][0] - dj["rotMid"][0] for v in shared) / len(shared),
+                sum(dj["rotNC"][v][1] - dj["rotMid"][1] for v in shared) / len(shared),
+            )
+        else:
+            bi = (0.0, 0.0)
+            bj = (0.0, 0.0)
+
+        sameAx = angleDiffModPi(di["axis"], dj["axis"]) < 1e-6
+        branch = False
+        if (i, j) in alignedMap:
+            u, n, sgn = alignedMap[(i, j)]
+            d = (sgn * u[0], sgn * u[1])
+            p = n
+            aligned = True
+        elif sameAx:
+            u = (math.cos(di["axis"]), math.sin(di["axis"]))
+            n = (-math.sin(di["axis"]), math.cos(di["axis"]))
+            alongU = ox * u[0] + oy * u[1]
+            alongN = ox * n[0] + oy * n[1]
+            if abs(alongU) >= abs(alongN):
+                sgnU = 1.0 if alongU >= 0 else -1.0
+                d = (sgnU * u[0], sgnU * u[1])
+                if findComp(i) != findComp(j) and abs(alongN) > 1e-3 * abs(alongU):
+                    sgnN = 1.0 if alongN >= 0 else -1.0
+                    p = (sgnN * n[0], sgnN * n[1])
+                    _, extMaxIN = directionalExtent(di["pts"], di["rotMid"], p)
+                    extMinJN, _ = directionalExtent(dj["pts"], dj["rotMid"], p)
+                    extraHard.append((i, j, p, extMaxIN - extMinJN, spacing))
+                    branch = True
+                else:
+                    p = n
+                aligned = False
+            else:
+                sgnN = 1.0 if alongN >= 0 else -1.0
+                d = (sgnN * n[0], sgnN * n[1])
+                p = u
+                aligned = False
+        else:
+            d = (ox / odist, oy / odist)
+            p = (-d[1], d[0])
+            aligned = False
+
+        _, extMaxI = directionalExtent(di["pts"], di["rotMid"], d)
+        extMinJ, _ = directionalExtent(dj["pts"], dj["rotMid"], d)
+        alignOff = p[0] * (bj[0] - bi[0]) + p[1] * (bj[1] - bi[1])
+        adjSpecs.append({
+            "i": i,
+            "j": j,
+            "d": d,
+            "p": p,
+            "bodySpan": extMaxI - extMinJ,
+            "aligned": aligned,
+            "branch": branch,
+            "alignOff": alignOff,
+        })
+
+    E = len(adjSpecs)
+    incEdges = defaultdict(list)
+    for eIdx, sp in enumerate(adjSpecs):
+        incEdges[sp["i"]].append(eIdx)
+        incEdges[sp["j"]].append(eIdx)
+    evenPairs = []
+    for r in sorted(incEdges.keys()):
+        elist = incEdges[r]
+        for e1, e2 in zip(elist[:-1], elist[1:]):
+            evenPairs.append((e1, e2))
+
+    cur = 2 * R
+    idxAlign = list(range(cur, cur + E))
+    cur += E
+    idxEven = list(range(cur, cur + len(evenPairs)))
+    cur += len(evenPairs)
+    idxMaxGap = cur
+    cur += 1
+    idxAnchorX = list(range(cur, cur + R))
+    cur += R
+    idxAnchorY = list(range(cur, cur + R))
+    cur += R
+    nVars = cur
+
+    q = 4 * E + len(extraHard) + 2 * len(evenPairs) + len(extraSepPairs) + 4 * R
+    if options.skipLarge and q > options.skipLarge:
+        sys.stderr.write("Skipping region optimization with %s inequalities\n" % q)
+        return None
+
+    c = np.zeros(nVars)
+    A_ub = np.zeros((q, nVars))
+    b_ub = np.zeros(q)
+    row = [0]
+
+    def addUb(coeffs, rhs):
+        rIdx = row[0]
+        for k, v in coeffs:
+            A_ub[rIdx][k] += v
+        b_ub[rIdx] = rhs
+        row[0] += 1
+
+    anchorWeight = REGION_ANCHOR_WEIGHT / max(1, R)
+    for eIdx, sp in enumerate(adjSpecs):
+        i, j = sp["i"], sp["j"]
+        dx, dy = sp["d"]
+        px, py = sp["p"]
+        span = sp["bodySpan"]
+        # Minimum non-overlap clearance along d
+        addUb([(i, dx), (R + i, dy), (j, -dx), (R + j, -dy)], -(span + spacing))
+        # Minimize gap along d
+        c[j] += REGION_SPACING_WEIGHT * dx
+        c[R + j] += REGION_SPACING_WEIGHT * dy
+        c[i] -= REGION_SPACING_WEIGHT * dx
+        c[R + i] -= REGION_SPACING_WEIGHT * dy
+        # Track maximum inter-region gap
+        addUb([(j, dx), (R + j, dy), (i, -dx), (R + i, -dy), (idxMaxGap, -1.0)], span)
+        # Minimize alignment or perpendicular deviation
+        if sp["aligned"]:
+            weight = REGION_ALIGN_WEIGHT
+        elif sp["branch"]:
+            weight = REGION_BRANCH_PERP_WEIGHT
+        else:
+            weight = REGION_OTHER_PERP_WEIGHT
+        c[idxAlign[eIdx]] += weight
+        addUb([(j, px), (R + j, py), (i, -px), (R + i, -py), (idxAlign[eIdx], -1.0)], -sp["alignOff"])
+        addUb([(j, -px), (R + j, -py), (i, px), (R + i, py), (idxAlign[eIdx], -1.0)], sp["alignOff"])
+
+    for i, j, pdir, spanN, minGap in extraHard:
+        addUb([(i, pdir[0]), (R + i, pdir[1]), (j, -pdir[0]), (R + j, -pdir[1])], -(spanN + minGap))
+
+    c[idxMaxGap] += REGION_MAX_GAP_WEIGHT
+    for epIdx, (e1, e2) in enumerate(evenPairs):
+        sp1, sp2 = adjSpecs[e1], adjSpecs[e2]
+        c[idxEven[epIdx]] += REGION_EVEN_WEIGHT
+        coeffs1 = [
+            (sp1["j"], sp1["d"][0]), (R + sp1["j"], sp1["d"][1]),
+            (sp1["i"], -sp1["d"][0]), (R + sp1["i"], -sp1["d"][1]),
+            (sp2["j"], -sp2["d"][0]), (R + sp2["j"], -sp2["d"][1]),
+            (sp2["i"], sp2["d"][0]), (R + sp2["i"], sp2["d"][1]),
+            (idxEven[epIdx], -1.0),
+        ]
+        addUb(coeffs1, sp1["bodySpan"] - sp2["bodySpan"])
+        coeffs2 = [(k, -v if k != idxEven[epIdx] else v) for k, v in coeffs1]
+        addUb(coeffs2, sp2["bodySpan"] - sp1["bodySpan"])
+
+    for i, j in extraSepPairs:
+        di, dj = regData[i], regData[j]
+        d = nonAdjacentSepDirection(di, dj)
+        _, extMaxI = directionalExtent(di["pts"], di["rotMid"], d)
+        extMinJ, _ = directionalExtent(dj["pts"], dj["rotMid"], d)
+        addUb([(i, d[0]), (R + i, d[1]), (j, -d[0]), (R + j, -d[1])], -(extMaxI - extMinJ + spacing))
+
+    for i in range(R):
+        ox, oy = regData[i]["origCenter"]
+        c[idxAnchorX[i]] += anchorWeight
+        c[idxAnchorY[i]] += anchorWeight
+        addUb([(i, 1.0), (idxAnchorX[i], -1.0)], ox)
+        addUb([(i, -1.0), (idxAnchorX[i], -1.0)], -ox)
+        addUb([(R + i, 1.0), (idxAnchorY[i], -1.0)], oy)
+        addUb([(R + i, -1.0), (idxAnchorY[i], -1.0)], -oy)
+
+    linProgOpts = {}
+    if options.verbose2:
+        linProgOpts["disp"] = True
+    if options.timeLimit:
+        linProgOpts["time_limit"] = options.timeLimit
+    if options.maxIter:
+        linProgOpts["maxiter"] = options.maxIter
+
+    bounds = [(None, None)] * (2 * R) + [(0.0, None)] * (nVars - 2 * R)
+    res = opt.linprog(c, A_ub=A_ub, b_ub=b_ub, bounds=bounds, options=linProgOpts)
+    if not res.success:
+        sys.stderr.write("Region optimization failed\n")
+        return None
+    return [(res.x[i], res.x[R + i]) for i in range(R)]
+
+
+def optimizeRegions(options, net, regions, regionLayouts, nodeCoords, edgeShapes):
+    """Optimize split region angles and center positions with a linear program."""
+    regData = []
+    for name, _allEdges, _edges, mainLine, regNodeCoords, regEdgeShapes in regionLayouts:
+        origCenter = mainLine[0]
+        origAngle = gh.angleTo2D(mainLine[0], mainLine[1])
+        newAngle = roundRegionAngle(origAngle, options)
+        rotNC = {nid: gh.rotateAround2D(coord, newAngle, (0, 0)) for nid, coord in regNodeCoords.items()}
+        rotES = {eid: [gh.rotateAround2D(p, newAngle, (0, 0)) for p in sh] for eid, sh in regEdgeShapes.items()}
+        pts = list(rotNC.values()) + [p for sh in rotES.values() for p in sh]
+        if not pts:
+            continue
+        rxMin = min(p[0] for p in pts)
+        rxMax = max(p[0] for p in pts)
+        ryMin = min(p[1] for p in pts)
+        ryMax = max(p[1] for p in pts)
+        rotMid = ((rxMin + rxMax) / 2.0, (ryMin + ryMax) / 2.0)
+        regData.append({
+            "name": name,
+            "origCenter": origCenter,
+            "origAngle": origAngle,
+            "newAngle": newAngle,
+            "axis": canonicalAxis(newAngle),
+            "rotNC": rotNC,
+            "rotES": rotES,
+            "pts": pts,
+            "rotMid": rotMid,
+        })
+
+    R = len(regData)
+    centers = None
+    if R > 1:
+        adjShared = findRegionAdjacencies(net, regions, regData)
+        adjPairs = sorted(adjShared.keys())
+        alignedMap = selectAlignedRegionPairs(regData, adjPairs)
+        started = time.time()
+        if options.verbose:
+            print("Optimizing layout of %s regions (%s adjacencies)" % (R, len(adjPairs)))
+        extraSep = []
+        for _ in range(REGION_OVERLAP_MAX_ITERS):
+            centers = solveRegionPositions(options, regData, adjShared, alignedMap, extraSep)
+            if centers is None:
+                break
+            added = False
+            for i in range(R):
+                for j in range(i + 1, R):
+                    if (i, j) in adjShared or (i, j) in extraSep:
+                        continue
+                    di, dj = regData[i], regData[j]
+                    d = nonAdjacentSepDirection(di, dj)
+                    axes = [
+                        (1.0, 0.0), (0.0, 1.0), d,
+                        (math.cos(di["axis"]), math.sin(di["axis"])),
+                        (-math.sin(di["axis"]), math.cos(di["axis"])),
+                        (math.cos(dj["axis"]), math.sin(dj["axis"])),
+                        (-math.sin(dj["axis"]), math.cos(dj["axis"])),
+                    ]
+                    if not regionsSeparated(di["pts"], centers[i], di["rotMid"],
+                                            dj["pts"], centers[j], dj["rotMid"],
+                                            axes, options.regionSpacing * 0.5):
+                        extraSep.append((i, j))
+                        added = True
+            if not added:
+                break
+        if centers is not None and options.verbose:
+            runtime = time.time() - started
+            print("Region optimization succeeded after %ss" % runtime)
+
+    nodePosList = defaultdict(list)
+    for i, data in enumerate(regData):
+        if centers is not None:
+            shift = (centers[i][0] - data["rotMid"][0], centers[i][1] - data["rotMid"][1])
+        elif R > 1 or not options.horizontal:
+            shift = data["origCenter"]
+        else:
+            shift = (0.0, 0.0)
+        for nid, p in data["rotNC"].items():
+            nodePosList[nid].append((p[0] + shift[0], p[1] + shift[1]))
+        for eid, sh in data["rotES"].items():
+            edgeShapes[eid] = [(p[0] + shift[0], p[1] + shift[1]) for p in sh]
+
+    for nid, plist in nodePosList.items():
+        nodeCoords[nid] = (
+            sum(p[0] for p in plist) / len(plist),
+            sum(p[1] for p in plist) / len(plist),
+        )
+
+
 def cleanShapes(options, net, nodeCoords, edgeShapes, stops):
     """Ensure consistent edge shape in case the same edge was part of multiple regions"""
 
@@ -557,7 +1032,15 @@ def cleanShapes(options, net, nodeCoords, edgeShapes, stops):
         edge = net.getEdge(edgeID)
         fromID = edge.getFromNode().getID()
         toID = edge.getToNode().getID()
-        if ((shape[0] != nodeCoords[fromID] or shape[-1] != nodeCoords[toID])
+        if options.optimizeRegions:
+            bidiID = edge.getBidi().getID() if edge.getBidi() else None
+            isStop = edgeID in stops or bidiID in stops
+            if (shape[0] != nodeCoords[fromID] or shape[-1] != nodeCoords[toID]) and isStop and len(shape) == 2:
+                if shape[0] != nodeCoords[fromID]:
+                    shape.insert(0, shape[0])
+                if shape[-1] != nodeCoords[toID]:
+                    shape.append(shape[-1])
+        elif ((shape[0] != nodeCoords[fromID] or shape[-1] != nodeCoords[toID])
                 and options.horizontal and edgeID in stops and len(shape) == 2):
             shape.insert(0, shape[0])
             shape.append(shape[-1])
@@ -629,20 +1112,42 @@ def main(options):
     nodeCoords = dict()
     edgeShapes = dict()
 
-    for name, allEdges in regions.items():
-        edges = filterBidi(allEdges)
-        if options.verbose:
-            print("Processing region '%s' with %s edges" % (name, len(edges)))
-        initShapes(edges, nodeCoords, edgeShapes)
-        mainLine = findMainline(options, name, net, allEdges, stops)
-        rotateByMainLine(mainLine, edges, nodeCoords, edgeShapes, False)
-        if not options.skipYOpt:
-            nodeYValues = computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, name)
-            if nodeYValues:
-                patchShapes(options, edges, nodeCoords, edgeShapes, nodeYValues)
-                if options.trackLength:
-                    patchXValues(options, edges, nodeCoords, edgeShapes)
-        rotateByMainLine(mainLine, edges, nodeCoords, edgeShapes, True, options.horizontal, multiRegions)
+    if options.optimizeRegions:
+        regionLayouts = []
+        for name, allEdges in regions.items():
+            edges = filterBidi(allEdges)
+            if not edges:
+                continue
+            if options.verbose:
+                print("Processing region '%s' with %s edges" % (name, len(edges)))
+            regNodeCoords = dict()
+            regEdgeShapes = dict()
+            initShapes(edges, regNodeCoords, regEdgeShapes)
+            mainLine = findMainline(options, name, net, allEdges, stops)
+            rotateByMainLine(mainLine, edges, regNodeCoords, regEdgeShapes, False)
+            if not options.skipYOpt:
+                nodeYValues = computeTrackOrdering(options, mainLine, edges, regNodeCoords, regEdgeShapes, name)
+                if nodeYValues:
+                    patchShapes(options, edges, regNodeCoords, regEdgeShapes, nodeYValues)
+                    if options.trackLength:
+                        patchXValues(options, edges, regNodeCoords, regEdgeShapes)
+            regionLayouts.append((name, allEdges, edges, mainLine, regNodeCoords, regEdgeShapes))
+        optimizeRegions(options, net, regions, regionLayouts, nodeCoords, edgeShapes)
+    else:
+        for name, allEdges in regions.items():
+            edges = filterBidi(allEdges)
+            if options.verbose:
+                print("Processing region '%s' with %s edges" % (name, len(edges)))
+            initShapes(edges, nodeCoords, edgeShapes)
+            mainLine = findMainline(options, name, net, allEdges, stops)
+            rotateByMainLine(mainLine, edges, nodeCoords, edgeShapes, False)
+            if not options.skipYOpt:
+                nodeYValues = computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, name)
+                if nodeYValues:
+                    patchShapes(options, edges, nodeCoords, edgeShapes, nodeYValues)
+                    if options.trackLength:
+                        patchXValues(options, edges, nodeCoords, edgeShapes)
+            rotateByMainLine(mainLine, edges, nodeCoords, edgeShapes, True, options.horizontal, multiRegions)
 
     if len(regions) > 1:
         cleanShapes(options, net, nodeCoords, edgeShapes, stops)

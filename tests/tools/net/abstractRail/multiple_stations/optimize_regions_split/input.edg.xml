@@ -1,0 +1,16 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="st_A" from="A0" to="A1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="st_B" from="B0" to="B1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="st_C" from="C0" to="C1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="st_E" from="E0" to="E1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="st_D" from="D0" to="D1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="st_F" from="F0" to="F1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="st_G" from="G0" to="G1" allow="rail" numLanes="1" speed="20"/>
+    <edge id="c_AB" from="A1" to="B0" allow="rail" numLanes="1" speed="30"/>
+    <edge id="c_BC" from="B1" to="C0" allow="rail" numLanes="1" speed="30"/>
+    <edge id="c_CD" from="C1" to="D0" allow="rail" numLanes="1" speed="30"/>
+    <edge id="c_AE" from="A1" to="E0" allow="rail" numLanes="1" speed="30"/>
+    <edge id="c_ED" from="E1" to="D0" allow="rail" numLanes="1" speed="30"/>
+    <edge id="c_DF" from="D1" to="F0" allow="rail" numLanes="1" speed="30"/>
+    <edge id="c_FG" from="F1" to="G0" allow="rail" numLanes="1" speed="30"/>
+</edges>
