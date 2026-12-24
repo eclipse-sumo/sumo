@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 01:48:12.434202 by Eclipse SUMO visum_convertEdgeTypes.py v1_29_0+0074-6ecfa7b9691c
+<configuration>
+    <visumNet value="data/visum.net.gz"/>
+    <output value="out.xml"/>
+</configuration>
+-->
+
+<types xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/types_file.xsd">
+   <type id="11" priority="90" numLanes="2" speed="15.0"/>
+   <type id="22" priority="20" numLanes="1" speed="5.0"/>
+</types>
