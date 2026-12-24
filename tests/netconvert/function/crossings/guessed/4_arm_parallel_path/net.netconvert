@@ -81,10 +81,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="100" cont="0"/>
         <request index="2" response="011" foes="011" cont="0"/>
     </junction>
-    <junction id="E" type="dead_end" x="200.00" y="15.00" incLanes="" intLanes="" shape="200.00,15.00 200.00,25.90"/>
-    <junction id="NE" type="dead_end" x="200.00" y="0.00" incLanes="CNE_0" intLanes="" shape="199.55,-2.97 200.00,0.00"/>
-    <junction id="NW" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-0.00,0.00 0.45,-2.97"/>
-    <junction id="W" type="dead_end" x="0.00" y="15.00" incLanes="CW_0 CW_1 CW_2 CW_3" intLanes="" shape="0.00,25.90 0.00,15.00"/>
+    <junction id="E" type="dead_end" x="200.00" y="15.00" incLanes="" intLanes="" shape="200.00,15.00 200.10,15.00 200.10,25.90 200.00,25.90"/>
+    <junction id="NE" type="dead_end" x="200.00" y="0.00" incLanes="CNE_0" intLanes="" shape="199.55,-2.97 199.65,-2.98 200.10,-0.01 200.00,0.00"/>
+    <junction id="NW" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,-0.01 0.35,-2.98 0.45,-2.97"/>
+    <junction id="W" type="dead_end" x="0.00" y="15.00" incLanes="CW_0 CW_1 CW_2 CW_3" intLanes="" shape="0.00,25.90 -0.10,25.90 -0.10,15.00 0.00,15.00"/>
 
     <connection from="EC" to="CW" fromLane="2" toLane="2" via=":C_0_0" dir="s" state="M"/>
     <connection from="EC" to="CW" fromLane="3" toLane="3" via=":C_0_1" dir="s" state="M"/>

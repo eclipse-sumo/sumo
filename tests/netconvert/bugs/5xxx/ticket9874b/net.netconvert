@@ -44,11 +44,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="Hospital_arrival_0" index="0" speed="13.89" length="8.37" width="1.50" shape="0.16,-0.73 8.34,1.05"/>
     </edge>
 
-    <junction id="gneJ131" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,-0.00 0.32,-1.47"/>
+    <junction id="gneJ131" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,-0.00 -0.10,-0.02 0.22,-1.49 0.32,-1.47"/>
     <junction id="gneJ54" type="priority" x="8.38" y="1.83" incLanes="Hospital_arrival_0" intLanes=":gneJ54_0_0" shape="8.59,1.82 8.50,0.32 8.18,1.79 8.33,1.82 8.38,1.82 8.43,1.82">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="gneJ87" type="dead_end" x="24.35" y="0.91" incLanes="Hospital_0" intLanes="" shape="24.26,-0.59 24.35,0.91"/>
+    <junction id="gneJ87" type="dead_end" x="24.35" y="0.91" incLanes="Hospital_0" intLanes="" shape="24.26,-0.59 24.36,-0.59 24.45,0.90 24.35,0.91"/>
 
     <connection from="Hospital_arrival" to="Hospital" fromLane="0" toLane="0" via=":gneJ54_0_0" dir="s" state="M"/>
 

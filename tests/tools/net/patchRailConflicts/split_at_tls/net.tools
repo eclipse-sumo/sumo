@@ -99,12 +99,12 @@
     <junction id="E2.-10" type="rail_signal" x="-7.07" y="7.07" incLanes="E2_0" intLanes=":E2.-10_0_0" shape="-5.94,8.20 -8.20,5.94 -5.94,8.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="J0" type="dead_end" x="-100.00" y="0.00" incLanes="" intLanes="" shape="-100.00,1.60 -100.00,-1.60"/>
-    <junction id="J2" type="dead_end" x="100.00" y="2.99" incLanes="E1_0" intLanes="" shape="100.05,1.39 99.95,4.59"/>
-    <junction id="J3" type="dead_end" x="-100.00" y="100.00" incLanes="" intLanes="" shape="-98.87,101.13 -101.13,98.87"/>
-    <junction id="J4" type="dead_end" x="100.00" y="-100.00" incLanes="E3_0" intLanes="" shape="98.87,-101.13 101.13,-98.87"/>
-    <junction id="J6" type="dead_end" x="-96.32" y="103.68" incLanes="-E2_0" intLanes="" shape="-95.19,104.81 -97.45,102.55"/>
-    <junction id="J7" type="dead_end" x="103.68" y="-96.32" incLanes="" intLanes="" shape="102.55,-97.45 104.81,-95.19"/>
+    <junction id="J0" type="dead_end" x="-100.00" y="0.00" incLanes="" intLanes="" shape="-100.00,1.60 -100.10,1.60 -100.10,-1.60 -100.00,-1.60"/>
+    <junction id="J2" type="dead_end" x="100.00" y="2.99" incLanes="E1_0" intLanes="" shape="100.05,1.39 100.15,1.39 100.05,4.59 99.95,4.59"/>
+    <junction id="J3" type="dead_end" x="-100.00" y="100.00" incLanes="" intLanes="" shape="-98.87,101.13 -98.94,101.20 -101.20,98.94 -101.13,98.87"/>
+    <junction id="J4" type="dead_end" x="100.00" y="-100.00" incLanes="E3_0" intLanes="" shape="98.87,-101.13 98.94,-101.20 101.20,-98.94 101.13,-98.87"/>
+    <junction id="J6" type="dead_end" x="-96.32" y="103.68" incLanes="-E2_0" intLanes="" shape="-95.19,104.81 -95.26,104.88 -97.52,102.62 -97.45,102.55"/>
+    <junction id="J7" type="dead_end" x="103.68" y="-96.32" incLanes="" intLanes="" shape="102.55,-97.45 102.62,-97.52 104.88,-95.26 104.81,-95.19"/>
 
     <connection from="-E3" to="-E2" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="s" state="O"/>
     <connection from="E0" to="E0.-10" fromLane="0" toLane="0" via=":E0.-10_0_0" tl="E0.-10" linkIndex="0" dir="s" state="O"/>

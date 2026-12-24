@@ -71,7 +71,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="857669950_2" index="2" disallow="tram rail_urban rail rail_electric ship" speed="13.89" length="85.04" shape="55.78,69.57 61.54,77.30 106.98,137.51"/>
     </edge>
 
-    <junction id="61057974" type="dead_end" x="26.20" y="18.34" incLanes="" intLanes="" shape="25.04,19.44 27.36,17.24"/>
+    <junction id="61057974" type="dead_end" x="26.20" y="18.34" incLanes="" intLanes="" shape="25.04,19.44 24.97,19.37 27.29,17.16 27.36,17.24"/>
     <junction id="61057980" type="priority" x="54.31" y="62.24" incLanes="53595346_0 53595343_0 764250195_0 764250195_1" intLanes=":61057980_0_0 :61057980_1_0 :61057980_2_0 :61057980_3_0 :61057980_3_1" shape="54.50,70.53 62.20,64.79 61.20,62.71 61.15,61.72 61.39,60.75 61.94,59.81 62.78,58.91 58.49,54.16 55.39,54.41 53.35,53.08 50.98,50.77 48.27,47.48 45.24,43.23 42.41,44.75 41.81,45.24 37.29,49.77 41.32,53.86 44.20,56.98 46.45,59.67 48.58,62.46 51.09,65.90">
         <request index="0" response="00100" foes="00100" cont="0"/>
         <request index="1" response="00000" foes="00000" cont="0"/>
@@ -79,11 +79,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3" response="00000" foes="00000" cont="0"/>
         <request index="4" response="00000" foes="00000" cont="0"/>
     </junction>
-    <junction id="61057981" type="priority" x="66.95" y="50.83" incLanes="-53595346_0" intLanes=":61057981_0_0" shape="66.95,50.83 64.81,48.45 66.95,50.83">
+    <junction id="61057981" type="priority" x="66.95" y="50.83" incLanes="-53595346_0" intLanes=":61057981_0_0" shape="64.15,49.05 67.18,46.31 71.29,50.86 68.26,53.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="817135714" type="dead_end" x="109.53" y="135.58" incLanes="857669950_0 857669950_1 857669950_2" intLanes="" shape="113.36,132.69 105.70,138.47"/>
-    <junction id="gneJ0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-2.54,1.95 2.54,-1.95"/>
+    <junction id="817135714" type="dead_end" x="109.53" y="135.58" incLanes="857669950_0 857669950_1 857669950_2" intLanes="" shape="113.36,132.69 113.42,132.77 105.76,138.55 105.70,138.47"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-2.54,1.95 -2.60,1.87 2.48,-2.03 2.54,-1.95"/>
 
     <connection from="-53595346" to="53595346" fromLane="0" toLane="0" via=":61057981_0_0" dir="t" state="M"/>
     <connection from="53595343" to="-53595346" fromLane="0" toLane="0" via=":61057980_1_0" dir="r" state="M"/>

@@ -67,13 +67,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="s4_0" index="0" speed="30.00" length="500.00" shape="498.50,1.60 0.00,1.60"/>
     </edge>
 
-    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0" intLanes="" shape="0.00,3.20 0.00,0.00"/>
+    <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0" intLanes="" shape="0.00,3.20 -0.10,3.20 -0.10,0.00 0.00,0.00"/>
     <junction id="2" type="priority" x="500.00" y="0.00" incLanes="s3-AddedOffRampEdge_0 s3-AddedOffRampEdge_1 s3-AddedOffRampEdge_2" intLanes="" shape="502.51,9.60 502.51,0.00 498.50,0.00 498.50,3.20 499.07,3.29 499.03,3.39 498.77,3.54 498.30,3.73 497.61,3.97 499.58,10.06 500.64,9.74 501.02,9.66 501.40,9.62 501.87,9.60">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="2a" type="dead_end" x="200.00" y="100.00" incLanes="off_0 off_1" intLanes="" shape="201.97,106.09 200.00,100.00"/>
+    <junction id="2a" type="dead_end" x="200.00" y="100.00" incLanes="off_0 off_1" intLanes="" shape="201.97,106.09 201.87,106.12 199.90,100.03 200.00,100.00"/>
     <junction id="3" type="priority" x="1000.00" y="0.00" incLanes="s2_0 s2_1" intLanes="" shape="1000.00,6.40 1000.00,0.00 1000.00,6.40">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
@@ -82,7 +82,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="" intLanes="" shape="2000.00,0.00 2000.00,6.40"/>
+    <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="" intLanes="" shape="2000.00,0.00 2000.10,0.00 2000.10,6.40 2000.00,6.40"/>
     <junction id="s3-AddedOffRampNode" type="priority" x="600.00" y="0.00" incLanes="s3_0 s3_1" intLanes="" shape="604.00,6.40 604.00,0.00 596.00,0.00 596.00,9.60 599.03,8.77 600.97,7.23 602.21,6.64">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>

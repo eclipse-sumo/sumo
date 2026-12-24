@@ -68,12 +68,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E1_0" index="0" allow="rail" speed="13.89" length="83.54" shape="-11.11,-2.01 67.90,-29.15"/>
     </edge>
 
-    <junction id="J0" type="dead_end" x="-76.21" y="19.79" incLanes="-E0_0" intLanes="" shape="-75.70,21.31 -76.72,18.27 -75.70,21.31 -76.72,18.27"/>
+    <junction id="J0" type="dead_end" x="-76.21" y="19.79" incLanes="-E0_0" intLanes="" shape="-75.70,21.31 -75.80,21.34 -76.81,18.30 -76.72,18.27"/>
     <junction id="J1" type="rail_signal" x="-11.25" y="-1.96" incLanes="-E1_0 E0_0" intLanes=":J1_0_0 :J1_1_0" shape="-10.59,-0.50 -11.63,-3.52 -11.90,-3.43 -10.88,-0.40">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="J2" type="dead_end" x="67.90" y="-29.15" incLanes="E1_0" intLanes="" shape="67.38,-30.66 68.42,-27.64 67.38,-30.66 68.42,-27.64"/>
+    <junction id="J2" type="dead_end" x="67.90" y="-29.15" incLanes="E1_0" intLanes="" shape="67.38,-30.66 67.47,-30.70 68.51,-27.67 68.42,-27.64"/>
 
     <connection from="-E1" to="-E0" fromLane="0" toLane="0" via=":J1_0_0" tl="J1" linkIndex="0" dir="s" state="O"/>
     <connection from="E0" to="E1" fromLane="0" toLane="0" via=":J1_1_0" tl="J1" linkIndex="1" dir="s" state="O"/>

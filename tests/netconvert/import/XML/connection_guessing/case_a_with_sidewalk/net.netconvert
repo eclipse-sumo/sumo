@@ -50,13 +50,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE1_2" index="2" speed="13.89" length="39.96" shape="38.74,-0.61 78.50,-1.60"/>
     </edge>
 
-    <junction id="gneJ0" type="dead_end" x="0.00" y="1.23" incLanes="" intLanes="" shape="0.00,1.23 -0.06,-8.37"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="1.23" incLanes="" intLanes="" shape="0.00,1.23 -0.10,1.23 -0.16,-8.37 -0.06,-8.37"/>
     <junction id="gneJ1" type="priority" x="38.59" y="0.99" incLanes="gneE0_0 gneE0_1 gneE0_2" intLanes="" shape="38.78,0.99 38.54,-8.61 38.34,-8.61 38.40,0.99">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="gneJ2" type="dead_end" x="78.54" y="0.00" incLanes="gneE1_0 gneE1_1 gneE1_2" intLanes="" shape="78.30,-9.60 78.54,0.00"/>
+    <junction id="gneJ2" type="dead_end" x="78.54" y="0.00" incLanes="gneE1_0 gneE1_1 gneE1_2" intLanes="" shape="78.30,-9.60 78.40,-9.60 78.64,-0.00 78.54,0.00"/>
 
     <connection from="gneE0" to="gneE1" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="gneE0" to="gneE1" fromLane="2" toLane="1" dir="s" state="M"/>

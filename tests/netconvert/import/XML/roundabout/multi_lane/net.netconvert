@@ -222,7 +222,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0010" foes="0010" cont="1"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="604" type="dead_end" x="86.16" y="269.17" z="-0.04" incLanes="-31_0 -31_1" intLanes="" shape="87.90,269.13,-0.04 94.90,268.96,-0.04 87.90,269.13,-0.04"/>
+    <junction id="604" type="dead_end" x="86.16" y="269.17" z="-0.04" incLanes="-31_0 -31_1" intLanes="" shape="94.90,268.96,-0.04 94.90,269.06,-0.04 87.91,269.23,-0.04 87.90,269.13,-0.04"/>
     <junction id="678" type="priority" x="60.36" y="126.52" incLanes="-41_0 -41_1 67_0" intLanes=":678_0_0 :678_0_1 :678_2_0" shape="60.82,131.57 67.78,130.87 67.70,128.87 67.83,128.17 68.11,127.50 68.58,126.76 69.25,125.84 63.64,121.66 62.41,123.30 61.44,124.50 60.52,125.40 59.48,126.13 58.10,126.81 56.21,127.57 57.47,130.84 59.24,130.38 59.88,130.42 60.36,130.63 60.67,131.01">
         <request index="0" response="000" foes="100" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>

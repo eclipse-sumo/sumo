@@ -102,10 +102,10 @@
         <lane id="track.900_0" index="0" allow="rail" speed="16.67" length="99.90" shape="1900.00,0.00 2000.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-track.600_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
+    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-track.600_0" intLanes=":begin_0_0" shape="1000.00,1.60 999.90,1.60 999.90,-1.60 1000.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="track.900_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="track.900_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.10,-1.60 2000.10,1.60 2000.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="overlap" type="priority" x="1800.00" y="0.00" incLanes="-track.100_0 track.500_0" intLanes=":overlap_0_0 :overlap_1_0" shape="1800.00,1.60 1800.00,-1.60 1800.00,1.60">

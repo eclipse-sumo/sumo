@@ -76,7 +76,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E2_0" index="0" allow="rail" speed="13.89" length="100.00" shape="300.00,0.00 400.00,0.00"/>
     </edge>
 
-    <junction id="J0" type="dead_end" x="0.00" y="0.00" incLanes="-E0_0" intLanes="" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60"/>
+    <junction id="J0" type="dead_end" x="0.00" y="0.00" incLanes="-E0_0" intLanes="" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60"/>
     <junction id="J1" type="rail_signal" x="100.00" y="0.00" incLanes="-E1_0 E0_0" intLanes=":J1_0_0 :J1_1_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -85,7 +85,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="J3" type="priority" x="400.00" y="0.00" incLanes="E2_0" intLanes=":J3_0_0" shape="400.00,-1.60 400.00,1.60 400.00,-1.60 400.00,1.60">
+    <junction id="J3" type="priority" x="400.00" y="0.00" incLanes="E2_0" intLanes=":J3_0_0" shape="400.00,-1.60 400.10,-1.60 400.10,1.60 400.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

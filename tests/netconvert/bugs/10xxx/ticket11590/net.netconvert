@@ -54,11 +54,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E2_1" index="1" disallow="pedestrian" speed="13.89" length="94.80" shape="5.20,98.40 100.00,98.40"/>
     </edge>
 
-    <junction id="J7" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 5.20,0.00"/>
+    <junction id="J7" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-0.10 5.20,-0.10 5.20,0.00"/>
     <junction id="J8" type="priority" x="0.00" y="100.00" incLanes="E1_0 E1_1" intLanes=":J8_0_0" shape="5.20,100.00 5.20,94.80 0.00,94.80 0.58,97.69 1.30,98.70 2.31,99.42 3.61,99.86">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="J9" type="dead_end" x="100.00" y="100.00" incLanes="E2_0 E2_1" intLanes="" shape="100.00,94.80 100.00,100.00"/>
+    <junction id="J9" type="dead_end" x="100.00" y="100.00" incLanes="E2_0 E2_1" intLanes="" shape="100.00,94.80 100.10,94.80 100.10,100.00 100.00,100.00"/>
 
     <connection from="E1" to="E2" fromLane="1" toLane="1" via=":J8_0_0" dir="r" state="M"/>
 

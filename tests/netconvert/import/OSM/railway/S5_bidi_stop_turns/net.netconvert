@@ -216,10 +216,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="713891633_0" index="0" allow="rail_urban" speed="16.67" length="322.01" shape="2270.38,122.48 2256.91,120.47 2222.30,114.47 2003.51,63.19 1985.63,60.22 1955.77,55.12"/>
     </edge>
 
-    <junction id="1535667690" type="priority" x="94.35" y="83.84" incLanes="36785394_0" intLanes="" shape="94.44,85.44 94.26,82.24 94.44,85.44 94.26,82.24">
+    <junction id="1535667690" type="priority" x="94.35" y="83.84" incLanes="36785394_0" intLanes="" shape="94.44,85.44 94.34,85.44 94.16,82.25 94.26,82.24">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="1535667695" type="priority" x="0.00" y="84.54" incLanes="-396007085_0" intLanes="" shape="0.09,86.14 -0.09,82.94 0.09,86.14 -0.09,82.94">
+    <junction id="1535667695" type="priority" x="0.00" y="84.54" incLanes="-396007085_0" intLanes="" shape="0.09,86.14 -0.01,86.14 -0.19,82.95 -0.09,82.94">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="2229535543" type="rail_signal" x="1713.93" y="19.78" incLanes="-1163081916#1_0 1163081916#0_0" intLanes="" shape="1713.92,21.39 1714.23,18.20 1713.92,18.17 1713.65,21.36">
@@ -254,7 +254,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="3064780087" type="priority" x="8864.16" y="992.06" incLanes="140643608_0" intLanes="" shape="8864.37,990.47 8863.95,993.65 8864.37,990.47 8863.95,993.65">
+    <junction id="3064780087" type="priority" x="8864.16" y="992.06" incLanes="140643608_0" intLanes="" shape="8864.37,990.47 8864.47,990.49 8864.04,993.66 8863.95,993.65">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="427669891" type="priority" x="1532.89" y="15.82" incLanes="1163081917_0 -36785394_0" intLanes="" shape="1532.97,17.42 1533.09,14.23 1532.84,14.21 1532.66,17.41">

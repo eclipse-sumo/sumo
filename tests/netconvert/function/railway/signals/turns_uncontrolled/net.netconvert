@@ -54,12 +54,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="T16_1_0" index="0" allow="rail rail_electric" speed="44.44" length="398.50" shape="800.00,0.00 401.50,0.00"/>
     </edge>
 
-    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60"/>
     <junction id="B" type="rail_signal" x="400.00" y="0.00" incLanes="T16_1_0 T11_0_0" intLanes=":B_0_0 :B_1_0" shape="401.50,1.60 401.50,-1.60 398.50,-1.60 398.50,1.60">
         <request index="0" response="10" foes="10" cont="0"/>
         <request index="1" response="00" foes="01" cont="0"/>
     </junction>
-    <junction id="C" type="priority" x="800.00" y="0.00" incLanes="T14_0_0" intLanes=":C_0_0" shape="800.00,-1.60 800.00,1.60 800.00,-1.60 800.00,1.60">
+    <junction id="C" type="priority" x="800.00" y="0.00" incLanes="T14_0_0" intLanes=":C_0_0" shape="800.00,-1.60 800.10,-1.60 800.10,1.60 800.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

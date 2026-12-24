@@ -49,12 +49,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E1_1" index="1" disallow="pedestrian" speed="13.89" length="100.00" shape="100.00,-1.60 200.00,-1.60"/>
     </edge>
 
-    <junction id="J0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="J0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -0.10,0.00 -0.10,-6.40 0.00,-6.40"/>
     <junction id="J1" type="priority" x="100.00" y="0.00" incLanes="E0_0 E0_1" intLanes=":J1_0_0 :J1_0_1" shape="100.00,0.00 100.00,-6.40 100.00,0.00">
         <request index="0" response="10" foes="10" cont="0"/>
         <request index="1" response="00" foes="01" cont="0"/>
     </junction>
-    <junction id="J2" type="dead_end" x="200.00" y="0.00" incLanes="E1_0 E1_1" intLanes="" shape="200.00,-6.40 200.00,0.00"/>
+    <junction id="J2" type="dead_end" x="200.00" y="0.00" incLanes="E1_0 E1_1" intLanes="" shape="200.00,-6.40 200.10,-6.40 200.10,0.00 200.00,0.00"/>
 
     <connection from="E0" to="E1" fromLane="0" toLane="1" via=":J1_0_0" dir="s" state="m"/>
     <connection from="E0" to="E1" fromLane="1" toLane="0" keepClear="0" via=":J1_0_1" dir="s" state="M"/>

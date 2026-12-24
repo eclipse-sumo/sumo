@@ -118,10 +118,10 @@
         <param key="tunnel" value="t1"/>
     </edge>
 
-    <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.320_0" intLanes=":begin_0_0" shape="100.00,1.60 100.00,-1.60 100.00,1.60 100.00,-1.60">
+    <junction id="begin" type="priority" x="100.00" y="0.00" incLanes="-tr.320_0" intLanes=":begin_0_0" shape="100.00,1.60 99.90,1.60 99.90,-1.60 100.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="500.00" y="0.00" incLanes="tr.320_0" intLanes=":end_0_0" shape="500.00,-1.60 500.00,1.60 500.00,-1.60 500.00,1.60">
+    <junction id="end" type="priority" x="500.00" y="0.00" incLanes="tr.320_0" intLanes=":end_0_0" shape="500.00,-1.60 500.10,-1.60 500.10,1.60 500.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="s1" type="priority" x="180.00" y="0.00" incLanes="-tr.240_0 tr_0" intLanes=":s1_0_0 :s1_1_0" shape="180.00,1.60 180.00,-1.60 180.00,1.60">
@@ -140,8 +140,8 @@
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="tr_closed0_from" type="dead_end" x="300.00" y="0.00" incLanes="tr.160_0" intLanes="" shape="300.00,-1.60 300.00,1.60 300.00,-1.60 300.00,1.60"/>
-    <junction id="tr_closed0_to" type="dead_end" x="330.00" y="0.00" incLanes="-tr.140_0" intLanes="" shape="330.00,1.60 330.00,-1.60 330.00,1.60 330.00,-1.60"/>
+    <junction id="tr_closed0_from" type="dead_end" x="300.00" y="0.00" incLanes="tr.160_0" intLanes="" shape="300.00,-1.60 300.10,-1.60 300.10,1.60 300.00,1.60"/>
+    <junction id="tr_closed0_to" type="dead_end" x="330.00" y="0.00" incLanes="-tr.140_0" intLanes="" shape="330.00,1.60 329.90,1.60 329.90,-1.60 330.00,-1.60"/>
 
     <connection from="-tr" to="-tr.80" fromLane="0" toLane="0" via=":s4_0_0" dir="s" state="M"/>
     <connection from="-tr.200" to="-tr.240" fromLane="0" toLane="0" via=":s2_0_0" dir="s" state="M"/>

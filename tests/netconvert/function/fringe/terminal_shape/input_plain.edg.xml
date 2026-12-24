@@ -1,0 +1,1 @@
+<edges><edge id="east" from="A" to="B"/><edge id="west" from="B" to="A"/></edges>

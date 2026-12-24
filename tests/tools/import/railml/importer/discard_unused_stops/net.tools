@@ -53,10 +53,10 @@
         <lane id="main_0" index="0" allow="rail" speed="13.89" length="2000.00" shape="0.00,0.00 2000.00,0.00"/>
     </edge>
 
-    <junction id="east" type="priority" x="2000.00" y="0.00" incLanes="main_0" intLanes=":east_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+    <junction id="east" type="priority" x="2000.00" y="0.00" incLanes="main_0" intLanes=":east_0_0" shape="2000.00,-1.60 2000.10,-1.60 2000.10,1.60 2000.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="west" type="priority" x="0.00" y="0.00" incLanes="-main_0" intLanes=":west_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="west" type="priority" x="0.00" y="0.00" incLanes="-main_0" intLanes=":west_0_0" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

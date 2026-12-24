@@ -69,14 +69,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="69902841#3_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="227.30" shape="394.56,326.83 407.92,273.22 442.49,106.19"/>
     </edge>
 
-    <junction id="122280499" type="dead_end" x="440.92" y="105.87" incLanes="69902841#3_0 69902841#3_1" intLanes="" shape="437.79,105.22 444.05,106.52"/>
-    <junction id="122375446" type="dead_end" x="0.00" y="242.36" incLanes="13254683_0" intLanes="" shape="0.83,243.73 -0.83,240.99"/>
+    <junction id="122280499" type="dead_end" x="440.92" y="105.87" incLanes="69902841#3_0 69902841#3_1" intLanes="" shape="437.79,105.22 437.81,105.12 444.07,106.42 444.05,106.52"/>
+    <junction id="122375446" type="dead_end" x="0.00" y="242.36" incLanes="13254683_0" intLanes="" shape="0.83,243.73 0.74,243.78 -0.92,241.04 -0.83,240.99"/>
     <junction id="122413289" type="priority" x="392.63" y="327.95" incLanes="69902841#2_0 69902841#2_1 69902841#2_2" intLanes="" shape="396.11,327.22 389.90,325.67 389.77,325.68 386.61,325.16 386.05,328.11 395.43,330.13">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="122415008" type="dead_end" x="416.66" y="0.00" incLanes="13259376_0" intLanes="" shape="415.27,0.80 418.05,-0.80"/>
+    <junction id="122415008" type="dead_end" x="416.66" y="0.00" incLanes="13259376_0" intLanes="" shape="415.27,0.80 415.22,0.71 418.00,-0.89 418.05,-0.80"/>
     <junction id="2933620868" type="priority" x="371.58" y="425.77" incLanes="69902841#1-AddedOffRampEdge_0 69902841#1-AddedOffRampEdge_1 69902841#1-AddedOffRampEdge_2 69902841#1-AddedOffRampEdge_3" intLanes="" shape="375.03,424.96 365.64,422.94 365.54,422.79 362.36,422.38 361.86,425.34 374.39,427.95">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
@@ -89,7 +89,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="837607525" type="dead_end" x="327.69" y="636.33" incLanes="" intLanes="" shape="330.82,636.98 324.56,635.68"/>
+    <junction id="837607525" type="dead_end" x="327.69" y="636.33" incLanes="" intLanes="" shape="330.82,636.98 330.80,637.08 324.54,635.77 324.56,635.68"/>
 
     <connection from="69902841#1" to="69902841#1-AddedOffRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="69902841#1" to="69902841#1-AddedOffRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>

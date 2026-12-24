@@ -101,10 +101,10 @@
         <lane id="R2_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1081.47,-3.26 1500.00,-20.00"/>
     </edge>
 
-    <junction id="tbL1" type="priority" x="500.00" y="0.00" incLanes="-L1_0" intLanes=":tbL1_0_0" shape="500.00,1.60 500.00,-1.60 500.00,1.60 500.00,-1.60">
+    <junction id="tbL1" type="priority" x="500.00" y="0.00" incLanes="-L1_0" intLanes=":tbL1_0_0" shape="500.00,1.60 499.90,1.60 499.90,-1.60 500.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="tbL2" type="priority" x="500.00" y="20.00" incLanes="-L2_0" intLanes=":tbL2_0_0" shape="500.06,21.60 499.94,18.40 500.06,21.60 499.94,18.40">
+    <junction id="tbL2" type="priority" x="500.00" y="20.00" incLanes="-L2_0" intLanes=":tbL2_0_0" shape="500.06,21.60 499.96,21.60 499.84,18.41 499.94,18.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="tbR1" type="priority" x="1000.00" y="0.00" incLanes="-R1_0 -R2_0 L1_0 L2_0" intLanes=":tbR1_0_0 :tbR1_1_0 :tbR1_2_0 :tbR1_3_0 :tbR1_4_0 :tbR1_5_0 :tbR1_6_0 :tbR1_7_0" shape="1081.53,1.60 1081.53,-1.60 1081.40,-4.86 918.47,-1.60 918.47,1.60 918.60,4.86">
@@ -117,10 +117,10 @@
         <request index="6" response="00110010" foes="00111010" cont="0"/>
         <request index="7" response="00100110" foes="00100110" cont="0"/>
     </junction>
-    <junction id="teR1" type="priority" x="1500.00" y="0.00" incLanes="R1_0" intLanes=":teR1_0_0" shape="1500.00,-1.60 1500.00,1.60 1500.00,-1.60 1500.00,1.60">
+    <junction id="teR1" type="priority" x="1500.00" y="0.00" incLanes="R1_0" intLanes=":teR1_0_0" shape="1500.00,-1.60 1500.10,-1.60 1500.10,1.60 1500.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="teR2" type="priority" x="1500.00" y="-20.00" incLanes="R2_0" intLanes=":teR2_0_0" shape="1499.94,-21.60 1500.06,-18.40 1499.94,-21.60 1500.06,-18.40">
+    <junction id="teR2" type="priority" x="1500.00" y="-20.00" incLanes="R2_0" intLanes=":teR2_0_0" shape="1499.94,-21.60 1500.04,-21.60 1500.16,-18.41 1500.06,-18.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

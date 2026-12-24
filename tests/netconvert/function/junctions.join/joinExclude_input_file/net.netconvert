@@ -153,16 +153,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="14" response="0000000000110000" foes="0000011001111110" cont="1"/>
         <request index="15" response="0000010000100001" foes="0000010000100001" cont="1"/>
     </junction>
-    <junction id="gneJ10" type="dead_end" x="119.19" y="53.02" incLanes="" intLanes="" shape="119.28,51.42 119.10,54.62"/>
-    <junction id="gneJ12" type="dead_end" x="54.61" y="101.64" incLanes="gneE6_0" intLanes="" shape="56.21,101.73 53.01,101.55"/>
+    <junction id="gneJ10" type="dead_end" x="119.19" y="53.02" incLanes="" intLanes="" shape="119.28,51.42 119.38,51.43 119.20,54.62 119.10,54.62"/>
+    <junction id="gneJ12" type="dead_end" x="54.61" y="101.64" incLanes="gneE6_0" intLanes="" shape="56.21,101.73 56.20,101.83 53.01,101.65 53.01,101.55"/>
     <junction id="gneJ13" type="unregulated" x="41.57" y="62.07" incLanes="gneE15_0 gneE14_0" intLanes=":gneJ13_0_0 :gneJ13_1_0" shape="43.78,58.78 40.63,58.22 39.79,59.79 38.98,60.46 37.89,61.08 36.55,61.62 34.93,62.09 35.71,65.20 36.96,65.09 37.26,65.28 37.35,65.62 37.23,66.12 36.90,66.79 39.65,68.42 40.82,66.50 41.71,65.07 42.38,63.85 42.90,62.58 43.34,60.98"/>
-    <junction id="gneJ15" type="dead_end" x="0.00" y="46.27" incLanes="gneE8_0" intLanes="" shape="-0.07,47.87 0.07,44.67"/>
-    <junction id="gneJ17" type="dead_end" x="21.47" y="95.81" incLanes="" intLanes="" shape="22.84,96.63 20.10,94.99"/>
-    <junction id="gneJ18" type="dead_end" x="1.99" y="72.04" incLanes="" intLanes="" shape="2.38,73.59 1.60,70.49"/>
-    <junction id="gneJ2" type="dead_end" x="62.89" y="0.71" incLanes="" intLanes="" shape="61.30,0.51 64.48,0.91"/>
-    <junction id="gneJ6" type="dead_end" x="110.29" y="36.45" incLanes="gneE2_0" intLanes="" shape="110.25,34.85 110.33,38.05"/>
-    <junction id="gneJ7" type="dead_end" x="1.68" y="29.85" incLanes="" intLanes="" shape="1.45,31.43 1.91,28.27"/>
-    <junction id="gneJ8" type="dead_end" x="49.04" y="0.00" incLanes="gneE4_0" intLanes="" shape="47.45,-0.16 50.63,0.16"/>
+    <junction id="gneJ15" type="dead_end" x="0.00" y="46.27" incLanes="gneE8_0" intLanes="" shape="-0.07,47.87 -0.17,47.86 -0.03,44.67 0.07,44.67"/>
+    <junction id="gneJ17" type="dead_end" x="21.47" y="95.81" incLanes="" intLanes="" shape="22.84,96.63 22.79,96.71 20.04,95.08 20.10,94.99"/>
+    <junction id="gneJ18" type="dead_end" x="1.99" y="72.04" incLanes="" intLanes="" shape="2.38,73.59 2.28,73.62 1.50,70.51 1.60,70.49"/>
+    <junction id="gneJ2" type="dead_end" x="62.89" y="0.71" incLanes="" intLanes="" shape="61.30,0.51 61.32,0.41 64.49,0.81 64.48,0.91"/>
+    <junction id="gneJ6" type="dead_end" x="110.29" y="36.45" incLanes="gneE2_0" intLanes="" shape="110.25,34.85 110.35,34.85 110.43,38.05 110.33,38.05"/>
+    <junction id="gneJ7" type="dead_end" x="1.68" y="29.85" incLanes="" intLanes="" shape="1.45,31.43 1.35,31.42 1.82,28.25 1.91,28.27"/>
+    <junction id="gneJ8" type="dead_end" x="49.04" y="0.00" incLanes="gneE4_0" intLanes="" shape="47.45,-0.16 47.46,-0.26 50.64,0.06 50.63,0.16"/>
 
     <junction id=":cluster_gneJ11_gneJ14_gneJ3_gneJ5_16_0" type="internal" x="56.86" y="37.08" incLanes=":cluster_gneJ11_gneJ14_gneJ3_gneJ5_6_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_14_0 gneE7_0" intLanes=":cluster_gneJ11_gneJ14_gneJ3_gneJ5_18_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_1_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_2_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_9_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_10_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_11_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_12_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_13_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_14_0"/>
     <junction id=":cluster_gneJ11_gneJ14_gneJ3_gneJ5_17_0" type="internal" x="47.55" y="33.63" incLanes=":cluster_gneJ11_gneJ14_gneJ3_gneJ5_7_0 gneE3_0 gneE5_0 gneE7_0" intLanes=":cluster_gneJ11_gneJ14_gneJ3_gneJ5_2_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_8_0 :cluster_gneJ11_gneJ14_gneJ3_gneJ5_13_0"/>

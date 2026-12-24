@@ -70,10 +70,10 @@
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="tb1" type="priority" x="0.00" y="0.00" incLanes="-tr1.500_0" intLanes=":tb1_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="tb1" type="priority" x="0.00" y="0.00" incLanes="-tr1.500_0" intLanes=":tb1_0_0" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="te1" type="priority" x="1200.00" y="0.00" incLanes="tr1.700_0" intLanes=":te1_0_0" shape="1200.00,-1.60 1200.00,1.60 1200.00,-1.60 1200.00,1.60">
+    <junction id="te1" type="priority" x="1200.00" y="0.00" incLanes="tr1.700_0" intLanes=":te1_0_0" shape="1200.00,-1.60 1200.10,-1.60 1200.10,1.60 1200.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
