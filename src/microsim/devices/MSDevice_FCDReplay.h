@@ -90,6 +90,12 @@ public:
     typedef std::vector<TrajectoryEntry> Trajectory;
 
 private:
+    enum class CoordinateMode {
+        CARTESIAN,
+        GEO,
+        UTM
+    };
+
     class FCDHandler;
 
     void setTrajectory(const Trajectory* t, const FCDHandler* source, bool replayCreated) {
@@ -116,7 +122,7 @@ private:
 
     class FCDHandler : public SUMOSAXHandler, public MapMatcher<MSEdge, MSLane, MSJunction> {
     public:
-        FCDHandler(const std::string& file);
+        FCDHandler(const std::string& file, CoordinateMode coordinateMode);
         SUMOTime getTime() const {
             return myTime;
         }
@@ -163,6 +169,7 @@ private:
                 const std::vector<StageStart>& stages, const Trajectory& t);
         ConstMSEdgeVector checkRoute(const ConstMSEdgeVector& edges, const SUMOVehicle* const vehicle);
 
+        const CoordinateMode myCoordinateMode;
         SUMOTime myTime = 0;
         bool myFinished = false;
         std::map<std::string, Trajectory> myTrajectories;
