@@ -1,0 +1,5 @@
+--no-step-log --no-duration-log --net-file three_split.net.xml
+--route-files input_trips.trips.xml --end 13 --verbose
+--routing-algorithm CH --device.rerouting.period 2
+--device.rerouting.adaptation-interval 2 --device.rerouting.ch-interval 6
+--message-log ch-rebuilds.txt --device.rerouting.output weights.xml
