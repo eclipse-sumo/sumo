@@ -689,7 +689,7 @@ The definition of a split uses the following attributes:
 | speed                                      | float                   | The speed in m/s after the split position                 |
 | distance                                   | float                   | Kilometrage at the start of the edge after the split (see [edge distance](#edge_descriptions)) |
 | curvature                                  | float                   | Explicit curvature in inverse metres after the split (zero uses edge geometry) |
-| grade                                      | float                   | Signed slope percentage after the split (positive is uphill) |
+| grade                                      | float or "auto"         | Signed slope percentage after the split (positive is uphill). Use "auto" to compute the slope from the edge geometry. |
 | id                                         | id (string)             | The id of the newly created node. IDs of existing nodes may also be used. (by default the id is generated from the edge id and *pos*                          |
 | idBefore                                   | id (string)             | The id of the edge before the split (defaults to the original id)   |
 | idAfter                                    | id (string)             | The id of the edge after the split (defaults to <origID.pos\>)       |

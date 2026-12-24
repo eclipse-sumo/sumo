@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21T13:04:38.948221+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <node-files value="C:\Users\Mark\AppData\Local\Temp\tmp1hxjtji9\crossing-roads.nod.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762891.78" convBoundary="0.00,0.00,199.06,64.60" origBoundary="13.000000,51.999723,13.002900,52.000277" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id=":aCrossing_bSpeed_0" function="internal" bidi=":aCrossing_bSpeed_2">
+        <lane id=":aCrossing_bSpeed_0_0" index="0" allow="rail" speed="13.89" length="21.34" shape="110.20,32.01,96.50 88.86,32.59,96.50"/>
+    </edge>
+    <edge id=":aCrossing_bSpeed_1" function="internal">
+        <lane id=":aCrossing_bSpeed_1_0" index="0" allow="passenger" speed="13.89" length="20.48" shape="109.09,28.30,96.50 91.64,39.03,96.50"/>
+    </edge>
+    <edge id=":aCrossing_bSpeed_2" function="internal" bidi=":aCrossing_bSpeed_0">
+        <lane id=":aCrossing_bSpeed_2_0" index="0" allow="rail" speed="18.05" length="21.34" shape="88.86,32.59,96.50 110.20,32.01,96.50"/>
+    </edge>
+    <edge id=":aCrossing_bSpeed_3" function="internal">
+        <lane id=":aCrossing_bSpeed_3_0" index="0" allow="passenger" speed="13.89" length="20.48" shape="89.97,36.30,96.50 107.42,25.57,96.50"/>
+    </edge>
+    <edge id=":aCrossing_sideA_0" function="internal">
+        <lane id=":aCrossing_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="47.82,65.96,96.50 46.38,65.91,96.50 45.62,65.44,96.50 45.54,64.55,96.50 46.14,63.24,96.50"/>
+    </edge>
+    <edge id=":aCrossing_sideB_0" function="internal">
+        <lane id=":aCrossing_sideB_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="151.24,-1.36,96.50 152.68,-1.31,96.50 153.44,-0.84,96.50 153.52,0.05,96.50 152.92,1.36,96.50"/>
+    </edge>
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-0.00,35.04,92.50 -0.00,35.04,92.50"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="199.06,29.56,100.50 199.06,29.56,100.50"/>
+    </edge>
+    <edge id=":insideSpeed_0" function="internal" bidi=":insideSpeed_1">
+        <lane id=":insideSpeed_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="129.39,31.48,97.70 129.39,31.48,97.70"/>
+    </edge>
+    <edge id=":insideSpeed_1" function="internal" bidi=":insideSpeed_0">
+        <lane id=":insideSpeed_1_0" index="0" allow="rail" speed="21.11" length="0.10" shape="129.39,31.48,97.70 129.39,31.48,97.70"/>
+    </edge>
+    <edge id=":levelSpeed_0" function="internal" bidi=":levelSpeed_1">
+        <lane id=":levelSpeed_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="159.25,30.66,98.90 159.25,30.66,98.90"/>
+    </edge>
+    <edge id=":levelSpeed_1" function="internal" bidi=":levelSpeed_0">
+        <lane id=":levelSpeed_1_0" index="0" allow="rail" speed="18.34" length="0.10" shape="159.25,30.66,98.90 159.25,30.66,98.90"/>
+    </edge>
+
+    <edge id="-aCrossing_bSpeed_roadA" from="aCrossing_sideA" to="aCrossing_bSpeed" priority="-1" spreadType="right">
+        <lane id="-aCrossing_bSpeed_roadA_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="46.14,63.24,96.50 89.97,36.30,96.50"/>
+    </edge>
+    <edge id="-aCrossing_bSpeed_roadB" from="aCrossing_sideB" to="aCrossing_bSpeed" priority="-1" spreadType="right">
+        <lane id="-aCrossing_bSpeed_roadB_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="152.92,1.36,96.50 109.09,28.30,96.50"/>
+    </edge>
+    <edge id="-rail" from="end" to="levelSpeed" priority="-1" type="None" routingType="0" length="39.90" grade="0.00" bidi="rail.160" distance="-200.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="39.90" shape="199.06,29.56,100.50 159.25,30.66,98.90"/>
+    </edge>
+    <edge id="-rail.100" from="aCrossing_bSpeed" to="begin" priority="-1" type="None" routingType="0" length="89.28" bidi="rail" distance="-100.00">
+        <lane id="-rail.100_0" index="0" allow="rail" speed="13.89" length="89.28" shape="88.86,32.59,96.50 -0.00,35.04,92.50"/>
+    </edge>
+    <edge id="-rail.40" from="levelSpeed" to="insideSpeed" priority="-1" type="None" routingType="0" length="29.90" grade="1.25" bidi="rail.130" distance="-160.00">
+        <lane id="-rail.40_0" index="0" allow="rail" speed="13.89" length="29.90" shape="159.25,30.66,98.90 129.39,31.48,97.70"/>
+    </edge>
+    <edge id="-rail.70" from="insideSpeed" to="aCrossing_bSpeed" priority="-1" type="None" routingType="0" length="19.28" grade="1.25" bidi="rail.100" distance="-130.00">
+        <lane id="-rail.70_0" index="0" allow="rail" speed="13.89" length="19.28" shape="129.39,31.48,97.70 110.20,32.01,96.50"/>
+    </edge>
+    <edge id="aCrossing_bSpeed_roadA" from="aCrossing_bSpeed" to="aCrossing_sideA" priority="-1" spreadType="right">
+        <lane id="aCrossing_bSpeed_roadA_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="91.64,39.03,96.50 47.82,65.96,96.50"/>
+    </edge>
+    <edge id="aCrossing_bSpeed_roadB" from="aCrossing_bSpeed" to="aCrossing_sideB" priority="-1" spreadType="right">
+        <lane id="aCrossing_bSpeed_roadB_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="107.42,25.57,96.50 151.24,-1.36,96.50"/>
+    </edge>
+    <edge id="rail" from="begin" to="aCrossing_bSpeed" priority="-1" type="None" routingType="4" length="89.28" bidi="-rail.100">
+        <lane id="rail_0" index="0" allow="rail" speed="13.89" length="89.28" shape="-0.00,35.04,92.50 88.86,32.59,96.50"/>
+    </edge>
+    <edge id="rail.100" from="aCrossing_bSpeed" to="insideSpeed" priority="-1" type="None" routingType="4" length="19.28" grade="-1.25" bidi="-rail.70">
+        <lane id="rail.100_0" index="0" allow="rail" speed="22.22" length="19.28" shape="110.20,32.01,96.50 129.39,31.48,97.70"/>
+    </edge>
+    <edge id="rail.130" from="insideSpeed" to="levelSpeed" priority="-1" type="None" routingType="4" length="29.90" grade="-1.25" bidi="-rail.40">
+        <lane id="rail.130_0" index="0" allow="rail" speed="20.00" length="29.90" shape="129.39,31.48,97.70 159.25,30.66,98.90"/>
+    </edge>
+    <edge id="rail.160" from="levelSpeed" to="end" priority="-1" type="None" routingType="4" length="39.90" grade="0.00" bidi="-rail">
+        <lane id="rail.160_0" index="0" allow="rail" speed="16.67" length="39.90" shape="159.25,30.66,98.90 199.06,29.56,100.50"/>
+    </edge>
+
+    <junction id="aCrossing_bSpeed" type="rail_crossing" x="99.53" y="32.30" z="96.50" incLanes="-rail.70_0 -aCrossing_bSpeed_roadB_0 rail_0 -aCrossing_bSpeed_roadA_0" intLanes=":aCrossing_bSpeed_0_0 :aCrossing_bSpeed_1_0 :aCrossing_bSpeed_2_0 :aCrossing_bSpeed_3_0" shape="110.24,33.61,96.50 110.15,30.41,96.50 109.93,29.66,96.50 106.58,24.21,96.50 103.11,26.42,96.50 100.49,28.12,96.50 98.23,29.37,96.50 95.85,30.23,96.50 92.87,30.75,96.50 88.82,30.99,96.50 88.91,34.19,96.50 89.13,34.94,96.50 92.48,40.39,96.50 95.95,38.18,96.50 98.57,36.48,96.50 100.83,35.23,96.50 103.21,34.37,96.50 106.19,33.85,96.50">
+        <request index="0" response="1010" foes="1010" cont="0"/>
+        <request index="1" response="0000" foes="0101" cont="0"/>
+        <request index="2" response="1010" foes="1010" cont="0"/>
+        <request index="3" response="0000" foes="0101" cont="0"/>
+    </junction>
+    <junction id="aCrossing_sideA" type="priority" x="46.98" y="64.60" z="96.50" incLanes="aCrossing_bSpeed_roadA_0" intLanes=":aCrossing_sideA_0_0" shape="46.98,64.60,96.50 48.66,67.33,96.50 46.98,64.60,96.50">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="aCrossing_sideB" type="priority" x="152.08" y="0.00" z="96.50" incLanes="aCrossing_bSpeed_roadB_0" intLanes=":aCrossing_sideB_0_0" shape="152.08,0.00,96.50 150.40,-2.73,96.50 152.08,0.00,96.50">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="begin" type="priority" x="0.00" y="35.04" z="92.50" incLanes="-rail.100_0" intLanes=":begin_0_0" shape="0.04,36.64,92.50 -0.04,33.44,92.50 0.04,36.64,92.50 -0.04,33.44,92.50">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="199.06" y="29.56" z="100.50" incLanes="rail.160_0" intLanes=":end_0_0" shape="199.02,27.96,100.50 199.10,31.16,100.50 199.02,27.96,100.50 199.10,31.16,100.50">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="insideSpeed" type="priority" x="129.39" y="31.48" z="97.70" incLanes="-rail.40_0 rail.100_0" intLanes=":insideSpeed_0_0 :insideSpeed_1_0" shape="129.43,33.08,97.70 129.35,29.88,97.70 129.43,33.08,97.70">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="levelSpeed" type="priority" x="159.25" y="30.66" z="98.90" incLanes="-rail_0 rail.130_0" intLanes=":levelSpeed_0_0 :levelSpeed_1_0" shape="159.29,32.26,98.90 159.21,29.06,98.90 159.29,32.26,98.90">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="-aCrossing_bSpeed_roadA" to="aCrossing_bSpeed_roadB" fromLane="0" toLane="0" via=":aCrossing_bSpeed_3_0" tl="aCrossing_bSpeed" linkIndex="1" dir="s" state="O"/>
+    <connection from="-aCrossing_bSpeed_roadB" to="aCrossing_bSpeed_roadA" fromLane="0" toLane="0" via=":aCrossing_bSpeed_1_0" tl="aCrossing_bSpeed" linkIndex="0" dir="s" state="O"/>
+    <connection from="-rail" to="-rail.40" fromLane="0" toLane="0" via=":levelSpeed_0_0" dir="s" state="M"/>
+    <connection from="-rail.100" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-rail.40" to="-rail.70" fromLane="0" toLane="0" via=":insideSpeed_0_0" dir="s" state="M"/>
+    <connection from="-rail.70" to="-rail.100" fromLane="0" toLane="0" via=":aCrossing_bSpeed_0_0" tl="aCrossing_bSpeed" linkIndex="-1" dir="s" state="M"/>
+    <connection from="aCrossing_bSpeed_roadA" to="-aCrossing_bSpeed_roadA" fromLane="0" toLane="0" via=":aCrossing_sideA_0_0" dir="t" state="M"/>
+    <connection from="aCrossing_bSpeed_roadB" to="-aCrossing_bSpeed_roadB" fromLane="0" toLane="0" via=":aCrossing_sideB_0_0" dir="t" state="M"/>
+    <connection from="rail" to="rail.100" fromLane="0" toLane="0" via=":aCrossing_bSpeed_2_0" tl="aCrossing_bSpeed" linkIndex="-1" dir="s" state="M"/>
+    <connection from="rail.100" to="rail.130" fromLane="0" toLane="0" via=":insideSpeed_1_0" dir="s" state="M"/>
+    <connection from="rail.130" to="rail.160" fromLane="0" toLane="0" via=":levelSpeed_1_0" dir="s" state="M"/>
+    <connection from="rail.160" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+
+    <connection from=":aCrossing_bSpeed_0" to="-rail.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":aCrossing_bSpeed_1" to="aCrossing_bSpeed_roadA" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":aCrossing_bSpeed_2" to="rail.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":aCrossing_bSpeed_3" to="aCrossing_bSpeed_roadB" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":aCrossing_sideA_0" to="-aCrossing_bSpeed_roadA" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":aCrossing_sideB_0" to="-aCrossing_bSpeed_roadB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":begin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":insideSpeed_0" to="-rail.70" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":insideSpeed_1" to="rail.130" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":levelSpeed_0" to="-rail.40" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":levelSpeed_1" to="rail.160" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

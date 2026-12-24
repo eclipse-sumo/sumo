@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 13:05:32.616603 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
+<configuration>
+    <output-basename value="out"/>
+    <bidi value="True"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="aCrossing_sideA" x="13.000672036143346" y="52.00027723459615" z="96.50"/>
+    <node id="aCrossing_sideB" x="13.002227963856656" y="51.999722763678115" z="96.50"/>
+    <node id="begin" x="13.0" y="52.0" z="92.5"/>
+    <node id="end" x="13.0029" y="52.0" z="100.5"/>
+</nodes>

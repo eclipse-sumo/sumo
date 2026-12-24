@@ -354,7 +354,17 @@
         <xsd:attribute name="speed" type="positiveFloatType" use="optional"/>
         <xsd:attribute name="distance" type="floatType" use="optional"/>
         <xsd:attribute name="curvature" type="xsd:double" use="optional"/>
-        <xsd:attribute name="grade" type="floatType" use="optional"/>
+        <xsd:attribute name="grade" use="optional">
+            <xsd:simpleType>
+                <xsd:union memberTypes="floatType">
+                    <xsd:simpleType>
+                        <xsd:restriction base="xsd:string">
+                            <xsd:enumeration value="auto"/>
+                        </xsd:restriction>
+                    </xsd:simpleType>
+                </xsd:union>
+            </xsd:simpleType>
+        </xsd:attribute>
         <xsd:attribute name="type" type="nodeTypeType" use="optional"/>
         <xsd:attribute name="tl" type="xsd:string" use="optional"/>
         <xsd:attribute name="tlType" type="tlTypeType" use="optional"/>
