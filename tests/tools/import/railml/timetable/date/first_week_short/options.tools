@@ -1,1 +1,1 @@
-input_data.xml -o out.rou.xml --date firstWeek tools/import/railml/railml_importTimetable.py
+-o out.rou.xml --date firstWeek

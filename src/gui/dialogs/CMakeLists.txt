@@ -11,6 +11,8 @@ set(gui_dialogs_STAT_SRCS
    GUIDialog_HallOfFame.h
    GUIDialog_GLObjChooser.cpp
    GUIDialog_GLObjChooser.h
+   GUIDialog_VehicleStops.cpp
+   GUIDialog_VehicleStops.h
 )
 
 add_library(gui_dialogs STATIC ${gui_dialogs_STAT_SRCS})

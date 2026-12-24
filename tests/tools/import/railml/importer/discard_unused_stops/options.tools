@@ -1,1 +1,1 @@
-input.railml --no-geo --output-basename out --discard-unused-stops tools/import/railml/railml_import.py
+--no-geo --output-basename out --discard-unused-stops

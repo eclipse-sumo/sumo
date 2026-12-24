@@ -270,6 +270,11 @@ Using the `depart...` and
 `arrival...`-attributes, it is possible to
 control how a vehicle is inserted into the network and how it leaves it.
 
+Except for the departure time itself, these attributes may also be set on a
+`vType`. They then act as defaults for vehicles using that type, including
+vehicles sampled from a `vTypeDistribution`. Explicit attributes on a vehicle,
+trip or flow take precedence over the type defaults.
+
 ### depart
 
 Determines the time at which the vehicle enters the network (for `<flow>` the
@@ -323,7 +328,7 @@ inserted at the end of the lane instead. When departSpeed="max" is set, vehicle 
 
 Determines the speed of the vehicle at insertion, where maxDepartSpeed = MIN(speedLimit * speedFactor, vType_desiredMaxSpeed * speedFactor, vType_maxSpeed);
 
-- `≥0`: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed.
+- `≥0`: The vehicle is tried to be inserted using the given speed. If that speed is unsafe, departure is delayed. Setting option **--lower-departspeed** allows lowering numerical values when they clash with unavoidable conditions such as upcoming stops, speed limits, or minor links.
 - "`random`": A random speed between 0 and maxDepartSpeed is used, the speed may be adapted to accommodate a leader or intersection ensure a safe distance to the leader vehicle.
 - "`max`": The maxDeparSpeed is used when possible, the speed may be lowered to accommodate a leader vehicle or intersections.
 - "`desired`": The maxDepartSpeed is used. If that speed is unsafe, departure is delayed.
@@ -1237,6 +1242,8 @@ Stops can be children of vehicles, routes, persons or containers.
 | extension          | float(s) or HH:MM:SS | ≥0                                                                                           | \-                 | the maximum time by which to extend the stop duration due to boarding persons and when waiting for expected persons / triggered stopping
 | index              | int, "end", "fit" | 0≤index≤number of stops in the route                                                         | "end"              | Where to insert the stop in the vehicle's list of stops. If an index is given that is larger than the previous number of stops and the route loops over the stop edge multiple times, each increment of the index skips over one occurrence of the stop edge |
 | triggered          | string list              | "person", "container", "join", "true", "false"   | "false"   | List of necessary conditions for ending a stop ([see below](#triggered_stops))                                                                                      |
+| boardingClasses    | string            | list of [vehicle classes](Simulation/VehiclePermissions.md) or `all`                            | `all`              | person classes allowed to board at the stop. An empty list prevents boarding. |
+| unboardingClasses  | string            | list of [vehicle classes](Simulation/VehiclePermissions.md) or `all`                            | `all`              | person classes allowed to leave at the stop. An empty list prevents alighting. |
 | expected           | string            | list of person IDs                                                                           |                    | list of persons that must board the vehicle before it may continue (only takes effect for triggered stops)             |
 | expectedContainers | string            | list of container IDs                                                                        |                    | list of containers that must be loaded onto the vehicle before it may continue (only takes effect for triggered stops) |
 | permitted | string            | list of person and container IDs                                                                        |                    | list of transportables that are permitted to enter the vehicle at this stop |

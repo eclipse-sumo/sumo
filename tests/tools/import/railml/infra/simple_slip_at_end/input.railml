@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="R1" mainDir="none" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="tbR1" pos="0" absPos="1000">
+            <connection id="cR1" ref="cL1"/>
+          </trackBegin>
+          <trackEnd id="teR1" pos="500" absPos="1500"/>
+          <connections>
+            <crossing id="x" pos="0" absPos="1000" type="simpleSwitchCrossing">
+              <connection id="cx1" orientation="incoming" course="left" passable="true" ref="cL2"/>
+              <connection id="cx2" orientation="outgoing" course="right" passable="true" ref="cR2"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+      </track>
+      <track id="L1" mainDir="none" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="tbL1" pos="0" absPos="500"/>
+          <trackEnd id="teL1" pos="500" absPos="1000">
+            <connection id="cL1" ref="cR1"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+      <track id="L2" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tbL2" pos="0" absPos="500"/>
+          <trackEnd id="teL2" pos="500" absPos="1000">
+            <connection id="cL2" ref="cx1"/>
+          </trackEnd>
+        </trackTopology>
+      </track>
+      <track id="R2" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tbR2" pos="0" absPos="1000">
+            <connection id="cR2" ref="cx2"/>
+          </trackBegin>
+          <trackEnd id="teR2" pos="500" absPos="1500"/>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
