@@ -23,6 +23,7 @@ from __future__ import print_function
 from __future__ import absolute_import
 import collections
 import functools
+import math
 import multiprocessing
 import sys
 import xml.etree.ElementTree
@@ -83,9 +84,9 @@ def get_options(cmd_args=None):
         help='Do no reroute to parkingAreas with less than min-capacity')
     parser.add_argument(
         '--distribute', dest='distribute', category="processing",
-        help='Distribute alternatives by distance according to the given weights. 3,1 '
-        + 'means that 75 percent of the alternatives are below the median distance of all'
-        + 'alternatives in range and 25 percent are above the median distance')
+        help='Distribute alternatives by distance using comma-separated nonnegative weights. '
+        + 'At least one weight must be positive. For example, 3,1 assigns 75 percent of the '
+        + 'alternatives below the median distance and 25 percent above it.')
     parser.add_argument(
         '--visible-ids', dest='visible_ids', category="processing", default="",
         help='set list of parkingArea ids as always visible')
@@ -102,15 +103,20 @@ def get_options(cmd_args=None):
 
     options = parser.parse_args(cmd_args)
 
+    if options.processes < 1:
+        parser.error("--processes must be a positive integer")
+
     if options.distribute is not None:
-        dists = options.distribute.split(',')
-        for x in dists:
-            try:
-                x = float(x)
-            except ValueError:
-                print("Value '%s' in option --distribute must be numeric" % x,
-                      file=sys.stderr)
-                sys.exit()
+        try:
+            weights = [float(value) for value in options.distribute.split(',')]
+        except ValueError:
+            parser.error("--distribute requires comma-separated numeric weights")
+        if any(not math.isfinite(weight) or weight < 0 for weight in weights) or not any(weights):
+            parser.error("--distribute requires finite, nonnegative weights with at least one positive value")
+        if not math.isfinite(sum(weights)):
+            largest = max(weights)
+            weights = [weight / largest for weight in weights]
+        options.distribute = weights
 
     options.visible_ids = set(options.visible_ids.split(','))
 
@@ -322,12 +328,8 @@ def generate_rerouters_process(parameters):
     else:
         sequence = parameters['selection']
 
-    distWeights = None
-    distWeightSum = None
-    distThresholds = None
-    if parameters['distribute'] is not None:
-        distWeights = list(map(float, parameters['distribute'].split(',')))
-        distWeightSum = sum(distWeights)
+    distWeights = parameters['distribute']
+    distWeightSum = sum(distWeights) if distWeights is not None else None
 
     for parking_id in sequence:
         parking_a = parameters['all_parking_areas'][parking_id]

@@ -1,0 +1,2 @@
+usage: generateParkingAreaRerouters.py [options]
+generateParkingAreaRerouters.py: error: --distribute requires finite, nonnegative weights with at least one positive value
