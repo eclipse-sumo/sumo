@@ -116,6 +116,24 @@ NLHandler::myStartElement(int element,
             case SUMO_TAG_PHASE:
                 addPhase(attrs);
                 break;
+            case SUMO_TAG_SIGNAL_GROUP: {
+                bool ok = true;
+                const std::string from = attrs.get<std::string>(SUMO_ATTR_FROM, nullptr, ok);
+                const std::string to = attrs.get<std::string>(SUMO_ATTR_TO, nullptr, ok);
+                const int fromLane = attrs.getOpt<int>(SUMO_ATTR_FROM_LANE, nullptr, ok, -1);
+                const int toLane = attrs.getOpt<int>(SUMO_ATTR_TO_LANE, nullptr, ok, -1);
+                const int index = attrs.getOpt<int>(SUMO_ATTR_INDEX, nullptr, ok, -1);
+                if (!myAmParsingTLLogicOrJunction || myJunctionControlBuilder.getActiveSubKey().empty()) {
+                    WRITE_ERROR(TL("A signal group must be defined within a traffic light program."));
+                } else if ((attrs.hasAttribute(SUMO_ATTR_FROM_LANE) && fromLane < 0)
+                           || (attrs.hasAttribute(SUMO_ATTR_TO_LANE) && toLane < 0)
+                           || (attrs.hasAttribute(SUMO_ATTR_INDEX) && index < 0)) {
+                    WRITE_ERROR(TL("Signal group lane indices and state positions must be nonnegative."));
+                } else if (ok) {
+                    myJunctionControlBuilder.addSignalGroup(from, to, fromLane, toLane, index);
+                }
+                break;
+            }
             case SUMO_TAG_CONDITION:
                 addCondition(attrs);
                 break;

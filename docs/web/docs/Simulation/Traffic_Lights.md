@@ -955,6 +955,25 @@ To replace existing signal groups with a 1-to-1 assignment of connections to ind
 
 [netedit](../Netedit/index.md) also supports creation and removal of signal groups using the functions 'Group Signals' and 'Ungroup Signals' in traffic light mode frame.
 
+## Ordering phase states by edge relations
+
+An additional traffic light program can use `<signalGroup>` elements to specify the order of the characters in its phase states. Each relation selects the controlled links from one edge to another. The optional `fromLane` and `toLane` attributes restrict the relation to zero-based lane indices.
+
+```xml
+<additional>
+    <tlLogic id="J" programID="byMovement" type="static" offset="0">
+        <signalGroup from="west_in" to="east_out"/>
+        <signalGroup from="south_in" to="north_out"/>
+        <phase duration="30" state="Gr"/>
+        <phase duration="4" state="yr"/>
+        <phase duration="30" state="rG"/>
+        <phase duration="4" state="ry"/>
+    </tlLogic>
+</additional>
+```
+
+A relation refers to its zero-based declaration position by default. Set `index` explicitly to let multiple relations share one state position. Every controlled link must match a relation, and links that share a network link index must use the same state position. The example gives green to west-to-east traffic first, regardless of the link order in the network. SUMO converts the states to network link order when it loads the additional program. TraCI and settings that refer to link indices still use the network link order.
+
 # Defining Program Switch Times and Procedure
 
 In practice, a tls often uses different programs during a day and maybe

@@ -1,0 +1,12 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <timedEvent dest="tls_state_switch.xml" source="center" type="SaveTLSSwitchStates"/>
+    <tlLogic id="center" programID="laneOrder" type="static" offset="0">
+        <signalGroup from="west_in" to="east_out" fromLane="1" toLane="1"/>
+        <signalGroup from="south_in" to="north_out"/>
+        <signalGroup from="west_in" to="east_out" fromLane="0" toLane="0"/>
+        <phase duration="2" state="Grg"/>
+        <phase duration="2" state="yry"/>
+        <phase duration="2" state="rGr"/>
+        <phase duration="2" state="ryr"/>
+    </tlLogic>
+</additional>

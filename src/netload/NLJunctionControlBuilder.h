@@ -166,6 +166,9 @@ public:
      */
     void addPhase(MSPhaseDefinition* phase);
 
+    /// @brief Associates a phase state position with an edge or lane relation
+    void addSignalGroup(const std::string& from, const std::string& to, int fromLane, int toLane, int index);
+
     /** @brief Adds a condition to the currently built traffic lights logic
      *
      * @param[in] id the condition id
@@ -390,6 +393,18 @@ private:
 
     /** @brief invalidated assignment operator */
     NLJunctionControlBuilder& operator=(const NLJunctionControlBuilder& s);
+
+    /// @brief Convert the movement-ordered states to the loaded controller's link order
+    void remapSignalGroups();
+
+    struct SignalGroup {
+        std::string from;
+        std::string to;
+        int fromLane;
+        int toLane;
+        int index;
+    };
+    std::vector<SignalGroup> myActiveSignalGroups;
 
     static const int NO_REQUEST_SIZE;
 
