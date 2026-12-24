@@ -1,0 +1,22 @@
+
+
+
+---
+
+* loading VISSIM net:
+	 data/vissim.inpx
+
+---
+
+* loading SUMO net:
+	 input_net.net.xml
+from: 1to: 3
+from: 1to: 3
+from: 1to: 4
+from: 2to: 3
+from: 2to: 4
+
+---
+
+* loading signal file:
+	 data/sc1.sig

@@ -1,0 +1,8 @@
+# Signal heads on incoming VISSIM links with cycle wrap-around phase splitting
+normal_links
+
+# Signal heads on VISSIM connector links with flashing-green and off states
+connector_links
+
+# Load XML configuration with multiple signal programs and WAUT startProg selection
+config_file

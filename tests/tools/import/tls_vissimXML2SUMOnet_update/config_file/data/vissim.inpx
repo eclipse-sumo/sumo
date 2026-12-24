@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<network version="100">
+    <links>
+        <link no="1" name="west_in"/>
+        <link no="2" name="south_in"/>
+        <link no="3" name="east_out"/>
+        <link no="4" name="north_out"/>
+    </links>
+    <signalControllers>
+        <signalController no="1" progNo="2" supplyFile2="sc1.sig">
+            <signalGroups>
+                <signalGroup no="2" name="south"/>
+                <signalGroup no="1" name="west"/>
+            </signalGroups>
+        </signalController>
+    </signalControllers>
+    <signalHeads>
+        <signalHead no="1" sg="1 1" lane="1 1"/>
+        <signalHead no="2" sg="1 1" lane="1 2"/>
+        <signalHead no="3" sg="1 2" lane="2 1"/>
+    </signalHeads>
+</network>
