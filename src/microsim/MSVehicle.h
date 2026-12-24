@@ -1860,6 +1860,9 @@ protected:
     /// @brief try joining the given vehicle to the front of this one (to resolve joinTriggered)
     bool joinTrainPartFront(MSVehicle* veh);
 
+    /// @brief adapt singular vehicle type properties when joining another train part
+    void adaptTypeOnJoin(const MSVehicleType& otherType);
+
     /// @brief optionally return an upper bound on speed to stay within the schedule
     double slowDownForSchedule(double vMinComfortable) const;
 

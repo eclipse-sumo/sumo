@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T02:43:01.113554+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <railsignal-block-output value="railsignal_blocks.xml"/>
+        <stop-output value="stopinfos.xml"/>
+    </output>
+
+    <processing>
+        <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <emissions>
+        <device.emissions.probability value="1"/>
+    </emissions>
+
+</sumoConfiguration>
+-->
+
+<stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="t0" type="splitTrain" lane="a_0" pos="258.37" parking="0" started="45.00" ended="55.00" delay="35.00" busStop="A" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="t1" type="splitTrain" lane="d_0" pos="222.81" parking="0" started="134.00" ended="144.00" delay="104.00" busStop="D" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="1" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="t0" type="splitTrain" lane="b_0" pos="150.00" parking="0" started="107.00" ended="228.00" delay="168.00" busStop="B" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="t1" type="splitTrain@t1" lane="b_0" pos="150.00" parking="0" started="198.00" ended="233.00" delay="173.00" busStop="B" initialPersons="1" loadedPersons="1" unloadedPersons="0" initialContainers="1" loadedContainers="1" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="t1" type="splitTrain@t1" lane="c_0" pos="338.22" parking="0" started="301.00" ended="311.00" delay="221.00" busStop="C" initialPersons="2" loadedPersons="0" unloadedPersons="2" initialContainers="2" loadedContainers="0" unloadedContainers="2" blockedDuration="0.00"/>
+</stops>
