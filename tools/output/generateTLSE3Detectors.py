@@ -21,7 +21,6 @@ from __future__ import absolute_import
 from __future__ import print_function
 
 import logging
-import optparse
 import os
 import sys
 
@@ -30,73 +29,31 @@ import sumolib  # noqa
 
 
 def getOptions():
-    option_parser = optparse.OptionParser()
-    option_parser.add_option("-n", "--net-file",
-                             dest="net_file",
-                             help="Network file to work with. Mandatory.",
-                             type="string")
-    option_parser.add_option("-j", "--junction-ids",
-                             dest="junctionIDs",
-                             help="List of junctions that shall receive detectors (comma separated)",
-                             type="string")
-    option_parser.add_option("-l", "--detector-length",
-                             dest="requested_detector_length",
-                             help="Length of the detector in meters "
-                             "(-1 for maximal length).",
-                             type="int",
-                             default=250)
-    option_parser.add_option("-d", "--distance-to-TLS",
-                             dest="requested_distance_to_tls",
-                             help="Distance of the detector to the traffic "
-                             "light in meters. Defaults to 0.1m.",
-                             type="float",
-                             default=.1)
-    option_parser.add_option("-f", "--frequency",
-                             dest="frequency",
-                             help="Detector's frequency. Defaults to 60.",
-                             type="int",
-                             default=60)
-    option_parser.add_option("-o", "--output",
-                             dest="output",
-                             help="The name of the file to write the detector "
-                             "definitions into. Defaults to e3.add.xml.",
-                             type="string",
-                             default="e3.add.xml")
-    option_parser.add_option("--prefix",
-                             dest="prefix",
-                             help="Prefix for generated detectors",
-                             type="string",
-                             default="e3_")
-    option_parser.add_option("-r", "--results-file",
-                             dest="results",
-                             help="The name of the file the detectors write "
-                             "their output into. Defaults to e3output.xml.",
-                             type="string",
-                             default="e3output.xml")
-    option_parser.add_option("--min-pos",
-                             dest="minPos",
-                             help="minimum position of entry detectors light in meters. Defaults to 0.1m.",
-                             type="float",
-                             default=.1)
-
-    option_parser.add_option(
-        "--interior", action="store_true",
-        default=False, help="Extend measurement area to the junction interior")
-    option_parser.add_option(
-        "--joined", action="store_true",
-        default=False, help="Create one e3Detector per junction")
-    option_parser.add_option(
-        "--follow-turnaround", dest="followTurnaround", action="store_true",
-        default=False, help="Extend entry detectors past turn-around connections")
-    option_parser.set_usage("generateTLSE3Detectors.py -n example.net.xml "
-                            "-l 250 -d .1 -f 60")
-
-    (options, args) = option_parser.parse_args()
-    if not options.net_file:
-        print("Missing arguments")
-        option_parser.print_help()
-        exit()
-    return options
+    option_parser = sumolib.options.ArgumentParser(description="Generate E3 detectors at traffic lights")
+    option_parser.add_argument("-n", "--net-file", category="input", type=option_parser.net_file,
+                               required=True, fix_path=True, help="Network file to work with")
+    option_parser.add_argument("-j", "--junction-ids", dest="junctionIDs", category="input",
+                               help="List of junctions that shall receive detectors (comma separated)")
+    option_parser.add_argument("-l", "--detector-length", dest="requested_detector_length",
+                               type=int, default=250, help="Length of the detector in meters (-1 for maximal length)")
+    option_parser.add_argument("-d", "--distance-to-TLS", dest="requested_distance_to_tls",
+                               type=float, default=.1, help="Distance of the detector to the traffic light in meters")
+    option_parser.add_argument("-f", "--frequency", type=int, default=60,
+                               help="Detector reporting interval in seconds")
+    option_parser.add_argument("-o", "--output", category="output", type=option_parser.additional_file,
+                               default="e3.add.xml", fix_path=True, help="File to write the detector definitions")
+    option_parser.add_argument("--prefix", default="e3_", help="Prefix for generated detectors")
+    option_parser.add_argument("-r", "--results-file", dest="results", type=option_parser.file,
+                               default="e3output.xml", help="Simulation output filename to put in the detector definitions")
+    option_parser.add_argument("--min-pos", dest="minPos", type=float, default=.1,
+                               help="Minimum position of entry detectors in meters")
+    option_parser.add_argument("--interior", action="store_true", default=False,
+                               help="Extend measurement area to the junction interior")
+    option_parser.add_argument("--joined", action="store_true", default=False,
+                               help="Create one e3Detector per junction")
+    option_parser.add_argument("--follow-turnaround", dest="followTurnaround", action="store_true", default=False,
+                               help="Extend entry detectors past turn-around connections")
+    return option_parser.parse_args()
 
 
 def writeEntryExit(options, edge, detector_xml, writeExit=True):
