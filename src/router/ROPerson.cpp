@@ -394,8 +394,8 @@ ROPerson::computeIntermodal(SUMOTime time, const RORouterProvider& provider,
                     route->setProbability(1);
                     veh->getRouteDefinition()->addLoadedAlternative(route);
                     carUsed = true;
-                } else if (resultItems.empty()) {
-                    // if this is the first plan item the initial taxi waiting time wasn't added yet
+                } else if (resultItems.empty() && !item.hasTaxiPickupDelay) {
+                    // A direct taxi route may have no pickup connection.
                     const double taxiWait = STEPS2TIME(string2time(OptionsCont::getOptions().getString("persontrip.taxi.waiting-time")));
                     cost += taxiWait;
                 }
