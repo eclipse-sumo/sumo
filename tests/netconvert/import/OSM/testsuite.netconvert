@@ -145,3 +145,6 @@ oneway_reverse_lanes
 
 # --construction-date filtering of OSM construction ways and stop nodes (#8555)
 construction_date
+
+# Apply restrictions across a connector when its junctions are joined.
+joined_turn_restrictions
