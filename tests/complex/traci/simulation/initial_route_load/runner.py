@@ -26,9 +26,8 @@ import sumolib  # noqa
 import traci  # noqa
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "three_split.net.xml")
 for begin, after_next_load in ((0, 31), (15, 41)):
-    traci.start([sumolib.checkBinary("sumo"), "--net-file", net,
+    traci.start([sumolib.checkBinary("sumo"), "--net-file", "input_net.net.xml",
                  "--route-files", "input_routes.rou.xml", "--route-steps", "20",
                  "--begin", str(begin), "--no-step-log", "--no-duration-log"] + sys.argv[1:])
     print("begin", begin, "initial routes", traci.route.getIDList())
