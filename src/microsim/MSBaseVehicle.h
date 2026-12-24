@@ -1179,6 +1179,11 @@ private:
             return myList->erase(position);
         }
 
+        List::iterator erase(List::const_iterator first, List::const_iterator last) {
+            // an unallocated list only has the empty range
+            return myList ? myList->erase(first, last) : List::iterator();
+        }
+
         void pop_front() {
             myList->pop_front();
         }
