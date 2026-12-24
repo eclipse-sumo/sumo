@@ -31,3 +31,6 @@ water_incomplete
 # see #18671
 # 
 highway_traffic_sign
+
+# OSM node tags select POI icons (#13720)
+poi_icons
