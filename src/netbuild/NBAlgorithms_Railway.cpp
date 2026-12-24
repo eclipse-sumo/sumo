@@ -104,9 +104,51 @@ NBRailwayTopologyAnalyzer::Track::getViaSuccessors(SUMOVehicleClass svc, bool /*
 // ---------------------------------------------------------------------------
 // NBRailwayTopologyAnalyzer methods
 // ---------------------------------------------------------------------------
+static bool
+isCloseToReverseShape(const PositionVector& shape, const PositionVector& reverse) {
+    const double length = shape.length();
+    const double reverseLength = reverse.length();
+    if (length <= POSITION_EPS || reverseLength <= POSITION_EPS) {
+        return false;
+    }
+    // Compare positions at the same fraction of the track length in both directions.
+    constexpr double MAX_TRACK_SEPARATION = 0.5;
+    double offset = 0;
+    const Position* previous = &shape.front();
+    for (const Position& point : shape) {
+        offset += previous->distanceTo(point);
+        const double reverseOffset = MAX2(0.0, 1.0 - offset / length) * reverseLength;
+        if (point.distanceTo(reverse.positionAtOffset(reverseOffset)) > MAX_TRACK_SEPARATION) {
+            return false;
+        }
+        previous = &point;
+    }
+    return true;
+}
+
+
 void
 NBRailwayTopologyAnalyzer::analyzeTopology(NBEdgeCont& ec) {
     getBrokenRailNodes(ec, true);
+    const auto isUnpairedRail = [](const NBEdge* edge) {
+        return isRailway(edge->getPermissions())
+               && edge->getLaneSpreadFunction() == LaneSpreadFunction::CENTER
+               && edge->getBidiEdge() == nullptr;
+    };
+    for (const NBEdge* edge : ec.getAllEdges()) {
+        if (!isUnpairedRail(edge)) {
+            continue;
+        }
+        for (const NBEdge* reverse : edge->getToNode()->getOutgoingEdges()) {
+            if (edge->getID() < reverse->getID() && reverse->getToNode() == edge->getFromNode()
+                    && isUnpairedRail(reverse)
+                    && isCloseToReverseShape(edge->getGeometry(), reverse->getGeometry())
+                    && isCloseToReverseShape(reverse->getGeometry(), edge->getGeometry())) {
+                WRITE_WARNINGF(TL("Rail edges '%' and '%' have nearly matching geometry and lack bidirectional pairing."),
+                               edge->getID(), reverse->getID());
+            }
+        }
+    }
 }
 
 

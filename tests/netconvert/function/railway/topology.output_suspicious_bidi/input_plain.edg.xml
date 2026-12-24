@@ -1,0 +1,12 @@
+<edges>
+    <edge id="nearForward" from="a" to="b" allow="rail" spreadType="center"/>
+    <edge id="nearReverse" from="b" to="a" allow="rail" spreadType="center" shape="100,0 70,0.1 30,0.2 0,0"/>
+    <edge id="exactForward" from="c" to="d" allow="rail" spreadType="center"/>
+    <edge id="exactReverse" from="d" to="c" allow="rail" spreadType="center"/>
+    <edge id="separateForward" from="e" to="f" allow="rail" spreadType="center" shape="0,200 25,202 75,202 100,200"/>
+    <edge id="separateReverse" from="f" to="e" allow="rail" spreadType="center" shape="100,200 75,198 25,198 0,200"/>
+    <edge id="roadForward" from="g" to="h" allow="passenger" spreadType="center"/>
+    <edge id="roadReverse" from="h" to="g" allow="passenger" spreadType="center" shape="100,300 50,300.2 0,300"/>
+    <edge id="gradeForward" from="i" to="j" allow="rail" spreadType="center"/>
+    <edge id="gradeReverse" from="j" to="i" allow="rail" spreadType="center" shape="100,400,0 50,400,3 0,400,0"/>
+</edges>
