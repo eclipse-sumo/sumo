@@ -16,7 +16,6 @@
 # @date    2026-11-26
 
 import os
-import subprocess
 import sys
 
 if "SUMO_HOME" in os.environ:
@@ -36,11 +35,6 @@ def check_reroutes(expected, subscribed=False):
         assert results[variables.VAR_REROUTED_VEHICLES_NUMBER] == len(expected)
 
 
-subprocess.check_call([
-    sumolib.checkBinary("netconvert"),
-    "-n", "input_nodes.nod.xml", "-e", "input_edges.edg.xml",
-    "-o", "input_net.net.xml",
-], stdout=subprocess.DEVNULL)
 traci.start([
     sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-r", "input_routes.rou.xml",
     "--no-step-log", "--no-duration-log",
