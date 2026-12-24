@@ -1,0 +1,5 @@
+[collate_file]
+detectors:e3.add.xml.gz
+
+[collate_script]
+detectors:$SUMO_HOME/tests/unzip.py

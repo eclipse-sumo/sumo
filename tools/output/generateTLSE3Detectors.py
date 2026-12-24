@@ -172,8 +172,7 @@ if __name__ == "__main__":
                 writeEntryExit(options, edge, detector_xml)
                 generated_detectors += 1
 
-    detector_file = open(options.output, 'w')
-    detector_file.write(detectors_xml.toXML())
-    detector_file.close()
+    with sumolib.openz(os.path.abspath(options.output), 'w') as detector_file:
+        detector_file.write(detectors_xml.toXML())
 
     logging.info("%d e3 detectors generated!" % (generated_detectors))
