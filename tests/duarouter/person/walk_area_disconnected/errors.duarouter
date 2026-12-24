@@ -1,0 +1,2 @@
+Warning: Invalid walk route for person 'disconnected' (edge 'SC' is not connected to edge 'CW').
+Warning: Invalid walk route for person 'disconnected_reverse' (edge 'CW' is not connected to edge 'SC').

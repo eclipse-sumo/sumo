@@ -1,0 +1,14 @@
+<routes>
+    <person id="disconnected" depart="0" departPos="-10">
+        <walk edges="SC CW" arrivalPos="10"/>
+    </person>
+    <person id="disconnected_reverse" depart="0">
+        <walk edges="CW SC" arrivalPos="10"/>
+    </person>
+    <person id="connected" depart="0" departPos="-10">
+        <walk edges="SC CE" arrivalPos="10"/>
+    </person>
+    <person id="connected_reverse" depart="0">
+        <walk edges="CE SC" arrivalPos="10"/>
+    </person>
+</routes>
