@@ -109,7 +109,7 @@
         <device id="tripinfo_v.1" state="0/1to1/1_0 0.000000 9.383000 394.900000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="PWagner2009" state="0"/>
     </vehicle>
-    <vehicle id="v.2" depart="4.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="1.010400" state="2256 4000 1 5.100000 0 5.586342 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="3.335604 398.335604 5.144495" speed="5.144495 2.717401" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+    <vehicle id="v.2" depart="4.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="1.010400" state="2256 4000 1 5.100000 0 5.586342 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="3.335604 398.335604 5.144495" speed="5.144495 2.717401" angle="90.000000" posLat="0.000000" waitingTime="100000 0" furtherLanes="0/1to1/1_0" furtherLanesPosLat="0.000000" lcStateBase="0.000000" lcState2="0 0 0 0 0">
         <device id="tripinfo_v.2" state="0/1to1/1_0 0.000000 9.991500 394.900000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="PWagner2009" state="2.42709"/>
     </vehicle>

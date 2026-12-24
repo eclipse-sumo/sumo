@@ -1945,6 +1945,9 @@ protected:
 
     bool myHaveToWaitOnNextLink;
 
+    /// @brief Further lanes decoded from a snapshot, awaiting lane insertion.
+    bool myHasSavedFurtherLanes = false;
+
     /// @brief the angle in radians (@todo consider moving this into myState)
     double myAngle;
     /// @brief the angle in radians before lane changing

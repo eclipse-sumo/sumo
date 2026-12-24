@@ -942,7 +942,7 @@
         <device id="vehroute_v.183" state="0 0.00 12.25 5.10 -1.00 1 !NULL 183000 !v device.rerouting -1 0 0"/>
         <device id="routing_v.183" state="50000 467000"/>
     </vehicle>
-    <vehicle id="v.184" depart="184.00" departSpeed="avg" route="!v.184!var#2" distance="1200.00 2" speedFactor="0.9418" reroute="1" state="262320 369000 6 5.10 0 38.60 499000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="0.74 195.74 12.42" speed="12.42 12.92" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="v.184" depart="184.00" departSpeed="avg" route="!v.184!var#2" distance="1200.00 2" speedFactor="0.9418" reroute="1" state="262320 369000 6 5.10 0 38.60 499000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="0.74 195.74 12.42" speed="12.42 12.92" angle="0.00" posLat="0.00" waitingTime="100000 0" furtherLanes="E1E2_0" furtherLanesPosLat="0.00" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_v.184" state="0 0.00 12.23 5.10 -1.00 2 !NULL 184000 !v device.rerouting -1 0 0 A0A1 369000 !v.184!var#1 device.rerouting 0 0 1"/>
         <device id="routing_v.184" state="50000 469000"/>
     </vehicle>
@@ -1070,7 +1070,7 @@
         <device id="vehroute_v.215" state="0 0.00 6.19 5.10 -1.00 2 !NULL 215000 !v device.rerouting -1 0 0 A0A1 434000 !v.215!var#1 device.rerouting 0 0 1"/>
         <device id="routing_v.215" state="0 215000"/>
     </vehicle>
-    <vehicle id="v.216" depart="216.00" departSpeed="avg" route="!v.216!var#2" distance="400.00 2" speedFactor="0.9690" reroute="1" state="262320 437000 2 5.10 0 32.47 499000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="2.54 197.54 6.94" speed="6.94 5.45" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="v.216" depart="216.00" departSpeed="avg" route="!v.216!var#2" distance="400.00 2" speedFactor="0.9690" reroute="1" state="262320 437000 2 5.10 0 32.47 499000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="2.54 197.54 6.94" speed="6.94 5.45" angle="90.00" posLat="0.00" waitingTime="100000 0" furtherLanes="A1B1_0" furtherLanesPosLat="0.00" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_v.216" state="0 0.00 6.67 5.10 -1.00 2 !NULL 216000 !v device.rerouting -1 0 0 A0A1 437000 !v.216!var#1 device.rerouting 0 0 1"/>
         <device id="routing_v.216" state="50000 487000"/>
     </vehicle>

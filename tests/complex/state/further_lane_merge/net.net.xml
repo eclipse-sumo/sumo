@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T18:28:51.730949+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="net.nod.xml"/>
+        <edge-files value="net.edg.xml"/>
+        <connection-files value="net.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,230.00,30.00" origBoundary="0.00,0.00,230.00,30.00" projParameter="!"/>
+
+    <edge id="in" from="a" to="b" priority="-1">
+        <lane id="in_0" index="0" speed="15.00" length="100.00" shape="0.00,-4.80 96.00,-4.80"/>
+        <lane id="in_1" index="1" speed="15.00" length="100.00" shape="0.00,-1.60 96.00,-1.60"/>
+    </edge>
+    <edge id="out" from="b" to="c" priority="-1">
+        <lane id="out_0" index="0" speed="15.00" length="133.42" shape="104.26,-0.66 230.36,28.44"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="b" type="priority" x="100.00" y="0.00" incLanes="in_0 in_1" intLanes="" shape="103.90,0.90 104.62,-2.22 102.69,-2.90 101.37,-3.78 100.35,-4.71 99.33,-5.56 97.98,-6.17 96.00,-6.40 96.00,0.00 98.95,0.03 99.99,0.11 101.01,0.27 102.24,0.52">
+        <request index="0" response="10" foes="10"/>
+        <request index="1" response="00" foes="01"/>
+    </junction>
+    <junction id="c" type="dead_end" x="230.00" y="30.00" incLanes="out_0" intLanes="" shape="230.72,26.88 230.00,30.00"/>
+
+    <connection from="in" to="out" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from="in" to="out" fromLane="1" toLane="0" keepClear="0" dir="s" state="M"/>
+
+</net>

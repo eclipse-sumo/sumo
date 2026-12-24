@@ -86,6 +86,8 @@ state and must be loaded from input files. When loading vehicles from an
 input file that are already present in the simulation state, these
 vehicles are automatically ignored and loading proceeds without errors.
 
+Microscopic checkpoints record the lanes still occupied by the rear of a vehicle and its lateral position on each of those lanes. Older checkpoints reconstruct this lane history from the route and network when loaded.
+
 # Random number generators (RNG)
 By default, the state of the [random number generators](Randomness.md) is not saved. Thus,
 simulations will behave differently from the original after being reloaded from a state.
