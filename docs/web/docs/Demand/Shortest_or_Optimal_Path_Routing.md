@@ -68,6 +68,13 @@ Trips and flows may use the attributes `fromJunction`, `toJunction`, and `viaJun
 Since version 1.2 duarouter supports mapping positions to roads using attributes that end with 'XY' or 'LonLat'. The latter only works in networks that are geo-referenced. The maximum distance for map-matching can be configured using option **--mapmatch.distance** (since version 1.5)
 
 By setting the option **--mapmatch.junctions**, positions are mapped to junctions instead of edges. The routes are then [computed between junctions](#routing_between_junctions).
+
+By default, only the edge is taken from a matched position and `departPos` and `arrivalPos` keep their default values. With option **--mapmatch.edgepos**, a `trip` or `flow` departs at the position on its first edge that is nearest to `fromXY` / `fromLonLat`. Likewise, it arrives at the position on its last edge that is nearest to `toXY` / `toLonLat`. The attributes `departPos` and `arrivalPos` of the `trip` or `flow` itself take precedence. The matched positions replace the values that are defined in the `vType`. They also replace the options **--departpos** and **--arrivalpos** unless option **--defaults-override** is set.
+
+With this option, the route must contain a loop if both positions are matched to the same edge and the destination lies upstream of the origin. The same applies to a stop that lies upstream of the origin on the first edge or downstream of the destination on the last edge. An error is reported if the network does not permit such a loop.
+
+Persons are not affected by **--mapmatch.edgepos**. The option cannot be combined with **--mapmatch.junctions** and has no effect on positions that are matched to a TAZ with **--mapmatch.taz**.
+
 While it is possible to match detailed routes by using attribute `viaXY` or `viaLonLat`, this requires rather precise coordinates to work. To handle ambiguity/noise in the data it is better to use a [matching algorithm that considers the whole route when matching individual positions](../Tools/Routes.md#tracemapperpy).
 
 !!! note

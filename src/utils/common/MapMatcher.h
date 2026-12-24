@@ -45,8 +45,13 @@ template<class E, class L, class N>
 class MapMatcher {
 
 public:
+    /** @brief Matches the given positions to edges (or junction / taz sources and sinks)
+     * @param[out] edgePos If given, receives the position on the edge which is nearest to the
+     *  first (isFrom) or last given position. Remains unchanged when matching to junctions or taz.
+     */
     void parseGeoEdges(const PositionVector& positions, bool geo, SUMOVehicleClass vClass,
-                       std::vector<const E*>& into, const std::string& rid, bool isFrom, bool& ok, bool forceEdge = false) {
+                       std::vector<const E*>& into, const std::string& rid, bool isFrom, bool& ok, bool forceEdge = false,
+                       double* edgePos = nullptr) {
         if (geo && !GeoConvHelper::getFinal().usingGeoProjection()) {
             WRITE_ERROR(TL("Cannot convert geo-positions because the network has no geo-reference"));
             ok = false;
@@ -86,6 +91,17 @@ public:
                     // handle multiple via locations on the same edge without loops
                     if (positions.size() == 1 || into.empty() || into.back() != bestEdge) {
                         into.push_back(bestEdge);
+                    }
+                    if (edgePos != nullptr) {
+                        // the edge length may differ from the length of its geometry
+                        const PositionVector& shape = bestEdge->getLanes()[0]->getShape();
+                        const double relPos = shape.nearest_offset_to_point2D(pos, false) / shape.length2D();
+                        // use the lower bound of stop positions to obtain the same value for trips and stops
+                        *edgePos = MAX2(relPos * bestEdge->getLength(), POSITION_EPS);
+                        if (isFrom) {
+                            // the vehicle departs at the first position
+                            edgePos = nullptr;
+                        }
                     }
                 }
             }
