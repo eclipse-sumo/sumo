@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Adapted from the historical DLR-TS/sumo-scenarios Acosta scenario.
+Source: https://github.com/DLR-TS/sumo-scenarios/tree/ebdb9933ef1fc3443c9ff03e792b267a840a8b9e/bologna/acosta
+SPDX-License-Identifier: EPL-2.0
+-->
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.3" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+  <location netOffset="-683542.41,-4928877.56" convBoundary="0.00,0.00,1817.58,1350.19" origBoundary="-346.830000,0.000000,1817.580000,2148.550000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs" />
+  <edge id=":27_3" function="internal">
+    <lane id=":27_3_0" index="0" speed="6.63" length="12.54" shape="1574.24,565.05 1573.53,569.61 1573.94,572.68 1575.46,574.26 1578.09,574.36" />
+  </edge>
+  <edge id=":27_4" function="internal">
+    <lane id=":27_4_0" index="0" speed="13.89" length="32.19" shape="1574.24,565.05 1567.15,596.51" />
+    <lane id=":27_4_1" index="1" speed="13.89" length="32.19" shape="1571.13,564.28 1564.06,595.69" />
+    <lane id=":27_4_2" index="2" speed="13.89" length="32.19" shape="1568.02,563.51 1560.97,594.87" />
+  </edge>
+  <edge id="134" from="27" to="26" priority="-1" shape="1573.40,576.94 1597.26,572.13">
+    <lane id="134_0" index="0" speed="13.89" length="11.31" shape="1578.09,574.36 1589.17,572.13" />
+  </edge>
+  <edge id="201" from="27" to="1c" priority="-1" spreadType="center" shape="1564.06,595.69 1525.19,741.63 1508.38,808.94 1504.51,825.41">
+    <lane id="201_0" index="0" speed="13.89" length="231.37" shape="1567.15,596.51 1528.29,742.43 1511.49,809.69 1508.99,820.34" />
+    <lane id="201_1" index="1" speed="13.89" length="231.37" shape="1564.06,595.69 1525.19,741.63 1508.38,808.94 1505.87,819.61" />
+    <lane id="201_2" index="2" speed="13.89" length="231.37" shape="1560.97,594.87 1522.09,740.83 1505.27,808.19 1502.76,818.88" />
+  </edge>
+  <edge id="43[1]" from="34" to="27" priority="-1" shape="1585.10,484.84 1567.23,559.94">
+    <lane id="43[1]_0" index="0" speed="13.89" length="80.52" shape="1592.88,486.69 1574.24,565.05" />
+    <lane id="43[1]_1" index="1" speed="13.89" length="80.52" shape="1589.77,485.95 1571.13,564.28" />
+    <lane id="43[1]_2" index="2" speed="13.89" length="80.52" shape="1586.66,485.21 1568.02,563.51" />
+  </edge>
+  <junction id="27" type="priority" x="1573.69" y="569.00" incLanes="43[1]_0 43[1]_1 43[1]_2" intLanes=":27_3_0 :27_4_0 :27_4_1 :27_4_2" shape="1580.33,585.47 1577.77,572.79 1575.81,572.33 1575.32,571.35 1575.15,569.87 1575.31,567.90 1575.79,565.43 1550.87,559.27 1549.33,561.59 1547.89,562.55 1545.99,563.38 1543.65,564.07 1540.86,564.63 1543.01,577.39 1544.81,578.52 1545.09,580.27 1544.96,582.79 1544.42,586.11 1543.47,590.21 1568.70,596.93 1569.73,593.96 1571.12,591.42 1572.87,589.30 1574.99,587.60 1577.48,586.33">
+    <request index="0" response="0000" foes="0000" cont="0" />
+    <request index="1" response="0000" foes="0000" cont="0" />
+    <request index="2" response="0000" foes="0000" cont="0" />
+    <request index="3" response="0000" foes="0000" cont="0" />
+  </junction>
+  <junction id="1c" type="dead_end" x="1504.51" y="825.41" incLanes="201_0 201_1 201_2" intLanes="" shape="1513.08,828.39 1513.58,825.23 1511.49,824.45 1510.85,823.79 1510.48,822.94 1510.38,821.92 1510.55,820.71 1501.20,818.51 1499.96,821.51 1499.03,822.57 1497.91,823.33 1496.58,823.80 1495.05,823.98 1495.11,827.18 1497.22,827.57 1497.86,828.09 1498.22,828.84 1498.30,829.80 1498.11,830.98 1507.40,833.39 1508.68,830.31 1509.55,829.31 1510.58,828.65 1511.75,828.34" />
+  <junction id="26" type="dead_end" x="1602.33" y="570.96" incLanes="134_0" intLanes="" shape="1608.08,572.78 1606.48,566.59 1588.84,570.56 1591.51,583.09 1593.58,583.06 1594.22,583.44 1594.59,584.08 1594.70,584.99 1594.54,586.16 1601.11,587.63 1602.16,583.37 1603.26,579.83 1604.40,576.99 1605.58,574.88 1606.81,573.47" />
+  <junction id="34" type="dead_end" x="1579.38" y="473.19" incLanes="" intLanes="" shape="1598.85,469.29 1574.78,463.28 1573.68,465.87 1572.91,466.66 1571.99,467.12 1570.93,467.25 1569.72,467.05 1567.93,473.19 1569.93,474.60 1570.46,475.79 1570.67,477.30 1570.57,479.13 1570.16,481.28 1594.44,487.06" />
+  <connection from="43[1]" to="134" fromLane="0" toLane="0" via=":27_3_0" dir="r" state="M" />
+  <connection from="43[1]" to="201" fromLane="0" toLane="0" via=":27_4_0" dir="s" state="M" />
+  <connection from="43[1]" to="201" fromLane="1" toLane="1" via=":27_4_1" dir="s" state="M" />
+  <connection from="43[1]" to="201" fromLane="2" toLane="2" via=":27_4_2" dir="s" state="M" />
+  <connection from=":27_3" to="134" fromLane="0" toLane="0" dir="r" state="M" />
+  <connection from=":27_4" to="201" fromLane="0" toLane="0" dir="s" state="M" />
+  <connection from=":27_4" to="201" fromLane="1" toLane="1" dir="s" state="M" />
+  <connection from=":27_4" to="201" fromLane="2" toLane="2" dir="s" state="M" />
+</net>

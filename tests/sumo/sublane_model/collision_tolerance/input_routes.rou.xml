@@ -1,0 +1,10 @@
+<routes>
+    <vType id="car" width="1.2" length="4.5" minGap="0" sigma="0" speedFactor="1" latAlignment="arbitrary"/>
+    <route id="r0" edges="beg"/>
+    <vehicle id="boundaryFollower" type="car" route="r0" depart="0" departLane="0" departPos="20" departPosLat="-0.6" insertionChecks="none"/>
+    <vehicle id="boundaryLeader" type="car" route="r0" depart="0" departLane="0" departPos="21" departPosLat="0.599" insertionChecks="none"/>
+    <vehicle id="overlapFollower" type="car" route="r0" depart="0" departLane="0" departPos="100" departPosLat="-0.6" insertionChecks="none"/>
+    <vehicle id="overlapLeader" type="car" route="r0" depart="0" departLane="0" departPos="101" departPosLat="0.598" insertionChecks="none"/>
+    <vehicle id="separatedFollower" type="car" route="r0" depart="0" departLane="0" departPos="140" departPosLat="-0.6" insertionChecks="none"/>
+    <vehicle id="separatedLeader" type="car" route="r0" depart="0" departLane="0" departPos="141" departPosLat="0.601" insertionChecks="none"/>
+</routes>
