@@ -77,9 +77,9 @@ The values without a tick in the "On" column need to be [enabled explicitly](#fu
 | delay        | s                 |    |     | The difference between estimated and scheduled departure time at the next stop                              |
 | segment | m                      |    |  x  | The [segment index within the current edge](../Meso.md#longitudinal_model)                                  |
 | queue | m                        |    |  x  | The [queue index within the current edge](../Meso.md#longitudinal_model)                                    |
-| entryTime | m                    |    |  x  | The time at which the vehicle entered the current segment                                                   |
-| eventTime | m                    |    |  x  | The earliest time at which the vehicle can leave the current segment                                        |
-| blockTime | m                    |    |  x  | The time at which the vehicle was blocked from leaving the current segment (or -1 if not blocked)           |
+| entryTime | s                    |    |  x  | The time at which the vehicle entered the current segment                                                   |
+| eventTime | s                    |    |  x  | The earliest time at which the vehicle can leave the current segment                                        |
+| blockTime | s                    |    |  x  | The time at which the vehicle was blocked from leaving the current segment (or -1 if not blocked)           |
 | tag | string                     |    |     | Whether a vehicle, container or person is being written (mainly useful for tabular output)                  |
 
 ### Emission Attributes
