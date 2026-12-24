@@ -22,6 +22,7 @@
 #include <config.h>
 
 #include "Command_SaveTLCoupledLaneDet.h"
+#include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/MSEventControl.h>
@@ -49,6 +50,9 @@ Command_SaveTLCoupledLaneDet::~Command_SaveTLCoupledLaneDet() {
 
 void
 Command_SaveTLCoupledLaneDet::execute() {
+    if (MSGlobals::gClearState) {
+        return;
+    }
     if (myLink->getState() == myLastState && myHadOne) {
         return;
     }

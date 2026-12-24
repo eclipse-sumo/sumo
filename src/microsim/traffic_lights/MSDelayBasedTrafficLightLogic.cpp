@@ -23,6 +23,8 @@
 #include <vector>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/StringUtils.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <microsim/actions/Command_SaveTLCoupledDet.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
 #include <microsim/output/MSDetectorControl.h>
@@ -74,6 +76,8 @@ MSDelayBasedTrafficLightLogic::MSDelayBasedTrafficLightLogic(MSTLLogicControl& t
 void
 MSDelayBasedTrafficLightLogic::init(NLDetectorBuilder& nb) {
     MSTrafficLightLogic::init(nb);
+    MSNet& net = *MSNet::getInstance();
+    const bool saveOnSwitch = myFile != "/dev/null" && !hasParameter("freq");
     assert(myLanes.size() > 0);
     LaneVectorVector::const_iterator i2;
     LaneVector::const_iterator i;
@@ -114,7 +118,13 @@ MSDelayBasedTrafficLightLogic::init(NLDetectorBuilder& nb) {
 
                     std::string id = "TLS" + myID + "_" + myProgramID + "_E2CollectorOn_" + lane->getID();
                     det = nb.createE2Detector(id, DU_TL_CONTROL, lane, INVALID_POSITION, lane->getLength(), length, TIME2STEPS(1.0), 5.0 / 3.6, 10.0, "", myVehicleTypes, "", (int)PersonMode::NONE, myShowDetectors);
-                    MSNet::getInstance()->getDetectorControl().add(SUMO_TAG_LANE_AREA_DETECTOR, det, myFile, myFreq);
+                    if (saveOnSwitch) {
+                        net.getDetectorControl().add(SUMO_TAG_LANE_AREA_DETECTOR, det);
+                        new Command_SaveTLCoupledDet(net.getTLSControl().get(getID()),
+                                                     det, net.getCurrentTimeStep(), OutputDevice::getDevice(myFile));
+                    } else {
+                        net.getDetectorControl().add(SUMO_TAG_LANE_AREA_DETECTOR, det, myFile, myFreq);
+                    }
                 }
                 myLaneDetectors[lane] = det;
             }
