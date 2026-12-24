@@ -83,8 +83,21 @@ jobs:
         if [[ "${{ matrix.build_type }}" == "minimal" ]]; then cmake -DFOX_CONFIG= -DPROJ_LIBRARY= -DCHECK_OPTIONAL_LIBS=OFF -DENABLE_FMI=OFF -DENABLE_JAVA_BINDINGS=OFF -DENABLE_CS_BINDINGS=OFF ..; fi
 
     - name: Building Traas
-      if: matrix.build_type == 'full'
+      id: traas
+      if: >-
+        matrix.build_type == 'full' && matrix.compiler == 'gcc' &&
+        (matrix.os == 'ubuntu-latest' || matrix.os == 'ubuntu-24.04')
       run: cmake --build sumo/cmake-build --target traas
+
+    - name: Uploading TraaS for other complex tests
+      if: >-
+        github.event_name != 'pull_request' && matrix.os == 'ubuntu-latest' &&
+        steps.traas.outcome == 'success'
+      uses: actions/upload-artifact@v7
+      with:
+        path: sumo/bin/TraaS.jar
+        archive: false
+        if-no-files-found: error
 
     - name: Setting up SonarQube
       if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc'
@@ -163,6 +176,16 @@ jobs:
         tar -I zstd -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
         sudo tar -xPf jupedsim.tar
         sudo ldconfig
+
+    - name: Downloading TraaS for other complex tests
+      if: >-
+        matrix.shard == 'complex' &&
+        (matrix.compiler != 'gcc' || (matrix.os != 'ubuntu-latest' && matrix.os != 'ubuntu-24.04'))
+      uses: actions/download-artifact@v8
+      with:
+        name: TraaS.jar
+        path: sumo/bin
+        skip-decompress: true
 
     - name: Installing dependencies
       env:
