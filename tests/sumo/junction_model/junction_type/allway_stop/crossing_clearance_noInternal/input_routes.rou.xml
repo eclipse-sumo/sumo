@@ -1,0 +1,9 @@
+<routes>
+    <vType id="deterministic" sigma="0"/>
+    <vehicle id="a" type="deterministic" depart="0" departPos="120" departSpeed="max" arrivalPos="100">
+        <route edges="1fi 2o"/>
+    </vehicle>
+    <vehicle id="b" type="deterministic" depart="0" departPos="120" departSpeed="max" arrivalPos="100">
+        <route edges="3fi 4o"/>
+    </vehicle>
+</routes>

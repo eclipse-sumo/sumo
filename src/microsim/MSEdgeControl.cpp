@@ -32,6 +32,7 @@
 #include "MSGlobals.h"
 #include "MSEdge.h"
 #include "MSLane.h"
+#include "MSLink.h"
 #include "MSVehicle.h"
 
 #define PARALLEL_PLAN_MOVE
@@ -88,6 +89,7 @@ MSEdgeControl::MSEdgeControl(const std::vector< MSEdge* >& edges)
 
 
 MSEdgeControl::~MSEdgeControl() {
+    MSLink::clearJunctionPassages();
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
     myThreadPool.clear();
@@ -263,6 +265,9 @@ MSEdgeControl::executeMovements(SUMOTime t) {
     }
     for (MSLane* lane : wasActive) {
         lane->updateLengthSum();
+    }
+    if (MSLink::usesJunctionPassages()) {
+        MSLink::updateJunctionPassages(t);
     }
     // arrived vehicles should not influence lane changing
     MSNet::getInstance()->getVehicleControl().removePending();
