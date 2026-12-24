@@ -23,7 +23,6 @@ from __future__ import print_function
 import os
 import sys
 import matplotlib.pyplot as plt
-import pandas_read_xml as pdx
 import pandas as pd
 import numpy as np
 from collections import Counter
@@ -44,23 +43,15 @@ def main(args=None):
     if options.output is not None and os.path.exists(options.output) and os.path.isfile(options.output):
         options.output = os.path.dirname(options.output)
 
-    df = pdx.read_xml(options.file, ['meandata'])
+    cols = ['begin', 'end', 'sampledSeconds', 'density', 'laneDensity', 'speed']
+    df = pd.DataFrame(
+        [(float(i.begin), float(i.end)) + tuple(None if v is None else float(v) for v in (
+            e.sampledSeconds, e.density, e.laneDensity, e.speed))
+         for i, e in sumolib.xml.parse_fast_nested(
+             options.file, 'interval', ['begin', 'end'], 'edge',
+             ['sampledSeconds', 'density', 'laneDensity', 'speed'], optional=True)],
+        columns=cols, dtype=float)
 
-    df = pdx.flatten(df)
-    df = df.pipe(pdx.flatten)
-    df = df.pipe(pdx.flatten)
-    df = df.pipe(pdx.flatten)
-
-    df = df.rename({'interval|@begin': 'begin', 'interval|@end': 'end',
-                    'interval|edge|@sampledSeconds': 'sampledSeconds', 'interval|edge|@density': 'density',
-                    'interval|edge|@laneDensity': 'laneDensity', 'interval|edge|@speed': 'speed'}, axis=1)
-
-    df['begin'] = df['begin'].astype(float)
-    df['end'] = df['end'].astype(float)
-    df["sampledSeconds"] = df["sampledSeconds"].astype(float)
-    df["density"] = df["density"].astype(float)
-    df["laneDensity"] = df["laneDensity"].astype(float)
-    df["speed"] = df["speed"].astype(float)
     df = df.replace(np.nan, 0)
     df['begin'] = df['begin'].astype(int)
 

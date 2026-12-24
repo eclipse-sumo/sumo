@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="unused" edges="3fi 3si 4o"/>
+    <flow id="flow" begin="0" end="100" period="5">
+        <route edges="2fi 2si 1o"/>
+    </flow>
+</routes>

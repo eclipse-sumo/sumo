@@ -958,8 +958,11 @@ public:
     /// @brief The detail level for drawing POIs
     int poiDetail;
 
-    // Setting bundles for optional drawing poi names
+    // Setting bundles for optional drawing poi IDs
     GUIVisualizationTextSettings poiName;
+
+    // Setting bundles for optional drawing poi names
+    GUIVisualizationTextSettings poiFullName;
 
     // Setting bundles for optional drawing poi types
     GUIVisualizationTextSettings poiType;
@@ -982,8 +985,11 @@ public:
     // Setting bundles for controling the size of the drawn polygons
     GUIVisualizationSizeSettings polySize;
 
-    // Setting bundles for optional drawing polygon names
+    // Setting bundles for optional drawing polygon IDs
     GUIVisualizationTextSettings polyName;
+
+    // Setting bundles for optional drawing polygon names
+    GUIVisualizationTextSettings polyFullName;
 
     // Setting bundles for optional drawing polygon types
     GUIVisualizationTextSettings polyType;
