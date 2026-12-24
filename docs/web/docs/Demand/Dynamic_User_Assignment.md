@@ -145,6 +145,12 @@ By default, a fixed number of iterations, configured via **--first-step** and **
 The option **--max-convergence-deviation** may be used to detect convergence and abort iterations
 automatically. In each iteration, the average travel time of all trips is computed. From the sequence of these values (one per iteration), the relative standard deviation is computed. Once a minimum number of iterations has been computed (**--convergence-iterations**, default 10) and this deviation falls below the max-convergence deviation threshold, iterations are aborted
 
+### Variance in alternative route costs
+
+Use **--variance-threshold** to stop after a completed iteration when the mean variance of alternative route costs is at or below the threshold. Each vehicle with at least two route costs contributes its population variance. Iterations with no comparable alternatives skip this criterion. The threshold uses squared cost units, such as seconds squared when routing by travel time.
+
+If you set **--variance-threshold** and **--max-convergence-deviation**, either criterion can end the run.
+
 ### Forced convergence
 
 Option **--convergence-steps** may used to force convergence by iteratively reducing the fraction of vehicles that may alter their route.

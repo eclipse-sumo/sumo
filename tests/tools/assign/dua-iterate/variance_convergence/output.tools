@@ -1,0 +1,31 @@
+> Executing step 0
+>> Running router on input_trips.trips.xml
+>>> Begin time: 2026-12-12 19:50:36.010661
+>>> End time: 2026-12-12 19:50:36.212878
+>>> Duration: 0:00:00.202217
+<<
+>> Running simulation
+>>> Begin time: 2026-12-12 19:50:36.212929
+>>> End time: 2026-12-12 19:50:36.342032
+>>> Duration: 0:00:00.129103
+<<
+< Step 0 ended (duration: 0:00:00.332615)
+------------------
+
+> Executing step 1
+>> Running router on 000/input_trips_000.rou.alt.xml.gz
+>>> Begin time: 2026-12-12 19:50:36.350853
+>>> End time: 2026-12-12 19:50:36.479001
+>>> Duration: 0:00:00.128148
+<<
+>> Running simulation
+>>> Begin time: 2026-12-12 19:50:36.479047
+>>> End time: 2026-12-12 19:50:36.610062
+>>> Duration: 0:00:00.131015
+<<
+< mean alternative route cost variance: 3.74422
+< alternative route cost variance threshold reached
+< Step 1 ended (duration: 0:00:00.260942)
+------------------
+
+dua-iterate ended (duration: 0:00:00.605374)

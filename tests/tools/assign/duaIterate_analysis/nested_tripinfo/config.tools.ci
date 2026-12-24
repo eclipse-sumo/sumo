@@ -1,0 +1,3 @@
+[run_dependent_text]
+errors:Unable to revert mtime: /usr/share/fonts
+errors:matplotlib/backends/backend_svg.*: DeprecationWarning: argument must be 5-item tuple{LINES 2}

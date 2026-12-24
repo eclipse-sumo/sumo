@@ -51,6 +51,9 @@ binary
 # testing convergence of travel times
 convergence
 
+# stop when alternative route costs converge
+variance_convergence
+
 # improve person mode choice through iteration
 intermodal
 
