@@ -1,0 +1,2 @@
+-n net.net.xml --gtfs gtfs.zip --date 20260402 --bbox 8.9,51,9.1,52 --modes bus,trolleybus --radius 30 --skip-access --use-gtfs-stopids --stops input_stops.xml --osm-routes ptlines.xml --bulk-prefix ""
+tools/import/gtfs/gtfs2pt.py
