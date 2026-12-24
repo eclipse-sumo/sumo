@@ -1,0 +1,15 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+
+   <node id="absBeg" x="0.00" y="0.00" type="unregulated" shape="-0.00,-0.05 -0.00,-3.25"/>
+   <node id="beg" x="500.00" y="0.00" type="priority" shape="500.05,1.45 503.25,1.45 504.75,-0.05 504.75,-3.25 499.95,-4.75 496.75,-4.75 495.25,-3.25 495.25,-0.05"/>
+   <node id="end" x="1500.00" y="0.00" type="priority" shape="1496.75,1.45 1499.95,1.45 1504.75,-0.05 1504.75,-3.25 1503.25,-4.75 1500.05,-4.75 1495.25,-3.25 1495.25,-0.05"/>
+   <node id="absEnd" x="2000.00" y="0.00" type="priority" shape="2000.00,-0.05 2000.00,-3.25 2000.00,-0.05"/>
+   <node id="rabsEnd" x="2500.00" y="0.00" type="unregulated" shape="2500.00,-3.25 2500.00,-0.05"/>
+
+   <node id="begleft" x="500.00" y="500.00" type="priority" shape="503.25,499.95 503.25,496.75 500.05,496.75"/>
+   <node id="begright" x="500.00" y="-500.00" type="priority" shape="496.75,-500.05 499.95,-500.05 499.95,-503.25"/>
+
+   <node id="endleft" x="1500.00" y="500.00" type="priority" shape="1499.95,496.75 1496.75,496.75 1496.75,499.95"/>
+   <node id="endright" x="1500.00" y="-500.00" type="priority" shape="1500.05,-500.05 1503.25,-500.05 1500.05,-503.25 1500.05,-500.05"/>
+
+</nodes>

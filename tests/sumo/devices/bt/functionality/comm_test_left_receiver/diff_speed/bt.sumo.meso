@@ -49,8 +49,8 @@ SPDX-License-Identifier: EPL-2.0
 
 <bt-output>
     <bt id="left">
-        <seen id="right" tBeg="3.00" observerPosBeg="0.00,498.35" observerSpeedBeg="5.00" observerLaneIDBeg="beg" observerLanePosBeg="0.00" seenPosBeg="0.00,498.35" seenSpeedBeg="13.89" seenLaneIDBeg="beg" seenLanePosBeg="0.00" tEnd="7.50" observerPosEnd="0.00,498.35" observerSpeedEnd="5.00" observerLaneIDEnd="beg" observerLanePosEnd="0.00" seenPosEnd="50.00,498.35" seenSpeedEnd="13.89" seenLaneIDEnd="beg" seenLanePosEnd="100.00" observerRoute="beg" seenRoute="beg">
-            <recognitionPoint t="4.00" observerPos="0.00,498.35" observerSpeed="5.00" observerLaneID="beg" observerLanePos="0.00" seenPos="0.00,498.35" seenSpeed="13.89" seenLaneID="beg" seenLanePos="0.00"/>
+        <seen id="right" tBeg="3.00" observerPosBeg="0.00,500.00" observerSpeedBeg="5.00" observerLaneIDBeg="beg" observerLanePosBeg="0.00" seenPosBeg="0.00,500.00" seenSpeedBeg="13.89" seenLaneIDBeg="beg" seenLanePosBeg="0.00" tEnd="7.51" observerPosEnd="0.00,500.00" observerSpeedEnd="5.00" observerLaneIDEnd="beg" observerLanePosEnd="0.00" seenPosEnd="50.00,500.00" seenSpeedEnd="13.89" seenLaneIDEnd="beg" seenLanePosEnd="100.00" observerRoute="beg" seenRoute="beg">
+            <recognitionPoint t="4.00" observerPos="0.00,500.00" observerSpeed="5.00" observerLaneID="beg" observerLanePos="0.00" seenPos="0.00,500.00" seenSpeed="13.89" seenLaneID="beg" seenLanePos="0.00"/>
         </seen>
     </bt>
 </bt-output>
