@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T21:49:56.756725+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <edge_removal>
+        <keep-edges.by-vclass value="bus"/>
+        <remove-edges.by-vclass value="bus"/>
+    </edge_removal>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <formats>
+        <osm.lane-access value="true"/>
+    </formats>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.63,-5762923.04" convBoundary="0.00,0.00,167.85,1115.84" origBoundary="13.000000,52.000000,13.002000,52.010000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.service" priority="1" numLanes="1" speed="5.56" allow="pedestrian delivery bicycle" oneway="0"/>
+    <type id="highway.service|psv" priority="1" numLanes="1" speed="13.89" allow="pedestrian bus delivery bicycle" oneway="0"/>
+
+    <edge id="-5" from="10" to="9" priority="1" type="highway.service|psv">
+        <lane id="-5_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="137.31" shape="161.78,891.25 24.52,895.03"/>
+    </edge>
+    <edge id="1" from="1" to="2" priority="1" type="highway.service" spreadType="center">
+        <lane id="1_0" index="0" allow="bus bicycle" speed="5.56" length="137.33" shape="0.00,3.78 137.28,0.00"/>
+    </edge>
+    <edge id="5" from="9" to="10" priority="1" type="highway.service|psv">
+        <lane id="5_0" index="0" allow="pedestrian bus delivery bicycle" speed="13.89" length="137.31" shape="24.44,891.83 161.70,888.05"/>
+    </edge>
+    <edge id="6" from="11" to="12" priority="1" type="highway.service">
+        <lane id="6_0" index="0" allow="pedestrian bus delivery bicycle" speed="5.56" length="137.30" shape="30.56,1114.24 167.81,1110.47"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.00" y="3.78" incLanes="" intLanes="" shape="0.04,5.38 -0.04,2.18"/>
+    <junction id="10" type="priority" x="161.74" y="889.65" incLanes="5_0" intLanes="" shape="161.74,889.65 161.65,886.45 161.74,889.65">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="11" type="dead_end" x="30.60" y="1115.84" incLanes="" intLanes="" shape="30.60,1115.84 30.51,1112.64"/>
+    <junction id="12" type="dead_end" x="167.85" y="1112.07" incLanes="6_0" intLanes="" shape="167.76,1108.87 167.85,1112.07"/>
+    <junction id="2" type="dead_end" x="137.28" y="0.00" incLanes="1_0" intLanes="" shape="137.24,-1.60 137.32,1.60"/>
+    <junction id="9" type="priority" x="24.48" y="893.43" incLanes="-5_0" intLanes="" shape="24.48,893.43 24.57,896.63 24.48,893.43">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="-5" to="5" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="5" to="-5" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

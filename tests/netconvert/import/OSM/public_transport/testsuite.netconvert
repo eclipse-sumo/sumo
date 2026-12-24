@@ -61,3 +61,4 @@ highway.service_speed
 
 # see ticket #16764
 highway.service_route
+route_permissions

@@ -246,6 +246,8 @@ protected:
         SVCPermissions myExtraAllowed;
         /// @brief Extra permissions prohibited from tags instead of highway type
         SVCPermissions myExtraDisallowed;
+        /// @brief Permissions inferred from public transport route membership
+        SVCPermissions myRoutePermissions = 0;
         /// @brief Vehicle classes exempted from oneway restriction via oneway:<mode>=no
         SVCPermissions myOnewayContraPermissions;
         /// @brief The type, stored in "highway" key
@@ -335,6 +337,7 @@ private:
     static const std::string compoundTypeSeparator;
 
     class CompareEdges;
+    class RoutePermissionHandler;
 
     /** @brief the map from OSM node ids to actual nodes
      * @note: NIOSMNodes may appear multiple times due to substition
@@ -356,6 +359,10 @@ private:
 
     /// @brief The compound types that have already been mapped to other known types
     std::map<std::string, std::string> myKnownCompoundTypes;
+
+    /// @brief Vehicle classes included and excluded by edge pruning
+    SVCPermissions myClassesToKeep = 0;
+    SVCPermissions myClassesToRemove = 0;
 
     /// @brief import lane specific access restrictions
     bool myImportLaneAccess;

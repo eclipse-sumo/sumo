@@ -29,6 +29,7 @@
 #include <functional>
 #include <sstream>
 #include <limits>
+#include <memory>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
@@ -104,6 +105,73 @@ public:
         return e1->myCurrentNodes > e2->myCurrentNodes;
     }
 };
+
+static bool
+isPublicTransportRoute(const std::string& mode) {
+    return mode == "train" || mode == "subway" || mode == "light_rail" || mode == "monorail" || mode == "tram" || mode == "bus"
+           || mode == "trolleybus" || mode == "aerialway" || mode == "ferry" || mode == "share_taxi" || mode == "minibus";
+}
+
+
+/// @brief Collect the permissions needed before the vehicle-class filters run.
+class NIImporter_OpenStreetMap::RoutePermissionHandler : public SUMOSAXHandler {
+public:
+    RoutePermissionHandler(const std::map<long long int, Edge*>& edges, SVCPermissions classes) :
+        SUMOSAXHandler("osm - file"), myEdges(edges), myClasses(classes) { }
+
+private:
+    void myStartElement(int element, const SUMOSAXAttributes& attrs) override {
+        bool ok = true;
+        if (element == SUMO_TAG_RELATION) {
+            myWays.clear();
+            myIsRoute = false;
+            myMode = SVC_IGNORING;
+            const long long int id = attrs.get<long long int>(SUMO_ATTR_ID, nullptr, ok, false);
+            myActive = ok && id != INVALID_ID && attrs.getOpt<std::string>(SUMO_ATTR_ACTION, nullptr, ok) != "delete";
+        } else if (myActive && element == SUMO_TAG_MEMBER) {
+            if (attrs.getStringSecure("role", "").empty() && attrs.get<std::string>(SUMO_ATTR_TYPE, nullptr, ok, false) == "way") {
+                const long long int ref = attrs.get<long long int>(SUMO_ATTR_REF, nullptr, ok, false);
+                if (ok) {
+                    myWays.push_back(ref);
+                }
+            }
+        } else if (myActive && element == SUMO_TAG_TAG) {
+            const std::string key = attrs.get<std::string>(SUMO_ATTR_K, nullptr, ok, false);
+            if (key == "type") {
+                myIsRoute = attrs.get<std::string>(SUMO_ATTR_V, nullptr, ok, false) == "route";
+            } else if (key == "route") {
+                const std::string mode = attrs.get<std::string>(SUMO_ATTR_V, nullptr, ok, false);
+                if (isPublicTransportRoute(mode)) {
+                    myMode = interpretTransportType(mode);
+                }
+            }
+        }
+    }
+
+    void myEndElement(int element) override {
+        if (element == SUMO_TAG_RELATION) {
+            const SVCPermissions implied = myMode & myClasses;
+            if (myActive && myIsRoute && implied != 0) {
+                for (long long int ref : myWays) {
+                    const auto it = myEdges.find(ref);
+                    if (it != myEdges.end()) {
+                        Edge* edge = it->second;
+                        edge->myRoutePermissions |= implied & ~edge->myExtraDisallowed;
+                    }
+                }
+            }
+            myActive = false;
+        }
+    }
+
+    const std::map<long long int, Edge*>& myEdges;
+    const SVCPermissions myClasses;
+    std::vector<long long int> myWays;
+    SUMOVehicleClass myMode = SVC_IGNORING;
+    bool myActive = false;
+    bool myIsRoute = false;
+};
+
 
 // ===========================================================================
 // method definitions
@@ -209,6 +277,26 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         }
         PROGRESS_TIME_MESSAGE(before);
         idx++;
+    }
+
+    const bool keepClasses = oc.exists("keep-edges.by-vclass") && oc.isSet("keep-edges.by-vclass");
+    const bool removeClasses = oc.exists("remove-edges.by-vclass") && oc.isSet("remove-edges.by-vclass");
+    if (keepClasses || removeClasses) {
+        myClassesToKeep = keepClasses ? parseVehicleClasses(oc.getStringVector("keep-edges.by-vclass")) : 0;
+        myClassesToRemove = removeClasses ? parseVehicleClasses(oc.getStringVector("remove-edges.by-vclass")) : 0;
+        const SVCPermissions classes = myClassesToKeep | (myClassesToRemove == 0 ? 0 : SVCAll & ~myClassesToRemove);
+        if ((classes & (SVC_PUBLIC_CLASSES | SVC_TAXI | SVC_SHIP)) != 0) {
+            for (size_t i = 0; i < files.size(); ++i) {
+                if (readers[i] != nullptr) {
+                    RoutePermissionHandler handler(myEdges, classes);
+                    handler.setFileName(files[i]);
+                    std::unique_ptr<SUMOSAXReader> reader(XMLSubSys::getSAXReader(handler));
+                    if (reader->parseFirst(files[i])) {
+                        reader->parseSection(SUMO_TAG_RELATION);
+                    }
+                }
+            }
+        }
     }
 
     /* Remove duplicate edges with the same shape and attributes */
@@ -546,6 +634,11 @@ NIImporter_OpenStreetMap::insertEdge(Edge* e, int index, NBNode* from, NBNode* t
         extra = extra & ~SVC_BUS;
     }
     SVCPermissions permissions = (defaultPermissions & ~extraDis) | extra;
+    if (e->myRoutePermissions != 0
+            && ((myClassesToKeep != 0 && (myClassesToKeep & permissions) == 0)
+                || (myClassesToRemove != 0 && (permissions & ~myClassesToRemove) == 0))) {
+        permissions |= e->myRoutePermissions;
+    }
     if (!myImportBikeAccess && permissions == (SVC_PEDESTRIAN | SVC_BICYCLE)
             && (e->myExtraDisallowed & SVC_BICYCLE) != 0
             && (e->myExtraAllowed & SVC_BICYCLE) == 0) {
@@ -3192,8 +3285,7 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
             }
         } else if (key == "route") {
             std::string value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentRelation).c_str(), ok, false);
-            if (value == "train" || value == "subway" || value == "light_rail" || value == "monorail" || value == "tram" || value == "bus"
-                    || value == "trolleybus" || value == "aerialway" || value == "ferry" || value == "share_taxi" || value == "minibus") {
+            if (isPublicTransportRoute(value)) {
                 myPTRouteType = value;
             }
 
