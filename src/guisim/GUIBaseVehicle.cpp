@@ -56,6 +56,7 @@
 #include <microsim/devices/MSDevice_Transportable.h>
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <microsim/trigger/MSStoppingPlaceRerouter.h>
+#include <gui/dialogs/GUIDialog_VehicleStops.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -269,7 +270,7 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
         }
         const MSBaseVehicle& vehicle = static_cast<GUIBaseVehicle*>(myObject)->getVehicle();
         vehicleID = vehicle.getID();
-        nPastStops = vehicle.getPastStops().size();
+        nPastStops = (int)vehicle.getPastStops().size();
         stops.reserve(nPastStops + vehicle.getStops().size());
         for (const auto& stop : vehicle.getPastStops()) {
             stops.emplace_back(stop, TL("Completed"));
@@ -279,47 +280,8 @@ GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops(FXObject*, FXSelector, v
         }
     }
 
-    const std::string title = TLF("Stops of vehicle '%'", vehicleID);
-    std::vector<std::vector<std::pair<SumoXMLAttr, std::string>>> attributes;
-    std::map<SumoXMLAttr, int> columns;
-    for (const auto& stop : stops) {
-        attributes.push_back(stop.first.getAttributes());
-        for (const auto& attr : attributes.back()) {
-            columns.emplace(attr.first, (int)columns.size() + 1);
-        }
-    }
-
-    FXDialogBox dialog(myApplication, title.c_str(), DECOR_ALL, 0, 0, 760, 320);
-    dialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::APP_TABLE));
-    FXVerticalFrame* content = new FXVerticalFrame(&dialog, LAYOUT_FILL_X | LAYOUT_FILL_Y);
-    FXTable* table = new FXTable(content, nullptr, 0, TABLE_COL_SIZABLE | LAYOUT_FILL_X | LAYOUT_FILL_Y);
-    const int parametersColumn = (int)columns.size() + 1;
-    table->setTableSize((int)stops.size(), parametersColumn + 1);
-    table->setEditable(FALSE);
-    table->setColumnText(0, TL("Status"));
-    for (const auto& column : columns) {
-        table->setColumnText(column.second, toString(column.first).c_str());
-    }
-    table->setColumnText(parametersColumn, TL("Parameters"));
-    for (int row = 0; row < (int)stops.size(); row++) {
-        table->setRowText(row, toString(row - nPastStops).c_str());
-        table->setItemText(row, 0, stops[row].second);
-        for (const auto& attr : attributes[row]) {
-            table->setItemText(row, columns.at(attr.first), attr.second.c_str());
-        }
-        table->setItemText(row, parametersColumn, stops[row].first.getParametersStr("=", " | ").c_str());
-    }
-    table->fitColumnsToContents(0, parametersColumn + 1);
-    FXHeader* header = table->getColumnHeader();
-    for (int column = 0; column <= parametersColumn; column++) {
-        const FXString label = header->getItemText(column);
-        const int labelWidth = header->getFont()->getTextWidth(label.text(), label.length()) + 16;
-        table->setColumnWidth(column, MAX2(table->getColumnWidth(column), labelWidth));
-    }
-    FXHorizontalFrame* buttons = new FXHorizontalFrame(content, GUIDesignHorizontalFrame);
-    GUIDesigns::buildFXButton(buttons, TL("Close"), "", "", nullptr, &dialog, FXDialogBox::ID_ACCEPT, GUIDesignButtonDialog);
-    dialog.create();
-    dialog.execute(PLACEMENT_OWNER);
+    GUIDialog_VehicleStops dialog(myApplication, vehicleID, stops, nPastStops);
+    dialog.open();
     return 1;
 }
 
@@ -752,7 +714,7 @@ GUIBaseVehicle::drawGLAdditional(GUISUMOAbstractView* const parent, const GUIVis
     }
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
-    glTranslated(0, 0, getType() - .1); // don't draw on top of other cars
+    glTranslated(0, 0, (double)getType() - .1); // don't draw on top of other cars
     if (hasActiveAddVisualisation(parent, VO_SHOW_BEST_LANES)) {
         drawBestLanes();
     }
