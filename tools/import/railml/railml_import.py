@@ -116,13 +116,14 @@ if __name__ == "__main__":
 
     if not railml_importTimetable.main(tt_opts):
         print("Error: Timetable data couldn't be imported as requested. "
-              "Try the --verbose option to output more details on the failure.")
+              "Try the --verbose option to output more details on the failure.", file=sys.stderr)
         sys.exit(1)
 
     # compute preferred directions (new network)
     prioNet = sumolib.miscutils.getBaseName(infra_opts.net) + '_prios.net.xml'
-    subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net,
-                    "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet])
+    if subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net,
+                        "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet]) != 0:
+        sys.exit("Error: Could not assign preferred directions to the rail network.")
 
     # import timetable again
     vehroutes2 = infra_opts.basename + "2.rou.xml"
@@ -130,25 +131,28 @@ if __name__ == "__main__":
     options.rpFactor = prio_factor
     tt_opts2 = timetable_options(prioNet, vehroutes2, False)
     railml_importTimetable.ROUTE_COSTS.clear()
-    railml_importTimetable.main(tt_opts2)
+    if not railml_importTimetable.main(tt_opts2):
+        sys.exit("Error: Could not route the final timetable on the updated rail network.")
 
-    # write config
-    for v in sumolib.xml.parse_fast(vehroutes2, "vehicle", ["depart"]):
-        begin = v.depart
-        break
+    vehicle = next(sumolib.xml.parse_fast(vehroutes2, "vehicle", ["depart"]), None)
+    if vehicle is None:
+        sys.exit("Error: No routed trains in the final timetable.")
+    begin = vehicle.depart
     stop_file = infra_opts.stp
     if options.discard_unused_stops:
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
-    subprocess.call([SUMO, "-C", config, "-n", prioNet,
-                     "-a", ",".join([stop_file, vehroutes2, infra_opts.poi]
-                                    + ([infra_opts.det] if infra_opts.detectors else [])),
-                     "-b", begin,
-                     "--no-step-log",
-                     "--human-readable-time",
-                     "--time-to-teleport", "1800",
-                     "--time-to-teleport.railsignal-deadlock", "300",
-                     ])
+    additional_files = [stop_file, vehroutes2, infra_opts.poi]
+    if infra_opts.detectors:
+        additional_files.append(infra_opts.det)
+    if subprocess.call([SUMO, "-C", config, "-n", prioNet,
+                        "-a", ",".join(additional_files),
+                        "-b", begin,
+                        "--no-step-log",
+                        "--human-readable-time",
+                        "--time-to-teleport", "1800",
+                        "--time-to-teleport.railsignal-deadlock", "300"]) != 0:
+        sys.exit("Error: Could not save the SUMO configuration.")
 
     if options.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])

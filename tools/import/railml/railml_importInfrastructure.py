@@ -2364,8 +2364,10 @@ def main(options):
                     setCrossingRoadElevations(options.nod, elevations)
 
     args += ["-o", netTmp, "--ptstop-output", options.stp]
-    subprocess.call(args + ["-C", options.basename + ".netccfg"])
-    buildStatus = subprocess.call(args)
+    if subprocess.call(args + ["-C", options.basename + ".netccfg"]) != 0:
+        return False
+    if subprocess.call(args) != 0:
+        return False
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
@@ -2382,7 +2384,7 @@ def main(options):
     if not useGeo:
         args2 += ["--junctions.limit-turn-speed", "-1"]
     roadElevations = {}
-    if buildStatus == 0 and crossingRoadNodes:
+    if crossingRoadNodes:
         # Use the actual height of each split junction after netconvert places it on the rail shape.
         roadElevations = getCrossingRoadElevations(netTmp, crossingRoadNodes)
     if roadElevations:
@@ -2393,9 +2395,10 @@ def main(options):
                 for nodeID, z in roadElevations.items():
                     patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
                 patchFile.write("</nodes>\n")
-            subprocess.call(args2 + ["-n", nodePatch])
-    else:
-        subprocess.call(args2)
+            if subprocess.call(args2 + ["-n", nodePatch]) != 0:
+                return False
+    elif subprocess.call(args2) != 0:
+        return False
     writeOcpTAZs(options, ocps, ocpTracks, trackEdges)
 
     writeLineTAZs(options, origTrack)
@@ -2418,10 +2421,14 @@ def main(options):
                                                   '--trip-attributes', 'departLane="best"',
                                                   '--fringe-start-attributes', 'departSpeed="max"',
                                                   '--validate', '--remove-loops']))
-        subprocess.call([SUMO, '-C', options.sumocfg,
-                         '-n', options.net,
-                         '-r', options.basename + '.rou.xml',
-                         '-a', ','.join([options.poi, options.stp] + ([options.det] if options.detectors else []))])
+        additionalFiles = [options.poi, options.stp]
+        if options.detectors:
+            additionalFiles.append(options.det)
+        return subprocess.call([SUMO, '-C', options.sumocfg,
+                                '-n', options.net,
+                                '-r', options.basename + '.rou.xml',
+                                '-a', ','.join(additionalFiles)]) == 0
+
 
     return True
 
