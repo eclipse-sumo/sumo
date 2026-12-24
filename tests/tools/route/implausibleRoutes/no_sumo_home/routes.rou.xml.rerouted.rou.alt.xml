@@ -1,0 +1,8 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="0" depart="0.00">
+        <routeDistribution last="1">
+            <route cost="43.17" probability="0.47398186" edges="A0toA1 A1toA2 A2toB2 B2toC2 C2toC1 C1toC0"/>
+            <route cost="28.78" probability="0.52601814" edges="A0toA1 A1toB1 B1toC1 C1toC0"/>
+        </routeDistribution>
+    </vehicle>
+</routes>

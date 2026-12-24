@@ -26,7 +26,8 @@ import os
 import itertools
 import random
 from collections import defaultdict
-sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+if 'SUMO_HOME' in os.environ:
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 from sumolib.output import parse  # noqa
 from sumolib.net import readNet  # noqa
 from sumolib.miscutils import Colorgen  # noqa
