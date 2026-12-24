@@ -104,79 +104,38 @@ bool MSDevice_SSM::myEdgeFilterActive(false);
 
 /// Nicer output for EncounterType enum
 std::ostream& operator<<(std::ostream& out, MSDevice_SSM::EncounterType type) {
-    switch (type) {
-        case MSDevice_SSM::ENCOUNTER_TYPE_NOCONFLICT_AHEAD:
-            out << "NOCONFLICT_AHEAD";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_FOLLOWING:
-            out << "FOLLOWING";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_FOLLOWING_FOLLOWER:
-            out << "FOLLOWING_FOLLOWER";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_FOLLOWING_LEADER:
-            out << "FOLLOWING_LEADER";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_ON_ADJACENT_LANES:
-            out << "ON_ADJACENT_LANES";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_MERGING:
-            out << "MERGING";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_MERGING_LEADER:
-            out << "MERGING_LEADER";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_MERGING_FOLLOWER:
-            out << "MERGING_FOLLOWER";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_MERGING_ADJACENT:
-            out << "MERGING_ADJACENT";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_CROSSING:
-            out << "CROSSING";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_CROSSING_LEADER:
-            out << "CROSSING_LEADER";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_CROSSING_FOLLOWER:
-            out << "CROSSING_FOLLOWER";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_EGO_ENTERED_CONFLICT_AREA:
-            out << "EGO_ENTERED_CONFLICT_AREA";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_FOE_ENTERED_CONFLICT_AREA:
-            out << "FOE_ENTERED_CONFLICT_AREA";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA:
-            out << "BOTH_ENTERED_CONFLICT_AREA";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_EGO_LEFT_CONFLICT_AREA:
-            out << "EGO_LEFT_CONFLICT_AREA";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_FOE_LEFT_CONFLICT_AREA:
-            out << "FOE_LEFT_CONFLICT_AREA";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA:
-            out << "BOTH_LEFT_CONFLICT_AREA";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_FOLLOWING_PASSED:
-            out << "FOLLOWING_PASSED";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_MERGING_PASSED:
-            out << "MERGING_PASSED";
-            break;
-        // Collision (currently unused, might be differentiated further)
-        case MSDevice_SSM::ENCOUNTER_TYPE_COLLISION:
-            out << "COLLISION";
-            break;
-        case MSDevice_SSM::ENCOUNTER_TYPE_ONCOMING:
-            out << "ONCOMING";
-            break;
-        default:
-            out << "unknown type (" << int(type) << ")";
-            break;
+    const std::string name = MSDevice_SSM::encounterToString(type);
+    if (name == "UNKNOWN") {
+        return out << "unknown type (" << int(type) << ")";
     }
-    return out;
+    return out << name;
+}
+
+
+MSDevice_SSM::EncounterType
+MSDevice_SSM::getCollisionType(EncounterType type) {
+    switch (type) {
+        case ENCOUNTER_TYPE_FOLLOWING:
+        case ENCOUNTER_TYPE_FOLLOWING_LEADER:
+        case ENCOUNTER_TYPE_FOLLOWING_FOLLOWER:
+            return ENCOUNTER_TYPE_COLLISION_FOLLOWING;
+        case ENCOUNTER_TYPE_MERGING:
+        case ENCOUNTER_TYPE_MERGING_LEADER:
+        case ENCOUNTER_TYPE_MERGING_FOLLOWER:
+            return ENCOUNTER_TYPE_COLLISION_MERGING;
+        case ENCOUNTER_TYPE_CROSSING:
+        case ENCOUNTER_TYPE_CROSSING_LEADER:
+        case ENCOUNTER_TYPE_CROSSING_FOLLOWER:
+        case ENCOUNTER_TYPE_EGO_ENTERED_CONFLICT_AREA:
+        case ENCOUNTER_TYPE_FOE_ENTERED_CONFLICT_AREA:
+        case ENCOUNTER_TYPE_EGO_LEFT_CONFLICT_AREA:
+        case ENCOUNTER_TYPE_FOE_LEFT_CONFLICT_AREA:
+        case ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA:
+        case ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA:
+            return ENCOUNTER_TYPE_COLLISION_CROSSING;
+        default:
+            return isCollision(type) ? type : ENCOUNTER_TYPE_COLLISION;
+    }
 }
 
 
@@ -428,7 +387,7 @@ MSDevice_SSM::Encounter::add(double time, const EncounterType type, Position ego
         minTTC.value = ttc;
         minTTC.time = time;
         minTTC.pos = conflictPoint;
-        minTTC.type = ttc <= 0 ? ENCOUNTER_TYPE_COLLISION :  type;
+        minTTC.type = ttc <= 0 ? getCollisionType(type) : type;
         minTTC.speed = egoV.distanceTo(Position(0, 0));
     }
 
@@ -445,7 +404,7 @@ MSDevice_SSM::Encounter::add(double time, const EncounterType type, Position ego
         PET.value = pet.second;
         PET.time = pet.first;
         PET.pos = conflictPoint;
-        PET.type = PET.value <= 0 ? ENCOUNTER_TYPE_COLLISION : type;
+        PET.type = PET.value <= 0 ? getCollisionType(type) : type;
         PET.speed = egoV.distanceTo(Position(0, 0));
     }
     PPETspan.push_back(ppet);
@@ -453,7 +412,7 @@ MSDevice_SSM::Encounter::add(double time, const EncounterType type, Position ego
         minPPET.value = ppet;
         minPPET.time = time;
         minPPET.pos = conflictPoint;
-        minPPET.type = ppet <= 0 ? ENCOUNTER_TYPE_COLLISION :  type;
+        minPPET.type = ppet <= 0 ? getCollisionType(type) : type;
         minPPET.speed = egoV.distanceTo(Position(0, 0));
     }
     MDRACspan.push_back(mdrac);
@@ -958,7 +917,7 @@ MSDevice_SSM::determineConflictPoint(EncounterApproachInfo& eInfo) {
     const Encounter* e = eInfo.encounter;
     if (type == ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA
             || type == ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA
-            || type == ENCOUNTER_TYPE_COLLISION) {
+            || isCollision(type)) {
         // Both vehicles have already past the conflict entry.
         if (e->size() == 0) {
             eInfo.conflictPoint = e->ego->getPosition();
@@ -1019,7 +978,7 @@ MSDevice_SSM::estimateConflictTimes(EncounterApproachInfo& eInfo) {
                   << ", foe speed=" << e->foe->getSpeed()
                   << std::endl;
 #endif
-    if (type == ENCOUNTER_TYPE_COLLISION) {
+    if (isCollision(type)) {
 #ifdef DEBUG_SSM
         eInfo.egoEstimatedConflictEntryTime = 0;
         eInfo.foeEstimatedConflictEntryTime = 0;
@@ -1126,7 +1085,7 @@ MSDevice_SSM::estimateConflictTimes(EncounterApproachInfo& eInfo) {
     // This is done below based on the estimated conflict entry times
     if (eInfo.egoEstimatedConflictEntryTime == 0. && eInfo.foeEstimatedConflictEntryTime == 0. &&
             eInfo.egoConflictExitDist >= 0 && eInfo.foeConflictExitDist >= 0) {
-        type = ENCOUNTER_TYPE_COLLISION;
+        type = getCollisionType(type);
         WRITE_WARNINGF(TL("SSM device of vehicle '%' detected collision with vehicle '%' at time=%."), e->egoID, e->foeID, time2string(SIMSTEP));
     } else if (eInfo.egoEstimatedConflictEntryTime == INVALID_DOUBLE && eInfo.foeEstimatedConflictEntryTime == INVALID_DOUBLE) {
         type = ENCOUNTER_TYPE_NOCONFLICT_AHEAD;
@@ -1182,7 +1141,7 @@ MSDevice_SSM::computeSSMs(EncounterApproachInfo& eInfo) const {
         determinePET(eInfo);
     } else if (type == ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA) {
         determinePET(eInfo);
-    } else if (type == ENCOUNTER_TYPE_COLLISION) {
+    } else if (isCollision(type)) {
         // TODO: handle collision
     } else if (type == ENCOUNTER_TYPE_EGO_LEFT_CONFLICT_AREA || type == ENCOUNTER_TYPE_FOE_LEFT_CONFLICT_AREA
                || type == ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA || type == ENCOUNTER_TYPE_NOCONFLICT_AHEAD) {
@@ -1782,7 +1741,7 @@ MSDevice_SSM::checkConflictEntryAndExit(EncounterApproachInfo& eInfo) {
             // No one left conflict area
             if (egoPastConflictEntry) {
                 if (foePastConflictEntry) {
-                    eInfo.type = ENCOUNTER_TYPE_COLLISION;
+                    eInfo.type = getCollisionType(eInfo.type);
                 } else {
                     eInfo.type = ENCOUNTER_TYPE_EGO_ENTERED_CONFLICT_AREA;
                 }
@@ -1960,7 +1919,7 @@ MSDevice_SSM::updatePassedEncounter(Encounter* e, FoeInfo* foeInfo, EncounterApp
             || lastPotentialConflictType == ENCOUNTER_TYPE_EGO_LEFT_CONFLICT_AREA
             || lastPotentialConflictType == ENCOUNTER_TYPE_FOE_LEFT_CONFLICT_AREA
             || lastPotentialConflictType == ENCOUNTER_TYPE_BOTH_LEFT_CONFLICT_AREA
-            || lastPotentialConflictType == ENCOUNTER_TYPE_COLLISION) {
+            || isCollision(lastPotentialConflictType)) {
         // Encounter has been a crossing situation.
 
 #ifdef DEBUG_ENCOUNTER
@@ -2012,7 +1971,7 @@ MSDevice_SSM::updatePassedEncounter(Encounter* e, FoeInfo* foeInfo, EncounterApp
 
         if ((!egoLeftConflict) && !foeLeftConflict) {
             if (eInfo.type == ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA) {
-                eInfo.type = ENCOUNTER_TYPE_COLLISION;
+                eInfo.type = getCollisionType(lastPotentialConflictType);
             }
         } else if (egoLeftConflict && !foeLeftConflict) {
             if (eInfo.type != ENCOUNTER_TYPE_BOTH_ENTERED_CONFLICT_AREA) {
@@ -4041,6 +4000,10 @@ MSDevice_SSM::filterByConflictType(const SUMOVehicle& v, std::string deviceID, s
             WRITE_ERRORF(TL("SSM exclude-conflict-type '%' is not supported. Aborting construction of SSM device '%'."), *i, deviceID);
             return false;
         }
+    }
+    if (confirmed.count(ENCOUNTER_TYPE_COLLISION) != 0) {
+        confirmed.insert({ENCOUNTER_TYPE_COLLISION_FOLLOWING, ENCOUNTER_TYPE_COLLISION_MERGING,
+                          ENCOUNTER_TYPE_COLLISION_CROSSING});
     }
     conflictTypes.insert(conflictTypes.end(), confirmed.begin(), confirmed.end());
     return true;

@@ -400,7 +400,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <maxMDRAC time="81.00" position="504.95,437.64" type="2" value="8.54" speed="11.53"/>
     </conflict>
     <conflict begin="79.00" end="136.00" ego="vertical.9" foe="vertical.10">
-        <minTTC time="83.50" position="504.95,430.14" type="111" value="0.00" speed="0.00"/>
+        <minTTC time="83.50" position="504.95,430.14" type="112" value="0.00" speed="0.00"/>
         <maxDRAC time="83.00" position="504.95,430.14" type="3" value="731.09" speed="0.00"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
         <minPPET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
@@ -421,7 +421,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <maxMDRAC time="90.50" position="504.95,430.14" type="3" value="3.76" speed="0.00"/>
     </conflict>
     <conflict begin="79.00" end="136.00" ego="vertical.10" foe="vertical.9">
-        <minTTC time="83.50" position="504.95,430.14" type="111" value="0.00" speed="0.28"/>
+        <minTTC time="83.50" position="504.95,430.14" type="112" value="0.00" speed="0.28"/>
         <maxDRAC time="83.00" position="504.95,430.14" type="2" value="731.09" speed="2.53"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
         <minPPET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
@@ -2069,7 +2069,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <minTTC time="316.00" position="504.44,496.24" type="10" value="3.87" speed="2.91"/>
         <maxDRAC time="315.50" position="504.44,496.24" type="10" value="1.67" speed="1.90"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
-        <minPPET time="316.00" position="504.44,496.24" type="111" value="-1.82" speed="2.91"/>
+        <minPPET time="316.00" position="504.44,496.24" type="114" value="-1.82" speed="2.91"/>
         <maxMDRAC time="316.00" position="504.44,496.24" type="10" value="2.47" speed="2.91"/>
     </conflict>
     <conflict begin="265.50" end="349.50" ego="horizontal.33" foe="horizontal.32">
@@ -2391,7 +2391,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <minTTC time="316.00" position="504.44,496.24" type="11" value="3.87" speed="14.21"/>
         <maxDRAC time="316.50" position="504.44,496.24" type="11" value="0.63" speed="11.96"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
-        <minPPET time="316.00" position="504.44,496.24" type="111" value="-1.82" speed="14.21"/>
+        <minPPET time="316.00" position="504.44,496.24" type="114" value="-1.82" speed="14.21"/>
         <maxMDRAC time="316.00" position="504.44,496.24" type="11" value="2.47" speed="14.21"/>
     </conflict>
     <conflict begin="320.00" end="397.50" ego="vertical.51" foe="vertical.52">
@@ -2822,7 +2822,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <maxMDRAC time="343.00" position="504.95,460.15" type="2" value="3.56" speed="15.00"/>
     </conflict>
     <conflict begin="347.00" end="399.50" ego="vertical.56" foe="vertical.57">
-        <minTTC time="351.00" position="504.95,430.14" type="111" value="0.00" speed="0.00"/>
+        <minTTC time="351.00" position="504.95,430.14" type="112" value="0.00" speed="0.00"/>
         <maxDRAC time="350.50" position="504.95,430.14" type="3" value="16.31" speed="0.00"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
         <minPPET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
@@ -2850,7 +2850,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <maxMDRAC time="349.00" position="504.95,437.64" type="2" value="9.22" speed="11.54"/>
     </conflict>
     <conflict begin="347.00" end="399.50" ego="vertical.57" foe="vertical.56">
-        <minTTC time="351.00" position="504.95,430.14" type="111" value="0.00" speed="2.54"/>
+        <minTTC time="351.00" position="504.95,430.14" type="112" value="0.00" speed="2.54"/>
         <maxDRAC time="350.50" position="504.95,430.14" type="2" value="16.31" speed="4.79"/>
         <PET time="NA" position="NA" type="NA" value="NA" speed="NA"/>
         <minPPET time="NA" position="NA" type="NA" value="NA" speed="NA"/>

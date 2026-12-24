@@ -74,7 +74,7 @@ The possible parameters are summarized in the following table
 | write-lane-positions  | bool  | false  | Whether to write the lanes and the positions on the lanes to the output.  |
 | write-na              | bool  | true  | Whether to write conflict data where all values are invalid ("NA").  |
 | filter-edges.input-file | string | - | If defined, only conflicts occurred at the provided edges and junctions are measured. See [Restricting SSM Device to Edges and Junctions](#restricting_ssm_device_to_edges_and_junctions)  |
-| exclude-conflict-types | list of strings | - | This space or comma-separated list of SSM device conflict type codes determines which conflicts will appear in the output file. Any conflict which has been classified during at least one time step as one of the mentioned types is excluded from the output. Special values **"foe"** (types {3,7,11,13,15}) and **"ego"** (types {2,6,10,12,14}) add predefined sets to the list. The special value 'none' excludes nothing but can be used to silence verbose output |
+| exclude-conflict-types | list of strings | - | This space or comma-separated list of SSM device conflict type codes determines which conflicts will appear in the output file. Any conflict which has been classified during at least one time step as one of the mentioned types is excluded from the output. Code **111** excludes all collision subtypes. Special values **"foe"** (types {3,7,11,13,15}) and **"ego"** (types {2,6,10,12,14}) add predefined sets to the list. The special value 'none' excludes nothing but can be used to silence verbose output |
 
 ## Encounter types
 Different types of encounters, e.g. crossing, merging, or lead/follow situations, may imply different calculation procedures for the safety measures. Therefore the SSM-device keeps track of these classifications and provides them in the output to allow the correct interpretation of the corresponding values.
@@ -104,7 +104,10 @@ The following table lists the different encounter types along with their codes, 
 | 18   | FOLLOWING_PASSED           | The encounter has been a following situation, but is not active any more.                                                                                                                                                 ||||
 | 19   | MERGING_PASSED             | The encounter has been a merging situation, but is not active any more.                                                                                                                                                   ||||
 | 20   | ONCOMING                   | The vehicles are driving [towards each other on the same lane](../../Simulation/OppositeDirectionDriving.md).                                                                                                             | foeFront - egoFront | egoSpeed + foeSpeed | midpoint between vehicles|
-| 111  | COLLISION                  | Collision.                                                                           ||||
+| 111  | COLLISION                  | Collision with unspecified encounter geometry. ||||
+| 112  | COLLISION_FOLLOWING        | Collision in a following encounter. ||||
+| 113  | COLLISION_MERGING          | Collision in a merging encounter. ||||
+| 114  | COLLISION_CROSSING         | Collision in a crossing encounter. ||||
 
 
 ## Space Gap Definitions

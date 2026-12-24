@@ -1,0 +1,22 @@
+Loading net-file from 'net.net.xml' ... done (8ms).
+Loading additional-files from 'input_additional.add.xml' ... done (1ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading done.
+Vehicle 'a' does not supply vehicle parameter 'device.ssm.thresholds'. Using default of ''.
+Vehicle 'a' does not supply vehicle parameter 'device.ssm.range'. Using default of '50.00'.
+Vehicle 'a' does not supply vehicle parameter 'device.ssm.extratime'. Using default of '5.00'.
+Vehicle 'a' does not supply vehicle parameter 'device.ssm.geo'. Using default of '0'.
+Vehicle 'a' does not supply vehicle parameter 'device.ssm.write-positions'. Using default of '0'.
+Vehicle 'a' does not supply vehicle parameter 'device.ssm.write-lane-positions'. Using default of '0'.
+Simulation version v1.28.0 started with time: 0.00.
+Simulation ended at time: 10.00.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 0.00s
+ Real time factor: 3333.33
+ UPS: 13333.333333
+Vehicles:
+ Inserted: 2
+ Running: 2
+ Waiting: 0
+ Teleports: 0 (Collisions: 1)
