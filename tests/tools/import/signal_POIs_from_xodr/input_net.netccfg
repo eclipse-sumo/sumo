@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+    <input>
+        <opendrive-files value="opendrive.xodr"/>
+    </input>
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+    <processing>
+        <opendrive.position-ids value="true"/>
+    </processing>
+</netconvertConfiguration>
