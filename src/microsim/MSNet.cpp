@@ -244,6 +244,8 @@ MSNet::MSNet(MSVehicleControl* vc, MSEventControl* beginOfTimestepEvents,
     myLogExecutionTime = !oc.getBool("no-duration-log");
     myLogStepNumber = !oc.getBool("no-step-log");
     myLogStepPeriod = oc.getInt("step-log.period");
+    myDurationLogInterval = string2time(oc.getString("duration-log.interval"));
+    myDurationLogLastStep = myStep;
     myInserter = new MSInsertionControl(*vc, string2time(oc.getString("max-depart-delay")), oc.getBool("eager-insert"), oc.getInt("max-num-vehicles"),
                                         string2time(oc.getString("random-depart-offset")));
     myVehicleControl = vc;
@@ -292,7 +294,11 @@ MSNet::closeBuilding(const OptionsCont& oc, MSEdgeControl* edges, MSJunctionCont
 
     // initialise performance computation
     mySimBeginMillis = SysUtils::getCurrentMillis();
+    myDurationLogBeginMillis = mySimBeginMillis;
     myTraCIMillis = 0;
+    myDurationLogBeginTraCIMillis = 0;
+    myDurationLogBeginVehiclesMoved = 0;
+    myDurationLogBeginPersonsMoved = 0;
     myHasInternalLinks = hasInternalLinks;
     myJunctionHigherSpeeds = junctionHigherSpeeds;
     myHasElevation = checkElevation();
@@ -475,6 +481,7 @@ MSNet::simulate(SUMOTime start, SUMOTime stop) {
     SimulationState state = SIMSTATE_RUNNING;
     // state loading may have changed the start time so we need to reinit it
     myStep = start;
+    myDurationLogLastStep = start;
     int numSteps = 0;
     bool doStepLog = false;
     while (state == SIMSTATE_RUNNING) {
@@ -487,6 +494,9 @@ MSNet::simulate(SUMOTime start, SUMOTime stop) {
             postSimStepOutput();
         }
         state = adaptToState(simulationState(stop));
+        if (state == SIMSTATE_RUNNING) {
+            checkDurationLogInterval(myLogStepNumber);
+        }
 #ifdef DEBUG_SIMSTEP
         std::cout << SIMTIME << " MSNet::simulate(" << start << ", " << stop << ")"
                   << "\n simulation state: " << getStateMessage(state)
@@ -515,23 +525,50 @@ MSNet::loadRoutes() {
 }
 
 
+bool
+MSNet::checkDurationLogInterval(const bool prependNewline) {
+    if (myDurationLogInterval > 0 && myStep - myDurationLogLastStep >= myDurationLogInterval) {
+        const long now = SysUtils::getCurrentMillis();
+        const OptionsCont& oc = OptionsCont::getOptions();
+        if (myLogExecutionTime || oc.getBool("duration-log.statistics")) {
+            if (prependNewline && oc.getBool("verbose")) {
+                std::cout << "\n";
+            }
+            WRITE_MESSAGE(TLF("Simulation at time: %.", time2string(myStep)));
+            WRITE_MESSAGE(generateStatistics(myDurationLogLastStep, now, true));
+        }
+        myDurationLogLastStep = myStep;
+        myDurationLogBeginMillis = now;
+        myDurationLogBeginTraCIMillis = myTraCIMillis;
+        myDurationLogBeginVehiclesMoved = myVehiclesMoved;
+        myDurationLogBeginPersonsMoved = myPersonsMoved;
+        MSDevice_Tripinfo::resetIntervalStatistics();
+        return true;
+    }
+    return false;
+}
+
+
 const std::string
-MSNet::generateStatistics(const SUMOTime start, const long now) {
+MSNet::generateStatistics(const SUMOTime start, const long now, const bool interval) {
     std::ostringstream msg;
     if (myLogExecutionTime) {
-        const long duration = now - mySimBeginMillis;
+        const long duration = now - (interval ? myDurationLogBeginMillis : mySimBeginMillis);
+        const long traciDuration = interval ? myTraCIMillis - myDurationLogBeginTraCIMillis : myTraCIMillis;
+        const long long int vehiclesMoved = interval ? myVehiclesMoved - myDurationLogBeginVehiclesMoved : myVehiclesMoved;
+        const long long int personsMoved = interval ? myPersonsMoved - myDurationLogBeginPersonsMoved : myPersonsMoved;
         // print performance notice
         msg << "Performance:\n" << " Duration: " << elapsedMs2string(duration) << "\n";
         if (duration != 0) {
             if (TraCIServer::getInstance() != nullptr) {
-                msg << " TraCI-Duration: " << elapsedMs2string(myTraCIMillis) << "\n";
+                msg << " TraCI-Duration: " << elapsedMs2string(traciDuration) << "\n";
             }
             msg << " Real time factor: " << (STEPS2TIME(myStep - start) * 1000. / (double)duration) << "\n";
             msg.setf(std::ios::fixed, std::ios::floatfield);     // use decimal format
             msg.setf(std::ios::showpoint);    // print decimal point
-            msg << " UPS: " << ((double)myVehiclesMoved / ((double)duration / 1000)) << "\n";
-            if (myPersonsMoved > 0) {
-                msg << " UPS-Persons: " << ((double)myPersonsMoved / ((double)duration / 1000)) << "\n";
+            msg << " UPS: " << ((double)vehiclesMoved / ((double)duration / 1000)) << "\n";
+            if (personsMoved > 0) {
+                msg << " UPS-Persons: " << ((double)personsMoved / ((double)duration / 1000)) << "\n";
             }
         }
         // print vehicle statistics
@@ -607,7 +644,7 @@ MSNet::generateStatistics(const SUMOTime start, const long now) {
         }
     }
     if (OptionsCont::getOptions().getBool("duration-log.statistics")) {
-        msg << MSDevice_Tripinfo::printStatistics();
+        msg << MSDevice_Tripinfo::printStatistics(interval);
     }
     std::string result = msg.str();
     result.erase(result.end() - 1);
@@ -795,7 +832,8 @@ MSNet::closeSimulation(SUMOTime start, const std::string& reason) {
     writeRailSignalBlocks();
     const long now = SysUtils::getCurrentMillis();
     if (myLogExecutionTime || OptionsCont::getOptions().getBool("duration-log.statistics")) {
-        WRITE_MESSAGE(generateStatistics(start, now));
+        const bool useInterval = myDurationLogInterval > 0;
+        WRITE_MESSAGE(generateStatistics(useInterval ? myDurationLogLastStep : start, now, useInterval));
     }
     if (OptionsCont::getOptions().isSet("statistic-output")) {
         writeStatistics(start, now);
@@ -838,6 +876,7 @@ MSNet::simulationStep(const bool onlyMove) {
 #ifdef DEBUG_SIMSTEP
     std::cout << SIMTIME << ": TraCI target time: " << t->getTargetTime() << std::endl;
 #endif
+    checkDurationLogInterval();
     // execute beginOfTimestepEvents
     if (myLogExecutionTime) {
         mySimStepDuration = SysUtils::getCurrentMillis();
@@ -1146,6 +1185,12 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
     MSRailSignalControl::clearState();
     MSDriveWay::clearState();
     myStep = step;
+    myDurationLogLastStep = step;
+    myDurationLogBeginMillis = SysUtils::getCurrentMillis();
+    myDurationLogBeginTraCIMillis = myTraCIMillis;
+    myDurationLogBeginVehiclesMoved = myVehiclesMoved;
+    myDurationLogBeginPersonsMoved = myPersonsMoved;
+    MSDevice_Tripinfo::resetIntervalStatistics();
     MSGlobals::gClearState = false;
 }
 

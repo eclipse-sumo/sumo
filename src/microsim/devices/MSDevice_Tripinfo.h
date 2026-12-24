@@ -72,7 +72,10 @@ public:
                                      const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime);
 
     /// @brief get statistics for printing to stdout
-    static std::string printStatistics();
+    static std::string printStatistics(const bool interval = false);
+
+    /// @brief reset interval tripinfo statistics
+    static void resetIntervalStatistics();
 
     /// @brief write statistic output to (xml) file
     static void writeStatistics(OutputDevice& od);
@@ -221,7 +224,77 @@ protected:
     /// @brief update stopping time after parking
     void updateParkingStopTime();
 
-    static void printRideStatistics(std::ostringstream& msg, const std::string& category, const std::string& modeName, const int index);
+    struct Statistics {
+        int vehicleCount = 0;
+        int undepartedVehicleCount = 0;
+        double totalRouteLength = 0;
+        double totalSpeed = 0;
+        SUMOTime totalDuration = 0;
+        SUMOTime totalWaitingTime = 0;
+        SUMOTime totalTimeLoss = 0;
+        SUMOTime totalDepartDelay = 0;
+        SUMOTime waitingDepartDelay = -1;
+
+        int bikeCount = 0;
+        double totalBikeRouteLength = 0;
+        double totalBikeSpeed = 0;
+        SUMOTime totalBikeDuration = 0;
+        SUMOTime totalBikeWaitingTime = 0;
+        SUMOTime totalBikeTimeLoss = 0;
+        SUMOTime totalBikeDepartDelay = 0;
+
+        int walkCount = 0;
+        double totalWalkRouteLength = 0;
+        SUMOTime totalWalkDuration = 0;
+        SUMOTime totalWalkTimeLoss = 0;
+
+        std::vector<int> rideCount = {0, 0};
+        std::vector<int> rideBusCount = {0, 0};
+        std::vector<int> rideRailCount = {0, 0};
+        std::vector<int> rideTaxiCount = {0, 0};
+        std::vector<int> rideBikeCount = {0, 0};
+        std::vector<int> rideAbortCount = {0, 0};
+        std::vector<SUMOTime> totalRideWaitingTime = {0, 0};
+        std::vector<double> totalRideRouteLength = {0., 0.};
+        std::vector<SUMOTime> totalRideDuration = {0, 0};
+
+        void reset() {
+            *this = Statistics();
+        }
+        void addVehicle(const bool isBike, const double routeLength, const double speed,
+                        const SUMOTime duration, const SUMOTime waitingTime,
+                        const SUMOTime timeLoss, const SUMOTime departDelay);
+        void addPedestrian(const double walkLength, const SUMOTime walkDuration, const SUMOTime walkTimeLoss);
+        void addRideTransport(const bool isPerson, const double distance, const SUMOTime duration,
+                              const SUMOVehicleClass vClass, const std::string& line, const SUMOTime waitingTime);
+
+        double getAvgRouteLength() const;
+        double getAvgTripSpeed() const;
+        double getAvgDuration() const;
+        double getAvgWaitingTime() const;
+        double getAvgTimeLoss() const;
+        double getAvgDepartDelay() const;
+        double getAvgDepartDelayWaiting() const;
+        double getTotalDepartDelay() const;
+
+        double getAvgBikeRouteLength() const;
+        double getAvgBikeTripSpeed() const;
+        double getAvgBikeDuration() const;
+        double getAvgBikeWaitingTime() const;
+        double getAvgBikeTimeLoss() const;
+        double getAvgBikeDepartDelay() const;
+        double getTotalBikeDepartDelay() const;
+
+        double getAvgWalkRouteLength() const;
+        double getAvgWalkDuration() const;
+        double getAvgWalkTimeLoss() const;
+
+        double getAvgRideRouteLength() const;
+        double getAvgRideWaitingTime() const;
+        double getAvgRideDuration() const;
+    };
+
+    static void printRideStatistics(std::ostringstream& msg, const std::string& category, const std::string& modeName, const int index, const Statistics& stats);
 
     static void writeRideStatistics(OutputDevice& od, const std::string& category, const int index);
 
@@ -279,40 +352,9 @@ private:
     /// @brief devices which may still need to produce output
     static std::set<const MSDevice_Tripinfo*, ComparatorNumericalIdLess> myPendingOutput;
 
-    /// @brief global tripinfo statistics
-    static int myVehicleCount;
-    static int myUndepartedVehicleCount;
-    static double myTotalRouteLength;
-    static double myTotalSpeed;
-    static SUMOTime myTotalDuration;
-    static SUMOTime myTotalWaitingTime;
-    static SUMOTime myTotalTimeLoss;
-    static SUMOTime myTotalDepartDelay;
-    static SUMOTime myWaitingDepartDelay;
-
-    /// @brief separate values for bicycles
-    static int myBikeCount;
-    static double myTotalBikeRouteLength;
-    static double myTotalBikeSpeed;
-    static SUMOTime myTotalBikeDuration;
-    static SUMOTime myTotalBikeWaitingTime;
-    static SUMOTime myTotalBikeTimeLoss;
-    static SUMOTime myTotalBikeDepartDelay;
-
-    static int myWalkCount;
-    static double myTotalWalkRouteLength;
-    static SUMOTime myTotalWalkDuration;
-    static SUMOTime myTotalWalkTimeLoss;
-
-    static std::vector<int> myRideCount;
-    static std::vector<int> myRideBusCount;
-    static std::vector<int> myRideRailCount;
-    static std::vector<int> myRideTaxiCount;
-    static std::vector<int> myRideBikeCount;
-    static std::vector<int> myRideAbortCount;
-    static std::vector<SUMOTime> myTotalRideWaitingTime;
-    static std::vector<double> myTotalRideRouteLength;
-    static std::vector<SUMOTime> myTotalRideDuration;
+    /// @brief global and current-interval tripinfo statistics
+    static Statistics myGlobalStats;
+    static Statistics myIntervalStats;
 
 private:
     /// @brief Invalidated copy constructor.

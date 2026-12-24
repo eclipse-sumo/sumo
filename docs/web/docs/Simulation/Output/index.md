@@ -200,6 +200,8 @@ This output can be disabled with the option **--no-step-log**. Its period can be
 When running the simulation with option **--verbose** (short **-v**) the following data
 will be printed (unless explicitly disabled with option **--duration-log false**):
 
+Setting option **--duration-log.interval** {{DT_TIME}} to a positive value prints this output repeatedly after every interval of the given simulated duration and enables verbose output unless explicitly set to *false*. Performance metrics and aggregated trip statistics reset after each output so they cover only the completed interval. Cumulative vehicle, person, and container counts as well as **--statistic-output** keep their totals over the full simulation.
+
 ## Vehicle Counts
 
 - Inserted: number vehicles that entered the simulation network
