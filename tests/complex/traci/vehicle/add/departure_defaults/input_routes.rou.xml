@@ -1,0 +1,4 @@
+<routes>
+    <route id="route" edges="SC CN"/>
+    <vehicle id="xml" depart="0" route="route"/>
+</routes>
