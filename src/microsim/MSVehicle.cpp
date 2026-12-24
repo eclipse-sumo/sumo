@@ -5958,6 +5958,11 @@ MSVehicle::leaveLane(const MSMoveReminder::Notification reason, const MSLane* ap
         myFurtherLanesPosLat.clear();
     }
     if (reason >= MSMoveReminder::NOTIFICATION_TELEPORT) {
+        if (reason != MSMoveReminder::NOTIFICATION_REROUTE
+                && reason != MSMoveReminder::NOTIFICATION_PARKING_REROUTE
+                && myLaneChangeModel != nullptr) {
+            myLaneChangeModel->endLCOutput(myLane);
+        }
         myAmOnNet = false;
         myWaitingTime = 0;
     }
