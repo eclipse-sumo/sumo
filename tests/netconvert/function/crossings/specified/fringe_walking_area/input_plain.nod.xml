@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <location netOffset="0.000000,0.000000" convBoundary="-56.180000,-3.820000,13.900000,-3.660000" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="!"/>
+
+    <node id="J0" x="-56.180000" y="-3.660000" type="dead_end"/>
+    <node id="J1" x="-21.870000" y="-3.820000" type="priority"/>
+    <node id="J2" x="13.900000" y="-3.820000" type="dead_end"/>
+</nodes>
