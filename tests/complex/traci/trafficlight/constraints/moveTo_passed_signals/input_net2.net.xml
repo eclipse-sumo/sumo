@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T02:27:33.441974+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="plain.nod.xml"/>
+        <edge-files value="plain.edg.xml"/>
+        <connection-files value="plain.con.xml"/>
+        <tllogic-files value="plain.tll.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net2.net.xml"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="200.00,100.00" convBoundary="0.00,0.00,1400.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="400.00,100.00 400.00,100.00"/>
+    </edge>
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" allow="rail" speed="6.63" length="1.26" shape="899.34,100.00 899.66,99.97 899.95,99.88 900.22,99.74 900.47,99.53"/>
+    </edge>
+    <edge id=":D_0" function="internal">
+        <lane id=":D_0_0" index="0" allow="rail" speed="6.63" length="1.26" shape="399.34,200.00 399.66,199.97 399.95,199.88 400.22,199.74 400.47,199.53"/>
+    </edge>
+    <edge id=":H_0" function="internal">
+        <lane id=":H_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="900.00,0.00 900.00,0.00"/>
+    </edge>
+    <edge id=":gneJ3_0" function="internal">
+        <lane id=":gneJ3_0_0" index="0" allow="rail" speed="13.89" length="7.53" shape="494.64,100.00 502.16,100.00"/>
+    </edge>
+    <edge id=":gneJ3_1" function="internal">
+        <lane id=":gneJ3_1_0" index="0" allow="rail" speed="13.89" length="7.19" shape="496.21,103.79 498.00,102.13 499.59,100.95 500.98,100.24 502.16,100.00"/>
+    </edge>
+    <edge id=":gneJ6_0" function="internal">
+        <lane id=":gneJ6_0_0" index="0" allow="rail" speed="13.89" length="7.53" shape="994.64,0.00 1002.16,0.00"/>
+    </edge>
+    <edge id=":gneJ6_1" function="internal">
+        <lane id=":gneJ6_1_0" index="0" allow="rail" speed="13.89" length="7.19" shape="996.21,3.79 998.00,2.13 999.59,0.95 1000.98,0.24 1002.16,0.00"/>
+    </edge>
+
+    <edge id="a" from="gneJ1" to="A" priority="-1" spreadType="center">
+        <lane id="a_0" index="0" allow="rail" speed="13.89" length="400.00" shape="0.00,100.00 400.00,100.00"/>
+    </edge>
+    <edge id="b" from="A" to="gneJ3" priority="-1" spreadType="center">
+        <lane id="b_0" index="0" allow="rail" speed="13.89" length="94.64" shape="400.00,100.00 494.64,100.00"/>
+    </edge>
+    <edge id="c" from="gneJ3" to="C" priority="-1" spreadType="center">
+        <lane id="c_0" index="0" allow="rail" speed="13.89" length="397.17" shape="502.16,100.00 899.34,100.00"/>
+    </edge>
+    <edge id="d" from="gneJ5" to="D" priority="-1" spreadType="center">
+        <lane id="d_0" index="0" allow="rail" speed="13.89" length="399.34" shape="0.00,200.00 399.34,200.00"/>
+    </edge>
+    <edge id="e" from="D" to="gneJ3" priority="-1" spreadType="center">
+        <lane id="e_0" index="0" allow="rail" speed="13.89" length="135.40" shape="400.47,199.53 496.21,103.79"/>
+    </edge>
+    <edge id="f" from="C" to="gneJ6" priority="-1" spreadType="center">
+        <lane id="f_0" index="0" allow="rail" speed="13.89" length="135.40" shape="900.47,99.53 996.21,3.79"/>
+    </edge>
+    <edge id="g" from="gneJ6" to="gneJ9" priority="-1" spreadType="center">
+        <lane id="g_0" index="0" allow="rail" speed="13.89" length="397.84" shape="1002.16,0.00 1400.00,0.00"/>
+    </edge>
+    <edge id="h" from="gneJ8" to="H" priority="-1" spreadType="center">
+        <lane id="h_0" index="0" allow="rail" speed="13.89" length="900.00" shape="0.00,0.00 900.00,0.00"/>
+    </edge>
+    <edge id="i" from="H" to="gneJ6" priority="-1" spreadType="center">
+        <lane id="i_0" index="0" allow="rail" speed="13.89" length="94.64" shape="900.00,0.00 994.64,0.00"/>
+    </edge>
+
+    <junction id="A" type="rail_signal" x="400.00" y="100.00" incLanes="a_0" intLanes=":A_0_0" shape="400.00,101.60 400.00,98.40 400.00,101.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="C" type="rail_signal" x="900.00" y="100.00" incLanes="c_0" intLanes=":C_0_0" shape="901.60,100.66 899.34,98.40 899.34,101.60 900.18,101.50 900.57,101.37 900.93,101.18 901.28,100.95">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="D" type="rail_signal" x="400.00" y="200.00" incLanes="d_0" intLanes=":D_0_0" shape="401.60,200.66 399.34,198.40 399.34,201.60 400.18,201.50 400.57,201.37 400.93,201.18 401.28,200.95">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="H" type="rail_signal" x="900.00" y="0.00" incLanes="h_0" intLanes=":H_0_0" shape="900.00,1.60 900.00,-1.60 900.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="gneJ1" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,101.60 0.00,98.40"/>
+    <junction id="gneJ3" type="priority" x="500.00" y="100.00" incLanes="b_0 e_0" intLanes=":gneJ3_0_0 :gneJ3_1_0" shape="502.16,101.60 502.16,98.40 494.64,98.40 494.64,101.60 495.35,101.72 495.50,101.87 495.50,102.07 495.36,102.34 495.08,102.66 497.34,104.92 499.35,103.08 500.21,102.43 500.96,101.97 501.61,101.69">
+        <request index="0" response="00" foes="10" cont="0"/>
+        <request index="1" response="01" foes="01" cont="0"/>
+    </junction>
+    <junction id="gneJ5" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,201.60 0.00,198.40"/>
+    <junction id="gneJ6" type="priority" x="1000.00" y="0.00" incLanes="i_0 f_0" intLanes=":gneJ6_0_0 :gneJ6_1_0" shape="1002.16,1.60 1002.16,-1.60 994.64,-1.60 994.64,1.60 995.35,1.72 995.50,1.87 995.50,2.07 995.36,2.34 995.08,2.66 997.34,4.92 998.86,3.14 999.43,2.49 1000.07,2.00 1000.93,1.70">
+        <request index="0" response="00" foes="10" cont="0"/>
+        <request index="1" response="01" foes="01" cont="0"/>
+    </junction>
+    <junction id="gneJ8" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="gneJ9" type="dead_end" x="1400.00" y="0.00" incLanes="g_0" intLanes="" shape="1400.00,-1.60 1400.00,1.60"/>
+
+    <connection from="a" to="b" fromLane="0" toLane="0" via=":A_0_0" tl="A" linkIndex="0" dir="s" state="O"/>
+    <connection from="b" to="c" fromLane="0" toLane="0" via=":gneJ3_0_0" dir="s" state="M"/>
+    <connection from="c" to="f" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="r" state="O"/>
+    <connection from="d" to="e" fromLane="0" toLane="0" via=":D_0_0" tl="D" linkIndex="0" dir="r" state="O"/>
+    <connection from="e" to="c" fromLane="0" toLane="0" via=":gneJ3_1_0" dir="l" state="M"/>
+    <connection from="f" to="g" fromLane="0" toLane="0" via=":gneJ6_1_0" dir="l" state="M"/>
+    <connection from="h" to="i" fromLane="0" toLane="0" via=":H_0_0" tl="H" linkIndex="0" dir="s" state="O"/>
+    <connection from="i" to="g" fromLane="0" toLane="0" via=":gneJ6_0_0" dir="s" state="M"/>
+
+    <connection from=":A_0" to="b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_0" to="f" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":D_0" to="e" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":H_0" to="i" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":gneJ3_0" to="c" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":gneJ3_1" to="c" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":gneJ6_0" to="g" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":gneJ6_1" to="g" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>
