@@ -29,6 +29,12 @@ NBPTPlatform::getPos() const {
 
 
 void
+NBPTPlatform::mirrorX() {
+    myPos.mul(1, -1);
+}
+
+
+void
 NBPTPlatform::reshiftPosition(const double offsetX, const double offsetY) {
     myPos.add(offsetX, offsetY, 0);
 }

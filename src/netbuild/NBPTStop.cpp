@@ -87,6 +87,9 @@ NBPTStop::getPosition() const {
 void
 NBPTStop::mirrorX() {
     myPosition.mul(1, -1);
+    for (NBPTPlatform& platform : myPlatformCands) {
+        platform.mirrorX();
+    }
 }
 
 
