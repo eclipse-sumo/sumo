@@ -270,6 +270,8 @@ Example call
 
 The algorithm for finding and filtering sidings uses the same options as [createOvertakingReroutes.py](#createovertakingreroutespy). If option **--add-stop-signals** is set, sidings are also accepted if they do not have a signal yet.
 
+By default, the tool excludes a siding if a loaded route uses any of its edges in the opposite direction. If the route file uses both tracks of a passing loop in both directions, you can rerun the tool with routes that follow the main track in both directions. For a corridor where each track should have one preferred direction, you can also raise `--exclude-reverse-usage`. For example, `--exclude-reverse-usage 2` accepts siding edges used at most once in reverse.
+
 `gtfs2pt.py` applies the patched `routingType` values when you set `--rail-priority-factor`. The tutorial uses a factor of `5` with the patched network and generated stops. [Importing GTFS in the railway scenario tutorial](../Tutorials/RailwayScenario.md#importing_gtfs)
 
 # abstractRail.py
