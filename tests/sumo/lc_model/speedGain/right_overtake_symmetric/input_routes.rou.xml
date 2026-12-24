@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r" edges="beg"/>
+
+    <vehicle id="leadLeft" type="slow" route="r" depart="0" departLane="0" departPos="200" departSpeed="max"/>
+    <vehicle id="egoLeft" type="ego" route="r" depart="0" departLane="0" departSpeed="max"/>
+
+    <vehicle id="leadRight" type="slow" route="r" depart="380" departLane="1" departPos="200" departSpeed="max"/>
+    <vehicle id="egoRight" type="ego" route="r" depart="380" departLane="1" departSpeed="max"/>
+
+    <vehicle id="leadCustom" type="slow" route="r" depart="760" departLane="1" departPos="200" departSpeed="max"/>
+    <vehicle id="egoRightCustom" type="egoCustom" route="r" depart="760" departLane="1" departSpeed="max"/>
+</routes>
