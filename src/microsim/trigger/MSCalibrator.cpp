@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <limits>
+#include <random>
 #include <string>
 #include <algorithm>
 #include <cmath>
@@ -34,6 +36,7 @@
 #include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/ToString.h>
 #include <utils/common/UtilExceptions.h>
+#include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/StringUtils.h>
@@ -213,6 +216,30 @@ MSCalibrator::myStartElement(int element,
                 WRITE_ERRORF("Overlapping or unsorted intervals in calibrator '%' (begin=%, begin2=%).", getID(), time2string(lastBegin), time2string(state.begin));
             }
             state.end = attrs.getOptSUMOTimeReporting(SUMO_ATTR_END, getID().c_str(), ok, -1);
+            if (attrs.hasAttribute(SUMO_ATTR_PERIOD)) {
+                const std::string period = attrs.get<std::string>(SUMO_ATTR_PERIOD, getID().c_str(), ok);
+                const std::string invalidPeriod = TLF("Invalid insertion period '%' in calibrator '%'.", period, getID());
+                if (StringUtils::startsWith(period, "exp(") && period.back() == ')') {
+                    state.insertionRate = StringUtils::toDouble(period.substr(4, period.size() - 5));
+                    if (!(state.insertionRate > 0. && std::isfinite(state.insertionRate))) {
+                        throw ProcessError(invalidPeriod);
+                    }
+                } else {
+                    if (period.find(':') == std::string::npos && !(StringUtils::toDouble(period) > 0.)) {
+                        throw ProcessError(invalidPeriod);
+                    }
+                    state.insertionPeriod = string2time(period);
+                    if (state.insertionPeriod <= 0) {
+                        throw ProcessError(invalidPeriod);
+                    }
+                }
+                if (state.q < 0.) {
+                    state.q = state.insertionPeriod > 0 ? 3600. / STEPS2TIME(state.insertionPeriod) : 3600. * state.insertionRate;
+                }
+                if (!std::isfinite(state.q)) {
+                    throw ProcessError(invalidPeriod);
+                }
+            }
             state.vehicleParameter = SUMOVehicleParserHelper::parseVehicleAttributes(element, attrs, true, true, true);
             state.vehicleParameter->parametersSet &= ~VEHPARS_CALIBRATORSPEED_SET;
             myLeftoverVehicleParameters.push_back(state.vehicleParameter);
@@ -300,12 +327,64 @@ MSCalibrator::isCurrentStateActive(SUMOTime time) {
 
 int
 MSCalibrator::totalWished() const {
-    if (myCurrentStateInterval != myIntervals.end()) {
+    if (myCurrentStateInterval != myIntervals.end() && myCurrentStateInterval->q >= 0.) {
         const double totalHourFraction = STEPS2TIME(myCurrentStateInterval->end - myCurrentStateInterval->begin) / (double) 3600.;
-        return (int)std::floor(myCurrentStateInterval->q * totalHourFraction + 0.5); // round to closest int
+        const double total = std::floor(myCurrentStateInterval->q * totalHourFraction + 0.5);
+        return (int)MIN2(total, (double)std::numeric_limits<int>::max());
     } else {
         return -1;
     }
+}
+
+
+int
+MSCalibrator::insertionTarget(SUMOTime time, int observed, int total) {
+    const auto& interval = *myCurrentStateInterval;
+    const SUMOTime elapsed = time - interval.begin;
+    const double hourFraction = STEPS2TIME(elapsed + DELTA_T) / 3600.;
+    const double wished = std::floor(interval.q * hourFraction + 0.5);
+    // Wait for existing traffic while there is time to fill the remaining deficit.
+    const double relaxedInsertion = std::floor(STEPS2TIME(interval.end - time) / 3.);
+    const double slack = MAX2(0., relaxedInsertion + observed - total);
+    const int catchUp = (int)MIN2(MAX2(wished - slack, 0.), (double)std::numeric_limits<int>::max());
+    if (interval.insertionPeriod == 0 && interval.insertionRate == 0.) {
+        return catchUp;
+    }
+    const int scheduled = interval.insertionPeriod > 0
+                          ? (int)MIN2(elapsed / interval.insertionPeriod + 1, (SUMOTime)total)
+                          : poissonInsertionCount(elapsed, total);
+    return MIN2(total, MAX2(catchUp, scheduled));
+}
+
+
+int
+MSCalibrator::poissonInsertionCount(SUMOTime elapsed, int total) {
+    const auto& interval = *myCurrentStateInterval;
+    const double elapsedSeconds = STEPS2TIME(elapsed);
+    if (myInsertionScheduleBegin != interval.begin || myInsertionScheduleElapsed > elapsedSeconds) {
+        // A checkpoint can reconstruct the schedule from the seed and interval.
+        const auto begin = static_cast<uint64_t>(interval.begin);
+        std::vector<uint32_t> seeds{static_cast<uint32_t>(RandHelper::getSeed()),
+                                    static_cast<uint32_t>(begin), static_cast<uint32_t>(begin >> 32)};
+        for (const unsigned char value : getID()) {
+            seeds.push_back(value);
+        }
+        std::seed_seq seed(seeds.begin(), seeds.end());
+        if (myInsertionRNG == nullptr) {
+            myInsertionRNG = std::make_unique<SumoRNG>("calibrator " + getID());
+        }
+        myInsertionRNG->seed(seed);
+        myInsertionRNG->count = 0;
+        myInsertionScheduleBegin = interval.begin;
+        myNextScheduledInsertion = RandHelper::randExp(interval.insertionRate, myInsertionRNG.get());
+        myScheduledInsertions = 0;
+    }
+    while (myScheduledInsertions < total && myNextScheduledInsertion <= elapsedSeconds) {
+        myScheduledInsertions++;
+        myNextScheduledInsertion += RandHelper::randExp(interval.insertionRate, myInsertionRNG.get());
+    }
+    myInsertionScheduleElapsed = elapsedSeconds;
+    return myScheduledInsertions;
 }
 
 
@@ -411,25 +490,17 @@ MSCalibrator::execute(SUMOTime currentTime) {
     }
 #endif
     if (calibrateFlow && adaptedNum < totalWishedNum && !hadRemovals) {
-        // we need to insert some vehicles
-        const double hourFraction = STEPS2TIME(currentTime - myCurrentStateInterval->begin + DELTA_T) / (double) 3600.;
-        const int wishedNum = (int)std::floor(myCurrentStateInterval->q * hourFraction + 0.5); // round to closest int
-        // only the difference between inflow and aspiredFlow should be added, thus
-        // we should not count vehicles vaporized from a jam here
-        // if we have enough time left we can add missing vehicles later
-        const int relaxedInsertion = (int)std::floor(STEPS2TIME(myCurrentStateInterval->end - currentTime) / 3);
-        const int insertionSlack = MAX2(0, adaptedNum + relaxedInsertion - totalWishedNum);
+        const int target = insertionTarget(currentTime, adaptedNum, totalWishedNum);
         // increase number of vehicles
 #ifdef MSCalibrator_DEBUG
         if (DEBUGCOND) {
-            std::cout << "   wished:" << wishedNum
-                      << " slack:" << insertionSlack
+            std::cout << "   target:" << target
                       << " before:" << adaptedNum
                       << "\n";
         }
 #endif
         MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
-        while (wishedNum > adaptedNum + insertionSlack) {
+        while (target > adaptedNum) {
             SUMOVehicleParameter* pars = myCurrentStateInterval->vehicleParameter;
             ConstMSRoutePtr route = myProbe != nullptr ? myProbe->sampleRoute() : nullptr;
             if (route == nullptr) {
