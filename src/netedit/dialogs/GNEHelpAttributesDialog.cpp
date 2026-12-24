@@ -20,6 +20,8 @@
 
 #include <netedit/GNETagProperties.h>
 #include <netedit/elements/GNEAttributeCarrier.h>
+#include <utils/common/SUMOVehicleClass.h>
+#include <utils/common/StringUtils.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/windows/GUIAppEnum.h>
 
@@ -36,35 +38,31 @@ GNEHelpAttributesDialog::GNEHelpAttributesDialog(GNEApplicationWindow* applicati
     // Create FXTable
     FXTable* table = new FXTable(myContentFrame, this, MID_TABLE, GUIDesignTableNotEditable);
     // configure table
-    int sizeColumnDescription = 0;
-    int sizeColumnDefinitions = 0;
     table->setVisibleRows((FXint)(AC->getTagProperty()->getNumberOfAttributes()));
-    table->setVisibleColumns(4);
-    table->setTableSize((FXint)(AC->getTagProperty()->getNumberOfAttributes()), 4);
+    table->setVisibleColumns(6);
+    table->setTableSize((FXint)(AC->getTagProperty()->getNumberOfAttributes()), 6);
     table->setBackColor(GUIDesignBackgroundColorWhite);
     table->setColumnText(0, TL("Attribute"));
     table->setColumnText(1, TL("Category"));
     table->setColumnText(2, TL("Description"));
-    table->setColumnText(3, TL("Definition"));
+    table->setColumnText(3, TL("Allowed values"));
+    table->setColumnText(4, TL("Default option"));
+    table->setColumnText(5, TL("Definition"));
     table->getRowHeader()->setWidth(0);
     table->setColumnHeaderHeight(GUIDesignHeight);
     // Iterate over vector of additional parameters
     int itemIndex = 0;
     // add internal attributes
-    addAttributes(AC, table, itemIndex, sizeColumnDescription, sizeColumnDefinitions, false);
+    addAttributes(AC, table, itemIndex, false);
     // add netedit attributes
-    addAttributes(AC, table, itemIndex, sizeColumnDescription, sizeColumnDefinitions, true);
+    addAttributes(AC, table, itemIndex, true);
     table->fitRowsToContents(0, itemIndex);
     // set header
     FXHeader* header = table->getColumnHeader();
-    header->setItemJustify(0, JUSTIFY_CENTER_X);
-    header->setItemSize(0, 120);
-    header->setItemJustify(0, JUSTIFY_CENTER_X);
-    header->setItemSize(1, 100);
-    header->setItemJustify(1, JUSTIFY_CENTER_X);
-    header->setItemSize(2, sizeColumnDescription * 8);
-    header->setItemJustify(2, JUSTIFY_CENTER_X);
-    header->setItemSize(3, sizeColumnDefinitions * 6);
+    for (int col = 0; col < table->getNumColumns(); col++) {
+        header->setItemJustify(col, JUSTIFY_CENTER_X);
+        table->setColumnWidth(col, MAX2(table->getMinColumnWidth(col), header->getItem(col)->getWidth(header)));
+    }
     // open modal dialog
     openDialog();
 }
@@ -81,30 +79,32 @@ GNEHelpAttributesDialog::runInternalTest(const InternalTestStep::DialogArgument*
 
 
 void
-GNEHelpAttributesDialog::addAttributes(const GNEAttributeCarrier* AC, FXTable* table, int& itemIndex,
-                                       int& sizeColumnDescription, int& sizeColumnDefinitions, const bool neteditAttributes) {
+GNEHelpAttributesDialog::addAttributes(const GNEAttributeCarrier* AC, FXTable* table, int& itemIndex, const bool neteditAttributes) {
     for (const auto& attrProperty : AC->getTagProperty()->getAttributeProperties()) {
         if (attrProperty->isNeteditEditor() == neteditAttributes) {
-            // Set attribute
-            FXTableItem* attributeItem = new FXTableItem(attrProperty->getAttrStr().c_str());
-            attributeItem->setJustify(FXTableItem::CENTER_X);
-            table->setItem(itemIndex, 0, attributeItem);
-            // Set description of element
-            FXTableItem* categoryItem = new FXTableItem("");
-            categoryItem->setText(attrProperty->getCategory().c_str());
-            categoryItem->setJustify(FXTableItem::CENTER_X);
-            table->setItem(itemIndex, 1, categoryItem);
-            // Set description of element
-            FXTableItem* descriptionItem = new FXTableItem("");
-            descriptionItem->setText(attrProperty->getDescription().c_str());
-            sizeColumnDescription = MAX2(sizeColumnDescription, (int)attrProperty->getDescription().size());
-            descriptionItem->setJustify(FXTableItem::CENTER_X);
-            table->setItem(itemIndex, 2, descriptionItem);
-            // Set definition
-            FXTableItem* definitionItem = new FXTableItem(attrProperty->getDefinition().c_str());
-            definitionItem->setJustify(FXTableItem::LEFT);
-            table->setItem(itemIndex, 3, definitionItem);
-            sizeColumnDefinitions = MAX2(sizeColumnDefinitions, (int)attrProperty->getDefinition().size());
+            table->setItemText(itemIndex, 0, attrProperty->getAttrStr().c_str());
+            table->setItemText(itemIndex, 1, attrProperty->getCategory().c_str());
+            table->setItemText(itemIndex, 2, attrProperty->getDescription().c_str());
+            std::string allowed;
+            if (!attrProperty->getDiscreteValues().empty()) {
+                allowed = joinToString(attrProperty->getDiscreteValues(), ", ");
+            } else if (attrProperty->isVClass()) {
+                allowed = "all, " + joinToString(getVehicleClassNamesList(SVCAll), ", ");
+            } else if (attrProperty->hasAttrRange()) {
+                allowed = "[" + toString(attrProperty->getMinimumRange()) + ", " + toString(attrProperty->getMaximumRange()) + "]";
+            } else if (attrProperty->isProbability()) {
+                allowed = "[0, 1]";
+            } else if (attrProperty->isBool()) {
+                allowed = "true, false";
+            }
+            table->setItemText(itemIndex, 3, StringUtils::wrapText(allowed, 44).c_str());
+            if (!attrProperty->getDefaultOption().empty()) {
+                table->setItemText(itemIndex, 4, ("--" + attrProperty->getDefaultOption()).c_str());
+            }
+            table->setItemText(itemIndex, 5, attrProperty->getDefinition().c_str());
+            for (int col = 0; col < table->getNumColumns(); col++) {
+                table->setItemJustify(itemIndex, col, col < 3 ? FXTableItem::CENTER_X : FXTableItem::LEFT);
+            }
             itemIndex++;
         }
     }

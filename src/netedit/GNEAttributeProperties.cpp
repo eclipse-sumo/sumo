@@ -19,6 +19,7 @@
 /****************************************************************************/
 
 #include <netedit/elements/GNEAttributeCarrier.h>
+#include <utils/options/OptionsCont.h>
 
 #include "GNETagProperties.h"
 #include "GNEAttributeProperties.h"
@@ -26,6 +27,14 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
+
+GNEAttributeProperties::GNEAttributeProperties(GNETagProperties* tagProperties, const SumoXMLAttr attribute, const Property attributeProperty,
+        const Edit editProperty, const std::string& definition, const std::string& defaultOption, const OptionsCont& options) :
+    GNEAttributeProperties(tagProperties, attribute, attributeProperty, editProperty, definition,
+                           (attributeProperty & Property::INT) ? toString(options.getInt(defaultOption)) : toString(options.getFloat(defaultOption))) {
+    myDefaultOption = defaultOption;
+}
+
 
 GNEAttributeProperties::GNEAttributeProperties(GNETagProperties* tagProperties, const SumoXMLAttr attribute, const Property attributeProperty,
         const Edit editProperty, const std::string& definition) :
@@ -248,6 +257,12 @@ GNEAttributeProperties::getDefinition() const {
 const std::string&
 GNEAttributeProperties::getDefaultStringValue() const {
     return myDefaultStringValue;
+}
+
+
+const std::string&
+GNEAttributeProperties::getDefaultOption() const {
+    return myDefaultOption;
 }
 
 

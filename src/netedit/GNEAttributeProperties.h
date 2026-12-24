@@ -28,6 +28,7 @@
 // ===========================================================================
 
 class GNETagProperties;
+class OptionsCont;
 
 // ===========================================================================
 // class definitions
@@ -89,6 +90,10 @@ public:
     GNEAttributeProperties(GNETagProperties* tagProperties, const SumoXMLAttr attribute, const Property attributeProperty,
                            const Edit editProperty, const std::string& definition, const std::string& defaultValue);
 
+    /// @brief Constructor for a numeric default supplied by a SUMO option
+    GNEAttributeProperties(GNETagProperties* tagProperties, const SumoXMLAttr attribute, const Property attributeProperty,
+                           const Edit editProperty, const std::string& definition, const std::string& defaultOption, const OptionsCont& options);
+
     /// @brief parameter constructor for attribute properties with default values generic
     GNEAttributeProperties(GNETagProperties* tagProperties, const SumoXMLAttr attribute, const Property attributeProperty,
                            const Edit editProperty, const std::string& definition, const std::string& defaultValueMask,
@@ -141,6 +146,9 @@ public:
 
     /// @brief get default value in string format
     const std::string& getDefaultStringValue() const;
+
+    /// @brief Name of the option that supplies the default, if any
+    const std::string& getDefaultOption() const;
 
     /// @brief get default int value
     int getDefaultIntValue() const;
@@ -321,6 +329,9 @@ private:
 
     /// @brief default string value
     std::string myDefaultStringValue;
+
+    /// @brief Option that supplies the numeric default
+    std::string myDefaultOption;
 
     /// @brief default int value
     int myDefaultIntValue = 0;
