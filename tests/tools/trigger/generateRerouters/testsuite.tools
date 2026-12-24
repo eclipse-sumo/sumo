@@ -1,4 +1,5 @@
 close1
+gzip_output
 
 # Copy of close1
 close1_terminate

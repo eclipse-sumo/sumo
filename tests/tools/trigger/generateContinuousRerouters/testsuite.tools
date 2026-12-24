@@ -1,5 +1,6 @@
 # Copy of example
 example
+gzip_output
 
 # abort search for junction when searching in a circle
 no_junctions
