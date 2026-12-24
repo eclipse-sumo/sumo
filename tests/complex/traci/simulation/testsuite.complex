@@ -17,6 +17,7 @@ convertRoad
 
 # Tests the simulation API
 findRoute
+findRoute_effort
 
 # routing modes which the intermodal router does not support are rejected
 findIntermodalRoute_routingMode
