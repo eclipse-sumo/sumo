@@ -790,6 +790,12 @@ public class Constants {
     // last step person list (get: edges, vehicles)
     public static final int LAST_STEP_PERSON_ID_LIST = 0x1a;
 
+    // walking persons in the last step (get: edge, lane)
+    public static final int LAST_STEP_PEDESTRIAN_NUMBER = 0x2d;
+
+    // mean speed of walking persons in the last step (get: edge, lane)
+    public static final int LAST_STEP_PEDESTRIAN_MEAN_SPEED = 0x2e;
+
     // full name (get: edges, simulation, trafficlight)
     public static final int VAR_NAME = 0x1b;
 

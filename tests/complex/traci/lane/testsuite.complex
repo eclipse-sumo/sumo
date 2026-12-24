@@ -23,5 +23,7 @@ bidi
 # A first runtime restriction changes which lanes can reach a branch
 restrict_only_connecting_lane
 
+# Walking-stage number and mean speed on shared edges and individual lanes.
+pedestrian_speed
 # getLinks of a lane leading onto a bidi lane with the sublane model
 getLinks_bidi_sublane

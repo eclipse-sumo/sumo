@@ -219,6 +219,14 @@ class LaneDomain(Domain):
         """
         return self._getUniversal(tc.VAR_ELECTRICITYCONSUMPTION, laneID)
 
+    def getLastStepPedestrianNumber(self, laneID):
+        """Return the number of persons in a walking stage on this lane in the last step."""
+        return self._getUniversal(tc.LAST_STEP_PEDESTRIAN_NUMBER, laneID)
+
+    def getLastStepPedestrianMeanSpeed(self, laneID):
+        """Return mean walking speed in m/s, or -1 if the lane has no pedestrians."""
+        return self._getUniversal(tc.LAST_STEP_PEDESTRIAN_MEAN_SPEED, laneID)
+
     def getLastStepMeanSpeed(self, laneID):
         """getLastStepMeanSpeed(string) -> double
 

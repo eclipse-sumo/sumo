@@ -180,6 +180,18 @@ Lane::getElectricityConsumption(const std::string& laneID) {
 }
 
 
+int
+Lane::getLastStepPedestrianNumber(const std::string& laneID) {
+    return Dom::getInt(libsumo::LAST_STEP_PEDESTRIAN_NUMBER, laneID);
+}
+
+
+double
+Lane::getLastStepPedestrianMeanSpeed(const std::string& laneID) {
+    return Dom::getDouble(libsumo::LAST_STEP_PEDESTRIAN_MEAN_SPEED, laneID);
+}
+
+
 double
 Lane::getLastStepMeanSpeed(const std::string& laneID) {
     return Dom::getDouble(libsumo::LAST_STEP_MEAN_SPEED, laneID);

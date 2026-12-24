@@ -1,0 +1,7 @@
+<routes>
+    <vehicle id="car" depart="0" departLane="0"><route edges="EC"/></vehicle>
+    <person id="slow" depart="0" departPos="10"><walk edges="EC" speed="1" arrivalPos="85"/></person>
+    <person id="fast" depart="0" departPos="35"><walk edges="EC" speed="2" arrivalPos="85"/></person>
+    <person id="fast2" depart="0" departPos="55"><walk edges="EC" speed="2" arrivalPos="85"/></person>
+    <person id="waiting" depart="0"><stop lane="EC_0" endPos="75" duration="100"/></person>
+</routes>

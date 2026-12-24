@@ -142,6 +142,18 @@ Edge::getLastStepVehicleNumber(const std::string& edgeID) {
 }
 
 
+int
+Edge::getLastStepPedestrianNumber(const std::string& edgeID) {
+    return Dom::getInt(libsumo::LAST_STEP_PEDESTRIAN_NUMBER, edgeID);
+}
+
+
+double
+Edge::getLastStepPedestrianMeanSpeed(const std::string& edgeID) {
+    return Dom::getDouble(libsumo::LAST_STEP_PEDESTRIAN_MEAN_SPEED, edgeID);
+}
+
+
 double
 Edge::getLastStepMeanSpeed(const std::string& edgeID) {
     return Dom::getDouble(libsumo::LAST_STEP_MEAN_SPEED, edgeID);

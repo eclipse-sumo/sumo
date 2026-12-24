@@ -109,6 +109,14 @@ class EdgeDomain(Domain):
         """
         return self._getUniversal(tc.VAR_ELECTRICITYCONSUMPTION, edgeID)
 
+    def getLastStepPedestrianNumber(self, edgeID):
+        """Return the number of persons in a walking stage on this edge in the last step."""
+        return self._getUniversal(tc.LAST_STEP_PEDESTRIAN_NUMBER, edgeID)
+
+    def getLastStepPedestrianMeanSpeed(self, edgeID):
+        """Return mean walking speed in m/s, or -1 if the edge has no pedestrians."""
+        return self._getUniversal(tc.LAST_STEP_PEDESTRIAN_MEAN_SPEED, edgeID)
+
     def getLastStepMeanSpeed(self, edgeID):
         """getLastStepMeanSpeed(string) -> double
 

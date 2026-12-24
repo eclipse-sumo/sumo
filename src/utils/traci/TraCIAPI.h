@@ -183,6 +183,8 @@ public:
         double getFuelConsumption(const std::string& edgeID) const;
         double getNoiseEmission(const std::string& edgeID) const;
         double getElectricityConsumption(const std::string& edgeID) const;
+        int getLastStepPedestrianNumber(const std::string& edgeID) const;
+        double getLastStepPedestrianMeanSpeed(const std::string& edgeID) const;
         double getLastStepMeanSpeed(const std::string& edgeID) const;
         double getMaxSpeed(const std::string& edgeID) const;
         double getLastStepOccupancy(const std::string& edgeID) const;
@@ -284,6 +286,8 @@ public:
         double getFuelConsumption(const std::string& laneID) const;
         double getNoiseEmission(const std::string& laneID) const;
         double getElectricityConsumption(const std::string& laneID) const;
+        int getLastStepPedestrianNumber(const std::string& laneID) const;
+        double getLastStepPedestrianMeanSpeed(const std::string& laneID) const;
         double getLastStepMeanSpeed(const std::string& laneID) const;
         double getLastStepOccupancy(const std::string& laneID) const;
         double getLastStepLength(const std::string& laneID) const;

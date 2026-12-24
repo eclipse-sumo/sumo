@@ -80,6 +80,8 @@ public:
 
     static MSEdge* getEdge(const std::string& edgeID);
     static const MSLane* getLaneChecking(const std::string& edgeID, int laneIndex, double pos);
+    /// @brief Number and mean speed of pedestrians walking on the edge or the given lane
+    static std::pair<int, double> getPedestrianStats(const MSEdge& edge, const MSLane* lane = nullptr);
     static std::pair<MSLane*, double> convertCartesianToRoadMap(const Position& pos, const SUMOVehicleClass vClass);
     static double getDrivingDistance(std::pair<const MSLane*, double>& roadPos1, std::pair<const MSLane*, double>& roadPos2);
 
