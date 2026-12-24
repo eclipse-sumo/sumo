@@ -61,6 +61,10 @@ Opening Vehicle Type attribute editor. Default values are shown in gray color
 ![](../images/neteditVehicleTypeMode5.png)
 Editing values of a vehicle type using attribute editor.
 
+## Route and vehicle type distributions
+
+The distribution editor shows each member's editable weight and its read-only percentage of the total weight. For example, route weights of 3 and 1 give selection probabilities of 75% and 25%. Hover over a percentage to see the probability as a fraction. Editing one weight updates all percentages. If every weight is zero, each percentage reads `N/A`.
+
 ## Stops mode
 
 Stops used by all type of vehicles (Vehicles, Flows and Trips) can be created using StopFrame. Stops is an special type of demand elements, because it always depend of either a route or a vehicle (i.e. It can be written in XML within the definition of either a route or a vehicle). Before creating a new Stop, their demand element parent has to be selected and the stop type (placed over a Lane or over a stopping Place). To create it, simply click over a lane or over a stopping place.
