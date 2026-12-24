@@ -123,6 +123,8 @@ Notes:
     The **perVeh** outputs are normalized to the mean value that vehicle would consume when driving the full length of the edge. This may leader to a higher value than would be expected from the *abs* output when multiplied by the number of vehicles, whenever vehicles depart or arrive on that edge and do not drive the full length.
 
 
+With `excludeEmpty="defaults"`, SUMO weights default per-vehicle emissions by the configured probabilities when `DEFAULT_VEHTYPE` is a vehicle type distribution.
+
 ## See Also
 
 - [edge/lane-based network performance measures

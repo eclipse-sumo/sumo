@@ -138,8 +138,32 @@ MSMeanData_Emissions::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoX
         dev.writeOptionalAttr(SUMO_ATTR_FUEL_PERVEH,        vehFactor * myEmissions.fuel, attributeMask);
         dev.writeOptionalAttr(SUMO_ATTR_ELECTRICITY_PERVEH, vehFactor * myEmissions.electricity, attributeMask);
     } else if (defaultTravelTime >= 0.) {
-        const MSVehicleType* t = MSNet::getInstance()->getVehicleControl().getVType();
-        const double speed = MIN2(myLaneLength / defaultTravelTime, t->getMaxSpeed());
+        const auto estimateEmissions = [this, defaultTravelTime](const MSVehicleType& type) {
+            const double speed = MIN2(myLaneLength / defaultTravelTime, type.getMaxSpeed());
+            const auto estimate = [&](PollutantsInterface::EmissionType pollutant) {
+                return PollutantsInterface::computeDefault(type.getEmissionClass(), pollutant, speed,
+                       type.getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, type.getEmissionParameters());
+            };
+            return PollutantsInterface::Emissions(
+                       estimate(PollutantsInterface::CO2), estimate(PollutantsInterface::CO), estimate(PollutantsInterface::HC),
+                       estimate(PollutantsInterface::FUEL), estimate(PollutantsInterface::NO_X),
+                       estimate(PollutantsInterface::PM_X), estimate(PollutantsInterface::ELEC));
+        };
+        PollutantsInterface::Emissions emissions;
+        MSVehicleControl& vehicleControl = MSNet::getInstance()->getVehicleControl();
+        const auto* distribution = vehicleControl.getVTypeDistribution(DEFAULT_VTYPE_ID);
+        if (distribution != nullptr) {
+            const auto& types = distribution->getVals();
+            const auto& weights = distribution->getProbs();
+            const double totalWeight = distribution->getOverallProb();
+            for (int i = 0; i < (int)types.size(); ++i) {
+                if (weights[i] > 0) {
+                    emissions.addScaled(estimateEmissions(*types[i]), weights[i] / totalWeight);
+                }
+            }
+        } else {
+            emissions = estimateEmissions(*vehicleControl.getVType());
+        }
 
         if (attributeMask == 0) {
             dev.writePadding("\n           ");
@@ -147,13 +171,13 @@ MSMeanData_Emissions::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoX
         dev.setPrecision(gPrecision);
         dev.writeOptionalAttr(SUMO_ATTR_TRAVELTIME,         defaultTravelTime, attributeMask);
         dev.setPrecision(gPrecisionEmissions);
-        dev.writeOptionalAttr(SUMO_ATTR_CO_PERVEH,          PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::CO,   speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
-        dev.writeOptionalAttr(SUMO_ATTR_CO2_PERVEH,         PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::CO2,  speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
-        dev.writeOptionalAttr(SUMO_ATTR_HC_PERVEH,          PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::HC,   speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
-        dev.writeOptionalAttr(SUMO_ATTR_PMX_PERVEH,         PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::PM_X, speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
-        dev.writeOptionalAttr(SUMO_ATTR_NOX_PERVEH,         PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::NO_X, speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
-        dev.writeOptionalAttr(SUMO_ATTR_FUEL_PERVEH,        PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::FUEL, speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
-        dev.writeOptionalAttr(SUMO_ATTR_ELECTRICITY_PERVEH, PollutantsInterface::computeDefault(t->getEmissionClass(), PollutantsInterface::ELEC, speed, t->getCarFollowModel().getMaxAccel(), 0, defaultTravelTime, t->getEmissionParameters()), attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_CO_PERVEH,          emissions.CO, attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_CO2_PERVEH,         emissions.CO2, attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_HC_PERVEH,          emissions.HC, attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_PMX_PERVEH,         emissions.PMx, attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_NOX_PERVEH,         emissions.NOx, attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_FUEL_PERVEH,        emissions.fuel, attributeMask);
+        dev.writeOptionalAttr(SUMO_ATTR_ELECTRICITY_PERVEH, emissions.electricity, attributeMask);
     }
     dev.setPrecision(gPrecision);
 }
