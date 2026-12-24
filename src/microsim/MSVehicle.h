@@ -1341,6 +1341,123 @@ public:
     // Current or previous (completed) manoeuvre
     Manoeuvre myManoeuvre;
 
+protected:
+    /// @brief Drive process items represent bounds on the safe velocity
+    ///        corresponding to the upcoming links.
+    /// @todo: improve documentation
+    struct DriveProcessItem {
+        MSLink* myLink;
+        double myVLinkPass;
+        double myVLinkWait;
+        bool mySetRequest;
+        SUMOTime myArrivalTime;
+        double myArrivalSpeed;
+        double myArrivalSpeedBraking;
+        double myDistance;
+        double accelV;
+        bool hadStoppedVehicle;
+        double availableSpace;
+
+        DriveProcessItem(MSLink* link, double vPass, double vWait, bool setRequest,
+                         SUMOTime arrivalTime, double arrivalSpeed,
+                         double arrivalSpeedBraking,
+                         double distance,
+                         double leaveSpeed) :
+            myLink(link), myVLinkPass(vPass), myVLinkWait(vWait), mySetRequest(setRequest),
+            myArrivalTime(arrivalTime), myArrivalSpeed(arrivalSpeed),
+            myArrivalSpeedBraking(arrivalSpeedBraking),
+            myDistance(distance),
+            accelV(leaveSpeed), hadStoppedVehicle(false), availableSpace(0) {
+            assert(vWait >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
+            assert(vPass >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
+        };
+
+
+        /// @brief constructor if the link shall not be passed
+        DriveProcessItem(double vWait, double distance, double _availableSpace = 0) :
+            myLink(0), myVLinkPass(vWait), myVLinkWait(vWait), mySetRequest(false),
+            myArrivalTime(0), myArrivalSpeed(0),
+            myArrivalSpeedBraking(0),
+            myDistance(distance),
+            accelV(-1), hadStoppedVehicle(false), availableSpace(_availableSpace) {
+            assert(vWait >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
+        };
+
+
+        inline void adaptLeaveSpeed(const double v) {
+            if (accelV < 0) {
+                accelV = v;
+            } else {
+                accelV = MIN2(accelV, v);
+            }
+        }
+
+        inline void adaptStopSpeed(const double v) {
+            myVLinkWait = MIN2(myVLinkWait, v);
+        }
+
+        inline double getLeaveSpeed() const {
+            return accelV < 0 ? myVLinkPass : accelV;
+        }
+    };
+
+    /// @brief Planned links with a reusable prefix of items already passed.
+    class DriveItemVector : private std::vector<DriveProcessItem> {
+        using Items = std::vector<DriveProcessItem>;
+
+    public:
+        DriveItemVector() = default;
+        DriveItemVector(const DriveItemVector&) = delete;
+        DriveItemVector& operator=(const DriveItemVector&) = delete;
+
+        using Items::back;
+        using Items::const_iterator;
+        using Items::emplace_back;
+        using Items::end;
+        using Items::erase;
+        using Items::iterator;
+        using Items::push_back;
+
+        iterator begin() {
+            return Items::begin() + myFirst;
+        }
+
+        const_iterator begin() const {
+            return Items::begin() + myFirst;
+        }
+
+        const DriveProcessItem& front() const {
+            return *begin();
+        }
+
+        DriveProcessItem& operator[](std::size_t index) {
+            return *(begin() + index);
+        }
+
+        std::size_t size() const {
+            return Items::size() - myFirst;
+        }
+
+        void discardFront(std::size_t count) {
+            assert(count <= size());
+            myFirst += count;
+        }
+
+        void clear() {
+            Items::clear();
+            myFirst = 0;
+        }
+
+        void swap(DriveItemVector& other) {
+            Items::swap(other);
+            std::swap(myFirst, other.myFirst);
+        }
+
+    private:
+        std::size_t myFirst = 0;
+    };
+
+public:
     /** @class Influencer
       * @brief Changes the wished vehicle speed / lanes
       *
@@ -1436,6 +1553,36 @@ public:
 
         bool hasSpeedTimeLine(SUMOTime t) const {
             return !mySpeedTimeLine.empty() && mySpeedTimeLine.front().first >= t;
+        }
+
+        /// @brief Returns whether a speed timeline command is active at the given time
+        bool hasActiveSpeedTimeLine(SUMOTime currentTime) const;
+
+        /// @brief Returns whether TraCI longitudinal speed or speed-mode influence affects planning
+        bool hasSpeedInfluence(SUMOTime currentTime) const;
+
+        /// @brief Returns planned link approaches without TraCI speed influence
+        DriveItemVector& getOriginalLFLinkLanes() {
+            return myOriginalLFLinkLanes;
+        }
+
+        const DriveItemVector& getOriginalLFLinkLanes() const {
+            return myOriginalLFLinkLanes;
+        }
+
+        /// @brief Returns planned stop distance without TraCI speed influence
+        double& getOriginalStopDist() {
+            return myOriginalStopDist;
+        }
+
+        double getOriginalStopDist() const {
+            return myOriginalStopDist;
+        }
+
+        /// @brief Clears cached uninfluenced plan from the previous step
+        void clearOriginalPlan() {
+            myOriginalLFLinkLanes.clear();
+            myOriginalStopDist = std::numeric_limits<double>::max();
         }
 
         /** @brief Activates the gap control with the given parameters, @see GapControlState
@@ -1634,6 +1781,12 @@ public:
         /// @brief The velocity before influence
         double myOriginalSpeed;
 
+        /// @brief Planned link approaches without TraCI speed influence
+        DriveItemVector myOriginalLFLinkLanes;
+
+        /// @brief Planned stop distance without TraCI speed influence
+        double myOriginalStopDist;
+
         /// @brief The requested lateral change
         double myLatDist;
 
@@ -1786,6 +1939,9 @@ protected:
      */
     void processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeMinDist);
 
+    void processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeMinDist,
+                               const DriveItemVector& lfLinks, double stopDist, bool ignoreTraCI);
+
 
     /** @brief This method checks if the vehicle has advanced over one or several lanes
      *         along its route and triggers the corresponding actions for the lanes and the vehicle.
@@ -1804,7 +1960,7 @@ protected:
      *  @param[in] vNext The next speed (possibly subject to traci influence)
      *  @return updated vNext
      */
-    double processTraCISpeedControl(double vSafe, double vNext);
+    double processTraCISpeedControl(double vSafe, double vNext, double vOrig = std::numeric_limits<double>::max());
 
 
     /// @brief Unregister links passed in the preceding step and advance the drive plan's start.
@@ -1974,120 +2130,6 @@ protected:
 
 protected:
 
-    /// @brief Drive process items represent bounds on the safe velocity
-    ///        corresponding to the upcoming links.
-    /// @todo: improve documentation
-    struct DriveProcessItem {
-        MSLink* myLink;
-        double myVLinkPass;
-        double myVLinkWait;
-        bool mySetRequest;
-        SUMOTime myArrivalTime;
-        double myArrivalSpeed;
-        double myArrivalSpeedBraking;
-        double myDistance;
-        double accelV;
-        bool hadStoppedVehicle;
-        double availableSpace;
-
-        DriveProcessItem(MSLink* link, double vPass, double vWait, bool setRequest,
-                         SUMOTime arrivalTime, double arrivalSpeed,
-                         double arrivalSpeedBraking,
-                         double distance,
-                         double leaveSpeed) :
-            myLink(link), myVLinkPass(vPass), myVLinkWait(vWait), mySetRequest(setRequest),
-            myArrivalTime(arrivalTime), myArrivalSpeed(arrivalSpeed),
-            myArrivalSpeedBraking(arrivalSpeedBraking),
-            myDistance(distance),
-            accelV(leaveSpeed), hadStoppedVehicle(false), availableSpace(0) {
-            assert(vWait >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
-            assert(vPass >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
-        };
-
-
-        /// @brief constructor if the link shall not be passed
-        DriveProcessItem(double vWait, double distance, double _availableSpace = 0) :
-            myLink(0), myVLinkPass(vWait), myVLinkWait(vWait), mySetRequest(false),
-            myArrivalTime(0), myArrivalSpeed(0),
-            myArrivalSpeedBraking(0),
-            myDistance(distance),
-            accelV(-1), hadStoppedVehicle(false), availableSpace(_availableSpace) {
-            assert(vWait >= 0 || !MSGlobals::gSemiImplicitEulerUpdate);
-        };
-
-
-        inline void adaptLeaveSpeed(const double v) {
-            if (accelV < 0) {
-                accelV = v;
-            } else {
-                accelV = MIN2(accelV, v);
-            }
-        }
-
-        inline void adaptStopSpeed(const double v) {
-            myVLinkWait = MIN2(myVLinkWait, v);
-        }
-
-        inline double getLeaveSpeed() const {
-            return accelV < 0 ? myVLinkPass : accelV;
-        }
-    };
-
-    /// @brief Planned links with a reusable prefix of items already passed.
-    class DriveItemVector : private std::vector<DriveProcessItem> {
-        using Items = std::vector<DriveProcessItem>;
-
-    public:
-        DriveItemVector() = default;
-        DriveItemVector(const DriveItemVector&) = delete;
-        DriveItemVector& operator=(const DriveItemVector&) = delete;
-
-        using Items::back;
-        using Items::const_iterator;
-        using Items::emplace_back;
-        using Items::end;
-        using Items::erase;
-        using Items::iterator;
-        using Items::push_back;
-
-        iterator begin() {
-            return Items::begin() + myFirst;
-        }
-
-        const_iterator begin() const {
-            return Items::begin() + myFirst;
-        }
-
-        const DriveProcessItem& front() const {
-            return *begin();
-        }
-
-        DriveProcessItem& operator[](std::size_t index) {
-            return *(begin() + index);
-        }
-
-        std::size_t size() const {
-            return Items::size() - myFirst;
-        }
-
-        void discardFront(std::size_t count) {
-            assert(count <= size());
-            myFirst += count;
-        }
-
-        void clear() {
-            Items::clear();
-            myFirst = 0;
-        }
-
-        void swap(DriveItemVector& other) {
-            Items::swap(other);
-            std::swap(myFirst, other.myFirst);
-        }
-
-    private:
-        std::size_t myFirst = 0;
-    };
 
     /// @brief container for the planned speeds in the current step
     DriveItemVector myLFLinkLanes;
@@ -2099,10 +2141,10 @@ protected:
     std::size_t myNextDriveItem = 0;
 
     /// @todo: documentation
-    void planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& myStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& myNextTurn) const;
+    void planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& myStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& myNextTurn, bool ignoreTraCI = false) const;
 
     /// @brief runs heuristic for keeping the intersection clear in case of downstream jamming
-    void checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks) const;
+    void checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lfLinks, bool ignoreTraCI = false) const;
 
     /// @brief unregister approach from all upcoming links
     void removeApproachingInformation(const DriveItemVector& lfLinks) const;
@@ -2134,7 +2176,7 @@ public:
                                double& v, double& vLinkPass) const;
 
     /// @brief decide whether a red (or yellow light) may be ignored
-    bool ignoreRed(const MSLink* link, bool canBrake) const;
+    bool ignoreRed(const MSLink* link, bool canBrake, bool ignoreTraCI = false) const;
 
     /// @brief decide whether a given foe object may be ignored
     bool ignoreFoe(const SUMOTrafficObject* foe) const;
@@ -2178,7 +2220,8 @@ protected:
 
     /// @brief checks for link leaders of the current link as well as the parallel link (if there is one)
     void checkLinkLeaderCurrentAndParallel(const MSLink* link, const MSLane* lane, double seen,
-                                           DriveProcessItem* const lastLink, double& v, double& vLinkPass, double& vLinkWait, bool& setRequest) const;
+                                           DriveProcessItem* const lastLink, double& v, double& vLinkPass, double& vLinkWait, bool& setRequest,
+                                           bool ignoreTraCI = false) const;
 
 
     /** @brief updates the vehicles state, given a next value for its speed.
