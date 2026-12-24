@@ -315,6 +315,30 @@ The attributes used within such definitions are:
 
 If the new route assigned with the rerouter contains stops, the vehicle will use these stops. If the stops use attribute 'until' then the route should use attribute ['cycleTime'](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#repeated_routes) to shift the until-times by a set amount on each repeat.
 
+## Assigning an explicit detour
+
+A `detourReroute` replaces a specific edge sequence in the remaining route of a vehicle or walking person with an explicit replacement sequence. Vehicles and persons whose remaining route does not contain the specified edge sequence remain unaffected.
+
+```xml
+<rerouter id="<REROUTER_ID>" edges="<EDGE_ID>">
+   <interval begin="<BEGIN_TIME>" end="<END_TIME>">
+      <detourReroute edges="e1 e2" replace="e3 e4 e5"/>
+   </interval>
+</rerouter>
+```
+
+The attributes used within such definitions are:
+
+| Attribute Name | Value Type            | Description                                                                      |
+| -------------- | --------------------- | -------------------------------------------------------------------------------- |
+| **edges**      | edge ids (stringList) | The sequence of consecutive edges in the remaining route that shall be replaced. |
+| **replace**    | edge ids (stringList) | The sequence of consecutive edges that replaces the matched edges.               |
+
+Multiple `<detourReroute>` elements can be defined inside the same `<interval>` and are evaluated in definition order. If a vehicle replacement produces disconnected or prohibited edges, SUMO emits a warning and keeps the original route unless `--ignore-route-errors` is enabled.
+
+!!! note
+      It is possible to combine **closingReroute** and **detourReroute** within the same interval. Vehicles matching a `detourReroute` receive the explicit detour first, and remaining vehicles affected by a closed edge still compute a route around the closing.
+
 ## Rerouting to an alternative Parking Area
 
 Vehicles that stop at a [parking

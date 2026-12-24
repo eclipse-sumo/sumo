@@ -126,6 +126,12 @@
                                 <xsd:attribute name="minSaving" type="nonNegativeFloatType" use="optional"/>
                             </xsd:complexType>
                         </xsd:element>
+                        <xsd:element name="detourReroute">
+                            <xsd:complexType>
+                                <xsd:attribute name="edges" type="xsd:string" use="required"/>
+                                <xsd:attribute name="replace" type="xsd:string" use="required"/>
+                            </xsd:complexType>
+                        </xsd:element>
                     </xsd:choice>
                     <xsd:attribute name="begin" type="timeType" use="required"/>
                     <xsd:attribute name="end" type="timeType" use="required"/>
@@ -410,6 +416,12 @@
                             <xsd:complexType>
                                 <xsd:attribute name="id" type="xsd:string" use="required"/>
                                 <xsd:attribute name="minSaving" type="nonNegativeFloatType" use="optional"/>
+                            </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="detourReroute">
+                            <xsd:complexType>
+                                <xsd:attribute name="edges" type="xsd:string" use="required"/>
+                                <xsd:attribute name="replace" type="xsd:string" use="required"/>
                             </xsd:complexType>
                         </xsd:element>
                     </xsd:choice>

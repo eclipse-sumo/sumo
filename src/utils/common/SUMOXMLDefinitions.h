@@ -142,6 +142,8 @@ enum SumoXMLTag {
     SUMO_TAG_OVERTAKING_REROUTE,
     /// @brief decision point for switching trainStop/busStop within a station
     SUMO_TAG_STATION_REROUTE,
+    /// @brief explicit replacement of a route edge sequence
+    SUMO_TAG_DETOUR_REROUTE,
     /// @brief A variable speed sign
     SUMO_TAG_VSS,
     /// @brief VSS Symbol
@@ -1686,6 +1688,7 @@ enum SumoXMLAttr {
     SUMO_ATTR_SIDING,
     SUMO_ATTR_MINSAVING,
     SUMO_ATTR_DEFER,
+    SUMO_ATTR_REPLACE,
     SUMO_ATTR_LIMIT,
     SUMO_ATTR_ACTIVE,
     SUMO_ATTR_ARRIVALTIME,

@@ -105,6 +105,18 @@ public:
     };
 
     /**
+     * @struct Detour
+     * Groups data for a detourReroute
+     */
+    struct Detour {
+        /// @brief The edge sequence to replace in the remaining route
+        MSEdgeVector edges;
+        ConstMSEdgeVector cEdges;
+        /// @brief The replacement edge sequence
+        ConstMSEdgeVector replace;
+    };
+
+    /**
      * @struct RerouteInterval
      * Describes the rerouting definitions valid for an interval
      */
@@ -140,6 +152,11 @@ public:
         /// @name stationReroute
         ///@{
         std::vector<MSStoppingPlaceRerouter::StoppingPlaceVisible> stopAlternatives;
+        //}
+
+        /// @name detourReroute
+        ///@{
+        std::vector<Detour> detours;
         //}
 
         Prohibitions getClosed() const {
@@ -355,7 +372,15 @@ protected:
     /// @brief reset router after closing edges
     void resetClosedEdges(bool hasReroutingDevice, const SUMOTrafficObject& o);
 
+    /// @brief apply detourReroute replacements to the traffic object's remaining route
+    bool applyDetour(SUMOTrafficObject& tObject, const RerouteInterval* rerouteDef, bool hasReroutingDevice, SUMOTime now);
+
+    /// @brief replace occurrences of a detour edge sequence in a remaining edge vector
+    static bool replaceDetourEdges(ConstMSEdgeVector& edges, const Detour& detour, const MSBaseVehicle* veh, std::string& errorMsg);
+
     static bool affected(const std::set<SUMOTrafficObject::NumericalID>& edgeIndices, const MSEdgeVector& closed);
+
+    static bool affectedAll(const std::set<SUMOTrafficObject::NumericalID>& edgeIndices, const MSEdgeVector& edges);
 
 protected:
     /// @brief edges where vehicles are notified
