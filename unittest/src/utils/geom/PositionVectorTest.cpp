@@ -678,6 +678,24 @@ TEST_F(PositionVectorTest, test_method_simplified) {
 }
 
 
+TEST_F(PositionVectorTest, test_method_simplified_keeps_line_extent) {
+    const PositionVector line(std::vector<Position> {Position(1, 3), Position(1, 2), Position(1, 4), Position(1, 3)});
+    const PositionVector result = line.simplified();
+    EXPECT_EQ(3, (int)result.size());
+    EXPECT_DOUBLE_EQ(2., result.getBoxBoundary().ymin());
+    EXPECT_DOUBLE_EQ(4., result.getBoxBoundary().ymax());
+}
+
+
+TEST_F(PositionVectorTest, test_method_simplified_removes_almost_equal_points) {
+    // the last point misses the segment to the first point only by rounding
+    const PositionVector ring(std::vector<Position> {Position(0, 0), Position(2, 0), Position(0, 2), Position(0, -1e-9)});
+    const PositionVector result = ring.simplified();
+    EXPECT_EQ(3, (int)result.size());
+    EXPECT_EQ(Position(0, 0), result[0]);
+}
+
+
 /* Test the method 'simplified2'*/
 TEST_F(PositionVectorTest, test_method_simplified2) {
     const PositionVector vec1(std::vector<Position> {Position(1, 2), Position(1, 2), Position(1, 2)});

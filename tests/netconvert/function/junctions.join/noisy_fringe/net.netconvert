@@ -92,8 +92,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="J17" type="dead_end" x="67.70" y="114.28" incLanes="" intLanes="" shape="67.70,114.28 67.68,111.08"/>
     <junction id="J2" type="dead_end" x="200.00" y="100.00" incLanes="E1_0" intLanes="" shape="200.06,103.00 200.12,106.20 200.05,93.80 200.02,97.00"/>
-    <junction id="J3" type="dead_end" x="100.00" y="200.00" incLanes="-E20_0" intLanes="" shape="100.00,200.00 103.20,200.02 100.00,200.00"/>
-    <junction id="J4" type="dead_end" x="100.00" y="0.00" incLanes="E3.8_0" intLanes="" shape="100.00,-0.00 96.80,0.00 100.00,-0.00"/>
+    <junction id="J3" type="dead_end" x="100.00" y="200.00" incLanes="-E20_0" intLanes="" shape="100.00,200.00 96.80,199.98 103.20,200.02"/>
+    <junction id="J4" type="dead_end" x="100.00" y="0.00" incLanes="E3.8_0" intLanes="" shape="100.00,-0.00 103.20,-0.00 96.80,0.00"/>
     <junction id="J7" type="priority" x="100.50" y="120.80" incLanes="E4_0 -E2.93_0 E2_0" intLanes="" shape="107.67,123.94 107.64,120.74 105.45,120.32 104.67,119.77 104.12,119.00 103.78,118.01 103.65,116.79 97.25,116.87 97.26,127.87 103.66,127.91 104.11,125.72 104.67,124.95 105.45,124.40 106.45,124.06">
         <request index="0" response="0100" foes="0100"/>
         <request index="1" response="1100" foes="1100"/>

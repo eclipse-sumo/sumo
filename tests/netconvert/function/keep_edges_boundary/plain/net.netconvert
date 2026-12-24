@@ -119,7 +119,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="1f" type="priority" x="0.00" y="1000.00" incLanes="1fo_0" intLanes="" shape="0.00,1000.00 0.00,1003.20 0.00,1000.00">
+    <junction id="1f" type="priority" x="0.00" y="1000.00" incLanes="1fo_0" intLanes="" shape="0.00,1000.00 0.00,993.60 0.00,1003.20">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="2" type="priority" x="1500.00" y="1000.00" incLanes="2fi_0 2fi_1 2o_0" intLanes="" shape="1500.00,1006.40 1500.00,996.80 1500.00,1006.40">
@@ -127,7 +127,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="2f" type="priority" x="2000.00" y="1000.00" incLanes="2fo_0" intLanes="" shape="2000.00,1000.00 2000.00,996.80 2000.00,1000.00">
+    <junction id="2f" type="priority" x="2000.00" y="1000.00" incLanes="2fo_0" intLanes="" shape="2000.00,1000.00 2000.00,1006.40 2000.00,996.80">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="3" type="priority" x="1000.00" y="500.00" incLanes="3o_0 3fi_0 3fi_1" intLanes="" shape="996.80,500.00 1006.40,500.00 996.80,500.00">
@@ -135,7 +135,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="3f" type="priority" x="1000.00" y="0.00" incLanes="3fo_0" intLanes="" shape="1000.00,0.00 996.80,0.00 1000.00,0.00">
+    <junction id="3f" type="priority" x="1000.00" y="0.00" incLanes="3fo_0" intLanes="" shape="1000.00,0.00 1006.40,0.00 996.80,0.00">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4" type="priority" x="1000.00" y="1500.00" incLanes="4fi_0 4fi_1 4o_0" intLanes="" shape="993.60,1500.00 1003.20,1500.00 993.60,1500.00">
@@ -143,7 +143,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="4f" type="priority" x="1000.00" y="2000.00" incLanes="4fo_0" intLanes="" shape="1000.00,2000.00 1003.20,2000.00 1000.00,2000.00">
+    <junction id="4f" type="priority" x="1000.00" y="2000.00" incLanes="4fo_0" intLanes="" shape="1000.00,2000.00 993.60,2000.00 1003.20,2000.00">
         <request index="0" response="0" foes="0"/>
     </junction>
 

@@ -50,11 +50,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="E1_0" index="0" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
     </edge>
 
-    <junction id="J0" type="priority" x="0.00" y="0.00" incLanes="-E0_0 -E1_0" intLanes="" shape="0.00,3.20 0.00,0.00 0.00,-3.20">
+    <junction id="J0" type="priority" x="0.00" y="0.00" incLanes="-E0_0 -E1_0" intLanes="" shape="0.00,3.20 0.00,-3.20 0.00,3.20 0.00,-3.20">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="J1" type="priority" x="100.00" y="0.00" incLanes="E0_0 E1_0" intLanes="" shape="100.00,0.00 100.00,-3.20 100.00,0.00 100.00,-3.20">
+    <junction id="J1" type="priority" x="100.00" y="0.00" incLanes="E0_0 E1_0" intLanes="" shape="100.00,3.20 100.00,0.00 100.00,3.20 100.00,-3.20 100.00,0.00 100.00,-3.20">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
