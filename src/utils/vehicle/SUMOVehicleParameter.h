@@ -847,6 +847,12 @@ public:
     /// @brief increment flow
     void incrementFlow(double scale, SumoRNG* rng = nullptr);
 
+    /// @brief Apply explicitly specified departure and arrival defaults
+    void applyDepartArrivalDefaults(const SUMOVehicleParameter& defaults);
+
+    /// @brief Write explicitly specified departure and arrival attributes
+    void writeDepartArrivalAttributes(OutputDevice& dev) const;
+
 protected:
     /// @brief obtain depart parameter in string format
     std::string getDepart() const;

@@ -20,3 +20,5 @@ findRoute
 
 # Observe logs and summary output while the simulation is running
 flush_reports
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode
