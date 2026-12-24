@@ -1,3 +1,6 @@
+# Aggregate trip output with an importable sumolib and SUMO_HOME unset
+without_sumo_home
+
 # read taz information from trip input
 taz_from_trips
 
