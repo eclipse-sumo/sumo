@@ -558,6 +558,8 @@ MSInsertionControl::setFlowParameter(const std::string& id, const std::string& p
     const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
     if (isNewFlow) {
         SUMOVehicleParameter* flowPars = new SUMOVehicleParameter(templateVeh->getParameter());
+        // the defaults of the template's type do not apply to flow vehicles of other types
+        flowPars->resetDepartArrivalAttributes(templateVeh->getTypeDefaults());
         flowPars->tag = SUMO_TAG_FLOW;
         flowPars->id = id;
         if (flowPars->routeid.empty() || templateVeh->getNumberReroutes() > 0 || MSRoute::dictionary(flowPars->routeid) == nullptr) {
@@ -567,7 +569,8 @@ MSInsertionControl::setFlowParameter(const std::string& id, const std::string& p
             }
         }
         if (!myVehicleControl.hasVTypeDistribution(flowPars->vtypeid)) {
-            flowPars->vtypeid = templateVeh->getVehicleType().getID();
+            // a vehicle specific type is deleted together with its vehicle
+            flowPars->vtypeid = templateVeh->getVehicleType().getOriginalID();
         }
         if (flowPars->departProcedure == DepartDefinition::BEGIN) {
             flowPars->depart = string2time(OptionsCont::getOptions().getString("begin"));
