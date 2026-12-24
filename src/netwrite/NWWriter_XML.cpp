@@ -27,7 +27,7 @@
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <netbuild/NBEdge.h>
@@ -59,7 +59,7 @@ NWWriter_XML::writeNetwork(const OptionsCont& oc, const std::string& prefix, NBN
         if (haveTypes) {
             writeTypes(prefix, nb.getEdgeCont(), nb.getTypeCont());
         }
-        writeEdgesAndConnections(oc, prefix, nb.getNodeCont(), nb.getEdgeCont());
+        writeEdgesAndConnections(oc, prefix, nb.getNodeCont(), nb.getEdgeCont(), nb.getTypeCont());
         writeTrafficLights(prefix, nb.getTLLogicCont(), nb.getEdgeCont());
         writeConfig(oc, prefix, haveTypes);
     }
@@ -198,7 +198,7 @@ NWWriter_XML::writeTypes(const std::string& prefix, NBEdgeCont& ec, NBTypeCont& 
 
 
 void
-NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec) {
+NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string& prefix, NBNodeCont& nc, NBEdgeCont& ec, const NBTypeCont& tc) {
     const std::string ext = oc.getString("output.format");
     const GeoConvHelper& gch = GeoConvHelper::getFinal();
     bool useGeo = oc.exists("proj.plain-geo") && oc.getBool("proj.plain-geo");
@@ -213,6 +213,10 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     cdevice.writeXMLHeader("connections", "connections_file.xsd", attrs);
     const bool writeNames = oc.getBool("output.street-names");
     const bool writeLanes = oc.getBool("plain-output.lanes");
+    // Tabular output derives columns from the first edge.
+    const bool gradeColumn = !edevice.isXML() && std::any_of(ec.begin(), ec.end(), [](const auto& item) {
+        return item.second->getGrade().has_value();
+    });
 
     // write network offsets and projection to allow reconstruction of original coordinates at least for geo-referenced networks
     if (!useGeo && gch.usingGeoProjection()) {
@@ -231,11 +235,15 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         // write the type if given
         edevice.writeOptionalAttr(SUMO_ATTR_TYPE, e->getTypeID(), e->getTypeID() == "");
         edevice.writeOptionalAttr(SUMO_ATTR_ROUTINGTYPE, e->getRoutingType(), e->getRoutingType() == "");
+        NWWriter_SUMO::writeCurvature(edevice, *e);
         edevice.writeAttr(SUMO_ATTR_NUMLANES, e->getNumLanes());
         edevice.writeOptionalAttr(SUMO_ATTR_SPEED, e->getSpeed(), e->hasLaneSpecificSpeed());
         edevice.writeOptionalAttr(SUMO_ATTR_FRICTION, e->getFriction(), e->getFriction() == NBEdge::UNSPECIFIED_FRICTION || e->hasLaneSpecificFriction());
         // write non-default geometry
         NWWriter_SUMO::writeShape(edevice, gch, e->getGeometry(), SUMO_ATTR_SHAPE, useGeo, geoAccuracy, !e->hasDefaultGeometry());
+        if (const auto grade = e->getGrade(); grade || gradeColumn) {
+            edevice.writeOptionalAttr(SUMO_ATTR_GRADE, grade.value_or(0.), !grade);
+        }
         // write the spread type if not default ("right")
         edevice.writeOptionalAttr(SUMO_ATTR_SPREADTYPE, toString(e->getLaneSpreadFunction()), e->getLaneSpreadFunction() == defaultSpread);
         // write the length if it was specified
@@ -243,8 +251,10 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         // some attributes can be set by edge default or per lane. Write as default if possible (efficiency)
         edevice.writeOptionalAttr(SUMO_ATTR_WIDTH, e->getLaneWidth(), e->getLaneWidth() == NBEdge::UNSPECIFIED_WIDTH || e->hasLaneSpecificWidth());
         edevice.writeOptionalAttr(SUMO_ATTR_ENDOFFSET, e->getEndOffset(), e->getEndOffset() == NBEdge::UNSPECIFIED_OFFSET || e->hasLaneSpecificEndOffset());
+        // full permissions are not the default when reading the edge again if its type restricts them
+        const bool typeRestricts = e->getTypeID() != "" && tc.knows(e->getTypeID()) && tc.getEdgeTypePermissions(e->getTypeID()) != SVCAll;
         // SVC_UNSPECIFIED is here a shortcut for do not write
-        XMLHelpers::writePermissions(edevice, e->hasLaneSpecificPermissions() ? SVC_UNSPECIFIED : e->getPermissions(0));
+        writePermissions(edevice, e->hasLaneSpecificPermissions() ? SVC_UNSPECIFIED : e->getPermissions(0), typeRestricts);
         if (!e->hasLaneSpecificStopOffsets() && e->getEdgeStopOffset().isDefined()) {
             NWWriter_SUMO::writeStopOffsets(edevice, e->getEdgeStopOffset());
         }
@@ -258,7 +268,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             for (const NBEdge::Lane& lane : e->getLanes()) {
                 edevice.openTag(SUMO_TAG_LANE);
                 edevice.writeAttr(SUMO_ATTR_INDEX, idx++);
-                XMLHelpers::writePermissions(edevice, e->hasLaneSpecificPermissions() || writeLanes ? lane.permissions : SVC_UNSPECIFIED);
+                writePermissions(edevice, e->hasLaneSpecificPermissions() || writeLanes ? lane.permissions : SVC_UNSPECIFIED, typeRestricts);
                 XMLHelpers::writePreferences(edevice, lane.preferred);
                 edevice.writeOptionalAttr(SUMO_ATTR_WIDTH, lane.width, lane.width == NBEdge::UNSPECIFIED_WIDTH || !(e->hasLaneSpecificWidth() || writeLanes));
                 edevice.writeOptionalAttr(SUMO_ATTR_ENDOFFSET, lane.endOffset, lane.endOffset == NBEdge::UNSPECIFIED_OFFSET || !(e->hasLaneSpecificEndOffset() || writeLanes));
@@ -354,6 +364,17 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         cdevice2.writeXMLHeader("connections", "connections_file.xsd");
         NWWriter_DlrNavteq::writeProhibitedManoeuvresAttrs(cdevice2, nc);
         cdevice2.close();
+    }
+}
+
+
+void
+NWWriter_XML::writePermissions(OutputDevice& into, SVCPermissions permissions, const bool typeRestricts) {
+    if (permissions == SVCAll && typeRestricts) {
+        // the default would be the restricted permissions of the edge type
+        into.writeAttr(SUMO_ATTR_ALLOW, "all");
+    } else {
+        XMLHelpers::writePermissions(into, permissions);
     }
 }
 

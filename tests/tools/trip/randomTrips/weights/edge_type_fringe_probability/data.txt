@@ -1,0 +1,2 @@
+routingTypeA 0.2
+highway.primary 0.55

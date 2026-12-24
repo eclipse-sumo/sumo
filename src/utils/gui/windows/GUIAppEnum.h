@@ -483,6 +483,7 @@ enum {
     MID_SHOWTYPEPARS,
     /// @brief Show transportable plan
     MID_SHOWPLAN,
+    MID_SHOW_STOPS,
     /// @brief Show TLS phases - popup entry
     MID_SWITCH_OFF,
     MID_SWITCH,
@@ -653,6 +654,8 @@ enum {
     MID_SIMPLE_VIEW_EXPORT,
     /// @brief For the import-from-file - button
     MID_SIMPLE_VIEW_IMPORT,
+    /// @brief For loading a recent settings file
+    MID_SIMPLE_VIEW_IMPORT_RECENT,
     /// @brief For the load-decals - button
     MID_SIMPLE_VIEW_LOAD_DECAL,
     /// @brief For the load-decals - button
@@ -675,6 +678,9 @@ enum {
     MID_TUTORIAL,
     ///@brief feedback button
     MID_FEEDBACK,
+
+    ///@brief show latest news
+    MID_NEWS,
 
     /// @name dynamic interaction with the simulation via SUMO-GUI
     /// @{
