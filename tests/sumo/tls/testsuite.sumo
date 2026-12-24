@@ -33,6 +33,9 @@ traffic_light_unregulated
 # load another offset value for an existing traffic light
 offset_only
 
+# select an existing program and retain its configured offset
+select_existing_program
+
 # load another offset value for a non existing traffic light
 offset_unknown
 

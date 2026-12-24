@@ -888,6 +888,14 @@ using a graphical user interface.
 
 # Modifying Existing TLS-Programs
 
+To select an existing program at startup, reference its traffic light ID and program ID in an additional file. SUMO retains the program's phases and offset.
+
+```xml
+<additional>
+  <tlLogic id="0" programID="0"/>
+</additional>
+```
+
 To modify the program of a traffic light it is generally necessary to
 [load a new program](#loading_a_new_program). However, in
 the special case that only the offset shall be modified it is also
