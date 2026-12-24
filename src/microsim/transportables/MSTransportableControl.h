@@ -35,6 +35,7 @@
 // ===========================================================================
 class MSNet;
 class MSPModel;
+class MSStageTrip;
 
 
 // ===========================================================================
@@ -95,7 +96,7 @@ public:
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
     /// adds a transportable to the list with a pending routing task
-    void addPendingRouting(MSTransportable* transportable);
+    void addPendingRouting(MSTransportable* transportable, MSStageTrip* stage);
 
     /// resumes proceed for all transportables whose routing task has completed
     void processPendingRouting(MSNet* net, const SUMOTime time);
@@ -380,8 +381,13 @@ protected:
 
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
-    /// @brief transportables waiting for an asynchronous routing task to complete
-    TransportableVector myPendingRouting;
+    struct PendingRouting {
+        MSTransportable* transportable;
+        MSStageTrip* stage;
+    };
+
+    /// @brief Trips waiting to start routing on the simulation thread
+    std::vector<PendingRouting> myPendingRouting;
 #endif
 #endif
 
