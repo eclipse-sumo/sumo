@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# import lateralProfile (superelevation, crossfall, shape) (#12826)
+lateral_profile

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="5" name="lateral_profile_test" version="1.00" date="2026-12-14" north="200" south="-20" east="120" west="0"/>
+    <road name="superelev_in" length="30.0" id="10" junction="-1">
+        <link>
+            <successor elementType="junction" elementId="100"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="0.0" hdg="0.0" length="30.0"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="10.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0" a="0.0" b="0.0" c="0.00025" d="0.0"/>
+            <superelevation s="20.0" a="0.1" b="0.0" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link><successor id="1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link><successor id="-1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link><successor id="-2"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="true">
+                        <width sOffset="0.0" a="3.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="superelev_conn" length="20.0" id="12" junction="100">
+        <link>
+            <predecessor elementType="road" elementId="10" contactPoint="end"/>
+            <successor elementType="road" elementId="11" contactPoint="start"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="30.0" y="0.0" hdg="0.0" length="20.0"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="10.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0" a="0.1" b="0.0" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link><predecessor id="1"/><successor id="1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link><predecessor id="-1"/><successor id="-1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link><predecessor id="-2"/><successor id="-2"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="superelev_out" length="30.0" id="11" junction="-1">
+        <link>
+            <predecessor elementType="junction" elementId="100"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="50.0" y="0.0" hdg="0.0" length="30.0"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="10.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0" a="0.1" b="0.0" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link><predecessor id="1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link><predecessor id="-1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link><predecessor id="-2"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="crossfall_offset" length="40.0" id="20" junction="-1">
+        <planView>
+            <geometry s="0.0" x="0.0" y="40.0" hdg="0.0" length="40.0"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="5.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <crossfall side="both" s="0.0" a="0.05" b="0.0" c="0.0" d="0.0"/>
+            <crossfall side="left" s="10.0" a="0.05" b="-0.003" c="0.0" d="0.0"/>
+            <crossfall side="right" s="10.0" a="0.05" b="0.005" c="0.0" d="0.0"/>
+            <crossfall side="left" s="20.0" a="0.02" b="0.0" c="0.0" d="0.0"/>
+            <crossfall side="right" s="20.0" a="0.10" b="0.0" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneOffset s="0.0" a="1.0" b="0.0" c="0.0" d="0.0"/>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="shoulder" level="false">
+                        <width sOffset="0.0" a="1.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="shape_sections" length="40.0" id="30" junction="-1">
+        <planView>
+            <geometry s="0.0" x="0.0" y="80.0" hdg="0.0" length="40.0"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="0.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <shape s="0.0" t="-7.0" a="0.0" b="0.04" c="0.0" d="0.0"/>
+            <shape s="0.0" t="0.0" a="0.28" b="-0.04" c="0.0" d="0.0"/>
+            <shape s="40.0" t="-7.0" a="0.2" b="0.04" c="0.01" d="0.0"/>
+            <shape s="40.0" t="0.0" a="0.68" b="-0.02" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link><successor id="1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link><successor id="-1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link><successor id="-2"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="20.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <link><predecessor id="1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link><predecessor id="-1"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link><predecessor id="-2"/></link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="combined_arc" length="20.0" id="40" junction="-1">
+        <planView>
+            <geometry s="0.0" x="0.0" y="120.0" hdg="0.0" length="20.0"><arc curvature="0.02"/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0" a="0.08" b="0.0" c="0.0" d="0.0"/>
+            <crossfall side="right" s="0.0" a="0.02" b="0.0" c="0.0" d="0.0"/>
+            <shape s="0.0" t="-7.0" a="0.1" b="0.0" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="zero_superelev" length="30.0" id="50" junction="-1">
+        <planView>
+            <geometry s="0.0" x="0.0" y="160.0" hdg="0.0" length="30.0"><line/></geometry>
+        </planView>
+        <elevationProfile>
+            <elevation s="0.0" a="0.0" b="0.0" c="0.0" d="0.0"/>
+        </elevationProfile>
+        <lateralProfile>
+            <superelevation s="0.0" a="0.0" b="0.0" c="0.0" d="0.0"/>
+        </lateralProfile>
+        <lanes>
+            <laneSection s="0.0">
+                <center><lane id="0" type="none" level="false"/></center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <junction id="100" name="j100">
+        <connection id="0" incomingRoad="10" connectingRoad="12" contactPoint="start">
+            <laneLink from="-1" to="-1"/>
+            <laneLink from="-2" to="-2"/>
+        </connection>
+        <connection id="1" incomingRoad="11" connectingRoad="12" contactPoint="end">
+            <laneLink from="1" to="1"/>
+        </connection>
+    </junction>
+</OpenDRIVE>

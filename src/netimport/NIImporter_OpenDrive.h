@@ -111,6 +111,10 @@ protected:
         OPENDRIVE_TAG_WIDTH,
         OPENDRIVE_TAG_SPEED,
         OPENDRIVE_TAG_ELEVATION,
+        OPENDRIVE_TAG_LATERALPROFILE,
+        OPENDRIVE_TAG_SUPERELEVATION,
+        OPENDRIVE_TAG_CROSSFALL,
+        OPENDRIVE_TAG_SHAPE,
         OPENDRIVE_TAG_GEOREFERENCE,
         OPENDRIVE_TAG_OFFSET,
         OPENDRIVE_TAG_OBJECT,
@@ -180,7 +184,8 @@ protected:
         OPENDRIVE_ATTR_NAME,
         OPENDRIVE_ATTR_UNIT,    // xodr v1.4
         OPENDRIVE_ATTR_SIGNALID,
-        OPENDRIVE_ATTR_FILE
+        OPENDRIVE_ATTR_FILE,
+        OPENDRIVE_ATTR_SIDE
     };
 
 
@@ -207,6 +212,14 @@ protected:
         OPENDRIVE_CP_UNKNOWN,
         OPENDRIVE_CP_START,
         OPENDRIVE_CP_END
+    };
+
+    /** @brief OpenDrive crossfall side enumeration
+     */
+    enum CrossfallSide {
+        OPENDRIVE_CF_BOTH,
+        OPENDRIVE_CF_LEFT,
+        OPENDRIVE_CF_RIGHT
     };
 
     /** @brief OpenDrive geometry type enumeration
@@ -298,6 +311,39 @@ protected:
     typedef Poly3 OpenDriveElevation;
     typedef Poly3 OpenDriveLaneOffset;
     typedef Poly3 OpenDriveWidth;
+    typedef Poly3 OpenDriveSuperelevation;
+
+    /**
+     * @struct OpenDriveCrossfall
+     * @brief Coefficients of a lateral crossfall profile (3rd degree polynomial)
+     */
+    struct OpenDriveCrossfall : public Poly3 {
+        OpenDriveCrossfall(double _s, double _a, double _b, double _c, double _d, CrossfallSide _side) :
+            Poly3(_s, _a, _b, _c, _d), side(_side) {}
+
+        CrossfallSide side;
+    };
+
+    /**
+     * @struct OpenDriveShape
+     * @brief Coefficients of a lateral road shape profile (3rd degree polynomial in t)
+     */
+    struct OpenDriveShape {
+        OpenDriveShape(double _s, double _t, double _a, double _b, double _c, double _d) :
+            s(_s), t(_t), a(_a), b(_b), c(_c), d(_d) {}
+
+        double computeAt(double tPos) const {
+            const double dt = tPos - t;
+            return a + b * dt + c * dt * dt + d * dt * dt * dt;
+        }
+
+        double s;
+        double t;
+        double a;
+        double b;
+        double c;
+        double d;
+    };
 
     /**
      * @struct LaneAttributeChange
@@ -541,6 +587,9 @@ protected:
         std::vector<OpenDriveLink> links;
         std::vector<OpenDriveGeometry> geometries;
         std::vector<OpenDriveElevation> elevations;
+        std::vector<OpenDriveSuperelevation> superelevations;
+        std::vector<OpenDriveCrossfall> crossfalls;
+        std::vector<OpenDriveShape> shapes;
         std::vector<OpenDriveLaneOffset> offsets;
         NBNode* from;
         NBNode* to;
@@ -551,6 +600,10 @@ protected:
         std::set<Connection> connections;
         std::vector<OpenDriveObject> objects;
         bool isInner;
+
+        bool hasLateralProfile() const {
+            return !superelevations.empty() || !crossfalls.empty() || !shapes.empty();
+        }
     };
 
 
@@ -738,6 +791,28 @@ protected:
     static void computeShapes(std::map<std::string, OpenDriveEdge*>& edges);
 
     static bool hasNonLinearElevation(const OpenDriveEdge& e);
+    static double evaluatePoly3(const std::vector<Poly3>& polys, double s);
+    static double computeSuperelevation(const OpenDriveEdge& e, double s);
+    static double computeCrossfall(const OpenDriveEdge& e, double s, double t);
+    static double computeShapeZ(const OpenDriveEdge& e, double s, double t);
+    static double computeLateralProfileZ(const OpenDriveEdge& e, double s, double t);
+    static bool hasNonLinearLateralProfile(const OpenDriveEdge& e, const std::vector<OpenDriveLane>& lanes);
+    static double computeLaneWidthAt(const OpenDriveLane& odl, double sOffset, const NBTypeCont& tc);
+    static double computeLaneLateralT(const OpenDriveEdge& e, const OpenDriveLaneSection& sec,
+                                      const std::vector<OpenDriveLane>& lanes, int targetIndex,
+                                      bool left, double s, const NBTypeCont& tc);
+    static void sampleLateralProfileGeometry(const PositionVector& baseGeom, const std::vector<double>* baseOffsets,
+                                             double secStartS, double secEndS,
+                                             const OpenDriveEdge& e, const OpenDriveLaneSection& sec,
+                                             const std::vector<OpenDriveLane>& lanes, double res,
+                                             PositionVector& sampledGeom, std::vector<double>& sValues,
+                                             std::vector<double>* sampledOffsets = nullptr);
+    static void applyLaneLateralProfile(const OpenDriveEdge& e, const OpenDriveLaneSection& sec,
+                                        const std::vector<OpenDriveLane>& lanes, int laneIdx, bool left,
+                                        const PositionVector& sampledGeom, const std::vector<double>& sValues,
+                                        const PositionVector& laneGeom, const std::vector<double>& offsets,
+                                        bool useOffsets, double xyOffset, double secStartS, double secEndS,
+                                        double curveRes, const NBTypeCont& tc, NBEdge::Lane& sumoLane);
 
     /// transform Poly3 into a list of offsets, adding intermediate points to geom if needed
     static std::vector<double> discretizeOffsets(PositionVector& geom, const std::vector<OpenDriveLaneOffset>& offsets, const std::string& id);
