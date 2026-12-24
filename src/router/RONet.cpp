@@ -576,20 +576,37 @@ RONet::addFlow(SUMOVehicleParameter* flow, const bool randomize) {
 
 
 bool
-RONet::addPerson(ROPerson* person) {
-    if (myPersonIDs.count(person->getID()) == 0) {
-        myPersonIDs.insert(person->getID());
-        myRoutables[person->getDepart()].push_back(person);
+RONet::registerTransportable(const std::string& id, SumoXMLTag tag, MsgHandler* errorOutput) {
+    const auto result = myTransportableIDs.emplace(id, tag);
+    if (result.second) {
         return true;
     }
-    WRITE_ERRORF(TL("Another person with the id '%' exists."), person->getID());
+    const SumoXMLTag existingTag = result.first->second;
+    if (tag == SUMO_TAG_PERSON && existingTag == SUMO_TAG_PERSON) {
+        WRITE_ERRORF(TL("Another person with the id '%' exists."), id);
+    } else {
+        errorOutput->inform(TLF("The ID '%' is already used by a %.", id, toString(existingTag)));
+    }
     return false;
 }
 
 
 void
-RONet::addContainer(const SUMOTime depart, const std::string desc) {
-    myContainers.insert(std::pair<const SUMOTime, const std::string>(depart, desc));
+RONet::addPerson(ROPerson* person, MsgHandler* errorOutput) {
+    if (!registerTransportable(person->getID(), SUMO_TAG_PERSON, errorOutput)) {
+        delete person;
+        return;
+    }
+    myRoutables[person->getDepart()].push_back(person);
+}
+
+
+void
+RONet::addContainer(const SUMOVehicleParameter& container, const std::string& desc, SumoXMLTag tag, MsgHandler* errorOutput) {
+    if (!registerTransportable(container.id, tag, errorOutput)) {
+        return;
+    }
+    myContainers.emplace(container.depart, desc);
 }
 
 
