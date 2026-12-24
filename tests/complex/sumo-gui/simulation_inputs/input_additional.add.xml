@@ -1,0 +1,4 @@
+<additional>
+    <vType id="inputType"/>
+    <inductionLoop id="interactiveDetector" lane="1fi_0" pos="20" period="60" file="interactive-detector.xml"/>
+</additional>
