@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:53 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:29.456469+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,20 +27,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.join-same value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
+        <junctions.join-same value="0.1"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <verbose value="true"/>
@@ -59,64 +51,64 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="highway.tertiary" priority="10" numLanes="1" speed="22.22" disallow="tram rail_urban rail rail_electric rail_fast ship" oneway="1"/>
 
     <edge id=":cluster_56455689_s56455689_0" function="internal">
-        <lane id=":cluster_56455689_s56455689_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.20" shape="1922.22,838.57 1921.13,841.38 1920.15,843.22 1918.80,844.83 1916.61,846.89"/>
+        <lane id=":cluster_56455689_s56455689_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.16" shape="1922.22,838.57 1921.16,841.15 1920.04,843.15 1918.60,844.94 1916.61,846.89"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_1" function="internal">
-        <lane id=":cluster_56455689_s56455689_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.20" shape="1922.22,838.57 1921.13,841.38 1920.15,843.22 1918.80,844.83 1916.61,846.89"/>
+        <lane id=":cluster_56455689_s56455689_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.16" shape="1922.22,838.57 1921.16,841.15 1920.04,843.15 1918.60,844.94 1916.61,846.89"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_2" function="internal">
-        <lane id=":cluster_56455689_s56455689_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.61" shape="1922.22,838.57 1920.71,838.01"/>
+        <lane id=":cluster_56455689_s56455689_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.63" shape="1922.22,838.57 1920.70,838.00"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_12" function="internal">
-        <lane id=":cluster_56455689_s56455689_12_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.59" shape="1920.71,838.01 1919.22,837.46"/>
+        <lane id=":cluster_56455689_s56455689_12_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.57" shape="1920.70,838.00 1919.22,837.46"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_3" function="internal">
-        <lane id=":cluster_56455689_s56455689_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.20" shape="1922.22,838.57 1921.13,841.38 1920.15,843.22 1918.80,844.83 1916.61,846.89"/>
+        <lane id=":cluster_56455689_s56455689_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.16" shape="1922.22,838.57 1921.16,841.15 1920.04,843.15 1918.60,844.94 1916.61,846.89"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_4" function="internal">
-        <lane id=":cluster_56455689_s56455689_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.20" shape="1922.22,838.57 1921.13,841.38 1920.15,843.22 1918.80,844.83 1916.61,846.89"/>
+        <lane id=":cluster_56455689_s56455689_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="10.16" shape="1922.22,838.57 1921.16,841.15 1920.04,843.15 1918.60,844.94 1916.61,846.89"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_5" function="internal">
         <lane id=":cluster_56455689_s56455689_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="3.20" shape="1922.22,838.57 1919.22,837.46"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_6" function="internal">
-        <lane id=":cluster_56455689_s56455689_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.67" shape="1914.46,844.53 1916.32,842.77 1917.46,841.41 1918.29,839.84 1919.22,837.46"/>
+        <lane id=":cluster_56455689_s56455689_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.64" shape="1914.46,844.53 1916.15,842.87 1917.37,841.35 1918.32,839.65 1919.22,837.46"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_7" function="internal">
-        <lane id=":cluster_56455689_s56455689_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.67" shape="1914.46,844.53 1916.32,842.77 1917.46,841.41 1918.29,839.84 1919.22,837.46"/>
+        <lane id=":cluster_56455689_s56455689_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.64" shape="1914.46,844.53 1916.15,842.87 1917.37,841.35 1918.32,839.65 1919.22,837.46"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_8" function="internal">
-        <lane id=":cluster_56455689_s56455689_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.59" shape="1914.46,844.53 1915.52,845.70"/>
+        <lane id=":cluster_56455689_s56455689_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.57" shape="1914.46,844.53 1915.51,845.69"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_13" function="internal">
-        <lane id=":cluster_56455689_s56455689_13_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.61" shape="1915.52,845.70 1916.61,846.89"/>
+        <lane id=":cluster_56455689_s56455689_13_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="1.63" shape="1915.51,845.69 1916.61,846.89"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_9" function="internal">
-        <lane id=":cluster_56455689_s56455689_9_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.67" shape="1914.46,844.53 1916.32,842.77 1917.46,841.41 1918.29,839.84 1919.22,837.46"/>
+        <lane id=":cluster_56455689_s56455689_9_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.64" shape="1914.46,844.53 1916.15,842.87 1917.37,841.35 1918.32,839.65 1919.22,837.46"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_10" function="internal">
-        <lane id=":cluster_56455689_s56455689_10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.67" shape="1914.46,844.53 1916.32,842.77 1917.46,841.41 1918.29,839.84 1919.22,837.46"/>
+        <lane id=":cluster_56455689_s56455689_10_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="8.64" shape="1914.46,844.53 1916.15,842.87 1917.37,841.35 1918.32,839.65 1919.22,837.46"/>
     </edge>
     <edge id=":cluster_56455689_s56455689_11" function="internal">
         <lane id=":cluster_56455689_s56455689_11_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="3.20" shape="1914.46,844.53 1916.61,846.89"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0" function="internal">
-        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.52" length="8.56" shape="1803.53,820.02 1801.23,819.68 1799.32,820.14 1797.81,821.38 1796.70,823.42"/>
+        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.55" length="8.65" shape="1803.53,820.02 1801.16,819.63 1799.28,820.05 1797.82,821.29 1796.70,823.42"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_1" function="internal">
         <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="3.20" shape="1803.53,820.02 1804.44,816.96"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_2" function="internal">
-        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.52" length="8.56" shape="1803.53,820.02 1801.23,819.68 1799.32,820.14 1797.81,821.38 1796.70,823.42"/>
+        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="6.55" length="8.65" shape="1803.53,820.02 1801.16,819.63 1799.28,820.05 1797.82,821.29 1796.70,823.42"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_3" function="internal">
         <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="3.20" shape="1803.53,820.02 1804.44,816.96"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_4" function="internal">
-        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.02" length="13.46" shape="1793.70,822.29 1795.46,819.09 1797.83,817.13 1800.83,816.42 1804.44,816.96"/>
+        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.06" length="13.59" shape="1793.70,822.29 1795.46,818.95 1797.76,816.99 1800.72,816.35 1804.44,816.96"/>
     </edge>
     <edge id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_5" function="internal">
-        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.02" length="13.46" shape="1793.70,822.29 1795.46,819.09 1797.83,817.13 1800.83,816.42 1804.44,816.96"/>
+        <lane id=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.06" length="13.59" shape="1793.70,822.29 1795.46,818.95 1797.76,816.99 1800.72,816.35 1804.44,816.96"/>
     </edge>
     <edge id=":cluster_cluster_32444589_4396212913_scluster_32444589_4396212913_0" function="internal">
         <lane id=":cluster_cluster_32444589_4396212913_scluster_32444589_4396212913_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.24" length="3.19" shape="1952.49,775.48 1954.83,777.65"/>
@@ -242,8 +234,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="s32444585" type="dead_end" x="1723.51" y="1012.91" incLanes="s-304426109#0_0" intLanes="" shape="1723.51,1012.91 1720.52,1011.78 1726.50,1014.04"/>
 
-    <junction id=":cluster_56455689_s56455689_12_0" type="internal" x="1920.71" y="838.01" incLanes=":cluster_56455689_s56455689_2_0 239924883_0" intLanes=":cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_6_0 :cluster_56455689_s56455689_7_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0"/>
-    <junction id=":cluster_56455689_s56455689_13_0" type="internal" x="1915.52" y="845.70" incLanes=":cluster_56455689_s56455689_8_0 -4930543#0_0" intLanes=":cluster_56455689_s56455689_0_0 :cluster_56455689_s56455689_1_0 :cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0"/>
+    <junction id=":cluster_56455689_s56455689_12_0" type="internal" x="1920.70" y="838.00" incLanes=":cluster_56455689_s56455689_2_0 239924883_0" intLanes=":cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_6_0 :cluster_56455689_s56455689_7_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0"/>
+    <junction id=":cluster_56455689_s56455689_13_0" type="internal" x="1915.51" y="845.69" incLanes=":cluster_56455689_s56455689_8_0 -4930543#0_0" intLanes=":cluster_56455689_s56455689_0_0 :cluster_56455689_s56455689_1_0 :cluster_56455689_s56455689_3_0 :cluster_56455689_s56455689_4_0 :cluster_56455689_s56455689_9_0 :cluster_56455689_s56455689_10_0"/>
 
     <connection from="-239924883" to="s-304426109#0" fromLane="0" toLane="0" via=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_0_0" dir="r" state="M"/>
     <connection from="-239924883" to="s239924883" fromLane="0" toLane="0" via=":cluster_cluster_32444587_6273887394_scluster_32444587_6273887394_1_0" dir="l" state="M"/>

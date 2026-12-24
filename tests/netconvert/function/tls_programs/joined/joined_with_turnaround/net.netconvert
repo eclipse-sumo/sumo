@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-26T11:32:58.271824+01:00 by Eclipse SUMO netconvert v1_24_0+1017-55edef68438
+<!-- generated on 2026-12-22T20:27:27.049972+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -45,77 +45,77 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="0.00,51.60 -1.20,50.80 -1.60,50.00 -1.20,49.20 0.00,48.40"/>
     </edge>
     <edge id=":Center_0" function="internal">
-        <lane id=":Center_0_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="45.20,60.40 44.85,57.95 43.80,56.20 42.05,55.15 39.60,54.80"/>
+        <lane id=":Center_0_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="45.20,60.40 44.87,57.89 43.85,56.15 42.11,55.13 39.60,54.80"/>
     </edge>
     <edge id=":Center_1" function="internal">
         <lane id=":Center_1_0" index="0" disallow="pedestrian" speed="13.90" length="20.80" shape="45.20,60.40 45.20,39.60"/>
         <lane id=":Center_1_1" index="1" disallow="pedestrian" speed="13.90" length="20.80" shape="48.40,60.40 48.40,39.60"/>
     </edge>
     <edge id=":Center_3" function="internal">
-        <lane id=":Center_3_0" index="0" disallow="pedestrian" speed="9.26" length="5.01" shape="48.40,60.40 49.11,55.44"/>
+        <lane id=":Center_3_0" index="0" disallow="pedestrian" speed="9.29" length="5.28" shape="48.40,60.40 49.09,55.17"/>
     </edge>
     <edge id=":Center_4" function="internal">
         <lane id=":Center_4_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="48.40,60.40 49.20,59.20"/>
     </edge>
     <edge id=":Center_20" function="internal">
-        <lane id=":Center_20_0" index="0" disallow="pedestrian" speed="9.26" length="14.34" shape="49.11,55.44 49.15,55.15 51.40,51.40 55.15,49.15 60.40,48.40"/>
+        <lane id=":Center_20_0" index="0" disallow="pedestrian" speed="9.29" length="14.21" shape="49.09,55.17 49.11,55.03 51.29,51.29 55.03,49.11 60.40,48.40"/>
     </edge>
     <edge id=":Center_21" function="internal">
         <lane id=":Center_21_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="49.20,59.20 50.00,58.80 50.80,59.20 51.60,60.40"/>
     </edge>
     <edge id=":Center_5" function="internal">
-        <lane id=":Center_5_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="60.40,54.80 57.95,55.15 56.20,56.20 55.15,57.95 54.80,60.40"/>
+        <lane id=":Center_5_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="60.40,54.80 57.89,55.13 56.15,56.15 55.13,57.89 54.80,60.40"/>
     </edge>
     <edge id=":Center_6" function="internal">
         <lane id=":Center_6_0" index="0" disallow="pedestrian" speed="13.90" length="20.80" shape="60.40,54.80 39.60,54.80"/>
         <lane id=":Center_6_1" index="1" disallow="pedestrian" speed="13.90" length="20.80" shape="60.40,51.60 39.60,51.60"/>
     </edge>
     <edge id=":Center_8" function="internal">
-        <lane id=":Center_8_0" index="0" disallow="pedestrian" speed="9.26" length="5.01" shape="60.40,51.60 55.44,50.89"/>
+        <lane id=":Center_8_0" index="0" disallow="pedestrian" speed="9.29" length="5.28" shape="60.40,51.60 55.17,50.91"/>
     </edge>
     <edge id=":Center_9" function="internal">
         <lane id=":Center_9_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="60.40,51.60 59.20,50.80"/>
     </edge>
     <edge id=":Center_22" function="internal">
-        <lane id=":Center_22_0" index="0" disallow="pedestrian" speed="9.26" length="14.34" shape="55.44,50.89 55.15,50.85 51.40,48.60 49.15,44.85 48.40,39.60"/>
+        <lane id=":Center_22_0" index="0" disallow="pedestrian" speed="9.29" length="14.21" shape="55.17,50.91 55.03,50.89 51.29,48.71 49.11,44.97 48.40,39.60"/>
     </edge>
     <edge id=":Center_23" function="internal">
         <lane id=":Center_23_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="59.20,50.80 58.80,50.00 59.20,49.20 60.40,48.40"/>
     </edge>
     <edge id=":Center_10" function="internal">
-        <lane id=":Center_10_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="54.80,39.60 55.15,42.05 56.20,43.80 57.95,44.85 60.40,45.20"/>
+        <lane id=":Center_10_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="54.80,39.60 55.13,42.11 56.15,43.85 57.89,44.87 60.40,45.20"/>
     </edge>
     <edge id=":Center_11" function="internal">
         <lane id=":Center_11_0" index="0" disallow="pedestrian" speed="13.90" length="20.80" shape="54.80,39.60 54.80,60.40"/>
         <lane id=":Center_11_1" index="1" disallow="pedestrian" speed="13.90" length="20.80" shape="51.60,39.60 51.60,60.40"/>
     </edge>
     <edge id=":Center_13" function="internal">
-        <lane id=":Center_13_0" index="0" disallow="pedestrian" speed="9.26" length="5.01" shape="51.60,39.60 50.89,44.56"/>
+        <lane id=":Center_13_0" index="0" disallow="pedestrian" speed="9.29" length="5.28" shape="51.60,39.60 50.91,44.83"/>
     </edge>
     <edge id=":Center_14" function="internal">
         <lane id=":Center_14_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="51.60,39.60 50.80,40.80"/>
     </edge>
     <edge id=":Center_24" function="internal">
-        <lane id=":Center_24_0" index="0" disallow="pedestrian" speed="9.26" length="14.34" shape="50.89,44.56 50.85,44.85 48.60,48.60 44.85,50.85 39.60,51.60"/>
+        <lane id=":Center_24_0" index="0" disallow="pedestrian" speed="9.29" length="14.21" shape="50.91,44.83 50.89,44.97 48.71,48.71 44.97,50.89 39.60,51.60"/>
     </edge>
     <edge id=":Center_25" function="internal">
         <lane id=":Center_25_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="50.80,40.80 50.00,41.20 49.20,40.80 48.40,39.60"/>
     </edge>
     <edge id=":Center_15" function="internal">
-        <lane id=":Center_15_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="39.60,45.20 42.05,44.85 43.80,43.80 44.85,42.05 45.20,39.60"/>
+        <lane id=":Center_15_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="39.60,45.20 42.11,44.87 43.85,43.85 44.87,42.11 45.20,39.60"/>
     </edge>
     <edge id=":Center_16" function="internal">
         <lane id=":Center_16_0" index="0" disallow="pedestrian" speed="13.90" length="20.80" shape="39.60,45.20 60.40,45.20"/>
         <lane id=":Center_16_1" index="1" disallow="pedestrian" speed="13.90" length="20.80" shape="39.60,48.40 60.40,48.40"/>
     </edge>
     <edge id=":Center_18" function="internal">
-        <lane id=":Center_18_0" index="0" disallow="pedestrian" speed="9.26" length="5.01" shape="39.60,48.40 44.56,49.11"/>
+        <lane id=":Center_18_0" index="0" disallow="pedestrian" speed="9.29" length="5.28" shape="39.60,48.40 44.83,49.09"/>
     </edge>
     <edge id=":Center_19" function="internal">
         <lane id=":Center_19_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="39.60,48.40 40.80,49.20"/>
     </edge>
     <edge id=":Center_26" function="internal">
-        <lane id=":Center_26_0" index="0" disallow="pedestrian" speed="9.26" length="14.34" shape="44.56,49.11 44.85,49.15 48.60,51.40 50.85,55.15 51.60,60.40"/>
+        <lane id=":Center_26_0" index="0" disallow="pedestrian" speed="9.29" length="14.21" shape="44.83,49.09 44.97,49.11 48.71,51.29 50.89,55.03 51.60,60.40"/>
     </edge>
     <edge id=":Center_27" function="internal">
         <lane id=":Center_27_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="40.80,49.20 41.20,50.00 40.80,50.80 39.60,51.60"/>
@@ -222,13 +222,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":Center_20_0" type="internal" x="49.11" y="55.44" incLanes=":Center_3_0 5_1 5_2" intLanes=":Center_6_0 :Center_6_1 :Center_8_0 :Center_9_0 :Center_10_0 :Center_11_0 :Center_11_1 :Center_16_0 :Center_16_1 :Center_18_0"/>
+    <junction id=":Center_20_0" type="internal" x="49.09" y="55.17" incLanes=":Center_3_0 5_1 5_2" intLanes=":Center_6_0 :Center_6_1 :Center_8_0 :Center_9_0 :Center_10_0 :Center_11_0 :Center_11_1 :Center_16_0 :Center_16_1 :Center_18_0"/>
     <junction id=":Center_21_0" type="internal" x="49.20" y="59.20" incLanes=":Center_4_0 5_1 5_2 7_2 8_1" intLanes=":Center_5_0 :Center_11_0 :Center_11_1 :Center_18_0"/>
-    <junction id=":Center_22_0" type="internal" x="55.44" y="50.89" incLanes=":Center_8_0 7_1 7_2" intLanes=":Center_1_0 :Center_1_1 :Center_3_0 :Center_11_0 :Center_11_1 :Center_13_0 :Center_14_0 :Center_15_0 :Center_16_0 :Center_16_1"/>
+    <junction id=":Center_22_0" type="internal" x="55.17" y="50.91" incLanes=":Center_8_0 7_1 7_2" intLanes=":Center_1_0 :Center_1_1 :Center_3_0 :Center_11_0 :Center_11_1 :Center_13_0 :Center_14_0 :Center_15_0 :Center_16_0 :Center_16_1"/>
     <junction id=":Center_23_0" type="internal" x="59.20" y="50.80" incLanes=":Center_9_0 5_1 6_2 7_1 7_2" intLanes=":Center_3_0 :Center_10_0 :Center_16_0 :Center_16_1"/>
-    <junction id=":Center_24_0" type="internal" x="50.89" y="44.56" incLanes=":Center_13_0 6_1 6_2" intLanes=":Center_0_0 :Center_1_0 :Center_1_1 :Center_6_0 :Center_6_1 :Center_8_0 :Center_16_0 :Center_16_1 :Center_18_0 :Center_19_0"/>
+    <junction id=":Center_24_0" type="internal" x="50.91" y="44.83" incLanes=":Center_13_0 6_1 6_2" intLanes=":Center_0_0 :Center_1_0 :Center_1_1 :Center_6_0 :Center_6_1 :Center_8_0 :Center_16_0 :Center_16_1 :Center_18_0 :Center_19_0"/>
     <junction id=":Center_25_0" type="internal" x="50.80" y="40.80" incLanes=":Center_14_0 6_1 6_2 7_1 8_2" intLanes=":Center_1_0 :Center_1_1 :Center_8_0 :Center_15_0"/>
-    <junction id=":Center_26_0" type="internal" x="44.56" y="49.11" incLanes=":Center_18_0 8_1 8_2" intLanes=":Center_1_0 :Center_1_1 :Center_3_0 :Center_4_0 :Center_5_0 :Center_6_0 :Center_6_1 :Center_11_0 :Center_11_1 :Center_13_0"/>
+    <junction id=":Center_26_0" type="internal" x="44.83" y="49.09" incLanes=":Center_18_0 8_1 8_2" intLanes=":Center_1_0 :Center_1_1 :Center_3_0 :Center_4_0 :Center_5_0 :Center_6_0 :Center_6_1 :Center_11_0 :Center_11_1 :Center_13_0"/>
     <junction id=":Center_27_0" type="internal" x="40.80" y="49.20" incLanes=":Center_19_0 5_2 6_1 8_1 8_2" intLanes=":Center_0_0 :Center_6_0 :Center_6_1 :Center_13_0"/>
 
     <connection from="1" to="5" fromLane="2" toLane="2" via=":A_0_0" tl="A" linkIndex="0" dir="t" state="O"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:13 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:32.500965+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -28,7 +28,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -36,13 +36,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-459083.72,-5255432.35" convBoundary="0.00,0.00,612.59,258.29" origBoundary="8.370932,47.273043,8.707403,47.488999" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":247434898_0" function="internal">
-        <lane id=":247434898_0_0" index="0" speed="6.39" length="10.74" width="3.60" shape="408.40,56.88 406.22,54.01 404.10,52.58 402.02,52.60 400.00,54.06"/>
+        <lane id=":247434898_0_0" index="0" speed="6.35" length="10.59" width="3.60" shape="408.40,56.88 406.38,54.24 404.25,52.78 402.09,52.66 400.00,54.06"/>
     </edge>
     <edge id=":247434898_1" function="internal">
-        <lane id=":247434898_1_0" index="0" speed="10.27" length="18.19" width="3.60" shape="408.40,56.88 404.92,50.74 402.80,45.92 402.04,42.41 402.64,40.21"/>
+        <lane id=":247434898_1_0" index="0" speed="10.31" length="18.32" width="3.60" shape="408.40,56.88 405.32,51.70 402.95,47.01 401.88,43.09 402.64,40.21"/>
     </edge>
     <edge id=":247434898_2" function="internal">
-        <lane id=":247434898_2_0" index="0" speed="7.43" length="8.97" width="2.70" shape="410.94,47.13 409.77,49.04 409.34,51.06 409.65,53.21 410.70,55.47"/>
+        <lane id=":247434898_2_0" index="0" speed="7.48" length="9.11" width="2.70" shape="410.94,47.13 409.59,49.20 409.15,51.16 409.55,53.19 410.70,55.47"/>
     </edge>
     <edge id=":247434898_3" function="internal">
         <lane id=":247434898_3_0" index="0" speed="15.24" length="12.33" width="3.60" shape="408.18,44.82 400.00,54.06"/>
@@ -51,66 +51,66 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":247434898_4_0" index="0" speed="15.24" length="11.99" width="3.60" shape="394.69,49.19 402.64,40.21"/>
     </edge>
     <edge id=":247434898_5" function="internal">
-        <lane id=":247434898_5_0" index="0" speed="7.98" length="4.12" width="2.70" shape="397.34,51.62 400.65,49.17"/>
+        <lane id=":247434898_5_0" index="0" speed="7.91" length="3.80" width="2.70" shape="397.34,51.62 400.48,49.47"/>
     </edge>
     <edge id=":247434898_6" function="internal">
-        <lane id=":247434898_6_0" index="0" speed="7.98" length="12.82" width="2.70" shape="400.65,49.17 403.98,48.99 407.33,51.09 410.70,55.47"/>
+        <lane id=":247434898_6_0" index="0" speed="7.91" length="12.83" width="2.70" shape="400.48,49.47 400.69,49.32 404.15,49.34 407.54,51.46 410.70,55.47"/>
     </edge>
     <edge id=":305255404_0" function="internal">
-        <lane id=":305255404_0_0" index="0" speed="7.30" length="11.87" width="3.60" shape="93.40,235.11 92.66,231.15 91.37,228.40 89.53,226.87 87.14,226.56"/>
+        <lane id=":305255404_0_0" index="0" speed="7.38" length="12.18" width="3.60" shape="93.40,235.11 92.86,231.34 91.87,228.54 90.08,226.88 87.14,226.56"/>
     </edge>
     <edge id=":305255404_1" function="internal">
-        <lane id=":305255404_1_0" index="0" speed="8.87" length="16.71" width="3.60" shape="93.40,235.11 93.29,229.50 94.23,225.30 96.24,222.52 99.31,221.14"/>
+        <lane id=":305255404_1_0" index="0" speed="8.99" length="17.18" width="3.60" shape="93.40,235.11 93.03,229.84 93.50,225.70 95.39,222.77 99.31,221.14"/>
     </edge>
     <edge id=":305255404_2" function="internal">
-        <lane id=":305255404_2_0" index="0" speed="6.73" length="8.99" width="2.70" shape="100.62,228.22 98.42,228.99 96.93,230.35 96.15,232.30 96.08,234.84"/>
+        <lane id=":305255404_2_0" index="0" speed="6.76" length="9.09" width="2.70" shape="100.62,228.22 98.28,229.00 96.80,230.33 96.10,232.26 96.08,234.84"/>
     </edge>
     <edge id=":305255404_3" function="internal">
         <lane id=":305255404_3_0" index="0" speed="18.01" length="12.97" width="3.60" shape="99.97,224.68 87.14,226.56"/>
     </edge>
     <edge id=":305255404_4" function="internal">
-        <lane id=":305255404_4_0" index="0" speed="18.01" length="13.20" width="3.60" shape="86.34,219.40 90.42,219.50 93.42,220.35 96.12,221.16 99.31,221.14"/>
+        <lane id=":305255404_4_0" index="0" speed="18.01" length="13.20" width="3.60" shape="86.34,219.40 89.92,219.56 92.84,220.43 95.74,221.21 99.31,221.14"/>
     </edge>
     <edge id=":305255404_5" function="internal">
-        <lane id=":305255404_5_0" index="0" speed="8.71" length="3.47" width="2.70" shape="86.74,222.98 90.19,223.37"/>
+        <lane id=":305255404_5_0" index="0" speed="8.79" length="3.84" width="2.70" shape="86.74,222.98 90.56,223.36"/>
     </edge>
     <edge id=":305255404_6" function="internal">
-        <lane id=":305255404_6_0" index="0" speed="8.71" length="13.52" width="2.70" shape="90.19,223.37 90.34,223.39 93.10,225.50 95.01,229.32 96.08,234.84"/>
+        <lane id=":305255404_6_0" index="0" speed="8.79" length="13.51" width="2.70" shape="90.56,223.36 91.00,223.40 93.70,225.66 95.26,229.55 96.08,234.84"/>
     </edge>
     <edge id=":434325155_0" function="internal">
-        <lane id=":434325155_0_0" index="0" speed="8.33" length="12.73" width="2.70" shape="426.42,77.82 423.09,78.51 420.22,79.26 417.39,80.16 414.20,81.33"/>
+        <lane id=":434325155_0_0" index="0" speed="8.33" length="12.73" width="2.70" shape="426.42,77.82 423.01,78.52 420.21,79.24 417.47,80.13 414.20,81.33"/>
     </edge>
     <edge id=":434325155_1" function="internal">
-        <lane id=":434325155_1_0" index="0" speed="8.33" length="12.97" width="2.70" shape="426.42,77.82 423.13,77.95 420.31,77.01 417.95,75.00 416.05,71.93"/>
+        <lane id=":434325155_1_0" index="0" speed="8.33" length="13.16" width="2.70" shape="426.42,77.82 422.84,78.04 420.09,77.16 417.90,75.14 416.05,71.93"/>
     </edge>
     <edge id=":434325155_2" function="internal">
-        <lane id=":434325155_2_0" index="0" speed="7.23" length="9.36" width="2.70" shape="418.50,70.79 419.89,73.06 421.58,74.54 423.59,75.24 425.92,75.17"/>
+        <lane id=":434325155_2_0" index="0" speed="7.28" length="9.50" width="2.70" shape="418.50,70.79 419.83,73.14 421.39,74.64 423.36,75.31 425.92,75.17"/>
     </edge>
     <edge id=":434325155_3" function="internal">
-        <lane id=":434325155_3_0" index="0" speed="7.51" length="13.19" width="2.70" shape="418.50,70.79 419.55,74.29 419.18,77.22 417.40,79.56 414.20,81.33"/>
+        <lane id=":434325155_3_0" index="0" speed="7.51" length="13.22" width="2.70" shape="418.50,70.79 419.57,74.31 419.21,77.23 417.42,79.56 414.20,81.33"/>
     </edge>
     <edge id=":434325155_4" function="internal">
-        <lane id=":434325155_4_0" index="0" speed="6.17" length="8.61" width="2.70" shape="413.24,78.81 415.33,77.65 416.49,76.12 416.73,74.21 416.05,71.93"/>
+        <lane id=":434325155_4_0" index="0" speed="6.18" length="8.64" width="2.70" shape="413.24,78.81 415.35,77.65 416.51,76.13 416.75,74.22 416.05,71.93"/>
     </edge>
     <edge id=":434325155_5" function="internal">
-        <lane id=":434325155_5_0" index="0" speed="8.33" length="13.21" width="2.70" shape="413.24,78.81 416.51,77.62 419.49,76.67 422.52,75.88 425.92,75.17"/>
+        <lane id=":434325155_5_0" index="0" speed="8.33" length="13.21" width="2.70" shape="413.24,78.81 416.64,77.56 419.48,76.63 422.38,75.89 425.92,75.17"/>
     </edge>
     <edge id=":461700819_0" function="internal">
-        <lane id=":461700819_0_0" index="0" speed="7.90" length="7.39" width="2.70" shape="97.26,246.41 97.65,248.01 98.52,249.47 99.84,250.81 101.63,252.02"/>
+        <lane id=":461700819_0_0" index="0" speed="7.96" length="7.49" width="2.70" shape="97.26,246.41 97.68,248.38 98.53,249.80 99.83,250.93 101.63,252.02"/>
     </edge>
     <edge id=":461932913_0" function="internal">
-        <lane id=":461932913_0_0" index="0" speed="7.65" length="7.62" width="2.70" shape="103.23,253.25 104.79,254.80 106.41,255.82 108.10,256.32 109.84,256.30"/>
+        <lane id=":461932913_0_0" index="0" speed="7.70" length="7.73" width="2.70" shape="103.23,253.25 104.71,254.85 106.13,255.90 107.76,256.39 109.84,256.30"/>
     </edge>
     <edge id=":47056735_0" function="internal">
-        <lane id=":47056735_0_0" index="0" speed="13.80" length="7.59" width="3.60" shape="359.04,98.73 357.51,100.38 356.43,101.48 355.29,102.52 353.59,103.99"/>
+        <lane id=":47056735_0_0" index="0" speed="13.80" length="7.58" width="3.60" shape="359.04,98.73 357.63,100.25 356.41,101.46 355.15,102.63 353.59,103.99"/>
     </edge>
     <edge id=":47056735_1" function="internal">
-        <lane id=":47056735_1_0" index="0" speed="13.80" length="7.61" width="3.60" shape="351.25,101.25 352.52,99.43 352.61,97.69 352.65,95.87 353.73,93.86"/>
-        <lane id=":47056735_1_1" index="1" speed="13.80" length="7.61" width="3.60" shape="351.25,101.25 352.86,99.87 353.93,98.89 354.95,97.85 356.39,96.30"/>
+        <lane id=":47056735_1_0" index="0" speed="13.80" length="7.58" width="3.60" shape="351.25,101.25 352.43,99.49 352.62,97.65 352.75,95.76 353.73,93.86"/>
+        <lane id=":47056735_1_1" index="1" speed="13.80" length="7.58" width="3.60" shape="351.25,101.25 352.72,99.97 353.91,98.87 355.05,97.72 356.39,96.30"/>
     </edge>
     <edge id=":6412845260_0" function="internal">
-        <lane id=":6412845260_0_0" index="0" speed="13.80" length="8.50" width="3.60" shape="182.14,206.04 179.95,207.34 178.89,208.98 177.83,210.63 175.65,211.93"/>
-        <lane id=":6412845260_0_1" index="1" speed="13.80" length="8.50" width="3.60" shape="182.14,206.04 174.53,208.51"/>
+        <lane id=":6412845260_0_0" index="0" speed="13.80" length="8.47" width="3.60" shape="182.14,206.04 180.10,207.29 178.89,208.98 177.68,210.68 175.65,211.93"/>
+        <lane id=":6412845260_0_1" index="1" speed="13.80" length="8.47" width="3.60" shape="182.14,206.04 174.53,208.51"/>
     </edge>
     <edge id=":6412845260_2" function="internal">
         <lane id=":6412845260_2_0" index="0" speed="13.80" length="8.00" width="3.60" shape="173.42,205.09 181.03,202.61"/>
@@ -341,7 +341,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="turn:lanes:forward" value="through|right"/>
     </edge>
 
-    <junction id="247434893" type="dead_end" x="612.59" y="170.99" incLanes="-605015893_0" intLanes="" shape="612.59,170.99 609.90,171.27 615.28,170.71"/>
+    <junction id="247434893" type="dead_end" x="612.59" y="170.99" incLanes="-605015893_0" intLanes="" shape="612.59,170.99 615.28,170.71 612.59,170.99"/>
     <junction id="247434898" type="priority" x="403.97" y="47.06" incLanes="36985678_0 684478253#0_0 684478253#0_1 -684478254_0 -684478254_1" intLanes=":247434898_0_0 :247434898_1_0 :247434898_2_0 :247434898_3_0 :247434898_4_0 :247434898_6_0" shape="407.25,57.58 411.85,54.76 410.98,52.53 410.93,51.44 411.14,50.37 411.60,49.31 412.33,48.28 401.26,39.06 393.36,47.97 401.32,55.27 403.18,54.22 404.16,54.38 405.16,54.99 406.19,56.06">
         <request index="0" response="001000" foes="001000" cont="0"/>
         <request index="1" response="111000" foes="111000" cont="0"/>
@@ -350,7 +350,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="000000" foes="000010" cont="0"/>
         <request index="5" response="001100" foes="001110" cont="1"/>
     </junction>
-    <junction id="295511806" type="dead_end" x="0.00" y="234.02" incLanes="670870213_0" intLanes="" shape="0.00,234.02 -0.74,226.86 0.37,237.60 -0.00,234.02"/>
+    <junction id="295511806" type="dead_end" x="0.00" y="234.02" incLanes="670870213_0" intLanes="" shape="0.00,234.02 0.37,237.60 -0.00,234.02"/>
     <junction id="305255404" type="priority" x="93.63" y="224.03" incLanes="38867748_0 684478255#0_0 684478255#0_1 -684478256_0 -684478256_1" intLanes=":305255404_0_0 :305255404_1_0 :305255404_2_0 :305255404_3_0 :305255404_4_0 :305255404_6_0" shape="92.05,235.25 97.43,234.70 97.64,232.41 98.11,231.53 98.81,230.84 99.76,230.32 100.95,229.99 98.98,219.37 96.26,219.60 94.25,219.29 92.59,218.67 90.92,218.02 88.89,217.58 86.14,217.62 87.33,228.35 89.63,228.92 90.50,229.85 91.20,231.22 91.72,233.02">
         <request index="0" response="001000" foes="001000" cont="0"/>
         <request index="1" response="111000" foes="111000" cont="0"/>
@@ -383,10 +383,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="94576278" type="dead_end" x="442.62" y="0.00" incLanes="-684478253#1_0 -684478253#1_1" intLanes="" shape="442.62,-0.00 448.45,4.23 436.79,-4.23"/>
+    <junction id="94576278" type="dead_end" x="442.62" y="0.00" incLanes="-684478253#1_0 -684478253#1_1" intLanes="" shape="442.62,-0.00 436.79,-4.23 439.71,-2.11"/>
 
-    <junction id=":247434898_6_0" type="internal" x="400.65" y="49.17" incLanes=":247434898_5_0 684478253#0_0 684478253#0_1" intLanes=":247434898_1_0 :247434898_2_0 :247434898_3_0"/>
-    <junction id=":305255404_6_0" type="internal" x="90.19" y="223.37" incLanes=":305255404_5_0 684478255#0_0 684478255#0_1" intLanes=":305255404_1_0 :305255404_2_0 :305255404_3_0"/>
+    <junction id=":247434898_6_0" type="internal" x="400.48" y="49.47" incLanes=":247434898_5_0 684478253#0_0 684478253#0_1" intLanes=":247434898_1_0 :247434898_2_0 :247434898_3_0"/>
+    <junction id=":305255404_6_0" type="internal" x="90.56" y="223.36" incLanes=":305255404_5_0 684478255#0_0 684478255#0_1" intLanes=":305255404_1_0 :305255404_2_0 :305255404_3_0"/>
 
     <connection from="-36985677" to="-684478254" fromLane="0" toLane="0" via=":47056735_1_0" dir="s" state="M"/>
     <connection from="-36985677" to="-684478254" fromLane="0" toLane="1" via=":47056735_1_1" dir="s" state="M"/>

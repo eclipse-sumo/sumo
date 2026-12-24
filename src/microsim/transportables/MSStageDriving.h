@@ -126,7 +126,7 @@ public:
     void routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool saveState = false) const;
 
     /// Whether the person waits for the given vehicle
-    bool isWaitingFor(const SUMOVehicle* vehicle) const;
+    bool isWaitingFor(const SUMOVehicle* vehicle, SUMOVehicleClass personClass = SVC_IGNORING) const;
 
     /// @brief Whether the person waits for a vehicle
     bool isWaiting4Vehicle() const;
@@ -187,7 +187,7 @@ public:
     }
 
     /// @brief checks whether the person may exit at the current vehicle position
-    bool canLeaveVehicle(const MSTransportable* t, const SUMOVehicle& veh, const MSStop& stop);
+    bool canLeaveVehicle(const MSTransportable* t, const SUMOVehicle& veh, const MSStop& stop, bool transferring = false);
 
     SUMOTime getTimeLoss(const MSTransportable* transportable) const;
     SUMOTime getDuration() const;

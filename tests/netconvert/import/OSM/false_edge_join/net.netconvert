@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:21 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-22T20:27:24.581009+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,7 +14,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <type-files value="/scr1/sumo/data/typemap/osmNetconvert.typ.xml,input_types.typ.xml"/>
+        <type-files value="/home/micha/sumo/data/typemap/osmNetconvert.typ.xml,input_types.typ.xml"/>
         <osm-files value="osm.xml"/>
     </input>
 
@@ -57,9 +57,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":29933572_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.92" shape="485.04,3165.78 505.22,3080.12"/>
     </edge>
     <edge id=":29933572_3" function="internal">
-        <lane id=":29933572_3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.93" shape="488.35,3166.37 490.32,3148.47 493.17,3122.51 496.25,3096.59 498.96,3078.81"/>
-        <lane id=":29933572_3_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.93" shape="491.53,3166.74 493.49,3148.89 496.32,3123.03 499.39,3097.20 502.09,3079.47"/>
-        <lane id=":29933572_3_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.93" shape="494.70,3167.12 496.66,3149.31 499.48,3123.54 502.53,3097.81 505.22,3080.12"/>
+        <lane id=":29933572_3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.97" shape="488.35,3166.37 490.78,3142.34 492.46,3122.40 494.73,3102.55 498.96,3078.81"/>
+        <lane id=":29933572_3_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.97" shape="491.53,3166.74 493.95,3142.80 495.62,3122.92 497.88,3103.13 502.09,3079.47"/>
+        <lane id=":29933572_3_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="87.97" shape="494.70,3167.12 497.12,3143.25 498.77,3123.43 501.03,3103.71 505.22,3080.12"/>
     </edge>
     <edge id=":29933574_0" function="internal">
         <lane id=":29933574_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="26.85" length="56.47" shape="608.53,2551.90 615.83,2495.90"/>
@@ -70,15 +70,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":29933574_1_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="56.50" shape="614.80,2553.19 625.55,2497.70"/>
     </edge>
     <edge id=":445851270_0" function="internal">
-        <lane id=":445851270_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="15.59" shape="319.20,3499.74 322.68,3496.81 324.80,3494.52 326.85,3492.15 330.13,3488.98"/>
-        <lane id=":445851270_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="15.59" shape="321.14,3502.29 324.67,3499.32 326.82,3497.00 328.92,3494.59 332.24,3491.38"/>
-        <lane id=":445851270_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="15.59" shape="323.07,3504.84 326.65,3501.83 328.85,3499.48 330.98,3497.04 334.36,3493.79"/>
+        <lane id=":445851270_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="15.58" shape="319.20,3499.74 322.39,3497.02 324.78,3494.49 327.11,3491.90 330.13,3488.98"/>
+        <lane id=":445851270_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="15.58" shape="321.14,3502.29 324.37,3499.53 326.80,3496.97 329.18,3494.35 332.24,3491.38"/>
+        <lane id=":445851270_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="15.58" shape="323.07,3504.84 326.36,3502.04 328.83,3499.45 331.24,3496.79 334.36,3493.79"/>
     </edge>
     <edge id=":445851270_3" function="internal">
-        <lane id=":445851270_3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="26.85" length="15.61" shape="323.07,3504.84 327.18,3501.99 330.53,3500.14 333.55,3498.76 336.71,3497.33"/>
+        <lane id=":445851270_3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="26.85" length="15.61" shape="323.07,3504.84 326.57,3502.40 329.64,3500.67 332.84,3499.14 336.71,3497.33"/>
     </edge>
     <edge id=":450601519_0" function="internal">
-        <lane id=":450601519_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="4.23" length="6.45" shape="292.20,3527.12 293.99,3525.57 294.47,3524.83 293.62,3524.90 291.45,3525.78"/>
+        <lane id=":450601519_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="3.13" length="2.59" shape="292.20,3527.12 291.55,3527.28 291.08,3526.90 290.97,3526.30 291.45,3525.78"/>
     </edge>
     <edge id=":450601528_0" function="internal">
         <lane id=":450601528_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="0.29" shape="622.39,2591.51 622.32,2591.83"/>
@@ -86,7 +86,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":450601528_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="0.29" shape="616.13,2590.19 616.08,2590.43"/>
     </edge>
     <edge id=":450601590_0" function="internal">
-        <lane id=":450601590_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="26.85" length="7.88" shape="516.14,3081.90 515.20,3083.95 513.88,3085.10 512.66,3086.26 512.01,3088.35"/>
+        <lane id=":450601590_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="26.85" length="7.83" shape="516.14,3081.90 515.24,3083.80 513.91,3085.07 512.66,3086.37 512.01,3088.35"/>
     </edge>
     <edge id=":450601590_1" function="internal">
         <lane id=":450601590_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="29.10" length="7.20" shape="516.14,3081.90 515.02,3088.57"/>
@@ -98,32 +98,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":49613629_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="20.10" length="15.21" shape="234.63,3595.65 231.34,3580.83"/>
     </edge>
     <edge id=":49613629_2" function="internal">
-        <lane id=":49613629_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.62" length="2.79" shape="234.63,3595.65 234.74,3592.86"/>
+        <lane id=":49613629_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.69" length="3.09" shape="234.63,3595.65 234.69,3592.56"/>
     </edge>
     <edge id=":49613629_8" function="internal">
-        <lane id=":49613629_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.62" length="14.68" shape="234.74,3592.86 234.75,3592.72 236.37,3589.45 239.51,3585.84 244.16,3581.89"/>
+        <lane id=":49613629_8_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.69" length="14.63" shape="234.69,3592.56 234.70,3591.84 236.57,3588.49 239.86,3585.27 244.16,3581.89"/>
     </edge>
     <edge id=":49613629_3" function="internal">
-        <lane id=":49613629_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.78" length="11.70" shape="246.10,3584.43 243.38,3586.87 241.60,3589.31 240.76,3591.75 240.87,3594.20"/>
+        <lane id=":49613629_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.86" length="11.95" shape="246.10,3584.43 243.40,3586.59 241.53,3588.67 240.64,3591.07 240.87,3594.20"/>
     </edge>
     <edge id=":49613629_4" function="internal">
-        <lane id=":49613629_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.17" length="19.82" shape="246.10,3584.43 240.68,3587.64 236.42,3588.10 233.30,3585.84 231.34,3580.83"/>
+        <lane id=":49613629_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.93" length="18.56" shape="246.10,3584.43 241.27,3586.93 236.86,3587.09 233.37,3585.02 231.34,3580.83"/>
     </edge>
     <edge id=":49613629_5" function="internal">
-        <lane id=":49613629_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.77" length="9.16" shape="237.60,3579.47 238.53,3582.01 239.93,3583.26 241.81,3583.22 244.16,3581.89"/>
+        <lane id=":49613629_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.60" length="8.56" shape="237.60,3579.47 238.54,3581.59 240.11,3582.76 242.06,3582.89 244.16,3581.89"/>
     </edge>
     <edge id=":49613629_6" function="internal">
         <lane id=":49613629_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="20.10" length="15.11" shape="237.60,3579.47 240.87,3594.20"/>
         <lane id=":49613629_6_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="20.10" length="15.11" shape="234.47,3580.15 237.75,3594.93"/>
     </edge>
     <edge id=":49613631_0" function="internal">
-        <lane id=":49613631_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.66" length="9.25" shape="306.29,3545.84 304.39,3544.08 302.41,3543.30 300.34,3543.51 298.19,3544.70"/>
+        <lane id=":49613631_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.69" length="9.34" shape="306.29,3545.84 304.39,3544.02 302.46,3543.22 300.41,3543.44 298.19,3544.70"/>
     </edge>
     <edge id=":49613631_1" function="internal">
-        <lane id=":49613631_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.91" length="14.38" shape="306.29,3545.84 304.23,3542.44 303.80,3539.25 304.99,3536.25 307.81,3533.46"/>
+        <lane id=":49613631_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.93" length="14.44" shape="306.29,3545.84 304.19,3542.41 303.74,3539.24 304.94,3536.27 307.81,3533.46"/>
     </edge>
     <edge id=":49613631_2" function="internal">
-        <lane id=":49613631_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.40" length="9.04" shape="309.72,3536.03 307.95,3537.79 307.20,3539.67 307.47,3541.67 308.76,3543.81"/>
+        <lane id=":49613631_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.41" length="9.07" shape="309.72,3536.03 307.92,3537.80 307.16,3539.66 307.44,3541.66 308.76,3543.81"/>
     </edge>
     <edge id=":49613631_3" function="internal">
         <lane id=":49613631_3_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.40" length="14.43" shape="309.72,3536.03 298.19,3544.70"/>
@@ -132,7 +132,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":49613631_4_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.40" length="14.47" shape="296.24,3542.16 307.81,3533.46"/>
     </edge>
     <edge id=":49613631_5" function="internal">
-        <lane id=":49613631_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.13" length="14.28" shape="296.24,3542.16 299.60,3540.30 302.80,3539.95 305.86,3541.12 308.76,3543.81"/>
+        <lane id=":49613631_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.16" length="14.41" shape="296.24,3542.16 299.69,3540.19 302.85,3539.81 305.84,3541.02 308.76,3543.81"/>
     </edge>
 
     <edge id="--15" from="450601519" to="-7" name="74A" priority="12" type="highway.motorway_link">
@@ -299,7 +299,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="49615901" type="dead_end" x="449.80" y="3723.41" incLanes="-6040380_0" intLanes="" shape="449.80,3723.41 447.27,3725.37 452.33,3721.45"/>
     <junction id="49616450" type="dead_end" x="285.10" y="3784.62" incLanes="-6034273#0_0 -6034273#0_1" intLanes="" shape="285.10,3784.62 278.98,3786.50 291.22,3782.74"/>
 
-    <junction id=":49613629_8_0" type="internal" x="234.74" y="3592.86" incLanes=":49613629_2_0 -6034273#1_0 -6034273#1_1" intLanes=":49613629_4_0 :49613629_5_0 :49613629_6_0 :49613629_6_1"/>
+    <junction id=":49613629_8_0" type="internal" x="234.69" y="3592.56" incLanes=":49613629_2_0 -6034273#1_0 -6034273#1_1" intLanes=":49613629_4_0 :49613629_5_0 :49613629_6_0 :49613629_6_1"/>
 
     <connection from="-14" to="38232899#0" fromLane="0" toLane="0" via=":450601528_0_0" dir="s" state="M"/>
     <connection from="-14" to="38232899#0" fromLane="1" toLane="1" via=":450601528_0_1" dir="s" state="M"/>

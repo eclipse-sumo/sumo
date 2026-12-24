@@ -45,19 +45,29 @@ private:
     };
 
 public:
-    PublicTransportEdge(const std::string id, int numericalID, const IntermodalEdge<E, L, N, V>* entryStop, const E* endEdge, const std::string& line, const double length) :
-        IntermodalEdge<E, L, N, V>(line + ":" + (id != "" ? id : endEdge->getID()), numericalID, endEdge, line, length), myEntryStop(entryStop) { }
+    PublicTransportEdge(const std::string& id, int numericalID, const IntermodalEdge<E, L, N, V>* entryStop,
+                        const IntermodalEdge<E, L, N, V>* exitStop, const std::string& line, double length, int pattern) :
+        IntermodalEdge<E, L, N, V>(line + ":" + id, numericalID, exitStop->getEdge(), line, length),
+        myEntryStop(entryStop), myExitStop(exitStop), myPattern(pattern) { }
 
-    bool includeInRoute(bool /* allEdges */) const {
+    bool includeInRoute(bool /* allEdges */) const override {
         return true;
     }
 
-    bool prohibits(const IntermodalTrip<E, N, V>* const trip) const {
+    bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
         return (trip->modeSet & SVC_BUS) == 0;
     }
 
     const IntermodalEdge<E, L, N, V>* getEntryStop() const {
         return myEntryStop;
+    }
+
+    const IntermodalEdge<E, L, N, V>* getExitStop() const {
+        return myExitStop;
+    }
+
+    int getPTPattern() const override {
+        return myPattern;
     }
 
     bool hasSchedule(const SUMOTime begin) const {
@@ -90,7 +100,7 @@ public:
         }
     }
 
-    double getTravelTime(const IntermodalTrip<E, N, V>* const /* trip */, double time) const {
+    double getTravelTime(const IntermodalTrip<E, N, V>* const /* trip */, double time) const override {
         SUMOTime minArrival = SUMOTime_MAX;
         const SUMOTime step = TIME2STEPS(time);
         for (typename std::multimap<SUMOTime, Schedule>::const_iterator it = mySchedules.begin(); it != mySchedules.end(); ++it) {
@@ -120,7 +130,7 @@ public:
         }
     }
 
-    double getIntended(const double time, std::string& intended) const {
+    double getIntended(const double time, std::string& intended) const override {
         /// @note: duplicates some code of getTravelTime()
         SUMOTime minArrival = SUMOTime_MAX;
         double bestDepartTime = std::numeric_limits<double>::max();
@@ -155,5 +165,7 @@ public:
 private:
     std::multimap<SUMOTime, Schedule> mySchedules;
     const IntermodalEdge<E, L, N, V>* const myEntryStop;
+    const IntermodalEdge<E, L, N, V>* const myExitStop;
+    const int myPattern;
 
 };

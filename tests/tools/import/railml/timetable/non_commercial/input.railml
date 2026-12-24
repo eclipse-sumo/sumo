@@ -58,8 +58,9 @@
           <ocpTT sequence="1" ocpRef="ocp-A" ocpType="stop">
             <times scope="scheduled" departure="08:00:00"/>
           </ocpTT>
-          <ocpTT sequence="2" ocpRef="ocp-B" ocpType="pass">
+          <ocpTT sequence="2" ocpRef="ocp-B" ocpType="stop">
             <times scope="scheduled" departure="08:05:00"/>
+            <stopDescription commercial="0"/>
           </ocpTT>
           <ocpTT sequence="3" ocpRef="ocp-C" ocpType="stop">
             <times scope="scheduled" arrival="08:10:00" departure="08:11:00"/>

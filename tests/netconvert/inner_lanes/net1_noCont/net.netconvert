@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-08-30 08:57:35 by Eclipse SUMO netconvert Version v1_20_0+1795-111006f3a7d
+<!-- generated on 2026-12-22T20:27:16.738024+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,49 +40,49 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="500.00,500.00" convBoundary="0.00,0.00,1000.00,1000.00" origBoundary="-500.00,-500.00,500.00,500.00" projParameter="!"/>
 
     <edge id=":0_0" function="internal">
-        <lane id=":0_0_0" index="0" speed="6.51" length="9.03" shape="498.40,507.20 498.05,504.75 497.00,503.00 495.25,501.95 492.80,501.60"/>
+        <lane id=":0_0_0" index="0" speed="6.53" length="9.09" shape="498.40,507.20 498.07,504.69 497.05,502.95 495.31,501.93 492.80,501.60"/>
     </edge>
     <edge id=":0_1" function="internal">
         <lane id=":0_1_0" index="0" speed="13.90" length="14.40" shape="498.40,507.20 498.40,492.80"/>
     </edge>
     <edge id=":0_2" function="internal">
-        <lane id=":0_2_0" index="0" speed="8.00" length="14.19" shape="498.40,507.20 498.95,503.35 500.60,500.60 503.35,498.95 507.20,498.40"/>
+        <lane id=":0_2_0" index="0" speed="7.80" length="13.44" shape="498.40,507.20 499.19,504.07 501.24,501.24 504.07,499.19 507.20,498.40"/>
     </edge>
     <edge id=":0_3" function="internal">
         <lane id=":0_3_0" index="0" speed="3.65" length="4.67" shape="498.40,507.20 499.20,506.00 500.00,505.60 500.80,506.00 501.60,507.20"/>
     </edge>
     <edge id=":0_4" function="internal">
-        <lane id=":0_4_0" index="0" speed="6.51" length="9.03" shape="507.20,501.60 504.75,501.95 503.00,503.00 501.95,504.75 501.60,507.20"/>
+        <lane id=":0_4_0" index="0" speed="6.53" length="9.09" shape="507.20,501.60 504.69,501.93 502.95,502.95 501.93,504.69 501.60,507.20"/>
     </edge>
     <edge id=":0_5" function="internal">
         <lane id=":0_5_0" index="0" speed="13.90" length="14.40" shape="507.20,501.60 492.80,501.60"/>
     </edge>
     <edge id=":0_6" function="internal">
-        <lane id=":0_6_0" index="0" speed="8.00" length="14.19" shape="507.20,501.60 503.35,501.05 500.60,499.40 498.95,496.65 498.40,492.80"/>
+        <lane id=":0_6_0" index="0" speed="7.80" length="13.44" shape="507.20,501.60 504.07,500.81 501.24,498.76 499.19,495.93 498.40,492.80"/>
     </edge>
     <edge id=":0_7" function="internal">
         <lane id=":0_7_0" index="0" speed="3.65" length="4.67" shape="507.20,501.60 506.00,500.80 505.60,500.00 506.00,499.20 507.20,498.40"/>
     </edge>
     <edge id=":0_8" function="internal">
-        <lane id=":0_8_0" index="0" speed="6.51" length="9.03" shape="501.60,492.80 501.95,495.25 503.00,497.00 504.75,498.05 507.20,498.40"/>
+        <lane id=":0_8_0" index="0" speed="6.53" length="9.09" shape="501.60,492.80 501.93,495.31 502.95,497.05 504.69,498.07 507.20,498.40"/>
     </edge>
     <edge id=":0_9" function="internal">
         <lane id=":0_9_0" index="0" speed="13.90" length="14.40" shape="501.60,492.80 501.60,507.20"/>
     </edge>
     <edge id=":0_10" function="internal">
-        <lane id=":0_10_0" index="0" speed="8.00" length="14.19" shape="501.60,492.80 501.05,496.65 499.40,499.40 496.65,501.05 492.80,501.60"/>
+        <lane id=":0_10_0" index="0" speed="7.80" length="13.44" shape="501.60,492.80 500.81,495.93 498.76,498.76 495.93,500.81 492.80,501.60"/>
     </edge>
     <edge id=":0_11" function="internal">
         <lane id=":0_11_0" index="0" speed="3.65" length="4.67" shape="501.60,492.80 500.80,494.00 500.00,494.40 499.20,494.00 498.40,492.80"/>
     </edge>
     <edge id=":0_12" function="internal">
-        <lane id=":0_12_0" index="0" speed="6.51" length="9.03" shape="492.80,498.40 495.25,498.05 497.00,497.00 498.05,495.25 498.40,492.80"/>
+        <lane id=":0_12_0" index="0" speed="6.53" length="9.09" shape="492.80,498.40 495.31,498.07 497.05,497.05 498.07,495.31 498.40,492.80"/>
     </edge>
     <edge id=":0_13" function="internal">
         <lane id=":0_13_0" index="0" speed="13.90" length="14.40" shape="492.80,498.40 507.20,498.40"/>
     </edge>
     <edge id=":0_14" function="internal">
-        <lane id=":0_14_0" index="0" speed="8.00" length="14.19" shape="492.80,498.40 496.65,498.95 499.40,500.60 501.05,503.35 501.60,507.20"/>
+        <lane id=":0_14_0" index="0" speed="7.80" length="13.44" shape="492.80,498.40 495.93,499.19 498.76,501.24 500.81,504.07 501.60,507.20"/>
     </edge>
     <edge id=":0_15" function="internal">
         <lane id=":0_15_0" index="0" speed="3.65" length="4.67" shape="492.80,498.40 494.00,499.20 494.40,500.00 494.00,500.80 492.80,501.60"/>
@@ -135,19 +135,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="0" type="traffic_light" x="500.00" y="500.00" incLanes="4i_0 2i_0 3i_0 1i_0" intLanes=":0_0_0 :0_1_0 :0_2_0 :0_3_0 :0_4_0 :0_5_0 :0_6_0 :0_7_0 :0_8_0 :0_9_0 :0_10_0 :0_11_0 :0_12_0 :0_13_0 :0_14_0 :0_15_0" shape="496.80,507.20 503.20,507.20 503.64,504.98 504.20,504.20 504.98,503.64 505.98,503.31 507.20,503.20 507.20,496.80 504.98,496.36 504.20,495.80 503.64,495.02 503.31,494.02 503.20,492.80 496.80,492.80 496.36,495.02 495.80,495.80 495.02,496.36 494.02,496.69 492.80,496.80 492.80,503.20 495.02,503.64 495.80,504.20 496.36,504.98 496.69,505.98">
         <request index="0"  response="0000000000000000" foes="1000010000100000" cont="0"/>
         <request index="1"  response="0000000000000000" foes="0111110001100000" cont="0"/>
-        <request index="2"  response="0000001100000000" foes="0110011111100000" cont="0"/>
+        <request index="2"  response="0000001100000000" foes="0110001111100000" cont="0"/>
         <request index="3"  response="0100001000010000" foes="0100001000010000" cont="0"/>
         <request index="4"  response="0000001000000000" foes="0100001000001000" cont="0"/>
         <request index="5"  response="0000011000000111" foes="1100011000000111" cont="0"/>
-        <request index="6"  response="0011011000000110" foes="0111111000000110" cont="0"/>
+        <request index="6"  response="0011011000000110" foes="0011111000000110" cont="0"/>
         <request index="7"  response="0010000100000100" foes="0010000100000100" cont="0"/>
         <request index="8"  response="0000000000000000" foes="0010000010000100" cont="0"/>
         <request index="9"  response="0000000000000000" foes="0110000001111100" cont="0"/>
-        <request index="10" response="0000000000000111" foes="1110000001100111" cont="0"/>
+        <request index="10" response="0000000000000011" foes="1110000001100011" cont="0"/>
         <request index="11" response="0001000001000010" foes="0001000001000010" cont="0"/>
         <request index="12" response="0000000000000010" foes="0000100001000010" cont="0"/>
         <request index="13" response="0000011100000110" foes="0000011111000110" cont="0"/>
-        <request index="14" response="0000011001110110" foes="0000011001111110" cont="0"/>
+        <request index="14" response="0000011000110110" foes="0000011000111110" cont="0"/>
         <request index="15" response="0000010000100001" foes="0000010000100001" cont="0"/>
     </junction>
     <junction id="1" type="priority" x="0.00" y="500.00" incLanes="1o_0" intLanes=":1_0_0" shape="0.00,500.00 0.00,496.80 0.00,503.20">

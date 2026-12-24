@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:50 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:27.341881+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -26,7 +26,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <tls_building>
@@ -35,14 +34,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -59,43 +51,43 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ0_0_0" index="0" speed="3.65" length="4.67" shape="-100.00,1.60 -101.20,0.80 -101.60,0.00 -101.20,-0.80 -100.00,-1.60"/>
     </edge>
     <edge id=":gneJ1_0" function="internal">
-        <lane id=":gneJ1_0_0" index="0" speed="6.51" length="9.03" shape="-1.60,7.20 -1.95,4.75 -3.00,3.00 -4.75,1.95 -7.20,1.60"/>
+        <lane id=":gneJ1_0_0" index="0" speed="6.53" length="9.09" shape="-1.60,7.20 -1.93,4.69 -2.95,2.95 -4.69,1.93 -7.20,1.60"/>
     </edge>
     <edge id=":gneJ1_1" function="internal">
         <lane id=":gneJ1_1_0" index="0" speed="13.89" length="14.40" shape="-1.60,7.20 -1.60,-7.20"/>
     </edge>
     <edge id=":gneJ1_2" function="internal">
-        <lane id=":gneJ1_2_0" index="0" speed="8.00" length="4.07" shape="-1.60,7.20 -1.05,3.35 -0.96,3.20"/>
+        <lane id=":gneJ1_2_0" index="0" speed="8.03" length="4.21" shape="-1.60,7.20 -1.08,3.26 -0.96,3.06"/>
     </edge>
     <edge id=":gneJ1_3" function="internal">
         <lane id=":gneJ1_3_0" index="0" speed="3.65" length="1.44" shape="-1.60,7.20 -0.80,6.00"/>
     </edge>
     <edge id=":gneJ1_15" function="internal">
-        <lane id=":gneJ1_15_0" index="0" speed="8.00" length="10.13" shape="-0.96,3.20 0.60,0.60 3.35,-1.05 7.20,-1.60"/>
+        <lane id=":gneJ1_15_0" index="0" speed="8.03" length="10.08" shape="-0.96,3.06 0.52,0.52 3.26,-1.08 7.20,-1.60"/>
     </edge>
     <edge id=":gneJ1_16" function="internal">
         <lane id=":gneJ1_16_0" index="0" speed="3.65" length="3.23" shape="-0.80,6.00 0.00,5.60 0.80,6.00 1.60,7.20"/>
     </edge>
     <edge id=":gneJ1_4" function="internal">
-        <lane id=":gneJ1_4_0" index="0" speed="6.51" length="9.03" shape="7.20,1.60 4.75,1.95 3.00,3.00 1.95,4.75 1.60,7.20"/>
+        <lane id=":gneJ1_4_0" index="0" speed="6.53" length="9.09" shape="7.20,1.60 4.69,1.93 2.95,2.95 1.93,4.69 1.60,7.20"/>
     </edge>
     <edge id=":gneJ1_5" function="internal">
         <lane id=":gneJ1_5_0" index="0" speed="13.89" length="14.40" shape="7.20,1.60 -7.20,1.60"/>
     </edge>
     <edge id=":gneJ1_6" function="internal">
-        <lane id=":gneJ1_6_0" index="0" speed="8.00" length="4.07" shape="7.20,1.60 3.35,1.05 3.20,0.96"/>
+        <lane id=":gneJ1_6_0" index="0" speed="7.80" length="4.21" shape="7.20,1.60 4.07,0.81 3.28,0.23"/>
     </edge>
     <edge id=":gneJ1_7" function="internal">
         <lane id=":gneJ1_7_0" index="0" speed="3.65" length="1.44" shape="7.20,1.60 6.00,0.80"/>
     </edge>
     <edge id=":gneJ1_17" function="internal">
-        <lane id=":gneJ1_17_0" index="0" speed="8.00" length="10.13" shape="3.20,0.96 0.60,-0.60 -1.05,-3.35 -1.60,-7.20"/>
+        <lane id=":gneJ1_17_0" index="0" speed="7.80" length="9.23" shape="3.28,0.23 1.24,-1.24 -0.81,-4.07 -1.60,-7.20"/>
     </edge>
     <edge id=":gneJ1_18" function="internal">
         <lane id=":gneJ1_18_0" index="0" speed="3.65" length="3.23" shape="6.00,0.80 5.60,0.00 6.00,-0.80 7.20,-1.60"/>
     </edge>
     <edge id=":gneJ1_8" function="internal">
-        <lane id=":gneJ1_8_0" index="0" speed="6.51" length="9.03" shape="1.60,-7.20 1.95,-4.75 3.00,-3.00 4.75,-1.95 7.20,-1.60"/>
+        <lane id=":gneJ1_8_0" index="0" speed="6.53" length="9.09" shape="1.60,-7.20 1.93,-4.69 2.95,-2.95 4.69,-1.93 7.20,-1.60"/>
     </edge>
     <edge id=":gneJ1_9" function="internal">
         <lane id=":gneJ1_9_0" index="0" speed="13.89" length="14.40" shape="1.60,-7.20 1.60,7.20"/>
@@ -107,19 +99,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ1_19_0" index="0" speed="3.65" length="3.23" shape="0.80,-6.00 0.00,-5.60 -0.80,-6.00 -1.60,-7.20"/>
     </edge>
     <edge id=":gneJ1_11" function="internal">
-        <lane id=":gneJ1_11_0" index="0" speed="6.51" length="9.03" shape="-7.20,-1.60 -4.75,-1.95 -3.00,-3.00 -1.95,-4.75 -1.60,-7.20"/>
+        <lane id=":gneJ1_11_0" index="0" speed="6.53" length="9.09" shape="-7.20,-1.60 -4.69,-1.93 -2.95,-2.95 -1.93,-4.69 -1.60,-7.20"/>
     </edge>
     <edge id=":gneJ1_12" function="internal">
         <lane id=":gneJ1_12_0" index="0" speed="13.89" length="14.40" shape="-7.20,-1.60 7.20,-1.60"/>
     </edge>
     <edge id=":gneJ1_13" function="internal">
-        <lane id=":gneJ1_13_0" index="0" speed="8.00" length="4.07" shape="-7.20,-1.60 -3.35,-1.05 -3.20,-0.96"/>
+        <lane id=":gneJ1_13_0" index="0" speed="7.80" length="4.21" shape="-7.20,-1.60 -4.07,-0.81 -3.28,-0.23"/>
     </edge>
     <edge id=":gneJ1_14" function="internal">
         <lane id=":gneJ1_14_0" index="0" speed="3.65" length="1.44" shape="-7.20,-1.60 -6.00,-0.80"/>
     </edge>
     <edge id=":gneJ1_20" function="internal">
-        <lane id=":gneJ1_20_0" index="0" speed="8.00" length="10.13" shape="-3.20,-0.96 -0.60,0.60 1.05,3.35 1.60,7.20"/>
+        <lane id=":gneJ1_20_0" index="0" speed="7.80" length="9.23" shape="-3.28,-0.23 -1.24,1.24 0.81,4.07 1.60,7.20"/>
     </edge>
     <edge id=":gneJ1_21" function="internal">
         <lane id=":gneJ1_21_0" index="0" speed="3.65" length="3.23" shape="-6.00,-0.80 -5.60,0.00 -6.00,0.80 -7.20,1.60"/>
@@ -176,14 +168,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="3"  response="010001000010000" foes="010001000010000" cont="1"/>
         <request index="4"  response="000001000000000" foes="010001000001000" cont="0"/>
         <request index="5"  response="000001000000111" foes="110001000000111" cont="0"/>
-        <request index="6"  response="011101000000110" foes="011111000000110" cont="1"/>
+        <request index="6"  response="001101000000110" foes="001111000000110" cont="1"/>
         <request index="7"  response="001000100000100" foes="001000100000100" cont="1"/>
         <request index="8"  response="000000000000000" foes="001000010000100" cont="0"/>
         <request index="9"  response="010000001000000" foes="011000001111100" cont="0"/>
         <request index="10" response="000100001000010" foes="000100001000010" cont="1"/>
         <request index="11" response="000000000000010" foes="000010001000010" cont="0"/>
         <request index="12" response="000001100000110" foes="000001111000110" cont="0"/>
-        <request index="13" response="000001000110110" foes="000001001111110" cont="1"/>
+        <request index="13" response="000001000110110" foes="000001000111110" cont="1"/>
         <request index="14" response="000000000100001" foes="000000000100001" cont="1"/>
     </junction>
     <junction id="gneJ2" type="priority" x="100.00" y="0.00" incLanes="gneE1_0" intLanes=":gneJ2_0_0" shape="100.00,3.20 100.00,-3.20 100.00,0.00">
@@ -196,12 +188,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":gneJ1_15_0" type="internal" x="-0.96" y="3.20" incLanes=":gneJ1_2_0 -gneE3_0" intLanes=":gneJ1_5_0 :gneJ1_6_0 :gneJ1_7_0 :gneJ1_8_0 :gneJ1_9_0 :gneJ1_12_0 :gneJ1_13_0"/>
+    <junction id=":gneJ1_15_0" type="internal" x="-0.96" y="3.06" incLanes=":gneJ1_2_0 -gneE3_0" intLanes=":gneJ1_5_0 :gneJ1_6_0 :gneJ1_7_0 :gneJ1_8_0 :gneJ1_9_0 :gneJ1_12_0 :gneJ1_13_0"/>
     <junction id=":gneJ1_16_0" type="internal" x="-0.80" y="6.00" incLanes=":gneJ1_3_0 -gneE1_0 -gneE3_0 gneE0_0" intLanes=":gneJ1_4_0 :gneJ1_9_0 :gneJ1_13_0"/>
-    <junction id=":gneJ1_17_0" type="internal" x="3.20" y="0.96" incLanes=":gneJ1_6_0 gneE0_0" intLanes=":gneJ1_1_0 :gneJ1_2_0 :gneJ1_9_0 :gneJ1_10_0 :gneJ1_11_0 :gneJ1_12_0"/>
+    <junction id=":gneJ1_17_0" type="internal" x="3.28" y="0.23" incLanes=":gneJ1_6_0 gneE0_0" intLanes=":gneJ1_1_0 :gneJ1_2_0 :gneJ1_9_0 :gneJ1_10_0 :gneJ1_11_0 :gneJ1_12_0"/>
     <junction id=":gneJ1_18_0" type="internal" x="6.00" y="0.80" incLanes=":gneJ1_7_0 -gneE3_0 gneE0_0 gneE2_0" intLanes=":gneJ1_2_0 :gneJ1_8_0 :gneJ1_12_0"/>
     <junction id=":gneJ1_19_0" type="internal" x="0.80" y="-6.00" incLanes=":gneJ1_10_0 -gneE1_0 gneE0_0 gneE2_0" intLanes=":gneJ1_1_0 :gneJ1_6_0 :gneJ1_11_0"/>
-    <junction id=":gneJ1_20_0" type="internal" x="-3.20" y="-0.96" incLanes=":gneJ1_13_0 -gneE1_0" intLanes=":gneJ1_1_0 :gneJ1_2_0 :gneJ1_3_0 :gneJ1_4_0 :gneJ1_5_0 :gneJ1_9_0"/>
+    <junction id=":gneJ1_20_0" type="internal" x="-3.28" y="-0.23" incLanes=":gneJ1_13_0 -gneE1_0" intLanes=":gneJ1_1_0 :gneJ1_2_0 :gneJ1_3_0 :gneJ1_4_0 :gneJ1_5_0 :gneJ1_9_0"/>
     <junction id=":gneJ1_21_0" type="internal" x="-6.00" y="-0.80" incLanes=":gneJ1_14_0 -gneE1_0 gneE2_0" intLanes=":gneJ1_0_0 :gneJ1_5_0"/>
 
     <connection from="-gneE0" to="gneE0" fromLane="0" toLane="0" via=":gneJ0_0_0" dir="t" state="M"/>
