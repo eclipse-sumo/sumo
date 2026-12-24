@@ -37,4 +37,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
+    <instantOut id="all" time="7.70" state="enter" vehID="right.0" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="7.89" state="leave" vehID="right.0" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="all" time="63.53" state="enter" vehID="left.0" speed="1.36" length="0.21" type="DEFAULT_PEDTYPE" gap="55.64"/>
+    <instantOut id="all" time="63.69" state="leave" vehID="left.0" speed="1.36" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="63.93" state="enter" vehID="straight.0" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE" gap="56.05"/>
+    <instantOut id="all" time="64.00" state="stay" vehID="straight.0" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="64.11" state="leave" vehID="straight.0" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
 </instantE1>

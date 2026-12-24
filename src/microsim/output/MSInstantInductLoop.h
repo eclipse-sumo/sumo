@@ -35,6 +35,7 @@
 // ===========================================================================
 class MSLane;
 class MSVehicle;
+class MSTransportable;
 class OutputDevice;
 class SUMOTrafficObject;
 
@@ -156,6 +157,7 @@ public:
 
     /// @brief writes the events of this step (detectors are updated serially in a fixed order)
     void detectorUpdate(const SUMOTime step);
+    void clearState(SUMOTime step) override;
 
 
 protected:
@@ -167,7 +169,8 @@ protected:
      * @param[in] add An optional attribute to report
      * @param[in] addValue The value of the optional attribute
      */
-    void write(const char* state, double t, SUMOTrafficObject& veh, double speed, const char* add = 0, double addValue = -1);
+    bool write(const char* state, double t, const SUMOTrafficObject& veh, double speed,
+               const char* add = nullptr, double addValue = -1);
 
 
 protected:
@@ -183,7 +186,7 @@ protected:
     /// @brief The last exit time
     double myLastExitTime;
 
-    /// @brief The last exit time
+    /// @brief Entry times for objects covering the detector.
     std::map<SUMOTrafficObject*, double> myEntryTimes;
 
     /// @brief an event of this step, written in detectorUpdate
@@ -201,6 +204,22 @@ protected:
 
     /// @brief the events of this step
     std::vector<Event> myEvents;
+
+    /// @brief Last sampled lane position and direction of a pedestrian.
+    struct WalkingPosition {
+        double position;
+        int direction;
+    };
+
+    std::map<MSTransportable*, WalkingPosition> myWalkingPositions;
+
+    /// @brief Riders with an open entry event, grouped by their carrier.
+    std::map<const SUMOTrafficObject*, std::map<long long int, Event>> myRiderEntries;
+
+    bool updateMovement(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed);
+    void updateWalkingMovement(MSTransportable& person, double oldPos, double newPos, int direction);
+    void updateRiders(const SUMOTrafficObject& carrier, double t, double speed, bool writeStay);
+    bool leaveRiders(const SUMOTrafficObject& carrier, double t, double speed, bool completed);
 
 private:
     /// @brief Invalidated copy constructor.

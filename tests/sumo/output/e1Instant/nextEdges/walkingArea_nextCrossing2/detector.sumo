@@ -37,4 +37,134 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
+    <instantOut id="all" time="70.56" state="enter" vehID="straight.0" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="70.76" state="leave" vehID="straight.0" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="cSN" time="70.56" state="enter" vehID="straight.0" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="cSN" time="70.76" state="leave" vehID="straight.0" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="all" time="71.83" state="enter" vehID="right.0" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="1.07"/>
+    <instantOut id="all" time="71.99" state="leave" vehID="right.0" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="73.23" state="enter" vehID="left.0" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" gap="1.24"/>
+    <instantOut id="all" time="73.38" state="leave" vehID="left.0" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSW" time="73.23" state="enter" vehID="left.0" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="cSW" time="73.38" state="leave" vehID="left.0" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="76.38" state="enter" vehID="straight.1" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" gap="3.00"/>
+    <instantOut id="all" time="76.57" state="leave" vehID="straight.1" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="cSN" time="76.38" state="enter" vehID="straight.1" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" gap="5.62"/>
+    <instantOut id="cSN" time="76.57" state="leave" vehID="straight.1" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="all" time="77.82" state="enter" vehID="right.1" speed="1.29" length="0.21" type="DEFAULT_PEDTYPE" gap="1.25"/>
+    <instantOut id="all" time="77.99" state="leave" vehID="right.1" speed="1.29" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="79.38" state="enter" vehID="left.1" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="1.39"/>
+    <instantOut id="all" time="79.54" state="leave" vehID="left.1" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSW" time="79.38" state="enter" vehID="left.1" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="5.99"/>
+    <instantOut id="cSW" time="79.54" state="leave" vehID="left.1" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="82.78" state="enter" vehID="straight.2" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="3.24"/>
+    <instantOut id="all" time="82.96" state="leave" vehID="straight.2" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="82.78" state="enter" vehID="straight.2" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="6.21"/>
+    <instantOut id="cSN" time="82.96" state="leave" vehID="straight.2" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="84.02" state="enter" vehID="right.2" speed="1.13" length="0.21" type="DEFAULT_PEDTYPE" gap="1.06"/>
+    <instantOut id="all" time="84.21" state="leave" vehID="right.2" speed="1.13" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="all" time="86.56" state="enter" vehID="left.2" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="2.35"/>
+    <instantOut id="all" time="86.72" state="leave" vehID="left.2" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSW" time="86.56" state="enter" vehID="left.2" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="7.02"/>
+    <instantOut id="cSW" time="86.72" state="leave" vehID="left.2" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="87.39" state="enter" vehID="straight.3" speed="1.27" length="0.21" type="DEFAULT_PEDTYPE" gap="0.67"/>
+    <instantOut id="all" time="87.56" state="leave" vehID="straight.3" speed="1.27" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="87.39" state="enter" vehID="straight.3" speed="1.27" length="0.21" type="DEFAULT_PEDTYPE" gap="4.43"/>
+    <instantOut id="cSN" time="87.56" state="leave" vehID="straight.3" speed="1.27" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="89.54" state="enter" vehID="right.3" speed="1.29" length="0.21" type="DEFAULT_PEDTYPE" gap="1.98"/>
+    <instantOut id="all" time="89.70" state="leave" vehID="right.3" speed="1.29" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="91.22" state="enter" vehID="left.3" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="1.52"/>
+    <instantOut id="all" time="91.39" state="leave" vehID="left.3" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSW" time="91.22" state="enter" vehID="left.3" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="4.50"/>
+    <instantOut id="cSW" time="91.39" state="leave" vehID="left.3" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="93.53" state="enter" vehID="straight.4" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" gap="2.14"/>
+    <instantOut id="all" time="93.69" state="leave" vehID="straight.4" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="93.53" state="enter" vehID="straight.4" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" gap="5.97"/>
+    <instantOut id="cSN" time="93.69" state="leave" vehID="straight.4" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="95.50" state="enter" vehID="right.4" speed="1.11" length="0.21" type="DEFAULT_PEDTYPE" gap="1.81"/>
+    <instantOut id="all" time="95.69" state="leave" vehID="right.4" speed="1.11" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.19"/>
+    <instantOut id="all" time="98.77" state="enter" vehID="left.4" speed="1.35" length="0.21" type="DEFAULT_PEDTYPE" gap="3.08"/>
+    <instantOut id="all" time="98.93" state="leave" vehID="left.4" speed="1.35" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSW" time="98.77" state="enter" vehID="left.4" speed="1.35" length="0.21" type="DEFAULT_PEDTYPE" gap="7.39"/>
+    <instantOut id="cSW" time="98.93" state="leave" vehID="left.4" speed="1.35" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="100.22" state="enter" vehID="straight.5" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="1.29"/>
+    <instantOut id="all" time="100.39" state="leave" vehID="straight.5" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="100.22" state="enter" vehID="straight.5" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="6.53"/>
+    <instantOut id="cSN" time="100.39" state="leave" vehID="straight.5" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="103.05" state="enter" vehID="right.5" speed="1.31" length="0.21" type="DEFAULT_PEDTYPE" gap="2.66"/>
+    <instantOut id="all" time="103.22" state="leave" vehID="right.5" speed="1.31" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="105.51" state="enter" vehID="straight.6" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="2.29"/>
+    <instantOut id="all" time="105.67" state="leave" vehID="straight.6" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="105.51" state="enter" vehID="straight.6" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="5.11"/>
+    <instantOut id="cSN" time="105.67" state="leave" vehID="straight.6" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="107.97" state="enter" vehID="right.6" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE" gap="2.30"/>
+    <instantOut id="all" time="108.00" state="stay" vehID="right.6" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="108.14" state="leave" vehID="right.6" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="111.95" state="enter" vehID="straight.7" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" gap="3.82"/>
+    <instantOut id="all" time="112.00" state="stay" vehID="straight.7" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="cSN" time="111.95" state="enter" vehID="straight.7" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE" gap="6.28"/>
+    <instantOut id="cSN" time="112.00" state="stay" vehID="straight.7" speed="1.12" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="112.13" state="leave" vehID="straight.7" speed="1.23" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="cSN" time="112.13" state="leave" vehID="straight.7" speed="1.23" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="all" time="113.83" state="enter" vehID="right.7" speed="1.22" length="0.21" type="DEFAULT_PEDTYPE" gap="1.70"/>
+    <instantOut id="all" time="114.00" state="stay" vehID="right.7" speed="1.22" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="114.01" state="leave" vehID="right.7" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="all" time="117.46" state="enter" vehID="straight.8" speed="1.31" length="0.21" type="DEFAULT_PEDTYPE" gap="3.45"/>
+    <instantOut id="all" time="117.63" state="leave" vehID="straight.8" speed="1.31" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="117.46" state="enter" vehID="straight.8" speed="1.31" length="0.21" type="DEFAULT_PEDTYPE" gap="5.33"/>
+    <instantOut id="cSN" time="117.63" state="leave" vehID="straight.8" speed="1.31" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="120.62" state="enter" vehID="right.8" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" gap="2.99"/>
+    <instantOut id="all" time="120.78" state="leave" vehID="right.8" speed="1.34" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="123.46" state="enter" vehID="straight.9" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" gap="2.68"/>
+    <instantOut id="all" time="123.63" state="leave" vehID="straight.9" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="123.46" state="enter" vehID="straight.9" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" gap="5.84"/>
+    <instantOut id="cSN" time="123.63" state="leave" vehID="straight.9" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="125.73" state="enter" vehID="right.9" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="2.09"/>
+    <instantOut id="all" time="125.89" state="leave" vehID="right.9" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="129.61" state="enter" vehID="straight.10" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" gap="3.72"/>
+    <instantOut id="all" time="129.77" state="leave" vehID="straight.10" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="129.61" state="enter" vehID="straight.10" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" gap="5.98"/>
+    <instantOut id="cSN" time="129.77" state="leave" vehID="straight.10" speed="1.37" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="135.72" state="enter" vehID="straight.11" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="5.95"/>
+    <instantOut id="all" time="135.88" state="leave" vehID="straight.11" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="135.72" state="enter" vehID="straight.11" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="5.95"/>
+    <instantOut id="cSN" time="135.88" state="leave" vehID="straight.11" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="142.16" state="enter" vehID="straight.12" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" gap="6.27"/>
+    <instantOut id="all" time="142.31" state="leave" vehID="straight.12" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="142.16" state="enter" vehID="straight.12" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" gap="6.27"/>
+    <instantOut id="cSN" time="142.31" state="leave" vehID="straight.12" speed="1.38" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="146.92" state="enter" vehID="straight.13" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="4.61"/>
+    <instantOut id="all" time="147.00" state="stay" vehID="straight.13" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="cSN" time="146.92" state="enter" vehID="straight.13" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE" gap="4.61"/>
+    <instantOut id="cSN" time="147.00" state="stay" vehID="straight.13" speed="1.24" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="147.11" state="leave" vehID="straight.13" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="cSN" time="147.11" state="leave" vehID="straight.13" speed="1.15" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="all" time="154.14" state="enter" vehID="straight.14" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" gap="7.03"/>
+    <instantOut id="all" time="154.31" state="leave" vehID="straight.14" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="154.14" state="enter" vehID="straight.14" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" gap="7.03"/>
+    <instantOut id="cSN" time="154.31" state="leave" vehID="straight.14" speed="1.25" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="159.52" state="enter" vehID="straight.15" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="5.21"/>
+    <instantOut id="all" time="159.68" state="leave" vehID="straight.15" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="159.52" state="enter" vehID="straight.15" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" gap="5.21"/>
+    <instantOut id="cSN" time="159.68" state="leave" vehID="straight.15" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="165.43" state="enter" vehID="straight.16" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" gap="5.74"/>
+    <instantOut id="all" time="165.59" state="leave" vehID="straight.16" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="165.43" state="enter" vehID="straight.16" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" gap="5.74"/>
+    <instantOut id="cSN" time="165.59" state="leave" vehID="straight.16" speed="1.28" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="all" time="171.53" state="enter" vehID="straight.17" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="5.93"/>
+    <instantOut id="all" time="171.69" state="leave" vehID="straight.17" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="cSN" time="171.53" state="enter" vehID="straight.17" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" gap="5.93"/>
+    <instantOut id="cSN" time="171.69" state="leave" vehID="straight.17" speed="1.33" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.16"/>
+    <instantOut id="all" time="177.87" state="enter" vehID="straight.18" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE" gap="6.18"/>
+    <instantOut id="all" time="178.00" state="stay" vehID="straight.18" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="cSN" time="177.87" state="enter" vehID="straight.18" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE" gap="6.18"/>
+    <instantOut id="cSN" time="178.00" state="stay" vehID="straight.18" speed="1.19" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="178.04" state="leave" vehID="straight.18" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="cSN" time="178.04" state="leave" vehID="straight.18" speed="1.32" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.18"/>
+    <instantOut id="all" time="182.91" state="enter" vehID="straight.19" speed="1.26" length="0.21" type="DEFAULT_PEDTYPE" gap="4.86"/>
+    <instantOut id="all" time="183.00" state="stay" vehID="straight.19" speed="1.26" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="cSN" time="182.91" state="enter" vehID="straight.19" speed="1.26" length="0.21" type="DEFAULT_PEDTYPE" gap="4.86"/>
+    <instantOut id="cSN" time="183.00" state="stay" vehID="straight.19" speed="1.26" length="0.21" type="DEFAULT_PEDTYPE"/>
+    <instantOut id="all" time="183.07" state="leave" vehID="straight.19" speed="1.36" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
+    <instantOut id="cSN" time="183.07" state="leave" vehID="straight.19" speed="1.36" length="0.21" type="DEFAULT_PEDTYPE" occupancy="0.17"/>
 </instantE1>
