@@ -1,0 +1,3 @@
+immediate: 0s, runs [20, 21]
+short wait: 3s, runs [20, 21]
+shared deadline: 12s, runs [20]
