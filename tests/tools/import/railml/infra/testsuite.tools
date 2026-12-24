@@ -102,6 +102,9 @@ simple_slip_at_end
 # see #20771
 positive_begin
 
+# abstract layout of several input files
+abstract_two_files
+
 # the speed at the start of a track is taken from the preceding track
 speed_inherit
 
@@ -152,3 +155,5 @@ signal_switch_impassable
 
 # a sharp visual jump retains the declared turnout speed and the end signal override
 visual_switch_speed
+# A geographic level crossing can share an elevated split with another track
+geo_level_crossing_shared_split
