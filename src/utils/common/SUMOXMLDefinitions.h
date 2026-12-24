@@ -791,6 +791,7 @@ enum SumoXMLAttr {
     /// @{
     SUMO_ATTR_DEFAULT            =  1,
     /// MSMeanData_Net
+    SUMO_ATTR_SPEED_MEAN_BY_VEHICLE = 90,
     SUMO_ATTR_SAMPLEDSECONDS     =  2,
     SUMO_ATTR_DENSITY            =  3,
     SUMO_ATTR_LANEDENSITY        =  4,
@@ -895,7 +896,7 @@ enum SumoXMLAttr {
 
     /// @name common attributes
     /// @{
-    SUMO_ATTR_ID,
+    SUMO_ATTR_ID                  = 91,
     SUMO_ATTR_REFID,
     SUMO_ATTR_NAME,
     SUMO_ATTR_VERSION,

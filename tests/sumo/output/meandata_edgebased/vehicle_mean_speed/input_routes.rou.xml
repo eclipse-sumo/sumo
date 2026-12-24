@@ -1,0 +1,7 @@
+<routes>
+    <vType id="slow" length="3" maxSpeed="5" speedFactor="1" sigma="0"/>
+    <vType id="fast" length="3" maxSpeed="10" speedFactor="1" sigma="0"/>
+    <route id="road" edges="4/1to3/1"/>
+    <vehicle id="slow" type="slow" route="road" depart="0" departPos="5" departSpeed="max"/>
+    <vehicle id="fast" type="fast" route="road" depart="55" departPos="5" departSpeed="max"/>
+</routes>

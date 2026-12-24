@@ -412,6 +412,11 @@ public:
 
 
 protected:
+    /// @brief Whether a vehicle-tracked statistic was explicitly requested.
+    bool tracksVehicleAttribute(SumoXMLAttr attr) const {
+        return myTrackVehicles && myWrittenAttributes.test(attr);
+    }
+
     /** @brief Create an instance of MeanDataValues
      *
      * @param[in] lane The lane to create for
