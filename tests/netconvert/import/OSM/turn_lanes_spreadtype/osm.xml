@@ -1,0 +1,56 @@
+<!-- Reduced from the OpenStreetMap case attached to SUMO issue #14247. -->
+<osm version="0.6">
+    <node id="1" lat="47.5568945" lon="7.5810404" />
+    <node id="2" lat="47.556733" lon="7.5810504" />
+    <node id="3" lat="47.5566544" lon="7.581072" />
+    <node id="4" lat="47.5565824" lon="7.5811096" />
+    <node id="5" lat="47.5565411" lon="7.5811349" />
+    <node id="6" lat="47.5564898" lon="7.5811766" />
+    <node id="7" lat="47.5564664" lon="7.5811991">
+        <tag k="highway" v="traffic_signals" />
+    </node>
+    <node id="8" lat="47.5563854" lon="7.5812898" />
+    <node id="9" lat="47.5563285" lon="7.5813839" />
+    <node id="10" lat="47.5563421" lon="7.5811891" />
+    <node id="11" lat="47.5562531" lon="7.5811877" />
+    <node id="12" lat="47.5561408" lon="7.5811882" />
+    <way id="100">
+        <nd ref="1" />
+        <nd ref="2" />
+        <nd ref="3" />
+        <nd ref="4" />
+        <nd ref="5" />
+        <nd ref="6" />
+        <tag k="cycleway:both" v="no" />
+        <tag k="highway" v="secondary" />
+        <tag k="lanes" v="4" />
+        <tag k="lanes:backward" v="2" />
+        <tag k="lanes:forward" v="2" />
+        <tag k="maxspeed" v="50" />
+        <tag k="turn:lanes:forward" v="through|through;right" />
+    </way>
+    <way id="101">
+        <nd ref="6" />
+        <nd ref="7" />
+        <nd ref="8" />
+        <nd ref="9" />
+        <tag k="cycleway:both" v="no" />
+        <tag k="highway" v="secondary" />
+        <tag k="lanes" v="4" />
+        <tag k="lanes:backward" v="2" />
+        <tag k="lanes:forward" v="2" />
+        <tag k="maxspeed" v="50" />
+        <tag k="turn:lanes:forward" v="through|through" />
+    </way>
+    <way id="102">
+        <nd ref="6" />
+        <nd ref="10" />
+        <nd ref="11" />
+        <nd ref="12" />
+        <tag k="cycleway:both" v="no" />
+        <tag k="highway" v="residential" />
+        <tag k="lanes" v="1" />
+        <tag k="maxspeed" v="50" />
+        <tag k="oneway" v="yes" />
+    </way>
+</osm>
