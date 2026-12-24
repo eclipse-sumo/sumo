@@ -45,6 +45,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <microsim/output/MSDetectorControl.h>
+#include <microsim/trigger/MSDepot.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -190,6 +191,7 @@ MSStateHandler::saveState(const std::string& file, SUMOTime step, bool usePrefix
     }
     MSNet::getInstance()->getTLSControl().saveState(out);
     MSNet::getInstance()->getDetectorControl().saveState(out);
+    MSDepot::saveState(out);
     MSRoutingEngine::saveState(out);
     out.close();
     gPrecision = defaultPrecision;
@@ -509,6 +511,9 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             }
             break;
         }
+        case SUMO_TAG_DEPOT:
+            MSDepot::loadState(attrs);
+            break;
         case SUMO_TAG_DISPATCHER: {
             bool ok = true;
             SUMOTime next = attrs.get<SUMOTime>(SUMO_ATTR_NEXT, "dispatcher", ok);

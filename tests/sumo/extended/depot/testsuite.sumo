@@ -1,0 +1,11 @@
+# vehicles wait for insertion until another vehicle has arrived
+depart_empty
+
+# vehicles wait at the end of the route until another vehicle has departed (without teleporting)
+arrive_full
+
+# as before but the arrival edge is not the last edge of the route
+arrive_full_arrivalEdge
+
+# two vehicles reach their arrival position in the same step but there is only one free place
+arrive_simultaneous

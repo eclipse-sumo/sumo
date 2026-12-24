@@ -1,0 +1,12 @@
+<routes>
+    <vType id="bus" vClass="bus" sigma="0"/>
+    <vehicle id="first" type="bus" depart="0">
+        <route edges="NC CS"/>
+    </vehicle>
+    <vehicle id="arriving" type="bus" depart="40">
+        <route edges="WC CE"/>
+    </vehicle>
+    <vehicle id="waiting" type="bus" depart="52">
+        <route edges="NC CS"/>
+    </vehicle>
+</routes>

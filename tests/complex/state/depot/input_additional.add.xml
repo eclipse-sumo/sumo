@@ -1,0 +1,3 @@
+<additional>
+    <depot id="depot" edges="CE NC" type="bus" initialCount="1"/>
+</additional>
