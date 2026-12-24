@@ -265,6 +265,7 @@
     <xsd:complexType name="tlStateType">
         <xsd:attribute name="id" type="idType" use="required"/>
         <xsd:attribute name="programID" type="xsd:string" use="required"/>
+        <xsd:attribute name="yellowFrom" type="xsd:string"/>
         <xsd:attribute name="phase" type="xsd:int" use="required"/>
         <xsd:attribute name="duration" type="xsd:integer" use="required"/>
         <xsd:attribute name="until" type="xsd:integer" use="required"/>
