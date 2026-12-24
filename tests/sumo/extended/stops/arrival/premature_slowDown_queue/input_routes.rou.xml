@@ -1,0 +1,12 @@
+<routes>
+    <vType id="blocker" sigma="0" speedDev="0"/>
+    <vType id="scheduled" sigma="0" speedDev="0" speedFactorPremature="0.1"
+           lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0" lcCooperative="0"/>
+    <route id="route0" edges="SC"/>
+    <vehicle id="leader" type="blocker" route="route0" depart="0" departPos="42">
+        <stop lane="SC_0" endPos="42" duration="16"/>
+    </vehicle>
+    <vehicle id="follower" type="scheduled" route="route0" depart="0" departLane="0" departSpeed="max">
+        <stop lane="SC_0" endPos="80" arrival="20" duration="10"/>
+    </vehicle>
+</routes>

@@ -1,0 +1,4 @@
+--no-step-log --no-duration-log --net-file=net2.net.xml
+--routes=input_routes.rou.xml --stop-output stopinfos.xml
+--tripinfo-output tripinfos.xml
+--step-length 0.5 --default.action-step-length 1 --step-method.ballistic
