@@ -26,6 +26,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import division
 
+import math
 import os
 import sys
 from collections import defaultdict
@@ -68,7 +69,13 @@ def get_options(args=None):
     else:
         options.end = 1e20
     if options.interval is not None:
-        options.interval = parseTime(options.interval)
+        try:
+            interval = parseTime(options.interval)
+        except ValueError:
+            interval = None
+        if interval is None or not math.isfinite(interval) or interval <= 0:
+            ap.exit(2, "Error: --interval must be a finite positive time (seconds or H:M:S)\n")
+        options.interval = interval
 
     options.routefiles = options.routefiles.split(',')
 
