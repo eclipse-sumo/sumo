@@ -181,3 +181,9 @@ tripinfoParameters
 remove_stopped
 # Cartesian getters reflect a lateral position update before the next step
 setLateralLanePosition
+
+# distances to positions far outside the network
+getDrivingDistance2D_far
+
+# getJunctionFoes on an unregulated junction, its internal links have no junction
+getJunctionFoes_unregulated

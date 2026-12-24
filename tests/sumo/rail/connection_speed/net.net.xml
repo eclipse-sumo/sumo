@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T21:55:16.899951+00:00 by Eclipse SUMO netconvert v1_29_0+0597-7a0ae24c7
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="nodes.nod.xml"/>
+        <edge-files value="edges.edg.xml"/>
+        <connection-files value="links.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,310.00,0.00" origBoundary="0.00,0.00,310.00,0.00" projParameter="!"/>
+
+    <edge id="approach" from="a" to="b" priority="-1">
+        <lane id="approach_0" index="0" speed="20.00" length="120.00" shape="0.00,-1.60 120.00,-1.60"/>
+    </edge>
+    <edge id="exit" from="c" to="d" priority="-1">
+        <lane id="exit_0" index="0" speed="20.00" length="160.00" shape="150.00,-1.60 310.00,-1.60"/>
+    </edge>
+    <edge id="short" from="b" to="c" priority="-1">
+        <lane id="short_0" index="0" speed="20.00" length="30.00" shape="120.00,-1.60 150.00,-1.60"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="b" type="priority" x="120.00" y="0.00" incLanes="approach_0" intLanes="" shape="120.00,0.00 120.00,-3.20 120.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="c" type="priority" x="150.00" y="0.00" incLanes="short_0" intLanes="" shape="150.00,0.00 150.00,-3.20 150.00,0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="d" type="dead_end" x="310.00" y="0.00" incLanes="exit_0" intLanes="" shape="310.00,-3.20 310.00,0.00"/>
+
+    <connection from="approach" to="short" fromLane="0" toLane="0" speed="5.00" dir="s" state="M"/>
+    <connection from="short" to="exit" fromLane="0" toLane="0" speed="8.00" dir="s" state="M"/>
+
+</net>

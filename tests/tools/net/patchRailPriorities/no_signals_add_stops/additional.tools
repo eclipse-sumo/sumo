@@ -14,8 +14,8 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <trainStop id="ts_0" lane="-E10_0" startPos="20" endPos="70"/>
+    <trainStop id="ts_0" lane="-E10_0" startPos="20" endPos="70" name="Station &amp; &quot;Siding&quot;"/>
     <trainStop id="ts_1" lane="E5_0" startPos="20" endPos="70"/>
-    <trainStop id="ts_0#1" lane="-E10b_0" startPos="20.00" endPos="70.00" name="trainStop"/>
-    <trainStop id="ts_1#1" lane="E5b_0" startPos="20.00" endPos="70.00" name="trainStop"/>
+    <trainStop id="ts_0#1" lane="-E10b_0" startPos="20.00" endPos="70.00" name="Station &amp; &quot;Siding&quot;"/>
+    <trainStop id="ts_1#1" lane="E5b_0" startPos="20.00" endPos="70.00"/>
 </additional>
