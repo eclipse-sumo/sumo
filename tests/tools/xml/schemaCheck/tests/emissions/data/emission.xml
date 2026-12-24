@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<emission-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/emission_file.xsd">
+  <timestep time="00:00:00.25">
+    <vehicle id="0" CO2="1796.80" PMx="0.28" route="r1" waiting="0.00" x="1495.18" y="401.65"/>
+  </timestep>
+</emission-export>
