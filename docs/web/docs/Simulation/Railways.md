@@ -659,6 +659,8 @@ By default, railway tracks are shown in [sumo-gui](../sumo-gui.md) in a distinct
 
 Rail signal states are shown in sumo-gui as red or green colored bars which are offset towards the righthand side of the track in driving direction. The offset thus indicates the direction of movement to which the signal applies.
 
+Right-click the rail signal and choose **Switch red** or **Switch green** to set all links controlled by that signal. Select the original program from the same menu to resume automatic control.
+
 The following Objects provide extra information in their context menu to help understand signal switching:
 
 - rail_signal / tlLogic (accessible by right-clicking on the red/green bar)
