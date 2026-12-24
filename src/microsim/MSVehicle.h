@@ -1793,8 +1793,9 @@ protected:
      *
      *  @param[out] passedLanes Lanes, which the vehicle touched at some moment of the executed simstep
      *  @param[out] emergencyReason Reason for a possible emergency stop
+     *  @param[in] oppositeLaneOffset Lane offset from the left of the opposite edge, or zero for forward driving
      */
-    void processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason);
+    void processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& emergencyReason, int oppositeLaneOffset = 0);
 
 
     /** @brief Check for speed advices from the traci client and adjust the speed vNext in

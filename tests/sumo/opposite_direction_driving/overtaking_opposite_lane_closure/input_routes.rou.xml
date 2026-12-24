@@ -1,0 +1,10 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0" maxSpeed="10"/>
+    <vehicle id="lead" type="car" depart="0" departSpeed="0" departPos="5.5" arrivalPos="8">
+        <route edges="VODUGES_end"/>
+        <stop lane="VODUGES_end_0" endPos="5.5" duration="8"/>
+    </vehicle>
+    <vehicle id="ego" type="car" depart="0" departSpeed="0" departPos="10" arrivalPos="20">
+        <route edges="VODUGES_beg VODUGES_end"/>
+    </vehicle>
+</routes>
