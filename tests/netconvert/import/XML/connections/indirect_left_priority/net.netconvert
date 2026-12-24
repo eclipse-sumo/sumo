@@ -234,13 +234,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <junction id=":C_28_0" type="internal" x="90.76" y="93.10" incLanes=":C_2_0 NC_0 NC_1 NC_2" intLanes=":C_1_0 :C_3_0 :C_4_0 :C_4_1 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_15_0 :C_16_0 :C_17_0 :C_18_0 :C_18_1 :C_20_0 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0"/>
-    <junction id=":C_29_0" type="internal" x="93.10" y="109.24" incLanes=":C_9_0 :C_23_0 :C_27_0 EC_0 EC_1 EC_2 WC_0 WC_1 WC_2" intLanes=":C_33_0 :C_35_0 :C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_8_0 :C_10_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1 :C_27_0"/>
-    <junction id=":C_30_0" type="internal" x="111.83" y="105.01" incLanes=":C_10_0 EC_0" intLanes=":C_8_0 :C_9_0 :C_15_0 :C_18_0 :C_18_1 :C_23_0 :C_27_0"/>
-    <junction id=":C_31_0" type="internal" x="108.05" y="100.89" incLanes=":C_13_0 :C_23_0 WC_0 WC_1 WC_2" intLanes=":C_33_0 :C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1"/>
+    <junction id=":C_29_0" type="internal" x="93.10" y="109.24" incLanes=":C_9_0 :C_16_0 :C_2_0 :C_23_0 :C_27_0 EC_0 EC_1 EC_2 WC_0 WC_1 WC_2" intLanes=":C_32_0 :C_28_0 :C_33_0 :C_35_0 :C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_8_0 :C_10_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1 :C_27_0"/>
+    <junction id=":C_30_0" type="internal" x="111.83" y="105.01" incLanes=":C_10_0 :C_16_0 EC_0" intLanes=":C_32_0 :C_8_0 :C_9_0 :C_15_0 :C_18_0 :C_18_1 :C_23_0 :C_27_0"/>
+    <junction id=":C_31_0" type="internal" x="108.05" y="100.89" incLanes=":C_13_0 :C_2_0 :C_23_0 WC_0 WC_1 WC_2" intLanes=":C_28_0 :C_33_0 :C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1"/>
     <junction id=":C_32_0" type="internal" x="109.24" y="106.90" incLanes=":C_16_0 SC_0 SC_1 SC_2" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_4_1 :C_6_0 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_15_0 :C_17_0 :C_18_0 :C_18_1 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0"/>
-    <junction id=":C_33_0" type="internal" x="106.90" y="90.76" incLanes=":C_23_0 EC_0 EC_1 EC_2 WC_0 WC_1 WC_2" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_13_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_22_0 :C_24_0 :C_25_0 :C_25_1"/>
-    <junction id=":C_34_0" type="internal" x="88.17" y="94.99" incLanes=":C_24_0 WC_0" intLanes=":C_1_0 :C_4_0 :C_4_1 :C_9_0 :C_13_0 :C_22_0 :C_23_0"/>
-    <junction id=":C_35_0" type="internal" x="91.95" y="99.11" incLanes=":C_27_0 EC_0 EC_1 EC_2" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0"/>
+    <junction id=":C_33_0" type="internal" x="106.90" y="90.76" incLanes=":C_23_0 :C_16_0 :C_2_0 EC_0 EC_1 EC_2 WC_0 WC_1 WC_2" intLanes=":C_32_0 :C_28_0 :C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_13_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_22_0 :C_24_0 :C_25_0 :C_25_1"/>
+    <junction id=":C_34_0" type="internal" x="88.17" y="94.99" incLanes=":C_24_0 :C_2_0 WC_0" intLanes=":C_28_0 :C_1_0 :C_4_0 :C_4_1 :C_9_0 :C_13_0 :C_22_0 :C_23_0"/>
+    <junction id=":C_35_0" type="internal" x="91.95" y="99.11" incLanes=":C_27_0 :C_16_0 EC_0 EC_1 EC_2" intLanes=":C_32_0 :C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0"/>
 
     <connection from="CE" to="EC" fromLane="2" toLane="2" via=":E_0_0" dir="t" state="M"/>
     <connection from="CN" to="NC" fromLane="2" toLane="2" via=":N_0_0" dir="t" state="M"/>
@@ -277,7 +277,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <connection from=":C_0" to="CW" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_1" to="CS" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":C_2" to="CE" fromLane="0" toLane="0" via=":C_28_0" dir="l" state="m"/>
+    <connection from=":C_2" to="CE" fromLane="0" toLane="0" via=":C_28_0" dir="l" state="M"/>
     <connection from=":C_28" to="CE" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":C_3" to="CW" fromLane="0" toLane="1" dir="r" state="M"/>
     <connection from=":C_4" to="CS" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -295,7 +295,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":C_31" to="CS" fromLane="0" toLane="2" dir="l" state="M"/>
     <connection from=":C_14" to="CE" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_15" to="CN" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":C_16" to="CW" fromLane="0" toLane="0" via=":C_32_0" dir="l" state="m"/>
+    <connection from=":C_16" to="CW" fromLane="0" toLane="0" via=":C_32_0" dir="l" state="M"/>
     <connection from=":C_32" to="CW" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":C_17" to="CE" fromLane="0" toLane="1" dir="r" state="M"/>
     <connection from=":C_18" to="CN" fromLane="0" toLane="1" dir="s" state="M"/>
