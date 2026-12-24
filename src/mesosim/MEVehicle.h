@@ -145,6 +145,22 @@ public:
      */
     bool moveRoutePointer();
 
+    /// @brief Check whether entering another segment can end the trip.
+    bool mayArriveOnSegmentEntry(bool advancesRoute) const {
+        if (myParameter->arrivalEdge >= 0) {
+            return true;
+        }
+        const auto lastEdge = myRoute->getEdges().end() - 1;
+        if (myCurrEdge == lastEdge) {
+            return true;
+        }
+        if (!advancesRoute) {
+            return false;
+        }
+        const auto nextEdge = myCurrEdge + 1;
+        return nextEdge == lastEdge || (*nextEdge)->isVaporizing();
+    }
+
     /** @brief Returns whether this vehicle has already arrived
      * (reached the arrivalPosition on its final edge)
      */
