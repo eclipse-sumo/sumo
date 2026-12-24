@@ -975,14 +975,14 @@ lists which parameter are used by which model(s).
 
 | Attribute               | Description                   | Models         |
 | ----------------------- | ----------------------------- | -------------- |
-| lcStrategic             | The eagerness for performing strategic lane changing. Higher values result in earlier lane-changing. *default: 1.0, range \[0-inf), -1*  A value of 0 sets the lookahead-distance to 0 (vehicles can still change at the end of their lane) whereas -1 disables strategic changing completely.                                                                                                                   | LC2013, SL2015 |
+| lcStrategic             | The eagerness for performing strategic lane changing. Higher values result in earlier lane-changing. *default: 1.0, range \[0-inf), -1*  A value of 0 removes the speed-dependent lookahead term (retaining a minimum buffer of `2 * (length + minGap)` so vehicles can still change near the end of their lane) whereas -1 disables strategic changing completely. See [Strategic Lane-Changing](#strategic_lane-changing). | LC2013, SL2015 |
 | lcCooperative           | The willingness for performing cooperative lane changing. Lower values result in reduced cooperation. *default: 1.0, range \[0-1\]* , -1  A value of 0 would still permit changing if the target lane affords higher speed whereas -1 disables cooperative changing completely                                                                                                                 | LC2013, SL2015 |
 | lcSpeedGain             | The eagerness for performing lane changing to gain speed. Higher values result in more lane-changing. *default: 1.0, range \[0-inf)*  A value of 0 disables lane changing for speed gain                                                                                                                  | LC2013, SL2015 |
 | lcKeepRight             | The eagerness for following the obligation to keep right. Higher values result in earlier lane-changing. *default: 1.0, range \[0-inf)* A value of 0 disables this type of changing.                                                                                                               | LC2013, SL2015 |
 | lcContRight             | The probability for selecting the rightmost lane whenever the number of lanes increases. *default: 1.0, range \[0-1\]*          | LC2013, SL2015 |
 | lcOvertakeRight         | The probability for violating rules against overtaking on the right *default: 0, range \[0-1\]*                                                                                                                                                           | LC2013, SL2015 |
 | lcOpposite              | The eagerness for overtaking through the opposite-direction lane. Higher values result in more lane-changing. *default: 1.0, range \[0-inf)*                                                                                                            | LC2013         |
-| lcStrategicLookahead    | Lookahead distance when computing strategic best lanes (*best lanes* are recomputed on entering a new lane)  *default: 3000.0, range \[0-inf)*           | LC2013, SL2015 |
+| lcStrategicLookahead    | Lookahead distance in *m* when computing strategic best lanes (*best lanes* are rebuilt when entering a new edge). *default: unset (adaptive; up to 3000 m for up to 8 edges and 200 m beyond 8 edges), range \[0-inf)*. See [Strategic Lane-Changing](#strategic_lane-changing). | LC2013, SL2015 |
 | lcLookaheadLeft         | Factor for configuring the strategic lookahead distance when a change to the left is necessary (relative to right lookahead). *default: 2.0, range \[0-inf)*                                                                                            | LC2013, SL2015 |
 | lcSpeedGainRight        | Factor for configuring the threshold asymmetry when changing to the left or to the right for speed gain. By default the decision for changing to the right takes more deliberation. Symmetry is achieved when set to 1.0. *default: 0.1, range \[0-inf)* | LC2013, SL2015 |
 | lcSpeedGainLookahead    | Lookahead time in seconds for anticipating slow down. *default: 0 (LC2013), 5 (SL2015), range \[0-inf)* | LC2013, SL2015 |
@@ -1021,6 +1021,61 @@ The parameters are set within the `<vType>`:
 
 !!! caution
     Modifying and Retrieving lane change model attributes via TraCI [works different from other vType attributes](TraCI/Change_Vehicle_State.md#relationship_between_lanechange_model_attributes_and_vtypes)
+
+### Strategic Lane-Changing
+
+Strategic lane changing in `LC2013` and `SL2015` operates in two stages: computing downstream continuation distances (`bestLanes`) when entering a new edge, and evaluating a speed-dependent lookahead distance (`laDist`) at every lane-changing step.
+
+#### Best-Lane Lookahead Distance
+
+When a vehicle enters a new normal edge (or initializes or changes its route), SUMO scans downstream route edges to determine how far each lane on the current edge allows continuing along the route (`currentDist`) and how many lane changes (`bestLaneOffset`) are required to reach a best continuation lane. The scan tracks the number of inspected edges `seen` (starting at `1` for the current edge) and their cumulative length `seenLength`. SUMO computes `maxBrakeDist = startLaneLength + tau * maxSpeed + brakeGap(maxSpeed) + minGap` so the lookahead covers the vehicle braking distance from the end of the current lane.
+
+When `lcStrategicLookahead` is omitted (default), scanning advances to the next remaining route edge while both of the following conditions hold:
+
+```text
+(seen <= 4 || seenLength < max(maxBrakeDist, 3000.0))
+&& (seen <= 8 || seenLength < max(maxBrakeDist, 200.0) || isRailway(vClass))
+```
+
+These `3000` m and `200` m caps depend on the number of scanned edges along the route, which reflects the number of intersections inside the lookahead window. By default, SUMO always inspects at least 5 edges (the current edge plus 4 downstream edges) when the route contains them. For 5 to 8 inspected edges, scanning continues while `seenLength < max(maxBrakeDist, 3000.0)` m. Once 9 or more edges have been inspected, scanning continues for road vehicles while `seenLength < max(maxBrakeDist, 200.0)` m, whereas railway vehicle classes bypass the `200` m cap and retain the `3000` m cap.
+
+When `lcStrategicLookahead` is set to a non-negative value, scanning advances while:
+
+```text
+seen <= 2 || seenLength < lcStrategicLookahead
+```
+
+With an explicit `lcStrategicLookahead`, SUMO inspects at least 3 edges (the current edge plus 2 downstream edges, when present in the route) and continues further while `seenLength < lcStrategicLookahead`.
+
+#### Strategic Urgency Formula
+
+Within the continuation distances provided by `bestLanes`, `LC2013` and `SL2015` compute a smoothed speed `lookAheadSpeed` (initialized to `0` m/s). Whenever current vehicle speed `v` exceeds `lookAheadSpeed`, `lookAheadSpeed` rises immediately to `v`. Whenever `v <= lookAheadSpeed`, `lookAheadSpeed` decays exponentially toward `v` using memory factor `0.9` per second (`memoryFactor = 1 - 0.1 * actionStepLength` in `LC2013`, or `0.9` per step in `SL2015`).
+
+For `lcStrategic >= 0`, the strategic lookahead distance `laDist` (in meters) is:
+
+```text
+laDist = lookAheadSpeed * 10 * lcStrategic * directionFactor + 2 * (length + minGap)
+```
+
+Here `10` s is the internal `LOOK_FORWARD` time horizon, `directionFactor` equals `1` when changing right and `lcLookaheadLeft` (default `2.0`) when changing left, and `length + minGap` is the vehicle gross length. Setting `lcStrategic="0"` removes the speed-dependent term while retaining `2 * (length + minGap)` so vehicles still change near the end of their lane. Setting `lcStrategic="-1"` sets `laDist` to `-1000` and disables strategic lane changing.
+
+SUMO compares `laDist` against the usable remaining distance on the current lane:
+
+```text
+usableDist = currentDist - posOnLane - bestOccupation
+```
+
+Here `currentDist` is the continuation length from the current lane (including any roundabout distance bonus from `lcCooperativeRoundabout`), `posOnLane` is the longitudinal position on the current lane, and `bestOccupation` is the occupied length along the best continuation lane sequence (summing `length + minGap` of vehicles ahead on the best lane of the current edge and total gross vehicle length on downstream continuation lanes). Higher downstream traffic density increases `bestOccupation`, reduces `usableDist`, and triggers earlier strategic lane changes. In `LC2013`, `usableDist` is also bounded below by the remaining distance to a stop on the current edge.
+
+An urgent strategic lane change toward the best lane is triggered when:
+
+```text
+usableDist / |bestLaneOffset| < laDist
+```
+
+Requiring multiple lane changes (`|bestLaneOffset| > 1`) scales the required distance proportionally. The same `laDist` threshold prevents moving away from the best lane when `neighLeftPlace / (|bestLaneOffset| + 2) < laDist` (and in `LC2013`, when already on a best lane, when `2 * neighLeftPlace < laDist`), where `neighLeftPlace = max(0, neighDist - posOnLane - max(currOccupation, neighOccupation))`. When already on a best lane with `lcStrategic >= 0`, leaving for a neighboring lane with continuation distance `neighDist < 200` m is also suppressed unless overtaking a stopped vehicle or approaching a roundabout. In `LC2013`, vehicles with `lcStrategic >= 0` may additionally perform a non-urgent strategic change toward the best lane before the urgent threshold is reached when speed-gain motivation in that direction is positive and changing causes no speed loss.
+
+To delay early strategic lane selection in dense urban networks, lower `lcStrategic`, set a smaller `lcStrategicLookahead`, or combine both attributes.
 
 ## Junction Model Parameters
 
