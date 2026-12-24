@@ -26,6 +26,7 @@
 #include <foreign/zstr/zstr.hpp>
 #endif
 #ifdef HAVE_FOX
+#include <memory>
 #include <utils/foxtools/MFXWorkerThread.h>
 #endif
 #include <utils/common/MapMatcher.h>
@@ -215,8 +216,8 @@ public:
             return;
         }
 #ifdef HAVE_FOX
+        std::vector<std::unique_ptr<RoutingTask>> currentTasks(numLandMarks);
         MFXWorkerThread::Pool threadPool;
-        std::vector<RoutingTask*> currentTasks;
 #endif
         if (!haveData) {
             WRITE_MESSAGE(TL("Calculating new lookup table."));
@@ -250,14 +251,9 @@ public:
                             new WorkerThread(threadPool, router->clone(), revClone, defaultVehicle);
                         }
                     }
-                    for (int j = (int)myFromLandmarkDists[i].size() + myFirstNonInternal; j < (int)edges.size(); ++j) {
-                        const E* const edge = edges[j];
-                        if (landmark != edge) {
-                            const double sourceDestCost = lmCost + router->recomputeCosts({edge}, defaultVehicle, 0);
-                            currentTasks.push_back(new RoutingTask(landmark, edge, sourceDestCost));
-                            threadPool.add(currentTasks.back(), i % maxNumThreads);
-                        }
-                    }
+                    const int firstEdge = (int)myFromLandmarkDists[i].size() + myFirstNonInternal;
+                    currentTasks[i] = std::make_unique<RoutingTask>(landmark, edges, firstEdge, lmCost, *router, defaultVehicle);
+                    threadPool.add(currentTasks[i].get(), i % maxNumThreads);
                 }
 #else
                 UNUSED_PARAMETER(reverseRouter);
@@ -266,7 +262,6 @@ public:
         }
 #ifdef HAVE_FOX
         threadPool.waitAll(false);
-        int taskIndex = 0;
 #endif
         for (int i = 0; i < numLandMarks; ++i) {
             if ((int)myFromLandmarkDists[i].size() != (int)edges.size() - myFirstNonInternal) {
@@ -284,9 +279,9 @@ public:
                     } else {
                         if (maxNumThreads > 0) {
 #ifdef HAVE_FOX
-                            distFrom = currentTasks[taskIndex]->getFromCost();
-                            distTo = currentTasks[taskIndex]->getToCost();
-                            delete currentTasks[taskIndex++];
+                            const auto& costs = currentTasks[i]->getCosts(j);
+                            distFrom = costs.first;
+                            distTo = costs.second;
 #endif
                         } else {
                             const double sourceDestCost = lmCost + router->recomputeCosts({edge}, defaultVehicle, 0);
@@ -461,22 +456,38 @@ private:
 
     class RoutingTask : public MFXWorkerThread::Task {
     public:
-        RoutingTask(const E* src, const E* dest, const double costOff)
-            : mySrc(src), myDest(dest), myCostOff(-costOff) {}
-        void run(MFXWorkerThread* context) {
-            myCost = ((WorkerThread*)context)->compute(mySrc, myDest, myCostOff);
+        RoutingTask(const E* landmark, const std::vector<E*>& edges, int firstEdge, double landmarkCost,
+                    const SUMOAbstractRouter<E, V>& router, const V* vehicle)
+            : myLandmark(landmark), myEdges(edges), myFirstEdge(firstEdge),
+              myCostOffsets(edges.size() - firstEdge), myCosts(edges.size() - firstEdge) {
+            for (int j = myFirstEdge; j < (int)myEdges.size(); ++j) {
+                const E* const edge = myEdges[j];
+                if (myLandmark != edge) {
+                    myCostOffsets[j - myFirstEdge] = -(landmarkCost + router.recomputeCosts({edge}, vehicle, 0));
+                }
+            }
         }
-        double getFromCost() {
-            return myCost.first;
+
+        void run(MFXWorkerThread* context) override {
+            auto* worker = static_cast<WorkerThread*>(context);
+            for (int j = myFirstEdge; j < (int)myEdges.size(); ++j) {
+                const E* const edge = myEdges[j];
+                if (myLandmark != edge) {
+                    myCosts[j - myFirstEdge] = worker->compute(myLandmark, edge, myCostOffsets[j - myFirstEdge]);
+                }
+            }
         }
-        double getToCost() {
-            return myCost.second;
+
+        const std::pair<double, double>& getCosts(int edgeIndex) const {
+            return myCosts[edgeIndex - myFirstEdge];
         }
+
     private:
-        const E* const mySrc;
-        const E* const myDest;
-        const double   myCostOff;
-        std::pair<double, double> myCost;
+        const E* const myLandmark;
+        const std::vector<E*>& myEdges;
+        const int myFirstEdge;
+        std::vector<double> myCostOffsets;
+        std::vector<std::pair<double, double>> myCosts;
     private:
         /// @brief Invalidated assignment operator.
         RoutingTask& operator=(const RoutingTask&) = delete;
