@@ -1342,6 +1342,9 @@ public class Constants {
     // retrieve detail data for each collision
     public static final int VAR_COLLISIONS = 0x23;
 
+    // vehicle summary for the current simulation state (get: simulation)
+    public static final int VAR_SIMULATION_SUMMARY = 0x2e;
+
     // return loaded vehicles regardless of visibility (excluding arrived)
     public static final int VAR_LOADED_LIST = 0x24;
 

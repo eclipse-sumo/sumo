@@ -732,6 +732,28 @@ struct TraCIBestLanesDataVectorWrapped : TraCIResult {
 };
 
 
+/// @brief Vehicle summary for a simulation step, using the summary-output units
+struct TraCISimulationSummary : TraCIResult {
+    double time = 0;
+    int loaded = 0;
+    int inserted = 0;
+    int running = 0;
+    int waiting = 0;
+    int ended = 0;
+    int arrived = 0;
+    int collisions = 0;
+    int teleports = 0;
+    int halting = 0;
+    int stopped = 0;
+    double meanWaitingTime = -1;
+    double meanTravelTime = -1;
+    double meanSpeed = -1;
+    double meanSpeedRelative = -1;
+    int discarded = 0;
+    double duration = -1;
+};
+
+
 struct TraCIStage : TraCIResult {
 public:
     TraCIStage(int type = INVALID_INT_VALUE, const std::string& vType = "", const std::string& line = "", const std::string& destStop = "",

@@ -1342,6 +1342,9 @@ CMD_LOAD_SIMSTATE = 0x96
 #  retrieve detail data for each collision
 VAR_COLLISIONS = 0x23
 
+#  vehicle summary for the current simulation state (get: simulation)
+VAR_SIMULATION_SUMMARY = 0x2e
+
 #  return loaded vehicles regardless of visibility (excluding arrived)
 VAR_LOADED_LIST = 0x24
 
