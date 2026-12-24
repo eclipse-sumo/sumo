@@ -1,0 +1,11 @@
+# choose the earliest scheduled departure across input files
+multiple_files
+
+# use an inherited flow begin and skip a flow with zero vehicles
+flow_interval
+
+# preserve the default begin when there is no scheduled departure
+no_demand
+
+# use zero as the default begin of a flow
+implicit_flow
