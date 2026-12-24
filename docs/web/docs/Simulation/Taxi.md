@@ -237,14 +237,13 @@ By default, vehicle stops will have attribute `parking="true"` which means that 
 param "device.taxi.parking" to "false".
 
 # TraCI
-To couple an external dispatch algorithm to SUMO, the following [TraCI](../TraCI/index.md) functions are provided:
-
-!!! note
-    To make use of these functions, the option **--device.taxi.dispatch-algorithm traci** must be set
+[TraCI](../TraCI/index.md) provides functions for monitoring and dispatching taxis.
 
 - traci.person.getTaxiReservations(reservationState)
 - traci.vehicle.getTaxiFleet(taxiState)
 - traci.vehicle.dispatchTaxi(vehID, reservations)
+
+Use `traci.person.getTaxiReservations` and `traci.vehicle.getTaxiFleet` with any dispatch algorithm. Set **--device.taxi.dispatch-algorithm traci** to dispatch taxis with `traci.vehicle.dispatchTaxi`.
 
 This set of API calls can be used to simplify writing custom dispatch algorithms by letting sumo:
 
