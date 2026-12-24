@@ -1,0 +1,10 @@
+<edges>
+    <edge id="aRoad" from="west" to="east" allow="passenger truck tram" spreadType="center"/>
+    <edge id="bTram" from="west" to="east" allow="tram" spreadType="center"/>
+    <edge id="cRoad" from="east" to="west" allow="passenger truck tram" spreadType="center"/>
+    <edge id="dTram" from="east" to="west" allow="tram" spreadType="center"/>
+    <edge id="eRoad" from="westMixed" to="eastMixed" allow="passenger truck" spreadType="center"/>
+    <edge id="fTram" from="westMixed" to="eastMixed" allow="tram rail_urban" spreadType="center"/>
+    <edge id="gRoad" from="eastMixed" to="westMixed" allow="passenger bus" spreadType="center"/>
+    <edge id="hTram" from="eastMixed" to="westMixed" allow="tram rail" spreadType="center"/>
+</edges>
