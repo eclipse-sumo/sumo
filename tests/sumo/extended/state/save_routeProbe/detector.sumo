@@ -35,28 +35,13 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <routeDistribution id="middle_0.00">
-        <route id="r0_0.00" edges="beg middle end" probability="1.00"/>
-    </routeDistribution>
-    <routeDistribution id="middle_10.00">
-        <route id="r0_10.00" edges="beg middle end" probability="1.00"/>
-    </routeDistribution>
-    <routeDistribution id="middle_20.00">
-        <route id="r0_20.00" edges="beg middle end" probability="2.00"/>
-    </routeDistribution>
-    <routeDistribution id="end_20.00">
-        <route id="r0_20.00" edges="beg middle end" probability="1.00"/>
-    </routeDistribution>
-    <routeDistribution id="middle_30.00">
-        <route id="r0_30.00" edges="beg middle end" probability="1.00"/>
-    </routeDistribution>
-    <routeDistribution id="end_30.00">
-        <route id="r0_30.00" edges="beg middle end" probability="2.00"/>
-    </routeDistribution>
-    <routeDistribution id="end_40.00">
-        <route id="r0_40.00" edges="beg middle end" probability="1.00"/>
-    </routeDistribution>
-    <routeDistribution id="end_50.00">
-        <route id="r0_50.00" edges="beg middle end" probability="1.00"/>
-    </routeDistribution>
+    <route id="r0" edges="beg middle end"/>
+    <routeDistribution id="middle_0.00" routes="r0" probabilities="1.00"/>
+    <routeDistribution id="middle_10.00" routes="r0" probabilities="1.00"/>
+    <routeDistribution id="middle_20.00" routes="r0" probabilities="2.00"/>
+    <routeDistribution id="end_20.00" routes="r0" probabilities="1.00"/>
+    <routeDistribution id="middle_30.00" routes="r0" probabilities="1.00"/>
+    <routeDistribution id="end_30.00" routes="r0" probabilities="2.00"/>
+    <routeDistribution id="end_40.00" routes="r0" probabilities="1.00"/>
+    <routeDistribution id="end_50.00" routes="r0" probabilities="1.00"/>
 </routes>
