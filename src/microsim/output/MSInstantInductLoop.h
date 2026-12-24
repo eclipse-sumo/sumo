@@ -25,6 +25,7 @@
 #include <deque>
 #include <map>
 #include <functional>
+#include <optional>
 #include <vector>
 #include <microsim/MSMoveReminder.h>
 #include <microsim/output/MSDetectorFileOutput.h>
@@ -159,15 +160,16 @@ public:
 
 
 protected:
-    /** @brief Writes an event line
+    enum class EventState { ENTER, STAY, LEAVE };
+
+    /** @brief Queues an event for output
      * @param[in] state The current state to report
      * @param[in] t The event time
      * @param[in] veh The vehicle responsible for the event
      * @param[in] speed The speed of the vehicle
-     * @param[in] add An optional attribute to report
-     * @param[in] addValue The value of the optional attribute
+     * @param[in] occupancy The detector occupancy for longitudinal movement
      */
-    void write(const char* state, double t, SUMOTrafficObject& veh, double speed, const char* add = 0, double addValue = -1);
+    void write(EventState state, double t, SUMOTrafficObject& veh, double speed, std::optional<double> occupancy = std::nullopt);
 
 
 protected:
@@ -190,13 +192,12 @@ protected:
     struct Event {
         double time;
         long long int numericalID;
-        const char* state;
+        EventState state;
         std::string vehID;
         double speed;
         double length;
         std::string typeID;
-        const char* add;
-        double addValue;
+        std::optional<double> occupancy;
     };
 
     /// @brief the events of this step
