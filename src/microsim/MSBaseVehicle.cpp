@@ -143,9 +143,8 @@ MSBaseVehicle::MSBaseVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
 
 MSBaseVehicle::~MSBaseVehicle() {
     delete myEdgeWeights;
-    if (myParameter->repetitionNumber == -1 && !(MSNet::hasInstance() && MSNet::getInstance()->hasFlow(getID()))) {
+    if (myParameter->repetitionNumber == -1) {
         // this is not a flow (flows call checkDist in MSInsertionControl::determineCandidates)
-        // and it was not turned into one
         MSRoute::checkDist(myParameter->routeid);
     }
     for (MSVehicleDevice* dev : myDevices) {
@@ -163,8 +162,7 @@ void
 MSBaseVehicle::checkRouteRemoval() {
     // the check for an instance is needed for the unit tests which do not construct a network
     // TODO Optimize for speed and there should be a better way to check whether a vehicle is part of a flow
-    // the vehicle may also be the template of a flow with the same id
-    if (MSNet::hasInstance() && !MSNet::getInstance()->hasFlow(getFlowID()) && !MSNet::getInstance()->hasFlow(getID())) {
+    if (MSNet::hasInstance() && !MSNet::getInstance()->hasFlow(getFlowID())) {
         myRoute->checkRemoval();
     }
 }

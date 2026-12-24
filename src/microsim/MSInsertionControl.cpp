@@ -568,6 +568,8 @@ MSInsertionControl::setFlowParameter(const std::string& id, const std::string& p
                 MSRoute::dictionary(flowPars->routeid, templateVeh->getRoutePtr());
             }
         }
+        // an embedded route or distribution may be shared with other vehicles and flows which delete it when they end
+        MSRoute::setPermanent(flowPars->routeid);
         if (!myVehicleControl.hasVTypeDistribution(flowPars->vtypeid)) {
             // a vehicle specific type is deleted together with its vehicle
             flowPars->vtypeid = templateVeh->getVehicleType().getOriginalID();
