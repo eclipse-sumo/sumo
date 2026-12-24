@@ -2117,7 +2117,8 @@ def main(options):
                         if 1 <= nPos <= length - 1:
                             splitEdges.setdefault((track.id, sId), {})['down'] = (idBefore, idAfter)
                         split = TrackSplit((sId, nPos, idAfterAttr, nodeType or None, None,
-                                            backwardMileage.get(-splitPos), splitNames.get(sId), gradesDown.get(splitPos)))
+                                            backwardMileage.get(-splitPos), splitNames.get(sId),
+                                            gradesDown.get(splitPos)))
                         setSpeed(split, speedChanges['down'], splitPos, True, inherited)
                         children.append(split)
                         if signalDir.get(sId) == "up":
