@@ -180,6 +180,8 @@ tripinfoParameters
 # see #19194
 remove_stopped
 
+# Identify stops caused by a collision (#3182)
+collision_stop_flag
 # distances to positions far outside the network
 getDrivingDistance2D_far
 
