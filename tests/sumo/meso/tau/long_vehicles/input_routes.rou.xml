@@ -1,0 +1,8 @@
+<routes>
+    <vType id="long" length="38" minGap="2" speedFactor="1"/>
+    <route id="through" edges="upstream blocked"/>
+    <vehicle id="lead" type="long" route="through" depart="0">
+        <stop lane="blocked_0" endPos="115" duration="30"/>
+    </vehicle>
+    <flow id="queue" type="long" route="through" begin="1" end="6" period="1" insertionChecks="none"/>
+</routes>
