@@ -1,0 +1,5 @@
+<additional>
+    <calibrator id="changeTarget" lane="middle_0" pos="20">
+        <flow begin="0" end="80" type="temporary"/>
+    </calibrator>
+</additional>
