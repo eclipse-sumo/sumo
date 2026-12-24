@@ -1,0 +1,5 @@
+[collate_file]
+detectors:out.det.add.xml
+
+[run_dependent_text]
+detectors:<!-- generated on{[->]}-->

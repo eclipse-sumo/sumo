@@ -46,7 +46,11 @@ def translateFile(filePath, fdo, java, start, item, end, item_parser):
                     started = False
                     continue
                 if java:
-                    line = line.replace("//", "    //")
+                    brief = re.match(r"/// @brief (.*)", line)
+                    if brief:
+                        print("    /** {} */".format(brief.group(1)), file=fdo)
+                        continue
+                    line = line.replace("///", "//").replace("//", "    //")
                 else:
                     line = line.replace("///", "#").lstrip(" ")
                     line = line.replace("//", "# ").lstrip(" ")

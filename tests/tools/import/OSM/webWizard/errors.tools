@@ -109,6 +109,8 @@ Warning: At actuated tlLogic 'cluster_1673527224_1673527227_21487161_303436603_#
 Warning: At actuated tlLogic 'cluster_1827996421_1827996431_1827996455_2121324874_#10more', linkIndex 16 has no controlling detector.
 Warning: At actuated tlLogic 'joinedS_1840326421_cluster_1828018077_1828018093_1828018094_1828018095_#5more', linkIndex 2,7,8,9,10,31,32,33,34 has no controlling detector.
 Warning: At actuated tlLogic 'joinedS_cluster_1876468341_25665883_29219439_5747234980_#4more_cluster_262469634_29219441_961875301_961875308_#2more', linkIndex 5,6,16,24,32,33 has no controlling detector.
+Warning: Vehicle '27_tram_M1:1' performs emergency braking on lane '167272512#7_0' with decel=3.00, wished=1.50, severity=1.00, time=1027.00.
+Warning: Vehicle '27_tram_M1:1' performs emergency stop at the end of lane '167272512#7_0' because of a red traffic light (decel=-13.89, offset=1.89), time=1027.00.
 Warning: 18 total messages of type: Mandatory edge '%' not reachable by vehicle '%'.
 Warning: 18 total messages of type: No connection between edge '%' and edge '%' found.
 Warning: 18 total messages of type: The vehicle '%' has no valid route.
@@ -118,10 +120,9 @@ Warning: 19 total messages of type: The vehicle '%' has no valid route.
 Warning: 8 total messages of type: No connection between % '%' and % '%' found%.
 Warning: 8 total messages of type: No route for trip in person '%'.
 Warning: 7 total messages of type: Not using public transport line '%' for routing persons. It has less than two usable stops.
-Warning: All intervals are empty.
-Could not generate truck traffic
+Warning: Vehicle 'pt_tram_M1:2.0' performs emergency braking on lane '-22820560#0_0' with decel=3.00, wished=1.50, severity=1.00, time=1103.00.
 Warning: Person 'ped151' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped121' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped135' aborted waiting for ANY at busStop '-3867910429'.
+Warning: Person 'ped95' aborted waiting for ANY at busStop '270719334'.
 Warning: Person 'ped37' aborted waiting for ANY at busStop '1827996417'.
-Warning: Person 'ped53' aborted waiting for ANY at busStop '1827996417'.

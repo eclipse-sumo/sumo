@@ -315,7 +315,7 @@ def openFigure(options):
 
 
 def closeFigure(fig, ax, options, haveLabels=True, optOut=None):
-    if haveLabels and not options.nolegend:
+    if haveLabels and not options.nolegend and ax.get_legend_handles_labels()[0]:
         if options.legendposition:
             legend(loc=options.legendposition)
         else:
