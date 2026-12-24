@@ -331,11 +331,11 @@ class attrs:
             stopOffset = 22
             stopOffsetExceptionButton = 23
             stopOffsetException = 24
-            parameters = 24
-            parametersButton = 25
-            frontButton = 27
-            helpDialog = 28
-            reset = 29
+            parameters = 26
+            parametersButton = 27
+            frontButton = 29
+            helpDialog = 30
+            reset = 31
 
         class inspectSelection:
             speed = 2
@@ -355,11 +355,11 @@ class attrs:
             stopOffset = 16
             stopOffsetExceptionButton = 17
             stopOffsetException = 18
-            parameters = 20
-            parametersButton = 21
-            frontButton = 23
-            helpDialog = 24
-            reset = 25
+            parameters = 22
+            parametersButton = 23
+            frontButton = 25
+            helpDialog = 26
+            reset = 27
 
         class edgeType:
             select = 7
@@ -367,9 +367,9 @@ class attrs:
             createExistent = 7
 
         class template:
-            create = 32
-            copy = 33
-            clear = 34
+            create = 34
+            copy = 35
+            clear = 36
 
     # lane
 

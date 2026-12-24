@@ -1,0 +1,5 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="positive" from="a" to="b" allow="rail" curvature="0.00390625"/>
+    <edge id="negative" from="c" to="d" allow="rail" curvature="-0.00390625"/>
+    <edge id="zero" from="e" to="f" allow="rail" curvature="0"/>
+</edges>

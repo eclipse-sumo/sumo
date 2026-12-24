@@ -1,2 +1,2 @@
 add_executable(testfoxtools MFXWorkerThreadTest.cpp)
-setTestProperties(testfoxtools ${FOX_LIBRARY})
+setTestProperties(testfoxtools utils_foxtools ${FOX_LIBRARY})

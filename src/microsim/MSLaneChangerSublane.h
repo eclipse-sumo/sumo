@@ -61,6 +61,7 @@ protected:
      * @param[in] laneOffset The direction in which changing should be checked
      * @param[in] leaders The candidate vehicle's leaders
      * @param[in] preb The bestLanse of the candidaet vehicle
+     * @param[in] ownFollowers The candidate vehicle's followers on its own lane
      * @param[out] latDist The distance by which the vehicle changes laterally
      * @param[out] maneuverDist The lateral distance for the complete envisioned maneuver
      *                           (used for maneuver continuation in non-actionsteps).
@@ -69,6 +70,7 @@ protected:
         int laneOffset,
         LaneChangeAction alternatives,
         const std::vector<MSVehicle::LaneQ>& preb,
+        const MSLeaderDistanceInfo& ownFollowers,
         double& latDist,
         double& maneuverDist) const;
 
@@ -102,7 +104,7 @@ protected:
 
     typedef MSAbstractLaneChangeModel::StateAndDist StateAndDist;
     /// @brief helper function that calls checkChangeSublane and sets blocker information
-    StateAndDist checkChangeHelper(MSVehicle* vehicle, int laneOffset, LaneChangeAction alternatives);
+    StateAndDist checkChangeHelper(MSVehicle* vehicle, int laneOffset, LaneChangeAction alternatives, const MSLeaderDistanceInfo& ownFollowers);
 
     /// @brief  find the closest leader that prevents ego vehicle from passing on the current lane
     static std::pair<MSVehicle*, double> findClosestLeader(const MSLeaderDistanceInfo& leaders, const MSVehicle* vehicle);

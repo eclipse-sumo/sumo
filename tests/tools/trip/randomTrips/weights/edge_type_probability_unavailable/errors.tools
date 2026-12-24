@@ -1,0 +1,2 @@
+Error: --edge-type-probability-file requires positive departure weight for routing type 'missing.positive'
+Error: Trips couldn't be generated as requested.
