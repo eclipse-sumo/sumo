@@ -45,6 +45,7 @@ namespace LIBSUMO_NAMESPACE {
 class InductionLoop {
 public:
     static double getPosition(const std::string& loopID);
+    static double getLength(const std::string& loopID);
     static std::string getLaneID(const std::string& loopID);
     static int getLastStepVehicleNumber(const std::string& loopID);
     static double getLastStepMeanSpeed(const std::string& loopID);

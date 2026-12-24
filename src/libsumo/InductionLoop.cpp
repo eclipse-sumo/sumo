@@ -66,6 +66,20 @@ InductionLoop::getPosition(const std::string& loopID) {
 }
 
 
+double
+InductionLoop::getLength(const std::string& loopID) {
+    if (MSGlobals::gUseMesoSim) {
+        // Actuated signals may still create microscopic detectors in a mesoscopic simulation.
+        const auto& loops = MSNet::getInstance()->getDetectorControl().getTypedDetectors(SUMO_TAG_INDUCTION_LOOP);
+        if (const auto* loop = dynamic_cast<const MEInductLoop*>(loops.get(loopID))) {
+            return loop->getLength();
+        }
+    }
+    const MSInductLoop* loop = getDetector(loopID);
+    return loop->getEndPosition() - loop->getPosition();
+}
+
+
 std::string
 InductionLoop::getLaneID(const std::string& loopID) {
     return getDetector(loopID)->getLane()->getID();
@@ -301,6 +315,8 @@ InductionLoop::handleVariable(const std::string& objID, const int variable, Vari
             return wrapper->wrapInt(objID, variable, getIDCount());
         case VAR_POSITION:
             return wrapper->wrapDouble(objID, variable, getPosition(objID));
+        case VAR_LENGTH:
+            return wrapper->wrapDouble(objID, variable, getLength(objID));
         case VAR_LANE_ID:
             return wrapper->wrapString(objID, variable, getLaneID(objID));
         case LAST_STEP_VEHICLE_NUMBER:
