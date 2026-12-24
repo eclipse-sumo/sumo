@@ -255,6 +255,11 @@ protected:
     std::string allowCompatible(std::string state, const EdgeVector& fromEdges, const EdgeVector& toEdges,
                                 const std::vector<int>& fromLanes, const std::vector<int>& toLanes);
 
+    /// @brief Serve dedicated bicycle turnarounds with their associated pedestrian crossings.
+    void serveBicycleTurnarounds(NBTrafficLightLogic* logic, const EdgeVector& fromEdges, const EdgeVector& toEdges,
+                                 const std::vector<int>& fromLanes, const std::vector<int>& toLanes,
+                                 const std::vector<NBNode::Crossing*>& crossings, SUMOTime brakingTime) const;
+
     std::string allowSingleEdge(std::string state, const EdgeVector& fromEdges);
 
     std::string allowFollowers(std::string state, const EdgeVector& fromEdges, const EdgeVector& toEdges);
