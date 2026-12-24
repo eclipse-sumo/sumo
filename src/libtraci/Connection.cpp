@@ -164,6 +164,18 @@ Connection::setOrder(int order) {
 
 
 void
+Connection::load(const std::vector<std::string>& args) {
+    std::unique_lock<std::mutex> lock{myMutex};
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_STRINGLIST);
+    content.writeStringList(args);
+    doCommand(libsumo::CMD_LOAD, -1, "", &content);
+    mySubscriptionResults.clear();
+    myContextSubscriptionResults.clear();
+}
+
+
+void
 Connection::createCommand(int cmdID, int varID, const std::string* const objID, tcpip::Storage* add) const {
     if (!mySocket.has_client_connection()) {
         throw libsumo::FatalTraCIError("Connection already closed.");

@@ -28,17 +28,18 @@ import traci.constants as tc  # noqa
 args = ["-c", "sumo.sumocfg"] + sys.argv[1:]
 traci.start([sumolib.checkBinary("sumo")] + args)
 try:
-    traci.simulationStep()
-    traci.vehicle.subscribe("horiz", [tc.VAR_SPEED])
-    traci.vehicle.subscribeContext("horiz", tc.CMD_GET_VEHICLE_VARIABLE, 100., [tc.VAR_SPEED])
-    traci.simulation.subscribe([tc.VAR_TIME])
-    print("before:", traci.vehicle.getAllSubscriptionResults(),
-          traci.vehicle.getAllContextSubscriptionResults(),
-          traci.simulation.getAllSubscriptionResults())
-    traci.load(args)
-    print("after:", traci.simulation.getTime(), traci.vehicle.getIDList(),
-          traci.vehicle.getAllSubscriptionResults(),
-          traci.vehicle.getAllContextSubscriptionResults(),
-          traci.simulation.getAllSubscriptionResults())
+    for _ in range(2):
+        traci.simulationStep()
+        traci.vehicle.subscribe("horiz", [tc.VAR_SPEED])
+        traci.vehicle.subscribeContext("horiz", tc.CMD_GET_VEHICLE_VARIABLE, 100., [tc.VAR_SPEED])
+        traci.simulation.subscribe([tc.VAR_TIME])
+        print("before:", traci.vehicle.getAllSubscriptionResults(),
+              traci.vehicle.getAllContextSubscriptionResults(),
+              traci.simulation.getAllSubscriptionResults())
+        traci.load(args)
+        print("after:", traci.simulation.getTime(), traci.vehicle.getIDList(),
+              traci.vehicle.getAllSubscriptionResults(),
+              traci.vehicle.getAllContextSubscriptionResults(),
+              traci.simulation.getAllSubscriptionResults())
 finally:
     traci.close()
