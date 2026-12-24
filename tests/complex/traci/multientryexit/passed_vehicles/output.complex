@@ -1,0 +1,6 @@
+initial ()
+inside ('A', 'B') passed ()
+inside ('A', 'B') passed ()
+inside () passed ('A', 'B')
+inside ('removed',) passed ()
+final ()

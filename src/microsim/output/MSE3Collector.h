@@ -314,6 +314,11 @@ public:
      * @return The number of vehicles that have passed the entry, but not yet an exit point
      */
     std::vector<std::string> getCurrentVehicleIDs() const;
+
+    /// @brief IDs of vehicles whose rear passed an exit in the last completed step.
+    const std::vector<std::string>& getLastStepPassedVehicleIDs() const {
+        return myLastStepPassedVehicleIDs;
+    }
     /// @}
 
     /// @name Methods returning values from the previous interval
@@ -442,6 +447,10 @@ protected:
 
     /// @brief Container for vehicles that have left the area
     std::vector<E3Values> myLeftContainer;
+
+    /// @brief Exits collected by movement reminders before the end-of-step update.
+    std::vector<std::string> myPendingPassedVehicleIDs;
+    std::vector<std::string> myLastStepPassedVehicleIDs;
 
 #ifdef HAVE_FOX
     /// @brief the mutex for access to the containers

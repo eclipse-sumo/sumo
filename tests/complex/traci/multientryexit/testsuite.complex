@@ -1,2 +1,5 @@
 # Tests the multientryexit API
 multientryexit
+
+# Read completed detector passages, including at output interval boundaries.
+passed_vehicles
