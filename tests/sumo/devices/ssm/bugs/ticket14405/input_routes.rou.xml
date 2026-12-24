@@ -1,0 +1,15 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0"/>
+    <vehicle id="ego1" type="car" depart="0" departSpeed="max">
+        <route edges="WC CN"/>
+    </vehicle>
+    <vehicle id="foe1" type="car" depart="0.5" departSpeed="max">
+        <route edges="EC CS"/>
+    </vehicle>
+    <vehicle id="ego2" type="car" depart="15" departSpeed="max">
+        <route edges="NC CE"/>
+    </vehicle>
+    <vehicle id="foe2" type="car" depart="15.5" departSpeed="max">
+        <route edges="SC CW"/>
+    </vehicle>
+</routes>

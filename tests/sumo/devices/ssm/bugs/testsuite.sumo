@@ -22,3 +22,6 @@ ticket13918
 
 # SSM device reports invalid lane geometry and indirect left turn
 ticket16519
+
+# SSM device reports bad internal lane geometry for non-intersecting opposite left turns
+ticket14405
