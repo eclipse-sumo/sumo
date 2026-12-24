@@ -1,0 +1,4 @@
+# busStop: A,C
+arrival	until	veh	tripId	started	ended	flags	busStop
+10.0	20.0	v				F	A
+30.0	40.0	v					C
