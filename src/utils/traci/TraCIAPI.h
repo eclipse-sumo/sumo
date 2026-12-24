@@ -586,6 +586,7 @@ public:
         double getAcceleration(const std::string& vehicleID) const;
         double getFollowSpeed(const std::string& vehicleID, double speed, double gap, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "") const;
         double getSecureGap(const std::string& vehicleID, double speed, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "") const;
+        double getBrakeGap(const std::string& vehicleID, double speed) const;
         double getStopSpeed(const std::string& vehicleID, double speed, double gap) const;
         libsumo::TraCIPosition getPosition(const std::string& vehicleID) const;
         libsumo::TraCIPosition getPosition3D(const std::string& vehicleID) const;

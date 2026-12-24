@@ -727,6 +727,13 @@ class VehicleDomain(VTypeDomain):
         return self._getUniversal(tc.VAR_SECURE_GAP, vehID, "tddds", 4,
                                   speed, leaderSpeed, leaderMaxDecel, leaderID)
 
+    def getBrakeGap(self, vehID, speed):
+        """getBrakeGap(string, double) -> double
+
+        Return the secure gap in meters to a stationary leader for a vehicle speed in m/s.
+        """
+        return self.getSecureGap(vehID, speed, 0, 1)
+
     def getStopSpeed(self, vehID, speed, gap):
         """getStopSpeed(string, double, double) -> double
         Return the speed for stopping at gap computed by the carFollowModel of vehID
