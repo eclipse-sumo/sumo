@@ -20,6 +20,7 @@
 #pragma once
 #include <config.h>
 
+#include <set>
 #include "IntermodalEdge.h"
 
 
@@ -31,10 +32,11 @@ template<class E, class L, class N, class V>
 class PublicTransportEdge : public IntermodalEdge<E, L, N, V> {
 private:
     struct Schedule {
-        Schedule(const std::string& _id, const SUMOTime _begin, const long long int _repetitionNumber, const SUMOTime _period, const SUMOTime _travelTime)
+        Schedule(const std::string& _id, const SUMOTime _begin, const long long int _repetitionNumber,
+                 const SUMOTime _period, const SUMOTime _travelTime, const bool _isModified = false)
             : ids({
             _id
-        }), begin(_begin), repetitionNumber(_repetitionNumber), period(_period), travelTime(_travelTime) {}
+        }), begin(_begin), repetitionNumber(_repetitionNumber), period(_period), travelTime(_travelTime), isModified(_isModified) {}
         // the id of the vehicle or flow from which this schedule is generated
         std::vector<std::string> ids;
         const SUMOTime begin;
@@ -42,13 +44,16 @@ private:
         // the repetition period for a flow or -1 for a vehicle
         SUMOTime period;
         const SUMOTime travelTime;
+        // whether this schedule represents a dynamically rerouted vehicle
+        const bool isModified;
     };
 
 public:
     PublicTransportEdge(const std::string& id, int numericalID, const IntermodalEdge<E, L, N, V>* entryStop,
-                        const IntermodalEdge<E, L, N, V>* exitStop, const std::string& line, double length, int pattern) :
+                        const IntermodalEdge<E, L, N, V>* exitStop, const std::string& line, double length, int pattern,
+                        const std::set<std::string>* disabledVehicles = nullptr) :
         IntermodalEdge<E, L, N, V>(line + ":" + id, numericalID, exitStop->getEdge(), line, length),
-        myEntryStop(entryStop), myExitStop(exitStop), myPattern(pattern) { }
+        myEntryStop(entryStop), myExitStop(exitStop), myPattern(pattern), myDisabledVehicles(disabledVehicles) { }
 
     bool includeInRoute(bool /* allEdges */) const override {
         return true;
@@ -74,12 +79,13 @@ public:
         return mySchedules.find(begin) != mySchedules.end();
     }
 
-    void addSchedule(const std::string id, const SUMOTime begin, const long long int repetitionNumber, const SUMOTime period, const SUMOTime travelTime) {
+    void addSchedule(const std::string id, const SUMOTime begin, const long long int repetitionNumber,
+                     const SUMOTime period, const SUMOTime travelTime, const bool isModified = false) {
         // try to merge with existing vehicle or flow
         bool found = false;
         for (auto& it : mySchedules) {
             Schedule& s = it.second;
-            if (travelTime == s.travelTime) {
+            if (travelTime == s.travelTime && s.isModified == isModified) {
                 if (repetitionNumber == -1 && s.repetitionNumber == 1) {
                     if (begin > s.begin) {
                         s.period = begin - s.begin;
@@ -96,7 +102,7 @@ public:
             }
         }
         if (!found) {
-            mySchedules.insert(std::make_pair(begin, Schedule(id, begin, MAX2(repetitionNumber, 1ll), MAX2<SUMOTime>(period, 1), travelTime)));
+            mySchedules.insert(std::make_pair(begin, Schedule(id, begin, MAX2(repetitionNumber, 1ll), MAX2<SUMOTime>(period, 1), travelTime, isModified)));
         }
     }
 
@@ -111,6 +117,9 @@ public:
             const SUMOTime offset = MAX2<SUMOTime>(0, step - s.begin);
             int running = (int)(offset / s.period);
             if (offset % s.period != 0) {
+                running++;
+            }
+            while (running < s.repetitionNumber && isVehicleDisabled(s, running)) {
                 running++;
             }
             if (running < s.repetitionNumber) {
@@ -145,6 +154,9 @@ public:
             if (offset % s.period != 0) {
                 running++;
             }
+            while (running < s.repetitionNumber && isVehicleDisabled(s, running)) {
+                running++;
+            }
             if (running < s.repetitionNumber) {
                 const SUMOTime nextDepart = s.begin + running * s.period;
                 if (nextDepart + s.travelTime < minArrival) {
@@ -163,9 +175,20 @@ public:
     }
 
 private:
+    bool isVehicleDisabled(const Schedule& s, int running) const {
+        if (myDisabledVehicles == nullptr || s.isModified || myDisabledVehicles->empty()) {
+            return false;
+        }
+        const std::string vehID = (s.ids.size() == 1 || running >= (int)s.ids.size())
+                                  ? (s.repetitionNumber == 1 ? s.ids[0] : s.ids[0] + "." + toString(running))
+                                  : s.ids[running];
+        return myDisabledVehicles->count(vehID) > 0;
+    }
+
     std::multimap<SUMOTime, Schedule> mySchedules;
     const IntermodalEdge<E, L, N, V>* const myEntryStop;
     const IntermodalEdge<E, L, N, V>* const myExitStop;
     const int myPattern;
+    const std::set<std::string>* const myDisabledVehicles;
 
 };

@@ -87,7 +87,8 @@ public:
     std::vector<SUMOVehicle*> getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin);
 
     const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
-                              MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages);
+                              MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages,
+                              const bool silent = false);
 
     /// logs end of the step
     const std::string setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now, const bool vehicleArrived);
@@ -97,6 +98,27 @@ public:
         myOrigin = origin;
         myOriginStop = originStop;
         myDepartPos = departPos;
+    }
+
+    /// @brief create a fresh trip stage preserving modes and parameters from a new origin
+    MSStageTrip* cloneFromOrigin(const MSEdge* origin, MSStoppingPlace* originStop, double departPos) const {
+        MSStageTrip* copy = new MSStageTrip(origin, originStop, myDestination, myDestinationStop,
+                                            myDuration, myModeSet, myVTypes, mySpeed, myWalkFactor,
+                                            myGroup, myDepartPosLat, myHaveArrivalPos, myArrivalPos);
+        copy->setOrigin(origin, originStop, departPos);
+        return copy;
+    }
+
+    SVCPermissions getModes() const {
+        return myModeSet;
+    }
+
+    const std::string& getVTypes() const {
+        return myVTypes;
+    }
+
+    double getWalkFactor() const {
+        return myWalkFactor;
     }
 
     /// proceeds to the next step

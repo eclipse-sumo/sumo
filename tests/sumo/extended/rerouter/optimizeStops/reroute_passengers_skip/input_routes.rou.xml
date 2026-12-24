@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" vClass="bus"/>
+    <trip id="b_0" type="bus" line="L1" depart="0.00" from="left0A0" to="J0right0">
+        <stop busStop="bsA" until="50.00" duration="10.00" priority="2"/>
+        <stop busStop="bsB" until="90.00" duration="10.00" priority="2"/>
+        <stop busStop="bsC" until="150.00" duration="10.00" priority="1"/>
+        <stop busStop="bsI" until="300.00" duration="10.00" priority="2"/>
+    </trip>
+    <!-- on-board passenger (personTrip) expecting to exit at skipped bsC -->
+    <person id="p_exit_trip" depart="0.00">
+        <personTrip from="A0B0" to="C0D0" modes="public"/>
+    </person>
+    <!-- on-board passenger (explicit ride + walk) expecting to exit at skipped bsC -->
+    <person id="p_exit_ride" depart="0.00">
+        <walk from="A0B0" busStop="bsA"/>
+        <ride busStop="bsC" lines="L1"/>
+        <walk to="C0D0"/>
+    </person>
+    <!-- waiting passenger (personTrip) at skipped bsC expecting to enter b_0 -->
+    <person id="p_enter_wait" depart="0.00">
+        <personTrip from="C0D0" to="I0J0" modes="public"/>
+    </person>
+    <!-- waiting passenger (explicit ride) at skipped bsC expecting to enter b_0 -->
+    <person id="p_enter_ride" depart="0.00">
+        <walk from="C0D0" busStop="bsC"/>
+        <ride busStop="bsI" lines="L1"/>
+    </person>
+    <!-- passenger waiting at unskipped bsB whose destination bsC is skipped -->
+    <person id="p_wait_b_to_c" depart="0.00">
+        <walk from="B0C0" busStop="bsB"/>
+        <ride busStop="bsC" lines="L1"/>
+        <walk to="C0D0"/>
+    </person>
+    <!-- walking passenger (personTrip) heading toward skipped bsC -->
+    <person id="p_enter_walk" depart="30.00">
+        <personTrip from="C0C1" to="I0J0" modes="public"/>
+    </person>
+    <trip id="b_alt" type="bus" line="L2" depart="180.00" from="left1A1" to="J0right0">
+        <stop busStop="bsC1" until="260.00" duration="10.00"/>
+        <stop busStop="bsI" until="360.00" duration="10.00"/>
+    </trip>
+</routes>

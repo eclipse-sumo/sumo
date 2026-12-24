@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T22:42:00.519371+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml,input_additional2.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.mode value="8"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p_exit_trip" depart="0.00" arrival="214.00">
+        <walk edges="A0B0" busStop="paA0B0"/> <!-- paA -->
+        <ride from="A0B0" to="C1D1" busStop="paC1D1" intended="b_0" depart="50.00"/> <!-- paC -->
+        <walk edges="C1D1 -C0C1 C0D0"/>
+    </person>
+
+    <person id="p_exit_ride" depart="0.00" arrival="214.00">
+        <walk edges="A0B0" busStop="paA0B0"/> <!-- paA -->
+        <ride from="A0B0" to="C1D1" busStop="paC1D1" lines="L1"/> <!-- paC -->
+        <walk edges="C1D1 -C0C1 C0D0"/>
+    </person>
+
+    <person id="p_wait_b_to_c" depart="0.00" arrival="214.00">
+        <walk edges="B0C0" busStop="paB0C0"/> <!-- paB -->
+        <ride from="B0C0" to="C1D1" busStop="paC1D1" lines="L1"/> <!-- paC -->
+        <walk edges="C1D1 -C0C1 C0D0"/>
+    </person>
+
+    <vehicle id="b_0" type="bus" depart="0.00" line="L1" arrival="365.00">
+        <routeDistribution>
+            <route replacedOnEdge="B0C0" replacedOnIndex="2" reason="rr_0" replacedAtTime="58.00" probability="0" edges="left0A0 A0B0 B0C0 C0D0 D0E0 E0F0 F0G0 G0H0 H0I0 I0J0 J0right0"/>
+            <route edges="left0A0 A0B0 B0C0 C0C1 C1D1 D1E1 E1F1 F1G1 G1H1 H1I1 -I0I1 I0J0 J0right0"/>
+        </routeDistribution>
+        <stop busStop="paA0B0" duration="10.00" until="50.00" priority="2.00"/>
+        <stop busStop="paB0C0" duration="10.00" until="90.00" priority="2.00"/>
+        <stop busStop="paC1D1" duration="10.00" until="155.00" priority="1.00"/>
+        <stop busStop="paI0J0" duration="10.00" until="350.00" priority="2.00"/>
+    </vehicle>
+
+    <person id="p_enter_wait" depart="0.00" arrival="476.00">
+        <walk edges="C0D0" busStop="paC0D0"/> <!-- paC -->
+        <ride from="C0D0" to="C0D0" busStop="paC0D0" intended="b_0" depart="155.00"/> <!-- paC -->
+        <walk edges="C0D0 D0E0 E0F0 F0G0 G0H0 H0I0 I0J0"/>
+    </person>
+
+    <person id="p_enter_ride" depart="0.00" arrival="492.00">
+        <walk edges="C0D0" busStop="paC0D0"/> <!-- paC -->
+        <ride from="C0D0" to="C0D0" busStop="paC0D0" lines="L1"/> <!-- paC -->
+        <walk edges="C0D0 D0E0 E0F0 F0G0 G0H0 H0I0 I0J0" busStop="paI0J0"/> <!-- paI -->
+    </person>
+
+    <person id="p_enter_walk" depart="30.00" arrival="499.00">
+        <walk edges="C0C1 C0D0" busStop="paC0D0"/> <!-- paC -->
+        <walk edges="C0D0 D0E0 E0F0 F0G0 G0H0 H0I0 I0J0"/>
+    </person>
+
+</routes>

@@ -118,7 +118,7 @@ public:
                  const double speed, const V* const vehicle,
                  const SUMOVTypeParameter& pars,
                  const SVCPermissions modeSet, const SUMOTime msTime,
-                 std::vector<TripItem>& into, const double externalFactor = 0.) {
+                 std::vector<TripItem>& into, const double externalFactor = 0., const bool silent = false) {
         createNet();
         _IntermodalTrip trip(from, to, departPos, arrivalPos, speed, msTime, nullptr, pars, vehicle, modeSet, myExternalEffort, externalFactor);
         std::vector<const _IntermodalEdge*> intoEdges;
@@ -195,7 +195,7 @@ public:
                     }
                 }
             }
-        } else {
+        } else if (!silent) {
             const std::string oType = originStopID != "" ? "stop" : "edge";
             const std::string oID = originStopID != "" ? originStopID : from->getID();
             const std::string dType = stopID != "" ? "stop" : "edge";

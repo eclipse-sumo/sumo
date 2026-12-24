@@ -567,6 +567,9 @@ public:
 
     void adaptIntermodalRouter(MSTransportableRouter& router) const;
 
+    /// @brief record that a public transport vehicle modified its stops during rerouting
+    void registerModifiedPTVehicle(const SUMOVehicle* veh);
+
     /// @brief sets the demand scaling factor
     void setScale(double scale) {
         myScale = scale;
@@ -717,6 +720,12 @@ private:
 
     /// @brief List of vehicles which belong to public transport
     std::vector<SUMOVehicle*> myPTVehicles;
+
+    /// @brief Active public transport vehicles whose stops were modified during rerouting
+    std::set<const SUMOVehicle*> myModifiedPTVehicles;
+
+    /// @brief IDs of public transport vehicles whose original schedules were superseded
+    std::set<std::string> myModifiedPTVehicleIDs;
 
     /// @brief List of vehicles which are going to be removed
 #ifdef HAVE_FOX

@@ -585,3 +585,4 @@ By setting attribute `priority` in the [stop definitions](../Definition_of_Vehic
 - the chosen route minimizes the total priority value of all stops that can be reached within the delay threshold
 - stops without priority may never be skipped
 - a warning is issued for every stop that is skipped in this way
+- passengers expecting to board or alight at a skipped or replaced stop are automatically rerouted using the vehicle's updated stop sequence
