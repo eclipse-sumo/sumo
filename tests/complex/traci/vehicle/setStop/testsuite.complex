@@ -8,6 +8,8 @@ newStop_startPos
 # brakeGap must be considered
 newStop_fast
 
+stopNow
+
 # stop instantly ignoring brake gap
 newStop_fast_forced
 

@@ -137,6 +137,10 @@ public:
                         double startPos = libsumo::INVALID_DOUBLE_VALUE,
                         double until = libsumo::INVALID_DOUBLE_VALUE);
 
+    static void stopNow(const std::string& vehID,
+                        double duration = libsumo::INVALID_DOUBLE_VALUE,
+                        double until = libsumo::INVALID_DOUBLE_VALUE);
+
     static void replaceStop(const std::string& vehID,
                             int nextStopIndex,
                             const std::string& edgeID,
