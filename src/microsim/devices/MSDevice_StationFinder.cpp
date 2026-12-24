@@ -112,18 +112,12 @@ MSDevice_StationFinder::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicl
 MSDevice_StationFinder::MSDevice_StationFinder(SUMOVehicle& holder)
     : MSVehicleDevice(holder, "stationfinder_" + holder.getID()),
       MSStoppingPlaceRerouter("device.stationfinder.charging", true, {
-    {"waitingTime", 1.}, {"chargingTime", 1.}
-}, { {"waitingTime", false}, {"chargingTime", false} }),
+    {CHARGING_TIME, 1.}, {DISTANCE_TO, 0.}, {TIME_FROM, 1.}, {TIME_TO, 1.}, {WAITING_TIME, 1.}
+}),
 myVeh(dynamic_cast<MSVehicle&>(holder)),
 myBattery(nullptr), myChargingStation(nullptr), myRescueCommand(nullptr), myChargeLimitCommand(nullptr),
 myLastChargeCheck(0), myCheckInterval(1000), myArrivalAtChargingStation(-1), myLastSearch(-1),
 myLastOpportunisticSearch(-1) {
-    // consider whole path to/from a charging station in the search
-    myEvalParams["distanceto"] = 0.;
-    myEvalParams["timeto"] = 1.;
-    myEvalParams["timefrom"] = 1.;
-    myNormParams["chargingTime"] = true;
-    myNormParams["waitingTime"] = true;
     myRescueTime = STEPS2TIME(holder.getTimeParam("device.stationfinder.rescueTime"));
     const std::string chargingStrategy = holder.getStringParam("device.stationfinder.chargingStrategy");
     if (chargingStrategy == "balanced") {
@@ -805,22 +799,22 @@ bool
 MSDevice_StationFinder::evaluateCustomComponents(SUMOVehicle& /* veh */, double /* brakeGap */, bool /* newDestination */,
         MSStoppingPlace* alternative, double /* occupancy */, double /* prob */,
         SUMOAbstractRouter<MSEdge, SUMOVehicle>& /* router */,
-        StoppingPlaceParamMap_t& stoppingPlaceValues,
+        ComponentValues& stoppingPlaceValues,
         ConstMSEdgeVector& /* newRoute */, ConstMSEdgeVector& /* stoppingPlaceApproach */,
-        StoppingPlaceParamMap_t& /* maxValues */, StoppingPlaceParamMap_t& addInput) {
+        ComponentValues& /* maxValues */, StoppingPlaceParamMap_t& addInput) {
     // estimated waiting time and charging time
     MSChargingStation* cs = dynamic_cast<MSChargingStation*>(alternative);
     double parkingCapacity = (cs->getParkingArea() != nullptr) ? cs->getParkingArea()->getCapacity() : (cs->getEndLanePosition() - cs->getBeginLanePosition()) / myHolder.getVehicleType().getParameter().length;
     double freeParkingCapacity = freeSpaceAtChargingStation(cs);
-    stoppingPlaceValues["waitingTime"] = (freeParkingCapacity < 1.) ? DEFAULT_AVG_WAITING_TIME / parkingCapacity : 0.;
-    stoppingPlaceValues["chargingTime"] = STEPS2TIME(cs->getChargeDelay()) + addInput["expectedConsumption"] / cs->getChargingPower(false);
+    stoppingPlaceValues[WAITING_TIME] = (freeParkingCapacity < 1.) ? DEFAULT_AVG_WAITING_TIME / parkingCapacity : 0.;
+    stoppingPlaceValues[CHARGING_TIME] = STEPS2TIME(cs->getChargeDelay()) + addInput["expectedConsumption"] / cs->getChargingPower(false);
     return true;
 }
 
 
 bool
-MSDevice_StationFinder::validComponentValues(StoppingPlaceParamMap_t& stoppingPlaceValues) {
-    if (stoppingPlaceValues["timeto"] > STEPS2TIME(myRadius)) {
+MSDevice_StationFinder::validComponentValues(ComponentValues& stoppingPlaceValues) {
+    if (stoppingPlaceValues[TIME_TO] > STEPS2TIME(myRadius)) {
         return false;
     }
     return true;
