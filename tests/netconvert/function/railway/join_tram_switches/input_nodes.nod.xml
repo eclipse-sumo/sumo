@@ -1,0 +1,17 @@
+<nodes>
+    <node id="divergeStart" x="-50" y="0"/>
+    <node id="divergeSwitch" x="0" y="0"/>
+    <node id="divergeTrackEnd" x="100" y="0"/>
+    <node id="divergeEnd" x="150" y="0"/>
+    <node id="divergeBranchEnd" x="50" y="25"/>
+    <node id="divergeRoadStart" x="1" y="1"/>
+    <node id="divergeRoadEnd" x="100" y="1"/>
+
+    <node id="mergeStart" x="-50" y="100"/>
+    <node id="mergeTrackStart" x="0" y="100"/>
+    <node id="mergeSwitch" x="100" y="100"/>
+    <node id="mergeEnd" x="150" y="100"/>
+    <node id="mergeBranchStart" x="50" y="75"/>
+    <node id="mergeRoadStart" x="0" y="101"/>
+    <node id="mergeRoadEnd" x="99" y="101"/>
+</nodes>

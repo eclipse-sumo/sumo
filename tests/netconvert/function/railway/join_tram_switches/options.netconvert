@@ -1,0 +1,5 @@
+--node-files input_nodes.nod.xml
+--edge-files input_edges.edg.xml
+--edges.join-tram-dist 2
+--no-turnarounds
+--output-file net.net.xml
