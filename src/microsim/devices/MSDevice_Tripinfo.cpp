@@ -120,7 +120,6 @@ MSDevice_Tripinfo::MSDevice_Tripinfo(SUMOVehicle& holder, const std::string& id)
     myArrivalPosLat(0.),
     myArrivalSpeed(-1),
     myArrivalReason(MSMoveReminder::NOTIFICATION_ARRIVED),
-    myMesoTimeLoss(0),
     myRouteLength(0.) {
 }
 
@@ -213,18 +212,14 @@ MSDevice_Tripinfo::lowAcceleration(const SUMOTrafficObject& veh) {
 void
 MSDevice_Tripinfo::notifyMoveInternal(const SUMOTrafficObject& veh,
                                       const double /* frontOnLane */,
-                                      const double timeOnLane,
+                                      const double /* timeOnLane */,
                                       const double /* meanSpeedFrontOnLane */,
-                                      const double meanSpeedVehicleOnLane,
+                                      const double /* meanSpeedVehicleOnLane */,
                                       const double /* travelledDistanceFrontOnLane */,
                                       const double /* travelledDistanceVehicleOnLane */,
                                       const double /* meanLengthOnLane */) {
 
     // called by meso
-    const double vmax = veh.getEdge()->getVehicleMaxSpeed(&veh);
-    if (vmax > 0) {
-        myMesoTimeLoss += TIME2STEPS(timeOnLane * (vmax - meanSpeedVehicleOnLane) / vmax);
-    }
     myWaitingTime += veh.getWaitingTime();
     if (veh.getWaitingTime() >= TIME2STEPS(1)) {
         // waiting counts the time spent waiting to enter the next link (when it's occupied).
@@ -234,8 +229,7 @@ MSDevice_Tripinfo::notifyMoveInternal(const SUMOTrafficObject& veh,
 
 
 void
-MSDevice_Tripinfo::recordMesoParkingTimeLoss(SUMOTime waitingTime) {
-    myMesoTimeLoss += waitingTime;
+MSDevice_Tripinfo::recordMesoParkingWaitingTime(SUMOTime waitingTime) {
     myWaitingTime += waitingTime;
     myWaitingCount++;
 }
@@ -311,7 +305,7 @@ MSDevice_Tripinfo::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/,
 
 void
 MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
-    const SUMOTime timeLoss = MSGlobals::gUseMesoSim ? myMesoTimeLoss : static_cast<MSVehicle&>(myHolder).getTimeLoss();
+    const SUMOTime timeLoss = myHolder.getTimeLoss();
     const double routeLength = myRouteLength + (myArrivalTime == NOT_ARRIVED ? myHolder.getPositionOnLane() : myArrivalPos);
     SUMOTime duration = 0;
     if (myHolder.hasDeparted()) {
@@ -959,9 +953,6 @@ MSDevice_Tripinfo::saveState(OutputDevice& out) const {
         internals << myDepartSpeed << " " << myRouteLength << " " << myWaitingTime << " " << myAmWaiting << " " << myWaitingCount << " ";
         internals << myStoppingTime << " " << myParkingStarted << " ";
         internals << myArrivalTime << " " << state_arrivalLane << " " << myArrivalPos << " " << myArrivalPosLat << " " << myArrivalSpeed;
-        if (MSGlobals::gUseMesoSim) {
-            internals << " " << myMesoTimeLoss;
-        }
         out.writeAttr(SUMO_ATTR_STATE, internals.str());
     }
     out.closeTag();
@@ -979,9 +970,6 @@ MSDevice_Tripinfo::loadState(const SUMOSAXAttributes& attrs) {
         bis >> myDepartSpeed >> myRouteLength >> myWaitingTime >> myAmWaiting >> myWaitingCount;
         bis >> myStoppingTime >> myParkingStarted;
         bis >> myArrivalTime >> myArrivalLane >> myArrivalPos >> myArrivalPosLat >> myArrivalSpeed;
-        if (MSGlobals::gUseMesoSim) {
-            bis >> myMesoTimeLoss;
-        }
         if (myDepartLane == STATE_EMPTY_LANE) {
             myDepartLane = "";
         }

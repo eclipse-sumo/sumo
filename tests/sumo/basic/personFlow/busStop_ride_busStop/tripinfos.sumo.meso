@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-09T16:37:55.965440+01:00 by Eclipse SUMO sumo v1_26_0+1034-8d7c6592743
+<!-- generated on 2026-12-14T19:20:40.620254+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -66,5 +66,5 @@
         <stop duration="1.00" arrival="2.00" arrivalPos="50.00" actType="waiting"/>
         <ride waitingTime="18.80" vehicle="b" depart="20.80" arrival="28.00" arrivalPos="0.00" duration="7.20" routeLength="200.00" timeLoss="0.00"/>
     </personinfo>
-    <tripinfo id="b" depart="0.00" departLane="middle_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="48.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="5.00" duration="48.00" routeLength="200.10" waitingTime="0.00" waitingCount="0" stopTime="32.79" timeLoss="32.79" rerouteNo="0" devices="tripinfo_b routing_b person_b" vType="t" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="b" depart="0.00" departLane="middle_0" departPos="0.00" departSpeed="0.00" departDelay="0.00" arrival="48.00" arrivalLane="end_0" arrivalPos="100.00" arrivalSpeed="5.00" duration="48.00" routeLength="200.10" waitingTime="0.00" waitingCount="0" stopTime="32.79" timeLoss="0.00" rerouteNo="0" devices="tripinfo_b routing_b person_b" vType="t" speedFactor="1.00" vaporized=""/>
 </tripinfos>

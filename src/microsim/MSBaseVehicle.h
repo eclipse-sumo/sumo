@@ -285,8 +285,7 @@ public:
     /** @brief Returns the time loss in seconds
      */
     virtual double getTimeLossSeconds() const {
-        // better timeLoss for meso?
-        return 0;
+        return STEPS2TIME(getTimeLoss());
     }
 
     /** @brief Returns the number of seconds waited (speed was lesser than 0.1m/s)

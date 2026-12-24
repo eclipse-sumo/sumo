@@ -75,6 +75,8 @@ GUIMEVehicle::getParameterWindow(GUIMainWindow& app,
     ret->mkItem("angle [degree]", true, new FunctionBinding<GUIMEVehicle, double>(this, &GUIBaseVehicle::getNaviDegree));
     ret->mkItem("waiting time [s]", true,
                 new FunctionBinding<GUIMEVehicle, double>(this, &MEVehicle::getWaitingSeconds));
+    ret->mkItem("time loss [s]", true,
+                new FunctionBinding<GUIMEVehicle, double>(this, &MEVehicle::getTimeLossSeconds));
     ret->mkItem("speed factor", false, getChosenSpeedFactor());
     //ret->mkItem("time gap [s]", true,
     //            new FunctionBinding<GUIMEVehicle, double>(this, &MSVehicle::getTimeGap));

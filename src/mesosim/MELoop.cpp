@@ -176,6 +176,8 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
             if (veh->getQueIndex() == MESegment::PARKING_QUEUE) { // parking or just aborted parking
                 if (veh->isParking()) {
                     veh->processStop();
+                } else {
+                    veh->recordParkingWaitingTime();
                 }
                 veh->getEdge()->getLanes()[0]->removeParking(veh);  // TODO for GUI only
             } else {
@@ -239,9 +241,10 @@ MELoop::checkCar(MEVehicle* veh) {
             || (!veh->isStoppedTriggered() && veh->isStoppedParking()))) {
         veh->setBlockTime(leaveTime);
     }
+    SUMOTime newEventTime;
     if (nextEntry == SUMOTime_MAX) {
         // all usable queues on the next segment are full
-        SUMOTime newEventTime = MAX3(toSegment->getEventTime() + 1, leaveTime + 1, leaveTime + myFullRecheckInterval);
+        newEventTime = MAX3(toSegment->getEventTime() + 1, leaveTime + 1, leaveTime + myFullRecheckInterval);
         if (ttt) {
             // if teleporting is enabled, make sure we look at the vehicle when the gridlock-time is up
             const SUMOTime recheck = veh->getBlockTime() + 1 + ttt;
@@ -255,11 +258,14 @@ MELoop::checkCar(MEVehicle* veh) {
                 newEventTime = MIN2(newEventTime, recheck);
             }
         }
-        veh->setEventTime(newEventTime);
     } else {
         // receiving segment has recently received another vehicle or the junction is blocked
-        veh->setEventTime(nextEntry);
+        newEventTime = nextEntry;
     }
+    if (veh->isStopped() && veh->getQueIndex() != MESegment::PARKING_QUEUE) {
+        veh->addStopTime(newEventTime - leaveTime);
+    }
+    veh->setEventTime(newEventTime);
     addLeaderCar(veh, teleporting ? nullptr : onSegment->getLink(veh));
 }
 
