@@ -700,13 +700,29 @@ def parseEdgeCounts(interval, attr, warn):
         sys.stderr.write("Warning: No edges in interval from=%s to=%s\n" % (interval.begin, interval.end))
 
 
+def parseOptimizeWeight(rawWeight, fname, edges):
+    if rawWeight is None:
+        return None
+    try:
+        weight = float(rawWeight)
+    except ValueError:
+        weight = -1
+    if not np.isfinite(weight) or weight < 0:
+        # the integrity check in main parses all counts first, so this never exits within a worker process
+        print("Error: Invalid optimization weight '%s' in '%s' for '%s'" %
+              (rawWeight, fname, ' '.join(edges)), file=sys.stderr)
+        sys.exit(1)
+    return weight
+
+
 def parseDataIntervals(parseFun, fnames, begin, end, allRoutes, attr, options,
                        isOrigin=False, isDest=False, isRatio=False, isTaz=False, warn=False, intervalScale=1.0):
     locations = {}  # edges -> CountData
     result = []
     if attr is None or attr == "None":
         return result
-    weightAttr = options.optimizeWeightAttr if options.optimize else None
+    # vehrouteCountValidation.py also calls this function but has no optimization options
+    weightAttr = options.optimizeWeightAttr if getattr(options, "optimize", None) else None
     countAttrs = attr + [weightAttr] if weightAttr else attr
     for fname in fnames:
         for interval in sumolib.xml.parse(fname, 'interval', heterogeneous=True):
@@ -716,7 +732,7 @@ def parseDataIntervals(parseFun, fnames, begin, end, allRoutes, attr, options,
             if overlap > 0:
                 # print(begin, end, interval.begin, interval.end, "overlap:", overlap)
                 for edges, value in parseFun(interval, countAttrs, warn):
-                    weight = value.pop() if weightAttr else None
+                    weight = parseOptimizeWeight(value.pop(), fname, edges) if weightAttr else None
                     try:
                         value = sum([float(v) for v in value])
                     except TypeError:
@@ -756,11 +772,6 @@ def parseDataIntervals(parseFun, fnames, begin, end, allRoutes, attr, options,
                         location = locations[edges]
                         location.addCount(value)
                         if weight is not None:
-                            rawWeight = weight
-                            weight = float(rawWeight)
-                            if not np.isfinite(weight) or weight < 0:
-                                raise ValueError("Invalid optimization weight '%s' in '%s' for '%s'" %
-                                                 (rawWeight, fname, ' '.join(edges)))
                             if not warn and location.optimizeWeight is not None and location.optimizeWeight != weight:
                                 raise ValueError("Conflicting optimization weights in interval %s-%s for '%s'" %
                                                  (begin, end, ' '.join(edges)))
