@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-04T07:34:14.275613+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
+<!-- generated on 2026-12-24T21:08:18.020868+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -50,7 +50,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <entry id="t_0" time="12.00" reason="junction"/>
                 <exit id="t_0" time="34.00" reason="arrived"/>
             </driveWay>
-            <subDriveWay id="J0.0.0"/>
+            <subDriveWay id="J0.0.0">
+                <entry id="t_0" time="12.00" reason="junction"/>
+                <exit id="t_0" time="26.00" reason="junction"/>
+            </subDriveWay>
             <driveWay id="J0.1">
                 <entry id="t_1" time="62.00" reason="junction"/>
                 <exit id="t_1" time="214.00" reason="arrived"/>

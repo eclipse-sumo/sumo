@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-06-17T16:31:02.957512+01:00 by Eclipse SUMO sumo v1_27_0+0241-2652dfd357b
+<!-- generated on 2026-12-24T21:08:23.454253+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -37,8 +37,8 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_27_0+0241-2652dfd357b" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
-    <rngState default="9" routeHandler="4" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
+<snapshot type="micro" version="v1.29.0-0000000000" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <rngState default="9" routeHandler="6" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
         <rngLane index="2" state="0"/>
@@ -106,14 +106,17 @@
     </rngState>
     <edgeControl lanes=""/>
     <route id="r1" state="1" edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
-    <delay number="0" begin="0" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50" loaderTime="10000"/>
+    <delay number="0" begin="0" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
     <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
-    <transportables type="person" state="1 2 0 1 0 0 0 0 0">
+    <transportables type="person" state="1 3 0 2 0 0 0 0 0">
         <person id="walk_route" type="DEFAULT_PEDTYPE" depart="10.00" speedFactor="0.9383" state="0 0 -1">
             <walk edges="2/1to1/1 3/1to2/1"/>
         </person>
         <person id="walk_route_id" type="DEFAULT_PEDTYPE" depart="0.00" speedFactor="1.0600" state="0 1 0 0 0 -1 4/1to3/1_0 11.9809 2.56 1 1.31167 0 0 0 0 null null 0 3/1to2/1_0 4/1to3/1_0 3/1to2/1_0 1">
             <walk edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" started="0.00" ended="-1"/>
+        </person>
+        <person id="walk_trip" type="DEFAULT_PEDTYPE" depart="15.00" speedFactor="1.0104" state="262144 0 -1">
+            <walk from="3/1to2/1" to="1/1to0/1"/>
         </person>
     </transportables>
     <tlLogic id="0/0" programID="0" phase="0" duration="10000" until="31000" cycleTime="10000" active="1"/>

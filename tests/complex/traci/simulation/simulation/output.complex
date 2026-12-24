@@ -4,7 +4,7 @@ version (22, 'SUMO v1_26_0+0342-7e6525bfa7b')
 loaded? True
 endTime 42.0
 net file input_net.net.xml
-{114: ('horiz', 'horiz1'), 116: ()}
+{114: ('horiz', 'horiz1', 'horiz2', 'suddenStop', 'collider', 'emergencyStopper'), 116: ()}
 step 0
 pendingVehicles ()
 {114: (), 116: ('horiz',)}
@@ -22,10 +22,10 @@ pendingVehicles ()
 {114: (), 116: ()}
 step 5
 pendingVehicles ('horiz2',)
-{114: ('horiz2', 'suddenStop', 'collider', 'emergencyStopper'), 116: ('horiz1',)}
+{114: (), 116: ('horiz1',)}
 time 6.0
-#loaded 4
-loaded ('horiz2', 'suddenStop', 'collider', 'emergencyStopper')
+#loaded 0
+loaded ()
 #departed 1
 departed ('horiz1',)
 #arrived 0

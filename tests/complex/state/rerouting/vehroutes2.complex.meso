@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-25T13:48:38.755536+01:00 by Eclipse SUMO sumo v1_27_1+0781-c8a0d7d4fb6
+<!-- generated on 2026-12-24T21:12:36.390881+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -1481,10 +1481,6 @@
             <route replacedOnEdge="gneE0" reason="device.rerouting" replacedAtTime="1040.00" probability="0" edges="gneE0 gneE1 gneE2 gneE3"/>
             <route edges="gneE0 gneE4 gneE5 gneE3"/>
         </routeDistribution>
-    </vehicle>
-
-    <vehicle id="veh604" type="default" depart="1041.00" departPos="0.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="1068.00">
-        <route edges="gneE0 gneE4 gneE5 gneE3"/>
     </vehicle>
 
 </routes>
