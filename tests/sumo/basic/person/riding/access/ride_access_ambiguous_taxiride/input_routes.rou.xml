@@ -44,6 +44,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vType id="train" vClass="rail_urban"/>
+    <vType id="taxiType" vClass="taxi">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
     <vehicle id="p0_0" depart="triggered" arrivalPos="450.00" arrivalSpeed="0.00" arrival="46.00">
         <routeDistribution>
             <route replacedOnEdge="" reason="person:p0" replacedAtTime="0.00" probability="0" edges="beg"/>
@@ -57,10 +60,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop trainStop="B" until="100.00"/>
     </vehicle>
 
+    <vehicle id="car.0" depart="triggered" departPos="250">
+        <route edges="left2end end"/>
+    </vehicle>
+
+    <person id="carPassenger" depart="0" departPos="240">
+        <ride from="gneE0" trainStop="B" lines="train"/>
+        <ride to="end" lines="car.0"/>
+    </person>
+
     <person id="p0" depart="0.00" arrival="824.00">
         <ride from="beg" to="beg2left" trainStop="A" lines="p0_0"/>
         <ride from="gneE0" to="gneE0" trainStop="B" lines="train" intended="train.1" depart="310.00"/>
         <ride to="end" lines="taxi"/>
     </person>
+
+    <vehicle id="taxi.0" type="taxiType" depart="100" departPos="200" line="taxi">
+        <route edges="left2end end"/>
+    </vehicle>
 
 </routes>
