@@ -28,6 +28,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta
 from functools import lru_cache
+from io import StringIO
 from tempfile import TemporaryDirectory
 import pyproj
 import math
@@ -50,7 +51,7 @@ STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routingType", "name",
                                      "distance", "length", "speed", "curvature"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
-CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType"))
+CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType", "width"))
 PlatformEdge = compound_object("edge", ("id", "from", "to", "allow", "shape", "name", "length"))
 TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name", "curvature"))
 MARKER_STYLES = {
@@ -59,9 +60,10 @@ MARKER_STYLES = {
     "levelCrossing":      ("80,120,160",  1,   10.4),
     "signal:main":        ("255,128,128", 1,   10.4),
     "signal:combined":    ("255,255,128", 1,   10.4),
-    "signal":             ("255,255,128", 2,   10.3),
+    "signal":             ("255,255,128", 1,   10.4),
+    "trackCircuitBorder": ("128,255,128", 1.5, 10.35),
     "trainDetector":      ("255,128,0",   2,   10.3),
-    "trackCircuitBorder": ("128,255,128", 1.5, 10.2),
+    "stopPost":           ("120,25,255",  2.25, 10.2),
     "balise":             ("128,128,255", 2.5, 10.1),
     "derailer":           ("255,0,0",     3,   10.0),
 
@@ -88,6 +90,8 @@ def get_parser(date_default=None, **kwargs):
                     default="net", help="define the base name of all output files")
     op.add_argument("--stop-length", type=float, dest="stopLength", metavar="FLOAT",
                     default=200.0, help="default length for trainStops")
+    op.add_argument("--road-length", type=float, dest="roadLength", metavar="FLOAT",
+                    default=100.0, help="length of each road arm at a level crossing in meters")
     op.add_argument("--no-geo", action="store_true", dest="noGeo",
                     default=False, help="ignore geo coordinates in input")
     op.add_argument("--major-offset", type=float, dest="majorOffset", metavar="FLOAT",
@@ -96,6 +100,8 @@ def get_parser(date_default=None, **kwargs):
                     default=20.0, help="default offset between parallel tracks")
     op.add_argument("--scale", type=float, metavar="FLOAT", dest="scale",
                     default=1.0, help="scale trackVis and abstract coordinates with the given factor")
+    op.add_argument("--visualization", category="input",
+                    help="ID of the infrastructure visualization to use for the abstract layout (default: first)")
     op.add_argument("--states", default="operational", help="comma-separated list of states/state@status values "
                     "that are imported (elements with other states or with disabled=true are skipped)")
     op.add_argument("--date", category="input", default=date_default,
@@ -146,6 +152,9 @@ def get_options(args=None):
 
 
 def process_options(options):
+    if not math.isfinite(options.roadLength) or options.roadLength <= 0:
+        print("Error: --road-length must be a positive finite number.", file=sys.stderr)
+        sys.exit(1)
     options.routingTypes = [value.strip() for value in options.routingTypes.split(",")]
     if len(options.routingTypes) != 3 or not all(options.routingTypes):
         print("Error: --routingTypes requires three non-empty comma-separated values.", file=sys.stderr)
@@ -219,7 +228,7 @@ def getLonLat(geoCoord):
 
 
 def writeCoord(coord):
-    return ','.join(map(str, coord))
+    return '%.9g,%.9g' % coord if len(coord) == 2 else '%.9g,%.9g,%.9g' % coord
 
 
 def getClosest(posCoords, coord, pos2):
@@ -438,52 +447,55 @@ def computeTrackOffsets(options, trackRelations):
 
     # compute distinct track groups to separate them (on the y-axis)
     trackGroups = dict()
+    trackIndices = dict()  # track -> index
     for infile in options.infile:
-        for i, track in enumerate(parseTracks(infile, options)):
-            trackGroups[track.id] = i
+        for track in parseTracks(infile, options):
+            trackGroups[track.id] = len(trackGroups)
 
-        for track, rels in trackRelations.items():
-            connected = set()
-            for side in rels:
-                for t in side:
-                    connected.add(t)
+    for track, rels in trackRelations.items():
+        connected = set()
+        for side in rels:
+            for t in side:
+                connected.add(t)
 
-            group = trackGroups[track]
-            toMerge = set([trackGroups[t] for t in connected])
-            for t, g in trackGroups.items():
-                if g in toMerge:
-                    trackGroups[t] = group
-
-        # normalize groups to a sequential range
-        relabel = dict([(g, i) for i, g in enumerate(sorted(list(set(trackGroups.values()))))])
+        if track not in trackGroups:
+            continue
+        group = trackGroups[track]
+        toMerge = set([trackGroups[t] for t in connected if t in trackGroups])
         for t, g in trackGroups.items():
-            trackGroups[t] = relabel[g]
+            if g in toMerge:
+                trackGroups[t] = group
 
-        # print('trackGroups')
-        # print('\n'.join(map(str, trackGroups.items())))
+    # normalize groups to a sequential range
+    relabel = dict([(g, i) for i, g in enumerate(sorted(list(set(trackGroups.values()))))])
+    for t, g in trackGroups.items():
+        trackGroups[t] = relabel[g]
 
-        groups = defaultdict(list)  # groupIndex -> tracks
-        for t, g in trackGroups.items():
-            groups[g].append(t)
+    groups = defaultdict(list)  # groupIndex -> tracks
+    for t, g in trackGroups.items():
+        groups[g].append(t)
 
-        trackIndices = dict()  # track -> index
-        for g, tracks in groups.items():
-            tracks.sort()
-            trackIndices[tracks[0]] = 0
-            unknown = set(tracks[1:])
-            # prefer finding indices via straight connection before looking at ambiguous side tracks
-            onlyStraight = True
-            while unknown:
-                # print(sorted(unknown), onlyStraight)
-                foundOne = False
-                for t in sorted(unknown):
-                    index = findIndex(t, trackRelations, trackIndices, onlyStraight)
-                    if index is not None:
-                        trackIndices[t] = index
-                        unknown.remove(t)
-                        foundOne = True
-                        break
-                onlyStraight = foundOne
+    for g, tracks in groups.items():
+        tracks.sort()
+        trackIndices[tracks[0]] = 0
+        unknown = set(tracks[1:])
+        # prefer finding indices via straight connection before looking at ambiguous side tracks
+        onlyStraight = True
+        while unknown:
+            foundOne = False
+            for t in sorted(unknown):
+                index = findIndex(t, trackRelations, trackIndices, onlyStraight)
+                if index is not None:
+                    trackIndices[t] = index
+                    unknown.remove(t)
+                    foundOne = True
+                    break
+            if not foundOne and not onlyStraight:
+                # no relation to a known track, start a new index to guarantee termination
+                t = min(unknown)
+                trackIndices[t] = 0
+                unknown.remove(t)
+            onlyStraight = foundOne
 
         # print('trackRelations')
         # print('\n'.join(map(str, trackRelations.items())))
@@ -495,7 +507,7 @@ def computeTrackOffsets(options, trackRelations):
         for track in parseTracks(infile, options):
             trackBegin = track.trackTopology[0].trackBegin[0]
             kilometrageSign = -1 if trackBegin.absDir == 'falling' else 1
-            trackOffset = (findXOffset(track, kilometrageSign),
+            trackOffset = (findXOffset(track, kilometrageSign) or 0,
                            options.minorOffset * trackIndices[track.id] +
                            options.majorOffset * trackGroups[track.id], kilometrageSign)
             trackOffsets[track.id] = trackOffset
@@ -1115,6 +1127,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
 
     # split at road crossings
     crossingIds = set()
+    crossingWidths = {}
     hadWarning = False
     if track.trackElements and track.trackElements[0].levelCrossings:
         for levelCrossing in track.trackElements[0].levelCrossings[0].levelCrossing:
@@ -1130,13 +1143,13 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                     angle = 90
                 if not 0 < angle <= 90:
                     angle = 90
-                rotVec1 = rotLonLat(useGeo, coord, coord2, 100, 1, angle)
-                rotVec2 = rotLonLat(useGeo, coord, coord2, 100, -1, angle)
+                rotVec1 = rotLonLat(useGeo, coord, coord2, options.roadLength, 1, angle)
+                rotVec2 = rotLonLat(useGeo, coord, coord2, options.roadLength, -1, angle)
 
                 nodeA = "%s_sideA" % levelCrossing.id
                 nodeB = "%s_sideB" % levelCrossing.id
-                fnod.write('    <node id="%s" x="%s" y="%s"/>\n' % (nodeA, rotVec1[0], rotVec1[1]))
-                fnod.write('    <node id="%s" x="%s" y="%s"/>\n' % (nodeB, rotVec2[0], rotVec2[1]))
+                fnod.write('    <node id="%s" x="%.9g" y="%.9g"/>\n' % (nodeA, rotVec1[0], rotVec1[1]))
+                fnod.write('    <node id="%s" x="%.9g" y="%.9g"/>\n' % (nodeB, rotVec2[0], rotVec2[1]))
 
                 if levelCrossing.id in crossingIds:
                     if not hadWarning:
@@ -1145,6 +1158,12 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                         hadWarning = True
                     continue
                 crossingIds.add(levelCrossing.id)
+                try:
+                    roadWidth = float(levelCrossing.getAttributeSecure("roadWidth", ""))
+                    if math.isfinite(roadWidth) and roadWidth > 0:
+                        crossingWidths[levelCrossing.id] = roadWidth / 2
+                except ValueError:
+                    pass
 
             # additional info as poi
             coord = getCoordinate(levelCrossing, options.scale, useGeo, trackOffset, vis, posCoords)
@@ -1161,7 +1180,6 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # merge duplicates
     prev = None
     mergedSplits = []
-    mergedCrossings = dict()
     for split in splits:
         if prev is None or prev[0] != split[0]:
             mergedSplits.append(list(split) + [[split[1]]])
@@ -1182,11 +1200,6 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 print("Ignoring secondary type 'type=\"%s\"' for split on edge '%s' at '%s'"
                       " with type 'type=\"%s\"'" %
                       (split[2], track.id, split[0], curType), file=sys.stderr)
-            if prev[1] in crossingIds or prev[1] in mergedCrossings:
-                mergedCrossings[newID] = prev[1]
-            elif split[1] in crossingIds:
-                mergedCrossings[newID] = split[1]
-
         prev = split
 
     # ensure merged splits are found later
@@ -1203,16 +1216,17 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     splits = [(pos, sId, nodeType, ids) for pos, sId, nodeType, ids in mergedSplits]
 
     # add roads or the rail_crossing will be removed as "invalid" (after merge)
-    for _, sId, _, _ in splits:
-        if sId in mergedCrossings or sId in crossingIds:
-            origId = mergedCrossings.get(sId, sId)
+    for _, sId, _, ids in splits:
+        origId = next((i for i in ids if i in crossingIds), None)
+        if origId is not None:
             roadNodes = ("%s_sideA" % origId, "%s_sideB" % origId)
             if useGeo:
                 crossingRoadNodes[sId] = roadNodes
+            width = crossingWidths.get(origId)
             for side, node in zip(("A", "B"), roadNodes):
                 edgeID = "%s_road%s" % (sId, side)
-                crossingEdges.append(CrossingEdge((edgeID, sId, node, "passenger", "right")))
-                crossingEdges.append(CrossingEdge(("-" + edgeID, node, sId, "passenger", "right")))
+                crossingEdges.append(CrossingEdge((edgeID, sId, node, "passenger", "right", width)))
+                crossingEdges.append(CrossingEdge(("-" + edgeID, node, sId, "passenger", "right", width)))
 
     return splits, splitNames
 
@@ -1267,17 +1281,40 @@ def setCrossingRoadElevations(nodeFile, elevations):
         os.replace(corrected, nodeFile)
 
 
+def getTrackVis(element):
+    for child in element.getChildList():
+        if child.name == "trackVis":
+            yield child
+        else:
+            yield from getTrackVis(child)
+
+
 def parseTrackVis(options):
     nodePositions = dict()
     trackElementIDs = dict()
+    visualizations = []
+    selected = None
     for infile in options.infile:
-        for tr in parse(infile, 'trackVis', ignoreXmlns=True):
-            te = []
-            for tev in tr.trackElementVis:
-                te.append(tev.ref)
-                pos = tev.position[0]
-                nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
-            trackElementIDs[tr.ref] = te
+        for visualization in parse(infile, 'infrastructureVisualization', ignoreXmlns=True):
+            visualizations.append(visualization.id or "(no id)")
+            if selected is None and (options.visualization is None or visualization.id == options.visualization):
+                selected = visualization
+    if options.visualization is not None and selected is None:
+        print("Error: infrastructure visualization '%s' not found. Available IDs: %s." %
+              (options.visualization, ", ".join(visualizations) or "(none)"), file=sys.stderr)
+        sys.exit(1)
+    if options.visualization is None and len(visualizations) > 1:
+        print("Warning: multiple infrastructure visualizations available: %s; using '%s'." %
+              (", ".join(visualizations), visualizations[0]), file=sys.stderr)
+    tracks = (getTrackVis(selected) if selected is not None else
+              (tr for infile in options.infile for tr in parse(infile, 'trackVis', ignoreXmlns=True)))
+    for tr in tracks:
+        te = []
+        for tev in tr.trackElementVis or []:
+            te.append(tev.ref)
+            pos = tev.position[0]
+            nodePositions[tev.ref] = (options.scale * float(pos.x), options.scale * float(pos.y))
+        trackElementIDs[tr.ref] = te
     if not nodePositions:
         return None, None
     else:
@@ -1436,11 +1473,42 @@ def getTrackEquipment(track):
         ocs = track.ocsElements[0]
         for group, kind in (("trainDetectionElements", "trainDetector"),
                             ("trainDetectionElements", "trackCircuitBorder"),
-                            ("balises", "balise"), ("derailers", "derailer")):
+                            ("balises", "balise"), ("derailers", "derailer"),
+                            ("stopPosts", "stopPost")):
             collection = getattr(ocs, group)
             if collection:
                 for element in getattr(collection[0], kind) or []:
                     yield kind, element
+
+
+def writeTunnelEdges(fedg, track, startOffset, length, upPieces, downPieces, removedEdges):
+    tunnels = []
+    for kind, tunnel in getTrackEquipment(track):
+        if kind != "tunnel" or not tunnel.id:
+            continue
+        try:
+            pos = float(tunnel.pos)
+            tunnelLength = float(tunnel.length or 0)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(tunnelLength) or tunnelLength <= 0:
+            continue
+        end = pos - tunnelLength if tunnel.dir == "down" else pos + tunnelLength
+        start, end = sorted((pos - startOffset, end - startOffset))
+        tunnels.append((start, end, tunnel.id))
+
+    for pieces, reverse in ((upPieces, False), (downPieces, True)):
+        for i, (start, edgeID) in enumerate(pieces):
+            if edgeID in removedEdges:
+                continue
+            end = pieces[i + 1][0] if i + 1 < len(pieces) else length
+            if reverse:
+                start, end = length - end, length - start
+            ids = [tunnelID for a, b, tunnelID in tunnels if a < end and b > start]
+            if ids:
+                fedg.write('    <edge id=%s>\n' % quoteattr(edgeID))
+                writeParam(fedg, "tunnel", " ".join(ids))
+                fedg.write('    </edge>\n')
 
 
 def offsetTrackEquipment(coord, pos, posCoords, direction, useGeo):
@@ -1492,8 +1560,21 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
                 section = (first,) + coords[bisect_right(positions, start):bisect_left(positions, end)] + (last,)
                 if any(coord != first for coord in section):
                     shape = ' '.join(map(writeCoord, section))
-                    fpoi.write('    <poly %s shape="%s" geo="%s" %s fill="false"%s/>\n'
+                    fpoi.write('    <poly %s shape="%s" geo="%s" %s fill="false"%s'
                                % (attrs, shape, str(useGeo).lower(), markerStyle(kind, polygon=True), name))
+                    params = [(key.rsplit("}", 1)[-1], value)
+                              for key, (_, value) in zip(element._original_fields, element.getAttributes())
+                              if key.rsplit("}", 1)[-1] == "crossSection"
+                              or key.rsplit("}", 1)[-1].startswith("resistanceFactor")]
+                    params += [("resistanceFactors", factors.toXML().strip())
+                               for factors in element.resistanceFactors or []]
+                    if params:
+                        fpoi.write('>\n')
+                        for key, value in params:
+                            writeParam(fpoi, key, value)
+                        fpoi.write('    </poly>\n')
+                    else:
+                        fpoi.write('/>\n')
                     continue
 
         coord = interpolateTrackPosition(pos, positions, coords)
@@ -1501,15 +1582,21 @@ def writeTrackEquipment(fpoi, track, posCoords, poiAttrs, useGeo, vis, posScale)
             coord = getLonLat(element.geoCoord[0])
         elif vis is not None:
             coord = vis.get(element.id, coord)
-        directional = kind in ("balise", "trackCircuitBorder", "derailer")
+        directional = kind in ("balise", "trackCircuitBorder", "derailer", "stopPost")
         if directional:
             coord = offsetTrackEquipment(coord, pos, posCoords, element.dir, useGeo)
         writeDirParam = directional and element.dir
+        trainLength = getattr(element, "trainLength", None) if kind == "stopPost" else None
+        writeTrainLength = trainLength is not None
+        hasParams = writeDirParam or writeTrainLength
         fpoi.write('    <poi %s %s="%s" %s="%s" %s%s%s\n' %
                    (attrs, poiAttrs[0], coord[0], poiAttrs[1], coord[1], markerStyle(kind), name,
-                    ">" if writeDirParam else "/>"))
+                    ">" if hasParams else "/>"))
         if writeDirParam:
             writeParam(fpoi, "dir", element.dir or "unknown")
+        if writeTrainLength:
+            writeParam(fpoi, "trainLength", trainLength)
+        if hasParams:
             fpoi.write('    </poi>\n')
 
 
@@ -1525,7 +1612,10 @@ def writePlatforms(edges, fnod, track, posCoords, useGeo, posScale, options):
             length = float(platform.length) if platform.length is not None else options.stopLength
         except (TypeError, ValueError):
             continue
-        if not math.isfinite(pos) or not math.isfinite(length) or length <= 0 or not positions[0] <= pos <= positions[-1]:
+        if any((not math.isfinite(pos),
+                not math.isfinite(length),
+                length <= 0,
+                not positions[0] <= pos <= positions[-1])):
             continue
         end = pos + (-length if platform.dir == "down" else length) * posScale
         start, end = max(min(pos, end), positions[0]), min(max(pos, end), positions[-1])
@@ -1725,7 +1815,7 @@ def main(options):
         nodeNamePriorities = dict()
         allSplits = dict()  # sId -> coord
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
-        needsRoadElevations = False
+        elevatedSplits = set()
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -1737,6 +1827,7 @@ def main(options):
         trackEdges = defaultdict(set)  # trackID -> split edge IDs
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
+        tunnelEdges = StringIO()
 
         def setNodeName(nodeID, name, priority):
             if name and priority > nodeNamePriorities.get(nodeID, -1):
@@ -1903,9 +1994,8 @@ def main(options):
                     splits, splitNames = findSplits(options, track, posCoords, crossingEdges, fpoi, fnod,
                                                     useGeo, trackOffset, poiAttrs, crossingIDs, vis, signalDir,
                                                     speedChanges, splitIdOf, elementNames, crossingRoadNodes)
-                    if useGeo and not needsRoadElevations and any(
-                            sId in crossingRoadNodes for _, sId, _, _ in splits):
-                        needsRoadElevations = any(len(coord) == 3 and coord[2] != 0 for coord in shape)
+                    if useGeo and splits and any(len(coord) == 3 and coord[2] != 0 for coord in shape):
+                        elevatedSplits.update(sId for _, sId, _, _ in splits)
                     if mileageChanges:
                         splitIDs = {pos: ids for pos, _, _, ids in splits}
                         for pos, change in mileageChanges.items():
@@ -2066,6 +2156,8 @@ def main(options):
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
 
+                writeTunnelEdges(tunnelEdges, track, startOffset, length,
+                                 upPieces if writeUp else [], downPieces if writeDown else [], removedEdges)
                 for pieces in (upPieces if writeUp else [], downPieces if writeDown else []):
                     trackEdges[track.id].update(edgeID for _, edgeID in pieces if edgeID not in removedEdges)
 
@@ -2220,12 +2312,12 @@ def main(options):
                 coord = allSplits.get(nodeID, coord)
                 if coord is None:
                     continue
-            shape = ' z="%s"' % coord[2] if len(coord) == 3 else ''
+            shape = ' z="%.9g"' % coord[2] if len(coord) == 3 else ''
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
-                shape = ' shape="%s,%s %s,%s"' % (*coord, *coord)
+                shape = ' shape="%s %s"' % (writeCoord(coord), writeCoord(coord))
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
-            fnod.write('    <node id="%s" x="%s" y="%s"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
+            fnod.write('    <node id="%s" x="%.9g" y="%.9g"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
 
         writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
                                  midCons, splitIdOf, splitEdges, blocked, crossingThrough,
@@ -2295,8 +2387,8 @@ def main(options):
         # abstract network (no real coordinates): do not limit speed on turning connections
         args += ["--junctions.limit-turn-speed", "-1"]
 
-    if needsRoadElevations:
-        # Measure the projected rail splits before exposing the synthetic road grades.
+    if not elevatedSplits.isdisjoint(crossingRoadNodes):
+        # A crossing can share a split with another track that supplies its elevation.
         withoutRoads = [prefix + crossing + "_road" + side
                         for crossing in crossingRoadNodes for side in ("A", "B") for prefix in ("", "-")]
         with TemporaryDirectory() as tmpDir:
@@ -2314,6 +2406,13 @@ def main(options):
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
+    if tunnelEdges.getvalue():
+        tunnelFile = options.basename + ".tunnel.edg.xml"
+        with sumolib.openz(tunnelFile, 'w') as f:
+            sumolib.writeXMLHeader(f, root="edges", rootAttrs=None, options=options)
+            f.write(tunnelEdges.getvalue())
+            f.write("</edges>\n")
+        args2 += ["-e", tunnelFile]
     if removedEdges:
         # edges created by splits can only be removed after loading the network
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]

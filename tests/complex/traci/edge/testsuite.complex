@@ -22,3 +22,6 @@ permissions_internal_lane
 
 # see #5827
 adaptTraveltime_reset
+
+# the source and sink edges of a TAZ have no junctions
+taz_junctions
