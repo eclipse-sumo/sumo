@@ -1,0 +1,3 @@
+Warning: Person 'p0' entered crossing lane ':M_c0_0' without registering approach, time=1.80
+Warning: Vehicle 'v' performs emergency braking on lane 'EM_1' with decel=9.00, wished=4.50, severity=1.00, time=5.30.
+Warning: Could not map position 0.00,3.30 onto lane ':M_w0_0' (fromLane=':M_c0_0' toLane='ME_0') for person 'p0' time=8.30.
