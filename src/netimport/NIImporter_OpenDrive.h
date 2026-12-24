@@ -396,6 +396,8 @@ protected:
         /// @brief average width of removed inside lanes
         double discardedInnerWidthLeft;
         double discardedInnerWidthRight;
+        /// @brief whether this section is smoothed into a long junction
+        bool isTransition;
     };
 
 
@@ -758,6 +760,17 @@ protected:
 
 
     static std::pair<NBEdge*, NBEdge*> retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane);
+
+    static double computeWidthAt(const OpenDriveLane& lane, double ds, bool atEnd);
+
+    static void splitWidthTransitions(OpenDriveEdge* e, const NBTypeCont& tc, double minDist);
+
+    static void markWidthTransitions(OpenDriveEdge* e, const NBTypeCont& tc,
+                                     const PositionVector& geomWithOffset, double cF);
+
+    static void addTransitionConnections(NBEdge* fromEdge, NBEdge* toEdge,
+                                         const std::vector<OpenDriveLaneSection>& sections,
+                                         int prevIdx, int nextIdx, OpenDriveXMLTag dir);
 
     static void splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist);
 

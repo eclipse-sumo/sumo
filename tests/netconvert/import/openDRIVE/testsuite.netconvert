@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# use long junctions to smooth out changing lane widths (ticket #9045)
+ticket9045
