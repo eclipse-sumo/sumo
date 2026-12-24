@@ -74,3 +74,6 @@ motorway
 # setting a mingap factor
 mingapfactor
 bugs
+
+# only emergency vehicles with a bluelight device blink (#5650)
+signals

@@ -1,0 +1,9 @@
+<routes>
+    <vType id="siren" vClass="emergency">
+        <param key="has.bluelight.device" value="true"/>
+    </vType>
+    <vType id="silent" vClass="emergency"/>
+    <route id="r0" edges="1si 3o"/>
+    <vehicle id="with_device" type="siren" route="r0" depart="0"/>
+    <vehicle id="without_device" type="silent" route="r0" depart="0" departPos="100"/>
+</routes>
