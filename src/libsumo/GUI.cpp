@@ -19,6 +19,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+#include <filesystem>
+#include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsCont.h>
@@ -29,6 +32,7 @@
 #include <utils/gui/settings/GUICompleteSchemeStorage.h>
 #include <utils/gui/windows/GUIPerspectiveChanger.h>
 #include <utils/gui/events/GUIEvent_AddView.h>
+#include <utils/gui/events/GUIEvent_ChangeDecal.h>
 #include <utils/gui/events/GUIEvent_CloseView.h>
 #include <utils/xml/XMLSubSys.h>
 #include <gui/GUIApplicationWindow.h>
@@ -179,6 +183,73 @@ GUI::removeView(const std::string& viewID) {
     }
     // sonar thinks here is a memory leak but the GUIApplicationWindow does the clean up
 }  // NOSONAR
+
+
+namespace {
+
+void
+queueDecalChange(const std::string& viewID, const GUISUMOAbstractView::Decal& decal,
+                 GUIEvent_ChangeDecal::Operation operation) {
+    if (viewID.empty() || decal.id.empty()) {
+        throw TraCIException("Decal changes require nonempty view and decal IDs.");
+    }
+    try {
+        GUIMainWindow::getInstance()->sendBlockingEvent(new GUIEvent_ChangeDecal(viewID, decal, operation));
+    } catch (const ProcessError&) {
+        throw TraCIException("GUI is not running, command not implemented in command line sumo");
+    }
+}
+
+}
+
+
+void
+GUI::setDecal(const std::string& viewID, const std::string& decalID, const std::string& filename,
+              double x, double y, double width, double height, double layer, double rotation) {
+    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(width) || !std::isfinite(height)
+            || !std::isfinite(layer) || !std::isfinite(rotation) || width <= 0 || height <= 0) {
+        throw TraCIException("The decal coordinates, layer and rotation must be finite and its size must be positive.");
+    }
+    std::error_code error;
+    try {
+        if (!std::filesystem::is_regular_file(std::filesystem::u8path(filename), error) ||
+                !FileHelpers::isReadable(filename)) {
+            throw TraCIException("Decal image '" + filename + "' cannot be read.");
+        }
+    } catch (const std::filesystem::filesystem_error&) {
+        throw TraCIException("The decal image path is invalid.");
+    }
+    GUISUMOAbstractView::Decal decal;
+    decal.id = decalID;
+    decal.filename = filename;
+    decal.centerX = x;
+    decal.centerY = y;
+    decal.width = width;
+    decal.height = height;
+    decal.layer = layer;
+    decal.rot = rotation;
+    queueDecalChange(viewID, decal, GUIEvent_ChangeDecal::Operation::SET);
+}
+
+
+void
+GUI::removeDecal(const std::string& viewID, const std::string& decalID) {
+    GUISUMOAbstractView::Decal decal;
+    decal.id = decalID;
+    queueDecalChange(viewID, decal, GUIEvent_ChangeDecal::Operation::REMOVE);
+}
+
+
+void
+GUI::setDecalLayer(const std::string& viewID, const std::string& decalID, double layer) {
+    if (!std::isfinite(layer)) {
+        throw TraCIException("The decal layer must be finite.");
+    }
+    GUISUMOAbstractView::Decal decal;
+    decal.id = decalID;
+    decal.layer = layer;
+    queueDecalChange(viewID, decal, GUIEvent_ChangeDecal::Operation::LAYER);
+}
 
 
 void

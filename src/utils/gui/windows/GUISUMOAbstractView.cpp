@@ -249,10 +249,11 @@ GUISUMOAbstractView::addDecals(const std::vector<Decal>& decals) {
     for (const auto& d : decals) {
         bool found = false;
         for (const auto& existing : myDecals) {
-            if (existing.filename == d.filename &&
-                    existing.centerX == d.centerX &&
-                    existing.centerY == d.centerY &&
-                    existing.centerZ == d.centerZ) {
+            const bool samePosition = existing.filename == d.filename &&
+                                      existing.centerX == d.centerX &&
+                                      existing.centerY == d.centerY &&
+                                      existing.centerZ == d.centerZ;
+            if (d.id.empty() ? (existing.id.empty() && samePosition) : existing.id == d.id) {
                 found = true;
                 break;
             }
@@ -262,6 +263,63 @@ GUISUMOAbstractView::addDecals(const std::vector<Decal>& decals) {
             myDecals.back().initialised = false;
         }
     }
+}
+
+
+void
+GUISUMOAbstractView::setDecal(const Decal& decal) {
+    FXMutexLock lock(myDecalsLockMutex);
+    const auto existing = std::find_if(myDecals.begin(), myDecals.end(), [&decal](const Decal& item) {
+        return item.id == decal.id;
+    });
+    if (existing == myDecals.end()) {
+        myDecals.push_back(decal);
+    } else {
+        if (existing->glID > 0) {
+            queueTextureDelete(static_cast<unsigned int>(existing->glID));
+        }
+        *existing = decal;
+    }
+}
+
+
+bool
+GUISUMOAbstractView::removeDecal(const std::string& id) {
+    FXMutexLock lock(myDecalsLockMutex);
+    const auto existing = std::find_if(myDecals.begin(), myDecals.end(), [&id](const Decal& item) {
+        return item.id == id;
+    });
+    if (existing == myDecals.end()) {
+        return false;
+    }
+    if (existing->glID > 0) {
+        queueTextureDelete(static_cast<unsigned int>(existing->glID));
+    }
+    myDecals.erase(existing);
+    return true;
+}
+
+
+bool
+GUISUMOAbstractView::setDecalLayer(const std::string& id, double layer) {
+    FXMutexLock lock(myDecalsLockMutex);
+    const auto existing = std::find_if(myDecals.begin(), myDecals.end(), [&id](const Decal& item) {
+        return item.id == id;
+    });
+    if (existing == myDecals.end()) {
+        return false;
+    }
+    existing->layer = layer;
+    return true;
+}
+
+
+void
+GUISUMOAbstractView::refreshDecals() {
+    if (myGUIDialogViewSettings != nullptr) {
+        myGUIDialogViewSettings->refreshDecals();
+    }
+    update();
 }
 
 

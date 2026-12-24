@@ -119,6 +119,36 @@ GUI::removeView(const std::string& viewID) {
 
 
 void
+GUI::setDecal(const std::string& viewID, const std::string& decalID, const std::string& filename,
+              double x, double y, double width, double height, double layer, double rotation) {
+    tcpip::Storage content;
+    StoHelp::writeCompound(content, 8);
+    StoHelp::writeTypedString(content, decalID);
+    StoHelp::writeTypedString(content, filename);
+    for (double value : {x, y, width, height, layer, rotation}) {
+        StoHelp::writeTypedDouble(content, value);
+    }
+    Dom::set(libsumo::VAR_VIEW_DECAL, viewID, &content);
+}
+
+
+void
+GUI::removeDecal(const std::string& viewID, const std::string& decalID) {
+    Dom::setString(libsumo::VAR_VIEW_DECAL_REMOVE, viewID, decalID);
+}
+
+
+void
+GUI::setDecalLayer(const std::string& viewID, const std::string& decalID, double layer) {
+    tcpip::Storage content;
+    StoHelp::writeCompound(content, 2);
+    StoHelp::writeTypedString(content, decalID);
+    StoHelp::writeTypedDouble(content, layer);
+    Dom::set(libsumo::VAR_VIEW_DECAL_LAYER, viewID, &content);
+}
+
+
+void
 GUI::setBoundary(const std::string& viewID, double xmin, double ymin, double xmax, double ymax) {
     tcpip::Storage content;
     content.writeUnsignedByte(libsumo::TYPE_POLYGON);
