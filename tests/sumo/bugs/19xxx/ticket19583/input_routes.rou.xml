@@ -1,0 +1,16 @@
+<routes>
+    <vType id="car" sigma="0"/>
+    <vType id="slow" accel="1" sigma="0"/>
+
+    <!-- Only short_0 continues. A's rear still occupies :J_0_1 across B's left turn. -->
+    <vehicle id="A" type="car" depart="0" departLane="1" departPos="last" departSpeed="0">
+        <route edges="short south"/>
+    </vehicle>
+    <vehicle id="B" type="car" depart="0" departPos="-10" departSpeed="0">
+        <route edges="west turn"/>
+    </vehicle>
+    <!-- C delays A's first lane change just long enough for B to enter J. -->
+    <vehicle id="C" type="slow" depart="0" departPos="0" departSpeed="0">
+        <route edges="south"/>
+    </vehicle>
+</routes>

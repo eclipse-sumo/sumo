@@ -21,7 +21,7 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNEUndoList.h>
 #include <utils/gui/div/GUIDesigns.h>
-#include <utils/foxtools/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 
 #include "GNEUndoListDialog.h"
 

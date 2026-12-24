@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <map>
 #include <memory>
+#include <utility>
 #include <utils/common/ToString.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/router/DijkstraRouter.h>
@@ -47,9 +48,10 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/StdDefs.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSPModel.h>
@@ -1025,7 +1027,6 @@ MSVehicle::MSVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     myHaveStoppedFor(nullptr),
     myInfluencer(nullptr) {
     myCFVariables = type->getCarFollowModel().createVehicleVariables();
-    myNextDriveItem = myLFLinkLanes.begin();
 }
 
 
@@ -1110,7 +1111,7 @@ MSVehicle::hasValidRouteStart(std::string& msg) {
                 return false;
             }
         }
-        if (myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
+        if (!MSGlobals::gLowerDepartSpeed && myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
             msg = "Departure speed for vehicle '" + getID() + "' is too high for the vehicle type '" + myType->getID() + "'.";
             myRouteValidity |= ROUTE_START_INVALID_LANE;
             return false;
@@ -1242,7 +1243,10 @@ MSVehicle::getSlope() const {
             centerPos += centerLane->getLength();
             furtherIndex++;
         }
-        return centerLane->getShape().slopeDegreeAtOffset(centerLane->interpolateLanePosToGeometryPos(centerPos));
+        return centerLane->getSlopeAtPosition(centerPos);
+    }
+    if (const auto slope = myLane->getEdge().getGradeSlope()) {
+        return *slope;
     }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
@@ -2189,8 +2193,6 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
             std::cout << STEPS2TIME(t) << " vehicle '" << getID() << "' skips action." << std::endl;
         }
 #endif
-        // During non-action passed drive items still need to be removed
-        // @todo rather work with updating myCurrentDriveItem (refs #3714)
         removePassedDriveItems();
         return;
     } else {
@@ -2218,7 +2220,7 @@ MSVehicle::planMove(const SUMOTime t, const MSLeaderInfo& ahead, const double le
         }
 #endif
         checkRewindLinkLanes(lengthsInFront, myLFLinkLanes);
-        myNextDriveItem = myLFLinkLanes.begin();
+        myNextDriveItem = 0;
         // ideally would only do this with the call inside planMoveInternal - but that needs a const method
         //   so this is a kludge here - nuisance as it adds an extra check in a busy loop
         if (MSGlobals::gModelParkingManoeuver) {
@@ -2288,10 +2290,20 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     double laneMaxV = myLane->getVehicleMaxSpeed(this, maxVD);
     const double vMinComfortable = cfModel.minNextSpeed(getSpeed(), this);
     double lateralShift = 0;
+    const bool considerSpeedLimit = myInfluencer == nullptr || myInfluencer->considerSpeedLimit();
     if (isRail()) {
-        // speed limits must hold for the whole length of the train
-        for (MSLane* l : myFurtherLanes) {
+        // Speed limits must hold for the whole length of the train.
+        const bool checkCoveredLinks = considerSpeedLimit && MSNet::getInstance()->hasCustomLinkSpeeds();
+        const MSLane* next = myLane;
+        for (const MSLane* l : myFurtherLanes) {
             laneMaxV = MIN2(laneMaxV, l->getVehicleMaxSpeed(this, maxVD));
+            if (checkCoveredLinks) {
+                const MSLink* coveredLink = l->getLinkTo(next);
+                if (coveredLink != nullptr && coveredLink->getCustomSpeed() >= 0.) {
+                    laneMaxV = MIN2(laneMaxV, coveredLink->getCustomSpeed() * getChosenSpeedFactor());
+                }
+                next = l;
+            }
 #ifdef DEBUG_PLAN_MOVE
             if (DEBUG_COND) {
                 std::cout << "   laneMaxV=" << laneMaxV << " lane=" << l->getID() << "\n";
@@ -2301,7 +2313,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
     }
     //  speed limits are not emergencies (e.g. when the limit changes suddenly due to TraCI or a variableSpeedSignal)
     laneMaxV = MAX2(laneMaxV, vMinComfortable);
-    if (myInfluencer && !myInfluencer->considerSpeedLimit()) {
+    if (!considerSpeedLimit) {
         laneMaxV = std::numeric_limits<double>::max();
     }
     // v is the initial maximum velocity of this vehicle in this step
@@ -2801,6 +2813,14 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                 break;
             }
         }
+        double linkMaxV = std::numeric_limits<double>::max();
+        const double customSpeed = (*link)->getCustomSpeed();
+        if (considerSpeedLimit && customSpeed >= 0.) {
+            linkMaxV = customSpeed * getChosenSpeedFactor();
+            const double approachSpeed = cfModel.freeSpeed(this, getSpeed(), seen, linkMaxV);
+            v = MIN2(v, MAX2(approachSpeed, vMinComfortable - NUMERICAL_EPS));
+            vLinkPass = MIN2(vLinkPass, linkMaxV);
+        }
         lateralShift += (*link)->getLateralShift();
         const bool yellowOrRed = (*link)->haveRed() || (*link)->haveYellow();
         // We distinguish 3 cases when determining the point at which a vehicle stops:
@@ -3070,8 +3090,9 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         // estimate leave speed for passing time computation
         // l=linkLength, a=accel, t=continuousTime, v=vLeave
         // l=v*t + 0.5*a*t^2, solve for t and multiply with a, then add v
-        const double estimatedLeaveSpeed = MIN2((*link)->getViaLaneOrLane()->getVehicleMaxSpeed(this, maxVD),
-                                                getCarFollowModel().estimateSpeedAfterDistance((*link)->getLength(), arrivalSpeed, getVehicleType().getCarFollowModel().getMaxAccel()));
+        const double maxLeaveSpeed = MIN2((*link)->getViaLaneOrLane()->getVehicleMaxSpeed(this, maxVD), linkMaxV);
+        const double estimatedLeaveSpeed = MIN2(maxLeaveSpeed, cfModel.estimateSpeedAfterDistance(
+                                                   (*link)->getLength(), arrivalSpeed, cfModel.getMaxAccel()));
         lfLinks.push_back(DriveProcessItem(*link, v, vLinkWait, setRequest,
                                            arrivalTime, arrivalSpeed,
                                            arrivalSpeedBraking,
@@ -3094,7 +3115,7 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         // get the following lane
         lane = (*link)->getViaLaneOrLane();
         laneMaxV = lane->getVehicleMaxSpeed(this, maxVD);
-        if (myInfluencer && !myInfluencer->considerSpeedLimit()) {
+        if (!considerSpeedLimit) {
             laneMaxV = std::numeric_limits<double>::max();
         }
         // the link was passed
@@ -4088,20 +4109,22 @@ MSVehicle::removePassedDriveItems() {
             }
         }
         std::cout << "\n    myNextDriveItem: ";
-        if (myLFLinkLanes.size() != 0) {
-            if (myNextDriveItem->myLink == 0) {
-                std::cout << "\n    Stop at distance " << myNextDriveItem->myDistance;
+        if (myNextDriveItem < myLFLinkLanes.size()) {
+            const auto& next = myLFLinkLanes[myNextDriveItem];
+            if (next.myLink == 0) {
+                std::cout << "\n    Stop at distance " << next.myDistance;
             } else {
-                const MSLane* to = myNextDriveItem->myLink->getViaLaneOrLane();
-                const MSLane* from = myNextDriveItem->myLink->getLaneBefore();
-                std::cout << "\n    Link at distance " << myNextDriveItem->myDistance << ": '"
+                const MSLane* to = next.myLink->getViaLaneOrLane();
+                const MSLane* from = next.myLink->getLaneBefore();
+                std::cout << "\n    Link at distance " << next.myDistance << ": '"
                           << (from == 0 ? "NONE" : from->getID()) << "' -> '" << (to == 0 ? "NONE" : to->getID()) << "'";
             }
         }
         std::cout << std::endl;
     }
 #endif
-    for (auto j = myLFLinkLanes.begin(); j != myNextDriveItem; ++j) {
+    const auto next = myLFLinkLanes.begin() + myNextDriveItem;
+    for (auto j = myLFLinkLanes.begin(); j != next; ++j) {
 #ifdef DEBUG_ACTIONSTEPS
         if (DEBUG_COND) {
             std::cout << "    Removing item: ";
@@ -4120,8 +4143,8 @@ MSVehicle::removePassedDriveItems() {
             j->myLink->removeApproaching(this);
         }
     }
-    myLFLinkLanes.erase(myLFLinkLanes.begin(), myNextDriveItem);
-    myNextDriveItem = myLFLinkLanes.begin();
+    myLFLinkLanes.discardFront(myNextDriveItem);
+    myNextDriveItem = 0;
 }
 
 
@@ -4138,7 +4161,10 @@ MSVehicle::updateDriveItems() {
                     << " request=" << dpi.mySetRequest
                     << "\n";
         }
-        std::cout << " myNextDriveItem's linked lane: " << (myNextDriveItem->myLink == 0 ? "NULL" : myNextDriveItem->myLink->getViaLaneOrLane()->getID()) << std::endl;
+        if (myNextDriveItem < myLFLinkLanes.size()) {
+            const auto& next = myLFLinkLanes[myNextDriveItem];
+            std::cout << " myNextDriveItem's linked lane: " << (next.myLink == nullptr ? "NULL" : next.myLink->getViaLaneOrLane()->getID()) << std::endl;
+        }
     }
 #endif
     if (myLFLinkLanes.size() == 0) {
@@ -4146,8 +4172,7 @@ MSVehicle::updateDriveItems() {
         return;
     }
     const MSLink* nextPlannedLink = nullptr;
-//    auto i = myLFLinkLanes.begin();
-    auto i = myNextDriveItem;
+    auto i = myLFLinkLanes.begin() + myNextDriveItem;
     while (i != myLFLinkLanes.end() && nextPlannedLink == nullptr) {
         nextPlannedLink = i->myLink;
         ++i;
@@ -4195,8 +4220,7 @@ MSVehicle::updateDriveItems() {
     }
 #endif
     // Trace link sequence along current best lanes and transfer drive items to the corresponding links
-//        DriveItemVector::iterator driveItemIt = myLFLinkLanes.begin();
-    DriveItemVector::iterator driveItemIt = myNextDriveItem;
+    auto driveItemIt = myLFLinkLanes.begin() + myNextDriveItem;
     // In the loop below, lane holds the currently considered lane on the vehicles continuation (including internal lanes)
     const MSLane* lane = myLane;
     assert(myLane == parallelLink->getLaneBefore());
@@ -4511,11 +4535,11 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
         if (myCurrEdge != myRoute->end() - 1) {
             MSLane* approachedLane = myLane;
             // move the vehicle forward
-            myNextDriveItem = myLFLinkLanes.begin();
-            while (myNextDriveItem != myLFLinkLanes.end() && approachedLane != nullptr && myState.myPos > approachedLane->getLength()) {
-                const MSLink* link = myNextDriveItem->myLink;
-                const double linkDist = myNextDriveItem->myDistance;
-                ++myNextDriveItem;
+            myNextDriveItem = 0;
+            while (myNextDriveItem < myLFLinkLanes.size() && approachedLane != nullptr && myState.myPos > approachedLane->getLength()) {
+                const auto& next = myLFLinkLanes[myNextDriveItem++];
+                const MSLink* link = next.myLink;
+                const double linkDist = next.myDistance;
                 // check whether the vehicle was allowed to enter lane
                 //  otherwise it is decelerated and we do not need to test for it's
                 //  approach on the following lanes when a lane changing is performed
@@ -4621,10 +4645,10 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                     passedLanes.push_back(approachedLane);
                 }
             }
-            // NOTE: Passed drive items will be erased in the next simstep's planMove()
+            // Passed drive items are unregistered in the next step's planMove().
 
 #ifdef DEBUG_ACTIONSTEPS
-            if (DEBUG_COND && myNextDriveItem != myLFLinkLanes.begin()) {
+            if (DEBUG_COND && myNextDriveItem != 0) {
                 std::cout << "Updated drive items:" << std::endl;
                 for (DriveItemVector::iterator i = myLFLinkLanes.begin(); i != myLFLinkLanes.end(); ++i) {
                     std::cout
@@ -6214,9 +6238,9 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             allowed = (*ce)->allowedLanes(*nextEdge, myType->getVehicleClass());
         }
         const std::vector<MSLane*>& lanes = (*ce)->getLanes();
-        for (std::vector<MSLane*>::const_iterator i = lanes.begin(); i != lanes.end(); ++i) {
-            LaneQ q;
-            MSLane* cl = *i;
+        currentLanes.reserve(lanes.size());
+        for (MSLane* cl : lanes) {
+            LaneQ& q = currentLanes.emplace_back();
             q.lane = cl;
             q.bestContinuations.push_back(cl);
             q.bestLaneOffset = 0;
@@ -6226,7 +6250,6 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             q.allowsContinuation = allowed == nullptr || std::find(allowed->begin(), allowed->end(), cl) != allowed->end();
             q.occupation = 0;
             q.nextOccupation = 0;
-            currentLanes.push_back(q);
         }
         //
         if (nextStopEdge == ce
@@ -6242,7 +6265,6 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
             }
         }
 
-        myBestLanes.push_back(currentLanes);
         ++seen;
         seenLength += currentLanes[0].lane->getLength();
         ++ce;
@@ -6258,6 +6280,7 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
           progress &= (currentLanes.size()!=1||(*ce)->getLanes().size()!=1);
         }
         */
+        myBestLanes.push_back(std::move(currentLanes));
     }
 
     // we are examining the last lane explicitly
@@ -6360,7 +6383,8 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
                     }
                 }
                 if (bestConnectedNext != nullptr && (bestConnectedNext->allowsContinuation || bestConnectedNext->length > 0)) {
-                    copy(bestConnectedNext->bestContinuations.begin(), bestConnectedNext->bestContinuations.end(), back_inserter(j.bestContinuations));
+                    j.bestContinuations.insert(j.bestContinuations.end(), bestConnectedNext->bestContinuations.begin(),
+                                               bestConnectedNext->bestContinuations.end());
                 } else {
                     j.allowsContinuation = false;
                 }
@@ -7903,7 +7927,7 @@ MSVehicle::saveState(OutputDevice& out) {
         if ((stop.parametersSet & STOP_ENDED_SET) == 0) {
             out.writeAttr(SUMO_ATTR_ENDED, time2string(stop.ended));
         }
-        stop.writeParams(out);
+        XMLHelpers::writeParams(out, stop);
         out.closeTag();
     }
     // save upcoming stops
@@ -7911,7 +7935,7 @@ MSVehicle::saveState(OutputDevice& out) {
         stop.write(out);
     }
     // save parameters and device states
-    myParameter->writeParams(out);
+    XMLHelpers::writeParams(out, *myParameter);
     for (MSVehicleDevice* const dev : myDevices) {
         dev->saveState(out);
     }
