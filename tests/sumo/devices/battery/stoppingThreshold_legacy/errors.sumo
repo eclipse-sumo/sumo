@@ -1,0 +1,3 @@
+Warning: Battery device in vehicle 'veh0' still uses old parameter 'stoppingThreshold'. Please update to 'device.battery.stoppingThreshold'.
+Warning: Battery device in vehicle 'veh1' still uses old parameter 'stoppingTreshold'. Please update to 'device.battery.stoppingThreshold'.
+Warning: Battery builder: Vehicle 'battery_veh2' doesn't have a valid value for parameter device.battery.stoppingThreshold (-1.00).

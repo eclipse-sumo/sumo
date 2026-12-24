@@ -1,0 +1,3 @@
+Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid device.battery.capacity (-100.00).
+Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid device.battery.maximumChargeRate (-1.00).
+Warning: Trying to set into the battery device of vehicle 'battery_ev' an invalid device.battery.stoppingThreshold (-1.00).

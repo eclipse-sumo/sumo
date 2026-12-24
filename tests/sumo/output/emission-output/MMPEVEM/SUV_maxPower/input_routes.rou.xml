@@ -1,0 +1,4 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r1" edges="CE"/>
+    <vehicle id="SUV" depart="0" departSpeed="25" speedFactor="2.5" route="r1" type="SUV"/>
+</routes>
