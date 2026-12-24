@@ -17,4 +17,14 @@
             <route edges="1si" probability="1"/>
         </routeDistribution>
     </vehicle>
+    <flow id="short" begin="130" end="140" period="20">
+        <routeDistribution>
+            <route edges="1si" probability="1"/>
+        </routeDistribution>
+    </flow>
+    <flow id="long" begin="150" end="300" period="110">
+        <routeDistribution>
+            <route edges="1si" probability="1"/>
+        </routeDistribution>
+    </flow>
 </routes>

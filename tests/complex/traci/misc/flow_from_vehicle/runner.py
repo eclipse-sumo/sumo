@@ -22,8 +22,8 @@ if "SUMO_HOME" in os.environ:
 import sumolib  # noqa
 import traci  # noqa
 
-# the flow must not depend on data which is deleted together with the template vehicle
-VEHICLES = ["modified", "typed", "dotted.id", "distributed"]
+# the flow must not depend on data which is deleted together with the template vehicle or its flow
+VEHICLES = ["modified", "typed", "dotted.id", "distributed", "short.0", "long.0"]
 
 traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-r", "input_routes.rou.xml",
              "--no-step-log", "--no-duration-log"])
@@ -45,5 +45,6 @@ try:
         if vehID in ("modified", "typed"):
             for typeID, pos in sorted(set([departPos[v] for v in flow])):
                 print("  type '%s' departPos %.0f" % (typeID, pos))
+    print("flow 'long' inserted %s vehicles" % len([v for v in departPos if v in ("long.0", "long.1")]))
 finally:
     traci.close()

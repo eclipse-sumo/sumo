@@ -6,3 +6,6 @@ flow 'typed' inserted 3 vehicles
   type 't1' departPos 100
 flow 'dotted.id' inserted 3 vehicles
 flow 'distributed' inserted 2 vehicles
+flow 'short.0' inserted 2 vehicles
+flow 'long.0' inserted 2 vehicles
+flow 'long' inserted 2 vehicles
