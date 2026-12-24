@@ -228,6 +228,7 @@ public:
     static const int AVOID_INTERSECTING_LEFT_TURNS;
     static const int SCURVE_IGNORE;
     static const int INDIRECT_LEFT;
+    static const int HOBBY_CURVE;
 
 public:
     /**@brief Constructor
@@ -657,10 +658,11 @@ public:
                                       bool isTurnaround, double extrapolateBeg, double extrapolateEnd,
                                       NBNode* recordError = 0, int shapeFlag = 0) const;
     /// @brief get bezier control points
+    /// @param[in] hobbyScale if > 0, the control points are computed with Hobby's formula (handle scale) instead of the legacy rules
     static PositionVector bezierControlPoints(const PositionVector& begShape, const PositionVector& endShape,
             bool isTurnaround, double extrapolateBeg, double extrapolateEnd,
             bool& ok, NBNode* recordError = 0, double straightThresh = DEG2RAD(5),
-            int shapeFlag = 0);
+            int shapeFlag = 0, double hobbyScale = 0);
 
     /// @brief compute shape of indirect left turn
     PositionVector indirectLeftShape(const PositionVector& begShape, const PositionVector& endShape, int numPoints) const;

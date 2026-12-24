@@ -17,4 +17,5 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <!-- Shapes -->
     <poi id="POI_1" x="30.00" y="10.00" color="white" layer="0.00" imgFile="paris.ico" width="5.00" height="5.00"/>
     <poi id="POI_2" x="30.00" y="20.00" color="white" layer="0.00" imgFile="berlin_icon.ico" width="5.00" height="5.00"/>
+    <poi id="POI_3" x="30.00" y="30.00" color="red" layer="0.00" imgFile="berlin_icon.ico" width="5.00" height="5.00"/>
 </additional>
