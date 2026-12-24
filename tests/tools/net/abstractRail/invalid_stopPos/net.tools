@@ -346,7 +346,7 @@
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="backward"/>
     </junction>
-    <junction id="10994707156" type="rail_signal" x="1693.51" y="1301.20" incLanes="26030949#3_0 -26030949#4_0" intLanes="" shape="1692.31,1300.14 1692.21,1300.27 1692.16,1300.34 1694.81,1302.13">
+    <junction id="10994707156" type="rail_signal" x="1693.51" y="1301.20" incLanes="26030949#3_0 -26030949#4_0" intLanes="" shape="1694.81,1302.13 1692.31,1300.14 1692.21,1300.27 1692.16,1300.34">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
         <param key="railway:signal:direction" value="forward"/>

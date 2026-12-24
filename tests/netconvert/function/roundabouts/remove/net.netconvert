@@ -99,7 +99,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="17199" type="dead_end" x="32.32" y="161.93" incLanes="-9887_0" intLanes="" shape="32.28,161.96 29.99,164.20 34.65,159.67"/>
     <junction id="17200" type="dead_end" x="75.82" y="205.61" incLanes="-9889_0" intLanes="" shape="75.86,205.57 78.18,203.37 73.47,207.84"/>
     <junction id="gneJ0" type="dead_end" x="203.32" y="276.41" incLanes="gneE4_0" intLanes="" shape="203.32,276.41 201.37,273.87 205.27,278.95"/>
-    <junction id="gneJ1" type="dead_end" x="192.07" y="332.06" incLanes="gneE6_0" intLanes="" shape="194.47,329.94 189.67,334.18 192.07,332.06"/>
+    <junction id="gneJ1" type="dead_end" x="192.07" y="332.06" incLanes="gneE6_0" intLanes="" shape="192.07,332.06 194.47,329.94 189.67,334.18"/>
     <junction id="gneJ2" type="dead_end" x="257.04" y="235.24" incLanes="gneE3_0" intLanes="" shape="257.04,235.24 258.99,237.78 255.09,232.70"/>
     <junction id="gneJ3" type="dead_end" x="214.58" y="357.47" incLanes="gneE5_0" intLanes="" shape="214.58,357.47 212.18,359.59 216.98,355.35"/>
 

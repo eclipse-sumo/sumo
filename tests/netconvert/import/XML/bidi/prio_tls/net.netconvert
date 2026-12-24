@@ -211,13 +211,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rrrrryyyyrrrrryyyyy"/>
     </tlLogic>
 
-    <junction id="10" type="priority" x="212.39" y="0.00" incLanes="0_0 0_1" intLanes=":10_0_0" shape="212.39,-0.00 216.54,3.13 208.24,-3.13 212.39,0.00">
+    <junction id="10" type="priority" x="212.39" y="0.00" incLanes="0_0 0_1" intLanes=":10_0_0" shape="212.39,-0.00 216.54,3.13 208.24,-3.13">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="11" type="priority" x="143.04" y="223.11" incLanes="1_0 1_1 1_2" intLanes=":11_0_0" shape="143.83,221.72 139.20,229.90 146.88,216.32 142.25,224.50">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="12" type="priority" x="61.55" y="226.12" incLanes="7_0 7_1" intLanes=":12_0_0" shape="61.55,226.12 57.04,223.54 66.06,228.70 61.55,226.12">
+    <junction id="12" type="priority" x="61.55" y="226.12" incLanes="7_0 7_1" intLanes=":12_0_0" shape="61.55,226.12 57.04,223.54 66.06,228.70">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="13" type="priority" x="0.81" y="141.79" incLanes="6_0 6_1 6_2" intLanes=":13_0_0" shape="0.00,143.17 4.74,135.05 -3.12,148.53 1.62,140.41">

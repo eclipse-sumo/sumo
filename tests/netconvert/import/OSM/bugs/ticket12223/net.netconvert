@@ -496,7 +496,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="3895729380" type="priority" x="96.71" y="0.00" incLanes="-93203448_0 -93203448_1" intLanes="" shape="103.84,-2.33 89.58,2.33 96.71,0.00">
+    <junction id="3895729380" type="priority" x="96.71" y="0.00" incLanes="-93203448_0 -93203448_1" intLanes="" shape="96.71,0.00 103.84,-2.33 89.58,2.33">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="597395969" type="priority" x="97.28" y="1.74" incLanes="-176072020#0_0 -176072020#0_1 93203448_0 93203448_1 46733382#1_0" intLanes="" shape="91.93,5.70 103.93,1.86 103.48,-3.43 89.22,1.24 88.24,3.04 88.74,4.98">

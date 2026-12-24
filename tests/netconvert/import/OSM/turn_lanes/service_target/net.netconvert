@@ -192,7 +192,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="11336470539" type="priority" x="0.00" y="223.22" incLanes="110364720#2_0" intLanes="" shape="0.00,223.22 -0.44,221.27 0.44,225.17">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="11637492666" type="priority" x="245.80" y="19.90" incLanes="664457856#1_0" intLanes="" shape="245.80,19.90 251.50,16.99 242.95,21.35 245.80,19.90">
+    <junction id="11637492666" type="priority" x="245.80" y="19.90" incLanes="664457856#1_0" intLanes="" shape="245.80,19.90 251.50,16.99 242.95,21.35">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="1260544205" type="priority" x="369.93" y="0.00" incLanes="-110364720#0_0" intLanes="" shape="369.93,-0.00 370.95,1.72 368.91,-1.72">
@@ -222,7 +222,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="2925157581" type="priority" x="314.94" y="21.21" incLanes="288968955#1_0" intLanes="" shape="314.94,21.21 319.27,29.78 313.50,18.35 314.94,21.21">
+    <junction id="2925157581" type="priority" x="314.94" y="21.21" incLanes="288968955#1_0" intLanes="" shape="314.94,21.21 319.27,29.78 313.50,18.35">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="2925157582" type="priority" x="220.74" y="68.03" incLanes="-288968953#0_0" intLanes="" shape="220.74,68.03 216.47,59.43 222.16,70.90">
@@ -250,7 +250,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="12" response="00000000000000" foes="00011110000110"/>
         <request index="13" response="00000001110000" foes="00011001111110"/>
     </junction>
-    <junction id="325224009" type="priority" x="227.49" y="229.37" incLanes="-29151276#0_0" intLanes="" shape="227.49,229.37 224.38,228.61 230.60,230.13 227.49,229.37">
+    <junction id="325224009" type="priority" x="227.49" y="229.37" incLanes="-29151276#0_0" intLanes="" shape="227.49,229.37 224.38,228.61 230.60,230.13">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="7096121256" type="traffic_light" x="268.26" y="63.01" incLanes="-29151276#1_0 29151276#0_0" intLanes="" shape="271.33,61.96 265.02,63.00 271.32,64.08 271.44,63.30 271.46,63.02 271.44,62.74 271.40,62.40">

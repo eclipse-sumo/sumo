@@ -87,19 +87,19 @@
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0010" foes="0010"/>
     </junction>
-    <junction id="J5" type="rail_signal" x="382.21" y="10.16" incLanes="-E5_0 E4_0" intLanes="" shape="383.51,9.13 383.00,8.78 382.80,8.68 382.60,8.61 382.34,8.57 381.99,8.52 381.59,11.70">
+    <junction id="J5" type="rail_signal" x="382.21" y="10.16" incLanes="-E5_0 E4_0" intLanes="" shape="381.59,11.70 383.51,9.13 383.00,8.78 382.80,8.68 382.60,8.61 382.34,8.57 381.99,8.52">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="J5b" type="priority" x="375.54" y="17.63" incLanes="-E5b_0 E4b_0" intLanes="" shape="376.80,16.58 376.38,16.28 376.23,16.19 376.06,16.12 375.85,16.06 375.56,15.99 374.84,19.11">
+    <junction id="J5b" type="priority" x="375.54" y="17.63" incLanes="-E5b_0 E4b_0" intLanes="" shape="374.84,19.11 376.80,16.58 376.38,16.28 376.23,16.19 376.06,16.12 375.85,16.06 375.56,15.99">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="J6" type="priority" x="467.41" y="73.70" incLanes="-E6_0 E5_0" intLanes="" shape="468.98,73.24 468.72,72.79 468.62,72.65 468.49,72.52 468.32,72.39 468.09,72.21 466.17,74.77">
+    <junction id="J6" type="priority" x="467.41" y="73.70" incLanes="-E6_0 E5_0" intLanes="" shape="466.17,74.77 468.98,73.24 468.72,72.79 468.62,72.65 468.49,72.52 468.32,72.39 468.09,72.21">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="J6b" type="rail_signal" x="457.56" y="81.24" incLanes="-E6b_0 E5b_0" intLanes="" shape="459.01,80.52 458.80,80.23 458.72,80.14 458.63,80.05 458.51,79.95 458.35,79.83 456.39,82.36">
+    <junction id="J6b" type="rail_signal" x="457.56" y="81.24" incLanes="-E6b_0 E5b_0" intLanes="" shape="456.39,82.36 459.01,80.52 458.80,80.23 458.72,80.14 458.63,80.05 458.51,79.95 458.35,79.83">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

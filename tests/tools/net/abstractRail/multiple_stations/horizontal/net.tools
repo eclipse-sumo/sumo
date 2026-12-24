@@ -1351,7 +1351,7 @@
     <junction id="10707518654" type="rail_signal" x="1617.82" y="160.00" incLanes="124449286#4_0" intLanes="" shape="1617.82,161.60 1617.82,158.40 1617.82,161.60">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="10707518655" type="rail_signal" x="1613.99" y="120.00" incLanes="254033615#1_0 -33142145#0_0" intLanes="" shape="1614.65,118.40 1613.81,118.50 1613.42,118.63 1613.06,118.82 1612.71,119.05 1612.39,119.34 1614.65,121.60">
+    <junction id="10707518655" type="rail_signal" x="1613.99" y="120.00" incLanes="254033615#1_0 -33142145#0_0" intLanes="" shape="1614.65,121.60 1614.65,118.40 1613.81,118.50 1613.42,118.63 1613.06,118.82 1612.71,119.05 1612.39,119.34">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

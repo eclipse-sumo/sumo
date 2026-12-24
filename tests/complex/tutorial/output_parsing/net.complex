@@ -48,7 +48,7 @@
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="bottom-right" type="priority" x="1250.00" y="0.00" incLanes="bottom_0 bottom_1" intLanes="" shape="1256.40,0.00 1255.69,-3.56 1254.80,-4.80 1253.56,-5.69 1251.96,-6.22 1250.00,-6.40 1250.00,0.00">
+    <junction id="bottom-right" type="priority" x="1250.00" y="0.00" incLanes="bottom_0 bottom_1" intLanes="" shape="1250.00,0.00 1256.40,0.00 1255.69,-3.56 1254.80,-4.80 1253.56,-5.69 1251.96,-6.22 1250.00,-6.40">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

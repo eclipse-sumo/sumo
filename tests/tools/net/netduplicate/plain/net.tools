@@ -154,7 +154,7 @@
     <junction id="A__endleft" type="priority" x="3500.00" y="1000.00" incLanes="A__left_0" intLanes=":A__endleft_0_0" shape="3500.00,996.57 3496.80,996.57 3496.58,999.76 3498.48,999.51 3499.14,999.08 3499.62,998.45 3499.90,997.61">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="A__endright" type="priority" x="3500.00" y="0.00" incLanes="A__right_0" intLanes=":A__endright_0_0" shape="3503.20,0.00 3502.84,-1.78 3502.40,-2.40 3501.78,-2.84 3500.98,-3.11 3500.00,-3.20 3500.00,0.00">
+    <junction id="A__endright" type="priority" x="3500.00" y="0.00" incLanes="A__right_0" intLanes=":A__endright_0_0" shape="3500.00,0.00 3503.20,0.00 3502.84,-1.78 3502.40,-2.40 3501.78,-2.84 3500.98,-3.11 3500.00,-3.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="B__absBeg" type="dead_end" x="0.00" y="2500.00" incLanes="" intLanes="" shape="0.00,2500.00 0.00,2496.80"/>
@@ -178,7 +178,7 @@
     <junction id="B__endleft" type="priority" x="1500.00" y="3000.00" incLanes="B__left_0" intLanes=":B__endleft_0_0" shape="1500.00,2996.57 1496.80,2996.57 1496.58,2999.76 1498.48,2999.51 1499.14,2999.08 1499.62,2998.45 1499.90,2997.61">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="B__endright" type="priority" x="1500.00" y="2000.00" incLanes="B__right_0" intLanes=":B__endright_0_0" shape="1503.20,2000.00 1502.84,1998.22 1502.40,1997.60 1501.78,1997.16 1500.98,1996.89 1500.00,1996.80 1500.00,2000.00">
+    <junction id="B__endright" type="priority" x="1500.00" y="2000.00" incLanes="B__right_0" intLanes=":B__endright_0_0" shape="1500.00,2000.00 1503.20,2000.00 1502.84,1998.22 1502.40,1997.60 1501.78,1997.16 1500.98,1996.89 1500.00,1996.80">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

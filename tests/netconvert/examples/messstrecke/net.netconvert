@@ -353,7 +353,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="AltglienickerSinkEnd" type="dead_end" x="1908.47" y="0.00" incLanes="AltglienickerSinkS_0" intLanes="" shape="1911.67,0.00 1905.27,0.00 1908.47,0.00"/>
+    <junction id="AltglienickerSinkEnd" type="dead_end" x="1908.47" y="0.00" incLanes="AltglienickerSinkS_0" intLanes="" shape="1908.47,0.00 1911.67,0.00 1905.27,0.00"/>
     <junction id="EinsteinEnd" type="priority" x="294.91" y="300.00" incLanes="EinsteinSinkS_0 EinsteinN_0" intLanes=":EinsteinEnd_0_0 :EinsteinEnd_1_0" shape="291.71,300.00 298.11,300.00 291.71,300.00">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
@@ -439,7 +439,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="VolmerSinkEnd" type="dead_end" x="1584.75" y="400.00" incLanes="VolmerSinkN_0" intLanes="" shape="1581.55,400.00 1587.95,400.00 1584.75,400.00"/>
+    <junction id="VolmerSinkEnd" type="dead_end" x="1584.75" y="400.00" incLanes="VolmerSinkN_0" intLanes="" shape="1584.75,400.00 1581.55,400.00 1587.95,400.00"/>
 
     <junction id=":ErnstRuskaAltglienicker_8_0" type="internal" x="1913.64" y="200.91" incLanes=":ErnstRuskaAltglienicker_2_0 ErnstRuska4O_0 ErnstRuska4O_1" intLanes=":ErnstRuskaAltglienicker_4_0 :ErnstRuskaAltglienicker_5_0 :ErnstRuskaAltglienicker_6_0 :ErnstRuskaAltglienicker_6_1"/>
     <junction id=":ErnstRuskaEinstein_8_0" type="internal" x="291.56" y="199.12" incLanes=":ErnstRuskaEinstein_7_0 ErnstRuska2W_0 ErnstRuska2W_1" intLanes=":ErnstRuskaEinstein_1_0 :ErnstRuskaEinstein_2_0 :ErnstRuskaEinstein_3_0 :ErnstRuskaEinstein_3_1"/>

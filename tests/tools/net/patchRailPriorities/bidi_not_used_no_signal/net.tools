@@ -168,7 +168,7 @@
         <request index="1" response="01" foes="01"/>
     </junction>
     <junction id="J16c" type="dead_end" x="1500.00" y="50.00" incLanes="E15c_0" intLanes="" shape="1500.00,48.40 1500.00,51.60"/>
-    <junction id="J17" type="priority" x="1300.00" y="-50.00" incLanes="E13b_0" intLanes="" shape="1300.38,-51.60 1299.83,-51.59 1299.63,-51.55 1299.45,-51.50 1299.23,-51.40 1298.95,-51.26 1300.38,-48.40">
+    <junction id="J17" type="priority" x="1300.00" y="-50.00" incLanes="E13b_0" intLanes="" shape="1300.38,-48.40 1300.38,-51.60 1299.83,-51.59 1299.63,-51.55 1299.45,-51.50 1299.23,-51.40 1298.95,-51.26">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="J18" type="priority" x="1400.00" y="-50.00" incLanes="E14b_0" intLanes="" shape="1399.62,-48.40 1401.05,-51.26 1400.55,-51.50 1400.37,-51.55 1400.17,-51.59 1399.94,-51.60 1399.62,-51.60">
@@ -192,7 +192,7 @@
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>
-    <junction id="J5b" type="priority" x="400.00" y="-50.00" incLanes="E4b_0" intLanes="" shape="400.38,-51.60 399.83,-51.59 399.63,-51.55 399.45,-51.50 399.23,-51.40 398.95,-51.26 400.38,-48.40">
+    <junction id="J5b" type="priority" x="400.00" y="-50.00" incLanes="E4b_0" intLanes="" shape="400.38,-48.40 400.38,-51.60 399.83,-51.59 399.63,-51.55 399.45,-51.50 399.23,-51.40 398.95,-51.26">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="J6" type="priority" x="500.00" y="0.00" incLanes="E5_0" intLanes="" shape="506.69,5.13 508.12,2.27 508.28,1.60 508.28,-1.60 498.12,-1.60 498.12,1.60 501.48,2.06 502.59,2.59 503.66,3.30 504.94,4.15">

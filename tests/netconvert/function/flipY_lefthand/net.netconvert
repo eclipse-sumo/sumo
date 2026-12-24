@@ -197,7 +197,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="gneE8_2" index="2" speed="13.89" length="25.28" shape="12.31,24.36 9.31,23.09 4.97,19.75 1.71,15.34 -0.32,10.29 -0.46,9.15"/>
     </edge>
 
-    <junction id="gneJ0" type="priority" x="-50.00" y="-0.00" incLanes="-gneE0_0 -gneE0_1" intLanes=":gneJ0_0_0" shape="-50.00,-9.60 -50.00,6.40 -50.00,0.00">
+    <junction id="gneJ0" type="priority" x="-50.00" y="-0.00" incLanes="-gneE0_0 -gneE0_1" intLanes=":gneJ0_0_0" shape="-50.00,0.00 -50.00,-9.60 -50.00,6.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ1" type="priority" x="0.00" y="-0.00" incLanes="gneE8_0 gneE8_1 gneE8_2 gneE0_0 gneE0_1 gneE0_2" intLanes=":gneJ1_0_0 :gneJ1_1_0 :gneJ1_8_0 :gneJ1_3_0 :gneJ1_3_1 :gneJ1_5_0 :gneJ1_5_1 :gneJ1_5_2" shape="-8.40,10.14 1.12,8.95 0.45,4.33 -0.10,0.82 -0.36,-2.10 -0.16,-4.96 0.68,-8.27 2.33,-12.57 -7.80,-13.28 -9.03,-11.24 -9.79,-10.52 -10.65,-10.01 -11.60,-9.70 -12.64,-9.60 -12.64,6.40 -10.50,6.82 -9.70,7.34 -9.08,8.06 -8.65,9.00">
@@ -219,7 +219,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="5" response="0000000" foes="0000010" cont="0"/>
         <request index="6" response="0000000" foes="0000000" cont="0"/>
     </junction>
-    <junction id="gneJ3" type="priority" x="100.00" y="-0.00" incLanes="gneE1_0 gneE1_1" intLanes=":gneJ3_0_0" shape="100.00,6.40 100.00,-6.40 100.00,0.00">
+    <junction id="gneJ3" type="priority" x="100.00" y="-0.00" incLanes="gneE1_0 gneE1_1" intLanes=":gneJ3_0_0" shape="100.00,0.00 100.00,6.40 100.00,-6.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="gneJ4" type="priority" x="25.00" y="-75.00" incLanes="-gneE2_0 -gneE2_1" intLanes=":gneJ4_0_0" shape="25.00,-75.00 34.60,-75.00 18.60,-75.00">
