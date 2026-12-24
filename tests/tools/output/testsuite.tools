@@ -20,6 +20,7 @@ generateMeanDataDefinitions
 traceExporter
 vehrouteDiff
 tripinfoDiff
+tripinfoDiff_save_template
 
 # difference of tripinfo output with personInfo elements
 tripinfoDiff_persons

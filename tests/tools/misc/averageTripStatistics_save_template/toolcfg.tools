@@ -1,0 +1,6 @@
+<configuration>
+    <num-runs value="10" type="int" help="repeat simulation INT times" category="processing"/>
+    <seed value="42" type="int" help="initial seed for generation random seeds" category="random"/>
+    <sumo value="None" type="string" help="override sumo binary" category="processing"/>
+    <config value="None" type="sumoconfig_file" help="sumo config file" category="input" required="true" positional="true"/>
+</configuration>

@@ -12,3 +12,6 @@ xml_out_interval
 
 # aggregated tripinfos by type and time
 xml_out_interval_arrival
+
+# categorize the tool's options
+save_template

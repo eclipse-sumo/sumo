@@ -9,3 +9,6 @@ routeLength
 
 # write xml output
 xml_out
+
+# categorize the tool's options
+save_template

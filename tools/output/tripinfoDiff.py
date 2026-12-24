@@ -33,14 +33,14 @@ from sumolib.options import ArgumentParser  # noqa
 
 def get_options(args=None):
     argParser = ArgumentParser()
-    argParser.add_argument("orig", help="the first tripinfo file")
-    argParser.add_argument("new", help="the second tripinfo file")
-    argParser.add_argument("output", help="the output file")
-    argParser.add_argument("--filter-ids", dest="filterIDs",
+    argParser.add_argument("orig", category="input", help="the first tripinfo file")
+    argParser.add_argument("new", category="input", help="the second tripinfo file")
+    argParser.add_argument("output", category="output", help="the output file")
+    argParser.add_argument("--filter-ids", dest="filterIDs", category="processing",
                            help="only use trip ids with the given substring")
-    argParser.add_argument("--persons", action="store_true",
+    argParser.add_argument("--persons", action="store_true", category="processing",
                            default=False, help="compute personinfo differences")
-    argParser.add_argument("--histogram-scale", type=float, dest="histScale",
+    argParser.add_argument("--histogram-scale", type=float, dest="histScale", category="processing",
                            help="compute data histogram with the FLOAT granularity")
     options = argParser.parse_args(args=args)
     options.useHist = options.histScale is not None
