@@ -1,8 +1,7 @@
-Error: On processing option '--ignore-route-errors.discard':
- No option with the name 'ignore-route-errors.discard' exists.
-Error: On processing option '--max-depart-delay.invalid':
- No option with the name 'max-depart-delay.invalid' exists.
-Error: The parameter '20' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).
+Warning: Vehicle 'disconnected' has no valid route. No connection between edge 'beg' and edge 'end'.
+Warning: Vehicle 'departEdge' is not allowed to depart on any lane of edge 'beg'.
+Warning: Vehicle 'viaEdge' is not allowed on any lane of via edge 'beg'.
+Warning: No connection between edge 'end' and edge 'beg' found.
+Warning: No route for vehicle 'noRoute' found.
+Warning: No connection between edge 'middle' and edge 'left' found.
+Warning: Vehicle 'unreachableStop' has no valid route from edge 'middle' to stop edge 'left'.

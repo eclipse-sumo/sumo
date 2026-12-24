@@ -1,17 +1,9 @@
-Error: On processing option '--ignore-route-errors.discard':
- No option with the name 'ignore-route-errors.discard' exists.
-Error: Could not parse commandline options.
-Quitting (on error).
-Traceback (most recent call last):
-  File "tests/complex/traci/vehicle/add/invalidRoute/runner.py", line 51, in <module>
-    traci.route.add("valid", ["SC", "CN"])
-  File "tools/traci/_route.py", line 43, in add
-    self._setCmd(tc.ADD, routeID, "l", edges)
-  File "tools/traci/domain.py", line 187, in _setCmd
-    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
-  File "tools/traci/connection.py", line 235, in _sendCmd
-    return self._sendExact()
-           ^^^^^^^^^^^^^^^^^
-  File "tools/traci/connection.py", line 139, in _sendExact
-    raise FatalTraCIError("Connection closed by SUMO.")
-traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+Warning: Invalid route replacement for vehicle 'changedRoute'. No connection between edge 'SC' and edge 'WC'.
+Error: Answered with error to command 0xc4: Vehicle 'closed' has no valid route (Vehicle 'closed' is not allowed to depart on any lane of edge 'WC'.). 
+Error: Answered with error to command 0xc4: Vehicle 'disconnected' has no valid route (No connection between edge 'SC' and edge 'WC'.). 
+Warning: Vehicle 'changedRoute' has no valid route. No connection between edge 'SC' and edge 'WC'.
+Warning: Vehicle 'closedLater' has no valid route. No connection between edge 'CW' and edge 'WC'.
+Warning: Invalid route replacement for vehicle 'changedRoute'. No connection between edge 'SC' and edge 'WC'.
+Error: Answered with error to command 0xc4: Route replacement failed for vehicle 'changedRoute' (No connection between edge 'SC' and edge 'WC'.).
+Error: Answered with error to command 0xc4: Vehicle 'closed' is not allowed to depart on any lane of edge 'WC'.
+Error: Answered with error to command 0xc4: Vehicle 'disconnected' has no valid route. No connection between edge 'SC' and edge 'WC'.

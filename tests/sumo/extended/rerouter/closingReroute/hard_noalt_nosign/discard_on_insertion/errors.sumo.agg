@@ -1,0 +1,4 @@
+Warning: The option 'ignore-route-errors.discard' implies 'ignore-route-errors'.
+Warning: 1 total messages of type: No connection between edge '%' and edge '%' found.
+Warning: 1 total messages of type: No route for vehicle '%' found.
+Warning: 1 total messages of type: Vehicle '%' has no valid route. %

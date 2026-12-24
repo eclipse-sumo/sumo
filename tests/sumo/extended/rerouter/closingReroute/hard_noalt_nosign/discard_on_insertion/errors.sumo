@@ -1,4 +1,4 @@
-Error: On processing option '--ignore-route-errors.discard':
- No option with the name 'ignore-route-errors.discard' exists.
-Error: Could not parse commandline options.
-Quitting (on error).
+Warning: The option 'ignore-route-errors.discard' implies 'ignore-route-errors'.
+Warning: No connection between edge 'beg' and edge 'end2' found.
+Warning: No route for vehicle 'opened' found.
+Warning: Vehicle 'closed' has no valid route. No connection between edge 'middle2' and edge 'end'.
