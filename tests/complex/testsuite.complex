@@ -26,6 +26,9 @@ tutorial
 # state saving and loading
 state
 
+# Check the concurrent runner budget for workflow approval
+workflow_approval_capacity
+
 # emission tools, especially emissionDrivingCycleemissions
 emissions
 
