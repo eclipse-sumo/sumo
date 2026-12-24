@@ -50,3 +50,6 @@ swapped_edges
 
 # see #15103
 angled_merge
+
+# Disjoint tram connections at a joined junction, see #18108
+short_edge_order
