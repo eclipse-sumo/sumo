@@ -703,8 +703,13 @@ def parseDataIntervals(parseFun, fnames, begin, end, allRoutes, attr, options,
     result = []
     if attr is None or attr == "None":
         return result
+
+    def overlapsRequestedInterval(node):
+        return getOverlap(begin, end, parseTime(node.get('begin')), parseTime(node.get('end'))) > 0
+
+    intervalFilter = None if isRatio or warn or getattr(options, 'singleInterval', True) else overlapsRequestedInterval
     for fname in fnames:
-        for interval in sumolib.xml.parse(fname, 'interval', heterogeneous=True):
+        for interval in sumolib.xml.parse(fname, 'interval', heterogeneous=True, element_filter=intervalFilter):
             iBegin = parseTime(interval.begin)
             iEnd = parseTime(interval.end)
             overlap = 1 if isRatio else getOverlap(begin, end, iBegin, iEnd)
