@@ -281,11 +281,12 @@ void
 GUIDanielPerspectiveChanger::setViewport(double zoom,
         double xPos, double yPos) {
     const double zoomFactor = zoom / 50; // /100 to normalize, *2 because growth is added on both sides
-    const Boundary origViewport = patchedViewPort(myOrigViewport);
+    // keep the aspect ratio of the network bounds (not of the current canvas) so that the
+    // stored viewport stays valid when the canvas is resized after loading
     myViewPort = Boundary();
     myViewPort.add(Position(xPos, yPos));
-    myViewPort.growHeight(origViewport.getHeight() / zoomFactor);
-    myViewPort.growWidth(origViewport.getWidth() / zoomFactor);
+    myViewPort.growHeight(myOrigViewport.getHeight() / zoomFactor);
+    myViewPort.growWidth(myOrigViewport.getWidth() / zoomFactor);
     myCallback.update();
 }
 

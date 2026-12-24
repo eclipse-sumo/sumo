@@ -46,7 +46,7 @@ For tests selected by `complex.libsumo`, drive the simulation through `traci.sta
 
 Existing test and code coverage is limited, so passing current suites alone does not confirm that modified code paths are exercised. Check the [daily LCOV coverage report](https://sumo.dlr.de/daily/lcov/html/) to verify whether touched code is covered and identify gaps that need targeted tests.
 
-Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows.
+Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows. When the newly added tests behave as desired, run all tests for that application locally to check for regressions before pushing.
 
 Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation tests), `./runToolTests.sh` (Python tools), `./runNeteditInternalTests.sh` (netedit), `--gui` as first argument to run with GUI. Extract a single test without texttest with `python tools/extractTest.py <path/to/test>`. Key CMake options: `ENABLE_NETEDIT`, `ENABLE_PYTHON_BINDINGS`, `ENABLE_GTEST`, `ENABLE_FOX`; `SUMO_HOME` must point to the repo root.
 
