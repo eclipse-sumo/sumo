@@ -1,0 +1,6 @@
+<edges>
+    <edge id="fromType" from="1" to="0" type="primary"/>
+    <edge id="override" from="0" to="2" type="primary">
+        <param key="sampleWeight" value="3"/>
+    </edge>
+</edges>

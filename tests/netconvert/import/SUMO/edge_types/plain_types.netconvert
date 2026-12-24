@@ -50,6 +50,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <types version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/types_file.xsd">
-    <type id="b" priority="2" numLanes="2" speed="11.11"/>
+    <type id="b" priority="2" numLanes="2" speed="11.11">
+        <param key="sampleWeight" value="9"/>
+    </type>
 
 </types>

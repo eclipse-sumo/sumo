@@ -51,6 +51,7 @@ void
 NIXMLTypesHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
     switch (element) {
         case SUMO_TAG_TYPE: {
+            myCurrentType = nullptr;
             bool ok = true;
             // get the id, report a warning if not given or empty...
             myCurrentTypeID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
@@ -86,8 +87,8 @@ NIXMLTypesHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
                     WRITE_ERRORF(TL("Invalid lane spread type '%'. Using default 'right'"), spreadTypeS);
                 }
                 // insert edgeType in container
-                myTypeCont.insertEdgeType(myCurrentTypeID, numLanes, speed, priority, permissions, spreadType, width,
-                                          oneway, sidewalkWidth, bikeLaneWidth, widthResolution, maxWidth, minWidth);
+                myCurrentType = myTypeCont.insertEdgeType(myCurrentTypeID, numLanes, speed, priority, permissions, spreadType, width,
+                                oneway, sidewalkWidth, bikeLaneWidth, widthResolution, maxWidth, minWidth);
                 // check if mark edgeType as discard
                 if (discard) {
                     myTypeCont.markEdgeTypeAsToDiscard(myCurrentTypeID);
@@ -106,6 +107,7 @@ NIXMLTypesHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             break;
         }
         case SUMO_TAG_LANETYPE: {
+            myInLaneType = true;
             bool ok = true;
             // use id of last inserted edge
             const char* const edgeTypeId = myCurrentTypeID.c_str();
@@ -139,6 +141,18 @@ NIXMLTypesHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             }
             break;
         }
+        case SUMO_TAG_PARAM: {
+            if (getParameterTarget() != nullptr) {
+                bool ok = true;
+                const std::string key = attrs.get<std::string>(SUMO_ATTR_KEY, myCurrentTypeID.c_str(), ok);
+                const OptionsCont& oc = OptionsCont::getOptions();
+                if (ok && !(oc.exists("discard-params") && oc.isInStringVector("discard-params", key))) {
+                    const std::string value = attrs.hasAttribute(SUMO_ATTR_VALUE) ? attrs.getString(SUMO_ATTR_VALUE) : "";
+                    myCurrentType->setParameter(key, value);
+                }
+            }
+            break;
+        }
         case SUMO_TAG_RESTRICTION: {
             bool ok = true;
             const SUMOVehicleClass svc = getVehicleClassID(attrs.get<std::string>(SUMO_ATTR_VCLASS, myCurrentTypeID.c_str(), ok));
@@ -150,6 +164,16 @@ NIXMLTypesHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
         }
         default:
             break;
+    }
+}
+
+
+void
+NIXMLTypesHandler::myEndElement(int element) {
+    if (element == SUMO_TAG_TYPE) {
+        myCurrentType = nullptr;
+    } else if (element == SUMO_TAG_LANETYPE) {
+        myInLaneType = false;
     }
 }
 

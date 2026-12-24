@@ -35,7 +35,7 @@ class GNECreateEdgeFrame;
 // class definitions
 // ===========================================================================
 
-class GNEEdgeType : public GNENetworkElement, public Parameterised, public NBTypeCont::EdgeTypeDefinition {
+class GNEEdgeType : public GNENetworkElement, public NBTypeCont::EdgeTypeDefinition {
 
 public:
     /// @brief GNECreateEdgeFrame need access to setAttribute
