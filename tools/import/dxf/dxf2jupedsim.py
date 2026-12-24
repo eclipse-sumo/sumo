@@ -22,16 +22,13 @@ import sys
 import warnings
 import itertools
 
-import numpy
-import ezdxf
-import pyproj
-from shapely.geometry import Polygon, LineString
-
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], 'tools'))
 import sumolib  # noqa
 
 
 def create_test_dxf(args):
+    import ezdxf
+
     doc = ezdxf.new(dxfversion='R2000')
     msp = doc.modelspace()
     doc.layers.new(name=args.walkable_layer)
@@ -44,6 +41,8 @@ def create_test_dxf(args):
 
 
 def polygon_as_XML_element(polygon, typename, index, color, layer):
+    from shapely.geometry import Polygon, LineString
+
     polygonID = "jps.%s_%s" % (typename[9:], index)
 
     # Round the coordinates.
@@ -83,13 +82,17 @@ def polygon_as_XML_element(polygon, typename, index, color, layer):
 
 
 def generate_circle_vertices(center, radius, nbr_vertices=20):
+    import numpy
+
     angles = numpy.linspace(0., 2.0*numpy.pi, nbr_vertices)
     vertices = [(center[0] + radius*numpy.cos(a), center[1] + radius*numpy.sin(a)) for a in angles]
     return vertices
 
 
 def apply_inverse_projection(vertices, projection):
-    projection = pyproj.Proj(projection)
+    from pyproj import Proj
+
+    projection = Proj(projection)
     return [projection(vertex[0], vertex[1], inverse=True) for vertex in vertices]
 
 
@@ -110,44 +113,50 @@ def main():
                         help="SUMO layer used to render polygons defining walkable areas")
     parser.add_argument("--projection", default="EPSG:32633",
                         help="EPSG code or projection string used to convert back to geocoordinates")
-    args = parser.parse_args()
-    if args.test:
-        create_test_dxf(args)
-        return
-
-    if args.output is None:
-        args.output = args.file[:-3] + "add.xml"
-    dxf = ezdxf.readfile(args.file)
-    with sumolib.openz(args.output, "w") as add:
-        sumolib.xml.writeHeader(add, root="additional", options=args)
-        for entity in dxf.modelspace().query("LWPOLYLINE CIRCLE"):
-            if entity.dxf.dxftype == "CIRCLE":
-                vertices = generate_circle_vertices(list(entity.dxf.center), entity.dxf.radius)
-            else:
-                vertices = list(entity.vertices())
-                if vertices[-1] != vertices[0]:
-                    vertices.append(vertices[0])
-            if args.projection != "none":
-                geoVertices = apply_inverse_projection(vertices, args.projection)
-            else:
-                geoVertices = vertices
-            if entity.dxf.layer == args.walkable_layer:
-                add.write(polygon_as_XML_element(geoVertices, "jupedsim.walkable_area", entity.dxf.handle,
-                                                 args.walkable_color, args.sumo_layer))
-            elif entity.dxf.layer == args.obstacle_layer:
-                add.write(polygon_as_XML_element(geoVertices, "jupedsim.obstacle", entity.dxf.handle,
-                                                 args.obstacle_color, args.sumo_layer+1))
-            else:
-                warnings.warn("Polygon '%s' belonging to unknown layer '%s'." % (entity.dxf.handle, entity.dxf.layer))
-        add.write("</additional>\n")
-
-
-if __name__ == "__main__":
     try:
-        main()
+        args = parser.parse_args()
+
+        # Load the converter after handling template generation.
+        import ezdxf
+
+        try:
+            if args.test:
+                create_test_dxf(args)
+                return
+
+            if args.output is None:
+                args.output = args.file[:-3] + "add.xml"
+            dxf = ezdxf.readfile(args.file)
+            with sumolib.openz(args.output, "w") as add:
+                sumolib.xml.writeHeader(add, root="additional", options=args)
+                for entity in dxf.modelspace().query("LWPOLYLINE CIRCLE"):
+                    if entity.dxf.dxftype == "CIRCLE":
+                        vertices = generate_circle_vertices(list(entity.dxf.center), entity.dxf.radius)
+                    else:
+                        vertices = list(entity.vertices())
+                        if vertices[-1] != vertices[0]:
+                            vertices.append(vertices[0])
+                    if args.projection != "none":
+                        geoVertices = apply_inverse_projection(vertices, args.projection)
+                    else:
+                        geoVertices = vertices
+                    if entity.dxf.layer == args.walkable_layer:
+                        add.write(polygon_as_XML_element(geoVertices, "jupedsim.walkable_area", entity.dxf.handle,
+                                                         args.walkable_color, args.sumo_layer))
+                    elif entity.dxf.layer == args.obstacle_layer:
+                        add.write(polygon_as_XML_element(geoVertices, "jupedsim.obstacle", entity.dxf.handle,
+                                                         args.obstacle_color, args.sumo_layer+1))
+                    else:
+                        warnings.warn("Polygon '%s' belonging to unknown layer '%s'." %
+                                  (entity.dxf.handle, entity.dxf.layer))
+                add.write("</additional>\n")
+        except ezdxf.DXFStructureError as e:
+            print("Invalid or corrupted input DXF file: %s" % e, file=sys.stderr)
+            sys.exit(2)
     except IOError as e:
         print("Input file is not a DXF file or generic I/O error occured: %s" % e, file=sys.stderr)
         sys.exit(1)
-    except ezdxf.DXFStructureError as e:
-        print("Invalid or corrupted input DXF file: %s" % e, file=sys.stderr)
-        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
