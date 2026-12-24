@@ -117,7 +117,6 @@ class PVehicle(object):
         between original and platoon-vTypes. If the original vType is not mapped to any platoon-vtypes,
         the original vType is used for platooning as well
         '''
-        global WARNED_DEFAULT
         # original vType
         origVType = self._vTypes[PlatoonMode.NONE]
         if origVType not in cfg.PLATOON_VTYPES \
@@ -312,8 +311,6 @@ class PVehicle(object):
         and controls to which degree the vehicle is disposed to break harder than
         its preferred decel.
         '''
-        global vTypeParameters
-
         # if target mode already equals the current, no safety check is required
         if targetMode == self._currentPlatoonMode:
             return True

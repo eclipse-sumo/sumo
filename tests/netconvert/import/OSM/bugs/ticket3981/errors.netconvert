@@ -14,7 +14,7 @@ Warning: Converting invalid rail_crossing to priority junction '3474210025'.
 Warning: Shape for junction '2078932912' has distance 44.53 to its given position.
 Warning: The traffic light 'cluster_3548410431_4494632692' does not control any links; it will not be build.
 Warning: Could not build program '0' for traffic light 'cluster_3548410431_4494632692'
-Warning: Speed of straight connection '8091275#0_0->7796753_0' reduced by 11.24 due to turning radius of 21.92 (length=6.09, angle=31.53).
+Warning: Speed of straight connection '8091275#0_0->7796753_0' reduced by 11.27 due to turning radius of 21.80 (length=6.06, angle=31.53).
 Warning: Removing pt stop '1383433664' on non existing edge ''.
 Warning: Removing pt stop '1664524672' on non existing edge ''.
 Warning: Removing pt stop '255559792' on non existing edge ''.

@@ -80,7 +80,7 @@ public:
                           const std::string& routingType,
                           int priority,
                           const std::string& bidi,
-                          double distance);
+                          double distance, double curvature);
 
 
     /** @brief Adds a lane to the current edge
