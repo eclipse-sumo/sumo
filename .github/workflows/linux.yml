@@ -116,6 +116,9 @@ jobs:
 
     - name: Packaging build for test jobs
       if: matrix.build_type == 'full'
+      env:
+        # The output-parsing tutorial generates this dump from the source fixtures.
+        TAR_OPTIONS: --exclude=sumo/docs/tutorial/output_parsing/data/dump.xml
       run: |
         # jupedsim was installed into /usr/local by the dependency script
         find /usr/local \( -type f -o -type l \) -newer jupedsim.marker > jupedsim-files.txt
