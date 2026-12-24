@@ -1,0 +1,4 @@
+--net-file $SUMO_HOME/tests/sumo/pedestrian_model/jupedsim/rerouter/optional/net.net.xml
+--route-files input_routes.rou.xml --additional-files input_additional.add.xml
+--ignore-route-errors --no-step-log --device.fcd.period 10
+--fcd-output fcd.xml --vehroute-output vehroutes.xml
