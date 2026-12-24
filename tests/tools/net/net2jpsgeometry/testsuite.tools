@@ -1,3 +1,6 @@
+# diagnose invalid inputs before writing the DXF export
+invalid_input
+
 # allow conversion of selected junctions
 allow_junctions
 

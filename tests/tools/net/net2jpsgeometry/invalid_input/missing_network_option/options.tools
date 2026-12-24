@@ -1,0 +1,1 @@
+-s input_sel.txt -o output.dxf -a tools/net/net2jpsgeometry.py
