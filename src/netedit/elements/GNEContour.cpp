@@ -446,7 +446,7 @@ GNEContour::drawDottedContour(const GUIVisualizationSettings& s, GUIDottedGeomet
     // Push draw matrix
     GLHelper::pushMatrix();
     // translate to front
-    glTranslated(0, 0, GLO_DOTTEDCONTOUR + extraZOffset);
+    glTranslated(0, 0, (double)GLO_DOTTEDCONTOUR + extraZOffset);
     // draw dotted geometries
     for (const auto& dottedGeometry : *myDottedGeometries) {
         dottedGeometry.drawDottedGeometry(s, type, myDottedGeometryColor, lineWidth, addOffset);

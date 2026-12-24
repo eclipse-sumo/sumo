@@ -19,6 +19,8 @@
 // GUIPolygon and NLHandler)
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementShape.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
@@ -167,7 +169,7 @@ GNEPoly::updateCenteringBoundary(const bool updateGrid) {
     // use shape as boundary
     myAdditionalBoundary = myShape.getBoxBoundary();
     // grow boundary
-    myAdditionalBoundary.grow(5);
+    myAdditionalBoundary.grow(MAX2(5., getLineWidth()));
     // add object into net
     if (updateGrid) {
         myNet->addGLObjectIntoGrid(this);
@@ -217,7 +219,7 @@ GNEPoly::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_IMGFILE, getShapeImgFile());
     }
 
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -357,7 +359,7 @@ GNEPoly::drawGL(const GUIVisualizationSettings& s) const {
             myAdditionalContour.drawDottedContours(s, d, this, s.dottedContourSettings.segmentWidth, true);
         }
         // calculate contour
-        calculateContourPolygons(s, d, getShapeLayer(), polyExaggeration, getFill());
+        calculateContourPolygons(s, d, getShapeLayer(), polyExaggeration, getFill(), getLineWidth());
     }
 }
 
@@ -686,7 +688,7 @@ GNEPoly::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_GEO:
             return canParse<bool>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         case SUMO_ATTR_HEIGHT:
             return canParse<double>(value) && (parse<double>(value) >= 0);
         case GNE_ATTR_CLOSE_SHAPE:
@@ -792,6 +794,7 @@ GNEPoly::setAttribute(SumoXMLAttr key, const std::string& value) {
             break;
         case SUMO_ATTR_LINEWIDTH:
             myLineWidth = parse<double>(value);
+            updateCenteringBoundary(true);
             break;
         case SUMO_ATTR_LAYER:
             if (value.empty()) {
@@ -861,7 +864,7 @@ GNEPoly::drawPolygon(const GUIVisualizationSettings& s, const GUIVisualizationSe
         // set color
         GLHelper::setColor(color);
         // draw geometry (polyline)
-        GUIGeometry::drawGeometry(d, myAdditionalGeometry, s.neteditSizeSettings.polylineWidth * exaggeration);
+        GUIGeometry::drawGeometry(d, myAdditionalGeometry, getLineWidth() * exaggeration);
         // pop matrix
         GLHelper::popMatrix();
     }
@@ -912,6 +915,9 @@ GNEPoly::drawPolygonNameAndType(const GUIVisualizationSettings& s) const {
     const Position& namePos = myAdditionalGeometry.getShape().getPolygonCenter();
     // draw name
     drawName(namePos, s.scale, s.polyName, s.angle);
+    if (s.polyFullName.show(this) && !myAdditionalName.empty()) {
+        GLHelper::drawTextSettings(s.polyFullName, myAdditionalName, namePos, s.scale, s.angle);
+    }
     // check if draw poly type
     if (s.polyType.show(this)) {
         const Position p = namePos + Position(0, -0.6 * s.polyType.size / s.scale);
