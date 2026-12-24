@@ -35,3 +35,9 @@ humanReadableTime
 
 # include statistics on absolute values
 abs
+
+# automatic element detection
+auto_element
+auto_element_fast
+auto_element_nested
+auto_element_nested_fast
