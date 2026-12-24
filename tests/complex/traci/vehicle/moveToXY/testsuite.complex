@@ -85,3 +85,6 @@ opposite_driving
 
 # Validate finite angles and normalize large angles for vehicles and persons
 angle_validation
+
+# Infer moveToXY speed using the active integration method.
+inferred_speed

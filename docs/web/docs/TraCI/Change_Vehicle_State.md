@@ -173,6 +173,8 @@ The vehicle will be removed from its lane and moved to the given position on the
 The vehicle (the center of its front bumper) is moved to the network
 position that best matches the given x,y network coordinates.
 
+SUMO infers the speed at the end of the step from the displacement unless a TraCI speed command overrides it. With the [ballistic integration method](../Simulation/Basic_Definition.md#defining_the_integration_method), this calculation also uses the speed at the start of the step.
+
 The arguments edgeID and lane are optional and can be set to "" and -1 respectively if not known.
 Their use is to resolve ambiguities when there are multiple roads on top of each other (i.e. at bridges) or to provide additional guidance on intersections (where internal edges overlap).
 If the edgeID and lane are given, they are compared against the 'origID'-attribute of the road lanes (which may be set to provide a mapping to some other network such as OpenDRIVE) and if the attribute isn't set against the actual lane id.
