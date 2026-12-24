@@ -55,7 +55,12 @@ ROVehicle::ROVehicle(const SUMOVehicleParameter& pars,
                      const RONet* net, MsgHandler* errorHandler):
     RORoutable(pars, type),
     myRoute(route),
-    myJumpTime(-1) {
+    myJumpTime(-1),
+    myUnwrittenTypeDefaults(type != nullptr && pars.vtypeid != type->id
+                            ? type->defaultVehicleParameters.parametersSet & ~pars.parametersSet : 0) {
+    if (type != nullptr) {
+        getParameterMutable().applyDepartArrivalDefaults(type->defaultVehicleParameters);
+    }
     getParameter().stops.clear();
     const auto firstRoute = route != nullptr ? route->getFirstRoute() : nullptr;
     if (firstRoute != nullptr) {
@@ -309,12 +314,15 @@ ROVehicle::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAltern
     }
     const SumoXMLTag tag = writeFlow ? SUMO_TAG_FLOW : (writeTrip ? SUMO_TAG_TRIP : SUMO_TAG_VEHICLE);
     // write the vehicle (new style, with included routes)
-    if (cloneIndex == 0) {
+    if (cloneIndex == 0 && myUnwrittenTypeDefaults == 0) {
         getParameter().write(os, options, tag);
     } else {
         SUMOVehicleParameter p = getParameter();
+        p.parametersSet &= ~myUnwrittenTypeDefaults;
         // @note id collisions may occur if scale-suffic occurs in other vehicle ids
-        p.id += options.getString("scale-suffix") + toString(cloneIndex);
+        if (cloneIndex != 0) {
+            p.id += options.getString("scale-suffix") + toString(cloneIndex);
+        }
         p.write(os, options, tag);
     }
     // save the route

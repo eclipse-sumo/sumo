@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-02-26T09:25:35.494731+01:00 by Eclipse SUMO netconvert v1_26_0+0334-fe2209085d0
+<!-- generated on 2026-12-23T10:14:49.741845+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,7 +14,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <type-files value="/scr1/sumo/data/typemap/osmNetconvert.typ.xml,input_types.typ.xml"/>
+        <type-files value="/home/micha/sumo/data/typemap/osmNetconvert.typ.xml,input_types.typ.xml"/>
         <osm-files value="osm.xml"/>
     </input>
 
@@ -4344,7 +4344,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="57343487" type="dead_end" x="5015.57" y="1008.54" incLanes="143308542#7_0 143308542#7_1 143308542#7_2" intLanes="" shape="5019.91,1004.12 5013.33,1010.82"/>
-    <junction id="588394574" type="priority" x="3515.87" y="729.70" incLanes="141968844#3_0 141968844#3_1" intLanes="" shape="3514.91,738.48 3520.38,737.99 3520.05,735.87 3519.94,735.09 3520.00,734.36 3520.31,733.57 3520.96,732.64 3514.30,727.20 3512.94,728.41 3512.11,728.86 3511.19,729.20 3510.16,729.44 3509.04,729.57 3513.47,737.72 3514.21,737.48 3514.48,737.54 3514.69,737.73 3514.83,738.04">
+    <junction id="588394574" type="priority" x="3515.87" y="729.70" incLanes="141968844#3_0 141968844#3_1" intLanes="" shape="3514.91,738.48 3520.38,737.99 3520.12,735.77 3520.06,734.93 3520.14,734.17 3520.42,733.43 3520.96,732.64 3514.30,727.20 3512.94,728.41 3512.11,728.86 3511.19,729.20 3510.16,729.44 3509.04,729.57 3513.47,737.72 3514.21,737.48 3514.48,737.54 3514.69,737.73 3514.83,738.04">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

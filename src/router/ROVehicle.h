@@ -162,6 +162,9 @@ private:
     /// @brief Whether this vehicle has any jumps defined
     SUMOTime myJumpTime;
 
+    /// @brief Type defaults used for routing but not written for a retained distribution
+    long long int myUnwrittenTypeDefaults;
+
     /// @brief Accepted route-relative and vehicle-specific stops in input order.
     struct NamedRouteStops {
         StopParVector route;

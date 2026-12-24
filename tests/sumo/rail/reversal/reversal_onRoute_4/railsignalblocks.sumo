@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-10T11:14:26.297435+01:00 by Eclipse SUMO sumo v1_26_0+1071-50994ad4b6b
+<!-- generated on 2026-12-11T14:53:07.007883+01:00 by Eclipse SUMO sumo v1_29_0+0189-698310d1b6c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,6 +27,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -58,13 +60,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="J11_0 J13_0 J15_0 J19_0 J5_0 J7_0"/>
                 <foes driveWays="J0.d0 J1.0 J11.0 J11.1.0 J13.0 J15.0 J15.1 J19.0 J3.0 J5.0 J5.1 J7.0 J9.0"/>
-                <sidings foe="J11.1.0">
+                <sidings foe="J5.1">
                     <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11"/>
                 </sidings>
                 <sidings foe="J13.0">
                     <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11"/>
                 </sidings>
-                <sidings foe="J5.1">
+                <sidings foe="J11.1.0">
                     <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11"/>
                 </sidings>
             </driveWay>
@@ -82,13 +84,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="J13_0 J19_0 J1_1 J5_0 J7_0"/>
                 <foes driveWays="J0.d0 J1.0 J11.0 J11.1.0 J13.0 J15.0.1 J15.1.0 J19.0 J5.0 J5.1 J7.0"/>
-                <sidings foe="J13.0">
+                <sidings foe="J7.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
                 <sidings foe="J5.1">
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
-                <sidings foe="J7.0">
+                <sidings foe="J13.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
             </driveWay>
@@ -111,23 +113,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <sidings foe="J1.0">
                     <siding start="E19" end="E20" length="163.36"/>
                 </sidings>
-                <sidings foe="J13.0">
+                <sidings foe="J5.0">
+                    <siding start="E19" end="E20" length="163.36"/>
+                </sidings>
+                <sidings foe="J7.0">
                     <siding start="E19" end="E20" length="163.36"/>
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
-                <sidings foe="J19.0.0">
+                <sidings foe="J13.0">
                     <siding start="E19" end="E20" length="163.36"/>
-                </sidings>
-                <sidings foe="J5.0">
-                    <siding start="E19" end="E20" length="163.36"/>
+                    <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
                 <sidings foe="J5.1.0">
                     <siding start="E19" end="E20" length="163.36"/>
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
-                <sidings foe="J7.0">
+                <sidings foe="J19.0.0">
                     <siding start="E19" end="E20" length="163.36"/>
-                    <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
             </driveWay>
             <subDriveWay id="J11.1.0" vehicle="" edges="E15">
@@ -150,8 +152,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <sidings foe="J1.0">
                     <siding start="E19" end="E20" length="163.36"/>
                 </sidings>
+                <sidings foe="J7.0">
+                    <siding start="E19" end="E20" length="163.36"/>
+                    <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E20"/>
+                </sidings>
                 <sidings foe="J11.0.1">
                     <siding start="E19" end="E20" length="163.36"/>
+                </sidings>
+                <sidings foe="J5.1.0">
+                    <siding start="E19" end="E20" length="163.36"/>
+                    <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E20"/>
                 </sidings>
                 <sidings foe="J11.1">
                     <siding start="E19" end="E20" length="163.36"/>
@@ -159,14 +169,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 </sidings>
                 <sidings foe="J19.0.0">
                     <siding start="E19" end="E20" length="163.36"/>
-                </sidings>
-                <sidings foe="J5.1.0">
-                    <siding start="E19" end="E20" length="163.36"/>
-                    <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E20"/>
-                </sidings>
-                <sidings foe="J7.0">
-                    <siding start="E19" end="E20" length="163.36"/>
-                    <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E20"/>
                 </sidings>
             </driveWay>
         </link>
@@ -203,10 +205,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="J13_0 J1_1 J5_0 J7_0"/>
                 <foes driveWays="J0.d0 J1.0 J11.0.0 J11.1.0 J13.0 J15.0.4 J15.1 J5.0 J5.1.0 J7.0"/>
-                <sidings foe="J5.1.0">
+                <sidings foe="J7.0">
                     <siding start="-E10" end="-E10" length="144.64"/>
                 </sidings>
-                <sidings foe="J7.0">
+                <sidings foe="J5.1.0">
                     <siding start="-E10" end="-E10" length="144.64"/>
                 </sidings>
             </driveWay>
@@ -227,8 +229,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="J11_0 J13_0 J1_1 J5_0 J7_0"/>
                 <foes driveWays="J0.d0 J1.0 J11.0 J11.1.0 J13.0 J19.0 J5.0 J5.1.0 J7.0"/>
-                <sidings foe="J11.1.0">
+                <sidings foe="J7.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
+                    <siding start="-E10" end="-E10" length="144.64"/>
                 </sidings>
                 <sidings foe="J13.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
@@ -237,9 +240,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                     <siding start="-E17" end="-E17" length="144.64"/>
                     <siding start="-E10" end="-E10" length="144.64"/>
                 </sidings>
-                <sidings foe="J7.0">
+                <sidings foe="J11.1.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
-                    <siding start="-E10" end="-E10" length="144.64"/>
                 </sidings>
             </driveWay>
             <subDriveWay id="J19.0.0" vehicle="" edges="E21 E18 -E18">
@@ -267,10 +269,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="J11_0 J13_0 J19_0 J1_1 J7_0"/>
                 <foes driveWays="J0.d0 J1.0 J11.0 J11.1.0 J13.0 J15.0.0 J15.1 J19.0 J5.0 J5.1 J7.0 J9.0.0"/>
-                <sidings foe="J11.1.0">
+                <sidings foe="J7.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
-                <sidings foe="J7.0">
+                <sidings foe="J11.1.0">
                     <siding start="-E17" end="-E17" length="144.64"/>
                 </sidings>
             </driveWay>
@@ -290,27 +292,27 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <sidings foe="J1.0">
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
-                <sidings foe="J11.0.1">
+                <sidings foe="J7.0">
+                    <siding start="E12" end="E13" length="163.36"/>
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
-                <sidings foe="J11.1.0">
-                    <siding start="E12" end="E13" length="163.36"/>
+                <sidings foe="J11.0.1">
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
                 <sidings foe="J13.0">
                     <siding start="E12" end="E13" length="163.36"/>
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
-                <sidings foe="J15.1.1">
+                <sidings foe="J11.1.0">
                     <siding start="E12" end="E13" length="163.36"/>
+                    <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
                 <sidings foe="J19.0.0">
                     <siding start="E12" end="E13" length="163.36"/>
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
-                <sidings foe="J7.0">
+                <sidings foe="J15.1.1">
                     <siding start="E12" end="E13" length="163.36"/>
-                    <siding start="E19" end="E20" length="163.36" intermediateEnds="E11"/>
                 </sidings>
             </driveWay>
             <subDriveWay id="J5.1.0" vehicle="" edges="E8">
@@ -330,30 +332,30 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <sidings foe="J0.d0">
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
                 </sidings>
+                <sidings foe="J5.0">
+                    <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
+                </sidings>
                 <sidings foe="J11.0.1">
+                    <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
+                </sidings>
+                <sidings foe="J5.1">
+                    <siding start="E12" end="E13" length="163.36"/>
+                    <siding start="E19" end="E20" length="163.36"/>
+                </sidings>
+                <sidings foe="J13.0">
+                    <siding start="E12" end="E13" length="163.36"/>
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
                 </sidings>
                 <sidings foe="J11.1.0">
                     <siding start="E12" end="E13" length="163.36"/>
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
                 </sidings>
-                <sidings foe="J13.0">
+                <sidings foe="J19.0.0">
                     <siding start="E12" end="E13" length="163.36"/>
                     <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
                 </sidings>
                 <sidings foe="J15.1.1">
                     <siding start="E12" end="E13" length="163.36"/>
-                </sidings>
-                <sidings foe="J19.0.0">
-                    <siding start="E12" end="E13" length="163.36"/>
-                    <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
-                </sidings>
-                <sidings foe="J5.0">
-                    <siding start="E19" end="E20" length="163.36" intermediateEnds="E11 E13"/>
-                </sidings>
-                <sidings foe="J5.1">
-                    <siding start="E12" end="E13" length="163.36"/>
-                    <siding start="E19" end="E20" length="163.36"/>
                 </sidings>
             </driveWay>
         </link>
@@ -384,16 +386,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="J11_0 J13_0 J15_0 J19_0 J1_1 J5_0 J7_0 J9_0"/>
             <foes driveWays="J0.d0 J1.0 J1.1 J11.0 J11.1.0 J13.0 J15.0 J15.1 J19.0 J3.0 J5.0 J5.1 J7.0 J9.0"/>
-            <sidings foe="J11.1.0">
-                <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11 E4"/>
-            </sidings>
-            <sidings foe="J13.0">
+            <sidings foe="J7.0">
                 <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11 E4"/>
             </sidings>
             <sidings foe="J5.1">
                 <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11 E4"/>
             </sidings>
-            <sidings foe="J7.0">
+            <sidings foe="J13.0">
+                <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11 E4"/>
+            </sidings>
+            <sidings foe="J11.1.0">
                 <siding start="-E17" end="-E17" length="144.64" intermediateEnds="E11 E4"/>
             </sidings>
         </driveWay>

@@ -1333,30 +1333,38 @@ TraCIServer::postProcessSimulationStep() {
     std::cout << "   postProcessSimulationStep() at time=" << t << std::endl;
 #endif
     writeStatusCmd(libsumo::CMD_SIMSTEP, libsumo::RTYPE_OK, "");
-    int noActive = 0;
-    for (std::vector<libsumo::Subscription>::iterator i = mySubscriptions.begin(); i != mySubscriptions.end();) {
-        const libsumo::Subscription& s = *i;
-        bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
-                                && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
-                                    || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
+    int activeCount = 0;
+    int retainedCount = 0;
+    libsumo::Subscription* retainedContext = nullptr;
+    for (libsumo::Subscription& s : mySubscriptions) {
+        const bool isArrivedVehicle = (s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT)
+                                      && (MSNet::getInstance()->getVehicleControl().getVehicle(s.id) == nullptr
+                                          || find(myVehicleStateChanges[MSNet::VehicleState::ARRIVED].begin(), myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end(), s.id) != myVehicleStateChanges[MSNet::VehicleState::ARRIVED].end());
 
-        bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT) && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
-        if ((s.endTime < t) || isArrivedVehicle || isArrivedPerson) {
-            i = eraseSubscription(i);
+        const bool isArrivedPerson = (s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE || s.commandId == libsumo::CMD_SUBSCRIBE_PERSON_CONTEXT)
+                                     && MSNet::getInstance()->getPersonControl().get(s.id) == nullptr;
+        if (s.endTime < t || isArrivedVehicle || isArrivedPerson) {
             continue;
         }
-        ++i;
-        if (s.beginTime > t) {
-            continue;
+        if (s.beginTime <= t) {
+            ++activeCount;
         }
-        ++noActive;
+        libsumo::Subscription& retained = mySubscriptions[retainedCount++];
+        if (&s == myLastContextSubscription) {
+            retainedContext = &retained;
+        }
+        if (&s != &retained) {
+            retained = std::move(s);
+        }
     }
+    mySubscriptions.erase(mySubscriptions.begin() + retainedCount, mySubscriptions.end());
+    myLastContextSubscription = retainedContext;
     mySubscriptionCache.reset();
 #ifdef DEBUG_SUBSCRIPTIONS
     std::cout << "   Initial size of mySubscriptionCache is " << mySubscriptionCache.size()
-              << "\n   Nr. of active subscriptions = " << noActive << std::endl;
+              << "\n   Nr. of active subscriptions = " << activeCount << std::endl;
 #endif
-    mySubscriptionCache.writeInt(noActive);
+    mySubscriptionCache.writeInt(activeCount);
 #ifdef DEBUG_SUBSCRIPTIONS
     std::cout << "   Size after writing an int is " << mySubscriptionCache.size() << std::endl;
 #endif
@@ -1449,9 +1457,9 @@ TraCIServer::initialiseSubscription(libsumo::Subscription& s) {
                     // Add new subscription to subscription cache (note: seems a bit inefficient)
                     if (s.beginTime < MSNet::getInstance()->getCurrentTimeStep()) {
                         // copy new subscription into cache
-                        int noActive = 1 + (mySubscriptionCache.size() > 0 ? mySubscriptionCache.readInt() : 0);
+                        int activeCount = 1 + (mySubscriptionCache.size() > 0 ? mySubscriptionCache.readInt() : 0);
                         tcpip::Storage tmp;
-                        tmp.writeInt(noActive);
+                        tmp.writeInt(activeCount);
                         while (mySubscriptionCache.valid_pos()) {
                             tmp.writeByte(mySubscriptionCache.readByte());
                         }
@@ -1538,6 +1546,19 @@ TraCIServer::processSingleSubscription(const libsumo::Subscription& s, tcpip::St
         if (numVars > 0) {
             std::vector<std::shared_ptr<tcpip::Storage> >::const_iterator k = s.parameters.begin();
             for (std::vector<int>::const_iterator i = s.variables.begin(); i != s.variables.end(); ++i, ++k) {
+                if (s.contextDomain > 0 && (*i == libsumo::TRACI_ID_LIST || *i == libsumo::ID_COUNT)) {
+                    // within a context these refer to the objects in the context and not to the whole domain
+                    outputStorage.writeUnsignedByte(*i);
+                    outputStorage.writeUnsignedByte(libsumo::RTYPE_OK);
+                    if (*i == libsumo::TRACI_ID_LIST) {
+                        outputStorage.writeUnsignedByte(libsumo::TYPE_STRINGLIST);
+                        outputStorage.writeStringList(std::vector<std::string>(objIDs.begin(), objIDs.end()));
+                    } else {
+                        outputStorage.writeUnsignedByte(libsumo::TYPE_INTEGER);
+                        outputStorage.writeInt((int)objIDs.size());
+                    }
+                    continue;
+                }
                 tcpip::Storage message;
                 message.writeUnsignedByte(*i);
                 message.writeString(*j);
