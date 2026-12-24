@@ -106,6 +106,16 @@ public:
         The definition of the effort depends on the wished routing scheme */
     bool compute(const E* from, const E* to, const V* const vehicle,
                  SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+        return computeWithEffort<false>(from, to, vehicle, msTime, into, silent,
+        [this, vehicle](const E* edge, const E*, double time) {
+            return this->getEffort(edge, vehicle, time);
+        });
+    }
+
+    /// @brief Route using a query-specific effort function. Maximal effort rejects an edge when enabled.
+    template<bool MayReject, class GetEffort>
+    bool computeWithEffort(const E* from, const E* to, const V* const vehicle,
+                           SUMOTime msTime, std::vector<const E*>& into, bool silent, const GetEffort& getEffort) {
         assert(from != nullptr && (vehicle == nullptr || to != nullptr));
         // check whether from and to can be used
         if (this->isProhibited(from, vehicle, STEPS2TIME(msTime))) {
@@ -212,7 +222,13 @@ public:
             if (myExternalEffort != nullptr && minimumInfo->prev != nullptr) {
                 myExternalEffort->update(minEdge->getNumericalID(), minimumInfo->prev->edge->getNumericalID(), minEdge->getLength());
             }
-            const double effortDelta = this->getEffort(minEdge, vehicle, minimumInfo->leaveTime);
+            const E* previous = MayReject && minimumInfo->prev != nullptr ? minimumInfo->prev->edge : nullptr;
+            const double effortDelta = getEffort(minEdge, previous, minimumInfo->leaveTime);
+            if constexpr (MayReject) {
+                if (effortDelta == std::numeric_limits<double>::max()) {
+                    continue;
+                }
+            }
             const double leaveTime = minimumInfo->leaveTime + this->getTravelTime(minEdge, vehicle, minimumInfo->leaveTime, effortDelta);
             // check all ways from the node with the minimal length
             for (const std::pair<const E*, const E*>& follower : minEdge->getViaSuccessors(vClass, ignoreTransient)) {

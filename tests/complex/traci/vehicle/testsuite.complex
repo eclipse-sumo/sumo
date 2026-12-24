@@ -59,6 +59,8 @@ nextTLS
 # test retrieval of upcoming traffic lights
 nextTLS_parking
 
+reroute_closed_reversal
+
 # test retrieval of upcoming links
 getNextLinks
 
