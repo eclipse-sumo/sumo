@@ -515,6 +515,8 @@ This tool adds a random delay to some or all stops that have a 'duration' value 
 python tools/route/addStopDelay.py -r <route-file> -o <output-route-file>
 ```
 
+The tool accepts gzip-compressed route input. Use a `.gz` suffix on the output filename to compress the result.
+
 The delays are sampled from a [truncated Normal distribution](https://en.wikipedia.org/wiki/Truncated_normal_distribution) with parameters set via options
 **--mean FLOAT, --dev FLOAT, --min FLOAT, --max FLOAT**. In the special case where min=max, a fixed delay is added.
 By setting option **--probability FLOAT**, stops only receive a delay with the given probability.#
