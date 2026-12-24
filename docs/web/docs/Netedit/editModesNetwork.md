@@ -223,7 +223,7 @@ General view of the shape frame.
 ![](../images/ModePolygon2SelectingColor.png)
 Color can be edited clicking over button "color".
 
-One polygon is composed of mainly an exterior line called “shape”. In order to create a shape, you have to click on the button “start drawing” (or enter key), and click on the View above each of the points that will form the shape. To end the edition, you have to click on “stop drawing”. Hold <kbd>Shift</kbd> and click the view to remove the last point and the button “abort drawing” (or ESC key) will cancel the process of the creation of the shape. If you want to create a closed shape, you have to activate the option “closed shape” before starting to draw. The shape of the polygon can be opened or closed with the contextual menu or through the
+One polygon is composed of mainly an exterior line called “shape”. In order to create a shape, you have to click on the button “start drawing” (or enter key), and click on the View above each of the points that will form the shape. To end the edition, you have to click on “stop drawing”. Press <kbd>Backspace</kbd> or hold <kbd>Shift</kbd> and click the view to remove the last point. The button “abort drawing” (or ESC key) will cancel the process of the creation of the shape. If you want to create a closed shape, you have to activate the option “closed shape” before starting to draw. The shape of the polygon can be opened or closed with the contextual menu or through the
 Inspector mode.
 
 ![](../images/ModePolygon3CreatingPolygon.png)
