@@ -53,24 +53,21 @@ MSLaneSpeedTrigger::MSLaneSpeedTrigger(const std::string& id,
                                        const std::vector<MSLane*>& destLanes,
                                        const std::string& file) :
     Named(id),
-    SUMOSAXHandler(file),
     myDestLanes(destLanes),
     myDefaultFriction(destLanes[0]->getFrictionCoefficient()),
     myAmOverriding(false),
-    mySpeedOverrideValue(destLanes[0]->getSpeedLimit()),
-    myDidInit(false) {
-    myInstances[id] = this;
+    mySpeedOverrideValue(destLanes[0]->getSpeedLimit()) {
     for (const MSLane* lane : destLanes) {
         myDefaultSpeeds.push_back(lane->getSpeedLimit());
     }
     if (file != "") {
-        if (!XMLSubSys::runParser(*this, file)) {
+        MSLaneSpeedTriggerLoader loader(this);
+        if (!XMLSubSys::runParser(loader, file)) {
             throw ProcessError();
         }
-        if (!myDidInit) {
-            init();
-        }
+        init();
     }
+    myInstances[id] = this;
 }
 
 
@@ -99,7 +96,6 @@ MSLaneSpeedTrigger::init() {
             new WrappingCommand<MSLaneSpeedTrigger>(this, &MSLaneSpeedTrigger::executeFrictionChange),
             myCurrentFrictionEntry->first);
     }
-    myDidInit = true;
 }
 
 
@@ -151,11 +147,7 @@ MSLaneSpeedTrigger::executeFrictionChange(SUMOTime currentTime) {
 
 
 void
-MSLaneSpeedTrigger::myStartElement(int element, const SUMOSAXAttributes& attrs) {
-    // check whether the correct tag is read
-    if (element != SUMO_TAG_STEP) {
-        return;
-    }
+MSLaneSpeedTrigger::addStep(const SUMOSAXAttributes& attrs) {
     // extract the values
     bool ok = true;
     const SUMOTime next = attrs.getSUMOTimeReporting(SUMO_ATTR_TIME, getID().c_str(), ok);
@@ -186,10 +178,33 @@ MSLaneSpeedTrigger::myStartElement(int element, const SUMOSAXAttributes& attrs) 
 }
 
 
+MSLaneSpeedTriggerLoader::MSLaneSpeedTriggerLoader(MSLaneSpeedTrigger* trigger) :
+    SUMOSAXHandler(""),
+    myTrigger(trigger) {}
+
+
 void
-MSLaneSpeedTrigger::myEndElement(int element) {
-    if (element == SUMO_TAG_VSS && !myDidInit) {
-        init();
+MSLaneSpeedTriggerLoader::attach(MSLaneSpeedTrigger& trigger, SUMOSAXHandler& parent) {
+    myTrigger = &trigger;
+    myInline = true;
+    setFileName(parent.getFileName());
+    registerParent(SUMO_TAG_VSS, &parent);
+}
+
+
+void
+MSLaneSpeedTriggerLoader::myStartElement(int element, const SUMOSAXAttributes& attrs) {
+    if (element == SUMO_TAG_STEP && myTrigger != nullptr) {
+        myTrigger->addStep(attrs);
+    }
+}
+
+
+void
+MSLaneSpeedTriggerLoader::myEndElement(int element) {
+    if (myInline && element == SUMO_TAG_VSS && myTrigger != nullptr) {
+        myTrigger->init();
+        myTrigger = nullptr;
     }
 }
 

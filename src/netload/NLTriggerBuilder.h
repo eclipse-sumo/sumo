@@ -24,6 +24,7 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
 #include <string>
 #include <vector>
 #include <utils/common/RGBColor.h>
@@ -35,6 +36,7 @@
 class MSTrigger;
 class MSNet;
 class MSLaneSpeedTrigger;
+class MSLaneSpeedTriggerLoader;
 class NLHandler;
 class MSTriggeredRerouter;
 class MSLane;
@@ -515,6 +517,9 @@ protected:
 
 
 
+
+private:
+    std::unique_ptr<MSLaneSpeedTriggerLoader> myLaneSpeedTriggerLoader;
 
 protected:
     /// @brief The parent handler to set for subhandlers

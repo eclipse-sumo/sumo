@@ -1,2 +1,5 @@
 # Tests the variablespeedsign API
 variablespeedsign
+
+# Independent inline and external sign schedules.
+multiple_schedules
