@@ -639,12 +639,14 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     poiSize(0),
     poiDetail(16),
     poiName(false, 50, RGBColor(0, 127, 70, 255)),
+    poiFullName(false, 50, RGBColor(0, 127, 70, 255)),
     poiType(false, 60, RGBColor(0, 127, 70, 255)),
     poiText(false, 80, RGBColor(140, 0, 255, 255)),
     poiTextParam("PARAM_TEXT"),
     poiUseCustomLayer(false),
     poiCustomLayer(0),
     polySize(0), polyName(false, 50, RGBColor(255, 0, 128, 255)),
+    polyFullName(false, 50, RGBColor(255, 0, 128, 255)),
     polyType(false, 60, RGBColor(255, 0, 128, 255)),
     polyUseCustomLayer(false),
     polyCustomLayer(0),
@@ -780,6 +782,8 @@ GUIVisualizationSettings::updateIgnoreHideByZoom() {
         myIgnoreHideByZoom = true;
     } else if (poiName.showText && poiName.constSize) {
         myIgnoreHideByZoom = true;
+    } else if (poiFullName.showText && poiFullName.constSize) {
+        myIgnoreHideByZoom = true;
     } else if (poiType.showText && poiType.constSize) {
         myIgnoreHideByZoom = true;
     } else if (poiText.showText && poiText.constSize) {
@@ -851,6 +855,8 @@ GUIVisualizationSettings::checkDrawPoly(const Boundary& b, const bool selected) 
         return true;
     } else if (polyName.showText && polyName.constSize) {
         return true;
+    } else if (polyFullName.showText && polyFullName.constSize) {
+        return true;
     } else if (polyType.showText && polyType.constSize) {
         return true;
     } else {
@@ -870,6 +876,8 @@ GUIVisualizationSettings::checkDrawPOI(const double w, const double h, const Det
     } else if (poiSize.constantSizeSelected && selected) {
         return true;
     } else if (poiName.showText && poiName.constSize) {
+        return true;
+    } else if (poiFullName.showText && poiFullName.constSize) {
         return true;
     } else if (poiType.showText && poiType.constSize) {
         return true;
@@ -2294,6 +2302,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     poiSize.print(dev, "poi");
     dev.writeAttr("poiDetail", poiDetail);
     poiName.print(dev, "poiName");
+    poiFullName.print(dev, "poiFullName");
     poiType.print(dev, "poiType");
     poiText.print(dev, "poiText");
     dev.writeAttr("poiUseCustomLayer", poiUseCustomLayer);
@@ -2304,6 +2313,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.openTag(SUMO_TAG_VIEWSETTINGS_POLYS);
     polySize.print(dev, "poly");
     polyName.print(dev, "polyName");
+    polyFullName.print(dev, "polyFullName");
     polyType.print(dev, "polyType");
     dev.writeAttr("polyUseCustomLayer", polyUseCustomLayer);
     dev.writeAttr("polyCustomLayer", polyCustomLayer);
@@ -2671,6 +2681,9 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
     if (poiName != v2.poiName) {
         return false;
     }
+    if (poiFullName != v2.poiFullName) {
+        return false;
+    }
     if (poiType != v2.poiType) {
         return false;
     }
@@ -2690,6 +2703,9 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
         return false;
     }
     if (polyName != v2.polyName) {
+        return false;
+    }
+    if (polyFullName != v2.polyFullName) {
         return false;
     }
     if (polyType != v2.polyType) {

@@ -1,0 +1,8 @@
+<routes>
+    <vType id="car" departLane="1" departPos="20" departSpeed="5" arrivalPos="100"/>
+    <vType id="bike" vClass="bicycle" departLane="0" departPos="30" departSpeed="3" arrivalPos="150"/>
+    <vTypeDistribution id="mixed" vTypes="car bike"/>
+    <trip id="single" type="car" depart="0" from="beg" to="rend"/>
+    <trip id="mixed" type="mixed" depart="1" from="beg" to="rend"/>
+    <trip id="override" type="mixed" depart="2" from="beg" to="rend" departPos="40" arrivalPos="200"/>
+</routes>
