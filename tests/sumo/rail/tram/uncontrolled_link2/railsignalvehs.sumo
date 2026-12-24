@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-04T15:48:05.696566+01:00 by Eclipse SUMO sumo v1_26_0+0450-52915f5dc1b
+<!-- generated on 2026-12-04T07:34:14.275613+01:00 by Eclipse SUMO sumo v1_29_0+0007-a2d0287f519
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,6 +29,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <collision.action value="warn"/>
         <collision.check-junctions value="true"/>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -46,7 +48,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <link linkIndex="0" from="E5_0" to=":J0_0_0">
             <driveWay id="J0.0">
                 <entry id="t_0" time="12.00" reason="junction"/>
-                <exit id="t_0" time="33.00" reason="arrived"/>
+                <exit id="t_0" time="34.00" reason="arrived"/>
             </driveWay>
             <subDriveWay id="J0.0.0"/>
             <driveWay id="J0.1">
@@ -62,15 +64,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="J1">
         <link linkIndex="0" from="E3_0" to=":J1_0_0">
             <driveWay id="J1.0">
-                <entry id="t_2" time="74.00" reason="junction"/>
-                <exit id="t_2" time="86.00" reason="arrived"/>
+                <entry id="t_2" time="73.00" reason="junction"/>
+                <exit id="t_2" time="85.00" reason="arrived"/>
             </driveWay>
         </link>
     </railSignal>
     <departJunction id="J4">
         <driveWay id="J4.d0">
             <entry id="t_2" time="57.00" reason="departed"/>
-            <exit id="t_2" time="79.00" reason="junction"/>
+            <exit id="t_2" time="78.00" reason="junction"/>
         </driveWay>
     </departJunction>
     <departJunction id="J6">
