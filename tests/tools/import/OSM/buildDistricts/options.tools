@@ -1,0 +1,1 @@
+--osm-file osm.xml --taz-output districts.taz.xml --taz-admin-level 8 tools/osmBuild.py
