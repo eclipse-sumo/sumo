@@ -96,7 +96,7 @@ def _getMinPath(paths, detoursOut=None, indicesOut=None, priorEdges=0):
 def mapTrace(trace, net, delta, verbose=False, airDistFactor=2, fillGaps=0, gapPenalty=-1,
              debug=False, direction=False, vClass=None, vias=None, reversalPenalty=0.,
              fastest=False, resultDetours=None, preferences={}, distPenalty=2,
-             resultIndices=None):
+             resultIndices=None, edgePreferences=None):
     """
     matching a list of 2D positions to consecutive edges in a network.
     The positions are assumed to be dense (i.e. covering each edge of the route) and in the correct order.
@@ -166,6 +166,8 @@ def mapTrace(trace, net, delta, verbose=False, airDistFactor=2, fillGaps=0, gapP
                             pathCost = pathLength
                             if fastest:
                                 pathCost /= edge.getSpeed()
+                            if edgePreferences:
+                                pathCost /= edgePreferences.get(edge, 1.)
                             baseDiff = advance - pathCost
                             extension = ()
                             if debug:
@@ -177,7 +179,8 @@ def mapTrace(trace, net, delta, verbose=False, airDistFactor=2, fillGaps=0, gapP
                                                                  fastest=fastest,
                                                                  reversalPenalty=reversalPenalty,
                                                                  fromPos=lastBase, toPos=base, vClass=vClass,
-                                                                 preferences=preferences)
+                                                                 preferences=preferences,
+                                                                 edgePreferences=edgePreferences)
                             nPathCalls += 1
                             if extension is None:
                                 airLineDist = euclidean(

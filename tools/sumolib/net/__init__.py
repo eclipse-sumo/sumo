@@ -638,7 +638,7 @@ class Net:
     # @profile
     def getOptimalPath(self, fromEdge, toEdge, fastest=False, maxCost=PRACTICAL_INFINITY, vClass=None,
                        reversalPenalty=0, includeFromToCost=True, withInternal=False, ignoreDirection=False,
-                       fromPos=None, toPos=None, preferences={}, length=None):
+                       fromPos=None, toPos=None, preferences={}, length=None, edgePreferences=None):
         """
         Finds the optimal (shortest or fastest) path for vClass from fromEdge to toEdge
         by using using Dijkstra's algorithm.
@@ -651,6 +651,7 @@ class Net:
         The search may be limited using the given threshold.
         The preferences declare a mapping from the 'routingType' of each edge to divisor
         that is applied to the computed cost of that edge (i.e. a preference of 2 reduces cost by a factor of 0.5).
+        The optional edgePreferences map normal Edge objects to additional cost divisors.
         """
 
         if preferences:
@@ -666,6 +667,12 @@ class Net:
         else:
             def speedFunc(edge):
                 return 1.0
+
+        def partialCost(edge, distance):
+            cost = distance / speedFunc(edge)
+            if edgePreferences:
+                cost /= edgePreferences.get(edge, 1.)
+            return cost
 
         def remainder(edge, pos):
             if pos < 0:
@@ -695,27 +702,29 @@ class Net:
             appendixCost = 0.
             while toEdge.getFunction() == "internal":
                 appendix = [toEdge] + appendix
-                appendixCost += toEdge._costCache
+                appendixCost += (toEdge._costCache / edgePreferences.get(toEdge, 1.)
+                                 if edgePreferences else toEdge._costCache)
                 toEdge = list(toEdge.getIncoming().keys())[0]
 
         def finalizeCost(cost, path):
             if includeFromToCost:
                 # add costs for (part of) the first edge, still needs to be fixed for wrong direction travel
                 remainFrom = fromEdge.getLength() if fromPos is None else remainder(fromEdge, fromPos)
-                cost += remainFrom / speedFunc(fromEdge)
+                cost += partialCost(fromEdge, remainFrom)
                 # remove costs for (part of) the last edge, still needs to be fixed for wrong direction travel
                 removeTo = 0. if toPos is None else remainder(toEdge, toPos)
             else:
                 removeTo = toEdge.getLength() if len(path) > 1 else 0.
-            cost -= removeTo / speedFunc(toEdge)
+            cost -= partialCost(toEdge, removeTo)
             return cost
 
         def constructPath(dist):
             # destination was already reached in a previous query
             cost, pred = dist[toEdge]
+            endCost = toEdge._costCache / edgePreferences.get(toEdge, 1.) if edgePreferences else toEdge._costCache
             if ((cost == PRACTICAL_INFINITY
                  # the final node may exceed max cost but the prior node may not
-                 or (cost > maxCost and cost - toEdge._costCache > maxCost))):
+                 or (cost > maxCost and cost - endCost > maxCost))):
                 return None, cost
             path = [toEdge]
             while pred is not None:
@@ -746,31 +755,49 @@ class Net:
         seen = set()
         dist = {}
         q = []
-        if self._routingCache is not None:
+        # Use the successor search for weighted loops and bypass the base route cache.
+        weightedLoop = needLoop and bool(edgePreferences)
+        if (self._routingCache is not None and not edgePreferences) or weightedLoop:
             if needLoop:
-                # use cached results from all follower edges:
                 bestCost = maxCost
                 bestPath = None
+                bestVia = None
                 for e2, conn in fromEdge.getAllowedOutgoing(vClass).items():
                     path, cost = self.getOptimalPath(e2, toEdge, fastest=fastest, maxCost=maxCost, vClass=vClass,
                                                      reversalPenalty=reversalPenalty,
                                                      includeFromToCost=includeFromToCost,
                                                      withInternal=withInternal, fromPos=0, toPos=toPos,
-                                                     preferences=preferences)
+                                                     preferences=preferences, edgePreferences=edgePreferences)
+                    viaPath = None
+                    if weightedLoop and path is not None:
+                        # The successor is intermediate unless it closes the loop directly.
+                        if not includeFromToCost and e2 != toEdge:
+                            cost += partialCost(e2, e2.getLength())
+                        if e2 == fromEdge.getBidi():
+                            cost += reversalPenalty
+                        if self.hasInternal:
+                            viaPath, minInternalCost = self.getInternalPath(conn, fastest=fastest)
+                            if viaPath is not None:
+                                cost += minInternalCost
                     if path is not None and cost < bestCost:
                         bestPath = path
+                        bestVia = viaPath
                         bestCost = cost
                 if bestPath is not None:
                     path = [fromEdge]
                     if self.hasInternal and withInternal:
-                        viaPath, minInternalCost = self.getInternalPath(
-                            fromEdge.getAllowedOutgoing(vClass).get(path[0], []), fastest=fastest)
-                        if viaPath is not None:
-                            path += viaPath
-                            bestCost += minInternalCost
+                        if weightedLoop:
+                            if bestVia is not None:
+                                path += bestVia
+                        else:
+                            viaPath, minInternalCost = self.getInternalPath(
+                                fromEdge.getAllowedOutgoing(vClass).get(path[0], []), fastest=fastest)
+                            if viaPath is not None:
+                                path += viaPath
+                                bestCost += minInternalCost
                     path += list(bestPath)
                     if includeFromToCost:
-                        bestCost += remainder(fromEdge, fromPos) / speedFunc(fromEdge)
+                        bestCost += partialCost(fromEdge, remainder(fromEdge, fromPos))
                     return tuple(path), bestCost
                 else:
                     return None, PRACTICAL_INFINITY
@@ -819,6 +846,8 @@ class Net:
             for e2, conn in e1._succCacche:
                 if e2 not in seen:
                     newCost = cost + e2._costCache
+                    if edgePreferences:
+                        newCost = cost + e2._costCache / edgePreferences.get(e2, 1.)
                     #  print(cost, newCost, e2.getID(), speedFunc(e2))
                     if e2 == bidi:
                         newCost += reversalPenalty
