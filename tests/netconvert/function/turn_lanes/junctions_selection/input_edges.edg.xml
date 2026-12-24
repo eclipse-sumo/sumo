@@ -1,0 +1,16 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="W1_J1" from="W1" to="J1" numLanes="2" speed="13.89"/>
+    <edge id="J1_W1" from="J1" to="W1" numLanes="2" speed="13.89"/>
+    <edge id="J1_J2" from="J1" to="J2" numLanes="2" speed="13.89"/>
+    <edge id="J2_J1" from="J2" to="J1" numLanes="2" speed="13.89"/>
+    <edge id="N1_J1" from="N1" to="J1" numLanes="2" speed="13.89"/>
+    <edge id="J1_N1" from="J1" to="N1" numLanes="2" speed="13.89"/>
+    <edge id="S1_J1" from="S1" to="J1" numLanes="2" speed="13.89"/>
+    <edge id="J1_S1" from="J1" to="S1" numLanes="2" speed="13.89"/>
+    <edge id="J2_E2" from="J2" to="E2" numLanes="2" speed="13.89"/>
+    <edge id="E2_J2" from="E2" to="J2" numLanes="2" speed="13.89"/>
+    <edge id="N2_J2" from="N2" to="J2" numLanes="2" speed="13.89"/>
+    <edge id="J2_N2" from="J2" to="N2" numLanes="2" speed="13.89"/>
+    <edge id="S2_J2" from="S2" to="J2" numLanes="2" speed="13.89"/>
+    <edge id="J2_S2" from="J2" to="S2" numLanes="2" speed="13.89"/>
+</edges>

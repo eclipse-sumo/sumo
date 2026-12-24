@@ -154,7 +154,7 @@ private:
     };
 
     /// @brief ignores entries
-    const std::set<std::string> myCriticalEntries = {"geometry.remove", "edges.join", "geometry.split", "ramps.guess", "ramps.set"};
+    const std::set<std::string> myCriticalEntries = {"geometry.remove", "edges.join", "geometry.split", "ramps.guess", "ramps.set", "turn-lanes.threshold", "turn-lanes.junctions"};
 
     /// @brief update visible entries by selected topic
     bool updateVisibleEntriesByTopic();

@@ -222,6 +222,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     }
     if (oc.getBool("junctions.join")
             || (oc.exists("ramps.guess") && oc.getBool("ramps.guess"))
+            || (mayAddOrRemove && oc.exists("turn-lanes.threshold") && oc.getInt("turn-lanes.threshold") > 0)
             || oc.getBool("tls.guess.joining")
             || (oc.exists("tls.guess-signals") && oc.getBool("tls.guess-signals"))) {
         // preliminary geometry computations to determine the length of edges
@@ -409,6 +410,16 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
                               "sidewalks.guess.exclude",
                               myTLLCont);
         WRITE_MESSAGEF(TL("Guessed % sidewalks."), toString(sidewalks));
+    }
+    // guess left-turn lanes
+    if (mayAddOrRemove && oc.exists("turn-lanes.threshold") && oc.getInt("turn-lanes.threshold") > 0) {
+        before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Guessing left-turn lanes"));
+        NBNodesEdgesSorter::sortNodesEdges(myNodeCont);
+        const int numTurnLanes = NBTurnLanesComputer::computeTurnLanes(*this, oc);
+        PROGRESS_TIME_MESSAGE(before);
+        if (numTurnLanes > 0) {
+            WRITE_MESSAGEF(TL(" Added % left-turn lanes."), toString(numTurnLanes));
+        }
     }
     // check whether any not previously setable connections may be set now
     myEdgeCont.recheckPostProcessConnections();

@@ -29,7 +29,9 @@
 // class declarations
 // ===========================================================================
 class NBEdge;
+class NBNetBuilder;
 class NBNode;
+class OptionsCont;
 
 // ===========================================================================
 // class definitions
@@ -252,4 +254,34 @@ private:
     /// @brief return whether the priorite attribute can be used to distinguish the edges
     static bool hasDifferentPriorities(const EdgeVector& edges, const NBEdge* excluded);
 
+};
+
+
+// ---------------------------------------------------------------------------
+// NBTurnLanesComputer
+// ---------------------------------------------------------------------------
+/** @class NBTurnLanesComputer
+ * @brief Guesses and generates left-turn lanes at qualifying junctions
+ */
+class NBTurnLanesComputer {
+public:
+    /** @brief Guesses and adds left-turn lanes according to CLI options
+     * @param[in,out] nb The net builder holding node, edge, district, and TLS containers
+     * @param[in] oc The options container
+     * @return The number of added left-turn lanes
+     */
+    static int computeTurnLanes(NBNetBuilder& nb, const OptionsCont& oc);
+
+private:
+    /// @brief Returns whether the edge is a ramp, motorway, service road, or connector
+    static bool isExcludedRoad(const NBEdge* edge);
+
+    /// @brief Returns whether passenger vehicles may connect from in to out
+    static bool allowsPassengerConnection(const NBEdge* in, const NBEdge* out);
+
+    /// @brief Returns whether the edge already has explicit OSM turn signs targeting its to-node
+    static bool hasExplicitTurnSigns(const NBEdge* edge);
+
+    /// @brief Returns a split ID unused in both node and edge containers
+    static std::string getUnusedSplitID(const std::string& base, const NBNodeCont& nc, const NBEdgeCont& ec);
 };

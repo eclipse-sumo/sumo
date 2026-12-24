@@ -1,0 +1,1 @@
+--no-internal-links --node-files=input_nodes.nod.xml --edge-files=input_edges.edg.xml --turn-lanes.threshold=2 --turn-lanes.min-speed=13.89 --turn-lanes.max-speed=19.44 --output=net.net.xml

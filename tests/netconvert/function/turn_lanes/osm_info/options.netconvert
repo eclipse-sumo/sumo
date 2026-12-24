@@ -1,0 +1,1 @@
+--osm-files=osm.xml --simple-projection --no-internal-links -R --osm.turn-lanes --sidewalks.guess --turn-lanes.threshold=2 --turn-lanes.length=20 --output=net.net.xml

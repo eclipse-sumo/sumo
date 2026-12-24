@@ -396,6 +396,21 @@
         <!-- Joins tram edges into road lanes with similar geometry (within FLOAT distance) -->
         <edges.join-tram-dist value="-1" type="FLOAT"/>
 
+        <!-- Guess left-turn lanes for approaches with at least INT driving lanes -->
+        <turn-lanes.threshold value="0" type="INT"/>
+
+        <!-- Set the length of generated turning lanes to FLOAT -->
+        <turn-lanes.length value="20" type="FLOAT"/>
+
+        <!-- Guess left-turn lanes only for edges with a speed equal or above FLOAT (in m/s) -->
+        <turn-lanes.min-speed value="11.11" type="FLOAT"/>
+
+        <!-- Guess left-turn lanes only for edges with a speed equal or below FLOAT (in m/s); negative disables limit -->
+        <turn-lanes.max-speed value="27.78" type="FLOAT"/>
+
+        <!-- Only guess left-turn lanes at the junctions in STR[] -->
+        <turn-lanes.junctions value="" type="STR[]"/>
+
         <!-- Sets default jam-threshold parameter for all actuation detectors -->
         <tls.actuated.jam-threshold value="-1" type="FLOAT"/>
 
