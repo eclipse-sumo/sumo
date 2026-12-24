@@ -22,6 +22,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
 #include <string>
 #include <vector>
 #include <utils/common/iodevices/OutputDevice.h>
@@ -173,6 +176,36 @@ MSStageWalking::setSpeed(double speed) {
 double
 MSStageWalking::computeAverageSpeed() const {
     return walkDistance() / STEPS2TIME(myWalkingTime + 1); // avoid systematic rounding errors
+}
+
+
+double
+MSStageWalking::getDistance() const {
+    if (myPState == nullptr || myDeparted < 0 || myArrived >= 0) {
+        return walkDistance();
+    }
+    const double pathDistance = myPState->getPathDistance(SIMSTEP, false);
+    return myCompletedDistance + (pathDistance >= 0 ? pathDistance
+                                  : getDistanceOnCurrentPath(getEdgePos(SIMSTEP), getCurrentPathLength(), getDirection()));
+}
+
+
+double
+MSStageWalking::getCurrentPathLength() const {
+    const double pathLength = myPState->getPathLength();
+    if (pathLength > 0) {
+        return pathLength;
+    }
+    const MSLane* lane = getLane();
+    return lane == nullptr ? getEdge()->getLength() : lane->getLength();
+}
+
+
+double
+MSStageWalking::getDistanceOnCurrentPath(double position, double length, int direction) const {
+    const double entryPosition = myRouteStep == myRoute.begin() && myCurrentInternalEdge == nullptr
+                                 ? myDepartPos : (direction == MSPModel::BACKWARD ? length : 0.);
+    return std::abs(std::clamp(position, 0., length) - std::clamp(entryPosition, 0., length));
 }
 
 
@@ -387,6 +420,16 @@ MSStageWalking::moveToNextEdge(MSTransportable* person, SUMOTime currentTime, in
         //std::cout << " end walk. myRouteStep=" << (*myRouteStep)->getID() << "\n";
         return true;
     } else {
+        const double pathDistance = myPState->getPathDistance(currentTime, true);
+        if (pathDistance >= 0) {
+            myCompletedDistance += pathDistance;
+        } else {
+            // The movement model may have already set its lane to the next edge.
+            const double pathLength = getEdge()->isWalkingArea() ? myPState->getPathLength()
+                                      : (lane == nullptr ? getEdge()->getLength() : lane->getLength());
+            const double pathEnd = prevDir == MSPModel::BACKWARD ? 0. : pathLength;
+            myCompletedDistance += getDistanceOnCurrentPath(pathEnd, pathLength, prevDir);
+        }
         if (nextInternal == nullptr) {
             ++myRouteStep;
         }
@@ -482,6 +525,9 @@ MSStageWalking::getStageSummary(const bool /* isPerson */) const {
 void
 MSStageWalking::saveState(std::ostringstream& out, MSTransportable* /*transportable*/) {
     out << " " << myDeparted << " " << (myRouteStep - myRoute.begin()) << " " << myLastEdgeEntryTime;
+    const std::streamsize precision = out.precision(std::numeric_limits<double>::max_digits10);
+    out << " progress " << myCompletedDistance << " " << myDepartPos;
+    out.precision(precision);
     if (myExitTimes != nullptr) {
         out << " " << myExitTimes->size();
         for (SUMOTime t : *myExitTimes) {
@@ -498,8 +544,15 @@ void
 MSStageWalking::loadState(MSTransportable* transportable, std::istringstream& state) {
     int stepIdx;
     state >> myDeparted >> stepIdx >> myLastEdgeEntryTime;
+    std::string progressToken;
+    state >> progressToken;
+    const bool savedProgress = progressToken == "progress";
     int exitTimesSize;
-    state >> exitTimesSize;
+    if (savedProgress) {
+        state >> myCompletedDistance >> myDepartPos >> exitTimesSize;
+    } else {
+        exitTimesSize = StringUtils::toInt(progressToken);
+    }
     if (exitTimesSize >= 0) {
         myExitTimes = new std::vector<SUMOTime>();
         SUMOTime t;
@@ -519,6 +572,18 @@ MSStageWalking::loadState(MSTransportable* transportable, std::istringstream& st
         myCurrentInternalEdge->addTransportable(transportable);
     } else {
         (*myRouteStep)->addTransportable(transportable);
+    }
+    if (!savedProgress && (myRouteStep != myRoute.begin() || myCurrentInternalEdge != nullptr)) {
+        // Older states do not store the previously walked paths.
+        int passedEdges = 0;
+        const bool forward = MSPModel::canTraverse(MSPModel::FORWARD, myRoute, passedEdges) != MSPModel::UNDEFINED_DIRECTION;
+        const double departEdgeLength = myRoute.front()->getLength();
+        myCompletedDistance = -(forward ? myDepartPos : departEdgeLength - myDepartPos);
+        const auto end = myCurrentInternalEdge == nullptr ? myRouteStep : myRouteStep + 1;
+        for (auto it = myRoute.begin(); it != end; ++it) {
+            myCompletedDistance += (*it)->getLength();
+        }
+        myCompletedDistance = MAX2(0., myCompletedDistance);
     }
 }
 

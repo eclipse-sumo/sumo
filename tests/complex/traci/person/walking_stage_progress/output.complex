@@ -1,0 +1,5 @@
+A zero-distance U-turn edge does not add to walking distance.
+Restoring the first edge preserves an explicit departure position.
+Active stage distances follow positions in both travel directions.
+Restoring new and legacy states preserves distance on these routes.
+Distance stays cumulative across walking areas and crossings.

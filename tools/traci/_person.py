@@ -217,6 +217,7 @@ class PersonDomain(VTypeDomain):
     def getStage(self, personID, nextStageIndex=0):
         """getStage(string, int) -> stage
         Returns the nth stage object (type simulation.Stage)
+        The length of an active walking stage is the distance covered so far.
         Attribute type of this object has the following meaning:
           0 for not-yet-departed
           1 for waiting
