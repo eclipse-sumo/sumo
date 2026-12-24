@@ -1,0 +1,10 @@
+<routes>
+    <vType id="car" sigma="0"/>
+    <vType id="bus" vClass="bus" sigma="0"/>
+    <route id="short" edges="4/1to3/1"/>
+    <route id="long" edges="4/1to3/1 3/1to2/1"/>
+    <vehicle id="arrived" type="car" route="short" depart="0" departPos="380" arrivalPos="390"/>
+    <vehicle id="enroute" type="bus" route="long" depart="1"/>
+    <person id="waiting" depart="2"><stop lane="4/1to3/1_0" duration="100"/></person>
+    <vehicle id="later" type="car" route="long" depart="3"/>
+</routes>

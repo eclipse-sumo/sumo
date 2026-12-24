@@ -132,6 +132,10 @@ with the attributes as following
 By default, tripinfo-output is only written on vehicle arrival. This means vehicles that have not arrived at simulation end (i.e. due to option **--end**) generate no output.
 To change this, the option **--tripinfo-output.write-unfinished** can be used.
 
+## Separate files for each type
+
+Use **--tripinfo-output tripinfos.xml --tripinfo-output.split-by-type** to write the trips of each type to its own file. For example, vehicles with type `car` write to `car.tripinfos.xml` in the configured output directory. Person and container records also use their type unless **--personinfo-output** supplies a separate destination. SUMO creates each file when its first record is written. It percent-encodes special characters and type names that would produce ambiguous or reserved filenames.
+
 ## Output only for selected vehicles or vehicle types
 By default all vehicles will generated tripinfo-output. By [assigning a tripinfo device](../../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#devices) to selected vehicles or types, this can be changed.
 

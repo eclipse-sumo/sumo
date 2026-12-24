@@ -1,0 +1,13 @@
+[collate_file]
+car:car.tripinfos.xml
+bus:bus.tripinfos.xml
+pedestrian:DEFAULT_PEDTYPE.tripinfos.xml
+
+[run_dependent_text]
+car:<!--{[->]}-->
+bus:<!--{[->]}-->
+pedestrian:<!--{[->]}-->
+
+[floating_point_tolerance]
+car:0.0101
+bus:0.0101

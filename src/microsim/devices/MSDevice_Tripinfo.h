@@ -64,6 +64,12 @@ public:
     /// @brief generate output for vehicles which are still in the network
     static void generateOutputForUnfinished();
 
+    /// @brief Return the tripinfo destination for this object, or nullptr when output is disabled
+    static OutputDevice* getOutputDevice(const SUMOTrafficObject& object);
+
+    /// @brief Flush the trip records written this step
+    static void flushOutput();
+
     /// @brief record tripinfo data for pedestrians
     static void addPedestrianData(double walkLength, SUMOTime walkDuration, SUMOTime walkTimeLoss);
 
@@ -278,6 +284,11 @@ private:
 
     /// @brief devices which may still need to produce output
     static std::set<const MSDevice_Tripinfo*, ComparatorNumericalIdLess> myPendingOutput;
+
+    /// @brief Output files opened for each type in the current simulation
+    static std::map<std::string, OutputDevice*> myTypeOutputs;
+    static std::set<std::string> myTypePrefixes;
+    static std::set<OutputDevice*> myOutputsToFlush;
 
     /// @brief global tripinfo statistics
     static int myVehicleCount;

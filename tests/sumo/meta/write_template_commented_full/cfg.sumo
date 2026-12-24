@@ -237,6 +237,9 @@
         <!-- Save single vehicle trip info into FILE -->
         <tripinfo-output value="" synonymes="tripinfo" type="FILE"/>
 
+        <!-- Write trip information to a separate file for each type -->
+        <tripinfo-output.split-by-type value="false" type="BOOL"/>
+
         <!-- Write tripinfo output for vehicles which have not arrived at simulation end -->
         <tripinfo-output.write-unfinished value="false" type="BOOL"/>
 
