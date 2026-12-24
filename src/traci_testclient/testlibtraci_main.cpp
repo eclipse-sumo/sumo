@@ -45,6 +45,7 @@ main(int argc, char** argv) {
         libtraci::Simulation::close();
     } catch (const std::runtime_error& e) {
         std::cerr << "Could not start simulation: " << e.what() << "\n";
+        return 1;
     }
     /*
       std::vector<libsumo::TraCIStage> result = libsumo::Simulation::findIntermodalRoute("64455492", "-22913705", "public", 21600, 3, -1, -1, 0, 0,0,"ped");
