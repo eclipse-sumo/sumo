@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-14T18:01:14.161367+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<!-- generated on 2026-12-24T13:44:44.949769+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -44,22 +44,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
-    <ptLine id="1001" line="RE1" type="train" vClass="rail" completeness="1.00">
+    <ptLine id="1001" line="RE1" type="train" vClass="rail" service="regional" completeness="1.00">
         <route edges="100 101 107"/>
         <busStop id="10" name="WestStation"/>
         <busStop id="11" name="EastStation"/>
     </ptLine>
-    <ptLine id="1002" line="IC1" type="train" vClass="rail" completeness="1.00">
+    <ptLine id="1002" line="IC1" type="train" vClass="rail" service="long_distance" completeness="1.00">
         <route edges="100 102 107"/>
         <busStop id="10" name="WestStation"/>
         <busStop id="11" name="EastStation"/>
     </ptLine>
-    <ptLine id="1003" line="ICE1" type="train" vClass="rail" completeness="1.00">
+    <ptLine id="1003" line="ICE1" type="train" vClass="rail" service="high_speed" completeness="1.00">
         <route edges="100 103 107"/>
         <busStop id="10" name="WestStation"/>
         <busStop id="11" name="EastStation"/>
     </ptLine>
-    <ptLine id="1004" line="S1" type="train" vClass="rail" completeness="1.00">
+    <ptLine id="1004" line="S1" type="train" vClass="rail" service="commuter" completeness="1.00">
         <route edges="100 104 107"/>
         <busStop id="10" name="WestStation"/>
         <busStop id="11" name="EastStation"/>
@@ -69,7 +69,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <busStop id="10" name="WestStation"/>
         <busStop id="11" name="EastStation"/>
     </ptLine>
-    <ptLine id="1006" line="EC1" type="train" vClass="rail" completeness="1.00">
+    <ptLine id="1006" line="EC1" type="train" vClass="rail" service="regional;international" completeness="1.00">
         <route edges="100 106 107"/>
         <busStop id="10" name="WestStation"/>
         <busStop id="11" name="EastStation"/>

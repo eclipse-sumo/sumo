@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-24 13:26:14.861095 by Eclipse SUMO gtfs2pt.py v1_29_0+0857-efead052d7f
+<!-- generated on 2026-12-24 13:44:49.367288 by Eclipse SUMO gtfs2pt.py v1_29_0+0859-097c9076d30
 <configuration>
     <merged-csv value="data.csv"/>
     <vtype-output value="vehtypes.xml"/>
@@ -14,15 +14,11 @@
         <stop busStop="t1.0" duration="10" until="0"/> <!-- StationA -->
         <stop busStop="t1.1" duration="10" until="300"/> <!-- StationB -->
     </route>
-    <route id="t2" edges="start end">
-        <stop busStop="t1.0" duration="10" until="0"/> <!-- StationA -->
-        <stop busStop="t1.1" duration="10" until="300"/> <!-- StationB -->
-    </route>
     <vehicle id="t1.0" route="t1" type="train" depart="28790" line="RB_14">
         <param key="gtfs.route_name" value="RB 14"/>
         <param key="gtfs.trip_headsign" value="East"/>
     </vehicle>
-    <vehicle id="t2.0" route="t2" type="ICE_T" depart="32390" line="RB_14#1">
+    <vehicle id="t2.0" route="t1" type="ICE_T" depart="32390" line="RB_14">
         <param key="gtfs.route_name" value="RB 14"/>
         <param key="gtfs.trip_headsign" value="East"/>
     </vehicle>

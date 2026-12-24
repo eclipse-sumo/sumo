@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-30T10:39:56.353198+01:00 by Eclipse SUMO netconvert v1_28_0+0335-068513a409f
+<!-- generated on 2026-12-24T13:44:44.998919+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,11 +39,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
-    <ptLine id="13058433" name="RE 70: Lindau =&gt; Kempten =&gt; München" line="RE 70" type="train" vClass="rail" completeness="0.08" missingBefore="4" missingAfter="7">
+    <ptLine id="13058433" name="RE 70: Lindau =&gt; Kempten =&gt; München" line="RE 70" type="train" vClass="rail" service="regional" completeness="0.08" missingBefore="4" missingAfter="7">
         <route edges="-45875891 -45876296 -45876297"/>
         <busStop id="-6753165050" name="Oberstaufen"/>
     </ptLine>
-    <ptLine id="1878825" name="RE 70: München =&gt; Kempten =&gt; Lindau" line="RE 70" type="train" vClass="rail" completeness="0.08" missingBefore="7" missingAfter="4">
+    <ptLine id="1878825" name="RE 70: München =&gt; Kempten =&gt; Lindau" line="RE 70" type="train" vClass="rail" service="regional" completeness="0.08" missingBefore="7" missingAfter="4">
         <route edges="320417821 134375010 134375011"/>
         <busStop id="2470752158" name="Oberstaufen"/>
     </ptLine>
