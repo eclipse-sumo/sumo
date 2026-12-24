@@ -244,11 +244,11 @@ Your version of Visual Studio doesn't support Debugging, you can only compile in
 
 ## How to build JuPedSim and then build SUMO with JuPedSim
 
-!!! note
-    This section is outdated and refers to the legacy JuPedSim module. For the current SUMO version it suffices to have JuPedSim installed in
-    the active Python environment.
+To use the `jupedsim` model, build SUMO with GEOS, Protocol Buffers and gRPC. Check for `JuPedSim_gRPC` in the build features reported by `sumo --version`, then follow the [Python service setup](../jupedsim.md#installation).
 
-In this section, you will learn how to build the latest version of the pedestrian simulator JuPedSim and how to compile SUMO with this latest version of JuPedSim, in case the release version of JuPedSim that comes with SUMO isn't sufficient for your needs. You can consult the JuPedSim build procedure [here](https://github.com/PedestrianDynamics/jupedsim#readme); hereafter proposes a similar procedure. First of all, clone the JuPedSim repository:
+The source build below is for the `jupedsim_legacy` pedestrian model.
+
+Clone the JuPedSim source repository. See the [JuPedSim build procedure](https://github.com/PedestrianDynamics/jupedsim#readme) for prerequisites and build options.
 
 ``` bash
 git clone https://github.com/PedestrianDynamics/jupedsim.git
@@ -263,6 +263,6 @@ cmake --build . --config Release
 cmake --install . --config Release
 ```
 
-You can also change the configuration to Debug and also enable multithreading as usual which CMake. Now to integrate the latest version of JuPedSim into SUMO, please follow the standard build procedure for Windows: since the JuPedSim install folder is at the same level of SUMO, it will be found automatically. Alternatively, you can notify CMake where is JuPedSim installed by setting `JUPEDSIM_CUSTOMDIR` when calling CMake.
+You can use the Debug configuration or build in parallel with CMake. To link the installed library, follow the standard SUMO build procedure for Windows. CMake looks for `jupedsim-install` beside the SUMO checkout. For another install location, set `JUPEDSIM_CUSTOMDIR` when configuring SUMO.
 
 For further remarks on the use of JuPedSim inside SUMO, please consult [this page](../Simulation/Pedestrians.md#model_jupedsim).

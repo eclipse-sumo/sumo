@@ -349,16 +349,16 @@ improve build speed.
 
 ## How to build JuPedSim and then build SUMO with JuPedSim
 
-!!! note
-    This section is outdated and refers to the legacy JuPedSim module. For the current SUMO version it suffices to have JuPedSim installed in
-    the active Python environment.
+To use the `jupedsim` model, build SUMO with GEOS, Protocol Buffers and gRPC. Check for `JuPedSim_gRPC` in the build features reported by `sumo --version`, then follow the [Python service setup](../jupedsim.md#installation).
 
-In this section, you will learn how to build the latest version of the pedestrian simulator JuPedSim and how to compile SUMO with this latest version of JuPedSim. First of all, clone the JuPedSim repository:
+The source build below is for the `jupedsim_legacy` pedestrian model.
+
+Clone the JuPedSim source repository.
 
 ``` bash
 git clone https://github.com/PedestrianDynamics/jupedsim
 ```
-Note that this will clone the full repository, including the latest version of JuPedSim. **We strongly recommend to build the latest release of JuPedSim (not the master branch), which is officially supported by SUMO.** You can consult the [JuPedSim build procedure](https://github.com/PedestrianDynamics/jupedsim#readme); hereafter we propose a similar procedure. First check which is the [latest release](https://github.com/PedestrianDynamics/jupedsim/releases) then in the cloned directory checkout to the latest release and do a regular cmake build. For example, for JuPedSim release v1.3.1, you would need to type:
+Check out the release you want to link into SUMO and follow the [JuPedSim build procedure](https://github.com/PedestrianDynamics/jupedsim#readme). The commands below use JuPedSim v1.4.1.
 
 ``` bash
 cd jupedsim
