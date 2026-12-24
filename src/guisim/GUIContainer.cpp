@@ -250,7 +250,7 @@ GUIContainer::drawGLAdditional(GUISUMOAbstractView* const /* parent */, const GU
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
     /*
-    glTranslated(0, 0, getType() - .1); // don't draw on top of other cars
+    glTranslated(0, 0, (double)getType() - .1); // don't draw on top of other cars
     if (hasActiveAddVisualisation(parent, VO_SHOW_BEST_LANES)) {
         drawBestLanes();
     }

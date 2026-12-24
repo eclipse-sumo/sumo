@@ -17,7 +17,8 @@
 # @date    2026-12-07
 
 """processing chain for importing a railML scenario
-due to many data fields being optional in railML, heuristical post-processing is needed for correct track assignment and train routing
+due to many data fields being optional in railML,
+heuristical post-processing is needed for correct track assignment and train routing
 
 1. import infrastructure
 2. import timetable and define trips with best-guess stop track assignment
@@ -44,6 +45,7 @@ import railml_common
 
 SUMO = sumolib.checkBinary("sumo")
 PATCHPRIOS = os.path.join(os.environ['SUMO_HOME'], 'tools', 'net', 'patchRailPriorities.py')
+
 
 def write_used_stops(stop_file, route_file, output_file):
     used_stop_ids = set()
@@ -75,7 +77,7 @@ if __name__ == "__main__":
         description="Import a railML scenario as a SUMO simulation",
         allowed_programs=['duarouter'],
         parents=[railml_importTimetable.get_parser(output_required=False, date_default="first", add_help=False),
-                 railml_importInfrastructure.get_parser(add_help=False)],
+                 railml_importInfrastructure.get_parser(date_default="first", add_help=False)],
         conflict_handler="resolve")
     railml_common.addCommonOptions(op)
     op.add_argument("--discard-unused-stops", action="store_true", category="output",
@@ -89,7 +91,6 @@ if __name__ == "__main__":
         sys.exit(1)
 
     infra_opts = railml_importInfrastructure.process_options(copy.copy(options))
-    infra_opts.bidi = True
     infra_opts.stopReversals = True
     infra_opts.waypoints = True
     infra_opts.allParams = True
@@ -120,7 +121,8 @@ if __name__ == "__main__":
 
     # compute preferred directions (new network)
     prioNet = sumolib.miscutils.getBaseName(infra_opts.net) + '_prios.net.xml'
-    subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net, "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet])
+    subprocess.call([sys.executable, PATCHPRIOS, "-n", infra_opts.net,
+                    "-s", infra_opts.stp, "-r", vehroutes, "-o", prioNet])
 
     # import timetable again
     vehroutes2 = infra_opts.basename + "2.rou.xml"
@@ -139,7 +141,8 @@ if __name__ == "__main__":
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
-                     "-a", ",".join([stop_file, vehroutes2]),
+                     "-a", ",".join([stop_file, vehroutes2, infra_opts.poi]
+                                    + ([infra_opts.det] if infra_opts.detectors else [])),
                      "-b", begin,
                      "--no-step-log",
                      "--human-readable-time",
@@ -149,4 +152,3 @@ if __name__ == "__main__":
 
     if options.run:
         subprocess.call([SUMO, "-c", config, "-t", "--stop-output", "stopinfo.xml"])
-
