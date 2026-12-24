@@ -24,6 +24,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <memory>
 #include "MSRouteHandler.h"
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPModel.h>
@@ -720,6 +721,11 @@ MSRouteHandler::closeVehicle() {
     SUMOVehicle* vehicle = nullptr;
     if (vehControl.getVehicle(myVehicleParameter->id) == nullptr) {
         MSVehicleControl::VehicleDefinitionSource source = (myAmLoadingState) ? MSVehicleControl::VehicleDefinitionSource::STATE : MSVehicleControl::VehicleDefinitionSource::ROUTEFILE;
+        std::unique_ptr<SUMOVehicleParameter> originalParameters;
+        if (!myAmLoadingState && vehControl.hasVTypeDistribution(myVehicleParameter->vtypeid)
+                && vehControl.getScale() * vtype->getParameter().scale > 1) {
+            originalParameters.reset(new SUMOVehicleParameter(*myVehicleParameter));
+        }
         try {
             vehicle = vehControl.buildVehicle(myVehicleParameter, route, vtype, !MSGlobals::gCheckRoutes, source, !myAmLoadingState);
         } catch (const ProcessError& e) {
@@ -761,7 +767,7 @@ MSRouteHandler::closeVehicle() {
                 if (vehicle->getParameter().departProcedure == DepartDefinition::GIVEN || vehicle->getParameter().departProcedure == DepartDefinition::BEGIN) {
                     MSNet::getInstance()->getInsertionControl().add(vehicle);
                 }
-                SUMOVehicleParameter* newPars = new SUMOVehicleParameter(*myVehicleParameter);
+                SUMOVehicleParameter* newPars = new SUMOVehicleParameter(originalParameters ? *originalParameters : *myVehicleParameter);
                 newPars->id = myVehicleParameter->id + myScaleSuffix + toString(i + offset);
                 while (vehControl.getVehicle(newPars->id) != nullptr) {
                     offset += 1;

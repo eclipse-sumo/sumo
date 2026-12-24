@@ -38,7 +38,7 @@ for function, value in ((traci.vehicletype.setSpeedDeviation, 0.5), (traci.vehic
     except traci.TraCIException as e:
         print(function.__name__, value, "rejected:", e)
     print("  speed factor %s deviation %s" % (traci.vehicletype.getSpeedFactor("fast"),
-                                               traci.vehicletype.getSpeedDeviation("fast")))
+                                              traci.vehicletype.getSpeedDeviation("fast")))
     # routing builds a vehicle of the type which samples its speed factor
     print("  route", traci.simulation.findRoute("1fi", "2o", "fast").edges)
 traci.close()

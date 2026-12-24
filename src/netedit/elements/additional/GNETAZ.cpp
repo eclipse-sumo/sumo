@@ -342,7 +342,7 @@ GNETAZ::drawGL(const GUIVisualizationSettings& s) const {
                 // push center matrix
                 GLHelper::pushMatrix();
                 // move to vertex
-                glTranslated(center.x(), center.y(), GLO_JUNCTION + 0.3);
+                glTranslated(center.x(), center.y(), (double)GLO_JUNCTION + 0.3);
                 // set color
                 GLHelper::setColor(darkerColor);
                 // draw circle
