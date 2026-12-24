@@ -102,6 +102,8 @@ private:
 // ===========================================================================
 // ParquetFormatter::Impl definition
 // ===========================================================================
+std::function<std::map<std::string, std::string>(bool)> ParquetFormatter::myMetadataProvider;
+
 struct ParquetFormatter::Impl {
     Impl(const std::string& columnNames, const int batchSize)
         : myHeaderFormat(columnNames), myBatchSize(batchSize) {}
@@ -117,6 +119,9 @@ struct ParquetFormatter::Impl {
 
     /// @brief the number of rows to write per batch
     const int myBatchSize;
+
+    /// @brief Whether this output should include its generating configuration
+    bool myIncludeConfig = true;
 
     /// @brief the table schema
     std::shared_ptr<arrow::Schema> mySchema = arrow::schema({});
@@ -232,7 +237,8 @@ ParquetFormatter::~ParquetFormatter() = default;
 
 bool
 ParquetFormatter::writeXMLHeader(std::ostream& into, const std::string& rootElement,
-                                 const std::map<SumoXMLAttr, std::string>& attrs, bool /* includeConfig */) {
+                                 const std::map<SumoXMLAttr, std::string>& attrs, bool includeConfig) {
+    myImpl->myIncludeConfig = includeConfig;
     if (attrs.size() > 2) {
         myImpl->myHaveRootAttrs = true;
         openTag(into, rootElement);
@@ -292,7 +298,16 @@ ParquetFormatter::closeTag(std::ostream& into, const std::string& /* comment */)
         }
         auto arrow_stream = std::make_shared<ArrowOStreamWrapper>(into);
         std::shared_ptr<parquet::WriterProperties> props = parquet::WriterProperties::Builder().compression(myImpl->myCompression)->build();
-        myImpl->myParquetWriter = *parquet::arrow::FileWriter::Open(*myImpl->mySchema, arrow::default_memory_pool(), arrow_stream, props);
+        if (myMetadataProvider) {
+            auto metadata = std::make_shared<arrow::KeyValueMetadata>();
+            for (const auto& item : myMetadataProvider(myImpl->myIncludeConfig)) {
+                metadata->Append(item.first, item.second);
+            }
+            myImpl->mySchema = myImpl->mySchema->WithMetadata(metadata);
+        }
+        const auto arrowProps = parquet::ArrowWriterProperties::Builder().store_schema()->build();
+        myImpl->myParquetWriter = *parquet::arrow::FileWriter::Open(
+                                      *myImpl->mySchema, arrow::default_memory_pool(), arrow_stream, props, arrowProps);
         myImpl->myWroteHeader = true;
     }
     bool writeBatch = false;

@@ -29,6 +29,9 @@
 #include <utils/options/OptionsIO.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/iodevices/OutputDevice.h>
+#ifdef HAVE_PARQUET
+#include <utils/common/iodevices/ParquetFormatter.h>
+#endif
 #include <utils/common/RandHelper.h>
 #include <utils/xml/XMLSubSys.h>
 #include "SystemFrame.h"
@@ -210,6 +213,23 @@ SystemFrame::updateOutputSettings(const OptionsCont& oc) {
             into << "    </metadata>\n";
         };
     }
+#ifdef HAVE_PARQUET
+    ParquetFormatter::setMetadataProvider([](bool includeConfig) {
+        const OptionsCont& options = OptionsCont::getOptions();
+        std::map<std::string, std::string> metadata = {
+            {"created_at", StringUtils::isoTimeString()}, {"created_by", options.getFullName()}
+        };
+        if (includeConfig && options.exists("write-metadata") && options.getBool("write-metadata")) {
+            std::ostringstream config;
+            options.writeConfiguration(config, true, false, false, "", false, true);
+            metadata["configuration"] = config.str();
+        }
+        if (options.exists("write-license") && options.getBool("write-license")) {
+            metadata["license"] = "EPL-2.0 OR GPL-2.0-or-later";
+        }
+        return metadata;
+    });
+#endif
     PlainXMLFormatter::setHeaderWriters([](std::ostream & into, bool includeConfig) {
         OptionsCont::getOptions().writeXMLHeader(into, includeConfig);
     }, metadataWriter);

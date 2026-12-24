@@ -37,8 +37,11 @@ three times with each additional file (XML, parquet and CSV respectively).
 import os
 import subprocess
 import sys
+from datetime import datetime
+from xml.etree import ElementTree
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 SUMO_HOME = os.environ.get(
     "SUMO_HOME",
@@ -379,6 +382,22 @@ def main():
     os.makedirs(tmpdir, exist_ok=True)
     errors = 0
     skipped = 0
+
+    for enabled in ("false", "true"):
+        path = run_sumo(tmpdir, "summary-output", "metadata", "parquet", 3, {
+            "extra_args": ["--write-metadata", enabled, "--write-license", enabled]})
+        footer = pq.read_metadata(path)
+        metadata = footer.metadata or {}
+        assert footer.num_rows == 3
+        assert b"SUMO" in metadata[b"created_by"]
+        assert datetime.fromisoformat(metadata[b"created_at"].decode()).tzinfo is not None
+        if enabled == "true":
+            config = ElementTree.fromstring(metadata[b"configuration"])
+            assert config.find("time/end").get("value") == "3"
+            assert metadata[b"license"] == b"EPL-2.0 OR GPL-2.0-or-later"
+        else:
+            assert b"configuration" not in metadata and b"license" not in metadata
+    print("[OK]    Parquet file metadata")
 
     for opt, stem, end_time, args in OUTPUTS:
         print(f"Testing {stem} ({opt}, end={end_time}s)...")
