@@ -105,6 +105,11 @@ public:
         return myHaveExtras;
     }
 
+    /// @brief enable per-vehicle path penalties in the routing engine effort functions
+    static void enablePathPenalties() {
+        myHavePathPenalties = true;
+    }
+
     /// @brief apply cost modifications from randomness, priorityFactor and preferences
     static inline void applyExtras(const MSEdge* const e, const SUMOVehicle* const v, SUMOTime step, double& effort) {
         if (gWeightsRandomFactor != 1. && v != nullptr) {
@@ -366,6 +371,12 @@ private:
 
     /// @brief whether extra routing cost modifications are configured
     static bool myHaveExtras;
+
+    /// @brief whether any routing device uses per-vehicle path penalties
+    static bool myHavePathPenalties;
+
+    /// @brief base adaptive edge travel time without per-vehicle path penalties
+    static double getEffortBase(const MSEdge* const e, const SUMOVehicle* const v);
 
 #ifdef HAVE_FOX
     /// @brief Mutex for accessing the route cache

@@ -25,6 +25,7 @@
 #include <set>
 #include <vector>
 #include <map>
+#include <unordered_map>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/WrappingCommand.h>
 #include <microsim/MSVehicle.h>
@@ -178,6 +179,20 @@ public:
     /// @brief whether the change in saving is enough to trigger rerouting
     bool sufficientSaving(double oldCost, double newCost);
 
+    /// @brief return the path penalty multiplier (>= 1) for the given edge
+    double getEdgePenalty(const MSEdge* const e) const {
+        if (myEdgePenalties.empty()) {
+            return 1.;
+        }
+        const auto it = myEdgePenalties.find(e);
+        return it == myEdgePenalties.end() ? 1. : 1. + it->second;
+    }
+
+    /// @brief whether this device currently holds any active edge penalties
+    bool hasEdgePenalties() const {
+        return !myEdgePenalties.empty();
+    }
+
 private:
 
     /** @brief Constructor
@@ -221,6 +236,9 @@ private:
     /// @brief rebuild reroute command according to period
     void rebuildRerouteCommand(SUMOTime start);
 
+    /// @brief decay stored edge penalties and penalize interior edges of the current route
+    void updatePathPenalties(const bool onInit);
+
 private:
     /// @brief The period with which a vehicle shall be rerouted
     SUMOTime myPeriod;
@@ -260,6 +278,15 @@ private:
 
     /// @brief remaining-route cost at the last (re)routing, -1 if unknown
     double myLastRouteCost;
+
+    /// @brief multiplicative penalty factor (>= 1) applied to interior edges of previous routes
+    double myPenaltyFactor;
+
+    /// @brief exponential decay factor in [0, 1] applied to prior penalties at each rerouting step
+    double myPenaltyDecay;
+
+    /// @brief per-edge excess penalty values (effective multiplier is 1 + value)
+    std::unordered_map<const MSEdge*, double> myEdgePenalties;
 
 private:
     /// @brief Invalidated copy constructor.

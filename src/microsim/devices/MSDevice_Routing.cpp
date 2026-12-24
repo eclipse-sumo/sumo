@@ -23,6 +23,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+#include <limits>
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
@@ -34,6 +36,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/WrappingCommand.h>
 #include <utils/common/StringUtils.h>
+#include <utils/distribution/Distribution_Parameterized.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include "MSRoutingEngine.h"
 #include "MSDevice_Routing.h"
@@ -86,6 +89,12 @@ MSDevice_Routing::insertOptions(OptionsCont& oc) {
     oc.doRegister("device.rerouting.invalidation", new Option_Bool(false));
     oc.addDescription("device.rerouting.invalidation", "Routing", TL("Only perform a periodic reroute when the current route's remaining cost has drifted beyond the threshold (cheap re-scoring gate before the full reroute)"));
 
+    oc.doRegister("device.rerouting.penalty.factor", new Option_String("1"));
+    oc.addDescription("device.rerouting.penalty.factor", "Routing", TL("Penalize edges of previous routes by this factor or distribution when rerouting"));
+
+    oc.doRegister("device.rerouting.penalty.decay", new Option_Float(0.5));
+    oc.addDescription("device.rerouting.penalty.decay", "Routing", TL("Exponential decay factor in [0, 1] applied to prior route penalties on each rerouting step"));
+
     oc.doRegister("device.rerouting.with-taz", new Option_Bool(false));
     oc.addSynonyme("device.rerouting.with-taz", "device.routing.with-taz", true);
     oc.addSynonyme("device.rerouting.with-taz", "with-taz");
@@ -134,6 +143,30 @@ MSDevice_Routing::checkOptions(OptionsCont& oc) {
             oc.getFloat("device.rerouting.adaptation-weight") > 1.) {
         WRITE_ERROR(TL("The value for device.rerouting.adaptation-weight must be between 0 and 1!"));
         ok = false;
+    }
+    std::string penaltyError;
+    if (!Distribution_Parameterized::isValidDescription(oc.getString("device.rerouting.penalty.factor"), penaltyError)) {
+        WRITE_ERRORF(TL("Invalid value '%' for device.rerouting.penalty.factor (%)."),
+                     oc.getString("device.rerouting.penalty.factor"), penaltyError);
+        ok = false;
+    } else {
+        const Distribution_Parameterized penaltyDist(oc.getString("device.rerouting.penalty.factor"));
+        if (penaltyDist.getParameter(0) < 1. || penaltyDist.getMax() < 1.
+                || (penaltyDist.getParameter(1) > 0.
+                    && penaltyDist.getMin() != -std::numeric_limits<double>::infinity()
+                    && penaltyDist.getMin() < 1.)) {
+            WRITE_ERROR(TL("device.rerouting.penalty.factor cannot be less than 1"));
+            ok = false;
+        }
+    }
+    if (oc.getFloat("device.rerouting.penalty.decay") < 0. ||
+            oc.getFloat("device.rerouting.penalty.decay") > 1.) {
+        WRITE_ERROR(TL("The value for device.rerouting.penalty.decay must be between 0 and 1!"));
+        ok = false;
+    }
+    if (!oc.isDefault("device.rerouting.penalty.factor")
+            && (oc.getString("routing-algorithm") == "CH" || oc.getString("routing-algorithm") == "CHWrapper")) {
+        WRITE_WARNING(TL("The option --device.rerouting.penalty.factor is not supported with CH/CHWrapper routing."));
     }
 #ifndef HAVE_FOX
     if (oc.getInt("device.rerouting.threads") > 1) {
@@ -187,7 +220,20 @@ MSDevice_Routing::MSDevice_Routing(SUMOVehicle& holder, const std::string& id,
     myThresholdTime(STEPS2TIME(holder.getTimeParam("device.rerouting.threshold.constant", true, 0))),
     myActive(true),
     myInvalidation(OptionsCont::getOptions().getBool("device.rerouting.invalidation")),
-    myLastRouteCost(-1.) {
+    myLastRouteCost(-1.),
+    myPenaltyFactor(holder.getFloatParam("device.rerouting.penalty.factor", true, 1)),
+    myPenaltyDecay(holder.getFloatParam("device.rerouting.penalty.decay", true, 0.5)) {
+    if (myPenaltyFactor < 1.) {
+        WRITE_WARNINGF(TL("Clamping device.rerouting.penalty.factor % to 1 for vehicle '%'."), myPenaltyFactor, holder.getID());
+        myPenaltyFactor = 1.;
+    }
+    if (myPenaltyDecay < 0. || myPenaltyDecay > 1.) {
+        WRITE_WARNINGF(TL("Clamping device.rerouting.penalty.decay % to [0, 1] for vehicle '%'."), myPenaltyDecay, holder.getID());
+        myPenaltyDecay = MAX2(0., MIN2(1., myPenaltyDecay));
+    }
+    if (myPenaltyFactor > 1.) {
+        MSRoutingEngine::enablePathPenalties();
+    }
     if (myPreInsertionPeriod > 0 || holder.getParameter().wasSet(VEHPARS_FORCE_REROUTE)) {
         // we do always a pre insertion reroute for trips to fill the best lanes of the vehicle with somehow meaningful values (especially for deaprtLane="best")
         myRerouteCommand = new WrappingCommand<MSDevice_Routing>(this, &MSDevice_Routing::preInsertionReroute);
@@ -288,7 +334,7 @@ MSDevice_Routing::preInsertionReroute(const SUMOTime currentTime) {
     }
     const MSEdge* source = *myHolder.getRoute().begin();
     const MSEdge* dest = myHolder.getRoute().getLastEdge();
-    if (source->isTazConnector() && dest->isTazConnector()) {
+    if (source->isTazConnector() && dest->isTazConnector() && myPenaltyFactor <= 1.) {
         ConstMSRoutePtr cached = MSRoutingEngine::getCachedRoute(std::make_pair(source, dest));
         if (cached != nullptr && cached->size() > 2) {
             myHolder.replaceRoute(cached, "device.rerouting", true);
@@ -329,7 +375,7 @@ void
 MSDevice_Routing::reroute(const SUMOTime currentTime, const bool onInit) {
     MSRoutingEngine::initEdgeWeights(myHolder.getVClass());
     //check whether the weights did change since the last reroute
-    if (myLastRouting > MSRoutingEngine::getLastAdaptation() || !myActive) {
+    if ((myLastRouting > MSRoutingEngine::getLastAdaptation() && (onInit || myPenaltyFactor <= 1.)) || !myActive) {
         return;
     }
     // Invalidation gate: even when the metric changed, skip the (expensive)
@@ -338,7 +384,7 @@ MSDevice_Routing::reroute(const SUMOTime currentTime, const bool onInit) {
     // than a shortest-path search. Only meaningful once the vehicle is on the
     // road with a concrete route (getCurrentRouteEdge is only valid then);
     // pre-insertion / onInit reroutes always run and don't track cost.
-    const bool canGate = myInvalidation && !onInit && myHolder.isOnRoad();
+    const bool canGate = myInvalidation && !onInit && myHolder.isOnRoad() && myPenaltyFactor <= 1.;
     if (canGate && myLastRouteCost >= 0.) {
         MSVehicleRouter& router = MSRoutingEngine::getRouterTT(myHolder.getRNGIndex(), myHolder.getVClass());
         const ConstMSEdgeVector remaining(myHolder.getCurrentRouteEdge(), myHolder.getRoute().end());
@@ -351,12 +397,48 @@ MSDevice_Routing::reroute(const SUMOTime currentTime, const bool onInit) {
             }
         }
     }
+    if (myPenaltyFactor > 1. && (!onInit || (!myHolder.getParameter().wasSet(VEHPARS_FORCE_REROUTE) && myLastRouting < 0))) {
+        updatePathPenalties(onInit);
+    }
     myLastRouting = currentTime;
     MSRoutingEngine::reroute(myHolder, currentTime, "device.rerouting", onInit);
     if (myInvalidation && myHolder.isOnRoad()) {
         MSVehicleRouter& router = MSRoutingEngine::getRouterTT(myHolder.getRNGIndex(), myHolder.getVClass());
         const ConstMSEdgeVector remaining(myHolder.getCurrentRouteEdge(), myHolder.getRoute().end());
         myLastRouteCost = remaining.empty() ? -1. : router.recomputeCosts(remaining, &myHolder, currentTime);
+    }
+}
+
+
+void
+MSDevice_Routing::updatePathPenalties(const bool onInit) {
+    if (myPenaltyDecay <= 0.) {
+        myEdgePenalties.clear();
+    } else if (myPenaltyDecay < 1.) {
+        for (auto it = myEdgePenalties.begin(); it != myEdgePenalties.end(); ) {
+            it->second *= myPenaltyDecay;
+            if (it->second < NUMERICAL_EPS) {
+                it = myEdgePenalties.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
+    const MSRoute& route = myHolder.getRoute();
+    if (route.size() < 3) {
+        return;
+    }
+    const MSRouteIterator originIt = onInit ? route.begin() : myHolder.getRerouteOrigin();
+    if (originIt == route.end()) {
+        return;
+    }
+    const MSRouteIterator lastIt = route.end() - 1;
+    const double excess = myPenaltyFactor - 1.;
+    for (MSRouteIterator it = originIt + 1; it < lastIt; ++it) {
+        const MSEdge* const edge = *it;
+        if (!edge->isTazConnector() && !edge->isInternal()) {
+            myEdgePenalties[edge] = excess;
+        }
     }
 }
 
@@ -381,6 +463,10 @@ MSDevice_Routing::getParameter(const std::string& key) const {
         return toString(MSRoutingEngine::getEffort(edge, &myHolder, 0));
     } else if (key == "period") {
         return time2string(myPeriod);
+    } else if (key == "penalty.factor") {
+        return toString(myPenaltyFactor);
+    } else if (key == "penalty.decay") {
+        return toString(myPenaltyDecay);
     }
     throw InvalidArgument("Parameter '" + key + "' is not supported for device of type '" + deviceName() + "'");
 }
@@ -405,6 +491,21 @@ MSDevice_Routing::setParameter(const std::string& key, const std::string& value)
         myPeriod = TIME2STEPS(doubleValue);
         // re-schedule routing command
         rebuildRerouteCommand(SIMSTEP + myPeriod);
+    } else if (key == "penalty.factor") {
+        if (doubleValue < 1.) {
+            throw InvalidArgument("Setting parameter 'penalty.factor' requires a value >= 1 for device of type '" + deviceName() + "'");
+        }
+        myPenaltyFactor = doubleValue;
+        if (myPenaltyFactor > 1.) {
+            MSRoutingEngine::enablePathPenalties();
+        } else {
+            myEdgePenalties.clear();
+        }
+    } else if (key == "penalty.decay") {
+        if (doubleValue < 0. || doubleValue > 1.) {
+            throw InvalidArgument("Setting parameter 'penalty.decay' requires a value in [0, 1] for device of type '" + deviceName() + "'");
+        }
+        myPenaltyDecay = doubleValue;
     } else {
         throw InvalidArgument("Setting parameter '" + key + "' is not supported for device of type '" + deviceName() + "'");
     }
@@ -418,6 +519,19 @@ MSDevice_Routing::saveState(OutputDevice& out) const {
     std::vector<std::string> internals;
     internals.push_back(toString(myPeriod));
     internals.push_back(toString(myLastRouting));
+    if (myPenaltyFactor > 1. || !myEdgePenalties.empty()) {
+        internals.push_back(toString(myPenaltyFactor, 6));
+        std::vector<std::pair<std::string, double> > sortedPenalties;
+        sortedPenalties.reserve(myEdgePenalties.size());
+        for (const auto& item : myEdgePenalties) {
+            sortedPenalties.emplace_back(item.first->getID(), item.second);
+        }
+        std::sort(sortedPenalties.begin(), sortedPenalties.end());
+        for (const auto& item : sortedPenalties) {
+            internals.push_back(item.first);
+            internals.push_back(toString(item.second, 6));
+        }
+    }
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     out.closeTag();
 }
@@ -428,6 +542,21 @@ MSDevice_Routing::loadState(const SUMOSAXAttributes& attrs) {
     std::istringstream bis(attrs.getString(SUMO_ATTR_STATE));
     bis >> myPeriod;
     bis >> myLastRouting;
+    myEdgePenalties.clear();
+    if (bis >> myPenaltyFactor) {
+        if (myPenaltyFactor > 1.) {
+            MSRoutingEngine::enablePathPenalties();
+        }
+        std::string edgeID;
+        double excess;
+        while (bis >> edgeID >> excess) {
+            const MSEdge* const edge = MSEdge::dictionary(edgeID);
+            if (edge != nullptr && excess > 0.) {
+                myEdgePenalties[edge] = excess;
+                MSRoutingEngine::enablePathPenalties();
+            }
+        }
+    }
     if (myHolder.hasDeparted()) {
         SUMOTime offset = myPeriod;
         if (myPeriod > 0) {

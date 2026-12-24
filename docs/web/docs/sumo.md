@@ -292,6 +292,8 @@ configuration:
 | **--device.rerouting.threshold.factor** {{DT_FLOAT}} | Only reroute if the new route is faster than the current route by the given factor; *default:* **1** |
 | **--device.rerouting.threshold.constant** {{DT_TIME}} | Only reroute if the new route is faster than the current route by the given TIME; *default:* **0** |
 | **--device.rerouting.invalidation** {{DT_BOOL}} | Only perform a periodic reroute when the current route's remaining cost has drifted beyond the threshold (cheap re-scoring gate before the full reroute); *default:* **false** |
+| **--device.rerouting.penalty.factor** {{DT_STR}} | Penalize edges of previous routes by this factor or distribution when rerouting; *default:* **1** |
+| **--device.rerouting.penalty.decay** {{DT_FLOAT}} | Exponential decay factor in [0, 1] applied to prior route penalties on each rerouting step; *default:* **0.5** |
 | **--device.rerouting.with-taz** {{DT_BOOL}} | Use zones (districts) as routing start- and endpoints; *default:* **false** |
 | **--device.rerouting.mode** {{DT_STR}} | Set routing flags (8 ignores temporary blockages); *default:* **0** |
 | **--device.rerouting.init-with-loaded-weights** {{DT_BOOL}} | Use weight files given with option --weight-files for initializing edge weights; *default:* **false** |

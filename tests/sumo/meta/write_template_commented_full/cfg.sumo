@@ -681,6 +681,12 @@
         <!-- Only perform a periodic reroute when the current route&apos;s remaining cost has drifted beyond the threshold (cheap re-scoring gate before the full reroute) -->
         <device.rerouting.invalidation value="false" type="BOOL"/>
 
+        <!-- Penalize edges of previous routes by this factor or distribution when rerouting -->
+        <device.rerouting.penalty.factor value="1" type="STR"/>
+
+        <!-- Exponential decay factor in [0, 1] applied to prior route penalties on each rerouting step -->
+        <device.rerouting.penalty.decay value="0.5" type="FLOAT"/>
+
         <!-- Use zones (districts) as routing start- and endpoints -->
         <device.rerouting.with-taz value="false" synonymes="device.routing.with-taz with-taz" deprecated="device.routing.with-taz" type="BOOL"/>
 

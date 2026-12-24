@@ -1,0 +1,30 @@
+<routes>
+    <vType id="t0" maxSpeed="10" sigma="0"/>
+    <vType id="t_dist" maxSpeed="10" sigma="0">
+        <param key="device.rerouting.penalty.factor" value="normc(2.1,0.5,1.0,3.0)"/>
+        <param key="device.rerouting.penalty.decay" value="0.5"/>
+    </vType>
+    <trip id="veh_none" type="t0" depart="0" from="beg" to="end"/>
+    <trip id="veh_bound" type="t0" depart="12" from="beg" to="end">
+        <param key="device.rerouting.penalty.factor" value="1.5"/>
+    </trip>
+    <trip id="veh_decay0" type="t0" depart="16" from="beg" to="end">
+        <param key="device.rerouting.penalty.factor" value="2.5"/>
+        <param key="device.rerouting.penalty.decay" value="0"/>
+    </trip>
+    <trip id="veh_decay05" type="t0" depart="20" from="beg" to="end">
+        <param key="device.rerouting.penalty.factor" value="2.5"/>
+        <param key="device.rerouting.penalty.decay" value="0.5"/>
+    </trip>
+    <trip id="veh_decay1" type="t0" depart="24" from="beg" to="end">
+        <param key="device.rerouting.penalty.factor" value="2.5"/>
+        <param key="device.rerouting.penalty.decay" value="1"/>
+    </trip>
+    <vehicle id="veh_explicit" type="t0" depart="28">
+        <route edges="beg middle end"/>
+        <param key="has.rerouting.device" value="true"/>
+        <param key="device.rerouting.period" value="0"/>
+        <param key="device.rerouting.penalty.factor" value="2.5"/>
+    </vehicle>
+    <flow id="dist" type="t_dist" from="beg" to="end" begin="34" number="6" period="4"/>
+</routes>

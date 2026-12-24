@@ -494,6 +494,12 @@ Routing Options:
                                         current route's remaining cost has
                                         drifted beyond the threshold (cheap
                                         re-scoring gate before the full reroute)
+  --device.rerouting.penalty.factor STR  Penalize edges of previous routes by
+                                        this factor or distribution when
+                                        rerouting
+  --device.rerouting.penalty.decay FLOAT  Exponential decay factor in [0, 1]
+                                        applied to prior route penalties on each
+                                        rerouting step
   --device.rerouting.with-taz          Use zones (districts) as routing start-
                                         and endpoints
   --device.rerouting.mode STR          Set routing flags (8 ignores temporary
