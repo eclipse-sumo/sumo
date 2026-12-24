@@ -3,6 +3,7 @@ default
 
 # subtract all attributes in the input files
 xml_output
+gzip_xml_output
 
 # subtract all attributes in the input files
 verbose
