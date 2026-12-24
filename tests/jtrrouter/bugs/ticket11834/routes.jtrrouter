@@ -40,7 +40,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="0.0" depart="0.58">
-        <route edges="beg beg2left left left2end -middle middle end"/>
+        <route edges="beg beg2right right right2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.1" depart="2.27">
         <route edges="beg beg2right right right2end -middle middle end"/>
@@ -49,19 +49,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.3" depart="21.28">
-        <route edges="beg beg2right right right2end -middle middle end"/>
+        <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.4" depart="23.92">
-        <route edges="beg beg2left left left2end -middle middle end"/>
+        <route edges="beg beg2right right right2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.5" depart="39.58">
-        <route edges="beg beg2left left left2end -middle middle end"/>
+        <route edges="beg beg2right right right2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.6" depart="41.06">
         <route edges="beg beg2right right right2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.7" depart="48.04">
-        <route edges="beg beg2left left left2end -middle middle end"/>
+        <route edges="beg beg2right right right2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.8" depart="51.08">
         <route edges="beg beg2right right right2end -middle middle end"/>
@@ -70,10 +70,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.10" depart="78.10">
-        <route edges="beg beg2right right right2end -middle middle end"/>
+        <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.11" depart="80.08">
-        <route edges="beg beg2right right right2end -middle middle end"/>
+        <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.12" depart="83.89">
         <route edges="beg beg2left left left2end -middle middle end"/>
@@ -82,12 +82,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg beg2right right right2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.14" depart="90.71">
-        <route edges="beg beg2right right right2end -middle middle end"/>
+        <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
     <vehicle id="0.15" depart="97.35">
-        <route edges="beg beg2right right right2end -middle middle end"/>
-    </vehicle>
-    <vehicle id="0.16" depart="111.40">
-        <route edges="beg beg2right right right2end -middle middle end"/>
+        <route edges="beg beg2left left left2end -middle middle end"/>
     </vehicle>
 </routes>

@@ -61,7 +61,7 @@
         <device id="vehroute_0.4" state="10.30 0.00 -1.00 1 !NULL 48000 !0 device.rerouting -1 0 0"/>
         <device id="routing_0.4" state="0 48000"/>
     </vehicle>
-    <flowState id="0" begin="0.00" end="200.00" period="exp(0.10000000000000000555)" next="79.15" route="!0" done="5" index="5" reroute="1"/>
+    <flowState id="0" begin="0.00" end="200.00" period="exp(0.10000000000000001)" next="79.15" route="!0" done="5" index="5" reroute="1"/>
     <segment id="0/1to1/1:0">
         <vehicles time="47777" blockTime="-9223372036854775808" value="0.4 0.3"/>
     </segment>
