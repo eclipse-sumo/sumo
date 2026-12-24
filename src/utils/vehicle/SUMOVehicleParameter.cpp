@@ -68,6 +68,96 @@ SUMOVehicleParameter::~SUMOVehicleParameter() {
 }
 
 
+void
+SUMOVehicleParameter::applyDepartArrivalDefaults(const SUMOVehicleParameter& defaults) {
+    if (!wasSet(VEHPARS_DEPARTLANE_SET) && defaults.wasSet(VEHPARS_DEPARTLANE_SET)) {
+        departLane = defaults.departLane;
+        departLaneProcedure = defaults.departLaneProcedure;
+        parametersSet |= VEHPARS_DEPARTLANE_SET;
+    }
+    if (!wasSet(VEHPARS_DEPARTPOS_SET) && defaults.wasSet(VEHPARS_DEPARTPOS_SET)) {
+        departPos = defaults.departPos;
+        departPosProcedure = defaults.departPosProcedure;
+        parametersSet |= VEHPARS_DEPARTPOS_SET;
+    }
+    if (!wasSet(VEHPARS_DEPARTPOSLAT_SET) && defaults.wasSet(VEHPARS_DEPARTPOSLAT_SET)) {
+        departPosLat = defaults.departPosLat;
+        departPosLatProcedure = defaults.departPosLatProcedure;
+        parametersSet |= VEHPARS_DEPARTPOSLAT_SET;
+    }
+    if (!wasSet(VEHPARS_DEPARTSPEED_SET) && defaults.wasSet(VEHPARS_DEPARTSPEED_SET)) {
+        departSpeed = defaults.departSpeed;
+        departSpeedProcedure = defaults.departSpeedProcedure;
+        parametersSet |= VEHPARS_DEPARTSPEED_SET;
+    }
+    if (!wasSet(VEHPARS_DEPARTEDGE_SET) && defaults.wasSet(VEHPARS_DEPARTEDGE_SET)) {
+        departEdge = defaults.departEdge;
+        departEdgeProcedure = defaults.departEdgeProcedure;
+        parametersSet |= VEHPARS_DEPARTEDGE_SET;
+    }
+    if (!wasSet(VEHPARS_ARRIVALLANE_SET) && defaults.wasSet(VEHPARS_ARRIVALLANE_SET)) {
+        arrivalLane = defaults.arrivalLane;
+        arrivalLaneProcedure = defaults.arrivalLaneProcedure;
+        parametersSet |= VEHPARS_ARRIVALLANE_SET;
+    }
+    if (!wasSet(VEHPARS_ARRIVALPOS_SET) && defaults.wasSet(VEHPARS_ARRIVALPOS_SET)) {
+        arrivalPos = defaults.arrivalPos;
+        arrivalPosProcedure = defaults.arrivalPosProcedure;
+        parametersSet |= VEHPARS_ARRIVALPOS_SET;
+    }
+    if (!wasSet(VEHPARS_ARRIVALPOSLAT_SET) && defaults.wasSet(VEHPARS_ARRIVALPOSLAT_SET)) {
+        arrivalPosLat = defaults.arrivalPosLat;
+        arrivalPosLatProcedure = defaults.arrivalPosLatProcedure;
+        parametersSet |= VEHPARS_ARRIVALPOSLAT_SET;
+    }
+    if (!wasSet(VEHPARS_ARRIVALSPEED_SET) && defaults.wasSet(VEHPARS_ARRIVALSPEED_SET)) {
+        arrivalSpeed = defaults.arrivalSpeed;
+        arrivalSpeedProcedure = defaults.arrivalSpeedProcedure;
+        parametersSet |= VEHPARS_ARRIVALSPEED_SET;
+    }
+    if (!wasSet(VEHPARS_ARRIVALEDGE_SET) && defaults.wasSet(VEHPARS_ARRIVALEDGE_SET)) {
+        arrivalEdge = defaults.arrivalEdge;
+        arrivalEdgeProcedure = defaults.arrivalEdgeProcedure;
+        parametersSet |= VEHPARS_ARRIVALEDGE_SET;
+    }
+}
+
+
+void
+SUMOVehicleParameter::writeDepartArrivalAttributes(OutputDevice& dev) const {
+    if (wasSet(VEHPARS_DEPARTLANE_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_DEPARTLANE, getDepartLane());
+    }
+    if (wasSet(VEHPARS_DEPARTPOS_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_DEPARTPOS, getDepartPos());
+    }
+    if (wasSet(VEHPARS_DEPARTPOSLAT_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_DEPARTPOS_LAT, getDepartPosLat());
+    }
+    if (wasSet(VEHPARS_DEPARTSPEED_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_DEPARTSPEED, getDepartSpeed());
+    }
+    if (wasSet(VEHPARS_DEPARTEDGE_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_DEPARTEDGE, getDepartEdge());
+    }
+    if (wasSet(VEHPARS_ARRIVALLANE_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_ARRIVALLANE, getArrivalLane());
+    }
+    if (wasSet(VEHPARS_ARRIVALPOS_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_ARRIVALPOS, getArrivalPos());
+    }
+    if (wasSet(VEHPARS_ARRIVALPOSLAT_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_ARRIVALPOS_LAT, getArrivalPosLat());
+    }
+    if (wasSet(VEHPARS_ARRIVALSPEED_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_ARRIVALSPEED, getArrivalSpeed());
+    }
+    if (wasSet(VEHPARS_ARRIVALEDGE_SET)) {
+        dev.writeNonEmptyAttr(SUMO_ATTR_ARRIVALEDGE, getArrivalEdge());
+    }
+}
+
+
 bool
 SUMOVehicleParameter::defaultOptionOverrides(const OptionsCont& oc, const std::string& optionName) const {
     return oc.exists(optionName) && oc.isSet(optionName) && oc.getBool("defaults-override");
@@ -306,6 +396,12 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
     }
     if ((parametersSet & STOP_PERMITTED_SET) != 0 && permitted.size() > 0) {
         writeAttr(SUMO_ATTR_PERMITTED, permitted);
+    }
+    if (boardingClasses != SVCAll) {
+        writeAttr(SUMO_ATTR_BOARDING_CLASSES, getVehicleClassNames(boardingClasses));
+    }
+    if (unboardingClasses != SVCAll) {
+        writeAttr(SUMO_ATTR_UNBOARDING_CLASSES, getVehicleClassNames(unboardingClasses));
     }
     if ((parametersSet & STOP_EXPECTED_CONTAINERS_SET) != 0 && awaitedContainers.size() > 0) {
         writeAttr(SUMO_ATTR_EXPECTED_CONTAINERS, awaitedContainers);
