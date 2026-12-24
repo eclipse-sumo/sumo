@@ -125,8 +125,6 @@ def loadVTypeMap(fn):
     Reads lines of the form 'origMode:leadMode:followMode:catchupMode:catchupFollowMode' (last three elements
     can be omitted) from a given file and write corresponding key:value pairs to PLATOON_VTYPES
     '''
-    global PLATOON_VTYPES
-
     with open(fn, "r") as f:
         #         if rp.VERBOSITY >= 2:
         if rp.VERBOSITY >= 2:
@@ -190,7 +188,7 @@ def load(filename):
     '''
     global CONTROL_RATE, VEH_SELECTORS, MAX_PLATOON_GAP, MAX_PLATOON_HEADWAY, CATCHUP_DIST, CATCHUP_HEADWAY
     global MAX_VEHICLES
-    global PLATOON_SPLIT_TIME, VTYPE_FILE, PLATOON_VTYPES, LC_MODE, SPEEDFACTOR, SWITCH_IMPATIENCE_FACTOR
+    global PLATOON_SPLIT_TIME, VTYPE_FILE, SWITCH_IMPATIENCE_FACTOR
     global EDGE_LOOKAHEAD, DIST_LOOKAHEAD, LC_MINDIST, USE_HEADWAY
 
     configDir = os.path.dirname(filename)

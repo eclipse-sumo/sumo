@@ -27,7 +27,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/RGBColor.h>
 #include <polyconvert/PCPolyContainer.h>
 #include <polyconvert/PCTypeMap.h>

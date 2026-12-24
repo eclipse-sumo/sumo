@@ -1,0 +1,40 @@
+<routes>
+    <vType id="staff" vClass="custom1" maxSpeed="1.4"/>
+    <trip id="staff-only" from="beg" to="end" line="service" depart="0">
+        <stop busStop="beg_0" until="20" boardingClasses="custom1"/>
+        <stop busStop="left_0" until="40" boardingClasses="" unboardingClasses=""/>
+        <stop busStop="end_0" until="60"/>
+    </trip>
+    <trip id="dropoff-restricted" from="beg" to="end" line="service" depart="10">
+        <stop busStop="beg_0" until="30"/>
+        <stop busStop="left_0" until="50" boardingClasses="" unboardingClasses=""/>
+        <stop busStop="end_0" until="70" unboardingClasses="custom1"/>
+    </trip>
+    <trip id="open-service" from="beg" to="end" line="service" depart="20">
+        <stop busStop="beg_0" until="40"/>
+        <stop busStop="left_0" until="60" boardingClasses="" unboardingClasses=""/>
+        <stop busStop="end_0" until="80"/>
+    </trip>
+    <trip id="slow" from="beg" to="end" line="service" depart="30">
+        <stop busStop="beg_0" until="50"/>
+        <stop busStop="left_0" until="70" boardingClasses="" unboardingClasses=""/>
+        <stop busStop="end_0" until="200"/>
+    </trip>
+    <trip id="fast" from="beg" to="end" line="service" depart="40">
+        <stop busStop="beg_0" until="60"/>
+        <stop busStop="left_0" until="80" boardingClasses="" unboardingClasses=""/>
+        <stop busStop="end_0" until="120"/>
+    </trip>
+    <person id="public" depart="0">
+        <stop busStop="beg_0" duration="1"/>
+        <personTrip busStop="end_0" modes="public"/>
+    </person>
+    <person id="staff" depart="0" type="staff">
+        <stop busStop="beg_0" duration="1"/>
+        <personTrip busStop="end_0" modes="public"/>
+    </person>
+    <person id="late" depart="45">
+        <stop busStop="beg_0" duration="1"/>
+        <personTrip busStop="end_0" modes="public"/>
+    </person>
+</routes>

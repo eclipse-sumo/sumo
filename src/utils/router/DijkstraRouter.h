@@ -85,6 +85,7 @@ public:
                    const bool havePermissions = false, const bool haveRestrictions = false) :
         SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent), myExternalEffort(calc) {
+        this->myEdgeInfos.reserve(edges.size());
         for (typename std::vector<E*>::const_iterator i = edges.begin(); i != edges.end(); ++i) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(*i));
         }
@@ -207,11 +208,12 @@ public:
             std::pop_heap(this->myFrontierList.begin(), this->myFrontierList.end(), myComparator);
             this->myFrontierList.pop_back();
             this->myFound.push_back(minimumInfo);
-            const double effortDelta = this->getEffort(minEdge, vehicle, minimumInfo->leaveTime);
-            const double leaveTime = minimumInfo->leaveTime + this->getTravelTime(minEdge, vehicle, minimumInfo->leaveTime, effortDelta);
-            if (myExternalEffort != nullptr) {
+            // the external effort of an edge is only known after propagating the state of its predecessor (the start edge has none)
+            if (myExternalEffort != nullptr && minimumInfo->prev != nullptr) {
                 myExternalEffort->update(minEdge->getNumericalID(), minimumInfo->prev->edge->getNumericalID(), minEdge->getLength());
             }
+            const double effortDelta = this->getEffort(minEdge, vehicle, minimumInfo->leaveTime);
+            const double leaveTime = minimumInfo->leaveTime + this->getTravelTime(minEdge, vehicle, minimumInfo->leaveTime, effortDelta);
             // check all ways from the node with the minimal length
             for (const std::pair<const E*, const E*>& follower : minEdge->getViaSuccessors(vClass, ignoreTransient)) {
                 auto& followerInfo = this->myEdgeInfos[follower.first->getNumericalID()];
@@ -260,6 +262,7 @@ private:
         SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent),
         myExternalEffort(calc) {
+        this->myEdgeInfos.reserve(edgeInfos.size());
         for (const auto& edgeInfo : edgeInfos) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edgeInfo.edge));
         }

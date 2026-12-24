@@ -28,7 +28,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/foxtools/MFXUtils.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/globjects/GUIGlObject.h>
 #include <utils/gui/div/GUIIOGlobals.h>
