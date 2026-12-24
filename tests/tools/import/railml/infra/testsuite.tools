@@ -141,5 +141,7 @@ speed_changes_disabled
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
 
+# merge opposing rail signal directions at a shared switch
+signal_directions_at_switch
 # A geographic level crossing can share an elevated split with another track
 geo_level_crossing_shared_split
