@@ -215,6 +215,8 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--output.removed-nodes** {{DT_BOOL}} | Writes IDs of nodes remove with --geometry.remove into edge param; *default:* **false** |
 | **--street-sign-output** {{DT_FILE}} | Writes street signs as POIs to FILE |
 | **--ptstop-output** {{DT_FILE}} | Writes public transport stops to FILE |
+| **--ptstop-output.id-source** {{DT_STR}} | Uses 'name' or a stop parameter key as the source of exported stop IDs |
+| **--ptstop-output.id-index** {{DT_BOOL}} | Adds a zero-based index to each stop ID taken from the selected source; *default:* **false** |
 | **--ptline-output** {{DT_FILE}} | Writes public transport lines to FILE |
 | **--ptline-clean-up** {{DT_BOOL}} | Clean-up pt stops that are not served by any line; *default:* **false** |
 | **--parking-output** {{DT_FILE}} | Writes parking areas to FILE |

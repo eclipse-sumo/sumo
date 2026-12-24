@@ -69,6 +69,8 @@
         <output.removed-nodes value="false" type="BOOL" help="Writes IDs of nodes remove with --geometry.remove into edge param"/>
         <street-sign-output value="" type="FILE" help="Writes street signs as POIs to FILE"/>
         <ptstop-output value="" type="FILE" help="Writes public transport stops to FILE"/>
+        <ptstop-output.id-source value="" type="STR" help="Uses &apos;name&apos; or a stop parameter key as the source of exported stop IDs"/>
+        <ptstop-output.id-index value="false" type="BOOL" help="Adds a zero-based index to each stop ID taken from the selected source"/>
         <ptline-output value="" type="FILE" help="Writes public transport lines to FILE"/>
         <ptline-clean-up value="false" type="BOOL" help="Clean-up pt stops that are not served by any line"/>
         <parking-output value="" type="FILE" help="Writes parking areas to FILE"/>
