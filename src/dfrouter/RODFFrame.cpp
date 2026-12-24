@@ -31,7 +31,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include "RODFFrame.h"
 #include <utils/common/RandHelper.h>
 #include <utils/common/SUMOTime.h>
@@ -245,7 +245,7 @@ RODFFrame::fillOptions() {
     oc.doRegister("no-step-log", new Option_Bool(false));
     oc.addDescription("no-step-log", "Report", TL("Disable console output of route parsing step"));
 
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
 }
 
 

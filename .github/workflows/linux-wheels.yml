@@ -2,13 +2,11 @@ name: linux-wheels
 
 on:
   push:            # run on push events
-    paths-ignore:  # but ignore everything in the docs subfolder
+    paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
-      - 'src/gui*/**'
-      - 'src/netedit/**'
-      - 'tests/netedit/**'
-    branches:
-      - '**'
+      - '**/*.md'
+    branches:  # other branches are built via their pull request
+      - main
     tags:
       - '*'
   pull_request:    # run on pull requests, but only if something relevant for the wheels changed
@@ -18,6 +16,7 @@ on:
       - 'pysrc/**'
       - 'src/libsumo/**'
       - 'src/libtraci/**'
+      - 'tests/complex/traci/**'
       - 'tools/traci/**'
       - 'tools/sumolib/**'
       - '.github/workflows/*wheels.yml'
@@ -25,8 +24,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # a push to a branch with a pull request is cancelled by the pull request run
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name) || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:

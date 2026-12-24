@@ -23,7 +23,7 @@
  * ======================================================================= */
 #include <config.h>
 
-#include <utils/foxtools/MFXButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/windows/GUIAppEnum.h>
