@@ -183,6 +183,9 @@ private:
     /// @brief mapping from internal edge ids to their initial segments
     std::vector<MESegment*> myEdges2FirstSegments;
 
+    /// @brief Single-connection shortcuts by edge ID. Via lane permissions are checked at use.
+    std::vector<const MSLink*> mySingleConnectorLinks;
+
     /// @brief the interval at which to recheck at full segments (<=0 means asap)
     const SUMOTime myFullRecheckInterval;
 
