@@ -22,5 +22,9 @@ Warning: Ambiguity in turnarounds computation at junction '768038181'.
 Warning: Found sharp turn with radius 8.74 at the start of edge '197740390#1'.
 Warning: Converting invalid rail_crossing to priority junction '1428640919'.
 Warning: Converting invalid rail_crossing to priority junction '5892406397'.
+Warning: Railway stop '1829909910' has no access to the nearby pedestrian network.
+Warning: Railway stop '1864168419' has no access to the nearby pedestrian network.
+Warning: Railway stop '1867058882' has no access to the nearby pedestrian network.
+Warning: Railway stop '1868463702' has no access to the nearby pedestrian network.
 Warning: 13 total messages of type: Discarding unknown compound '%' in type '%' (first occurrence for edge '%').
 Warning: 6 total messages of type: Discarding unusable type '%' (first occurrence for edge '%').

@@ -734,6 +734,11 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
         myEdgeCont.updateAllChangeRestrictions(ignoring);
     }
 
+    if ((oc.exists("ptstop-files") && oc.isSet("ptstop-files"))
+            || (oc.exists("ptstop-output") && oc.isSet("ptstop-output"))) {
+        myPTStopCont.warnAboutInaccessibleRailStops(myEdgeCont);
+    }
+
     NBRequest::reportWarnings();
     // report on very large networks
     if (MAX2(geoConvHelper.getConvBoundary().xmax(), geoConvHelper.getConvBoundary().ymax()) > 1000000 ||

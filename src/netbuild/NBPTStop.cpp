@@ -286,4 +286,21 @@ NBPTStop::replaceEdge(const std::string& edgeID, const EdgeVector& replacement) 
 }
 
 
+bool
+NBPTStop::hasPedestrianAccess(const NBEdgeCont& cont) const {
+    for (const auto& access : myAccesses) {
+        const std::string& laneID = std::get<0>(access);
+        const NBEdge* edge = cont.getByID(SUMOXMLDefinitions::getEdgeIDFromLane(laneID));
+        if (edge != nullptr) {
+            for (int lane = 0; lane < edge->getNumLanes(); ++lane) {
+                if ((edge->getPermissions(lane) & SVC_PEDESTRIAN) != 0 && edge->getLaneID(lane) == laneID) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+
 /****************************************************************************/
