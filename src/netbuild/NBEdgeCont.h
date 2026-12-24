@@ -345,6 +345,19 @@ public:
      */
     void splitGeometry(NBDistrictCont& dc, NBNodeCont& nc);
 
+    /** @brief Splits edges at sharp geometry curves and records curvature-limited speeds
+     *
+     * @param[in,out] dc The district container needed to remove replaced edges
+     * @param[in,out] nc The node container needed to insert split nodes
+     * @param[in,out] sc The public transport stop container updated for split edges
+     * @param[in,out] lc The public transport line container updated for split edges
+     * @param[in] limitCurveSpeed Maximum average lateral acceleration in m/s^2
+     * @param[out] curveSpeeds Map of curved edges to their curvature-limited speed
+     * @return The number of edges split or speed-limited
+     */
+    int splitSharpCurves(NBDistrictCont& dc, NBNodeCont& nc, NBPTStopCont& sc, NBPTLineCont& lc,
+                         double limitCurveSpeed, std::map<NBEdge*, double>& curveSpeeds);
+
     /** @brief
      * @param[in] nc The node container needed to build (geometry) nodes
      * @see NBEdge::reduceGeometry

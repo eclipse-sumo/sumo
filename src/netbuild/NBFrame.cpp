@@ -170,6 +170,12 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addSynonyme("geometry.split", "split-geometry", true);
     oc.addDescription("geometry.split", "Processing", TL("Splits edges across geometry nodes"));
 
+    if (!forNetgen) {
+        oc.doRegister("geometry.limit-curve-speed", new Option_Float(-1));
+        oc.addDescription("geometry.limit-curve-speed", "Processing",
+                          TL("Splits edges at sharp curves and limits speed to an average lateral acceleration of at most FLOAT (m/s^2)"));
+    }
+
     oc.doRegister("geometry.remove", 'R', new Option_Bool(false));
     oc.addSynonyme("geometry.remove", "remove-geometry", true);
     oc.addDescription("geometry.remove", "Processing", TL("Replace nodes which only define edge geometry by geometry points (joins edges)"));
@@ -325,7 +331,7 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addSynonyme("roundabouts.guess", "guess-roundabouts", true);
     oc.addDescription("roundabouts.guess", "Processing", TL("Enable roundabout-guessing"));
 
-    // The Putrajaya Roundabout (Malaysia) holds the Guinness record for the world’s largest roundabout with 3.4km.
+    // The Putrajaya Roundabout (Malaysia) holds the Guinness record for the world's largest roundabout with 3.4km.
     oc.doRegister("roundabouts.guess.max-length", new Option_Float(3500));
     oc.addDescription("roundabouts.guess.max-length", "Processing", TL("Structures with a circumference above FLOAT threshold are not classified as roundabout"));
 

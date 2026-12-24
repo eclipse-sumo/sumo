@@ -1,0 +1,20 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="n0" x="0.00" y="0.00" z="0.00"/>
+    <node id="n1" x="0.00" y="30.00" z="10.00"/>
+    <node id="n2" x="0.00" y="-50.00"/>
+    <node id="n3" x="100.00" y="-150.00"/>
+    <node id="n4" x="200.00" y="0.00"/>
+    <node id="n5" x="260.00" y="60.00"/>
+    <node id="n6" x="200.00" y="-50.00"/>
+    <node id="n7" x="218.00" y="-32.00"/>
+    <node id="n8" x="300.00" y="0.00"/>
+    <node id="n9" x="380.00" y="60.00"/>
+    <node id="n10" x="300.00" y="-100.00"/>
+    <node id="n11" x="410.00" y="-10.00"/>
+    <node id="n12" x="0.00" y="-200.00"/>
+    <node id="n13" x="50.00" y="-250.00"/>
+    <node id="n14" x="100.00" y="-200.00"/>
+    <node id="n15" x="200.00" y="-200.00"/>
+    <node id="n16" x="250.00" y="-200.00"/>
+    <node id="n17" x="250.00" y="-170.00"/>
+</nodes>

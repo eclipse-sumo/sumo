@@ -328,6 +328,17 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
         }
         PROGRESS_TIME_MESSAGE(before);
     }
+    std::map<NBEdge*, double> curveSpeeds;
+    if (mayAddOrRemove && oc.exists("geometry.limit-curve-speed") && oc.getFloat("geometry.limit-curve-speed") > 0) {
+        before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Splitting edges at sharp curves"));
+        const int numCurved = myEdgeCont.splitSharpCurves(
+            myDistrictCont, myNodeCont, myPTStopCont, myPTLineCont,
+            oc.getFloat("geometry.limit-curve-speed"), curveSpeeds);
+        PROGRESS_TIME_MESSAGE(before);
+        if (numCurved > 0) {
+            WRITE_MESSAGEF(TL(" Adapted % edge(s) for road curvature."), toString(numCurved));
+        }
+    }
     if (oc.getBool("opposites.guess")) {
         PROGRESS_BEGIN_MESSAGE(TL("guessing opposite direction edges"));
         myEdgeCont.guessOpposites();
@@ -471,6 +482,31 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
                 }
             }
             PROGRESS_TIME_MESSAGE(before);
+        }
+    }
+    if (!curveSpeeds.empty()) {
+        const double speedMin = oc.exists("speed.minimum") ? oc.getFloat("speed.minimum") : 0;
+        for (const auto& item : curveSpeeds) {
+            NBEdge* const e = item.first;
+            if (myEdgeCont.retrieve(e->getID()) != e) {
+                continue;
+            }
+            const double limit = MAX2(item.second, speedMin);
+            std::vector<double> laneSpeeds(e->getNumLanes());
+            bool changed = false;
+            for (int i = 0; i < e->getNumLanes(); i++) {
+                laneSpeeds[i] = MIN2(e->getLaneSpeed(i), limit);
+                if (laneSpeeds[i] < e->getLaneSpeed(i)) {
+                    changed = true;
+                }
+            }
+            if (changed) {
+                e->setSpeed(-1, MIN2(e->getSpeed(), limit));
+                for (int i = 0; i < e->getNumLanes(); i++) {
+                    e->setSpeed(i, laneSpeeds[i]);
+                }
+                e->roundSpeed();
+            }
         }
     }
 

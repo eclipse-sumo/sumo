@@ -140,6 +140,8 @@ speed of source and destination lane for that particular connection.
 The speed can be overruled by [setting the connection speed explicitly in the XML input](../Networks/PlainXML.md#explicitly_setting_which_edge_lane_is_connected_to_which)
 or via [netedit](../Netedit/editModesCommon.md#inspect).
 
+To apply the same lateral acceleration limit to sharp curves within road edges, run [netconvert](../netconvert.md) with option **--geometry.limit-curve-speed** {{DT_FLOAT}}.
+
 # Junction Blocking
 
 In most jurisdictions, drivers are forbidden to enter an intersection if

@@ -164,6 +164,9 @@ Processing Options:
   --dismiss-vclasses                   Removes vehicle class restrictions from
                                         imported edges
   --geometry.split                     Splits edges across geometry nodes
+  --geometry.limit-curve-speed FLOAT   Splits edges at sharp curves and limits
+                                        speed to an average lateral acceleration
+                                        of at most FLOAT (m/s^2)
   -R, --geometry.remove                Replace nodes which only define edge
                                         geometry by geometry points (joins
                                         edges)
