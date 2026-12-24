@@ -162,6 +162,7 @@ NBNodeCont::extract(NBNode* node, bool remember) {
         return false;
     }
     myNodes.erase(i);
+    myPedestrianCrossings.erase(node);
     const float pos[2] = {(float)node->getPosition().x(), (float)node->getPosition().y()};
     myRTree.Remove(pos, pos, node);
     node->removeTrafficLights();
@@ -1053,10 +1054,24 @@ NBNodeCont::pruneClusterFringe(NodeSet& cluster, double maxDist, bool remove2TLS
                                            << " dia=" << getDiameter(cluster)
                                            << "\n";
 #endif
-            if (clusterNeighbors.size() == 0
-                    || (outsideNeighbors.size() <= 1
-                        && clusterNeighbors.size() == 1
-                        && !(n->isTLControlled() /*|| n->hadSignal()*/))) {
+            const bool fringeNode = outsideNeighbors.size() <= 1 && clusterNeighbors.size() == 1;
+            bool joinCrossing = false;
+            if (fringeNode && outsideNeighbors.size() == 1 && !n->isTLControlled()
+                    && myPedestrianCrossings.count(n) != 0 && n->getCrossings().empty()) {
+                const NBNode* inner = *clusterNeighbors.begin();
+                if (inner->isTLControlled() && !geometryLikeForClass(inner, SVC_VULNERABLE | SVC_DELIVERY)) {
+                    // Keep crossings with a mapped pedestrian path through
+                    // the road. A road-only marker can be a separate junction.
+                    NodeSet pedestrianNeighbors;
+                    for (const NBEdge* edge : n->getEdges()) {
+                        if (edge->getPermissions() == SVC_PEDESTRIAN) {
+                            pedestrianNeighbors.insert(edge->getFromNode() == n ? edge->getToNode() : edge->getFromNode());
+                        }
+                    }
+                    joinCrossing = pedestrianNeighbors.size() >= 2;
+                }
+            }
+            if (clusterNeighbors.empty() || (fringeNode && !n->isTLControlled() && !joinCrossing)) {
                 cluster.erase(check);
                 pruneFringe = true; // other nodes could belong to the fringe now
 #ifdef DEBUG_JOINJUNCTIONS
@@ -1064,7 +1079,7 @@ NBNodeCont::pruneClusterFringe(NodeSet& cluster, double maxDist, bool remove2TLS
                     std::cout << "  pruned n=" << n->getID() << "\n";
                 }
 #endif
-            } else if (outsideNeighbors.size() <= 1 && clusterNeighbors.size() == 1) {
+            } else if (fringeNode && n->isTLControlled()) {
                 geometryLikeTLS.insert(n);
             }
         }
@@ -2604,6 +2619,7 @@ NBNodeCont::clear() {
         delete item.second;
     }
     myExtractedNodes.clear();
+    myPedestrianCrossings.clear();
 }
 
 
