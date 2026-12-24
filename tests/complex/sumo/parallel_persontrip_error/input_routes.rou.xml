@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="badCar" vClass="passenger">
+        <param key="has.rerouting.device" value="invalid_bool"/>
+    </vType>
+    <person id="p0" depart="0">
+        <stop lane="beg_0" endPos="10" duration="1"/>
+        <personTrip to="end" modes="car" vTypes="badCar"/>
+    </person>
+    <person id="p1" depart="0">
+        <stop lane="middle_0" endPos="10" duration="1"/>
+        <personTrip to="end" modes="car" vTypes="badCar"/>
+    </person>
+</routes>

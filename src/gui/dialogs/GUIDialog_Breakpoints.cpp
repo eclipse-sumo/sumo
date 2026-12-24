@@ -38,6 +38,7 @@
 #include <utils/gui/settings/GUISettingsHandler.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/gui/div/GUIIOGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
@@ -83,9 +84,10 @@ GUIDialog_Breakpoints::GUIDialog_Breakpoints(GUIApplicationWindow* parent, std::
     myTable->setTableSize(20, 1);
     myTable->setBackColor(GUIDesignBackgroundColorWhite);
     myTable->getRowHeader()->setWidth(0);
-    myBreakpointLock->lock();
-    rebuildList();
-    myBreakpointLock->unlock();
+    {
+        ScopedLocker<> lock(*myBreakpointLock);
+        rebuildList();
+    }
     // build the layout
     FXVerticalFrame* layoutRight = new FXVerticalFrame(hbox, GUIDesignChooserLayoutRight);
     // create buttons ('&' in the label creates a hot key)

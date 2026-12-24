@@ -31,6 +31,7 @@
 #include <microsim/MSLink.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <guisim/GUITrafficLightLogicWrapper.h>
 #include <utils/gui/windows/GUIAppEnum.h>
 #include <utils/gui/images/GUIIconSubSys.h>
@@ -506,7 +507,7 @@ GUITLLogicPhasesTrackerWindow::drawValues(GUITLLogicPhasesTrackerPanel& caller) 
 
     // draw the phases
     // disable value addition while drawing
-    myLock.lock();
+    ScopedLocker<> lock(myLock);
     // determine the initial offset
     double x = 31. / panelWidth;
     double ta = (double) leftOffset / panelWidth;
@@ -632,8 +633,6 @@ GUITLLogicPhasesTrackerWindow::drawValues(GUITLLogicPhasesTrackerPanel& caller) 
                                  panelWidth, (double)leftOffset, barWidth, stateHeight, h20, h);
         }
     }
-    // allow value addition
-    myLock.unlock();
 
     if (myPhases.size() != 0) {
         const double timeRange = STEPS2TIME(myLastTime - myBeginTime);
@@ -904,7 +903,7 @@ GUITLLogicPhasesTrackerWindow::findTimeInCycle(SUMOTime t) {
 void
 GUITLLogicPhasesTrackerWindow::addValue(std::pair<SUMOTime, MSPhaseDefinition> def) {
     // do not draw while adding
-    myLock.lock();
+    ScopedLocker<> lock(myLock);
     // set the first time if not set before
     if (myPhases.size() == 0) {
         myBeginTime = def.first;
@@ -942,8 +941,6 @@ GUITLLogicPhasesTrackerWindow::addValue(std::pair<SUMOTime, MSPhaseDefinition> d
     }
     // set the last time a phase was added at
     myLastTime = def.first;
-    // allow drawing
-    myLock.unlock();
 }
 
 

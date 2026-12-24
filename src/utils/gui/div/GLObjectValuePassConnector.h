@@ -28,6 +28,7 @@
 #include <map>
 #include <functional>
 #include <utils/foxtools/fxheader.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/ValueSource.h>
 #include <utils/common/ValueRetriever.h>
 #include <utils/gui/globjects/GUIGlObject.h>
@@ -70,12 +71,13 @@ public:
 
     /// @brief Destructor
     virtual ~GLObjectValuePassConnector() {
-        myLock.lock();
-        typename std::vector< GLObjectValuePassConnector<T>* >::iterator i = std::find(myContainer.begin(), myContainer.end(), this);
-        if (i != myContainer.end()) {
-            myContainer.erase(i);
+        {
+            ScopedLocker<> locker(myLock);
+            typename std::vector< GLObjectValuePassConnector<T>* >::iterator i = std::find(myContainer.begin(), myContainer.end(), this);
+            if (i != myContainer.end()) {
+                myContainer.erase(i);
+            }
         }
-        myLock.unlock();
         delete mySource;
     }
 

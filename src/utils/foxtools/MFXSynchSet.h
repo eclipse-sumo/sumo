@@ -22,6 +22,7 @@
 
 #ifdef HAVE_FOX
 #include "fxheader.h"
+#include <utils/common/ScopedLocker.h>
 #endif
 #include <list>
 #include <cassert>
@@ -81,104 +82,51 @@ public:
 
     void insert(T what) {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
         myItems.insert(what);
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
     }
 
     void erase(T what) {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
         myItems.erase(what);
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
     }
 
     size_t count(T what) {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
-        size_t result = myItems.count(what);
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
-        return result;
+        return myItems.count(what);
     }
 
     bool empty() {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
-        const bool ret = myItems.size() == 0;
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
-        return ret;
+        return myItems.size() == 0;
     }
 
     void clear() {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
         myItems.clear();
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
     }
 
     size_t size() const {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
-        size_t res = myItems.size();
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
-        return res;
+        return myItems.size();
     }
 
     bool contains(const T& item) const {
 #ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.lock();
-        }
+        ScopedLocker<> lock(myMutex, myCondition);
 #endif
-        bool res = std::find(myItems.begin(), myItems.end(), item) != myItems.end();
-#ifdef HAVE_FOX
-        if (myCondition) {
-            myMutex.unlock();
-        }
-#endif
-        return res;
+        return std::find(myItems.begin(), myItems.end(), item) != myItems.end();
     }
 
     bool isLocked() const {
