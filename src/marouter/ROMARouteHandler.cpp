@@ -48,35 +48,50 @@ ROMARouteHandler::~ROMARouteHandler() {
 }
 
 
+SumoXMLAttr
+ROMARouteHandler::readEndpoint(const SUMOSAXAttributes& attrs, bool origin) {
+    const long long int tazFlag = origin ? VEHPARS_FROM_TAZ_SET : VEHPARS_TO_TAZ_SET;
+    if (!myIgnoreTaz && myVehicleParameter->wasSet(tazFlag)) {
+        return origin ? SUMO_ATTR_FROM_TAZ : SUMO_ATTR_TO_TAZ;
+    }
+    const SumoXMLAttr edgeAttribute = origin ? SUMO_ATTR_FROM : SUMO_ATTR_TO;
+    const SumoXMLAttr junctionAttribute = origin ? SUMO_ATTR_FROM_JUNCTION : SUMO_ATTR_TO_JUNCTION;
+    std::string& id = origin ? myVehicleParameter->fromTaz : myVehicleParameter->toTaz;
+    myVehicleParameter->parametersSet &= ~tazFlag;
+    if (attrs.hasAttribute(edgeAttribute)) {
+        id = attrs.getString(edgeAttribute);
+        return edgeAttribute;
+    }
+    if (attrs.hasAttribute(junctionAttribute)) {
+        id = attrs.getString(junctionAttribute);
+        return junctionAttribute;
+    }
+    return edgeAttribute;
+}
+
+
 void
 ROMARouteHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
     if (element == SUMO_TAG_TRIP || element == SUMO_TAG_VEHICLE || element == SUMO_TAG_FLOW) {
         myVehicleParameter = (element == SUMO_TAG_FLOW
                               ? SUMOVehicleParserHelper::parseFlowAttributes(SUMO_TAG_FLOW, attrs, true, true, 0, TIME2STEPS(3600))
                               : SUMOVehicleParserHelper::parseVehicleAttributes(element, attrs, true));
-        if (!myVehicleParameter->wasSet(VEHPARS_FROM_TAZ_SET) || myIgnoreTaz) {
-            if (attrs.hasAttribute(SUMO_ATTR_FROM)) {
-                myVehicleParameter->fromTaz = attrs.getString(SUMO_ATTR_FROM);
-            } else if (attrs.hasAttribute(SUMO_ATTR_FROM_JUNCTION)) {
-                myVehicleParameter->fromTaz = attrs.getString(SUMO_ATTR_FROM_JUNCTION) + "-source";
-            }
-
-        }
-        if (!myVehicleParameter->wasSet(VEHPARS_TO_TAZ_SET) || myIgnoreTaz) {
-            if (attrs.hasAttribute(SUMO_ATTR_TO)) {
-                myVehicleParameter->toTaz = attrs.getString(SUMO_ATTR_TO);
-            } else if (attrs.hasAttribute(SUMO_ATTR_TO_JUNCTION)) {
-                myVehicleParameter->toTaz = attrs.getString(SUMO_ATTR_TO_JUNCTION) + "-sink";
-            }
-        }
+        myOriginAttribute = readEndpoint(attrs, true);
+        myDestinationAttribute = readEndpoint(attrs, false);
     } else if (element == SUMO_TAG_PARAM && !myTazParamKeys.empty()) {
         if (attrs.getString(SUMO_ATTR_KEY) == myTazParamKeys[0]) {
             myVehicleParameter->fromTaz = attrs.getString(SUMO_ATTR_VALUE);
-            myVehicleParameter->parametersSet |= VEHPARS_FROM_TAZ_SET;
+            myOriginAttribute = myIgnoreTaz ? SUMO_ATTR_FROM : SUMO_ATTR_FROM_TAZ;
+            if (!myIgnoreTaz) {
+                myVehicleParameter->parametersSet |= VEHPARS_FROM_TAZ_SET;
+            }
         }
         if (myTazParamKeys.size() > 1 && attrs.getString(SUMO_ATTR_KEY) == myTazParamKeys[1]) {
             myVehicleParameter->toTaz = attrs.getString(SUMO_ATTR_VALUE);
-            myVehicleParameter->parametersSet |= VEHPARS_TO_TAZ_SET;
+            myDestinationAttribute = myIgnoreTaz ? SUMO_ATTR_TO : SUMO_ATTR_TO_TAZ;
+            if (!myIgnoreTaz) {
+                myVehicleParameter->parametersSet |= VEHPARS_TO_TAZ_SET;
+            }
         }
     }
 }
@@ -112,9 +127,7 @@ ROMARouteHandler::myEndElement(int element) {
                 SUMOVehicleParameter veh = *myVehicleParameter;
                 veh.id = i == 0 ? myVehicleParameter->id : myVehicleParameter->id + "." + toString(i);
                 veh.depart = depart;
-                myMatrix.add(veh,
-                             !myVehicleParameter->wasSet(VEHPARS_FROM_TAZ_SET) || myIgnoreTaz,
-                             !myVehicleParameter->wasSet(VEHPARS_TO_TAZ_SET) || myIgnoreTaz);
+                myMatrix.add(veh, myOriginAttribute, myDestinationAttribute);
                 depart += departOffset;
             }
         }

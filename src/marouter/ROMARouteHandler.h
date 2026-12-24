@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <utils/xml/SUMOSAXHandler.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
@@ -66,6 +67,9 @@ protected:
     //@}
 
 private:
+    /// @brief Read an endpoint ID into the vehicle parameters and return its attribute.
+    SumoXMLAttr readEndpoint(const SUMOSAXAttributes& attrs, bool origin);
+
     /// @brief The matrix to fill
     ODMatrix& myMatrix;
 
@@ -73,6 +77,10 @@ private:
     std::vector<std::string> myTazParamKeys;
     /// @brief The current vehicle parameters
     SUMOVehicleParameter* myVehicleParameter;
+
+    /// @brief The endpoint attributes of the current vehicle
+    SumoXMLAttr myOriginAttribute = SUMO_ATTR_FROM_TAZ;
+    SumoXMLAttr myDestinationAttribute = SUMO_ATTR_TO_TAZ;
 
     /// @brief whether to ignore attributes fromTaz, toTaz
     const bool myIgnoreTaz;
