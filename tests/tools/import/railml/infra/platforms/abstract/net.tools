@@ -49,6 +49,7 @@
 
     <edge id="-tr" from="end" to="begin" priority="-1" type="None" routingType="0" length="500.00" bidi="tr" distance="-1500.00">
         <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1500.00,0.00 1000.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
     <edge id="platform" from="platform.begin" to="platform.end" name="Platform &amp; 1" priority="-1" length="250.00">
         <lane id="platform_0" index="0" allow="pedestrian" speed="13.89" length="250.00" shape="1100.00,-3.00 1350.00,-3.00"/>
@@ -65,6 +66,7 @@
     </edge>
     <edge id="tr" from="begin" to="end" priority="-1" type="None" routingType="4" length="500.00" bidi="-tr" distance="1000.00">
         <lane id="tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1000.00,0.00 1500.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
 
     <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-tr_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">

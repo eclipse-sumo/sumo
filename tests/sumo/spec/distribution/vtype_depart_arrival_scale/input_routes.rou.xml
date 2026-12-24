@@ -1,0 +1,8 @@
+<routes>
+    <vType id="car" sigma="0" departLane="1" departPos="20" arrivalPos="100"/>
+    <vType id="bike" vClass="bicycle" sigma="0" departLane="2" departPos="30" arrivalPos="150"/>
+    <vType id="plain" sigma="0"/>
+    <vTypeDistribution id="mixed" vTypes="bike plain car"/>
+    <route id="route" edges="beg end"/>
+    <vehicle id="veh" type="mixed" depart="0" route="route"/>
+</routes>

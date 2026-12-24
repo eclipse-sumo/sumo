@@ -31,9 +31,10 @@ else
 fi
 
 # network access to package mirrors is flaky, so retry a few times and stop if it keeps failing
+# RETRY_TIMEOUT (seconds, optional) aborts attempts that hang or crawl, e.g. on a stalled mirror download
 retry() {
     for attempt in 1 2 3; do
-        "$@" && return 0
+        ${RETRY_TIMEOUT:+timeout "$RETRY_TIMEOUT"} "$@" && return 0
         echo "Command failed (attempt $attempt): $*" >&2
         sleep $((attempt * 20))
     done
@@ -53,6 +54,8 @@ case "$ID" in
         ;;
     ubuntu|debian)
         export DEBIAN_FRONTEND=noninteractive
+        # a normal install takes a few minutes; downloaded packages are kept, so a retry resumes
+        RETRY_TIMEOUT=${RETRY_TIMEOUT:-600}
         retry apt-get -qq update
         build_requirements=$("$SCRIPT_DIR/list_debian_dependencies.sh" build) || exit $?
         if [[ "${SKIP_JAVA:-}" == "1" ]]; then
