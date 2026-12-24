@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="n0" x="0.0" y="10.0"/>
+    <node id="n1" x="48.0" y="20.0"/>
+    <node id="n2" x="0.0" y="30.0"/>
+    <node id="n3" x="48.0" y="32.5"/>
+    <node id="n4" x="0.0" y="50.0"/>
+    <node id="n5" x="12.0" y="52.0"/>
+    <node id="n6" x="0.0" y="70.0"/>
+    <node id="n7" x="59.0" y="95.0"/>
+    <node id="n8" x="0.0" y="110.0"/>
+    <node id="n9" x="70.0" y="120.0"/>
+    <node id="n10" x="0.0" y="140.0"/>
+    <node id="n11" x="30.15" y="145.0"/>
+    <node id="n12" x="0.0" y="160.0"/>
+    <node id="n13" x="30.15" y="160.04"/>
+</nodes>
