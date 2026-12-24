@@ -1,0 +1,6 @@
+-n net2.net.xml
+-r input_routes.rou.xml
+--no-step-log
+--step-length 0.25
+--step-method.ballistic
+-b 30
