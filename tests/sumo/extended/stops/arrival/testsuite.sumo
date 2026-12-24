@@ -27,3 +27,6 @@ premature_useStarted_later
 
 # rail vehicle should have smooth trajectory
 premature_slowdown_rail
+
+# a train can coast when it is ahead of schedule
+premature_coasting_rail

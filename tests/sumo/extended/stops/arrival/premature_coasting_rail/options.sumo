@@ -1,0 +1,4 @@
+--no-step-log --no-duration-log --end 290
+--net-file premature_slowdown_rail/net.net.xml --additional-files premature_slowdown_rail/input_additional.add.xml
+--route-files input_routes.rou.xml --stop-output stopinfos.xml
+--fcd-output fcd.xml --device.fcd.period 10 --fcd-output.attributes speed,acceleration
