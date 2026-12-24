@@ -183,6 +183,9 @@
         <!-- Match positions to taz instead of edges -->
         <mapmatch.taz value="false" type="BOOL"/>
 
+        <!-- Comma separated list of edge IDs to exclude when matching input coordinates -->
+        <mapmatch.exclude-edges value="" type="STR[]"/>
+
         <!-- Aggregate routing queries with the same origin -->
         <bulk-routing value="false" type="BOOL"/>
 
