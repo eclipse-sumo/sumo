@@ -1,0 +1,5 @@
+<meandata>
+    <interval begin="0" end="60">
+        <edge id="e0" mean_speed="12.0" std_speed="2.0" median_speed="14.0" q1_speed="10.0" q3_speed="14.0"/>
+    </interval>
+</meandata>
