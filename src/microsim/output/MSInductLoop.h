@@ -370,6 +370,9 @@ protected:
     /// @brief helper function for mapping person movement
     void notifyMovePerson(MSTransportable* p, int dir, double pos);
 
+    /// @brief records a full rear exit and corrects the net time gap if the next vehicle entered earlier in the same step
+    void updateNetTimeGap(const double leaveTime);
+
     /// @brief helper function for managing meso timings
     typedef std::priority_queue<SUMOTime, std::vector<SUMOTime>, std::greater<SUMOTime>> TimeQueue;
     static void discardOldTimes(TimeQueue& tq, SUMOTime now);
@@ -391,8 +394,11 @@ protected:
     /// @brief Leave-time of the last vehicle detected [s]
     double myLastLeaveTime;
 
-    /// @brief Whether the last leave time represents a full rear exit
-    bool myLastLeaveComplete = false;
+    /// @brief Time of the last full rear exit [s] or INVALID_DOUBLE if it was not measured
+    double myLastRearExitTime = INVALID_DOUBLE;
+
+    /// @brief Time of the last measured front entry [s] or INVALID_DOUBLE if it was not measured
+    double myLastFrontEntryTime = INVALID_DOUBLE;
 
     /// @brief The most recently measured gap in seconds
     double myLastNetTimeGap = -1;
