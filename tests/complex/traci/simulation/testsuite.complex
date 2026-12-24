@@ -20,3 +20,5 @@ findRoute
 
 # load network generic parameters via TraCI and sumolib (#12411)
 network_params
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode
