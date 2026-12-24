@@ -139,7 +139,7 @@ MFXDecalsTable::fillTable() {
     myColumns.at(4)->setColumnLabel("centerY", "");
     myColumns.at(5)->setColumnLabel("width", "");
     myColumns.at(6)->setColumnLabel("height", "");
-    myColumns.at(7)->setColumnLabel("rotation", "");
+    myColumns.at(7)->setColumnLabel("angle", "");
     myColumns.at(8)->setColumnLabel("layer", "");
     myColumns.at(9)->setColumnLabel("sRel", "screen relative");
     // adjust height (header + rows + add button)

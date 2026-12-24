@@ -10,5 +10,8 @@ incomplete
 # Loading a settings file with decals at startup
 decals_load
 
+# Load both decal angle spellings with schema validation
+decals_angle
+
 # taking snapshots
 snapshot
