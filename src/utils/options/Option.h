@@ -22,7 +22,9 @@
 #pragma once
 #include <config.h>
 
+#include <map>
 #include <string>
+#include <utility>
 #include <vector>
 #include <exception>
 #include <utils/common/UtilExceptions.h>
@@ -740,7 +742,20 @@ public:
      */
     std::string getString() const;
 
+    /// @brief Sets the given filename list and resets recorded relocation mappings when overwriting
+    bool set(const std::string& v, const std::string& orig, const bool append);
+
+    /// @brief Returns the map of relocated filenames to their (unrelocated filename, base directory)
+    const std::map<std::string, std::pair<std::string, std::string> >& getRelocatedFiles() const;
+
+    /// @brief Records the map of relocated filenames to their (unrelocated filename, base directory)
+    void setRelocatedFiles(const std::map<std::string, std::pair<std::string, std::string> >& relocated);
+
     CLONEABLE(Option_FileName)
+
+private:
+    /// @brief Map from relocated filename to (unrelocated filename, base directory)
+    std::map<std::string, std::pair<std::string, std::string> > myRelocatedFiles;
 };
 
 // -------------------------------------------------------------------------

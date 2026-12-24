@@ -379,7 +379,7 @@ main(int argc, char** argv) {
         if (!oc.isSet("output-file") && !oc.isSet("dlr-tdp-output")) {
             std::string out = "polygons.xml";
             if (oc.isSet("configuration-file")) {
-                out = FileHelpers::getConfigurationRelative(oc.getString("configuration-file"), out);
+                out = OutputDevice::relocateOutput(out, oc.getString("configuration-file"));
             }
             oc.setDefault("output-file", out);
         }
