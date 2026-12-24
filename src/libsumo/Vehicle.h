@@ -168,6 +168,7 @@ public:
 
     static void resume(const std::string& vehID);
 
+    /// @brief Schedule departure, or attempt admission once with depart="immediate".
     static void add(const std::string& vehID,
                     const std::string& routeID,
                     const std::string& typeID = "DEFAULT_VEHTYPE",

@@ -1,0 +1,6 @@
+# The runner asserts the exception text for these deliberate refusals.
+[run_dependent_text]
+errors:^Error: (Answered with error to command 0xc4: )?Invalid departLane definition for vehicle 'invalid'\.$
+errors:^Error: (Answered with error to command 0xc4: )?Departure speed for vehicle 'invalid' is too high for the departure edge 'SC'\.$
+errors:^Error: (Answered with error to command 0xc4: )?Could not insert vehicle '(probe|aborted|limit)' immediately\.$
+errors:^Error: (Answered with error to command 0xc4: )?Immediate insertion requires a resolved route for vehicle '(unresolved|taz|zone-args)'\.$
