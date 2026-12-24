@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04T09:18:19.371300+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <geometry.remove.min-length value="80"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,1.60" convBoundary="0.00,0.00,100.00,61.60" origBoundary="0.00,0.00,100.00,60.00" projParameter="!"/>
+
+    <edge id="in" from="a" to="z" priority="-1" spreadType="center" shape="-0.05,0.00 50.00,0.00 100.05,0.00">
+        <lane id="in_0" index="0" allow="passenger" speed="13.89" length="103.30" shape="-0.05,0.00 50.00,0.00 100.05,0.00"/>
+    </edge>
+    <edge id="mixedIn" from="mixedA" to="mixedM" priority="-1" spreadType="center" shape="0.00,58.40 50.20,58.41">
+        <lane id="mixedIn_0" index="0" allow="passenger" speed="13.89" length="56.39" shape="0.00,56.80 50.00,56.81"/>
+        <lane id="mixedIn_1" index="1" allow="passenger" speed="13.89" length="56.39" shape="-0.00,60.00 50.00,60.01"/>
+    </edge>
+    <edge id="mixedOut" from="mixedM" to="mixedZ" priority="-1" spreadType="roadCenter">
+        <lane id="mixedOut_0" index="0" allow="passenger" speed="13.89" length="50.00" shape="50.00,56.80 100.00,56.80"/>
+        <lane id="mixedOut_1" index="1" allow="passenger" speed="13.89" length="50.00" shape="50.00,60.00 100.00,60.00"/>
+    </edge>
+    <edge id="mixedRevIn" from="mixedZ" to="mixedM" priority="-1" spreadType="roadCenter">
+        <lane id="mixedRevIn_0" index="0" allow="passenger" speed="13.89" length="50.00" shape="100.00,66.40 50.00,66.40"/>
+        <lane id="mixedRevIn_1" index="1" allow="passenger" speed="13.89" length="50.00" shape="100.00,63.20 50.00,63.20"/>
+    </edge>
+    <edge id="mixedRevOut" from="mixedM" to="mixedA" priority="-1" spreadType="roadCenter">
+        <lane id="mixedRevOut_0" index="0" allow="passenger" speed="13.89" length="50.00" shape="50.00,66.40 0.00,66.40"/>
+        <lane id="mixedRevOut_1" index="1" allow="passenger" speed="13.89" length="50.00" shape="50.00,63.20 0.00,63.20"/>
+    </edge>
+    <edge id="railIn" from="railA" to="railZ" priority="-1" spreadType="center" shape="0.00,31.60 50.00,31.60 100.00,31.60" bidi="railRevIn">
+        <lane id="railIn_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,31.60 50.00,31.60 100.00,31.60"/>
+    </edge>
+    <edge id="railRevIn" from="railZ" to="railA" priority="-1" spreadType="center" shape="100.00,31.60 50.00,31.60 0.00,31.60" bidi="railIn">
+        <lane id="railRevIn_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,31.60 50.00,31.60 0.00,31.60"/>
+    </edge>
+    <edge id="revIn" from="z" to="a" priority="-1" spreadType="center" shape="100.05,3.20 50.00,3.20 -0.05,3.20">
+        <lane id="revIn_0" index="0" allow="passenger" speed="13.89" length="103.30" shape="100.05,3.20 50.00,3.20 -0.05,3.20"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="1.60" incLanes="revIn_0" intLanes="" shape="-0.00,1.60 -0.00,4.80 -0.00,1.60"/>
+    <junction id="mixedA" type="dead_end" x="0.00" y="61.60" incLanes="mixedRevOut_0 mixedRevOut_1" intLanes="" shape="-0.00,61.60 0.00,55.20 0.00,68.00"/>
+    <junction id="mixedM" type="priority" x="50.00" y="61.60" incLanes="mixedRevIn_0 mixedRevIn_1 mixedIn_0 mixedIn_1" intLanes="" shape="50.00,68.00 50.00,55.20 50.00,68.00">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
+    <junction id="mixedZ" type="dead_end" x="100.00" y="61.60" incLanes="mixedOut_0 mixedOut_1" intLanes="" shape="100.00,61.60 100.00,55.20 100.00,61.60"/>
+    <junction id="railA" type="dead_end" x="0.00" y="31.60" incLanes="railRevIn_0" intLanes="" shape="0.00,33.20 0.00,30.00 0.00,33.20 0.00,30.00"/>
+    <junction id="railZ" type="dead_end" x="100.00" y="31.60" incLanes="railIn_0" intLanes="" shape="100.00,30.00 100.00,33.20 100.00,30.00 100.00,33.20"/>
+    <junction id="z" type="dead_end" x="100.00" y="1.60" incLanes="in_0" intLanes="" shape="100.00,1.60 100.00,-1.60 100.00,1.60"/>
+
+    <connection from="mixedIn" to="mixedOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="mixedIn" to="mixedOut" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="mixedRevIn" to="mixedRevOut" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="mixedRevIn" to="mixedRevOut" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>
