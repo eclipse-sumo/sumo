@@ -1,0 +1,13 @@
+ Retrying in 1 seconds
+setSpeedDeviation 0.5 accepted
+  speed factor 1.0 deviation 0.5
+  route ('1fi', '1si', '2o')
+setSpeedFactor 122 rejected: Invalid speed factor for vehicle type 'fast': maximum value 2.00 too small for distribution with mean 122.00 and deviation 0.50
+  speed factor 1.0 deviation 0.5
+  route ('1fi', '1si', '2o')
+setSpeedFactor 1.5 accepted
+  speed factor 1.5 deviation 0.5
+  route ('1fi', '1si', '2o')
+setSpeedDeviation 5 accepted
+  speed factor 1.5 deviation 5.0
+  route ('1fi', '1si', '2o')
