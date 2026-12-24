@@ -1,0 +1,14 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="predecessor" type="DEFAULT_RAILTYPE" depart="0">
+        <route edges="a b c d e" />
+        <stop busStop="1@OCP" duration="10.00" arrival="146.620590" until="156.620590" />
+    </vehicle>
+    <vehicle id="intermediate" type="DEFAULT_RAILTYPE" depart="5">
+        <route edges="a b c d2 e2" />
+        <stop busStop="bs_3" duration="10.00" arrival="183.193665" until="193.193665" />
+    </vehicle>
+    <vehicle id="follower" type="DEFAULT_RAILTYPE" depart="15">
+        <route edges="a2 b2 c d2 e2" />
+        <stop busStop="3@OCP" duration="10.00" arrival="260.717063" until="270.717063" />
+    </vehicle>
+</routes>
