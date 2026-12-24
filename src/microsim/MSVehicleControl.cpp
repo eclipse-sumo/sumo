@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+
 #include "MSVehicleControl.h"
 #include "MSVehicle.h"
 #include "MSLane.h"
@@ -484,6 +486,21 @@ MSVehicleControl::getVTypeDistributionMembership(const std::string& id) const {
         return std::set<std::string>();
     }
     return it->second;
+}
+
+
+bool
+MSVehicleControl::hasVTypeDistributionMembership(const std::string& id, const std::set<std::string>& distributionIDs) const {
+    const auto it = myVTypeToDist.find(id);
+    if (it == myVTypeToDist.end()) {
+        return false;
+    }
+    const bool filterIsSmaller = distributionIDs.size() < it->second.size();
+    const auto& smaller = filterIsSmaller ? distributionIDs : it->second;
+    const auto& larger = filterIsSmaller ? it->second : distributionIDs;
+    return std::any_of(smaller.begin(), smaller.end(), [&larger](const std::string & dist) {
+        return larger.count(dist) != 0;
+    });
 }
 
 
