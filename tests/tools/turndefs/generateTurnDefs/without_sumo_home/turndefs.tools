@@ -1,0 +1,6 @@
+<turns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/turns_file.xsd">
+    <interval begin="0" end="3600">
+        <edgeRelation from="a" to="b" probability="50"/>
+        <edgeRelation from="a" to="c" probability="50"/>
+    </interval>
+</turns>

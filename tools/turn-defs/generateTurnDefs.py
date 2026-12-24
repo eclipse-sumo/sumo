@@ -18,13 +18,11 @@
 
 from __future__ import absolute_import
 
-import os
-import sys
 import logging
 import optparse
-sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
-import connections  # noqa
-import turndefinitions  # noqa
+
+import connections
+import turndefinitions
 
 LOGGER = logging.getLogger(__name__)
 
