@@ -49,7 +49,7 @@ SUMO = sumolib.checkBinary('sumo')
 IMPORTED_SIGNALS = ["main", "combined"]
 STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routingType", "name",
-                                     "distance", "length", "speed"))
+                                     "distance", "length", "speed", "grade"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
 CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType", "width"))
 PlatformEdge = compound_object("edge", ("id", "from", "to", "allow", "shape", "name", "length"))
@@ -130,6 +130,9 @@ def get_parser(date_default=None, **kwargs):
                     default=False, help="Do not split tracks at signals")
     op.add_argument("--no-speedchanges", action="store_true", dest="noSpeeds",
                     default=False, help="Do not split tracks at speed changes")
+    op.add_argument("--gradient-elevation", action="store_true", dest="gradientElevation",
+                    default=False, help="Translate gradientChanges into node/edge z elevations "
+                    "without adding extra splits (patch inconsistent tracks with edge grade)")
     op.add_argument("--detectors", action="store_true",
                     default=False, help="write instant induction loops at train detectors")
     op.add_argument("--train-category", dest="trainCategory",
@@ -1433,6 +1436,174 @@ def getGeoTrackShape(track, posCoords, geoMappings):
     return [coord for _, coord in posCoords]
 
 
+def getGradientChanges(track, startOffset, endOffset):
+    if not track.trackElements or not track.trackElements[0].gradientChanges:
+        return []
+    raw = track.trackElements[0].gradientChanges[0].gradientChange or []
+    byPos = {}
+    for elem in raw:
+        try:
+            pos = float(elem.pos)
+            slope = float(elem.slope)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(pos) or not math.isfinite(slope):
+            continue
+        if elem.dir == "down":
+            slope = -slope
+        byPos[pos] = slope
+    if not byPos:
+        return []
+    changes = sorted(byPos.items())
+    profile = []
+    startSlope = 0.0
+    for pos, slope in changes:
+        if pos <= startOffset:
+            startSlope = slope
+        elif pos < endOffset:
+            profile.append((pos, slope))
+    return [(startOffset, startSlope)] + profile
+
+
+def gradientDelta(profile, p0, p1):
+    if not profile or p0 == p1:
+        return 0.0
+    sign = 1.0
+    if p1 < p0:
+        p0, p1 = p1, p0
+        sign = -1.0
+    delta = 0.0
+    slope = 0.0
+    idx = 0
+    while idx < len(profile) and profile[idx][0] <= p0:
+        slope = profile[idx][1]
+        idx += 1
+    cur = p0
+    while idx < len(profile) and profile[idx][0] < p1:
+        nxt = profile[idx][0]
+        delta += (nxt - cur) * slope / 1000.0
+        cur = nxt
+        slope = profile[idx][1]
+        idx += 1
+    delta += (p1 - cur) * slope / 1000.0
+    return sign * delta
+
+
+def resolveGradientElevations(gradientTracks, usedNodes, elevatedSplits):
+    adj = defaultdict(list)
+    anchors = {}
+    activeNodes = set()
+    for nodeID, coord in usedNodes.items():
+        if len(coord) == 3:
+            anchors[nodeID] = coord[2]
+            activeNodes.add(nodeID)
+    for idx, rec in enumerate(gradientTracks):
+        u, v = rec['fromNode'], rec['toNode']
+        deltaZ = gradientDelta(rec['profile'], rec['startOffset'], rec['endOffset'])
+        rec['deltaZ'] = deltaZ
+        adj[u].append((v, deltaZ))
+        adj[v].append((u, -deltaZ))
+        if any(slope != 0 for _, slope in rec['profile']):
+            activeNodes.add(u)
+            activeNodes.add(v)
+    if not activeNodes:
+        return
+
+    nodeZ = dict(anchors)
+    visited = set()
+    # Propagate elevations per connected component, starting from surveyed anchors when present.
+    nodesOrder = sorted(anchors.keys()) + sorted(n for n in activeNodes if n not in anchors)
+    for start in nodesOrder:
+        if start in visited:
+            continue
+        comp = []
+        queue = [start]
+        seen = {start}
+        while queue:
+            cur = queue.pop(0)
+            comp.append(cur)
+            for nxt, _ in adj[cur]:
+                if nxt not in seen:
+                    seen.add(nxt)
+                    queue.append(nxt)
+        visited.update(comp)
+        if not any(n in activeNodes for n in comp):
+            continue
+        compAnchors = sorted(n for n in comp if n in anchors)
+        if compAnchors:
+            bfs = compAnchors
+        else:
+            root = sorted(comp)[0]
+            nodeZ[root] = 0.0
+            bfs = [root]
+        while bfs:
+            cur = bfs.pop(0)
+            for nxt, dz in adj[cur]:
+                if nxt not in nodeZ:
+                    nodeZ[nxt] = nodeZ[cur] + dz
+                    bfs.append(nxt)
+
+    for nodeID, z in nodeZ.items():
+        if nodeID in usedNodes and len(usedNodes[nodeID]) == 2:
+            usedNodes[nodeID] = (usedNodes[nodeID][0], usedNodes[nodeID][1], z)
+
+    for rec in gradientTracks:
+        u, v = rec['fromNode'], rec['toNode']
+        if u not in nodeZ or v not in nodeZ:
+            continue
+        startOffset, endOffset = rec['startOffset'], rec['endOffset']
+        length = endOffset - startOffset
+        profile = rec['profile']
+        deltaZ = rec['deltaZ']
+        expected = nodeZ[v] - nodeZ[u]
+        inconsistent = abs(expected - deltaZ) > 1e-3
+        if inconsistent:
+            print("Warning: Inconsistent gradient elevation on track '%s' "
+                  "(gradient delta=%.3fm, node delta=%.3fm); patching with grade attribute."
+                  % (rec['trackID'], deltaZ, expected), file=sys.stderr)
+            if length > 0:
+                grade = deltaZ / length * 100.0
+                if rec['upEdge'] is not None:
+                    rec['upEdge'].grade = "%.4g" % grade
+                if rec['downEdge'] is not None:
+                    rec['downEdge'].grade = "%.4g" % (-grade)
+
+        posCoords = rec['posCoords']
+        if not posCoords:
+            continue
+        basePosCoords = sorted((p, c[:2]) for p, c in posCoords)
+        positions, coords2d = zip(*basePosCoords)
+        samplePositions = sorted(set([startOffset, endOffset]
+                                     + [p for p in positions if startOffset < p < endOffset]
+                                     + ([] if inconsistent else [p for p, _ in profile
+                                                                 if startOffset < p < endOffset])))
+        shape3d = []
+        hasNonZeroZ = False
+        for p in samplePositions:
+            xy = interpolateTrackPosition(p, positions, coords2d)
+            if p == startOffset:
+                z = nodeZ[u]
+            elif p == endOffset:
+                z = nodeZ[v]
+            elif inconsistent:
+                frac = (p - startOffset) / length if length > 0 else 0.0
+                z = nodeZ[u] + frac * expected
+            else:
+                z = nodeZ[u] + gradientDelta(profile, startOffset, p)
+            if z != 0:
+                hasNonZeroZ = True
+            pt = (xy[0], xy[1], z)
+            if not shape3d or shape3d[-1] != pt:
+                shape3d.append(pt)
+        if shape3d:
+            if rec['upEdge'] is not None:
+                rec['upEdge'].shape = ' '.join(writeCoord(p) for p in shape3d)
+            if rec['downEdge'] is not None:
+                rec['downEdge'].shape = ' '.join(writeCoord(p) for p in reversed(shape3d))
+        if hasNonZeroZ and rec['splits']:
+            elevatedSplits.update(sId for _, sId, _, _ in rec['splits'])
+
+
 def getTrackEquipment(track):
     if track.trackTopology and track.trackTopology[0].crossSections:
         for crossSection in track.trackTopology[0].crossSections[0].crossSection or []:
@@ -1787,6 +1958,7 @@ def main(options):
         allSplits = dict()  # sId -> coord
         crossingRoadNodes = {}  # crossing split id -> two road stub node ids
         elevatedSplits = set()
+        gradientTracks = []
         splitComponents = dict()  # sId -> merged ids
         trackSpeeds = dict()  # (track, direction) -> (explicit start speed, exit speed, elements inheriting speed)
         uncontrolledCons = []  # [(fromID, nodeID, toID), ...]
@@ -2006,12 +2178,15 @@ def main(options):
                     backwardMileage = getSplitDistances(-endOffset,
                                                         (-pos for pos in reversed(positions)), backwardAnchors)
 
+                upEdge = None
+                downEdge = None
                 if writeUp:
                     edge = TrackEdge((track.id, fromNode, toNode, ' '.join(writeCoord(p) for p in shape),
                                       str(track.type), upRoutingType, name,
                                       forwardMileage.get(startOffset, kilometrage),
-                                      length or None, None),
+                                      length or None, None, None),
                                      text="")
+                    upEdge = edge
                     inherited = recordTrackSpeed(edge, speedChanges['up'], startOffset, False,
                                                  trackSpeeds, (track.id, 'up'), options.noSpeeds)
                     children = []
@@ -2066,8 +2241,9 @@ def main(options):
                     distance = -kilometrage - length if kilometrage is not None else None
                     edge = TrackEdge((nID, toNode, fromNode, ' '.join(writeCoord(p) for p in reversed(shape)),
                                       str(track.type), downRoutingType, name, backwardMileage.get(-endOffset, distance),
-                                      length or None, None),
+                                      length or None, None, None),
                                      text="")
+                    downEdge = edge
                     inherited = recordTrackSpeed(edge, speedChanges['down'], startOffset + length, True,
                                                  trackSpeeds, (track.id, 'down'), options.noSpeeds)
                     children = []
@@ -2118,6 +2294,20 @@ def main(options):
                     outgoingEdges[toNode].append(nID)
                     origTrack[idBefore] = track.id
                     origTrack[nID] = track.id
+
+                if options.gradientElevation:
+                    gradientTracks.append({
+                        'trackID': track.id,
+                        'fromNode': fromNode,
+                        'toNode': toNode,
+                        'startOffset': startOffset,
+                        'endOffset': endOffset,
+                        'profile': getGradientChanges(track, startOffset, endOffset),
+                        'posCoords': posCoords,
+                        'splits': splits,
+                        'upEdge': upEdge,
+                        'downEdge': downEdge,
+                    })
 
                 writeTunnelEdges(tunnelEdges, track, startOffset, length,
                                  upPieces if writeUp else [], downPieces if writeDown else [], removedEdges)
@@ -2255,6 +2445,8 @@ def main(options):
                         fpoi.write('    </poi>\n')
 
         # write nodes with updated coordinates
+        if options.gradientElevation and gradientTracks:
+            resolveGradientElevations(gradientTracks, usedNodes, elevatedSplits)
         if vis:
             # override split positions
             for nodeID in allSplits:

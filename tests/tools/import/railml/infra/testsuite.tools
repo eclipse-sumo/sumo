@@ -143,3 +143,9 @@ geo_level_crossing
 
 # A geographic level crossing can share an elevated split with another track
 geo_level_crossing_shared_split
+
+# translate gradientChanges into node/edge z elevations without adding splits
+gradient_elevation
+
+# patch inconsistent loop gradients with a minimal set of edge grade attributes
+gradient_elevation_inconsistent
