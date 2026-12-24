@@ -110,10 +110,10 @@ GUITriggerBuilder::buildChargingStation(MSNet& net, const std::string& id, MSLan
                                                   chargeInTransit, chargeDelay, chargeType, waitingTime);
     if (!net.addStoppingPlace(SUMO_TAG_CHARGING_STATION, chargingStation)) {
         delete chargingStation;
+        myCurrentStop = nullptr;
         throw InvalidArgument("Could not build charging station '" + id + "'; probably declared twice.");
     }
     myCurrentStop = chargingStation;
-    static_cast<GUINet&>(net).registerRenderedObject(chargingStation);
 }
 
 

@@ -1,0 +1,23 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="bs_0" lane="1fi_0" startPos="10" endPos="30"/>
+    <parkingArea id="pa_0" lane="1fi_0" startPos="40" endPos="60" roadsideCapacity="2"/>
+    <chargingStation id="cs_0" lane="1fi_0" startPos="70" endPos="90"/>
+    <rerouter id="rr_0" edges="3fi">
+        <interval begin="0" end="100">
+            <closingReroute id="3si"/>
+        </interval>
+    </rerouter>
+    <calibrator id="ca_0" edge="2fi" pos="10" output="NUL">
+        <flow begin="0" end="10" speed="10" vehsPerHour="100"/>
+    </calibrator>
+    <variableSpeedSign id="vss_0" lanes="4fi_0"/>
+    <inductionLoop id="e1_0" lane="1si_0" pos="10" freq="10" file="NUL"/>
+    <laneAreaDetector id="e2_0" lane="1si_0" pos="20" length="15" freq="10" file="NUL"/>
+    <entryExitDetector id="e3_0" freq="10" file="NUL">
+        <detEntry lane="1si_0" pos="40"/>
+        <detExit lane="2o_0" pos="20"/>
+    </entryExitDetector>
+    <poi id="poi_0" x="50.0" y="50.0" color="red"/>
+    <poi id="poi_img" imgFile="dlr.gif" x="60.0" y="60.0" width="0" height="0"/>
+    <poly id="poly_0" shape="10.0,10.0 20.0,10.0 20.0,20.0 10.0,20.0" color="blue" fill="1"/>
+</additional>

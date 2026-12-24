@@ -1,0 +1,8 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="v0" depart="0" departPos="200">
+        <route edges="1si 2o"/>
+    </vehicle>
+    <person id="p0" depart="0" departPos="200">
+        <walk edges="2si 1o" arrivalPos="20"/>
+    </person>
+</routes>

@@ -141,6 +141,14 @@ public:
      */
     virtual void movePOI(const std::string& id, const Position& pos);
 
+    /** @brief Assigns new dimensions or an image file to the named PoI
+     * @param[in] id The id of the PoI to update
+     * @param[in] width The PoI's new width
+     * @param[in] height The PoI's new height
+     * @param[in] imgFile The PoI's new image file
+     */
+    virtual void reshapePOI(const std::string& id, double width, double height, const std::string& imgFile);
+
     /** @brief Assigns a shape to the named polygon
      * @param[in] id The id of the polygon to reshape
      * @param[in] shape The polygon's new shape

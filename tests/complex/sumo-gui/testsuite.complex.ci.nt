@@ -1,2 +1,5 @@
 # testing replay of fcd data
 fcdReplay
+
+# testing RTree operations in gl-debug mode
+gl_debug

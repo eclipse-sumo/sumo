@@ -191,6 +191,20 @@ ShapeContainer::movePOI(const std::string& id, const Position& pos) {
 
 
 void
+ShapeContainer::reshapePOI(const std::string& id, double width, double height, const std::string& imgFile) {
+    PointOfInterest* p = myPOIs.get(id);
+    if (p != nullptr) {
+        p->setWidth(width);
+        p->setHeight(height);
+        p->setShapeImgFile(imgFile);
+        for (ShapeListener* listener : myListeners) {
+            listener->poiChanged(p, false, false);
+        }
+    }
+}
+
+
+void
 ShapeContainer::reshapePolygon(const std::string& id, const PositionVector& shape) {
     SUMOPolygon* p = myPolygons.get(id);
     if (p != nullptr) {
@@ -252,7 +266,7 @@ ShapeContainer::polygonDynamicsUpdate(SUMOTime t, PolygonDynamics* pd) {
         // Dynamics have expired => remove polygon
         myPolygonUpdateCommands[pd->getPolygonID()]->deschedule();
         // Don't aquire lock (in GUI case GUIShapeContainer::polygonDynamicsUpdate() does this)
-        removePolygon(pd->getPolygonID(), false);
+        ShapeContainer::removePolygon(pd->getPolygonID(), false);
     }
     return next;
 }
