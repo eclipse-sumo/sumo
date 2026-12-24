@@ -39,6 +39,7 @@ import collections
 import gettext
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
+from xml.etree import ElementTree as ET
 import time
 
 import osmGet
@@ -216,6 +217,8 @@ class Builder(object):
                 osmArgs += ["-u", self.data["osmMirror"]]
             if self.data.get("roadTypes"):
                 osmArgs += ["-r", json.dumps(self.data["roadTypes"])]
+            if self.data.get("cellSites"):
+                osmArgs.append("--cell-sites")
             if self.data.get("verbose"):
                 osmArgs.append("--verbose")
             # cannot write config by calling osmGet.get because saving config triggers sys.exit()
@@ -297,6 +300,8 @@ class Builder(object):
 
         self.report(self.TL("Converting map data"))
         osmBuild.build(options)
+        if self.data.get("cellSites"):
+            self.writeCellSites()
         ptOptions = None
         hasPTFlows = False
         begin = self.data.get("begin", 0)
@@ -431,6 +436,24 @@ class Builder(object):
                             (randomTripsPath, " ".join(map(quoted_str, self.getRelative(opts)))))
             os.chmod(batchFile, BATCH_MODE)
 
+    def writeCellSites(self):
+        self.filename("cellSites", "_cell_sites.add.xml")
+        with sumolib.openz(self.files["cellSites"], "w") as output:
+            sumolib.xml.writeHeader(output, "osmWebWizard.py", root="additional")
+            for node in sumolib.xml.parse(self.files["osm"], "node"):
+                if node.getAttributeSecure("action") == "delete":
+                    continue
+                tags = {tag.k: tag.v for tag in (node.tag or [])}
+                if tags.get(osmGet.MOBILE_PHONE_TAG) == "yes":
+                    poi = ET.Element("poi", id="cell-site." + node.id, type="cell-site",
+                                     lat=node.lat, lon=node.lon, color="60,120,220")
+                    for key in ("name", "operator", "technology:mobile_phone"):
+                        if key in tags:
+                            ET.SubElement(poi, "param", key=key, value=tags[key])
+                    print("    " + ET.tostring(poi, encoding="unicode"), file=output)
+            print("</additional>", file=output)
+        self.additionalFiles.append(self.files["cellSites"])
+
     def parseTripOpts(self, vehicle, options, publicTransport):
         "Return an option list for randomTrips.py for a given vehicle"
 
@@ -546,6 +569,8 @@ class Builder(object):
             if self.data.get("poly"):
                 files += ["poly"]
 
+            if "cellSites" in self.files:
+                files += ["cellSites"]
             # translate the pseudo file names to real file names
             files = list(map(lambda name: self.files[name], files))
 
@@ -773,6 +798,8 @@ def get_parser():
                         help="Assume left-hand traffic.")
     parser.add_argument("--road-types", dest="roadTypes",
                         help="JSON dictionary mapping OSM categories to lists of allowed road types.")
+    parser.add_argument("--cell-sites", dest="cellSites", action="store_true", default=False,
+                        help="Import mapped OpenStreetMap cell sites as points of interest.")
     parser.add_argument("--osm-mirror", dest="osmMirror",
                         help="Overpass API mirror URL or shortcut to download OSM data from.")
     return parser
@@ -805,6 +832,7 @@ def options_to_data(options):
         "duration": options.end - options.begin,
         "vehicles": demand,
         "poly": options.poly,
+        "cellSites": options.cellSites,
         "publicTransport": options.publicTransport,
         "ptModes": ptModes,
         "leftHand": options.leftHand,
@@ -887,6 +915,8 @@ def data_to_args(data, baseDir=None):
         args.append("--verbose")
     if data.get("roadTypes") is not None:
         args.append("--road-types=" + json.dumps(data["roadTypes"]))
+    if data.get("cellSites"):
+        args.append("--cell-sites")
     if data.get("osmMirror"):
         args.append("--osm-mirror=" + data["osmMirror"])
     return args

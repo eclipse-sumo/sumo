@@ -1,0 +1,24 @@
+Success.
+Written configuration to 'osm.sumocfg'
+Loading net-file from '<DIR>\osm.net.xml.gz' ... done (3ms).
+Loading additional-files from '<DIR>\osm_cell_sites.add.xml' ... done (21ms).
+Loading done.
+Simulation version v1.28.0 started with time: 0.00.
+Simulation ended at time: 1.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.04s
+ Real time factor: 26.3158
+ UPS: 0.000000
+Vehicles:
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Statistics (avg of 0):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+Building scenario in '<DIR>'.

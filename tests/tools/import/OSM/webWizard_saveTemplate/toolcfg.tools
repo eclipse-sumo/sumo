@@ -21,5 +21,6 @@
     <tile-zoom value="17" type="int" help="Zoom level for downloaded satellite background images (12-19)." category="processing"/>
     <left-hand value="False" type="bool" help="Assume left-hand traffic." category="processing"/>
     <road-types value="None" type="string" help="JSON dictionary mapping OSM categories to lists of allowed road types." category="processing"/>
+    <cell-sites value="False" type="bool" help="Import mapped OpenStreetMap cell sites as points of interest." category="processing"/>
     <osm-mirror value="None" type="string" help="Overpass API mirror URL or shortcut to download OSM data from." category="processing"/>
 </configuration>
