@@ -26,8 +26,6 @@ from __future__ import print_function
 import os
 import sys
 
-import pandas as pd
-
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
@@ -35,20 +33,18 @@ from sumolib.miscutils import parseTime  # noqa
 from sumolib.statistics import Statistics  # noqa
 from sumolib.xml import parse  # noqa
 
-pd.options.display.width = 0  # auto-detect terminal width
-
 STATS = {
     # selector -> description, function
-    'd': ('depart delay', lambda r, s: s.add(r['sim_ended'] - r['until'], key(r))),
-    'a': ('arrival delay', lambda r, s: s.add(r['sim_started'] - r['arrival'], key(r))),
+    'd': ('depart delay', lambda r, s, _: s.add(r['sim_ended'] - r['until'], key(r))),
+    'a': ('arrival delay', lambda r, s, _: s.add(r['sim_started'] - r['arrival'], key(r))),
     'de': ('depart delay',
-           lambda r, s: s.add(r['sim_ended'] - (r['until'] if pd.isna(r['ended']) else r['ended']), key(r))),
+           lambda r, s, pd: s.add(r['sim_ended'] - (r['until'] if pd.isna(r['ended']) else r['ended']), key(r))),
     'as': ('arrival delay',
-           lambda r, s: s.add(r['sim_started'] - (r['arrival'] if pd.isna(r['started']) else r['started']), key(r))),
-    's': ('stop delay', lambda r, s: s.add(r['until'] - r['arrival'] - (r['sim_ended'] - r['sim_started']), key(r))),
-    't': ('traveltime schedule delta', lambda r, s: s.add(r['traveltime'] - (r['sim_traveltime'])
+           lambda r, s, pd: s.add(r['sim_started'] - (r['arrival'] if pd.isna(r['started']) else r['started']), key(r))),
+    's': ('stop delay', lambda r, s, _: s.add(r['until'] - r['arrival'] - (r['sim_ended'] - r['sim_started']), key(r))),
+    't': ('traveltime schedule delta', lambda r, s, pd: s.add(r['traveltime'] - (r['sim_traveltime'])
           if pd.notna(r['traveltime']) and pd.notna(r['sim_traveltime']) else 0, key(r))),
-    'T': ('traveltime recording delta', lambda r, s: s.add(r['traveltime_actual'] - (r['sim_traveltime'])
+    'T': ('traveltime recording delta', lambda r, s, pd: s.add(r['traveltime_actual'] - (r['sim_traveltime'])
           if pd.notna(r['traveltime_actual']) and pd.notna(r['sim_traveltime']) else 0, key(r))),
 }
 
@@ -122,6 +118,9 @@ def key(row):
 
 
 def main(options):
+    import pandas as pd
+
+    pd.options.display.width = 0  # auto-detect terminal width
     nan = pd.NA
 
     columns = [
@@ -235,7 +234,7 @@ def main(options):
         for name, group in df.groupby(options.groupBy if len(options.groupBy) > 1 else options.groupBy[0]):
             numGroups += 1
             s = Statistics("%s:%s" % (description, name), abs=True, histogram=useHist, scale=options.histogram)
-            group.apply(fun, axis=1, args=(s,))
+            group.apply(fun, axis=1, args=(s, pd))
             gVal = GROUPSTATS[options.gType](s)
             gs.add(gVal, name)
             stats.append((gVal, s))
@@ -252,7 +251,7 @@ def main(options):
 
     else:
         s = Statistics(description, abs=True, histogram=useHist, scale=options.histogram)
-        df.apply(fun, axis=1, args=(s,))
+        df.apply(fun, axis=1, args=(s, pd))
         print(s.toString(precision=options.precision, histStyle=2))
         if options.output:
             outf.write(s.toXML(precision=options.precision))

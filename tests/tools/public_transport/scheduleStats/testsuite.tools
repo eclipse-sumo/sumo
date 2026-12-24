@@ -12,3 +12,5 @@ histogram
 
 # don't crash when there are no matches
 empty
+
+save_template
