@@ -1,3 +1,6 @@
+# check safe braking conditions and standstill impatience for mode switches #11502
+mode_switch_safety
+
 # query information about current platoon(s)
 statistics
 

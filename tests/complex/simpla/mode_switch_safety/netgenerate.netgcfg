@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+    <grid_network>
+        <grid value="true"/>
+        <grid.length value="1000"/>
+        <grid.x-number value="1"/>
+        <grid.y-number value="1"/>
+        <grid.x-attach-length value="1000"/>
+    </grid_network>
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+</netgenerateConfiguration>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0"/>
+    <vType id="t_leader" sigma="0"/>
+    <vType id="t_follower" minGap="0.5" tau="0.5" sigma="0"/>
+    <vType id="t_catchup" minGap="0.5" tau="0.5" sigma="0"/>
+
+    <vType id="car_stand" sigma="0"/>
+    <vType id="t_stand_leader" sigma="0"/>
+    <vType id="t_stand_follower" tau="0.5" sigma="0"/>
+
+    <route id="r_stand" edges="A0right0"/>
+    <route id="r_main" edges="left0A0 A0right0"/>
+
+    <vehicle id="s0" type="car_stand" route="r_stand" depart="0" departPos="100" departSpeed="0">
+        <stop lane="A0right0_0" endPos="100" duration="5"/>
+    </vehicle>
+    <vehicle id="s1" type="car_stand" route="r_stand" depart="0" departPos="92.5" departSpeed="0">
+        <stop lane="A0right0_0" endPos="92.5" duration="5"/>
+    </vehicle>
+
+    <vehicle id="v0" type="car" route="r_main" depart="0">
+        <stop lane="left0A0_0" endPos="250" duration="20"/>
+    </vehicle>
+    <vehicle id="v1" type="car" route="r_main" depart="3"/>
+    <vehicle id="v2" type="car" route="r_main" depart="4"/>
+</routes>
