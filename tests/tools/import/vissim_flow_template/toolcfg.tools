@@ -1,0 +1,5 @@
+<configuration>
+    <output-file value="routes.rou.xml" type="route_file" help="output file name (default: %(default)s)" category="output"/>
+    <vissim-file value="None" type="file" help="VISSIM inpx file path" category="input" required="true"/>
+    <sumo-net-file value="None" type="net_file" help="SUMO net file path" category="input" required="true"/>
+</configuration>
