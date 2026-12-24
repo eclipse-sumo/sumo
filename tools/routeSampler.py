@@ -497,6 +497,11 @@ class CountData:
         self.ratioSiblings = []
         self.assignedCount = 0
         self.options = options  # multiprocessing had issue with sumolib.options.getOptions().turnMaxGap
+        routeSets = None if isTaz else getattr(allRoutes, "countRouteSets", None)
+        if routeSets is not None:
+            self.routeSet = routeSets.get((edgeTuple, isOrigin, isDest, options.turnMaxGap))
+            if self.routeSet is not None:
+                return
         self.routeSet = set()
         for routeIndex, edges in enumerate(allRoutes.unique):
             if self.routePasses(edges, allRoutes.uniqueSets[routeIndex]) is not None:
@@ -1485,6 +1490,10 @@ def main(options):
     options.totalEnd = e
     with Benchmarker(options.verboseTiming, "Loading counts"):
         countData = parseCounts(options, routes, b, e, True, 1.0)
+    if options.threads <= 1:
+        # Reuse the read-only sets from the preliminary pass in serial runs.
+        routes.countRouteSets = {(cd.edgeTuple, cd.isOrigin, cd.isDest, options.turnMaxGap): cd.routeSet
+                                 for cd in countData if not cd.isTaz}
     routeUsage = getRouteUsage(routes, countData)
 
     for cd in countData:
