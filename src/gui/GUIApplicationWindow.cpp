@@ -45,7 +45,6 @@
 #include <utils/common/StringUtils.h>
 #include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/foxwidgets/MFXCheckableButton.h>
-#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 #include <utils/gui/foxwidgets/MFXLCDLabel.h>
 #include <utils/gui/foxwidgets/MFXLinkLabel.h>
 #include <utils/foxtools/MFXRealSpinner.h>
@@ -810,8 +809,9 @@ GUIApplicationWindow::buildToolBars() {
         myToolBarDrag8 = new FXToolBarShell(this, GUIDesignToolBar);
         myToolBar8 = new FXToolBar(myTopDock, myToolBarDrag8, GUIDesignToolBarRaisedSameTop);
         new FXToolBarGrip(myToolBar8, myToolBar8, FXToolBar::ID_TOOLBARGRIP, GUIDesignToolBarGrip);
-        myScaleTrafficTooltip = new MFXLabelTooltip(myToolBar8, myStaticTooltipMenu, TL("Scale Traffic:"), nullptr, LAYOUT_TOP | LAYOUT_LEFT);
-        myScaleTrafficTooltip->setHelpText(TL("Scale traffic volume from running flows and from vehicles that are loaded incrementally from route files."));
+        new MFXButtonTooltip(myToolBar8, myStaticTooltipMenu,
+                             TL("S&cale Traffic:\tToggle between traffic scales\tScale traffic from flows and incrementally loaded vehicles. Click to toggle between the last two scales."),
+                             nullptr, this, MID_DEMAND_SCALE, GUIDesignButtonToolbarText);
         myDemandScaleSpinner = new MFXRealSpinner(myToolBar8, 7, this, MID_DEMAND_SCALE, GUIDesignSpinDial);
         myDemandScaleSpinner->setIncrement(0.5);
         myDemandScaleSpinner->setRange(0, 1000);
@@ -1501,9 +1501,17 @@ GUIApplicationWindow::onCmdDelayToggle(FXObject*, FXSelector, void*) {
 
 
 long
-GUIApplicationWindow::onCmdDemandScale(FXObject*, FXSelector, void*) {
+GUIApplicationWindow::onCmdDemandScale(FXObject* sender, FXSelector, void*) {
     if (myRunThread->networkAvailable()) {
-        myRunThread->getNet().getVehicleControl().setScale(myDemandScaleSpinner->getValue());
+        MSVehicleControl& vehicles = myRunThread->getNet().getVehicleControl();
+        if (sender != myDemandScaleSpinner) {
+            myDemandScaleSpinner->setValue(myAlternateDemandScale);
+        }
+        const double scale = myDemandScaleSpinner->getValue();
+        if (scale != vehicles.getScale()) {
+            myAlternateDemandScale = vehicles.getScale();
+            vehicles.setScale(scale);
+        }
     }
     return 1;
 }
@@ -1588,12 +1596,10 @@ GUIApplicationWindow::onUpdNeedsNetwork(FXObject* sender, FXSelector, void* ptr)
         sender->handle(this, FXSEL(SEL_COMMAND, ID_ENABLE), ptr);
         // enable certain elements manually
         mySelectLanesMenuCascade->enable();
-        myScaleTrafficTooltip->setTipText(TL("Scale number of vehicles in simulation"));
     } else {
         sender->handle(this, FXSEL(SEL_COMMAND, ID_DISABLE), ptr);
         // disable certain elements manually
         mySelectLanesMenuCascade->disable();
-        myScaleTrafficTooltip->setTipText("");
     }
     return 1;
 }
@@ -2145,7 +2151,11 @@ GUIApplicationWindow::handleEvent_SimulationLoaded(GUIEvent* e) {
             }
             // initialize scale from options unless already set in the UI
             if (myDemandScaleSpinner->getValue() == 1 || !OptionsCont::getOptions().isDefault("scale")) {
-                myDemandScaleSpinner->setValue(OptionsCont::getOptions().getFloat("scale"));
+                const double scale = OptionsCont::getOptions().getFloat("scale");
+                if (scale != myDemandScaleSpinner->getValue()) {
+                    myAlternateDemandScale = myDemandScaleSpinner->getValue();
+                    myDemandScaleSpinner->setValue(scale);
+                }
             }
             myRunThread->getNet().getVehicleControl().setScale(myDemandScaleSpinner->getValue());
         }

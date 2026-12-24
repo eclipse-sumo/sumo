@@ -377,6 +377,8 @@ or edges can be reopened for traffic by selecting *Reopen lane* or
 
 The 'Scale Traffic' input in the top menu bar allows scaling the amount of traffic up and down. This works as for the sumo option **--scale**. The frequency / probability of any loaded flows is scaled in proportion and any newly loaded vehicles will be scaled as well.
 
+Click **Scale Traffic** to switch between the last two scale values. The initial values are 1 and 2. Loading a simulation with an explicit **--scale** makes the previous toolbar value available for toggling.
+
 ## Setting Vehicle Speed Factor
 
 When tracking a vehicle (Shift-Click on Vehicle or Vehicle context menu option 'Start Tracking'), a new speedFactor slider is shown.
