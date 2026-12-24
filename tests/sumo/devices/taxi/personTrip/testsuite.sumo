@@ -19,6 +19,9 @@ taxiflow
 # persontrip triggers taxi call
 pickup_ptStops
 
+# person departing downstream of a ptStop must still walk to a stop for taxi pickup
+pickup_ptStops_departPos
+
 # person prefers walking due to assumed waiting time
 pickup_ptStops_longTaxiWait
 

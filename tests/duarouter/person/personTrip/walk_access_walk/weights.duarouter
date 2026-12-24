@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-07T16:48:26.255216+01:00 by Eclipse SUMO duarouter v1_24_0+1194-c405f7c857f
+<!-- generated on 2026-12-15T05:58:39.516938+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -118,6 +118,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="beg2left:beg2left_bwd-1.00" traveltime="18.41" effort="0.00"/>
         <edge id="beg2left_car250.00" traveltime="0.00" effort="0.00"/>
         <edge id="beg2left_depart_connector250.00" traveltime="0.00" effort="0.00"/>
+        <edge id="beg2left_depart_connector250.00:beg2left_car250.00" traveltime="0.00" effort="0.00"/>
+        <edge id="beg2left_depart_connector250.00:beg2left_car250.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id="beg2left_arrival_connector250.00" traveltime="0.00" effort="0.00"/>
         <edge id="beg2left2_fwd0.00" traveltime="143.42" effort="0.00"/>
         <edge id="beg2left2_fwd-1.00:beg2left" traveltime="19.31" effort="0.00"/>
@@ -127,6 +129,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="beg2left:beg2left2_bwd-1.00" traveltime="19.31" effort="0.00"/>
         <edge id="beg2left2_car0.00" traveltime="7.17" effort="0.00"/>
         <edge id="beg2left2_depart_connector0.00" traveltime="0.00" effort="0.00"/>
+        <edge id="beg2left2_depart_connector0.00:beg2left2_car0.00" traveltime="0.00" effort="0.00"/>
+        <edge id="beg2left2_depart_connector0.00:beg2left2_car0.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id="beg2left2_arrival_connector0.00" traveltime="0.00" effort="0.00"/>
         <edge id="beg_fwd-1.00:beg_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id="beg2left_fwd-1.00:beg2left_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
