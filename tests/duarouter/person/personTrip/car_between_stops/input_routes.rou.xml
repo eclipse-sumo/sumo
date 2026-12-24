@@ -1,0 +1,26 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p0" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <personTrip busStop="bs_1" modes="car"/>
+    </person>
+    <person id="p1" depart="0">
+        <stop busStop="bs_0_dup" duration="0"/>
+        <personTrip to="rend" modes="car"/>
+    </person>
+    <person id="p2" depart="0">
+        <stop busStop="bs_noped" duration="0"/>
+        <personTrip to="rend" modes="car"/>
+    </person>
+    <person id="p3" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <personTrip busStop="bs_1" modes="bicycle"/>
+    </person>
+    <person id="p4" depart="0">
+        <stop busStop="bs_0" duration="0"/>
+        <personTrip busStop="bs_1" modes="taxi"/>
+    </person>
+    <person id="p5" depart="0">
+        <personTrip from="beg" parkingArea="pa_0"/>
+        <personTrip to="rend" modes="car"/>
+    </person>
+</routes>
