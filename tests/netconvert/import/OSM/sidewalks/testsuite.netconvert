@@ -12,3 +12,6 @@ divided_road_reverseSidewalk
 
 # sidewalk:left=separate should disallow pedestrians like sidewalk:right=separate
 left_separate
+
+# only guess when OSM lacks sidewalk and pedestrian access tags
+guess_only_missing
