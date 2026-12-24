@@ -1,0 +1,4 @@
+## MC
+| SUMO emission class | HBEFA subsegment | HBEFA subsegment ID | fleet share 2022 | error CO2 | error CO | error HC | error FC | error NOx | error PM | error FC_MJ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MC_gt50cc_2S_4S__a_s__ | MC >50cc 2S/4S 'a'*&; | 300100 | 2.5000% | 4.00% | 12.00% | 8.00% | 4.00% | 9.00% | 15.00% | - |

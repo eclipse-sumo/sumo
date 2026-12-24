@@ -49,3 +49,6 @@ drt
 
 # generating trigger elements
 trigger
+
+# tests for emissions tools
+emissions
