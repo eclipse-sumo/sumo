@@ -26,10 +26,8 @@
 #include <string>
 #include <map>
 #include <set>
-#ifdef HAVE_FOX
-#include <utils/foxtools/fxheader.h>
-#include <utils/foxtools/MFXSynchQue.h>
-#endif
+#include <mutex>
+#include <vector>
 #include <utils/distribution/RandomDistributor.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
@@ -595,9 +593,6 @@ private:
      */
     bool checkVType(const std::string& id);
 
-    /// @brief whether the given vehicle is scheduled for removal
-    bool isPendingRemoval(SUMOVehicle* veh);
-
 protected:
     void initVehicle(MSBaseVehicle* built, const bool ignoreStopErrors, bool addRouteStops, const VehicleDefinitionSource source);
 
@@ -718,12 +713,11 @@ private:
     /// @brief List of vehicles which belong to public transport
     std::vector<SUMOVehicle*> myPTVehicles;
 
+    /// @brief Guards pending removals during threaded simulation
+    std::recursive_mutex myPendingRemovalsMutex;
+
     /// @brief List of vehicles which are going to be removed
-#ifdef HAVE_FOX
-    MFXSynchQue<SUMOVehicle*, std::vector<SUMOVehicle*> > myPendingRemovals;
-#else
     std::vector<SUMOVehicle*> myPendingRemovals;
-#endif
 
 private:
     /// @brief invalidated copy constructor
