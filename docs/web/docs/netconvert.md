@@ -602,7 +602,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 
 | Option | Description |
 |--------|-------------|
-| **--random** {{DT_BOOL}} | Initialises the random number generator with the current system time; *default:* **false** |
+| **--random** {{DT_BOOL}} | Choose a random seed at startup; *default:* **false** |
 | **--seed** {{DT_INT}} | Initialises the random number generator with the given value; *default:* **23423** |
 
 # Lefthand Networks
