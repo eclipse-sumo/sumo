@@ -61,7 +61,7 @@ public:
     virtual ~MSStopOptimizer() {}
 
 
-    ConstMSEdgeVector optimizeSkipped(const MSEdge* source, double sourcePos, std::vector<StopEdgeInfo>& stops, ConstMSEdgeVector edges) const;
+    ConstMSEdgeVector optimizeSkipped(const MSEdge* source, double sourcePos, std::vector<StopEdgeInfo>& stops, ConstMSEdgeVector edges, double vehLength = -1) const;
 
 
 private:
@@ -80,6 +80,7 @@ private:
             nameTag = o.nameTag;
             delay = o.delay;
             routeIndex = o.routeIndex;
+            vehLength = o.vehLength;
         }
 
         // ordering criterion (minimize in order)
@@ -135,6 +136,6 @@ private:
 
     bool reachableInTime(const MSEdge* from, double fromPos,
                          const MSEdge* to, double toPos,
-                         SUMOTime arrival, ConstMSEdgeVector& into, double& cost) const;
+                         SUMOTime arrival, ConstMSEdgeVector& into, double& cost, double vehLength = -1) const;
 
 };

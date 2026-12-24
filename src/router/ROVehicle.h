@@ -97,17 +97,22 @@ public:
 
     /// @brief information for mandatory edges
     struct Mandatory {
-        Mandatory(const ROEdge* e, double p, SUMOTime jump = -1):
+        Mandatory(const ROEdge* e, double p, SUMOTime jump = -1, double vehLength = -1):
             edge(e),
             pos(p),
-            isJump(jump >= 0) {}
+            isJump(jump >= 0),
+            length(vehLength) {}
 
         const ROEdge* edge;
         double pos;
         bool isJump;
+        double length;
     };
 
     std::vector<Mandatory> getMandatoryEdges(const ROEdge* requiredStart, const ROEdge* requiredEnd) const;
+
+    /// @brief return expected vehicle length after executing the given stop
+    double getStopLength(const SUMOVehicleParameter::Stop& stopPar, double curLength, const RONet* net) const;
 
     /** @brief Returns the vehicle's type definition
      * @return The vehicle's type definition

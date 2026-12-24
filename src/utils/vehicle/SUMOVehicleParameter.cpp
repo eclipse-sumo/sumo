@@ -418,6 +418,9 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
     if ((parametersSet & STOP_JOIN_SET) != 0) {
         writeAttr(SUMO_ATTR_JOIN, join);
     }
+    if ((parametersSet & STOP_LENGTH_SET) != 0 && length > 0) {
+        writeAttr(SUMO_ATTR_LENGTH, length);
+    }
     if ((parametersSet & STOP_SPEED_SET) != 0) {
         writeAttr(SUMO_ATTR_SPEED, speed);
     }

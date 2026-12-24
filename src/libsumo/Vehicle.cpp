@@ -1311,6 +1311,8 @@ Vehicle::getStopParameter(const std::string& vehID, int nextStopIndex, const std
             return pars.split;
         } else if (param == toString(SUMO_ATTR_JOIN)) {
             return pars.join;
+        } else if (param == toString(SUMO_ATTR_LENGTH)) {
+            return toString(pars.length);
         } else if (param == toString(SUMO_ATTR_LINE)) {
             return pars.line;
         } else if (param == toString(SUMO_ATTR_SPEED)) {
@@ -1447,6 +1449,13 @@ Vehicle::setStopParameter(const std::string& vehID, int nextStopIndex,
             pars.parametersSet |= STOP_JOIN_SET;
             // also update dynamic value
             stop.initPars(pars);
+        } else if (param == toString(SUMO_ATTR_LENGTH)) {
+            const double length = StringUtils::toDouble(value);
+            if (length <= 0) {
+                throw ProcessError(TLF("Length must be positive for stop at index %", nextStopIndex));
+            }
+            pars.length = length;
+            pars.parametersSet |= STOP_LENGTH_SET;
         } else if (param == toString(SUMO_ATTR_LINE)) {
             pars.line = value;
             pars.parametersSet |= STOP_LINE_SET;

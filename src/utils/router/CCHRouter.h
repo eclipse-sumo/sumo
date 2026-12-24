@@ -147,7 +147,9 @@ public:
     }
 
     bool compute(const E* from, const E* to, const V* const vehicle,
-                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                 double vehicleLength = -1) {
+        UNUSED_PARAMETER(vehicleLength);
         // A CCH query can only avoid an edge the metric already encodes as inf:
         // RoutingKit's query has no per-arc blacklist, and a query-time skip is
         // unsound because shortcut arcs bake in shortest paths THROUGH the edge

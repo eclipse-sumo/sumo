@@ -364,6 +364,9 @@ public:
     /// @brief returns departure time for the given vehicle id
     SUMOTime getDeparture(const std::string& vehID) const;
 
+    /// @brief returns recorded length for a split vehicle id, or -1 if unknown
+    double getSplitVehicleLength(const std::string& vehID) const;
+
     /* @brief Adds a flow of vehicles to the network
      *
      * If the flow is already known (another one with the same id
@@ -540,6 +543,9 @@ private:
 
     /// @brief Known vehicle ids and their departure
     std::map<std::string, SUMOTime> myVehIDs;
+
+    /// @brief Known split vehicle ids and their length
+    std::map<std::string, double> mySplitVehLengths;
 
     /// @brief Known person ids
     std::set<std::string> myPersonIDs;

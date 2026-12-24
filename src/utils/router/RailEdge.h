@@ -33,6 +33,33 @@
 // ===========================================================================
 // class definitions
 // ===========================================================================
+/// @brief lightweight vehicle wrapper carrying an effective train length for routing
+template<class V>
+struct RailVehicle {
+    RailVehicle(const V* const veh, double len) :
+        vehicle(veh),
+        length(len) {}
+
+    inline const std::string& getID() const {
+        return vehicle->getID();
+    }
+
+    inline SUMOVehicleClass getVClass() const {
+        return vehicle->getVClass();
+    }
+
+    inline bool ignoreTransientPermissions() const {
+        return vehicle->ignoreTransientPermissions();
+    }
+
+    inline double getLength() const {
+        return length;
+    }
+
+    const V* const vehicle;
+    const double length;
+};
+
 /// @brief the edge type representing backward edges
 template<class E, class V>
 class RailEdge {
@@ -234,6 +261,17 @@ public:
             || replacementProhibits(vehicle);
     }
 
+    inline bool prohibits(const RailVehicle<V>* const vehicle) const {
+#ifdef RailEdge_DEBUG_TURNS
+        if (myOriginal == nullptr && RailEdge_DEBUG_COND(vehicle)) {
+            std::cout << getID() << " maxLength=" << myMaxLength << " veh=" << vehicle->getID() << " length=" << vehicle->getLength() << "\n";
+        }
+#endif
+        return vehicle->getLength() > myMaxLength
+            || (myOriginal != nullptr && myOriginal->prohibits(vehicle->vehicle))
+            || replacementProhibits(vehicle->vehicle);
+    }
+
     bool replacementProhibits(const V* const vehicle) const {
         for (const E* e : myReplacementEdges) {
             if (e->prohibits(vehicle)) {
@@ -246,6 +284,10 @@ public:
 
     inline bool restricts(const V* const vehicle) const {
         return (myOriginal != nullptr && myOriginal->restricts(vehicle)) || replacementRestricts(vehicle);
+    }
+
+    inline bool restricts(const RailVehicle<V>* const vehicle) const {
+        return (myOriginal != nullptr && myOriginal->restricts(vehicle->vehicle)) || replacementRestricts(vehicle->vehicle);
     }
 
     bool replacementRestricts(const V* const vehicle) const {

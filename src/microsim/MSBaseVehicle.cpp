@@ -310,10 +310,11 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
         // routing starts on the next edge
         sourcePos = 0;
     }
+    double vehLength = getLength();
     if (myParameter->via.size() == 0) {
         double firstPos = INVALID_DOUBLE;
         double lastPos = INVALID_DOUBLE;
-        stops = getStopEdges(firstPos, lastPos, jumps);
+        stops = getStopEdges(firstPos, lastPos, jumps, vehLength);
         if (stops.size() > 0) {
             if (MSGlobals::gUseMesoSim && isStopped()) {
                 sourcePos = getNextStop().pars.endPos;
@@ -331,8 +332,14 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             }
 #endif
             if (stops.size() == 1 && skipFirst) {
+                if (stops.front().vehLength > 0) {
+                    vehLength = stops.front().vehLength;
+                }
                 stops.clear();
             } else if (skipFirst) {
+                if (stops.front().vehLength > 0) {
+                    vehLength = stops.front().vehLength;
+                }
                 sourcePos = stops.front().pos;
                 stops.erase(stops.begin());
             }
@@ -340,33 +347,51 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     } else {
         std::set<const MSEdge*> jumpEdges;
         std::map<const MSEdge*, StopEdgeInfo> stopsOnVia;
+        double curLength = vehLength;
         for (const MSStop& stop : myStops) {
+            if (stop.reached) {
+                if (stop.joinTriggered) {
+                    vehLength = getStopLength(stop.pars, vehLength);
+                    curLength = vehLength;
+                }
+                continue;
+            }
+            curLength = getStopLength(stop.pars, curLength);
             if (stop.pars.jump >= 0) {
                 jumpEdges.insert(*stop.edge);
             }
             auto itsov = stopsOnVia.find(*stop.edge);
             if (itsov == stopsOnVia.end()) {
-                stopsOnVia.insert({*stop.edge, StopEdgeInfo(*stop.edge, stop.pars.priority, stop.getArrivalFallback(), stop.getEndPos(*this))});
+                StopEdgeInfo sei(*stop.edge, stop.pars.priority, stop.getArrivalFallback(), stop.getEndPos(*this));
+                sei.vehLength = curLength;
+                stopsOnVia.insert({*stop.edge, sei});
             } else {
                 itsov->second.priority = addStopPriority(itsov->second.priority, stop.pars.priority);
+                itsov->second.vehLength = curLength;
             }
         }
         // via takes precedence over stop edges
         // there is a consistency check in MSRouteHandler::addStop that warns when a stop edge is not part of the via edges
         for (std::vector<std::string>::const_iterator it = myParameter->via.begin(); it != myParameter->via.end(); ++it) {
             MSEdge* viaEdge = MSEdge::dictionary(*it);
+            auto itsov = stopsOnVia.find(viaEdge);
             if ((viaEdge == source && it == myParameter->via.begin()) || (viaEdge == sink && myParameter->via.end() - it == 1)) {
+                if (viaEdge == source && it == myParameter->via.begin() && itsov != stopsOnVia.end() && itsov->second.vehLength > 0) {
+                    vehLength = itsov->second.vehLength;
+                }
                 continue;
             }
             assert(viaEdge != 0);
             if (!viaEdge->isTazConnector() && viaEdge->allowedLanes(getVClass()) == nullptr) {
                 throw ProcessError(TLF("Vehicle '%' is not allowed on any lane of via edge '%'.", getID(), viaEdge->getID()));
             }
-            auto itsov = stopsOnVia.find(viaEdge);
             const double priority = (itsov == stopsOnVia.end() ? -1 : itsov->second.priority);
             const SUMOTime arrival = (itsov == stopsOnVia.end() ? -1 : itsov->second.arrival);
             const double pos = (itsov == stopsOnVia.end() ? 0 : itsov->second.pos);
             stops.push_back(StopEdgeInfo(viaEdge, priority, arrival, pos));
+            if (itsov != stopsOnVia.end() && itsov->second.vehLength > 0) {
+                stops.back().vehLength = itsov->second.vehLength;
+            }
             // @todo determine whether the viaEdge is also used by a stop and then use the stop priority here
             if (jumpEdges.count(viaEdge) != 0) {
                 jumps.insert((int)stops.size());
@@ -391,6 +416,7 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     bool hasSkipped = false;
     const double origSourcePos = sourcePos;
     const MSEdge* origSource = source;
+    const double origVehLength = vehLength;
     const SUMOTime maxDelay = TIME2STEPS(getFloatParam(toString(SUMO_TAG_CLOSING_REROUTE) + ".maxDelay", false, MSTriggeredRerouter::DEFAULT_MAXDELAY, false));
     for (auto& stopEdgeInfo : stops) {
         const MSEdge* const stopEdge = stopEdgeInfo.edge;
@@ -400,12 +426,15 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
         if (jumps.count(stopIndex) != 0) {
             edges.push_back(stopEdge);
             source = stopEdge;
+            if (stopEdgeInfo.vehLength > 0) {
+                vehLength = stopEdgeInfo.vehLength;
+            }
             continue;
         }
         // a stop on the current edge whose dynamically computed position lies behind the vehicle is no failure (see below)
         const bool dynamicStopPos = source == stopEdge && stopEdgeInfo.stopPar != nullptr && stopEdgeInfo.stopPar->endPos >= sourcePos;
         // !!! need to adapt t here
-        router.compute(source, sourcePos, stopEdge, stopEdgeInfo.pos, this, t, into, silent || priority >= 0 || dynamicStopPos);
+        router.compute(source, sourcePos, stopEdge, stopEdgeInfo.pos, this, t, into, silent || priority >= 0 || dynamicStopPos, vehLength);
 #ifdef DEBUG_REROUTE
         if (DEBUG_COND) {
             std::cout << SIMTIME << " reroute veh=" << getID() << " source=" << source->getID() << " sourcePos=" << sourcePos << " target=" << stopEdgeInfo.edge->getID() << " targetPos=" << stopEdgeInfo.pos << " edges=" << toString(into) << "\n";
@@ -449,6 +478,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             }
             source = edges.back();
             stopEdgeInfo.routeIndex = (int)edges.size() - 1;
+            if (stopEdgeInfo.vehLength > 0) {
+                vehLength = stopEdgeInfo.vehLength;
+            }
         } else {
             if (priority >= 0) {
                 stopEdgeInfo.skipped = true;
@@ -473,6 +505,9 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
                     edges.back() = source;
                 }
                 stopEdgeInfo.routeIndex = (int)edges.size() - 1;
+                if (stopEdgeInfo.vehLength > 0) {
+                    vehLength = stopEdgeInfo.vehLength;
+                }
             } else {
                 std::string error = TLF("Vehicle '%' has no valid route from edge '%' to stop edge '%'.", getID(), source->getID(), stopEdge->getID());
                 if (MSGlobals::gCheckRoutes || silent) {
@@ -487,7 +522,7 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
     }
     if (hasSkipped) {
         MSStopOptimizer opti(this, router, t, maxDelay);
-        edges = opti.optimizeSkipped(origSource, origSourcePos, stops, edges);
+        edges = opti.optimizeSkipped(origSource, origSourcePos, stops, edges, origVehLength);
         for (auto stop : stops) {
             if (stop.skipped || stop.origEdge != nullptr) {
                 const MSEdge* origEdge = stop.origEdge == nullptr ? stop.edge : stop.origEdge;
@@ -1884,19 +1919,58 @@ MSBaseVehicle::haveValidStopEdges(bool silent) const {
 }
 
 
+double
+MSBaseVehicle::getStopLength(const SUMOVehicleParameter::Stop& stopPar, double curLength) const {
+    if (stopPar.length > 0) {
+        return stopPar.length;
+    }
+    if (!stopPar.split.empty()) {
+        const SUMOVehicle* splitVeh = MSNet::getInstance()->getVehicleControl().getVehicle(stopPar.split);
+        if (splitVeh != nullptr) {
+            return MAX2(curLength - splitVeh->getVehicleType().getLength(),
+                        MAX2(myType->getParameter().locomotiveLength, POSITION_EPS));
+        }
+    }
+    return curLength;
+}
+
+
+double
+MSBaseVehicle::getLengthBeforeStop(int nextStopIndex) const {
+    double vehLength = getLength();
+    int i = 0;
+    for (const MSStop& stop : myStops) {
+        if (i >= nextStopIndex) {
+            break;
+        }
+        if (!stop.reached || stop.joinTriggered) {
+            vehLength = getStopLength(stop.pars, vehLength);
+        }
+        i++;
+    }
+    return vehLength;
+}
+
+
 std::vector<MSBaseVehicle::StopEdgeInfo>
-MSBaseVehicle::getStopEdges(double& firstPos, double& lastPos, std::set<int>& jumps) const {
+MSBaseVehicle::getStopEdges(double& firstPos, double& lastPos, std::set<int>& jumps, double& vehLength) const {
     assert(haveValidStopEdges());
     std::vector<StopEdgeInfo> result;
     const MSStop* prev = nullptr;
     const MSEdge* internalSuccessor = nullptr;
+    double curLength = vehLength;
     for (const MSStop& stop : myStops) {
         if (stop.reached) {
+            if (stop.joinTriggered) {
+                vehLength = getStopLength(stop.pars, vehLength);
+                curLength = vehLength;
+            }
             if (stop.pars.jump >= 0) {
                 jumps.insert((int)result.size());
             }
             continue;
         }
+        curLength = getStopLength(stop.pars, curLength);
         double stopPos = stop.getEndPos(*this);
         if ((prev == nullptr
                 || prev->edge != stop.edge
@@ -1908,14 +1982,17 @@ MSBaseVehicle::getStopEdges(double& firstPos, double& lastPos, std::set<int>& ju
             result.push_back(StopEdgeInfo(*stop.edge, stop.pars.priority, stop.getArrivalFallback(), stopPos));
             result.back().nameTag = stop.getStoppingPlaceName();
             result.back().stopPar = &stop.pars;
+            result.back().vehLength = curLength;
             if (stop.lane->isInternal()) {
                 internalSuccessor = stop.lane->getNextNormal();
                 result.push_back(StopEdgeInfo(internalSuccessor, stop.pars.priority, stop.getArrivalFallback(), 0));
+                result.back().vehLength = curLength;
             } else {
                 internalSuccessor = nullptr;
             }
         } else if (prev != nullptr && prev->edge == stop.edge) {
             result.back().priority = addStopPriority(result.back().priority, stop.pars.priority);
+            result.back().vehLength = curLength;
         }
         prev = &stop;
         if (firstPos == INVALID_DOUBLE) {
@@ -2113,9 +2190,10 @@ MSBaseVehicle::replaceStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, c
 
     bool newDestination = nextStopIndex == n - 1 && stops[nextStopIndex].edge == oldEdges.end() - 1;
 
+    const double lenBefore = getLengthBeforeStop(nextStopIndex);
     ConstMSEdgeVector toNewStop;
     if (!teleport) {
-        router.compute(*itStart, startPos, stopEdge, stop.endPos, this, t, toNewStop, true);
+        router.compute(*itStart, startPos, stopEdge, stop.endPos, this, t, toNewStop, true, lenBefore);
         if (toNewStop.size() == 0) {
             errorMsg = TLF("no route found from edge '%' to stop edge '%'", (*itStart)->getID(), stopEdge->getID());
             return false;
@@ -2124,7 +2202,7 @@ MSBaseVehicle::replaceStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, c
 
     ConstMSEdgeVector fromNewStop;
     if (!newDestination) {
-        router.compute(stopEdge, stop.endPos, *itEnd, endPos, this, t, fromNewStop, true);
+        router.compute(stopEdge, stop.endPos, *itEnd, endPos, this, t, fromNewStop, true, getStopLength(stop, lenBefore));
         if (fromNewStop.size() == 0) {
             errorMsg = TLF("no route found from stop edge '%' to edge '%'", stopEdge->getID(), (*itEnd)->getID());
             return false;
@@ -2208,9 +2286,10 @@ MSBaseVehicle::rerouteBetweenStops(int nextStopIndex, const std::string& info, b
     auto endPos = nextStopIndex == n ? getArrivalPos() : stops[nextStopIndex].pars.endPos;
     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = getRouterTT();
 
+    const double lenBefore = getLengthBeforeStop(nextStopIndex);
     ConstMSEdgeVector newBetween;
     if (!teleport) {
-        router.compute(*itStart, startPos, *itEnd, endPos, this, t, newBetween, true);
+        router.compute(*itStart, startPos, *itEnd, endPos, this, t, newBetween, true, lenBefore);
         if (newBetween.size() == 0) {
             errorMsg = TLF("no route found from edge '%' to stop edge '%'", (*itStart)->getID(), (*itEnd)->getID());
             return false;
@@ -2360,9 +2439,10 @@ MSBaseVehicle::insertStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, co
         return ok;
     }
 
+    const double lenBefore = getLengthBeforeStop(nextStopIndex);
     ConstMSEdgeVector toNewStop;
     if (!teleport) {
-        router.compute(*itStart, startPos, stopEdge, stop.endPos, this, t, toNewStop, true);
+        router.compute(*itStart, startPos, stopEdge, stop.endPos, this, t, toNewStop, true, lenBefore);
         if (toNewStop.size() == 0) {
             errorMsg = TLF("no route found from edge '%' to stop edge '%'", (*itStart)->getID(), stopEdge->getID());
             return false;
@@ -2371,7 +2451,7 @@ MSBaseVehicle::insertStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, co
 
     ConstMSEdgeVector fromNewStop;
     if (!newDestination) {
-        router.compute(stopEdge, stop.endPos, *itEnd, endPos, this, t, fromNewStop, true);
+        router.compute(stopEdge, stop.endPos, *itEnd, endPos, this, t, fromNewStop, true, getStopLength(stop, lenBefore));
         if (fromNewStop.size() == 0) {
             errorMsg = TLF("no route found from stop edge '%' to edge '%'", stopEdge->getID(), (*itEnd)->getID());
             return false;

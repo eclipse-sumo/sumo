@@ -108,7 +108,9 @@ public:
 
 
     bool compute(const E* from, const E* to, const V* const vehicle,
-                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
+                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                 double vehicleLength = -1) override {
+        UNUSED_PARAMETER(vehicleLength);
         const std::pair<const SUMOVehicleClass, const double> svc = std::make_pair(vehicle->getVClass(), vehicle->getMaxSpeed());
         if (myRouters.count(svc) == 0) {
             // create new router for the given permissions and maximum speed

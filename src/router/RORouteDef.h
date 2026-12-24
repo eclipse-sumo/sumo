@@ -161,7 +161,8 @@ protected:
     /// @brief backtrack to last mandatory edge and route to next mandatory
     static bool backTrack(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                           ConstROEdgeVector::const_iterator& i, int lastMandatory, const ROEdge* nextMandatory,
-                          ConstROEdgeVector& newEdges, const ROVehicle& veh, SUMOTime begin);
+                          ConstROEdgeVector& newEdges, const ROVehicle& veh, SUMOTime begin,
+                          double vehLength = -1);
 
     /// @brief backtrack in single-edge increments before falling back to mandatory edges
     static bool backTrackStepwise(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
@@ -170,7 +171,8 @@ protected:
                                   std::vector<int>& backTrackable,
                                   ConstROEdgeVector& newEdges,
                                   const ROVehicle& veh, SUMOTime begin,
-                                  bool checkDetour, double maxDetourFactor);
+                                  bool checkDetour, double maxDetourFactor,
+                                  double vehLength = -1);
 
 protected:
     /// @brief precomputed route for out-of-order computation

@@ -895,6 +895,7 @@
         <xsd:attribute name="tripId" type="xsd:string"/>
         <xsd:attribute name="split" type="xsd:string"/>
         <xsd:attribute name="join" type="xsd:string"/>
+        <xsd:attribute name="length" type="positiveFloatType"/>
         <xsd:attribute name="line" type="xsd:string"/>
         <xsd:attribute name="speed" type="nonNegativeFloatType"/>
         <xsd:attribute name="priorEdges" type="xsd:string"/>

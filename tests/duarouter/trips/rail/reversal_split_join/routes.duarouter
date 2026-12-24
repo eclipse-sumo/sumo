@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T00:11:38.382269+00:00 by Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train80" length="80.00" vClass="rail"/>
+    <vehicle id="t_part1" type="train80" depart="split">
+        <route edges="c d e f"/>
+    </vehicle>
+    <vType id="train200" length="200.00" vClass="rail"/>
+    <vehicle id="t_split_len" type="train200" depart="0.00">
+        <route edges="a b c -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" split="t_part0" length="40.00"/>
+    </vehicle>
+    <vType id="train120" length="120.00" vClass="rail"/>
+    <vehicle id="t_split_auto" type="train120" depart="0.00">
+        <route edges="a b c -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" split="t_part1"/>
+    </vehicle>
+    <vType id="train40" length="40.00" vClass="rail"/>
+    <vehicle id="t_join_longer" type="train40" depart="0.00">
+        <route edges="a b c d e -e -d -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" triggered="join" length="120.00"/>
+    </vehicle>
+    <vehicle id="t_pre_stop" type="train120" depart="0.00">
+        <route edges="a b c d e -e -d -c -b2 -a2"/>
+        <stop edge="-c" duration="10.00" split="t_part2" length="40.00"/>
+    </vehicle>
+    <vehicle id="t_start_split" type="train120" depart="0.00">
+        <route edges="c -c -b2 -a2"/>
+        <stop edge="c" duration="10.00" split="t_part3" length="40.00"/>
+    </vehicle>
+</routes>

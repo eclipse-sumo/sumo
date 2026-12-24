@@ -1213,6 +1213,9 @@ RouteHandler::parseStopParameters(SUMOVehicleParameter::Stop& stop, const SUMOSA
     if (attrs.hasAttribute(SUMO_ATTR_JOIN)) {
         stop.parametersSet |= STOP_JOIN_SET;
     }
+    if (attrs.hasAttribute(SUMO_ATTR_LENGTH)) {
+        stop.parametersSet |= STOP_LENGTH_SET;
+    }
     if (attrs.hasAttribute(SUMO_ATTR_LINE)) {
         stop.parametersSet |= STOP_LINE_SET;
     }
@@ -1334,6 +1337,10 @@ RouteHandler::parseStopParameters(SUMOVehicleParameter::Stop& stop, const SUMOSA
     stop.tripId = attrs.getOpt<std::string>(SUMO_ATTR_TRIP_ID, nullptr, ok, "");
     stop.split = attrs.getOpt<std::string>(SUMO_ATTR_SPLIT, nullptr, ok, "");
     stop.join = attrs.getOpt<std::string>(SUMO_ATTR_JOIN, nullptr, ok, "");
+    stop.length = attrs.getOpt<double>(SUMO_ATTR_LENGTH, nullptr, ok, -1);
+    if ((stop.parametersSet & STOP_LENGTH_SET) != 0 && (!ok || stop.length <= 0)) {
+        return writeError(TLF("Length must be positive for stop%.", errorSuffix));
+    }
     stop.line = attrs.getOpt<std::string>(SUMO_ATTR_LINE, nullptr, ok, "");
     // index
     const std::string idx = attrs.getOpt<std::string>(SUMO_ATTR_INDEX, nullptr, ok, "end");
