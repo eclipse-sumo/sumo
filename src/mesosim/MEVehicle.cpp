@@ -178,7 +178,7 @@ bool
 MEVehicle::moveRoutePointer() {
     // vehicle has just entered a new edge. Position is 0
     if (myCurrEdge == myRoute->end() - 1 || (myParameter->arrivalEdge >= 0 && getRoutePosition() >= myParameter->arrivalEdge)) { // may happen during teleport
-        return !MSDepot::hasDepots() || MSDepot::canArrive(*myCurrEdge, *this);
+        return true;
     }
     ++myCurrEdge;
     if ((*myCurrEdge)->isVaporizing()) {

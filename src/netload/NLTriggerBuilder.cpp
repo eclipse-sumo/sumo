@@ -42,7 +42,6 @@
 #include <microsim/trigger/MSCalibrator.h>
 #include <microsim/trigger/MSDepot.h>
 #include <utils/shapes/ShapeContainer.h>
-#include <utils/shapes/SUMOPolygon.h>
 #include <microsim/trigger/MSChargingStation.h>
 #include <microsim/trigger/MSOverheadWire.h>
 #include <utils/common/StringTokenizer.h>
@@ -1085,7 +1084,7 @@ NLTriggerBuilder::parseAndBuildDepot(MSNet& net, const SUMOSAXAttributes& attrs,
         throw InvalidArgument("Attribute 'maxCount' must not be negative in depot '" + id + "'.");
     }
     const std::string file = rawFile.empty() ? "" : FileHelpers::checkForRelativity(rawFile, base);
-    SUMOPolygon* poly = nullptr;
+    bool hasPolygon = false;
     if (attrs.hasAttribute(SUMO_ATTR_SHAPE)) {
         const PositionVector shape = attrs.get<PositionVector>(SUMO_ATTR_SHAPE, id.c_str(), ok);
         const RGBColor color = attrs.getOpt<RGBColor>(SUMO_ATTR_COLOR, id.c_str(), ok, RGBColor::CYAN);
@@ -1101,11 +1100,11 @@ NLTriggerBuilder::parseAndBuildDepot(MSNet& net, const SUMOSAXAttributes& attrs,
                                                     shape, false, fill, lineWidth, false, name)) {
                 WRITE_WARNINGF(TL("Skipping visualization of depot '%', polygon already exists."), id);
             } else {
-                poly = net.getShapeContainer().getPolygons().get(id);
+                hasPolygon = true;
             }
         }
     }
-    return new MSDepot(id, edges, type, initialCount, maxCount, file, poly);
+    return new MSDepot(id, edges, type, initialCount, maxCount, file, hasPolygon);
 }
 
 

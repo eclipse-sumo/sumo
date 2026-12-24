@@ -2452,7 +2452,7 @@ MSLane::executeMovements(const SUMOTime t) {
             const bool r5 = MSGlobals::gTimeToTeleportRSDeadlock > 0 && MSRailSignalControl::hasInstance() && !r1 && !r2 && !r3 && !r4
                             && firstNotStopped->getWaitingTime() > MSGlobals::gTimeToTeleportRSDeadlock && MSRailSignalControl::getInstance().haveDeadlock(firstNotStopped);
             if ((r1 || r2 || r3 || r4 || r5)
-                    && (!MSDepot::hasDepots() || firstNotStopped->succEdge(1) != nullptr || MSDepot::canArrive(myEdge, *firstNotStopped))) {
+                    && (!MSDepot::hasDepots() || firstNotStopped->getNumRemainingEdges() > 1 || MSDepot::canArrive(myEdge, *firstNotStopped))) {
                 const std::vector<MSLink*>::const_iterator link = succLinkSec(*firstNotStopped, 1, *this, firstNotStopped->getBestLanesContinuation());
                 const bool minorLink = !wrongLane && (link != myLinks.end()) && !((*link)->havePriority());
                 std::string reason = (wrongLane ? " (wrong lane" : (minorLink ? " (yield" : " (jam"));

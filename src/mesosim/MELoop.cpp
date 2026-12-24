@@ -265,7 +265,7 @@ MELoop::checkCar(MEVehicle* veh) {
         // receiving segment has recently received another vehicle or the junction is blocked
         veh->setEventTime(nextEntry);
     }
-    addLeaderCar(veh, teleporting ? nullptr : onSegment->getLink(veh));
+    addLeaderCar(veh, teleporting || MESegment::isInvalid(toSegment) ? nullptr : onSegment->getLink(veh));
 }
 
 
@@ -371,6 +371,10 @@ MELoop::nextSegment(MESegment* s, MEVehicle* v) {
             // ok, the street continues
             return next;
         }
+    }
+    if (MSDepot::isOnArrivalEdge(*v)) {
+        // the vehicle enters the depot at the end of this edge, even if the route continues
+        return nullptr;
     }
     // we have to check the next edge in the vehicle's route
     const MSEdge* nextEdge = v->succEdge(1);

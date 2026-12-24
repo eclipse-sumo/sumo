@@ -1134,7 +1134,8 @@ MSVehicle::hasArrivedInternal(bool oppositeTransformed) const {
             && (myStops.empty() || myStops.front().edge != myCurrEdge || myStops.front().getSpeed() > 0)
             && ((myLaneChangeModel->isOpposite() && !oppositeTransformed) ? myLane->getLength() - myState.myPos : myState.myPos) > MIN2(myLane->getLength(), myArrivalPos) - POSITION_EPS
             && !isRemoteControlled()
-            && (!MSDepot::hasDepots() || MSDepot::canArrive(*myCurrEdge, *this)));
+            // the arrival position is reached, so the vehicle takes its place in the depot
+            && (!MSDepot::hasDepots() || MSDepot::reserveArrival(*myCurrEdge, *this)));
 }
 
 
@@ -2763,16 +2764,19 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
         //  check whether the vehicle is on its final edge
         if (myCurrEdge + view + 1 == myRoute->end()
                 || (myParameter->arrivalEdge >= 0 && getRoutePosition() + view == myParameter->arrivalEdge)) {
-            if (MSDepot::hasDepots() && !MSDepot::canArrive(*(myCurrEdge + view), *this)) {
+            if (MSDepot::hasDepots()) {
                 const double stopPos = MIN2(lane->getLength(), myArrivalPos);
                 const double stopDist = MAX2(0., seen + stopPos - lane->getLength());
                 const double va = cfModel.stopSpeed(this, getSpeed(), stopDist);
-                v = MIN2(v, va);
-                if (lastLink != nullptr) {
-                    lastLink->adaptLeaveSpeed(va);
+                // a place in the depot is needed as soon as the vehicle could no longer stop at its arrival position
+                if (v > va && !MSDepot::reserveArrival(*(myCurrEdge + view), *this)) {
+                    v = va;
+                    if (lastLink != nullptr) {
+                        lastLink->adaptLeaveSpeed(va);
+                    }
+                    lfLinks.push_back(DriveProcessItem(v, stopDist, 0));
+                    break;
                 }
-                lfLinks.push_back(DriveProcessItem(v, stopDist, 0));
-                break;
             }
             const double arrivalSpeed = (myParameter->arrivalSpeedProcedure == ArrivalSpeedDefinition::GIVEN ?
                                          myParameter->arrivalSpeed : laneMaxV);

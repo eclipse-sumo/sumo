@@ -45,7 +45,12 @@
 #include <mesosim/MESegment.h>
 #include <microsim/MSGlobals.h>
 #include <utils/common/iodevices/OutputDevice.h>
+#include <utils/shapes/ShapeContainer.h>
 #include <utils/shapes/SUMOPolygon.h>
+#include <utils/xml/SUMOSAXAttributes.h>
+#ifdef HAVE_FOX
+#include <utils/common/ScopedLocker.h>
+#endif
 #include "MSCalibrator.h"
 #include "MSDepot.h"
 
@@ -763,6 +768,9 @@ std::map<std::string, MSDepot*> MSDepot::myInstances;
 std::map<const MSEdge*, std::vector<MSDepot*> > MSDepot::myEdgeDepots;
 std::set<std::tuple<std::string, std::string, std::string> > MSDepot::myWarnedOverlaps;
 bool MSDepot::myOverlapsChecked = false;
+#ifdef HAVE_FOX
+FXMutex MSDepot::myMutex(true);
+#endif
 
 
 MSDepot::EdgeReminder::EdgeReminder(MSDepot* depot, MSLane* lane, bool doAdd) :
@@ -800,7 +808,7 @@ MSDepot::MSDepot(const std::string& id,
                  int initialCount,
                  int maxCount,
                  const std::string& file,
-                 SUMOPolygon* poly) :
+                 bool hasPolygon) :
     Named(id),
     myEdges(edges),
     myType(type),
@@ -808,7 +816,7 @@ MSDepot::MSDepot(const std::string& id,
     myMaxCount(maxCount),
     myCount(initialCount),
     myOutput(nullptr),
-    myPolygon(poly),
+    myHasPolygon(hasPolygon),
     myLastArriveStep(SUMOTime_MIN) {
     if (!file.empty()) {
         myOutput = &OutputDevice::getDevice(file);
@@ -962,20 +970,74 @@ MSDepot::notifyDepart(const MSEdge* edge, const SUMOVehicle& veh, SUMOTime time)
 
 
 bool
-MSDepot::canArrive(const MSEdge* edge, const SUMOVehicle& veh) {
-    if (!myOverlapsChecked) {
-        checkOverlappingDepots();
+MSDepot::hasPlaceFor(const SUMOVehicle& veh) const {
+    if (myArrivedVehNumericalIDs.count(veh.getNumericalID()) > 0) {
+        // the arrival was already counted
+        return true;
     }
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    int places = myMaxCount - myCount;
+    for (const auto& item : myReservations) {
+        if (item.first != veh.getNumericalID() && item.second >= now) {
+            places--;
+        }
+    }
+    return places > 0;
+}
+
+
+bool
+MSDepot::canArrive(const MSEdge* edge, const SUMOVehicle& veh) {
     const auto it = myEdgeDepots.find(edge);
     if (it == myEdgeDepots.end()) {
         return true;
     }
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myMutex, MSGlobals::gNumSimThreads > 1);
+#endif
     for (const MSDepot* const depot : it->second) {
-        if (depot->vehicleApplies(veh) && depot->myCount >= depot->myMaxCount) {
+        if (depot->vehicleApplies(veh) && !depot->hasPlaceFor(veh)) {
             return false;
         }
     }
     return true;
+}
+
+
+bool
+MSDepot::reserveArrival(const MSEdge* edge, const SUMOVehicle& veh) {
+    const auto it = myEdgeDepots.find(edge);
+    if (it == myEdgeDepots.end()) {
+        return true;
+    }
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myMutex, MSGlobals::gNumSimThreads > 1);
+#endif
+    if (!canArrive(edge, veh)) {
+        return false;
+    }
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    for (MSDepot* const depot : it->second) {
+        if (depot->vehicleApplies(veh) && depot->myArrivedVehNumericalIDs.count(veh.getNumericalID()) == 0) {
+            for (auto res = depot->myReservations.begin(); res != depot->myReservations.end();) {
+                res = res->second < now ? depot->myReservations.erase(res) : std::next(res);
+            }
+            depot->myReservations[veh.getNumericalID()] = now + MAX2(DELTA_T, veh.getVehicleType().getActionStepLength());
+        }
+    }
+    return true;
+}
+
+
+bool
+MSDepot::isOnArrivalEdge(const MSBaseVehicle& veh) {
+    if (!hasDepots() || veh.getNumRemainingEdges() > 1) {
+        return false;
+    }
+    const auto it = myEdgeDepots.find(veh.getEdge());
+    return it != myEdgeDepots.end() && std::any_of(it->second.begin(), it->second.end(), [&veh](const MSDepot * const depot) {
+        return depot->vehicleApplies(veh);
+    });
 }
 
 
@@ -1003,6 +1065,9 @@ MSDepot::handleArrive(const SUMOVehicle& veh, const MSEdge* edge, SUMOTime time)
     if (!vehicleApplies(veh)) {
         return;
     }
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myMutex, MSGlobals::gNumSimThreads > 1);
+#endif
     const SUMOTime simStep = MSNet::getInstance()->getCurrentTimeStep();
     if (simStep != myLastArriveStep) {
         myArrivedVehNumericalIDs.clear();
@@ -1011,6 +1076,7 @@ MSDepot::handleArrive(const SUMOVehicle& veh, const MSEdge* edge, SUMOTime time)
     if (!myArrivedVehNumericalIDs.insert(veh.getNumericalID()).second) {
         return;
     }
+    myReservations.erase(veh.getNumericalID());
     myCount++;
     recordEvent(veh, edge, time, "arrive");
 }
@@ -1018,8 +1084,11 @@ MSDepot::handleArrive(const SUMOVehicle& veh, const MSEdge* edge, SUMOTime time)
 
 void
 MSDepot::updatePolygonParameter() {
-    if (myPolygon != nullptr) {
-        myPolygon->setParameter("count", toString(myCount));
+    if (myHasPolygon) {
+        SUMOPolygon* const polygon = MSNet::getInstance()->getShapeContainer().getPolygons().get(getID());
+        if (polygon != nullptr) {
+            polygon->setParameter("count", toString(myCount));
+        }
     }
 }
 
@@ -1047,10 +1116,33 @@ MSDepot::clearState() {
         MSDepot* const depot = item.second;
         depot->myCount = depot->myInitialCount;
         depot->myArrivedVehNumericalIDs.clear();
+        depot->myReservations.clear();
         depot->myLastArriveStep = SUMOTime_MIN;
         depot->updatePolygonParameter();
     }
     myOverlapsChecked = false;
+}
+
+
+void
+MSDepot::saveState(OutputDevice& out) {
+    for (const auto& item : myInstances) {
+        out.openTag(SUMO_TAG_DEPOT);
+        out.writeAttr(SUMO_ATTR_ID, item.first);
+        out.writeAttr(SUMO_ATTR_COUNT, item.second->myCount);
+        out.closeTag();
+    }
+}
+
+
+void
+MSDepot::loadState(const SUMOSAXAttributes& attrs) {
+    // the depot may belong to an additional file which is not loaded
+    const auto it = myInstances.find(attrs.getString(SUMO_ATTR_ID));
+    if (it != myInstances.end()) {
+        it->second->myCount = attrs.getInt(SUMO_ATTR_COUNT);
+        it->second->updatePolygonParameter();
+    }
 }
 
 

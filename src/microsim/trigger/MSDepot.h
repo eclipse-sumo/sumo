@@ -12,7 +12,7 @@
 // SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 /****************************************************************************/
 /// @file    MSDepot.h
-/// @author  Jakob Erdmann
+/// @author  Mark Colley
 /// @date    2026
 ///
 // Constrains vehicle insertions and arrivals on a set of edges by vehicle type
@@ -20,6 +20,9 @@
 #pragma once
 #include <config.h>
 
+#ifdef HAVE_FOX
+#include <utils/foxtools/fxheader.h>
+#endif
 #include <map>
 #include <set>
 #include <string>
@@ -34,10 +37,11 @@
 // ===========================================================================
 // class declarations
 // ===========================================================================
+class MSBaseVehicle;
 class MSEdge;
 class MSLane;
 class OutputDevice;
-class SUMOPolygon;
+class SUMOSAXAttributes;
 class SUMOVehicle;
 
 
@@ -57,7 +61,7 @@ public:
             int initialCount,
             int maxCount,
             const std::string& file,
-            SUMOPolygon* poly = nullptr);
+            bool hasPolygon = false);
 
     /// @brief Destructor
     ~MSDepot() override;
@@ -78,8 +82,18 @@ public:
     /// @brief Notify depots on edge that veh has departed
     static void notifyDepart(const MSEdge* edge, const SUMOVehicle& veh, SUMOTime time);
 
-    /// @brief Check whether veh is allowed to arrive on edge
+    /// @brief Check whether veh is allowed to arrive on edge (places reserved by other vehicles are taken)
     static bool canArrive(const MSEdge* edge, const SUMOVehicle& veh);
+
+    /** @brief Check whether veh is allowed to arrive on edge and reserve a place for it
+     *
+     * The reservation ends with the arrival. It expires if the vehicle does
+     * not renew it in its next action step.
+     */
+    static bool reserveArrival(const MSEdge* edge, const SUMOVehicle& veh);
+
+    /// @brief Whether veh is on its arrival edge and a depot on this edge applies to it
+    static bool isOnArrivalEdge(const MSBaseVehicle& veh);
 
     /// @brief Notify depots on edge that veh has arrived
     static void notifyArrive(const MSEdge* edge, const SUMOVehicle& veh, SUMOTime time);
@@ -89,6 +103,12 @@ public:
 
     /// @brief Reset depot counters to initialCount
     static void clearState();
+
+    /// @brief Save the counters of all depots
+    static void saveState(OutputDevice& out);
+
+    /// @brief Load the counter of a single depot
+    static void loadState(const SUMOSAXAttributes& attrs);
 
     /// @brief Delete all depot instances
     static void cleanup();
@@ -149,6 +169,9 @@ private:
     /// @brief Update GUI shape parameter if polygon visualization is present
     void updatePolygonParameter();
 
+    /// @brief Whether there is a place for veh that is neither taken nor reserved by another vehicle
+    bool hasPlaceFor(const SUMOVehicle& veh) const;
+
     /// @brief Return shared type ID if two depots have overlapping vehicle types, else empty string
     static std::string getOverlappingType(const MSDepot& d1, const MSDepot& d2);
 
@@ -159,15 +182,22 @@ private:
     const int myMaxCount;
     int myCount;
     OutputDevice* myOutput;
-    SUMOPolygon* myPolygon;
+    /// @brief Whether a polygon with the id of the depot was built (it may be removed via TraCI)
+    const bool myHasPolygon;
     std::vector<EdgeReminder*> myReminders;
     SUMOTime myLastArriveStep;
     std::set<long long int> myArrivedVehNumericalIDs;
+    /// @brief The vehicles that are about to arrive with the time at which the reservation expires
+    std::map<long long int, SUMOTime> myReservations;
 
     static std::map<std::string, MSDepot*> myInstances;
     static std::map<const MSEdge*, std::vector<MSDepot*> > myEdgeDepots;
     static std::set<std::tuple<std::string, std::string, std::string> > myWarnedOverlaps;
     static bool myOverlapsChecked;
+#ifdef HAVE_FOX
+    /// @brief Protects counters, reservations and output (depots may share a file) while lanes are processed in parallel
+    static FXMutex myMutex;
+#endif
 
     MSDepot(const MSDepot&) = delete;
     MSDepot& operator=(const MSDepot&) = delete;
