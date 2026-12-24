@@ -246,11 +246,16 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         }
     }
     // Mark which nodes are used by traffic lights or are pedestrian crossings
+    std::vector<NIOSMNode*> allWayStops;
     for (const auto& nodesIt : myOSMNodes) {
-        if (nodesIt.second->tlsControlled || nodesIt.second->railwaySignal != SIGNAL_NONE || (nodesIt.second->pedestrianCrossing && myImportCrossings) /* || nodesIt->second->railwayCrossing*/) {
+        NIOSMNode* const node = nodesIt.second;
+        if (node->tlsControlled || node->railwaySignal != SIGNAL_NONE || (node->pedestrianCrossing && myImportCrossings) /* || node->railwayCrossing*/) {
             // If the key is not found in the map, the value is automatically
             // initialized with 0.
             nodeUsage[nodesIt.first]++;
+        }
+        if (node->highwayStop && node->stopAll && !node->directionalStop) {
+            allWayStops.push_back(node);
         }
     }
 
@@ -291,6 +296,26 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
             running = -1;
         }
         insertEdge(e, running, currentFrom, last, passed, nb, first, last);
+    }
+    // Apply junction-wide stops after the imported approaches are known.
+    const SVCPermissions roadVehicles = SVC_ROAD_CLASSES & ~(SVC_PEDESTRIAN | SVC_WHEELCHAIR);
+    for (const NIOSMNode* stop : allWayStops) {
+        NBNode* const node = stop->node;
+        if (node == nullptr || stop->railwayCrossing || node->isTLControlled() || node->getType() != SumoXMLNodeType::UNKNOWN) {
+            continue;
+        }
+        std::set<NBNode*> neighbors;
+        for (const NBEdge* edge : node->getEdges()) {
+            if ((edge->getPermissions() & roadVehicles) != 0) {
+                NBNode* neighbor = edge->getFromNode() == node ? edge->getToNode() : edge->getFromNode();
+                if (neighbor != node) {
+                    neighbors.insert(neighbor);
+                }
+            }
+        }
+        if (neighbors.size() >= 3) {
+            node->reinit(node->getPosition(), SumoXMLNodeType::ALLWAY_STOP);
+        }
     }
     if (myPlacementSkippedNonExplicitOneWay > 0 || myPlacementSkippedAuxOppositeDirection > 0) {
         WRITE_MESSAGEF(TL("Skipped applying OSM placement on % edge(s): % due to non-explicit one-way and % due to opposite-direction auxiliary edges."),
@@ -1825,6 +1850,7 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
         const std::string& key = attrs.get<std::string>(SUMO_ATTR_K, myLastNodeID.c_str(), ok, false);
         // we check whether the key is relevant (and we really need to transcode the value) to avoid hitting #1636
         if (key == "highway" || key == "ele" || key == "crossing" || key == "railway" || key == "public_transport"
+                || key == "stop" || key == "direction" || key == "stop:direction"
                 || key == "name" || key == "train" || key == "bus" || key == "tram" || key == "light_rail" || key == "subway" || key == "station" || key == "noexit"
                 || key == "crossing:barrier"
                 || key == "crossing:light"
@@ -1843,6 +1869,12 @@ NIImporter_OpenStreetMap::NodesHandler::myStartElement(int element, const SUMOSA
                 myCurrentNode->tlsControlled = true;
             } else if (key == "highway" && value.find("crossing") != std::string::npos) {
                 myCurrentNode->pedestrianCrossing = true;
+            } else if (key == "highway" && value == "stop") {
+                myCurrentNode->highwayStop = true;
+            } else if (key == "stop" && value == "all") {
+                myCurrentNode->stopAll = true;
+            } else if ((key == "direction" || key == "stop:direction") && value != "both") {
+                myCurrentNode->directionalStop = true;
             } else if ((key == "noexit" && value == "yes")
                        || (key == "railway" && value == "buffer_stop")) {
                 myCurrentNode->railwayBufferStop = true;
