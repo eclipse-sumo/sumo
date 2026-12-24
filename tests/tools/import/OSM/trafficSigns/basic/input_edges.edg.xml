@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="e0" from="n0" to="n1" priority="1" speed="13.89" spreadType="center"/>
+</edges>
