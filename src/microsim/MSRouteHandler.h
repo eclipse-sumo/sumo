@@ -126,6 +126,9 @@ protected:
     /// @brief Ends the processing of a vehicle (note: is virtual because is reimplemented in MSStateHandler)
     virtual void closeVehicle() override;
 
+    /// @brief Build with an optional departure-time check and random offset.
+    void closeVehicle(const bool checkDepart, const bool preserveDepart = false);
+
     /// @brief Ends the processing of a vehicle type
     void closeVType() override;
 

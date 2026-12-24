@@ -1,0 +1,8 @@
+<additional>
+    <vehicle id="bus0" depart="10">
+        <route edges="beg middle end"/>
+    </vehicle>
+    <vehicle id="bus1" depart="20">
+        <route edges="beg middle end"/>
+    </vehicle>
+</additional>
