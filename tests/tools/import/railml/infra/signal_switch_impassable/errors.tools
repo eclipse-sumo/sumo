@@ -1,0 +1,7 @@
+Warning: Split at '100.00' lies beyond the edge's length (edge 'A').
+Warning: Target edge '-A' is not connected with '-B'; the connection cannot be reset.
+Warning: Target edge 'B' is not connected with 'A'; the connection cannot be reset.
+Warning: Lane '-A_0' is not connected from any incoming edge at junction 'A1'.
+Warning: Edge '-B' is not connected to outgoing edges at junction 'A1'.
+Warning: Edge 'A' is not connected to outgoing edges at junction 'A1'.
+Warning: Lane 'B_0' is not connected from any incoming edge at junction 'A1'.

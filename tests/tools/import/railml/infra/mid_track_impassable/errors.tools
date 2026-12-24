@@ -1,0 +1,4 @@
+Warning: Splitting vector close to end (pos: 1000.00, length: 1000.00)
+Warning: Edge's 'Y.500' from- and to-node are at the same position.
+Warning: Edge '-B' is not connected to outgoing edges at junction 'sw1'.
+Warning: Lane 'B_0' is not connected from any incoming edge at junction 'sw1'.

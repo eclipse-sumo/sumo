@@ -1,0 +1,5 @@
+Warning: Target edge '-jump_A_end' is not connected with '-jump_C_start'; the connection cannot be reset.
+Warning: Edge '-jump_C_start' is not connected to outgoing edges at junction 'B0'.
+Warning: Lane 'jump_C_start_0' is not connected from any incoming edge at junction 'B0'.
+Warning: Connection '-C_0->-jump_C_start_0' is only 0.00m short.
+Warning: Connection 'jump_C_start_0->C_0' is only 0.00m short.

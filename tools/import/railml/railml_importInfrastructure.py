@@ -640,18 +640,20 @@ def parseConnections(options):
     conRefs = dict()  # con -> ref
     endTerminalCon = dict()  # (track, "begin" | "end") -> cID of trackBegin/trackEnd connection
     switchBranchOrientation = dict()  # cID -> (track, "begin" | "end", orientation)
-    midCons = dict()  # cID -> (track, element id, kind, orientation, passable, crossing type) within a track
+    midCons = dict()  # cID -> (track, element id, kind, orientation, crossing type) within a track
     midNodes = set()
     crossingCons = set()  # connections of crossings
-    blocked = set()  # connections with passable="false"
+    blocked = set()  # impassable connection IDs
     options.switchSpeeds = {}  # connection id -> maximum turnout speed in km/h
-    doubleCrossings = []  # per doubleSwitchCrossing at a track end: (own end, referenced connections)
-    crossingThrough = []  # per simple(Switch)Crossing at a track end: connections to the crossing track
+    endCrossings = []  # (own end, crossing type, crossing connection IDs and orientations)
 
     PRED = 0
     SUCC = 1
     LEFT = 2
     RIGHT = 3
+
+    def isImpassable(connection):
+        return (connection.passable or "").strip() in ("false", "0")
 
     def getRelation(c, nodeID, trackBegin, trackEnd):
         if c.course == "left":
@@ -686,7 +688,7 @@ def parseConnections(options):
                     for switch in track.trackTopology[0].connections[0].switch:
                         node2prio[switch.id] = prio
                         for c in switch.connection:
-                            if c.passable == "false":
+                            if isImpassable(c):
                                 blocked.add(c.id)
                             if c.maxSpeed is not None:
                                 options.switchSpeeds[c.id] = float(c.maxSpeed)
@@ -708,22 +710,17 @@ def parseConnections(options):
                                 switchBranchOrientation[c.id] = (track.id, "end", c.orientation)
                             else:
                                 midNodes.add(switch.id)
-                                midCons[c.id] = (track.id, switch.id, "switch", c.orientation, c.passable, None)
+                                midCons[c.id] = (track.id, switch.id, "switch", c.orientation, None)
                 if track.trackTopology[0].connections[0].crossing:
                     for crossing in track.trackTopology[0].connections[0].crossing:
-                        notPassable = [c.id for c in crossing.connection if c.passable == "false"]
+                        notPassable = [c.id for c in crossing.connection if isImpassable(c)]
                         blocked.update(notPassable)
                         crossingCons.update(c.id for c in crossing.connection)
-                        if float(crossing.pos) in (float(trackBegin.pos), float(trackEnd.pos)):
-                            if crossing.type == "simpleCrossing" and len(notPassable) > 1:
-                                crossingThrough.append(notPassable)
-                            elif crossing.type == "simpleSwitchCrossing" and len(crossing.connection) > 1:
-                                crossingThrough.append([c.id for c in crossing.connection])
-                        if crossing.type == "doubleSwitchCrossing" and crossing.connection:
-                            if float(crossing.pos) == float(trackBegin.pos):
-                                doubleCrossings.append(((track.id, "begin"), [c.ref for c in crossing.connection]))
-                            elif float(crossing.pos) == float(trackEnd.pos):
-                                doubleCrossings.append(((track.id, "end"), [c.ref for c in crossing.connection]))
+                        if (crossing.type in ("simpleCrossing", "simpleSwitchCrossing", "doubleSwitchCrossing")
+                                and float(crossing.pos) in (float(trackBegin.pos), float(trackEnd.pos))):
+                            end = "begin" if float(crossing.pos) == float(trackBegin.pos) else "end"
+                            endCrossings.append(((track.id, end), crossing.type,
+                                                 [(c.id, c.orientation) for c in crossing.connection]))
                         for c in crossing.connection:
                             if float(crossing.pos) == float(trackBegin.pos):
                                 crossingID = trackBegin.id
@@ -742,8 +739,7 @@ def parseConnections(options):
                                 con2End[c.id] = (track.id, "end")
                             else:
                                 midNodes.add(crossingID)
-                                midCons[c.id] = (track.id, crossing.id, "crossing", c.orientation, c.passable,
-                                                 crossing.type)
+                                midCons[c.id] = (track.id, crossing.id, "crossing", c.orientation, crossing.type)
 
     id2node = dict()
     for node, cID, cRef in cons:
@@ -788,7 +784,7 @@ def parseConnections(options):
 
     # print('\n'.join(map(str, trackRelations.items())))
     return (con2node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
-            crossingThrough, doubleCrossings, crossingCons)
+            endCrossings, crossingCons)
 
 
 def resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientation):
@@ -811,70 +807,93 @@ def getSwitchSpeed(switchSpeeds, connectionID, reverseID):
     return switchSpeeds.get(connectionID, switchSpeeds.get(reverseID))
 
 
-def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                             midCons, splitIdOf, splitEdges, blocked, crossingThrough,
-                             doubleCrossings, crossingCons):
+def writeExplicitConnections(options, trackEnds, jumpTrackEnds, con2End, conRefs, endTerminalCon,
+                             switchBranchOrientation, midCons, splitIdOf, splitEdges, blocked,
+                             endCrossings, crossingCons):
     """write the connections that are declared by railML (track ends linked via connection/@ref)
        so that netconvert does not need to guess them"""
     switchSpeeds = options.switchSpeeds
     movements = {}
+    blockedMovements = set()
+    endCrossingConnections = {cID for _, _, connections in endCrossings for cID, _ in connections}
 
-    def addConnection(fromID, toID, speed=None):
+    def addConnection(fromID, toID, speed=None, passable=True):
         if fromID is None or toID is None or fromID == toID:
             return
         pair = (fromID, toID)
+        if not passable:
+            blockedMovements.add(pair)
+            return
         previous = movements.get(pair)
         if previous is None or (speed is not None and speed < previous):
             movements[pair] = speed
 
+    def addTerminalMovement(endA, endB, forwardSpeed=None, reverseSpeed=None, passable=True):
+        # A visual jump may carry the movement at the common junction.
+        endpointsA = (trackEnds.get(endA), jumpTrackEnds.get(endA))
+        endpointsB = (trackEnds.get(endB), jumpTrackEnds.get(endB))
+        for a, b in itertools.product(endpointsA, endpointsB):
+            if a is not None and b is not None and a[0] == b[0]:
+                addConnection(a[1], b[2], forwardSpeed, passable)
+                addConnection(b[1], a[2], reverseSpeed, passable)
+
     done = set()
     with sumolib.openz(options.explicitCon, 'w') as fexp:
         sumolib.writeXMLHeader(fexp, root="connections", options=options)
+        for end, (_, jumpIn, jumpOut) in jumpTrackEnds.items():
+            _, trackIn, trackOut = trackEnds[end]
+            addConnection(trackIn, jumpIn)
+            addConnection(jumpOut, trackOut)
         for cID, ref in sorted(conRefs.items()):
             if cID not in con2End or ref not in con2End or frozenset([cID, ref]) in done:
                 continue
-            if cID in blocked or ref in blocked:
+            if cID in endCrossingConnections or ref in endCrossingConnections:
                 continue
             done.add(frozenset([cID, ref]))
             endA = resolveEndpoint(cID, con2End, conRefs, endTerminalCon, switchBranchOrientation)
             endB = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
-            a = trackEnds.get(endA)
-            b = trackEnds.get(endB)
-            # tracks that are not joined at one node are connected by jump edges
-            if a is None or b is None or a[0] != b[0]:
+            if endA is None or endB is None:
                 continue
             # the legs of a crossing are only used between the two sides of the crossing
             if (cID in crossingCons or ref in crossingCons) and endA[1] == endB[1]:
                 continue
-            addConnection(a[1], b[2], getSwitchSpeed(switchSpeeds, cID, ref))
-            addConnection(b[1], a[2], getSwitchSpeed(switchSpeeds, ref, cID))
-        # a simple (switch) crossing at a track end: the tracks linked from the crossing (not passable for a
-        # simple crossing) pass straight through the crossing
-        for cIDs in crossingThrough:
-            ends = [resolveEndpoint(conRefs.get(c), con2End, conRefs, endTerminalCon, switchBranchOrientation)
-                    for c in cIDs]
-            for i, endA in enumerate(ends):
-                for endB in ends[i + 1:]:
-                    if endA is None or endB is None or endA[1] == endB[1]:
-                        continue
-                    a = trackEnds.get(endA)
-                    b = trackEnds.get(endB)
-                    if a is None or b is None or a[0] != b[0]:
-                        continue
-                    for (_, inA, _), (_, _, outB) in ((a, b), (b, a)):
-                        addConnection(inA, outB)
-        # a double slip at a track end: every track end on the one side connects to every track end on the other
-        for ownEnd, refs in doubleCrossings:
+            addTerminalMovement(endA, endB, getSwitchSpeed(switchSpeeds, cID, ref),
+                                getSwitchSpeed(switchSpeeds, ref, cID), cID not in blocked and ref not in blocked)
+        for ownEnd, crossingType, connections in endCrossings:
             terminal = conRefs.get(endTerminalCon.get(ownEnd))
-            ends = [ownEnd] + [resolveEndpoint(r, con2End, conRefs, endTerminalCon, switchBranchOrientation)
-                               for r in refs + ([terminal] if terminal else [])]
-            infos = [(e, trackEnds.get(e)) for e in ends if trackEnds.get(e) is not None]
-            for (endA, a), (endB, b) in itertools.permutations(infos, 2):
-                if endA[1] == "end" and endB[1] == "begin" and a[0] == b[0]:
-                    for inID, outID in ((a[1], b[2]), (b[1], a[2])):
-                        addConnection(inID, outID)
-        addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                               midCons, splitIdOf, splitEdges, switchSpeeds)
+            continuation = resolveEndpoint(terminal, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+            crossingTracks = {"begin": [], "end": []}
+            # With both orientations present the sides are relative to the owning track.
+            # Legacy files can give the same orientation on both sides.
+            hasOrientations = {orientation for _, orientation in connections} >= {"incoming", "outgoing"}
+            for cID, orientation in connections:
+                ref = conRefs[cID]
+                branch = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+                if branch is None:
+                    continue
+                side = branch[1]
+                if hasOrientations and orientation in ("incoming", "outgoing"):
+                    side = "end" if orientation == "incoming" else "begin"
+                crossingTracks[side].append(branch)
+                facesOwner = side != ownEnd[1]
+                principal = ownEnd if facesOwner else continuation
+                hasTurnout = crossingType == "doubleSwitchCrossing" or (
+                    crossingType == "simpleSwitchCrossing" and facesOwner)
+                passable = hasTurnout and cID not in blocked and ref not in blocked
+                addTerminalMovement(principal, branch, getSwitchSpeed(switchSpeeds, cID, ref),
+                                    getSwitchSpeed(switchSpeeds, ref, cID), passable)
+            for endA, endB in itertools.product(crossingTracks["end"], crossingTracks["begin"]):
+                addTerminalMovement(endA, endB)
+        addMidTrackConnections(addConnection, trackEnds, jumpTrackEnds, con2End, conRefs, endTerminalCon,
+                               switchBranchOrientation, midCons, splitIdOf, splitEdges, switchSpeeds, blocked)
+        for movement in blockedMovements:
+            movements.pop(movement, None)
+        connected = {fromID for fromID, _ in movements}
+        # A delete alone leaves an edge with no other movements open to guessing.
+        for fromID in sorted({fromID for fromID, _ in blockedMovements} - connected):
+            fexp.write('    <connection from=%s/>\n' % quoteattr(fromID))
+        for fromID, toID in sorted(blockedMovements):
+            fexp.write('    <delete from=%s to=%s/>\n' % (quoteattr(fromID), quoteattr(toID)))
         for (fromID, toID), speed in movements.items():
             speedValue = formatSpeed(speed)
             speedAttr = " speed=%s" % quoteattr(speedValue) if speedValue is not None else ""
@@ -883,8 +902,8 @@ def writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCo
         fexp.write("</connections>\n")
 
 
-def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                           midCons, splitIdOf, splitEdges, switchSpeeds):
+def addMidTrackConnections(addConnection, trackEnds, jumpTrackEnds, con2End, conRefs, endTerminalCon,
+                           switchBranchOrientation, midCons, splitIdOf, splitEdges, switchSpeeds, blocked):
     """Add the connections of switches and crossings that are located within a track."""
 
     def edges(trackID, sId):
@@ -894,30 +913,37 @@ def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTermin
         for pair in edges(trackID, sId).values():
             addConnection(*pair)
 
+    def trackEndAtNode(ref, nodeID):
+        end = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
+        for trackEnd in (trackEnds.get(end), jumpTrackEnds.get(end)):
+            if trackEnd is not None and trackEnd[0] == nodeID:
+                return trackEnd
+        return None
+
     # the track ends that are linked to a crossing form the crossing track and pass straight through the crossing
     crossingEnds = defaultdict(list)
-    for cID, (trackID, elemID, kind, _, _, _) in sorted(midCons.items()):
+    for cID, (trackID, elemID, kind, _, _) in sorted(midCons.items()):
         if kind == "crossing" and conRefs.get(cID) not in midCons:
             crossingEnds[(trackID, elemID)].append(conRefs.get(cID))
     for (trackID, elemID), refs in crossingEnds.items():
         sId = splitIdOf.get((trackID, elemID))
-        ends = [trackEnds.get(resolveEndpoint(r, con2End, conRefs, endTerminalCon, switchBranchOrientation))
-                for r in refs]
-        ends = [e for e in ends if e is not None and e[0] == sId]
+        ends = [trackEndAtNode(r, sId) for r in refs]
+        ends = [e for e in ends if e is not None]
         for i, (_, inA, _) in enumerate(ends):
             for j, (_, _, outB) in enumerate(ends):
                 if i != j:
                     addConnection(inA, outB)
 
-    for cID, (trackID, elemID, kind, orientation, passable, crossingType) in sorted(midCons.items()):
+    for cID, (trackID, elemID, kind, orientation, crossingType) in sorted(midCons.items()):
         sId = splitIdOf.get((trackID, elemID))
         a = edges(trackID, sId)
         if sId is None or not a:
             continue
         straight(trackID, sId)
         ref = conRefs.get(cID)
-        if passable == "false" or ref is None:
+        if ref is None:
             continue
+        passable = cID not in blocked and ref not in blocked
         # edges of the other track that meet at the split node
         if ref in midCons:
             if kind != "crossing" or crossingType == "simpleCrossing":
@@ -929,10 +955,10 @@ def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTermin
             bUpIn, bUpOut = b.get('up', (None, None))
             bDownIn, bDownOut = b.get('down', (None, None))
         else:
-            end = resolveEndpoint(ref, con2End, conRefs, endTerminalCon, switchBranchOrientation)
-            node, bIn, bOut = trackEnds.get(end, (None, None, None))
-            if node != sId:
+            end = trackEndAtNode(ref, sId)
+            if end is None:
                 continue
+            _, bIn, bOut = end
             if kind == "crossing" and crossingType not in ("simpleSwitchCrossing", "doubleSwitchCrossing"):
                 continue
             bUpIn, bUpOut, bDownIn, bDownOut = bIn, bOut, bIn, bOut
@@ -941,16 +967,37 @@ def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTermin
         forwardSpeed = getSwitchSpeed(switchSpeeds, cID, ref)
         reverseSpeed = getSwitchSpeed(switchSpeeds, ref, cID)
         if orientation == "incoming":
-            addConnection(bUpIn, aUpOut, reverseSpeed)
-            addConnection(aDownIn, bDownOut, forwardSpeed)
+            addConnection(bUpIn, aUpOut, reverseSpeed, passable)
+            addConnection(aDownIn, bDownOut, forwardSpeed, passable)
         else:
-            addConnection(aUpIn, bUpOut, forwardSpeed)
-            addConnection(bDownIn, aDownOut, reverseSpeed)
+            addConnection(aUpIn, bUpOut, forwardSpeed, passable)
+            addConnection(bDownIn, aDownOut, reverseSpeed, passable)
         if kind == "crossing" and crossingType == "doubleSwitchCrossing":
-            addConnection(bUpIn, aUpOut, reverseSpeed)
-            addConnection(aDownIn, bDownOut, forwardSpeed)
-            addConnection(aUpIn, bUpOut, forwardSpeed)
-            addConnection(bDownIn, aDownOut, reverseSpeed)
+            addConnection(bUpIn, aUpOut, reverseSpeed, passable)
+            addConnection(aDownIn, bDownOut, forwardSpeed, passable)
+            addConnection(aUpIn, bUpOut, forwardSpeed, passable)
+            addConnection(bDownIn, aDownOut, reverseSpeed, passable)
+
+
+def writeUncontrolledConnections(options, netFile, uncontrolledCons, incomingEdges, outgoingEdges):
+    with sumolib.openz(options.con, 'w') as fcon:
+        sumolib.writeXMLHeader(fcon, root="connections", options=options)
+        candidates = set()
+        for fromID, nodeID, toID in uncontrolledCons:
+            fromIDs = incomingEdges[nodeID] if fromID is None else [fromID]
+            toIDs = outgoingEdges[nodeID] if toID is None else [toID]
+            if not fromIDs or not toIDs:
+                print("Could not declare uncontrolled connections at rail_signal node '%s'" % nodeID,
+                      file=sys.stderr)
+            candidates.update(itertools.product(fromIDs, toIDs))
+        if netFile is not None and candidates:
+            # Signal overrides mark existing movements without changing routing.
+            for con in parse(netFile, 'connection'):
+                fromID, toID = con.attr_from, con.to
+                if (fromID, toID) in candidates:
+                    fcon.write('    <connection from=%s to=%s fromLane=%s toLane=%s uncontrolled="true"/>\n' %
+                               tuple(quoteattr(value) for value in (fromID, toID, con.fromLane, con.toLane)))
+        fcon.write("</connections>\n")
 
 
 def isBufferStop(pos, track):
@@ -1750,7 +1797,7 @@ def main(options):
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
     options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
-     crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
+     endCrossings, crossingCons) = parseConnections(options)
     elementNames = parseElementNames(options)
 
     useGeo = not options.noGeo and hasGeoData(options)
@@ -1769,11 +1816,9 @@ def main(options):
 
     edges = []
     with (sumolib.openz(options.nod, 'w') as fnod,
-          sumolib.openz(options.con, 'w') as fcon,
           sumolib.openz(options.poi, 'w') as fpoi,
           sumolib.openz(options.stp_unsplit, 'w') as fstp):
         sumolib.writeXMLHeader(fnod, root="nodes", options=options)
-        sumolib.writeXMLHeader(fcon, root="connections", options=options)
         sumolib.writeXMLHeader(fpoi, root="additional", options=options)
         sumolib.writeXMLHeader(fstp, root="additional", options=options)
 
@@ -1797,6 +1842,7 @@ def main(options):
         origTrack = dict()  # edgeID -> trackID
         trackEdges = defaultdict(set)  # trackID -> split edge IDs
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
+        jumpTrackEnds = {}  # equivalent track ends at the junction across a visual gap
         detectors = []
         tunnelEdges = StringIO()
 
@@ -1919,12 +1965,15 @@ def main(options):
                         if terminal == trackEnd:
                             toNode2 = con2Node[c.id]
                             if vis and getNodeDistance(toNode, toNode2, nodePositions) > 1:
+                                inID = 'jump_%s_end' % track.id if writeUp else None
+                                outID = '-jump_%s_end' % track.id if writeDown else None
+                                jumpTrackEnds[(track.id, 'end')] = (toNode2, inID, outID)
                                 if writeUp:
-                                    jump = ('jump_%s_end' % track.id, toNode, toNode2)
+                                    jump = (inID, toNode, toNode2)
                                     jumps.append(jump)
                                     edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                                 if writeDown:
-                                    jump = ('-jump_%s_end' % track.id, toNode2, toNode)
+                                    jump = (outID, toNode2, toNode)
                                     jumps.append(jump)
                                     edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                             else:
@@ -1932,12 +1981,15 @@ def main(options):
                         else:
                             fromNode2 = con2Node[c.id]
                             if vis and getNodeDistance(fromNode, fromNode2, nodePositions) > 1:
+                                inID = '-jump_%s_start' % track.id if writeDown else None
+                                outID = 'jump_%s_start' % track.id if writeUp else None
+                                jumpTrackEnds[(track.id, 'begin')] = (fromNode2, inID, outID)
                                 if writeUp:
-                                    jump = ('jump_%s_start' % track.id, fromNode2, fromNode)
+                                    jump = (outID, fromNode2, fromNode)
                                     jumps.append(jump)
                                     edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                                 if writeDown:
-                                    jump = ('-jump_%s_start' % track.id, fromNode, fromNode2)
+                                    jump = (inID, fromNode, fromNode2)
                                     jumps.append(jump)
                                     edges.append(JumpEdge(jump + (str(track.type), "0.01", "0.01", 1000)))
                             else:
@@ -2282,36 +2334,14 @@ def main(options):
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
             fnod.write('    <node id="%s" x="%.9g" y="%.9g"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
 
-        writeExplicitConnections(options, trackEnds, con2End, conRefs, endTerminalCon, switchBranchOrientation,
-                                 midCons, splitIdOf, splitEdges, blocked, crossingThrough,
-                                 doubleCrossings, crossingCons)
-
-        for fromID, nodeID, toID in uncontrolledCons:
-            if fromID is None:
-                fromIDs = incomingEdges[nodeID]
-            else:
-                fromIDs = [fromID]
-            if toID is None:
-                toIDs = outgoingEdges[nodeID]
-            else:
-                toIDs = [toID]
-            if len(fromIDs) * len(toIDs) == 0:
-                print("Could not declare uncontrolled connections at rail_signal node '%s'" % nodeID, file=sys.stderr)
-            # print(nodeID, fromIDs, toIDs)
-            for fID in fromIDs:
-                for tID in toIDs:
-                    fcon.write('    <connection from="%s" fromLane="0" to="%s" toLane="0" uncontrolled="true"/>\n' % (
-                        fID, tID))
-
-        # ensure jump edges have connections regardless of angle
+        writeExplicitConnections(options, trackEnds, jumpTrackEnds, con2End, conRefs, endTerminalCon,
+                                 switchBranchOrientation, midCons, splitIdOf, splitEdges, blocked,
+                                 endCrossings, crossingCons)
         for edgeID, fromNode, toNode in jumps:
-            for inID in incomingEdges[fromNode]:
-                fcon.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (inID, edgeID))
-            for outID in outgoingEdges[toNode]:
-                fcon.write('    <connection from="%s" to="%s" fromLane="0" toLane="0"/>\n' % (edgeID, outID))
+            outgoingEdges[fromNode].append(edgeID)
+            incomingEdges[toNode].append(edgeID)
 
         fnod.write("</nodes>\n")
-        fcon.write("</connections>\n")
         fpoi.write("</additional>\n")
         fstp.write("</additional>\n")
 
@@ -2366,6 +2396,8 @@ def main(options):
     args += ["-o", netTmp, "--ptstop-output", options.stp]
     subprocess.call(args + ["-C", options.basename + ".netccfg"])
     buildStatus = subprocess.call(args)
+    writeUncontrolledConnections(options, netTmp if buildStatus == 0 else None,
+                                 uncontrolledCons, incomingEdges, outgoingEdges)
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]

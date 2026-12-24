@@ -141,5 +141,19 @@ speed_changes_disabled
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
 
+# impassable movements at a mid-track crossing or switch
+mid_track_impassable
+
+# a double slip preserves both straight tracks when the turnouts are impassable
+double_slip_impassable
+
+# a visual jump can continue through a switch without taking its impassable branch
+visual_switch_impassable
+
+# an uncontrolled signal connection must not reopen an impassable branch
+signal_switch_impassable
+
+# a sharp visual jump retains the declared turnout speed and the end signal override
+visual_switch_speed
 # A geographic level crossing can share an elevated split with another track
 geo_level_crossing_shared_split
