@@ -31,6 +31,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
+#include <microsim/MSEdgeControl.h>
 #include <microsim/MSVehicle.h>
 #include "MSDevice_FCD.h"
 
@@ -45,6 +46,7 @@ bool MSDevice_FCD::myUseUTM;
 double MSDevice_FCD::myMaxLeaderDistance;
 std::vector<std::string> MSDevice_FCD::myParamsToWrite;
 double MSDevice_FCD::myRadius;
+std::vector<MSEdge*> MSDevice_FCD::myOrderedEdgeFilter;
 std::set<const MSEdge*> MSDevice_FCD::myEdgeFilter;
 std::vector<PositionVector> MSDevice_FCD::myShape4Filters;
 bool MSDevice_FCD::myEdgeFilterInitialized(false);
@@ -190,6 +192,12 @@ MSDevice_FCD::initOnce() {
             }
             myEdgeFilter.insert(MSEdge::dictionary(name));
         }
+        myOrderedEdgeFilter.reserve(myEdgeFilter.size());
+        for (MSEdge* const edge : MSNet::getInstance()->getEdgeControl().getEdges()) {
+            if (myEdgeFilter.count(edge) != 0) {
+                myOrderedEdgeFilter.push_back(edge);
+            }
+        }
     }
     SumoXMLAttrMask emissions;
     emissions.set(SUMO_ATTR_ECLASS);
@@ -259,6 +267,7 @@ MSDevice_FCD::initOnce() {
 void
 MSDevice_FCD::cleanup() {
     myEdgeFilter.clear();
+    myOrderedEdgeFilter.clear();
     myShape4Filters.clear();
     myEdgeFilterInitialized = false;
     myShapeFilterInitialized = false;
