@@ -124,12 +124,8 @@ private:
             int* fromLane, int* toLane);
 
 
-    /** @brief Parses information about lane-2-lane connection.
-     * @param[in] attrs The attributes to get further information about the connection from
-     * @param[out] fromLane The lane at which connection starts
-     * @param[out] toLane The lane at which connection ends
-     */
-    inline bool parseLaneDefinition(const SUMOSAXAttributes& attributes, int* fromLane, int* toLane);
+    /// @brief Resolve an absolute lane index or a vehicle-class-relative index on an edge
+    int parseLaneReference(const SUMOSAXAttributes& attrs, SumoXMLAttr attr, const NBEdge& edge, bool& ok);
 
     /** @brief Parses a delete element that specifies a connection to delete
      * @param[in] attrs The attributes to get the deleted connections values from
