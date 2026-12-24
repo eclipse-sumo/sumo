@@ -23,6 +23,7 @@ import sys
 import datetime
 import time
 import hashlib
+from collections import Counter, defaultdict
 
 # from pprint import pprint
 
@@ -34,6 +35,7 @@ sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 from sumolib.miscutils import benchmark  # noqa
 import coupling  # noqa
+from inferVehicleCategories import CATEGORY_ID, infer_vehicle_categories, read_table, sanitize_id  # noqa
 
 # ----------------------- gtfs, osm and sumo modes ----------------------------
 OSM2SUMO_MODES = {
@@ -133,13 +135,254 @@ def sha256hash(s):
     return hashlib.sha256(s.encode('utf-8')).hexdigest()
 
 
+VEHICLE_CATEGORY_COLUMNS = ("vehicle_category_id", "vehicle_category_name", "person_capacity")
+MERGED_ID_COLUMNS = ("trip_id", "route_id", "stop_id", "block_id", "vehicle_category_id")
+
+
+def concatFeeds(feeds):
+    if len(feeds) == 1:
+        return feeds[0]
+    merged = pd.concat(feeds, ignore_index=True)
+    for column in VEHICLE_CATEGORY_COLUMNS:
+        if column in merged:
+            merged[column] = merged[column].fillna("")
+    return merged
+
+
+def getJoinedBlockIDs(feeds, joinBlocks):
+    if not joinBlocks or len(feeds) == 1:
+        return None
+    return [
+        set(frame.groupby("block_id").trip_id.nunique().loc[lambda sizes: sizes > 1].index) - {""}
+        if "block_id" in frame else set()
+        for frame in feeds
+    ]
+
+
+def getFeedIDMaps(feeds, columns, joinedBlocks=None):
+    """Find IDs shared by feeds and allocate distinct replacements in input order."""
+    if len(feeds) <= 1:
+        return [{} for _ in feeds]
+    ids = [
+        {column: {value for frame in frames if column in frame
+                  for value in frame[column].dropna().unique() if value}
+         for column in columns}
+        for frames in feeds
+    ]
+    counts = {column: Counter(value for feed in ids for value in feed[column]) for column in columns}
+    used = {column: set(counts[column]) for column in columns}
+    if joinedBlocks is not None:
+        # Joined blocks can become vehicle IDs, just like trips.
+        blockCounts = Counter(value for blocks in joinedBlocks for value in blocks)
+        used["trip_id"].update(used["block_id"])
+        used["block_id"] = used["trip_id"]
+    maps = []
+    for index, feed in enumerate(ids):
+        mapping = {}
+        for column in columns:
+            shared = {value for value in feed[column] if counts[column][value] > 1}
+            if joinedBlocks is not None and column == "trip_id":
+                shared.update(value for value in feed[column] if blockCounts[value] > (value in joinedBlocks[index]))
+            if joinedBlocks is not None and column == "block_id":
+                shared.update(value for value in joinedBlocks[index]
+                              if counts["trip_id"][value] > (value in feed["trip_id"]))
+            if shared:
+                replacements = {}
+                for value in sorted(shared):
+                    replacement = "feed%d.%s" % (index + 1, value)
+                    suffix = 1
+                    while replacement in used[column]:
+                        replacement = "feed%d#%d.%s" % (index + 1, suffix, value)
+                        suffix += 1
+                    used[column].add(replacement)
+                    replacements[value] = replacement
+                mapping[column] = replacements
+        maps.append(mapping)
+    return maps
+
+
+def applyFeedIDMap(frame, mapping):
+    for column, replacements in mapping.items():
+        if column in frame:
+            frame[column] = frame[column].map(lambda value: replacements.get(value, value))
+
+
+def getFeedIDOrigins(mappings):
+    """Record which IDs were generated, separately for each GTFS column."""
+    origins = {}
+    for mapping in mappings:
+        for column, replacements in mapping.items():
+            origins.setdefault(column, {}).update((new, old) for old, new in replacements.items())
+    return origins
+
+
+def getOutputIDMap(ids, preferredIDs):
+    """Restore an original ID when exactly one emitted object can use it."""
+    if not preferredIDs:
+        return {}
+    ids = set(ids)
+    counts = Counter(preferredIDs.get(value, value) for value in ids)
+    return {value: original for value, original in preferredIDs.items()
+            if value in ids and original not in ids and counts[original] == 1}
+
+
+def _parse_nonneg_int(val):
+    if val is None or pd.isna(val):
+        return None
+    s = str(val).strip()
+    if not s:
+        return None
+    try:
+        v = int(round(float(s)))
+        return v if v >= 0 else None
+    except ValueError:
+        return None
+
+
+def _extract_row_capacity(row, columns):
+    for col in ('max_capacity', 'person_capacity', 'capacity', 'total_capacity', 'capacity_full'):
+        if col in columns:
+            v = _parse_nonneg_int(row[col])
+            if v is not None:
+                return v
+    parts = []
+    for col in ('seating_capacity', 'seated_capacity', 'capacity_seated'):
+        if col in columns:
+            v = _parse_nonneg_int(row[col])
+            if v is not None:
+                parts.append(v)
+                break
+    for col in ('standing_capacity', 'folding_seats'):
+        if col in columns:
+            v = _parse_nonneg_int(row[col])
+            if v is not None:
+                parts.append(v)
+    return sum(parts) if parts else None
+
+
+def _resolve_override(df, col, fallback_col):
+    if col in df.columns and fallback_col in df.columns:
+        primary = df[col].fillna('').astype(str).str.strip()
+        fallback = df[fallback_col].fillna('').astype(str).str.strip()
+        df[col] = primary.where(primary != '', fallback)
+        del df[fallback_col]
+    elif fallback_col in df.columns:
+        df[col] = df[fallback_col].fillna('').astype(str).str.strip()
+        del df[fallback_col]
+    elif col in df.columns:
+        df[col] = df[col].fillna('').astype(str).str.strip()
+
+
+def load_vehicle_categories(gtfsZip):
+    names = set(gtfsZip.namelist())
+    if 'vehicle_categories.txt' not in names and 'vehicle_couplings.txt' not in names:
+        return None
+    cat_names = {}
+    direct_caps = {}
+    if 'vehicle_categories.txt' in names:
+        vc_df = pd.read_csv(gtfsZip.open('vehicle_categories.txt'), keep_default_na=False, dtype=str)
+        if 'vehicle_category_id' in vc_df.columns:
+            vc_cols = set(vc_df.columns)
+            for _, row in vc_df.iterrows():
+                cid = str(row['vehicle_category_id']).strip()
+                if not cid or cid in cat_names:
+                    continue
+                cat_names[cid] = str(row['vehicle_category_name']).strip() if 'vehicle_category_name' in vc_cols else ''
+                direct_caps[cid] = _extract_row_capacity(row, vc_cols)
+
+    children = defaultdict(list)
+    if 'vehicle_couplings.txt' in names:
+        cpl_df = pd.read_csv(gtfsZip.open('vehicle_couplings.txt'), keep_default_na=False, dtype=str)
+        if 'parent_id' in cpl_df.columns and 'child_id' in cpl_df.columns:
+            has_seq = 'child_sequence' in cpl_df.columns
+            raw_children = defaultdict(list)
+            for idx, row in cpl_df.iterrows():
+                pid = str(row['parent_id']).strip()
+                chid = str(row['child_id']).strip()
+                if not pid or not chid:
+                    continue
+                seq = _parse_nonneg_int(row['child_sequence']) if has_seq else idx
+                raw_children[pid].append((idx if seq is None else seq, chid))
+                cat_names.setdefault(pid, '')
+                direct_caps.setdefault(pid, None)
+            for pid, items in raw_children.items():
+                children[pid] = [chid for _, chid in sorted(items)]
+
+    def resolve_cap(cid, depth=0, visited=()):
+        if direct_caps.get(cid) is not None:
+            return direct_caps[cid]
+        if depth >= 3 or cid in visited or cid not in children:
+            return None
+        sub_caps = [resolve_cap(ch, depth + 1, visited + (cid,)) for ch in children[cid]]
+        if sub_caps and all(c is not None for c in sub_caps):
+            return sum(sub_caps)
+        return None
+
+    rows = []
+    for cid in cat_names:
+        cap = resolve_cap(cid)
+        rows.append({
+            'vehicle_category_id': cid,
+            'vehicle_category_name': cat_names[cid],
+            'person_capacity': '' if cap is None else str(cap),
+        })
+    return pd.DataFrame(rows, columns=['vehicle_category_id', 'vehicle_category_name', 'person_capacity'])
+
+
+def normalize_vehicle_categories_df(df):
+    if 'vehicle_category_id' not in df.columns:
+        return df
+    df['vehicle_category_id'] = df['vehicle_category_id'].fillna('').astype(str).str.strip()
+    if 'vehicle_category_name' in df.columns:
+        df['vehicle_category_name'] = df['vehicle_category_name'].fillna('').astype(str).str.strip()
+    else:
+        df['vehicle_category_name'] = ''
+    cols = set(df.columns)
+    cap_cols = {
+        'max_capacity', 'person_capacity', 'capacity', 'total_capacity', 'capacity_full',
+        'seating_capacity', 'seated_capacity', 'capacity_seated', 'standing_capacity', 'folding_seats'
+    }
+    if cols & cap_cols:
+        caps = []
+        for _, row in df.iterrows():
+            v = _extract_row_capacity(row, cols)
+            caps.append('' if v is None else str(v))
+        df['person_capacity'] = caps
+    else:
+        df['person_capacity'] = ''
+    return df
+
+
+def register_vtype(vtypes, mode, cat_id="", person_capacity="", category_name=""):
+    vclass = OSM2SUMO_MODES[mode]
+    vtype_id = sanitize_id(cat_id) if cat_id else ""
+    if not vtype_id:
+        vtypes.setdefault(mode, (vclass, "", ""))
+        return mode
+    if vtype_id in OSM2SUMO_MODES or (vtype_id in vtypes and vtypes[vtype_id][0] != vclass):
+        vtype_id = "%s_%s" % (mode, vtype_id)
+    if vtype_id in vtypes:
+        old_vclass, old_cap, old_name = vtypes[vtype_id]
+        vtypes[vtype_id] = (old_vclass, old_cap or person_capacity, old_name or category_name)
+    else:
+        vtypes[vtype_id] = (vclass, person_capacity, category_name)
+    return vtype_id
+
+
+def _load_category_ids(gtfsZip, name, table):
+    # Identifiers such as "NA" are valid GTFS values. The standard parser treats them as nulls.
+    if CATEGORY_ID in table and table[CATEGORY_ID].hasnans:
+        ids = read_table(gtfsZip, name, [CATEGORY_ID])[CATEGORY_ID]
+        table[CATEGORY_ID] = table[CATEGORY_ID].fillna(ids)
+
+
 @benchmark
-def import_gtfs(options, gtfsZip):
+def import_gtfs(options, gtfsZip, include_vehicle_categories=False, filename=None):
     """
     Imports the gtfs-data and filters it by the specified date and modes.
     """
     if options.verbose:
-        print('Loading GTFS data "%s"' % options.gtfs)
+        print('Loading GTFS data "%s"' % (filename or options.gtfs))
 
     routes = pd.read_csv(gtfsZip.open('routes.txt'), dtype=str)
     stops = pd.read_csv(gtfsZip.open('stops.txt'), dtype=str)
@@ -148,6 +391,16 @@ def import_gtfs(options, gtfsZip):
     shapes = pd.read_csv(gtfsZip.open('shapes.txt'), dtype=str) if 'shapes.txt' in gtfsZip.namelist() else None
     calendar_dates = pd.read_csv(gtfsZip.open('calendar_dates.txt'), dtype=str)
     calendar = pd.read_csv(gtfsZip.open('calendar.txt'), dtype=str)
+
+    veh_cats = load_vehicle_categories(gtfsZip) if include_vehicle_categories else None
+    if include_vehicle_categories and getattr(options, 'inferVehicleCategories', False):
+        _load_category_ids(gtfsZip, 'routes.txt', routes)
+        _load_category_ids(gtfsZip, 'trips.txt', trips)
+        _load_category_ids(gtfsZip, 'stop_times.txt', stop_times)
+        inferred = infer_vehicle_categories(gtfsZip, routes, trips, stop_times)
+        if not inferred.empty:
+            inferred['person_capacity'] = ''
+            veh_cats = pd.concat((veh_cats, inferred), ignore_index=True)
 
     if 'trip_headsign' not in trips:
         trips['trip_headsign'] = ''
@@ -229,7 +482,8 @@ def import_gtfs(options, gtfsZip):
     if trips_on_day.empty:
         print("Warning! No GTFS data found for the given date %s." % options.date)
 
-    return routes, trips_on_day, shapes, stops, stop_times
+    data = routes, trips_on_day, shapes, stops, stop_times
+    return data + (veh_cats,) if include_vehicle_categories else data
 
 
 @benchmark
@@ -246,8 +500,43 @@ def discover_direction(routes, trips, stop_times):
     return pd.merge(trips, groupedStopTimes[['trip_id', 'direction_id']], on='trip_id', how='left')
 
 
+def get_bbox_filter(net, bbox=None):
+    if bbox:
+        west, south, east, north = bbox
+        if west > east or south > north:
+            return lambda lon, lat: [False] * len(lon)
+        corners = [net.convertLonLat2XY(lon, lat) for lon, lat in
+                   ((west, south), (west, north), (east, south), (east, north))]
+        x, y = zip(*corners)
+        xmin, xmax = min(x), max(x)
+        ymin, ymax = min(y), max(y)
+    else:
+        (xmin, ymin), (xmax, ymax) = net.getBBoxXY()
+
+    def bbox_filter(lon, lat):
+        x, y = net.convertLonLat2XY(lon, lat)
+        return (xmin <= x) & (x <= xmax) & (ymin <= y) & (y <= ymax)
+    return bbox_filter
+
+
+def filter_bbox(data, lon_col, lat_col, options):
+    if data.empty:
+        return data
+    if hasattr(options, 'bboxFilter'):
+        mask = options.bboxFilter(data[lon_col].to_numpy(), data[lat_col].to_numpy())
+        return data[mask]
+    if options.bbox:
+        bbox = options.bbox
+        if isinstance(bbox, str):
+            bbox = [float(coord) for coord in bbox.split(",")]
+        west, south, east, north = bbox
+        return data[(south <= data[lat_col]) & (data[lat_col] <= north) &
+                    (west <= data[lon_col]) & (data[lon_col] <= east)]
+    return data
+
+
 @benchmark
-def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times):
+def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_cats=None):
     """
     Filters the gtfs-data by the given bounding box.
 
@@ -265,28 +554,30 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times):
         shapes['shape_pt_lon'] = shapes['shape_pt_lon'].astype(float)
         shapes['shape_pt_sequence'] = shapes['shape_pt_sequence'].astype(float)
 
-        shapes = shapes[(options.bbox[1] <= shapes['shape_pt_lat']) &
-                        (shapes['shape_pt_lat'] <= options.bbox[3]) &
-                        (options.bbox[0] <= shapes['shape_pt_lon']) &
-                        (shapes['shape_pt_lon'] <= options.bbox[2])]
+        shapes = filter_bbox(shapes, 'shape_pt_lon', 'shape_pt_lat', options)
 
     # merge gtfs data from stop_times / trips / routes / stops
-    gtfs_data = pd.merge(pd.merge(pd.merge(trips_on_day, stop_times, on='trip_id'),
-                         stops, on='stop_id'), routes, on='route_id')
+    trips_routes = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
+    _resolve_override(trips_routes, 'vehicle_category_id', 'vehicle_category_id_route')
+    stops_times_merged = pd.merge(stop_times, stops, on='stop_id')
+    gtfs_data = pd.merge(trips_routes, stops_times_merged, on='trip_id', suffixes=('', '_stop'))
+    _resolve_override(gtfs_data, 'vehicle_category_id', 'vehicle_category_id_stop')
+    if 'vehicle_category_id' in gtfs_data.columns and veh_cats is not None and not veh_cats.empty:
+        gtfs_data = pd.merge(gtfs_data, veh_cats, on='vehicle_category_id', how='left')
+    normalize_vehicle_categories_df(gtfs_data)
     if shapes is None:
         gtfs_data['shape_id'] = gtfs_data['route_id'] + "_" + gtfs_data['direction_id']
 
     # filter relevant information
-    gtfs_data = gtfs_data[['route_id', 'shape_id', 'trip_id', 'stop_id',
-                           'route_short_name', 'route_type', 'trip_headsign',
-                           'direction_id', 'stop_name', 'stop_lat', 'stop_lon',
-                           'stop_sequence', 'arrival_fixed', 'departure_fixed']]
+    keep_cols = ['route_id', 'shape_id', 'trip_id', 'stop_id',
+                 'route_short_name', 'route_type', 'trip_headsign',
+                 'direction_id', 'stop_name', 'stop_lat', 'stop_lon',
+                 'stop_sequence', 'arrival_fixed', 'departure_fixed']
+    keep_cols.extend(column for column in VEHICLE_CATEGORY_COLUMNS if column in gtfs_data)
+    gtfs_data = gtfs_data[keep_cols]
 
     # filter data inside SUMO net by stop location and shape
-    gtfs_data = gtfs_data[(options.bbox[1] <= gtfs_data['stop_lat']) &
-                          (gtfs_data['stop_lat'] <= options.bbox[3]) &
-                          (options.bbox[0] <= gtfs_data['stop_lon']) &
-                          (gtfs_data['stop_lon'] <= options.bbox[2])]
+    gtfs_data = filter_bbox(gtfs_data, 'stop_lon', 'stop_lat', options)
 
     # get list of trips with departure time to allow a sorted output
     trip_list = gtfs_data.loc[gtfs_data.groupby('trip_id').stop_sequence.idxmin()]
@@ -385,10 +676,21 @@ def write_vtypes(options, seen=None):
     if options.vtype_output:
         with sumolib.openz(options.vtype_output, mode='w') as vout:
             sumolib.xml.writeHeader(vout, root="additional", options=options)
-            for osm_type, sumo_class in sorted(OSM2SUMO_MODES.items()):
-                if osm_type in options.modes and (seen is None or osm_type in seen):
-                    vout.write(u'    <vType id="%s" vClass="%s"/>\n' %
-                               (osm_type, sumo_class))
+            if isinstance(seen, dict):
+                for vtype_id, (sumo_class, cap, cat_name) in sorted(seen.items()):
+                    cap_attr = ' personCapacity="%s"' % cap if cap else ''
+                    if cat_name:
+                        vout.write(u'    <vType id="%s" vClass="%s"%s>\n' % (vtype_id, sumo_class, cap_attr))
+                        vout.write(u'        <param key="gtfs.vehicle_category_name" value=%s/>\n' %
+                                   sumolib.xml.quoteattr(str(cat_name), True))
+                        vout.write(u'    </vType>\n')
+                    else:
+                        vout.write(u'    <vType id="%s" vClass="%s"%s/>\n' % (vtype_id, sumo_class, cap_attr))
+            else:
+                for osm_type, sumo_class in sorted(OSM2SUMO_MODES.items()):
+                    if osm_type in options.modes and (seen is None or osm_type in seen):
+                        vout.write(u'    <vType id="%s" vClass="%s"/>\n' %
+                                   (osm_type, sumo_class))
             vout.write(u'</additional>\n')
 
 
@@ -423,21 +725,41 @@ def joinBlocks(data):
     return pd.concat(blocks)
 
 
-def get_merged_data(options):
-    gtfsZip = zipfile.ZipFile(sumolib.openz(options.gtfs, mode="rb", tryGZip=False, printErrors=True))
-    routes, trips_on_day, shapes, stops, stop_times = import_gtfs(options, gtfsZip)
-    gtfsZip.fp.close()
+def get_merged_data(options, idOrigins=None):
+    feeds = readMergedFeeds(options)
+    mappings = getFeedIDMaps([(frame,) for frame in feeds], MERGED_ID_COLUMNS,
+                             getJoinedBlockIDs(feeds, options.joinBlocks))
+    if idOrigins is not None:
+        idOrigins.update(getFeedIDOrigins(mappings))
+    for frame, mapping in zip(feeds, mappings):
+        applyFeedIDMap(frame, mapping)
+    merged = concatFeeds(feeds)
+    if "block_id" not in merged:
+        options.joinBlocks = False
+    return merged
 
-    if options.bbox:
+
+def readMergedFeeds(options):
+    return [_get_merged_feed(options, filename) for filename in options.gtfs.split(',')]
+
+
+def _get_merged_feed(options, filename):
+    with sumolib.openz(filename, mode="rb", tryGZip=False, printErrors=True) as stream:
+        with zipfile.ZipFile(stream) as gtfsZip:
+            routes, trips_on_day, _, stops, stop_times, veh_cats = import_gtfs(
+                options, gtfsZip, include_vehicle_categories=True, filename=filename)
+            zones = None
+            if "fare_stops.txt" in gtfsZip.namelist():
+                zones = pd.read_csv(gtfsZip.open("fare_stops.txt"), dtype=str)
+
+    if options.bbox or hasattr(options, 'bboxFilter'):
         stops['stop_lat'] = stops['stop_lat'].astype(float)
         stops['stop_lon'] = stops['stop_lon'].astype(float)
-        stops = stops[(options.bbox[1] <= stops['stop_lat']) & (stops['stop_lat'] <= options.bbox[3]) &
-                      (options.bbox[0] <= stops['stop_lon']) & (stops['stop_lon'] <= options.bbox[2])]
+        stops = filter_bbox(stops, 'stop_lon', 'stop_lat', options)
     stop_times['arrival_time'] = stop_times['arrival_time'].map(time2sec)
     stop_times['departure_time'] = stop_times['departure_time'].map(time2sec)
 
-    if 'fare_stops.txt' in gtfsZip.namelist():
-        zones = pd.read_csv(gtfsZip.open('fare_stops.txt'), dtype=str)
+    if zones is not None:
         stops_merged = pd.merge(pd.merge(stops, stop_times, on='stop_id'), zones, on='stop_id')
     else:
         stops_merged = pd.merge(stops, stop_times, on='stop_id')
@@ -445,8 +767,13 @@ def get_merged_data(options):
         stops_merged['fare_token'] = ''
         stops_merged['start_char'] = ''
 
-    trips_routes_merged = pd.merge(trips_on_day, routes, on='route_id')
-    merged = pd.merge(stops_merged, trips_routes_merged, on='trip_id').drop_duplicates()
+    trips_routes_merged = pd.merge(trips_on_day, routes, on='route_id', suffixes=('', '_route'))
+    _resolve_override(trips_routes_merged, 'vehicle_category_id', 'vehicle_category_id_route')
+    merged = pd.merge(stops_merged, trips_routes_merged, on='trip_id', suffixes=('_stop', '')).drop_duplicates()
+    _resolve_override(merged, 'vehicle_category_id', 'vehicle_category_id_stop')
+    if 'vehicle_category_id' in merged.columns and veh_cats is not None and not veh_cats.empty:
+        merged = pd.merge(merged, veh_cats, on='vehicle_category_id', how='left')
+    normalize_vehicle_categories_df(merged)
     cols = ['trip_id', 'block_id', 'route_id', 'route_short_name', 'route_type',
             'stop_id', 'stop_name', 'stop_lat', 'stop_lon', 'stop_sequence',
             'fare_zone', 'fare_token', 'start_char', 'trip_headsign',
@@ -454,9 +781,10 @@ def get_merged_data(options):
     # 'block_id' is optional
     if 'block_id' not in merged.columns:
         cols.remove('block_id')
-        options.joinBlocks = False
-    merged = merged[cols]
-    return merged
+    for column in VEHICLE_CATEGORY_COLUMNS:
+        if column in merged.columns and (merged[column] != "").any():
+            cols.append(column)
+    return merged[cols]
 
 
 def getBestLane(net, lon, lat, radius, stop_length, center, edge_set, pt_class, last_pos=None):
@@ -496,7 +824,7 @@ def getAccess(net, lon, lat, radius, lane_id, max_access=10):
     return access
 
 
-def loadGTFS(options):
+def loadGTFS(options, idOrigins=None):
     if options.mergedCSV:
         # Need everything except few columns as strings. The exceptions are:
         # - `arrival_time` and `departure_time` have to be integers,
@@ -511,8 +839,9 @@ def loadGTFS(options):
         full_data_merged['stop_sequence'] = full_data_merged['stop_sequence'].astype(float)
         if 'block_id' not in full_data_merged.columns:
             options.joinBlocks = False
+        normalize_vehicle_categories_df(full_data_merged)
     else:
-        full_data_merged = get_merged_data(options)
+        full_data_merged = get_merged_data(options, idOrigins)
     if options.joinBlocks and not full_data_merged.empty:
         full_data_merged = joinBlocks(full_data_merged)
     if options.coupling == "remove" and not full_data_merged.empty:

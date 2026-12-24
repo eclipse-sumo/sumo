@@ -18,7 +18,7 @@ pipeline {
           steps {
               sh '''
                 # Cloning JuPedSim
-                git -c advice.detachedHead=false clone -q --depth 1 --branch v1.3.1 https://github.com/PedestrianDynamics/jupedsim.git
+                git -c advice.detachedHead=false clone -q --depth 1 --branch v1.4.3 https://github.com/PedestrianDynamics/jupedsim.git
 
                 # Building JuPedSim
                 cmake -Wno-dev -D CMAKE_INSTALL_PREFIX=jupedsim-install -B jupedsim-build jupedsim

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="network">
+        <tracks>
+            <track id="main" type="mainTrack" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="begin" pos="0" absPos="0"><bufferStop id="bufferBegin"/></trackBegin>
+                    <trackEnd id="end" pos="200" absPos="200"><bufferStop id="bufferEnd"/></trackEnd>
+                </trackTopology>
+                <trackElements>
+                    <geoMappings>
+                        <geoMapping pos="0"><geoCoord coord="52.0 13.0"/></geoMapping>
+                        <geoMapping pos="100"><geoCoord coord="52.0004 13.001"/></geoMapping>
+                        <geoMapping pos="200"><geoCoord coord="52.0010 13.002"/></geoMapping>
+                    </geoMappings>
+                    <levelCrossings>
+                        <levelCrossing id="road" pos="50" absPos="50" name="Road crossing" protection="lights"/>
+                    </levelCrossings>
+                    <bridges>
+                        <brigde id="bridge" pos="150" absPos="150" name="River bridge">
+                            <crossedElements><crossedElement type="river" name="River"/></crossedElements>
+                        </brigde>
+                    </bridges>
+                </trackElements>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>

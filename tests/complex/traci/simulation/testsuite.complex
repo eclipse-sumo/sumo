@@ -20,3 +20,5 @@ findRoute
 
 # initial route-file lookahead exposed through TraCI
 initial_route_load
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode

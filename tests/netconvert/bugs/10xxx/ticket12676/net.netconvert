@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T14:50:40.939120+01:00 by Eclipse SUMO netconvert v1_27_1+0586-eedfd8e7fd0
+<!-- generated on 2026-12-23T07:42:30.430260+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -60,10 +60,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":276184048_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="3.65" length="4.67" shape="5797.78,5612.97 5799.13,5612.46 5800.02,5612.59 5800.44,5613.38 5800.40,5614.83"/>
     </edge>
     <edge id=":276184048_w0" function="walkingarea">
-        <lane id=":276184048_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.10" width="2.00" shape="5805.94,5618.76 5807.58,5619.92 5793.62,5610.02 5795.26,5611.18"/>
+        <lane id=":276184048_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.10" width="2.00" shape="5807.58,5619.92 5793.62,5610.02 5794.78,5608.39 5808.73,5618.29"/>
     </edge>
     <edge id=":gneJ21_0" function="internal">
-        <lane id=":gneJ21_0_0" index="0" allow="bicycle" speed="6.62" length="3.86" width="1.50" shape="5750.34,5673.25 5748.28,5669.98"/>
+        <lane id=":gneJ21_0_0" index="0" allow="bicycle" speed="6.62" length="3.86" width="1.50" shape="5750.34,5673.25 5750.03,5672.78 5749.30,5671.65 5748.57,5670.49 5748.28,5669.98"/>
     </edge>
     <edge id=":gneJ21_1" function="internal">
         <lane id=":gneJ21_1_0" index="0" allow="bicycle" speed="11.11" length="1.32" width="1.50" shape="5750.34,5673.25 5750.85,5672.03"/>
@@ -72,17 +72,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_2_0" index="0" allow="bicycle" speed="12.63" length="35.00" width="1.50" shape="5750.34,5673.25 5759.97,5650.19 5764.73,5649.11 5768.23,5649.46 5769.83,5649.68"/>
     </edge>
     <edge id=":gneJ21_3" function="internal">
-        <lane id=":gneJ21_3_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.63" length="14.00" shape="5757.95,5683.66 5757.90,5678.06 5756.04,5673.42 5753.64,5671.00"/>
+        <lane id=":gneJ21_3_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.70" length="14.00" shape="5757.95,5683.66 5758.03,5677.61 5756.27,5673.06 5754.01,5670.97"/>
     </edge>
     <edge id=":gneJ21_4" function="internal">
         <lane id=":gneJ21_4_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="1.91" shape="5757.95,5683.66 5758.36,5681.79"/>
     </edge>
     <edge id=":gneJ21_5" function="internal">
-        <lane id=":gneJ21_5_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.89" length="1.86" shape="5761.08,5684.42 5761.62,5682.64"/>
-        <lane id=":gneJ21_5_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.99" length="1.81" shape="5764.20,5685.18 5764.73,5683.45"/>
+        <lane id=":gneJ21_5_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.71" length="1.83" shape="5761.08,5684.42 5761.67,5682.69"/>
+        <lane id=":gneJ21_5_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.83" length="1.78" shape="5764.20,5685.18 5764.78,5683.49"/>
     </edge>
     <edge id=":gneJ21_7" function="internal">
-        <lane id=":gneJ21_7_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.30" length="3.40" shape="5764.20,5685.18 5765.82,5683.69 5767.00,5683.42"/>
+        <lane id=":gneJ21_7_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.30" length="3.43" shape="5764.20,5685.18 5765.82,5683.69 5767.02,5683.41"/>
     </edge>
     <edge id=":gneJ21_27" function="internal">
         <lane id=":gneJ21_27_0" index="0" allow="bicycle" speed="11.11" length="36.17" width="1.50" shape="5750.85,5672.03 5759.97,5650.25 5764.86,5649.02 5768.09,5649.59 5770.11,5649.10 5771.55,5647.49"/>
@@ -91,17 +91,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_28_0" index="0" allow="bicycle" speed="12.63" length="30.95" width="1.50" shape="5769.83,5649.68 5771.00,5649.84 5788.30,5657.18 5789.54,5659.03 5789.97,5662.90 5790.71,5665.18 5792.49,5666.87"/>
     </edge>
     <edge id=":gneJ21_29" function="internal">
-        <lane id=":gneJ21_29_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.63" length="7.88" shape="5753.64,5671.00 5752.39,5669.74 5746.93,5667.01"/>
+        <lane id=":gneJ21_29_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.70" length="8.19" shape="5754.01,5670.97 5752.59,5669.65 5746.93,5667.01"/>
     </edge>
     <edge id=":gneJ21_30" function="internal">
-        <lane id=":gneJ21_30_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="40.09" shape="5758.36,5681.79 5760.75,5670.90 5764.72,5661.91 5769.71,5654.41 5775.53,5646.15"/>
+        <lane id=":gneJ21_30_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="40.01" shape="5758.36,5681.79 5760.37,5672.53 5764.04,5663.87 5769.07,5655.73 5775.53,5646.15"/>
     </edge>
     <edge id=":gneJ21_31" function="internal">
-        <lane id=":gneJ21_31_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.89" length="40.59" shape="5761.62,5682.64 5764.62,5672.83 5771.09,5666.22 5780.11,5664.89 5791.28,5669.17"/>
-        <lane id=":gneJ21_31_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.99" length="34.30" shape="5764.73,5683.45 5767.20,5675.29 5772.67,5669.60 5780.30,5668.40 5789.79,5672.00"/>
+        <lane id=":gneJ21_31_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.71" length="39.36" shape="5761.67,5682.69 5764.77,5673.66 5771.65,5667.21 5780.80,5665.55 5791.28,5669.17"/>
+        <lane id=":gneJ21_31_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.83" length="33.26" shape="5764.78,5683.49 5767.34,5675.97 5773.17,5670.42 5780.92,5668.96 5789.79,5672.00"/>
     </edge>
     <edge id=":gneJ21_32" function="internal">
-        <lane id=":gneJ21_32_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.30" length="3.71" shape="5767.00,5683.42 5767.15,5683.38 5768.18,5684.26 5768.94,5686.33"/>
+        <lane id=":gneJ21_32_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.30" length="3.69" shape="5767.02,5683.41 5767.15,5683.38 5768.18,5684.26 5768.94,5686.33"/>
     </edge>
     <edge id=":gneJ21_8" function="internal">
         <lane id=":gneJ21_8_0" index="0" allow="bicycle" speed="13.89" length="29.76" width="1.50" shape="5772.34,5683.84 5753.97,5679.06 5752.39,5677.30 5750.43,5673.37 5748.28,5669.98"/>
@@ -113,25 +113,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_33_0" index="0" allow="bicycle" speed="11.11" length="36.47" width="1.50" shape="5750.63,5671.99 5759.92,5650.31 5764.63,5648.95 5769.57,5649.61 5771.77,5647.58"/>
     </edge>
     <edge id=":gneJ21_10" function="internal">
-        <lane id=":gneJ21_10_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="40.64" shape="5784.19,5682.62 5775.46,5678.09 5767.69,5674.62 5758.85,5671.25 5746.93,5667.01"/>
-        <lane id=":gneJ21_10_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="40.64" shape="5785.68,5679.79 5776.90,5675.24 5769.02,5671.71 5760.07,5668.29 5748.09,5664.03"/>
+        <lane id=":gneJ21_10_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="40.64" shape="5784.19,5682.62 5774.36,5677.57 5765.97,5673.89 5757.37,5670.68 5746.93,5667.01"/>
+        <lane id=":gneJ21_10_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="40.64" shape="5785.68,5679.79 5775.76,5674.69 5767.30,5670.98 5758.63,5667.74 5748.09,5664.03"/>
     </edge>
     <edge id=":gneJ21_12" function="internal">
-        <lane id=":gneJ21_12_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="17.00" shape="5787.17,5676.96 5777.64,5670.23 5774.60,5665.85"/>
+        <lane id=":gneJ21_12_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="17.00" shape="5787.17,5676.96 5777.83,5670.54 5774.45,5665.99"/>
     </edge>
     <edge id=":gneJ21_13" function="internal">
-        <lane id=":gneJ21_13_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="5.41" length="4.59" shape="5787.17,5676.96 5785.28,5673.47 5785.29,5672.81"/>
-        <lane id=":gneJ21_13_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.50" length="4.59" shape="5787.17,5676.96 5785.97,5674.74 5786.00,5673.18 5786.38,5672.91"/>
+        <lane id=":gneJ21_13_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="5.41" length="4.49" shape="5787.17,5676.96 5785.28,5673.47 5785.29,5672.92"/>
+        <lane id=":gneJ21_13_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.50" length="4.49" shape="5787.17,5676.96 5785.97,5674.74 5786.00,5673.18 5786.30,5672.96"/>
     </edge>
     <edge id=":gneJ21_34" function="internal">
-        <lane id=":gneJ21_34_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="21.15" shape="5774.60,5665.85 5772.52,5662.85 5771.82,5654.82 5775.53,5646.15"/>
+        <lane id=":gneJ21_34_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="21.34" shape="5774.45,5665.99 5772.51,5663.39 5771.62,5655.32 5775.53,5646.15"/>
     </edge>
     <edge id=":gneJ21_35" function="internal">
-        <lane id=":gneJ21_35_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="5.41" length="8.23" shape="5785.29,5672.81 5785.33,5671.01 5787.33,5669.58 5791.28,5669.17"/>
-        <lane id=":gneJ21_35_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.50" length="3.63" shape="5786.38,5672.91 5787.27,5672.26 5789.79,5672.00"/>
+        <lane id=":gneJ21_35_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="5.41" length="8.34" shape="5785.29,5672.92 5785.33,5671.01 5787.33,5669.58 5791.28,5669.17"/>
+        <lane id=":gneJ21_35_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="4.50" length="3.72" shape="5786.30,5672.96 5787.27,5672.26 5789.79,5672.00"/>
     </edge>
     <edge id=":gneJ21_15" function="internal">
-        <lane id=":gneJ21_15_0" index="0" allow="bicycle" speed="6.87" length="2.42" width="2.00" shape="5789.87,5662.20 5790.14,5663.72 5790.47,5664.54"/>
+        <lane id=":gneJ21_15_0" index="0" allow="bicycle" speed="6.91" length="2.54" width="2.00" shape="5789.87,5662.20 5790.08,5663.76 5790.40,5664.68"/>
     </edge>
     <edge id=":gneJ21_16" function="internal">
         <lane id=":gneJ21_16_0" index="0" allow="bicycle" speed="11.11" length="20.00" width="2.00" shape="5789.87,5662.20 5780.63,5679.94"/>
@@ -143,10 +143,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_18_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.86" length="16.00" shape="5783.04,5649.90 5781.76,5654.20 5782.12,5658.91 5783.41,5662.51 5785.40,5664.71"/>
     </edge>
     <edge id=":gneJ21_19" function="internal">
-        <lane id=":gneJ21_19_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="39.51" shape="5780.16,5648.46 5775.77,5661.54 5772.51,5672.55 5770.27,5680.98 5768.94,5686.33"/>
+        <lane id=":gneJ21_19_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="39.52" shape="5780.16,5648.46 5776.63,5658.67 5773.99,5667.22 5771.62,5675.86 5768.94,5686.33"/>
     </edge>
     <edge id=":gneJ21_36" function="internal">
-        <lane id=":gneJ21_36_0" index="0" allow="bicycle" speed="6.87" length="3.14" width="2.00" shape="5790.47,5664.54 5790.67,5665.01 5791.45,5666.05 5792.49,5666.87"/>
+        <lane id=":gneJ21_36_0" index="0" allow="bicycle" speed="6.91" length="3.09" width="2.00" shape="5790.40,5664.68 5790.50,5664.97 5791.26,5665.96 5792.49,5666.87"/>
     </edge>
     <edge id=":gneJ21_37" function="internal">
         <lane id=":gneJ21_37_0" index="0" allow="bicycle" speed="11.11" length="8.39" width="2.00" shape="5780.63,5679.94 5779.01,5683.06 5779.91,5685.56 5780.52,5687.69"/>
@@ -167,23 +167,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_22_0" index="0" allow="bicycle" speed="13.89" length="30.00" width="1.50" shape="5768.12,5649.62 5770.77,5649.77 5788.56,5657.29 5789.87,5660.03 5789.69,5662.76 5788.64,5664.76"/>
     </edge>
     <edge id=":gneJ21_23" function="internal">
-        <lane id=":gneJ21_23_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="17.00" shape="5752.48,5652.76 5759.89,5653.93 5766.20,5653.22 5769.02,5651.82"/>
+        <lane id=":gneJ21_23_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="17.00" shape="5752.48,5652.76 5759.81,5654.22 5765.82,5653.95 5768.97,5652.39"/>
     </edge>
     <edge id=":gneJ21_24" function="internal">
-        <lane id=":gneJ21_24_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="42.18" shape="5752.48,5652.76 5764.71,5656.17 5773.06,5659.17 5780.82,5663.06 5791.28,5669.17"/>
-        <lane id=":gneJ21_24_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="42.18" shape="5751.31,5655.76 5763.42,5659.13 5771.67,5662.07 5779.36,5665.92 5789.79,5672.00"/>
+        <lane id=":gneJ21_24_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="42.13" shape="5752.48,5652.76 5763.60,5655.97 5772.58,5659.29 5781.22,5663.45 5791.28,5669.17"/>
+        <lane id=":gneJ21_24_1" index="1" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="42.13" shape="5751.31,5655.76 5762.34,5658.94 5771.25,5662.22 5779.81,5666.34 5789.79,5672.00"/>
     </edge>
     <edge id=":gneJ21_26" function="internal">
-        <lane id=":gneJ21_26_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.84" length="18.16" shape="5750.14,5658.76 5760.39,5662.89 5765.64,5667.69"/>
+        <lane id=":gneJ21_26_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.90" length="19.15" shape="5750.14,5658.76 5760.41,5662.70 5766.61,5668.00"/>
     </edge>
     <edge id=":gneJ21_40" function="internal">
         <lane id=":gneJ21_40_0" index="0" allow="bicycle" speed="13.89" length="25.48" width="1.50" shape="5788.64,5664.76 5779.14,5682.81 5779.59,5685.27 5780.49,5687.69"/>
     </edge>
     <edge id=":gneJ21_41" function="internal">
-        <lane id=":gneJ21_41_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="8.76" shape="5769.02,5651.82 5771.41,5650.63 5775.53,5646.15"/>
+        <lane id=":gneJ21_41_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="9.19" shape="5768.97,5652.39 5770.92,5651.42 5775.53,5646.15"/>
     </edge>
     <edge id=":gneJ21_42" function="internal">
-        <lane id=":gneJ21_42_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.84" length="19.75" shape="5765.64,5667.69 5766.93,5668.86 5769.78,5676.67 5768.94,5686.33"/>
+        <lane id=":gneJ21_42_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="12.90" length="19.10" shape="5766.61,5668.00 5767.04,5668.37 5769.92,5676.12 5768.94,5686.33"/>
     </edge>
     <edge id=":gneJ21_c0" function="crossing" crossingEdges="gneE12">
         <lane id=":gneJ21_c0_0" index="0" allow="pedestrian" speed="2.78" length="9.88" width="2.80" customShape="1" shape="5786.46,5674.80 5781.79,5683.51" outlineShape="5787.74,5675.37 5782.98,5684.26 5783.02,5684.17 5782.66,5683.82 5782.11,5684.08 5781.75,5684.69 5780.56,5682.85 5785.23,5674.14 5787.69,5675.46 5785.23,5674.14"/>
@@ -237,7 +237,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ21_w8_0" index="0" allow="pedestrian" speed="2.78" length="2.03" width="2.50" shape="5768.11,5683.52 5767.49,5685.94 5765.61,5685.25 5766.17,5682.81"/>
     </edge>
     <edge id=":gneJ220_w0" function="walkingarea">
-        <lane id=":gneJ220_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.84" width="2.00" shape="5778.67,5695.58 5776.69,5695.88 5784.47,5694.91 5782.49,5695.15"/>
+        <lane id=":gneJ220_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.84" width="2.00" shape="5776.69,5695.88 5784.47,5694.91 5784.78,5696.88 5777.00,5697.86"/>
     </edge>
 
     <edge id="-148050455#1" from="gneJ21" to="276184048" name="Ringlerstraße" priority="3" type="highway.residential" shape="5775.18,5649.59 5779.24,5643.42 5785.15,5633.56 5799.09,5613.90">
@@ -411,22 +411,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id=":gneJ21_27_0" type="internal" x="5750.85" y="5672.03" incLanes=":gneJ21_1_0 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_17_0 :gneJ21_20_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_23_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c3_0 :gneJ21_c6_0"/>
     <junction id=":gneJ21_28_0" type="internal" x="5769.83" y="5649.68" incLanes=":gneJ21_2_0 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_3_0 :gneJ21_4_0 :gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_15_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_18_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c1_0 :gneJ21_c6_0"/>
-    <junction id=":gneJ21_29_0" type="internal" x="5753.64" y="5671.00" incLanes=":gneJ21_3_0 148050455#1_1 30399663#1_1 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_8_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_17_0 :gneJ21_c5_0 :gneJ21_c6_0"/>
+    <junction id=":gneJ21_29_0" type="internal" x="5754.01" y="5670.97" incLanes=":gneJ21_3_0 148050455#1_1 30399663#1_1 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_8_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_17_0 :gneJ21_c5_0 :gneJ21_c6_0"/>
     <junction id=":gneJ21_30_0" type="internal" x="5758.36" y="5681.79" incLanes=":gneJ21_4_0 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_17_0 :gneJ21_20_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_23_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c3_0 :gneJ21_c6_0"/>
-    <junction id=":gneJ21_31_0" type="internal" x="5761.62" y="5682.64" incLanes=":gneJ21_5_0 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_15_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_18_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c1_0 :gneJ21_c6_0"/>
-    <junction id=":gneJ21_31_1" type="internal" x="5764.73" y="5683.45" incLanes=":gneJ21_5_1 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_15_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_18_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c1_0 :gneJ21_c6_0"/>
-    <junction id=":gneJ21_32_0" type="internal" x="5767.00" y="5683.42" incLanes=":gneJ21_7_0 148050455#1_3 737320747#4.146_4" intLanes=":gneJ21_19_0 :gneJ21_26_0 :gneJ21_c6_0 :gneJ21_c7_0"/>
+    <junction id=":gneJ21_31_0" type="internal" x="5761.67" y="5682.69" incLanes=":gneJ21_5_0 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_15_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_18_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c1_0 :gneJ21_c6_0"/>
+    <junction id=":gneJ21_31_1" type="internal" x="5764.78" y="5683.49" incLanes=":gneJ21_5_1 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 737320747#4.146_4 gneE12_0 gneE12_1 gneE61_1" intLanes=":gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_15_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_18_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c1_0 :gneJ21_c6_0"/>
+    <junction id=":gneJ21_32_0" type="internal" x="5767.02" y="5683.41" incLanes=":gneJ21_7_0 148050455#1_3 737320747#4.146_4" intLanes=":gneJ21_19_0 :gneJ21_26_0 :gneJ21_c6_0 :gneJ21_c7_0"/>
     <junction id=":gneJ21_33_0" type="internal" x="5750.63" y="5671.99" incLanes=":gneJ21_9_0" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_17_0 :gneJ21_19_0 :gneJ21_20_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_23_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c3_0"/>
-    <junction id=":gneJ21_34_0" type="internal" x="5774.60" y="5665.85" incLanes=":gneJ21_12_0 148050455#1_1 148050455#1_3 30399663#1_1 30399663#1_2 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 gneE61_1" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_9_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_19_0 :gneJ21_20_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_23_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c0_0 :gneJ21_c3_0"/>
-    <junction id=":gneJ21_35_0" type="internal" x="5785.29" y="5672.81" incLanes=":gneJ21_13_0 30399663#1_1 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_15_0 :gneJ21_18_0 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c0_0 :gneJ21_c1_0"/>
-    <junction id=":gneJ21_35_1" type="internal" x="5786.38" y="5672.91" incLanes=":gneJ21_13_1 30399663#1_1 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_15_0 :gneJ21_18_0 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c0_0 :gneJ21_c1_0"/>
-    <junction id=":gneJ21_36_0" type="internal" x="5790.47" y="5664.54" incLanes=":gneJ21_15_0" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c1_0 :gneJ21_c2_0"/>
+    <junction id=":gneJ21_34_0" type="internal" x="5774.45" y="5665.99" incLanes=":gneJ21_12_0 148050455#1_1 148050455#1_3 30399663#1_1 30399663#1_2 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 gneE61_1" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_9_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_19_0 :gneJ21_20_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_23_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c0_0 :gneJ21_c3_0"/>
+    <junction id=":gneJ21_35_0" type="internal" x="5785.29" y="5672.92" incLanes=":gneJ21_13_0 30399663#1_1 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_15_0 :gneJ21_18_0 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c0_0 :gneJ21_c1_0"/>
+    <junction id=":gneJ21_35_1" type="internal" x="5786.30" y="5672.96" incLanes=":gneJ21_13_1 30399663#1_1 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_15_0 :gneJ21_18_0 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c0_0 :gneJ21_c1_0"/>
+    <junction id=":gneJ21_36_0" type="internal" x="5790.40" y="5664.68" incLanes=":gneJ21_15_0" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c1_0 :gneJ21_c2_0"/>
     <junction id=":gneJ21_37_0" type="internal" x="5780.63" y="5679.94" incLanes=":gneJ21_16_0" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c2_0"/>
     <junction id=":gneJ21_38_0" type="internal" x="5772.86" y="5683.72" incLanes=":gneJ21_17_0 148050455#1_1 148050455#1_3" intLanes=":gneJ21_0_0 :gneJ21_1_0 :gneJ21_2_0 :gneJ21_3_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_8_0 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_16_0 :gneJ21_18_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_26_0 :gneJ21_c2_0 :gneJ21_c5_0"/>
     <junction id=":gneJ21_39_0" type="internal" x="5785.40" y="5664.71" incLanes=":gneJ21_18_0 148050455#1_1 30399663#1_1 30399663#1_3 30399663#1_4 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3 gneE12_2" intLanes=":gneJ21_2_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_13_0 :gneJ21_13_1 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_21_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c1_0 :gneJ21_c2_0"/>
     <junction id=":gneJ21_40_0" type="internal" x="5788.64" y="5664.76" incLanes=":gneJ21_22_0 148050455#1_1 148050455#1_3 737320747#4.146_1 737320747#4.146_2 737320747#4.146_3" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_9_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_12_0 :gneJ21_16_0 :gneJ21_17_0 :gneJ21_19_0 :gneJ21_21_0 :gneJ21_23_0 :gneJ21_24_0 :gneJ21_24_1 :gneJ21_c4_0"/>
-    <junction id=":gneJ21_41_0" type="internal" x="5769.02" y="5651.82" incLanes=":gneJ21_23_0 30399663#1_1 30399663#1_2 737320747#4.146_1 gneE12_2 gneE61_1" intLanes=":gneJ21_1_0 :gneJ21_4_0 :gneJ21_9_0 :gneJ21_12_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_c3_0 :gneJ21_c4_0"/>
-    <junction id=":gneJ21_42_0" type="internal" x="5765.64" y="5667.69" incLanes=":gneJ21_26_0 gneE12_0 gneE12_1" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_7_0 :gneJ21_8_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_17_0 :gneJ21_19_0 :gneJ21_c4_0 :gneJ21_c7_0"/>
+    <junction id=":gneJ21_41_0" type="internal" x="5768.97" y="5652.39" incLanes=":gneJ21_23_0 30399663#1_1 30399663#1_2 737320747#4.146_1 gneE12_2 gneE61_1" intLanes=":gneJ21_1_0 :gneJ21_4_0 :gneJ21_9_0 :gneJ21_12_0 :gneJ21_21_0 :gneJ21_22_0 :gneJ21_c3_0 :gneJ21_c4_0"/>
+    <junction id=":gneJ21_42_0" type="internal" x="5766.61" y="5668.00" incLanes=":gneJ21_26_0 gneE12_0 gneE12_1" intLanes=":gneJ21_1_0 :gneJ21_2_0 :gneJ21_4_0 :gneJ21_5_0 :gneJ21_5_1 :gneJ21_7_0 :gneJ21_8_0 :gneJ21_10_0 :gneJ21_10_1 :gneJ21_17_0 :gneJ21_19_0 :gneJ21_c4_0 :gneJ21_c7_0"/>
 
     <connection from="-148050455#1" to="148050455#1" fromLane="2" toLane="3" via=":276184048_0_0" dir="t" state="M"/>
     <connection from="148050455#1" to="28639688#1" fromLane="1" toLane="1" uncontrolled="1" via=":gneJ21_15_0" dir="r" state="m"/>
