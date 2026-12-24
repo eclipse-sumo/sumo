@@ -296,15 +296,17 @@ NLJunctionControlBuilder::closeTrafficLightLogic(const std::string& basePath) {
             break;
         case TrafficLightType::ACTUATED: {
             SUMOTime firstSwitchDelay = (*i)->minDuration;
+            SUMOTime phaseSpent = 0;
             if (myNet.getCurrentTimeStep() > 0 && initialPhaseSpent > 0) {
                 // The initial phase was already active before the simulation started.
-                (*i)->myLastSwitch = myNet.getCurrentTimeStep() - initialPhaseSpent;
+                phaseSpent = initialPhaseSpent;
                 firstSwitchDelay = MAX2(DELTA_T, firstSwitchDelay - initialPhaseSpent);
             }
             tlLogic = new MSActuatedTrafficLightLogic(getTLLogicControlToUse(),
                     myActiveKey, myActiveProgram, myOffset,
                     myActivePhases, step, firstSwitchDelay + myNet.getCurrentTimeStep(),
-                    myAdditionalParameter, basePath, myActiveConditions, myActiveAssignments, myActiveFunctions);
+                    myAdditionalParameter, basePath, myActiveConditions, myActiveAssignments, myActiveFunctions,
+                    phaseSpent);
             break;
         }
         case TrafficLightType::NEMA:

@@ -1,0 +1,5 @@
+trip_id;route_id;route_short_name;route_type;stop_id;stop_name;stop_lat;stop_lon;stop_sequence;fare_zone;fare_token;start_char;trip_headsign;arrival_time;departure_time
+t;r;1;3;inside_south;Inside South;52.261727021;10.525794107;0.0;;;;Test;28800;28800
+t;r;1;3;inside;Inside;52.265410755;10.519032901;1.0;;;;Test;28860;28860
+t;r;1;3;inside_north;Inside North;52.269078151;10.513515774;2.0;;;;Test;28920;28920
+t;r;1;3;outside;Outside;52.264587262;10.513143011;3.0;;;;Test;28980;28980

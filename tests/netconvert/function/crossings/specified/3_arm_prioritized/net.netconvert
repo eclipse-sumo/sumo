@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T08:44:05.531257+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
+<!-- generated on 2026-12-22T20:27:30.361284+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -38,13 +38,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="0.00,-5.20 0.00,5.20 -2.00,5.20 -2.00,-5.20"/>
     </edge>
     <edge id=":J1_0" function="internal">
-        <lane id=":J1_0_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="98.40,7.20 98.05,4.75 97.00,3.00 95.25,1.95 92.80,1.60"/>
+        <lane id=":J1_0_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="98.40,7.20 98.07,4.69 97.05,2.95 95.31,1.93 92.80,1.60"/>
     </edge>
     <edge id=":J1_1" function="internal">
-        <lane id=":J1_1_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="98.40,7.20 98.95,3.35 100.60,0.60 103.35,-1.05 107.20,-1.60"/>
+        <lane id=":J1_1_0" index="0" disallow="pedestrian" speed="8.03" length="14.29" shape="98.40,7.20 98.92,3.26 100.52,0.52 103.26,-1.08 107.20,-1.60"/>
     </edge>
     <edge id=":J1_2" function="internal">
-        <lane id=":J1_2_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="107.20,1.60 104.75,1.95 103.00,3.00 101.95,4.75 101.60,7.20"/>
+        <lane id=":J1_2_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="107.20,1.60 104.69,1.93 102.95,2.95 101.93,4.69 101.60,7.20"/>
     </edge>
     <edge id=":J1_3" function="internal">
         <lane id=":J1_3_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="107.20,1.60 92.80,1.60"/>
@@ -53,7 +53,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J1_4_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="92.80,-1.60 107.20,-1.60"/>
     </edge>
     <edge id=":J1_5" function="internal">
-        <lane id=":J1_5_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="92.80,-1.60 96.65,-1.05 99.40,0.60 101.05,3.35 101.60,7.20"/>
+        <lane id=":J1_5_0" index="0" disallow="pedestrian" speed="8.03" length="14.29" shape="92.80,-1.60 96.74,-1.08 99.48,0.52 101.08,3.26 101.60,7.20"/>
     </edge>
     <edge id=":J1_c0" function="crossing" crossingEdges="-E0 E0">
         <lane id=":J1_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="94.80,3.20 94.80,-3.20" outlineShape="92.80,3.20 92.80,-3.20 96.80,-5.20 92.80,-5.20 92.80,-3.20 96.80,-3.20 96.80,3.20 96.47,5.31 96.36,4.98 95.80,4.20 95.02,3.64 94.02,3.31"/>
