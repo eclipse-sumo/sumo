@@ -71,6 +71,7 @@ OUTPUTS = [
         "performance_clockBegin", "performance_clockEnd", "performance_clockDuration",
         "performance_realTimeFactor", "performance_vehicleUpdatesPerSecond",
         "performance_personUpdatesPerSecond", "performance_traciDuration",
+        "performance_eventHandlingDuration",
     }}),
     ("stop-output",       "stopout",    1000, {}),
     ("stop-output",       "stopout",    1000, {"extra_args": ["--routes", "input_routes2.rou.xml"]}),
