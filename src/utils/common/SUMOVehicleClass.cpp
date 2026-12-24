@@ -30,8 +30,6 @@
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/xml/SUMOSAXAttributes.h>
 
 
 // ===========================================================================
@@ -153,6 +151,11 @@ static std::map<std::string, SVCPermissions> parseVehicleClassesCached;
 static std::map<SVCPermissions, std::string> getVehicleClassNamesCached;
 static std::string VehicleClassNameAll = "all";
 
+int
+getNumVehicleClasses() {
+    return NUM_VCLASSES;
+}
+
 // ===========================================================================
 // additional constants
 // ===========================================================================
@@ -199,32 +202,9 @@ StopOffset::StopOffset() :
 }
 
 
-StopOffset::StopOffset(const SUMOSAXAttributes& attrs, bool& ok) :
-    myPermissions(SVC_IGNORING),
-    myOffset(0) {
-    // first check conditions
-    if (attrs.hasAttribute(SUMO_ATTR_VCLASSES) && attrs.hasAttribute(SUMO_ATTR_EXCEPTIONS)) {
-        WRITE_ERROR(TL("Simultaneous specification of vClasses and exceptions is not allowed"));
-        ok = false;
-    }
-    if (!attrs.hasAttribute(SUMO_ATTR_VALUE)) {
-        WRITE_ERROR(TL("StopOffset requires an offset value"));
-        ok = false;
-    }
-    // parse elements
-    const std::string vClasses = attrs.getOpt<std::string>(SUMO_ATTR_VCLASSES, nullptr, ok, "");
-    const std::string exceptions = attrs.getOpt<std::string>(SUMO_ATTR_EXCEPTIONS, nullptr, ok, "");
-    // parse permissions
-    if (attrs.hasAttribute(SUMO_ATTR_VCLASSES)) {
-        myPermissions = parseVehicleClasses(vClasses);
-    } else if (attrs.hasAttribute(SUMO_ATTR_EXCEPTIONS)) {
-        myPermissions = ~parseVehicleClasses(exceptions);
-    } else {
-        // no vClasses specified, thus apply to all
-        myPermissions = parseVehicleClasses("all");
-    }
-    // parse offset
-    myOffset = attrs.getOpt<double>(SUMO_ATTR_VALUE, nullptr, ok, 0);
+StopOffset::StopOffset(SVCPermissions permissions, double offset) :
+    myPermissions(permissions),
+    myOffset(offset) {
 }
 
 
@@ -358,7 +338,7 @@ parseVehicleClasses(const std::string& allowedS) {
         while (sta.hasNext()) {
             const std::string s = sta.next();
             if (!SumoVehicleClassStrings.hasString(s)) {
-                if (!SUMOXMLDefinitions::isValidNetID(s)) {
+                if (!StringUtils::isValidNetID(s)) {
                     WRITE_ERRORF(TL("Invalid character in vehicle class '%' encountered."), s);
                 } else if (gIgnoreUnknownVClass) {
                     WRITE_WARNINGF(TL("Unknown vehicle class '%' ignored."), s);
@@ -455,40 +435,6 @@ parseVehicleClasses(const std::vector<std::string>& allowedS) {
         result |= getVehicleClassID(*i);
     }
     return result;
-}
-
-
-void
-writePermissions(OutputDevice& into, SVCPermissions permissions) {
-    if (permissions == SVCAll || permissions == SVC_UNSPECIFIED) {
-        into.writeOptionalAttr(SUMO_ATTR_ALLOW, "", true);
-        into.writeOptionalAttr(SUMO_ATTR_DISALLOW, "", true);
-        return;
-    }
-    if (permissions == 0) {
-        into.writeOptionalAttr(SUMO_ATTR_ALLOW, "", true);
-        into.writeAttr(SUMO_ATTR_DISALLOW, VehicleClassNameAll);
-        return;
-    }
-    int num_allowed = 0;
-    for (SVCPermissions mask = 1; mask <= SUMOVehicleClass_MAX; mask = mask << 1) {
-        if ((mask & permissions) == mask) {
-            ++num_allowed;
-        }
-    }
-    if (num_allowed <= (NUM_VCLASSES - num_allowed) && num_allowed > 0) {
-        into.writeAttr(SUMO_ATTR_ALLOW, getVehicleClassNames(permissions));
-        into.writeOptionalAttr(SUMO_ATTR_DISALLOW, "", true);
-    } else {
-        into.writeOptionalAttr(SUMO_ATTR_ALLOW, "", true);
-        into.writeAttr(SUMO_ATTR_DISALLOW, getVehicleClassNames(~permissions));
-    }
-}
-
-
-void
-writePreferences(OutputDevice& into, SVCPermissions preferred) {
-    into.writeOptionalAttr(SUMO_ATTR_PREFER, getVehicleClassNames(preferred), preferred == SVCAll || preferred == 0);
 }
 
 

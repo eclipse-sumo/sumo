@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-02-21 15:02:34 by Eclipse SUMO netconvert Version v1_22_0+0440-9af1eda2b59
+<!-- generated on 2026-12-22T20:27:32.323495+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,10 +40,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2351978961_0_0" index="0" allow="tram" speed="16.67" length="1.95" shape="26.50,27.08 26.40,25.13"/>
     </edge>
     <edge id=":2351978961_1" function="internal">
-        <lane id=":2351978961_1_0" index="0" allow="tram" speed="16.67" length="0.55" shape="26.58,25.64 26.51,25.49 26.45,25.39 26.41,25.29 26.40,25.13"/>
+        <lane id=":2351978961_1_0" index="0" allow="tram" speed="16.67" length="0.55" shape="26.58,25.64 26.52,25.50 26.46,25.39 26.42,25.28 26.40,25.13"/>
     </edge>
     <edge id=":2351978969_0" function="internal">
-        <lane id=":2351978969_0_0" index="0" allow="tram" speed="16.67" length="18.44" shape="29.86,39.90 30.35,44.15 31.37,48.97 32.69,53.73 34.03,57.81"/>
+        <lane id=":2351978969_0_0" index="0" allow="tram" speed="16.67" length="18.50" shape="29.86,39.90 30.26,44.93 31.06,49.03 32.31,53.04 34.03,57.81"/>
     </edge>
     <edge id=":2351978969_1" function="internal">
         <lane id=":2351978969_1_0" index="0" allow="tram" speed="16.67" length="18.32" shape="29.86,39.90 30.31,58.22"/>
@@ -52,7 +52,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2351978970_0_0" index="0" allow="tram" speed="16.67" length="28.52" shape="27.32,65.96 27.06,37.44"/>
     </edge>
     <edge id=":2351978970_1" function="internal">
-        <lane id=":2351978970_1_0" index="0" allow="tram" speed="16.67" length="28.63" shape="24.03,65.90 24.70,60.05 25.79,51.67 26.76,43.29 27.06,37.44"/>
+        <lane id=":2351978970_1_0" index="0" allow="tram" speed="16.67" length="28.67" shape="24.03,65.90 24.97,58.10 26.12,51.68 26.99,45.25 27.06,37.44"/>
     </edge>
     <edge id=":307157666_0" function="internal">
         <lane id=":307157666_0_0" index="0" allow="bicycle" speed="2.04" length="1.46" width="1.00" shape="52.24,31.59 52.63,31.83 52.76,32.07 52.64,32.33 52.28,32.59"/>
@@ -61,52 +61,52 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":4547843129_0_0" index="0" allow="bicycle" speed="2.04" length="1.46" width="1.00" shape="1.87,24.02 1.63,23.64 1.61,23.36 1.83,23.18 2.27,23.10"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_0" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_0_0" index="0" allow="tram" speed="16.67" length="19.58" shape="35.97,42.94 33.28,39.41 30.62,34.80 28.30,29.99 26.64,25.83"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_0_0" index="0" allow="tram" speed="16.67" length="19.70" shape="35.97,42.94 32.49,38.85 30.17,35.07 28.42,30.95 26.64,25.83"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_1" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_1_0" index="0" allow="bicycle" speed="7.76" length="29.40" width="1.00" shape="47.65,32.74 36.81,33.33 33.23,34.17 36.92,35.24 47.88,36.55"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_1_0" index="0" allow="bicycle" speed="3.56" length="5.65" width="1.00" shape="47.65,32.74 46.41,33.33 45.98,34.58 46.44,35.86 47.88,36.55"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_2" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_2_0" index="0" allow="bicycle" speed="8.33" length="22.54" width="1.00" shape="47.65,32.74 42.71,32.80 36.35,32.68 30.02,32.29 25.18,31.53"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_2_0" index="0" allow="bicycle" speed="8.33" length="22.62" width="1.00" shape="47.65,32.74 41.44,33.03 36.30,33.17 31.21,32.79 25.18,31.53"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_3" function="internal">
         <lane id=":cluster_2351978965_3491058798_606104206_606104215_3_0" index="0" allow="bicycle" speed="2.04" length="1.46" width="1.00" shape="47.65,32.74 47.26,32.50 47.13,32.25 47.25,32.00 47.62,31.74"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_4" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_4_0" index="0" allow="bicycle" speed="5.44" length="6.15" width="1.00" shape="42.34,29.66 42.79,30.63 43.82,31.30 45.43,31.67 47.62,31.74"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_4_0" index="0" allow="bicycle" speed="5.51" length="6.31" width="1.00" shape="42.34,29.66 42.89,30.94 44.00,31.58 45.61,31.77 47.62,31.74"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_5" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_5_0" index="0" allow="bicycle" speed="8.01" length="19.60" width="1.00" shape="42.34,29.66 41.63,32.30 38.53,33.49 33.05,33.23 25.18,31.53"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_5_0" index="0" allow="bicycle" speed="8.11" length="20.09" width="1.00" shape="42.34,29.66 41.41,33.01 37.75,33.96 32.10,33.23 25.18,31.53"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_6" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.11" length="11.90" shape="40.22,29.73 41.09,32.96 42.64,35.35 44.86,36.91 47.77,37.64"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.16" length="12.07" shape="40.22,29.73 41.01,33.05 42.39,35.42 44.57,36.92 47.77,37.64"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_7" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_7_0" index="0" allow="tram" speed="16.67" length="15.86" shape="30.55,26.79 32.16,30.34 33.96,33.99 36.03,37.45 38.43,40.48"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_7_0" index="0" allow="tram" speed="16.67" length="15.90" shape="30.55,26.79 32.28,30.80 33.79,34.10 35.65,37.16 38.43,40.48"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_8" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_8_0" index="0" allow="tram" speed="16.67" length="13.11" shape="30.55,26.79 31.28,30.03 30.90,33.08 30.17,36.22 29.85,39.70"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_8_0" index="0" allow="tram" speed="16.67" length="13.16" shape="30.55,26.79 31.38,30.19 30.99,33.11 30.20,36.09 29.85,39.70"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_9" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_9_0" index="0" allow="tram" speed="16.67" length="19.14" shape="29.75,23.75 30.58,27.96 32.76,32.63 35.61,37.04 38.43,40.48"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_9_0" index="0" allow="tram" speed="16.67" length="19.49" shape="29.75,23.75 30.25,28.83 31.92,32.82 34.67,36.46 38.43,40.48"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_10" function="internal">
         <lane id=":cluster_2351978965_3491058798_606104206_606104215_10_0" index="0" allow="tram" speed="16.67" length="15.95" shape="29.75,23.75 29.85,39.70"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_11" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_11_0" index="0" allow="bicycle" speed="8.33" length="22.34" width="1.00" shape="25.35,30.54 30.16,31.29 36.42,31.69 42.71,31.80 47.62,31.74"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_11_0" index="0" allow="bicycle" speed="8.33" length="22.42" width="1.00" shape="25.35,30.54 31.33,31.79 36.37,32.16 41.47,32.02 47.62,31.74"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_12" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_12_0" index="0" allow="bicycle" speed="11.11" length="23.37" width="1.00" shape="25.35,30.54 29.51,31.89 34.69,33.66 40.84,35.38 47.88,36.55"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_12_0" index="0" allow="bicycle" speed="11.11" length="23.37" width="1.00" shape="25.35,30.54 31.47,32.41 36.50,34.13 41.58,35.56 47.88,36.55"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_13" function="internal">
         <lane id=":cluster_2351978965_3491058798_606104206_606104215_13_0" index="0" allow="bicycle" speed="2.04" length="1.47" width="1.00" shape="25.35,30.54 25.68,30.85 25.76,31.12 25.59,31.34 25.18,31.53"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_14" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_14_0" index="0" allow="bicycle" speed="6.08" length="16.48" width="1.00" shape="24.90,33.11 30.97,34.01 33.04,34.05 31.11,33.22 25.18,31.53"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_14_0" index="0" allow="bicycle" speed="3.03" length="2.41" width="1.00" shape="24.90,33.11 25.49,32.97 25.79,32.48 25.70,31.91 25.18,31.53"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_15" function="internal">
-        <lane id=":cluster_2351978965_3491058798_606104206_606104215_15_0" index="0" allow="bicycle" speed="11.11" length="22.86" width="1.00" shape="24.90,33.11 31.91,33.61 38.08,33.10 43.35,32.25 47.62,31.74"/>
+        <lane id=":cluster_2351978965_3491058798_606104206_606104215_15_0" index="0" allow="bicycle" speed="11.11" length="22.85" width="1.00" shape="24.90,33.11 31.09,33.60 36.22,33.13 41.38,32.31 47.62,31.74"/>
     </edge>
     <edge id=":cluster_2351978965_3491058798_606104206_606104215_16" function="internal">
         <lane id=":cluster_2351978965_3491058798_606104206_606104215_16_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="23.31" shape="24.72,34.19 47.77,37.64"/>
@@ -139,7 +139,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
     <edge id="226356745#0" from="2351978961" to="4685660071" priority="15" type="railway.tram" spreadType="center" shape="26.40,25.13 26.43,11.67 26.54,5.77 26.61,2.79 27.03,0.00">
-        <lane id="226356745#0_0" index="0" allow="tram" speed="16.67" length="25.16" shape="26.40,25.13 26.43,11.67 26.54,5.77 26.61,2.79 27.03,-0.00">
+        <lane id="226356745#0_0" index="0" allow="tram" speed="16.67" length="25.16" shape="26.40,25.13 26.43,11.67 26.54,5.77 26.61,2.79 27.03,0.00">
             <param key="origId" value="226356745"/>
         </lane>
     </edge>

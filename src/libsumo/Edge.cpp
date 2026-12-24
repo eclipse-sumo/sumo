@@ -303,12 +303,15 @@ Edge::getAngle(const std::string& edgeID, double relativePosition) {
 
 std::string
 Edge::getFromJunction(const std::string& edgeID) {
-    return getEdge(edgeID)->getFromJunction()->getID();
+    // the source and sink edges of a TAZ have no junctions
+    const MSJunction* const junction = getEdge(edgeID)->getFromJunction();
+    return junction != nullptr ? junction->getID() : "";
 }
 
 std::string
 Edge::getToJunction(const std::string& edgeID) {
-    return getEdge(edgeID)->getToJunction()->getID();
+    const MSJunction* const junction = getEdge(edgeID)->getToJunction();
+    return junction != nullptr ? junction->getID() : "";
 }
 
 std::string

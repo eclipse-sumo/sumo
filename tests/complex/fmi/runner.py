@@ -93,7 +93,7 @@ def runSingle(startTime, endTime, validate, scalarVariable):
     fmu.exitInitializationMode()
 
     time = startTime
-    stepSize = modelDescription.defaultExperiment.stepSize
+    stepSize = float(modelDescription.defaultExperiment.stepSize)
 
     print("Simulating %s (model name '%s', FMI v%s)..." % (
         modelDescription.coSimulation.modelIdentifier, modelDescription.modelName, modelDescription.fmiVersion))

@@ -26,7 +26,7 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/options/OptionsLoader.h>
 #include <xercesc/parsers/SAXParser.hpp>
-#include <utils/foxtools/MFXCheckButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckButtonTooltip.h>
 
 #include "GNENetgenerateOptionsDialog.h"
 #include "GNEOptionsEditor.h"

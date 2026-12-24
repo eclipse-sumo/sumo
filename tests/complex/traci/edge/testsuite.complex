@@ -14,6 +14,9 @@ subscribeContextVehicles
 # invalidate the CCH free-flow metric so rerouteTraveltime avoids the edge
 permissions_cch_reroute
 
+# connection restrictions remain in effect after lane permission changes
+connection_permissions
+
 # see #18264
 permissions_internal_lane
 
@@ -22,3 +25,5 @@ adaptTraveltime_reset
 
 # retrieve mesoscopic segments (#14682)
 meso_segments
+# the source and sink edges of a TAZ have no junctions
+taz_junctions
