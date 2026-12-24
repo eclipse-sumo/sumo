@@ -395,7 +395,13 @@ public:
     /** @brief Updates all vehicle detectors
      */
     void updateDetectors(const SUMOTime currentTime, const SUMOTime exitTime, const bool isLeave,
-                         const MSMoveReminder::Notification reason = MSMoveReminder::NOTIFICATION_JUNCTION);
+                         const MSMoveReminder::Notification reason = MSMoveReminder::NOTIFICATION_JUNCTION) {
+        // The odometer advances at junctions and during teleportation.
+        if (reason == MSMoveReminder::NOTIFICATION_SEGMENT && myMoveReminders.empty()) {
+            return;
+        }
+        updateDetectorsAndOdometer(currentTime, exitTime, isLeave, reason);
+    }
 
     /** @brief Returns the velocity/lane influencer
      *
@@ -431,6 +437,9 @@ public:
 
 
 protected:
+    void updateDetectorsAndOdometer(SUMOTime currentTime, SUMOTime exitTime, bool isLeave,
+                                    MSMoveReminder::Notification reason);
+
     /// @brief The segment the vehicle is at
     MESegment* mySegment;
 
