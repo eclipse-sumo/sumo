@@ -82,3 +82,6 @@ teleporting_across
 
 # two vehicles sampling at 15s with traffic and emissions
 mixed_attrs
+
+# Empty defaults respect writeAttributes and retain the minimum-sample threshold
+empty_default_attributes

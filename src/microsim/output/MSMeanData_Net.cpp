@@ -263,15 +263,16 @@ void
 MSMeanData_Net::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoXMLAttrMask& attributeMask, const SUMOTime period,
         const int numLanes, const double speedLimit, const double defaultTravelTime, const int numVehicles) const {
 
-    double density = frontSampleSeconds / STEPS2TIME(period) * 1000. / myLaneLength;
-    double overlapDensity = sampleSeconds / STEPS2TIME(period) * 1000. / myLaneLength;
+    const bool empty = sampleSeconds == 0.;
+    double density = empty ? 0. : frontSampleSeconds / STEPS2TIME(period) * 1000. / myLaneLength;
+    double overlapDensity = empty ? 0. : sampleSeconds / STEPS2TIME(period) * 1000. / myLaneLength;
     if (MSGlobals::gLateralResolution < 0) {
         // avoid exceeding upper bound
         density = MIN2(density, 1000 * (double)numLanes / MAX2(minimalVehicleLength, NUMERICAL_EPS));
         overlapDensity = MIN2(overlapDensity, 1000 * (double)numLanes / MAX2(minimalVehicleLength, NUMERICAL_EPS));
     }
-    const double laneDensity = density / (double)numLanes;
-    const double occupancy = getOccupancy(period, numLanes);
+    const double laneDensity = empty ? 0. : density / (double)numLanes;
+    const double occupancy = empty ? 0. : getOccupancy(period, numLanes);
 #ifdef DEBUG_OCCUPANCY2
     // tests #3264
     if (occupancy > 100) {
@@ -308,6 +309,8 @@ MSMeanData_Net::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoXMLAttr
     }
     const bool haveSamples = sampleSeconds > myParent->myMinSamples;
     const bool haveFrontSamples = frontSampleSeconds > myParent->myMinSamples;
+    const bool printEmptyDefaults = empty && myParent->writesEmptyMetricDefaults();
+    const bool writeUntrackedMetrics = (haveSamples && numVehicles <= 0) || (printEmptyDefaults && numVehicles < 0);
     const bool haveSamplesOrDefault = haveSamples || defaultTravelTime >= 0.;
     bool haveTravelTime = haveSamplesOrDefault;
     double traveltime = myParent->myMaxTravelTime;
@@ -333,14 +336,16 @@ MSMeanData_Net::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoXMLAttr
         // one vehicle has to drive lane length + vehicle length before it has left the lane
         // thus we need to scale with an extended length, approximated by lane length + average vehicle length
         overlapTraveltime = MIN2(overlapTraveltime, (myLaneLength + vehLengthSum / sampleSeconds) * sampleSeconds / travelledDistance);
+    } else if (printEmptyDefaults) {
+        overlapTraveltime = defaultTravelTime;
     }
-    dev.writeOptionalAttr(SUMO_ATTR_OVERLAPTRAVELTIME, overlapTraveltime, attributeMask, !haveSamples || numVehicles > 0);
-    dev.writeOptionalAttr(SUMO_ATTR_DENSITY, density, attributeMask, !haveSamples || numVehicles > 0);
-    dev.writeOptionalAttr(SUMO_ATTR_OVERLAPDENSITY, overlapDensity, attributeMask, sampleSeconds == 0);
-    dev.writeOptionalAttr(SUMO_ATTR_LANEDENSITY, laneDensity, attributeMask, !haveSamples || numVehicles > 0);
-    dev.writeOptionalAttr(SUMO_ATTR_OCCUPANCY, occupancy, attributeMask, !haveSamples || numVehicles > 0);
-    dev.writeOptionalAttr(SUMO_ATTR_WAITINGTIME, waitSeconds, attributeMask, !haveSamples);
-    dev.writeOptionalAttr(SUMO_ATTR_TIMELOSS, timeLoss, attributeMask, !haveSamples);
+    dev.writeOptionalAttr(SUMO_ATTR_OVERLAPTRAVELTIME, overlapTraveltime, attributeMask, !writeUntrackedMetrics);
+    dev.writeOptionalAttr(SUMO_ATTR_DENSITY, density, attributeMask, !writeUntrackedMetrics);
+    dev.writeOptionalAttr(SUMO_ATTR_OVERLAPDENSITY, overlapDensity, attributeMask, empty && !printEmptyDefaults);
+    dev.writeOptionalAttr(SUMO_ATTR_LANEDENSITY, laneDensity, attributeMask, !writeUntrackedMetrics);
+    dev.writeOptionalAttr(SUMO_ATTR_OCCUPANCY, occupancy, attributeMask, !writeUntrackedMetrics);
+    dev.writeOptionalAttr(SUMO_ATTR_WAITINGTIME, waitSeconds, attributeMask, !haveSamples && !printEmptyDefaults);
+    dev.writeOptionalAttr(SUMO_ATTR_TIMELOSS, timeLoss, attributeMask, !haveSamples && !printEmptyDefaults);
     double speed = 0.;
     double frontSpeed = 0.;
     if (haveSamples) {
@@ -363,7 +368,7 @@ MSMeanData_Net::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoXMLAttr
     dev.writeOptionalAttr(SUMO_ATTR_LANECHANGEDTO, nVehLaneChangeTo, attributeMask);
     dev.writeOptionalAttr(SUMO_ATTR_VAPORIZED, nVehVaporized, attributeMask, nVehVaporized == 0);
     dev.writeOptionalAttr(SUMO_ATTR_TELEPORTED, nVehTeleported, attributeMask, nVehTeleported == 0);
-    dev.writeOptionalAttr(SUMO_ATTR_FLOW, density * frontSpeed * 3.6, attributeMask, !haveSamples || numVehicles == 0);
+    dev.writeOptionalAttr(SUMO_ATTR_FLOW, density * frontSpeed * 3.6, attributeMask, !printEmptyDefaults && (!haveSamples || numVehicles == 0));
     dev.writeOptionalAttr(SUMO_ATTR_DISTANCE, frontTravelledDistance, attributeMask);
 }
 

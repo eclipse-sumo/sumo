@@ -508,6 +508,11 @@ private:
     MSMeanData::MeanDataValues* createValuesSubData(MSLane* const lane, const double length, const bool doAdd) const;
 
 protected:
+    /// @brief Whether to fill applicable metrics in records without samples.
+    bool writesEmptyMetricDefaults() const {
+        return myPrintDefaults && !myPrintModified;
+    }
+
     /// @brief the minimum sample seconds
     const double myMinSamples;
 
