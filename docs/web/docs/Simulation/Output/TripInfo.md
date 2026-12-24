@@ -151,9 +151,9 @@ If the simulation contains persons or containers, the following elements
 will be added to the output:
 
 ```xml
-<personinfo id="person0" depart="0.00">
- <walk depart="0.00" arrival="47.00" arrivalPos="55.00"/>
- <ride waitingTime="74.00" vehicle="train0" depart="121.00" arrival="140.00" arrivalPos="92.00"/>
+<personinfo id="person0" depart="0.00" routeLength="205.00" modes="public walk">
+ <walk depart="0.00" arrival="47.00" arrivalPos="55.00" routeLength="55.00"/>
+ <ride waitingTime="74.00" vehicle="train0" depart="121.00" arrival="140.00" arrivalPos="92.00" routeLength="150.00"/>
  <stop duration="20.00" arrival="160.00" arrivalPos="45.00" actType="singing"/>
 </personinfo>
 ```
@@ -174,6 +174,10 @@ The `<personinfo>` / `<containerinfo>` attributes have the following meaning:
 | ------ | -------------------- | ---------------------------------------------------------- |
 | `id`     | (vehicle) id         | The name of the person / container described by this entry |
 | `depart` | (simulation) seconds | The departure time                                         |
+| `routeLength` | m | For persons, the sum of the walking, access, and riding stage distances. The value is `-1` if a stage distance is unavailable. |
+| `modes` | list of strings | For persons, the distinct modes used so far, separated by spaces. |
+
+Walking and access stages use `walk`. Rides use `bicycle` for bicycles and `taxi` for taxis. A ride on any other vehicle with a line uses `public`. Other rides use `car`. The modes list may be empty. When restoring a simulation state saved by an older version, the modes list may omit completed rides whose vehicle mode was unavailable in the snapshot.
 
 The attributes within the stages have the following meaning:
 

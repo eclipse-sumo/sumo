@@ -137,22 +137,22 @@
     </vehicle>
     <transportables type="person" state="6 6 0 0 0 0 0 0 0">
         <person id="p0.0" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="1.010400" state="192 1 0 0 -1 1 50017 trip_0 1317.6">
-            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="1317.600000" vehicle="trip_0" started="50.017" ended="-1"/>
+            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="1317.600000" modes="taxi" vehicle="trip_0" started="50.017" ended="-1"/>
         </person>
         <person id="p0.1" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="1.082700" state="192 1 0 0 -1 1 50017 trip_0 1317.6">
-            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="1317.600000" vehicle="trip_0" started="50.017" ended="-1"/>
+            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="1317.600000" modes="taxi" vehicle="trip_0" started="50.017" ended="-1"/>
         </person>
         <person id="p0.2" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="1.030300" state="192 1 0 0 -1 1 50017 trip_0 1317.6">
-            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="1317.600000" vehicle="trip_0" started="50.017" ended="-1"/>
+            <ride from="C1C2" to="B0C0" lines="taxi" routeLength="1317.600000" modes="taxi" vehicle="trip_0" started="50.017" ended="-1"/>
         </person>
         <person id="p1.0" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="0.831000" state="192 1 0 0 -1 1 52641 trip_1 1317.6">
-            <ride from="C1C2" to="A0B0" lines="taxi" routeLength="1317.600000" vehicle="trip_1" started="52.641" ended="-1"/>
+            <ride from="C1C2" to="A0B0" lines="taxi" routeLength="1317.600000" modes="taxi" vehicle="trip_1" started="52.641" ended="-1"/>
         </person>
         <person id="p1.1" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="1.045800" state="192 1 0 0 -1 1 52641 trip_1 1317.6">
-            <ride from="C1C2" to="A0B0" lines="taxi" routeLength="1317.600000" vehicle="trip_1" started="52.641" ended="-1"/>
+            <ride from="C1C2" to="A0B0" lines="taxi" routeLength="1317.600000" modes="taxi" vehicle="trip_1" started="52.641" ended="-1"/>
         </person>
         <person id="p1.2" type="DEFAULT_PEDTYPE" depart="0.000" speedFactor="0.886000" state="192 1 0 0 -1 1 52641 trip_1 1317.6">
-            <ride from="C1C2" to="A0B0" lines="taxi" routeLength="1317.600000" vehicle="trip_1" started="52.641" ended="-1"/>
+            <ride from="C1C2" to="A0B0" lines="taxi" routeLength="1317.600000" modes="taxi" vehicle="trip_1" started="52.641" ended="-1"/>
         </person>
     </transportables>
     <segment id=":B0_6:0">

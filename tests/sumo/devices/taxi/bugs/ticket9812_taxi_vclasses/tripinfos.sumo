@@ -35,7 +35,7 @@
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="p_0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="182.00" waitingTime="53.00" timeLoss="26.69" traveltime="129.00">
+    <personinfo id="p_0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="182.00" waitingTime="53.00" timeLoss="26.69" traveltime="129.00" routeLength="486.92" modes="taxi">
         <stop duration="0.00" arrival="0.00" arrivalPos="50.87" actType="waiting"/>
         <ride waitingTime="53.00" vehicle="t_0" depart="53.00" arrival="182.00" arrivalPos="43.68" duration="129.00" routeLength="486.91" timeLoss="26.69"/>
     </personinfo>

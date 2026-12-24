@@ -101,6 +101,11 @@ public:
     /// @brief get travel distance in this stage
     double getDistance() const;
 
+    /// @brief Whether tripinfo has a distance for this ride.
+    bool hasTripInfoDistance() const {
+        return myArrived >= 0 || myVehicle != nullptr;
+    }
+
     /// @brief return (brief) string representation of the current stage
     std::string getStageDescription(const bool isPerson) const;
 
@@ -148,6 +153,15 @@ public:
     void setVehicle(SUMOVehicle* v);
     void setVehicleID(const std::string vehID) {
         myVehicleID = vehID;
+    }
+
+    /// @brief Return the mode used for person tripinfo
+    const std::string& getTripInfoMode() const {
+        return myTripInfoMode;
+    }
+
+    void setTripInfoMode(const std::string& mode) {
+        myTripInfoMode = mode;
     }
 
     /// @brief marks arrival time and records driven distance
@@ -226,6 +240,7 @@ protected:
     std::string myVehicleID;
     std::string myVehicleLine;
     std::string myVehicleType;
+    std::string myTripInfoMode;
 
     SUMOVehicleClass myVehicleVClass;
     double myVehicleDistance;

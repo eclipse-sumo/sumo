@@ -393,14 +393,14 @@ MSStageDriving::tripInfoOutput(OutputDevice& os, const MSTransportable* const tr
     os.writeAttr("arrivalPos", myArrived >= 0 ? toString(getArrivalPos()) : "-1");
     os.writeAttr("duration", myArrived >= 0 ? time2string(duration) :
                  (myDeparted >= 0 ? time2string(now - myDeparted) : "-1"));
-    os.writeAttr(SUMO_ATTR_ROUTELENGTH, myArrived >= 0 || myVehicle != nullptr ? toString(getDistance()) : "-1");
+    os.writeAttr(SUMO_ATTR_ROUTELENGTH, hasTripInfoDistance() ? toString(getDistance()) : "-1");
     os.writeAttr("timeLoss", myArrived >= 0 ? time2string(getTimeLoss(transportable)) : "-1");
     os.closeTag();
 }
 
 
 void
-MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool /*saveState*/) const {
+MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool withRouteLength, const MSStage* const previous, const bool withTiming, const bool saveState) const {
     os.openTag(isPerson ? SUMO_TAG_RIDE : SUMO_TAG_TRANSPORT);
     if (getFromEdge() != nullptr) {
         os.writeAttr(SUMO_ATTR_FROM, getFromEdge()->getID());
@@ -429,6 +429,9 @@ MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool wi
     }
     if (withRouteLength) {
         os.writeAttr("routeLength", myVehicleDistance);
+    }
+    if (saveState && isPerson && !myTripInfoMode.empty()) {
+        os.writeAttr(SUMO_ATTR_MODES, myTripInfoMode);
     }
     if (withTiming) {
         os.writeAttr("vehicle", myVehicleID.empty() ? "NULL" : myVehicleID);
@@ -565,6 +568,13 @@ MSStageDriving::setVehicle(SUMOVehicle* v) {
         myVehicleLine = v->getParameter().line;
         myVehicleType = v->getVehicleType().getID();
         myVehicleVClass = v->getVClass();
+        if (myVehicleVClass == SVC_TAXI || v->getDevice(typeid(MSDevice_Taxi)) != nullptr) {
+            myTripInfoMode = "taxi";
+        } else if (myVehicleVClass == SVC_BICYCLE) {
+            myTripInfoMode = "bicycle";
+        } else {
+            myTripInfoMode = myVehicleLine.empty() ? "car" : "public";
+        }
         if (myVehicle->hasDeparted()) {
             myVehicleDistance = myVehicle->getOdometer();
             myTimeLoss = myVehicle->getTimeLoss();

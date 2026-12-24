@@ -45,11 +45,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <personinfo id="1" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="526.00" waitingTime="115.00" timeLoss="27.67" traveltime="411.00">
+    <personinfo id="1" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="526.00" waitingTime="115.00" timeLoss="27.67" traveltime="411.00" routeLength="1153.88" modes="taxi walk">
         <walk depart="0.00" departPos="0.00" arrival="166.00" arrivalPos="92.23" duration="166.00" routeLength="208.26" timeLoss="16.06" maxSpeed="1.39" waitingTime="0.00"/>
         <ride waitingTime="115.00" vehicle="bikeA" depart="281.00" arrival="526.00" arrivalPos="142.80" duration="245.00" routeLength="945.62" timeLoss="11.61"/>
     </personinfo>
-    <personinfo id="0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="709.00" waitingTime="145.00" timeLoss="48.44" traveltime="564.00">
+    <personinfo id="0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="709.00" waitingTime="145.00" timeLoss="48.44" traveltime="564.00" routeLength="1338.30" modes="taxi walk">
         <walk depart="0.00" departPos="0.00" arrival="316.00" arrivalPos="92.23" duration="316.00" routeLength="392.72" timeLoss="33.25" maxSpeed="1.39" waitingTime="0.00"/>
         <ride waitingTime="145.00" vehicle="bikeB" depart="461.00" arrival="709.00" arrivalPos="142.80" duration="248.00" routeLength="945.59" timeLoss="15.19"/>
     </personinfo>

@@ -36,7 +36,7 @@
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <tripinfo id="ego" depart="0.00" departLane="A0A1_0" departPos="0.00" departSpeed="13.03" departDelay="0.00" arrival="166.00" arrivalLane="D2D3_0" arrivalPos="92.10" arrivalSpeed="13.03" duration="166.00" routeLength="589.96" waitingTime="0.00" waitingCount="0" stopTime="120.00" timeLoss="120.00" rerouteNo="1" devices="tripinfo_ego routing_ego" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized=""/>
-    <personinfo id="rider" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="175.00" waitingTime="167.54" timeLoss="0.00" traveltime="7.46">
+    <personinfo id="rider" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="175.00" waitingTime="167.54" timeLoss="0.00" traveltime="7.46" routeLength="181.20" modes="car">
         <stop duration="0.00" arrival="0.00" arrivalPos="51.95" actType="waiting"/>
         <ride waitingTime="167.54" vehicle="alternative" depart="167.54" arrival="175.00" arrivalPos="0.00" duration="7.46" routeLength="181.20" timeLoss="0.00"/>
     </personinfo>

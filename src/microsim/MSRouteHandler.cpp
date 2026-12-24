@@ -1269,6 +1269,7 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
         stage->setEnded(attrs.getOptSUMOTimeReporting(SUMO_ATTR_ENDED, nullptr, ok, -1));
         stage->setVehicleID(attrs.getOpt<std::string>(SUMO_ATTR_VEHICLE, nullptr, ok, ""));
         stage->setVehicleDistance(attrs.getOpt<double>(SUMO_ATTR_ROUTELENGTH, nullptr, ok, -1));
+        stage->setTripInfoMode(attrs.getOpt<std::string>(SUMO_ATTR_MODES, nullptr, ok, ""));
         myActiveTransportablePlan->push_back(stage);
         myParamStack.push_back(stage);
     } catch (ProcessError&) {
