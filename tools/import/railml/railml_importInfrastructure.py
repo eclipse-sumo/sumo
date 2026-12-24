@@ -51,6 +51,7 @@ STOP_OCPS = ['station', 'stoppingPoint', 'depot', 'siding']
 TrackEdge = compound_object("edge", ("id", "from", "to", "shape", "type", "routingType", "name",
                                      "distance", "length", "speed"))
 JumpEdge = compound_object("edge", ("id", "from", "to", "type", "length", "width", "speed"))
+MacroEdge = compound_object("edge", ("id", "from", "to", "type", "speed", "length"))
 CrossingEdge = compound_object("edge", ("id", "from", "to", "allow", "spreadType", "width"))
 PlatformEdge = compound_object("edge", ("id", "from", "to", "allow", "shape", "name", "length"))
 TrackSplit = compound_object("split", ("id", "pos", "idAfter", "type", "speed", "distance", "name"))
@@ -197,11 +198,11 @@ def getEPSGCode(value):
     return codes[-1] if codes else None
 
 
-def applyTrackCRS(track, defaults):
+def applyTrackCRS(track, defaults, warn=True):
     refs = {ref.ref for group in (track.infraAttrGroupRefs or []) for ref in (group.infraAttrGroupRef or [])}
     refs.add(track.infraAttrGroupRef)
     codes = {defaults[ref] for ref in refs if ref in defaults}
-    if len(codes) > 1:
+    if warn and len(codes) > 1:
         print("Warning: Conflicting default coordinate systems on track '%s'." % track.id, file=sys.stderr)
     if len(codes) != 1:
         return
@@ -578,7 +579,7 @@ def computeNodePositions(options, trackOffsets):
     return nodePositions
 
 
-def parseOCPs(options):
+def parseOCPs(options, geographicOCPs=None):
     ocps = dict()  # id -> (code, name, type, parent)
     ocpTracks = dict()  # id -> referenced track IDs
     stops = set()
@@ -595,6 +596,8 @@ def parseOCPs(options):
             if ocpType is None and ocp.id in stops:
                 ocpType = 'stoppingPoint'
             ocps[ocp.id] = (ocp.code, ocp.attr_name, ocpType, ocp.parentOcpRef)
+            if geographicOCPs is not None and ocp.geoCoord:
+                geographicOCPs[ocp.id] = getLonLat(ocp.geoCoord[0])
             ocpTracks[ocp.id] = {ref.ref for equipment in (ocp.propEquipment or [])
                                  for ref in (equipment.trackRef or []) if ref.ref}
     return ocps, ocpTracks
@@ -629,7 +632,13 @@ def getCategorySpeed(options, categorySpeeds):
     return categorySpeeds.get(options.trainCategory)
 
 
-def parseConnections(options):
+def getGeoMappings(track):
+    if track.trackElements and track.trackElements[0].geoMappings:
+        return track.trackElements[0].geoMappings[0].geoMapping or []
+    return []
+
+
+def parseConnections(options, macroLocations=None, coordinateSystems=None):
     if options.verbose:
         sys.stdout.write("Parsing connections")
 
@@ -665,14 +674,28 @@ def parseConnections(options):
         return RIGHT
 
     for infile in options.infile:
+        defaultCRS = coordinateSystems.get(infile) if macroLocations is not None and coordinateSystems else None
         for track in parseTracks(infile, options):
             trackBegin = track.trackTopology[0].trackBegin[0]
             trackEnd = track.trackTopology[0].trackEnd[0]
 
+            if defaultCRS and (trackBegin.macroscopicNode or trackEnd.macroscopicNode):
+                # Macro station coordinates must use the same CRS as the later track geometry pass.
+                applyTrackCRS(track, defaultCRS, warn=False)
             prio = 1 if track.type == "mainTrack" else 0
             node2prio[trackBegin.id] = prio
             node2prio[trackEnd.id] = prio
             for terminal in [trackBegin, trackEnd]:
+                if macroLocations is not None and terminal.macroscopicNode:
+                    mappings = getGeoMappings(track)
+                    if terminal.geoCoord:
+                        geo = terminal.geoCoord
+                    elif mappings:
+                        geo = mappings[0 if terminal == trackBegin else -1].geoCoord
+                    else:
+                        geo = None
+                    if geo:
+                        macroLocations[terminal.macroscopicNode[0].ocpRef].append(getLonLat(geo[0]))
                 if terminal.connection:
                     c = terminal.connection[0]
                     cons.append((terminal.id, c.id, c.ref))
@@ -1679,6 +1702,86 @@ def resolveInheritedSpeeds(trackSpeeds, con2End, conRefs, endTerminalCon, switch
                     element.speed = formatSpeed(speed)
 
 
+def addMacroHubs(options, groups, ocps, stopOCPs, usedNodes, allSplits, origTrack,
+                 incomingEdges, outgoingEdges, edges, fcon, fstp, useGeo):
+    """Connect macro terminals through directed rail edges without changing their track geometry."""
+    if not groups:
+        return set()
+    usedEdgeIDs = set(origTrack)
+    usedNodeIDs = set(usedNodes) | set(allSplits)
+    hubNodes = set()
+    usedCoords = {tuple(coord) for coord in usedNodes.values()}
+
+    def nextID(used, base):
+        result = base
+        suffix = 2
+        while result in used:
+            result = "%s_%s" % (base, suffix)
+            suffix += 1
+        used.add(result)
+        return result
+
+    def addEdge(base, start, end, length):
+        edge = nextID(usedEdgeIDs, base)
+        edges.append(MacroEdge((edge, start, end, "railml.macro", 1000, length)))
+        return edge
+
+    def connect(source, target):
+        fcon.write('    <connection from=%s to=%s fromLane="0" toLane="0"/>\n'
+                   % (quoteattr(source), quoteattr(target)))
+
+    for ocpRef, members in groups.items():
+        inputs = [node for node, flow in members if flow != "out" and incomingEdges[node]]
+        outputs = [node for node, flow in members if flow != "in" and outgoingEdges[node]]
+        if not inputs and not outputs:
+            continue
+
+        prefix = "railml_macro_" + ocpRef
+        entry = nextID(usedNodeIDs, prefix + "_entry")
+        exit = nextID(usedNodeIDs, prefix + "_exit")
+        points = [usedNodes[node] for node, _ in members]
+        x = sum(coord[0] for coord in points) / len(points)
+        y = sum(coord[1] for coord in points) / len(points)
+        heights = [coord[2] for coord in points if len(coord) == 3]
+        elevation = (sum(heights) / len(heights),) if heights else ()
+        step = 0.00004 if useGeo else 4.
+        for node, side in ((entry, -1), (exit, 1)):
+            coord = (x + side * step, y, *elevation)
+            while coord in usedCoords:
+                coord = (coord[0] + side * step, y, *elevation)
+            usedNodes[node] = coord
+            usedCoords.add(coord)
+            hubNodes.add(node)
+
+        code, name, ocpType, parentOcp = ocps.get(ocpRef, (None, None, None, None))
+        createStop = ocpRef not in stopOCPs and (ocpType in ('station', 'stoppingPoint')
+                                                 or (options.waypoints and ocpType == 'blockPost'))
+        length = max(0.01, options.stopLength) if createStop else 0.01
+        through = addEdge(prefix, entry, exit, length)
+        for node in inputs:
+            spoke = addEdge(prefix + "_from_" + node, node, entry, 0.01)
+            for edge in incomingEdges[node]:
+                connect(edge, spoke)
+            connect(spoke, through)
+        for node in outputs:
+            spoke = addEdge(prefix + "_to_" + node, exit, node, 0.01)
+            connect(through, spoke)
+            for edge in outgoingEdges[node]:
+                connect(spoke, edge)
+
+        if createStop:
+            stop = ('    <trainStop id=%s lane=%s startPos="0" endPos="%s" name=%s friendlyPos="true"'
+                    % (quoteattr(through + "@" + ocpRef), quoteattr(through + "_0"),
+                       length, quoteattr(code or name or ocpRef)))
+            if parentOcp:
+                fstp.write(stop + '>\n')
+                writeParam(fstp, 'parentOcpRef', parentOcp)
+                fstp.write('    </trainStop>\n')
+            else:
+                fstp.write(stop + '/>\n')
+    return hubNodes
+
+
 def getStopPositions(options, track, direction, endPos):
     shift = options.stopLength
     if track.ocsElements and track.ocsElements[0].stopPosts and track.ocsElements[0].stopPosts[0].stopPost:
@@ -1746,14 +1849,19 @@ def writeOcpTAZs(options, ocps, ocpTracks, trackEdges):
 
 def main(options):
 
-    ocps, ocpTracks = parseOCPs(options)
+    useGeo = not options.noGeo and hasGeoData(options)
+    macroLocations = defaultdict(list) if useGeo else None
+    geographicOCPs = {} if useGeo else None
+    ocps, ocpTracks = parseOCPs(options, geographicOCPs)
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
     options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
-     crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)
+     crossingThrough, doubleCrossings, crossingCons) = parseConnections(options, macroLocations, coordinateSystems)
     elementNames = parseElementNames(options)
 
-    useGeo = not options.noGeo and hasGeoData(options)
+    if useGeo:
+        for ocpRef, locations in macroLocations.items():
+            geographicOCPs.setdefault(ocpRef, tuple(sum(axis) / len(axis) for axis in zip(*locations)))
     vis = None
     if useGeo:
         trackOffsets = defaultdict(lambda: (0, 0, 1))
@@ -1795,6 +1903,8 @@ def main(options):
         incomingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         outgoingEdges = defaultdict(list)  # nodeID -> [edgeID, ...]
         origTrack = dict()  # edgeID -> trackID
+        macroTerminals = defaultdict(list)  # ocpRef -> [(node ID, flow direction)]
+        stopOCPs = set()
         trackEdges = defaultdict(set)  # trackID -> split edge IDs
         trackEnds = dict()  # (trackID, "begin" | "end") -> (nodeID, edge arriving at the node, edge leaving the node)
         detectors = []
@@ -1813,6 +1923,17 @@ def main(options):
                 if options.verbose:
                     print("Parsing track %s" % track.id)
 
+                trackOffset = trackOffsets[track.id]
+                topology = track.trackTopology[0]
+                trackBegin = topology.trackBegin[0]
+                trackEnd = topology.trackEnd[0]
+                beginMacro = trackBegin.macroscopicNode[0] if trackBegin.macroscopicNode else None
+                endMacro = trackEnd.macroscopicNode[0] if trackEnd.macroscopicNode else None
+                beginFlow = beginMacro.flowDirection if beginMacro else None
+                endFlow = endMacro.flowDirection if endMacro else None
+                macroStation = (beginMacro.ocpRef if beginMacro and endMacro and beginMacro.ocpRef == endMacro.ocpRef
+                                else None)
+
                 mainDir = track.mainDir
                 preferred, unknown, unpreferred = options.routingTypes
                 if mainDir == 'both':
@@ -1826,7 +1947,15 @@ def main(options):
                     mainDir = 'none'
                 elif mainDir == 'both':
                     mainDir = 'none'
-                elif mainDir not in ('up', 'down', 'none'):
+                elif beginMacro or endMacro:
+                    if mainDir == 'unknown':
+                        mainDir = None
+                    if mainDir is None:
+                        up = beginFlow != 'in' and endFlow != 'out'
+                        down = beginFlow != 'out' and endFlow != 'in'
+                        if up != down:
+                            mainDir = 'up' if up else 'down'
+                if mainDir not in ('up', 'down', 'none'):
                     if mainDir is not None:
                         print("Warning: Unknown mainDir '%s' for track '%s', using '%s'." % (
                             mainDir, track.id, options.dirUnknown), file=sys.stderr)
@@ -1834,10 +1963,6 @@ def main(options):
                 writeUp = mainDir == 'up' or mainDir == 'none'
                 writeDown = mainDir == 'down' or mainDir == 'none'
 
-                trackOffset = trackOffsets[track.id]
-                topology = track.trackTopology[0]
-                trackBegin = topology.trackBegin[0]
-                trackEnd = topology.trackEnd[0]
                 mileageChanges = getMileageChanges(topology)
                 if mileageChanges:
                     forwardAnchors, backwardAnchors, mileageSigns = getMileageAnchors(
@@ -1847,8 +1972,6 @@ def main(options):
                 startOffset = float(trackBegin.pos)
                 endOffset = float(trackEnd.pos)
                 length = endOffset - startOffset
-                track.length = length
-                minLength = min(length, minLength)
                 kilometrageSign = 1
                 if not useGeo and vis is None:
                     for elem in [trackBegin, trackEnd]:
@@ -1877,11 +2000,20 @@ def main(options):
                 shape = []  # edge shape
                 posCoords = []  # reference point for computing orthogonal shapes (roads & rivers)
                 if useGeo:
-                    geoMappings = track.trackElements[0].geoMappings[0].geoMapping
+                    geoMappings = [mapping for mapping in getGeoMappings(track) if mapping.geoCoord]
                     for geoMapping in geoMappings:
                         lonLat = getCoordinate(geoMapping, options.scale, useGeo, trackOffset)
                         posCoords.append((float(geoMapping.pos), lonLat))
                     shape = getGeoTrackShape(track, posCoords, geoMappings)
+                    if not shape and (beginMacro or endMacro):
+                        for terminal, macro in ((trackBegin, beginMacro), (trackEnd, endMacro)):
+                            lonLat = getCoordinate(terminal, options.scale, True, trackOffset)
+                            if lonLat is None and macro:
+                                lonLat = geographicOCPs.get(macro.ocpRef)
+                            if lonLat is not None:
+                                posCoords.append((float(terminal.pos), lonLat))
+                        if len(posCoords) > 1:
+                            shape = [coord for _, coord in posCoords]
                     posCoords.sort()
                 elif vis is not None:
                     for te in getAllElements(track):
@@ -1904,6 +2036,16 @@ def main(options):
                         xy = getCoordinate(elem, options.scale, useGeo, trackOffset)
                         shape.append(xy)
                         posCoords.append((float(elem.pos), xy))
+                syntheticLength = length == 0 and (beginMacro or endMacro)
+                if syntheticLength and shape:
+                    length = max(0.01, options.stopLength) if macroStation else 0.01
+                    if shape[-1] == shape[0]:
+                        coord = shape[0]
+                        shape = [coord, (coord[0] + (0.00001 if useGeo else 1.), *coord[1:])]
+                        if not useGeo and vis is None:
+                            nodePositions[trackEnd.id] = shape[-1]
+                track.length = length
+                minLength = min(length, minLength)
                 if not shape or (len(shape) == 1 and shape[0][:2] == (0, 0)):
                     print("Ignoring track %s with invalid shape in file %s." %
                           (track.id, infile), file=sys.stderr)
@@ -1947,6 +2089,9 @@ def main(options):
                     usedNodes[fromNode] = shape[0]
                 if toNode not in usedNodes or toNode == trackEnd.id:
                     usedNodes[toNode] = shape[-1]
+                for macro, node in ((beginMacro, fromNode), (endMacro, toNode)):
+                    if macro and macro.ocpRef:
+                        macroTerminals[macro.ocpRef].append((node, macro.flowDirection))
 
                 for terminal, nodeID in ((trackBegin, fromNode), (trackEnd, toNode)):
                     setNodeName(nodeID, elementNames.get(terminal.id), 0)
@@ -2200,12 +2345,18 @@ def main(options):
                                     stopSign = mileageSigns[max(p for p in mileageSigns if p <= endPos + startOffset)]
                                 stopID = "%s@%s" % (track.id, crossSection.ocpRef)
                                 if writeUp:
-                                    stopPos = getStopPositions(options, track, "up", endPos)
+                                    stopPos = length if syntheticLength else getStopPositions(
+                                        options, track, "up", endPos)
                                     trainStops.append((stopID, track.id, stopPos, stopSign))
                                 if writeDown:
-                                    stopPos = getStopPositions(options, track, "down", endPos)
+                                    stopPos = length if syntheticLength else getStopPositions(
+                                        options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
                                                        -stopSign))
+                                if macroStation == crossSection.ocpRef and (
+                                        (writeUp and beginFlow != 'in' and endFlow != 'out')
+                                        or (writeDown and endFlow != 'in' and beginFlow != 'out')):
+                                    stopOCPs.add(macroStation)
                                 # block posts get a different color than regular stops
                                 stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
                                 for stopID, edge, endPos, kmSign in trainStops:
@@ -2265,6 +2416,8 @@ def main(options):
                         if componentID in vis:
                             usedNodes[nodeID] = vis[componentID]
                             break
+        hubNodes = addMacroHubs(options, macroTerminals, ocps, stopOCPs, usedNodes, allSplits, origTrack,
+                                incomingEdges, outgoingEdges, edges, fcon, fstp, useGeo)
         jumpNodes = set()
         for edgeID, fromNode, toNode in jumps:
             jumpNodes.add(fromNode)
@@ -2279,6 +2432,8 @@ def main(options):
             if nodeID in jumpNodes:
                 # avoid strange junction shapes when attaching to jump edges at arbitrary angle
                 shape = ' shape="%s %s"' % (writeCoord(coord), writeCoord(coord))
+            if nodeID in hubNodes:
+                shape += ' type="unregulated"'
             name = ' name=%s' % quoteattr(nodeNames[nodeID]) if nodeID in nodeNames else ''
             fnod.write('    <node id="%s" x="%.9g" y="%.9g"%s%s/>\n' % (nodeID, coord[0], coord[1], shape, name))
 
@@ -2342,6 +2497,12 @@ def main(options):
 
     if options.bidi:
         args += ["--railway.topology.all-bidi"]
+        if hubNodes:
+            # Explicit macro flows still apply when the original tracks are bidirectional.
+            trackIDs = options.basename + ".bidi.txt"
+            with sumolib.openz(trackIDs, 'w') as f:
+                f.write("\n".join(origTrack) + "\n")
+            args += ["--railway.topology.all-bidi.input-file", trackIDs]
 
     if useGeo:
         args += ["--proj.utm"]
