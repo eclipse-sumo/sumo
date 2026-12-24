@@ -6,3 +6,6 @@ radius
 
 # testing proper route cleanup
 cleanup
+
+# visit the first waypoint of a rerouted walk
+first_waypoint
