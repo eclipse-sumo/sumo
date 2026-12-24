@@ -712,6 +712,10 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
             setSegment(nullptr, 0);
             assert(myEventTime != SUMOTime_MIN);
             MSGlobals::gMesoNet->addLeaderCar(this, nullptr, true);
+            // MELoop::teleportVehicle registered the reminders of the edge being
+            // teleported across (entry was already notified before saving),
+            // same as MESegment::loadState does for vehicles on a segment
+            MSGlobals::gMesoNet->getSegmentForEdge(**myCurrEdge)->addReminders(this);
         }
         // see MSBaseVehicle constructor
         if (myParameter->wasSet(VEHPARS_FORCE_REROUTE)) {

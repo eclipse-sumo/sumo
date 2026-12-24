@@ -501,6 +501,9 @@ MSFrame::fillOptions() {
     oc.doRegister("insertion-checks", new Option_String("all"));
     oc.addDescription("insertion-checks", "Processing", TL("Override default value for vehicle attribute insertionChecks"));
 
+    oc.doRegister("lower-departspeed", new Option_Bool(false));
+    oc.addDescription("lower-departspeed", "Processing", TL("Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links)"));
+
     oc.doRegister("random-depart-offset", new Option_String("0", "TIME"));
     oc.addDescription("random-depart-offset", "Processing", TL("Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME]"));
 
@@ -1205,6 +1208,7 @@ MSFrame::setMSGlobals(OptionsCont& oc) {
     MSGlobals::gCheck4Accidents = !oc.getBool("ignore-accidents");
     MSGlobals::gCheckRoutes = !oc.getBool("ignore-route-errors");
     MSGlobals::gEmergencyInsert = oc.getBool("emergency-insert");
+    MSGlobals::gLowerDepartSpeed = oc.getBool("lower-departspeed");
     MSGlobals::gWeightsSeparateTurns = oc.getFloat("weights.separate-turns");
     MSGlobals::gStartupWaitThreshold = string2time(oc.getString("startup-wait-threshold"));
     MSGlobals::gLaneChangeDuration = string2time(oc.getString("lanechange.duration"));
