@@ -29,6 +29,7 @@ extendFringe_split
 
 # bridge disconnect with jumps
 disconnected_route
+disconnected_prefix
 
 # test more route types
 share_taxi_minibus

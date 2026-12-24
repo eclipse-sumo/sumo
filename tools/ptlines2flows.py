@@ -258,6 +258,17 @@ def createTrips(options):
                         if options.verbose:
                             print(("Cannot extend route before first stop for line '%s' " +
                                    "(stop edge %s not in route)") % (line.id, firstStop))
+                    else:
+                        nextEdge = net.getEdge(firstStop)
+                        for e in reversed(edges[:edges.index(firstStop)]):
+                            edge = net.getEdge(e)
+                            if not edge.getConnections(nextEdge):
+                                fromEdge = nextEdge.getID()
+                                if options.verbose:
+                                    print("Extending from route split between %s and %s" % (
+                                        edge.getID(), nextEdge.getID()))
+                                break
+                            nextEdge = edge
                     if lastStop not in edges:
                         toEdge = lastStop
                         if options.verbose:

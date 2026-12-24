@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-23 14:23:14.596833 by $Id: ptlines2flows.py v1_3_1+0313-ccb31df3eb jakob.erdmann@dlr.de 2019-09-02 13:26:32 +0200 $ v1_22_0+1663-d2026fbddb0
+<!-- generated on 2026-12-12 18:17:19.852269 by Eclipse SUMO $Id: ptlines2flows.py v1_3_1+0313-ccb31df3eb jakob.erdmann@dlr.de 2019-09-02 13:26:32 +0200 $ v1_29_0+0310-3505072be373
 <configuration>
     <net-file value="net.net.xml.gz"/>
     <ptlines-file value="ptlines.xml"/>
@@ -30,7 +30,7 @@
         <stop busStop="9214990840" duration="30"/>  <!-- Landfliegerstraße -->
         <stop busStop="370884692" duration="30"/>  <!-- Bahnhofstraße/Lindenstraße -->
     </trip>
-    <trip id="1_tram_61:1" type="tram" depart="0" departLane="best" from="1309359433" to="288073814">
+    <trip id="1_tram_61:1" type="tram" depart="0" departLane="best" from="175925600#0" to="288073814">
         <stop busStop="370884692" duration="30"/>  <!-- Bahnhofstraße/Lindenstraße -->
     </trip>
 </routes>
