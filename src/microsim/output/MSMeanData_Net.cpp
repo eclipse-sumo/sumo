@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
 #endif
@@ -84,6 +86,7 @@ MSMeanData_Net::MSLaneMeanDataValues::reset(bool) {
     nVehLaneChangeTo = 0;
     sampleSeconds = 0.;
     travelledDistance = 0;
+    mySpeedSquaredDeviations = 0.;
     waitSeconds = 0;
     timeLoss = 0;
     frontSampleSeconds = 0;
@@ -106,8 +109,7 @@ MSMeanData_Net::MSLaneMeanDataValues::addTo(MSMeanData::MeanDataValues& val) con
     v.nVehTeleported += nVehTeleported;
     v.nVehLaneChangeFrom += nVehLaneChangeFrom;
     v.nVehLaneChangeTo += nVehLaneChangeTo;
-    v.sampleSeconds += sampleSeconds;
-    v.travelledDistance += travelledDistance;
+    v.addSpeedSamples(sampleSeconds, travelledDistance, mySpeedSquaredDeviations);
     v.waitSeconds += waitSeconds;
     v.timeLoss += timeLoss;
     v.frontSampleSeconds += frontSampleSeconds;
@@ -122,6 +124,27 @@ MSMeanData_Net::MSLaneMeanDataValues::addTo(MSMeanData::MeanDataValues& val) con
     if (mySubData != nullptr) {
         mySubData->addTo(*val.getSubData());
     }
+}
+
+
+void
+MSMeanData_Net::MSLaneMeanDataValues::addSpeedSamples(double duration, double distance, double squaredDeviations) {
+    if (myParent != nullptr && myParent->isAttributeRequested(SUMO_ATTR_SPEEDSTDDEV)) {
+        mySpeedSquaredDeviations += squaredDeviations;
+        if (duration > 0. && sampleSeconds > 0.) {
+            // Account for the difference between the two means when pooling the samples.
+            const double meanDifference = distance / duration - travelledDistance / sampleSeconds;
+            mySpeedSquaredDeviations += meanDifference * meanDifference * duration * sampleSeconds / (duration + sampleSeconds);
+        }
+    }
+    sampleSeconds += duration;
+    travelledDistance += distance;
+}
+
+
+double
+MSMeanData_Net::MSLaneMeanDataValues::getSpeedStdDev() const {
+    return sampleSeconds > 0. ? std::sqrt(mySpeedSquaredDeviations / sampleSeconds) : 0.;
 }
 
 
@@ -148,8 +171,7 @@ MSMeanData_Net::MSLaneMeanDataValues::notifyMoveInternal(
     if (myParent != nullptr && !myParent->vehicleApplies(veh)) {
         return;
     }
-    sampleSeconds += timeOnLane;
-    travelledDistance += travelledDistanceVehicleOnLane;
+    addSpeedSamples(timeOnLane, travelledDistanceVehicleOnLane);
     vehLengthSum += veh.getVehicleType().getLength() * timeOnLane;
     if (MSGlobals::gUseMesoSim) {
         // For the mesosim case no information on whether the vehicle was occupying
@@ -354,6 +376,9 @@ MSMeanData_Net::MSLaneMeanDataValues::write(OutputDevice& dev, const SumoXMLAttr
         frontSpeed = myLaneLength / defaultTravelTime;
     }
     dev.writeOptionalAttr(SUMO_ATTR_SPEED, speed, attributeMask, !haveSamplesOrDefault);
+    if (attributeMask.test(SUMO_ATTR_SPEEDSTDDEV)) {
+        dev.writeOptionalAttr(SUMO_ATTR_SPEEDSTDDEV, getSpeedStdDev(), !haveSamples);
+    }
     dev.writeOptionalAttr(SUMO_ATTR_SPEEDREL, speedLimit == 0. ? 0. : speed / speedLimit, attributeMask, !haveSamplesOrDefault);
     dev.writeOptionalAttr(SUMO_ATTR_DEPARTED, nVehDeparted, attributeMask);
     dev.writeOptionalAttr(SUMO_ATTR_ARRIVED, nVehArrived, attributeMask);
@@ -394,6 +419,8 @@ MSMeanData_Net::MSLaneMeanDataValues::getAttributeValue(SumoXMLAttr a,
             return timeLoss;
         case SUMO_ATTR_SPEED:
             return travelledDistance / sampleSeconds;
+        case SUMO_ATTR_SPEEDSTDDEV:
+            return getSpeedStdDev();
         case SUMO_ATTR_SPEEDREL:
             return speedLimit == 0. ? 0. : travelledDistance / sampleSeconds / speedLimit;
         case SUMO_ATTR_DEPARTED:
@@ -467,6 +494,9 @@ MSMeanData_Net::getAttributeNames() const {
     result.push_back(toString(SUMO_ATTR_TIMELOSS));
     result.push_back(toString(SUMO_ATTR_SPEED));
     result.push_back(toString(SUMO_ATTR_SPEEDREL));
+    if (isAttributeRequested(SUMO_ATTR_SPEEDSTDDEV)) {
+        result.push_back(toString(SUMO_ATTR_SPEEDSTDDEV));
+    }
     result.push_back(toString(SUMO_ATTR_DEPARTED));
     result.push_back(toString(SUMO_ATTR_ARRIVED));
     result.push_back(toString(SUMO_ATTR_ENTERED));
@@ -492,6 +522,7 @@ MSMeanData_Net::supports(const SumoXMLAttrMask& attributeMask) {
         attributeMask.test(SUMO_ATTR_TIMELOSS) ||
         attributeMask.test(SUMO_ATTR_SPEED) ||
         attributeMask.test(SUMO_ATTR_SPEEDREL) ||
+        attributeMask.test(SUMO_ATTR_SPEEDSTDDEV) ||
         attributeMask.test(SUMO_ATTR_DEPARTED) ||
         attributeMask.test(SUMO_ATTR_ARRIVED) ||
         attributeMask.test(SUMO_ATTR_ENTERED) ||

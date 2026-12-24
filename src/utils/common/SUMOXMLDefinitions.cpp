@@ -686,6 +686,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "flow",                   SUMO_ATTR_FLOW },
     { "personNumber",           SUMO_ATTR_PERSON_NUMBER },
     { "containerNumber",        SUMO_ATTR_CONTAINER_NUMBER },
+    { "speedStdDev",             SUMO_ATTR_SPEEDSTDDEV },
     // Edge
     { "id",                     SUMO_ATTR_ID },
     { "refId",                  SUMO_ATTR_REFID },

@@ -82,3 +82,6 @@ teleporting_across
 
 # two vehicles sampling at 15s with traffic and emissions
 mixed_attrs
+
+# Time-weighted speed standard deviation for edges, lanes, and aggregated output
+speed_stddev

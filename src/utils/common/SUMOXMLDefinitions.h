@@ -777,7 +777,7 @@ enum SumoXMLTag {
     SUMO_TAG_NOTHING,
 };
 
-typedef std::bitset<96> SumoXMLAttrMask;
+typedef std::bitset<97> SumoXMLAttrMask;
 
 /**
  * @enum SumoXMLAttr
@@ -890,6 +890,7 @@ enum SumoXMLAttr {
     SUMO_ATTR_FLOW               = 86,
     SUMO_ATTR_PERSON_NUMBER      = 87,
     SUMO_ATTR_CONTAINER_NUMBER   = 88,
+    SUMO_ATTR_SPEEDSTDDEV        = 89,
 
     /// @}
 
