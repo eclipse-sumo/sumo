@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="A" mainDir="none" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="tbA" pos="0" absPos="0"/>
+          <trackEnd id="teA" pos="2000" absPos="2000"/>
+          <connections>
+            <crossing id="x1" pos="500" absPos="500" type="simpleCrossing">
+              <connection id="cx1" orientation="outgoing" course="straight" passable="false" ref="cx2"/>
+            </crossing>
+            <crossing id="x3" name="Crossing &amp; junction" pos="1000" absPos="1000" type="simpleSwitchCrossing">
+              <connection id="cx3" orientation="outgoing" course="left" ref="cx4"/>
+            </crossing>
+            <switch id="sw1" name="Switch &quot;A&quot;" pos="1500" absPos="1500" trackContinueCourse="straight">
+              <connection id="c1" orientation="outgoing" course="left" ref="c2"/>
+            </switch>
+          </connections>
+        </trackTopology>
+      </track>
+      <track id="X" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tbX" pos="0" absPos="0"/>
+          <trackEnd id="teX" pos="1000" absPos="1000"/>
+          <connections>
+            <crossing id="x2" name="Other track crossing" pos="500" absPos="500" type="simpleCrossing">
+              <connection id="cx2" orientation="incoming" course="straight" passable="false" ref="cx1"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+      </track>
+      <track id="Y" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tbY" pos="0" absPos="0"/>
+          <trackEnd id="teY" pos="1000" absPos="1000"/>
+          <connections>
+            <crossing id="x4" pos="500" absPos="500" type="simpleSwitchCrossing">
+              <connection id="cx4" orientation="incoming" course="left" ref="cx3"/>
+            </crossing>
+          </connections>
+        </trackTopology>
+      </track>
+      <track id="B" mainDir="none">
+        <trackTopology>
+          <trackBegin id="tbB" pos="0" absPos="1500">
+            <connection id="c2" ref="c1"/>
+          </trackBegin>
+          <trackEnd id="teB" pos="500" absPos="2000"/>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

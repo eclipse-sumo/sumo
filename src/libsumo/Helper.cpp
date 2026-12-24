@@ -331,8 +331,17 @@ Helper::handleSingleSubscription(const Subscription& s) {
         if (!s.variables.empty()) {
             std::vector<std::shared_ptr<tcpip::Storage> >::const_iterator k = s.parameters.begin();
             for (const int variable : s.variables) {
-                if (s.contextDomain > 0 && variable == libsumo::TRACI_ID_LIST) {
+                if (s.contextDomain > 0 && variable == libsumo::TRACI_ID_LIST && s.variables.size() == 1) {
+                    // the keys of the result are already the ids
                     container->empty(objID);
+                    ++k;
+                } else if (s.contextDomain > 0 && variable == libsumo::TRACI_ID_LIST) {
+                    // within a context this refers to the objects in the context and not to the whole domain
+                    container->wrapStringList(objID, variable, std::vector<std::string>(objIDs.begin(), objIDs.end()));
+                    ++k;
+                } else if (s.contextDomain > 0 && variable == libsumo::ID_COUNT) {
+                    container->wrapInt(objID, variable, (int)objIDs.size());
+                    ++k;
                 } else {
                     (*k)->resetPos();
                     try {
@@ -461,7 +470,7 @@ Helper::convertCartesianToRoadMap(const Position& pos, const SUMOVehicleClass vC
     double range = 1000.;
     const Boundary& netBounds = GeoConvHelper::getFinal().getConvBoundary();
     const double maxRange = MAX2(1001., netBounds.getWidth() + netBounds.getHeight() + netBounds.distanceTo2D(pos));
-    while (range < maxRange) {
+    while (true) {
         std::set<const Named*> lanes;
         collectObjectsInRange(libsumo::CMD_GET_LANE_VARIABLE, shape, range, lanes);
         double minDistance = std::numeric_limits<double>::max();
@@ -484,7 +493,11 @@ Helper::convertCartesianToRoadMap(const Position& pos, const SUMOVehicleClass vC
             result.second = result.first->interpolateGeometryPosToLanePos(result.first->getShape().nearest_offset_to_point2D(pos, false));
             break;
         }
-        range *= 2;
+        if (range >= maxRange) {
+            break;
+        }
+        // the last search has to cover the whole range, positions far outside the network are mapped as well
+        range = MIN2(2 * range, maxRange);
     }
     return result;
 }
@@ -1464,7 +1477,8 @@ bool
 Helper::moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveNetwork, const std::string& origID, const double angle,
                     double speed, const ConstMSEdgeVector& currentRoute, const int routePosition, const MSLane* currentLane, double currentLanePos, bool onRoad,
                     SUMOVehicleClass vClass, double currentAngle, bool setLateralPos,
-                    double& bestDistance, MSLane** lane, double& lanePos, int& routeOffset, ConstMSEdgeVector& edges) {
+                    double& bestDistance, MSLane** lane, double& lanePos, int& routeOffset, ConstMSEdgeVector& edges,
+                    double vehicleWidth) {
     // collect edges around the vehicle/person
 #ifdef DEBUG_MOVEXY
     std::cout << SIMTIME << " moveToXYMap pos=" << pos << " angle=" << angle << " vClass=" << toString(vClass) << "\n";
@@ -1605,6 +1619,7 @@ Helper::moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveN
             }
             double langle = 180.;
             double dist = FAR_AWAY;
+            double lateralDist = FAR_AWAY;
             double perpendicularDist = FAR_AWAY;
             // add some slack to avoid issues from tiny gaps between consecutive lanes
             // except when simulating with high precision where the slack can throw of mapping
@@ -1618,8 +1633,8 @@ Helper::moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveN
             }
             off = l->getShape().nearest_offset_to_point2D(pos, perpendicular);
             if (off != GeomHelper::INVALID_OFFSET) {
-                dist = l->getShape().distance2D(pos, perpendicular);
-                dist = patchShapeDistance(l, pos, dist, perpendicular);
+                lateralDist = l->getShape().distance2D(pos, perpendicular);
+                dist = patchShapeDistance(l, pos, lateralDist, perpendicular);
                 langle = GeomHelper::naviDegree(l->getShape().rotationAtOffset(off));
             }
             // cannot trust lanePos on walkingArea
@@ -1655,10 +1670,13 @@ Helper::moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveN
                     && perpendicularDist > l->getWidth() / 2) {
                 origIDMatch = false;
             }
+            // Use the same overlap bound as postProcessRemoteControl for exact vehicle placement.
+            const bool withinLane = mayLeaveNetwork && vehicleWidth >= 0 && dist2 != FAR_AWAY
+                                    && lateralDist < 0.5 * (l->getWidth() + vehicleWidth);
             lane2utility.emplace(l, LaneUtility(
                                      dist2, perpendicularDist, off, angleDiff,
                                      origIDMatch,
-                                     onRoute, sameEdge, prevEdge, nextEdge));
+                                     onRoute, sameEdge, withinLane, prevEdge, nextEdge));
             // update scaling value
             maxDist = MAX2(maxDist, MIN2(dist, SUMO_const_laneWidth));
 
@@ -1667,6 +1685,7 @@ Helper::moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveN
 
     // get the best lane given the previously computed values
     double bestValue = 0;
+    bool bestWithinLane = false;
     MSLane* bestLane = nullptr;
     for (const auto& it : lane2utility) {
         MSLane* const l = it.first;
@@ -1687,8 +1706,10 @@ Helper::moveToXYMap(const Position& pos, double maxRouteDistance, bool mayLeaveN
         std::cout << " x; l:" << l->getID() << " d:" << u.dist << " dN:" << distN << " aD:" << angleDiffN <<
                   " ID:" << idN << " oRN:" << onRouteN << " sEN:" << sameEdgeN << " value:" << value << std::endl;
 #endif
-        if (value > bestValue || bestLane == nullptr) {
+        if (bestLane == nullptr || (u.withinLane && !bestWithinLane)
+                || (u.withinLane == bestWithinLane && value > bestValue)) {
             bestValue = value;
+            bestWithinLane = u.withinLane;
             if (u.dist == FAR_AWAY) {
                 bestLane = nullptr;
             } else {

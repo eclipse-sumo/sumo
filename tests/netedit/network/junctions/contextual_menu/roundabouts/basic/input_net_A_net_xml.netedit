@@ -154,7 +154,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J3_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.77" width="3.00" shape="-5.74,-5.09 -6.51,-6.94 -8.98,-5.20 -8.98,-3.20 -7.95,-3.31 -7.26,-3.60 -6.73,-4.02 -6.22,-4.52 -5.57,-5.05"/>
     </edge>
     <edge id=":JunctionBot_w0" function="walkingarea">
-        <lane id=":JunctionBot_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="3.20,-25.00 5.20,-25.00 -5.20,-25.00 -3.20,-25.00"/>
+        <lane id=":JunctionBot_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="5.20,-25.00 -5.20,-25.00 -5.20,-27.00 5.20,-27.00"/>
     </edge>
     <edge id=":JunctionExtern0_0" function="internal">
         <lane id=":JunctionExtern0_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="-60.00,1.50 -61.12,0.75 -61.50,0.00 -61.12,-0.75 -60.00,-1.50"/>
@@ -163,10 +163,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":JunctionExtern1_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="60.00,-1.50 61.12,-0.75 61.50,0.00 61.12,0.75 60.00,1.50"/>
     </edge>
     <edge id=":JunctionRight_w0" function="walkingarea">
-        <lane id=":JunctionRight_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="25.00,3.20 25.00,5.20 25.00,-5.20 25.00,-3.20"/>
+        <lane id=":JunctionRight_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="25.00,5.20 25.00,-5.20 27.00,-5.20 27.00,5.20"/>
     </edge>
     <edge id=":JunctionTop_w0" function="walkingarea">
-        <lane id=":JunctionTop_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-3.20,25.00 -5.20,25.00 5.20,25.00 3.20,25.00"/>
+        <lane id=":JunctionTop_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="-5.20,25.00 5.20,25.00 5.20,27.00 -5.20,27.00"/>
     </edge>
 
     <edge id="-E4" from="JunctionLeft" to="J3" priority="-1">

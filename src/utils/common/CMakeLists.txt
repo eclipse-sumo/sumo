@@ -1,4 +1,5 @@
 set(utils_common_STAT_SRCS
+   filesystem_compat.h
    Command.h
    FileBucket.cpp
    FileBucket.h
@@ -85,3 +86,6 @@ target_link_libraries(utils_common PRIVATE ${PARQUET_LIBRARY})
 if (PPROF)
     target_link_libraries(utils_common PUBLIC profiler)
 endif ()
+if(GNU_COMPILER AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9)
+    target_link_libraries(utils_common PUBLIC stdc++fs)
+endif()

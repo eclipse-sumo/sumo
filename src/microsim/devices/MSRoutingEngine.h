@@ -85,6 +85,9 @@ public:
     /// @brief intialize period edge weight update
     static void initWeightUpdate(SUMOTime lastAdaption = - 1);
 
+    /// @brief schedule the next edge weight update following the given last update (or now if < 0)
+    static void scheduleWeightUpdate(SUMOTime lastAdaption);
+
     /// @brief initialize the edge weights if not done before
     static void initEdgeWeights(SUMOVehicleClass svc, SUMOTime lastAdaption = -1, int index = -1);
 
@@ -165,6 +168,11 @@ public:
 
     /// @brief deletes the router instance
     static void cleanup();
+
+    /// @brief forgets the scheduled edge weight update (deleted by the event control when the simulation state is cleared)
+    static void clearState() {
+        myEdgeWeightSettingCommand = nullptr;
+    }
 
     /// @brief tears down the CCH state (myCCHLive/myCCHFreeflow/myCCHGraph)
     /// only -- the ref vehicles owned by the CCH metric families hold a raw
@@ -397,6 +405,9 @@ public:
     /// families' metrics (queries divert to the exact fallback until the
     /// families re-customize)
     static void invalidateCCHEdge(const MSEdge* e);
+
+    /// @brief update the speed of an edge without vehicles after its time penalty changed (meso)
+    static void applyTimePenalty(const MSEdge* e);
 private:
 
 private:

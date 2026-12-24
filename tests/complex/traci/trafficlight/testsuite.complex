@@ -45,3 +45,6 @@ getSpentDuration2
 
 # the function should reset when switching between programs
 getSpentDuration3
+
+# getNextSwitch of a rail signal must not access its deleted initial switch command
+railsignal_getNextSwitch
