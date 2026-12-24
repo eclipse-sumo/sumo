@@ -45,7 +45,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="40.00,20.00" convBoundary="0.00,0.00,180.00,121.60" origBoundary="-40.00,-20.00,140.00,101.60" projParameter="!"/>
 
     <edge id=":roadEnd_0" function="internal">
-        <lane id=":roadEnd_0_0" index="0" disallow="tram" speed="9.29" length="6.15" shape="140.00,21.60 141.46,21.15 142.04,20.03 142.50,18.57 143.61,17.11"/>
+        <lane id=":roadEnd_0_0" index="0" disallow="tram" speed="9.19" length="6.01" shape="140.00,21.60 141.31,21.07 142.09,19.82 142.72,18.33 143.61,17.11"/>
     </edge>
     <edge id=":roadEnd_1" function="internal">
         <lane id=":roadEnd_1_0" index="0" allow="tram" speed="13.89" length="4.06" shape="140.00,21.60 144.06,21.60"/>
