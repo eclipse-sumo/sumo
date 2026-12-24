@@ -15,16 +15,14 @@ ezdxf==1.4.5
 fmpy==0.3.21
 # visualization tests are very flaky so we need to pin this exactly
 matplotlib==3.10.7; python_version < '3.15'
-numpy==2.3.5; python_version >= '3.11' and python_version < '3.15'
 numexpr==2.14.1; python_version >= '3.11' and python_version < '3.15'
 ortools==9.10.4067; python_version >= '3.8' and python_version < '3.13'
-pandas==2.3.3; python_version < '3.15'
 pillow==12.1.1; python_version < '3.15'
 polib==1.2.0
 pulp==2.7.0
-pyarrow==23.0.1; python_version < '3.15'
 pyproj==3.7.2; python_version >= '3.11' and python_version < '3.15'
 rtree==1.4.1
 scipy==1.16.3; python_version >= '3.11' and python_version < '3.15'
 shapely==2.1.2; python_version < '3.15'
+-c req_ci_binary_constraints.txt
 -r requirements.txt
