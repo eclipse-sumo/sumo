@@ -6,3 +6,6 @@ handmade
 
 # behavior with reading projecion from a network
 network
+
+# WGS84 shapefile without projection metadata and with traditional axis order
+guessed_traditional_axis_order

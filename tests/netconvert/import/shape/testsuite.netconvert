@@ -3,3 +3,6 @@ handmade
 
 # testing geo shape
 geo
+
+# WGS84 shapefile without projection metadata and with traditional axis order
+guessed_traditional_axis_order
