@@ -58,6 +58,11 @@ public:
     */
     static void setArgs(const std::vector<std::string>& args);
 
+    /// @brief Return the executable path from the native command line, if available.
+    static std::string getExecutablePath() {
+        return myArgs.empty() ? "" : myArgs.front();
+    }
+
     /** @brief Return the number of command line arguments
      */
     static int getArgC() {

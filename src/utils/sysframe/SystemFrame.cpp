@@ -21,7 +21,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cstdlib>
 #include <string>
+#include <utils/common/FileHelpers.h>
 #include <utils/common/filesystem_compat.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
@@ -32,6 +34,9 @@
 #include <utils/common/RandHelper.h>
 #include <utils/xml/XMLSubSys.h>
 #include "SystemFrame.h"
+#ifdef PROJ_API_FILE
+#include PROJ_API_FILE
+#endif
 
 
 // ===========================================================================
@@ -163,6 +168,23 @@ SystemFrame::addReportOptions(OptionsCont& oc) {
 
 bool
 SystemFrame::checkOptions(OptionsCont& oc) {
+#if defined(PROJ_VERSION_MAJOR) && PROJ_VERSION_MAJOR >= 6
+    const std::string executable = OptionsIO::getExecutablePath();
+    const char* projData = std::getenv("PROJ_DATA");
+    const char* projLib = std::getenv("PROJ_LIB");
+    if (!executable.empty() && (projData == nullptr || *projData == '\0') && (projLib == nullptr || *projLib == '\0')) {
+        const std::string binDir = FileHelpers::getFilePath(executable);
+        std::string projDir = binDir.empty() ? "" : binDir + "../data/proj";
+        if (projDir.empty() || !FileHelpers::isReadable(projDir + "/proj.db")) {
+            const char* sumoHome = std::getenv("SUMO_HOME");
+            projDir = sumoHome == nullptr || *sumoHome == '\0' ? "" : std::string(sumoHome) + "/data/proj";
+        }
+        if (!projDir.empty() && FileHelpers::isReadable(projDir + "/proj.db")) {
+            const char* paths[] = {projDir.c_str()};
+            proj_context_set_search_paths(PJ_DEFAULT_CTX, 1, paths);
+        }
+    }
+#endif
     gPrecision = oc.getInt("precision");
     if (oc.exists("emission-output.precision")) {
         gPrecisionEmissions = oc.getInt("emission-output.precision");
