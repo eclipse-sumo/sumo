@@ -3,9 +3,21 @@
 %endif
 %if 0%{?fedora_version} > 23
   Prefer: -atlas-sse2 -atlas-sse3 -atlas-sse -atlas-3dnow -atlas-corei2
+  Prefer: java-21-openjdk-devel
 %endif
 %if 0%{?fedora_version} > 22
   Prefer: proj-devel
+%endif
+%if 0%{?fedora_version} > 40
+  Prefer: python3-pluggy
+%endif
+%if 0%{?fedora_version} > 44
+  Prefer: openssl-devel
+  Prefer: protobuf3-devel
+  Prefer: python3-setuptools
+%endif
+%if 0%{?fedora_version} > 45
+  Prefer: thrift
 %endif
 %if 0%{?centos_version} || 0%{?rhel_version} || 0%{?scientificlinux_version} || 0%{?fedora_version}
   Prefer: sqlite
@@ -35,6 +47,8 @@
 %if 0%{?debian_version}
   Prefer: libhdf5-7
   Prefer: libhdf5-serial-dev
+  Prefer: libselinux-dev
+  Prefer: openssh-client
 %endif
 %if 0%{?debian_version} == 1000
   Ignore: libgl-dev

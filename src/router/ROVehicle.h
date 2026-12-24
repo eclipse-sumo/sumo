@@ -161,6 +161,9 @@ private:
     /// @brief Whether this vehicle has any jumps defined
     SUMOTime myJumpTime;
 
+    /// @brief Type defaults used for routing but not written for a retained distribution
+    long long int myUnwrittenTypeDefaults;
+
     /// @brief map of all routes that were already saved with a name
     static std::map<ConstROEdgeVector, std::string> mySavedRoutes;
 

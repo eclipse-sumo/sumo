@@ -50,12 +50,6 @@ inline uint64_t splitmix64(const uint64_t seed) {
 
 
 // ===========================================================================
-// class declaration
-// ===========================================================================
-
-class OptionsCont;
-
-// ===========================================================================
 // class definitions
 // ===========================================================================
 /**
@@ -111,7 +105,7 @@ private:
 
 
 //class SumoRNG : public XoShiRo256PlusPlus {
-class SumoRNG : public std::mt19937 {
+class SumoRNG : public std::mt19937 { // NOSONAR S2245 no security critical random numbers here
 public:
     SumoRNG(const std::string& _id) : id(_id) {}
 
@@ -133,14 +127,8 @@ public:
 class RandHelper {
 
 public:
-    /// @brief Initialises the given options container with random number options
-    static void insertRandOptions(OptionsCont& oc);
-
     /// @brief Initialises the random number generator with hardware randomness or seed
     static void initRand(SumoRNG* which = nullptr, const bool random = false, const int seed = 23423);
-
-    /// @brief Reads the given random number options and initialises the random number generator in accordance
-    static void initRandGlobal(SumoRNG* which = nullptr);
 
     static int getSeed(SumoRNG* which = nullptr);
 
