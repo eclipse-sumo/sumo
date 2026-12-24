@@ -367,6 +367,16 @@ SumoXMLNodeType SUMOSAXAttributes::fromString(const std::string& value) const {
 }
 
 
+const TrafficLightLayout invalid_return<TrafficLightLayout>::value = TrafficLightLayout::DEFAULT;
+template<>
+TrafficLightLayout SUMOSAXAttributes::fromString(const std::string& value) const {
+    if (SUMOXMLDefinitions::TrafficLightLayouts.hasString(value)) {
+        return SUMOXMLDefinitions::TrafficLightLayouts.get(value);
+    }
+    throw FormatException("is not a valid traffic light layout");
+}
+
+
 const RightOfWay invalid_return<RightOfWay>::value = RightOfWay::DEFAULT;
 template<>
 RightOfWay SUMOSAXAttributes::fromString(const std::string& value) const {

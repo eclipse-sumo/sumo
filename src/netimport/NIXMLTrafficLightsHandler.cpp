@@ -127,6 +127,10 @@ NIXMLTrafficLightsHandler::initTrafficLightLogic(const SUMOSAXAttributes& attrs,
         WRITE_ERRORF(TL("Unknown traffic light type '%' for tlLogic '%'."), typeS, id);
         return nullptr;
     }
+    const TrafficLightLayout layout = attrs.getOpt<TrafficLightLayout>(SUMO_ATTR_TLLAYOUT, id.c_str(), ok, TrafficLightLayout::DEFAULT);
+    if (!ok) {
+        return nullptr;
+    }
     // there are three scenarios to consider
     // 1) the tll.xml is loaded to update traffic lights defined in a net.xml:
     //   simply retrieve the loaded definitions and update them
@@ -163,6 +167,7 @@ NIXMLTrafficLightsHandler::initTrafficLightLogic(const SUMOSAXAttributes& attrs,
             }
             assert(newDef != nullptr);
             loadedDef = new NBLoadedSUMOTLDef(id, programID, offset, type);
+            loadedDef->setLayout(newDef->getLayout());
             // copy nodes and controlled inner edges
             for (NBNode* const n : newDef->getNodes()) {
                 loadedDef->addNode(n);
@@ -200,13 +205,12 @@ NIXMLTrafficLightsHandler::initTrafficLightLogic(const SUMOSAXAttributes& attrs,
             loadedDef->setType(type);
         }
     }
-    if (ok) {
-        myResetPhases = true;
-        mySeenIDs.insert(id);
-        return loadedDef;
-    } else {
-        return nullptr;
+    if (attrs.hasAttribute(SUMO_ATTR_TLLAYOUT)) {
+        loadedDef->setLayout(layout);
     }
+    myResetPhases = true;
+    mySeenIDs.insert(id);
+    return loadedDef;
 }
 
 

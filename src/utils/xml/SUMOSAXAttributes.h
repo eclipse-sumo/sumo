@@ -448,6 +448,7 @@ INVALID_RETURN(PositionVector);
 INVALID_RETURN(Boundary);
 INVALID_RETURN(SumoXMLEdgeFunc);
 INVALID_RETURN(SumoXMLNodeType);
+INVALID_RETURN(TrafficLightLayout);
 INVALID_RETURN(RightOfWay);
 INVALID_RETURN(FringeType);
 INVALID_RETURN(RoundaboutType);

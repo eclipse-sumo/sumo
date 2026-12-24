@@ -350,8 +350,8 @@ NIXMLNodesHandler::processTrafficLightDefinitions(const SUMOSAXAttributes& attrs
                     dynamic_cast<NBLoadedSUMOTLDef*>(def)->guessMinMaxDuration();
                 }
             }
-            if (layout != TrafficLightLayout::DEFAULT && dynamic_cast<NBOwnTLDef*>(def) != nullptr) {
-                dynamic_cast<NBOwnTLDef*>(def)->setLayout(layout);
+            if (attrs.hasAttribute(SUMO_ATTR_TLLAYOUT)) {
+                def->setLayout(layout);
             }
         }
     } else {
