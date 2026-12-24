@@ -195,9 +195,13 @@ SUMORouteHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             addWalk(attrs);
             break;
         case SUMO_TAG_INTERVAL: {
-            bool ok;
-            myBeginDefault = attrs.getSUMOTimeReporting(SUMO_ATTR_BEGIN, nullptr, ok);
-            myEndDefault = attrs.getSUMOTimeReporting(SUMO_ATTR_END, nullptr, ok);
+            if (myElementStack.size() >= 2 && myElementStack[myElementStack.size() - 2] == SUMO_TAG_VTYPE_DISTRIBUTION) {
+                openVehicleTypeDistributionInterval(attrs);
+            } else {
+                bool ok;
+                myBeginDefault = attrs.getSUMOTimeReporting(SUMO_ATTR_BEGIN, nullptr, ok);
+                myEndDefault = attrs.getSUMOTimeReporting(SUMO_ATTR_END, nullptr, ok);
+            }
             break;
         }
         case SUMO_TAG_RIDE:
@@ -318,8 +322,12 @@ SUMORouteHandler::myEndElement(int element) {
             }
             break;
         case SUMO_TAG_INTERVAL:
-            myBeginDefault = string2time(OptionsCont::getOptions().getString("begin"));
-            myEndDefault = string2time(OptionsCont::getOptions().getString("end"));
+            if (myElementStack.size() >= 2 && myElementStack[myElementStack.size() - 2] == SUMO_TAG_VTYPE_DISTRIBUTION) {
+                closeVehicleTypeDistributionInterval();
+            } else {
+                myBeginDefault = string2time(OptionsCont::getOptions().getString("begin"));
+                myEndDefault = string2time(OptionsCont::getOptions().getString("end"));
+            }
             break;
         default:
             break;

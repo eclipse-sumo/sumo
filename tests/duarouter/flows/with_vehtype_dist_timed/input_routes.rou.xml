@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="v1" sigma="0"/>
+    <vType id="v2" vClass="truck" sigma="0"/>
+    <vType id="v3" sigma="0"/>
+    <vTypeDistribution id="daily">
+        <interval begin="0" end="20">
+            <vType refId="v1" probability="1.00"/>
+        </interval>
+        <interval begin="20" end="40">
+            <vType refId="v2" probability="1.00"/>
+        </interval>
+    </vTypeDistribution>
+    <vTypeDistribution id="compact" vTypes="v3">
+        <interval begin="0" end="20" vTypes="v1" probabilities="1"/>
+        <interval begin="20" end="40" vTypes="v2" probabilities="1"/>
+    </vTypeDistribution>
+    <flow id="f1" type="daily" begin="0" end="40" period="5">
+        <route edges="beg middle end"/>
+    </flow>
+    <vehicle id="veh_early" type="compact" depart="5">
+        <route edges="beg middle end"/>
+    </vehicle>
+    <vehicle id="veh_mid" type="compact" depart="25">
+        <route edges="beg middle end"/>
+    </vehicle>
+    <vehicle id="veh_fallback" type="compact" depart="45">
+        <route edges="beg middle end"/>
+    </vehicle>
+</routes>

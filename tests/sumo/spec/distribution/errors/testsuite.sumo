@@ -6,3 +6,9 @@ route_invalid_ref
 
 # checks using nested route distribution with invalid external ref
 route_nested_invalid_ref
+
+# checks error when no interval covers vehicle departure time
+vtypeDist_timed_no_interval
+
+# checks error when intervals in a time-varying vTypeDistribution overlap
+vtypeDist_timed_overlap

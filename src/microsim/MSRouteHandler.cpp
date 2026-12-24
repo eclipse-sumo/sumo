@@ -69,6 +69,9 @@ MSRouteHandler::MSRouteHandler(const std::string& file, bool addVehiclesDirectly
     myActiveTransportablePlan(nullptr),
     myAddVehiclesDirectly(addVehiclesDirectly),
     myCurrentVTypeDistribution(nullptr),
+    myCurrentVTypeDistributionInterval(nullptr),
+    myCurrentVTypeDistIntervalBegin(SUMOTime_MIN),
+    myCurrentVTypeDistIntervalEnd(SUMOTime_MAX),
     myCurrentRouteDistribution(nullptr),
     myAmLoadingState(false),
     myScaleSuffix(OptionsCont::getOptions().getString("scale-suffix")),
@@ -78,7 +81,10 @@ MSRouteHandler::MSRouteHandler(const std::string& file, bool addVehiclesDirectly
 }
 
 
-MSRouteHandler::~MSRouteHandler() {}
+MSRouteHandler::~MSRouteHandler() {
+    delete myCurrentVTypeDistributionInterval;
+    delete myCurrentVTypeDistribution;
+}
 
 
 void
@@ -115,7 +121,7 @@ MSRouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs) {
     const std::string rid = "for " + element + " '" + myVehicleParameter->id + "'";
     SUMOVehicleClass vClass = SVC_PASSENGER;
     auto& vc = MSNet::getInstance()->getVehicleControl();
-    if (!vc.getVTypeDistribution(myVehicleParameter->vtypeid)) {
+    if (!vc.hasVTypeDistribution(myVehicleParameter->vtypeid)) {
         MSVehicleType* const type = vc.getVType(myVehicleParameter->vtypeid, &myParsingRNG);
         if (type != nullptr) {
             vClass = type->getParameter().vehicleClass;
@@ -283,47 +289,105 @@ MSRouteHandler::myEndElement(int element) {
 
 
 void
+MSRouteHandler::parseVTypeDistributionMembers(const SUMOSAXAttributes& attrs, RandomDistributor<MSVehicleType*>* dist) {
+    bool ok = true;
+    if (attrs.hasAttribute(SUMO_ATTR_VTYPES)) {
+        std::vector<double> probs;
+        if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
+            StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_PROBS, myCurrentVTypeDistributionID.c_str(), ok));
+            while (st.hasNext()) {
+                probs.push_back(StringUtils::toDoubleSecure(st.next(), 1.0));
+            }
+        }
+        const std::string vTypes = attrs.get<std::string>(SUMO_ATTR_VTYPES, myCurrentVTypeDistributionID.c_str(), ok);
+        StringTokenizer st(vTypes);
+        int probIndex = 0;
+        MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+        while (st.hasNext()) {
+            const std::string& vtypeID = st.next();
+            if (vc.isTimedVTypeDistribution(vtypeID)) {
+                throw ProcessError(TLF("Time-varying vTypeDistribution '%' cannot be referenced inside vTypeDistribution '%'.", vtypeID, myCurrentVTypeDistributionID));
+            }
+            const RandomDistributor<MSVehicleType*>* const refDist = vc.getVTypeDistribution(vtypeID);
+            if (refDist != nullptr) {
+                const double distProb = ((int)probs.size() > probIndex ? probs[probIndex] : 1.) / refDist->getOverallProb();
+                std::vector<double>::const_iterator probIt = refDist->getProbs().begin();
+                for (MSVehicleType* const type : refDist->getVals()) {
+                    dist->add(type, distProb * *probIt);
+                    probIt++;
+                }
+            } else {
+                MSVehicleType* const type = vc.getVType(vtypeID, &myParsingRNG);
+                if (type == nullptr) {
+                    throw ProcessError("Unknown vtype '" + vtypeID + "' in distribution '" + myCurrentVTypeDistributionID + "'.");
+                }
+                const double prob = ((int)probs.size() > probIndex ? probs[probIndex] : type->getDefaultProbability());
+                dist->add(type, prob);
+            }
+            probIndex++;
+        }
+        if (probs.size() > 0 && probIndex != (int)probs.size()) {
+            WRITE_WARNING("Got " + toString(probs.size()) + " probabilities for " + toString(probIndex) +
+                          " types in vTypeDistribution '" + myCurrentVTypeDistributionID + "'");
+        }
+    }
+}
+
+
+void
 MSRouteHandler::openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) {
     bool ok = true;
     myCurrentVTypeDistributionID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    myCurrentVTypeDistributionIntervals.clear();
     if (ok) {
         myCurrentVTypeDistribution = new RandomDistributor<MSVehicleType*>();
-        if (attrs.hasAttribute(SUMO_ATTR_VTYPES)) {
-            std::vector<double> probs;
-            if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
-                StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_PROBS, myCurrentVTypeDistributionID.c_str(), ok));
-                while (st.hasNext()) {
-                    probs.push_back(StringUtils::toDoubleSecure(st.next(), 1.0));
-                }
-            }
-            const std::string vTypes = attrs.get<std::string>(SUMO_ATTR_VTYPES, myCurrentVTypeDistributionID.c_str(), ok);
-            StringTokenizer st(vTypes);
-            int probIndex = 0;
-            while (st.hasNext()) {
-                const std::string& vtypeID = st.next();
-                const RandomDistributor<MSVehicleType*>* const dist = MSNet::getInstance()->getVehicleControl().getVTypeDistribution(vtypeID);
-                if (dist != nullptr) {
-                    const double distProb = ((int)probs.size() > probIndex ? probs[probIndex] : 1.) / dist->getOverallProb();
-                    std::vector<double>::const_iterator probIt = dist->getProbs().begin();
-                    for (MSVehicleType* const type : dist->getVals()) {
-                        myCurrentVTypeDistribution->add(type, distProb * *probIt);
-                        probIt++;
-                    }
-                } else {
-                    MSVehicleType* const type = MSNet::getInstance()->getVehicleControl().getVType(vtypeID, &myParsingRNG);
-                    if (type == nullptr) {
-                        throw ProcessError("Unknown vtype '" + vtypeID + "' in distribution '" + myCurrentVTypeDistributionID + "'.");
-                    }
-                    const double prob = ((int)probs.size() > probIndex ? probs[probIndex] : type->getDefaultProbability());
-                    myCurrentVTypeDistribution->add(type, prob);
-                }
-                probIndex++;
-            }
-            if (probs.size() > 0 && probIndex != (int)probs.size()) {
-                WRITE_WARNING("Got " + toString(probs.size()) + " probabilities for " + toString(probIndex) +
-                              " types in vTypeDistribution '" + myCurrentVTypeDistributionID + "'");
-            }
+        parseVTypeDistributionMembers(attrs, myCurrentVTypeDistribution);
+    }
+}
+
+
+void
+MSRouteHandler::openVehicleTypeDistributionInterval(const SUMOSAXAttributes& attrs) {
+    if (myCurrentVTypeDistribution == nullptr) {
+        return;
+    }
+    bool ok = true;
+    myCurrentVTypeDistIntervalBegin = attrs.getOptSUMOTimeReporting(SUMO_ATTR_BEGIN, myCurrentVTypeDistributionID.c_str(), ok, SUMOTime_MIN);
+    myCurrentVTypeDistIntervalEnd = attrs.getOptSUMOTimeReporting(SUMO_ATTR_END, myCurrentVTypeDistributionID.c_str(), ok, SUMOTime_MAX);
+    if (!ok) {
+        throw ProcessError(TLF("Invalid interval bounds in vTypeDistribution '%'.", myCurrentVTypeDistributionID));
+    }
+    const SUMOTime offset = getStateOffset();
+    if (offset != 0) {
+        if (myCurrentVTypeDistIntervalBegin != SUMOTime_MIN) {
+            myCurrentVTypeDistIntervalBegin -= offset;
         }
+        if (myCurrentVTypeDistIntervalEnd != SUMOTime_MAX) {
+            myCurrentVTypeDistIntervalEnd -= offset;
+        }
+    }
+    if (myCurrentVTypeDistIntervalBegin >= myCurrentVTypeDistIntervalEnd) {
+        throw ProcessError(TLF("Interval end % is not after begin % in vTypeDistribution '%'.",
+                               time2string(myCurrentVTypeDistIntervalEnd),
+                               time2string(myCurrentVTypeDistIntervalBegin),
+                               myCurrentVTypeDistributionID));
+    }
+    myCurrentVTypeDistributionInterval = new RandomDistributor<MSVehicleType*>();
+    parseVTypeDistributionMembers(attrs, myCurrentVTypeDistributionInterval);
+}
+
+
+void
+MSRouteHandler::closeVehicleTypeDistributionInterval() {
+    if (myCurrentVTypeDistributionInterval != nullptr) {
+        if (myCurrentVTypeDistributionInterval->getOverallProb() == 0) {
+            delete myCurrentVTypeDistributionInterval;
+            myCurrentVTypeDistributionInterval = nullptr;
+            throw ProcessError(TLF("Empty interval in vTypeDistribution '%'.", myCurrentVTypeDistributionID));
+        }
+        myCurrentVTypeDistributionIntervals.push_back({myCurrentVTypeDistIntervalBegin, myCurrentVTypeDistIntervalEnd, *myCurrentVTypeDistributionInterval});
+        delete myCurrentVTypeDistributionInterval;
+        myCurrentVTypeDistributionInterval = nullptr;
     }
 }
 
@@ -332,19 +396,38 @@ void
 MSRouteHandler::closeVehicleTypeDistribution() {
     if (myCurrentVTypeDistribution != nullptr) {
         if (MSGlobals::gStateLoaded && MSNet::getInstance()->getVehicleControl().hasVTypeDistribution(myCurrentVTypeDistributionID)) {
-            myCurrentVTypeDistribution = nullptr;
             delete myCurrentVTypeDistribution;
+            myCurrentVTypeDistribution = nullptr;
+            myCurrentVTypeDistributionIntervals.clear();
             return;
         }
-        if (myCurrentVTypeDistribution->getOverallProb() == 0) {
+        if (myCurrentVTypeDistribution->getOverallProb() == 0 && myCurrentVTypeDistributionIntervals.empty()) {
             delete myCurrentVTypeDistribution;
+            myCurrentVTypeDistribution = nullptr;
             throw ProcessError(TLF("Vehicle type distribution '%' is empty.", myCurrentVTypeDistributionID));
         }
-        if (!MSNet::getInstance()->getVehicleControl().addVTypeDistribution(myCurrentVTypeDistributionID, myCurrentVTypeDistribution)) {
+        if (!myCurrentVTypeDistributionIntervals.empty()) {
+            std::stable_sort(myCurrentVTypeDistributionIntervals.begin(), myCurrentVTypeDistributionIntervals.end(),
+                             [](const TimedDistribution<MSVehicleType*>& a, const TimedDistribution<MSVehicleType*>& b) {
+                                 return a.begin < b.begin;
+                             });
+            for (int i = 1; i < (int)myCurrentVTypeDistributionIntervals.size(); i++) {
+                if (myCurrentVTypeDistributionIntervals[i].begin < myCurrentVTypeDistributionIntervals[i - 1].end) {
+                    delete myCurrentVTypeDistribution;
+                    myCurrentVTypeDistribution = nullptr;
+                    myCurrentVTypeDistributionIntervals.clear();
+                    throw ProcessError(TLF("Overlapping intervals in vTypeDistribution '%'.", myCurrentVTypeDistributionID));
+                }
+            }
+        }
+        if (!MSNet::getInstance()->getVehicleControl().addVTypeDistribution(myCurrentVTypeDistributionID, myCurrentVTypeDistribution, myCurrentVTypeDistributionIntervals)) {
             delete myCurrentVTypeDistribution;
+            myCurrentVTypeDistribution = nullptr;
+            myCurrentVTypeDistributionIntervals.clear();
             throw ProcessError(TLF("Another vehicle type (or distribution) with the id '%' exists.", myCurrentVTypeDistributionID));
         }
         myCurrentVTypeDistribution = nullptr;
+        myCurrentVTypeDistributionIntervals.clear();
     }
 }
 
@@ -471,7 +554,8 @@ MSRouteHandler::closeRoute(const bool mayBeDisconnected) {
                 std::string errSuffix = ".";
                 if (myVehicleParameter != nullptr) {
                     MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
-                    MSVehicleType* vtype = vehControl.getVType(myVehicleParameter->vtypeid, &myParsingRNG);
+                    const SUMOTime departTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
+                    MSVehicleType* vtype = vehControl.getVType(myVehicleParameter->vtypeid, &myParsingRNG, false, departTime);
                     if (vtype != nullptr) {
                         vClass = vtype->getVehicleClass();
                         errSuffix = TLF(" for vehicle '%' with vClass %.", myVehicleParameter->id, getVehicleClassNames(vClass));
@@ -649,10 +733,11 @@ MSRouteHandler::closeVehicle() {
 
     // get the vehicle's type
     MSVehicleType* vtype = nullptr;
+    const SUMOTime departTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
 
     try {
         if (myVehicleParameter->vtypeid != "") {
-            vtype = vehControl.getVType(myVehicleParameter->vtypeid, &myParsingRNG);
+            vtype = vehControl.getVType(myVehicleParameter->vtypeid, &myParsingRNG, false, departTime);
             if (vtype == nullptr) {
                 throw ProcessError("The vehicle type '" + myVehicleParameter->vtypeid + "' for vehicle '" + myVehicleParameter->id + "' is not known.");
             }
@@ -776,7 +861,7 @@ MSRouteHandler::closeVehicle() {
                 newPars->depart = origDepart + MSNet::getInstance()->getInsertionControl().computeRandomDepartOffset();
                 if (vehControl.hasVTypeDistribution(myVehicleParameter->vtypeid)) {
                     // resample type
-                    vtype = vehControl.getVType(myVehicleParameter->vtypeid, &myParsingRNG);
+                    vtype = vehControl.getVType(myVehicleParameter->vtypeid, &myParsingRNG, false, departTime);
                 }
                 vehicle = vehControl.buildVehicle(newPars, route, vtype, !MSGlobals::gCheckRoutes, source, !myAmLoadingState);
                 vehControl.addVehicle(newPars->id, vehicle);
@@ -864,7 +949,8 @@ MSRouteHandler::closeTransportable() {
             return;
         }
         // type existence has been checked on opening
-        MSVehicleType* type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG);
+        const SUMOTime departTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
+        MSVehicleType* type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG, false, departTime);
         if (myActiveType == ObjectTypeEnum::PERSON
                 && type->getVehicleClass() != SVC_PEDESTRIAN
                 && !type->getParameter().wasSet(VTYPEPARS_VEHICLECLASS_SET)) {
@@ -932,7 +1018,7 @@ MSRouteHandler::closeTransportableFlow() {
                 for (SUMOTime t = myVehicleParameter->depart; t < myVehicleParameter->repetitionEnd; t += TIME2STEPS(1)) {
                     if (RandHelper::rand(&myParsingRNG) < myVehicleParameter->repetitionProbability) {
                         // type existence has been checked on opening
-                        MSVehicleType* const type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG);
+                        MSVehicleType* const type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG, false, t);
                         addFlowTransportable(t, type, baseID, i++);
                     }
                 }
@@ -946,8 +1032,9 @@ MSRouteHandler::closeTransportableFlow() {
             for (; i < myVehicleParameter->repetitionNumber && (myVehicleParameter->repetitionNumber != std::numeric_limits<long long int>::max()
                     || depart + myVehicleParameter->repetitionTotalOffset <= myVehicleParameter->repetitionEnd); i++) {
                 // type existence has been checked on opening
-                MSVehicleType* const type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG);
-                addFlowTransportable(depart + myVehicleParameter->repetitionTotalOffset, type, baseID, i);
+                const SUMOTime transportableDepart = depart + myVehicleParameter->repetitionTotalOffset;
+                MSVehicleType* const type = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG, false, transportableDepart);
+                addFlowTransportable(transportableDepart, type, baseID, i);
                 myVehicleParameter->incrementFlow(1, &myParsingRNG);
             }
         }
@@ -1032,28 +1119,39 @@ MSRouteHandler::closeVType() {
         if (!MSNet::getInstance()->getVehicleControl().addVType(vehType)) {
             const std::string id = vehType->getID();
             delete vehType;
+            vehType = nullptr;
             if (!MSGlobals::gStateLoaded) {
                 throw ProcessError(TLF("Another vehicle type (or distribution) with the id '%' exists.", id));
             }
         }
     }
-    if (myCurrentVTypeDistribution != nullptr) {
+    RandomDistributor<MSVehicleType*>* targetDist = myCurrentVTypeDistributionInterval != nullptr ? myCurrentVTypeDistributionInterval : myCurrentVTypeDistribution;
+    if (targetDist != nullptr) {
         if (!myCurrentVTypeRef.empty()) {
-            const RandomDistributor<MSVehicleType*>* const dist = MSNet::getInstance()->getVehicleControl().getVTypeDistribution(myCurrentVTypeRef);
+            MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+            if (vc.isTimedVTypeDistribution(myCurrentVTypeRef)) {
+                throw ProcessError(TLF("Time-varying vTypeDistribution '%' cannot be referenced inside vTypeDistribution '%'.", myCurrentVTypeRef, myCurrentVTypeDistributionID));
+            }
+            const RandomDistributor<MSVehicleType*>* const dist = vc.getVTypeDistribution(myCurrentVTypeRef);
             if (dist != nullptr) {
                 const double distProb = (myCurrentVTypeProbability >= 0 ? myCurrentVTypeProbability : 1) / dist->getOverallProb();
                 std::vector<double>::const_iterator probIt = dist->getProbs().begin();
                 for (MSVehicleType* const type : dist->getVals()) {
-                    myCurrentVTypeDistribution->add(type, distProb * *probIt);
+                    targetDist->add(type, distProb * *probIt);
                     probIt++;
                 }
                 return;
             } else {
-                vehType = MSNet::getInstance()->getVehicleControl().getVType(myCurrentVTypeRef);
+                vehType = vc.getVType(myCurrentVTypeRef);
+                if (vehType == nullptr) {
+                    throw ProcessError("Unknown vtype '" + myCurrentVTypeRef + "' in distribution '" + myCurrentVTypeDistributionID + "'.");
+                }
             }
         }
-        double probability = myCurrentVTypeProbability >= 0 ? myCurrentVTypeProbability : vehType->getDefaultProbability();
-        myCurrentVTypeDistribution->add(vehType, probability);
+        if (vehType != nullptr) {
+            double probability = myCurrentVTypeProbability >= 0 ? myCurrentVTypeProbability : vehType->getDefaultProbability();
+            targetDist->add(vehType, probability);
+        }
     }
 }
 
@@ -1079,7 +1177,9 @@ MSRouteHandler::closeFlow() {
             }
         }
     }
-    if (MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, &myParsingRNG) == nullptr) {
+    MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+    if (!vc.isTimedVTypeDistribution(myVehicleParameter->vtypeid)
+            && vc.getVType(myVehicleParameter->vtypeid, &myParsingRNG) == nullptr) {
         throw ProcessError("The vehicle type '" + myVehicleParameter->vtypeid + "' for flow '" + myVehicleParameter->id + "' is not known.");
     }
     if (myVehicleParameter->routeid[0] == '!' && MSRoute::dictionary(myVehicleParameter->routeid, &myParsingRNG) == nullptr) {
@@ -1379,7 +1479,7 @@ MSRouteHandler::addStop(const SUMOSAXAttributes& attrs) {
                 ConstMSEdgeVector geoEdges;
                 SUMOVehicleClass vClass = SVC_PASSENGER;
                 auto& vc = MSNet::getInstance()->getVehicleControl();
-                if (!vc.getVTypeDistribution(myVehicleParameter->vtypeid)) {
+                if (!vc.hasVTypeDistribution(myVehicleParameter->vtypeid)) {
                     MSVehicleType* const type = vc.getVType(myVehicleParameter->vtypeid, &myParsingRNG);
                     if (type != nullptr) {
                         vClass = type->getParameter().vehicleClass;
@@ -1638,9 +1738,10 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
         const std::string group = attrs.getOpt<std::string>(SUMO_ATTR_GROUP, id, ok, OptionsCont::getOptions().getString("persontrip.default.group"));
         MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
         const std::string types = attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, myVehicleParameter->vTypes);
+        const SUMOTime tripDepartTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
         for (StringTokenizer st(types); st.hasNext();) {
             const std::string vtypeid = st.next();
-            const MSVehicleType* const vType = vehControl.getVType(vtypeid);
+            const MSVehicleType* const vType = vehControl.getVType(vtypeid, nullptr, false, tripDepartTime);
             if (vType == nullptr) {
                 throw InvalidArgument("The vehicle type '" + vtypeid + "' in a trip for person '" + myVehicleParameter->id + "' is not known.");
             }
@@ -1826,7 +1927,8 @@ MSRouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
         MSStoppingPlace* cs = nullptr;
 
         double speed;
-        const MSVehicleType* vtype = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid);
+        const SUMOTime transhipDepartTime = myVehicleParameter->departProcedure == DepartDefinition::GIVEN ? myVehicleParameter->depart : -1;
+        const MSVehicleType* vtype = MSNet::getInstance()->getVehicleControl().getVType(myVehicleParameter->vtypeid, nullptr, false, transhipDepartTime);
         if (attrs.hasAttribute(SUMO_ATTR_SPEED)) { // speed is explicitly set
             speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, -1);
             if (!ok) {

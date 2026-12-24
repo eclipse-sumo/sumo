@@ -100,6 +100,12 @@ protected:
     /// @brief closes (ends) the building of a distribution
     void closeVehicleTypeDistribution() override;
 
+    /// @brief opens a time interval inside a vehicle type distribution
+    void openVehicleTypeDistributionInterval(const SUMOSAXAttributes& attrs) override;
+
+    /// @brief closes a time interval inside a vehicle type distribution
+    void closeVehicleTypeDistributionInterval() override;
+
     /// @brief opens a route for reading
     void openRoute(const SUMOSAXAttributes& attrs) override;
 
@@ -236,6 +242,21 @@ protected:
     /// @brief The currently parsed distribution of vehicle types (probability->vehicle type)
     RandomDistributor<SUMOVTypeParameter*>* myCurrentVTypeDistribution;
 
+    /// @brief The currently parsed time interval distribution inside a vehicle type distribution
+    RandomDistributor<SUMOVTypeParameter*>* myCurrentVTypeDistributionInterval;
+
+    /// @brief Whether the parser is currently inside an interval of a vehicle type distribution
+    bool myInVTypeDistributionInterval;
+
+    /// @brief Inclusive begin time of the currently parsed vehicle type distribution interval
+    SUMOTime myCurrentVTypeDistIntervalBegin;
+
+    /// @brief Exclusive end time of the currently parsed vehicle type distribution interval
+    SUMOTime myCurrentVTypeDistIntervalEnd;
+
+    /// @brief Collected time intervals for the currently parsed vehicle type distribution
+    std::vector<TimedDistribution<SUMOVTypeParameter*>> myCurrentVTypeDistributionIntervals;
+
     /// @brief The id of the currently parsed vehicle type distribution
     std::string myCurrentVTypeDistributionID;
 
@@ -245,6 +266,9 @@ protected:
     /// @brief cached options
     bool myUseTaz;
     bool myWriteJunctions;
+
+    /// @brief Parse vTypes/probabilities attributes into the target vehicle type distribution
+    void parseVTypeDistributionMembers(const SUMOSAXAttributes& attrs, RandomDistributor<SUMOVTypeParameter*>* dist);
 
 private:
     /// @brief Invalidated copy constructor

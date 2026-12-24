@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="v1" sigma="0"/>
+    <vType id="v2" sigma="0"/>
+    <vTypeDistribution id="daily">
+        <interval begin="0" end="25" vTypes="v1"/>
+        <interval begin="20" end="40" vTypes="v2"/>
+    </vTypeDistribution>
+    <vehicle id="veh0" type="daily" depart="10">
+        <route edges="beg end"/>
+    </vehicle>
+</routes>

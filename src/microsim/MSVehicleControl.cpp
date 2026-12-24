@@ -252,8 +252,28 @@ MSVehicleControl::saveState(OutputDevice& out) {
     }
     for (const auto& item : myVTypeDistDict) {
         out.openTag(SUMO_TAG_VTYPE_DISTRIBUTION).writeAttr(SUMO_ATTR_ID, item.first);
-        out.writeAttr(SUMO_ATTR_VTYPES, item.second->getVals());
-        out.writeAttr(SUMO_ATTR_PROBS, item.second->getProbs());
+        const auto timedIt = myTimedVTypeDistDict.find(item.first);
+        if (timedIt == myTimedVTypeDistDict.end()) {
+            out.writeAttr(SUMO_ATTR_VTYPES, item.second->getVals());
+            out.writeAttr(SUMO_ATTR_PROBS, item.second->getProbs());
+        } else {
+            if (item.second->getOverallProb() > 0) {
+                out.writeAttr(SUMO_ATTR_VTYPES, item.second->getVals());
+                out.writeAttr(SUMO_ATTR_PROBS, item.second->getProbs());
+            }
+            for (const TimedDistribution<MSVehicleType*>& iv : timedIt->second) {
+                out.openTag(SUMO_TAG_INTERVAL);
+                if (iv.begin != SUMOTime_MIN) {
+                    out.writeAttr(SUMO_ATTR_BEGIN, time2string(iv.begin));
+                }
+                if (iv.end != SUMOTime_MAX) {
+                    out.writeAttr(SUMO_ATTR_END, time2string(iv.end));
+                }
+                out.writeAttr(SUMO_ATTR_VTYPES, iv.dist.getVals());
+                out.writeAttr(SUMO_ATTR_PROBS, iv.dist.getProbs());
+                out.closeTag();
+            }
+        }
         out.closeTag();
     }
     std::vector<SUMOVehicle*> sortedVehs;
@@ -278,6 +298,8 @@ MSVehicleControl::clearState(const bool reinit) {
         delete item.second;
     }
     myVTypeDistDict.clear();
+    myTimedVTypeDistDict.clear();
+    myVTypeToDist.clear();
     // delete vehicle types
     for (const auto& item : myVTypeDict) {
         delete item.second;
@@ -419,15 +441,24 @@ MSVehicleControl::removeVType(const MSVehicleType* vehType) {
 
 
 bool
-MSVehicleControl::addVTypeDistribution(const std::string& id, RandomDistributor<MSVehicleType*>* vehTypeDistribution) {
+MSVehicleControl::addVTypeDistribution(const std::string& id, RandomDistributor<MSVehicleType*>* vehTypeDistribution,
+                                       const std::vector<TimedDistribution<MSVehicleType*>>& intervals) {
     if (checkVType(id)) {
         myVTypeDistDict[id] = vehTypeDistribution;
-        std::vector<MSVehicleType*> vehTypes = vehTypeDistribution->getVals();
-        for (auto vehType : vehTypes) {
-            if (myVTypeToDist.find(vehType->getID()) != myVTypeToDist.end()) {
-                myVTypeToDist[vehType->getID()].insert(id);
-            } else {
-                myVTypeToDist[vehType->getID()] = { id };
+        auto registerMembers = [&](const std::vector<MSVehicleType*>& vehTypes) {
+            for (MSVehicleType* const vehType : vehTypes) {
+                if (myVTypeToDist.find(vehType->getID()) != myVTypeToDist.end()) {
+                    myVTypeToDist[vehType->getID()].insert(id);
+                } else {
+                    myVTypeToDist[vehType->getID()] = { id };
+                }
+            }
+        };
+        registerMembers(vehTypeDistribution->getVals());
+        if (!intervals.empty()) {
+            myTimedVTypeDistDict[id] = intervals;
+            for (const TimedDistribution<MSVehicleType*>& iv : intervals) {
+                registerMembers(iv.dist.getVals());
             }
         }
         return true;
@@ -448,10 +479,25 @@ MSVehicleControl::hasVTypeDistribution(const std::string& id) const {
 }
 
 
+bool
+MSVehicleControl::isTimedVTypeDistribution(const std::string& id) const {
+    return myTimedVTypeDistDict.count(id) > 0;
+}
+
+
 MSVehicleType*
-MSVehicleControl::getVType(const std::string& id, SumoRNG* rng, bool readOnly) {
+MSVehicleControl::getVType(const std::string& id, SumoRNG* rng, bool readOnly, SUMOTime time) {
     VTypeDictType::iterator it = myVTypeDict.find(id);
     if (it == myVTypeDict.end()) {
+        TimedVTypeDistDictType::const_iterator timedIt = myTimedVTypeDistDict.find(id);
+        if (timedIt != myTimedVTypeDistDict.end()) {
+            const SUMOTime queryTime = time >= 0 ? time : MSNet::getInstance()->getCurrentTimeStep();
+            const RandomDistributor<MSVehicleType*>* dist = getVTypeDistribution(id, queryTime);
+            if (dist == nullptr) {
+                throw ProcessError(TLF("No active interval at time % in vTypeDistribution '%'.", time2string(queryTime), id));
+            }
+            return dist->get(rng);
+        }
         VTypeDistDictType::iterator it2 = myVTypeDistDict.find(id);
         if (it2 == myVTypeDistDict.end()) {
             return nullptr;
@@ -488,12 +534,45 @@ MSVehicleControl::getVTypeDistributionMembership(const std::string& id) const {
 
 
 const RandomDistributor<MSVehicleType*>*
-MSVehicleControl::getVTypeDistribution(const std::string& typeDistID) const {
+MSVehicleControl::getVTypeDistribution(const std::string& typeDistID, SUMOTime time) const {
+    const auto timedIt = myTimedVTypeDistDict.find(typeDistID);
+    if (timedIt != myTimedVTypeDistDict.end()) {
+        const SUMOTime queryTime = time >= 0 ? time : MSNet::getInstance()->getCurrentTimeStep();
+        for (const TimedDistribution<MSVehicleType*>& iv : timedIt->second) {
+            if (iv.begin <= queryTime && queryTime < iv.end) {
+                return &iv.dist;
+            }
+        }
+        const auto fallbackIt = myVTypeDistDict.find(typeDistID);
+        if (fallbackIt != myVTypeDistDict.end() && fallbackIt->second->getOverallProb() > 0) {
+            return fallbackIt->second;
+        }
+        return nullptr;
+    }
     const auto it = myVTypeDistDict.find(typeDistID);
     if (it != myVTypeDistDict.end()) {
         return it->second;
     }
     return nullptr;
+}
+
+
+std::vector<MSVehicleType*>
+MSVehicleControl::getVTypeDistributionMembers(const std::string& typeDistID) const {
+    std::vector<MSVehicleType*> result;
+    const auto it = myVTypeDistDict.find(typeDistID);
+    if (it != myVTypeDistDict.end()) {
+        const std::vector<MSVehicleType*>& vals = it->second->getVals();
+        result.insert(result.end(), vals.begin(), vals.end());
+    }
+    const auto timedIt = myTimedVTypeDistDict.find(typeDistID);
+    if (timedIt != myTimedVTypeDistDict.end()) {
+        for (const TimedDistribution<MSVehicleType*>& iv : timedIt->second) {
+            const std::vector<MSVehicleType*>& vals = iv.dist.getVals();
+            result.insert(result.end(), vals.begin(), vals.end());
+        }
+    }
+    return result;
 }
 
 

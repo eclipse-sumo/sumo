@@ -288,7 +288,18 @@ public:
      * @param[in] vehTypeDistribution The vehicle type distribution to add
      * @return Whether the vehicle type could be added
      */
-    bool addVTypeDistribution(const std::string& id, RandomDistributor<SUMOVTypeParameter*>* vehTypeDistribution);
+    bool addVTypeDistribution(const std::string& id, RandomDistributor<SUMOVTypeParameter*>* vehTypeDistribution,
+                              const std::vector<TimedDistribution<SUMOVTypeParameter*>>& intervals = {});
+
+    /// @brief Returns whether a vehicle type distribution with the given id exists
+    bool hasVTypeDistribution(const std::string& id) const {
+        return myVTypeDistDict.find(id) != myVTypeDistDict.end();
+    }
+
+    /// @brief Returns whether the named vehicle type distribution varies over time
+    bool isTimedVTypeDistribution(const std::string& id) const {
+        return myTimedVTypeDistDict.find(id) != myTimedVTypeDistDict.end();
+    }
 
 
     /** @brief Retrieves the named vehicle type distribution
@@ -299,10 +310,7 @@ public:
      * @param[in] id The id of the vehicle type distribution to return
      * @return The named vehicle type distribution
      */
-    const RandomDistributor<SUMOVTypeParameter*>* getVTypeDistribution(const std::string& id) {
-        const auto it = myVTypeDistDict.find(id);
-        return it != myVTypeDistDict.end() ? it ->second : nullptr;
-    }
+    const RandomDistributor<SUMOVTypeParameter*>* getVTypeDistribution(const std::string& id, SUMOTime time = -1) const;
 
 
     /** @brief Retrieves the named vehicle type
@@ -314,7 +322,7 @@ public:
      * @param[in] id The id of the vehicle type to return
      * @return The named vehicle type
      */
-    SUMOVTypeParameter* getVehicleTypeSecure(const std::string& id);
+    SUMOVTypeParameter* getVehicleTypeSecure(const std::string& id, SUMOTime time = -1);
 
 
     /* @brief Adds a route definition to the network
@@ -560,6 +568,11 @@ private:
     typedef std::map< std::string, RandomDistributor<SUMOVTypeParameter*>* > VTypeDistDictType;
     /// @brief A distribution of vehicle types (probability->vehicle type)
     VTypeDistDictType myVTypeDistDict;
+
+    /// @brief Time-varying vehicle type distribution dictionary type
+    typedef std::map<std::string, std::vector<TimedDistribution<SUMOVTypeParameter*>>> TimedVTypeDistDictType;
+    /// @brief Time intervals for time-varying vehicle type distributions
+    TimedVTypeDistDictType myTimedVTypeDistDict;
 
     /// @brief Whether the default vehicle type was already used or can still be replaced
     bool myDefaultVTypeMayBeDeleted;

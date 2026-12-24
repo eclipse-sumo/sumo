@@ -16,6 +16,9 @@ vtypeDist_useExisting_overrideProbabilities
 # checks using  vtype distribution with existing types
 vtypeDist_ref
 
+# checks time-varying vTypeDistribution with intervals
+vtypeDist_timed
+
 # checks using basic route distribution
 route_basic
 

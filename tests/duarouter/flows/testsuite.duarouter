@@ -103,6 +103,9 @@ with_vehtype_dist_complex
 # definition style with refID
 with_vehtype_dist_complex_ref
 
+# time-varying vTypeDistribution with intervals
+with_vehtype_dist_timed
+
 # same as noid_increasing_time, but a vehicle type distribution is used and written
 with_vehtype_keepdist
 

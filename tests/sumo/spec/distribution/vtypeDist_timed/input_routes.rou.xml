@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0"/>
+    <vType id="truck" vClass="truck" sigma="0"/>
+    <vType id="bus" vClass="bus" sigma="0"/>
+    <vType id="fallback" sigma="0"/>
+    <vType id="ped_early" vClass="pedestrian" maxSpeed="1.2"/>
+    <vType id="ped_late" vClass="pedestrian" maxSpeed="1.6"/>
+    <vTypeDistribution id="morning">
+        <vType refId="car" probability="0.80"/>
+        <vType refId="truck" probability="0.20"/>
+    </vTypeDistribution>
+    <vTypeDistribution id="evening">
+        <vType refId="car" probability="0.20"/>
+        <vType refId="truck" probability="0.80"/>
+    </vTypeDistribution>
+    <vTypeDistribution id="buses">
+        <vType refId="bus" probability="1.00"/>
+    </vTypeDistribution>
+    <vTypeDistribution id="daily">
+        <interval begin="0" end="20">
+            <vType refId="morning" probability="0.90"/>
+            <vType refId="buses" probability="0.10"/>
+        </interval>
+        <interval begin="20" end="40">
+            <vType refId="evening" probability="0.50"/>
+            <vType refId="buses" probability="0.50"/>
+        </interval>
+    </vTypeDistribution>
+    <vTypeDistribution id="compact" vTypes="fallback">
+        <interval begin="0" end="20" vTypes="car" probabilities="1"/>
+        <interval begin="20" end="40" vTypes="truck" probabilities="1"/>
+    </vTypeDistribution>
+    <vTypeDistribution id="inline">
+        <interval begin="0" end="20">
+            <vType id="early_inline" sigma="0" probability="1"/>
+        </interval>
+        <interval begin="20">
+            <vType id="late_inline" sigma="0" probability="1"/>
+        </interval>
+    </vTypeDistribution>
+    <vTypeDistribution id="ped_daily">
+        <interval begin="0" end="20" vTypes="ped_early"/>
+        <interval begin="20" end="40" vTypes="ped_late"/>
+    </vTypeDistribution>
+    <flow id="f_daily" type="daily" begin="0" end="40" period="4">
+        <route edges="beg end"/>
+    </flow>
+    <vehicle id="v_early" type="compact" depart="5">
+        <route edges="beg end"/>
+    </vehicle>
+    <person id="p_early" type="ped_daily" depart="5" departPos="480">
+        <walk edges="beg" arrivalPos="495"/>
+    </person>
+    <trip id="t_early" type="inline" depart="10" from="beg" to="end"/>
+    <vehicle id="v_mid" type="compact" depart="25">
+        <route edges="beg end"/>
+    </vehicle>
+    <person id="p_late" type="ped_daily" depart="25" departPos="480">
+        <walk edges="beg" arrivalPos="495"/>
+    </person>
+    <trip id="t_late" type="inline" depart="30" from="beg" to="end"/>
+    <vehicle id="v_fallback" type="compact" depart="45">
+        <route edges="beg end"/>
+    </vehicle>
+    <trip id="t_open" type="inline" depart="50" from="beg" to="end"/>
+</routes>
