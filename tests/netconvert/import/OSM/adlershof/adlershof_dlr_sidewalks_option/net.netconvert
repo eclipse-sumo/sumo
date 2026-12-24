@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-09T15:02:57.163827+01:00 by Eclipse SUMO netconvert v1_26_0+0493-f67717ee6e2
+<!-- generated on 2026-12-23T10:14:49.688750+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -4474,7 +4474,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="57343487" type="dead_end" x="5015.57" y="1008.54" incLanes="143308542#4_0 143308542#4_1 143308542#4_2" intLanes="" shape="5019.22,1004.83 5013.33,1010.82"/>
-    <junction id="588394574" type="priority" x="3515.87" y="729.70" incLanes="141968844#3_0 141968844#3_1" intLanes="" shape="3514.81,737.38 3520.29,736.89 3519.91,734.65 3519.79,733.82 3519.83,733.04 3520.15,732.21 3520.83,731.22 3514.94,726.42 3513.28,728.06 3512.39,728.66 3511.46,729.10 3510.49,729.40 3509.49,729.54 3513.37,736.63 3514.11,736.38 3514.38,736.45 3514.59,736.64 3514.73,736.95">
+    <junction id="588394574" type="priority" x="3515.87" y="729.70" incLanes="141968844#3_0 141968844#3_1" intLanes="" shape="3514.81,737.38 3520.29,736.89 3519.98,734.55 3519.90,733.66 3519.97,732.86 3520.25,732.07 3520.83,731.22 3514.94,726.42 3513.28,728.06 3512.39,728.66 3511.46,729.10 3510.49,729.40 3509.49,729.54 3513.37,736.63 3514.11,736.38 3514.38,736.45 3514.59,736.64 3514.73,736.95">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>

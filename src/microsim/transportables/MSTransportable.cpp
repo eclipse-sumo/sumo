@@ -454,7 +454,7 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
 void
 MSTransportable::replaceVehicleType(const MSVehicleType* type) {
     const SUMOVehicleClass oldVClass = myVType->getVehicleClass();
-    if (myVType->isVehicleSpecific()) {
+    if (myVType->isVehicleSpecific() && type != myVType) {
         MSNet::getInstance()->getVehicleControl().removeVType(myVType);
     }
     if (isPerson()

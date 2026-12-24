@@ -13,11 +13,11 @@
     <vType id="R" vClass="rail"/>
     <trip id="tr-1000" depart="08:00:00" departPos="stop" type="IC" line="EX">
         <stop trainStop="ocp-A"  until="08:00:00" duration="30"/>  <!-- Aachen -->
-        <stop trainStop="ocp-C"  arrival="08:10:00" until="08:11:00" duration="30.0">  <!-- Calw -->
+        <stop trainStop="ocp-C"  arrival="08:10:00" until="08:11:00" duration="30.0" onDemand="true">  <!-- Calw -->
             <param key="published.arrival" value="08:10:00"/>
             <param key="published.departure" value="08:12:00"/>
         </stop>
-        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" boardingClasses="" unboardingClasses="">  <!-- Dorf -->
             <param key="commercial" value="false"/>
             <param key="operationalStopOrdered" value="true"/>
         </stop>
