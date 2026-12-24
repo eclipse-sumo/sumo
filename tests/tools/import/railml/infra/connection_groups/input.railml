@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="approach" type="mainTrack" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="west" pos="0" absPos="0">
+                        <openEnd id="open-west"/>
+                    </trackBegin>
+                    <trackEnd id="z-main" pos="100" absPos="100">
+                        <connection id="main-host" ref="host-main"/>
+                    </trackEnd>
+                </trackTopology>
+            </track>
+            <track id="host" type="sidingTrack" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="a-host" pos="0" absPos="100">
+                        <connection id="host-main" ref="main-host"/>
+                    </trackBegin>
+                    <trackEnd id="a-east" pos="100" absPos="200">
+                        <openEnd id="open-east"/>
+                    </trackEnd>
+                    <connections>
+                        <switch id="diverge" pos="0" absPos="100">
+                            <connection id="host-branch" ref="branch-host" course="left" orientation="outgoing"/>
+                        </switch>
+                        <switch id="merge" pos="100" absPos="200">
+                            <connection id="host-branch-end" ref="branch-end-host" course="left" orientation="incoming"/>
+                        </switch>
+                    </connections>
+                </trackTopology>
+            </track>
+            <track id="branch" type="sidingTrack" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="b-branch" pos="0" absPos="100">
+                        <connection id="branch-host" ref="host-branch"/>
+                    </trackBegin>
+                    <trackEnd id="z-east" pos="100" absPos="200">
+                        <connection id="branch-end-host" ref="host-branch-end"/>
+                    </trackEnd>
+                </trackTopology>
+            </track>
+        </tracks>
+    </infrastructure>
+</railml>

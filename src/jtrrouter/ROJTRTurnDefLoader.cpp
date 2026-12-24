@@ -30,7 +30,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 #include <router/RONet.h>
 #include "ROJTREdge.h"

@@ -34,7 +34,7 @@ geo-referenced network, the option *Show cursor geo-position in* permits to open
 
 Furthermore, the option *Copy cursor geo-position to
 clipboard* is available. The resulting *lat,lon* coordinates are
-suitable for pasting into any map engine such as [maps.google.com](http://www.google.com/maps) or
+suitable for pasting into any map engine such as [maps.google.com](https://www.google.com/maps) or
 [maps.bing.com](https://www.bing.com/maps).
 
 Also, the network coordinates as well as the

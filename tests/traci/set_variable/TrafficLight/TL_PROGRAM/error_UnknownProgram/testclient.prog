@@ -1,4 +1,4 @@
 simstep2 10
 setvalue 0xc2 0x23 1/1 <string> prog1
 simstep2 32
-
+setvalue 0xcb 0x95 x <string> simstate.xml

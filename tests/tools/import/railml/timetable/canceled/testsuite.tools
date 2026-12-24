@@ -1,0 +1,5 @@
+# canceled trains are not imported by default
+default
+
+# canceled trains can be requested
+include_canceled

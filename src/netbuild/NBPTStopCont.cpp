@@ -450,7 +450,7 @@ NBPTStopCont::assignEdgeForFloatingStops(NBEdgeCont& cont, double maxRadius) {
     SVCPermissions publicPermissions = SVC_BUS | SVC_TRAM | SVC_RAIL | SVC_RAIL_URBAN | SVC_TAXI;
     for (const auto& item : cont) {
         NBEdge* edge = item.second;
-        if ((edge->getPermissions() & publicPermissions) == 0) {
+        if ((edge->getPermissions() & publicPermissions) == 0 || edge->isMacroscopicConnector()) {
             continue;
         }
         const Boundary& bound = edge->getGeometry().getBoxBoundary();
@@ -473,7 +473,9 @@ NBPTStopCont::assignEdgeForFloatingStops(NBEdgeCont& cont, double maxRadius) {
             }
         }
         std::sort(nearby.begin(), nearby.end(), [pos](NBEdge * a, NBEdge * b) {
-            return a->getLaneShape(0).distance2D(pos, false) < b->getLaneShape(0).distance2D(pos, false);
+            const double distA = a->getLaneShape(0).distance2D(pos, false);
+            const double distB = b->getLaneShape(0).distance2D(pos, false);
+            return distA != distB ? distA < distB : a->getID() < b->getID();
         });
 
         for (NBEdge* e : nearby) {
