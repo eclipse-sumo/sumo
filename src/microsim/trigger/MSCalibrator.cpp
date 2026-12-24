@@ -44,7 +44,7 @@
 #include <mesosim/MELoop.h>
 #include <mesosim/MESegment.h>
 #include <microsim/MSGlobals.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/shapes/SUMOPolygon.h>
 #include "MSCalibrator.h"
 #include "MSDepot.h"
