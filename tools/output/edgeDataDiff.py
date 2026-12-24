@@ -25,7 +25,7 @@ from collections import defaultdict
 import math
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from sumolib.xml import parse  # noqa
-from sumolib.miscutils import Statistics, geh, short_names, parseTime  # noqa
+from sumolib.miscutils import Statistics, geh, openz, short_names, parseTime  # noqa
 from sumolib.options import ArgumentParser  # noqa
 from routeSampler import getHourFraction  # noqa
 
@@ -70,7 +70,7 @@ def write_diff(options):
             tmp[i % 2].append(a)
         attrList = list(zip(*tmp))
 
-    with open(options.out, 'w') as f:
+    with openz(os.path.abspath(options.out), 'w') as f:
         f.write("<meandata>\n")
         oldIntervals = {}
         unmatched_new = []

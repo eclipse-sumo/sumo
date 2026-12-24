@@ -1,0 +1,5 @@
+[collate_file]
+gzdiff:diff.xml.gz
+
+[collate_script]
+gzdiff:$SUMO_HOME/tests/unzip.py
