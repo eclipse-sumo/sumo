@@ -16,8 +16,11 @@
 # @date    2014-01-14
 
 """
-Generates a ';'-separated file that contains the time line of the NEFZ
- driving cycle.
+Generate the New European Driving Cycle (NEDC) as a semicolon-separated CSV.
+
+The columns give time in seconds, speed in km/h at that time, and mean
+acceleration in m/s^2 over the preceding second. The historical fixture
+in tests/complex/emissions/nefz.csv uses interval-average speeds.
 """
 from __future__ import print_function
 
@@ -46,7 +49,7 @@ NEFZ1 = [
     [8, -.52, -1], [0, 0, 35],
     [13, 0, 35],
     [2, 0, -1],
-    [7, -.87, -1], [0, 0, 10],
+    [7, -.99, -1], [0, 0, 10],  # UN Regulation No. 83, Annex 4a, Table A4a/1
     [3, -.93, -1], [0, 0, 0],
 
     [7, 0, 0],
