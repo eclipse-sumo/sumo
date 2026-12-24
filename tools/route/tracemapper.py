@@ -27,6 +27,14 @@ import sumolib  # noqa
 import route2poly  # noqa
 
 
+def readPolygons(traceFile, net, geo):
+    for poly in sumolib.xml.parse(traceFile, "poly"):
+        trace = [pos[:2] for pos in sumolib.net.convertShape(poly.shape)]
+        if geo or sumolib.miscutils.parseBool(poly.getAttributeSecure("geo")):
+            trace = [net.convertLonLat2XY(*pos) for pos in trace]
+        yield poly.id, trace
+
+
 def readPOI(traceFile, net):
     trace = []
     for poi in sumolib.xml.parse(traceFile, "poi"):
@@ -74,7 +82,7 @@ if __name__ == "__main__":
     ap.add_argument("-n", "--net", help="SUMO network to use", category="input",
                     type=ap.net_file, metavar="FILE", required=True)
     ap.add_argument("-t", "--trace", category="input", type=ap.file,
-                    help="trace files to use, separated by comma", metavar="FILE", required=True)
+                    help="text, FCD, POI or polygon trace files, separated by comma", metavar="FILE", required=True)
     ap.add_argument("-d", "--delta", default=1., type=float,
                     help="maximum distance between edge and trace points")
     ap.add_argument("-a", "--air-dist-factor", default=2., type=float,
@@ -142,6 +150,8 @@ if __name__ == "__main__":
                 head = peek.read(10000)
             if "<poi" in head:
                 traces = readPOI(t, net)
+            elif "<poly" in head:
+                traces = readPolygons(t, net, options.geo)
             elif "<fcd" in head:
                 traces = readFCD(t, net, options.geo)
             else:
@@ -149,16 +159,17 @@ if __name__ == "__main__":
             mapOpts = (options.delta, options.verbose, options.air_dist_factor,
                        options.fill_gaps, options.gap_penalty, options.debug, options.direction, options.vehicle_class)
             for tid, trace in traces:
+                xmlID = sumolib.xml.xmlescape(tid)
                 if poiOut is not None:
                     for idx, pos in enumerate(trace):
-                        poiOut.write('    <poi id="%s:%s" x="%s" y="%s"/>\n' % (tid, idx, pos[0], pos[1]))
+                        poiOut.write('    <poi id="%s:%s" x="%s" y="%s"/>\n' % (xmlID, idx, pos[0], pos[1]))
                 edges = [e.getID() for e in sumolib.route.mapTrace(
                     trace, net, *mapOpts) if e.getFunction() != "internal"]
                 edges = [edge for i, edge in enumerate(edges) if i == 0 or edge != edges[i-1]]
                 if polyOut is not None and edges:
-                    route2poly.generate_poly(options, net, tid, colorgen(), edges, polyOut)
+                    route2poly.generate_poly(options, net, xmlID, colorgen(), edges, polyOut)
                 if edges:
-                    outf.write('    <route id="%s" edges="%s"/>\n' % (tid, " ".join(edges)))
+                    outf.write('    <route id="%s" edges="%s"/>\n' % (xmlID, " ".join(edges)))
                 elif options.verbose:
                     print("No edges are found for %s." % (tid))
 
