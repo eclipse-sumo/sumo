@@ -1,0 +1,8 @@
+<routes>
+    <vType id="tall">
+        <param key="height" value="4"/>
+    </vType>
+    <vType id="short">
+        <param key="height" value="3"/>
+    </vType>
+</routes>

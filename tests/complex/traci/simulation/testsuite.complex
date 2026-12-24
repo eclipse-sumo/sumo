@@ -18,5 +18,7 @@ convertRoad
 # Tests the simulation API
 findRoute
 
+# Numeric edge limits in route queries and rerouting
+restrictionParams
 # routing modes which the intermodal router does not support are rejected
 findIntermodalRoute_routingMode

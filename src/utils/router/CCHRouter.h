@@ -200,7 +200,8 @@ public:
         const std::vector<unsigned>* targets;
         if (fromTaz) {
             for (const unsigned m : myGraph->tazSources(from)) {
-                if ((myGraph->edgeOf(m)->getPermissions() & vClass) != 0) {
+                const E* edge = myGraph->edgeOf(m);
+                if (vehicle == nullptr ? (edge->getPermissions() & vClass) != 0 : !edge->prohibits(vehicle)) {
                     srcBuf.push_back(m);
                 }
             }
@@ -214,7 +215,8 @@ public:
         }
         if (toTaz) {
             for (const unsigned m : myGraph->tazSinks(to)) {
-                if ((myGraph->edgeOf(m)->getPermissions() & vClass) != 0) {
+                const E* edge = myGraph->edgeOf(m);
+                if (vehicle == nullptr ? (edge->getPermissions() & vClass) != 0 : !edge->prohibits(vehicle)) {
                     tgtBuf.push_back(m);
                 }
             }
