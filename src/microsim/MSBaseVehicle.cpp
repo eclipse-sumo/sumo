@@ -127,6 +127,7 @@ MSBaseVehicle::MSBaseVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     , myTraceMoveReminders(myShallTraceMoveReminders.count(pars->id) > 0)
 #endif
 {
+    pars->applyDepartArrivalDefaults(type->getParameter().defaultVehicleParameters);
     if ((*myRoute->begin())->isTazConnector() || myRoute->getLastEdge()->isTazConnector()) {
         pars->parametersSet |= VEHPARS_FORCE_REROUTE;
     }
@@ -995,7 +996,7 @@ MSBaseVehicle::hasValidRoute(std::string& msg, MSRouteIterator start, MSRouteIte
 bool
 MSBaseVehicle::hasValidRouteStart(std::string& msg) {
     if (!(*myCurrEdge)->isTazConnector()) {
-        if (myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
+        if (!MSGlobals::gLowerDepartSpeed && myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
             msg = TLF("Departure speed for vehicle '%' is too high for the vehicle type '%'.", getID(), myType->getID());
             myRouteValidity |= ROUTE_START_INVALID_LANE;
             return false;
