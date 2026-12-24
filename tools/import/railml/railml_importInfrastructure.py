@@ -25,10 +25,11 @@ import os
 import sys
 import subprocess
 from bisect import bisect_left, bisect_right
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 from datetime import datetime, timedelta
 from functools import lru_cache
 from io import StringIO
+from itertools import groupby
 from tempfile import TemporaryDirectory
 import pyproj
 import math
@@ -132,9 +133,11 @@ def get_parser(date_default=None, **kwargs):
                     default=False, help="Do not split tracks at speed changes")
     op.add_argument("--detectors", action="store_true",
                     default=False, help="write instant induction loops at train detectors")
+    op.add_argument("--speed-profile", dest="speedProfile", metavar="ID",
+                    help="apply this declared speed profile over the basic profile")
     op.add_argument("--train-category", dest="trainCategory",
-                    help="use the speed of the given train category from the infraAttributes referenced by "
-                    "speedChange/@profileRef (use 'max' for the maximum of all defined categories)")
+                    help="apply the speed profiles or infraAttributes for this train category "
+                    "(use 'max' for the maximum of all defined categories)")
     op.add_argument("--test-config", action="store_true", category="output", default=False, dest="testConfig",
                     help="Generate random traffic and a sumocfg for testing the network")
     return op
@@ -602,10 +605,14 @@ def parseOCPs(options):
 
 def parseInfraAttributes(options):
     """Read speed profiles and geographic coordinate defaults from referenced infrastructure groups."""
-    profiles = dict()  # infraAttributes id -> {trainCategory: vMax}
+    profiles = {}  # infraAttributes id -> {trainCategory: vMax}
+    options.declaredSpeedProfiles = {}
     coordinateSystems = defaultdict(dict)  # input file -> {infraAttributes id: EPSG code}
     for infile in options.infile:
-        for ia in parse(infile, 'infraAttributes', ignoreXmlns=True):
+        for ia in parse(infile, ("infraAttributes", "speedProfile"), ignoreXmlns=True):
+            if ia.name == "speedProfile":
+                options.declaredSpeedProfiles[ia.id] = ia
+                continue
             code = getEPSGCode(ia.epsgCode[0].default) if ia.epsgCode else None
             if code is not None:
                 coordinateSystems[infile][ia.id] = code
@@ -615,7 +622,9 @@ def parseInfraAttributes(options):
                     if category is not None and speed.vMax not in (None, "end"):
                         profiles.setdefault(ia.id, dict())[category] = float(speed.vMax)
     if options.trainCategory and options.trainCategory != "max":
-        categories = set([c for speeds in profiles.values() for c in speeds])
+        categories = {c for speeds in profiles.values() for c in speeds}
+        categories.update(p.etcsTrainCategory for p in options.declaredSpeedProfiles.values()
+                          if p.etcsTrainCategory is not None)
         if options.trainCategory not in categories:
             print("Warning: train category '%s' is not defined in any speed profile (known: %s)" %
                   (options.trainCategory, ', '.join(sorted(categories))), file=sys.stderr)
@@ -953,6 +962,98 @@ def addMidTrackConnections(addConnection, trackEnds, con2End, conRefs, endTermin
             addConnection(bDownIn, aDownOut, reverseSpeed)
 
 
+# The importer uses the plain-edge default speed when no profile sets a speed.
+DEFAULT_EDGE_SPEED_KMH = 13.89 * 3.6
+ProfileSpeedChange = namedtuple("ProfileSpeedChange", "id dir pos vMax profileRef")
+InheritedProfileSpeed = namedtuple("InheritedProfileSpeed", "minimum maximum")
+
+
+def isUnrestrictedProfile(profile):
+    return not any(getattr(profile, attr) is not None for attr in (
+        "etcsTrainCategory", "maxAxleLoad", "maxMeterLoad", "operatingPeriodRef",
+        "startTime", "endTime", "endDayOffset", "trainProtectionSystem", "verbalConstraint",
+        "trainType", "tilting", "braking", "path"))
+
+
+def applyProfileBounds(speed, bounds):
+    if bounds.minimum is not None:
+        speed = bounds.minimum if speed is None else max(speed, bounds.minimum)
+    if bounds.maximum is not None:
+        speed = bounds.maximum if speed is None else min(speed, bounds.maximum)
+    return DEFAULT_EDGE_SPEED_KMH if speed is None else speed
+
+
+def resolveSpeedProfiles(options, changes):
+    """Convert the applicable declared profiles to a single speed per track direction."""
+    profiles = options.declaredSpeedProfiles
+    if not any(change.profileRef in profiles for change in changes):
+        return changes
+
+    byDirection = defaultdict(list)
+    resolved = []
+    for change in changes:
+        if change.dir is None:
+            # Keep the input for the missing-direction diagnostic in findSplits.
+            resolved.append(change)
+            continue
+        directions = ("up", "down") if change.dir == "both" else (change.dir,)
+        for direction in directions:
+            byDirection[direction].append(change)
+
+    for direction, events in byDirection.items():
+        referenced = {event.profileRef for event in events if event.profileRef in profiles}
+        if not referenced:
+            resolved.extend(ProfileSpeedChange(c.id, direction, c.pos, c.vMax, c.profileRef) for c in events)
+            continue
+        basic = {ref for ref in referenced if profiles[ref].basicSpeedProfile in ("true", "1")}
+        if not basic:
+            basic = {ref for ref in referenced if profiles[ref].influence == "increasing"
+                     and isUnrestrictedProfile(profiles[ref])}
+        if options.speedProfile is not None:
+            selected = basic | ({options.speedProfile} & referenced)
+        else:
+            selected = basic | {ref for ref in referenced if profiles[ref].etcsTrainCategory is not None and (
+                profiles[ref].etcsTrainCategory == options.trainCategory
+                or options.trainCategory == "max" and profiles[ref].influence == "increasing")}
+
+        events = [c for c in events if c.profileRef in selected or c.profileRef is None
+                  or c.profileRef in options.speedProfiles]
+        events.sort(key=lambda c: float(c.pos), reverse=direction == "down")
+        speedHistory = defaultdict(list)
+        oldSpeed = InheritedProfileSpeed(None, None)
+        for pos, atPosition in groupby(events, key=lambda c: float(c.pos)):
+            splitID = None
+            for change in atPosition:
+                splitID = change.id
+                categorySpeeds = options.speedProfiles.get(change.profileRef)
+                categorySpeed = getCategorySpeed(options, categorySpeeds) if categorySpeeds else None
+                value = categorySpeed if categorySpeed is not None else change.vMax
+                speed = None if value == "end" else float(value)
+                ref = change.profileRef if change.profileRef in profiles else None
+                history = speedHistory[ref]
+                if speed is None or speed >= 999:
+                    if (ref is None or ref in basic) and len(history) > 1:
+                        history.append(history[-2])
+                    else:
+                        speedHistory.pop(ref)
+                elif speed > 0:
+                    history.append(speed)
+            activeSpeeds = defaultdict(list)
+            for ref, history in speedHistory.items():
+                if history:
+                    influence = profiles[ref].influence if ref in profiles and ref not in basic else None
+                    activeSpeeds[influence].append(history[-1])
+            bounds = InheritedProfileSpeed(max(activeSpeeds.pop("increasing", ()), default=None),
+                                           min(activeSpeeds.pop("decreasing", ()), default=None))
+            lineSpeed = max((speed for speeds in activeSpeeds.values() for speed in speeds), default=None)
+            speed = applyProfileBounds(lineSpeed, bounds) if lineSpeed is not None else bounds
+            if speed != oldSpeed:
+                resolved.append(ProfileSpeedChange(splitID, direction, pos, speed, None))
+                oldSpeed = speed
+
+    return resolved
+
+
 def isBufferStop(pos, track):
     for elem in [track.trackTopology[0].trackBegin[0],
                  track.trackTopology[0].trackEnd[0]]:
@@ -1014,12 +1115,11 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
+        changes = resolveSpeedProfiles(options, [
+            change for change in track.trackElements[0].speedChanges[0].speedChange if isActive(change, options)])
         validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
-        # process in driving direction so that the first profileRef of each direction is the one at its start
-        for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
-                                  key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
-            if not isActive(speedChange, options):
-                continue
+        # Process in driving direction to retain ordering of the input diagnostics.
+        for speedChange in sorted(changes, key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
             if speedChange.dir is None:
                 print("Warning: Ignoring speedChange '%s' on track '%s' because it has no direction."
                       % (speedChange.id, track.id), file=sys.stderr)
@@ -1043,9 +1143,13 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
             pos = float(speedChange.pos)
             for d in dirs:
                 previous = validChanges[d].get(pos)
-                if (previous is None or
-                    (speedChange.vMax != "end" and
-                     (previous[0].vMax == "end" or float(speedChange.vMax) < float(previous[0].vMax)))):
+                # Resolved profile events already have one value per position and direction.
+                if previous is None or (
+                        speedChange.vMax not in (None, "end")
+                        and not isinstance(speedChange.vMax, InheritedProfileSpeed)
+                        and (previous[0].vMax in (None, "end") or (
+                            not isinstance(previous[0].vMax, InheritedProfileSpeed)
+                            and float(speedChange.vMax) < float(previous[0].vMax)))):
                     validChanges[d][pos] = (speedChange, categorySpeeds)
 
         for d, changes in validChanges.items():
@@ -1057,6 +1161,10 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
             for pos, (speedChange, categorySpeeds) in sorted(changes.items(), reverse=(d == 'down')):
                 if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
                     speed = getCategorySpeed(options, categorySpeeds)
+                elif isinstance(speedChange.vMax, InheritedProfileSpeed):
+                    speed = speedChange.vMax
+                elif speedChange.vMax is None:
+                    speed = DEFAULT_EDGE_SPEED_KMH
                 elif speedChange.vMax == "end" or float(speedChange.vMax) >= 999:
                     # "end" and (before railML 2.3) 999.9 restore the speed valid before the restriction
                     if len(speeds) > 1:
@@ -1073,12 +1181,12 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 else:
                     speed = float(speedChange.vMax)
 
-                if speed is not None and speed <= 0:
+                if isinstance(speed, (int, float)) and speed <= 0:
                     print("Ignoring speedChange with speed %s at pos %s for track %s" %
                           (speed, speedChange.pos, track.id), file=sys.stderr)
                     continue
                 if not options.noSpeeds:
-                    if ((speeds and formatSpeed(speed) != formatSpeed(speeds[-1]))
+                    if ((speeds and comparableSpeed(speed) != comparableSpeed(speeds[-1]))
                             or (not speeds and pos != (beginPos if d == 'up' else endPos))):
                         # only split if the speed changes in this direction
                         # (the speed at the start of the track is set on the edge itself)
@@ -1621,6 +1729,10 @@ def formatSpeed(speed):
     return "%.2f" % (speed / 3.6) if speed is not None else None
 
 
+def comparableSpeed(speed):
+    return speed if isinstance(speed, InheritedProfileSpeed) else formatSpeed(speed)
+
+
 def setSpeed(element, changes, pos, down, inherited, inheritMissing=False):
     """Set the speed in driving direction, or record an element that needs the upstream speed."""
     if down:
@@ -1629,10 +1741,12 @@ def setSpeed(element, changes, pos, down, inherited, inheritMissing=False):
     else:
         passed = [(p, s) for p, s in changes if p <= pos]
         speed = max(passed)[1] if passed else None
-    if speed is not None:
+    if isinstance(speed, InheritedProfileSpeed):
+        inherited.append((element, speed))
+    elif speed is not None:
         element.speed = formatSpeed(speed)
     elif passed or inheritMissing:
-        inherited.append(element)
+        inherited.append((element, None))
 
 
 def recordTrackSpeed(edge, changes, pos, down, trackSpeeds, key, noSpeeds):
@@ -1658,25 +1772,32 @@ def resolveInheritedSpeeds(trackSpeeds, con2End, conRefs, endTerminalCon, switch
         # the neighbour is left at its end if we enter at begin of an up-track and so on
         return (other[0], "up" if other[1] == "end" else "down")
 
-    def entrySpeed(key, visited):
-        info = trackSpeeds.get(key)
-        if info is None or key in visited:
-            return None
-        visited.add(key)
-        # speed at the end of the track
-        hasStart, exitSpeed, _ = info
-        if exitSpeed is not None:
-            return exitSpeed
-        pred = predecessor(key)
-        return entrySpeed(pred, visited) if pred is not None and not hasStart else None
+    def upstreamSpeed(key):
+        visited = {key}
+        key = predecessor(key)
+        bounds = []
+        speed = None
+        while key in trackSpeeds and key not in visited:
+            visited.add(key)
+            hasStart, exitSpeed, _ = trackSpeeds[key]
+            if isinstance(exitSpeed, InheritedProfileSpeed):
+                bounds.append(exitSpeed)
+            elif exitSpeed is not None or hasStart:
+                speed = exitSpeed
+                break
+            key = predecessor(key)
+        for profile in reversed(bounds):
+            speed = applyProfileBounds(speed, profile)
+        return speed
 
     for key, (hasStart, _, inherited) in trackSpeeds.items():
-        if not hasStart and inherited:
-            pred = predecessor(key)
-            speed = entrySpeed(pred, {key}) if pred is not None else None
-            if speed is not None:
-                for element in inherited:
-                    element.speed = formatSpeed(speed)
+        pending = [(element, bounds) for element, bounds in inherited if bounds is not None or not hasStart]
+        if pending:
+            speed = upstreamSpeed(key)
+            for element, bounds in pending:
+                value = speed if bounds is None else applyProfileBounds(speed, bounds)
+                if value is not None:
+                    element.speed = formatSpeed(value)
 
 
 def getStopPositions(options, track, direction, endPos):
@@ -1748,6 +1869,9 @@ def main(options):
 
     ocps, ocpTracks = parseOCPs(options)
     options.speedProfiles, coordinateSystems = parseInfraAttributes(options)
+    if options.speedProfile is not None and options.speedProfile not in options.declaredSpeedProfiles:
+        print(f"Error: speed profile '{options.speedProfile}' is not defined in the railML input.", file=sys.stderr)
+        return False
     options.warnedProfiles = set()
     (con2Node, trackRelations, con2End, conRefs, endTerminalCon, switchBranchOrientation, midCons, blocked,
      crossingThrough, doubleCrossings, crossingCons) = parseConnections(options)

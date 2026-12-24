@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,320.00,200.00" origBoundary="0.00,0.00,320.00,200.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":begin2_0" function="internal">
+        <lane id=":begin2_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="200.00,200.00 200.00,200.00"/>
+    </edge>
+    <edge id=":capDownEnd_0" function="internal" bidi=":capDownEnd_1">
+        <lane id=":capDownEnd_0_0" index="0" allow="rail" speed="25.00" length="0.10" shape="60.00,0.00 60.00,0.00"/>
+    </edge>
+    <edge id=":capDownEnd_1" function="internal" bidi=":capDownEnd_0">
+        <lane id=":capDownEnd_1_0" index="0" allow="rail" speed="15.00" length="0.10" shape="60.00,0.00 60.00,0.00"/>
+    </edge>
+    <edge id=":capUpEnd_0" function="internal" bidi=":capUpEnd_1">
+        <lane id=":capUpEnd_0_0" index="0" allow="rail" speed="20.00" length="0.10" shape="70.00,0.00 70.00,0.00"/>
+    </edge>
+    <edge id=":capUpEnd_1" function="internal" bidi=":capUpEnd_0">
+        <lane id=":capUpEnd_1_0" index="0" allow="rail" speed="20.00" length="0.10" shape="70.00,0.00 70.00,0.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="120.00,0.00 120.00,0.00"/>
+    </edge>
+    <edge id=":end2_0" function="internal">
+        <lane id=":end2_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="320.00,200.00 320.00,200.00"/>
+    </edge>
+    <edge id=":onlyRestrictionEnd_0" function="internal" bidi=":onlyRestrictionEnd_1">
+        <lane id=":onlyRestrictionEnd_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="260.00,200.00 260.00,200.00"/>
+    </edge>
+    <edge id=":onlyRestrictionEnd_1" function="internal" bidi=":onlyRestrictionEnd_0">
+        <lane id=":onlyRestrictionEnd_1_0" index="0" allow="rail" speed="14.45" length="0.10" shape="260.00,200.00 260.00,200.00"/>
+    </edge>
+
+    <edge id="-rail" from="end" to="capUpEnd" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="rail.70" distance="-120.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="20.00" length="49.90" shape="120.00,0.00 70.00,0.00"/>
+    </edge>
+    <edge id="-rail.50" from="capUpEnd" to="capDownEnd" priority="-1" type="mainTrack" routingType="2" length="9.90" bidi="rail.60" distance="-70.00">
+        <lane id="-rail.50_0" index="0" allow="rail" speed="20.00" length="9.90" shape="70.00,0.00 60.00,0.00"/>
+    </edge>
+    <edge id="-rail.60" from="capDownEnd" to="begin" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="rail" distance="-60.00">
+        <lane id="-rail.60_0" index="0" allow="rail" speed="30.00" length="59.90" shape="60.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="-withoutBase" from="end2" to="onlyRestrictionEnd" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="withoutBase.60" distance="-320.00">
+        <lane id="-withoutBase_0" index="0" allow="rail" speed="13.89" length="59.90" shape="320.00,200.00 260.00,200.00"/>
+    </edge>
+    <edge id="-withoutBase.60" from="onlyRestrictionEnd" to="begin2" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="withoutBase" distance="-260.00">
+        <lane id="-withoutBase.60_0" index="0" allow="rail" speed="13.89" length="59.90" shape="260.00,200.00 200.00,200.00"/>
+    </edge>
+    <edge id="rail" from="begin" to="capDownEnd" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-rail.60">
+        <lane id="rail_0" index="0" allow="rail" speed="15.00" length="59.90" shape="0.00,0.00 60.00,0.00"/>
+    </edge>
+    <edge id="rail.60" from="capDownEnd" to="capUpEnd" priority="-1" type="mainTrack" routingType="2" length="9.90" bidi="-rail.50">
+        <lane id="rail.60_0" index="0" allow="rail" speed="15.00" length="9.90" shape="60.00,0.00 70.00,0.00"/>
+    </edge>
+    <edge id="rail.70" from="capUpEnd" to="end" priority="-1" type="mainTrack" routingType="2" length="49.90" bidi="-rail">
+        <lane id="rail.70_0" index="0" allow="rail" speed="25.00" length="49.90" shape="70.00,0.00 120.00,0.00"/>
+    </edge>
+    <edge id="withoutBase" from="begin2" to="onlyRestrictionEnd" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-withoutBase.60" distance="200.00">
+        <lane id="withoutBase_0" index="0" allow="rail" speed="15.00" length="59.90" shape="200.00,200.00 260.00,200.00"/>
+    </edge>
+    <edge id="withoutBase.60" from="onlyRestrictionEnd" to="end2" priority="-1" type="mainTrack" routingType="2" length="59.90" bidi="-withoutBase" distance="260.00">
+        <lane id="withoutBase.60_0" index="0" allow="rail" speed="13.89" length="59.90" shape="260.00,200.00 320.00,200.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail.60_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="begin2" type="priority" x="200.00" y="200.00" incLanes="-withoutBase.60_0" intLanes=":begin2_0_0" shape="200.00,201.60 200.00,198.40 200.00,201.60 200.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="capDownEnd" type="priority" x="60.00" y="0.00" incLanes="-rail.50_0 rail_0" intLanes=":capDownEnd_0_0 :capDownEnd_1_0" shape="60.00,1.60 60.00,-1.60 60.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="capUpEnd" type="priority" x="70.00" y="0.00" incLanes="-rail_0 rail.60_0" intLanes=":capUpEnd_0_0 :capUpEnd_1_0" shape="70.00,1.60 70.00,-1.60 70.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail.70_0" intLanes=":end_0_0" shape="120.00,-1.60 120.00,1.60 120.00,-1.60 120.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end2" type="priority" x="320.00" y="200.00" incLanes="withoutBase.60_0" intLanes=":end2_0_0" shape="320.00,198.40 320.00,201.60 320.00,198.40 320.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="onlyRestrictionEnd" type="priority" x="260.00" y="200.00" incLanes="-withoutBase_0 withoutBase_0" intLanes=":onlyRestrictionEnd_0_0 :onlyRestrictionEnd_1_0" shape="260.00,201.60 260.00,198.40 260.00,201.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="-rail" to="-rail.50" fromLane="0" toLane="0" via=":capUpEnd_0_0" dir="s" state="M"/>
+    <connection from="-rail.50" to="-rail.60" fromLane="0" toLane="0" via=":capDownEnd_0_0" dir="s" state="M"/>
+    <connection from="-rail.60" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="-withoutBase" to="-withoutBase.60" fromLane="0" toLane="0" via=":onlyRestrictionEnd_0_0" dir="s" state="M"/>
+    <connection from="-withoutBase.60" to="withoutBase" fromLane="0" toLane="0" speed="0.10" via=":begin2_0_0" dir="t" state="M"/>
+    <connection from="rail" to="rail.60" fromLane="0" toLane="0" via=":capDownEnd_1_0" dir="s" state="M"/>
+    <connection from="rail.60" to="rail.70" fromLane="0" toLane="0" via=":capUpEnd_1_0" dir="s" state="M"/>
+    <connection from="rail.70" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+    <connection from="withoutBase" to="withoutBase.60" fromLane="0" toLane="0" via=":onlyRestrictionEnd_1_0" dir="s" state="M"/>
+    <connection from="withoutBase.60" to="-withoutBase" fromLane="0" toLane="0" speed="0.10" via=":end2_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":begin2_0" to="withoutBase" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":capDownEnd_0" to="-rail.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":capDownEnd_1" to="rail.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":capUpEnd_0" to="-rail.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":capUpEnd_1" to="rail.70" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":end_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end2_0" to="-withoutBase" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":onlyRestrictionEnd_0" to="-withoutBase.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":onlyRestrictionEnd_1" to="withoutBase.60" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
