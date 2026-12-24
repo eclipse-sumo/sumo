@@ -33,8 +33,7 @@
 // ===========================================================================
 
 #define MARGIN 4
-#define MAXNUMCOLUMNS 4
-#define NUMROWSBYCOLUMN 20
+#define ROWS_PER_COLUMN 20
 
 // ===========================================================================
 // FOX callback mapping
@@ -79,9 +78,10 @@ GNEPythonToolDialog::GNEPythonToolDialog(GNEApplicationWindow* applicationWindow
     new FXSeparator(myContentFrame);
     // Create scroll frame for content rows
     auto contentScrollWindow = new FXScrollWindow(myContentFrame, GUIDesignScrollWindow);
-    auto horizontalRowFrames = new FXHorizontalFrame(contentScrollWindow, LAYOUT_FILL_X | LAYOUT_FILL_Y | PACK_UNIFORM_WIDTH);
-    myArgumentFrameLeft = new FXVerticalFrame(horizontalRowFrames, GUIDesignAuxiliarFrame);
-    myArgumentFrameRight = new FXVerticalFrame(horizontalRowFrames, GUIDesignAuxiliarFrame);
+    myArgumentColumns = new FXHorizontalFrame(contentScrollWindow, LAYOUT_FILL_X | LAYOUT_FILL_Y | PACK_UNIFORM_WIDTH);
+    for (int i = 0; i < 3; ++i) {
+        new FXVerticalFrame(myArgumentColumns, GUIDesignAuxiliarFrame);
+    }
     // set tool
     myPythonTool = tool;
     // set title
@@ -96,9 +96,9 @@ GNEPythonToolDialog::GNEPythonToolDialog(GNEApplicationWindow* applicationWindow
     // build arguments
     buildArguments(false, true);
     // get maximum height
-    const int maximumHeight = myArgumentFrameLeft->numChildren() * GUIDesignHeight + 120;
-    // resize
-    resize(1024, maximumHeight <= 768 ? maximumHeight : 768);
+    const int maximumHeight = myArgumentColumns->getFirst()->numChildren() * GUIDesignHeight + 120;
+    const int preferredWidth = myArgumentColumns->getLast()->shown() ? 1536 : 1024;
+    resize(MIN2(preferredWidth, getApp()->getRootWindow()->getWidth()), MIN2(maximumHeight, 768));
     // open dialog
     openDialog();
 }
@@ -246,22 +246,26 @@ GNEPythonToolDialog::buildArguments(bool sortByName, bool groupedByCategories) {
     myCategories.clear();
     // get argument sorted by name and grouped by categories
     auto categoryOptions = groupedByCategories ? getOptionsByCategories(myPythonTool->getToolsOptions()) : getOptions(myPythonTool->getToolsOptions());
-    // calculate number of arguments
-    int numArguments = 0;
-    for (auto& categoryOption : categoryOptions) {
-        numArguments += (int)categoryOption.getOptions().size() + 1;
+    // Count the rows that will be displayed, including visible category headers.
+    int numRows = 0;
+    for (const auto& category : categoryOptions) {
+        numRows += (int)category.getOptions().size() + !category.empty();
     }
-    const int halfNumArguments = numArguments / 2;
-    // declare counter for number of inserted arguments
-    int numInsertedArguments = 0;
+    const int columns = numRows > 2 * ROWS_PER_COLUMN ? 3 : 2;
+    if (columns == 3) {
+        myArgumentColumns->getLast()->show();
+    } else {
+        myArgumentColumns->getLast()->hide();
+    }
+    const int rowsPerColumn = MAX2(1, (numRows + columns - 1) / columns);
+    int row = 0;
+    const auto nextRowFrame = [&]() {
+        return static_cast<FXVerticalFrame*>(myArgumentColumns->childAtIndex(row++ / rowsPerColumn));
+    };
     // iterate over category options
     for (auto& categoryOption : categoryOptions) {
-        // get argument frame
-        auto argumentFrame = (numInsertedArguments < halfNumArguments) ? myArgumentFrameLeft : myArgumentFrameRight;
-        // add category
-        if (categoryOption.size() > 0) {
-            myCategories.push_back(new GNEPythonToolDialogElements::Category(argumentFrame, categoryOption));
-            numInsertedArguments++;
+        if (!categoryOption.empty()) {
+            myCategories.push_back(new GNEPythonToolDialogElements::Category(nextRowFrame(), categoryOption));
         }
         // check if sort by name
         if (sortByName) {
@@ -269,8 +273,7 @@ GNEPythonToolDialog::buildArguments(bool sortByName, bool groupedByCategories) {
         }
         // add options
         for (const auto& option : categoryOption.getOptions()) {
-            // get argument frame (again)
-            argumentFrame = (numInsertedArguments < halfNumArguments) ? myArgumentFrameLeft : myArgumentFrameRight;
+            auto* argumentFrame = nextRowFrame();
             // continue depending of type
             if (option.second->isInteger()) {
                 myArguments.push_back(new GNEPythonToolDialogElements::IntArgument(this, myPythonTool, getApplicationWindow(), argumentFrame, option.first, option.second));
@@ -297,11 +300,13 @@ GNEPythonToolDialog::buildArguments(bool sortByName, bool groupedByCategories) {
             } else {
                 myArguments.push_back(new GNEPythonToolDialogElements::StringArgument(this, myPythonTool, getApplicationWindow(), argumentFrame, option.first, option.second));
             }
-            numInsertedArguments++;
         }
     }
     // check if create arguments
     if (id() > 0) {
+        for (auto* category : myCategories) {
+            category->create();
+        }
         for (auto& argument : myArguments) {
             argument->create();
         }
@@ -375,23 +380,5 @@ GNEPythonToolDialog::getOptionsByCategories(OptionsCont& optionsCont) const {
     return result;
 }
 
-
-int
-GNEPythonToolDialog::getNumRowColums() const {
-    const int column = (int)myArguments.size() / NUMROWSBYCOLUMN;
-    return (column < MAXNUMCOLUMNS) ? column : (MAXNUMCOLUMNS - 1);
-}
-
-
-FXVerticalFrame*
-GNEPythonToolDialog::getArgumentFrameLeft() const {
-    return myArgumentFrameLeft;
-}
-
-
-FXVerticalFrame*
-GNEPythonToolDialog::getArgumentFrameRight() const {
-    return myArgumentFrameRight;
-}
 
 /****************************************************************************/
