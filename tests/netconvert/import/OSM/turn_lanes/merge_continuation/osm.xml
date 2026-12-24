@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6">
+  <node id="1" lat="52.0" lon="13.0000" version="1" />
+  <node id="2" lat="52.0" lon="13.0015" version="1" />
+  <node id="3" lat="52.0" lon="13.0030" version="1" />
+  <node id="4" lat="52.0" lon="13.0045" version="1" />
+  <node id="9" lat="52.001" lon="13.0015" version="1" />
+  <node id="1001" lat="52.0" lon="13.0100" version="1" />
+  <node id="1002" lat="52.0" lon="13.0115" version="1" />
+  <node id="1003" lat="52.0" lon="13.0130" version="1" />
+  <node id="1004" lat="52.0" lon="13.0145" version="1" />
+  <node id="1009" lat="52.001" lon="13.0115" version="1" />
+  <node id="2001" lat="52.0" lon="13.0200" version="1" />
+  <node id="2002" lat="52.0" lon="13.0215" version="1" />
+  <node id="2003" lat="52.0" lon="13.0230" version="1" />
+  <node id="2004" lat="52.0" lon="13.0245" version="1" />
+  <node id="2009" lat="52.001" lon="13.0215" version="1" />
+  <way id="100" version="1">
+    <nd ref="1" />
+    <nd ref="2" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="3" />
+    <tag k="name" v="Main" />
+    <tag k="turn:lanes" v="none|none|merge_to_left" />
+  </way>
+  <way id="101" version="1">
+    <nd ref="2" />
+    <nd ref="3" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="3" />
+    <tag k="name" v="Main" />
+    <tag k="turn:lanes" v="none|none|merge_to_left" />
+  </way>
+  <way id="102" version="1">
+    <nd ref="3" />
+    <nd ref="4" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="2" />
+    <tag k="name" v="Main" />
+  </way>
+  <way id="200" version="1">
+    <nd ref="9" />
+    <nd ref="2" />
+    <tag k="highway" v="secondary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="1" />
+    <tag k="name" v="Side" />
+  </way>
+  <way id="1100" version="1">
+    <nd ref="1001" />
+    <nd ref="1002" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="3" />
+    <tag k="name" v="Main" />
+    <tag k="turn:lanes" v="merge_to_right|none|none" />
+  </way>
+  <way id="1101" version="1">
+    <nd ref="1002" />
+    <nd ref="1003" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="3" />
+    <tag k="name" v="Main" />
+    <tag k="turn:lanes" v="merge_to_right|none|none" />
+  </way>
+  <way id="1102" version="1">
+    <nd ref="1003" />
+    <nd ref="1004" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="2" />
+    <tag k="name" v="Main" />
+  </way>
+  <way id="1200" version="1">
+    <nd ref="1009" />
+    <nd ref="1002" />
+    <tag k="highway" v="secondary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="1" />
+    <tag k="name" v="Side" />
+  </way>
+  <way id="2100" version="1">
+    <nd ref="2001" />
+    <nd ref="2002" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="4" />
+    <tag k="name" v="Main" />
+    <tag k="turn:lanes" v="none|none|unknown|merge_to_left" />
+  </way>
+  <way id="2101" version="1">
+    <nd ref="2002" />
+    <nd ref="2003" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="4" />
+    <tag k="name" v="Main" />
+    <tag k="turn:lanes" v="none|none|merge_to_left|unknown" />
+  </way>
+  <way id="2102" version="1">
+    <nd ref="2003" />
+    <nd ref="2004" />
+    <tag k="highway" v="primary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="2" />
+    <tag k="name" v="Main" />
+  </way>
+  <way id="2200" version="1">
+    <nd ref="2009" />
+    <nd ref="2002" />
+    <tag k="highway" v="secondary" />
+    <tag k="oneway" v="yes" />
+    <tag k="lanes" v="1" />
+    <tag k="name" v="Side" />
+  </way>
+</osm>
