@@ -1138,6 +1138,9 @@ MSVehicle::hasArrivedInternal(bool oppositeTransformed) const {
 
 bool
 MSVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool onInit, int offset, bool addRouteStops, bool removeStops, std::string* msgReturn) {
+    const MSEdge* const oldNextEdge = (!onInit && myLane != nullptr && !myLane->isInternal()
+                                       && myState.myPos > myLane->getLength()
+                                       && (myCurrEdge + 1) != myRoute->end()) ? *(myCurrEdge + 1) : nullptr;
     if (MSBaseVehicle::replaceRoute(newRoute, info, onInit, offset, addRouteStops, removeStops, msgReturn)) {
         // update best lanes (after stops were added)
         myLastBestLanesEdge = nullptr;
@@ -1146,6 +1149,12 @@ MSVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool 
         assert(!removeStops || haveValidStopEdges());
         if (myStops.size() == 0) {
             myStopDist = std::numeric_limits<double>::max();
+        }
+        if (!onInit && myLane != nullptr && !myLane->isInternal()
+                && myState.myPos > myLane->getLength()
+                && (myCurrEdge + 1) != myRoute->end()
+                && *(myCurrEdge + 1) != oldNextEdge) {
+            adaptDriveItemsPastJunction();
         }
         return true;
     }
@@ -8498,8 +8507,7 @@ MSVehicle::resetApproachOnReroute() {
     for (const DriveProcessItem& dpi : myLFLinkLanes) {
         if (dpi.myLink != nullptr) {
             if (!diverged) {
-                const MSEdge* next = route[ri + 1];
-                if (&dpi.myLink->getLane()->getEdge() != next) {
+                if (ri + 1 >= (int)route.size() || &dpi.myLink->getLane()->getEdge() != route[ri + 1]) {
                     diverged = true;
                 } else {
                     if (dpi.myLink->getViaLane() == nullptr) {
@@ -8512,6 +8520,273 @@ MSVehicle::resetApproachOnReroute() {
             }
         }
     }
+}
+
+
+bool
+MSVehicle::canReroutePastJunction(const ConstMSRoutePtr& newRoute, MSRouteIterator newCurrEdge, bool addRouteStops) const {
+    std::vector<MSLink*> newLinks;
+    return findLinksPastJunction(newRoute, newCurrEdge, addRouteStops, newLinks);
+}
+
+
+void
+MSVehicle::adaptDriveItemsPastJunction() {
+    std::vector<MSLink*> newLinks;
+    if (!findLinksPastJunction(myRoute, myCurrEdge, false, newLinks)) {
+        return;
+    }
+    const size_t nextIndex = (size_t)std::distance(myLFLinkLanes.begin(), myNextDriveItem);
+    for (DriveItemVector::iterator it = myNextDriveItem; it != myLFLinkLanes.end(); ++it) {
+        if (it->myLink != nullptr) {
+            it->myLink->removeApproaching(this);
+        }
+    }
+    myLFLinkLanes.erase(myNextDriveItem, myLFLinkLanes.end());
+    double dist = MAX2(0., myState.myLastCoveredDist - (myState.myPos - myLane->getLength()));
+    const double speed = MAX2(0., myState.mySpeed);
+    const double travelSpeed = MAX2(speed, SUMO_const_haltingSpeed);
+    for (MSLink* const link : newLinks) {
+        const SUMOTime arrivalTime = SIMSTEP + TIME2STEPS(dist / travelSpeed);
+        myLFLinkLanes.emplace_back(link, speed, speed, true,
+                                   arrivalTime, speed, speed,
+                                   dist, speed);
+        link->setApproaching(this, arrivalTime, speed, speed,
+                             true, speed, getWaitingTimeFor(link), dist, getLateralPositionOnLane());
+        dist += link->getViaLaneOrLane()->getLength();
+    }
+    myNextDriveItem = myLFLinkLanes.begin() + nextIndex;
+    resetActionOffset(DELTA_T);
+}
+
+
+bool
+MSVehicle::isLaneClearPastJunction(const MSLane* lane, double posOnLane) const {
+    const MSVehicle* const leader = lane->getLastAnyVehicle();
+    if (leader != nullptr && leader != this) {
+        const double gap = leader->getBackPositionOnLane(lane) - posOnLane - myType->getMinGap();
+        if (gap <= 0 || myState.mySpeed > getCarFollowModel().maximumSafeFollowSpeed(
+                    gap, myState.mySpeed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) + NUMERICAL_EPS) {
+            return false;
+        }
+    }
+    const MSVehicle* const buffered = lane->getLastBufferedVehicle();
+    if (buffered != nullptr && buffered != this) {
+        const double gap = buffered->getBackPositionOnLane(lane) - posOnLane - myType->getMinGap();
+        if (gap <= 0 || myState.mySpeed > getCarFollowModel().maximumSafeFollowSpeed(
+                    gap, myState.mySpeed, buffered->getSpeed(), buffered->getCarFollowModel().getMaxDecel()) + NUMERICAL_EPS) {
+            return false;
+        }
+    }
+    if (lane->getBidiLane() != nullptr && (!lane->getBidiLane()->isEmpty() || lane->getBidiLane()->hasBufferedVehicles())) {
+        return false;
+    }
+    return true;
+}
+
+
+bool
+MSVehicle::isLinkSafePastJunction(const MSLink* link, double linkDist) const {
+    if (link->getState() == LINKSTATE_DEADEND
+            || (link->haveRed() && !ignoreRed(link, false))
+            || link->haveYellow()
+            || link->mustStop()
+            || link->getState() == LINKSTATE_ZIPPER) {
+        return false;
+    }
+    if (link->getTLLogic() != nullptr
+            && link->getTLLogic()->getLogicType() == TrafficLightType::RAIL_SIGNAL
+            && link->getApproaching().count(this) == 0) {
+        return false;
+    }
+    if (isRailway(getVClass()) && !link->getLaneBefore()->isInternal()
+            && link->getLaneBefore()->getBidiLane() != nullptr
+            && link->getLane()->getBidiLane() == link->getLaneBefore()) {
+        return false;
+    }
+    if (MSGlobals::gSublane && brakeForOverlap(link, link->getLaneBefore())) {
+        return false;
+    }
+    for (const MSLink* foeLink : link->getFoeLinks()) {
+        for (const auto& app : foeLink->getApproaching()) {
+            if (app.first != this) {
+                return false;
+            }
+        }
+        if (foeLink->getApproachingPersons() != nullptr && !foeLink->getApproachingPersons()->empty()) {
+            return false;
+        }
+    }
+    for (const MSLane* foeLane : link->getFoeLanes()) {
+        if (!foeLane->isEmpty() || foeLane->hasBufferedVehicles() || foeLane->hasPedestrians()) {
+            return false;
+        }
+    }
+    const SUMOTime arrivalTime = SIMSTEP + TIME2STEPS(linkDist / MAX2(myState.mySpeed, SUMO_const_haltingSpeed));
+    return link->opened(arrivalTime, myState.mySpeed, myState.mySpeed, getVehicleType().getLength(),
+                        getImpatience(), getCarFollowModel().getMaxDecel(), 0, myState.myPosLat,
+                        nullptr, ignoreRed(link, false), this, linkDist);
+}
+
+
+bool
+MSVehicle::findLinksPastJunction(const ConstMSRoutePtr& newRoute, MSRouteIterator newCurrEdge, bool addRouteStops, std::vector<MSLink*>& newLinks) const {
+    if (myLane == nullptr || myLane->isInternal() || myLaneChangeModel->isOpposite()
+            || myLFLinkLanes.empty() || myLane->getEdge().isVaporizing()) {
+        return false;
+    }
+    auto hasBlockingStop = [&](const MSEdge* edge, double enterPos) -> bool {
+        for (const MSStop& stop : myStops) {
+            if (&stop.lane->getEdge() == edge && stop.getSpeed() == 0 && stop.getEndPos(*this) < enterPos) {
+                return true;
+            }
+        }
+        if (addRouteStops) {
+            for (const SUMOVehicleParameter::Stop& stopPar : newRoute->getStops()) {
+                const MSEdge* stopEdge = !stopPar.edge.empty() ? MSEdge::dictionary(stopPar.edge) : nullptr;
+                if (stopEdge == nullptr && !stopPar.lane.empty()) {
+                    const MSLane* stopLane = MSLane::dictionary(stopPar.lane);
+                    if (stopLane != nullptr) {
+                        stopEdge = &stopLane->getEdge();
+                    }
+                }
+                if (stopEdge == edge && stopPar.speed <= 0 && stopPar.endPos < enterPos) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+    if (hasBlockingStop(*newCurrEdge, myState.myPos)) {
+        return false;
+    }
+    const ConstMSEdgeVector& edges = newRoute->getEdges();
+    const MSLane* lane = myLane;
+    double remaining = myState.myPos - myLane->getLength();
+    double linkDist = MAX2(0., myState.myLastCoveredDist - remaining);
+    MSRouteIterator edgeIt = newCurrEdge;
+    while (remaining > 0) {
+        if (edgeIt + 1 == edges.end()
+                || (myParameter->arrivalEdge >= 0 && (edgeIt - edges.begin()) >= myParameter->arrivalEdge)) {
+            break;
+        }
+        const MSEdge* const nextEdge = *(edgeIt + 1);
+        const MSEdge* const afterNextEdge = (edgeIt + 2 != edges.end()) ? *(edgeIt + 2) : nullptr;
+        MSLink* chosenLink = nullptr;
+        bool chosenContinues = false;
+        std::vector<MSLink*> chosenStepLinks;
+        const MSLane* chosenNextLane = nullptr;
+        double chosenRemaining = remaining;
+        double chosenLinkDist = linkDist;
+        for (MSLink* const link : lane->getLinkCont()) {
+            if (&link->getLane()->getEdge() != nextEdge || !link->getLane()->allowsVehicleClass(getVClass())) {
+                continue;
+            }
+            bool continues = (afterNextEdge == nullptr);
+            if (!continues) {
+                for (const MSLink* const nextL : link->getLane()->getLinkCont()) {
+                    if (&nextL->getLane()->getEdge() == afterNextEdge
+                            && nextL->getLane()->allowsVehicleClass(getVClass())) {
+                        continues = true;
+                        break;
+                    }
+                }
+            }
+            if (chosenLink != nullptr && chosenContinues && !continues) {
+                continue;
+            }
+            if (!isLinkSafePastJunction(link, linkDist)) {
+                continue;
+            }
+            std::vector<MSLink*> stepLinks;
+            const MSLink* curLink = link;
+            double curRemaining = remaining;
+            double curLinkDist = linkDist;
+            const MSLane* stepNextLane = nullptr;
+            bool ok = true;
+            while (curLink->getViaLane() != nullptr) {
+                MSLane* const viaLane = curLink->getViaLane();
+                if (!viaLane->allowsVehicleClass(getVClass())
+                        || !isLaneClearPastJunction(viaLane, MIN2(curRemaining, viaLane->getLength()))) {
+                    ok = false;
+                    break;
+                }
+                stepLinks.push_back(const_cast<MSLink*>(curLink));
+                if (curRemaining <= viaLane->getLength()) {
+                    double distAhead = viaLane->getLength() - curRemaining;
+                    const MSLane* checkLane = viaLane;
+                    while (!checkLane->getLinkCont().empty()) {
+                        const MSLink* const aheadLink = checkLane->getLinkCont().front();
+                        if (aheadLink->getViaLane() != nullptr) {
+                            if (!aheadLink->getViaLane()->allowsVehicleClass(getVClass())
+                                    || !isLaneClearPastJunction(aheadLink->getViaLane(), -distAhead)) {
+                                ok = false;
+                                break;
+                            }
+                            distAhead += aheadLink->getViaLane()->getLength();
+                            checkLane = aheadLink->getViaLane();
+                        } else {
+                            if (!isLaneClearPastJunction(aheadLink->getLane(), -distAhead)) {
+                                ok = false;
+                            }
+                            break;
+                        }
+                    }
+                    curRemaining = 0;
+                    stepNextLane = viaLane;
+                    break;
+                }
+                curRemaining -= viaLane->getLength();
+                curLinkDist += viaLane->getLength();
+                if (viaLane->getLinkCont().empty()) {
+                    ok = false;
+                    break;
+                }
+                curLink = viaLane->getLinkCont().front();
+                if (!isLinkSafePastJunction(curLink, curLinkDist)) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (!ok) {
+                continue;
+            }
+            if (curRemaining > 0) {
+                MSLane* const targetLane = curLink->getLane();
+                if (!targetLane->allowsVehicleClass(getVClass())
+                        || !isLaneClearPastJunction(targetLane, MIN2(curRemaining, targetLane->getLength()))
+                        || hasBlockingStop(nextEdge, curRemaining)) {
+                    continue;
+                }
+                stepLinks.push_back(const_cast<MSLink*>(curLink));
+                stepNextLane = targetLane;
+                if (targetLane->getEdge().isVaporizing()) {
+                    curRemaining = 0;
+                } else {
+                    curRemaining -= targetLane->getLength();
+                    curLinkDist += targetLane->getLength();
+                }
+            }
+            chosenLink = link;
+            chosenContinues = continues;
+            chosenStepLinks = std::move(stepLinks);
+            chosenNextLane = stepNextLane;
+            chosenRemaining = curRemaining;
+            chosenLinkDist = curLinkDist;
+            if (chosenContinues) {
+                break;
+            }
+        }
+        if (chosenLink == nullptr) {
+            return false;
+        }
+        newLinks.insert(newLinks.end(), chosenStepLinks.begin(), chosenStepLinks.end());
+        remaining = chosenRemaining;
+        linkDist = chosenLinkDist;
+        lane = chosenNextLane;
+        ++edgeIt;
+    }
+    return !newLinks.empty();
 }
 
 

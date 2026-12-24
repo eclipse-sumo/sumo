@@ -2224,6 +2224,21 @@ protected:
     /// @brief reset rail signal approach information
     void resetApproachOnReroute();
 
+    /// @brief check whether the vehicle can adapt its planned movement past a junction to a new route
+    bool canReroutePastJunction(const ConstMSRoutePtr& newRoute, MSRouteIterator newCurrEdge, bool addRouteStops) const;
+
+    /// @brief adapt remaining drive items after rerouting while moving past a junction
+    void adaptDriveItemsPastJunction();
+
+    /// @brief find a safe sequence of links covering the remaining movement distance along newRoute
+    bool findLinksPastJunction(const ConstMSRoutePtr& newRoute, MSRouteIterator newCurrEdge, bool addRouteStops, std::vector<MSLink*>& newLinks) const;
+
+    /// @brief check whether link can be traversed safely without prior approach registration
+    bool isLinkSafePastJunction(const MSLink* link, double linkDist) const;
+
+    /// @brief check whether lane has sufficient clearance for entering at posOnLane
+    bool isLaneClearPastJunction(const MSLane* lane, double posOnLane) const;
+
 private:
     /// @brief The per vehicle variables of the car following model
     MSCFModel::VehicleVariables* myCFVariables;
