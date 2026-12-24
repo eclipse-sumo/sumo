@@ -19,7 +19,9 @@
 /****************************************************************************/
 #pragma once
 #include <config.h>
+#include <algorithm>
 #include <cassert>
+#include <iterator>
 
 //#define RailEdge_DEBUG_TURNS
 //#define RailEdge_DEBUG_INIT
@@ -185,28 +187,14 @@ public:
         if (myOriginal != nullptr) {
             into.push_back(myOriginal);
         } else {
-            double seen = myStartLength;
-            int nPushed = 0;
-            //std::cout << "insertOriginalEdges e=" << getID() << " length=" << length << " seen=" << seen << " into=" << toString(into) << "\n";
-            if (seen >= length && !myIsVirtual) {
-                return;
-            }
-            // we need to find a replacement edge that has a real turn
-            for (const E* edge : myReplacementEdges) {
-                into.push_back(edge);
-                nPushed++;
-                seen += edge->getLength() - REVERSAL_SLACK;
-                //std::cout << "insertOriginalEdges e=" << getID() << " length=" << length << " seen=" << seen << " into=" << toString(into) << "\n";
-                if (seen >= length && edge->isConnectedTo(*edge->getBidiEdge(), SVC_IGNORING)) {
-                    break;
-                }
-            }
-            const int last = (int)into.size() - 1;
-            for (int i = 0; i < nPushed; i++) {
-                into.push_back(into[last - i]->getBidiEdge());
+            const auto end = replacementEnd(length);
+            into.insert(into.end(), myReplacementEdges.begin(), end);
+            for (auto it = std::make_reverse_iterator(end); it != myReplacementEdges.rend(); ++it) {
+                into.push_back((*it)->getBidiEdge());
             }
         }
     }
+
 
     /** @brief Returns the length of the edge
      * @return The original edge's length
@@ -231,31 +219,26 @@ public:
 #endif
         return vehicle->getLength() > myMaxLength
             || (myOriginal != nullptr && myOriginal->prohibits(vehicle))
-            || replacementProhibits(vehicle);
+            || replacementProhibits(vehicle, vehicle->getLength());
     }
 
-    bool replacementProhibits(const V* const vehicle) const {
-        for (const E* e : myReplacementEdges) {
-            if (e->prohibits(vehicle)) {
-                return true;
-            }
-        }
-        return false;
+    bool replacementProhibits(const V* const vehicle, double length) const {
+        return std::any_of(myReplacementEdges.begin(), replacementEnd(length), [vehicle](const E* edge) {
+            return edge->prohibits(vehicle) || edge->getBidiEdge()->prohibits(vehicle);
+        });
     }
 
 
     inline bool restricts(const V* const vehicle) const {
-        return (myOriginal != nullptr && myOriginal->restricts(vehicle)) || replacementRestricts(vehicle);
+        return (myOriginal != nullptr && myOriginal->restricts(vehicle)) || replacementRestricts(vehicle, vehicle->getLength());
     }
 
-    bool replacementRestricts(const V* const vehicle) const {
-        for (const E* e : myReplacementEdges) {
-            if (e->restricts(vehicle)) {
-                return true;
-            }
-        }
-        return false;
+    bool replacementRestricts(const V* const vehicle, double length) const {
+        return std::any_of(myReplacementEdges.begin(), replacementEnd(length), [vehicle](const E* edge) {
+            return edge->restricts(vehicle) || edge->getBidiEdge()->restricts(vehicle);
+        });
     }
+
 
     const ConstEdgePairVector& getViaSuccessors(SUMOVehicleClass vClass = SVC_IGNORING, bool ignoreTransientPermissions = false) const {
         if (vClass == SVC_IGNORING || myOriginal == nullptr || myOriginal->isTazConnector()) { // || !MSNet::getInstance()->hasPermissions()) {
@@ -287,6 +270,25 @@ public:
     }
 
 private:
+    typename std::vector<const E*>::const_iterator replacementEnd(double length) const {
+        auto end = myReplacementEdges.begin();
+        double seen = myStartLength;
+        if (seen >= length && !myIsVirtual) {
+            return end;
+        }
+        // Keep the replacement track through the first feasible real reversal.
+        while (end != myReplacementEdges.end()) {
+            const E* edge = *end;
+            ++end;
+            seen += edge->getLength() - REVERSAL_SLACK;
+            if (seen >= length && edge->isConnectedTo(*edge->getBidiEdge(), SVC_IGNORING)) {
+                break;
+            }
+        }
+        return end;
+    }
+
+
     const int myNumericalID;
     const std::string myID;
     const E* myOriginal;
