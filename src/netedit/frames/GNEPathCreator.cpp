@@ -241,6 +241,35 @@ GNEPathCreator::showPathCreatorModule(const GNETagProperties* tagProperty, const
 
 
 void
+GNEPathCreator::showViaEditor(const GNETagProperties* tagProperty, SUMOVehicleClass vClass, GNEEdge* from, GNEEdge* to) {
+    showPathCreatorModule(tagProperty, false);
+    myViaDestination = to;
+    if (!myPathManager->getPathCalculator()->isPathCalculatorUpdated()) {
+        myPathManager->getPathCalculator()->updatePathCalculator();
+    }
+    setText(TL("Via edges"));
+    myFinishCreationButton->setText(TL("Apply via edges"));
+    myAbortCreationButton->setText(TL("Cancel via editing"));
+    myShiftLabel->hide();
+    myControlLabel->hide();
+    setVClass(vClass);
+    addEdge(from, true, true);
+}
+
+
+bool
+GNEPathCreator::isEditingVia() const {
+    return myViaDestination != nullptr;
+}
+
+
+bool
+GNEPathCreator::matchesViaRoute(GNEEdge* from, GNEEdge* to, SUMOVehicleClass vClass) const {
+    return to == myViaDestination && !mySelectedEdges.empty() && from == mySelectedEdges.front() && vClass == myVClass;
+}
+
+
+void
 GNEPathCreator::hidePathCreatorModule() {
     // clear path
     clearPath();
@@ -387,8 +416,14 @@ GNEPathCreator::addEdge(GNEEdge* edge, const bool shiftKeyPressed, const bool co
         // abort add edge
         return false;
     }
-    // check candidate edge
-    if ((myShowCandidateEdges->getCheck() == TRUE) && !edge->isPossibleCandidate()) {
+    if (myViaDestination && !mySelectedEdges.empty()) {
+        const auto path = myPathManager->getPathCalculator()->calculateDijkstraPath(
+                              myVClass, {mySelectedEdges.back(), edge, myViaDestination});
+        if (path.empty()) {
+            myFrameParent->getViewNet()->setStatusBarText(TL("This edge cannot connect the current path to the destination."));
+            return false;
+        }
+    } else if (!myViaDestination && (myShowCandidateEdges->getCheck() == TRUE) && !edge->isPossibleCandidate()) {
         if (edge->isSpecialCandidate()) {
             if (!shiftKeyPressed) {
                 // Write warning
@@ -687,6 +722,11 @@ GNEPathCreator::createPath(const bool useLastRoute) {
 
 void
 GNEPathCreator::abortPathCreation() {
+    if (myViaDestination) {
+        myViaDestination = nullptr;
+        myCreationMode = 0;
+        hide();
+    }
     // first check that there is elements
     if ((mySelectedJunctions.size() > 0) || (mySelectedTAZs.size() > 0) || (mySelectedEdges.size() > 0) || myRoute) {
         // unblock undo/redo
@@ -857,6 +897,9 @@ GNEPathCreator::recalculatePath() {
         for (const auto& edge : mySelectedEdges) {
             edges.push_back(edge);
         }
+    }
+    if (myViaDestination && !edges.empty() && edges.back() != myViaDestination) {
+        edges.push_back(myViaDestination);
     }
     // fill paths
     if (edges.size() == 1) {

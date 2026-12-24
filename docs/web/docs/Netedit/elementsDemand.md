@@ -18,6 +18,8 @@ Vehicles are the representation in NETEDIT of any mobile element that runs throu
 
 A trip is defined clicking over a start and a end edge. NETEDIT automatically calculates the shortest minimum path between clicked edges. If user defines a list of "via" edges, then the path is calculated using also the via edges. The path is drawn while trip is inspected.
 
+In Demand Inspect mode, use the `via` button for an edge-based trip or flow to replace its intermediate edges. Click the edges in order, then select **Apply via edges**. Use Backspace to remove the most recent pick or Escape to cancel the edit. The text field also accepts a space-separated list of edge IDs.
+
 ![](../images/GNETrip.png)
 
 ### Vehicle over route
