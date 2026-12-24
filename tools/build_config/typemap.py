@@ -19,6 +19,7 @@
 This script rebuilds "src/netimport/typemap.h" and "src/polyconvert/pc_typemap.h", the files
 representing the default typemaps.
 It does this by parsing the data from the sumo data dir.
+CMake passes the converter name to generate only its header.
 """
 
 from __future__ import print_function
@@ -39,7 +40,7 @@ def writeTypeMap(typemapFile, typemap):
             print(";", file=f)
 
 
-def generateTypeMap(typemapFile, formats, suffix):
+def generateTypeMap(typemapFile, formats, suffix, force=False):
     typemapDataDir = join(dirname(__file__), '..', '..', 'data', 'typemap')
     typemap = {}
     maxTime = 0
@@ -47,7 +48,7 @@ def generateTypeMap(typemapFile, formats, suffix):
         typemap[format] = join(typemapDataDir, format + suffix)
         if exists(typemap[format]):
             maxTime = max(maxTime, getmtime(typemap[format]))
-    if not exists(typemapFile) or maxTime > getmtime(typemapFile):
+    if force or not exists(typemapFile) or maxTime > getmtime(typemapFile):
         writeTypeMap(typemapFile, typemap)
 
 
@@ -55,5 +56,12 @@ if __name__ == "__main__":
     srcDir = join(dirname(__file__), '..', '..', 'src')
     if len(sys.argv) > 1:
         srcDir = sys.argv[1]
-    generateTypeMap(join(srcDir, 'netimport', 'typemap.h'), ("opendrive", "osm", "visum"), "Netconvert.typ.xml")
-    generateTypeMap(join(srcDir, 'polyconvert', 'pc_typemap.h'), ("navteq", "osm", "visum"), "Polyconvert.typ.xml")
+    converter = sys.argv[2] if len(sys.argv) > 2 else None
+    if converter not in (None, "netconvert", "polyconvert"):
+        sys.exit("Usage: typemap.py [srcDir [netconvert|polyconvert]]")
+    if converter in (None, "netconvert"):
+        generateTypeMap(join(srcDir, 'netimport', 'typemap.h'),
+                        ("opendrive", "osm", "visum"), "Netconvert.typ.xml", force=converter is not None)
+    if converter in (None, "polyconvert"):
+        generateTypeMap(join(srcDir, 'polyconvert', 'pc_typemap.h'),
+                        ("navteq", "osm", "visum"), "Polyconvert.typ.xml", force=converter is not None)
