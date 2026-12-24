@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car" sigma="0"/>
+    <vType id="narrow" sigma="0" width="0.20"/>
+    <vehicle id="A" type="car" depart="0" departPos="94" departSpeed="2">
+        <route edges="N S"/>
+        <stop lane=":J_0_0" startPos="5.2" endPos="5.3" duration="25"/>
+    </vehicle>
+    <vehicle id="B" type="car" depart="0" departPos="90">
+        <route edges="W E"/>
+    </vehicle>
+    <vehicle id="A_narrow_phase" type="car" depart="90" departPos="94" departSpeed="2">
+        <route edges="N S"/>
+        <stop lane=":J_0_0" startPos="5.2" endPos="5.3" duration="25"/>
+    </vehicle>
+    <vehicle id="B_narrow" type="narrow" depart="90" departPos="90">
+        <route edges="W E"/>
+    </vehicle>
+</routes>

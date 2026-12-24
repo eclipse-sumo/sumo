@@ -370,6 +370,7 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                     std::sort(intersections2.begin(), intersections2.end());
                 }
 
+                bool nearIntersection = false;
                 // check for near-intersection (internal junctions for a side road which are only relevant when they have stranded vehicles))
                 if (!haveIntersection && foeLane->getLinkCont()[0]->getViaLane() != nullptr) {
                     const Position waitPos = foeLane->getShape().back();
@@ -381,6 +382,7 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                         intersections1.push_back(lane->getShape().nearest_offset_to_point2D(waitPos));
                         intersections2.push_back(foeLane->getShape().length());
                         haveIntersection = true;
+                        nearIntersection = true;
 #ifdef MSLink_DEBUG_CROSSING_POINTS_DETAILS
                         std::cout << "    link=" << myIndex << " " << getDescription() << " almostIntersection with foeLane " << foeLane->getID() << " offset=" << intersections1.back() << "\n";
 #endif
@@ -421,6 +423,7 @@ MSLink::setRequestInformation(int index, bool hasFoes, bool isCont,
                 myConflicts.push_back(ConflictInfo(
                                           lane->getLength() - intersections1.back(),
                                           conflictSize, flag));
+                myConflicts.back().nearIntersection = nearIntersection;
 
 #ifdef MSLink_DEBUG_CROSSING_POINTS
                 std::cout
@@ -1671,6 +1674,11 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
         // distance from the querying vehicle to the crossing point with foeLane
         double distToCrossing = dist - myConflicts[i].getLengthBehindCrossing(this);
         const double foeDistToCrossing = foeLane->getLength() - myConflicts[i].getFoeLengthBehindCrossing(foeExitLink);
+        const bool nearWaitingPoint = ego != nullptr && myConflicts[i].nearIntersection && myConflicts[i].foeConflictIndex >= 0
+                                      && foeExitLink->myConflicts[myConflicts[i].foeConflictIndex].flag == CONFLICT_NO_INTERSECTION;
+        const double foeDistToNearCrossing = nearWaitingPoint
+                                             ? foeLane->getLength() - myConflicts[i].getFoeConflictSize(foeExitLink) / 2
+                                             : foeDistToCrossing;
         const bool sameTarget = (myLane == foeExitLink->getLane()) && !isInternalJunctionLink() && !foeExitLink->isInternalJunctionLink();
         const bool sameSource = (myInternalLaneBefore != nullptr && myInternalLaneBefore->getNormalPredecessorLane() == foeLane->getNormalPredecessorLane());
         const double crossingWidth = (sameTarget || sameSource) ? 0 : myConflicts[i].conflictSize;
@@ -1727,7 +1735,19 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
         for (MSLane::AnyVehicleIterator it_veh = foeLane->anyVehiclesBegin(); it_veh != end; ++it_veh) {
             MSVehicle* leader = (MSVehicle*)*it_veh;
             const double leaderBack = leader->getBackPositionOnLane(foeLane) - extraGap;
-            const double leaderBackDist = foeDistToCrossing - leaderBack;
+            // The reciprocal lane geometry has no crossing here. Account for a stranded vehicle at the waiting point.
+            bool waitingAtNearCrossing = false;
+            if (nearWaitingPoint && leader->isFrontOnLane(foeLane)
+                    && leader->getSpeed() < SUMO_const_haltingSpeed
+                    && leader->getPositionOnLane(foeLane) >= foeDistToNearCrossing) {
+                PositionVector footprint = leader->getBoundingBox(0.5 * ego->getVehicleType().getWidth());
+                footprint.closePolygon();
+                const PositionVector& crossing = myInternalLaneBefore->getShape();
+                waitingAtNearCrossing = crossing.intersects(footprint)
+                                        || footprint.around(crossing.front()) || footprint.around(crossing.back());
+            }
+            const double leaderCrossing = waitingAtNearCrossing ? foeDistToNearCrossing : foeDistToCrossing;
+            const double leaderBackDist = leaderCrossing - leaderBack;
             const double l2 = ego != nullptr ? ego->getLength() + 2 : 0; // add some slack to account for further meeting-angle effects
             const double sagitta = ego != nullptr && myRadius != std::numeric_limits<double>::max() ? myRadius - sqrt(myRadius * myRadius - 0.25 * l2 * l2) : 0;
             const bool pastTheCrossingPoint = leaderBackDist + foeCrossingWidth + sagitta < 0;
@@ -1737,7 +1757,7 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
             const bool ignoreIndirectBicycleTurn = pastTheCrossingPoint && foeIsBicycleTurn;
             const bool cannotIgnore = ((contLane && !ignoreIndirectBicycleTurn) || sameTarget || (sameSource && !MSGlobals::gComputeLC)) && ego != nullptr;
             const bool inTheWay = ((((!pastTheCrossingPoint && distToCrossing > 0) || (sameTarget && distToCrossing > leaderBackDist - leader->getLength()))
-                                    && (enteredTheCrossingPoint || (sameSource && !enteredTheCrossingPoint && foeDistToCrossing < distToCrossing))
+                                    && (enteredTheCrossingPoint || (sameSource && !enteredTheCrossingPoint && leaderCrossing < distToCrossing))
                                     && (!(myConflicts[i].flag == CONFLICT_DUMMY_MERGE) || foeIsBicycleTurn || sameSource))
                                    || foeExitLink->getLaneBefore()->getNormalPredecessorLane() == myLane->getBidiLane());
             const bool isOpposite = leader->getLaneChangeModel().isOpposite();
@@ -1747,7 +1767,7 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
             if (gDebugFlag1) {
                 std::cout << " candidate leader=" << leader->getID()
                           << " cannotIgnore=" << cannotIgnore
-                          << " fdtc=" << foeDistToCrossing
+                          << " fdtc=" << leaderCrossing
                           << " lb=" << leaderBack
                           << " lbd=" << leaderBackDist
                           << " fcwidth=" << foeCrossingWidth

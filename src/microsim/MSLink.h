@@ -209,6 +209,8 @@ public:
         double conflictSize;
 
         ConflictFlag flag;
+        /// @brief Whether the foe waits within the crossing lane width
+        bool nearIntersection = false;
 
         double getFoeLengthBehindCrossing(const MSLink* foeExitLink) const;
         double getFoeConflictSize(const MSLink* foeExitLink) const;
