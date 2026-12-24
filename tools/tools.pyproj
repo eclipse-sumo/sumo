@@ -502,7 +502,6 @@
     <Compile Include="turn-defs\turndefinitions.py" />
     <Compile Include="turn-defs\turnFile2EdgeRelations.py" />
     <Compile Include="visualization\macrOutput.py" />
-    <Compile Include="visualization\mpl_dump_onNet.py" />
     <Compile Include="visualization\mpl_dump_timeline.py" />
     <Compile Include="visualization\mpl_dump_twoAgainst.py" />
     <Compile Include="visualization\mpl_tripinfos_twoAgainst.py" />
