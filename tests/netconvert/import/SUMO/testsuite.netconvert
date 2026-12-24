@@ -1,6 +1,9 @@
 # Tests parsing of stopOffsets (lane / edge child elements)
 stopOffsets
 
+# preserve non-ASCII edge IDs and their lane and connection references
+unicode_edge_id
+
 # whether connectiosn are correctly read and processed
 connections
 customTLS
