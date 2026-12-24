@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-03-06 11:03:25 by Eclipse SUMO netconvert Version v1_22_0+0677-d7f7b014039
+<!-- generated on 2026-12-22T20:27:21.118310+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,21 +35,21 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="100.00,100.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" allow="bus" speed="13.89" length="14.62" shape="101.40,107.20 100.90,103.88 99.80,100.89 98.70,97.46 98.20,92.80"/>
-        <lane id=":C_0_1" index="1" speed="13.89" length="14.62" shape="101.40,107.20 101.40,92.80"/>
+        <lane id=":C_0_0" index="0" allow="bus" speed="13.89" length="14.61" shape="101.40,107.20 100.90,103.20 99.80,100.00 98.70,96.80 98.20,92.80"/>
+        <lane id=":C_0_1" index="1" speed="13.89" length="14.61" shape="101.40,107.20 101.40,92.80"/>
     </edge>
     <edge id=":C_2" function="internal">
-        <lane id=":C_2_0" index="0" speed="7.33" length="11.73" shape="101.40,107.20 101.75,103.35 102.80,100.60 104.55,98.95 107.00,98.40"/>
+        <lane id=":C_2_0" index="0" speed="7.40" length="11.97" shape="101.40,107.20 101.60,103.52 102.40,100.75 104.10,99.01 107.00,98.40"/>
     </edge>
     <edge id=":C_3" function="internal">
-        <lane id=":C_3_0" index="0" speed="7.33" length="11.73" shape="107.00,101.60 104.55,101.05 102.80,99.40 101.75,96.65 101.40,92.80"/>
+        <lane id=":C_3_0" index="0" speed="7.40" length="11.97" shape="107.00,101.60 104.10,100.99 102.40,99.25 101.60,96.48 101.40,92.80"/>
     </edge>
     <edge id=":C_4" function="internal">
         <lane id=":C_4_0" index="0" speed="3.65" length="4.67" shape="107.00,101.60 105.80,100.80 105.40,100.00 105.80,99.20 107.00,98.40"/>
     </edge>
     <edge id=":C_5" function="internal">
-        <lane id=":C_5_0" index="0" allow="bus" speed="6.51" length="9.03" shape="92.60,98.40 95.05,98.05 96.80,97.00 97.85,95.25 98.20,92.80"/>
-        <lane id=":C_5_1" index="1" speed="7.33" length="11.73" shape="92.60,98.40 96.45,98.05 99.20,97.00 100.85,95.25 101.40,92.80"/>
+        <lane id=":C_5_0" index="0" allow="bus" speed="6.53" length="9.09" shape="92.60,98.40 95.11,98.07 96.85,97.05 97.87,95.31 98.20,92.80"/>
+        <lane id=":C_5_1" index="1" speed="7.40" length="11.97" shape="92.60,98.40 96.28,98.20 99.05,97.40 100.79,95.70 101.40,92.80"/>
     </edge>
     <edge id=":C_7" function="internal">
         <lane id=":C_7_0" index="0" speed="13.89" length="14.40" shape="92.60,98.40 107.00,98.40"/>

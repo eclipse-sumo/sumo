@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-07-26 15:51:56 by Eclipse SUMO netedit Version v1_20_0+1436-22086735de2
+<!-- generated on 2026-12-22T21:03:12.040638+01:00 by Eclipse SUMO netedit v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,51 +14,47 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
-        <additional-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\input_additionals_A.add.xml"/>
-        <route-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\input_routes_A.rou.xml"/>
-        <data-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\input_datas_A.dat.xml"/>
-        <sumo-net-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\input_net_A.net.xml"/>
+        <sumocfg-file value="sumo.sumocfg"/>
+        <additional-files value="input_additionals_A.add.xml"/>
+        <route-files value="input_routes_A.rou.xml"/>
+        <data-files value="input_datas_A.dat.xml"/>
+        <meandata-files value="input_meandatas_A.add.xml"/>
+        <sumo-net-file value="input_net_A.net.xml"/>
     </input>
 
     <output>
         <write-license value="true"/>
-        <output-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\input_net_A.net.xml"/>
+        <output-file value="input_net_A.net.xml"/>
     </output>
 
     <processing>
         <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-internal-links value="false"/>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <netedit>
         <ignore-supermode-question value="true"/>
+        <force-saving value="true"/>
     </netedit>
 
-    <visualisation>
-        <gui-settings-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\gui-settings.xml"/>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
         <window-size value="1280, 720"/>
         <window-pos value="50,50"/>
         <gui-testing value="true"/>
-        <gui-testing.setting-output value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\guisettingsoutput.xml"/>
-    </visualisation>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
 
     <report>
         <no-warnings value="true"/>
-        <error-log value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.26Jul155041.24968\netedit.gui\elements\demands\route\create_consecutive\default\log.txt"/>
+        <error-log value="log.txt"/>
     </report>
 
 </neteditConfiguration>
@@ -75,10 +71,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":Junction0_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="2.00" shape="-35.00,-25.00 -35.00,-15.00 -37.00,-15.00 -37.00,-25.00"/>
     </edge>
     <edge id=":Junction1_0" function="internal">
-        <lane id=":Junction1_0_0" index="0" disallow="pedestrian" speed="5.28" length="5.64" width="3.00" shape="33.50,-15.00 33.28,-16.53 32.62,-17.62 31.53,-18.28 30.00,-18.50"/>
+        <lane id=":Junction1_0_0" index="0" disallow="pedestrian" speed="5.29" length="5.68" width="3.00" shape="33.50,-15.00 33.29,-16.57 32.66,-17.66 31.57,-18.29 30.00,-18.50"/>
     </edge>
     <edge id=":Junction1_1" function="internal">
-        <lane id=":Junction1_1_0" index="0" disallow="pedestrian" speed="6.94" length="10.48" width="3.00" shape="30.00,-21.50 32.84,-21.09 34.88,-19.88 36.09,-17.84 36.50,-15.00"/>
+        <lane id=":Junction1_1_0" index="0" disallow="pedestrian" speed="6.96" length="10.56" width="3.00" shape="30.00,-21.50 32.91,-21.12 34.93,-19.93 36.12,-17.91 36.50,-15.00"/>
     </edge>
     <edge id=":Junction1_w0" function="walkingarea">
         <lane id=":Junction1_w0_0" index="0" allow="pedestrian" speed="2.78" length="1.41" width="2.00" shape="30.00,-17.00 30.00,-15.00 32.00,-15.00 31.94,-15.61 31.78,-16.11 31.50,-16.50 31.11,-16.78 30.61,-16.94"/>
@@ -87,10 +83,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":Junction1_w1_0" index="0" allow="pedestrian" speed="2.78" length="12.73" width="2.00" shape="38.00,-15.00 40.00,-15.00 39.72,-18.06 38.89,-20.56 37.50,-22.50 35.56,-23.89 33.06,-24.72 30.00,-25.00 30.00,-23.00 32.44,-22.78 34.44,-22.11 36.00,-21.00 37.11,-19.44 37.78,-17.44"/>
     </edge>
     <edge id=":Junction2_0" function="internal">
-        <lane id=":Junction2_0_0" index="0" disallow="pedestrian" speed="6.94" length="10.48" width="3.00" shape="36.50,15.00 36.09,17.84 34.88,19.88 32.84,21.09 30.00,21.50"/>
+        <lane id=":Junction2_0_0" index="0" disallow="pedestrian" speed="6.96" length="10.56" width="3.00" shape="36.50,15.00 36.12,17.91 34.93,19.93 32.91,21.12 30.00,21.50"/>
     </edge>
     <edge id=":Junction2_1" function="internal">
-        <lane id=":Junction2_1_0" index="0" disallow="pedestrian" speed="5.28" length="5.64" width="3.00" shape="30.00,18.50 31.53,18.28 32.62,17.62 33.28,16.53 33.50,15.00"/>
+        <lane id=":Junction2_1_0" index="0" disallow="pedestrian" speed="5.29" length="5.68" width="3.00" shape="30.00,18.50 31.57,18.29 32.66,17.66 33.29,16.57 33.50,15.00"/>
     </edge>
     <edge id=":Junction2_w0" function="walkingarea">
         <lane id=":Junction2_w0_0" index="0" allow="pedestrian" speed="2.78" length="12.73" width="2.00" shape="30.00,23.00 30.00,25.00 33.06,24.72 35.56,23.89 37.50,22.50 38.89,20.56 39.72,18.06 40.00,15.00 38.00,15.00 37.78,17.44 37.11,19.44 36.00,21.00 34.44,22.11 32.44,22.78"/>
@@ -99,12 +95,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":Junction2_w1_0" index="0" allow="pedestrian" speed="2.78" length="1.41" width="2.00" shape="32.00,15.00 30.00,15.00 30.00,17.00 30.61,16.94 31.11,16.78 31.50,16.50 31.78,16.11 31.94,15.61"/>
     </edge>
     <edge id=":Junction3_0" function="internal">
-        <lane id=":Junction3_0_0" index="0" allow="bicycle" speed="8.11" length="14.66" width="1.00" shape="-27.50,20.50 -32.31,20.06 -35.75,18.75 -37.81,16.56 -38.50,13.50"/>
-        <lane id=":Junction3_0_1" index="1" allow="bus" speed="7.86" length="13.72" width="3.00" shape="-27.50,21.50 -31.44,21.00 -34.25,19.50 -35.94,17.00 -36.50,13.50"/>
+        <lane id=":Junction3_0_0" index="0" allow="bicycle" speed="8.18" length="14.96" width="1.00" shape="-27.50,20.50 -32.10,20.25 -35.56,19.25 -37.74,17.13 -38.50,13.50"/>
+        <lane id=":Junction3_0_1" index="1" allow="bus" speed="7.89" length="13.83" width="3.00" shape="-27.50,21.50 -31.44,21.06 -34.25,19.66 -35.94,17.18 -36.50,13.50"/>
     </edge>
     <edge id=":Junction3_2" function="internal">
-        <lane id=":Junction3_2_0" index="0" allow="bicycle" speed="5.34" length="6.45" width="1.00" shape="-31.50,13.50 -31.25,15.25 -30.50,16.50 -29.25,17.25 -27.50,17.50"/>
-        <lane id=":Junction3_2_1" index="1" allow="bus" speed="6.44" length="8.88" width="3.00" shape="-33.50,13.50 -33.12,15.69 -32.00,17.25 -30.12,18.19 -27.50,18.50"/>
+        <lane id=":Junction3_2_0" index="0" allow="bicycle" speed="5.35" length="6.50" width="1.00" shape="-31.50,13.50 -31.26,15.29 -30.54,16.54 -29.29,17.26 -27.50,17.50"/>
+        <lane id=":Junction3_2_1" index="1" allow="bus" speed="6.47" length="8.97" width="3.00" shape="-33.50,13.50 -33.12,15.84 -31.98,17.39 -30.10,18.24 -27.50,18.50"/>
     </edge>
     <edge id=":Junction3_w0" function="walkingarea">
         <lane id=":Junction3_w0_0" index="0" allow="pedestrian" speed="2.78" length="16.32" width="2.00" shape="-39.00,13.50 -41.00,13.50 -40.62,17.01 -39.50,19.89 -37.62,22.12 -35.00,23.72 -31.62,24.68 -27.50,25.00 -27.50,23.00 -31.01,22.74 -33.89,21.94 -36.12,20.62 -37.72,18.78 -38.68,16.40"/>
@@ -113,15 +109,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":Junction3_w1_0" index="0" allow="pedestrian" speed="2.78" length="3.54" width="2.00" shape="-27.50,17.00 -27.50,15.00 -29.00,13.50 -31.00,13.50 -30.90,14.57 -30.61,15.44 -30.12,16.12 -29.44,16.61 -28.57,16.90"/>
     </edge>
     <edge id=":Junction4_0" function="internal">
-        <lane id=":Junction4_0_0" index="0" allow="bicycle" speed="8.32" length="16.16" width="1.00" shape="-38.50,6.50 -37.81,2.56 -35.75,-0.25 -32.31,-1.94 -27.50,-2.50"/>
-        <lane id=":Junction4_0_1" index="1" allow="bus" speed="7.86" length="13.72" width="3.00" shape="-36.50,6.50 -35.94,3.00 -34.25,0.50 -31.44,-1.00 -27.50,-1.50"/>
+        <lane id=":Junction4_0_0" index="0" allow="bicycle" speed="8.36" length="16.32" width="1.00" shape="-38.50,6.50 -37.79,2.26 -35.69,-0.52 -32.25,-2.04 -27.50,-2.50"/>
+        <lane id=":Junction4_0_1" index="1" allow="bus" speed="7.89" length="13.83" width="3.00" shape="-36.50,6.50 -35.94,2.82 -34.25,0.34 -31.44,-1.06 -27.50,-1.50"/>
     </edge>
     <edge id=":Junction4_2" function="internal">
-        <lane id=":Junction4_2_0" index="0" allow="bicycle" speed="5.59" length="6.45" width="1.00" shape="-27.50,2.50 -29.25,2.75 -30.50,3.50 -31.25,4.75 -31.50,6.50"/>
-        <lane id=":Junction4_2_1" index="1" allow="bus" speed="6.44" length="4.18" width="3.00" shape="-27.50,1.50 -30.12,1.81 -31.50,2.50"/>
+        <lane id=":Junction4_2_0" index="0" allow="bicycle" speed="5.61" length="6.50" width="1.00" shape="-27.50,2.50 -29.29,2.74 -30.54,3.46 -31.26,4.71 -31.50,6.50"/>
+        <lane id=":Junction4_2_1" index="1" allow="bus" speed="6.47" length="4.40" width="3.00" shape="-27.50,1.50 -30.10,1.76 -31.73,2.50"/>
     </edge>
     <edge id=":Junction4_4" function="internal">
-        <lane id=":Junction4_4_0" index="0" allow="bus" speed="6.44" length="4.70" width="3.00" shape="-31.50,2.50 -32.00,2.75 -33.12,4.31 -33.50,6.50"/>
+        <lane id=":Junction4_4_0" index="0" allow="bus" speed="6.47" length="4.57" width="3.00" shape="-31.73,2.50 -31.98,2.61 -33.12,4.16 -33.50,6.50"/>
     </edge>
     <edge id=":Junction4_c0" function="crossing" crossingEdges="EdgeBike1 EdgeBike0">
         <lane id=":Junction4_c0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="4.00" shape="-31.00,4.50 -39.00,4.50" outlineShape="-31.00,6.50 -39.00,6.50 -40.43,2.50 -40.62,2.99 -41.00,6.50 -39.00,6.50 -39.00,2.50 -31.00,2.50 -28.78,3.17 -29.44,3.39 -30.12,3.88 -30.61,4.56 -30.90,5.43"/>
@@ -245,7 +241,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":Junction4_4_0" type="internal" x="-31.50" y="2.50" incLanes=":Junction4_2_1" intLanes=":Junction4_c0_0"/>
+    <junction id=":Junction4_4_0" type="internal" x="-31.73" y="2.50" incLanes=":Junction4_2_1" intLanes=":Junction4_c0_0"/>
 
     <connection from="Edge0" to="Edge1" fromLane="1" toLane="1" via=":Junction1_1_0" tl="Junction1" linkIndex="1" dir="l" state="O"/>
     <connection from="Edge1" to="Edge2" fromLane="1" toLane="1" via=":Junction2_0_0" tl="Junction2" linkIndex="0" dir="l" state="O"/>

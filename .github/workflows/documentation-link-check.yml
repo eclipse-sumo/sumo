@@ -14,8 +14,8 @@ jobs:
     - name: Cloning repository
       uses: actions/checkout@v7
 
-    - name: Lychee Link Checker
-      uses: lycheeverse/lychee-action@v2
+    - name: Check links
+      uses: eclipse-sumo/sumo.website/.github/actions/link-check@main
       with:
-        fail: true
-        args: --accept-timeouts --accept 200,202,401,403,415,418,429,500,502,503 -c docs/web/lychee.toml -n docs/web/docs/
+        args: --accept 200,202,401,403,415,418,429 -c docs/web/lychee.toml -n docs/web/docs/
+        save-history: ${{ github.event_name == 'schedule' }}

@@ -18,6 +18,7 @@
 // A road/street connecting two junctions (netedit-version, adapted from GUIEdge)
 // Basically a container for an NBEdge with drawing and editing capabilities
 /****************************************************************************/
+#include <config.h>
 
 #include <cmath>
 #include <iomanip>
@@ -2100,7 +2101,15 @@ GNEEdge::addLane(GNELane* lane, const NBEdge::Lane& laneAttrs, bool recomputeCon
     if (lane) {
         // restore a previously deleted lane
         GNEHierarchicalContainerChildren<GNELane*> newParentLanes = getChildLanes();
+        // gcc15 false positive: vector::insert cannot write before begin() here
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Warray-bounds"
+#endif
         newParentLanes.insert(newParentLanes.begin() + index, lane);
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
         while (getChildLanes().size() > 0) {
             removeChild(this, getChildLanes().front());
         }
