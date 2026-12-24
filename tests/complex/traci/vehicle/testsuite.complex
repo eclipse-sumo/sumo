@@ -181,3 +181,9 @@ tripinfoParameters
 
 # see #19194
 remove_stopped
+
+# distances to positions far outside the network
+getDrivingDistance2D_far
+
+# getJunctionFoes on an unregulated junction, its internal links have no junction
+getJunctionFoes_unregulated
