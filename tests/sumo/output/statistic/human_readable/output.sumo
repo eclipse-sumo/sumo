@@ -1,0 +1,47 @@
+Loading net-file from 'net2.net.xml' ... done (7ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading done.
+Simulation version v1.28.0 started with time: 00:00:00.00.
+Simulation ended at time: 02:00:37.50.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.04s
+ Real time factor: 176524
+ UPS: 355365.853659
+ UPS-Persons: 528829.268293
+Vehicles:
+ Inserted: 3
+ Running: 0
+ Waiting: 0
+Persons:
+ Inserted: 2
+ Running: 0
+Containers:
+ Inserted: 1
+ Running: 0
+Statistics (avg of 2):
+ RouteLength: 193.85
+ Speed: 8.55
+ Duration: 01:00:24.25
+ WaitingTime: 0.00
+ TimeLoss: 5.47
+ DepartDelay: 2.50
+Bike Statistics (avg of 1):
+ RouteLength: 190.00
+ Speed: 5.21
+ Duration: 36.50
+ WaitingTime: 0.00
+ TimeLoss: 2.07
+ DepartDelay: 5.00
+Pedestrian Statistics (avg of 1 walks):
+ RouteLength: 5.00
+ Duration: 4.00
+ TimeLoss: 0.40
+Ride Statistics (avg of 1 rides):
+ WaitingTime: 3.50
+ RouteLength: 152.95
+ Duration: 02:00:22.00
+Transport Statistics (avg of 1 transports):
+ WaitingTime: 1.50
+ RouteLength: 192.80
+ Duration: 19.00
