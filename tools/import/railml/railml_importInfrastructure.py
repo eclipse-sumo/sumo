@@ -2345,10 +2345,12 @@ def main(options):
                                     stopSign = mileageSigns[max(p for p in mileageSigns if p <= endPos + startOffset)]
                                 stopID = "%s@%s" % (track.id, crossSection.ocpRef)
                                 if writeUp:
-                                    stopPos = length if syntheticLength else getStopPositions(options, track, "up", endPos)
+                                    stopPos = length if syntheticLength else getStopPositions(
+                                        options, track, "up", endPos)
                                     trainStops.append((stopID, track.id, stopPos, stopSign))
                                 if writeDown:
-                                    stopPos = length if syntheticLength else getStopPositions(options, track, "down", endPos)
+                                    stopPos = length if syntheticLength else getStopPositions(
+                                        options, track, "down", endPos)
                                     trainStops.append(("-" + stopID, "-" + track.id, stopPos,
                                                        -stopSign))
                                 if macroStation == crossSection.ocpRef and (
