@@ -1,0 +1,15 @@
+<routes>
+    <vType id="car" sigma="0" maxSpeed="10" speedFactor="1" lcSpeedGain="0"/>
+    <route id="source" edges="W3W2"/>
+    <route id="connected" edges="W2W1"/>
+    <vehicle id="source.0" type="car" route="source" depart="0" departLane="0" departPos="15" departSpeed="10"/>
+    <vehicle id="connected.0" type="car" route="connected" depart="0" departLane="0" departPos="15" departSpeed="10"/>
+    <vehicle id="source.1" type="car" route="source" depart="10" departLane="0" departPos="20" departSpeed="10"/>
+    <vehicle id="connected.1" type="car" route="connected" depart="10" departLane="0" departPos="20" departSpeed="10"/>
+    <vehicle id="source.2" type="car" route="source" depart="20" departLane="0" departPos="25" departSpeed="10"/>
+    <vehicle id="connected.2" type="car" route="connected" depart="20" departLane="0" departPos="25" departSpeed="10"/>
+    <vehicle id="source.3" type="car" route="source" depart="30" departLane="0" departPos="30" departSpeed="10"/>
+    <vehicle id="connected.3" type="car" route="connected" depart="30" departLane="0" departPos="30" departSpeed="10"/>
+    <vehicle id="source.4" type="car" route="source" depart="40" departLane="0" departPos="31" departSpeed="10"/>
+    <vehicle id="connected.4" type="car" route="connected" depart="40" departLane="0" departPos="31" departSpeed="10"/>
+</routes>

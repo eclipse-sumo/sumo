@@ -66,7 +66,7 @@ NLDetectorBuilder::E3DetectorDefinition::E3DetectorDefinition(const std::string&
         SUMOTime haltingTimeThreshold, SUMOTime splInterval,
         const std::string name, const std::string& vTypes,
         const std::string& nextEdges,
-        int detectPersons, bool openEntry, bool expectArrival) :
+        int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength) :
     myID(id), myDevice(device),
     myHaltingSpeedThreshold(haltingSpeedThreshold),
     myHaltingTimeThreshold(haltingTimeThreshold),
@@ -76,7 +76,8 @@ NLDetectorBuilder::E3DetectorDefinition::E3DetectorDefinition(const std::string&
     myNextEdges(nextEdges),
     myDetectPersons(detectPersons),
     myOpenEntry(openEntry),
-    myExpectArrival(expectArrival) {
+    myExpectArrival(expectArrival),
+    myDetectInsertedLength(detectInsertedLength) {
 }
 
 
@@ -319,9 +320,12 @@ NLDetectorBuilder::beginE3Detector(const std::string& id,
                                    const std::string name,
                                    const std::string& vTypes,
                                    const std::string& nextEdges,
-                                   int detectPersons, bool openEntry, bool expectArrival) {
+                                   int detectPersons, bool openEntry, bool expectArrival, double detectInsertedLength) {
     checkSampleInterval(splInterval, SUMO_TAG_E3DETECTOR, id);
-    myE3Definition = new E3DetectorDefinition(id, device, haltingSpeedThreshold, haltingTimeThreshold, splInterval, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival);
+    if (detectInsertedLength < 0 && detectInsertedLength != -1) {
+        throw InvalidArgument(TLF("Invalid detectInsertedLength in e3Detector '%': must be -1 or non-negative.", id));
+    }
+    myE3Definition = new E3DetectorDefinition(id, device, haltingSpeedThreshold, haltingTimeThreshold, splInterval, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival, detectInsertedLength);
     return myE3Definition;
 }
 
@@ -379,7 +383,8 @@ NLDetectorBuilder::endE3Detector() {
                                     myE3Definition->myNextEdges,
                                     myE3Definition->myDetectPersons,
                                     myE3Definition->myOpenEntry,
-                                    myE3Definition->myExpectArrival);
+                                    myE3Definition->myExpectArrival,
+                                    myE3Definition->myDetectInsertedLength);
         det->updateParameters(myE3Definition->getParametersMap());
         // add to net
         myNet.getDetectorControl().add(SUMO_TAG_ENTRY_EXIT_DETECTOR, det, myE3Definition->myDevice, myE3Definition->mySampleInterval);
@@ -471,8 +476,8 @@ NLDetectorBuilder::createE3Detector(const std::string& id,
                                     const std::string& nextEdges,
                                     int detectPersons,
                                     bool openEntry,
-                                    bool expectArrival) {
-    return new MSE3Collector(id, entries, exits, haltingSpeedThreshold, haltingTimeThreshold, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival);
+                                    bool expectArrival, double detectInsertedLength) {
+    return new MSE3Collector(id, entries, exits, haltingSpeedThreshold, haltingTimeThreshold, name, vTypes, nextEdges, detectPersons, openEntry, expectArrival, detectInsertedLength);
 }
 
 

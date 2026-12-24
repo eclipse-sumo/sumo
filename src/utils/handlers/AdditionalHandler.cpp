@@ -449,6 +449,7 @@ AdditionalHandler::parseSumoBaseObject(CommonXMLStructure::SumoBaseObject* obj) 
                                     obj->getDoubleAttribute(SUMO_ATTR_HALTING_SPEED_THRESHOLD),
                                     obj->getBoolAttribute(SUMO_ATTR_OPEN_ENTRY),
                                     obj->getBoolAttribute(SUMO_ATTR_EXPECT_ARRIVAL),
+                                    obj->getDoubleAttribute(SUMO_ATTR_DETECT_INSERTED_LENGTH),
                                     obj->getParameters())) {
                     obj->markAsCreated();
                 }
@@ -1218,6 +1219,7 @@ AdditionalHandler::parseE3Attributes(const SUMOSAXAttributes& attrs) {
     const double haltingSpeedThreshold = attrs.getOpt<double>(SUMO_ATTR_HALTING_SPEED_THRESHOLD, id.c_str(), parsedOk, 1.39);
     const bool openEntry = attrs.getOpt<bool>(SUMO_ATTR_OPEN_ENTRY, id.c_str(), parsedOk, false);
     const bool expectedArrival = attrs.getOpt<bool>(SUMO_ATTR_EXPECT_ARRIVAL, id.c_str(), parsedOk, false);
+    const double detectInsertedLength = attrs.getOpt<double>(SUMO_ATTR_DETECT_INSERTED_LENGTH, id.c_str(), parsedOk, INVALID_DOUBLE);
     // continue if flag is ok
     if (parsedOk && checkDetectPersons(SUMO_TAG_E3DETECTOR, id, detectPersons)) {
         // set tag
@@ -1235,6 +1237,7 @@ AdditionalHandler::parseE3Attributes(const SUMOSAXAttributes& attrs) {
         myCommonXMLStructure.getCurrentSumoBaseObject()->addDoubleAttribute(SUMO_ATTR_HALTING_SPEED_THRESHOLD, haltingSpeedThreshold);
         myCommonXMLStructure.getCurrentSumoBaseObject()->addBoolAttribute(SUMO_ATTR_OPEN_ENTRY, openEntry);
         myCommonXMLStructure.getCurrentSumoBaseObject()->addBoolAttribute(SUMO_ATTR_EXPECT_ARRIVAL, expectedArrival);
+        myCommonXMLStructure.getCurrentSumoBaseObject()->addDoubleAttribute(SUMO_ATTR_DETECT_INSERTED_LENGTH, detectInsertedLength);
     } else {
         myCommonXMLStructure.getCurrentSumoBaseObject()->setTag(SUMO_TAG_ERROR);
     }

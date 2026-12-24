@@ -1,0 +1,22 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <entryExitDetector id="source-default" file="detector.xml" openEntry="true">
+        <detEntry lane="W3W2_0" pos="20"/>
+        <detExit lane="W3W2_0" pos="65"/>
+    </entryExitDetector>
+    <entryExitDetector id="source-zero" file="detector.xml" openEntry="true" detectInsertedLength="0">
+        <detEntry lane="W3W2_0" pos="20"/>
+        <detExit lane="W3W2_0" pos="65"/>
+    </entryExitDetector>
+    <entryExitDetector id="connected-default" file="detector.xml" openEntry="true">
+        <detEntry lane="W2W1_0" pos="20"/>
+        <detExit lane="W2W1_0" pos="65"/>
+    </entryExitDetector>
+    <entryExitDetector id="connected-limited" file="detector.xml" openEntry="true" detectInsertedLength="10">
+        <detEntry lane="W2W1_0" pos="20"/>
+        <detExit lane="W2W1_0" pos="65"/>
+    </entryExitDetector>
+    <entryExitDetector id="connected-whole" file="detector.xml" openEntry="true" detectInsertedLength="-1">
+        <detEntry lane="W2W1_0" pos="20"/>
+        <detExit lane="W2W1_0" pos="65"/>
+    </entryExitDetector>
+</additional>

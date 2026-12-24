@@ -592,7 +592,7 @@ bool
 GNEAdditionalHandler::buildDetectorE3(const CommonXMLStructure::SumoBaseObject* /*sumoBaseObject*/, const std::string& id, const Position& pos, const SUMOTime period,
                                       const std::string& filename, const std::vector<std::string>& vehicleTypes, const std::vector<std::string>& nextEdges,
                                       const std::string& detectPersons, const std::string& name, const SUMOTime timeThreshold, const double speedThreshold,
-                                      const bool openEntry, const bool expectedArrival, const Parameterised::Map& parameters) {
+                                      const bool openEntry, const bool expectedArrival, const double detectInsertedLength, const Parameterised::Map& parameters) {
     // check conditions
     const auto element = retrieveAdditionalElement({SUMO_TAG_ENTRY_EXIT_DETECTOR}, id);
     if (!checkElement(SUMO_TAG_ENTRY_EXIT_DETECTOR, element)) {
@@ -605,6 +605,8 @@ GNEAdditionalHandler::buildDetectorE3(const CommonXMLStructure::SumoBaseObject* 
         return false;
     } else if (!checkNegative(SUMO_TAG_ENTRY_EXIT_DETECTOR, id, SUMO_ATTR_HALTING_SPEED_THRESHOLD, speedThreshold, true)) {
         return false;
+    } else if (detectInsertedLength != -1 && !checkNegative(SUMO_TAG_ENTRY_EXIT_DETECTOR, id, SUMO_ATTR_DETECT_INSERTED_LENGTH, detectInsertedLength, true)) {
+        return false;
     } else if (!checkFileName(SUMO_TAG_ENTRY_EXIT_DETECTOR, id, SUMO_ATTR_FILE, filename)) {
         return false;
     } else if (!checkListOfVehicleTypes(SUMO_TAG_ENTRY_EXIT_DETECTOR, id, vehicleTypes)) {
@@ -612,7 +614,7 @@ GNEAdditionalHandler::buildDetectorE3(const CommonXMLStructure::SumoBaseObject* 
     } else {
         // build E3
         GNEAdditional* E3 = new GNEMultiEntryExitDetector(id, myNet, myFileBucket, pos, period, filename, vehicleTypes, nextEdges, detectPersons,
-                name, timeThreshold, speedThreshold, openEntry, expectedArrival, parameters);
+                name, timeThreshold, speedThreshold, openEntry, expectedArrival, detectInsertedLength, parameters);
         // insert depending of allowUndoRedo
         if (myAllowUndoRedo) {
             myNet->getUndoList()->begin(E3, TL("add entry-exit detector '") + id + "'");
