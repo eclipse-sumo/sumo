@@ -116,6 +116,9 @@ public:
      */
     static bool parseCFMParams(SUMOVTypeParameter* into, const SumoXMLTag element, const SUMOSAXAttributes& attrs, const bool nestedCFM);
 
+    /// @brief Warn about car-following attributes discarded when rewriting vehicle types
+    static void warnIgnoredCFMAttributes(const SUMOVTypeParameter& type, const SUMOSAXAttributes& attrs, const bool nestedCFM);
+
     /// @brief Parses lane change model attributes
     static bool parseLCParams(SUMOVTypeParameter* into, LaneChangeModel model, const SUMOSAXAttributes& attrs);
 

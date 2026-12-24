@@ -236,6 +236,9 @@ RORouteHandler::myStartElement(int element,
             throw ProcessError(TLF("Triggered departure for container '%' requires starting with a transport.", myVehicleParameter->id));
         }
         SUMORouteHandler::myStartElement(element, attrs);
+        if (myCurrentVType != nullptr && (element == SUMO_TAG_VTYPE || element == myCurrentVType->cfModel)) {
+            SUMOVehicleParserHelper::warnIgnoredCFMAttributes(*myCurrentVType, attrs, element != SUMO_TAG_VTYPE);
+        }
         bool ok = true;
         switch (element) {
             case SUMO_TAG_PERSON:
