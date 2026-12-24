@@ -19,8 +19,14 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+#include <utils/common/StringUtils.h>
+#include <utils/common/SUMOTime.h>
+#include <utils/common/SUMOXMLDefinitions.h>
+#include <utils/common/ToString.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
+#include <microsim/MSRoute.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
 #include <libsumo/TraCIConstants.h>
 #include "Helper.h"
@@ -55,7 +61,23 @@ Rerouter::getIDCount() {
 
 
 std::string
-Rerouter::getParameter(const std::string& /* rerouterID */, const std::string& /* param */) {
+Rerouter::getParameter(const std::string& rerouterID, const std::string& param) {
+    if (param == "probability") {
+        return toString(getRerouter(rerouterID)->getProbability());
+    }
+    const std::string routeProbPrefix = toString(SUMO_TAG_ROUTE_PROB_REROUTE) + ".";
+    if (StringUtils::startsWith(param, routeProbPrefix)) {
+        MSTriggeredRerouter* r = getRerouter(rerouterID);
+        const std::string routeID = param.substr(routeProbPrefix.size());
+        if (routeID.empty()) {
+            throw TraCIException("Invalid route id '' for parameter '" + param + "' for rerouter '" + rerouterID + "'");
+        }
+        const double prob = r->getRouteProbability(MSNet::getInstance()->getCurrentTimeStep(), routeID);
+        if (prob < 0.) {
+            return "";
+        }
+        return toString(prob);
+    }
     return "";
 }
 
@@ -64,9 +86,49 @@ LIBSUMO_GET_PARAMETER_WITH_KEY_IMPLEMENTATION(Rerouter)
 
 
 void
-Rerouter::setParameter(const std::string& /* rerouterID */, const std::string& /* key */, const std::string& /* value */) {
-    //MSRerouter* r = const_cast<MSRerouter*>(getRerouter(rerouterID));
-    //r->setParameter(key, value);
+Rerouter::setParameter(const std::string& rerouterID, const std::string& key, const std::string& value) {
+    MSTriggeredRerouter* r = getRerouter(rerouterID);
+    const std::string routeProbPrefix = toString(SUMO_TAG_ROUTE_PROB_REROUTE) + ".";
+    if (key == "probability") {
+        if (value.empty()) {
+            r->setUserMode(false);
+        } else {
+            double prob;
+            try {
+                prob = StringUtils::toDouble(value);
+            } catch (NumberFormatException&) {
+                throw TraCIException("Invalid value '" + value + "' for parameter '" + key + "' for rerouter '" + rerouterID + "'");
+            }
+            if (prob < 0. || prob > 1.) {
+                throw TraCIException("Invalid value '" + value + "' for parameter '" + key + "' for rerouter '" + rerouterID + "'");
+            }
+            r->setUserUsageProbability(prob);
+            r->setUserMode(true);
+        }
+    } else if (StringUtils::startsWith(key, routeProbPrefix)) {
+        const std::string routeID = key.substr(routeProbPrefix.size());
+        if (routeID.empty()) {
+            throw TraCIException("Invalid route id '' for parameter '" + key + "' for rerouter '" + rerouterID + "'");
+        }
+        double prob;
+        try {
+            prob = StringUtils::toDouble(value);
+        } catch (const ProcessError&) {
+            throw TraCIException("Invalid value '" + value + "' for parameter '" + key + "' for rerouter '" + rerouterID + "'");
+        }
+        if (prob < 0. || !std::isfinite(prob)) {
+            throw TraCIException("Invalid value '" + value + "' for parameter '" + key + "' for rerouter '" + rerouterID + "'");
+        }
+        if (!MSRoute::hasRoute(routeID)) {
+            throw TraCIException("Route '" + routeID + "' is not known");
+        }
+        const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+        if (!r->setRouteProbability(now, MSRoute::dictionary(routeID), prob)) {
+            throw TraCIException("No active interval for rerouter '" + rerouterID + "' at time " + time2string(now));
+        }
+    } else {
+        throw TraCIException("Rerouter '" + rerouterID + "' does not support parameter '" + key + "'");
+    }
 }
 
 
@@ -75,11 +137,13 @@ LIBSUMO_SUBSCRIPTION_IMPLEMENTATION(Rerouter, REROUTER)
 
 MSTriggeredRerouter*
 Rerouter::getRerouter(const std::string& id) {
-    MSTriggeredRerouter* s = nullptr;
-    if (s == nullptr) {
+    MSNet::getInstance(); // just to check that we actually have a network
+    const auto& instances = MSTriggeredRerouter::getInstances();
+    const auto it = instances.find(id);
+    if (it == instances.end()) {
         throw TraCIException("Rerouter '" + id + "' is not known");
     }
-    return s;
+    return it->second;
 }
 
 

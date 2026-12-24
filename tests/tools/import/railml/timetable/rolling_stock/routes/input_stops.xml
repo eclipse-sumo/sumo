@@ -1,0 +1,4 @@
+<additional>
+    <trainStop id="a" lane="a_0" startPos="10" endPos="290" name="Station A"/>
+    <trainStop id="b" lane="b_0" startPos="10" endPos="290" name="Station B"/>
+</additional>

@@ -24,7 +24,7 @@
 
 #include <vector>
 #include <set>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "NBTrafficLightDefinition.h"
 #include "NBNode.h"
 
