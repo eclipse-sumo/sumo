@@ -5,7 +5,7 @@
     </person>
     <person id="p1" depart="0">
         <walk edges="end middle beg"/>
-        <stop edge="middle" duration="10"/>
+        <stop edge="beg" duration="10"/>
     </person>
 
 </routes>

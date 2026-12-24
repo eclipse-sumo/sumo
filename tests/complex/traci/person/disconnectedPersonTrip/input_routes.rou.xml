@@ -1,6 +1,8 @@
 <routes>
     <person id="p0" depart="0">
         <walk from="SC" to="NC" arrivalPos="10"/>
+        <stop lane="NC_0" duration="0" jump="10"/>
+        <stop lane="SC_0" duration="0"/>
         <personTrip from="SC" to="NC" modes="car"/>
     </person>
 </routes>

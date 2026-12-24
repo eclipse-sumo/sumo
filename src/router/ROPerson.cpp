@@ -31,6 +31,7 @@
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/vehicle/SUMOVTypeParameter.h>
 #include <utils/options/OptionsCont.h>
+#include <utils/router/PersonPlanEdges.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include "RORouteDef.h"
@@ -424,7 +425,47 @@ ROPerson::computeRoute(const RORouterProvider& provider,
                        const bool /* removeLoops */, MsgHandler* errorHandler) {
     myRoutingSuccess = true;
     SUMOTime time = getParameter().depart;
+    PlanItem* previous = nullptr;
+    double previousArrivalPos = -1.;
     for (PlanItem* const it : myPlan) {
+        if (previous != nullptr && (it->needsRouting() || it->isStop())) {
+            const ROEdge* const destination = previous->getDestination();
+            const ROEdge* const origin = it->getOrigin();
+            if (origin == nullptr) {
+                errorHandler->informf(TL("Start edge not defined for person '%'."), getID());
+                myRoutingSuccess = false;
+                return;
+            }
+            if (destination != nullptr && origin != destination) {
+                bool connected;
+                if (it->isStop()) {
+                    const SUMOVehicleParameter::Stop* const stop = previous->getStopParameters();
+                    connected = destination->isTazConnector() || (stop != nullptr && stop->jump >= 0);
+                } else {
+                    connected = PersonPlanEdges::canContinue(destination, previousArrivalPos, origin);
+                    const std::string& stopID = previous->getStopDest();
+                    if (!connected && !stopID.empty()) {
+                        const RONet* const net = RONet::getInstance();
+                        const SumoXMLTag tag = static_cast<SumoXMLTag>(SUMOXMLDefinitions::Tags.get(net->getStoppingPlaceElement(stopID)));
+                        const SUMOVehicleParameter::Stop* const stop = net->getStoppingPlace(stopID, tag);
+                        if (stop != nullptr) {
+                            connected = SUMOXMLDefinitions::getEdgeIDFromLane(stop->lane) == origin->getID()
+                                        || std::any_of(stop->accessPos.begin(), stop->accessPos.end(), [origin](const auto& access) {
+                                return SUMOXMLDefinitions::getEdgeIDFromLane(std::get<0>(access)) == origin->getID();
+                            });
+                        }
+                    }
+                }
+                if (!connected) {
+                    errorHandler->informf(TL("Disconnected plan for person '%' (edge '%' to edge '%'). Use stops with 'jump' to bridge the gap."),
+                                          getID(), destination->getID(), origin->getID());
+                    myRoutingSuccess = false;
+                    return;
+                }
+            }
+        }
+        previous = it;
+        previousArrivalPos = it->getDestination() == nullptr ? -1. : it->getDestinationPos();
         if (it->needsRouting()) {
             PersonTrip* trip = static_cast<PersonTrip*>(it);
             const std::vector<ROVehicle*>& vehicles = trip->getVehicles();

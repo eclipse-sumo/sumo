@@ -43,6 +43,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageTrip.h>
+#include <utils/router/PersonPlanEdges.h>
 
 
 // ===========================================================================
@@ -204,10 +205,14 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
     myVehCtrlMutex.unlock();
 #endif
 #endif
+    const MSEdge* const previousDestination = previous->getDestination();
+    MSStoppingPlace* const prevStop = previous->getDestinationStop();
+    const double arrivalPos = previous->getArrivalPos();
+    const double junctionDepartPos = previousDestination != nullptr && previousDestination != origin && prevStop == nullptr
+                                     ? PersonPlanEdges::junctionDepartPos(previousDestination, arrivalPos, origin) : -1.;
     for (SUMOVehicle* vehicle : vehicles) {
         std::vector<MSTransportableRouter::TripItem> result;
-        double departPos = previous->getArrivalPos();
-        MSStoppingPlace* const prevStop = previous->getDestinationStop();
+        double departPos = junctionDepartPos >= 0 ? junctionDepartPos : arrivalPos;
         if (MSGlobals::gUseMesoSim && prevStop != nullptr) {
             departPos = (prevStop->getBeginLanePosition() + prevStop->getEndLanePosition()) / 2.;
         }
@@ -263,6 +268,8 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
                         } else {
                             depPos = first->getLength();
                         }
+                    } else if (first == origin && junctionDepartPos >= 0) {
+                        depPos = junctionDepartPos;
                     } else if (previous->getDestination() != first) {
                         if ((previous->getDestination()->getToJunction() == first->getToJunction())
                                 || (previous->getDestination()->getFromJunction() == first->getToJunction())) {
@@ -403,6 +410,13 @@ MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now
 bool
 MSStageTrip::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now, MSStage* previous) {
     myDepartPos = previous->getArrivalPos();
+    const MSEdge* const previousDestination = previous->getDestination();
+    if (previousDestination != nullptr && previousDestination != myOrigin && previous->getDestinationStop() == nullptr) {
+        const double junctionDepartPos = PersonPlanEdges::junctionDepartPos(previousDestination, myDepartPos, myOrigin);
+        if (junctionDepartPos >= 0) {
+            myDepartPos = junctionDepartPos;
+        }
+    }
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
     MFXWorkerThread::Pool& threadPool = MSNet::getInstance()->getEdgeControl().getThreadPool();

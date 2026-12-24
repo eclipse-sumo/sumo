@@ -1,1 +1,2 @@
-Warning: Person 'p0' jumps from edge 'end' to personTrip origin edge 'middle'.
+Error: Disconnected plan for person 'p0' (edge 'end' to edge 'middle'). Use stops with 'jump' to bridge the gap.
+Quitting (on error).

@@ -144,7 +144,7 @@ public:
             return &stopDesc;
         }
         SUMOTime getDuration() const {
-            return stopDesc.duration;
+            return stopDesc.duration + MAX2(SUMOTime(0), stopDesc.jump);
         }
         inline const std::string& getStopDest() const {
             return stopDesc.busstop;
@@ -334,7 +334,7 @@ public:
             return myTripItems;
         }
         const ROEdge* getOrigin() const {
-            return from != 0 ? from : myTripItems.front()->getOrigin();
+            return from != nullptr || myTripItems.empty() ? from : myTripItems.front()->getOrigin();
         }
         const ROEdge* getDestination() const {
             return to;
