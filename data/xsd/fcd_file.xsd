@@ -12,12 +12,12 @@
     </xsd:element>
     <xsd:element name="timestep">
         <xsd:complexType>
-            <xsd:sequence>
-                <xsd:element minOccurs="0" maxOccurs="unbounded" ref="vehicle"/>
-                <xsd:element minOccurs="0" maxOccurs="unbounded" name="person" type="transportableType"/>
-                <xsd:element minOccurs="0" maxOccurs="unbounded" name="container" type="transportableType"/>
-            </xsd:sequence>
-            <xsd:attribute name="time" use="required" type="nonNegativeFloatType"/>
+            <xsd:choice minOccurs="0" maxOccurs="unbounded">
+                <xsd:element ref="vehicle"/>
+                <xsd:element name="person" type="transportableType"/>
+                <xsd:element name="container" type="transportableType"/>
+            </xsd:choice>
+            <xsd:attribute name="time" use="required" type="nonNegativeFloatOrClockTimeType"/>
         </xsd:complexType>
     </xsd:element>
     <xsd:element name="vehicle">
@@ -39,6 +39,8 @@
             <xsd:attribute name="signals" type="xsd:int" use="optional"/>
             <xsd:attribute name="acceleration" type="floatType" use="optional"/>
             <xsd:attribute name="accelerationLat" type="floatType" use="optional"/>
+            <xsd:attribute name="speedVec" type="vector2DType" use="optional"/>
+            <xsd:attribute name="accelerationVec" type="vector2DType" use="optional"/>
             <xsd:attribute name="distance" type="floatType" use="optional"/>
             <xsd:attribute name="odometer" type="floatType" use="optional"/>
             <xsd:attribute name="posLat" type="floatType" use="optional"/>
@@ -50,6 +52,25 @@
             <xsd:attribute name="queue" type="xsd:int" use="optional"/>
             <xsd:attribute name="entryTime" type="timeType" use="optional"/>
             <xsd:attribute name="eventTime" type="timeType" use="optional"/>
+            <xsd:attribute name="arrivalDelay" type="floatType" use="optional"/>
+            <xsd:attribute name="delay" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="tag" type="xsd:string" use="optional"/>
+            <xsd:attribute name="personNumber" type="xsd:nonNegativeInteger" use="optional"/>
+            <xsd:attribute name="containerNumber" type="xsd:nonNegativeInteger" use="optional"/>
+            <xsd:attribute name="eclass" type="xsd:string" use="optional"/>
+            <xsd:attribute name="CO2" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="CO" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="HC" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="NOx" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="PMx" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="fuel" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="electricity" type="floatType" use="optional"/>
+            <xsd:attribute name="noise" type="nonNegativeFloatType" use="optional"/>
+            <xsd:attribute name="route" type="xsd:string" use="optional"/>
+            <xsd:attribute name="waiting" type="nonNegativeFloatType" use="optional"/>
+
+            <!-- The fcd-output.params option writes parameter keys as vehicle attributes. -->
+            <xsd:attributeGroup ref="vehicleParameterAttributes"/>
             <xsd:attribute name="blockTime" type="timeTypeWithErrorValue" use="optional"/>
         </xsd:complexType>
     </xsd:element>
@@ -69,5 +90,23 @@
         <xsd:attribute name="edge" type="xsd:string" use="optional"/>
         <xsd:attribute name="slope" type="floatType" use="optional"/>
         <xsd:attribute name="vehicle" type="xsd:string" use="optional"/>
+        <xsd:attribute name="stage" type="xsd:string" use="optional"/>
+        <xsd:attribute name="tag" type="xsd:string" use="optional"/>
     </xsd:complexType>
+
+    <xsd:simpleType name="vector2DType">
+        <xsd:restriction base="positionType">
+            <xsd:pattern value="[^,]+,[^,]+"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:attributeGroup name="vehicleParameterAttributes">
+        <xsd:anyAttribute processContents="lax"/>
+    </xsd:attributeGroup>
+
+    <xsd:simpleType name="nonNegativeFloatOrClockTimeType">
+        <xsd:restriction base="timeType">
+            <xsd:pattern value="[^:]+|([0-9]+:){2,3}[0-9]+(\.[0-9]+)?"/>
+        </xsd:restriction>
+    </xsd:simpleType>
 </xsd:schema>

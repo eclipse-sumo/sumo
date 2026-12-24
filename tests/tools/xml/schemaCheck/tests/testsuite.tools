@@ -27,3 +27,6 @@ sim_outputs
 
 # Testing data files (i.e. tazRelations)
 data
+
+# Testing floating car data output
+fcd_output
