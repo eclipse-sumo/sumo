@@ -32,7 +32,7 @@ import random
 import sys
 import heapq
 from xml.sax import make_parser, handler
-from collections import defaultdict
+from collections import Counter, defaultdict
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sumolib  # noqa
 from sumolib.options import ArgumentParser  # noqa
@@ -109,6 +109,7 @@ class Edge:
         self.capacity = sys.maxsize
         self.startCapacity = sys.maxsize
         self.flow = 0
+        self.fixedFlow = 0
         self.routes = []
         self.newRoutes = []
 
@@ -132,8 +133,9 @@ class Edge:
 # Route class storing the list of edges and the frequency of a route.
 class Route:
 
-    def __init__(self, freq, edges):
+    def __init__(self, freq, edges, fixedFrequency=0):
         self.frequency = freq
+        self.fixedFrequency = fixedFrequency
         self.edges = edges
         self.newFrequency = None
 
@@ -167,6 +169,7 @@ class Net:
         self._sink = self.newVertex()
         self._edgeRestriction = {}
         self._routeRestriction = {}
+        self._knownRoutes = {}
         if options.restrictionfile:
             for f in options.restrictionfile:
                 with open(f) as fp:
@@ -303,6 +306,53 @@ class Net:
             return False
         return True
 
+    def loadKnownRoutes(self, filenames):
+        for filename in filenames:
+            with open(filename) as stream:
+                for lineNumber, line in enumerate(stream, 1):
+                    fields = line.partition("#")[0].split()
+                    if not fields:
+                        continue
+                    try:
+                        frequency = int(fields[0])
+                        labels = tuple(fields[1:])
+                        if frequency < 0 or not labels:
+                            raise ValueError("expected a nonnegative count followed by a route")
+                        if labels in self._knownRoutes:
+                            raise ValueError("duplicate known route '%s'" % " ".join(labels))
+                        path = self.resolveKnownRoute(labels)
+                    except (RuntimeError, ValueError) as error:
+                        raise ValueError("%s:%s: %s" % (filename, lineNumber, error)) from error
+                    self._knownRoutes[labels] = (frequency, path)
+
+    def resolveKnownRoute(self, labels):
+        edges = [self.getEdge(label) for label in labels]
+        source = next((edge for edge in edges[0].source.inEdges if edge.source == self._source), None)
+        sink = next((edge for edge in edges[-1].target.outEdges if edge.target == self._sink), None)
+        if source is None or sink is None:
+            raise ValueError("known route '%s' must start at a source and end at a sink" % " ".join(labels))
+        path = [source, edges[0]]
+        for previous, following in zip(edges, edges[1:]):
+            connection = next((edge for edge in previous.target.outEdges if edge.target == following.source), None)
+            if connection is None:
+                raise ValueError("no connection from '%s' to '%s' in known route" % (previous.label, following.label))
+            path.extend((connection, following))
+        path.append(sink)
+        return path
+
+    def seedKnownRoutes(self):
+        for labels, (frequency, path) in self._knownRoutes.items():
+            if frequency == 0:
+                continue
+            for edge, passes in Counter(path).items():
+                if edge.flow + frequency * passes > edge.capacity:
+                    sys.exit("Known route '%s' exceeds the capacity of '%s'" % (" ".join(labels), edge.label))
+            route = Route(frequency, path, frequency)
+            for edge in path:
+                edge.flow += frequency
+                edge.fixedFlow += frequency
+                edge.routes.append(route)
+
     def initNet(self):
         for edge in self._internalEdges:
             edge.reset()
@@ -330,6 +380,7 @@ class Net:
             if edge.label in self._edgeRestriction:
                 flowRestriction = int(self._edgeRestriction[edge.label] * options.interval / 60)
             edge.capacity = min(edge.capacity, flowRestriction)
+        self.seedKnownRoutes()
         # collect limited source edges
         for s in self._source.outEdges:
             queue = [s]
@@ -384,7 +435,9 @@ class Net:
                     print("      trying to split", routeStub)
                 assert currEdge.routes
                 for route in currEdge.routes + currEdge.newRoutes:
-                    if route.newFrequency == 0:
+                    routeFreq = route.frequency if route.newFrequency is None else route.newFrequency
+                    available = routeFreq - route.fixedFrequency
+                    if available <= 0:
                         continue
                     edgePos = route.edges.index(currEdge)
                     backPath = False
@@ -400,8 +453,7 @@ class Net:
                             hadForward = True
                     if backPath:
                         continue
-                    routeFreq = route.frequency if route.newFrequency is None else route.newFrequency
-                    newRoute = Route(min(routeStub.frequency, routeFreq),
+                    newRoute = Route(min(routeStub.frequency, available),
                                      route.edges[:edgePos] + routeStub.edges)
                     newRoutes.append(newRoute)
                     for edge in newRoute.edges:
@@ -514,6 +566,20 @@ class Net:
                                                   # check origin-destination restriction
                                                   self._routeRestriction.get((route[0], route[-1]), count))
 
+    def endsKnownRoute(self, edge):
+        if not self._knownRoutes:
+            return False
+        labels = []
+        vertex = edge.source
+        while vertex != self._source:
+            edge = vertex.inPathEdge
+            if edge is None or edge.target != vertex:
+                return False
+            if edge.kind == "real":
+                labels.append(edge.label)
+            vertex = edge.source
+        return tuple(reversed(labels)) in self._knownRoutes
+
     def getBackEdges(self, pathStart, currVertex):
         cycleStartStep = (pathStart == currVertex)
         while currVertex != pathStart or cycleStartStep:
@@ -541,7 +607,7 @@ class Net:
                     continue
                 if limitedSink and edge.target == self._sink and not edge.isOnSinkPath:
                     continue
-                if edge.target == self._sink and self.endsRestrictedRoute(edge):
+                if edge.target == self._sink and (self.endsKnownRoute(edge) or self.endsRestrictedRoute(edge)):
                     continue
                 if not edge.target.inPathEdge and edge.flow < edge.capacity:
                     if edge.target != self._sink or currVertex.gain > 0:
@@ -551,11 +617,11 @@ class Net:
                                            True)
             if allowBackward:
                 for edge in currVertex.inEdges:
-                    if not edge.source.inPathEdge and edge.flow > 0:
+                    if not edge.source.inPathEdge and edge.flow > edge.fixedFlow:
                         if edge.source != self._source or currVertex.gain > 0:
                             heapq.heappush(queue, edge.source)
                             edge.source.update(edge, min(currVertex.flowDelta,
-                                                         edge.flow), False)
+                                                         edge.flow - edge.fixedFlow), False)
         return False
 
     def savePulledPath(self, startVertex, unsatEdge, pred):
@@ -601,11 +667,11 @@ class Net:
             if allowBackward:
                 # inverse find path semantics
                 for edge in currVertex.outEdges:
-                    if edge.target not in pred and edge.flow > 0:
+                    if edge.target not in pred and edge.flow > edge.fixedFlow:
                         queue.append(edge.target)
                         pred[edge.target] = edge
                         edge.target.flowDelta = min(
-                            currVertex.flowDelta, edge.flow)
+                            currVertex.flowDelta, edge.flow - edge.fixedFlow)
         return False
 
     def testFlowInvariants(self):
@@ -660,6 +726,7 @@ class Net:
                 key = tuple([e.label for e in route.edges if e.kind == "real"])
                 if key in routeByEdges:
                     routeByEdges[key].frequency += route.frequency
+                    routeByEdges[key].fixedFrequency += route.fixedFrequency
                     for e in route.edges[1:]:
                         e.routes.remove(route)
                 elif route.frequency > 0:
@@ -674,6 +741,10 @@ class Net:
                 key = tuple([e.label for e in route.edges if e.kind == "real"])
                 restriction = self._routeRestriction.get(key,
                                                          self._routeRestriction.get((key[0], key[-1]), sys.maxsize))
+                if route.fixedFrequency > restriction:
+                    sys.exit("Known route '%s' exceeds its route restriction" % " ".join(key))
+                if key in self._knownRoutes:
+                    restriction = route.fixedFrequency
                 surplus = route.frequency - restriction
                 if surplus > 0:
                     if DEBUG:
@@ -951,6 +1022,9 @@ parser.add_argument("-r", "--flow-restrictions", dest="restrictionfile", nargs="
                     help="read edge and route restrictions from FILEs (each line starts with '<maxHourlyFlow> ' " +
                     "followed by <edgeID> or '<originEdgeID> <destEdgeID>' or '<e1> <e2> ... <en>')",
                     metavar="FILE+")
+parser.add_argument("--known-flows", nargs="+", type=ArgumentParser.file, category="input",
+                    help="reserve known traffic from FILEs (lines: '<count> <edge1> ... <edgeN>')",
+                    metavar="FILE+")
 parser.add_argument("-s", "--synthetic-flows", dest="syntheticflowfile", type=ArgumentParser.file,
                     help="read artificial detector values from FILE (lines of the form '<dailyFlow> <edgeID>')",
                     metavar="FILE")
@@ -1017,6 +1091,11 @@ sources, sinks = reader.readDetectors(options.detfile)
 if options.revalidate:
     sources = sinks = []
 if net.detectSourceSink(sources, sinks):
+    if options.known_flows:
+        try:
+            net.loadKnownRoutes(options.known_flows)
+        except (OSError, ValueError) as error:
+            sys.exit(str(error))
     routeOut = None
     if options.routefile:
         routeOut = open(options.routefile, 'w')
@@ -1047,7 +1126,7 @@ if net.detectSourceSink(sources, sinks):
             for flow in options.flowfiles:
                 haveFlows = reader.readFlows(
                     flow, start, start + options.interval)
-            if haveFlows:
+            if haveFlows or options.known_flows:
                 reader.readSyntheticFlows(start, start + options.interval)
                 if options.verbose:
                     print("Calculating routes")
