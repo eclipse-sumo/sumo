@@ -1,0 +1,14 @@
+success 0
+mixed 1
+failed jobs 2
+completed jobs 2
+missing configuration 2
+diagnostic True traceback False
+missing application 2
+diagnostic True traceback False
+zero threads 2
+diagnostic True traceback False
+invalid seed step 2
+diagnostic True traceback False
+empty seed range 2
+diagnostic True traceback False
