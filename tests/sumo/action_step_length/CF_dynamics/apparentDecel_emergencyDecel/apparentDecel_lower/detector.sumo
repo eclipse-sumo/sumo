@@ -36,10 +36,10 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
-    <instantOut id="end3" time="4.86" state="enter" vehID="leader" speed="36.00" length="5.00" type="leader"/>
-    <instantOut id="end3" time="4.90" state="stay" vehID="leader" speed="36.00" length="5.00" type="leader"/>
-    <instantOut id="end3" time="5.00" state="leave" vehID="leader" speed="36.00" length="5.00" type="leader" occupancy="0.14"/>
-    <instantOut id="end3" time="6.55" state="enter" vehID="follower" speed="38.45" length="5.00" type="follower" gap="1.56"/>
-    <instantOut id="end3" time="6.60" state="stay" vehID="follower" speed="38.57" length="5.00" type="follower"/>
-    <instantOut id="end3" time="6.68" state="leave" vehID="follower" speed="38.83" length="5.00" type="follower" occupancy="0.13"/>
+    <instantOut id="end3" time="4.96" state="enter" vehID="leader" speed="36.00" length="5.00" type="leader"/>
+    <instantOut id="end3" time="5.00" state="stay" vehID="leader" speed="36.00" length="5.00" type="leader"/>
+    <instantOut id="end3" time="5.10" state="leave" vehID="leader" speed="36.00" length="5.00" type="leader" occupancy="0.14"/>
+    <instantOut id="end3" time="6.65" state="enter" vehID="follower" speed="38.45" length="5.00" type="follower" gap="1.56"/>
+    <instantOut id="end3" time="6.70" state="stay" vehID="follower" speed="38.57" length="5.00" type="follower"/>
+    <instantOut id="end3" time="6.78" state="leave" vehID="follower" speed="38.83" length="5.00" type="follower" occupancy="0.13"/>
 </instantE1>

@@ -36,8 +36,8 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
-    <instantOut id="beg_end" time="23.61" state="enter" vehID="leader" speed="20.00" length="5.00" type="leader"/>
-    <instantOut id="beg_end" time="23.86" state="leave" vehID="leader" speed="20.00" length="5.00" type="leader" occupancy="0.25"/>
-    <instantOut id="beg_end" time="24.42" state="enter" vehID="follower" speed="20.48" length="5.00" type="follower" gap="0.57"/>
-    <instantOut id="beg_end" time="24.67" state="leave" vehID="follower" speed="19.14" length="5.00" type="follower" occupancy="0.25"/>
+    <instantOut id="beg_end" time="24.61" state="enter" vehID="leader" speed="20.00" length="5.00" type="leader"/>
+    <instantOut id="beg_end" time="24.86" state="leave" vehID="leader" speed="20.00" length="5.00" type="leader" occupancy="0.25"/>
+    <instantOut id="beg_end" time="25.42" state="enter" vehID="follower" speed="20.48" length="5.00" type="follower" gap="0.57"/>
+    <instantOut id="beg_end" time="25.67" state="leave" vehID="follower" speed="19.14" length="5.00" type="follower" occupancy="0.25"/>
 </instantE1>

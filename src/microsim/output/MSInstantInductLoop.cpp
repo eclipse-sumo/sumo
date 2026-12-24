@@ -76,13 +76,14 @@ MSInstantInductLoop::notifyEnter(SUMOTrafficObject& veh, Notification reason, co
             return false;
         }
         if (veh.getPositionOnLane() >= myPosition) {
-            double entryTime = SIMTIME;
+            // Lane changes occur after the longitudinal movement of the step.
+            const double entryTime = reason == NOTIFICATION_LANE_CHANGE ? STEPS2TIME(SIMSTEP + DELTA_T) : SIMTIME;
             if (myLastExitTime >= 0) {
                 write("enter", entryTime, veh, veh.getSpeed(), "gap", entryTime - myLastExitTime);
             } else {
                 write("enter", entryTime, veh, veh.getSpeed());
             }
-            myEntryTimes[&veh] = entryTime;
+            myDetections[&veh] = {entryTime, entryTime};
         }
     }
     return true;
@@ -108,31 +109,35 @@ MSInstantInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
 
     if (newPos >= myPosition && oldPos < myPosition/* && static_cast<MSVehicle&>(veh).getLane() == myLane*/) {
         const double timeBeforeEnter = MSCFModel::passingTime(oldPos, myPosition, newPos, oldSpeed, newSpeed);
-        const double entryTime = SIMTIME - TS + timeBeforeEnter;
+        const double entryTime = SIMTIME + timeBeforeEnter;
         enterSpeed = MSCFModel::speedAfterTime(timeBeforeEnter, oldSpeed, newPos - oldPos);
         if (myLastExitTime >= 0) {
             write("enter", entryTime, veh, enterSpeed, "gap", entryTime - myLastExitTime);
         } else {
             write("enter", entryTime, veh, enterSpeed);
         }
-        myEntryTimes[&veh] = entryTime;
+        myDetections[&veh] = {entryTime, entryTime};
     }
     const double newBackPos = newPos - veh.getVehicleType().getLength();
     const double oldBackPos = oldPos - veh.getVehicleType().getLength();
+    const auto detection = myDetections.find(&veh);
     if (newBackPos > myPosition) {
-        std::map<SUMOTrafficObject*, double>::iterator i = myEntryTimes.find(&veh);
-        if (i != myEntryTimes.end()) {
+        if (detection != myDetections.end()) {
             // vehicle passed the detector
             const double timeBeforeLeave = MSCFModel::passingTime(oldBackPos, myPosition, newBackPos, oldSpeed, newSpeed);
-            const double leaveTime = SIMTIME - TS + timeBeforeLeave;
-            write("leave", leaveTime, veh, newSpeed, "occupancy", leaveTime - (*i).second);
-            myEntryTimes.erase(i);
+            const double leaveTime = SIMTIME + timeBeforeLeave;
+            write("leave", leaveTime, veh, newSpeed, "occupancy", leaveTime - detection->second.entryTime);
+            myDetections.erase(detection);
             myLastExitTime = leaveTime;
         }
         return false;
     }
     // vehicle stays on the detector
-    write("stay", SIMTIME, veh, newSpeed);
+    const double stepEnd = STEPS2TIME(SIMSTEP + DELTA_T);
+    write("stay", stepEnd, veh, newSpeed);
+    if (detection != myDetections.end()) {
+        detection->second.lastTime = stepEnd;
+    }
     return true;
 }
 
@@ -177,10 +182,11 @@ MSInstantInductLoop::notifyLeave(SUMOTrafficObject& veh, double /* lastPos */, M
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
 #endif
-    std::map<SUMOTrafficObject*, double>::iterator i = myEntryTimes.find(&veh);
-    if (i != myEntryTimes.end()) {
-        write("leave", SIMTIME, veh, veh.getSpeed());
-        myEntryTimes.erase(i);
+    const auto detection = myDetections.find(&veh);
+    if (detection != myDetections.end()) {
+        // Removal may follow the movement of this step, for example during a lane change.
+        write("leave", MAX2(SIMTIME, detection->second.lastTime), veh, veh.getSpeed());
+        myDetections.erase(detection);
     }
     return false;
 }

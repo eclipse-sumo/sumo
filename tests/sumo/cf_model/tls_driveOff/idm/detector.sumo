@@ -38,32 +38,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <instantE1 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/instant_e1_file.xsd">
-    <instantOut id="e1i_0" time="4.03" state="enter" vehID="flow.0" speed="2.60" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="5.00" state="stay" vehID="flow.0" speed="2.60" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="5.48" state="leave" vehID="flow.0" speed="5.19" length="5.00" type="t" occupancy="1.45"/>
-    <instantOut id="e1i_0" time="7.39" state="enter" vehID="flow.1" speed="5.83" length="5.00" type="t" gap="1.90"/>
-    <instantOut id="e1i_0" time="8.00" state="stay" vehID="flow.1" speed="5.83" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="8.18" state="leave" vehID="flow.1" speed="7.94" length="5.00" type="t" occupancy="0.79"/>
-    <instantOut id="e1i_0" time="9.93" state="enter" vehID="flow.2" speed="6.67" length="5.00" type="t" gap="1.75"/>
-    <instantOut id="e1i_0" time="10.00" state="stay" vehID="flow.2" speed="6.67" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="10.54" state="leave" vehID="flow.2" speed="8.48" length="5.00" type="t" occupancy="0.60"/>
-    <instantOut id="e1i_0" time="12.22" state="enter" vehID="flow.3" speed="9.03" length="5.00" type="t" gap="1.68"/>
-    <instantOut id="e1i_0" time="12.77" state="leave" vehID="flow.3" speed="9.03" length="5.00" type="t" occupancy="0.55"/>
-    <instantOut id="e1i_0" time="14.39" state="enter" vehID="flow.4" speed="9.51" length="5.00" type="t" gap="1.62"/>
-    <instantOut id="e1i_0" time="14.92" state="leave" vehID="flow.4" speed="9.51" length="5.00" type="t" occupancy="0.53"/>
-    <instantOut id="e1i_0" time="16.51" state="enter" vehID="flow.5" speed="9.89" length="5.00" type="t" gap="1.59"/>
-    <instantOut id="e1i_0" time="17.00" state="stay" vehID="flow.5" speed="9.89" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="17.01" state="leave" vehID="flow.5" speed="10.61" length="5.00" type="t" occupancy="0.50"/>
-    <instantOut id="e1i_0" time="18.58" state="enter" vehID="flow.6" speed="10.17" length="5.00" type="t" gap="1.57"/>
-    <instantOut id="e1i_0" time="19.00" state="stay" vehID="flow.6" speed="10.17" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="19.06" state="leave" vehID="flow.6" speed="10.71" length="5.00" type="t" occupancy="0.49"/>
-    <instantOut id="e1i_0" time="20.62" state="enter" vehID="flow.7" speed="10.37" length="5.00" type="t" gap="1.55"/>
-    <instantOut id="e1i_0" time="21.00" state="stay" vehID="flow.7" speed="10.37" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="21.10" state="leave" vehID="flow.7" speed="10.76" length="5.00" type="t" occupancy="0.48"/>
-    <instantOut id="e1i_0" time="22.64" state="enter" vehID="flow.8" speed="10.49" length="5.00" type="t" gap="1.54"/>
-    <instantOut id="e1i_0" time="23.00" state="stay" vehID="flow.8" speed="10.49" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="23.11" state="leave" vehID="flow.8" speed="10.78" length="5.00" type="t" occupancy="0.47"/>
-    <instantOut id="e1i_0" time="24.64" state="enter" vehID="flow.9" speed="10.56" length="5.00" type="t" gap="1.53"/>
-    <instantOut id="e1i_0" time="25.00" state="stay" vehID="flow.9" speed="10.56" length="5.00" type="t"/>
-    <instantOut id="e1i_0" time="25.12" state="leave" vehID="flow.9" speed="10.78" length="5.00" type="t" occupancy="0.47"/>
+    <instantOut id="e1i_0" time="5.03" state="enter" vehID="flow.0" speed="2.60" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="6.00" state="stay" vehID="flow.0" speed="2.60" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="6.48" state="leave" vehID="flow.0" speed="5.19" length="5.00" type="t" occupancy="1.45"/>
+    <instantOut id="e1i_0" time="8.39" state="enter" vehID="flow.1" speed="5.83" length="5.00" type="t" gap="1.90"/>
+    <instantOut id="e1i_0" time="9.00" state="stay" vehID="flow.1" speed="5.83" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="9.18" state="leave" vehID="flow.1" speed="7.94" length="5.00" type="t" occupancy="0.79"/>
+    <instantOut id="e1i_0" time="10.93" state="enter" vehID="flow.2" speed="6.67" length="5.00" type="t" gap="1.75"/>
+    <instantOut id="e1i_0" time="11.00" state="stay" vehID="flow.2" speed="6.67" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="11.54" state="leave" vehID="flow.2" speed="8.48" length="5.00" type="t" occupancy="0.60"/>
+    <instantOut id="e1i_0" time="13.22" state="enter" vehID="flow.3" speed="9.03" length="5.00" type="t" gap="1.68"/>
+    <instantOut id="e1i_0" time="13.77" state="leave" vehID="flow.3" speed="9.03" length="5.00" type="t" occupancy="0.55"/>
+    <instantOut id="e1i_0" time="15.39" state="enter" vehID="flow.4" speed="9.51" length="5.00" type="t" gap="1.62"/>
+    <instantOut id="e1i_0" time="15.92" state="leave" vehID="flow.4" speed="9.51" length="5.00" type="t" occupancy="0.53"/>
+    <instantOut id="e1i_0" time="17.51" state="enter" vehID="flow.5" speed="9.89" length="5.00" type="t" gap="1.59"/>
+    <instantOut id="e1i_0" time="18.00" state="stay" vehID="flow.5" speed="9.89" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="18.01" state="leave" vehID="flow.5" speed="10.61" length="5.00" type="t" occupancy="0.50"/>
+    <instantOut id="e1i_0" time="19.58" state="enter" vehID="flow.6" speed="10.17" length="5.00" type="t" gap="1.57"/>
+    <instantOut id="e1i_0" time="20.00" state="stay" vehID="flow.6" speed="10.17" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="20.06" state="leave" vehID="flow.6" speed="10.71" length="5.00" type="t" occupancy="0.49"/>
+    <instantOut id="e1i_0" time="21.62" state="enter" vehID="flow.7" speed="10.37" length="5.00" type="t" gap="1.55"/>
+    <instantOut id="e1i_0" time="22.00" state="stay" vehID="flow.7" speed="10.37" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="22.10" state="leave" vehID="flow.7" speed="10.76" length="5.00" type="t" occupancy="0.48"/>
+    <instantOut id="e1i_0" time="23.64" state="enter" vehID="flow.8" speed="10.49" length="5.00" type="t" gap="1.54"/>
+    <instantOut id="e1i_0" time="24.00" state="stay" vehID="flow.8" speed="10.49" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="24.11" state="leave" vehID="flow.8" speed="10.78" length="5.00" type="t" occupancy="0.47"/>
+    <instantOut id="e1i_0" time="25.64" state="enter" vehID="flow.9" speed="10.56" length="5.00" type="t" gap="1.53"/>
+    <instantOut id="e1i_0" time="26.00" state="stay" vehID="flow.9" speed="10.56" length="5.00" type="t"/>
+    <instantOut id="e1i_0" time="26.12" state="leave" vehID="flow.9" speed="10.78" length="5.00" type="t" occupancy="0.47"/>
 </instantE1>
