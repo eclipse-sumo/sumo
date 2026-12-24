@@ -61,10 +61,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <person id="toTaxi" depart="0.00" arrival="240.00">
+    <person id="toTaxi" depart="0.00" arrival="216.00">
         <ride from="beg" to="middle" arrivalPos="10.00" lines="toTaxi_0" vehicle="toTaxi_0" started="0.00" ended="18.00"/>
-        <ride from="tb-sink" to="tb-sink" arrivalPos="0.00" lines="taxi" vehicle="NULL" started="-1" ended="60.00"/>
-        <walk edges="end" exitTimes="240.00" started="60.00" ended="240.00"/>
+        <ride from="middle" to="end" arrivalPos="200.00" lines="taxi" vehicle="taxi0" started="135.00" ended="216.00"/>
     </person>
 
     <person id="toBus" depart="0.00" arrival="317.00">
@@ -73,8 +72,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </person>
 
     <vehicle id="taxi0" type="taxi" depart="100.00">
-        <route edges="beg" exitTimes="-1"/>
-        <stop edge="beg" endPos="100.10" triggered="person" parking="1" actType="idling" started="103.60" ended="-1"/>
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="taxi:prepare_dispatch" replacedAtTime="120.00" probability="0" edges="beg"/>
+            <route edges="beg middle end" exitTimes="135.00 208.00 -1"/>
+        </routeDistribution>
+        <stop edge="beg" endPos="100.10" triggered="person" parking="1" actType="idling" started="103.60" ended="121.00"/>
+        <stop lane="middle_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="1" permitted="toTaxi" actType="pickup toTaxi (0)" started="134.99" ended="136.00"/>
+        <stop lane="end_0" startPos="250.00" endPos="250.00" duration="60.00" triggered="person" parking="1" actType="dropOff toTaxi (0)" started="215.12" ended="-1"/>
     </vehicle>
 
 </routes>
