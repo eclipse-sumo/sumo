@@ -33,11 +33,11 @@
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <personinfo id="p_0" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="80.00" waitingTime="38.00" timeLoss="0.35" traveltime="42.00">
         <walk depart="10.00" departPos="0.00" arrival="37.00" arrivalPos="34.73" duration="27.00" routeLength="34.73" timeLoss="0.35" maxSpeed="1.30" waitingTime="0.00"/>
-        <ride waitingTime="38.00" vehicle="rc_0" depart="75.00" arrival="90.00" arrivalPos="0.00" duration="15.00" routeLength="343.12" timeLoss="0.00"/>
+        <ride waitingTime="38.00" vehicle="rc_0" depart="75.00" arrival="90.00" arrivalPos="0.00" duration="15.00" routeLength="206.54" timeLoss="0.00"/>
     </personinfo>
     <personinfo id="p_1" depart="150.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="58.00" waitingTime="18.00" timeLoss="0.25" traveltime="40.00">
         <walk depart="150.00" departPos="0.00" arrival="175.00" arrivalPos="34.73" duration="25.00" routeLength="34.73" timeLoss="0.25" maxSpeed="1.40" waitingTime="0.00"/>
-        <ride waitingTime="18.00" vehicle="rc_0" depart="193.00" arrival="208.00" arrivalPos="0.00" duration="15.00" routeLength="343.12" timeLoss="0.00"/>
+        <ride waitingTime="18.00" vehicle="rc_0" depart="193.00" arrival="208.00" arrivalPos="0.00" duration="15.00" routeLength="206.54" timeLoss="0.00"/>
     </personinfo>
     <tripinfo id="rc_0" depart="5.00" departLane="gneE8_0" departPos="0.00" departSpeed="14.31" departDelay="0.00" arrival="375.00" arrivalLane="gneE36_0" arrivalPos="54.81" arrivalSpeed="14.31" duration="370.00" routeLength="3539.00" waitingTime="0.00" waitingCount="0" stopTime="122.00" timeLoss="0.00" rerouteNo="39" devices="tripinfo_rc_0 taxi_rc_0 person_rc_0" vType="ridepooling-car" speedFactor="1.03" vaporized="">
         <taxi customers="2" occupiedDistance="413.08" occupiedTime="30.87"/>
