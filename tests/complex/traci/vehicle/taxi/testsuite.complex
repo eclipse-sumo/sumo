@@ -59,3 +59,6 @@ undeparted
 
 # dispatch a taxi to service a single customer
 control_idle
+
+# avoid dangling person/taxi pointers in getTaxiReservations (#9805)
+ticket9805

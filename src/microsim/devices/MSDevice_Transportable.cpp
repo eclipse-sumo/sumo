@@ -264,6 +264,7 @@ MSDevice_Transportable::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/,
                                     MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
     if (reason >= MSMoveReminder::NOTIFICATION_ARRIVED) {
         auto locker = myHolder.getScopeLock();
+        MSDevice_Taxi* taxiDevice = static_cast<MSDevice_Taxi*>(myHolder.getDevice(typeid(MSDevice_Taxi)));
         for (std::vector<MSTransportable*>::iterator i = myTransportables.begin(); i != myTransportables.end();) {
             MSTransportableControl& tc = myAmContainer ? MSNet::getInstance()->getContainerControl() : MSNet::getInstance()->getPersonControl();
             MSTransportable* transportable = *i;
@@ -273,10 +274,13 @@ MSDevice_Transportable::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/,
                                transportable->getDestination()->getID(), time2string(SIMSTEP));
                 tc.registerTeleportWrongDest();
             }
+            i = myTransportables.erase(i);
+            if (taxiDevice != nullptr) {
+                taxiDevice->customerArrived(transportable, true);
+            }
             if (!transportable->proceed(MSNet::getInstance(), MSNet::getInstance()->getCurrentTimeStep(), true)) {
                 tc.erase(transportable);
             }
-            i = myTransportables.erase(i);
         }
     }
     return true;

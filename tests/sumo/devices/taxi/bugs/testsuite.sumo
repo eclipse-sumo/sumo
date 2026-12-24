@@ -60,3 +60,6 @@ ticket17890
 
 # simulation does not terminate
 ticket17908
+
+# person arrivalPos on taxi ride
+ticket9805

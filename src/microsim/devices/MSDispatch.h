@@ -163,6 +163,12 @@ public:
     /// @brief erase reservation from storage
     virtual void fulfilledReservation(const Reservation* res);
 
+    /// @brief move an unfinished running reservation back to pending reservations
+    virtual void requeueReservation(const Reservation* res);
+
+    /// @brief clean up running reservations owned by a taxi being removed
+    void removeTaxi(const MSDevice_Taxi* taxi, bool simShutdown, const std::set<const MSTransportable*>& onBoard);
+
     /// @brief computes dispatch and updates reservations
     virtual void computeDispatch(SUMOTime now, const std::vector<MSDevice_Taxi*>& fleet) = 0;
 

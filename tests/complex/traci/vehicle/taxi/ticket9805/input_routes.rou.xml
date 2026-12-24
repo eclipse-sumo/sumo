@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="taxi" vClass="taxi" boardingDuration="5">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <trip id="taxi_0" depart="0.00" type="taxi">
+        <stop lane="A1B1_0" triggered="person"/>
+    </trip>
+    <trip id="taxi_1" depart="0.00" type="taxi">
+        <stop lane="A0B0_0" triggered="person"/>
+    </trip>
+    <trip id="taxi_2" depart="0.00" type="taxi">
+        <stop lane="B1C1_0" triggered="person"/>
+    </trip>
+    <trip id="taxi_3" depart="0.00" type="taxi">
+        <stop lane="B0C0_0" triggered="person"/>
+    </trip>
+
+    <person id="p0" depart="0" arrivalPos="50">
+        <ride from="A2B2" to="C2D2" lines="taxi"/>
+    </person>
+    <person id="g0" depart="0">
+        <ride from="A2B2" to="C2D2" lines="taxi" group="g1"/>
+    </person>
+    <person id="g1" depart="0">
+        <ride from="A2B2" to="C2D2" lines="taxi" group="g1"/>
+    </person>
+    <person id="p1" depart="0">
+        <ride from="B2C2" to="C2D2" lines="taxi"/>
+    </person>
+    <person id="p2" depart="0">
+        <ride from="C1D1" to="C2D2" lines="taxi"/>
+    </person>
+    <person id="g2" depart="20">
+        <ride from="A2B2" to="B2C2" lines="taxi" group="g2"/>
+    </person>
+    <person id="g3" depart="20">
+        <ride from="A2B2" to="B2C2" lines="taxi" group="g2"/>
+    </person>
+</routes>

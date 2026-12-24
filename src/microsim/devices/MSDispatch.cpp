@@ -63,6 +63,12 @@ MSDispatch::~MSDispatch() {
         }
     }
     myGroupReservations.clear();
+    for (auto item : myRunningReservations) {
+        for (auto item2 : item.second) {
+            delete item2.first;
+        }
+    }
+    myRunningReservations.clear();
 }
 
 
@@ -182,6 +188,7 @@ MSDispatch::removeReservation(MSTransportable* person,
         group = person->getID();
     }
     std::string removedID = "";
+    bool found = false;
     auto it = myGroupReservations.find(group);
     if (it != myGroupReservations.end()) {
         for (auto itRes = it->second.begin(); itRes != it->second.end(); itRes++) {
@@ -191,6 +198,7 @@ MSDispatch::removeReservation(MSTransportable* person,
                     && res->to == to
                     && res->fromPos == fromPos
                     && res->toPos == toPos) {
+                found = true;
                 res->persons.erase(person);
                 if (res->persons.empty()) {
                     removedID = res->id;
@@ -204,7 +212,8 @@ MSDispatch::removeReservation(MSTransportable* person,
                 break;
             }
         }
-    } else {
+    }
+    if (!found) {
         auto it2 = myRunningReservations.find(group);
         if (it2 != myRunningReservations.end()) {
             for (auto item : it2->second) {
@@ -348,11 +357,66 @@ MSDispatch::fulfilledReservation(const Reservation* res) {
 #ifdef DEBUG_RESERVATION
     std::cout << SIMTIME << " fullfilled res=" << res->id << "\n";
 #endif
-    myRunningReservations[res->group].erase(res);
-    if (myRunningReservations[res->group].empty()) {
-        myRunningReservations.erase(res->group);
+    auto it = myRunningReservations.find(res->group);
+    if (it != myRunningReservations.end()) {
+        it->second.erase(res);
+        if (it->second.empty()) {
+            myRunningReservations.erase(it);
+        }
     }
+    MSDevice_Taxi::removeReservationRef(res);
     delete res;
+}
+
+
+void
+MSDispatch::requeueReservation(const Reservation* res) {
+#ifdef DEBUG_RESERVATION
+    std::cout << SIMTIME << " requeued res=" << res->id << "\n";
+#endif
+    auto it = myRunningReservations.find(res->group);
+    if (it != myRunningReservations.end()) {
+        it->second.erase(res);
+        if (it->second.empty()) {
+            myRunningReservations.erase(it);
+        }
+    }
+    Reservation* ncRes = const_cast<Reservation*>(res);
+    ncRes->state = Reservation::NEW;
+    myGroupReservations[res->group].push_back(ncRes);
+    myHasServableReservations = true;
+}
+
+
+void
+MSDispatch::removeTaxi(const MSDevice_Taxi* taxi, bool simShutdown, const std::set<const MSTransportable*>& onBoard) {
+    std::vector<const Reservation*> assigned;
+    for (const auto& item : myRunningReservations) {
+        for (const auto& item2 : item.second) {
+            if (item2.second == taxi) {
+                assigned.push_back(item2.first);
+            }
+        }
+    }
+    for (const Reservation* res : assigned) {
+        if (simShutdown) {
+            fulfilledReservation(res);
+        } else {
+            Reservation* ncRes = const_cast<Reservation*>(res);
+            for (auto pIt = ncRes->persons.begin(); pIt != ncRes->persons.end();) {
+                if (onBoard.count(*pIt) != 0) {
+                    pIt = ncRes->persons.erase(pIt);
+                } else {
+                    ++pIt;
+                }
+            }
+            if (ncRes->persons.empty()) {
+                fulfilledReservation(res);
+            } else {
+                requeueReservation(res);
+            }
+        }
+    }
 }
 
 

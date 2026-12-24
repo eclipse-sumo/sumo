@@ -1,0 +1,22 @@
+ Retrying in 1 seconds
+initial reservations [('0', ('p0',), 50.0), ('1', ('g0', 'g1'), 90.6), ('2', ('p1',), 90.6), ('3', ('p2',), 90.6)]
+t=1.0 onboard=[]
+t=5.0 after remove assigned taxi_3: new=[('3', ('p2',), 1)]
+t=10.0 after remove p2: all=[('0', ('p0',), 4), ('1', ('g0', 'g1'), 4), ('2', ('p1',), 4)]
+t=15.0 rejected out-of-range arrivalPos
+t=31.0 onboard=[('0', ('p0',), 8)]
+t=32.0 onboard=[('0', ('p0',), 8), ('2', ('p1',), 8)]
+t=32.0 after remove onboard taxi_2: onboard=[('0', ('p0',), 8)]
+t=33.0 onboard=[('0', ('p0',), 8)]
+t=41.0 onboard=[('0', ('p0',), 8), ('1', ('g0', 'g1'), 8)]
+t=126.0 onboard=[('1', ('g0', 'g1'), 8)]
+t=126.0 dispatched g2 to taxi_0
+t=127.0 after remove g2 before pickup: g2=[('5', ('g3',), 4)]
+t=143.0 onboard=[('1', ('g1',), 8)]
+t=148.0 onboard=[]
+t=148.0 p_traci reservation arrivalPos=70.60
+t=163.0 onboard=[('5', ('g3',), 8)]
+t=187.0 onboard=[('4', ('p_traci',), 8), ('5', ('g3',), 8)]
+t=250.0 onboard=[('4', ('p_traci',), 8)]
+t=283.0 onboard=[]
+t=289.0 finished cleanly, onboard=(), remaining=()

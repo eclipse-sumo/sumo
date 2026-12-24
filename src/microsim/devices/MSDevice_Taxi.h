@@ -188,7 +188,7 @@ public:
     void customerEntered(const MSTransportable* t);
 
     /// @brief called by MSDevice_Transportable upon unloading a person
-    void customerArrived(const MSTransportable* person);
+    void customerArrived(const MSTransportable* person, bool vehicleArrived = false);
 
     /** @brief Saves the state of the device
      */
@@ -223,6 +223,9 @@ public:
 
     /// @brief signal the end of the simulation and the removal of all customers
     static void allCustomersErased();
+
+    /// @brief remove references to a deleted reservation from all taxis
+    static void removeReservationRef(const Reservation* res);
 
     /// @brief return all types that are known to carry a taxi device (or the default type if no devices are initialized)
     static const std::map<SUMOVehicleClass, std::string>& getTaxiTypes();
@@ -318,6 +321,9 @@ private:
     static std::map<SUMOVehicleClass, std::string> myTaxiTypes;
 
     static SUMOTime myNextDispatchTime;
+
+    /// @brief whether all customers are being erased during simulation shutdown
+    static bool myAllCustomersErased;
 
     /// @brief ids of customers loaded from state
     static std::map<std::string, MSDevice_Taxi*> myStateLoadedCustomers;
