@@ -135,6 +135,8 @@ public:
     LatAlignmentDefinition getDesiredAlignment() const override;
 
 protected:
+    void initModelParameters() override;
+
     /** helper function which contains the actual logic */
     double _patchSpeed(double min, const double wanted, double max,
                        const MSCFModel& cfModel);
