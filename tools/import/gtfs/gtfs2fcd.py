@@ -44,7 +44,7 @@ def add_options():
     op.add_argument("-r", "--region", default="gtfs", category="input",
                     help="define the region to process")
     gp = op.add_mutually_exclusive_group(required=True)
-    gp.add_argument("--gtfs", category="input", type=op.file_list, fix_path=True,
+    gp.add_argument("--gtfs", category="input", type=op.file_list, fix_path=True, literal_file_first=True,
                     help="comma-separated list of GTFS ZIP files to load")
     gp.add_argument("--merged-csv", category="input", type=op.data_file, dest="mergedCSV", fix_path=True,
                     help="define csv file for loading merged data (instead of gtfs data)")

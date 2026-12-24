@@ -4,3 +4,7 @@ direct_filtered
 osm
 osm_unmapped
 osm_different_days
+
+# Preserve existing archive filenames containing a comma
+single_comma_direct
+single_comma_osm
