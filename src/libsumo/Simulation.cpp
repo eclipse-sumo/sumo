@@ -756,6 +756,9 @@ Simulation::findIntermodalRoute(const std::string& from, const std::string& to,
         throw TraCIException("Invalid arrival position " + toString(arrivalPos) + " for edge '" + to + "'.");
     }
     double minCost = std::numeric_limits<double>::max();
+    if (routingMode < ROUTING_MODE_DEFAULT || routingMode > ROUTING_MODE_COMBINED) {
+        throw TraCIException("Routing mode " + toString(routingMode) + " is not supported by the intermodal router.");
+    }
     MSTransportableRouter& router = MSNet::getInstance()->getIntermodalRouter(0, routingMode);
     for (SUMOVehicleParameter* vehPar : pars) {
         std::vector<TraCIStage> resultCand;
