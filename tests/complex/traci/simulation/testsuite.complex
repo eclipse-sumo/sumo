@@ -20,3 +20,5 @@ findRoute
 
 # Refresh public transport routes after changing a line and its timetable
 refresh_intermodal
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode
