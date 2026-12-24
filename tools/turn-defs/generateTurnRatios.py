@@ -140,7 +140,7 @@ def main(options):
         def dirStr(fromEdge, toEdge):
             return ''
 
-    with open(options.outfile, 'w') as outf:
+    with sumolib.openz(os.path.join(os.curdir, options.outfile), 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "data", "datamode_file.xsd")  # noqa
         # get traffic flows for each edge pair
         for edgePairFlowsMap, minDepart, maxDepart in getFlows(options):

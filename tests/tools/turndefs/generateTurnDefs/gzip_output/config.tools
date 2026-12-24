@@ -1,0 +1,5 @@
+[collate_file]
+turndefs:turn-defs.xml.gz
+
+[collate_script]
+turndefs:$SUMO_HOME/tests/unzip.py
