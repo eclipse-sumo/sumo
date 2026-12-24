@@ -114,7 +114,7 @@ SPDX-License-Identifier: EPL-2.0
     </timestep>
     <timestep time="7.00">
         <vehicle id="oncoming1" x="79.20" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="10.40" pos="120.80" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="overtaking" x="25.97" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="10.27" pos="25.97" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="overtaking" x="25.97" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="10.27" pos="25.97" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
         <vehicle id="stopped" x="58.00" y="-1.65" angle="90.00" type="noCoop" speed="0.00" pos="58.00" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="stopped2" x="50.00" y="-1.65" angle="90.00" type="noCoop" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
     </timestep>
@@ -264,7 +264,7 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="oncoming2" x="92.16" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="107.84" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="oncoming3" x="115.05" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="84.95" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="58.95" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="6.50" pos="58.95" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped" x="99.72" y="-1.65" angle="90.00" type="noCoop" speed="13.01" pos="99.72" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped" x="99.72" y="-1.65" angle="90.00" type="noCoop" speed="13.01" pos="99.72" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
         <vehicle id="stopped2" x="77.23" y="-1.65" angle="90.00" type="noCoop" speed="11.66" pos="77.23" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="17.50">
@@ -285,7 +285,7 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="oncoming2" x="71.33" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="128.67" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="oncoming3" x="94.21" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="105.79" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="71.62" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="10.40" pos="71.62" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped" x="119.55" y="-1.65" angle="90.00" type="noCoop" speed="13.07" pos="119.55" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped" x="119.55" y="-1.65" angle="90.00" type="noCoop" speed="13.07" pos="119.55" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
         <vehicle id="stopped2" x="95.79" y="-1.65" angle="90.00" type="noCoop" speed="12.96" pos="95.79" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="19.00">
@@ -327,7 +327,7 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="oncoming2" x="29.66" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="170.34" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="oncoming3" x="52.54" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="147.46" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="110.80" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="110.80" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped" x="159.64" y="-1.65" angle="90.00" type="noCoop" speed="13.38" pos="159.64" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped" x="159.64" y="-1.65" angle="90.00" type="noCoop" speed="13.38" pos="159.64" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
         <vehicle id="stopped2" x="135.21" y="-1.65" angle="90.00" type="noCoop" speed="13.47" pos="135.21" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="22.00">
@@ -335,7 +335,7 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="oncoming3" x="45.60" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="154.40" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="117.75" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="117.75" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="stopped" x="166.36" y="-1.65" angle="90.00" type="noCoop" speed="13.50" pos="166.36" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped2" x="141.89" y="-1.65" angle="90.00" type="noCoop" speed="13.25" pos="141.89" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped2" x="141.89" y="-1.65" angle="90.00" type="noCoop" speed="13.25" pos="141.89" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
     </timestep>
     <timestep time="22.50">
         <vehicle id="oncoming2" x="15.77" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="184.23" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
@@ -348,20 +348,20 @@ SPDX-License-Identifier: EPL-2.0
         <vehicle id="oncoming2" x="8.82" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="191.18" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="oncoming3" x="31.71" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="168.29" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="131.64" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="131.64" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped" x="179.75" y="-1.65" angle="90.00" type="noCoop" speed="13.06" pos="179.75" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped2" x="155.30" y="-1.65" angle="90.00" type="noCoop" speed="13.35" pos="155.30" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped" x="179.75" y="-1.65" angle="90.00" type="noCoop" speed="13.06" pos="179.75" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
+        <vehicle id="stopped2" x="155.30" y="-1.65" angle="90.00" type="noCoop" speed="13.35" pos="155.30" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
     </timestep>
     <timestep time="23.50">
         <vehicle id="oncoming2" x="1.88" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="198.12" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="oncoming3" x="24.76" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="175.24" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="138.58" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="138.58" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="stopped" x="186.36" y="-1.65" angle="90.00" type="noCoop" speed="13.39" pos="186.36" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped2" x="161.90" y="-1.65" angle="90.00" type="noCoop" speed="13.06" pos="161.90" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped2" x="161.90" y="-1.65" angle="90.00" type="noCoop" speed="13.06" pos="161.90" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
     </timestep>
     <timestep time="24.00">
         <vehicle id="oncoming3" x="17.82" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="182.18" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="145.51" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.81" pos="145.51" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped" x="193.00" y="-1.65" angle="90.00" type="noCoop" speed="13.17" pos="193.00" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped" x="193.00" y="-1.65" angle="90.00" type="noCoop" speed="13.17" pos="193.00" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
         <vehicle id="stopped2" x="168.51" y="-1.65" angle="90.00" type="noCoop" speed="13.38" pos="168.51" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="24.50">
@@ -373,10 +373,10 @@ SPDX-License-Identifier: EPL-2.0
     <timestep time="25.00">
         <vehicle id="oncoming3" x="3.93" y="1.65" angle="270.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="196.07" lane="-VODUGES_beg_0" slope="0.00" signals="0"/>
         <vehicle id="overtaking" x="159.36" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.84" pos="159.36" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
-        <vehicle id="stopped2" x="181.78" y="-1.65" angle="90.00" type="noCoop" speed="13.00" pos="181.78" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="stopped2" x="181.78" y="-1.65" angle="90.00" type="noCoop" speed="13.00" pos="181.78" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
     </timestep>
     <timestep time="25.50">
-        <vehicle id="overtaking" x="166.23" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.64" pos="166.23" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
+        <vehicle id="overtaking" x="166.23" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.64" pos="166.23" lane="VODUGES_beg_0" slope="0.00" signals="8"/>
         <vehicle id="stopped2" x="188.34" y="-1.65" angle="90.00" type="noCoop" speed="13.22" pos="188.34" lane="VODUGES_beg_0" slope="0.00" signals="0"/>
     </timestep>
     <timestep time="26.00">

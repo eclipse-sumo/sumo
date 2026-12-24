@@ -75,6 +75,8 @@ public:
 
     virtual double minNextSpeedEmergency(double speed, const MSVehicle* const veh = 0) const override;
 
+    double getCoastingDecel(double speed, const MSVehicle* const veh = 0) const override;
+
     double getSpeedAfterMaxDecel(double v) const override;
 
     double patchSpeedBeforeLC(const MSVehicle* veh, double vMin, double vMax) const override;

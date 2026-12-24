@@ -415,6 +415,14 @@ public:
      */
     virtual double minNextSpeedEmergency(double speed, const MSVehicle* const veh = 0) const;
 
+    /** @brief Returns the coasting deceleration (negative when slowing down, positive on steep downhill slopes)
+     * caused by friction, air resistance, and road grade.
+     * @param[in] speed The vehicle's current speed
+     * @param[in] veh The vehicle itself, for obtaining other values such as slope and emission parameters
+     * @return The coasting acceleration [m/s^2]
+     */
+    virtual double getCoastingDecel(double speed, const MSVehicle* const veh = 0) const;
+
 
     /** @brief Returns the distance the vehicle needs to halt including driver's reaction time tau (i.e. desired headway),
      * assuming that during the reaction time, the speed remains constant

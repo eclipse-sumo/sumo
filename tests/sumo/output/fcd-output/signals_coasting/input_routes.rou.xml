@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="gentle" sigma="0" decel="0.2" emissionClass="HBEFA4/default"/>
+    <vType id="medium" sigma="0" decel="0.6" emissionClass="HBEFA4/default"/>
+    <vType id="phem_cruise" sigma="0" maxSpeed="15" emissionClass="PHEMlight5/PC_EU4_G"/>
+    <vehicle id="level_coast" type="gentle" depart="0" departSpeed="9.5">
+        <route edges="level_c"/>
+        <stop lane="level_c_0" endPos="250" duration="1"/>
+    </vehicle>
+    <vehicle id="level_brake" type="medium" depart="0" departSpeed="17">
+        <route edges="level_b"/>
+        <stop lane="level_b_0" endPos="260" duration="1"/>
+    </vehicle>
+    <vehicle id="uphill_coast" type="medium" depart="0" departSpeed="17">
+        <route edges="uphill"/>
+        <stop lane="uphill_0" endPos="260" duration="1"/>
+    </vehicle>
+    <vehicle id="downhill_brake" type="gentle" depart="0" departSpeed="9.5">
+        <route edges="downhill_b"/>
+        <stop lane="downhill_b_0" endPos="250" duration="1"/>
+    </vehicle>
+    <vehicle id="downhill_phem" type="phem_cruise" depart="0" departSpeed="15">
+        <route edges="downhill_p"/>
+    </vehicle>
+</routes>

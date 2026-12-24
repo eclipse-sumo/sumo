@@ -1246,6 +1246,9 @@ MSVehicle::getSlope() const {
     if (const auto slope = myLane->getEdge().getGradeSlope()) {
         return *slope;
     }
+    if (!MSNet::getInstance()->hasElevation()) {
+        return 0.;
+    }
     const double posLat = myState.myPosLat; // @todo get rid of the '-'
     Position p1 = getPosition();
     Position p2 = getBackPosition();
@@ -4298,16 +4301,19 @@ MSVehicle::updateDriveItems() {
 
 void
 MSVehicle::setBrakingSignals(double vNext) {
+    if (isStopped()) {
+        switchOffSignal(VEH_SIGNAL_BRAKELIGHT);
+        return;
+    }
     // To avoid casual blinking brake lights at high speeds due to dawdling of the
     // leading vehicle, we don't show brake lights when the deceleration could be caused
-    // by frictional forces and air resistance (i.e. proportional to v^2, coefficient could be adapted further)
-    double pseudoFriction = (0.05 +  0.005 * getSpeed()) * getSpeed();
-    bool brakelightsOn = vNext < getSpeed() - ACCEL2SPEED(pseudoFriction);
-
-    if (vNext <= SUMO_const_haltingSpeed) {
-        brakelightsOn = true;
+    // by frictional forces, air resistance, and road grade
+    bool brakelightsOn = vNext <= SUMO_const_haltingSpeed;
+    if (!brakelightsOn && (vNext < getSpeed() || getSlope() < 0.)) {
+        const double coastingDecel = getCarFollowModel().getCoastingDecel(getSpeed(), this);
+        brakelightsOn = SPEED2ACCEL(vNext - getSpeed()) < coastingDecel - NUMERICAL_EPS;
     }
-    if (brakelightsOn && !isStopped()) {
+    if (brakelightsOn) {
         switchOnSignal(VEH_SIGNAL_BRAKELIGHT);
     } else {
         switchOffSignal(VEH_SIGNAL_BRAKELIGHT);
