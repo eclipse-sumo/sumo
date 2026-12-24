@@ -113,9 +113,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="143308549#2_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="45.12" shape="559.07,471.47 576.44,488.87"/>
         <lane id="143308549#2_3" index="3" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="45.12" shape="556.80,473.73 574.17,491.12"/>
     </edge>
-    <edge id="158236381" from="cluster_1652675097_1652675099_1704693785_2697454318_#12more" to="1704693804" priority="17" type="highway.service|railway.tram" spreadType="center" shape="595.66,511.58 648.00,543.58">
-        <lane id="158236381_0" index="0" allow="pedestrian" speed="13.89" length="77.84" width="2.00" shape="596.99,510.52 648.84,542.22"/>
-        <lane id="158236381_1" index="1" allow="bus delivery bicycle tram" speed="13.89" length="77.84" shape="595.64,512.75 647.48,544.43"/>
+    <edge id="158236381" from="cluster_1652675097_1652675099_1704693785_2697454318_#12more" to="1704693804" priority="17" type="highway.service|railway.tram" spreadType="center" shape="595.13,512.43 647.48,544.43">
+        <lane id="158236381_0" index="0" allow="bus delivery bicycle tram" speed="13.89" length="76.78" shape="595.65,512.75 647.48,544.43"/>
     </edge>
     <edge id="206889079#0" from="1704693810" to="2169462564" priority="17" type="railway.tram" spreadType="center">
         <lane id="206889079#0_0" index="0" allow="tram" speed="13.89" length="61.95" shape="645.30,547.24 592.71,514.73"/>
@@ -241,7 +240,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="1704693564" type="dead_end" x="2.11" y="0.00" incLanes="" intLanes="" shape="1.16,1.29 3.06,-1.29"/>
     <junction id="1704693568" type="dead_end" x="0.00" y="2.89" incLanes="206889079#3_0" intLanes="" shape="-0.97,4.16 0.97,1.62"/>
-    <junction id="1704693804" type="dead_end" x="647.48" y="544.43" incLanes="158236381_0 158236381_1" intLanes="" shape="649.36,541.36 646.64,545.80"/>
+    <junction id="1704693804" type="dead_end" x="647.48" y="544.43" incLanes="158236381_0" intLanes="" shape="648.31,543.06 646.65,545.80"/>
     <junction id="1704693810" type="dead_end" x="645.30" y="547.24" incLanes="" intLanes="" shape="646.14,545.88 644.46,548.60"/>
     <junction id="1906399893" type="traffic_light" x="568.54" y="497.76" incLanes="206889079#2_0" intLanes="" shape="567.58,499.04 569.57,496.54 569.43,496.43">
         <request index="0" response="0" foes="0"/>
@@ -342,7 +341,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <connection from="-142575672#3" to="976351540#1" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="10" dir="r" state="o"/>
     <connection from="-142575672#3" to="976351540#1" fromLane="1" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="11" dir="r" state="o"/>
-    <connection from="-142575672#3" to="158236381" fromLane="1" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="12" dir="r" state="o"/>
+    <connection from="-142575672#3" to="158236381" fromLane="1" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="12" dir="r" state="o"/>
     <connection from="-142575672#3" to="52080655#2" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="13" dir="s" state="o"/>
     <connection from="-142575672#3" to="52080655#2" fromLane="1" toLane="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="14" dir="s" state="o"/>
     <connection from="-142575672#3" to="670062912#1" fromLane="2" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="15" dir="l" state="o"/>
@@ -366,7 +365,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-52080655#2" to="670062912#1" fromLane="2" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="32" dir="r" state="o"/>
     <connection from="-52080655#2" to="142575672#3" fromLane="2" toLane="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="33" dir="s" state="o"/>
     <connection from="-52080655#2" to="976351540#1" fromLane="3" toLane="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="34" dir="L" state="o"/>
-    <connection from="-52080655#2" to="158236381" fromLane="3" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="35" dir="l" state="o"/>
+    <connection from="-52080655#2" to="158236381" fromLane="3" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="35" dir="l" state="o"/>
     <connection from="-52080655#2" to="52080655#2" fromLane="3" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="36" dir="t" state="o"/>
     <connection from="142575672#3" to="142575672#4" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="142575672#4" to="142575695" fromLane="1" toLane="1" dir="r" state="M"/>
@@ -381,29 +380,29 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="143308549#1" to="143308549#2" fromLane="3" toLane="3" dir="s" state="M"/>
     <connection from="143308549#2" to="142575672#3" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="18" dir="r" state="O"/>
     <connection from="143308549#2" to="976351540#1" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="19" dir="s" state="O"/>
-    <connection from="143308549#2" to="158236381" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="20" dir="s" state="o"/>
+    <connection from="143308549#2" to="158236381" fromLane="1" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="20" dir="s" state="o"/>
     <connection from="143308549#2" to="52080655#2" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="21" dir="l" state="o"/>
     <connection from="143308549#2" to="142575672#3" fromLane="2" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="22" dir="r" state="o"/>
     <connection from="143308549#2" to="976351540#1" fromLane="2" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="23" dir="s" state="O"/>
     <connection from="143308549#2" to="976351540#1" fromLane="2" toLane="3" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="24" dir="s" state="O"/>
-    <connection from="143308549#2" to="158236381" fromLane="2" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="25" dir="s" state="O"/>
+    <connection from="143308549#2" to="158236381" fromLane="2" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="25" dir="s" state="O"/>
     <connection from="143308549#2" to="52080655#2" fromLane="3" toLane="2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="26" dir="l" state="o"/>
     <connection from="143308549#2" to="670062912#1" fromLane="3" toLane="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="27" dir="t" state="o"/>
     <connection from="206889079#0" to="206889079#1" fromLane="0" toLane="0" tl="2169462564" linkIndex="0" dir="s" state="O"/>
     <connection from="206889079#1" to="206889079#2" fromLane="0" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="9" dir="s" state="O"/>
     <connection from="206889079#2" to="206889079#3" fromLane="0" toLane="0" tl="1906399893" linkIndex="0" dir="s" state="O"/>
     <connection from="220198808#0" to="220198808#7" fromLane="0" toLane="0" tl="1906399902" linkIndex="0" dir="s" state="O"/>
-    <connection from="220198808#7" to="158236381" fromLane="0" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="28" dir="s" state="o"/>
+    <connection from="220198808#7" to="158236381" fromLane="0" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="28" dir="s" state="o"/>
     <connection from="318210373" to="-318210373" fromLane="1" toLane="1" dir="t" state="M"/>
     <connection from="318210389#0" to="52080655#2" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="0" dir="r" state="O"/>
     <connection from="318210389#0" to="670062912#1" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="1" dir="s" state="O"/>
-    <connection from="318210389#0" to="158236381" fromLane="1" toLane="1" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="2" dir="r" state="o"/>
+    <connection from="318210389#0" to="158236381" fromLane="1" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="2" dir="r" state="o"/>
     <connection from="318210389#0" to="52080655#2" fromLane="2" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="3" dir="r" state="o"/>
     <connection from="318210389#0" to="670062912#1" fromLane="2" toLane="2" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="4" dir="s" state="O"/>
     <connection from="318210389#0" to="670062912#1" fromLane="3" toLane="3" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="5" dir="s" state="O"/>
     <connection from="318210389#0" to="142575672#3" fromLane="4" toLane="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="6" dir="l" state="o"/>
     <connection from="318210389#0" to="976351540#1" fromLane="4" toLane="3" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="7" dir="t" state="o"/>
-    <connection from="318210389#0" to="158236381" fromLane="4" toLane="1" allow="bus delivery bicycle" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="8" dir="r" state="o"/>
+    <connection from="318210389#0" to="158236381" fromLane="4" toLane="0" tl="cluster_1652675097_1652675099_1704693785_2697454318_#12more" linkIndex="8" dir="r" state="o"/>
     <connection from="318210394" to="-318210394" fromLane="2" toLane="2" dir="t" state="M"/>
     <connection from="52080655#2" to="318210394" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="52080655#2" to="318210394" fromLane="2" toLane="2" dir="s" state="M"/>

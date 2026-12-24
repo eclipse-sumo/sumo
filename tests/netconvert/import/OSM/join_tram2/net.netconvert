@@ -2623,12 +2623,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
     <edge id="316682907" from="3228386971" to="3144381700" priority="1" type="highway.service|psv" spreadType="center" shape="1740.69,1059.35 1755.89,1060.60 1762.67,1059.65 1770.76,1057.68">
-        <lane id="316682907_0" index="0" allow="bus bicycle" speed="13.89" length="11.01" shape="1769.27,1058.04 1769.46,1058.00">
+        <lane id="316682907_0" index="0" allow="bus bicycle" speed="13.89" length="11.01" shape="1769.47,1057.99 1769.67,1057.95">
             <param key="origId" value="316682907"/>
         </lane>
     </edge>
     <edge id="316682908#0" from="1755789393" to="3228386966" priority="1" type="highway.service|psv" spreadType="center" shape="1908.07,965.08 1912.89,963.62 1915.98,963.64">
-        <lane id="316682908#0_0" index="0" allow="bus bicycle" speed="13.89" length="8.05" shape="1909.50,964.65 1909.69,964.59">
+        <lane id="316682908#0_0" index="0" allow="bus bicycle" speed="13.89" length="8.05" shape="1909.53,964.64 1909.72,964.58">
             <param key="origId" value="316682908"/>
         </lane>
     </edge>
@@ -2648,7 +2648,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
     <edge id="316682909#0" from="1755789393" to="52753757" priority="17" type="railway.tram" spreadType="center" shape="1908.07,965.08 1911.90,965.29 1913.77,965.59 1915.52,966.05">
-        <lane id="316682909#0_0" index="0" allow="bus tram" speed="13.89" length="7.52" shape="1909.12,965.14 1909.32,965.15">
+        <lane id="316682909#0_0" index="0" allow="bus tram" speed="13.89" length="7.52" shape="1909.15,965.14 1909.35,965.15">
             <param key="origId" value="316682909"/>
         </lane>
     </edge>
@@ -2662,43 +2662,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <param key="origId" value="316682909"/>
         </lane>
     </edge>
-    <edge id="316682910#0" from="3144381700" to="3144381699" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1770.31,1056.78 1789.16,1047.27">
-        <lane id="316682910#0_0" index="0" allow="pedestrian" speed="13.89" length="22.25" width="2.00" shape="1770.34,1054.97 1788.06,1046.03">
-            <param key="origId" value="316682910"/>
-        </lane>
-        <lane id="316682910#0_1" index="1" allow="bus bicycle tram" speed="13.89" length="22.25" shape="1771.51,1057.30 1789.23,1048.35">
+    <edge id="316682910#0" from="3144381700" to="3144381699" priority="17" type="highway.service|railway.tram" spreadType="center">
+        <lane id="316682910#0_0" index="0" allow="bus bicycle tram" speed="13.89" length="21.12" shape="1771.51,1057.30 1789.45,1048.24">
             <param key="origId" value="316682910"/>
         </lane>
     </edge>
-    <edge id="316682910#1" from="3144381699" to="50917965" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1788.97,1047.39 1796.84,1040.85 1825.31,1017.31 1852.41,994.93 1868.05,981.85 1875.86,975.35 1879.96,972.22 1884.34,969.48 1887.71,967.86 1891.20,966.52 1894.73,965.66 1898.47,964.92">
-        <lane id="316682910#1_0" index="0" allow="pedestrian" speed="13.89" length="139.69" width="2.00" shape="1788.25,1045.91 1795.82,1039.62 1824.29,1016.08 1851.39,993.70 1867.02,980.62 1874.86,974.10 1879.05,970.90 1883.57,968.08 1887.08,966.39 1890.72,964.99 1894.39,964.10 1898.03,963.38">
-            <param key="origId" value="316682910"/>
-        </lane>
-        <lane id="316682910#1_1" index="1" allow="bus bicycle tram" speed="13.89" length="139.69" shape="1789.91,1047.91 1797.48,1041.62 1825.95,1018.08 1853.05,995.70 1868.69,982.62 1876.48,976.13 1880.53,973.04 1884.82,970.36 1888.11,968.78 1891.50,967.48 1894.95,966.64 1898.54,965.93">
+    <edge id="316682910#1" from="3144381699" to="50917965" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1789.61,1048.16 1797.47,1041.62 1825.95,1018.08 1853.04,995.70 1868.69,982.62 1876.49,976.13 1880.53,973.04 1884.82,970.35 1888.11,968.78 1891.49,967.48 1894.95,966.64 1898.66,965.91">
+        <lane id="316682910#1_0" index="0" allow="bus bicycle tram" speed="13.89" length="137.61" shape="1789.75,1048.04 1797.47,1041.62 1825.95,1018.08 1853.04,995.70 1868.69,982.62 1876.49,976.13 1880.53,973.04 1884.82,970.35 1888.11,968.78 1891.49,967.48 1894.95,966.64 1898.66,965.91">
             <param key="origId" value="316682910"/>
         </lane>
     </edge>
-    <edge id="316682910#2" from="50917965" to="5424756609" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1898.57,964.91 1901.11,964.68 1901.86,964.56">
-        <lane id="316682910#2_0" index="0" allow="pedestrian" speed="13.89" length="5.15" width="2.00" shape="1898.43,963.32 1900.94,963.09 1901.43,963.01">
-            <param key="origId" value="316682910"/>
-        </lane>
-        <lane id="316682910#2_1" index="1" allow="bus bicycle tram" speed="13.89" length="5.15" shape="1898.66,965.91 1901.22,965.67 1901.84,965.58">
+    <edge id="316682910#2" from="50917965" to="5424756609" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1898.66,965.91 1901.21,965.67 1902.01,965.55">
+        <lane id="316682910#2_0" index="0" allow="bus bicycle tram" speed="13.89" length="3.37" shape="1898.66,965.91 1901.21,965.67 1902.01,965.55">
             <param key="origId" value="316682910"/>
         </lane>
     </edge>
-    <edge id="316682910#3" from="5424756609" to="3288085912" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1901.92,964.56 1904.76,964.29">
-        <lane id="316682910#3_0" index="0" allow="pedestrian" speed="13.89" length="4.74" width="2.00" shape="1901.77,962.97 1904.49,962.71">
-            <param key="origId" value="316682910"/>
-        </lane>
-        <lane id="316682910#3_1" index="1" allow="bus bicycle tram" speed="13.89" length="4.74" shape="1902.01,965.56 1904.74,965.30">
+    <edge id="316682910#3" from="5424756609" to="3288085912" priority="17" type="highway.service|railway.tram" spreadType="center">
+        <lane id="316682910#3_0" index="0" allow="bus bicycle tram" speed="13.89" length="2.85" shape="1902.01,965.55 1904.72,965.30">
             <param key="origId" value="316682910"/>
         </lane>
     </edge>
-    <edge id="316682910#4" from="3288085912" to="1755789393" priority="17" type="highway.service|railway.tram" spreadType="center" shape="1904.78,964.29 1908.01,964.08">
-        <lane id="316682910#4_0" index="0" allow="pedestrian" speed="13.89" length="4.66" width="2.00" shape="1904.79,962.69 1907.24,962.53">
-            <param key="origId" value="316682910"/>
-        </lane>
-        <lane id="316682910#4_1" index="1" allow="bus bicycle tram" speed="13.89" length="4.66" shape="1904.96,965.28 1907.41,965.12">
+    <edge id="316682910#4" from="3288085912" to="1755789393" priority="17" type="highway.service|railway.tram" spreadType="center">
+        <lane id="316682910#4_0" index="0" allow="bus bicycle tram" speed="13.89" length="3.23" shape="1904.98,965.28 1907.41,965.12">
             <param key="origId" value="316682910"/>
         </lane>
     </edge>
@@ -3916,7 +3901,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
     <edge id="6148690#10" from="7781218425" to="3144381700" priority="17" type="railway.tram" routingType="4" spreadType="center">
-        <lane id="6148690#10_0" index="0" allow="tram" speed="13.89" length="3.15" shape="1768.04,1058.95 1768.54,1058.71">
+        <lane id="6148690#10_0" index="0" allow="tram" speed="13.89" length="3.15" shape="1768.04,1058.95 1769.00,1058.50">
             <param key="origId" value="6148690"/>
         </lane>
     </edge>
@@ -4733,7 +4718,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="1755789393" type="priority" x="1908.07" y="965.08" incLanes="316682910#4_0 316682910#4_1" intLanes="" shape="1910.58,966.82 1909.54,962.96 1907.18,961.53 1907.52,966.72 1908.65,966.68 1909.05,966.70 1909.93,966.78">
+    <junction id="1755789393" type="priority" x="1908.07" y="965.08" incLanes="316682910#4_0" intLanes="" shape="1910.63,966.82 1909.59,962.95 1908.76,963.23 1908.47,963.34 1908.17,963.42 1907.80,963.48 1907.31,963.53 1907.51,966.72 1908.67,966.68 1909.07,966.70 1909.97,966.78">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
@@ -5280,10 +5265,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="3144374944" type="priority" x="1861.50" y="1226.33" incLanes="308958252#1_0" intLanes="" shape="1862.74,1227.35 1860.35,1225.22 1862.56,1227.53">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3144381699" type="priority" x="1789.61" y="1048.16" incLanes="316682910#0_0 316682910#0_1" intLanes="" shape="1790.93,1049.14 1787.61,1045.14 1789.95,1049.78 1790.34,1049.58 1790.47,1049.50 1790.59,1049.41 1790.74,1049.30">
+    <junction id="3144381699" type="priority" x="1789.61" y="1048.16" incLanes="316682910#0_0" intLanes="" shape="1790.77,1049.27 1788.73,1046.81 1790.17,1049.67 1790.41,1049.55 1790.49,1049.50 1790.56,1049.44 1790.65,1049.37">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="3144381700" type="priority" x="1770.76" y="1057.68" incLanes="316682907_0 6148690#10_0" intLanes="" shape="1772.23,1058.72 1769.89,1054.08 1768.17,1057.12 1768.80,1059.81">
+    <junction id="3144381700" type="priority" x="1770.76" y="1057.68" incLanes="316682907_0 6148690#10_0" intLanes="" shape="1772.23,1058.73 1770.78,1055.88 1769.86,1056.28 1769.52,1056.38 1769.17,1056.45 1768.74,1056.54 1768.17,1056.66 1769.66,1059.95">
         <request index="0" response="10" foes="10"/>
         <request index="1" response="00" foes="01"/>
     </junction>
@@ -5541,7 +5526,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="3288085912" type="priority" x="1904.85" y="965.29" incLanes="316682910#3_0 316682910#3_1" intLanes="" shape="1905.07,966.88 1904.73,961.69 1904.40,961.71 1904.89,966.89">
+    <junction id="3288085912" type="priority" x="1904.85" y="965.29" incLanes="316682910#3_0" intLanes="" shape="1905.09,966.88 1904.88,963.68 1904.57,963.71 1904.86,966.90">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="3288085919" type="priority" x="1974.94" y="1033.33" incLanes="24020907#1_0 24020907#1_1" intLanes="" shape="1973.73,1036.29 1976.36,1030.46 1976.26,1030.41 1973.41,1036.14">
@@ -5974,7 +5959,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
-    <junction id="50917965" type="rail_signal" x="1898.66" y="965.91" incLanes="316682910#1_0 316682910#1_1" intLanes="" shape="1898.85,967.50 1898.38,962.32 1898.18,962.34 1898.11,962.34 1897.95,962.37 1897.84,962.39">
+    <junction id="50917965" type="rail_signal" x="1898.66" y="965.91" incLanes="316682910#1_0" intLanes="" shape="1898.89,967.50 1898.59,964.31 1898.43,964.33 1898.34,964.34">
         <request index="0" response="0" foes="0"/>
         <param key="railway:signal:direction" value="forward"/>
     </junction>
@@ -6165,7 +6150,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="5424756609" type="priority" x="1902.01" y="965.55" incLanes="316682910#2_0 316682910#2_1" intLanes="" shape="1902.17,967.15 1901.67,961.97 1901.27,962.02 1902.10,967.15">
+    <junction id="5424756609" type="priority" x="1902.01" y="965.55" incLanes="316682910#2_0" intLanes="" shape="1902.20,967.14 1901.91,963.95 1901.73,963.97">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="5424756618" type="traffic_light" x="1907.02" y="1010.14" incLanes="316779269#0_0 316779269#0_1" intLanes="" shape="1910.19,1010.59 1903.90,1009.40 1903.85,1009.68 1910.13,1010.89">
@@ -7331,7 +7316,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="315425129#4" to="32055654" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="315425129#4" to="32055654" fromLane="2" toLane="2" dir="s" state="M"/>
     <connection from="315425129#4" to="32055654" fromLane="3" toLane="3" dir="s" state="M"/>
-    <connection from="316682907" to="316682910#0" fromLane="0" toLane="1" dir="s" state="m"/>
+    <connection from="316682907" to="316682910#0" fromLane="0" toLane="0" dir="s" state="m"/>
     <connection from="316682908#0" to="316779269#4" fromLane="0" toLane="0" dir="r" state="m"/>
     <connection from="316682908#0" to="316682908#1" fromLane="0" toLane="0" dir="s" state="m"/>
     <connection from="316682908#1" to="316682908#2" fromLane="0" toLane="0" dir="s" state="m"/>
@@ -7343,12 +7328,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="316682909#1" to="42821103#1" fromLane="0" toLane="0" dir="r" state="m"/>
     <connection from="316682909#1" to="316682909#2" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="316682909#2" to="309119317#0" fromLane="0" toLane="0" dir="s" state="m"/>
-    <connection from="316682910#0" to="316682910#1" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="316682910#1" to="316682910#2" fromLane="1" toLane="1" tl="50917965" linkIndex="0" dir="s" state="O"/>
-    <connection from="316682910#2" to="316682910#3" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="316682910#3" to="316682910#4" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="316682910#4" to="316682908#0" fromLane="1" toLane="0" dir="R" state="M"/>
-    <connection from="316682910#4" to="316682909#0" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="316682910#0" to="316682910#1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="316682910#1" to="316682910#2" fromLane="0" toLane="0" tl="50917965" linkIndex="0" dir="s" state="O"/>
+    <connection from="316682910#2" to="316682910#3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="316682910#3" to="316682910#4" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="316682910#4" to="316682908#0" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="316682910#4" to="316682909#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="316779268" to="24437349#0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="316779268" to="25076286#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="316779268" to="25076286#0" fromLane="1" toLane="1" dir="s" state="M"/>
@@ -7683,7 +7668,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="6148685#8" to="309119319#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="6148690#0" to="6148690#1" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="6148690#1" to="6148690#2" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="6148690#10" to="316682910#0" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="6148690#10" to="316682910#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="6148690#2" to="6148690#3" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="6148690#3" to="6148690#4" fromLane="0" toLane="0" tl="7781218422" linkIndex="0" dir="s" state="O"/>
     <connection from="6148690#4" to="6148690#5" fromLane="0" toLane="0" dir="s" state="M"/>
