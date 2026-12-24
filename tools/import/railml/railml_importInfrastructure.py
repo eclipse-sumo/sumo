@@ -2461,13 +2461,15 @@ def main(options):
 
     # call netconvert again: setting uncontrolled connections interferes with connection guessing otherwise
     args2 = [NETCONVERT, "-s", netTmp, "-o", options.net, "-x", options.con, "--no-warnings"]
+    # netconvert accepts the edge file option only once
+    edgePatches = []
     if tunnelEdges.getvalue():
         tunnelFile = options.basename + ".tunnel.edg.xml"
         with sumolib.openz(tunnelFile, 'w') as f:
             sumolib.writeXMLHeader(f, root="edges", rootAttrs=None, options=options)
             f.write(tunnelEdges.getvalue())
             f.write("</edges>\n")
-        args2 += ["-e", tunnelFile]
+        edgePatches.append(tunnelFile)
     if removedEdges:
         # edges created by splits can only be removed after loading the network
         args2 += ["--remove-edges.explicit", ",".join(sorted(removedEdges))]
@@ -2480,30 +2482,29 @@ def main(options):
     if buildStatus == 0 and crossingRoadNodes:
         # Use the actual height of each split junction after netconvert places it on the rail shape.
         roadElevations = getCrossingRoadElevations(netTmp, crossingRoadNodes)
-    if supplies or roadElevations:
-        with TemporaryDirectory() as tmpDir:
-            if supplies:
-                # Plain XML splits do not assign permissions and parameters to the resulting sections.
-                edges = ET.Element("edges")
-                for edgeID, (powered, params) in sorted(supplies.items()):
-                    edge = ET.SubElement(edges, "edge", id=edgeID)
-                    if powered:
-                        edge.set("allow", "rail rail_electric")
-                    for key, value in sorted(params.items()):
-                        ET.SubElement(edge, "param", key=key, value=str(value))
-                supplyFile = os.path.join(tmpDir, "electrification.edg.xml")
-                ET.ElementTree(edges).write(supplyFile, encoding="utf-8", xml_declaration=True)
-                args2 += ["-e", supplyFile]
-            if roadElevations:
-                nodePatch = os.path.join(tmpDir, "crossing-roads.nod.xml")
-                with sumolib.openz(nodePatch, 'w') as patchFile:
-                    sumolib.writeXMLHeader(patchFile, root="nodes")
-                    for nodeID, z in roadElevations.items():
-                        patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
-                    patchFile.write("</nodes>\n")
-                args2 += ["-n", nodePatch]
-            subprocess.call(args2)
-    else:
+    with TemporaryDirectory() as tmpDir:
+        if supplies:
+            # Plain XML splits do not assign permissions and parameters to the resulting sections.
+            edges = ET.Element("edges")
+            for edgeID, (powered, params) in sorted(supplies.items()):
+                edge = ET.SubElement(edges, "edge", id=edgeID)
+                if powered:
+                    edge.set("allow", "rail rail_electric")
+                for key, value in sorted(params.items()):
+                    ET.SubElement(edge, "param", key=key, value=str(value))
+            supplyFile = os.path.join(tmpDir, "electrification.edg.xml")
+            ET.ElementTree(edges).write(supplyFile, encoding="utf-8", xml_declaration=True)
+            edgePatches.append(supplyFile)
+        if roadElevations:
+            nodePatch = os.path.join(tmpDir, "crossing-roads.nod.xml")
+            with sumolib.openz(nodePatch, 'w') as patchFile:
+                sumolib.writeXMLHeader(patchFile, root="nodes")
+                for nodeID, z in roadElevations.items():
+                    patchFile.write('    <node id=%s z="%s"/>\n' % (quoteattr(nodeID), z))
+                patchFile.write("</nodes>\n")
+            args2 += ["-n", nodePatch]
+        if edgePatches:
+            args2 += ["-e", ",".join(edgePatches)]
         subprocess.call(args2)
     writeOcpTAZs(options, ocps, ocpTracks, trackEdges)
 
