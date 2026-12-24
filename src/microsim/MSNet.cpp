@@ -687,9 +687,7 @@ MSNet::writeStatistics(const SUMOTime start, const long now) const {
     od.writeAttr("abortWait", myPersonControl != nullptr ? myPersonControl->getTeleportsAbortWait() : 0);
     od.writeAttr("wrongDest", myPersonControl != nullptr ? myPersonControl->getTeleportsWrongDest() : 0);
     od.closeTag();
-    if (OptionsCont::getOptions().isSet("tripinfo-output") || OptionsCont::getOptions().getBool("duration-log.statistics")) {
-        MSDevice_Tripinfo::writeStatistics(od);
-    }
+    MSDevice_Tripinfo::writeStatistics(od);
 }
 
 
