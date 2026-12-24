@@ -2233,6 +2233,9 @@ private:
 
 
 private:
+    /// @brief Include clearance of a withdrawn request when planning a junction approach.
+    bool isLeader(const MSLink* link, const MSVehicle* veh, double gap, bool checkJunctionExit) const;
+
     /// @brief invalidated default constructor
     MSVehicle();
 
