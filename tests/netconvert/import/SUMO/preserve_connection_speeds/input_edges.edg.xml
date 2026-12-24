@@ -1,7 +1,0 @@
-<edges>
-    <edge id="approach">
-        <split pos="60" idBefore="approach" idAfter="approachEnd"/>
-    </edge>
-    <edge id="straight" shape="0,0 0,-120"/>
-    <edge id="turn" shape="0,0 120,0"/>
-</edges>

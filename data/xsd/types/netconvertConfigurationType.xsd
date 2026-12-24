@@ -28,7 +28,6 @@
     <xsd:complexType name="netconvertinputTopicType">
         <xsd:all>
             <xsd:element name="sumo-net-file" type="fileOptionType" minOccurs="0"/>
-            <xsd:element name="sumo-net.preserve-connection-speeds" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="node-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="edge-files" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="connection-files" type="fileOptionType" minOccurs="0"/>

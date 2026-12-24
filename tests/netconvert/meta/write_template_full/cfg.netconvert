@@ -16,7 +16,6 @@
 
     <input>
         <sumo-net-file value="" synonymes="net-file s sumo-net" deprecated="sumo-net" type="FILE" help="Read SUMO-net from FILE"/>
-        <sumo-net.preserve-connection-speeds value="false" type="BOOL" help="Preserve connection speeds when reading a SUMO network"/>
         <node-files value="" synonymes="n nodes xml-node-files xml-nodes" deprecated="xml-node-files xml-nodes" type="FILE" help="Read XML-node defs from FILE"/>
         <edge-files value="" synonymes="e edges xml-edge-files xml-edges" deprecated="xml-edge-files xml-edges" type="FILE" help="Read XML-edge defs from FILE"/>
         <connection-files value="" synonymes="connections x xml-connection-files xml-connections" deprecated="xml-connection-files xml-connections" type="FILE" help="Read XML-connection defs from FILE"/>

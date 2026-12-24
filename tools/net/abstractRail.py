@@ -603,7 +603,6 @@ def splitNet(options):
         subprocess.call([NETCONVERT,
                          '-e', splitfile,
                          '-s', oldNet,
-                         '--sumo-net.preserve-connection-speeds',
                          '-o', options.netfile,
                          '--ptstop-files', oldStops,
                          '--ptstop-output', options.stopfile])
@@ -679,7 +678,6 @@ def main(options):
         sys.stderr.flush()
         subprocess.call([NETCONVERT,
                          '-s', options.netfile,
-                         '--sumo-net.preserve-connection-speeds',
                          '-n', options.output_nodes,
                          '-e', options.output_edges,
                          '-o', options.output_net,

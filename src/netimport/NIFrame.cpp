@@ -52,9 +52,6 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
     oc.addSynonyme("sumo-net-file", "net-file");
     oc.addDescription("sumo-net-file", "Input", TL("Read SUMO-net from FILE"));
     oc.addXMLDefault("sumo-net-file", "net");
-    oc.doRegister("sumo-net.preserve-connection-speeds", new Option_Bool(false));
-    oc.addDescription("sumo-net.preserve-connection-speeds", "Input",
-                      TL("Preserve connection speeds when reading a SUMO network"));
 
     oc.doRegister("node-files", 'n', new Option_FileName());
     oc.addSynonyme("node-files", "xml-node-files", true);
