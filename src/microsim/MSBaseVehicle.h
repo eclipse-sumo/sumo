@@ -939,6 +939,11 @@ public:
         /// @brief Static cleanup
         static void cleanup();
 
+        /// @brief Override the vehicle heading in radians for the current simulation step.
+        void setAngleOverride(double angle);
+
+        /// @brief Write the current angle override, if one was set at this step.
+        bool getAngleOverride(double& angle) const;
 
         /// @brief return the current routing mode
         double getExtraImpatience() const {
@@ -955,6 +960,10 @@ public:
     protected:
         /// @brief dynamic impatience offset
         double myExtraImpatience = 0;
+
+    private:
+        double myAngleOverride = 0;
+        SUMOTime myAngleOverrideTime = SUMOTime_MIN;
 
     };
 
