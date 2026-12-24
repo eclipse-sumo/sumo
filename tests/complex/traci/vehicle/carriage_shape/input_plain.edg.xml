@@ -1,0 +1,5 @@
+<edges>
+    <edge id="horizontal" from="west" to="bend" allow="rail" spreadType="center" speed="10"/>
+    <edge id="vertical" from="bend" to="north" allow="rail" spreadType="center" speed="10"/>
+    <edge id="road" from="roadStart" to="roadEnd" allow="passenger" speed="10"/>
+</edges>

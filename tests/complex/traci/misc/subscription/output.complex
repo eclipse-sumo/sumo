@@ -496,6 +496,7 @@ Subscribing to vehicle.VAR_SECURE_GAP.
 Subscribing to vehicle.VAR_SEGMENT_ID.
 Subscribing to vehicle.VAR_SEGMENT_INDEX.
 Subscribing to vehicle.VAR_SHADOW_LANE_ID.
+Subscribing to vehicle.VAR_SHAPE.
 Subscribing to vehicle.VAR_SHAPECLASS.
 Subscribing to vehicle.VAR_SIGNALS.
 Subscribing to vehicle.VAR_SLOPE.
@@ -1172,6 +1173,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                75: 'passenger',
                76: 2.5,
                77: 1.8,
+               78: (),
                79: 'DEFAULT_VEHTYPE',
                80: '1si',
                81: '1si_0',

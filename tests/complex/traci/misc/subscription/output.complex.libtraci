@@ -492,6 +492,7 @@ Subscribing to vehicle.VAR_ROUTING_MODE.
 Subscribing to vehicle.VAR_SECURE_GAP.
 Subscribing to vehicle.VAR_SEGMENT_ID.
 Subscribing to vehicle.VAR_SEGMENT_INDEX.
+Subscribing to vehicle.VAR_SHAPE.
 Subscribing to vehicle.VAR_SHAPECLASS.
 Subscribing to vehicle.VAR_SIGNALS.
 Subscribing to vehicle.VAR_SLOPE.
@@ -693,7 +694,15 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
            'm4'),
        1: 19,
        62: ('3o_0', ''),
-       78: <libtraci.libtraci.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x00000207991BD2C0> >,
+       78: ((490.4, 513.6),
+            (503.2, 513.6),
+            (513.6, 509.6),
+            (513.6, 496.8),
+            (509.6, 486.4),
+            (496.8, 486.4),
+            (486.4, 490.4),
+            (486.4, 503.2),
+            (490.4, 513.6)),
        123: ('1si', '2si', '3si', '4si'),
        124: ('1o', '2o', '3o', '4o'),
        126: ''}}
@@ -785,7 +794,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
            67: 90.0,
            68: 250.0,
            77: 3.2,
-           78: <libtraci.libtraci.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x00000207991BD2C0> >,
+           78: ((254.0, 492.0), (486.4, 492.0)),
            90: 142.80387041310087,
            96: 3190.3235238186367,
            97: 0.9993494047592153,
@@ -924,7 +933,10 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                62: ('3o_0', ''),
                69: <libtraci.libtraci.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x0000020798DD6730> >,
                77: 1.0,
-               78: <libtraci.libtraci.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x00000207991C0B70> >,
+               78: ((261.126673, 451.982114),
+                    (272.090631, 453.888889),
+                    (276.221978, 448.168563),
+                    (265.25802, 446.579584)),
                79: '',
                85: 0,
                126: ''}}
@@ -1065,6 +1077,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                75: 'passenger',
                76: 2.5,
                77: 1.8,
+               78: (),
                79: 'DEFAULT_VEHTYPE',
                80: '1si',
                81: '1si_0',
