@@ -80,6 +80,13 @@ spec:
         }
       }
     }
+    stage('Verify Maven artifacts') {
+      steps {
+        container('ubuntu-sumo') {
+          sh 'python3 tools/build_config/checkMavenArtifacts.py sumo-build'
+        }
+      }
+    }
     stage('Maven Artifact - libsumo') {
       steps {
         container('ubuntu-sumo') {

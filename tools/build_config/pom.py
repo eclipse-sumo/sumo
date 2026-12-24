@@ -46,7 +46,8 @@ import version
 #   - SUMO: 1.9.0.post18    --> MAVEN: 1.10.0-SNAPSHOT
 #   - SUMO: 1.9.1.post23    --> MAVEN: 1.10.0-SNAPSHOT
 
-v = version.get_pep440_version()  # v = '1.9.0.post180'
+# Shallow clones can return a version with a leading Git tag prefix.
+v = version.get_pep440_version().lstrip("v")
 
 # Are we past a release?
 # (If there is no ".post", we are exactly at a release, so we dont touch it)
