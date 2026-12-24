@@ -834,6 +834,7 @@ simplifyMinDist(GEOSGeometry* g, double d, int maxIter) {
         g = checkGeometry(g, GEOSBufferWithStyle(g, -d / 2., 8, GEOSBUF_CAP_FLAT, GEOSBUF_JOIN_MITRE, 5.0));
         g = checkGeometry(g, GEOSBufferWithStyle(g, d / 2., 8, GEOSBUF_CAP_FLAT, GEOSBUF_JOIN_MITRE, 5.0));
     }
+    GEOSNormalize(g);
     return g;
 }
 
@@ -948,9 +949,7 @@ MSPModel_JuPedSim::buildPedestrianNetwork(MSNet* network) {
 
     // TODO this does not simplify correctly for maxIter > 1 on the waypoints test network
     if (myJPSMajorVersion >= 2) {
-#ifndef WIN32
         return simplifyMinDist(finalWalkableAreas, 0.03, 1);
-#endif
     }
     return finalWalkableAreas;
 }

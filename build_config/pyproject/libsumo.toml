@@ -5,7 +5,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "libsumo"
 version = "0.0.0"
-dependencies = ["traci>=0.0.0", "sumo-data>=0.0.0"]
+dependencies = ["traci>=0.0.0", "sumo-data==0.0.0"]
 authors = [{name = "DLR and contributors", email = "sumo@dlr.de"}]
 license = "EPL-2.0 OR GPL-2.0-or-later"
 description = "The python version of the libsumo API to communicate with the traffic simulation Eclipse SUMO"
@@ -41,6 +41,10 @@ ENABLE_OSG = "OFF"
 [tool.cibuildwheel]
 before-all = "build_config/install_dependencies.sh"
 build = ["cp*manylinux_x86_64", "cp*manylinux_aarch64", "cp*-win_amd64", "cp*-macosx_arm64"]
+
+[tool.cibuildwheel.linux]
+# must match eclipse-sumo, the bundled libs are compared in tools/build_config/relocate.py
+repair-wheel-command = "auditwheel repair --exclude libfontconfig.so.1 -w {dest_dir} {wheel}"
 
 [tool.cibuildwheel.windows]
 before-all = ""

@@ -135,6 +135,8 @@ public:
 
 private:
 
+    /// @brief Display the XML stopping-place tag and ID in the GUI
+    std::string getStopTitle() const;
 
     /// @brief init constants for faster rendering
     void initShape(PositionVector& fgShape,

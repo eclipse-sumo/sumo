@@ -1,1 +1,1 @@
-input_data.xml -n input_net.net.xml -a input_stops.xml -o out.rou.xml --date 20261203 --add-jumps tools/import/railml/railml_importTimetable.py
+-n input_net.net.xml -a input_stops.xml -o out.rou.xml --date 20261203 --add-jumps
