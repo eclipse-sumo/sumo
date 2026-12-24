@@ -1,0 +1,1 @@
+-o out.rou.xml -n input_net.net.xml --duration 10-20 --until 120-240 --parking-areas input_additional.add.xml --abs-occupancy 3

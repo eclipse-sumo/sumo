@@ -43,7 +43,7 @@ def get_options(args=None):
     op.add_option("-d", "--duration",
                   help="Define duration of vehicle stop (setting 'X-Y' picks randomly from [X,Y[)")
     op.add_option("-u", "--until",
-                  help="Define end time of vehicle stop")
+                  help="Define end time of vehicle stop (setting 'X-Y' picks randomly from [X,Y[)")
     op.add_option("--speed",
                   help="Define a waypoint with the given maximum speed")
     op.add_option("-p", "--parking", dest="parking", action="store_true",
@@ -77,7 +77,7 @@ def get_options(args=None):
     op.add_option("-D", "--person-duration", dest="pDuration",
                   help="Define duration of person stop (setting 'X-Y' picks randomly from [X,Y[)")
     op.add_option("-U", "--person-until", dest="pUntil",
-                  help="Define end time of person stop")
+                  help="Define end time of person stop (setting 'X-Y' picks randomly from [X,Y[)")
     op.add_option("-s", "--seed", type=int, default=42, help="random seed")
     op.add_option("-v", "--verbose", dest="verbose", action="store_true",
                   default=False, help="tell me what you are doing")
@@ -169,11 +169,10 @@ def getEdgeIDs(obj):
 
 
 def interpretDuration(duration):
-    if '-' in duration:
-        start, stop = duration.split('-')
+    start, separator, stop = duration.partition('-')
+    if separator and start:
         return random.randrange(int(start), int(stop))
-    else:
-        return duration
+    return duration
 
 
 def loadRouteFiles(options, routefile, edge2parking, outf):
@@ -228,7 +227,7 @@ def loadRouteFiles(options, routefile, edge2parking, outf):
                     if options.pDuration:
                         stopAttrs["duration"] = interpretDuration(options.pDuration)
                     if options.pUntil:
-                        stopAttrs["until"] = options.pUntil
+                        stopAttrs["until"] = interpretDuration(options.pUntil)
                     # stop location is derived automatically from previous plan element
                     obj.addChild("stop", attrs=stopAttrs)
                 else:
@@ -315,12 +314,6 @@ def generateStationary(options, edge2parking, outf):
             for pa in sumolib.xml.parse(pafile, "parkingArea"):
                 paCapacity[pa.id] = int(pa.getAttributeSecure("roadsideCapacity", 0))
 
-    attrs = ""
-    if options.duration:
-        attrs += ' duration="%s"' % interpretDuration(options.duration)
-    if options.until:
-        attrs += ' until="%s"' % options.until
-
     for edge, pa in edge2parking.items():
         n = 0
         if options.rel_occupancy:
@@ -331,6 +324,11 @@ def generateStationary(options, edge2parking, outf):
             n = options.abs_occupancy
         color = ' color="%s"' % options.color if options.color else ''
         for i in range(n):
+            attrs = ""
+            if options.duration:
+                attrs += ' duration="%s"' % interpretDuration(options.duration)
+            if options.until:
+                attrs += ' until="%s"' % interpretDuration(options.until)
             id = "%s.%s" % (pa, i)
             outf.write('    <vehicle id="%s" depart="0" departPos="stop"%s>\n' % (id, color))
             outf.write('        <route edges="%s"/>\n' % edge)
