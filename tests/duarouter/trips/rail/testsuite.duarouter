@@ -17,6 +17,9 @@ reversal_stop_possible
 # stopping on the reverse part, too close to a buffer stop
 reversal_stop_impossible
 
+# The reverse-side stop is reachable when the train fits on the buffer.
+reversal_stop_reverse_shorter_train
+
 # ensure reversal check even for consecutive stop edges
 stop_reverse_stop
 
