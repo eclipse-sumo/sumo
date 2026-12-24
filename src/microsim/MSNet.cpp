@@ -747,6 +747,12 @@ MSNet::writeSummaryOutput(bool finalStep) {
         od.writeAttr("walking", pc.getMovingNumber());
         od.writeAttr("waitingForRide", pc.getWaitingForVehicleNumber());
         od.writeAttr("riding", pc.getRidingNumber());
+        auto modes = pc.getRidingModes();
+        od.writeAttr("bus", modes[SVC_BUS]);
+        od.writeAttr("train", modes[SVC_RAIL]);
+        od.writeAttr("taxi", modes[SVC_TAXI]);
+        od.writeAttr("car", modes[SVC_PASSENGER]);
+        od.writeAttr("bike", modes[SVC_BICYCLE]);
         od.writeAttr("stopping", pc.getWaitingUntilNumber());
         od.writeAttr("jammed", pc.getJammedNumber());
         od.writeAttr("ended", pc.getEndedNumber());

@@ -138,6 +138,9 @@ public:
         return myVehicle;
     }
 
+    /// @brief Travel mode of the vehicle boarded for this ride, as used in statistics
+    SUMOVehicleClass getRideMode() const;
+
     /// @brief time spent waiting for a ride
     SUMOTime getWaitingTime(SUMOTime now) const;
 

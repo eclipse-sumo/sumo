@@ -41,14 +41,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <personSummary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/person_summary_file.xsd">
-    <step time="0.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="1.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="2.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="3.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="4.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="5.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="6.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="7.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="8.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
-    <step time="9.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="0.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="1.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="2.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="3.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="4.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="5.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="6.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="7.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="8.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
+    <step time="9.00" loaded="1" inserted="0" walking="0" waitingForRide="0" riding="0" bus="0" train="0" taxi="0" car="0" bike="0" stopping="0" jammed="0" ended="0" arrived="0" teleports="0" discarded="0"/>
 </personSummary>
