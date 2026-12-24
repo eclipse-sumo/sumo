@@ -348,6 +348,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--tls.guess-signals.slack** {{DT_INT}} | Number of uncontrolled entry edges to accept and still consider the central node as a traffic light; *default:* **0** |
 | **--tls.cycle.time** {{DT_INT}} | Use INT as cycle duration; *default:* **90** |
 | **--tls.green.time** {{DT_INT}} | Use INT as green phase duration; *default:* **31** |
+| **--tls.tram-green.time** {{DT_INT}} | Cap tram-only green phases at INT seconds (0 disables the cap); *default:* **0** |
 | **-D** {{DT_FLOAT}}<br> **--tls.yellow.min-decel** {{DT_FLOAT}} | Defines smallest vehicle deceleration; *default:* **3** |
 | **--tls.yellow.patch-small** {{DT_BOOL}} | Given yellow times are patched even if being too short; *default:* **false** |
 | **--tls.yellow.time** {{DT_INT}} | Set INT as fixed time for yellow phase durations; *default:* **-1** |

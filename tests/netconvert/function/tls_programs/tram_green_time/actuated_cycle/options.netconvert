@@ -1,0 +1,1 @@
+--osm-files osm.xml --no-turnarounds --tls.default-type actuated --tls.cycle.time 46 --tls.tram-green.time 5

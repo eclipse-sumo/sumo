@@ -1,0 +1,1 @@
+--osm-files osm2.xml --no-turnarounds --tls.green.time 31 --tls.tram-green.time 2 --sidewalks.guess --osm.sidewalks --crossings.guess --walkingareas
