@@ -131,6 +131,7 @@ def main(options):
         pyBatch.write('''#!/usr/bin/env python
 import subprocess, sys, os, multiprocessing, ctypes
 from os.path import abspath, dirname, join
+from concurrent.futures import ThreadPoolExecutor
 THIS_DIR = abspath(dirname(__file__))
 SUMO_HOME = os.environ.get("SUMO_HOME", dirname(dirname(THIS_DIR)))
 os.environ["SUMO_HOME"] = SUMO_HOME
@@ -354,19 +355,24 @@ calls = [
             print("No suitable variant found for %s." % source, file=sys.stderr)
     if options.python_script:
         pyBatch.write("""]
-procs = []
-def check():
-    for d, p in procs:
-        if p.wait() != 0:
-            print("Error: '%s' failed for '%s'!" % (" ".join(getattr(p, "args", [str(p.pid)])), d))
-            sys.exit(1)
+def run_examples(examples):
+    for name, call, wd in examples:
+        if subprocess.call(call, cwd=join(THIS_DIR, wd)) != 0:
+            return name, call
+    return None
 
-for dir, call, wd in calls:
-    procs.append((dir, subprocess.Popen(call, cwd=join(THIS_DIR, wd))))
-    if len(procs) == multiprocessing.cpu_count():
-        check()
-        procs = []
-check()
+
+groups = {}
+for example in calls:
+    directory = os.path.normcase(abspath(join(THIS_DIR, example[2])))
+    groups.setdefault(directory, []).append(example)
+
+with ThreadPoolExecutor(max_workers=multiprocessing.cpu_count()) as executor:
+    for failure in executor.map(run_examples, groups.values()):
+        if failure is not None:
+            name, call = failure
+            print("Error: '%s' failed for '%s'!" % (" ".join(call), name))
+            sys.exit(1)
 """)
         pyBatch.close()
         os.chmod(pyBatch.name, os.stat(pyBatch.name).st_mode | stat.S_IXUSR)
