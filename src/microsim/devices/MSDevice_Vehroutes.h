@@ -187,6 +187,9 @@ private:
      */
     void addRoute(const std::string& info);
 
+    /// @brief Returns whether a route is valid in the static network for vehroute output
+    bool hasValidOutputRoute(ConstMSRoutePtr route) const;
+
 private:
     /// @brief A shortcut for the Option "vehroute-output.exit-times"
     static bool mySaveExits;

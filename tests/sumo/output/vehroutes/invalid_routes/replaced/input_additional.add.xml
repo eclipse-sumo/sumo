@@ -1,0 +1,8 @@
+<additional>
+    <route id="fixed" edges="0/0to0/1 0/1to0/2"/>
+    <rerouter id="repair" edges="0/0to0/1">
+        <interval begin="0" end="10">
+            <routeProbReroute id="fixed"/>
+        </interval>
+    </rerouter>
+</additional>
