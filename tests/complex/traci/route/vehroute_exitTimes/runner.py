@@ -26,6 +26,7 @@ if "SUMO_HOME" in os.environ:
 import traci  # noqa
 import sumolib  # noqa
 
+
 def run(record_exit_times):
     command = [sumolib.checkBinary("sumo"),
                "-n", "input_net2.net.xml",
