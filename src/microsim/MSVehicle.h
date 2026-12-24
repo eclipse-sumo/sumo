@@ -1059,13 +1059,14 @@ public:
 
 
     /** @brief Processes stops, returns the velocity needed to reach the stop
+     * @param[in] parkingLot The occupied lot when restoring a stop, or -1 for automatic selection
      * @return The velocity in dependence to the next/current stop
      * @todo Describe more detailed
      * @see Stop
      * @see MSStoppingPlace
      * @see MSStoppingPlace
      */
-    double processNextStop(double currentVelocity);
+    double processNextStop(double currentVelocity, int parkingLot = -1);
 
 
     /** @brief Returns the leader of the vehicle looking for a fixed distance.

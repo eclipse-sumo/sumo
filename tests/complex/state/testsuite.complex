@@ -96,6 +96,9 @@ save_flow50
 # save and load flow but do not load the original route file
 load_flow_state_only
 save_parking
+
+# Preserve the occupied lot when another slot becomes free before saving.
+save_parking_lot
 save_parking_busStop
 
 # parking vehicle is blocked from re-entering the road

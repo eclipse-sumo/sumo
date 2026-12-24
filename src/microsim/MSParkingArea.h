@@ -191,6 +191,9 @@ public:
      */
     void enter(SUMOVehicle* veh, const bool parking) override;
 
+    /// @brief Enter the stored lot when restoring a parked vehicle from simulation state
+    void enter(SUMOVehicle* veh, const bool parking, int parkingLot);
+
     /** @brief Called if a vehicle leaves this stop
      *
      * Removes the position of the vehicle from myEndPositions.
@@ -201,6 +204,9 @@ public:
      * @see computeLastFreePos
      */
     void leaveFrom(SUMOVehicle* what) override;
+
+    /// @brief Clear occupancy and reservations before reloading simulation state
+    void clearState() override;
 
     /// @brief api for reserving spaces at this parkingArea
     /// @{
