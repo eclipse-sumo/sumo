@@ -2826,26 +2826,23 @@ NIImporter_OpenDrive::myEndElement(int element) {
                     // not a traffic_light (Section 6.11)
                     break;
                 }
-                double s = myCurrentEdge.signals.back().s;
-                int minLane = myCurrentEdge.signals.back().minLane;
-                int maxLane = myCurrentEdge.signals.back().maxLane;
+                const OpenDriveSignal& signal = myCurrentEdge.signals.back();
+                const auto& sections = myCurrentEdge.laneSections;
+                const auto section = std::find_if(sections.rbegin(), sections.rend(),
+                [&signal](const OpenDriveLaneSection & candidate) {
+                    return candidate.s <= signal.s;
+                });
                 bool foundDrivingType = false;
-                for (OpenDriveLaneSection ls : myCurrentEdge.laneSections) {
-                    if (ls.s <= s && ls.s + ls.length > s) {
-                        if (myCurrentEdge.signals.back().orientation < 0) {
-                            for (OpenDriveLane l : ls.lanesByDir[OPENDRIVE_TAG_LEFT]) {
-                                if ((minLane < 0 && l.id >= minLane && l.id <= maxLane) && l.type == "driving") {
-                                    foundDrivingType = true;
-                                }
-                            }
-                        } else if (myCurrentEdge.signals.back().orientation > 0) { // 0 = center is never used for driving
-                            for (OpenDriveLane l : ls.lanesByDir[OPENDRIVE_TAG_RIGHT]) {
-                                if ((minLane > 0 && l.id >= minLane && l.id <= maxLane) && l.type == "driving") {
-                                    foundDrivingType = true;
-                                }
-                            }
-                        }
-                    }
+                if (section != sections.rend() && signal.s <= myCurrentEdge.length) {
+                    const auto isControlledDrivingLane = [&signal](const OpenDriveLane & lane) {
+                        const bool allLanes = signal.minLane == 0 && signal.maxLane == 0;
+                        return lane.type == "driving"
+                               && (allLanes || (signal.minLane <= lane.id && lane.id <= signal.maxLane));
+                    };
+                    const auto& left = section->lanesByDir.at(OPENDRIVE_TAG_LEFT);
+                    const auto& right = section->lanesByDir.at(OPENDRIVE_TAG_RIGHT);
+                    foundDrivingType = (signal.orientation <= 0 && std::any_of(left.begin(), left.end(), isControlledDrivingLane))
+                                       || (signal.orientation >= 0 && std::any_of(right.begin(), right.end(), isControlledDrivingLane));
                 }
                 if (!foundDrivingType) { // reject signal / signal reference if not on driving lane
                     myCurrentEdge.signals.pop_back();
