@@ -601,6 +601,58 @@ Simulation::getDistanceRoad(const std::string& edgeID1, double pos1, const std::
 }
 
 
+static ConstMSEdgeVector
+findRouteToInternal(SUMOAbstractRouter<MSEdge, SUMOVehicle>& router, const MSEdge* fromEdge,
+                    double departPos, const MSEdge* toEdge, double arrivalPos,
+                    const MSBaseVehicle* vehicle, SUMOTime depart) {
+    const SUMOVehicleClass vClass = vehicle->getVClass();
+    const int routingMode = vehicle->getRoutingMode();
+    ConstMSEdgeVector bestRoute;
+    double bestCost = std::numeric_limits<double>::max();
+    std::map<const MSEdge*, ConstMSEdgeVector> approaches;
+    std::vector<const MSLane*> connectors;
+    // The router skips internal connectors. Follow actual lanes backwards from the
+    // destination and route to each usable approach using the ordinary graph.
+    const auto visit = [&](const auto& self, const MSLane* lane) -> void {
+        const MSEdge* edge = &lane->getEdge();
+        if (!lane->allowsVehicleClass(vClass, routingMode) || router.isProhibited(edge, vehicle, STEPS2TIME(depart))
+                || std::find(connectors.begin(), connectors.end(), lane) != connectors.end()) {
+            return;
+        }
+        if (edge->isInternal() && (connectors.empty() || edge != fromEdge)) {
+            connectors.push_back(lane);
+            for (const auto& incoming : lane->getIncomingLanes()) {
+                self(self, incoming.lane);
+            }
+            connectors.pop_back();
+            return;
+        }
+        // The origin can already be on the same chain.
+        auto [approach, inserted] = approaches.try_emplace(edge);
+        ConstMSEdgeVector& prefix = approach->second;
+        if (inserted && !router.compute(fromEdge, edge, vehicle, depart, prefix, true)) {
+            prefix.clear();
+        }
+        if (prefix.empty()) {
+            return;
+        }
+        ConstMSEdgeVector route = prefix;
+        for (auto it = connectors.rbegin(); it != connectors.rend(); ++it) {
+            route.push_back(&(*it)->getEdge());
+        }
+        const double cost = router.recomputeCostsPos(route, vehicle, departPos, arrivalPos, depart);
+        if (cost < bestCost) {
+            bestCost = cost;
+            bestRoute = std::move(route);
+        }
+    };
+    for (const MSLane* lane : toEdge->getLanes()) {
+        visit(visit, lane);
+    }
+    return bestRoute;
+}
+
+
 TraCIStage
 Simulation::findRoute(const std::string& from, const std::string& to, const std::string& typeID,
                       double depart, int routingMode, double departPos, double arrivalPos) {
@@ -653,7 +705,14 @@ Simulation::findRoute(const std::string& from, const std::string& to, const std:
     ConstMSEdgeVector edges;
     const SUMOTime dep = depart < 0 ? MSNet::getInstance()->getCurrentTimeStep() : TIME2STEPS(depart);
     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = routingMode == ROUTING_MODE_AGGREGATED ? MSRoutingEngine::getRouterTT(0, vehicle->getVClass()) : MSNet::getInstance()->getRouterTT(0);
-    router.compute(fromEdge, departPos, toEdge, arrivalPos, vehicle, dep, edges);
+    if (toEdge->isInternal() && (fromEdge != toEdge || departPos > arrivalPos)) {
+        edges = findRouteToInternal(router, fromEdge, departPos, toEdge, arrivalPos, vehicle, dep);
+        if (edges.empty()) {
+            WRITE_WARNINGF(TL("No connection between edge '%' and edge '%' found."), fromEdge->getID(), toEdge->getID());
+        }
+    } else {
+        router.compute(fromEdge, departPos, toEdge, arrivalPos, vehicle, dep, edges);
+    }
     for (const MSEdge* e : edges) {
         result.edges.push_back(e->getID());
     }
