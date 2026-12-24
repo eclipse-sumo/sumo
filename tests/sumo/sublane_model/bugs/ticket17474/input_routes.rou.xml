@@ -1,0 +1,10 @@
+<routes>
+    <vType id="car" length="4.7" width="1.8" minGap="3" carFollowModel="IDM" accel="1.02" decel="4.5" tau="1.57" speedFactor="1" speedDev="0"/>
+    <vType id="truck" vClass="truck" length="11.2" width="2.4" minGap="3.5" carFollowModel="IDM" accel="1.45" decel="4" tau="1.57" speedFactor="1" speedDev="0"/>
+    <route id="r" edges="E0"/>
+    <vehicle id="obstacle" type="car" route="r" depart="0" departLane="0" departPos="113.82" departSpeed="0">
+        <stop lane="E0_0" endPos="113.82" duration="1000"/>
+    </vehicle>
+    <vehicle id="ego" type="truck" route="r" depart="0.5" departLane="1" departPos="105.63" departPosLat="-1.15" departSpeed="0" insertionChecks="none"/>
+    <vehicle id="follower" type="car" route="r" depart="0.5" departLane="1" departPos="91.48" departSpeed="0" insertionChecks="none"/>
+</routes>
