@@ -99,3 +99,14 @@ python tools/osmCheck.py --osm-files <osm-file> [--csv-output out.csv] [--json-o
 
 Checks are grouped into `lanes`, `lane-tags`, `turn-lanes`, `plausibility`, and `neighbors` (selectable via **--checks**), with configurable lane, speed, and width bounds. Flagged warnings use `edge '<way_id>'` references compatible with `tools/osmMapReview.py`, and **--selection-output** writes a [netedit](../../Netedit/index.md) selection file.
 
+# osmVariableSpeedSigns.py
+
+This tool reads daily `maxspeed:conditional` limits from OpenStreetMap roads and writes SUMO variable speed signs. The output uses simulation second zero as midnight and repeats the daily rules until **--end** seconds. Each sign restores the original network speed when its restriction or the exported schedule ends. [SUMO variable speed signs](../../Simulation/Variable_Speed_Signs.md)
+
+```console
+netconvert --osm-files region.osm.xml --output.original-names -o region.net.xml
+python tools/import/osm/osmVariableSpeedSigns.py --osm-file region.osm.xml --net-file region.net.xml -o speeds.add.xml
+```
+
+A supported rule has a positive speed in km/h or mph and one or more daily ranges, such as `60 @ (06:00-09:00,16:00-19:00)`. Ranges can cross midnight. Use semicolons between rules. The last applicable rule wins within a tag, and directional tags take precedence over general tags. The importer warns when it encounters weekday, holiday, vehicle-specific, or lane-specific restrictions. It matches signs to road lanes from a single OSM way. [OpenStreetMap conditional restrictions](https://wiki.openstreetmap.org/wiki/Conditional_restrictions)
+
