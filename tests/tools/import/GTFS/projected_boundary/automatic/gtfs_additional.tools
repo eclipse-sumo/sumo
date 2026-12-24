@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15 21:42:33.985208 by Eclipse SUMO gtfs2pt.py v1.29.0-0000000000
+<configuration>
+    <gtfs value="gtfs.zip"/>
+    <merged-csv-output value="merged.csv"/>
+    <date value="20201111"/>
+    <modes value="bus"/>
+    <network value="net2.net.xml"/>
+    <radius value="500.0"/>
+    <bulk-prefix value=""/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="t.0" lane="22978949#0_0" startPos="0.00" endPos="13.00" friendlyPos="true" name="Inside South"/>
+    <busStop id="t.1" lane="28509707#0_0" startPos="29.50" endPos="42.50" friendlyPos="true" name="Inside"/>
+    <busStop id="t.2" lane="30424335#0_0" startPos="89.33" endPos="102.33" friendlyPos="true" name="Inside North"/>
+</additional>

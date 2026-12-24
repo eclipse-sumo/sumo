@@ -64,6 +64,7 @@ GUIPointOfInterest::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView&)
     ret->mkItem("type", false, getShapeType());
     ret->mkItem("icon", false, getIconStr());
     ret->mkItem("layer", false, getShapeLayer());
+    ret->mkItem("name", false, getShapeName());
     ret->closeBuilding(this);
     return ret;
 }
@@ -131,6 +132,9 @@ GUIPointOfInterest::drawGL(const GUIVisualizationSettings& s) const {
         if (!s.drawForRectangleSelection) {
             const Position namePos = *this;
             drawName(namePos, s.scale, s.poiName, s.angle);
+            if (s.poiFullName.show(this) && !getShapeName().empty()) {
+                GLHelper::drawTextSettings(s.poiFullName, getShapeName(), namePos, s.scale, s.angle);
+            }
             if (s.poiType.show(this)) {
                 const Position p = namePos + Position(0, -0.6 * s.poiType.size / s.scale);
                 GLHelper::drawTextSettings(s.poiType, getShapeType(), p, s.scale, s.angle);

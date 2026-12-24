@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:28 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-22T20:27:30.388766+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,19 +35,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="11.45,-338.33" convBoundary="0.00,0.00,256.98,315.19" origBoundary="-882.72,-1528.66,912.78,899.36" projParameter="!"/>
 
     <edge id=":576_0" function="internal">
-        <lane id=":576_0_0" index="0" allow="passenger" speed="6.24" length="5.92" shape="90.60,183.84 88.24,185.58 87.26,187.51 87.43,188.32"/>
+        <lane id=":576_0_0" index="0" allow="passenger" speed="6.15" length="5.45" shape="90.60,183.84 88.49,185.53 87.58,187.56 87.66,188.08"/>
     </edge>
     <edge id=":576_1" function="internal">
-        <lane id=":576_1_0" index="0" allow="passenger" speed="11.20" length="31.61" shape="90.60,183.84 80.92,188.53 72.76,190.96 66.51,190.29 62.59,185.67"/>
-        <lane id=":576_1_1" index="1" allow="passenger" speed="10.21" length="26.09" shape="89.08,181.02 80.84,185.10 73.88,187.49 68.63,187.53 65.57,184.53"/>
-        <lane id=":576_1_2" index="2" allow="passenger" speed="9.15" length="20.71" shape="87.57,178.21 79.85,182.04 74.12,184.18 70.35,184.63 68.56,183.38"/>
+        <lane id=":576_1_0" index="0" allow="passenger" speed="11.22" length="31.75" shape="90.60,183.84 80.92,188.59 72.79,191.09 66.56,190.43 62.59,185.67"/>
+        <lane id=":576_1_1" index="1" allow="passenger" speed="10.23" length="26.21" shape="89.08,181.02 80.84,185.15 73.90,187.61 68.68,187.65 65.57,184.53"/>
+        <lane id=":576_1_2" index="2" allow="passenger" speed="9.19" length="20.89" shape="87.57,178.21 80.84,181.69 75.10,184.14 70.83,184.91 68.56,183.38"/>
     </edge>
     <edge id=":576_7" function="internal">
-        <lane id=":576_7_0" index="0" allow="passenger" speed="6.24" length="4.27" shape="87.43,188.32 87.68,189.63 89.50,191.94"/>
+        <lane id=":576_7_0" index="0" allow="passenger" speed="6.15" length="4.40" shape="87.66,188.08 87.91,189.75 89.50,191.94"/>
     </edge>
     <edge id=":576_4" function="internal">
-        <lane id=":576_4_0" index="0" allow="passenger" speed="13.89" length="20.23" shape="71.55,182.24 74.50,187.05 78.06,189.14 82.31,190.78 87.28,194.25"/>
-        <lane id=":576_4_1" index="1" allow="passenger" speed="13.89" length="20.23" shape="71.55,182.24 74.15,187.40 76.96,190.29 80.45,192.74 85.07,196.56"/>
+        <lane id=":576_4_0" index="0" allow="passenger" speed="13.89" length="20.12" shape="71.55,182.24 74.47,186.73 78.30,189.11 82.69,191.06 87.28,194.25"/>
+        <lane id=":576_4_1" index="1" allow="passenger" speed="13.89" length="20.12" shape="71.55,182.24 74.08,186.97 77.18,190.18 80.84,192.99 85.07,196.56"/>
     </edge>
     <edge id=":576_6" function="internal">
         <lane id=":576_6_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="71.55,182.24 71.23,183.64 70.63,184.30 69.74,184.22 68.56,183.38"/>
@@ -74,7 +74,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":611_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="-1.49,0.57 -1.18,-0.83 -0.57,-1.49 0.32,-1.41 1.49,-0.57"/>
     </edge>
     <edge id=":611_w0" function="walkingarea">
-        <lane id=":611_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="2.99,-1.15 4.86,-1.86 -10.83,4.15 -8.96,3.44"/>
+        <lane id=":611_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="4.86,-1.86 -10.83,4.15 -11.55,2.28 4.14,-3.73"/>
     </edge>
 
     <edge id="-612" from="611" to="576" priority="-1">
@@ -118,7 +118,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":576_7_0" type="internal" x="87.43" y="188.32" incLanes=":576_0_0" intLanes=":576_c0_0 :576_c1_0"/>
+    <junction id=":576_7_0" type="internal" x="87.66" y="188.08" incLanes=":576_0_0" intLanes=":576_c0_0 :576_c1_0"/>
 
     <connection from="-612" to="608" fromLane="1" toLane="2" via=":576_4_0" dir="s" state="m"/>
     <connection from="-612" to="608" fromLane="1" toLane="3" via=":576_4_1" dir="s" state="m"/>
