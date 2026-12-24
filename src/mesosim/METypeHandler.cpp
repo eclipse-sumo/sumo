@@ -23,7 +23,7 @@
 
 #include <string>
 #include "METypeHandler.h"
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <microsim/MSNet.h>
 #include <mesosim/MESegment.h>
@@ -35,8 +35,7 @@
 METypeHandler::METypeHandler(const std::string& file, MSNet& net) :
     SUMOSAXHandler(file),
     myNet(net),
-    myHaveSeenMesoEdgeType(false)
-{
+    myHaveSeenMesoEdgeType(false) {
 }
 
 
@@ -45,7 +44,7 @@ METypeHandler::~METypeHandler() {}
 
 void
 METypeHandler::myStartElement(int element,
-                          const SUMOSAXAttributes& attrs) {
+                              const SUMOSAXAttributes& attrs) {
     try {
         switch (element) {
             case SUMO_TAG_TYPE: {

@@ -17,6 +17,7 @@
 ///
 // A class for visualizing and editing WalkingAreas
 /****************************************************************************/
+#include <config.h>
 
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>

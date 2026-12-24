@@ -23,7 +23,7 @@ SET(mesosim_STAT_SRCS
 add_library(mesosim STATIC ${mesosim_STAT_SRCS})
 set_property(TARGET mesosim PROPERTY PROJECT_LABEL "z_mesosim")
 target_link_libraries(mesosim PUBLIC microsim microsim_devices microsim_output microsim_traffic_lights microsim_transportables
-                      microsim_trigger utils_common utils_distribution utils_geom utils_iodevices utils_options utils_sysframe
+                      microsim_trigger utils_common utils_distribution utils_geom utils_options utils_sysframe
                       utils_vehicle utils_xml)
 
 

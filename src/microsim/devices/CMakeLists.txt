@@ -69,5 +69,5 @@ add_library(microsim_devices STATIC ${microsim_devices_STAT_SRCS})
 set_property(TARGET microsim_devices PROPERTY PROJECT_LABEL "z_microsim_devices")
 target_link_libraries(microsim_devices PUBLIC foreign_routingkit mesosim microsim microsim_lcmodels microsim_output
                       microsim_traffic_lights microsim_transportables microsim_trigger utils_common utils_emissions
-                      utils_geom utils_iodevices utils_options utils_shapes utils_sysframe utils_traction_wire
+                      utils_geom utils_options utils_shapes utils_sysframe utils_traction_wire
                       utils_vehicle utils_xml)
