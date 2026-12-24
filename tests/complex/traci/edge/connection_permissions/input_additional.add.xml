@@ -1,0 +1,7 @@
+<additional>
+    <rerouter id="closure" edges="start" probability="0">
+        <interval begin="5" end="10">
+            <closingLaneReroute id="short_0" disallow="bus"/>
+        </interval>
+    </rerouter>
+</additional>

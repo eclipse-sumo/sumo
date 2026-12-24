@@ -50,11 +50,11 @@ public:
         IntermodalEdge<E, L, N, V>(line + ":" + id, numericalID, exitStop->getEdge(), line, length),
         myEntryStop(entryStop), myExitStop(exitStop), myPattern(pattern) { }
 
-    bool includeInRoute(bool /* allEdges */) const {
+    bool includeInRoute(bool /* allEdges */) const override {
         return true;
     }
 
-    bool prohibits(const IntermodalTrip<E, N, V>* const trip) const {
+    bool prohibits(const IntermodalTrip<E, N, V>* const trip) const override {
         return (trip->modeSet & SVC_BUS) == 0;
     }
 
@@ -100,7 +100,7 @@ public:
         }
     }
 
-    double getTravelTime(const IntermodalTrip<E, N, V>* const /* trip */, double time) const {
+    double getTravelTime(const IntermodalTrip<E, N, V>* const /* trip */, double time) const override {
         SUMOTime minArrival = SUMOTime_MAX;
         const SUMOTime step = TIME2STEPS(time);
         for (typename std::multimap<SUMOTime, Schedule>::const_iterator it = mySchedules.begin(); it != mySchedules.end(); ++it) {
@@ -130,7 +130,7 @@ public:
         }
     }
 
-    double getIntended(const double time, std::string& intended) const {
+    double getIntended(const double time, std::string& intended) const override {
         /// @note: duplicates some code of getTravelTime()
         SUMOTime minArrival = SUMOTime_MAX;
         double bestDepartTime = std::numeric_limits<double>::max();

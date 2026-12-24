@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" code="Track &amp; Co" mainDir="up">
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"/>
+          <trackEnd id="te1" pos="3000" absPos="3000"/>
+          <crossSections>
+            <crossSection id="cs1" pos="500" absPos="500" ocpRef="ocp-A"/>
+          </crossSections>
+        </trackTopology>
+        <trackElements>
+          <bridges>
+            <brigde id="br1" name="UG SKOGSVEI &amp; BEKK" pos="1000" absPos="1000">
+              <crossedElements>
+                <crossedElement type="river" name="Bekk &amp; &quot;Bach&quot;"/>
+              </crossedElements>
+            </brigde>
+          </bridges>
+          <levelCrossings>
+            <levelCrossing id="lc1" name="Crossing &lt;north&gt; &amp; south" pos="2000" absPos="2000" protection="true"/>
+          </levelCrossings>
+        </trackElements>
+        <ocsElements>
+          <signals>
+            <signal id="sig1" type="main" dir="up" pos="1500" absPos="1500" name="S &amp; 1" description="a &quot;quoted&quot; &lt;signal&gt;"/>
+          </signals>
+        </ocsElements>
+      </track>
+    </tracks>
+    <operationControlPoints>
+      <ocp id="ocp-A" code="A&amp;B" name="Aachen &amp; Berlin">
+        <propOperational operationalType="station"/>
+      </ocp>
+    </operationControlPoints>
+  </infrastructure>
+</railml>

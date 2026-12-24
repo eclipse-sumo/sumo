@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-22 10:59:49.932512 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0793-59c48a1afca
+<configuration>
+    <output-basename value="crossing"/>
+    <road-length value="40.0"/>
+    <no-geo value="True"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="rail" from="railBegin" to="railEnd" shape="0,0 80,0 150,0 220,0 300,0" type="None" routingType="4" distance="0.0" length="300.0">
+        <split id="wide" pos="80.0" type="rail_crossing"/>
+        <split id="default" pos="150.0" type="rail_crossing"/>
+        <split id="merged_speed_speedDown" pos="220.0" type="rail_crossing" speed="20.00"/>
+    </edge>
+    <edge id="-rail" from="railEnd" to="railBegin" shape="300,0 220,0 150,0 80,0 0,0" type="None" routingType="0" distance="-300.0" length="300.0">
+        <split id="merged_speed_speedDown" pos="80.0" type="rail_crossing" speed="15.00"/>
+        <split id="default" pos="150.0" type="rail_crossing" speed="15.00"/>
+        <split id="wide" pos="220.0" type="rail_crossing" speed="15.00"/>
+    </edge>
+    <edge id="wide_roadA" from="wide" to="wide_sideA" allow="passenger" spreadType="right" width="5.0"/>
+    <edge id="-wide_roadA" from="wide_sideA" to="wide" allow="passenger" spreadType="right" width="5.0"/>
+    <edge id="wide_roadB" from="wide" to="wide_sideB" allow="passenger" spreadType="right" width="5.0"/>
+    <edge id="-wide_roadB" from="wide_sideB" to="wide" allow="passenger" spreadType="right" width="5.0"/>
+    <edge id="default_roadA" from="default" to="default_sideA" allow="passenger" spreadType="right"/>
+    <edge id="-default_roadA" from="default_sideA" to="default" allow="passenger" spreadType="right"/>
+    <edge id="default_roadB" from="default" to="default_sideB" allow="passenger" spreadType="right"/>
+    <edge id="-default_roadB" from="default_sideB" to="default" allow="passenger" spreadType="right"/>
+    <edge id="merged_speed_speedDown_roadA" from="merged_speed_speedDown" to="merged_sideA" allow="passenger" spreadType="right" width="3.5"/>
+    <edge id="-merged_speed_speedDown_roadA" from="merged_sideA" to="merged_speed_speedDown" allow="passenger" spreadType="right" width="3.5"/>
+    <edge id="merged_speed_speedDown_roadB" from="merged_speed_speedDown" to="merged_sideB" allow="passenger" spreadType="right" width="3.5"/>
+    <edge id="-merged_speed_speedDown_roadB" from="merged_sideB" to="merged_speed_speedDown" allow="passenger" spreadType="right" width="3.5"/>
+</edges>
