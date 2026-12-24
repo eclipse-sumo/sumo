@@ -1,0 +1,44 @@
+
+Run dispatcher
+New reservations: ['0', '1', '2', '3', '4']
+Pending reservations: []
+Solve DARP with exhaustive_search
+Solve ILP
+Dispatch: taxiB_4y_4z_0y_1y_0z_1z
+
+Run dispatcher
+Pending reservations: ['2', '3']
+Solve DARP with exhaustive_search
+Solve ILP
+Dispatch: taxiB_4z_0y_1y_0z_1z
+
+Run dispatcher
+Pending reservations: ['2', '3']
+Solve DARP with exhaustive_search
+Solve ILP
+Dispatch: taxiA_2y_2z
+
+Run dispatcher
+Pending reservations: ['3']
+Solve DARP with exhaustive_search
+Solve ILP
+
+Run dispatcher
+Pending reservations: ['3']
+Solve DARP with exhaustive_search
+
+Run dispatcher
+Pending reservations: ['3']
+Solve DARP with exhaustive_search
+
+Run dispatcher
+Pending reservations: ['3']
+Solve DARP with exhaustive_search
+
+Run dispatcher
+Pending reservations: ['3']
+Solve DARP with exhaustive_search
+
+Exact solution found.
+Unfinished reservations at simulation end: ['3']
+DRT simulation ended

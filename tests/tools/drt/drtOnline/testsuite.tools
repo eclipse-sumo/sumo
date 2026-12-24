@@ -15,3 +15,6 @@ customized_times
 
 # test time out to process a reservation
 max_processing
+
+# keep late reservations available and report requests beyond the horizon
+no_rejection
