@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="tr" mainDir="up">
+        <states>
+          <state disabled="true">
+            <from pos="220"/>
+            <to pos="250"/>
+          </state>
+        </states>
+        <trackTopology>
+          <trackBegin id="begin" pos="100" absPos="100"/>
+          <trackEnd id="end" pos="400" absPos="400"/>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="speed" pos="200" dir="up" vMax="40"/>
+          </speedChanges>
+        </trackElements>
+      </track>
+      <track id="reverse" mainDir="down">
+        <trackTopology>
+          <trackBegin id="rbegin" pos="0" absPos="0"/>
+          <trackEnd id="rend" pos="100" absPos="100"/>
+        </trackTopology>
+      </track>
+      <track id="inactive">
+        <states><state disabled="true"/></states>
+        <trackTopology>
+          <trackBegin id="ibegin" pos="0" absPos="0"/>
+          <trackEnd id="iend" pos="100" absPos="100"/>
+        </trackTopology>
+      </track>
+    </tracks>
+    <operationControlPoints>
+      <ocp id="ocp&amp;1" name="Station &amp; One">
+        <propEquipment>
+          <trackRef ref="tr"/>
+          <trackRef ref="tr"/>
+          <trackRef ref="reverse"/>
+          <trackRef ref="inactive"/>
+          <trackRef ref="missing"/>
+        </propEquipment>
+      </ocp>
+      <ocp id="second">
+        <propEquipment><trackRef ref="reverse"/></propEquipment>
+      </ocp>
+      <ocp id="empty"><propEquipment><trackRef ref="missing"/></propEquipment></ocp>
+      <ocp id="noEquipment"/>
+    </operationControlPoints>
+  </infrastructure>
+</railml>

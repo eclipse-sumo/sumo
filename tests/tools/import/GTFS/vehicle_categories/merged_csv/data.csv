@@ -1,0 +1,4 @@
+trip_id;route_id;route_short_name;route_type;stop_id;stop_name;stop_lat;stop_lon;stop_sequence;fare_zone;fare_token;start_char;trip_headsign;arrival_time;departure_time;vehicle_category_id;vehicle_category_name;seating_capacity;standing_capacity
+132;147;418;3;120010034202;Braunschweig Rathaus;52.26519;10.525524;0.0;;;;Westpark;18900;18900;bus_articulated;Articulated Bus;50;100
+132;147;418;3;120010032201;Braunschweig Packhof;52.26541;10.521949;1.0;;;;Westpark;18960;18960;bus_articulated;Articulated Bus;50;100
+132;147;418;3;120010031501;Braunschweig Hintern Bruedern;52.265493;10.517161;2.0;;;;Westpark;19020;19020;bus_articulated;Articulated Bus;50;100

@@ -31,3 +31,4 @@ set(activitygen_city_STAT_SRCS
 
 add_library(activitygen_city STATIC ${activitygen_city_STAT_SRCS})
 set_property(TARGET activitygen_city PROPERTY PROJECT_LABEL "z_activitygen_city")
+target_link_libraries(activitygen_city PUBLIC router utils_common utils_options utils_geom)

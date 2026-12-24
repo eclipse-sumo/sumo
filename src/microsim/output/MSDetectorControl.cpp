@@ -122,7 +122,7 @@ MSDetectorControl::updateDetectors(const SUMOTime step) {
             j.second->detectorUpdate(step);
         }
     }
-    for (auto item : myMeanData) {
+    for (const auto& item : myMeanData) {
         for (MSMeanData* md : item.second) {
             md->detectorUpdate(step);
         }

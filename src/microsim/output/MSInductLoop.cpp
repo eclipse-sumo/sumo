@@ -49,7 +49,7 @@
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/StringTokenizer.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 
 #define HAS_NOT_LEFT_DETECTOR -1
@@ -123,6 +123,16 @@ MSInductLoop::notifyEnter(SUMOTrafficObject& veh, Notification reason, const MSL
         MEVehicle* mesoveh = dynamic_cast<MEVehicle*>(&veh);
         assert(mesoveh != nullptr);
         const MESegment* seg = mesoveh->getSegment();
+        if (MSGlobals::gMesoInterpolatePos) {
+            if (seg != nullptr && seg == mySegment && mesoveh->getQueIndex() >= 0
+                    && (seg->numQueues() == 1 || mesoveh->getQueIndex() == myLane->getIndex())) {
+                myMesoPositionSamples.emplace(mesoveh, MesoPositionSample{
+                    myPosition - mySegmentPos, mesoveh->getLastEntryTimeSeconds()
+                });
+                return true;
+            }
+            return false;
+        }
         if (seg != nullptr && (seg->numQueues() == 1 || mesoveh->getQueIndex() == myLane->getIndex())) {
             const SUMOTime onSegTime = mesoveh->getEventTime() - mesoveh->getLastEntryTime();
             // extrapolate movement
@@ -227,6 +237,34 @@ MSInductLoop::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder
     if (veh.isPerson() && myDetectPersons != (int)PersonMode::NONE) {
         const int lastDir = lastPos < 0 ? MSPModel::BACKWARD : MSPModel::FORWARD;
         notifyMovePerson(dynamic_cast<MSTransportable*>(&veh), lastDir, lastPos);
+    }
+    if (MSGlobals::gUseMesoSim && MSGlobals::gMesoInterpolatePos && !veh.isPerson()) {
+        const MEVehicle& mesoveh = static_cast<const MEVehicle&>(veh);
+        const MESegment* const segment = mesoveh.getSegment();
+        if (segment != nullptr && segment == mySegment
+                && reason <= MSMoveReminder::NOTIFICATION_SEGMENT
+                && (segment->numQueues() == 1 || mesoveh.getQueIndex() == myLane->getIndex())
+                && vehicleApplies(veh)) {
+            myEnteredVehicleNumber++;
+        }
+        const auto it = myMesoPositionSamples.find(&mesoveh);
+        if (it == myMesoPositionSamples.end()) {
+            return false;
+        }
+        const bool reachedSegmentEnd = reason <= MSMoveReminder::NOTIFICATION_SEGMENT;
+        const double time = reachedSegmentEnd ? STEPS2TIME(mesoveh.getEventTime()) : SIMTIME;
+        bool covering = it->second.position >= myPosition;
+        if (segment == mySegment && mesoveh.getQueIndex() >= 0) {
+            const double position = reachedSegmentEnd ? (segment->getIndex() + 1) * segment->getLength()
+                                    : mesoveh.getPositionOnLane();
+            covering = sampleMesoPosition(mesoveh, it->second, position, time) && it->second.position >= myPosition;
+        }
+        if (covering) {
+            // The vehicle leaves this detector when its front clears the segment.
+            myMesoSampleLeaveTime = MAX2(myMesoSampleLeaveTime, time);
+        }
+        myMesoPositionSamples.erase(it);
+        return false;
     }
     if (MSGlobals::gUseMesoSim && reason <= MSMoveReminder::NOTIFICATION_SEGMENT && vehicleApplies(veh)) {
         MEVehicle* mesoveh = dynamic_cast<MEVehicle*>(&veh);
@@ -334,11 +372,34 @@ MSInductLoop::getTimeSinceLastDetection() const {
 }
 
 
+double
+MSInductLoop::getDisplayTimeSinceLastDetection() const {
+    if (mySegment != nullptr && MSGlobals::gMesoInterpolatePos) {
+        return myMesoDisplayGap.load(std::memory_order_relaxed);
+    }
+    return getTimeSinceLastDetection();
+}
+
+
 void
 MSInductLoop::saveState(OutputDevice& out) const {
     out.openTag(SUMO_TAG_INDUCTION_LOOP);
     out.writeAttr(SUMO_ATTR_ID, getID());
-    out.writeAttr(SUMO_ATTR_TIME, myLastLeaveTime);
+    const bool interpolate = mySegment != nullptr && MSGlobals::gMesoInterpolatePos;
+    out.writeAttr(SUMO_ATTR_TIME, interpolate ? myMesoSampleLeaveTime : myLastLeaveTime);
+    if (interpolate) {
+        std::map<std::string, MesoPositionSample> sorted;
+        for (const auto& item : myMesoPositionSamples) {
+            sorted.emplace(item.first->getID(), item.second);
+        }
+        std::vector<std::string> state;
+        for (const auto& item : sorted) {
+            state.push_back(item.first);
+            state.push_back(toString(item.second.position, 12));
+            state.push_back(toString(item.second.time, 12));
+        }
+        out.writeAttr(SUMO_ATTR_STATE, toString(state));
+    }
     if (mySegment != nullptr) {
         out.writeAttr(SUMO_ATTR_NEXT, getTimes(myNextMesoLeaveTimes, SIMSTEP));
         out.writeAttr(SUMO_ATTR_LAST, getTimes(myLastMesoLeaveTimes, SIMSTEP));
@@ -361,6 +422,19 @@ MSInductLoop::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
             myLastMesoLeaveTimes.push(StringUtils::toLong(t) - offset);
         }
         mySegment->setLastHeadway(StringUtils::toLong(attrs.getString(SUMO_ATTR_HEADWAY)));
+        if (MSGlobals::gMesoInterpolatePos) {
+            myMesoSampleLeaveTime = myLastLeaveTime;
+            StringTokenizer state(attrs.getStringSecure(SUMO_ATTR_STATE, ""));
+            MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+            while (state.hasNext()) {
+                MEVehicle* const vehicle = static_cast<MEVehicle*>(vc.getVehicle(state.next()));
+                const double position = StringUtils::toDouble(state.next());
+                const double time = StringUtils::toDouble(state.next()) - STEPS2TIME(offset);
+                if (vehicle != nullptr && vehicle->getSegment() == mySegment) {
+                    myMesoPositionSamples.emplace(vehicle, MesoPositionSample{position, time});
+                }
+            }
+        }
     }
 }
 
@@ -446,6 +520,15 @@ MSInductLoop::getLastDetectionTime() const {
         return MSNet::getInstance()->getCurrentTimeStep();
     }
     const SUMOTime now = SIMSTEP;
+    if (MSGlobals::gUseMesoSim && MSGlobals::gMesoInterpolatePos) {
+        sampleMesoVehicles(now);
+        for (const auto& entry : myMesoPositionSamples) {
+            if (entry.second.position >= myPosition) {
+                return now;
+            }
+        }
+        return TIME2STEPS(myMesoSampleLeaveTime);
+    }
     if (MSGlobals::gUseMesoSim
             && !myNextMesoLeaveTimes.empty()
             && myNextMesoLeaveTimes.top() < now) {
@@ -568,8 +651,50 @@ MSInductLoop::writeXMLOutput(OutputDevice& dev, SUMOTime startTime, SUMOTime sto
 }
 
 
+bool
+MSInductLoop::sampleMesoPosition(const MEVehicle& vehicle, MesoPositionSample& sample, double position, double time) const {
+    const double clearPosition = myEndPosition + vehicle.getLength();
+    if (position > clearPosition) {
+        double clearTime = time;
+        if (sample.position <= clearPosition) {
+            const double fraction = (clearPosition - sample.position) / (position - sample.position);
+            clearTime = sample.time + fraction * MAX2(0., time - sample.time);
+        }
+        myMesoSampleLeaveTime = MAX2(myMesoSampleLeaveTime, clearTime);
+        return false;
+    }
+    sample.position = MAX2(sample.position, position);
+    sample.time = MAX2(sample.time, time);
+    return true;
+}
+
+
 void
-MSInductLoop::detectorUpdate(const SUMOTime /* step */) {
+MSInductLoop::sampleMesoVehicles(SUMOTime now) const {
+    if (myLastMesoSampleStep == now) {
+        return;
+    }
+    myLastMesoSampleStep = now;
+    for (auto it = myMesoPositionSamples.begin(); it != myMesoPositionSamples.end();) {
+        const MEVehicle& vehicle = *it->first;
+        const double position = vehicle.getPositionOnLane();
+        if (sampleMesoPosition(vehicle, it->second, position, STEPS2TIME(now))) {
+            ++it;
+        } else {
+            it = myMesoPositionSamples.erase(it);
+        }
+    }
+}
+
+
+void
+MSInductLoop::detectorUpdate(const SUMOTime step) {
+    if (MSGlobals::gUseMesoSim && MSGlobals::gMesoInterpolatePos) {
+        sampleMesoVehicles(step);
+        if (myNeedLock) {
+            myMesoDisplayGap.store(getTimeSinceLastDetection(), std::memory_order_relaxed);
+        }
+    }
     if (myDetectPersons == (int)PersonMode::NONE) {
         return;
     }
@@ -651,6 +776,10 @@ MSInductLoop::clearState(SUMOTime time) {
     myVehiclesOnDet.clear();
     myNextMesoLeaveTimes = TimeQueue();
     myLastMesoLeaveTimes = TimeQueue();
+    myMesoPositionSamples.clear();
+    myLastMesoSampleStep = SUMOTime_MIN;
+    myMesoSampleLeaveTime = STEPS2TIME(time);
+    myMesoDisplayGap.store(0., std::memory_order_relaxed);
 }
 
 /****************************************************************************/

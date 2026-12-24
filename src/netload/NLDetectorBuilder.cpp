@@ -526,7 +526,7 @@ NLDetectorBuilder::createEdgeLaneMeanData(const std::string& id, SUMOTime freque
     checkStepLengthMultiple(begin, " for meandata dump '" + id + "'");
     std::vector<MeanDataType> types;
     if (type == SUMOXMLDefinitions::MeanDataTypes.getString(MeanDataType::DEFAULT)) {
-        const SumoXMLAttrMask attrs = OutputDevice::parseWrittenAttributes(StringTokenizer(writeAttributes).getVector(), "meandata '" + id + "'");
+        const SumoXMLAttrMask attrs = SUMOXMLDefinitions::parseWrittenAttributes(StringTokenizer(writeAttributes).getVector(), "meandata '" + id + "'");
         if (attrs.none()) {
             types.push_back(MeanDataType::TRAFFIC);
         } else {

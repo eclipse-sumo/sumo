@@ -27,7 +27,7 @@
 #include <microsim/MSVehicleControl.h>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "MSMeanData_Emissions.h"
 #include <utils/emissions/PollutantsInterface.h>
 

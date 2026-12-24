@@ -31,7 +31,7 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/settings/GUISettingsHandler.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 
 #include "GUISUMOAbstractView.h"
 #include "GUIDialog_EditViewport.h"

@@ -20,3 +20,5 @@ findRoute
 
 # Verify periodic CSV output and sparse detector metrics
 detector_output_streaming
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode

@@ -29,7 +29,7 @@
 #include <microsim/MSRoute.h>
 #include <microsim/MSVehicle.h>
 #include <utils/common/ToString.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <mesosim/MELoop.h>
 #include <mesosim/MESegment.h>
 #include "MSRouteProbe.h"

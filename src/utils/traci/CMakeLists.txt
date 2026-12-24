@@ -5,6 +5,7 @@ set(utils_traci_STAT_SRCS
 
 add_library(utils_traci STATIC ${utils_traci_STAT_SRCS})
 set_property(TARGET utils_traci PROPERTY PROJECT_LABEL "z_utils_traci")
+target_link_libraries(utils_traci PUBLIC foreign_tcpip)
 
 if (SUMO_UTILS)
     add_library(traciclient SHARED ${utils_traci_STAT_SRCS})
