@@ -373,6 +373,7 @@ MSVehicle::Influencer::Influencer() :
     myGapControlState(nullptr),
     myOriginalSpeed(-1),
     myLatDist(0),
+    myLatDistFromLaneChange(false),
     mySpeedAdaptationStarted(true),
     myConsiderSafeVelocity(true),
     myConsiderSpeedLimit(true),
@@ -443,6 +444,34 @@ MSVehicle::Influencer::adaptLaneTimeLine(int indexShift) {
 void
 MSVehicle::Influencer::setSublaneChange(double latDist) {
     myLatDist = latDist;
+    myLatDistFromLaneChange = false;
+}
+
+
+void
+MSVehicle::Influencer::continueSublaneChange(double latDist) {
+    if (fabs(latDist) < NUMERICAL_EPS) {
+        myLatDist = 0.;
+        myLatDistFromLaneChange = false;
+    } else {
+        if (myLatDist == 0.) {
+            myLatDistFromLaneChange = true;
+        }
+        myLatDist = latDist;
+    }
+}
+
+
+void
+MSVehicle::Influencer::reduceLaneChangeLatDist(double movedLatDist) {
+    if (myLatDistFromLaneChange && myLatDist != 0. && myLatDist * movedLatDist > 0.) {
+        if (fabs(movedLatDist) >= fabs(myLatDist) - NUMERICAL_EPS) {
+            myLatDist = 0.;
+            myLatDistFromLaneChange = false;
+        } else {
+            myLatDist -= movedLatDist;
+        }
+    }
 }
 
 int
@@ -712,6 +741,7 @@ MSVehicle::Influencer::influenceChangeDecision(const SUMOTime currentTime, const
     if ((state & LCA_WANTS_LANECHANGE_OR_STAY) != 0) {
         // flags for the current reason
         LaneChangeMode mode = LC_NEVER;
+        bool isSublane = false;
         if ((state & LCA_TRACI) != 0 && myLatDist != 0) {
             // security checks
             if ((myTraciLaneChangePriority == LCP_ALWAYS)
@@ -730,6 +760,7 @@ MSVehicle::Influencer::influenceChangeDecision(const SUMOTime currentTime, const
             mode = myRightDriveLC;
         } else if ((state & LCA_SUBLANE) != 0) {
             mode = mySublaneLC;
+            isSublane = true;
         } else if ((state & LCA_TRACI) != 0) {
             mode = LC_NEVER;
         } else {
@@ -744,6 +775,10 @@ MSVehicle::Influencer::influenceChangeDecision(const SUMOTime currentTime, const
                 state &= ~LCA_CHANGE_REASONS | LCA_TRACI;
             }
         } else if (mode == LC_NOCONFLICT && changeRequest != REQUEST_NONE) {
+            if (isSublane && changeRequest == REQUEST_HOLD && (state & LCA_WANTS_LANECHANGE) != 0) {
+                // sublane alignment within the held lane does not conflict with REQUEST_HOLD
+                return state;
+            }
             if (
                 ((state & LCA_LEFT) != 0 && changeRequest != REQUEST_LEFT) ||
                 ((state & LCA_RIGHT) != 0 && changeRequest != REQUEST_RIGHT) ||

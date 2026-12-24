@@ -8,7 +8,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', -2.3628522372338914), ('r1.0', 25.192665661429057)]
   leftFollowers:
-  [('l0.0', 0.08090834117028756)]
+  [('l0.0', 1.2585869207037592)]
   leftLeaders:
   [('l0.1', -3.7208081589313196), ('l1.0', 25.417226821277293)]
   rightFollowers (only blocking):
@@ -16,7 +16,7 @@ Neigh infos for ego:
   rightLeaders (only blocking):
   [('r0.1', -2.3628522372338914)]
   leftFollowers (only blocking):
-  [('l0.0', 0.08090834117028756)]
+  [('l0.0', 1.2585869207037592)]
   leftLeaders (only blocking):
   [('l0.1', -3.7208081589313196)]
 step 3.0
@@ -26,7 +26,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', -1.8616628393996493), ('r1.0', 24.503598213125954)]
   leftFollowers:
-  [('l0.0', 1.264037448237648)]
+  [('l0.0', 3.619394607304592)]
   leftLeaders:
   [('l0.1', -3.8537329464452306), ('l1.0', 24.528226533508864)]
   rightFollowers (only blocking):
@@ -34,7 +34,7 @@ Neigh infos for ego:
   rightLeaders (only blocking):
   [('r0.1', -1.8616628393996493)]
   leftFollowers (only blocking):
-  [('l0.0', 1.264037448237648)]
+  []
   leftLeaders (only blocking):
   [('l0.1', -3.8537329464452306)]
 step 4.0
@@ -44,7 +44,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', -0.5137853450840346)]
   leftFollowers:
-  [('l0.0', 2.210466693923806)]
+  [('l0.0', 5.743502432524222)]
   leftLeaders:
   [('l0.1', -3.8083109374623696)]
   rightFollowers (only blocking):
@@ -52,7 +52,7 @@ Neigh infos for ego:
   rightLeaders (only blocking):
   [('r0.1', -0.5137853450840346)]
   leftFollowers (only blocking):
-  [('l0.0', 2.210466693923806)]
+  []
   leftLeaders (only blocking):
   [('l0.1', -3.8083109374623696)]
 step 5.0
@@ -62,7 +62,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', 1.1156268382677794), ('r1.0', 25.305846171011225)]
   leftFollowers:
-  [('l0.0', 3.5405784000642555)]
+  [('l0.0', 8.251292718198144)]
   leftLeaders:
   [('l0.1', -4.069618908688419), ('l1.0', 24.274854186223827)]
   rightFollowers (only blocking):
@@ -70,7 +70,7 @@ Neigh infos for ego:
   rightLeaders (only blocking):
   [('r0.1', 1.1156268382677794)]
   leftFollowers (only blocking):
-  [('l0.0', 3.5405784000642555)]
+  []
   leftLeaders (only blocking):
   [('l0.1', -4.069618908688419)]
 step 6.0
@@ -80,7 +80,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', 2.9685578133305484), ('r1.0', 26.2814910758054)]
   leftFollowers:
-  [('l0.0', 4.912297049839978)]
+  [('l0.0', 10.80068994750734)]
   leftLeaders:
   [('l0.1', -3.828006176115011), ('l1.0', 25.64764979567845)]
   rightFollowers (only blocking):
@@ -88,7 +88,7 @@ Neigh infos for ego:
   rightLeaders (only blocking):
   [('r0.1', 2.9685578133305484)]
   leftFollowers (only blocking):
-  [('l0.0', 4.912297049839978)]
+  []
   leftLeaders (only blocking):
   [('l0.1', -3.828006176115011)]
 step 7.0
@@ -98,7 +98,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', 3.3155600105831375), ('r1.0', 25.65893191577402)]
   leftFollowers:
-  [('l0.0', 6.595741629367694)]
+  [('l0.0', 13.661813106568523)]
   leftLeaders:
   [('l0.1', -3.8436684598121733), ('l1.0', 25.865487872236415)]
   rightFollowers (only blocking):
@@ -106,7 +106,7 @@ Neigh infos for ego:
   rightLeaders (only blocking):
   [('r0.1', 3.3155600105831375)]
   leftFollowers (only blocking):
-  [('l0.0', 6.595741629367694)]
+  []
   leftLeaders (only blocking):
   [('l0.1', -3.8436684598121733)]
 step 8.0
@@ -116,7 +116,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', 0.19970195007510227), ('r1.0', 22.30339330667165)]
   leftFollowers:
-  [('l0.0', 9.181896359510716)]
+  [('l0.0', 16.88770841252338)]
   leftLeaders:
   [('l0.1', -6.223633689787235), ('l1.0', 22.917838145205756)]
   rightFollowers (only blocking):
@@ -135,7 +135,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', -2.1589421658469377), ('r1.0', 19.33514926088789)]
   leftFollowers:
-  [('l0.0', 11.37051787507906), ('l0.1', -6.716938532258389)]
+  [('l0.0', 19.076329928091724), ('l0.1', -6.716938532258389)]
   leftLeaders:
   [('l1.0', 19.577941538298504), ('l1.1', 31.743477327211764)]
   rightFollowers (only blocking):
@@ -153,7 +153,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r0.1', -4.9951764506883904), ('r1.0', 15.42215176934937)]
   leftFollowers:
-  [('l0.0', 14.199147856895806), ('l0.1', -3.068104907591831)]
+  [('l0.0', 21.90495990990847), ('l0.1', -3.068104907591831)]
   leftLeaders:
   [('l1.0', 15.72423829399142), ('l1.1', 27.72986832938716)]
   rightFollowers (only blocking):
@@ -171,7 +171,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r1.0', 12.396461938162346), ('r1.1', 18.930520505522367)]
   leftFollowers:
-  [('l0.0', 17.269101426686156), ('l0.1', 0.5928348090928068)]
+  [('l0.0', 24.97491347969882), ('l0.1', 0.5928348090928068)]
   leftLeaders:
   [('l1.0', 12.473667902782552), ('l1.1', 25.334591978815382)]
   rightFollowers (only blocking):
@@ -189,7 +189,7 @@ Neigh infos for ego:
   rightLeaders:
   [('r1.0', 8.977574484825155), ('r1.1', 16.308861706961878)]
   leftFollowers:
-  [('l0.0', 20.68168729679006), ('l0.1', 3.5176918384088225)]
+  [('l0.0', 28.387499349802724), ('l0.1', 3.5176918384088225)]
   leftLeaders:
   [('l1.0', 8.744964888325896), ('l1.1', 22.22039167527761)]
   rightFollowers (only blocking):
@@ -203,15 +203,15 @@ Neigh infos for ego:
 step 13.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', -1.0155206769658207)]
+  [('r0.1', -0.1559895644867737)]
   rightLeaders:
   [('r1.0', 6.229667065837447), ('r1.1', 13.454692603903808)]
   leftFollowers:
-  [('l0.0', 23.8358527555596), ('l0.1', 6.541868013739588)]
+  [('l0.0', 31.541664808572264), ('l0.1', 6.541868013739588)]
   leftLeaders:
   [('l1.0', 5.575301636531947), ('l1.1', 18.638660020786332)]
   rightFollowers (only blocking):
-  [('r0.1', -1.0155206769658207)]
+  [('r0.1', -0.1559895644867737)]
   rightLeaders (only blocking):
   [('r1.0', 6.229667065837447), ('r1.1', 13.454692603903808)]
   leftFollowers (only blocking):
@@ -222,15 +222,15 @@ step 14.0
 vehicle changes after ego
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 2.2380714993244055)]
+  [('r0.1', 3.4214640671319643)]
   rightLeaders:
   [('r1.0', 3.129317746067443), ('r1.1', 10.347166415283453)]
   leftFollowers:
-  [('l0.0', 27.81856198608594), ('l0.1', 10.011350970633316)]
+  [('l0.0', 35.5243740390986), ('l0.1', 10.011350970633316)]
   leftLeaders:
   [('l1.0', 2.5819429464992254), ('l1.1', 15.466510949994444)]
   rightFollowers (only blocking):
-  [('r0.1', 2.2380714993244055)]
+  []
   rightLeaders (only blocking):
   [('r1.0', 3.129317746067443), ('r1.1', 10.347166415283453)]
   leftFollowers (only blocking):
@@ -240,11 +240,11 @@ Neigh infos for ego:
 step 15.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 5.734702069264813)]
+  [('r0.1', 6.918094637072386)]
   rightLeaders:
   [('r1.0', -0.8934517604615166), ('r1.1', 6.786505413549975)]
   leftFollowers:
-  [('l0.0', 31.281058704917285), ('l0.1', 12.982393498843507)]
+  [('l0.0', 38.98687075792995), ('l0.1', 12.982393498843507)]
   leftLeaders:
   [('l1.0', -1.3842062342995405), ('l1.1', 11.799186523599587)]
   rightFollowers (only blocking):
@@ -258,15 +258,15 @@ Neigh infos for ego:
 step 16.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 7.540860069050439)]
+  [('r0.0', 34.799287423527986), ('r0.1', 8.724252636858012)]
   rightLeaders:
   [('r1.0', -3.462236620584491), ('r1.1', 3.885457284919937)]
   leftFollowers:
-  [('l0.0', 34.1875009187646), ('l0.1', 15.60800224082169)]
+  [('l0.0', 41.89331297177726), ('l0.1', 15.60800224082169)]
   leftLeaders:
   [('l1.0', -3.844500182434899), ('l1.1', 9.904019859823421)]
   rightFollowers (only blocking):
-  [('r0.1', 7.540860069050439)]
+  []
   rightLeaders (only blocking):
   [('r1.0', -3.462236620584491), ('r1.1', 3.885457284919937)]
   leftFollowers (only blocking):
@@ -276,11 +276,11 @@ Neigh infos for ego:
 step 17.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 10.138200305838126)]
+  [('r0.0', 37.29765559242685), ('r0.1', 11.321592873645699)]
   rightLeaders:
   [('r1.0', -6.577235109012577), ('r1.1', 0.8304883399158882)]
   leftFollowers:
-  [('l0.0', 37.19435253200399), ('l0.1', 17.81148085731826)]
+  [('l0.0', 44.900164585016654), ('l0.1', 17.81148085731826)]
   leftLeaders:
   [('l1.0', -6.831788513625952), ('l1.1', 7.962182194760089)]
   rightFollowers (only blocking):
@@ -294,7 +294,7 @@ Neigh infos for ego:
 step 18.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 12.504728821376318), ('r1.0', -6.039121327130118)]
+  [('r0.1', 13.688121389183891), ('r1.0', -6.039121327130118)]
   rightLeaders:
   [('r1.1', -1.211074206219024)]
   leftFollowers:
@@ -312,7 +312,7 @@ Neigh infos for ego:
 step 19.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 15.232299211795436), ('r1.0', -3.4769998849164665)]
+  [('r0.1', 16.41569177960301), ('r1.0', -3.4769998849164665)]
   rightLeaders:
   [('r1.1', -4.134655923100155)]
   leftFollowers:
@@ -330,7 +330,7 @@ Neigh infos for ego:
 step 20.0
 Neigh infos for ego:
   rightFollowers:
-  [('r0.1', 17.973161364401676), ('r1.0', -0.0963685720050762)]
+  [('r0.1', 19.15655393220925), ('r1.0', -0.0963685720050762)]
   rightLeaders:
   [('r1.1', -7.117244269935384)]
   leftFollowers:

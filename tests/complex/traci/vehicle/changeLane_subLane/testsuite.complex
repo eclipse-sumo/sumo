@@ -24,3 +24,6 @@ changeCurrent
 
 # force changing to a lane that does not continue the route
 lane_deadend
+
+# restore lateral alignment after changeLaneRelative during hold duration (#12793)
+changeRelative_align
