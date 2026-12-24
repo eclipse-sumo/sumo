@@ -1,0 +1,8 @@
+-n net.net.xml
+-a input_additional.add.xml
+-r input_routes.rou.xml
+--person-device.rerouting.period 60
+--vehroutes=vehroutes.xml
+--vehroute-output.exit-times
+--vehroute-output.write-unfinished
+--end 340
