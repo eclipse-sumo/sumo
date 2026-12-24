@@ -25,7 +25,6 @@ from __future__ import absolute_import
 from __future__ import print_function
 import os
 import sys
-from lxml import etree
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(THIS_DIR, '..'))
 import sumolib  # noqa
@@ -42,6 +41,8 @@ try:
 except (NotImplementedError, ValueError) as e:
     print(e, file=sys.stderr)
     sys.exit(1)
+
+from lxml import etree  # noqa: E402
 
 doc = etree.parse(options.net)
 
