@@ -154,6 +154,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_CLEARMESSAGEWINDOW,                                     GUIApplicationWindow::onCmdClearMsgWindow),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_W_TOGGLEMESSAGEWINDOW,                GUIApplicationWindow::onCmdToggleMessageWindow),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_B_BREAKPOINT,                                    GUIApplicationWindow::onCmdBreakpoint),
+    FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_B_SAVEDATAELEMENTS,                   GUIApplicationWindow::onCmdBreakpoint),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_ALT_B_BREAKPOINT_EARLY,                          GUIApplicationWindow::onCmdBreakpointEarly),
     // Stats
     FXMAPFUNC(SEL_COMMAND,  MID_SHOWNETSTATS,       GUIApplicationWindow::onCmdShowStats),
@@ -491,12 +492,6 @@ GUIApplicationWindow::~GUIApplicationWindow() {
         GUIEvent* e = myEvents.top();
         myEvents.pop();
         delete e;
-    }
-    for (auto item : myHotkeyPress) {
-        delete item.second;
-    }
-    for (auto item : myHotkeyRelease) {
-        delete item.second;
     }
 }
 
@@ -2453,6 +2448,7 @@ GUIApplicationWindow::closeAllWindows() {
     }
     // delete the simulation
     myRunThread->deleteSim();
+    myHotkeys.clear();
     // reset the caption
     setTitle(MFXUtils::getTitleText("SUMO " VERSION_STRING));
     // clear decals and release GPU textures
@@ -2599,18 +2595,57 @@ GUIApplicationWindow::updateTimeLCD(SUMOTime time) {
 
 void
 GUIApplicationWindow::addHotkey(int key, Command* press, Command* release) {
-    if (press != nullptr) {
-        myHotkeyPress[key] = press;
+    if (key == FX::KEY_a || key == FX::KEY_b || key == FX::KEY_d || key == FX::KEY_s) {
+        WRITE_WARNINGF(TL("Custom hotkey '%' overrides the default shortcut."), static_cast<char>(key));
     }
-    if (release != nullptr) {
-        myHotkeyRelease[key] = release;
+    Hotkey& hotkey = myHotkeys[key];
+    hotkey.press.reset(press);
+    hotkey.release.reset(release);
+    hotkey.pressed = false;
+}
+
+
+bool
+GUIApplicationWindow::handleHotkey(FXObject* sender, FXSelector sel, FXEvent* event) {
+    if (myMDIClient->numChildren() == 0) {
+        return false;
     }
+    const int key = event->code >= FX::KEY_A && event->code <= FX::KEY_Z ? event->code - FX::KEY_A + FX::KEY_a : event->code;
+    auto it = myHotkeys.find(key);
+    if (it == myHotkeys.end()) {
+        return false;
+    }
+    Hotkey& hotkey = it->second;
+    if (FXSELTYPE(sel) == SEL_KEYPRESS) {
+        if (event->state & (CONTROLMASK | SHIFTMASK | ALTMASK | METAMASK)) {
+            return false;
+        }
+        // Give focused widgets the same opportunity to consume text as FOX accelerators do.
+        if (!myAmGaming && getFocus() && getFocus()->handle(sender, sel, event)) {
+            return true;
+        }
+        hotkey.pressed = true;
+        if (hotkey.press) {
+            hotkey.press->execute(SIMSTEP);
+        }
+    } else if (hotkey.pressed) {
+        hotkey.pressed = false;
+        if (hotkey.release) {
+            hotkey.release->execute(SIMSTEP);
+        }
+    } else {
+        return false;
+    }
+    return true;
 }
 
 
 long
 GUIApplicationWindow::onKeyPress(FXObject* o, FXSelector sel, void* ptr) {
     FXEvent* e = (FXEvent*) ptr;
+    if (handleHotkey(o, sel, e)) {
+        return 1;
+    }
     if (e->code == KEY_Escape) {
         if (myGeoCoordinate && myGeoCoordinate->hasFocus()) {
             myGeoCoordinate->killFocus();
@@ -2637,16 +2672,10 @@ GUIApplicationWindow::onKeyPress(FXObject* o, FXSelector sel, void* ptr) {
         // disable hotkeys without modifiers for the game
         const bool ignoreSimple = myAmGaming && (e->state & (CONTROLMASK | SHIFTMASK | ALTMASK)) == 0;
         const long handled = ignoreSimple ? 0 : FXMainWindow::onKeyPress(o, sel, ptr);
-        if (handled == 0 && myMDIClient->numChildren() > 0) {
-            auto it = myHotkeyPress.find(e->code);
-            if (it != myHotkeyPress.end()) {
-                it->second->execute(SIMSTEP);
-            }
-            if (!ignoreSimple) {
-                GUISUMOViewParent* w = dynamic_cast<GUISUMOViewParent*>(myMDIClient->getActiveChild());
-                if (w != nullptr) {
-                    w->onKeyPress(nullptr, sel, ptr);
-                }
+        if (!ignoreSimple && handled == 0 && myMDIClient->numChildren() > 0) {
+            GUISUMOViewParent* w = dynamic_cast<GUISUMOViewParent*>(myMDIClient->getActiveChild());
+            if (w != nullptr) {
+                w->onKeyPress(nullptr, sel, ptr);
             }
         }
     }
@@ -2656,13 +2685,11 @@ GUIApplicationWindow::onKeyPress(FXObject* o, FXSelector sel, void* ptr) {
 
 long
 GUIApplicationWindow::onKeyRelease(FXObject* o, FXSelector sel, void* ptr) {
+    if (handleHotkey(o, sel, static_cast<FXEvent*>(ptr))) {
+        return 1;
+    }
     const long handled = FXMainWindow::onKeyRelease(o, sel, ptr);
     if (handled == 0 && myMDIClient->numChildren() > 0) {
-        FXEvent* e = (FXEvent*) ptr;
-        auto it = myHotkeyRelease.find(e->code);
-        if (it != myHotkeyRelease.end()) {
-            it->second->execute(SIMSTEP);
-        }
         GUISUMOViewParent* w = dynamic_cast<GUISUMOViewParent*>(myMDIClient->getActiveChild());
         if (w != nullptr) {
             w->onKeyRelease(nullptr, sel, ptr);
