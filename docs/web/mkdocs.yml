@@ -29,7 +29,7 @@ theme:
 
 validation:
   links:
-    absolute_links: ignore #info
+    absolute_links: relative_to_docs
     anchors: warn
     unrecognized_links: warn
 
@@ -108,23 +108,23 @@ extra:
     ReleaseDate: 03.12.2026
     DOI: "10.5281/zenodo.13907886"
 
-    AdditionalFile: '[*additional-file*](/docs/sumo.html#format_of_additional_files)'
-    AdditionalFiles: '[*additional-files*](/docs/sumo.html#format_of_additional_files)'
-    DT_2DBoundingBox: '[*&lt;2D-BOUNDING_BOX&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_2DPosition: '[*&lt;2D-POSITION&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_BOOL: '[*&lt;BOOL&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_Color: '[*&lt;COLOR&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_FILE: '[*&lt;FILE&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_FLOAT: '[*&lt;FLOAT&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_IDList: '[*&lt;ID&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_INT: '[*&lt;INT&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_NET: '[*&lt;NETWORK_FILE&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_PATH: '[*&lt;PATH&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_PROJ_DEF: '[*&lt;PROJ_DEFINITION&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_Routes: '[*&lt;ROUTES_FILE&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_STR: '[*&lt;STRING&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_STR_LIST: '[*&lt;STRING&lbrack; &rbrack;&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
-    DT_TIME: '[*&lt;TIME&gt;*](/docs/Basics/Notation.html#referenced_data_types)'
+    AdditionalFile: '[*additional-file*](/sumo.md#format_of_additional_files)'
+    AdditionalFiles: '[*additional-files*](/sumo.md#format_of_additional_files)'
+    DT_2DBoundingBox: '[*&lt;2D-BOUNDING_BOX&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_2DPosition: '[*&lt;2D-POSITION&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_BOOL: '[*&lt;BOOL&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_Color: '[*&lt;COLOR&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_FILE: '[*&lt;FILE&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_FLOAT: '[*&lt;FLOAT&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_IDList: '[*&lt;ID&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_INT: '[*&lt;INT&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_NET: '[*&lt;NETWORK_FILE&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_PATH: '[*&lt;PATH&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_PROJ_DEF: '[*&lt;PROJ_DEFINITION&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_Routes: '[*&lt;ROUTES_FILE&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_STR: '[*&lt;STRING&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_STR_LIST: '[*&lt;STRING&lbrack; &rbrack;&gt;*](/Basics/Notation.md#referenced_data_types)'
+    DT_TIME: '[*&lt;TIME&gt;*](/Basics/Notation.md#referenced_data_types)'
     Outdated: '<div style="background: #801010; padding: .5em; border: 1px dashed #ffcc44; margin-right:10px; margin-left:10px; color: #ffffff">This information is outdated.</div>'
     Source: 'https://github.com/eclipse-sumo/sumo/blob/main/'
     SUMO: '***&lt;SUMO_HOME&gt;***'
