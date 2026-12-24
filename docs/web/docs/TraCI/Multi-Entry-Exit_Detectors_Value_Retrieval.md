@@ -21,6 +21,10 @@ detectors](../Simulation/Output/Multi-Entry-Exit_Detectors_(E3).md))
 and cannot add them via TraCI (yet). The following variable values can
 be retrieved, the type of the return value is also shown in the table.
 
+[Context subscriptions](Object_Context_Subscription.md) can retrieve these
+values for nearby detectors. The search uses the bounding box of each
+detector's entry and exit positions.
+
 <center>
 **Overview Retrievable Multi-Entry/Multi-Exit Detector Variables**
 </center>
