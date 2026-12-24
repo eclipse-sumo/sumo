@@ -1,0 +1,19 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="staff" vClass="custom1"/>
+    <vehicle id="v1" depart="0" departPos="0">
+        <route edges="SC CN NC CS" repeat="3"/>
+        <stop edge="CN" endPos="50" duration="10" boardingClasses="custom1"/>
+        <stop edge="CS" endPos="50" duration="10" unboardingClasses="custom1"/>
+        <stop edge="CN" endPos="50" duration="10" boardingClasses="pedestrian"/>
+        <stop edge="CS" endPos="50" duration="10" unboardingClasses=""/>
+        <stop edge="CN" endPos="50" duration="10" boardingClasses=""/>
+        <stop edge="CS" endPos="50" duration="10" unboardingClasses="pedestrian"/>
+    </vehicle>
+    <person id="public" depart="0" departPos="55">
+        <ride from="CN" to="CS" lines="v1"/>
+    </person>
+    <person id="staff" depart="0" departPos="55" type="staff">
+        <ride from="CN" to="CS" lines="v1"/>
+    </person>
+</routes>

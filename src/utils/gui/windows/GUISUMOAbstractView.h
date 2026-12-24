@@ -27,6 +27,7 @@
 #include <vector>
 #include <map>
 #include <utils/foxtools/fxheader.h>
+#include <utils/gui/globjects/GLIncludes.h>
 #include <fx3d.h>
 
 #include <utils/geom/Boundary.h>

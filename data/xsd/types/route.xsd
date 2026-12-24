@@ -44,6 +44,16 @@
             </xsd:sequence>
         </xsd:sequence>
         <xsd:attribute name="refId" type="idType"/>
+        <xsd:attribute name="departLane" type="departLaneType"/>
+        <xsd:attribute name="departPos" type="departPosType"/>
+        <xsd:attribute name="departSpeed" type="departSpeedType"/>
+        <xsd:attribute name="departEdge" type="routeIndexType"/>
+        <xsd:attribute name="arrivalEdge" type="routeIndexType"/>
+        <xsd:attribute name="arrivalLane" type="arrivalLaneType"/>
+        <xsd:attribute name="arrivalPos" type="arrivalPosType"/>
+        <xsd:attribute name="arrivalSpeed" type="arrivalSpeedType"/>
+        <xsd:attribute name="departPosLat" type="departPosLatType"/>
+        <xsd:attribute name="arrivalPosLat" type="arrivalPosLatType"/>
         <xsd:attribute name="length" type="positiveFloatType"/>
         <xsd:attribute name="minGap" type="nonNegativeFloatType"/>
         <xsd:attribute name="maxSpeed" type="positiveFloatType"/>
@@ -545,7 +555,6 @@
         <xsd:attribute name="toJunction" type="xsd:string"/>
         <xsd:attribute name="viaJunctions" type="xsd:string"/>
         <xsd:attribute name="type" type="xsd:string"/>
-        <xsd:attribute name="begin" type="timeType"/>
         <xsd:attribute name="end" type="timeType"/>
         <xsd:attribute name="period" type="periodType"/>
         <xsd:attribute name="vehsPerHour" type="nonNegativeFloatType"/>
@@ -581,6 +590,7 @@
         <xsd:complexContent>
             <xsd:extension base="flowWithoutIDType">
                 <xsd:attribute name="speed" type="nonNegativeFloatTypeWithErrorValue"/>
+                <xsd:attribute name="begin" type="timeType"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
@@ -592,6 +602,7 @@
                 <xsd:attribute name="reroute" type="boolType" use="optional"/>
                 <xsd:attribute name="departEdge" type="routeIndexType"/>
                 <xsd:attribute name="arrivalEdge" type="routeIndexType"/>
+                <xsd:attribute name="begin" type="departType"/>
             </xsd:extension>
         </xsd:complexContent>
     </xsd:complexType>
@@ -877,6 +888,8 @@
         <xsd:attribute name="containerTriggered" type="boolType"/>
         <xsd:attribute name="expected" type="xsd:string"/>
         <xsd:attribute name="permitted" type="xsd:string"/>
+        <xsd:attribute name="boardingClasses" type="xsd:string"/>
+        <xsd:attribute name="unboardingClasses" type="xsd:string"/>
         <xsd:attribute name="expectedContainers" type="xsd:string"/>
         <xsd:attribute name="actType" type="xsd:string"/>
         <xsd:attribute name="tripId" type="xsd:string"/>
