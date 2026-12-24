@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="regular" speedFactor="1" speedDev="0"/>
+    <route id="line" edges="A0B0 B0C0"/>
+    <vehicle id="leader" type="regular" route="line" depart="0" departSpeed="max"/>
+    <vehicle id="follower" type="regular" route="line" depart="2" departSpeed="max"/>
+</routes>
