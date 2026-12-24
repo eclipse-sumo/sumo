@@ -15,3 +15,6 @@ taxi_startEndWalk
 
 # append a trip stage directly instead of calling findIntermodalRoute
 appendTrip_car_public_speedFactor
+
+# taxi drop-off keeps the stop with private transfers at PT stops
+taxi_dropoff_with_car_transfer
