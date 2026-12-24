@@ -18,6 +18,9 @@
 // Elements used in GNEPythonToolDialog
 /****************************************************************************/
 
+#include <iomanip>
+#include <sstream>
+
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNENet.h>
 #include <netedit/tools/GNEPythonTool.h>
@@ -234,7 +237,16 @@ GNEPythonToolDialogElements::FileNameArgument::updateFromDialog(const GNEFileDia
     // check that file is valid
     if (fileDialog.getResult() == GNEDialog::Result::ACCEPT) {
         if (getOpenMode(myOption) == GNEFileDialog::OpenMode::LOAD_MULTIPLE) {
-            myFilenameTextField->setText(joinToString(fileDialog.getFilenames(), myOption->getListSeparator()).c_str(), TRUE);
+            const auto& separator = myOption->getListSeparator();
+            auto filenames = fileDialog.getFilenames();
+            if (separator == " ") {
+                for (auto& filename : filenames) {
+                    std::ostringstream quoted;
+                    quoted << std::quoted(filename);
+                    filename = quoted.str();
+                }
+            }
+            myFilenameTextField->setText(joinToString(filenames, separator).c_str(), TRUE);
         } else {
             myFilenameTextField->setText(fileDialog.getFilename().c_str(), TRUE);
         }
