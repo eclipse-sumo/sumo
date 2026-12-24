@@ -598,7 +598,8 @@ public:
     int joinLanes(SVCPermissions perms);
 
     /// @brief join tram edges into adjacent lanes
-    int joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc, double maxDist);
+    int joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc, double maxDist,
+                      const std::vector<std::string>& explicitPairs);
 
     /// @brief return all edges
     EdgeVector getAllEdges() const;

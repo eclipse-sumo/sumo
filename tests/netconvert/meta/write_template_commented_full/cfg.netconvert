@@ -396,6 +396,9 @@
         <!-- Joins tram edges into road lanes with similar geometry (within FLOAT distance) -->
         <edges.join-tram-dist value="-1" type="FLOAT"/>
 
+        <!-- Joins specified tram edges into road lanes (TRAM_EDGE=ROAD_LANE) -->
+        <edges.join-tram-explicit value="" type="STR[]"/>
+
         <!-- Sets default jam-threshold parameter for all actuation detectors -->
         <tls.actuated.jam-threshold value="-1" type="FLOAT"/>
 

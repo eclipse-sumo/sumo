@@ -397,6 +397,9 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
         oc.doRegister("edges.join-tram-dist", new Option_Float(-1));
         oc.addDescription("edges.join-tram-dist", "Processing",
                           TL("Joins tram edges into road lanes with similar geometry (within FLOAT distance)"));
+        oc.doRegister("edges.join-tram-explicit", new Option_StringVector());
+        oc.addDescription("edges.join-tram-explicit", "Processing",
+                          TL("Joins specified tram edges into road lanes (TRAM_EDGE=ROAD_LANE)"));
     }
 
     oc.doRegister("junctions.corner-detail", new Option_Integer(5));

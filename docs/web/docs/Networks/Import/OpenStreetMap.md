@@ -411,6 +411,8 @@ not desirable for multi-modal scenarios.
 In the OSM database, shared space for tram and road vehicles is often modeled with distinct elements that occupy the same space. When imported directly, this would allow those modes of traffic to ignore each other due to running on different edges.
 To fix this, the option **--edges.join-tram-dist FLOAT** may be used. When this option is set (values between 1 and 2 are recommended), overlapping OSM elements will be converted to road lanes with shared permissions (indicated by a dark purple in [sumo-gui](../../sumo-gui.md#default_coloring)).
 
+Use **--edges.join-tram-explicit** with comma-separated `TRAM_EDGE=ROAD_LANE` pairs to select individual joins. Each tram edge must have one lane and run in the same direction as the target road lane. The road lane must allow passenger cars or buses. The selected road lane can replace the whole tram edge or a section alongside other automatically joined lanes. For example, `--edges.join-tram-explicit "175857460#1=106838214#1_0"` joins the track into lane 0 of the road and updates affected public transport stops and lines. Explicit pairs take priority when automatic joining is also enabled.
+
 
 ## Further way/edge attributes
 
