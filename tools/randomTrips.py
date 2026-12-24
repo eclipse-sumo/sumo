@@ -1031,7 +1031,8 @@ def board_fringe_riders(routefile, additional_files, fringe_origins):
     if not triggered:
         return
     # Register riders before any time-sorted plans can defer their loading.
-    definitions = [child for child in elements if child.tagName in ("vType", "vTypeDistribution", "route", "routeDistribution")]
+    definitions = [child for child in elements if child.tagName in (
+        "vType", "vTypeDistribution", "route", "routeDistribution")]
     early = set(definitions + triggered)
     ordered = definitions + triggered + [child for child in elements if child not in early]
     for child in list(root.childNodes):
