@@ -34,14 +34,11 @@ from collections import defaultdict
 import sort_routes
 
 if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(os.path.join(tools))
-    from sumolib.xml import parse, writeHeader  # noqa
-    from sumolib.net import readNet  # noqa
-    from sumolib.miscutils import parseTime  # noqa
-    import sumolib  # noqa
-else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+import sumolib  # noqa
+from sumolib.miscutils import parseTime  # noqa
+from sumolib.net import readNet  # noqa
+from sumolib.xml import parse, writeHeader  # noqa
 
 
 class Statistics:
