@@ -1,3 +1,6 @@
+# A traffic light can have unused indices between controlled connections
+sparse_signal_indices
+
 # The whole flows at a certain direction have only minor greens
 onlyMinorGreens
 
