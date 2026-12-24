@@ -1,6 +1,9 @@
 # Tests the inductionloop API
 inductionloop
 
+# completed passages follow detector output intervals
+passedVehicles
+
 # test virtual detection
 override
 

@@ -755,6 +755,12 @@ public class Constants {
     // get aggregated vehicle ids of last written interval (get: inductionloop)
     public static final int VAR_LAST_INTERVAL_IDS = 0x2a;
 
+    // get vehicle count and ids for completed passages (get: inductionloop)
+    public static final int VAR_INTERVAL_PASSED_VEHICLE_NUMBER = 0x2b;
+    public static final int VAR_INTERVAL_PASSED_VEHICLE_IDS = 0x2c;
+    public static final int VAR_LAST_INTERVAL_PASSED_VEHICLE_NUMBER = 0x2d;
+    public static final int VAR_LAST_INTERVAL_PASSED_VEHICLE_IDS = 0x2e;
+
     // last step jam length in vehicles (get: e2)
     public static final int JAM_LENGTH_VEHICLE = 0x18;
 
