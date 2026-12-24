@@ -40,14 +40,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J_0_1" index="1" speed="13.89" length="3.00" shape="93.80,98.40 96.80,98.40"/>
     </edge>
     <edge id=":J_1" function="internal">
-        <lane id=":J_1_0" index="0" speed="7.44" length="2.31" shape="93.80,98.40 95.93,97.86 96.02,97.78"/>
+        <lane id=":J_1_0" index="0" speed="7.55" length="2.84" shape="93.80,98.40 96.58,97.80"/>
     </edge>
     <edge id=":J_3" function="internal">
         <lane id=":J_3_0" index="0" speed="13.89" length="7.46" shape="96.80,95.20 104.26,95.20"/>
         <lane id=":J_3_1" index="1" speed="13.89" length="7.46" shape="96.80,98.40 104.26,98.40"/>
     </edge>
     <edge id=":J_4" function="internal">
-        <lane id=":J_4_0" index="0" speed="7.44" length="8.90" shape="96.02,97.78 97.58,96.26 98.74,93.58 99.41,89.84"/>
+        <lane id=":J_4_0" index="0" speed="7.55" length="8.72" shape="96.58,97.80 98.17,96.07 98.97,93.37 99.41,89.84"/>
     </edge>
 
     <edge id="in" from="start" to="J" priority="-1">
@@ -72,7 +72,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="turn" type="dead_end" x="110.00" y="0.00" incLanes="right_0" intLanes="" shape="106.82,-0.32 110.00,-0.00"/>
 
     <junction id=":J_3_0" type="internal" x="96.80" y="95.20" incLanes=":J_0_0" intLanes=""/>
-    <junction id=":J_4_0" type="internal" x="96.02" y="97.78" incLanes=":J_1_0 in_0" intLanes=":J_0_0"/>
+    <junction id=":J_4_0" type="internal" x="96.58" y="97.80" incLanes=":J_1_0 in_0" intLanes=":J_0_0"/>
     <junction id=":J_3_1" type="internal" x="96.80" y="98.40" incLanes=":J_0_1" intLanes=""/>
 
     <connection from="in" to="out" fromLane="0" toLane="0" contPos="3.00" via=":J_0_0" dir="s" state="M"/>
