@@ -1,0 +1,8 @@
+Error: On processing option '--ignore-route-errors.discard':
+ No option with the name 'ignore-route-errors.discard' exists.
+Error: On processing option '--max-depart-delay.invalid':
+ No option with the name 'max-depart-delay.invalid' exists.
+Error: The parameter '20' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).

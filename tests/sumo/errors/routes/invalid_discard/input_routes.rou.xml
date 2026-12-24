@@ -1,0 +1,23 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="truck" vClass="truck"/>
+    <vehicle id="disconnected" depart="0">
+        <route edges="beg end rend"/>
+    </vehicle>
+    <!-- trucks are not permitted on edge beg -->
+    <vehicle id="departEdge" type="truck" depart="1">
+        <route edges="beg middle end rend"/>
+    </vehicle>
+    <trip id="viaEdge" type="truck" depart="2" from="middle" via="beg" to="rend"/>
+    <trip id="noRoute" depart="3" from="end" to="beg"/>
+    <trip id="unreachableStop" depart="4" from="middle" to="rend">
+        <stop edge="left" duration="1"/>
+    </trip>
+    <!-- the device replaces the invalid route -->
+    <vehicle id="rerouted" depart="5">
+        <param key="has.rerouting.device" value="true"/>
+        <route edges="beg end rend"/>
+    </vehicle>
+    <trip id="valid" depart="10" from="beg" to="rend"/>
+    <trip id="validNeighbors" depart="11" from="middle" to="end"/>
+</routes>

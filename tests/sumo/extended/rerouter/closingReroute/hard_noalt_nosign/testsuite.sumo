@@ -3,3 +3,6 @@ trip_closedAlready_ignore
 trip_closeEnroute
 vehicle_closedAlready
 vehicle_closedEnroute
+
+# option --ignore-route-errors.discard checks loaded routes on insertion, even if an earlier rerouting failed (#7083)
+discard_on_insertion

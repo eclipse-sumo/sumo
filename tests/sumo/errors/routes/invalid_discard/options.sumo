@@ -1,0 +1,3 @@
+--no-step-log --no-duration-log --net-file=net.net.xml --routes=input_routes.rou.xml --end 20
+--ignore-route-errors.discard --max-depart-delay.invalid 20
+--vehroute-output vehroutes.xml --vehroute-output.write-unfinished

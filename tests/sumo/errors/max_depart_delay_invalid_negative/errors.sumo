@@ -1,0 +1,6 @@
+Error: On processing option '--max-depart-delay.invalid':
+ No option with the name 'max-depart-delay.invalid' exists.
+Error: On processing option '-1':
+ No option with the name '1' exists.
+Error: Could not parse commandline options.
+Quitting (on error).

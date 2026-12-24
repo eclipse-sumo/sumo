@@ -1,0 +1,4 @@
+--route-files=input_routes.rou.xml --end 40
+--ignore-route-errors false --ignore-route-errors.discard
+--device.rerouting.adaptation-interval 0 --device.rerouting.adaptation-steps 0
+--vehroute-output.write-unfinished
