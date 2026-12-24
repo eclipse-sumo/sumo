@@ -1,0 +1,5 @@
+# separate loops detect vehicles in their own lane queue
+lane_queues
+
+# both loops detect vehicles throughout the pooled queue
+pooled_queue
