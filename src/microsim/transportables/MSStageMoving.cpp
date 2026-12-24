@@ -122,6 +122,16 @@ MSStageMoving::replaceRoute(MSTransportable* const transportable, const ConstMSE
 }
 
 
+void
+MSStageMoving::leaveInternalEdge(MSTransportable* const transportable) {
+    if (myCurrentInternalEdge != nullptr) {
+        myCurrentInternalEdge->removeTransportable(transportable);
+        myCurrentInternalEdge = nullptr;
+        getEdge()->addTransportable(transportable);
+    }
+}
+
+
 const MSLane*
 MSStageMoving::checkDepartLane(const MSEdge* edge, SUMOVehicleClass svc, int laneIndex, const std::string& id) {
     const MSLane* lane = getSidewalk<MSEdge, MSLane>(edge, svc);
