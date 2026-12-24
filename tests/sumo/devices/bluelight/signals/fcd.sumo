@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="1.00">
         <vehicle id="with_device" signals="2048"/>
-        <vehicle id="without_device" signals="2048"/>
+        <vehicle id="without_device" signals="0"/>
     </timestep>
     <timestep time="2.00">
         <vehicle id="with_device" signals="0"/>
@@ -59,7 +59,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="3.00">
         <vehicle id="with_device" signals="2048"/>
-        <vehicle id="without_device" signals="2048"/>
+        <vehicle id="without_device" signals="0"/>
     </timestep>
     <timestep time="4.00">
         <vehicle id="with_device" signals="0"/>
