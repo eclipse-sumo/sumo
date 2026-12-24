@@ -75,6 +75,8 @@ class MSDevice_Friction;
  * @brief Representation of a vehicle in the micro simulation
  */
 class MSVehicle : public MSBaseVehicle {
+    friend class MSWaitingOut;
+
 public:
 
     /// the lane changer sets myLastLaneChangeOffset
@@ -1812,7 +1814,7 @@ protected:
 
     /** @brief Updates the vehicle's waiting time counters (accumulated and consecutive)
      */
-    void updateWaitingTime(double vNext);
+    void updateWaitingTime(double vNext, double vSafe = 0.);
 
     /** @brief Updates the vehicle's time loss
      */

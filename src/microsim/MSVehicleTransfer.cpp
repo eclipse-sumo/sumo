@@ -29,6 +29,7 @@
 #include "MSEdge.h"
 #include "MSVehicle.h"
 #include "MSParkingArea.h"
+#include <microsim/output/MSWaitingOut.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/devices/MSDevice_Taxi.h>
 #include "MSVehicleControl.h"
@@ -141,6 +142,9 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
                     MSNet::getInstance()->informVehicleStateListener(desc.myVeh, MSNet::VehicleState::MANEUVERING);
                 }
                 desc.myVeh->setIdling(false);
+                if (MSWaitingOut::active()) {
+                    MSWaitingOut::getInstance()->waitingEnded(desc.myVeh, time);
+                }
                 i = vehInfos.erase(i);
             } else {
                 // blocked from entering the road - engine assumed to be idling.

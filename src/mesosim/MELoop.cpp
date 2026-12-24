@@ -30,6 +30,7 @@
 #include <microsim/MSGlobals.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSVehicle.h>
+#include <microsim/output/MSWaitingOut.h>
 #include <microsim/MSVehicleControl.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/ToString.h>
@@ -134,6 +135,9 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         if (veh->isStoppedTriggered()) {
             return leaveTime + MAX2(SUMOTime(1), myLinkRecheckInterval);
         }
+        if (MSWaitingOut::active()) {
+            MSWaitingOut::getInstance()->waitingEnded(veh, leaveTime);
+        }
         if (onSegment != nullptr) {
             onSegment->send(veh, toSegment, qIdx, leaveTime, reason);
         } else {
@@ -172,6 +176,9 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         }
     }
     if (ps == MESegment::PROCEED_YES) {
+        if (MSWaitingOut::active()) {
+            MSWaitingOut::getInstance()->waitingEnded(veh, leaveTime);
+        }
         if (onSegment != nullptr) {
             if (veh->getQueIndex() == MESegment::PARKING_QUEUE) { // parking or just aborted parking
                 if (veh->isParking()) {
@@ -238,6 +245,9 @@ MELoop::checkCar(MEVehicle* veh) {
     if (veh->getBlockTime() == SUMOTime_MAX && (!veh->isStopped()
             || (!veh->isStoppedTriggered() && veh->isStoppedParking()))) {
         veh->setBlockTime(leaveTime);
+        if (MSWaitingOut::active()) {
+            MSWaitingOut::getInstance()->waitingStartedMeso(veh, onSegment, toSegment, leaveTime);
+        }
     }
     if (nextEntry == SUMOTime_MAX) {
         // all usable queues on the next segment are full
@@ -267,6 +277,9 @@ MELoop::checkCar(MEVehicle* veh) {
 void
 MELoop::teleportVehicle(MEVehicle* veh, MESegment* const toSegment, bool disconnected) {
     const SUMOTime leaveTime = veh->getEventTime();
+    if (MSWaitingOut::active()) {
+        MSWaitingOut::getInstance()->waitingEnded(veh, leaveTime);
+    }
     MESegment* const onSegment = veh->getSegment();
     if (MSGlobals::gRemoveGridlocked) {
         WRITE_WARNINGF(TL("Teleporting vehicle '%'; waited too long, from edge '%':%, time=%."),

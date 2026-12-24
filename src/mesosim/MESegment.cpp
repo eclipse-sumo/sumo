@@ -29,6 +29,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
+#include <microsim/output/MSWaitingOut.h>
 #include <microsim/MSMoveReminder.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSDriveWay.h>
@@ -749,7 +750,8 @@ MESegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMOT
     if (link != nullptr) {
         link->removeApproaching(veh);
     }
-    if (veh->isStopped()) {
+    const bool wasStopped = veh->isStopped();
+    if (wasStopped) {
         veh->processStop();
     }
     MEVehicle* lc = removeCar(veh, time, reason); // new leaderCar
@@ -762,7 +764,15 @@ MESegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMOT
         q.setBlockTime(time + myLastHeadway);
     }
     if (lc != nullptr) {
+        const SUMOTime prevEventTime = lc->getEventTime();
         lc->setEventTime(MAX2(lc->getEventTime(), q.getBlockTime()));
+        if (MSWaitingOut::active() && !lc->isStopped()
+                && prevEventTime < q.getBlockTime()
+                && q.getBlockTime() - prevEventTime >= DELTA_T) {
+            MSWaitingOut::getInstance()->waitingQueuedMeso(
+                lc, this, prevEventTime,
+                wasStopped ? "stoppedVehicle" : "queued", veh->getID());
+        }
         MSGlobals::gMesoNet->addLeaderCar(lc, getLink(lc));
     }
 }
@@ -851,7 +861,9 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
     std::vector<MEVehicle*>& cars = q.getModifiableVehicles();
     MEVehicle* newLeader = nullptr; // first vehicle in the current queue
     const SUMOTime stopTime = veh->checkStop(time);
-    SUMOTime tleave = MAX2(stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh), q.getBlockTime());
+    const SUMOTime freeLeave = stopTime + TIME2STEPS(myLength / uspeed) + getLinkPenalty(veh);
+    SUMOTime tleave = MAX2(freeLeave, q.getBlockTime());
+    const MEVehicle* prevTail = nullptr;
     if (veh->isStopped()) {
         myEdge.addWaiting(veh);
     }
@@ -879,6 +891,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
                 }
                 cars.insert(cars.begin() + 1, veh);
             } else {
+                prevTail = cars[0];
                 tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
                 cars.insert(cars.begin(), veh);
             }
@@ -895,6 +908,13 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         veh->setEventTime(tleave);
         veh->setUnqueuedEventTime(tleave);
         veh->setSegment(this, qIdx);
+        if (MSWaitingOut::active() && prevTail != nullptr && !veh->isStopped()
+                && tleave > freeLeave && tleave - freeLeave >= DELTA_T) {
+            MSWaitingOut::getInstance()->waitingQueuedMeso(
+                veh, this, freeLeave,
+                prevTail->isStopped() ? "stoppedVehicle" : "queued",
+                prevTail->getID());
+        }
     }
     addReminders(veh);
     if (isDepart) {

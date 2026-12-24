@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xsd:include schemaLocation="types/base.xsd"/>
+
+    <xsd:element name="waitings">
+        <xsd:complexType>
+            <xsd:choice maxOccurs="unbounded">
+                <xsd:element minOccurs="0" ref="waiting"/>
+            </xsd:choice>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="waiting">
+        <xsd:complexType>
+            <xsd:attribute name="id" use="required" type="xsd:string"/>
+            <xsd:attribute name="type" use="required" type="xsd:string"/>
+            <xsd:attribute name="lane" use="optional" type="xsd:string"/>
+            <xsd:attribute name="edge" use="optional" type="xsd:string"/>
+            <xsd:attribute name="pos" use="required" type="floatType"/>
+            <xsd:attribute name="started" use="required" type="timeType"/>
+            <xsd:attribute name="ended" use="required" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="duration" use="required" type="timeType"/>
+            <xsd:attribute name="reason" use="required" type="xsd:string"/>
+            <xsd:attribute name="blocker" use="optional" type="xsd:string"/>
+            <xsd:attribute name="tl" use="optional" type="xsd:string"/>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>

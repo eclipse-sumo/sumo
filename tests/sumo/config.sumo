@@ -49,6 +49,7 @@ tripinfos:tripinfos.xml
 personinfos:personinfos.xml
 statistic:statistic.xml
 stopinfos:stopinfos.xml
+waitings:waitings.xml
 collisions:collisions.xml
 vtypeprobe:vtypeprobe.xml
 personroutes:personroutes.xml
@@ -164,6 +165,7 @@ tripinfos:<!--{[->]}-->
 personinfos:<!--{[->]}-->
 statistic:<!--{[->]}-->
 stopinfos:<!--{[->]}-->
+waitings:<!--{[->]}-->
 collisions:<!--{[->]}-->
 tripinfosPrefix:<!--{[->]}-->
 tripinfosSuffix:<!--{[->]}-->
@@ -260,6 +262,7 @@ fcd:0.0101
 links:0.0101
 tripinfos:0.0101
 stopinfos:0.0101
+waitings:0.0101
 rawdump:0.0101
 errors:0.0101
 full:0.0101
