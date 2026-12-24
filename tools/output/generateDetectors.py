@@ -18,6 +18,7 @@
 from __future__ import absolute_import
 from __future__ import print_function
 
+import math
 import os
 import sys
 import random
@@ -26,17 +27,16 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sumolib  # noqa
 from sumolib.options import ArgumentParser  # noqa
 from sumolib.miscutils import openz  # noqa
+from sumolib.xml import xmlescape  # noqa
 
 SHORT_NAMES = {
     'E1': 'inductionLoop',
     'E1I': 'instantInductionLoop',
     'E2': 'laneAreaDetector',
-    #  'E3': 'multiEntryExitDetector'
+    'E3': 'entryExitDetector',
 }
 
-NEED_EXTENT = ['laneAreaDetector',
-               #  'multiEntryExitDetector'
-               ]
+NEED_EXTENT = ['laneAreaDetector']
 
 
 def get_options(args=None):
@@ -87,6 +87,14 @@ def get_options(args=None):
             else:
                 sys.exit("option --relpos must be set to 'random' or to a float value from [0,1]")
 
+    if options.dType == "entryExitDetector":
+        if options.length is None:
+            options.length = 1.0
+        elif not math.isfinite(options.length) or options.length <= 0:
+            ap.error("--length must be positive and finite for E3 detectors")
+        if options.next:
+            ap.error("--next generates per-lane detectors and cannot be used with E3")
+
     if options.length and options.dType == "instantInductionLoop":
         sys.exit("Unsupported option --length for detector-type %s" % options.dType)
 
@@ -127,14 +135,38 @@ def main(options):
                 options.results))
             numWritten += 1
 
-        for edge in net.getEdges():
-            if options.edgeProbability < 1 and random.random() > options.edgeProbability:
-                continue
+        def selectedLanes(edge):
             for lane in edge.getLanes():
                 if not lane.allows(options.vclass):
                     continue
                 if options.probability < 1 and random.random() > options.probability:
                     continue
+                yield lane
+
+        for edge in net.getEdges():
+            if options.edgeProbability < 1 and random.random() > options.edgeProbability:
+                continue
+            lanes = selectedLanes(edge)
+            if options.dType == "entryExitDetector":
+                sections = []
+                relpos = None
+                for lane in lanes:
+                    if relpos is None:
+                        relpos = random.random() if options.relpos == "random" else options.relpos
+                    laneLength = lane.getLength()
+                    start = min(relpos * laneLength, max(0, laneLength - options.length))
+                    sections.append((lane.getID(), (start, min(start + options.length, laneLength))))
+                if sections:
+                    fout.write('    <entryExitDetector id="%s" %sfile="%s">\n' % (
+                        xmlescape(options.prefix + edge.getID()), period, xmlescape(options.results)))
+                    for index, tag in enumerate(("detEntry", "detExit")):
+                        for laneID, positions in sections:
+                            fout.write('        <%s lane="%s" pos="%s"/>\n' % (
+                                tag, xmlescape(laneID), positions[index]))
+                    fout.write('    </entryExitDetector>\n')
+                    numWritten += 1
+                continue
+            for lane in lanes:
                 if options.next and len(lane.getOutgoing()) > 1:
                     for edge in lane.getOutgoingEdges():
                         writeDet(options, lane, numWritten, edge)
