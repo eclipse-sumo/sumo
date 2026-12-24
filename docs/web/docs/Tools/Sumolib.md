@@ -84,6 +84,8 @@ A parsed [`Net`](https://sumo.dlr.de/pydoc/sumolib/net.html#Net) provides access
 - **Lanes (`net.getLane(laneID)`)**: query `getEdge()`, `getIndex()`, `getLength()`, `getSpeed()`, `getWidth()`, `getShape(includeJunctions=False)`, `getShape3D()`, `getClosestLanePosAndDist(point)`, `getOutgoing()`, `getOutgoingLanes()`, `getIncoming()`, `allows(vClass)`, `getPermissions()`, `getNeigh()`, and `isAccelerationLane()`.
 - **Network bounds and lookups**: `net.getBBoxXY()`, `net.getBBoxDiameter()`, `net.getBoundary()`, `net.getRoundabouts()`, `net.getEdgesByOrigID(origID)`, and `net.getUpstreamEdges(edge, distance, stopOnTLS, stopOnTurnaround)`.
 
+- **Traffic light and railway controllers**. `net.getTrafficLights()` returns the road and pedestrian traffic light controllers. Use `net.getRailCrossings()` for level crossing controllers and `net.getRailSignals()` for railway signals. `net.getTLS(id)` looks up a controller of any of these types by ID.
+
 ## import a network and retrieve nodes and edges
 
 ```python
