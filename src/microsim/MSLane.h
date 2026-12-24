@@ -169,8 +169,13 @@ public:
 
         AnyVehicleIterator& operator++();
 
+        /// @brief Return the current vehicle and advance.
+        const MSVehicle* getAndAdvance();
+
     private:
         bool nextIsMyVehicles() const;
+        const MSVehicle* getVehicle(bool useOwnVehicles) const;
+        void advance(bool useOwnVehicles);
 
         /// @brief the lane that is being iterated
         const MSLane* myLane;
