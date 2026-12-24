@@ -1,0 +1,8 @@
+<edges>
+    <edge id="approach" numLanes="2" from="A" to="J" speed="30"/>
+    <edge id="long1" numLanes="2" from="J" to="B" speed="30"/>
+    <edge id="long2" numLanes="2" from="B" to="D" speed="30"/>
+    <edge id="short1" from="J" to="C" speed="30"/>
+    <edge id="short2" from="C" to="D" speed="30"/>
+    <edge id="finish" numLanes="2" from="D" to="E" speed="30"/>
+</edges>
