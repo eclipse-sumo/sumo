@@ -25,6 +25,7 @@
 #include <string>
 #include <cmath>
 #include <iterator>
+#include <tuple>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -700,6 +701,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
         }
     }
+    // Retain the connector lanes of imported movements independently of original names.
+    using ConnectionKey = std::tuple<NBEdge*, int, NBEdge*, int>;
+    std::map<std::string, std::map<ConnectionKey, std::set<int>>> connectingLanes;
     // set connections
     for (std::vector<Connection>::const_iterator i = connections2.begin(); i != connections2.end(); ++i) {
 #ifdef DEBUG_CONNECTIONS
@@ -766,14 +770,13 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                                      NBEdge::UNSPECIFIED_LOADED_LENGTH,
                                      (*i).shape);
 
-        if ((*i).origID != "" && saveOrigIDs) {
-            // @todo: this is the most silly way to determine the connection
-            std::vector<NBEdge::Connection>& cons = from->getConnections();
-            for (std::vector<NBEdge::Connection>::iterator k = cons.begin(); k != cons.end(); ++k) {
-                if ((*k).fromLane == fromLane && (*k).toEdge == to && (*k).toLane == toLane) {
-                    (*k).setParameter(SUMO_PARAM_ORIGID, (*i).origID + "_" + toString((*i).origLane));
-                    break;
-                }
+        if (!i->origID.empty() && from->hasConnectionTo(to, toLane, fromLane)) {
+            if (i->origLane != UNSET_CONNECTION) {
+                connectingLanes[i->origID][std::make_tuple(from, fromLane, to, toLane)].insert(i->origLane);
+            }
+            if (saveOrigIDs) {
+                from->getConnectionRef(fromLane, to, toLane).setParameter(
+                    SUMO_PARAM_ORIGID, i->origID + "_" + toString(i->origLane));
             }
         }
     }
@@ -837,7 +840,40 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             if (id == "") {
                 // traffic light on connecting road
                 if (e->junction != "") {
-                    //WRITE_WARNINGF(TL("Found a traffic light signal on an internal edge; will not build it (original edge id='%')."), e->id);
+                    const auto setController = [&](NBEdge* from, NBEdge::Connection& connection) {
+                        if (!importSignalGroups) {
+                            return;
+                        }
+                        const OpenDriveController& controller = handler.getController(signal.id);
+                        if (controller.id.empty()) {
+                            return;
+                        }
+                        if (!connection.getParameter("controllerID").empty()) {
+                            WRITE_WARNINGF(TL("The signaling of the connection from '%' to '%' (controller '%') is ambiguous because it is overwritten signal '%' and with controller '%'."), from->getID(), connection.toEdge->getID(), connection.getParameter("controllerID"), signal.id, controller.id);
+                        }
+                        connection.tlLinkIndex = handler.getTLIndexForController(controller.id);
+                        connection.setParameter("controllerID", controller.id);
+                    };
+                    const auto knownLanes = connectingLanes.find(e->id);
+                    const bool explicitValidity = (signal.minLane != -UNSET_LANEVALIDITY || signal.maxLane != UNSET_LANEVALIDITY)
+                                                  && (signal.minLane != 0 || signal.maxLane != 0);
+                    if (explicitValidity && knownLanes != connectingLanes.end() && e->laneSections.size() == 1) {
+                        for (const auto& entry : knownLanes->second) {
+                            const auto validLane = entry.second.lower_bound(signal.minLane);
+                            if (validLane == entry.second.end() || *validLane > signal.maxLane) {
+                                continue;
+                            }
+                            NBEdge* from = std::get<0>(entry.first);
+                            NBEdge::Connection& connection = from->getConnectionRef(
+                                std::get<1>(entry.first), std::get<2>(entry.first), std::get<3>(entry.first));
+                            connection.setParameter("signalID", connection.hasParameter("signalID")
+                                                    ? connection.getParameter("signalID") + " " + signal.id
+                                                    : signal.id);
+                            setController(from, connection);
+                            getTLSSecure(from, nb);
+                        }
+                        continue;
+                    }
                     std::string fromID, toID;
                     for (std::vector<OpenDriveLink>::const_iterator l = e->links.begin(); l != e->links.end(); ++l) {
                         if ((*l).linkType == OPENDRIVE_LT_PREDECESSOR && (*l).elementType == OPENDRIVE_ET_ROAD) {
@@ -904,18 +940,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                                 }
                             }
                             // set tlIndex to allow signal groups (defined in OpenDRIVE controller elements)
-                            if (importSignalGroups) {
-                                const OpenDriveController& controller = handler.getController(signal.id);
-                                if (controller.id != "") {
-                                    if (c.getParameter("controllerID") != "") {
-                                        WRITE_WARNINGF(TL("The signaling of the connection from '%' to '%' (controller '%') is ambiguous because it is overwritten signal '%' and with controller '%'."), from->getID(), c.toEdge->getID(), c.getParameter("controllerID"), signal.id, controller.id);
-                                    }
-                                    //junctionsWithControllers.insert(from->getToNode()->getID());
-                                    int tlIndex = handler.getTLIndexForController(controller.id);
-                                    c.tlLinkIndex = tlIndex;
-                                    c.setParameter("controllerID", controller.id);
-                                }
-                            }
+                            setController(from, c);
                         }
                     }
                     getTLSSecure(from, nb);
