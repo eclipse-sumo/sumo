@@ -1,0 +1,1 @@
+--osm-files osm.xml --csv-output out.csv --selection-output selection.txt tools/osmCheck.py

@@ -216,7 +216,8 @@ NBNodeCont::joinSimilarEdges(NBDistrictCont& dc, NBEdgeCont& ec, NBTrafficLightL
                 if ((!first->isNearEnough2BeJoined2(*jci, distanceThreshold)) ||
                         (relativeLengthDifference > lengthThreshold) ||
                         (fabs(first->getSpeed() - (*jci)->getSpeed()) >= 0.01) || // output accuracy
-                        (first->getPermissions() != (*jci)->getPermissions())
+                        (first->getPermissions() != (*jci)->getPermissions()) ||
+                        (first->getGrade() != (*jci)->getGrade())
                    ) {
                     break;
                 }

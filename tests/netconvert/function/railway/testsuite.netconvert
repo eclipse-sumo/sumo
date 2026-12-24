@@ -6,6 +6,9 @@ topology.output
 # make all tracks usable in both directions
 all-bidi
 
+# preserve connectivity (onl add reverse connections)
+all-bidi_crossing
+
 # make all tracks listed in file usable in both directions
 all-bidi.input-file
 

@@ -1,0 +1,2 @@
+-n net2.net.xml --osm-routes ptlines.xml --gtfs gtfs.zip --date 20201111 --modes bus
+--merged-csv-output merged.csv tools/import/gtfs/gtfs2pt.py

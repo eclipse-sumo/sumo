@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16T20:52:52.417605+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="1000.00,0.00,2100.00,200.00" origBoundary="1000.00,0.00,2100.00,200.00" projParameter="!"/>
+
+    <edge id=":fallingBegin_0" function="internal">
+        <lane id=":fallingBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1300.00,0.00 1300.00,0.00"/>
+    </edge>
+    <edge id=":fallingEnd_0" function="internal">
+        <lane id=":fallingEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1000.00,0.00 1000.00,0.00"/>
+    </edge>
+    <edge id=":fallingSignal_0" function="internal" bidi=":fallingSignal_1">
+        <lane id=":fallingSignal_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1200.00,0.00 1200.00,0.00"/>
+    </edge>
+    <edge id=":fallingSignal_1" function="internal" bidi=":fallingSignal_0">
+        <lane id=":fallingSignal_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1200.00,0.00 1200.00,0.00"/>
+    </edge>
+    <edge id=":raisingBegin_0" function="internal">
+        <lane id=":raisingBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1800.00,200.00 1800.00,200.00"/>
+    </edge>
+    <edge id=":raisingEnd_0" function="internal">
+        <lane id=":raisingEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="2100.00,200.00 2100.00,200.00"/>
+    </edge>
+
+    <edge id="-falling" from="fallingEnd" to="fallingSignal" priority="-1" type="None" routingType="0" length="199.90" bidi="falling.100" distance="1000.00">
+        <lane id="-falling_0" index="0" allow="rail" speed="13.89" length="199.90" shape="1000.00,0.00 1200.00,0.00"/>
+    </edge>
+    <edge id="-falling.200" from="fallingSignal" to="fallingBegin" priority="-1" type="None" routingType="0" length="99.90" bidi="falling" distance="1200.00">
+        <lane id="-falling.200_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1200.00,0.00 1300.00,0.00"/>
+    </edge>
+    <edge id="-raising" from="raisingEnd" to="raisingBegin" priority="-1" type="None" routingType="0" length="300.00" bidi="raising" distance="-2100.00">
+        <lane id="-raising_0" index="0" allow="rail" speed="13.89" length="300.00" shape="2100.00,200.00 1800.00,200.00"/>
+    </edge>
+    <edge id="falling" from="fallingBegin" to="fallingSignal" priority="-1" type="None" routingType="4" length="99.90" bidi="-falling.200" distance="-1300.00">
+        <lane id="falling_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1300.00,0.00 1200.00,0.00"/>
+    </edge>
+    <edge id="falling.100" from="fallingSignal" to="fallingEnd" priority="-1" type="None" routingType="4" length="199.90" bidi="-falling" distance="-1200.00">
+        <lane id="falling.100_0" index="0" allow="rail" speed="13.89" length="199.90" shape="1200.00,0.00 1000.00,0.00"/>
+    </edge>
+    <edge id="raising" from="raisingBegin" to="raisingEnd" priority="-1" type="None" routingType="4" length="300.00" bidi="-raising" distance="1800.00">
+        <lane id="raising_0" index="0" allow="rail" speed="13.89" length="300.00" shape="1800.00,200.00 2100.00,200.00"/>
+    </edge>
+
+    <junction id="fallingBegin" type="priority" x="1300.00" y="0.00" incLanes="-falling.200_0" intLanes=":fallingBegin_0_0" shape="1300.00,-1.60 1300.00,1.60 1300.00,-1.60 1300.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="fallingEnd" type="priority" x="1000.00" y="0.00" incLanes="falling.100_0" intLanes=":fallingEnd_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="fallingSignal" type="rail_signal" x="1200.00" y="0.00" incLanes="falling_0 -falling_0" intLanes=":fallingSignal_0_0 :fallingSignal_1_0" shape="1200.00,1.60 1200.00,-1.60 1200.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="raisingBegin" type="priority" x="1800.00" y="200.00" incLanes="-raising_0" intLanes=":raisingBegin_0_0" shape="1800.00,201.60 1800.00,198.40 1800.00,201.60 1800.00,198.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="raisingEnd" type="priority" x="2100.00" y="200.00" incLanes="raising_0" intLanes=":raisingEnd_0_0" shape="2100.00,198.40 2100.00,201.60 2100.00,198.40 2100.00,201.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-falling" to="-falling.200" fromLane="0" toLane="0" uncontrolled="1" via=":fallingSignal_1_0" dir="s" state="M"/>
+    <connection from="-falling.200" to="falling" fromLane="0" toLane="0" speed="0.10" via=":fallingBegin_0_0" dir="t" state="M"/>
+    <connection from="-raising" to="raising" fromLane="0" toLane="0" speed="0.10" via=":raisingBegin_0_0" dir="t" state="M"/>
+    <connection from="falling" to="falling.100" fromLane="0" toLane="0" via=":fallingSignal_0_0" tl="fallingSignal" linkIndex="0" dir="s" state="O"/>
+    <connection from="falling.100" to="-falling" fromLane="0" toLane="0" speed="0.10" via=":fallingEnd_0_0" dir="t" state="M"/>
+    <connection from="raising" to="-raising" fromLane="0" toLane="0" speed="0.10" via=":raisingEnd_0_0" dir="t" state="M"/>
+
+    <connection from=":fallingBegin_0" to="falling" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":fallingEnd_0" to="-falling" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":fallingSignal_0" to="falling.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":fallingSignal_1" to="-falling.200" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":raisingBegin_0" to="raising" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":raisingEnd_0" to="-raising" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>
