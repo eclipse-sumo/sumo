@@ -106,3 +106,6 @@ S42
 
 # rail crossing with crossing:light=yes
 rail_crossing_light
+
+# two represented tracks and separately mapped parallel ways
+track_count
