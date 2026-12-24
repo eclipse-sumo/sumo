@@ -93,17 +93,44 @@ MSRightOfWayJunction::postloadInit() {
             const MSLogicJunction::LinkBits& linkResponse = myLogic->getResponseFor(requestPos); // SUMO_ATTR_RESPONSE
             const MSLogicJunction::LinkBits& linkFoes = myLogic->getFoesFor(requestPos); // SUMO_ATTR_FOES
             bool cont = myLogic->getIsCont(requestPos);
+            const bool indirectToPriority = (MSGlobals::gUsingInternalLanes && link->isIndirect() && !link->havePriority()
+                                             && link->getViaLane() != nullptr && !link->getViaLane()->getLinkCont().empty()
+                                             && link->getViaLane()->getLinkCont().front()->getViaLane() != nullptr
+                                             && link->getViaLane()->getLinkCont().front()->havePriority());
             for (int c = 0; c < maxNo; ++c) {
+                MSLink* foe = sortedLinks[c].second;
                 if (linkResponse.test(c)) {
-                    MSLink* foe = sortedLinks[c].second;
-                    myLinkFoeLinks[link].push_back(foe);
-                    if (MSGlobals::gUsingInternalLanes && foe->getViaLane() != nullptr) {
-                        assert(foe->getViaLane()->getLinkCont().size() == 1);
-                        MSLink* foeExitLink = foe->getViaLane()->getLinkCont()[0];
-                        // add foe links after an internal junction
-                        if (foeExitLink->getViaLane() != nullptr) {
-                            myLinkFoeLinks[link].push_back(foeExitLink);
+                    if (indirectToPriority) {
+                        if (foe->getLaneBefore() != link->getLaneBefore()
+                                && (foe->havePriority()
+                                    || (foe->getViaLane() != nullptr && link->getViaLane()->getShape().intersects(foe->getViaLane()->getShape())))) {
+                            myLinkFoeLinks[link].push_back(foe);
                         }
+                        if (foe->getViaLane() != nullptr) {
+                            assert(foe->getViaLane()->getLinkCont().size() == 1);
+                            MSLink* foeExitLink = foe->getViaLane()->getLinkCont()[0];
+                            if (foeExitLink->getViaLane() != nullptr
+                                    && link->getViaLane()->getShape().intersects(foeExitLink->getViaLane()->getShape())) {
+                                myLinkFoeLinks[link].push_back(foeExitLink);
+                            }
+                        }
+                    } else {
+                        myLinkFoeLinks[link].push_back(foe);
+                        if (MSGlobals::gUsingInternalLanes && foe->getViaLane() != nullptr) {
+                            assert(foe->getViaLane()->getLinkCont().size() == 1);
+                            MSLink* foeExitLink = foe->getViaLane()->getLinkCont()[0];
+                            // add foe links after an internal junction
+                            if (foeExitLink->getViaLane() != nullptr) {
+                                myLinkFoeLinks[link].push_back(foeExitLink);
+                            }
+                        }
+                    }
+                } else if (linkFoes.test(c) && !link->havePriority() && MSGlobals::gUsingInternalLanes && foe->getViaLane() != nullptr) {
+                    assert(foe->getViaLane()->getLinkCont().size() == 1);
+                    MSLink* foeExitLink = foe->getViaLane()->getLinkCont()[0];
+                    if (foeExitLink->getViaLane() != nullptr && foeExitLink->havePriority()
+                            && (!indirectToPriority || link->getViaLane()->getShape().intersects(foeExitLink->getViaLane()->getShape()))) {
+                        myLinkFoeLinks[link].push_back(foeExitLink);
                     }
                 }
             }
