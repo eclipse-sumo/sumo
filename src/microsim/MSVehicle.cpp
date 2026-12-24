@@ -4738,9 +4738,16 @@ MSVehicle::executeMove() {
 
     if (myActionStep) {
         if (hasOriginalPlan) {
+            // evaluating zipper links calls followSpeed which may modify the car-following variables
             const SumoRNG rngBackup = *getRNG();
+            MSCFModel::VehicleVariables* const actualCFVars = myCFVariables;
+            std::unique_ptr<MSCFModel::VehicleVariables> cfVarsClone(actualCFVars != nullptr ? actualCFVars->clone() : nullptr);
+            if (cfVarsClone != nullptr) {
+                myCFVariables = cfVarsClone.get();
+            }
             processLinkApproaches(vSafeOrig, vSafeMinOrig, vSafeMinDistOrig,
                                   myInfluencer->getOriginalLFLinkLanes(), myInfluencer->getOriginalStopDist(), true);
+            myCFVariables = actualCFVars;
             *getRNG() = rngBackup;
         }
         // Actuate control (i.e. choose bounds for safe speed in current simstep (euler), resp. after current sim step (ballistic))
@@ -4793,10 +4800,10 @@ MSVehicle::executeMove() {
         myTimeSinceStartup += DELTA_T;
     }
     const bool needOrigFinalize = (hasOriginalPlan && (vSafeOrig != vSafe || vSafeMinOrig != vSafeMin));
-    SumoRNG rngBeforeFinalize("orig");
+    std::unique_ptr<SumoRNG> rngBeforeFinalize;
     std::unique_ptr<MSCFModel::VehicleVariables> cfVarsBeforeFinalize;
     if (needOrigFinalize) {
-        rngBeforeFinalize = *getRNG();
+        rngBeforeFinalize.reset(new SumoRNG(*getRNG()));
         if (myCFVariables != nullptr) {
             cfVarsBeforeFinalize.reset(myCFVariables->clone());
         }
@@ -4844,7 +4851,7 @@ MSVehicle::executeMove() {
         const SUMOTime actualTimeSinceStartup = myTimeSinceStartup;
         MSCFModel::VehicleVariables* const actualCFVars = myCFVariables;
 
-        *getRNG() = rngBeforeFinalize;
+        *getRNG() = *rngBeforeFinalize;
         if (cfVarsBeforeFinalize != nullptr) {
             myCFVariables = cfVarsBeforeFinalize.get();
         }
