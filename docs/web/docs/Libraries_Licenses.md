@@ -154,6 +154,13 @@ are distributed under GPL and are not part of the SUMO download.
 - Version: 1.3.0
 - [LGPL3+](https://www.gnu.org/licenses/lgpl-3.0)
 
+### [gRPC](https://grpc.io/) for JuPedSim communication
+
+The SUMOLibraries 1.29.0.dev archive used by Windows CI includes gRPC 1.82.0 with Protobuf 35.0, Abseil 20250512.1, and RE2. The archive also contains standalone Protobuf 35.1, Abseil 20260526.0, and RE2 2025-11-05 packages under `dependencies/google`. The dependency inventory records each build by tag or revision. [SUMOLibraries release](https://github.com/DLR-TS/SUMOLibraries/releases/tag/1.29.0.dev)
+
+- gRPC and Abseil use the Apache License 2.0. [gRPC license](https://github.com/grpc/grpc/blob/v1.82.0/LICENSE), [Abseil license](https://github.com/abseil/abseil-cpp/blob/20250512.1/LICENSE)
+- Protobuf and RE2 use the BSD 3-Clause License. [Protobuf license](https://github.com/protocolbuffers/protobuf/blob/v35.0/LICENSE), [RE2 license](https://github.com/google/re2/blob/0c5616df9c0aaa44c9440d87422012423d91c7d1/LICENSE)
+
 ## Data and Documentation
 
 Unless otherwise noted all documentation (including the files in this directory and below) and data
