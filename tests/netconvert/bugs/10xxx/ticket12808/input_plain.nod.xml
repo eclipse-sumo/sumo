@@ -1,0 +1,6 @@
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="J9" x="-50.0" y="0.0" type="dead_end"/>
+    <node id="J10" x="0.0" y="0.0" type="traffic_light"/>
+    <node id="J11" x="0.0" y="-50.0" type="dead_end"/>
+    <node id="J12" x="0.0" y="50.0" type="dead_end"/>
+</nodes>

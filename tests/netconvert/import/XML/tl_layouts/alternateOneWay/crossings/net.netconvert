@@ -193,8 +193,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="5"  state="OGOOOrrrOOOrOrrrrr"/>
         <phase duration="3"  state="OyOOOrrrOOOrOrrrrr"/>
         <phase duration="22" state="OrOOOrrrOOOrOrrrrr"/>
-        <phase duration="26" state="OrOOOggGOOOrOrGrGr"/>
+        <phase duration="20" state="OrOOOggGOOOrOrGrGr"/>
         <phase duration="5"  state="OrOOOggGOOOrOrrrrr"/>
+        <phase duration="6"  state="OrOOOGGGOOOrOrrrrr"/>
         <phase duration="3"  state="OrOOOyyyOOOrOrrrrr"/>
         <phase duration="13" state="OrOOOrrrOOOrOrrrrr"/>
         <phase duration="26" state="OrOOOrrrOOOGOrrGrr"/>

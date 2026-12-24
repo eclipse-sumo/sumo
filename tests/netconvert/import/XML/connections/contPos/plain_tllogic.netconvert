@@ -34,14 +34,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tlLogics version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tllogic_file.xsd">
     <tlLogic id="K048" type="static" programID="0" offset="0">
-        <phase duration="22" state="gGGGGrrrrG"/>
+        <phase duration="16" state="gGGGGrrrrG"/>
         <phase duration="5"  state="gGGGGrrrrr"/>
+        <phase duration="6"  state="GGGGGrrrrr"/>
         <phase duration="3"  state="yyyyyrrrrr"/>
-        <phase duration="22" state="rrrrrrGgGr"/>
+        <phase duration="16" state="rrrrrrGgGr"/>
         <phase duration="5"  state="rrrrrrGgrr"/>
+        <phase duration="6"  state="rrrrrrGGrr"/>
         <phase duration="3"  state="rrrrrryyrr"/>
-        <phase duration="22" state="rrrrrgrrGG"/>
+        <phase duration="16" state="rrrrrgrrGG"/>
         <phase duration="5"  state="rrrrrgrrrr"/>
+        <phase duration="6"  state="rrrrrGrrrr"/>
         <phase duration="3"  state="rrrrryrrrr"/>
     </tlLogic>
 

@@ -5,3 +5,7 @@ Warning: Invalid pedestrian topology: crossing ':126_c4' across [15] has no targ
 Warning: Discarding invalid crossing ':126_c5' at junction '126' with edges [46] (no walkingarea found).
 Warning: Discarding invalid crossing ':126_c6' at junction '126' with edges [14 32] (no walkingarea found).
 Warning: The rail crossing '122' does not have any roads.
+Warning: The traffic light '127' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light '127' has a high cycle time of 204.00.
+Warning: The traffic light '127' cannot be adapted to a cycle time of 90.00.
+Warning: The traffic light '127' has a high cycle time of 210.00.
