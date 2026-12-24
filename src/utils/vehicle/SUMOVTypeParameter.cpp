@@ -408,6 +408,21 @@ SUMOVTypeParameter::SUMOVTypeParameter(const std::string& vtid, const SUMOVehicl
 }
 
 void
+SUMOVTypeParameter::applyLegacyMass() {
+    if (!hasParameter("vehicleMass")) {
+        return;
+    }
+    if (wasSet(VTYPEPARS_MASS_SET)) {
+        WRITE_WARNINGF(TL("The vType '%' has a 'mass' attribute and a 'vehicleMass' parameter. The 'mass' attribute will take precedence."), id);
+    } else {
+        WRITE_WARNINGF(TL("The vType '%' has a 'vehicleMass' parameter, which is deprecated. Please use the 'mass' attribute (for the empty mass) and the 'loading' parameter, if needed."), id);
+        mass = getDouble("vehicleMass", mass);
+        parametersSet |= VTYPEPARS_MASS_SET;
+    }
+}
+
+
+void
 SUMOVTypeParameter::setManoeuverAngleTimes(const SUMOVehicleClass vclass) {
 
     myManoeuverAngleTimes.clear();

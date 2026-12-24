@@ -45,3 +45,9 @@ coasting
 
 # output coasting decel with slope
 coasting_slope
+
+# Preserve explicit mass when a legacy vehicleMass parameter is also present.
+mass_attribute_precedence
+
+# Use a non-default mass from the deprecated vehicleMass parameter.
+legacy_vehicle_mass

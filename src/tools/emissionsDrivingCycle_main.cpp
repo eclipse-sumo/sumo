@@ -235,6 +235,7 @@ main(int argc, char** argv) {
             if (oc.isDefault("emission-class")) {
                 emissionClass = vTypeIt->second->emissionClass;
             }
+            vTypeIt->second->applyLegacyMass();
             energyParams = std::unique_ptr<EnergyParams>(new EnergyParams(vTypeIt->second));
         } else {
             energyParams = std::unique_ptr<EnergyParams>(new EnergyParams());
