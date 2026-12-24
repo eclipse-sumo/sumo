@@ -2,8 +2,12 @@
 step 0.0
 11.109620887
 11.109620887
+Variable subscription matches True
+Context subscription vehicles []
 step 1.0
 11.109620887
 11.109620887
+Variable subscription matches True
+Context subscription vehicles []
 step 2.0
 11.109620887

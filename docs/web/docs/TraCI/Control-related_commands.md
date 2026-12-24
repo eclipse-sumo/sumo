@@ -80,8 +80,13 @@ so the parser should regard the id of the returned command.
 | :-----------: | :-----------: |
 |      \-       | [executeMove](https://sumo.dlr.de/pydoc/traci.html#executeMove) |
 
-Performs only the first part of a simulation step until the vehicles have moved but before the outputs are generated.
-A subsequent call to simulation step will then create the output.
+This command moves vehicles without completing the simulation step. The response contains the command status. The Python, libtraci, and libsumo interfaces refresh ordinary and context subscriptions after movement when the server supports this feature. A subsequent **Simulation Step** call writes the simulation outputs and advances simulation time.
+
+## Command 0x7C: Get Subscription Snapshot
+
+This command takes no parameters and returns the current ordinary and context subscription results in the same format as the **Simulation Step** response. It leaves the simulation time and movement unchanged.
+
+Read the simulation parameter `traci.subscriptionSnapshot` with an empty object ID to check support. A server that supports this command returns `true`. Use this command after **Execute Move** to retrieve the subscription results for the state after movement.
 
 ## Command 0x7F: Close
 

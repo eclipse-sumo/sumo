@@ -2,8 +2,12 @@
 step 0.0
 0.0
 1.4338497789110989
+Variable subscription matches True
+Context subscription matches True
 step 1.0
 1.4338497789110989
 4.033343723951839
+Variable subscription matches True
+Context subscription matches True
 step 2.0
 4.033343723951839

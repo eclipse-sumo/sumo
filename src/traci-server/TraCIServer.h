@@ -246,6 +246,9 @@ private:
     /** @brief Handles subscriptions to send after a simstep2 command
      */
     void postProcessSimulationStep();
+
+    /// @brief Write the current ordinary and context subscription results.
+    void writeSubscriptionResults(tcpip::Storage& into);
     /// @}
 
 

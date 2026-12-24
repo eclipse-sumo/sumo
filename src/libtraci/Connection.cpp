@@ -131,6 +131,29 @@ Connection::simulationStep(double time) {
 
     tcpip::Storage inMsg;
     check_resultState(inMsg, libsumo::CMD_SIMSTEP);
+    readSubscriptions(inMsg);
+}
+
+
+void
+Connection::executeMove() {
+    std::unique_lock<std::mutex> lock{myMutex};
+    if (!mySupportsSubscriptionSnapshot.has_value()) {
+        tcpip::Storage parameter;
+        parameter.writeUnsignedByte(libsumo::TYPE_STRING);
+        parameter.writeString("traci.subscriptionSnapshot");
+        tcpip::Storage& result = doCommand(libsumo::CMD_GET_SIM_VARIABLE, libsumo::VAR_PARAMETER, "", &parameter, libsumo::TYPE_STRING);
+        mySupportsSubscriptionSnapshot = result.readString() == "true";
+    }
+    doCommand(libsumo::CMD_EXECUTEMOVE);
+    if (mySupportsSubscriptionSnapshot.value()) {
+        readSubscriptions(doCommand(libsumo::CMD_GET_SUBSCRIPTION_SNAPSHOT));
+    }
+}
+
+
+void
+Connection::readSubscriptions(tcpip::Storage& inMsg) {
     mySubscriptionResults.clear();
     myContextSubscriptionResults.clear();
     int numSubs = inMsg.readInt();
