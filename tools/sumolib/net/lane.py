@@ -222,7 +222,9 @@ class Lane:
 
     def getClosestLanePosAndDist(self, point, perpendicular=False):
         shapePos, dist = sumolib.geomhelper.polygonOffsetAndDistanceToPoint(point, self.getShape(), perpendicular)
-        return shapePos * self._lengthGeometryFactor, dist
+        if shapePos != sumolib.geomhelper.INVALID_DISTANCE:
+            shapePos *= self._lengthGeometryFactor
+        return shapePos, dist
 
     def getIndex(self):
         return self._edge._lanes.index(self)
