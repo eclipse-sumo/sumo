@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-11-06 10:47:11 by Eclipse SUMO sumo Version v1_21_0+0637-f1850e93215
+<!-- generated on 2026-12-06T16:00:44.261313+00:00 by Eclipse SUMO sumo v1_29_0+0066-d12a6eb93b49
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,6 +27,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -45,18 +47,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="rail1" type="Freight" depart="1.00" departLane="0" departSpeed="33.3333" speedFactor="1.0000" arrival="104.00">
+    <vehicle id="rail1" type="Freight" depart="1.00" departLane="0" departSpeed="33.3333" speedFactor="1.0000" arrival="101.00">
         <route edges="T1_0 T5_0 T6_0 T27_0 T7_0 T8_0 T9_0 T15_0 T30_0 T25_0 T26_0"/>
     </vehicle>
 
-    <vehicle id="rail2" type="REDosto7" depart="40.00" departLane="0" departSpeed="38.89" speedFactor="1.0000" arrival="183.00">
+    <vehicle id="rail2" type="REDosto7" depart="40.00" departLane="0" departSpeed="38.89" speedFactor="1.0000" arrival="180.00">
         <route edges="T17_0 T18_0 T29_0 T19_0 T20_0 T21_0 T30_0 T22_0 T23_0 T24_0"/>
     </vehicle>
 
-    <vehicle id="rail3" type="Freight" depart="1.00" departLane="0" departSpeed="33.3333" speedFactor="1.0000" arrival="266.00">
+    <vehicle id="rail3" type="Freight" depart="2.00" departLane="0" departSpeed="24.1963" speedFactor="1.0000" arrival="234.00">
         <routeDistribution>
-            <route replacedOnEdge="T12_1" reason="device.rerouting" replacedAtTime="51.00" probability="0" edges="T12_1 T11_1 T28_1 T10_1 T9_1 T8_1 T7_1 T27_1 T14_1 T29_1 T18_1 T17_1"/>
-            <route replacedOnEdge="T11_1" replacedOnIndex="1" reason="device.rerouting" replacedAtTime="81.00" probability="0" edges="T12_1 T11_1 T28_1 T4_1 T3_1 T2_1 T27_1 T14_1 T29_1 T18_1 T17_1"/>
+            <route replacedOnEdge="T12_1" reason="device.rerouting" replacedAtTime="52.00" probability="0" edges="T12_1 T11_1 T28_1 T10_1 T9_1 T8_1 T7_1 T27_1 T14_1 T29_1 T18_1 T17_1"/>
+            <route replacedOnEdge="T11_1" replacedOnIndex="1" reason="device.rerouting" replacedAtTime="72.00" probability="0" edges="T12_1 T11_1 T28_1 T4_1 T3_1 T2_1 T27_1 T14_1 T29_1 T18_1 T17_1"/>
             <route edges="T12_1 T11_1 T28_1 T10_1 T9_1 T8_1 T7_1 T27_1 T14_1 T29_1 T18_1 T17_1"/>
         </routeDistribution>
     </vehicle>

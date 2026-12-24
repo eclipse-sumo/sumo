@@ -18,7 +18,9 @@
 // A sequende of rail tracks (lanes) that may be used as a "set route" (Fahrstraße)
 /****************************************************************************/
 #include <config.h>
+#include <algorithm>
 #include <cassert>
+#include <iterator>
 #include <utility>
 
 #include <utils/xml/SUMOSAXAttributes.h>
@@ -329,9 +331,7 @@ MSDriveWay::hasLinkConflict(const Approaching& veh, const MSLink* foeLink) const
             MSEdgeVector occupied;
             if (foeDriveWay.foeDriveWayOccupied(false, foe.first, occupied) ||
                     !foeRS->constraintsAllow(foe.first) ||
-                    !overlap(foeDriveWay) ||
-                    getFoeOrSubFoe(&foeDriveWay) == nullptr ||
-                    canUseSiding(veh.first, getFoeOrSubFoe(&foeDriveWay)).first) {
+                    !conflictsWithDriveway(veh.first, foeDriveWay)) {
 #ifdef DEBUG_SIGNALSTATE_PRIORITY
                 if (gDebugFlag4 || veh.first->isSelected()) {
                     if (foeDriveWay.foeDriveWayOccupied(false, foe.first, occupied)) {
@@ -372,6 +372,69 @@ MSDriveWay::hasLinkConflict(const Approaching& veh, const MSLink* foeLink) const
         }
     }
     return false;
+}
+
+
+bool
+MSDriveWay::hasInsertionConflict(const MSLink* link, const SUMOVehicle* ego) {
+    const MSRailSignal* signal = dynamic_cast<const MSRailSignal*>(link->getTLLogic());
+    const MSDriveWay* driveway = signal == nullptr ? nullptr : findApproachDriveway(*signal, link, ego);
+    if (driveway == nullptr) {
+        return false;
+    }
+    for (const MSLink* foeLink : driveway->myConflictLinks) {
+        if (foeLink->getApproaching().empty()) {
+            continue;
+        }
+        const Approaching foe = foeLink->getClosest();
+        // A successful insertion registers an approach without an arrival time.
+        if (foe.first == ego || foe.first->getDeparture() != SIMSTEP
+                || foe.second.arrivalTime != SUMOTime_MAX
+                || foe.second.dist >= foe.first->getBrakeGap(true)) {
+            continue;
+        }
+        const MSRailSignal* foeSignal = dynamic_cast<const MSRailSignal*>(foeLink->getTLLogic());
+        if (foeSignal == nullptr || !foeSignal->constraintsAllow(foe.first)) {
+            continue;
+        }
+        const MSDriveWay* foeDriveway = findApproachDriveway(*foeSignal, foeLink, foe.first);
+        MSEdgeVector occupied;
+        if (foeDriveway != nullptr && driveway->conflictsWithDriveway(ego, *foeDriveway)
+                && !foeDriveway->foeDriveWayOccupied(false, foe.first, occupied, false)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+const MSDriveWay*
+MSDriveWay::findApproachDriveway(const MSRailSignal& signal, const MSLink* link, const SUMOVehicle* vehicle) {
+    const MSEdge* from = &link->getLaneBefore()->getEdge();
+    const MSEdge* to = &link->getLane()->getEdge();
+    const auto end = vehicle->getRoute().end();
+    const auto approach = std::adjacent_find(vehicle->getCurrentRouteEdge(), end,
+    [from, to](const MSEdge* current, const MSEdge* next) {
+        return current == from && next == to;
+    });
+    if (approach != end) {
+        for (const MSDriveWay* driveway : signal.retrieveDriveWays(link->getTLIndex())) {
+            if (driveway->match(std::next(approach), end)) {
+                return driveway;
+            }
+        }
+    }
+    return nullptr;
+}
+
+
+bool
+MSDriveWay::conflictsWithDriveway(const SUMOVehicle* ego, const MSDriveWay& foe) const {
+    if (!overlap(foe)) {
+        return false;
+    }
+    const MSDriveWay* conflict = getFoeOrSubFoe(&foe);
+    return conflict != nullptr && !canUseSiding(ego, conflict).first;
 }
 
 
@@ -494,7 +557,7 @@ MSDriveWay::foeDriveWayApproached() const {
 
 
 bool
-MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector& occupied) const {
+MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector& occupied, bool recordWaiting) const {
     for (const MSDriveWay* foeDW : myFoes) {
         if (!foeDW->myTrains.empty()) {
 #ifdef DEBUG_SIGNALSTATE
@@ -544,7 +607,7 @@ MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector
                     }
                     /// @todo: if foe occupies more than one edge we should add all of them to the occupied vector
                 }
-                if (ego != nullptr && MSGlobals::gTimeToTeleportRSDeadlock > 0
+                if (recordWaiting && ego != nullptr && MSGlobals::gTimeToTeleportRSDeadlock > 0
                         && (ego->getWaitingTime() > ego->getVehicleType().getCarFollowModel().getStartupDelay() || !ego->isOnRoad())) {
                     // if there is an occupied siding, it becomes part of the waitRelation
                     SUMOVehicle* foe = *(useSiding.second == nullptr ? foeDW : useSiding.second)->myTrains.begin();
@@ -589,6 +652,9 @@ MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector
             }
         }
         if (allOccupied) {
+            if (!recordWaiting) {
+                return true;
+            }
 #ifdef DEBUG_SIGNALSTATE
             if (gDebugFlag4 || DEBUG_COND_DW2 || DEBUG_HELPER(ego)) {
                 std::cout << SIMTIME << " " << getID() << " ego=" << Named::getIDSecure(ego) << " deadlockCheck " << joinNamedToString(dlFoes, " ") << " myFoes=" << toString(myFoes) << "\n";
