@@ -33,7 +33,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/ToString.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/FileHelpers.h>
@@ -41,7 +41,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/emissions/EnergyParams.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/importio/LineReader.h>
 #include "TrajectoriesHandler.h"
 #include "VTypesHandler.h"
@@ -162,6 +162,8 @@ main(int argc, char** argv) {
             SystemFrame::close();
             return 0;
         }
+        SystemFrame::checkOptions(oc);
+        SystemFrame::initOutputOptions();
 
         quiet = oc.getBool("quiet");
         if (!oc.isSet("timeline-file") && !oc.isSet("netstate-file")) {
@@ -194,10 +196,10 @@ main(int argc, char** argv) {
         } else {
             attributes = ~(((long long int)1 << SUMO_ATTR_AMOUNT));
         }
-        OutputDevice::createDeviceByOption("emission-output", "emission-export", "emission_file.xsd");
+        OptionsCont::createDeviceByOption("emission-output", "emission-export", "emission_file.xsd");
         OutputDevice* xmlOut = nullptr;
         if (oc.isSet("emission-output")) {
-            xmlOut = &OutputDevice::getDeviceByOption("emission-output");
+            xmlOut = &OptionsCont::getDeviceByOption("emission-output");
         } else if (out == nullptr) {
             out = &std::cout;
         }

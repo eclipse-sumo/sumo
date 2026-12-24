@@ -248,10 +248,12 @@ GNEVType::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_DECEL:
         case SUMO_ATTR_APPARENTDECEL:
         case SUMO_ATTR_EMERGENCYDECEL:
-        case SUMO_ATTR_SIGMA:
         case SUMO_ATTR_TAU:
             // this CFM has default values
             return getCFParamString(key, myTagProperty->getDefaultStringValue(key));
+        case SUMO_ATTR_SIGMA:
+            return getCFParamString(key, cfModel == SUMO_TAG_CF_RAIL ? toString(getDefaultImperfection(SVC_RAIL))
+                                    : myTagProperty->getDefaultStringValue(key));
         // JM Attributes
         case SUMO_ATTR_JM_CROSSING_GAP:
         case SUMO_ATTR_JM_IGNORE_KEEPCLEAR_TIME:
@@ -882,7 +884,7 @@ GNEVType::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_HEIGHT:
             return canParse<double>(value);
         case SUMO_ATTR_IMGFILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_LANE_CHANGE_MODEL:
             return SUMOXMLDefinitions::LaneChangeModels.hasString(value);
         case SUMO_ATTR_CAR_FOLLOW_MODEL:
@@ -906,7 +908,7 @@ GNEVType::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_PROB:
             return canParse<double>(value) && (parse<double>(value) >= 0);
         case SUMO_ATTR_OSGFILE:
-            return SUMOXMLDefinitions::isValidFilename(value);
+            return StringUtils::isValidFilename(value);
         case SUMO_ATTR_CARRIAGE_LENGTH:
             return canParse<double>(value) && (parse<double>(value) >= -1);
         case SUMO_ATTR_LOCOMOTIVE_LENGTH:

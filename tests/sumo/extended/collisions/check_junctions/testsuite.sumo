@@ -20,3 +20,6 @@ short_edge
 
 # see #16414
 straight_bike_vs_turning_car
+
+# many simultaneous junction and merge collisions, see #8842
+stoptime_many
