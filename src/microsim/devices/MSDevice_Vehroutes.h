@@ -155,6 +155,9 @@ public:
         std::map<const SUMOTime, std::map<const SUMOTrafficObject::NumericalID, std::string> > routeXML;
     };
 
+    /// @brief Record the route position selected by an inserting calibrator.
+    static void calibratorDeparture(SUMOVehicle& vehicle);
+
     static void registerTransportableDepart(SUMOTime depart);
     static void writeSortedOutput(SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, const std::string& xmlOutput);
 
@@ -320,6 +323,14 @@ private:
 
     /// @brief The route index of the last edge that the vehicle left
     int myLastRouteIndex;
+
+    /// @brief Departure route index selected by a calibrator, or -1 for another insertion
+    int myCalibratorDepartIndex = -1;
+
+    /// @brief Where a calibrator removed the vehicle
+    int myCalibratorArrivalIndex = -1;
+    double myCalibratorArrivalPos = 0.;
+    double myCalibratorArrivalDistance = 0.;
 
     /// @brief The lane the vehicle departed at
     int myDepartLane;

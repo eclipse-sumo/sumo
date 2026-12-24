@@ -1,0 +1,8 @@
+<additional>
+    <calibrator id="spawn" edge="middle" pos="100">
+        <flow begin="0" end="10" route="complete" vehsPerHour="360"/>
+    </calibrator>
+    <calibrator id="sink" edge="end" pos="100">
+        <flow begin="0" end="200" route="complete" vehsPerHour="0"/>
+    </calibrator>
+</additional>

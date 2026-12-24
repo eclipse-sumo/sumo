@@ -78,3 +78,6 @@ departLane_given
 # see #17371, #6589
 high_period_short_edge
 errors
+
+# clip route output to the simulated span for calibrated vehicles
+route_output_boundaries
