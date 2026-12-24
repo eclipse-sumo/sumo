@@ -82,6 +82,9 @@ public:
 
     static bool isBidiFollower(const MSVehicle* ego, const MSVehicle* follower);
 
+    /// @brief Whether the follower is approaching the same stop as its stopped leader.
+    static bool isQueueingForSameStop(const MSVehicle& follower, const MSVehicle& leader);
+
     /// @brief whether the neighboring vehicle nv is unwilling to yield to help ego merge
     static bool unwillingToHelp(const MSVehicle& ego, double plannedSpeed, const MSVehicle& nv);
 };
