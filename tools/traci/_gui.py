@@ -41,6 +41,13 @@ class GuiDomain(Domain):
         """
         return self._getUniversal(tc.VAR_VIEW_ZOOM, viewID)
 
+    def getDelay(self, viewID=DEFAULT_VIEW):
+        """getDelay(string) -> double
+
+        Returns the delay shared by all views in milliseconds per simulated second.
+        """
+        return self._getUniversal(tc.VAR_VIEW_DELAY, viewID)
+
     def getOffset(self, viewID=DEFAULT_VIEW):
         """getOffset(string): -> (double, double)
 
@@ -75,6 +82,13 @@ class GuiDomain(Domain):
         Set the current zoom factor for the given view.
         """
         self._setCmd(tc.VAR_VIEW_ZOOM, viewID, "d", zoom)
+
+    def setDelay(self, viewID, delay):
+        """setDelay(string, double) -> None
+
+        Sets the delay shared by all views in milliseconds per simulated second. Zero disables the delay.
+        """
+        self._setCmd(tc.VAR_VIEW_DELAY, viewID, "d", delay)
 
     def setOffset(self, viewID, x, y):
         """setOffset(string, double, double) -> None

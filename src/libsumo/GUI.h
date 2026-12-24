@@ -49,6 +49,7 @@ class GUI {
 public:
 #if defined(HAVE_LIBSUMOGUI) || defined(HAVE_FOX) || defined(LIBTRACI)
     static double getZoom(const std::string& viewID = DEFAULT_VIEW);
+    static double getDelay(const std::string& viewID = DEFAULT_VIEW);
     static double getAngle(const std::string& viewID = DEFAULT_VIEW);
     static libsumo::TraCIPosition getOffset(const std::string& viewID = DEFAULT_VIEW);
     static std::string getSchema(const std::string& viewID = DEFAULT_VIEW);
@@ -58,6 +59,7 @@ public:
     static bool isSelected(const std::string& objID, const std::string& objType = "vehicle");
 
     static void setZoom(const std::string& viewID, double zoom);
+    static void setDelay(const std::string& viewID, double delay);
     static void setAngle(const std::string& viewID, double angle);
     static void setOffset(const std::string& viewID, double x, double y);
     static void setSchema(const std::string& viewID, const std::string& schemeName);

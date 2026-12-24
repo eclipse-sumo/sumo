@@ -29,6 +29,7 @@ are also shown in the table.
 | boundary (0xa3)      | 2D-polygon (length 2)        | Sets the boundary of the visible network. If the window has a different aspect ratio than the given boundary, the view is expanded along one axis to meet the window aspect ratio and contain the given boundary. | [setBoundary](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.setBoundary)   |
 | screenshot (0xa5)    | filename (string)            | Save a screenshot to the given file    | [screenshot](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.screenshot)  |
 | track vehicle (0xa6) | vehicle ID (string)     | tracks the given vehicle in the GUI  | [trackVehicle](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.trackVehicle) |
+| delay (0xa8) | double | Sets the simulation delay for all views, in milliseconds per simulated second | [setDelay](https://sumo.dlr.de/pydoc/traci/_gui.html#GuiDomain.setDelay) |
 
 
 The message contents are as following:
@@ -68,3 +69,9 @@ The message contents are as following:
 |        ubyte        |      string       |
 | :-----------------: | :---------------: |
 | value type *string* | id of the vehicle |
+
+### delay (0xa8)
+
+| ubyte | double |
+| :---: | :----: |
+| value type *double* | Nonnegative delay in milliseconds per simulated second. Zero disables the delay. The delay per step must fit in the GUI timer. |
