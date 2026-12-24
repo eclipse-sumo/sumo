@@ -21,3 +21,9 @@ lane_deadend
 
 # test changeLane and behavior of surrounding traffic
 changed_while_blocked
+
+# start a continuous lane change between two action steps (#9389)
+continuous_asl
+
+# change to the opposite side and back between two action steps (#9389)
+changeOpposite_asl

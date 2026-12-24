@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "tests/complex/traci/vehicle/changeLane/changeOpposite_asl/runner.py", line 57, in <module>
+    traci.simulationStep()
+  File "tools/traci/main.py", line 200, in simulationStep
+    connection.check().simulationStep(step)
+  File "tools/traci/connection.py", line 379, in simulationStep
+    result = self._sendCmd(tc.CMD_SIMSTEP, None, None, "D", step)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/traci/connection.py", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File "tools/traci/connection.py", line 139, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
