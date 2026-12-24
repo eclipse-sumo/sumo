@@ -874,6 +874,9 @@ protected:
         /// @brief night service information of the pt line
         std::string myNightService;
 
+        /// @brief service category of the pt line (e.g. regional, long_distance, high_speed, commuter)
+        std::string myService;
+
         /** @brief the map from stop area member to stop_area id */
         std::map<long long int, long long int > myStopAreas;
 

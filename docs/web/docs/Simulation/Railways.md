@@ -191,6 +191,10 @@ If some of the tracks in the network are uni-directional these can be used to de
 
 If some of the tracks in the network have priority values defined (by convention with the values 0 and 4) these can be used to define the main direction and this property can be extrapolated based on geometry (straightness) and topology (switches) onto the rest of the network This is done by setting the option **--railway.topology.extend-priority**. The assigned priority for the other network edges also range from 1 to 3 just as above.
 
+#### Priority from public transport lines
+
+Option **--railway.topology.ptline-priority** sets edge priority `4` on edges used by public transport lines of the listed vehicle classes and extends direction priority across the remaining railway tracks. When OSM train route relations (or loaded `ptLine` definitions) specify a `service` tag such as `high_speed`, `long_distance`, `regional`, or `commuter`, [netconvert](../netconvert.md) encodes the normalized service categories into `routingType` as `4:<service>` (joining multiple services on shared tracks with `+`, for example `4:long_distance+regional`). Edges used only by lines without a recognized `service` tag keep `routingType="4"`.
+
 ### Importing bidirectional tracks from OSM
 
 When importing networks from

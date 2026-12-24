@@ -104,12 +104,13 @@ def dataAvailable(options):
     return False
 
 
-def groupRoutes(options, full_data_merged):
+def groupRoutes(options, full_data_merged, useServiceRouting=False):
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
     routes = defaultdict(lambda: defaultdict(list))  # mode -> trip_id -> [Stop, ...]
     vtypes = {}
+    routeServices = {}
 
     has_cat = 'vehicle_category_id' in full_data_merged.columns
     has_cap = 'person_capacity' in full_data_merged.columns
@@ -176,8 +177,10 @@ def groupRoutes(options, full_data_merged):
                 lastIndex = d.stop_sequence
             mode = GTFS2OSM_MODES[d.route_type]
             if mode in modes:
-                stopSeq = tuple(stopSeq)
-                if stopSeq not in seqs:
+                railService = (gtfsutils.infer_rail_service(d.route_type, d.route_short_name, cat_id, cat_name)
+                               if useServiceRouting and mode == 'train' else None)
+                seqKey = (tuple(stopSeq), railService)
+                if seqKey not in seqs:
                     lineID = d.route_short_name.replace(" ", "_")
                     if not options.origLines:
                         baseLine = lineID
@@ -186,13 +189,15 @@ def groupRoutes(options, full_data_merged):
                             i += 1
                             lineID = "%s#%s" % (baseLine, i)
                     lines.add(lineID)
-                    seqs[stopSeq] = trip_id, lineID
+                    seqs[seqKey] = trip_id, lineID
                     routes[mode][trip_id] = currentRoute
+                    if railService:
+                        routeServices[trip_id] = railService
                     timeIndex = arrivalSec
                 # The `line` attribute shall hold the line short name that can be used to determine person rides
                 # as per https://sumo.dlr.de/docs/Specification/Persons.html#rides
                 # The spaces in the route name are replaced by underscores to allow for space-separated lists of lines.
-                routeID, lineID = seqs[stopSeq]
+                routeID, lineID = seqs[seqKey]
                 params = [("gtfs.route_name", d.route_short_name)]
                 if d.trip_headsign:
                     params.append(("gtfs.trip_headsign", d.trip_headsign))
@@ -205,6 +210,7 @@ def groupRoutes(options, full_data_merged):
                 vehicles[mode].append((trip_id, routeID, vtype, firstDep, lineID, params))
 
     options._vtypes = vtypes
+    options._routeServices = routeServices
     return vehicles, routes
 
 

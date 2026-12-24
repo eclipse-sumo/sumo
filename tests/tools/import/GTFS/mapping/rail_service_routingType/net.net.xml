@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T18:00:45.417705+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input.nod.xml"/>
+        <edge-files value="input.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-382675.36,-5812081.03" convBoundary="0.00,-80.00,2000.00,80.00" origBoundary="13.27,52.45,13.55,52.57" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="-end" from="n3" to="n2" priority="0" routingType="0" spreadType="center" bidi="end">
+        <lane id="-end_0" index="0" allow="rail" speed="27.78" length="400.00" shape="2000.00,0.00 1601.61,0.00"/>
+    </edge>
+    <edge id="-start" from="n1" to="n0" priority="0" routingType="0" spreadType="center" bidi="start">
+        <lane id="-start_0" index="0" allow="rail" speed="27.78" length="400.00" shape="398.39,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="-track_comm" from="n2" to="n1" priority="0" routingType="0" spreadType="center" shape="1600.00,0.00 1000.00,-80.00 400.00,0.00" bidi="track_comm">
+        <lane id="-track_comm_0" index="0" allow="rail" speed="22.22" length="1210.62" shape="1574.62,-3.38 1000.00,-80.00 425.38,-3.38"/>
+    </edge>
+    <edge id="-track_ld" from="n2" to="n1" priority="0" routingType="0" spreadType="center" shape="1600.00,0.00 1000.00,0.00 400.00,0.00" bidi="track_ld">
+        <lane id="-track_ld_0" index="0" allow="rail" speed="55.56" length="1200.00" shape="1574.39,0.00 1000.00,0.00 425.61,0.00"/>
+    </edge>
+    <edge id="-track_reg" from="n2" to="n1" priority="0" routingType="0" spreadType="center" shape="1600.00,0.00 1000.00,80.00 400.00,0.00" bidi="track_reg">
+        <lane id="-track_reg_0" index="0" allow="rail" speed="27.78" length="1210.62" shape="1574.62,3.38 1000.00,80.00 425.38,3.38"/>
+    </edge>
+    <edge id="end" from="n2" to="n3" priority="4" routingType="4:commuter+high_speed+long_distance+regional" spreadType="center" bidi="-end">
+        <lane id="end_0" index="0" allow="rail" speed="27.78" length="400.00" shape="1601.61,0.00 2000.00,0.00"/>
+    </edge>
+    <edge id="start" from="n0" to="n1" priority="4" routingType="4:commuter+high_speed+long_distance+regional" spreadType="center" bidi="-start">
+        <lane id="start_0" index="0" allow="rail" speed="27.78" length="400.00" shape="0.00,0.00 398.39,0.00"/>
+    </edge>
+    <edge id="track_comm" from="n1" to="n2" priority="4" routingType="4:commuter" spreadType="center" shape="400.00,0.00 1000.00,-80.00 1600.00,0.00" bidi="-track_comm">
+        <lane id="track_comm_0" index="0" allow="rail" speed="22.22" length="1210.62" shape="425.38,-3.38 1000.00,-80.00 1574.62,-3.38"/>
+    </edge>
+    <edge id="track_ld" from="n1" to="n2" priority="4" routingType="4:long_distance" spreadType="center" shape="400.00,0.00 1000.00,0.00 1600.00,0.00" bidi="-track_ld">
+        <lane id="track_ld_0" index="0" allow="rail" speed="55.56" length="1200.00" shape="425.61,0.00 1000.00,0.00 1574.39,0.00"/>
+    </edge>
+    <edge id="track_reg" from="n1" to="n2" priority="4" routingType="4:regional" spreadType="center" shape="400.00,0.00 1000.00,80.00 1600.00,0.00" bidi="-track_reg">
+        <lane id="track_reg_0" index="0" allow="rail" speed="27.78" length="1210.62" shape="425.38,3.38 1000.00,80.00 1574.62,3.38"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="-start_0" intLanes="" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60"/>
+    <junction id="n1" type="priority" x="400.00" y="0.00" incLanes="-track_reg_0 -track_ld_0 -track_comm_0 start_0" intLanes="" shape="425.17,4.97 425.59,1.80 425.61,1.60 425.61,-1.60 425.59,-1.80 425.17,-4.97 419.48,-4.10 415.28,-3.30 411.83,-2.62 408.36,-2.08 404.13,-1.73 398.39,-1.60 398.39,1.60 404.13,1.73 408.36,2.08 411.83,2.62 415.28,3.30 419.48,4.10">
+        <request index="0" response="000010" foes="000110"/>
+        <request index="1" response="000000" foes="100101"/>
+        <request index="2" response="110011" foes="110011"/>
+        <request index="3" response="000000" foes="000000"/>
+        <request index="4" response="000000" foes="000100"/>
+        <request index="5" response="000010" foes="000110"/>
+    </junction>
+    <junction id="n2" type="priority" x="1600.00" y="0.00" incLanes="-end_0 track_comm_0 track_ld_0 track_reg_0" intLanes="" shape="1601.61,1.60 1601.61,-1.60 1595.87,-1.73 1591.64,-2.08 1588.17,-2.62 1584.72,-3.30 1580.52,-4.10 1574.83,-4.97 1574.41,-1.80 1574.39,-1.60 1574.39,1.60 1574.41,1.80 1574.83,4.97 1580.52,4.10 1584.72,3.30 1588.17,2.62 1591.64,2.08 1595.87,1.73">
+        <request index="0" response="000000" foes="000000"/>
+        <request index="1" response="100000" foes="100000"/>
+        <request index="2" response="110000" foes="110000"/>
+        <request index="3" response="010000" foes="110000"/>
+        <request index="4" response="000000" foes="101100"/>
+        <request index="5" response="011000" foes="011110"/>
+    </junction>
+    <junction id="n3" type="dead_end" x="2000.00" y="0.00" incLanes="end_0" intLanes="" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60"/>
+
+    <connection from="-end" to="-track_reg" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="-end" to="-track_ld" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-end" to="-track_comm" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from="-track_comm" to="-start" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-track_ld" to="-start" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-track_reg" to="-start" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="start" to="track_comm" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="start" to="track_ld" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="start" to="track_reg" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from="track_comm" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="track_ld" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="track_reg" to="end" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

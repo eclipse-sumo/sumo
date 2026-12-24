@@ -1,0 +1,7 @@
+--osm-files osm.xml
+--simple-projection
+--ptstop-output additional.xml
+--ptline-output ptlines.xml
+--railway.topology.all-bidi
+--railway.topology.ptline-priority rail
+--no-internal-links

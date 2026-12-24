@@ -1,0 +1,13 @@
+trip_id;route_id;route_short_name;route_type;stop_id;stop_name;stop_lat;stop_lon;stop_sequence;fare_zone;fare_token;start_char;trip_headsign;arrival_time;departure_time;vehicle_category_id;vehicle_category_name;person_capacity
+t_ext_reg;r_ext_reg;LineA;106;sA;StationA;52.446350;13.276642;1.0;;;;East;28800;28800;;;
+t_ext_reg;r_ext_reg;LineA;106;sB;StationB;52.446690;13.300173;2.0;;;;East;29100;29100;;;
+t_ext_ld;r_ext_ld;LineB;102;sA;StationA;52.446350;13.276642;1.0;;;;East;29400;29400;;;
+t_ext_ld;r_ext_ld;LineB;102;sB;StationB;52.446690;13.300173;2.0;;;;East;29700;29700;;;
+t_name_rb;r_name_rb;RB 14;2;sA;StationA;52.446350;13.276642;1.0;;;;East;30000;30000;;;
+t_name_rb;r_name_rb;RB 14;2;sB;StationB;52.446690;13.300173;2.0;;;;East;30300;30300;;;
+t_name_ice;r_name_ice;ICE 504;2;sA;StationA;52.446350;13.276642;1.0;;;;East;30600;30600;;;
+t_name_ice;r_name_ice;ICE 504;2;sB;StationB;52.446690;13.300173;2.0;;;;East;30900;30900;;;
+t_cat_comm;r_cat_comm;500;2;sA;StationA;52.446350;13.276642;1.0;;;;East;31200;31200;SBAHN_423;S-Bahn ET 423;400
+t_cat_comm;r_cat_comm;500;2;sB;StationB;52.446690;13.300173;2.0;;;;East;31500;31500;SBAHN_423;S-Bahn ET 423;400
+t_generic;r_generic;999;2;sA;StationA;52.446350;13.276642;1.0;;;;East;31800;31800;;;
+t_generic;r_generic;999;2;sB;StationB;52.446690;13.300173;2.0;;;;East;32100;32100;;;

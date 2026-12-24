@@ -85,7 +85,7 @@ def get_options(args=None):
     ap.add_argument("--patched-stops", category="input", dest="patchedStops", type=ap.file,
                     help="file with replacement stops (based on stop ids)")
     ap.add_argument("--rail-priority-factor", type=float, dest="rpFactor",
-                    help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4])")  # noqa
+                    help="Take into account edge routingType values scaled by FLOAT (routingTypes must correspond to integers in [0,4], optionally suffixed with ':service[+service...]')")  # noqa
     ap.add_argument("--radius", default=150, category="input", type=float,
                     help="maximum matching radius for candidate edges and stops")
     ap.add_argument("--distance-penalty", default=None, category="input", type=float, dest="distPenalty",
@@ -196,6 +196,14 @@ def ensureNoInternal(options):
     return noIntNet
 
 
+def _getRoutingGroup(mode, tid, routeServices, useServiceRouting):
+    if useServiceRouting and mode == 'train' and routeServices:
+        service = routeServices.get(tid)
+        if service:
+            return "%s_%s" % (mode, service)
+    return mode
+
+
 def getFixedStop(options, fixedStops, tid, idx, stop, tripOrigins, stopOrigins):
     if options.use_gtfs_stopids:
         stopID = "gtfs_%s" % stop.gtfsid
@@ -208,7 +216,7 @@ def getFixedStop(options, fixedStops, tid, idx, stop, tripOrigins, stopOrigins):
 
 @benchmark
 def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedStops, stopLookup, radius, geoRoutes,
-                     tripOrigins=None, stopOrigins=None):
+                     tripOrigins=None, stopOrigins=None, routeServices=None, useServiceRouting=False):
     tripOrigins = tripOrigins or {}
     stopOrigins = stopOrigins or {}
     tripfile = options.bulkPrefix + ".trips.xml"
@@ -217,16 +225,25 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
     sumolib.writeXMLHeader(outf, "$Id$", "routes", options=options)
     nTripSources = 0
     disconnected = set()
-    for time, mode in enumerate(sorted(geoRoutes.keys())):
+    groupedTrips = collections.defaultdict(list)
+    group2mode = {}
+    for mode in sorted(geoRoutes.keys()):
+        for tid, stops in geoRoutes[mode].items():
+            group = _getRoutingGroup(mode, tid, routeServices, useServiceRouting)
+            groupedTrips[group].append((tid, stops))
+            group2mode[group] = mode
+
+    for time, group in enumerate(sorted(groupedTrips.keys())):
+        mode = group2mode[group]
         seen = set()
         seenSources = set()
-        outf.write('    <vType id="%s" vClass="%s"/>\n' % (mode, OSM2SUMO_MODES[mode]))
+        outf.write('    <vType id="%s" vClass="%s"/>\n' % (group, OSM2SUMO_MODES[mode]))
         traceCache = set()
         vclass = OSM2SUMO_MODES.get(mode)
         mode_edges = set([e for e in net.getEdges() if e.allows(vclass)])
         netBox = net.getBBoxXY()
 
-        for tid, stops in geoRoutes[mode].items():
+        for tid, stops in groupedTrips[group]:
             trace = tuple(net.convertLonLat2XY(s.lon, s.lat) for s in stops)
             if trace in traceCache:
                 continue
@@ -258,9 +275,9 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
                             if (src, dest) in seen:
                                 continue
                             seen.add((src, dest))
-                            disconnected.add((src, dest, mode))
+                            disconnected.add((src, dest, group))
                             outf.write('    <trip id="%s" depart="%s" from="%s" to="%s" type="%s"/>\n' % (
-                                tripIndex, 3600 * time, src.getID(), dest.getID(), mode))
+                                tripIndex, 3600 * time, src.getID(), dest.getID(), group))
                             tripIndex += 1
         nTripSources += len(seenSources)
     outf.write('</routes>\n')
@@ -269,10 +286,11 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
     addfile = options.bulkPrefix + ".add.xml"
     with open(addfile, 'w') as outf:
         sumolib.writeXMLHeader(outf, "$Id$", "additional", options=options)
-        for mode, prefs in modePreferences.items():
-            for routingType, prio in prefs.items():
+        for group in sorted(groupedTrips.keys()):
+            prefs = modePreferences.get(group, {})
+            for routingType, prio in sorted(prefs.items()):
                 outf.write('    <preference routingType="%s" vTypes="%s" priority="%s"/>\n' % (
-                    routingType, mode, prio))
+                    routingType, group, prio))
         outf.write('</additional>\n')
 
     if options.verbose:
@@ -293,16 +311,17 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
     subprocess.call(duaCall, stdout=subprocess.DEVNULL)
     net.initRoutingCache(nTripSources)
 
-    lastMode = None
+    lastGroup = None
+    prefs = {}
     for vehicle, route in sumolib.xml.parse_fast_nested(routefile, 'vehicle', ['id', 'type'], 'route', ['edges']):
-        if lastMode != vehicle.type:
-            #  cache costs because the vehicles are grouped by mode
-            lastMode = vehicle.type
+        if lastGroup != vehicle.type:
+            #  cache costs because the vehicles are grouped by routing group
+            lastGroup = vehicle.type
             prefs = modePreferences[vehicle.type]
             for e in net.getEdges():
                 e._costCache = e.getLength() / (prefs.get(e.getRoutingType(), 1.0) * e.getSpeed())
 
-        vClass = OSM2SUMO_MODES[vehicle.type]
+        vClass = OSM2SUMO_MODES[group2mode[vehicle.type]]
         edgeIDs = route.edges.split()
         edges = [net.getEdge(e) for e in edgeIDs]
         assert len(edges) >= 2
@@ -318,16 +337,17 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
             if prev is not None and prev == edge.getBidi():
                 cost += options.reversalPenalty
             prev = edge
-        net.cacheRoute(fromEdge, toEdge, True, vClass, cost, edges)
+        net.cacheRoute(fromEdge, toEdge, True, vClass, cost, edges, preferences=prefs)
 
-    for fromEdge, toEdge, mode in disconnected:
-        vClass = OSM2SUMO_MODES[mode]
-        net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None)
+    for fromEdge, toEdge, group in disconnected:
+        vClass = OSM2SUMO_MODES[group2mode[group]]
+        net.cacheRoute(fromEdge, toEdge, True, vClass, PRACTICAL_INFINITY, None,
+                       preferences=modePreferences[group])
 
 
 @benchmark
 def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, radius, geoRoutes,
-             tripOrigins=None, stopOrigins=None):
+             tripOrigins=None, stopOrigins=None, routeServices=None, useServiceRouting=False):
     tripOrigins = tripOrigins or {}
     stopOrigins = stopOrigins or {}
     if options.poiOut is not None:
@@ -340,7 +360,6 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
     routes = collections.OrderedDict()
     for mode in sorted(geoRoutes.keys()):
         vclass = OSM2SUMO_MODES.get(mode)
-        preferences = modePreferences[mode]
         if options.verbose:
             print("mapping", mode)
         mode_edges = set([e.getID() for e in net.getEdges() if e.allows(vclass)])
@@ -350,6 +369,8 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
         cacheHits = 0
         traceCache = {}
         for tid, stops in geoRoutes[mode].items():
+            group = _getRoutingGroup(mode, tid, routeServices, useServiceRouting)
+            preferences = modePreferences[group]
             trace = tuple(net.convertLonLat2XY(s.lon, s.lat) for s in stops)
             if options.poiOut is not None:
                 for idx, pos in enumerate(trace):
@@ -370,8 +391,9 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                     fixed = getFixedStop(options, fixedStops, tid, idx, stops[idx], tripOrigins, stopOrigins)
                     if fixed:
                         vias[idx] = [sumolib._laneID2edgeID(fixed.lane)]
-                if trace in traceCache:
-                    mappedRoute, indices = traceCache[trace]
+                cacheKey = (trace, group)
+                if cacheKey in traceCache:
+                    mappedRoute, indices = traceCache[cacheKey]
                     # use an indepedent copy in case the route gets repaired and indices updated later in map_stops
                     indices = indices[:]
                     cacheHits += 1
@@ -402,7 +424,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                             print("%s %s (%s): detour (factor %.2f) to stop index %s, fromPos=%.2f,%.2f toPos=%.2f,%.2f (airLine=%.2f path=%.2f)" %  # noqa
                                   (msgStart, tid, mode, detour, i, fx, fy, tx, ty, airLine, detour * airLine), file=sys.stderr)  # noqa
 
-                    traceCache[trace] = mappedRoute, indices
+                    traceCache[cacheKey] = mappedRoute, indices
 
                 if mappedRoute:
                     numRoutes += 1
@@ -788,7 +810,10 @@ def main(options):
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
             return
-        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged)
+        netRoutingTypes = set(e.getRoutingType() for e in net.getEdges())
+        useServiceRouting = (options.rpFactor is not None
+                             and any(gtfsutils.parse_rail_routing_type(rt)[1] for rt in netRoutingTypes))
+        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged, useServiceRouting)
 
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
@@ -799,17 +824,21 @@ def main(options):
         stopOrigins = {escape(key): escape(value) for key, value in idOrigins.get("stop_id", {}).items()}
         gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
+        routeServices = getattr(options, "_routeServices", {})
         modePreferences = collections.defaultdict(dict)
         if options.rpFactor is not None:
             for mode in ['train', 'light_rail', 'subway', 'tram']:
-                for i in range(5):
-                    alpha = (4 - i) / 4
-                    modePreferences[mode][str(i)] = alpha * 1 / (1 + options.rpFactor) + (1 - alpha)
+                modePreferences[mode] = gtfsutils.build_rail_preferences(options.rpFactor, netRoutingTypes)
+            if useServiceRouting:
+                for service in gtfsutils.RAIL_SERVICES:
+                    modePreferences['train_' + service] = gtfsutils.build_rail_preferences(
+                        options.rpFactor, netRoutingTypes, service)
         if options.bulkPrefix:
             precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode,
-                             fixedStops, stopLookup, options.radius, geoRoutes, tripOrigins, stopOrigins)
+                             fixedStops, stopLookup, options.radius, geoRoutes, tripOrigins, stopOrigins,
+                             routeServices=routeServices, useServiceRouting=useServiceRouting)
         routes = traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, options.radius, geoRoutes,
-                          tripOrigins, stopOrigins)
+                          tripOrigins, stopOrigins, routeServices=routeServices, useServiceRouting=useServiceRouting)
 
         if options.poly_output:
             generate_polygons(net, routes, options.poly_output, gtfsutils.getOutputIDMap(routes.keys(), tripOrigins))

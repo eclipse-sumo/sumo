@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 18:09:45.738847 by Eclipse SUMO gtfs2pt.py v1_29_0+0377-6ddbd5f8c13b
+<configuration>
+    <merged-csv value="data.csv"/>
+    <vtype-output value="vehtypes.xml"/>
+    <human-readable-time value="True"/>
+    <network value="net.net.xml"/>
+    <stops value="input_stops.xml"/>
+    <rail-priority-factor value="5.0"/>
+    <radius value="200.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="t_cat_comm" edges="start track_comm end">
+        <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
+        <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
+    </route>
+    <route id="t_ext_ld" edges="start track_ld end">
+        <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
+        <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
+    </route>
+    <route id="t_ext_reg" edges="start track_reg end">
+        <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
+        <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
+    </route>
+    <route id="t_generic" edges="start track_ld end">
+        <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
+        <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
+    </route>
+    <route id="t_name_ice" edges="start track_ld end">
+        <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
+        <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
+    </route>
+    <route id="t_name_rb" edges="start track_reg end">
+        <stop busStop="t_cat_comm.0" duration="00:00:10" until="00:00:00"/> <!-- StationA -->
+        <stop busStop="t_cat_comm.1" duration="00:00:10" until="00:05:00"/> <!-- StationB -->
+    </route>
+    <vehicle id="t_cat_comm.0" route="t_cat_comm" type="SBAHN_423" depart="08:39:50" line="500">
+        <param key="gtfs.route_name" value="500"/>
+        <param key="gtfs.trip_headsign" value="East"/>
+    </vehicle>
+    <vehicle id="t_ext_ld.0" route="t_ext_ld" type="train" depart="08:09:50" line="LineB">
+        <param key="gtfs.route_name" value="LineB"/>
+        <param key="gtfs.trip_headsign" value="East"/>
+    </vehicle>
+    <vehicle id="t_ext_reg.0" route="t_ext_reg" type="train" depart="07:59:50" line="LineA">
+        <param key="gtfs.route_name" value="LineA"/>
+        <param key="gtfs.trip_headsign" value="East"/>
+    </vehicle>
+    <vehicle id="t_generic.0" route="t_generic" type="train" depart="08:49:50" line="999">
+        <param key="gtfs.route_name" value="999"/>
+        <param key="gtfs.trip_headsign" value="East"/>
+    </vehicle>
+    <vehicle id="t_name_ice.0" route="t_name_ice" type="train" depart="08:29:50" line="ICE_504">
+        <param key="gtfs.route_name" value="ICE 504"/>
+        <param key="gtfs.trip_headsign" value="East"/>
+    </vehicle>
+    <vehicle id="t_name_rb.0" route="t_name_rb" type="train" depart="08:19:50" line="RB_14">
+        <param key="gtfs.route_name" value="RB 14"/>
+        <param key="gtfs.trip_headsign" value="East"/>
+    </vehicle>
+</routes>

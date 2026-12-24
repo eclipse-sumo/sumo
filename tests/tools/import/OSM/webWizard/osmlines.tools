@@ -57,7 +57,7 @@
 -->
 
 <ptLines xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/ptlines_file.xsd">
-    <ptLine id="156479" name="RE2: Cottbus =&gt; Wismar" line="RE2" type="train" vClass="rail" period="3600" color="255,230,0" completeness="0.05" missingBefore="10" missingAfter="26">
+    <ptLine id="156479" name="RE2: Cottbus =&gt; Wismar" line="RE2" type="train" vClass="rail" period="3600" service="regional" color="255,230,0" completeness="0.05" missingBefore="10" missingAfter="26">
         <route edges="32572630#0 32572630#1 32572622#1 32590644#1 32590651#1 32590900#1 25946666#1 25946666#2 421021565#1"/>
         <busStop id="3419694885" name="Berlin Alexanderplatz"/>
         <busStop id="2603331683" name="Berlin Friedrichstraße"/>
@@ -464,12 +464,12 @@
         <busStop id="2915590925" name="Spandauer Straße/Marienkirche"/>
         <busStop id="1686199552" name="Berliner Rathaus"/>
     </ptLine>
-    <ptLine id="2607467" name="RE2: Wismar =&gt; Cottbus" line="RE2" type="train" vClass="rail" period="3600" color="255,230,0" completeness="0.05" missingBefore="27" missingAfter="10">
+    <ptLine id="2607467" name="RE2: Wismar =&gt; Cottbus" line="RE2" type="train" vClass="rail" period="3600" service="regional" color="255,230,0" completeness="0.05" missingBefore="27" missingAfter="10">
         <route edges="442921387#0 442921387#1 25946656#1 25946673#1 25946674#1 25946676 32590898#1 32590890#1 32590636#1 32572618#1 32572624#1"/>
         <busStop id="29805120" name="Berlin Friedrichstraße"/>
         <busStop id="2776873647" name="Berlin Alexanderplatz"/>
     </ptLine>
-    <ptLine id="2609906" name="RE2: Berlin Ostbahnhof =&gt; Wismar" line="RE2" type="train" vClass="rail" color="255,230,0" completeness="0.06" missingBefore="1" missingAfter="30">
+    <ptLine id="2609906" name="RE2: Berlin Ostbahnhof =&gt; Wismar" line="RE2" type="train" vClass="rail" service="regional" color="255,230,0" completeness="0.06" missingBefore="1" missingAfter="30">
         <route edges="32572630#0 32572630#1 32572622#1 32590644#1 32590651#1 32590900#1 25946666#1 25946666#2 421021565#1"/>
         <busStop id="3419694885" name="Berlin Alexanderplatz"/>
         <busStop id="2603331683" name="Berlin Friedrichstraße"/>
@@ -528,7 +528,7 @@
         <busStop id="-3867910429" name="S Hackescher Markt"/>
         <busStop id="3867910439" name="U Weinmeisterstraße"/>
     </ptLine>
-    <ptLine id="300432" name="RB21: Wustermark =&gt; Berlin Friedrichstraße" line="RB21" type="train" vClass="rail" color="77,102,255" completeness="0.08" missingBefore="12">
+    <ptLine id="300432" name="RB21: Wustermark =&gt; Berlin Friedrichstraße" line="RB21" type="train" vClass="rail" service="regional" color="77,102,255" completeness="0.08" missingBefore="12">
         <route edges="196844845 -29384660 -32590921#0"/>
         <busStop id="366500582" name="Berlin Friedrichstraße"/>
     </ptLine>
@@ -542,7 +542,7 @@
         <busStop id="1930939368" name="S Friedrichstraße"/>
         <busStop id="1769645503" name="S Oranienburger Straße"/>
     </ptLine>
-    <ptLine id="326636" name="RE7: Wünsdorf-Waldstadt =&gt; Dessau Hbf" line="RE7" type="train" vClass="rail" period="3600" color="38,153,0" completeness="0.07" missingBefore="9" missingAfter="19">
+    <ptLine id="326636" name="RE7: Wünsdorf-Waldstadt =&gt; Dessau Hbf" line="RE7" type="train" vClass="rail" period="3600" service="regional" color="38,153,0" completeness="0.07" missingBefore="9" missingAfter="19">
         <route edges="32572630#0 32572630#1 32572622#1 32590644#1 32590651#1 32590900#1 25946666#1 25946666#2 421021565#1"/>
         <busStop id="3419694885" name="Berlin Alexanderplatz"/>
         <busStop id="2603331683" name="Berlin Friedrichstraße"/>
@@ -554,7 +554,7 @@
         <busStop id="3869306764" name="S+U Friedrichstraße"/>
         <busStop id="3928759794" name="U Oranienburger Tor"/>
     </ptLine>
-    <ptLine id="377858" name="RB14: Nauen =&gt; Berlin-Schönefeld" line="RB14" type="train" vClass="rail" period="3600" color="153,0,255" completeness="0.13" missingBefore="10" missingAfter="3">
+    <ptLine id="377858" name="RB14: Nauen =&gt; Berlin-Schönefeld" line="RB14" type="train" vClass="rail" period="3600" service="regional" color="153,0,255" completeness="0.13" missingBefore="10" missingAfter="3">
         <route edges="442921387#0 442921387#1 25946656#1 25946673#1 25946674#1 25946676 32590898#1 32590890#1 32590636#1 32572618#1 32572624#1"/>
         <busStop id="29805120" name="Berlin Friedrichstraße"/>
         <busStop id="2776873647" name="Berlin Alexanderplatz"/>
@@ -591,20 +591,20 @@
         <busStop id="3867910439" name="U Weinmeisterstraße"/>
         <busStop id="270727260" name="S+U Alexanderplatz/Memhardstraße"/>
     </ptLine>
-    <ptLine id="6257264" name="RB14: Berlin-Schönefeld =&gt; Nauen" line="RB14" type="train" vClass="rail" period="3600" color="153,0,255" completeness="0.13" missingBefore="3" missingAfter="10">
+    <ptLine id="6257264" name="RB14: Berlin-Schönefeld =&gt; Nauen" line="RB14" type="train" vClass="rail" period="3600" service="regional" color="153,0,255" completeness="0.13" missingBefore="3" missingAfter="10">
         <route edges="32572630#0 32572630#1 32572622#1 32590644#1 32590651#1 32590900#1 25946666#1 25946666#2 421021565#1"/>
         <busStop id="3419694885" name="Berlin Alexanderplatz"/>
         <busStop id="2603331683" name="Berlin Friedrichstraße"/>
     </ptLine>
-    <ptLine id="6593330" name="RB21: Berlin Friedrichstraße =&gt; Wustermark" line="RB21" type="train" vClass="rail" color="77,102,255" completeness="0.08" missingAfter="12">
+    <ptLine id="6593330" name="RB21: Berlin Friedrichstraße =&gt; Wustermark" line="RB21" type="train" vClass="rail" service="regional" color="77,102,255" completeness="0.08" missingAfter="12">
         <route edges="25946661 32590921#1 442921388"/>
         <busStop id="366500582" name="Berlin Friedrichstraße"/>
     </ptLine>
-    <ptLine id="6593454" name="RB22: Berlin Friedrichstraße =&gt; Königs Wusterhausen" line="RB22" type="train" vClass="rail" color="77,102,255" completeness="0.07" missingAfter="13">
+    <ptLine id="6593454" name="RB22: Berlin Friedrichstraße =&gt; Königs Wusterhausen" line="RB22" type="train" vClass="rail" service="regional" color="77,102,255" completeness="0.07" missingAfter="13">
         <route edges="25946661 32590921#1 442921388"/>
         <busStop id="366500582" name="Berlin Friedrichstraße"/>
     </ptLine>
-    <ptLine id="6593455" name="RB22: Königs Wusterhausen =&gt; Berlin Friedrichstraße" line="RB22" type="train" vClass="rail" color="77,102,255" completeness="0.07" missingBefore="13">
+    <ptLine id="6593455" name="RB22: Königs Wusterhausen =&gt; Berlin Friedrichstraße" line="RB22" type="train" vClass="rail" service="regional" color="77,102,255" completeness="0.07" missingBefore="13">
         <route edges="196844845 -29384660 -32590921#0"/>
         <busStop id="366500582" name="Berlin Friedrichstraße"/>
     </ptLine>
@@ -642,7 +642,7 @@
         <busStop id="30353449" name="S Oranienburger Straße"/>
         <busStop id="474368351" name="S Friedrichstraße"/>
     </ptLine>
-    <ptLine id="939025" name="RE7: Dessau =&gt; Wünsdorf-Waldstadt" line="RE7" type="train" vClass="rail" period="3600" color="38,153,0" completeness="0.07" missingBefore="19" missingAfter="9">
+    <ptLine id="939025" name="RE7: Dessau =&gt; Wünsdorf-Waldstadt" line="RE7" type="train" vClass="rail" period="3600" service="regional" color="38,153,0" completeness="0.07" missingBefore="19" missingAfter="9">
         <route edges="442921387#0 442921387#1 25946656#1 25946673#1 25946674#1 25946676 32590898#1 32590890#1 32590636#1 32572618#1 32572624#1"/>
         <busStop id="29805120" name="Berlin Friedrichstraße"/>
         <busStop id="2776873647" name="Berlin Alexanderplatz"/>

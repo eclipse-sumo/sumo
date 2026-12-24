@@ -3060,6 +3060,7 @@ NIImporter_OpenStreetMap::RelationHandler::resetValues() {
     myIsStopArea = false;
     myIsRoute = false;
     myPTRouteType = "";
+    myService = "";
     myRouteColor.setValid(false);
 }
 
@@ -3077,6 +3078,7 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
         myRef = "";
         myInterval = -1;
         myNightService = "";
+        myService = "";
         return;
     }
     if (myCurrentRelation == INVALID_ID) {
@@ -3212,6 +3214,8 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
             myInterval = attrs.get<int>(SUMO_ATTR_V, toString(myCurrentRelation).c_str(), ok, false);
         } else if (key == "by_night") {
             myNightService = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentRelation).c_str(), ok, false);
+        } else if (key == "service") {
+            myService = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentRelation).c_str(), ok, false);
         }
     }
 }
@@ -3337,7 +3341,7 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
             }
         } else if (myPTRouteType != "" && myIsRoute) {
             NBPTLine* ptLine = new NBPTLine(toString(myCurrentRelation), myName, myPTRouteType, myRef, myInterval, myNightService,
-                                            interpretTransportType(myPTRouteType), myRouteColor);
+                                            interpretTransportType(myPTRouteType), myRouteColor, myService);
             int consecutiveGap = false;
             int missingBefore = 0;
             int missingAfter = 0;
