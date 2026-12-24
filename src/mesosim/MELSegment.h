@@ -110,9 +110,23 @@ private:
         bool queued;
     };
 
-    /// @brief traveling gaps between cars (for each queue), the most recent one first
-    // @note: could be slightly faster as a double-index ring-buffer
-    typedef std::vector<Gap> Gaps;
+    /// @brief Traveling gaps sorted by increasing arrival time, with an expired prefix.
+    struct Gaps {
+        std::vector<Gap> records;
+        std::vector<Gap>::size_type firstActive = 0;
+
+        auto begin() const {
+            return records.cbegin() + firstActive;
+        }
+
+        auto end() const {
+            return records.cend();
+        }
+
+        bool empty() const {
+            return firstActive == records.size();
+        }
+    };
     std::vector<Gaps> myGaps;
 
     /// @brief upstream arrival time of the latest gap left by a queued vehicle (for each queue, -1 if there is none)
