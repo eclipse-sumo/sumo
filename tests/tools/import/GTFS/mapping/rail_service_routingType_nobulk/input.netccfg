@@ -9,7 +9,9 @@
     </output>
     <processing>
         <offset.disable-normalization value="true"/>
+    </processing>
+    <junctions>
         <no-internal-links value="true"/>
         <no-turnarounds value="true"/>
-    </processing>
+    </junctions>
 </netconvertConfiguration>
