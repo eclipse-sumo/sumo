@@ -78,7 +78,11 @@ jobs:
     - name: Setup Python dependencies
       # the pipdeptree below is just for debugging but often comes handy so keep it enabled
       run: |
-        python -m pip install -r tools/req_ci.txt -r docs/web/requirements.txt texttest pipdeptree
+        $buildRequirements = @('-r', 'tools/req_ci.txt')
+        if ('${{ github.event_name }}' -ne 'pull_request') {
+          $buildRequirements += @('-r', 'docs/web/requirements.txt')
+        }
+        python -m pip install @buildRequirements texttest pipdeptree
         python -m pip install -U --no-deps jupedsim
         pipdeptree
 
