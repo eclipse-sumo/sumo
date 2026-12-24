@@ -43,6 +43,8 @@
 #include "MSVehicle.h"
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSPModel.h>
+#include <mesosim/MELoop.h>
+#include <mesosim/MEVehicle.h>
 
 //#define MSLink_DEBUG_CROSSING_POINTS
 //#define MSLink_DEBUG_CROSSING_POINTS_DETAILS
@@ -1049,6 +1051,11 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
         }
     }
     const bool lastWasContRed = lastWasContState(LINKSTATE_TL_RED);
+    const bool checkRoundaboutImpatience = MSGlobals::gUseMesoSim && impatience == 1 && myLane->getEdge().isRoundabout();
+    BlockingFoes mesoFoes;
+    BlockingFoes* const activeCollectFoes = checkRoundaboutImpatience ? &mesoFoes : collectFoes;
+    std::vector<const MEVehicle*> ignoredEnteringFoes;
+    bool blockedByJammedFoe = false;
     for (const MSLink* const link : foeLinks) {
         if (MSGlobals::gUseMesoSim) {
             if (link->haveRed()) {
@@ -1063,10 +1070,62 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
             }
         }
 #endif
+        const size_t prevFoes = mesoFoes.size();
         if (link->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == link->getLane(),
-                                impatience, decel, waitingTime, collectFoes, ego, lastWasContRed, dist)) {
+                                impatience, decel, waitingTime, activeCollectFoes, ego, lastWasContRed, dist)) {
             return false;
         }
+        if (checkRoundaboutImpatience && &link->getLane()->getEdge() == &myLane->getEdge()) {
+            for (size_t i = prevFoes; i < mesoFoes.size(); ++i) {
+                if (const MEVehicle* const meFoe = dynamic_cast<const MEVehicle*>(mesoFoes[i])) {
+                    const MESegment* const foeSeg = meFoe->getSegment();
+                    if (foeSeg != nullptr && foeSeg->getEdge().isNormal() && foeSeg->getEdge().isRoundabout()
+                            && foeSeg->isJammed(meFoe->getQueIndex(), arrivalTime)) {
+                        if (collectFoes == nullptr) {
+                            return false;
+                        }
+                        blockedByJammedFoe = true;
+                    }
+                    ignoredEnteringFoes.push_back(meFoe);
+                }
+            }
+        }
+    }
+    if (checkRoundaboutImpatience && !mesoFoes.empty()) {
+        if (!blockedByJammedFoe && MSGlobals::gMesoNet != nullptr) {
+            const MESegment* const target = MSGlobals::gMesoNet->getSegmentForEdge(myLane->getEdge());
+            double internalOccupancy = 0.;
+            if (MSGlobals::gUsingInternalLanes) {
+                std::vector<const MSEdge*> checkedInternal;
+                auto addInternalOccupancy = [&](const MSLane* viaLane) {
+                    if (viaLane != nullptr) {
+                        const MSEdge* const viaEdge = &viaLane->getEdge();
+                        if (std::find(checkedInternal.begin(), checkedInternal.end(), viaEdge) == checkedInternal.end()) {
+                            checkedInternal.push_back(viaEdge);
+                            const MESegment* const viaSeg = MSGlobals::gMesoNet->getSegmentForEdge(*viaEdge);
+                            if (viaSeg != nullptr) {
+                                internalOccupancy += viaSeg->getBruttoOccupancy();
+                            }
+                        }
+                    }
+                };
+                addInternalOccupancy(myInternalLane);
+                for (const MSLink* const link : foeLinks) {
+                    if (&link->getLane()->getEdge() == &myLane->getEdge()) {
+                        addInternalOccupancy(link->getViaLane());
+                    }
+                }
+            }
+            const double enteringLength = ego != nullptr ? ego->getVehicleType().getLengthWithGap() : vehicleLength;
+            if (target != nullptr && target->hasSpaceForImpatience(dynamic_cast<const MEVehicle*>(ego), enteringLength,
+                                                                   ignoredEnteringFoes, arrivalTime, internalOccupancy, myLane->getIndex())) {
+                return true;
+            }
+        }
+        if (collectFoes != nullptr) {
+            collectFoes->insert(collectFoes->end(), mesoFoes.begin(), mesoFoes.end());
+        }
+        return false;
     }
     if (collectFoes != nullptr && collectFoes->size() > 0) {
         return false;

@@ -1,0 +1,7 @@
+<routes>
+    <vType id="car" sigma="0"/>
+    <flow id="WE" type="car" begin="0" end="200" period="exp(0.65)" from="WC" to="CE"/>
+    <flow id="EW" type="car" begin="0" end="200" period="exp(0.65)" from="EC" to="CW"/>
+    <flow id="NS" type="car" begin="0" end="200" period="exp(0.65)" from="NC" to="CS"/>
+    <flow id="SN" type="car" begin="0" end="200" period="exp(0.65)" from="SC" to="CN"/>
+</routes>

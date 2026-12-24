@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T20:56:00.883332+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <edgedata-output value="aggregated.xml"/>
+    </output>
+
+    <processing>
+        <time-to-impatience value="5"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-junction-control value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="198.00" id="DEFAULT_EDGEDATA">
+        <edge id="a_in" sampledSeconds="1074.43" traveltime="29.04" overlapTraveltime="31.46" density="90.65" overlapDensity="90.65" laneDensity="90.65" occupancy="45.33" waitingTime="88.34" timeLoss="914.97" speed="2.06" speedRelative="0.15" departed="37" arrived="0" entered="0" left="37" laneChangedFrom="0" laneChangedTo="0" flow="672.73" distance="2214.82"/>
+        <edge id="ab" sampledSeconds="487.68" traveltime="5.74" overlapTraveltime="6.10" density="30.91" overlapDensity="30.91" laneDensity="30.91" occupancy="15.46" waitingTime="0.00" timeLoss="0.07" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="85" left="85" laneChangedFrom="0" laneChangedTo="0" flow="1545.45" distance="6772.80"/>
+        <edge id="bc" sampledSeconds="439.88" traveltime="5.18" overlapTraveltime="5.53" density="30.91" overlapDensity="30.91" laneDensity="30.91" occupancy="15.45" waitingTime="0.00" timeLoss="0.00" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="85" left="85" laneChangedFrom="0" laneChangedTo="0" flow="1545.45" distance="6109.80"/>
+        <edge id="c_in" sampledSeconds="176.98" traveltime="3.69" overlapTraveltime="4.05" density="17.45" overlapDensity="17.45" laneDensity="17.45" occupancy="8.73" waitingTime="0.00" timeLoss="0.01" speed="13.89" speedRelative="1.00" departed="48" arrived="0" entered="0" left="48" laneChangedFrom="0" laneChangedTo="0" flow="872.73" distance="2458.08"/>
+        <edge id="c_out" sampledSeconds="313.40" traveltime="3.69" overlapTraveltime="4.05" density="30.91" overlapDensity="30.91" laneDensity="30.91" occupancy="15.45" waitingTime="0.00" timeLoss="0.01" speed="13.89" speedRelative="1.00" departed="0" arrived="85" entered="85" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1545.45" distance="4352.85"/>
+        <edge id="ca" sampledSeconds="244.36" traveltime="5.09" overlapTraveltime="5.49" density="19.36" overlapDensity="19.36" laneDensity="19.36" occupancy="9.68" waitingTime="15.03" timeLoss="24.09" speed="12.52" speedRelative="0.90" departed="0" arrived="0" entered="48" left="48" laneChangedFrom="0" laneChangedTo="0" flow="872.73" distance="3059.52"/>
+    </interval>
+</meandata>

@@ -52,3 +52,6 @@ rail_crossing
 
 # an overtaken vehicle is no longer approaching the junction
 overtaking
+
+# meso-impatience at roundabouts (#16081)
+roundabout_impatience

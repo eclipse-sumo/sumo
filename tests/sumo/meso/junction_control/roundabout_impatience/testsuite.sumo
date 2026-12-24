@@ -1,0 +1,8 @@
+# permit meso-impatience when inside roundabout edge stays below jam threshold
+free
+
+# disallow meso-impatience when inside roundabout edge would exceed jam threshold
+jam_threshold
+
+# multi-queue 2-lane roundabout with internal links
+lane_queue

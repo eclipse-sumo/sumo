@@ -209,6 +209,19 @@ public:
      */
     SUMOTime hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init = false) const;
 
+    /** @brief Returns whether entering veh and any ignored foes would not exceed the jam threshold
+     *
+     * @param[in] entering The entering vehicle (may be nullptr for TraCI queries)
+     * @param[in] enteringLength The length with minGap of the entering vehicle
+     * @param[in] ignoredFoes The blocking foe vehicles that also enter this segment
+     * @param[in] internalOccupancy Occupancy of vehicles currently traversing internal lanes into this segment
+     * @param[in] fallbackQueue Queue index fallback when entering is nullptr
+     * @return whether the segment stays at or below its jam threshold and capacity
+     */
+    bool hasSpaceForImpatience(const MEVehicle* entering, double enteringLength,
+                               const std::vector<const MEVehicle*>& ignoredFoes, SUMOTime time,
+                               double internalOccupancy = 0., int fallbackQueue = 0) const;
+
     /// @brief update entry blockTime for all queues
     virtual void updateEntryBlockTime(SUMOTime /*time*/) {}
 
@@ -326,6 +339,11 @@ public:
      */
     inline double getRelativeJamThreshold() const {
         return myJamThreshold / myCapacity;
+    }
+
+    /// @brief Returns whether the given queue currently exceeds the jam threshold
+    virtual bool isJammed(int qIdx, SUMOTime /*time*/) const {
+        return qIdx >= 0 && qIdx < (int)myQueues.size() && myQueues[qIdx].getOccupancy() > myJamThreshold;
     }
 
     /** @brief Returns the average speed of vehicles on the segment in meters per second.
@@ -603,9 +621,17 @@ protected:
     /// @brief check jam-avoidance constraints during insertion
     virtual bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime) const;
 
+    /// @brief return bitmask of queues leading to the downstream edges of veh
+    int getUsableQueues(const MEVehicle* const veh) const;
+
     /// @brief whether space vacated by vehicles that left the given queue has not yet reached the upstream end
     virtual bool hasTravelingGaps(int /*qIdx*/, SUMOTime /*time*/) const {
         return false;
+    }
+
+    /// @brief space (in m) occupied by traveling gaps in the given queue
+    virtual double getTravelingGapOccupancy(int /*qIdx*/, SUMOTime /*time*/) const {
+        return 0.;
     }
 
     /// @brief the (distance, depth) pairs at which a downstream edge was searched with a given lane reach

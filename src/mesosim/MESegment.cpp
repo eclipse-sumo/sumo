@@ -409,30 +409,7 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
     const SUMOVehicleClass svc = veh->getVClass();
     int minSize = std::numeric_limits<int>::max();
     // the queues leading to the next edges of the vehicle's route
-    int usable = -1;
-    if (!myFollowerMap.empty()) {
-        // the lane chain to a later route edge may run through lanes the vehicle may not use
-        int permitted = -1;
-        if (myLookahead > 1) {
-            permitted = 0;
-            for (int i = 0; i < (int)myQueues.size(); i++) {
-                if (myQueues[i].allows(svc)) {
-                    permitted |= 1 << i;
-                }
-            }
-        }
-        const int offset = veh->getEdge() == &myEdge ? 1 : 2;
-        for (int k = 0; k < myLookahead; k++) {
-            const MSEdge* const succ = veh->succEdge(offset + k);
-            if (succ == nullptr) {
-                break;
-            }
-            const auto it = myFollowerMap.find(succ);
-            if (it != myFollowerMap.end() && (k == 0 || (usable & it->second & permitted) != 0)) {
-                usable &= it->second;
-            }
-        }
-    }
+    const int usable = getUsableQueues(veh);
     for (int i = 0; i < (int)myQueues.size(); i++) {
         const Queue& q = myQueues[i];
         const double newOccupancy = q.size() == 0 ? 0. : q.getOccupancy() + veh->getVehicleType().getLengthWithGap();
@@ -459,6 +436,97 @@ MESegment::hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int
         return earliestEntry;
     }
     return entryTime;
+}
+
+
+int
+MESegment::getUsableQueues(const MEVehicle* const veh) const {
+    int usable = -1;
+    if (!myFollowerMap.empty()) {
+        // the lane chain to a later route edge may run through lanes the vehicle may not use
+        int permitted = -1;
+        if (myLookahead > 1) {
+            const SUMOVehicleClass svc = veh->getVClass();
+            permitted = 0;
+            for (int i = 0; i < (int)myQueues.size(); i++) {
+                if (myQueues[i].allows(svc)) {
+                    permitted |= 1 << i;
+                }
+            }
+        }
+        const int offset = veh->getEdge() == &myEdge ? 1 : 2;
+        for (int k = 0; k < myLookahead; k++) {
+            const MSEdge* const succ = veh->succEdge(offset + k);
+            if (succ == nullptr) {
+                break;
+            }
+            const auto it = myFollowerMap.find(succ);
+            if (it != myFollowerMap.end() && (k == 0 || (usable & it->second & permitted) != 0)) {
+                usable &= it->second;
+            }
+        }
+    }
+    return usable;
+}
+
+
+bool
+MESegment::hasSpaceForImpatience(const MEVehicle* entering, double enteringLength,
+                                 const std::vector<const MEVehicle*>& ignoredFoes, SUMOTime time,
+                                 double internalOccupancy, int fallbackQueue) const {
+    if (myQueues.size() == 1) {
+        double occ = myQueues[0].getOccupancy() + internalOccupancy + enteringLength;
+        for (const MEVehicle* const foe : ignoredFoes) {
+            occ += foe->getVehicleType().getLengthWithGap();
+        }
+        return occ <= myJamThreshold && occ + getTravelingGapOccupancy(0, time) <= myQueueCapacity;
+    }
+    std::vector<double> occ(myQueues.size());
+    std::vector<int> sizes(myQueues.size());
+    for (int i = 0; i < (int)myQueues.size(); ++i) {
+        occ[i] = myQueues[i].getOccupancy();
+        sizes[i] = myQueues[i].size();
+    }
+    auto selectQueue = [&](const MEVehicle* const veh) -> int {
+        if (veh == nullptr) {
+            return MAX2(0, MIN2(fallbackQueue, (int)myQueues.size() - 1));
+        }
+        const SUMOVehicleClass svc = veh->getVClass();
+        const int usable = getUsableQueues(veh);
+        int best = -1;
+        int minSize = std::numeric_limits<int>::max();
+        for (int i = 0; i < (int)myQueues.size(); ++i) {
+            if ((usable & (1 << i)) != 0 && myQueues[i].allows(svc) && sizes[i] < minSize) {
+                best = i;
+                minSize = sizes[i];
+            }
+        }
+        return best;
+    };
+    auto queueFits = [&](int qIdx) -> bool {
+        return occ[qIdx] <= myJamThreshold && occ[qIdx] + getTravelingGapOccupancy(qIdx, time) <= myQueueCapacity;
+    };
+    const int egoQ = selectQueue(entering);
+    if (egoQ < 0) {
+        return false;
+    }
+    occ[egoQ] += enteringLength + internalOccupancy;
+    sizes[egoQ]++;
+    if (!queueFits(egoQ)) {
+        return false;
+    }
+    for (const MEVehicle* const foe : ignoredFoes) {
+        const int foeQ = selectQueue(foe);
+        if (foeQ < 0) {
+            continue;
+        }
+        occ[foeQ] += foe->getVehicleType().getLengthWithGap();
+        sizes[foeQ]++;
+        if (!queueFits(foeQ)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 

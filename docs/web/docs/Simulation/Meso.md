@@ -234,7 +234,7 @@ junction control is active for that link)
 
 ### Impatience
 
-Vehicles that reach an [impatience](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#impatience) value of 1 (maximum) can pass an intersection regardless of foe traffic with higher priority. The time to reach maximum impatience can be configured with option **--time-to-impatience** {{DT_TIME}}.
+Vehicles that reach an [impatience](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#impatience) value of 1 (maximum) can pass an intersection regardless of foe traffic with higher priority. The time to reach maximum impatience can be configured with option **--time-to-impatience** {{DT_TIME}}. At roundabouts, maximum impatience only applies when the target inside segment stays within its jam threshold with the entering vehicle and all ignored inside vehicles, and when no ignored inside vehicle is already on a jammed roundabout segment.
 
 ## Configuration by edge type
 
