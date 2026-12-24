@@ -54,15 +54,19 @@
 
     <edge id="-tr" from="end" to="main" priority="-1" type="None" routingType="0" length="199.90" bidi="tr.300" distance="-1500.00">
         <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="199.90" shape="3000.00,0.00 2600.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
     <edge id="-tr.200" from="main" to="begin" priority="-1" type="None" routingType="0" length="299.90" bidi="tr" distance="-1300.00">
         <lane id="-tr.200_0" index="0" allow="rail" speed="13.89" length="299.90" shape="2600.00,0.00 2000.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
     <edge id="tr" from="begin" to="main" priority="-1" type="None" routingType="4" length="299.90" bidi="-tr.200" distance="1000.00">
         <lane id="tr_0" index="0" allow="rail" speed="13.89" length="299.90" shape="2000.00,0.00 2600.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
     <edge id="tr.300" from="main" to="end" priority="-1" type="None" routingType="4" length="199.90" bidi="-tr" distance="1300.00">
         <lane id="tr.300_0" index="0" allow="rail" speed="13.89" length="199.90" shape="2600.00,0.00 3000.00,0.00"/>
+        <param key="tunnel" value="tunnel"/>
     </edge>
 
     <junction id="begin" type="priority" x="2000.00" y="0.00" incLanes="-tr.200_0" intLanes=":begin_0_0" shape="2000.00,1.60 2000.00,-1.60 2000.00,1.60 2000.00,-1.60">

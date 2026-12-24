@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T16:37:47.837906+01:00 by Eclipse SUMO netconvert v1_29_0+0657-07eae40b14a
+<!-- generated on 2026-12-22T20:34:47.620940+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -48,16 +48,16 @@
         <lane id=":road_0_0" index="0" allow="rail" speed="13.89" length="9.41" shape="41.85,56.88 33.82,51.98"/>
     </edge>
     <edge id=":road_1" function="internal">
-        <lane id=":road_1_0" index="0" allow="passenger" speed="13.89" length="6.74" shape="40.87,52.34 39.92,54.10 39.24,55.29 38.49,56.44 37.36,58.09"/>
+        <lane id=":road_1_0" index="0" allow="passenger" speed="13.89" length="6.74" shape="40.87,52.34 39.99,53.96 39.22,55.28 38.40,56.57 37.36,58.09"/>
     </edge>
     <edge id=":road_2" function="internal" bidi=":road_0">
         <lane id=":road_2_0" index="0" allow="rail" speed="13.89" length="9.41" shape="33.82,51.98 41.85,56.88"/>
     </edge>
     <edge id=":road_3" function="internal">
-        <lane id=":road_3_0" index="0" allow="passenger" speed="13.89" length="6.38" shape="34.73,56.27 35.80,54.71 36.50,53.62 37.15,52.50 38.05,50.83"/>
+        <lane id=":road_3_0" index="0" allow="passenger" speed="13.89" length="6.38" shape="34.73,56.27 35.71,54.83 36.48,53.61 37.21,52.36 38.05,50.83"/>
     </edge>
     <edge id=":road_sideA_0" function="internal">
-        <lane id=":road_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="4.14,106.24 2.80,106.77 1.91,106.65 1.48,105.86 1.50,104.42"/>
+        <lane id=":road_sideA_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="4.15,106.24 2.81,106.77 1.92,106.65 1.49,105.86 1.51,104.42"/>
     </edge>
     <edge id=":road_sideB_0" function="internal">
         <lane id=":road_sideB_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="65.63,-0.75 66.90,-1.44 67.79,-1.41 68.31,-0.68 68.45,0.75"/>
@@ -70,7 +70,7 @@
         <lane id="-main.150_0" index="0" allow="rail" speed="13.89" length="45.24" shape="33.82,51.98 0.00,31.37"/>
     </edge>
     <edge id="-road_roadA" from="road_sideA" to="road" priority="-1" spreadType="right">
-        <lane id="-road_roadA_0" index="0" allow="passenger" speed="13.89" length="58.50" shape="1.50,104.42 34.73,56.27"/>
+        <lane id="-road_roadA_0" index="0" allow="passenger" speed="13.89" length="58.49" shape="1.51,104.42 34.73,56.27"/>
     </edge>
     <edge id="-road_roadB" from="road_sideB" to="road" priority="-1" spreadType="right">
         <lane id="-road_roadB_0" index="0" allow="passenger" speed="13.89" length="58.50" shape="68.45,0.75 40.87,52.34"/>
@@ -82,7 +82,7 @@
         <lane id="main.50_0" index="0" allow="rail" speed="13.89" length="145.24" shape="41.85,56.88 69.86,73.96 140.34,138.80"/>
     </edge>
     <edge id="road_roadA" from="road" to="road_sideA" priority="-1" spreadType="right">
-        <lane id="road_roadA_0" index="0" allow="passenger" speed="13.89" length="58.50" shape="37.36,58.09 4.14,106.24"/>
+        <lane id="road_roadA_0" index="0" allow="passenger" speed="13.89" length="58.49" shape="37.36,58.09 4.15,106.24"/>
     </edge>
     <edge id="road_roadB" from="road" to="road_sideB" priority="-1" spreadType="right">
         <lane id="road_roadB_0" index="0" allow="passenger" speed="13.89" length="58.50" shape="38.05,50.83 65.63,-0.75"/>
@@ -100,7 +100,7 @@
         <request index="2" response="0000" foes="1010" cont="0"/>
         <request index="3" response="0101" foes="0101" cont="0"/>
     </junction>
-    <junction id="road_sideA" type="priority" x="2.82" y="105.33" incLanes="road_roadA_0" intLanes=":road_sideA_0_0" shape="2.82,105.33 5.45,107.15 2.82,105.33">
+    <junction id="road_sideA" type="priority" x="2.83" y="105.33" incLanes="road_roadA_0" intLanes=":road_sideA_0_0" shape="2.83,105.33 5.46,107.15 2.83,105.33">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="road_sideB" type="priority" x="67.04" y="0.00" incLanes="road_roadB_0" intLanes=":road_sideB_0_0" shape="67.04,-0.00 64.22,-1.51 67.04,-0.00">
