@@ -24,6 +24,8 @@
 
 #include <cassert>
 #include <limits>
+#include <utility>
+#include <vector>
 #include <utils/common/RandHelper.h>
 #include <utils/common/UtilExceptions.h>
 
@@ -51,8 +53,23 @@ public:
         myProb(0) {
     }
 
-    /// @brief Destructor
-    ~RandomDistributor() { }
+    RandomDistributor(const RandomDistributor&) = default;
+    RandomDistributor& operator=(const RandomDistributor&) = default;
+
+    RandomDistributor(RandomDistributor&& other) noexcept :
+        myProb(std::exchange(other.myProb, 0.)),
+        myVals(std::move(other.myVals)),
+        myProbs(std::move(other.myProbs)) {
+    }
+
+    RandomDistributor& operator=(RandomDistributor&& other) noexcept {
+        if (this != &other) {
+            myProb = std::exchange(other.myProb, 0.);
+            myVals = std::move(other.myVals);
+            myProbs = std::move(other.myProbs);
+        }
+        return *this;
+    }
 
     /** @brief Adds a value with an assigned probability to the distribution.
      *
