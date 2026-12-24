@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T10:47:38.537800+01:00 by Eclipse SUMO netedit v1_29_0+0394-a398766c5de
+<neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+        <output.street-names value="true"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1.00"/>
+    </junctions>
+
+</neteditConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-100.00,-200.00,100.00,0.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <edge id=":J1_0" function="internal">
+        <lane id=":J1_0_0" index="0" allow="rail" speed="27.78" length="10.73" shape="-3.79,-103.79 3.79,-96.21"/>
+    </edge>
+    <edge id=":J1_1" function="internal">
+        <lane id=":J1_1_0" index="0" allow="rail" speed="27.78" length="10.73" shape="-5.36,-100.00 5.36,-100.00"/>
+    </edge>
+
+    <edge id="E0" from="J0" to="J1" priority="-1" spreadType="center">
+        <lane id="E0_0" index="0" allow="rail" speed="27.78" length="94.64" shape="-100.00,-100.00 -5.36,-100.00"/>
+    </edge>
+    <edge id="E1" from="J1" to="J2" priority="-1" spreadType="center">
+        <lane id="E1_0" index="0" allow="rail" speed="27.78" length="94.64" shape="5.36,-100.00 100.00,-100.00"/>
+    </edge>
+    <edge id="E2" from="J3" to="J1" priority="-1" spreadType="center">
+        <lane id="E2_0" index="0" allow="rail" speed="27.78" length="136.06" shape="-100.00,-200.00 -3.79,-103.79"/>
+    </edge>
+    <edge id="E3" from="J1" to="J4" priority="-1" spreadType="center">
+        <lane id="E3_0" index="0" allow="rail" speed="27.78" length="136.06" shape="3.79,-96.21 100.00,0.00"/>
+    </edge>
+
+    <junction id="J0" type="dead_end" x="-100.00" y="-100.00" incLanes="" intLanes="" shape="-100.00,-98.40 -100.00,-101.60"/>
+    <junction id="J1" type="priority" x="0.00" y="-100.00" incLanes="E2_0 E0_0" intLanes=":J1_0_0 :J1_1_0" shape="2.66,-95.08 4.92,-97.34 4.50,-97.93 4.50,-98.13 4.65,-98.28 4.93,-98.37 5.36,-98.40 5.36,-101.60 2.38,-101.97 1.01,-102.43 -0.29,-103.08 -1.51,-103.91 -2.66,-104.92 -4.92,-102.66 -4.50,-102.07 -4.50,-101.87 -4.65,-101.72 -4.93,-101.63 -5.36,-101.60 -5.36,-98.40 -2.38,-98.03 -1.01,-97.57 0.29,-96.92 1.51,-96.09">
+        <request index="0" response="00" foes="10" cont="0"/>
+        <request index="1" response="01" foes="01" cont="0"/>
+    </junction>
+    <junction id="J2" type="dead_end" x="100.00" y="-100.00" incLanes="E1_0" intLanes="" shape="100.00,-101.60 100.00,-98.40"/>
+    <junction id="J3" type="dead_end" x="-100.00" y="-200.00" incLanes="" intLanes="" shape="-101.13,-198.87 -98.87,-201.13"/>
+    <junction id="J4" type="dead_end" x="100.00" y="0.00" incLanes="E3_0" intLanes="" shape="101.13,-1.13 98.87,1.13"/>
+
+    <connection from="E0" to="E1" fromLane="0" toLane="0" via=":J1_1_0" dir="s" state="M"/>
+    <connection from="E2" to="E3" fromLane="0" toLane="0" via=":J1_0_0" dir="s" state="M"/>
+
+    <connection from=":J1_0" to="E3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J1_1" to="E1" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
