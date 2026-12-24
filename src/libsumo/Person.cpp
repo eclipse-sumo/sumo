@@ -175,6 +175,9 @@ double
 Person::getWalkingDistance2D(const std::string& personID, double x, double y) {
     MSPerson* p = getPerson(personID);
     std::pair<MSLane*, double> roadPos = Helper::convertCartesianToRoadMap(Position(x, y), p->getVehicleType().getVehicleClass());
+    if (roadPos.first == nullptr) {
+        throw TraCIException("Cannot convert position to road.");
+    }
     return getWalkingDistance(personID, roadPos.first->getEdge().getID(), roadPos.second, roadPos.first->getIndex());
 }
 
@@ -741,7 +744,8 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
                                    MSPModel::UNSPECIFIED_POS_LAT, hasArrivalPos, arrivalPos);
         }
         default:
-            return nullptr;
+            // waiting for departure, access and tranship stages are created by the simulation itself
+            throw TraCIException("Stage type " + toString(stage.type) + " cannot be added to the plan of person '" + personID + "'.");
     }
 }
 

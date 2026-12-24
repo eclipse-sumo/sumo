@@ -29,7 +29,7 @@ print(net.getNode("myNodeID").getCoord())
 
 The sumolib documentation is available online at
 [https://sumo.dlr.de/docs/Tools/Sumolib.html](https://sumo.dlr.de/docs/Tools/Sumolib.html). For a list of available
-functions take a look at the [pydoc generated documentation](http://sumo.dlr.de/pydoc/sumolib.html)
+functions take a look at the [pydoc generated documentation](https://sumo.dlr.de/pydoc/sumolib.html)
 or simply browse the [source code here](https://github.com/eclipse-sumo/sumo/tree/main/tools/sumolib).
 
 

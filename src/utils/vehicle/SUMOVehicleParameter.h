@@ -434,6 +434,10 @@ public:
         /// @brief IDs of persons or containers that may board/load at this stop
         std::set<std::string> permitted;
 
+        /// @brief Person vehicle classes allowed to enter or leave the vehicle
+        SVCPermissions boardingClasses = SVCAll;
+        SVCPermissions unboardingClasses = SVCAll;
+
         /// @brief IDs of containers the vehicle has to wait for until departing
         std::set<std::string> awaitedContainers;
 
@@ -842,6 +846,12 @@ public:
 public:
     /// @brief increment flow
     void incrementFlow(double scale, SumoRNG* rng = nullptr);
+
+    /// @brief Apply explicitly specified departure and arrival defaults
+    void applyDepartArrivalDefaults(const SUMOVehicleParameter& defaults);
+
+    /// @brief Write explicitly specified departure and arrival attributes
+    void writeDepartArrivalAttributes(OutputDevice& dev) const;
 
 protected:
     /// @brief obtain depart parameter in string format
