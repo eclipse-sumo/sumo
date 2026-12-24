@@ -3763,7 +3763,15 @@ MSLCM_SL2015::getDesiredAlignment() const {
                 case LinkDirection::PARTLEFT:
                     if (myVehicle.getLane()->getBidiLane() == nullptr) {
                         // no left alignment on bidi lane to avoid blocking oncoming traffic
-                        align = MSGlobals::gLefthand != indirect ? LatAlignmentDefinition::RIGHT : LatAlignmentDefinition::LEFT;
+                        static const std::string leftTurnAlignment = "laneChangeModel.leftTurnAlignment";
+                        const bool centerBike = turnDir != LinkDirection::TURN && !indirect
+                                                && myVehicle.getVClass() == SVC_BICYCLE
+                                                && myVehicle.getVehicleType().getParameter().getParameter(leftTurnAlignment) == "center";
+                        if (centerBike) {
+                            align = LatAlignmentDefinition::CENTER;
+                        } else {
+                            align = MSGlobals::gLefthand != indirect ? LatAlignmentDefinition::RIGHT : LatAlignmentDefinition::LEFT;
+                        }
                     }
                     break;
                 case LinkDirection::TURN_LEFTHAND:

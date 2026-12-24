@@ -1,0 +1,7 @@
+<routes>
+    <vType id="bike" vClass="bicycle" lcTurnAlignmentDistance="50" latAlignment="center"
+           speedFactor="1" speedDev="0" sigma="0">
+        <param key="laneChangeModel.leftTurnAlignment" value="center"/>
+    </vType>
+    <trip id="left" depart="0" from="gneE4.18" to="gneE2" type="bike" departPos="-1"/>
+</routes>

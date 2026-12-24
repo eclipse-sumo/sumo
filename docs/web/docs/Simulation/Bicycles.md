@@ -54,6 +54,14 @@ The values of some other parameters for bicycles are different from those for ve
 - jmSigmaMinor = 0. (no imperfection while passing a minor link)
 - jmStoplineGap = 0.5 (Stopping distance in front of priority / TL-controlled stop line)
 
+With the sublane model, to keep a bicycle centered on its lane while approaching a direct left turn, set the `laneChangeModel.leftTurnAlignment` parameter on its vehicle type.
+
+```xml
+<vType id="centeredBike" vClass="bicycle" lcTurnAlignmentDistance="20">
+    <param key="laneChangeModel.leftTurnAlignment" value="center"/>
+</vType>
+```
+
 ### Speed limits
 
 Bicycles are usually not limited by the road speed limit but rather by individual preferences. This cannot easily be modeled by vType attribute `maxSpeed` because it is not subject to the randomly chosen personal `speedFactor` (unless `carFollowModel="KraussPS"` is set). Instead, bicycle speed is limited by `desiredMaxSpeed` (multiplied by the individual speedFactor). For this reason, the `desiredMaxSpeed < maxSpeed` by default.
