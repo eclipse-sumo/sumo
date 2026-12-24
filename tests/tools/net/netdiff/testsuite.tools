@@ -58,3 +58,6 @@ edgeType
 save_config
 load_config
 ignore_attributes
+
+# keep edits at connected junctions in the same section across plain XML patches
+group_regions

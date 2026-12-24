@@ -1,0 +1,4 @@
+<connections>
+    <connection from="cd" to="de" fromLane="0" toLane="0" keepClear="true"/>
+    <connection from="ab" to="bc" fromLane="0" toLane="0"/>
+</connections>
