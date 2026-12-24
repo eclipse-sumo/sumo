@@ -1,6 +1,7 @@
 [build-system]
-# all dependencies below (except for scikit) are just to enable the tool detection in netedit
+# The scientific Python packages allow netedit to detect its tools.
 requires = [ "scikit-build-core>=0.10",
+    "delvewheel>=1.13; sys_platform == 'win32'",
     "lxml",
     "numpy<2.3",
     "pandas<2.3",
