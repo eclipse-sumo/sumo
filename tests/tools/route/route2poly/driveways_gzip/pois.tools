@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+    <netfile value="net.net.xml"/>
+    <driveways value="input_data.xml"/>
+    <output value="pois.add.xml.gz"/>
+    <hue value="0.5"/>
+</configuration>
+-->
+
+<polygons>
+<poly id="signal.0" color="0,255,255" layer="100" type="route" shape="1595.25,401.65 1204.75,401.65 1195.25,401.65 804.75,401.65"/>
+</polygons>
