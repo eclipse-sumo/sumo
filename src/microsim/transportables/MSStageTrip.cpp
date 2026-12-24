@@ -184,10 +184,6 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
 const std::string
 MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
                      MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
-    if (origin->isTazConnector() && origin->getSuccessors().size() == 0) {
-        // previous stage ended at a taz sink-edge
-        origin = transportable->getNextStage(-1)->getDestination();
-    }
     MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
     double minCost = std::numeric_limits<double>::max();
     std::vector<MSTransportableRouter::TripItem> minResult;
@@ -403,6 +399,10 @@ MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now
 bool
 MSStageTrip::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now, MSStage* previous) {
     myDepartPos = previous->getArrivalPos();
+    if (myOrigin->isTazConnector() && myOrigin->getSuccessors().size() == 0) {
+        // previous stage ended at a taz sink-edge (a ride that starts this trip waits at myOrigin)
+        myOrigin = previous->getDestination();
+    }
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
     MFXWorkerThread::Pool& threadPool = MSNet::getInstance()->getEdgeControl().getThreadPool();

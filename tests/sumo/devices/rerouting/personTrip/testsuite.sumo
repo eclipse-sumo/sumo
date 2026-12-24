@@ -207,3 +207,9 @@ carNoRoute
 pt_looped_need_transfer
 car_between_stops
 errors
+
+# a bicycle trip which starts at the taz where the previous car trip ended
+car_bicycle_toTaz
+
+# persons with a rerouting device which wait for a ride, one starts at a taz and the other at the taz where the previous trip ended
+taz_reroute

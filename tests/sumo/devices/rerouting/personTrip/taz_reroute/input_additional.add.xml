@@ -1,0 +1,10 @@
+<additional>
+    <busStop id="stopBeg" lane="beg_0" startPos="40" endPos="60"/>
+    <busStop id="stopLeft" lane="left_0" startPos="40" endPos="60"/>
+    <taz id="ta">
+        <tazSource id="beg" weight="1"/>
+    </taz>
+    <taz id="tb">
+        <tazSink id="middle" weight="1"/>
+    </taz>
+</additional>
