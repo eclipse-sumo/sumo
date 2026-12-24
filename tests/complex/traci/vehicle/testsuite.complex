@@ -182,3 +182,8 @@ remove_stopped
 
 # test getSpeedWithoutTraCI under speed and speedMode influence (#10947)
 getSpeedWithoutTraCI
+# distances to positions far outside the network
+getDrivingDistance2D_far
+
+# getJunctionFoes on an unregulated junction, its internal links have no junction
+getJunctionFoes_unregulated

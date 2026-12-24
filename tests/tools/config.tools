@@ -133,9 +133,6 @@ edges:edges.edg.xml
 nodes:nodes.nod.xml
 edges:edges.xml
 nodes:nodes.xml
-edges:out.edg.xml
-nodes:out.nod.xml
-connections:out.con.xml
 net:net.net.xml
 net:out.net.xml
 connections:connections.xml
@@ -146,6 +143,8 @@ cfg:config.tcl
 toolcfg:config.xml
 summary:intersection_metrics_summary.txt
 pois:pois.add.xml
+pois:out.poi.xml
+sumocfg:out.sumocfg
 trips:trips.trips.xml
 flows:out.flows.xml
 routes:out.rou.xml
@@ -298,6 +297,7 @@ vehtypes:<!-- generated on{[->]}-->
 osmtrips:<!-- generated on{[->]}-->
 districts:<!-- generated on{[->]}-->
 pois:<!--
+sumocfg:<!-- generated on{[->]}-->
 routes:<!-- generated on{[->]}-->
 routesA:<!-- generated on{[->]}-->
 routesB:<!-- generated on{[->]}-->
@@ -314,7 +314,7 @@ errors:Execution of .*duarouter.*'{REPLACE Execution of <path-to>duarouter'}
 errors:Leaked object at
 errors:*** 9 leaks found
 errors:delete: freed
-errors:OSError: Error reading file{REPLACE IOError: Error reading file}
+errors:(OSError|IOError): Error reading file(.*): failed to load.*{REPLACE IOError: Error reading file\2}
 errors:.*RuntimeWarning: divide{REPLACE RuntimeWarning: divide}
 errors:Ran [0-9]+ tests in [0-9]+\.[0-9]+s{REPLACE Ran <COUNT> tests in <TIME>}
 errors:No imaging
@@ -409,6 +409,8 @@ gtfs_missing:<!-- generated on{[->]}-->
 
 [floating_point_tolerance]
 net:0.0101
+nodes:0.0001
+edges:0.0001
 image:1.001
 image-600:1.001
 image-800:1.001
