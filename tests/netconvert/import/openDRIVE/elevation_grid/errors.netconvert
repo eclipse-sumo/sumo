@@ -1,0 +1,6 @@
+Warning: Connection '-1_0->3_0' has a grade of 26.52%.
+Warning: Connection '-2_0->-5_0' has a grade of 13.50%.
+Warning: Connection '-3_0->-4_0' has a grade of 30.00%.
+Warning: Connection '2_0->1_0' has a grade of 20.00%.
+Warning: Connection '4_0->3_0' has a grade of 30.00%.
+Warning: 6 total messages of type: Connection '%' has a grade of %%.

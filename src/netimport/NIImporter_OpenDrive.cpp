@@ -27,9 +27,9 @@
 #include <iterator>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/UtilExceptions.h>
+#include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
-#include <utils/common/StringUtils.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/shapes/SUMOPolygon.h>
@@ -82,6 +82,7 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "road",             NIImporter_OpenDrive::OPENDRIVE_TAG_ROAD },
     { "predecessor",      NIImporter_OpenDrive::OPENDRIVE_TAG_PREDECESSOR },
     { "successor",        NIImporter_OpenDrive::OPENDRIVE_TAG_SUCCESSOR },
+    { "planView",         NIImporter_OpenDrive::OPENDRIVE_TAG_PLANVIEW },
     { "geometry",         NIImporter_OpenDrive::OPENDRIVE_TAG_GEOMETRY },
     { "line",             NIImporter_OpenDrive::OPENDRIVE_TAG_LINE },
     { "spiral",           NIImporter_OpenDrive::OPENDRIVE_TAG_SPIRAL },
@@ -108,6 +109,7 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "width",            NIImporter_OpenDrive::OPENDRIVE_TAG_WIDTH },
     { "speed",            NIImporter_OpenDrive::OPENDRIVE_TAG_SPEED },
     { "elevation",        NIImporter_OpenDrive::OPENDRIVE_TAG_ELEVATION },
+    { "elevationGrid",    NIImporter_OpenDrive::OPENDRIVE_TAG_ELEVATIONGRID },
     { "geoReference",     NIImporter_OpenDrive::OPENDRIVE_TAG_GEOREFERENCE },
     { "offset",           NIImporter_OpenDrive::OPENDRIVE_TAG_OFFSET },
     { "object",           NIImporter_OpenDrive::OPENDRIVE_TAG_OBJECT },
@@ -175,6 +177,12 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveAttrs[] = {
     { "file",           NIImporter_OpenDrive::OPENDRIVE_ATTR_FILE },
     // towards xodr v1.4 speed:unit
     { "unit",           NIImporter_OpenDrive::OPENDRIVE_ATTR_UNIT },
+    // xodr v1.8 elevationGrid
+    { "gridSpacing",    NIImporter_OpenDrive::OPENDRIVE_ATTR_GRIDSPACING },
+    { "sStart",         NIImporter_OpenDrive::OPENDRIVE_ATTR_SSTART },
+    { "center",         NIImporter_OpenDrive::OPENDRIVE_ATTR_CENTER },
+    { "left",           NIImporter_OpenDrive::OPENDRIVE_ATTR_LEFT },
+    { "right",          NIImporter_OpenDrive::OPENDRIVE_ATTR_RIGHT },
 
     { "",               NIImporter_OpenDrive::OPENDRIVE_ATTR_NOTHING }
 };
@@ -246,8 +254,13 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         }
     }
 
+    std::map<std::string, OpenDriveElevationGrid>& elevationGrids = handler.getJunctionElevationGrids();
+    for (auto& item : elevationGrids) {
+        item.second.transform();
+    }
+
     // convert geometries into a discretised representation
-    computeShapes(edges);
+    computeShapes(edges, elevationGrids);
     // check whether lane sections are valid and whether further must be introduced
     revisitLaneSections(tc, edges);
 
@@ -299,6 +312,15 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             WRITE_ERRORF(TL("Junction '%' resulted in invalid (NaN) position."), (*i).first);
             throw ProcessError(TLF("Could not compute valid position for junction '%'.", (*i).first));
         }
+        if (!oc.getBool("flatten")) {
+            auto gridIt = elevationGrids.find((*i).first);
+            if (gridIt != elevationGrids.end()) {
+                double z = 0.0;
+                if (gridIt->second.getElevation(center, z, false)) {
+                    center.setz(z);
+                }
+            }
+        }
         if (!nb.getNodeCont().insert((*i).first, center)) {
             throw ProcessError(TLF("Could not add node '%'.", (*i).first));
         }
@@ -313,6 +335,15 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 if (nb.getNodeCont().retrieve(nid) == nullptr) {
                     // not yet seen, build (possibly a junction without connections)
                     Position pos = l.linkType == OPENDRIVE_LT_SUCCESSOR ? e->geom[-1] : e->geom[0];
+                    if (!oc.getBool("flatten")) {
+                        auto gridIt = elevationGrids.find(nid);
+                        if (gridIt != elevationGrids.end()) {
+                            double z = 0.0;
+                            if (gridIt->second.getElevation(pos, z, false)) {
+                                pos.setz(z);
+                            }
+                        }
+                    }
                     if (!nb.getNodeCont().insert(nid, pos)) {
                         throw ProcessError(TLF("Could not build node '%'.", nid));
                     }
@@ -694,7 +725,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
             if (innerEdges.find((*i).toEdge) != innerEdges.end()) {
                 std::set<Connection> seen;
-                buildConnectionsToOuter(*i, innerEdges, edges, tc, connections2, seen);
+                buildConnectionsToOuter(*i, innerEdges, edges, elevationGrids, tc, connections2, seen);
             } else {
                 connections2.push_back(*i);
             }
@@ -1128,6 +1159,7 @@ void
 NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
         const std::map<std::string, OpenDriveEdge*>& innerEdges,
         const std::map<std::string, OpenDriveEdge*>& edges,
+        const std::map<std::string, OpenDriveElevationGrid>& elevationGrids,
         const NBTypeCont& tc,
         std::vector<Connection>& into, std::set<Connection>& seen) {
 
@@ -1157,7 +1189,7 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
         if (innerEdgesIt != innerEdges.end()) {
             std::vector<Connection> t;
             if (seen.count(destCon) == 0) {
-                buildConnectionsToOuter(destCon, innerEdges, edges, tc, t, seen);
+                buildConnectionsToOuter(destCon, innerEdges, edges, elevationGrids, tc, t, seen);
                 for (std::vector<Connection>::const_iterator j = t.begin(); j != t.end(); ++j) {
                     // @todo this section is unverified
                     Connection cn = (*j);
@@ -1317,6 +1349,15 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                     }
                     try {
                         cn.shape.move2sideCustom(offsets);
+                        if (!OptionsCont::getOptions().getBool("flatten")) {
+                            auto gridIt = elevationGrids.find(dest->junction);
+                            if (gridIt != elevationGrids.end()) {
+                                gridIt->second.applyToShape(cn.shape, true);
+                                if (gridIt->second.hasNonLinearElevation()) {
+                                    cn.shape = cn.shape.simplified2(false);
+                                }
+                            }
+                        }
                     } catch (InvalidArgument&) {
                         WRITE_WARNING("Could not import internal lane shape from edge '" + c.fromEdge + "' to edge '" + c.toEdge);
                         cn.shape.clear();
@@ -1548,13 +1589,23 @@ NIImporter_OpenDrive::hasNonLinearElevation(const OpenDriveEdge& e) {
 }
 
 void
-NIImporter_OpenDrive::computeShapes(std::map<std::string, OpenDriveEdge*>& edges) {
+NIImporter_OpenDrive::computeShapes(std::map<std::string, OpenDriveEdge*>& edges,
+                                    const std::map<std::string, OpenDriveElevationGrid>& elevationGrids) {
     OptionsCont& oc = OptionsCont::getOptions();
     const double res = oc.getFloat("opendrive.curve-resolution");
+    const bool flatten = oc.getBool("flatten");
     for (const auto& i : edges) {
         OpenDriveEdge& e = *i.second;
+        const OpenDriveElevationGrid* elevGrid = nullptr;
+        if (e.isInner && !flatten) {
+            auto gridIt = elevationGrids.find(e.junction);
+            if (gridIt != elevationGrids.end()) {
+                elevGrid = &gridIt->second;
+            }
+        }
         GeometryType prevType = OPENDRIVE_GT_UNKNOWN;
-        const double lineRes = hasNonLinearElevation(e) ? res : -1;
+        const bool gridNonLinear = elevGrid != nullptr && elevGrid->hasNonLinearElevation();
+        const double lineRes = (hasNonLinearElevation(e) || gridNonLinear) ? res : -1;
         Position last;
         int index = 0;
         for (const OpenDriveGeometry& g : e.geometries) {
@@ -1625,24 +1676,30 @@ NIImporter_OpenDrive::computeShapes(std::map<std::string, OpenDriveEdge*>& edges
         int k = 0;
         double pos = 0;
         //std::cout << " edge=" << e.id << " geom.size=" << e.geom.size() << " geom.len=" << e.geom.length2D() << " ele.size=" << e.elevations.size() << "\n";
-        if (!oc.getBool("flatten")) {
-            for (std::vector<OpenDriveElevation>::iterator j = e.elevations.begin(); j != e.elevations.end(); ++j) {
-                const OpenDriveElevation& el = *j;
-                const double sNext = (j + 1) == e.elevations.end() ? std::numeric_limits<double>::max() : (*(j + 1)).s;
-                while (k < (int)e.geom.size() && pos < sNext) {
-                    const double z = el.computeAt(pos);
-                    //std::cout << " edge=" << e.id << " k=" << k << " sNext=" << sNext << " pos=" << pos << " z=" << z << " el.s=" << el.s << " el.a=" << el.a << " el.b=" << el.b << " el.c=" << el.c << " el.d=" << el.d <<  "\n";
-                    e.geom[k].add(0, 0, z);
-                    k++;
-                    if (k < (int)e.geom.size()) {
-                        // XXX pos understimates the actual position since the
-                        // actual geometry between k-1 and k could be curved
-                        pos += e.geom[k - 1].distanceTo2D(e.geom[k]);
+        if (!flatten) {
+            if (elevGrid != nullptr) {
+                elevGrid->applyToShape(e.geom, true);
+            } else {
+                for (std::vector<OpenDriveElevation>::iterator j = e.elevations.begin(); j != e.elevations.end(); ++j) {
+                    const OpenDriveElevation& el = *j;
+                    const double sNext = (j + 1) == e.elevations.end() ? std::numeric_limits<double>::max() : (*(j + 1)).s;
+                    while (k < (int)e.geom.size() && pos < sNext) {
+                        const double z = el.computeAt(pos);
+                        //std::cout << " edge=" << e.id << " k=" << k << " sNext=" << sNext << " pos=" << pos << " z=" << z << " el.s=" << el.s << " el.a=" << el.a << " el.b=" << el.b << " el.c=" << el.c << " el.d=" << el.d <<  "\n";
+                        e.geom[k].add(0, 0, z);
+                        k++;
+                        if (k < (int)e.geom.size()) {
+                            // XXX pos understimates the actual position since the
+                            // actual geometry between k-1 and k could be curved
+                            pos += e.geom[k - 1].distanceTo2D(e.geom[k]);
+                        }
                     }
                 }
             }
         }
-        e.geom = e.geom.simplified2(false);
+        if (!(myImportInternalShapes && gridNonLinear)) {
+            e.geom = e.geom.simplified2(false);
+        }
         // add laneoffset
         if (e.offsets.size() > 0) {
             e.laneOffsets = discretizeOffsets(e.geom, e.offsets, e.id);
@@ -2307,12 +2364,368 @@ NIImporter_OpenDrive::OpenDriveEdge::getPriority(OpenDriveXMLTag dir) const {
 
 
 
+
+// ---------------------------------------------------------------------------
+// elevationGrid
+// ---------------------------------------------------------------------------
+void
+NIImporter_OpenDrive::OpenDriveElevationGrid::transform() {
+    Position p0(refLine.x, refLine.y);
+    Position p1(refLine.x + cos(refLine.hdg), refLine.y + sin(refLine.hdg));
+    NBNetBuilder::transformCoordinate(p0, false);
+    NBNetBuilder::transformCoordinate(p1, false);
+    transformedOrigin = p0;
+    transformedHdg = atan2(p1.y() - p0.y(), p1.x() - p0.x());
+    transformedScale = p0.distanceTo2D(p1);
+    if (transformedScale <= NUMERICAL_EPS) {
+        transformedScale = 1.0;
+    }
+    transformed = true;
+}
+
+
+bool
+NIImporter_OpenDrive::OpenDriveElevationGrid::getPoint(int i, int j, double& z) const {
+    if (i < 0 || i >= (int)rows.size()) {
+        return false;
+    }
+    const Row& row = rows[i];
+    if (j == 0) {
+        if (!row.hasCenter) {
+            return false;
+        }
+        z = row.center;
+        return true;
+    }
+    if (j > 0) {
+        if (j > (int)row.left.size()) {
+            return false;
+        }
+        z = row.left[j - 1];
+        return true;
+    }
+    const int rIdx = -j - 1;
+    if (rIdx >= (int)row.right.size()) {
+        return false;
+    }
+    z = row.right[rIdx];
+    return true;
+}
+
+
+bool
+NIImporter_OpenDrive::OpenDriveElevationGrid::hasCell(int i, int j) const {
+    double dummy = 0.0;
+    return getPoint(i, j, dummy) && getPoint(i + 1, j, dummy)
+           && getPoint(i, j + 1, dummy) && getPoint(i + 1, j + 1, dummy);
+}
+
+
+bool
+NIImporter_OpenDrive::OpenDriveElevationGrid::isValid() const {
+    if (gridSpacing <= 0.0 || rows.size() < 2) {
+        return false;
+    }
+    for (int i = 0; i < (int)rows.size() - 1; ++i) {
+        const int jMin = -(int)rows[i].right.size();
+        const int jMax = (int)rows[i].left.size();
+        for (int j = jMin; j < jMax; ++j) {
+            if (hasCell(i, j)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+bool
+NIImporter_OpenDrive::OpenDriveElevationGrid::hasNonLinearElevation() const {
+    int i0 = 0;
+    int j0 = 0;
+    bool found = false;
+    for (int i = 0; i < (int)rows.size() - 1 && !found; ++i) {
+        const int jMin = -(int)rows[i].right.size();
+        const int jMax = (int)rows[i].left.size();
+        for (int j = jMin; j < jMax; ++j) {
+            if (hasCell(i, j)) {
+                i0 = i;
+                j0 = j;
+                found = true;
+                break;
+            }
+        }
+    }
+    if (!found) {
+        return false;
+    }
+    double z00 = 0.0;
+    double z10 = 0.0;
+    double z01 = 0.0;
+    getPoint(i0, j0, z00);
+    getPoint(i0 + 1, j0, z10);
+    getPoint(i0, j0 + 1, z01);
+    const double slopeI = z10 - z00;
+    const double slopeJ = z01 - z00;
+    for (int i = 0; i < (int)rows.size(); ++i) {
+        const int jMin = -(int)rows[i].right.size();
+        const int jMax = (int)rows[i].left.size();
+        for (int j = jMin; j <= jMax; ++j) {
+            double z = 0.0;
+            if (getPoint(i, j, z)) {
+                const double expected = z00 + slopeI * (i - i0) + slopeJ * (j - j0);
+                if (fabs(z - expected) > POSITION_EPS) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+
+double
+NIImporter_OpenDrive::OpenDriveElevationGrid::getDerivativeS(int i, int j) const {
+    double zm = 0.0;
+    double z0 = 0.0;
+    double zp = 0.0;
+    const bool hasM = getPoint(i - 1, j, zm);
+    const bool has0 = getPoint(i, j, z0);
+    const bool hasP = getPoint(i + 1, j, zp);
+    if (hasM && hasP) {
+        return 0.5 * (zp - zm);
+    }
+    if (has0 && hasP) {
+        return zp - z0;
+    }
+    if (has0 && hasM) {
+        return z0 - zm;
+    }
+    return 0.0;
+}
+
+
+double
+NIImporter_OpenDrive::OpenDriveElevationGrid::getDerivativeT(int i, int j) const {
+    double zm = 0.0;
+    double z0 = 0.0;
+    double zp = 0.0;
+    const bool hasM = getPoint(i, j - 1, zm);
+    const bool has0 = getPoint(i, j, z0);
+    const bool hasP = getPoint(i, j + 1, zp);
+    if (hasM && hasP) {
+        return 0.5 * (zp - zm);
+    }
+    if (has0 && hasP) {
+        return zp - z0;
+    }
+    if (has0 && hasM) {
+        return z0 - zm;
+    }
+    return 0.0;
+}
+
+
+double
+NIImporter_OpenDrive::OpenDriveElevationGrid::getDerivativeST(int i, int j) const {
+    double dummy = 0.0;
+    const int iLo = getPoint(i - 1, j, dummy) ? i - 1 : i;
+    const int iHi = getPoint(i + 1, j, dummy) ? i + 1 : i;
+    const int jLo = getPoint(i, j - 1, dummy) ? j - 1 : j;
+    const int jHi = getPoint(i, j + 1, dummy) ? j + 1 : j;
+    if (iHi == iLo || jHi == jLo) {
+        return 0.0;
+    }
+    double z00 = 0.0;
+    double z01 = 0.0;
+    double z10 = 0.0;
+    double z11 = 0.0;
+    if (getPoint(iLo, jLo, z00) && getPoint(iLo, jHi, z01)
+            && getPoint(iHi, jLo, z10) && getPoint(iHi, jHi, z11)) {
+        return (z11 - z10 - z01 + z00) / ((iHi - iLo) * (jHi - jLo));
+    }
+    // Fallback for ragged boundary corners: use any available incident cell
+    for (int di = -1; di <= 1; di += 2) {
+        for (int dj = -1; dj <= 1; dj += 2) {
+            const int r0 = MIN2(i, i + di);
+            const int r1 = MAX2(i, i + di);
+            const int c0 = MIN2(j, j + dj);
+            const int c1 = MAX2(j, j + dj);
+            if (getPoint(r0, c0, z00) && getPoint(r0, c1, z01)
+                    && getPoint(r1, c0, z10) && getPoint(r1, c1, z11)) {
+                return z11 - z10 - z01 + z00;
+            }
+        }
+    }
+    return 0.0;
+}
+
+
+double
+NIImporter_OpenDrive::OpenDriveElevationGrid::interpolateCell(int i, int j, double u, double v) const {
+    double f[4][4];
+    for (int dr = 0; dr < 2; ++dr) {
+        const int r = i + dr;
+        for (int dc = 0; dc < 2; ++dc) {
+            const int c = j + dc;
+            double z = 0.0;
+            getPoint(r, c, z);
+            f[dr][dc] = z;
+            f[dr + 2][dc] = getDerivativeS(r, c);
+            f[dr][dc + 2] = getDerivativeT(r, c);
+            f[dr + 2][dc + 2] = getDerivativeST(r, c);
+        }
+    }
+    const double u2 = u * u;
+    const double u3 = u2 * u;
+    const double hu[4] = {
+        1.0 - 3.0 * u2 + 2.0 * u3,
+        3.0 * u2 - 2.0 * u3,
+        u - 2.0 * u2 + u3,
+        -u2 + u3
+    };
+    const double v2 = v * v;
+    const double v3 = v2 * v;
+    const double hv[4] = {
+        1.0 - 3.0 * v2 + 2.0 * v3,
+        3.0 * v2 - 2.0 * v3,
+        v - 2.0 * v2 + v3,
+        -v2 + v3
+    };
+    double result = 0.0;
+    for (int a = 0; a < 4; ++a) {
+        double rowSum = 0.0;
+        for (int b = 0; b < 4; ++b) {
+            rowSum += f[a][b] * hv[b];
+        }
+        result += hu[a] * rowSum;
+    }
+    return result;
+}
+
+
+bool
+NIImporter_OpenDrive::OpenDriveElevationGrid::getElevation(const Position& pos, double& z, bool clamp) const {
+    if (gridSpacing <= 0.0 || rows.size() < 2) {
+        return false;
+    }
+    const Position& orig = transformed ? transformedOrigin : Position(refLine.x, refLine.y);
+    const double hdg = transformed ? transformedHdg : refLine.hdg;
+    const double scale = transformed ? transformedScale : 1.0;
+    const double dx = pos.x() - orig.x();
+    const double dy = pos.y() - orig.y();
+    const double cosH = cos(hdg);
+    const double sinH = sin(hdg);
+    const double sCoord = refLine.s + (dx * cosH + dy * sinH) / scale;
+    const double tCoord = (-dx * sinH + dy * cosH) / scale;
+    double uRaw = (sCoord - sStart) / gridSpacing;
+    double vRaw = tCoord / gridSpacing;
+    if (fabs(uRaw - std::round(uRaw)) < NUMERICAL_EPS) {
+        uRaw = std::round(uRaw);
+    }
+    if (fabs(vRaw - std::round(vRaw)) < NUMERICAL_EPS) {
+        vRaw = std::round(vRaw);
+    }
+    int i = (int)std::floor(uRaw);
+    int j = (int)std::floor(vRaw);
+    double u = uRaw - i;
+    double v = vRaw - j;
+    if (!hasCell(i, j)) {
+        if (u == 0.0 && hasCell(i - 1, j)) {
+            i -= 1;
+            u = 1.0;
+        } else if (v == 0.0 && hasCell(i, j - 1)) {
+            j -= 1;
+            v = 1.0;
+        } else if (u == 0.0 && v == 0.0 && hasCell(i - 1, j - 1)) {
+            i -= 1;
+            j -= 1;
+            u = 1.0;
+            v = 1.0;
+        }
+    }
+    if (hasCell(i, j)) {
+        z = interpolateCell(i, j, u, v);
+        return true;
+    }
+    if (!clamp) {
+        return false;
+    }
+    int bestI = 0;
+    int bestJ = 0;
+    double bestU = 0.0;
+    double bestV = 0.0;
+    double bestDist2 = std::numeric_limits<double>::max();
+    bool found = false;
+    for (int ci = 0; ci < (int)rows.size() - 1; ++ci) {
+        const int jMin = -(int)rows[ci].right.size();
+        const int jMax = (int)rows[ci].left.size();
+        for (int cj = jMin; cj < jMax; ++cj) {
+            if (!hasCell(ci, cj)) {
+                continue;
+            }
+            const double cu = MAX2(0.0, MIN2(1.0, uRaw - ci));
+            const double cv = MAX2(0.0, MIN2(1.0, vRaw - cj));
+            const double du = uRaw - (ci + cu);
+            const double dv = vRaw - (cj + cv);
+            const double dist2 = du * du + dv * dv;
+            if (dist2 < bestDist2) {
+                bestDist2 = dist2;
+                bestI = ci;
+                bestJ = cj;
+                bestU = cu;
+                bestV = cv;
+                found = true;
+            }
+        }
+    }
+    if (!found) {
+        return false;
+    }
+    z = interpolateCell(bestI, bestJ, bestU, bestV);
+    return true;
+}
+
+
+void
+NIImporter_OpenDrive::OpenDriveElevationGrid::applyToShape(PositionVector& shape, bool clamp) const {
+    for (Position& p : shape) {
+        double z = 0.0;
+        if (getElevation(p, z, clamp)) {
+            p.setz(z);
+        }
+    }
+}
+
+
+std::vector<double>
+NIImporter_OpenDrive::parseElevationList(const std::string& val, const std::string& junctionID, bool& ok) {
+    std::vector<double> result;
+    StringTokenizer st(val, ", \t\r\n", true);
+    while (st.hasNext()) {
+        const std::string token = st.next();
+        if (token.empty()) {
+            continue;
+        }
+        try {
+            result.push_back(StringUtils::toDouble(token));
+        } catch (NumberFormatException&) {
+            WRITE_ERRORF(TL("Invalid elevation value '%' in elevationGrid of junction '%'."), token, junctionID);
+            ok = false;
+        }
+    }
+    return result;
+}
+
+
 // ---------------------------------------------------------------------------
 // loader methods
 // ---------------------------------------------------------------------------
 NIImporter_OpenDrive::NIImporter_OpenDrive(const NBTypeCont& tc, std::map<std::string, OpenDriveEdge*>& edges)
     : GenericSAXHandler(openDriveTags, OPENDRIVE_TAG_NOTHING, openDriveAttrs, OPENDRIVE_ATTR_NOTHING, "opendrive"),
-      myTypeContainer(tc), myCurrentEdge("", "", "", -1), myCurrentController("", ""), myEdges(edges), myOffset(0, 0),
+      myTypeContainer(tc), myCurrentEdge("", "", "", -1), myCurrentController("", ""), myEdges(edges),
+      myCurrentJunctionRefLine(0, 0, 0, 0, 0), myHasCurrentJunctionRefLine(false),
+      myIgnoreDuplicateElevationGrid(false), myOffset(0, 0),
       myUseCurrentNode(false) {
 }
 
@@ -2396,6 +2809,23 @@ NIImporter_OpenDrive::myStartElement(int element,
         }
         break;
         case OPENDRIVE_TAG_GEOMETRY: {
+            if (myCurrentJunctionID != "") {
+                if (myElementStack.empty() || myElementStack.back() != OPENDRIVE_TAG_PLANVIEW) {
+                    break;
+                }
+                double length = attrs.get<double>(OPENDRIVE_ATTR_LENGTH, myCurrentJunctionID.c_str(), ok);
+                double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentJunctionID.c_str(), ok);
+                double x = attrs.get<double>(OPENDRIVE_ATTR_X, myCurrentJunctionID.c_str(), ok);
+                double y = attrs.get<double>(OPENDRIVE_ATTR_Y, myCurrentJunctionID.c_str(), ok);
+                double hdg = attrs.get<double>(OPENDRIVE_ATTR_HDG, myCurrentJunctionID.c_str(), ok);
+                if (!myHasCurrentJunctionRefLine) {
+                    myCurrentJunctionRefLine = OpenDriveGeometry(length, s, x, y, hdg);
+                    myHasCurrentJunctionRefLine = true;
+                } else {
+                    WRITE_WARNINGF(TL("Ignoring additional geometry element in junction '%'."), myCurrentJunctionID);
+                }
+                break;
+            }
             double length = attrs.get<double>(OPENDRIVE_ATTR_LENGTH, myCurrentEdge.id.c_str(), ok);
             double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentEdge.id.c_str(), ok);
             double x = attrs.get<double>(OPENDRIVE_ATTR_X, myCurrentEdge.id.c_str(), ok);
@@ -2404,9 +2834,51 @@ NIImporter_OpenDrive::myStartElement(int element,
             myCurrentEdge.geometries.push_back(OpenDriveGeometry(length, s, x, y, hdg));
         }
         break;
+        case OPENDRIVE_TAG_ELEVATIONGRID: {
+            if (myCurrentJunctionID != "") {
+                if (!myCurrentElevationGrid.rows.empty()) {
+                    WRITE_WARNINGF(TL("Ignoring duplicate elevationGrid in junction '%'."), myCurrentJunctionID);
+                    myIgnoreDuplicateElevationGrid = true;
+                    break;
+                }
+                myIgnoreDuplicateElevationGrid = false;
+                myCurrentElevationGrid = OpenDriveElevationGrid();
+                myCurrentElevationGrid.gridSpacing = attrs.get<double>(OPENDRIVE_ATTR_GRIDSPACING, myCurrentJunctionID.c_str(), ok);
+                myCurrentElevationGrid.sStart = attrs.getOpt<double>(OPENDRIVE_ATTR_SSTART, myCurrentJunctionID.c_str(), ok, 0.0);
+                if (ok && myCurrentElevationGrid.gridSpacing <= 0.0) {
+                    WRITE_WARNINGF(TL("Ignoring elevationGrid with non-positive gridSpacing in junction '%'."), myCurrentJunctionID);
+                    myCurrentElevationGrid.gridSpacing = 0.0;
+                }
+            }
+        }
+        break;
         case OPENDRIVE_TAG_ELEVATION: {
             if (myCurrentJunctionID != "") {
-                // <elevationGrid> not yet supported
+                if (!myIgnoreDuplicateElevationGrid && !myElementStack.empty()
+                        && myElementStack.back() == OPENDRIVE_TAG_ELEVATIONGRID
+                        && myCurrentElevationGrid.gridSpacing > 0.0) {
+                    OpenDriveElevationGrid::Row row;
+                    const std::string centerStr = attrs.getOpt<std::string>(OPENDRIVE_ATTR_CENTER, myCurrentJunctionID.c_str(), ok, "", false);
+                    if (!centerStr.empty()) {
+                        const std::vector<double> centerVals = parseElevationList(centerStr, myCurrentJunctionID, ok);
+                        if (!centerVals.empty()) {
+                            row.center = centerVals.front();
+                            row.hasCenter = true;
+                            if (centerVals.size() > 1) {
+                                WRITE_WARNINGF(TL("Ignoring extra center values in elevationGrid of junction '%'."), myCurrentJunctionID);
+                            }
+                        }
+                    }
+                    const std::string leftStr = attrs.getOpt<std::string>(OPENDRIVE_ATTR_LEFT, myCurrentJunctionID.c_str(), ok, "", false);
+                    if (!leftStr.empty()) {
+                        row.left = parseElevationList(leftStr, myCurrentJunctionID, ok);
+                    }
+                    const std::string rightStr = attrs.getOpt<std::string>(OPENDRIVE_ATTR_RIGHT, myCurrentJunctionID.c_str(), ok, "", false);
+                    if (!rightStr.empty()) {
+                        row.right = parseElevationList(rightStr, myCurrentJunctionID, ok);
+                    }
+                    myCurrentElevationGrid.rows.push_back(row);
+                }
                 break;
             }
             double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentEdge.id.c_str(), ok);
@@ -2419,12 +2891,22 @@ NIImporter_OpenDrive::myStartElement(int element,
         break;
         case OPENDRIVE_TAG_LINE: {
             if (myElementStack.size() > 0 && myElementStack.back() == OPENDRIVE_TAG_GEOMETRY) {
+                if (myCurrentJunctionID != "") {
+                    if (myHasCurrentJunctionRefLine && myCurrentJunctionRefLine.type == OPENDRIVE_GT_UNKNOWN) {
+                        myCurrentJunctionRefLine.type = OPENDRIVE_GT_LINE;
+                    }
+                    break;
+                }
                 std::vector<double> vals;
                 addGeometryShape(OPENDRIVE_GT_LINE, vals);
             }
         }
         break;
         case OPENDRIVE_TAG_SPIRAL: {
+            if (myCurrentJunctionID != "") {
+                WRITE_WARNINGF(TL("Ignoring non-line geometry in junction '%'."), myCurrentJunctionID);
+                break;
+            }
             std::vector<double> vals;
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_CURVSTART, myCurrentEdge.id.c_str(), ok));
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_CURVEND, myCurrentEdge.id.c_str(), ok));
@@ -2432,12 +2914,20 @@ NIImporter_OpenDrive::myStartElement(int element,
         }
         break;
         case OPENDRIVE_TAG_ARC: {
+            if (myCurrentJunctionID != "") {
+                WRITE_WARNINGF(TL("Ignoring non-line geometry in junction '%'."), myCurrentJunctionID);
+                break;
+            }
             std::vector<double> vals;
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_CURVATURE, myCurrentEdge.id.c_str(), ok));
             addGeometryShape(OPENDRIVE_GT_ARC, vals);
         }
         break;
         case OPENDRIVE_TAG_POLY3: {
+            if (myCurrentJunctionID != "") {
+                WRITE_WARNINGF(TL("Ignoring non-line geometry in junction '%'."), myCurrentJunctionID);
+                break;
+            }
             std::vector<double> vals;
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_A, myCurrentEdge.id.c_str(), ok));
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_B, myCurrentEdge.id.c_str(), ok));
@@ -2447,6 +2937,10 @@ NIImporter_OpenDrive::myStartElement(int element,
         }
         break;
         case OPENDRIVE_TAG_PARAMPOLY3: {
+            if (myCurrentJunctionID != "") {
+                WRITE_WARNINGF(TL("Ignoring non-line geometry in junction '%'."), myCurrentJunctionID);
+                break;
+            }
             std::vector<double> vals;
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_AU, myCurrentEdge.id.c_str(), ok));
             vals.push_back(attrs.get<double>(OPENDRIVE_ATTR_BU, myCurrentEdge.id.c_str(), ok));
@@ -2566,6 +3060,10 @@ NIImporter_OpenDrive::myStartElement(int element,
         break;
         case OPENDRIVE_TAG_JUNCTION:
             myCurrentJunctionID = attrs.get<std::string>(OPENDRIVE_ATTR_ID, myCurrentJunctionID.c_str(), ok);
+            myHasCurrentJunctionRefLine = false;
+            myIgnoreDuplicateElevationGrid = false;
+            myCurrentJunctionRefLine = OpenDriveGeometry(0, 0, 0, 0, 0);
+            myCurrentElevationGrid = OpenDriveElevationGrid();
             break;
         case OPENDRIVE_TAG_CONNECTION: {
             std::string id = attrs.get<std::string>(OPENDRIVE_ATTR_ID, myCurrentJunctionID.c_str(), ok);
@@ -2780,7 +3278,22 @@ NIImporter_OpenDrive::myEndElement(int element) {
     myElementStack.pop_back();
     switch (element) {
         case OPENDRIVE_TAG_JUNCTION:
+            if (!myCurrentElevationGrid.rows.empty()) {
+                if (myHasCurrentJunctionRefLine && myCurrentJunctionRefLine.type == OPENDRIVE_GT_LINE) {
+                    myCurrentElevationGrid.refLine = myCurrentJunctionRefLine;
+                    if (myCurrentElevationGrid.isValid()) {
+                        myJunctionElevationGrids[myCurrentJunctionID] = myCurrentElevationGrid;
+                    } else {
+                        WRITE_WARNINGF(TL("Ignoring incomplete elevationGrid for junction '%'."), myCurrentJunctionID);
+                    }
+                } else {
+                    WRITE_WARNINGF(TL("Ignoring elevationGrid for junction '%' without linear reference line."), myCurrentJunctionID);
+                }
+            }
             myCurrentJunctionID = "";
+            myHasCurrentJunctionRefLine = false;
+            myIgnoreDuplicateElevationGrid = false;
+            myCurrentElevationGrid = OpenDriveElevationGrid();
             break;
         case OPENDRIVE_TAG_ROAD:
             myEdges[myCurrentEdge.id] = new OpenDriveEdge(myCurrentEdge);
