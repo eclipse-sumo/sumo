@@ -1,0 +1,8 @@
+<routes>
+    <vehicle id="early" type="car" depart="1">
+        <route edges="a b"/>
+    </vehicle>
+    <vehicle id="late" type="car" depart="4">
+        <route edges="a b"/>
+    </vehicle>
+</routes>
