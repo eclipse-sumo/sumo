@@ -47,7 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <access lane="26139644#1_0" pos="65.46" length="15.22" friendlyPos="1"/>
         <access lane="4687133#2_0" pos="272.81" length="26.58" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="1679204729" name="Roederplatz" lane="167584726#1_0" startPos="83.18" endPos="108.18" friendlyPos="true" lines="M8">
+    <trainStop id="1679204729" name="Roederplatz" lane="167584726#1_0" startPos="46.56" endPos="108.37" friendlyPos="true" lines="M8">
         <access lane="197740390#2_0" pos="2.27" length="22.57" friendlyPos="1"/>
         <access lane="197742433_0" pos="3.54" length="26.01" friendlyPos="1"/>
         <access lane="197742437#0_0" pos="9.16" length="22.09" friendlyPos="1"/>
@@ -57,7 +57,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <trainStop id="1819268905" name="Herzbergstraße/Siegfriedstraße" lane="432427280#0_1" startPos="0.00" endPos="15.64" friendlyPos="true" lines="21 37"/>
     <trainStop id="1829909910" name="Anton-Saefkow-Platz" lane="39232656_0" startPos="471.63" endPos="496.63" friendlyPos="true" lines="M8"/>
     <trainStop id="1830277393" name="Herzbergstraße/Industriegebiet" lane="10864676#17_0" startPos="0.00" endPos="25.00" friendlyPos="true" lines="M8 21"/>
-    <trainStop id="1830281726" name="Roederplatz" lane="93707131_0" startPos="540.36" endPos="565.36" friendlyPos="true" lines="16 M13">
+    <trainStop id="1830281726" name="Roederplatz" lane="93707131_0" startPos="500.43" endPos="562.24" friendlyPos="true" lines="16 M13">
         <access lane="23851940#1_0" pos="4.35" length="34.36" friendlyPos="1"/>
         <access lane="342543858_0" pos="12.34" length="16.49" friendlyPos="1"/>
         <access lane="342543860_0" pos="11.15" length="15.16" friendlyPos="1"/>
@@ -87,7 +87,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <access lane="645946448#1_0" pos="76.51" length="198.75" friendlyPos="1"/>
         <access lane="7540867#0_0" pos="0.00" length="148.57" friendlyPos="1"/>
     </trainStop>
-    <trainStop id="30695385" name="Roederplatz" lane="155531549#0_0" startPos="46.22" endPos="71.22" friendlyPos="true" lines="M8">
+    <trainStop id="30695385" name="Roederplatz" lane="155531549#0_0" startPos="6.01" endPos="67.23" friendlyPos="true" lines="M8">
         <access lane="197740390#2_0" pos="12.32" length="52.75" friendlyPos="1"/>
         <access lane="197740390#3_0" pos="26.67" length="22.89" friendlyPos="1"/>
         <access lane="197742437#0_0" pos="53.22" length="22.68" friendlyPos="1"/>

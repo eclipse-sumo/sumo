@@ -1,0 +1,109 @@
+<osm version="0.6">
+    <node id="1" lat="52.0000" lon="13.0000"/>
+    <node id="2" lat="52.0000" lon="13.00055">
+        <tag k="name" v="Polygon Stop"/>
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+    </node>
+    <node id="3" lat="52.0000" lon="13.0020"/>
+    <node id="4" lat="51.99996" lon="13.00070"/>
+    <node id="5" lat="51.99996" lon="13.00140"/>
+    <node id="6" lat="51.99992" lon="13.00140"/>
+    <node id="7" lat="51.99992" lon="13.00070"/>
+    <node id="8" lat="52.0010" lon="13.0000"/>
+    <node id="9" lat="52.0010" lon="13.00055">
+        <tag k="name" v="Line Stop"/>
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="bus" v="yes"/>
+    </node>
+    <node id="10" lat="52.0010" lon="13.0020"/>
+    <node id="11" lat="52.00096" lon="13.00070"/>
+    <node id="12" lat="52.00096" lon="13.00140"/>
+    <node id="13" lat="52.0000" lon="13.0025"/>
+    <node id="14" lat="52.00003" lon="13.0000"/>
+    <node id="15" lat="52.00003" lon="13.00115">
+        <tag k="name" v="Subway Stop"/>
+        <tag k="public_transport" v="stop_position"/>
+        <tag k="subway" v="yes"/>
+    </node>
+    <node id="16" lat="52.00003" lon="13.0020"/>
+    <node id="17" lat="52.00007" lon="13.00010"/>
+    <node id="18" lat="52.00007" lon="13.00170"/>
+    <node id="19" lat="52.00010" lon="13.00170"/>
+    <node id="20" lat="52.00010" lon="13.00010"/>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="101">
+        <nd ref="3"/>
+        <nd ref="13"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="110">
+        <nd ref="8"/>
+        <nd ref="9"/>
+        <nd ref="10"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="120">
+        <nd ref="14"/>
+        <nd ref="15"/>
+        <nd ref="16"/>
+        <tag k="railway" v="subway"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="200">
+        <nd ref="4"/>
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <nd ref="7"/>
+        <nd ref="4"/>
+        <tag k="public_transport" v="platform"/>
+        <tag k="area" v="yes"/>
+        <tag k="bus" v="yes"/>
+    </way>
+    <way id="210">
+        <nd ref="11"/>
+        <nd ref="12"/>
+        <tag k="public_transport" v="platform"/>
+    </way>
+    <way id="220">
+        <nd ref="17"/>
+        <nd ref="18"/>
+        <nd ref="19"/>
+        <nd ref="20"/>
+        <nd ref="17"/>
+        <tag k="public_transport" v="platform"/>
+        <tag k="railway" v="platform"/>
+        <tag k="subway" v="yes"/>
+    </way>
+    <relation id="300">
+        <member type="node" ref="2" role="stop"/>
+        <member type="node" ref="15" role="stop"/>
+        <member type="way" ref="200" role="platform"/>
+        <member type="way" ref="220" role="platform"/>
+        <tag k="type" v="public_transport"/>
+        <tag k="public_transport" v="stop_area"/>
+    </relation>
+    <relation id="310">
+        <member type="node" ref="9" role="stop"/>
+        <member type="way" ref="210" role="platform"/>
+        <tag k="type" v="public_transport"/>
+        <tag k="public_transport" v="stop_area"/>
+    </relation>
+    <relation id="320">
+        <member type="node" ref="2" role="stop"/>
+        <member type="way" ref="100" role=""/>
+        <member type="way" ref="101" role=""/>
+        <tag k="type" v="route"/>
+        <tag k="route" v="bus"/>
+        <tag k="ref" v="P"/>
+        <tag k="name" v="Polygon Service"/>
+    </relation>
+</osm>

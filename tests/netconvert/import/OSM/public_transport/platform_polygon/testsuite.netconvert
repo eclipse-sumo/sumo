@@ -1,0 +1,8 @@
+# import closed and line platform ways
+stops
+
+# keep polygon bounds when a service selects the stop lane
+with_lines
+
+# preserve the fallback for an endpoint overlap and retain a short platform on its lane
+clipped_platform
