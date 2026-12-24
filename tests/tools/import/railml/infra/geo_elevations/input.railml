@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="rail" mainDir="up">
+        <trackTopology>
+          <trackBegin id="begin" pos="0" absPos="0"><bufferStop id="beginBuffer"/></trackBegin>
+          <trackEnd id="end" pos="200" absPos="200"><bufferStop id="endBuffer"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping id="point0" pos="0"><geoCoord coord="52 13" epsgCode="4326" extraHeight="92.5" heightEpsgCode="5783"/></geoMapping>
+            <geoMapping id="point1" pos="100"><geoCoord coord="52 13.00145" epsgCode="4326"/></geoMapping>
+            <geoMapping id="point2" pos="200"><geoCoord coord="52 13.0029 100.5" epsgCode="4326" heightEpsgCode="5783"/></geoMapping>
+          </geoMappings>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

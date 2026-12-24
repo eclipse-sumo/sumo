@@ -88,8 +88,6 @@ def get_OD_lane_widths(lane_sec, cur_ls_sOff):
     """takes a lane section element and its offest against the road
     returns [(lane_id, width), ...]
     """
-    global xodr_ns
-
     # get width record for each lane
     ls_lanes = lane_sec.xpath('.//ns:lane', namespaces={'ns': xodr_ns})
     # container for each lane's calculated width at position
@@ -120,8 +118,6 @@ def extract_lanes_width_data(rte, ):
     rte usually is a road or lane section
     return data as recarray with columns (id, sOffset, a,b,c,d)
     """
-    global xodr_ns
-
     # get the lanes
     # print(rte.xpath('.//ns:lane/@id', namespaces={'ns':xodr_ns}))
     c_names = ['id', ]

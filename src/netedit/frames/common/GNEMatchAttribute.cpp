@@ -373,7 +373,9 @@ GNEMatchAttribute::getMatches(const GNEAttributeProperties* attribute, const cha
             } else if (attribute->isNumerical()) {
                 double acVal;
                 std::istringstream buf(AC->getAttribute(attribute->getAttr()));
-                buf >> acVal;
+                if (!(buf >> acVal)) {
+                    continue;
+                }
                 switch (compOp) {
                     case '<':
                         if (acVal < val) {

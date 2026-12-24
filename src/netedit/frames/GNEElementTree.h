@@ -21,7 +21,7 @@
 #include <config.h>
 
 #include <netedit/frames/common/GNEGroupBoxModule.h>
-#include <utils/foxtools/MFXTreeListDynamic.h>
+#include <utils/gui/foxwidgets/MFXTreeListDynamic.h>
 
 // ===========================================================================
 // class declaration
