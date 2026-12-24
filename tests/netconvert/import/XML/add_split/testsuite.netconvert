@@ -26,6 +26,9 @@ two_plus_left_plus_left_negative_offset
 # three lanes, changing the speed and changing it back
 speed
 
+# change edge attributes at and between split positions
+edge_attributes
+
 # beginning with one lane, then three lanes, then back to one
 one_to_three_and_back
 
