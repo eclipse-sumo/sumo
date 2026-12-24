@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T22:37:39.390667+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,0.00" origBoundary="0.00,0.00,200.00,0.00" projParameter="!"/>
+
+    <edge id=":n1_0" function="internal">
+        <lane id=":n1_0_0" index="0" allow="bicycle" speed="13.89" length="9.83" width="1.00" shape="96.00,-10.10 98.78,-8.94 100.00,-6.40 101.22,-3.86 104.00,-2.70"/>
+        <lane id=":n1_0_1" index="1" allow="bus" speed="13.89" length="9.83" shape="96.00,-8.00 98.69,-7.00 100.00,-4.80 101.31,-2.60 104.00,-1.60"/>
+        <lane id=":n1_0_2" index="2" allow="bus tram" speed="13.89" length="9.83" shape="96.00,-4.80 98.46,-4.30 100.00,-3.20 101.54,-2.10 104.00,-1.60"/>
+        <lane id=":n1_0_3" index="3" allow="passenger delivery truck evehicle" speed="13.89" length="9.83" shape="96.00,-1.60 104.00,-1.60"/>
+    </edge>
+
+    <edge id="e1" from="n0" to="n1" priority="-1">
+        <lane id="e1_0" index="0" allow="pedestrian" speed="13.89" length="96.00" width="2.00" shape="0.00,-11.60 96.00,-11.60"/>
+        <lane id="e1_1" index="1" allow="bicycle" speed="13.89" length="96.00" width="1.00" shape="0.00,-10.10 96.00,-10.10"/>
+        <lane id="e1_2" index="2" allow="bus" speed="13.89" length="96.00" shape="0.00,-8.00 96.00,-8.00"/>
+        <lane id="e1_3" index="3" allow="bus tram" speed="13.89" length="96.00" shape="0.00,-4.80 96.00,-4.80"/>
+        <lane id="e1_4" index="4" allow="passenger delivery truck evehicle" speed="13.89" length="96.00" shape="0.00,-1.60 96.00,-1.60"/>
+    </edge>
+    <edge id="e2" from="n1" to="n2" priority="-1">
+        <lane id="e2_0" index="0" allow="pedestrian" speed="13.89" length="96.00" width="2.00" shape="104.00,-4.20 200.00,-4.20"/>
+        <lane id="e2_1" index="1" allow="passenger bus delivery truck bicycle evehicle tram" speed="13.89" length="96.00" shape="104.00,-1.60 200.00,-1.60"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-12.60"/>
+    <junction id="n1" type="priority" x="100.00" y="0.00" incLanes="e1_0 e1_1 e1_2 e1_3 e1_4" intLanes=":n1_0_0 :n1_0_1 :n1_0_2 :n1_0_3" shape="104.00,0.00 104.00,-5.20 101.89,-5.75 100.72,-7.12 99.28,-10.68 98.11,-12.05 96.00,-12.60 96.00,0.00">
+        <request index="0" response="1110" foes="1110" cont="0"/>
+        <request index="1" response="1100" foes="1101" cont="0"/>
+        <request index="2" response="1000" foes="1011" cont="0"/>
+        <request index="3" response="0000" foes="0111" cont="0"/>
+    </junction>
+    <junction id="n2" type="dead_end" x="200.00" y="0.00" incLanes="e2_0 e2_1" intLanes="" shape="200.00,-5.20 200.00,0.00"/>
+
+    <connection from="e1" to="e2" fromLane="1" toLane="1" via=":n1_0_0" dir="s" state="m"/>
+    <connection from="e1" to="e2" fromLane="2" toLane="1" via=":n1_0_1" dir="s" state="m"/>
+    <connection from="e1" to="e2" fromLane="3" toLane="1" via=":n1_0_2" dir="s" state="m"/>
+    <connection from="e1" to="e2" fromLane="4" toLane="1" keepClear="0" via=":n1_0_3" dir="s" state="M"/>
+
+    <connection from=":n1_0" to="e2" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":n1_0" to="e2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":n1_0" to="e2" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from=":n1_0" to="e2" fromLane="3" toLane="1" dir="s" state="M"/>
+
+</net>

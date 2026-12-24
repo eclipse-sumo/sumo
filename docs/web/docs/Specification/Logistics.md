@@ -29,7 +29,9 @@ on a lane. The parameters have the following meanings:
 | Attribute Name | Value Type  | Value Range                                         | Default     | Description     |
 | -------------- | ----------- | --------------------------------------------------- | ----------- | --------------- |
 | **id**         | string      | id                                                  |             | The name of the container stop; must be unique    |
-| **lane**       | string      | valid lane id                                       |             | The name of the lane the container stop shall be located at     |
+| lane           | string      | valid lane id                                       |             | The name of the lane the container stop shall be located at (either **lane** or **edge** must be given) |
+| edge           | string      | valid edge id                                       |             | Alternative to **lane**. Selects the rightmost lane of the edge that allows all vehicle classes listed in **vClasses** |
+| vClasses       | string list | space-separated list of [vClasses](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#abstract_vehicle_class) | any freight, rail, ship, or container class | Vehicle classes that the selected lane must allow when **edge** is used |
 | **startPos**   | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | 0           | The begin position on the lane (the lower position on the lane) in meters                                                   |
 | endPos         | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | lane.length | The end position on the lane (the higher position on the lane) in meters, must be larger than *startPos* by more than 0.1m  |
 | friendlyPos    | bool        | *true,false*                                                                                 | *false*     | whether invalid stop positions should be corrected automatically (default *false*)                                          |
