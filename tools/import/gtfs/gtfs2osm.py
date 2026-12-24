@@ -457,9 +457,11 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             out_trip = trip_ids.get(row.trip_id, row.trip_id)
             out_route = route_ids.get(row.route_id, row.route_id)
             out_line_trip = trip_ids.get(line_trip, line_trip)
-            veh_attr = ("%s.%s" % (out_trip, day), out_shape, "%s_%s" % (out_route, out_line_trip),
+            line_id = (row.route_short_name.replace(" ", "_") if options.origLines
+                       else "%s_%s" % (out_route, out_line_trip))
+            veh_attr = ("%s.%s" % (out_trip, day), out_shape, sumolib.xml.quoteattr(line_id, True),
                         depart, first_edge, last_edge, vtype_out, pt_color)
-            output_file.write(u'    <vehicle id="%s" route="%s" line="%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
+            output_file.write(u'    <vehicle id="%s" route="%s" line=%s depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
             params = [("gtfs.route_name", row.route_short_name)]
             if row.trip_headsign:
                 params.append(("gtfs.trip_headsign", row.trip_headsign))
