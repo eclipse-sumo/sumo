@@ -14,6 +14,8 @@ connected sequence of [ride](#rides),
 [stop](#stops) elements as described
 below. Each person must have at least one stage in its plan.
 
+With **--ignore-route-errors**, SUMO warns and skips a person or person flow when its explicit stages are disconnected.
+
 ```xml
 <person id="foo" depart="0">
     <walk edges="a b c"/>

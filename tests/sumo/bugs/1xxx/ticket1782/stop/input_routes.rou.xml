@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="badStop" depart="3">
+        <walk edges="1fi" arrivalPos="5"/>
+        <stop lane="1o_0" endPos="5" duration="1">
+            <param key="proof" value="nested"/>
+        </stop>
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+    <person id="control" depart="30">
+        <walk edges="1fi" arrivalPos="10"/>
+    </person>
+</routes>

@@ -274,11 +274,24 @@ MSRouteHandler::myEndElement(int element) {
     }
     if (myElementStack.size() == myDiscardedTransportableDepth) {
         deleteActivePlanAndVehicleParameter();
-        myParamStack.pop_back();
+        myParamStack.resize(myDiscardedTransportableParamDepth);
         myActiveRoute.clear();
+        myStartTriggeredInFlow = false;
         myDiscardedTransportableDepth = 0;
     }
     myElementStack.pop_back();
+}
+
+
+void
+MSRouteHandler::handleDisconnectedPersonPlan(const std::string& message) {
+    if (MSGlobals::gCheckRoutes || myActiveType != ObjectTypeEnum::PERSON || myAmLoadingState) {
+        throw ProcessError(message);
+    }
+    WRITE_WARNINGF(TL("% Skipping this plan."), message);
+    // Preserve the stack sizes outside the parent person or person flow.
+    myDiscardedTransportableDepth = myElementStack.size() - 1;
+    myDiscardedTransportableParamDepth = myParamStack.size() - 1;
 }
 
 
@@ -1232,13 +1245,15 @@ MSRouteHandler::addRideOrTransport(const SUMOSAXAttributes& attrs, const SumoXML
                 const bool transferAtJunction = (from->getFromJunction() == myActiveTransportablePlan->back()->getDestination()->getFromJunction()
                                                  || from->getFromJunction() == myActiveTransportablePlan->back()->getDestination()->getToJunction());
                 if (!(stopWithAccess || transferAtJunction)) {
-                    throw ProcessError("Disconnected plan for " + agent + " '" + aid +
-                                       "' (edge '" + fromID + "' != edge '" + myActiveTransportablePlan->back()->getDestination()->getID() + "').");
+                    handleDisconnectedPersonPlan("Disconnected plan for " + agent + " '" + aid +
+                                                 "' (edge '" + fromID + "' != edge '" + myActiveTransportablePlan->back()->getDestination()->getID() + "').");
+                    return;
                 }
             }
             if (startVeh != nullptr && startVehFrom != from) {
-                throw ProcessError("Disconnected plan for triggered " + agent + " '" + aid +
-                                   "' (edge '" + fromID + "' != edge '" + startVehFrom->getID() + "').");
+                handleDisconnectedPersonPlan("Disconnected plan for triggered " + agent + " '" + aid +
+                                             "' (edge '" + fromID + "' != edge '" + startVehFrom->getID() + "').");
+                return;
             }
         } else if (startVeh != nullptr) {
             from = startVehFrom;
@@ -1451,8 +1466,9 @@ MSRouteHandler::addStop(const SUMOSAXAttributes& attrs) {
                 if (myActiveTransportablePlan->back()->getDestination()->isTazConnector()) {
                     myActiveTransportablePlan->back()->setDestination(edge, toStop);
                 } else if (myActiveTransportablePlan->back()->getJumpDuration() < 0) {
-                    throw ProcessError(TLF("Disconnected plan for % '%' (%!=%).", myActiveTypeName, myVehicleParameter->id,
-                                           edge->getID(), myActiveTransportablePlan->back()->getDestination()->getID()));
+                    handleDisconnectedPersonPlan(TLF("Disconnected plan for % '%' (%!=%).", myActiveTypeName, myVehicleParameter->id,
+                                                     edge->getID(), myActiveTransportablePlan->back()->getDestination()->getID()));
+                    return nullptr;
                 }
             }
             // transporting veh stops somewhere
@@ -1539,12 +1555,7 @@ MSRouteHandler::parseWalkPositions(const SUMOSAXAttributes& attrs, const std::st
             if (arrivalPos < 0) {
                 const std::string message = TLF("Bus stop '%' is not connected to arrival edge '%' for %.",
                                                bs->getID(), arrivalEdge->getID(), description);
-                if (MSGlobals::gCheckRoutes) {
-                    throw ProcessError(message);
-                }
-                WRITE_WARNINGF(TL("% Skipping this plan."), message);
-                // The person or person flow is the parent of this stage.
-                myDiscardedTransportableDepth = myElementStack.size() - 1;
+                handleDisconnectedPersonPlan(message);
                 return;
             }
             if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS)) {
@@ -1730,7 +1741,9 @@ MSRouteHandler::addWalk(const SUMOSAXAttributes& attrs) {
                     myActiveTransportablePlan->back()->getDestination()->getToJunction() != myActiveRoute.front()->getFromJunction() &&
                     myActiveTransportablePlan->back()->getDestination()->getToJunction() != myActiveRoute.front()->getToJunction()) {
                 if (myActiveTransportablePlan->back()->getDestinationStop() == nullptr || myActiveTransportablePlan->back()->getDestinationStop()->getAccessPos(myActiveRoute.front()) < 0.) {
-                    throw ProcessError("Disconnected plan for person '" + myVehicleParameter->id + "' (" + myActiveRoute.front()->getID() + " not connected to " + myActiveTransportablePlan->back()->getDestination()->getID() + ").");
+                    handleDisconnectedPersonPlan("Disconnected plan for person '" + myVehicleParameter->id + "' (" + myActiveRoute.front()->getID()
+                                                 + " not connected to " + myActiveTransportablePlan->back()->getDestination()->getID() + ").");
+                    return;
                 }
             }
             const int departLane = attrs.getOpt<int>(SUMO_ATTR_DEPARTLANE, nullptr, ok, -1);
