@@ -581,7 +581,7 @@ and their usage.
 ### lane change restrictions
 When defining lane change restrictions with `changeLeft` and `changeRight`, the vehicle class "emergency" should typically be allowed since emergency vehicles can ignore non-physical restrictions in most cases.
 
-The strongest restriction is the value "ignoring". Note, that vehicles of class "ignoring" cannot be restricted from lane changing with `changeLeft` and `changeRight`. (only creating separate parallel edges will work).
+Use `ignoring` as the value of `changeLeft` or `changeRight` to restrict lane changes to the `ignoring` vehicle class. Vehicles of this class bypass these lane-change restrictions. Omit the attribute to allow lane changes for all classes in that direction.
 
 ## Stop Offsets
 
