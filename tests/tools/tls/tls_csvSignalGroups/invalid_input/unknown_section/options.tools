@@ -1,0 +1,1 @@
+--net input_net.net.xml --input lsa_def.csv --output out.add.xml

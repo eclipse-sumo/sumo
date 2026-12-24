@@ -1,0 +1,10 @@
+[general]
+cycle time;-1
+key;1
+subkey;negative
+offset;0
+[links]
+first;-474_0;
+[signal groups]
+id;on1;off1;transOn;transOff;on2;off2
+first;0;15;1;3;;
