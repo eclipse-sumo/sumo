@@ -26,7 +26,7 @@ Note, that *.xml.gz* files are also accepted as input by all SUMO applications.
 
 ## Reading outputs during a simulation
 
-Set **--output.flush** to flush output streams after each simulation step. This makes completed XML and CSV records, including detector intervals, available while SUMO is running. Each flush of gzip-compressed output writes a complete gzip member. Use a reader that supports concatenated gzip members. The Parquet writer buffers rows in groups.
+Set **--output.flush** to flush output streams after each simulation step. This makes completed XML and CSV records, including detector intervals, available while SUMO is running. Each flush of gzip-compressed output writes the new data as a complete gzip member. Use a reader that supports concatenated gzip members. The Parquet writer buffers rows in groups.
 
 ## Separating outputs of repeated runs
 
