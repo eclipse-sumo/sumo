@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="8" name="lane_direction_test" version="1.0" north="150" south="-100" east="200" west="0"/>
+    <!-- r1: one-way forward (+s) using reversed left lane +1 and standard right lane -1, linked to r2 -->
+    <road id="r1" name="oneway_fwd" length="50.0" junction="-1">
+        <link>
+            <successor elementType="road" elementId="r2" contactPoint="start"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="0.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" direction="reversed">
+                        <link>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" direction="standard">
+                        <link>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- r2: multi-section continuation of r1 with reversed left lane +1 and standard right lane -1 -->
+    <road id="r2" name="oneway_fwd_cont" length="50.0" junction="-1">
+        <link>
+            <predecessor elementType="road" elementId="r1" contactPoint="end"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="50.0" y="0.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" direction="reversed">
+                        <link>
+                            <predecessor id="1"/>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="25.0">
+                <left>
+                    <lane id="1" type="driving" direction="reversed">
+                        <link>
+                            <predecessor id="1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving">
+                        <link>
+                            <predecessor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- r3: reversed right lane -1 (drives -s) only, linked at start to r4 -->
+    <road id="r3" name="reversed_right" length="50.0" junction="-1">
+        <link>
+            <predecessor elementType="road" elementId="r4" contactPoint="end"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="50.0" y="30.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" direction="reversed">
+                        <link>
+                            <predecessor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- r4: multi-section single bidirectional right lane -1 (drives +s and -s), linked to r3 -->
+    <road id="r4" name="single_both" length="50.0" junction="-1">
+        <link>
+            <successor elementType="road" elementId="r3" contactPoint="start"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="30.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" direction="both">
+                        <link>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="4.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="25.0">
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" direction="both">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="4.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- r5: TWLT road with standard +1 (-s), bidirectional -1 (+s/-s), and standard -2 (+s) -->
+    <road id="r5" name="twlt" length="50.0" junction="-1">
+        <link/>
+        <planView>
+            <geometry s="0.0" x="0.0" y="60.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" direction="both">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="driving">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- r6: deprecated type="bidirectional" and invalid direction attribute warning -->
+    <road id="r6" name="legacy_and_invalid" length="50.0" junction="-1">
+        <link/>
+        <planView>
+            <geometry s="0.0" x="0.0" y="90.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" direction="invalid">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+                <right>
+                    <lane id="-1" type="bidirectional">
+                        <width sOffset="0.0" a="3.5" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- r7: single bidirectional left lane +1 (drives +s and -s) -->
+    <road id="r7" name="left_both" length="50.0" junction="-1">
+        <link/>
+        <planView>
+            <geometry s="0.0" x="0.0" y="120.0" hdg="0.0" length="50.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="1" type="driving" direction="both">
+                        <width sOffset="0.0" a="4.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none"/>
+                </center>
+            </laneSection>
+        </lanes>
+    </road>
+</OpenDRIVE>
