@@ -1,0 +1,5 @@
+<connections>
+    <connection from="origin" to="aFast" fromLane="1" toLane="0"/>
+    <connection from="origin" to="bSlow" fromLane="0" toLane="0"/>
+    <connection from="origin" to="deadEnd" fromLane="1" toLane="0"/>
+</connections>
