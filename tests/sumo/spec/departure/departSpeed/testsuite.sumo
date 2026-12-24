@@ -92,3 +92,11 @@ speed_avg_approach_minor
 # departSpeed="avg" 
 # should use the avg speed on the lane (increases flow due to homegeneous insertion speeds)
 speed_avg_stop
+
+# lowering numerical departSpeed for unavoidable conditions (--lower-departspeed)
+speed_given_lower_stop
+speed_given_lower_approach_slow
+speed_given_lower_approach_minor
+speed_given_lower_speedLimit
+speed_given_lower_leader
+speed_given_lower_default

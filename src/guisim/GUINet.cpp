@@ -601,7 +601,7 @@ GUINet::lock() {
 
 bool
 GUINet::try_lock() {
-    return myLock.trylock();
+    return myLock.trylock() != FALSE;
 }
 
 
