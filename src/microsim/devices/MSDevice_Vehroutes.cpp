@@ -48,6 +48,7 @@ bool MSDevice_Vehroutes::myDUAStyle = false;
 bool MSDevice_Vehroutes::myWriteCosts = false;
 bool MSDevice_Vehroutes::mySorted = false;
 bool MSDevice_Vehroutes::myIntendedDepart = false;
+bool MSDevice_Vehroutes::myActualTriggeredDepart = false;
 bool MSDevice_Vehroutes::myRouteLength = false;
 bool MSDevice_Vehroutes::mySkipPTLines = false;
 bool MSDevice_Vehroutes::myIncludeIncomplete = false;
@@ -66,6 +67,8 @@ MSDevice_Vehroutes::SortedRouteInfo MSDevice_Vehroutes::myRouteInfos;
 void
 MSDevice_Vehroutes::init() {
     const OptionsCont& oc = OptionsCont::getOptions();
+    myIntendedDepart = oc.getBool("vehroute-output.intended-depart");
+    myActualTriggeredDepart = oc.getBool("vehroute-output.actual-triggered-depart");
     if (oc.isSet("vehroute-output")) {
         OptionsCont::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
         OutputDevice& od = OptionsCont::getDeviceByOption("vehroute-output");
@@ -77,7 +80,6 @@ MSDevice_Vehroutes::init() {
         myDUAStyle = oc.getBool("vehroute-output.dua");
         myWriteCosts = oc.getBool("vehroute-output.cost");
         mySorted = myDUAStyle || oc.getBool("vehroute-output.sorted");
-        myIntendedDepart = oc.getBool("vehroute-output.intended-depart");
         myRouteLength = oc.getBool("vehroute-output.route-length");
         mySkipPTLines = oc.getBool("vehroute-output.skip-ptlines");
         myIncludeIncomplete = oc.getBool("vehroute-output.incomplete");
@@ -86,6 +88,19 @@ MSDevice_Vehroutes::init() {
         MSNet::getInstance()->addVehicleStateListener(&myStateListener);
         myRouteInfos.routeOut = &od;
     }
+}
+
+
+bool
+MSDevice_Vehroutes::useActualTriggeredDeparture(const SUMOVehicleParameter& pars) {
+    return myActualTriggeredDepart && (pars.departProcedure == DepartDefinition::TRIGGERED
+                                       || pars.departProcedure == DepartDefinition::CONTAINER_TRIGGERED);
+}
+
+
+SUMOTime
+MSDevice_Vehroutes::getOutputDeparture(const SUMOVehicleParameter& pars, SUMOTime actualDepart) {
+    return myIntendedDepart && !useActualTriggeredDeparture(pars) ? pars.depart : actualDepart;
 }
 
 
@@ -165,7 +180,7 @@ MSDevice_Vehroutes::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notifica
     if (reason == MSMoveReminder::NOTIFICATION_DEPARTED) {
         if (mySorted && myStateListener.myDevices.count(static_cast<SUMOVehicle*>(&veh)) != 0
                 && myStateListener.myDevices[static_cast<SUMOVehicle*>(&veh)] == this) {
-            const SUMOTime departure = myIntendedDepart ? myHolder.getParameter().depart : MSNet::getInstance()->getCurrentTimeStep();
+            const SUMOTime departure = getOutputDeparture(myHolder.getParameter(), MSNet::getInstance()->getCurrentTimeStep());
             myRouteInfos.departureCounts[departure]++;
         }
         if (!MSGlobals::gUseMesoSim) {
@@ -347,7 +362,10 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     OutputDevice_String stringOut(1);
     OutputDevice& od = mySorted && routeOut.isXML() ? stringOut : routeOut;
     SUMOVehicleParameter tmp = myHolder.getParameter();
-    tmp.depart = myIntendedDepart ? myHolder.getParameter().depart : myHolder.getDeparture();
+    tmp.depart = getOutputDeparture(tmp, myHolder.getDeparture());
+    if (myHolder.hasDeparted() && useActualTriggeredDeparture(tmp)) {
+        tmp.departProcedure = DepartDefinition::GIVEN;
+    }
     if (!MSGlobals::gUseMesoSim) {
         if (tmp.wasSet(VEHPARS_DEPARTLANE_SET)) {
             tmp.departLaneProcedure = DepartLaneDefinition::GIVEN;

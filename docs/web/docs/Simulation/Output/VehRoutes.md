@@ -98,6 +98,7 @@ For example, setting the option **--device.vehroute.probability 0.25** will equi
 - **--vehroute-output.dua**:        Write the output in the duarouter-alternatives format
 - **--vehroute-output.cost**:       Write attribute 'cost' for all routes
 - **--vehroute-output.intended-depart**: Use the intended departure time rather than the actual departure time (in case of departure delays)
+- **--vehroute-output.actual-triggered-depart**: Write the actual departure time for triggered vehicles, persons, and containers that have departed
 - **--vehroute-output.route-length**: Write total route length as attribute 'length'
 - **--vehroute-output.write-unfinished**:   Write vehroute output for vehicles and persons which have not reached their destination at the end of the simulation
 - **--vehroute-output.skip-ptlines**:  Skip vehroute output for public transport vehicles (vehicles that have a 'line' attribute)
@@ -105,6 +106,10 @@ For example, setting the option **--device.vehroute.probability 0.25** will equi
 - **--vehroute-output.stop-edges**:   Include information about edges between stops
 - **--vehroute-output.speedfactor**:   Include information vehicle specific speedFactor in output (defaults to 'true' if the vehicle had its departSpeed set)
 - **--vehroute-output.internal**:   Include internal edges in the output. Note, that such routes are not suitable for being loaded by sumo or duarouter!
+
+The actual triggered departure option also applies to **--personroute-output**. When both departure options are enabled, triggered departures use their actual time and ordinary departures follow the intended departure option.
+
+Leave **--vehroute-output.actual-triggered-depart** disabled when reusing routes as input for simulations that rely on triggered departures.
 
 ## Visualization example
 

@@ -267,6 +267,9 @@
         <!-- Write the output with the intended instead of the real departure time -->
         <vehroute-output.intended-depart value="false" synonymes="vehroutes.intended-depart" type="BOOL"/>
 
+        <!-- Write actual departure times for triggered vehicles and transportables -->
+        <vehroute-output.actual-triggered-depart value="false" type="BOOL"/>
+
         <!-- Include total route length in the output -->
         <vehroute-output.route-length value="false" synonymes="vehroutes.route-length" type="BOOL"/>
 

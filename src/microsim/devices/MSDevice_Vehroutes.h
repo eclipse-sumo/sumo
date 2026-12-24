@@ -74,6 +74,12 @@ public:
     /// @brief generate vehroute output for pending vehicles at sim end, either due to sorting or because they are still in the net
     static void writePendingOutput(const bool includeUnfinished);
 
+    /// @brief Whether route output should use a time for a triggered departure
+    static bool useActualTriggeredDeparture(const SUMOVehicleParameter& pars);
+
+    /// @brief Choose the departure time for vehicle route output and sorting
+    static SUMOTime getOutputDeparture(const SUMOVehicleParameter& pars, SUMOTime actualDepart);
+
 
 public:
     /// @brief Destructor.
@@ -205,6 +211,9 @@ private:
 
     /// @brief A shortcut for the Option "vehroute-output.intended-depart"
     static bool myIntendedDepart;
+
+    /// @brief Whether to write actual departure times for triggered departures
+    static bool myActualTriggeredDepart;
 
     /// @brief A shortcut for the Option "vehroute-output.route-length"
     static bool myRouteLength;

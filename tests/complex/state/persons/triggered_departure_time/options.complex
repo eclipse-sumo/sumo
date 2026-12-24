@@ -1,0 +1,8 @@
+-n input_net.net.xml -r input_routes.rou.xml --max-num-persons 1 --end 26
+--no-step-log --no-duration-log --save-state.times 25
+--save-state.files checkpoint.xml --save-state.transportables
+:
+-n input_net.net.xml --load-state checkpoint.xml --max-num-persons 1 --end 450
+--no-step-log --no-duration-log --vehroute-output.actual-triggered-depart
+--personroute-output personroutes.xml
+tests/complex/state/runner.py

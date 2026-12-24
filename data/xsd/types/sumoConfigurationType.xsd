@@ -122,6 +122,7 @@
             <xsd:element name="vehroute-output.dua" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.cost" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.intended-depart" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="vehroute-output.actual-triggered-depart" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.route-length" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.write-unfinished" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="vehroute-output.skip-ptlines" type="boolOptionType" minOccurs="0"/>

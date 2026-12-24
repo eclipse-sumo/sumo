@@ -97,6 +97,7 @@
         <vehroute-output.dua value="false" synonymes="vehroutes.dua" type="BOOL" help="Write the output in the duarouter alternatives style"/>
         <vehroute-output.cost value="false" type="BOOL" help="Write costs for all routes"/>
         <vehroute-output.intended-depart value="false" synonymes="vehroutes.intended-depart" type="BOOL" help="Write the output with the intended instead of the real departure time"/>
+        <vehroute-output.actual-triggered-depart value="false" type="BOOL" help="Write actual departure times for triggered vehicles and transportables"/>
         <vehroute-output.route-length value="false" synonymes="vehroutes.route-length" type="BOOL" help="Include total route length in the output"/>
         <vehroute-output.write-unfinished value="false" type="BOOL" help="Write vehroute output for vehicles which have not arrived at simulation end"/>
         <vehroute-output.skip-ptlines value="false" type="BOOL" help="Skip vehroute output for public transport vehicles"/>
