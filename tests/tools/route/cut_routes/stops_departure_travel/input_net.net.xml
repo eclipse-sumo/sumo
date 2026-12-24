@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="200.00,0.00,300.00,0.00" origBoundary="-700.000000,-450.000000,1000.000000,450.000000" projParameter="+proj=merc +datum=WGS84"/>
+
+    <edge id="end" from="n2" to="n3" priority="-1">
+        <lane id="end_0" index="0" speed="10.00" length="100.00" shape="200.00,-1.60 300.00,-1.60"/>
+    </edge>
+
+    <junction id="n2" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 200.00,-3.20"/>
+    <junction id="n3" type="dead_end" x="300.00" y="0.00" incLanes="end_0" intLanes="" shape="300.00,-3.20 300.00,0.00"/>
+
+</net>
