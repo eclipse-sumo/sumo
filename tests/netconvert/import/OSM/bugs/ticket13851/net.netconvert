@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- generated on 2026-12-17T23:58:15.896637+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -8,8 +18,7 @@
     </input>
 
     <output>
-        <write-metadata value="false"/>
-        <output-file value="net.net.xml"/>
+        <write-license value="true"/>
     </output>
 
     <projection>
@@ -26,6 +35,10 @@
         <osm.crossings value="true"/>
     </formats>
 
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
 </netconvertConfiguration>
 -->
 
@@ -40,48 +53,48 @@
         <lane id=":1_w0_0" index="0" allow="pedestrian" speed="2.78" length="14.80" width="2.00" shape="0.21,40.33 -0.21,57.13 -2.21,57.08 -1.79,40.28"/>
     </edge>
     <edge id=":2_0" function="internal">
-        <lane id=":2_0_0" index="0" allow="bicycle" speed="4.80" length="4.44" width="2.00" shape="53.40,54.84 52.30,55.00 51.51,55.55 51.01,56.47 50.82,57.78"/>
+        <lane id=":2_0_0" index="0" allow="bicycle" speed="4.82" length="4.48" width="2.00" shape="53.40,54.84 52.22,55.01 51.44,55.56 50.99,56.48 50.82,57.78"/>
     </edge>
     <edge id=":2_1" function="internal">
         <lane id=":2_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="7.00" shape="53.40,54.84 46.40,54.67"/>
         <lane id=":2_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="7.00" shape="53.48,51.65 46.48,51.47"/>
     </edge>
     <edge id=":2_3" function="internal">
-        <lane id=":2_3_0" index="0" allow="bicycle" speed="7.79" length="1.96" width="2.00" shape="53.48,51.65 51.65,50.93"/>
+        <lane id=":2_3_0" index="0" allow="bicycle" speed="7.89" length="2.38" width="2.00" shape="53.48,51.65 51.24,50.84"/>
     </edge>
     <edge id=":2_14" function="internal">
-        <lane id=":2_14_0" index="0" allow="bicycle" speed="7.79" length="11.44" width="2.00" shape="51.65,50.93 51.53,50.88 50.18,48.69 49.42,45.08 49.26,40.04"/>
+        <lane id=":2_14_0" index="0" allow="bicycle" speed="7.89" length="11.38" width="2.00" shape="51.24,50.84 50.90,50.72 49.62,48.30 49.22,44.65 49.26,40.04"/>
     </edge>
     <edge id=":2_4" function="internal">
-        <lane id=":2_4_0" index="0" allow="bicycle" speed="5.39" length="6.27" width="2.00" shape="51.26,40.09 51.36,42.32 51.79,43.93 52.55,44.90 53.64,45.25"/>
+        <lane id=":2_4_0" index="0" allow="bicycle" speed="5.48" length="6.48" width="2.00" shape="51.26,40.09 51.25,42.17 51.48,43.79 52.20,44.84 53.64,45.25"/>
     </edge>
     <edge id=":2_5" function="internal">
         <lane id=":2_5_0" index="0" allow="pedestrian bicycle" speed="5.56" length="17.69" width="2.00" shape="51.26,40.09 50.82,57.78"/>
     </edge>
     <edge id=":2_6" function="internal">
-        <lane id=":2_6_0" index="0" allow="bicycle" speed="7.69" length="13.40" width="2.00" shape="51.26,40.09 50.86,45.11 49.93,48.68 48.47,50.80 46.48,51.47"/>
+        <lane id=":2_6_0" index="0" allow="bicycle" speed="7.78" length="13.77" width="2.00" shape="51.26,40.09 51.08,44.70 50.50,48.32 49.10,50.68 46.48,51.47"/>
     </edge>
     <edge id=":2_7" function="internal">
-        <lane id=":2_7_0" index="0" allow="bicycle" speed="5.55" length="6.27" width="2.00" shape="46.64,45.08 47.74,44.78 48.54,43.85 49.05,42.27 49.26,40.04"/>
+        <lane id=":2_7_0" index="0" allow="bicycle" speed="5.63" length="6.49" width="2.00" shape="46.64,45.08 48.09,44.74 48.86,43.72 49.17,42.12 49.26,40.04"/>
     </edge>
     <edge id=":2_8" function="internal">
         <lane id=":2_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="7.00" shape="46.64,45.08 53.64,45.25"/>
         <lane id=":2_8_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="7.00" shape="46.56,48.27 53.56,48.45"/>
     </edge>
     <edge id=":2_10" function="internal">
-        <lane id=":2_10_0" index="0" allow="bicycle" speed="7.25" length="2.06" width="2.00" shape="46.56,48.27 48.51,48.91"/>
+        <lane id=":2_10_0" index="0" allow="bicycle" speed="7.36" length="2.52" width="2.00" shape="46.56,48.27 48.98,48.97"/>
     </edge>
     <edge id=":2_15" function="internal">
-        <lane id=":2_15_0" index="0" allow="bicycle" speed="7.25" length="9.43" width="2.00" shape="48.51,48.91 49.88,50.70 50.65,53.66 50.82,57.78"/>
+        <lane id=":2_15_0" index="0" allow="bicycle" speed="7.36" length="9.34" width="2.00" shape="48.98,48.97 49.14,49.02 50.43,50.97 50.85,53.95 50.82,57.78"/>
     </edge>
     <edge id=":2_11" function="internal">
-        <lane id=":2_11_0" index="0" allow="bicycle" speed="4.62" length="4.44" width="2.00" shape="48.83,57.73 48.70,56.41 48.26,55.47 47.49,54.89 46.40,54.67"/>
+        <lane id=":2_11_0" index="0" allow="bicycle" speed="4.64" length="4.48" width="2.00" shape="48.83,57.73 48.73,56.43 48.32,55.48 47.57,54.89 46.40,54.67"/>
     </edge>
     <edge id=":2_12" function="internal">
         <lane id=":2_12_0" index="0" allow="pedestrian bicycle" speed="5.56" length="17.69" width="2.00" shape="48.83,57.73 49.26,40.04"/>
     </edge>
     <edge id=":2_13" function="internal">
-        <lane id=":2_13_0" index="0" allow="bicycle" speed="7.14" length="11.48" width="2.00" shape="48.83,57.73 49.21,53.62 50.13,50.71 51.58,48.98 53.56,48.45"/>
+        <lane id=":2_13_0" index="0" allow="bicycle" speed="7.25" length="11.86" width="2.00" shape="48.83,57.73 48.99,53.90 49.56,50.95 50.94,49.06 53.56,48.45"/>
     </edge>
     <edge id=":2_c0" function="crossing" crossingEdges="100#1 -100#1">
         <lane id=":2_c0_0" index="0" allow="pedestrian" speed="2.78" length="12.80" width="4.00" shape="51.68,43.60 51.36,56.39" outlineShape="53.68,43.65 53.36,56.44 49.36,56.35 46.36,56.27 46.31,58.27 47.83,57.70 49.83,57.75 51.82,57.80 53.31,58.44 53.36,56.44 49.36,56.35 49.68,43.55 53.68,43.55 53.73,41.65 52.26,40.11 50.26,40.06 48.26,40.01 46.72,41.48 46.67,43.48 49.68,43.55"/>
@@ -161,8 +174,8 @@
     <junction id="4" type="dead_end" x="51.25" y="0.00" incLanes="-200#0_0" intLanes="" shape="51.25,-0.00 49.25,-0.05 51.25,-0.00"/>
     <junction id="5" type="dead_end" x="49.82" y="57.95" incLanes="200#1_0" intLanes="" shape="49.82,57.95 51.82,58.00 49.82,57.95"/>
 
-    <junction id=":2_14_0" type="internal" x="51.65" y="50.93" incLanes=":2_3_0 100#0_1 100#0_2" intLanes=":2_5_0 :2_6_0 :2_7_0 :2_8_0 :2_8_1 :2_12_0 :2_13_0 :2_c0_0"/>
-    <junction id=":2_15_0" type="internal" x="48.51" y="48.91" incLanes=":2_10_0 -100#1_1 -100#1_2" intLanes=":2_0_0 :2_1_0 :2_1_1 :2_5_0 :2_6_0 :2_12_0 :2_13_0 :2_c1_0"/>
+    <junction id=":2_14_0" type="internal" x="51.24" y="50.84" incLanes=":2_3_0 100#0_1 100#0_2 :2_10_0" intLanes=":2_15_0 :2_5_0 :2_6_0 :2_7_0 :2_8_0 :2_8_1 :2_10_0 :2_12_0 :2_13_0 :2_c0_0"/>
+    <junction id=":2_15_0" type="internal" x="48.98" y="48.97" incLanes=":2_10_0 -100#1_1 -100#1_2" intLanes=":2_0_0 :2_1_0 :2_1_1 :2_3_0 :2_5_0 :2_6_0 :2_12_0 :2_13_0 :2_c1_0"/>
 
     <connection from="-100#1" to="200#1" fromLane="1" toLane="0" via=":2_0_0" dir="r" state="M"/>
     <connection from="-100#1" to="-100#0" fromLane="1" toLane="1" via=":2_1_0" dir="s" state="M"/>
