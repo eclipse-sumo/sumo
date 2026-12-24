@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-12-05T11:32:21.734836+01:00 by Eclipse SUMO sumo v1_25_0+0234-9128c7df7d2
+<!-- generated on 2026-12-14T17:41:47.513678+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -30,6 +30,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <processing>
         <lateral-resolution value="0.3"/>
         <collision.action value="warn"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -1953,195 +1955,195 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="v_0" x="139.44" y="-0.25" angle="90.00" type="car" speed="5.00" pos="40.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.00">
-        <vehicle id="b_1" x="-2.04" y="3.16" angle="288.91" type="bike" speed="6.95" pos="0.54" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-2.04" y="2.80" angle="284.99" type="bike" speed="6.95" pos="0.54" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="139.93" y="-0.25" angle="90.00" type="car" speed="5.00" pos="40.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.10">
-        <vehicle id="b_1" x="-2.72" y="3.14" angle="288.35" type="bike" speed="6.95" pos="1.24" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-2.72" y="2.80" angle="284.99" type="bike" speed="6.95" pos="1.24" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="140.42" y="-0.25" angle="90.00" type="car" speed="5.00" pos="41.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.20">
-        <vehicle id="b_1" x="-3.41" y="3.11" angle="268.41" type="bike" speed="6.96" pos="1.93" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-3.41" y="2.80" angle="270.00" type="bike" speed="6.96" pos="1.93" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="140.92" y="-0.25" angle="90.00" type="car" speed="5.00" pos="41.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.30">
-        <vehicle id="b_1" x="-4.09" y="3.07" angle="267.67" type="bike" speed="7.00" pos="2.63" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-4.09" y="2.80" angle="270.00" type="bike" speed="7.00" pos="2.63" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="141.41" y="-0.25" angle="90.00" type="car" speed="5.00" pos="42.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.40">
-        <vehicle id="b_1" x="-4.78" y="3.02" angle="266.90" type="bike" speed="6.97" pos="3.33" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-4.78" y="2.80" angle="270.00" type="bike" speed="6.97" pos="3.33" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="141.90" y="-0.25" angle="90.00" type="car" speed="5.00" pos="42.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.50">
-        <vehicle id="b_1" x="-5.47" y="2.98" angle="266.82" type="bike" speed="6.96" pos="4.03" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-5.47" y="2.80" angle="270.00" type="bike" speed="6.96" pos="4.03" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="142.39" y="-0.25" angle="90.00" type="car" speed="5.00" pos="43.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.60">
-        <vehicle id="b_1" x="-6.16" y="2.94" angle="266.78" type="bike" speed="7.00" pos="4.73" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-6.16" y="2.80" angle="270.00" type="bike" speed="7.00" pos="4.73" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="142.89" y="-0.25" angle="90.00" type="car" speed="5.00" pos="43.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.70">
-        <vehicle id="b_1" x="-6.84" y="2.91" angle="267.11" type="bike" speed="6.96" pos="5.42" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-6.84" y="2.80" angle="270.00" type="bike" speed="6.96" pos="5.42" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="143.38" y="-0.25" angle="90.00" type="car" speed="5.00" pos="44.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.80">
-        <vehicle id="b_1" x="-7.53" y="2.89" angle="267.65" type="bike" speed="6.99" pos="6.12" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-7.53" y="2.80" angle="270.00" type="bike" speed="6.99" pos="6.12" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="143.87" y="-0.25" angle="90.00" type="car" speed="5.00" pos="44.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="48.90">
-        <vehicle id="b_1" x="-8.22" y="2.88" angle="268.32" type="bike" speed="6.97" pos="6.82" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-8.22" y="2.80" angle="270.00" type="bike" speed="6.97" pos="6.82" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="144.36" y="-0.25" angle="90.00" type="car" speed="5.00" pos="45.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.00">
-        <vehicle id="b_1" x="-8.90" y="2.88" angle="269.05" type="bike" speed="6.96" pos="7.51" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-8.90" y="2.80" angle="270.00" type="bike" speed="6.96" pos="7.51" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="144.86" y="-0.25" angle="90.00" type="car" speed="5.00" pos="45.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.10">
-        <vehicle id="b_1" x="-9.59" y="2.87" angle="269.27" type="bike" speed="7.00" pos="8.21" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-9.59" y="2.80" angle="270.00" type="bike" speed="7.00" pos="8.21" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="145.35" y="-0.25" angle="90.00" type="car" speed="5.00" pos="46.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.20">
-        <vehicle id="b_1" x="-10.28" y="2.87" angle="269.59" type="bike" speed="6.96" pos="8.91" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-10.28" y="2.80" angle="270.00" type="bike" speed="6.96" pos="8.91" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="145.84" y="-0.25" angle="90.00" type="car" speed="5.00" pos="46.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.30">
-        <vehicle id="b_1" x="-10.96" y="2.87" angle="269.77" type="bike" speed="6.97" pos="9.61" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-10.96" y="2.80" angle="270.00" type="bike" speed="6.97" pos="9.61" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="146.33" y="-0.25" angle="90.00" type="car" speed="5.00" pos="47.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.40">
-        <vehicle id="b_1" x="-11.65" y="2.87" angle="269.87" type="bike" speed="6.97" pos="10.30" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-11.65" y="2.80" angle="270.00" type="bike" speed="6.97" pos="10.30" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="146.83" y="-0.25" angle="90.00" type="car" speed="5.00" pos="47.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.50">
-        <vehicle id="b_1" x="-12.34" y="2.87" angle="269.93" type="bike" speed="6.97" pos="11.00" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-12.34" y="2.80" angle="270.00" type="bike" speed="6.97" pos="11.00" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="147.32" y="-0.25" angle="90.00" type="car" speed="5.00" pos="48.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.60">
-        <vehicle id="b_1" x="-13.02" y="2.87" angle="269.96" type="bike" speed="6.98" pos="11.70" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-13.02" y="2.80" angle="270.00" type="bike" speed="6.98" pos="11.70" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="147.81" y="-0.25" angle="90.00" type="car" speed="5.00" pos="48.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.70">
-        <vehicle id="b_1" x="-13.71" y="2.87" angle="269.98" type="bike" speed="7.00" pos="12.40" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-13.71" y="2.80" angle="270.00" type="bike" speed="7.00" pos="12.40" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="148.30" y="-0.25" angle="90.00" type="car" speed="5.00" pos="49.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.80">
-        <vehicle id="b_1" x="-14.40" y="2.86" angle="269.63" type="bike" speed="6.95" pos="13.09" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-14.40" y="2.79" angle="269.64" type="bike" speed="6.95" pos="13.09" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="148.80" y="-0.25" angle="90.00" type="car" speed="5.00" pos="49.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="49.90">
-        <vehicle id="b_1" x="-15.08" y="2.84" angle="269.07" type="bike" speed="6.98" pos="13.79" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-15.08" y="2.77" angle="269.08" type="bike" speed="6.98" pos="13.79" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="149.29" y="-0.25" angle="90.00" type="car" speed="5.00" pos="50.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.00">
-        <vehicle id="b_1" x="-15.77" y="2.81" angle="268.40" type="bike" speed="6.96" pos="14.49" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-15.77" y="2.74" angle="268.41" type="bike" speed="6.96" pos="14.49" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="149.78" y="-0.25" angle="90.00" type="car" speed="5.00" pos="50.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.10">
-        <vehicle id="b_1" x="-16.46" y="2.77" angle="267.67" type="bike" speed="7.00" pos="15.19" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-16.46" y="2.70" angle="267.67" type="bike" speed="7.00" pos="15.19" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="150.27" y="-0.25" angle="90.00" type="car" speed="5.00" pos="51.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.20">
-        <vehicle id="b_1" x="-17.15" y="2.72" angle="266.90" type="bike" speed="6.97" pos="15.88" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-17.15" y="2.65" angle="266.90" type="bike" speed="6.97" pos="15.88" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="150.77" y="-0.25" angle="90.00" type="car" speed="5.00" pos="51.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.30">
-        <vehicle id="b_1" x="-17.83" y="2.66" angle="266.10" type="bike" speed="6.98" pos="16.58" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-17.83" y="2.59" angle="266.10" type="bike" speed="6.98" pos="16.58" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="151.26" y="-0.25" angle="90.00" type="car" speed="5.00" pos="52.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.40">
-        <vehicle id="b_1" x="-18.52" y="2.59" angle="265.30" type="bike" speed="6.96" pos="17.28" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-18.52" y="2.52" angle="265.30" type="bike" speed="6.96" pos="17.28" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="151.75" y="-0.25" angle="90.00" type="car" speed="5.00" pos="52.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.50">
-        <vehicle id="b_1" x="-19.20" y="2.51" angle="264.48" type="bike" speed="6.94" pos="17.97" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-19.20" y="2.44" angle="264.48" type="bike" speed="6.94" pos="17.97" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="152.24" y="-0.25" angle="90.00" type="car" speed="5.00" pos="53.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.60">
-        <vehicle id="b_1" x="-19.89" y="2.42" angle="263.67" type="bike" speed="6.95" pos="18.67" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-19.89" y="2.35" angle="263.67" type="bike" speed="6.95" pos="18.67" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="152.74" y="-0.25" angle="90.00" type="car" speed="5.00" pos="53.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.70">
-        <vehicle id="b_1" x="-20.57" y="2.32" angle="262.85" type="bike" speed="6.95" pos="19.36" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-20.57" y="2.25" angle="262.85" type="bike" speed="6.95" pos="19.36" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="153.23" y="-0.25" angle="90.00" type="car" speed="5.00" pos="54.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.80">
-        <vehicle id="b_1" x="-21.26" y="2.22" angle="262.41" type="bike" speed="6.98" pos="20.06" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-21.26" y="2.15" angle="262.41" type="bike" speed="6.98" pos="20.06" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="153.72" y="-0.25" angle="90.00" type="car" speed="5.00" pos="54.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="50.90">
-        <vehicle id="b_1" x="-21.95" y="2.12" angle="262.15" type="bike" speed="6.97" pos="20.76" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-21.95" y="2.06" angle="262.51" type="bike" speed="6.97" pos="20.76" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="154.21" y="-0.25" angle="90.00" type="car" speed="5.00" pos="55.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.00">
-        <vehicle id="b_1" x="-22.63" y="2.03" angle="262.38" type="bike" speed="6.99" pos="21.46" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-22.63" y="1.97" angle="262.58" type="bike" speed="6.99" pos="21.46" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="154.71" y="-0.25" angle="90.00" type="car" speed="5.00" pos="55.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.10">
-        <vehicle id="b_1" x="-23.32" y="1.95" angle="262.86" type="bike" speed="7.00" pos="22.16" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-23.32" y="1.89" angle="262.97" type="bike" speed="7.00" pos="22.16" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="155.20" y="-0.25" angle="90.00" type="car" speed="5.00" pos="56.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.20">
-        <vehicle id="b_1" x="-24.01" y="1.88" angle="263.48" type="bike" speed="6.98" pos="22.85" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-24.01" y="1.82" angle="263.54" type="bike" speed="6.98" pos="22.85" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="155.69" y="-0.25" angle="90.00" type="car" speed="5.00" pos="56.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.30">
-        <vehicle id="b_1" x="-24.70" y="1.81" angle="263.82" type="bike" speed="6.95" pos="23.55" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-24.70" y="1.76" angle="264.21" type="bike" speed="6.95" pos="23.55" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="156.18" y="-0.25" angle="90.00" type="car" speed="5.00" pos="57.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.40">
-        <vehicle id="b_1" x="-25.38" y="1.75" angle="264.38" type="bike" speed="6.99" pos="24.25" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-25.38" y="1.71" angle="264.95" type="bike" speed="6.99" pos="24.25" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="156.68" y="-0.25" angle="90.00" type="car" speed="5.00" pos="57.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.50">
-        <vehicle id="b_1" x="-26.07" y="1.70" angle="265.03" type="bike" speed="6.94" pos="24.94" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-26.07" y="1.67" angle="265.71" type="bike" speed="6.94" pos="24.94" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="157.17" y="-0.25" angle="90.00" type="car" speed="5.00" pos="58.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.60">
-        <vehicle id="b_1" x="-26.76" y="1.66" angle="265.77" type="bike" speed="7.00" pos="25.64" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-26.76" y="1.64" angle="266.52" type="bike" speed="7.00" pos="25.64" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="157.66" y="-0.25" angle="90.00" type="car" speed="5.00" pos="58.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.70">
-        <vehicle id="b_1" x="-27.44" y="1.63" angle="266.54" type="bike" speed="6.96" pos="26.34" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-27.44" y="1.62" angle="267.32" type="bike" speed="6.96" pos="26.34" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="158.15" y="-0.25" angle="90.00" type="car" speed="5.00" pos="59.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.80">
-        <vehicle id="b_1" x="-28.13" y="1.61" angle="267.33" type="bike" speed="6.98" pos="27.04" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-28.13" y="1.61" angle="268.13" type="bike" speed="6.98" pos="27.04" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="158.65" y="-0.25" angle="90.00" type="car" speed="5.00" pos="59.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="51.90">
-        <vehicle id="b_1" x="-28.82" y="1.60" angle="268.14" type="bike" speed="6.99" pos="27.73" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-28.82" y="1.61" angle="268.95" type="bike" speed="6.99" pos="27.73" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="159.14" y="-0.25" angle="90.00" type="car" speed="5.00" pos="60.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.00">
-        <vehicle id="b_1" x="-29.51" y="1.60" angle="268.95" type="bike" speed="6.99" pos="28.43" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-29.51" y="1.60" angle="269.23" type="bike" speed="6.99" pos="28.43" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="159.63" y="-0.25" angle="90.00" type="car" speed="5.00" pos="60.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.10">
-        <vehicle id="b_1" x="-30.19" y="1.60" angle="269.25" type="bike" speed="6.98" pos="29.13" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-30.19" y="1.60" angle="269.56" type="bike" speed="6.98" pos="29.13" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="160.12" y="-0.25" angle="90.00" type="car" speed="5.00" pos="61.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.20">
-        <vehicle id="b_1" x="-30.88" y="1.60" angle="269.57" type="bike" speed="6.94" pos="29.83" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-30.88" y="1.60" angle="269.75" type="bike" speed="6.94" pos="29.83" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="160.62" y="-0.25" angle="90.00" type="car" speed="5.00" pos="61.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.30">
-        <vehicle id="b_1" x="-31.57" y="1.60" angle="269.76" type="bike" speed="6.98" pos="30.52" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-31.57" y="1.60" angle="269.86" type="bike" speed="6.98" pos="30.52" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="161.11" y="-0.25" angle="90.00" type="car" speed="5.00" pos="62.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.40">
-        <vehicle id="b_1" x="-32.25" y="1.60" angle="269.86" type="bike" speed="6.99" pos="31.22" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-32.25" y="1.60" angle="269.92" type="bike" speed="6.99" pos="31.22" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="161.60" y="-0.25" angle="90.00" type="car" speed="5.00" pos="62.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.50">
-        <vehicle id="b_1" x="-32.94" y="1.60" angle="269.92" type="bike" speed="6.99" pos="31.92" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-32.94" y="1.60" angle="269.96" type="bike" speed="6.99" pos="31.92" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="162.09" y="-0.25" angle="90.00" type="car" speed="5.00" pos="63.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.60">
-        <vehicle id="b_1" x="-33.63" y="1.60" angle="269.96" type="bike" speed="6.97" pos="32.62" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-33.63" y="1.60" angle="269.98" type="bike" speed="6.97" pos="32.62" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="162.59" y="-0.25" angle="90.00" type="car" speed="5.00" pos="63.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.70">
-        <vehicle id="b_1" x="-34.32" y="1.60" angle="269.98" type="bike" speed="6.99" pos="33.32" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-34.32" y="1.60" angle="269.99" type="bike" speed="6.99" pos="33.32" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="163.08" y="-0.25" angle="90.00" type="car" speed="5.00" pos="64.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.80">
@@ -2149,7 +2151,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="v_0" x="163.57" y="-0.25" angle="90.00" type="car" speed="5.00" pos="64.54" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="52.90">
-        <vehicle id="b_1" x="-35.69" y="1.60" angle="269.99" type="bike" speed="6.99" pos="34.71" lane="-E1_0" slope="0.00"/>
+        <vehicle id="b_1" x="-35.69" y="1.60" angle="270.00" type="bike" speed="6.99" pos="34.71" lane="-E1_0" slope="0.00"/>
         <vehicle id="v_0" x="164.06" y="-0.25" angle="90.00" type="car" speed="5.00" pos="65.04" lane="E3_0" slope="0.00"/>
     </timestep>
     <timestep time="53.00">
@@ -2430,369 +2432,369 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="59.90">
         <vehicle id="b_1" x="-83.75" y="1.60" angle="270.00" type="bike" speed="6.95" pos="83.51" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="201.54" y="-1.85" angle="101.41" type="car" speed="5.00" pos="0.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="201.54" y="-1.76" angle="100.78" type="car" speed="5.00" pos="0.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.00">
         <vehicle id="b_1" x="-84.44" y="1.60" angle="270.00" type="bike" speed="6.98" pos="84.20" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="202.03" y="-1.85" angle="101.41" type="car" speed="5.00" pos="0.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="202.03" y="-1.76" angle="100.78" type="car" speed="5.00" pos="0.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.10">
         <vehicle id="b_1" x="-85.13" y="1.60" angle="270.00" type="bike" speed="6.97" pos="84.90" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="202.52" y="-1.85" angle="101.41" type="car" speed="5.00" pos="1.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="202.52" y="-1.76" angle="100.78" type="car" speed="5.00" pos="1.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.20">
         <vehicle id="b_1" x="-85.82" y="1.60" angle="270.00" type="bike" speed="7.00" pos="85.60" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="203.02" y="-1.85" angle="101.41" type="car" speed="5.00" pos="1.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="203.02" y="-1.76" angle="100.78" type="car" speed="5.00" pos="1.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.30">
         <vehicle id="b_1" x="-86.50" y="1.60" angle="270.00" type="bike" speed="6.98" pos="86.30" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="203.51" y="-1.85" angle="101.41" type="car" speed="5.00" pos="2.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="203.51" y="-1.76" angle="100.78" type="car" speed="5.00" pos="2.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.40">
         <vehicle id="b_1" x="-87.19" y="1.60" angle="270.00" type="bike" speed="6.96" pos="86.99" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="204.00" y="-1.85" angle="101.41" type="car" speed="5.00" pos="2.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="204.00" y="-1.76" angle="100.78" type="car" speed="5.00" pos="2.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.50">
         <vehicle id="b_1" x="-87.87" y="1.60" angle="270.00" type="bike" speed="6.94" pos="87.69" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="204.49" y="-1.85" angle="101.41" type="car" speed="5.00" pos="3.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="204.49" y="-1.76" angle="100.78" type="car" speed="5.00" pos="3.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.60">
         <vehicle id="b_1" x="-88.56" y="1.60" angle="270.00" type="bike" speed="6.95" pos="88.38" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="204.99" y="-1.85" angle="101.41" type="car" speed="5.00" pos="3.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="204.99" y="-1.76" angle="100.78" type="car" speed="5.00" pos="3.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.70">
         <vehicle id="b_1" x="-89.25" y="1.60" angle="270.00" type="bike" speed="6.99" pos="89.08" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="205.48" y="-1.85" angle="101.41" type="car" speed="5.00" pos="4.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="205.48" y="-1.76" angle="100.78" type="car" speed="5.00" pos="4.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.80">
         <vehicle id="b_1" x="-89.93" y="1.60" angle="270.00" type="bike" speed="6.95" pos="89.78" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="205.97" y="-1.85" angle="101.41" type="car" speed="5.00" pos="4.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="205.97" y="-1.76" angle="100.78" type="car" speed="5.00" pos="4.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="60.90">
         <vehicle id="b_1" x="-90.62" y="1.60" angle="270.00" type="bike" speed="6.98" pos="90.48" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="206.46" y="-1.85" angle="90.00" type="car" speed="5.00" pos="5.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="206.46" y="-1.76" angle="90.00" type="car" speed="5.00" pos="5.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.00">
         <vehicle id="b_1" x="-91.30" y="1.60" angle="270.00" type="bike" speed="6.96" pos="91.17" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="206.96" y="-1.85" angle="90.00" type="car" speed="5.00" pos="5.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="206.96" y="-1.76" angle="90.00" type="car" speed="5.00" pos="5.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.10">
         <vehicle id="b_1" x="-91.99" y="1.60" angle="270.00" type="bike" speed="6.97" pos="91.87" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="207.45" y="-1.85" angle="90.00" type="car" speed="5.00" pos="6.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="207.45" y="-1.76" angle="90.00" type="car" speed="5.00" pos="6.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.20">
         <vehicle id="b_1" x="-92.68" y="1.60" angle="270.00" type="bike" speed="6.96" pos="92.57" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="207.94" y="-1.85" angle="90.00" type="car" speed="5.00" pos="6.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="207.94" y="-1.76" angle="90.00" type="car" speed="5.00" pos="6.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.30">
         <vehicle id="b_1" x="-93.36" y="1.60" angle="270.00" type="bike" speed="6.98" pos="93.26" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="208.43" y="-1.85" angle="90.00" type="car" speed="5.00" pos="7.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="208.43" y="-1.76" angle="90.00" type="car" speed="5.00" pos="7.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.40">
         <vehicle id="b_1" x="-94.05" y="1.60" angle="270.00" type="bike" speed="6.98" pos="93.96" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="208.93" y="-1.85" angle="90.00" type="car" speed="5.00" pos="7.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="208.93" y="-1.76" angle="90.00" type="car" speed="5.00" pos="7.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.50">
         <vehicle id="b_1" x="-94.74" y="1.60" angle="270.00" type="bike" speed="6.96" pos="94.66" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="209.42" y="-1.85" angle="90.00" type="car" speed="5.00" pos="8.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="209.42" y="-1.76" angle="90.00" type="car" speed="5.00" pos="8.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.60">
         <vehicle id="b_1" x="-95.42" y="1.60" angle="270.00" type="bike" speed="6.96" pos="95.35" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="209.91" y="-1.85" angle="90.00" type="car" speed="5.00" pos="8.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="209.91" y="-1.76" angle="90.00" type="car" speed="5.00" pos="8.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.70">
         <vehicle id="b_1" x="-96.11" y="1.60" angle="270.00" type="bike" speed="6.97" pos="96.05" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="210.40" y="-1.85" angle="90.00" type="car" speed="5.00" pos="9.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="210.40" y="-1.76" angle="90.00" type="car" speed="5.00" pos="9.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.80">
         <vehicle id="b_1" x="-96.80" y="1.60" angle="270.00" type="bike" speed="6.99" pos="96.75" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="210.90" y="-1.85" angle="90.00" type="car" speed="5.00" pos="9.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="210.90" y="-1.76" angle="90.00" type="car" speed="5.00" pos="9.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="61.90">
         <vehicle id="b_1" x="-97.48" y="1.60" angle="270.00" type="bike" speed="6.95" pos="97.44" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="211.39" y="-1.85" angle="90.00" type="car" speed="5.00" pos="10.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="211.39" y="-1.76" angle="90.00" type="car" speed="5.00" pos="10.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.00">
         <vehicle id="b_1" x="-98.17" y="1.60" angle="270.00" type="bike" speed="6.96" pos="98.14" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="211.88" y="-1.85" angle="90.00" type="car" speed="5.00" pos="10.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="211.88" y="-1.76" angle="90.00" type="car" speed="5.00" pos="10.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.10">
         <vehicle id="b_1" x="-98.85" y="1.60" angle="270.00" type="bike" speed="6.95" pos="98.84" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="212.37" y="-1.85" angle="90.00" type="car" speed="5.00" pos="11.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="212.37" y="-1.76" angle="90.00" type="car" speed="5.00" pos="11.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.20">
         <vehicle id="b_1" x="-99.54" y="1.60" angle="270.00" type="bike" speed="6.94" pos="99.53" lane="-E1_0" slope="0.00"/>
-        <vehicle id="v_0" x="212.87" y="-1.85" angle="90.00" type="car" speed="5.00" pos="11.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="212.87" y="-1.76" angle="90.00" type="car" speed="5.00" pos="11.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.30">
-        <vehicle id="v_0" x="213.36" y="-1.85" angle="90.00" type="car" speed="5.00" pos="12.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="213.36" y="-1.76" angle="90.00" type="car" speed="5.00" pos="12.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.40">
-        <vehicle id="v_0" x="213.85" y="-1.85" angle="90.00" type="car" speed="5.00" pos="12.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="213.85" y="-1.76" angle="90.00" type="car" speed="5.00" pos="12.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.50">
-        <vehicle id="v_0" x="214.34" y="-1.85" angle="90.00" type="car" speed="5.00" pos="13.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="214.34" y="-1.76" angle="90.00" type="car" speed="5.00" pos="13.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.60">
-        <vehicle id="v_0" x="214.84" y="-1.85" angle="90.00" type="car" speed="5.00" pos="13.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="214.84" y="-1.76" angle="90.00" type="car" speed="5.00" pos="13.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.70">
-        <vehicle id="v_0" x="215.33" y="-1.85" angle="90.00" type="car" speed="5.00" pos="14.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="215.33" y="-1.76" angle="90.00" type="car" speed="5.00" pos="14.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.80">
-        <vehicle id="v_0" x="215.82" y="-1.85" angle="90.00" type="car" speed="5.00" pos="14.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="215.82" y="-1.76" angle="90.00" type="car" speed="5.00" pos="14.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="62.90">
-        <vehicle id="v_0" x="216.31" y="-1.85" angle="90.00" type="car" speed="5.00" pos="15.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="216.31" y="-1.76" angle="90.00" type="car" speed="5.00" pos="15.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.00">
-        <vehicle id="v_0" x="216.81" y="-1.85" angle="90.00" type="car" speed="5.00" pos="15.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="216.81" y="-1.76" angle="90.00" type="car" speed="5.00" pos="15.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.10">
-        <vehicle id="v_0" x="217.30" y="-1.85" angle="90.00" type="car" speed="5.00" pos="16.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="217.30" y="-1.76" angle="90.00" type="car" speed="5.00" pos="16.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.20">
-        <vehicle id="v_0" x="217.79" y="-1.85" angle="90.00" type="car" speed="5.00" pos="16.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="217.79" y="-1.76" angle="90.00" type="car" speed="5.00" pos="16.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.30">
-        <vehicle id="v_0" x="218.28" y="-1.85" angle="90.00" type="car" speed="5.00" pos="17.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="218.28" y="-1.76" angle="90.00" type="car" speed="5.00" pos="17.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.40">
-        <vehicle id="v_0" x="218.78" y="-1.85" angle="90.00" type="car" speed="5.00" pos="17.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="218.78" y="-1.76" angle="90.00" type="car" speed="5.00" pos="17.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.50">
-        <vehicle id="v_0" x="219.27" y="-1.85" angle="90.00" type="car" speed="5.00" pos="18.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="219.27" y="-1.76" angle="90.00" type="car" speed="5.00" pos="18.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.60">
-        <vehicle id="v_0" x="219.76" y="-1.85" angle="90.00" type="car" speed="5.00" pos="18.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="219.76" y="-1.76" angle="90.00" type="car" speed="5.00" pos="18.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.70">
-        <vehicle id="v_0" x="220.25" y="-1.85" angle="90.00" type="car" speed="5.00" pos="19.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="220.25" y="-1.76" angle="90.00" type="car" speed="5.00" pos="19.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.80">
-        <vehicle id="v_0" x="220.75" y="-1.85" angle="90.00" type="car" speed="5.00" pos="19.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="220.75" y="-1.76" angle="90.00" type="car" speed="5.00" pos="19.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="63.90">
-        <vehicle id="v_0" x="221.24" y="-1.85" angle="90.00" type="car" speed="5.00" pos="20.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="221.24" y="-1.76" angle="90.00" type="car" speed="5.00" pos="20.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.00">
-        <vehicle id="v_0" x="221.73" y="-1.85" angle="90.00" type="car" speed="5.00" pos="20.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="221.73" y="-1.76" angle="90.00" type="car" speed="5.00" pos="20.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.10">
-        <vehicle id="v_0" x="222.22" y="-1.85" angle="90.00" type="car" speed="5.00" pos="21.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="222.22" y="-1.76" angle="90.00" type="car" speed="5.00" pos="21.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.20">
-        <vehicle id="v_0" x="222.72" y="-1.85" angle="90.00" type="car" speed="5.00" pos="21.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="222.72" y="-1.76" angle="90.00" type="car" speed="5.00" pos="21.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.30">
-        <vehicle id="v_0" x="223.21" y="-1.85" angle="90.00" type="car" speed="5.00" pos="22.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="223.21" y="-1.76" angle="90.00" type="car" speed="5.00" pos="22.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.40">
-        <vehicle id="v_0" x="223.70" y="-1.85" angle="90.00" type="car" speed="5.00" pos="22.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="223.70" y="-1.76" angle="90.00" type="car" speed="5.00" pos="22.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.50">
-        <vehicle id="v_0" x="224.19" y="-1.85" angle="90.00" type="car" speed="5.00" pos="23.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="224.19" y="-1.76" angle="90.00" type="car" speed="5.00" pos="23.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.60">
-        <vehicle id="v_0" x="224.69" y="-1.85" angle="90.00" type="car" speed="5.00" pos="23.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="224.69" y="-1.76" angle="90.00" type="car" speed="5.00" pos="23.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.70">
-        <vehicle id="v_0" x="225.18" y="-1.85" angle="90.00" type="car" speed="5.00" pos="24.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="225.18" y="-1.76" angle="90.00" type="car" speed="5.00" pos="24.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.80">
-        <vehicle id="v_0" x="225.67" y="-1.85" angle="90.00" type="car" speed="5.00" pos="24.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="225.67" y="-1.76" angle="90.00" type="car" speed="5.00" pos="24.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="64.90">
-        <vehicle id="v_0" x="226.16" y="-1.85" angle="90.00" type="car" speed="5.00" pos="25.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="226.16" y="-1.76" angle="90.00" type="car" speed="5.00" pos="25.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.00">
-        <vehicle id="v_0" x="226.66" y="-1.85" angle="90.00" type="car" speed="5.00" pos="25.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="226.66" y="-1.76" angle="90.00" type="car" speed="5.00" pos="25.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.10">
-        <vehicle id="v_0" x="227.15" y="-1.85" angle="90.00" type="car" speed="5.00" pos="26.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="227.15" y="-1.76" angle="90.00" type="car" speed="5.00" pos="26.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.20">
-        <vehicle id="v_0" x="227.64" y="-1.85" angle="90.00" type="car" speed="5.00" pos="26.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="227.64" y="-1.76" angle="90.00" type="car" speed="5.00" pos="26.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.30">
-        <vehicle id="v_0" x="228.13" y="-1.85" angle="90.00" type="car" speed="5.00" pos="27.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="228.13" y="-1.76" angle="90.00" type="car" speed="5.00" pos="27.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.40">
-        <vehicle id="v_0" x="228.63" y="-1.85" angle="90.00" type="car" speed="5.00" pos="27.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="228.63" y="-1.76" angle="90.00" type="car" speed="5.00" pos="27.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.50">
-        <vehicle id="v_0" x="229.12" y="-1.85" angle="90.00" type="car" speed="5.00" pos="28.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="229.12" y="-1.76" angle="90.00" type="car" speed="5.00" pos="28.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.60">
-        <vehicle id="v_0" x="229.61" y="-1.85" angle="90.00" type="car" speed="5.00" pos="28.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="229.61" y="-1.76" angle="90.00" type="car" speed="5.00" pos="28.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.70">
-        <vehicle id="v_0" x="230.10" y="-1.85" angle="90.00" type="car" speed="5.00" pos="29.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="230.10" y="-1.76" angle="90.00" type="car" speed="5.00" pos="29.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.80">
-        <vehicle id="v_0" x="230.60" y="-1.84" angle="89.89" type="car" speed="5.00" pos="29.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="230.60" y="-1.75" angle="89.89" type="car" speed="5.00" pos="29.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="65.90">
-        <vehicle id="v_0" x="231.09" y="-1.82" angle="89.67" type="car" speed="5.00" pos="30.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="231.09" y="-1.73" angle="89.67" type="car" speed="5.00" pos="30.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.00">
-        <vehicle id="v_0" x="231.58" y="-1.79" angle="89.36" type="car" speed="5.00" pos="30.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="231.58" y="-1.70" angle="89.36" type="car" speed="5.00" pos="30.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.10">
-        <vehicle id="v_0" x="232.07" y="-1.75" angle="88.96" type="car" speed="5.00" pos="31.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="232.07" y="-1.66" angle="88.96" type="car" speed="5.00" pos="31.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.20">
-        <vehicle id="v_0" x="232.57" y="-1.70" angle="88.49" type="car" speed="5.00" pos="31.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="232.57" y="-1.63" angle="88.72" type="car" speed="5.00" pos="31.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.30">
-        <vehicle id="v_0" x="233.06" y="-1.66" angle="88.19" type="car" speed="5.00" pos="32.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="233.06" y="-1.61" angle="88.62" type="car" speed="5.00" pos="32.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.40">
-        <vehicle id="v_0" x="233.55" y="-1.63" angle="88.02" type="car" speed="5.00" pos="32.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="233.55" y="-1.60" angle="88.64" type="car" speed="5.00" pos="32.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.50">
-        <vehicle id="v_0" x="234.04" y="-1.61" angle="87.99" type="car" speed="5.00" pos="33.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="234.04" y="-1.60" angle="88.78" type="car" speed="5.00" pos="33.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.60">
-        <vehicle id="v_0" x="234.54" y="-1.60" angle="88.08" type="car" speed="5.00" pos="33.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="234.54" y="-1.60" angle="88.91" type="car" speed="5.00" pos="33.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.70">
-        <vehicle id="v_0" x="235.03" y="-1.60" angle="88.27" type="car" speed="5.00" pos="34.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="235.03" y="-1.60" angle="89.02" type="car" speed="5.00" pos="34.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.80">
-        <vehicle id="v_0" x="235.52" y="-1.60" angle="88.44" type="car" speed="5.00" pos="34.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="235.52" y="-1.60" angle="89.12" type="car" speed="5.00" pos="34.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="66.90">
-        <vehicle id="v_0" x="236.01" y="-1.60" angle="88.60" type="car" speed="5.00" pos="35.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="236.01" y="-1.60" angle="89.21" type="car" speed="5.00" pos="35.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.00">
-        <vehicle id="v_0" x="236.51" y="-1.60" angle="88.74" type="car" speed="5.00" pos="35.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="236.51" y="-1.60" angle="89.29" type="car" speed="5.00" pos="35.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.10">
-        <vehicle id="v_0" x="237.00" y="-1.60" angle="88.87" type="car" speed="5.00" pos="36.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="237.00" y="-1.60" angle="89.36" type="car" speed="5.00" pos="36.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.20">
-        <vehicle id="v_0" x="237.49" y="-1.60" angle="88.98" type="car" speed="5.00" pos="36.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="237.49" y="-1.60" angle="89.42" type="car" speed="5.00" pos="36.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.30">
-        <vehicle id="v_0" x="237.98" y="-1.60" angle="89.08" type="car" speed="5.00" pos="37.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="237.98" y="-1.60" angle="89.48" type="car" speed="5.00" pos="37.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.40">
-        <vehicle id="v_0" x="238.48" y="-1.60" angle="89.17" type="car" speed="5.00" pos="37.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="238.48" y="-1.60" angle="89.53" type="car" speed="5.00" pos="37.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.50">
-        <vehicle id="v_0" x="238.97" y="-1.60" angle="89.26" type="car" speed="5.00" pos="38.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="238.97" y="-1.60" angle="89.58" type="car" speed="5.00" pos="38.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.60">
-        <vehicle id="v_0" x="239.46" y="-1.60" angle="89.33" type="car" speed="5.00" pos="38.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="239.46" y="-1.60" angle="89.62" type="car" speed="5.00" pos="38.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.70">
-        <vehicle id="v_0" x="239.95" y="-1.60" angle="89.40" type="car" speed="5.00" pos="39.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="239.95" y="-1.60" angle="89.66" type="car" speed="5.00" pos="39.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.80">
-        <vehicle id="v_0" x="240.45" y="-1.60" angle="89.46" type="car" speed="5.00" pos="39.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="240.45" y="-1.60" angle="89.69" type="car" speed="5.00" pos="39.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="67.90">
-        <vehicle id="v_0" x="240.94" y="-1.60" angle="89.51" type="car" speed="5.00" pos="40.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="240.94" y="-1.60" angle="89.72" type="car" speed="5.00" pos="40.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.00">
-        <vehicle id="v_0" x="241.43" y="-1.60" angle="89.56" type="car" speed="5.00" pos="40.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="241.43" y="-1.60" angle="89.75" type="car" speed="5.00" pos="40.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.10">
-        <vehicle id="v_0" x="241.92" y="-1.60" angle="89.60" type="car" speed="5.00" pos="41.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="241.92" y="-1.60" angle="89.78" type="car" speed="5.00" pos="41.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.20">
-        <vehicle id="v_0" x="242.42" y="-1.60" angle="89.64" type="car" speed="5.00" pos="41.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="242.42" y="-1.60" angle="89.80" type="car" speed="5.00" pos="41.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.30">
-        <vehicle id="v_0" x="242.91" y="-1.60" angle="89.68" type="car" speed="5.00" pos="42.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="242.91" y="-1.60" angle="89.82" type="car" speed="5.00" pos="42.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.40">
-        <vehicle id="v_0" x="243.40" y="-1.60" angle="89.71" type="car" speed="5.00" pos="42.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="243.40" y="-1.60" angle="89.84" type="car" speed="5.00" pos="42.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.50">
-        <vehicle id="v_0" x="243.89" y="-1.60" angle="89.74" type="car" speed="5.00" pos="43.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="243.89" y="-1.60" angle="89.85" type="car" speed="5.00" pos="43.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.60">
-        <vehicle id="v_0" x="244.39" y="-1.60" angle="89.77" type="car" speed="5.00" pos="43.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="244.39" y="-1.60" angle="89.87" type="car" speed="5.00" pos="43.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.70">
-        <vehicle id="v_0" x="244.88" y="-1.60" angle="89.79" type="car" speed="5.00" pos="44.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="244.88" y="-1.60" angle="89.88" type="car" speed="5.00" pos="44.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.80">
-        <vehicle id="v_0" x="245.37" y="-1.60" angle="89.81" type="car" speed="5.00" pos="44.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="245.37" y="-1.60" angle="89.89" type="car" speed="5.00" pos="44.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="68.90">
-        <vehicle id="v_0" x="245.86" y="-1.60" angle="89.83" type="car" speed="5.00" pos="45.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="245.86" y="-1.60" angle="89.90" type="car" speed="5.00" pos="45.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.00">
-        <vehicle id="v_0" x="246.36" y="-1.60" angle="89.85" type="car" speed="5.00" pos="45.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="246.36" y="-1.60" angle="89.91" type="car" speed="5.00" pos="45.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.10">
-        <vehicle id="v_0" x="246.85" y="-1.60" angle="89.86" type="car" speed="5.00" pos="46.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="246.85" y="-1.60" angle="89.92" type="car" speed="5.00" pos="46.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.20">
-        <vehicle id="v_0" x="247.34" y="-1.60" angle="89.88" type="car" speed="5.00" pos="46.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="247.34" y="-1.60" angle="89.93" type="car" speed="5.00" pos="46.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.30">
-        <vehicle id="v_0" x="247.83" y="-1.60" angle="89.89" type="car" speed="5.00" pos="47.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="247.83" y="-1.60" angle="89.94" type="car" speed="5.00" pos="47.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.40">
-        <vehicle id="v_0" x="248.33" y="-1.60" angle="89.90" type="car" speed="5.00" pos="47.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="248.33" y="-1.60" angle="89.94" type="car" speed="5.00" pos="47.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.50">
-        <vehicle id="v_0" x="248.82" y="-1.60" angle="89.91" type="car" speed="5.00" pos="48.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="248.82" y="-1.60" angle="89.95" type="car" speed="5.00" pos="48.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.60">
-        <vehicle id="v_0" x="249.31" y="-1.60" angle="89.92" type="car" speed="5.00" pos="48.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="249.31" y="-1.60" angle="89.95" type="car" speed="5.00" pos="48.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.70">
-        <vehicle id="v_0" x="249.80" y="-1.60" angle="89.93" type="car" speed="5.00" pos="49.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="249.80" y="-1.60" angle="89.96" type="car" speed="5.00" pos="49.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.80">
-        <vehicle id="v_0" x="250.30" y="-1.60" angle="89.93" type="car" speed="5.00" pos="49.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="250.30" y="-1.60" angle="89.96" type="car" speed="5.00" pos="49.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="69.90">
-        <vehicle id="v_0" x="250.79" y="-1.60" angle="89.94" type="car" speed="5.00" pos="50.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="250.79" y="-1.60" angle="89.97" type="car" speed="5.00" pos="50.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.00">
-        <vehicle id="v_0" x="251.28" y="-1.60" angle="89.95" type="car" speed="5.00" pos="50.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="251.28" y="-1.60" angle="89.97" type="car" speed="5.00" pos="50.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.10">
-        <vehicle id="v_0" x="251.77" y="-1.60" angle="89.95" type="car" speed="5.00" pos="51.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="251.77" y="-1.60" angle="89.97" type="car" speed="5.00" pos="51.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.20">
-        <vehicle id="v_0" x="252.27" y="-1.60" angle="89.96" type="car" speed="5.00" pos="51.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="252.27" y="-1.60" angle="89.98" type="car" speed="5.00" pos="51.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.30">
-        <vehicle id="v_0" x="252.76" y="-1.60" angle="89.96" type="car" speed="5.00" pos="52.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="252.76" y="-1.60" angle="89.98" type="car" speed="5.00" pos="52.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.40">
-        <vehicle id="v_0" x="253.25" y="-1.60" angle="89.96" type="car" speed="5.00" pos="52.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="253.25" y="-1.60" angle="89.98" type="car" speed="5.00" pos="52.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.50">
-        <vehicle id="v_0" x="253.74" y="-1.60" angle="89.97" type="car" speed="5.00" pos="53.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="253.74" y="-1.60" angle="89.98" type="car" speed="5.00" pos="53.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.60">
-        <vehicle id="v_0" x="254.24" y="-1.60" angle="89.97" type="car" speed="5.00" pos="53.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="254.24" y="-1.60" angle="89.98" type="car" speed="5.00" pos="53.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.70">
-        <vehicle id="v_0" x="254.73" y="-1.60" angle="89.97" type="car" speed="5.00" pos="54.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="254.73" y="-1.60" angle="89.99" type="car" speed="5.00" pos="54.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.80">
-        <vehicle id="v_0" x="255.22" y="-1.60" angle="89.98" type="car" speed="5.00" pos="54.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="255.22" y="-1.60" angle="89.99" type="car" speed="5.00" pos="54.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="70.90">
-        <vehicle id="v_0" x="255.71" y="-1.60" angle="89.98" type="car" speed="5.00" pos="55.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="255.71" y="-1.60" angle="89.99" type="car" speed="5.00" pos="55.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="71.00">
-        <vehicle id="v_0" x="256.21" y="-1.60" angle="89.98" type="car" speed="5.00" pos="55.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="256.21" y="-1.60" angle="89.99" type="car" speed="5.00" pos="55.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="71.10">
-        <vehicle id="v_0" x="256.70" y="-1.60" angle="89.98" type="car" speed="5.00" pos="56.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="256.70" y="-1.60" angle="89.99" type="car" speed="5.00" pos="56.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="71.20">
-        <vehicle id="v_0" x="257.19" y="-1.60" angle="89.98" type="car" speed="5.00" pos="56.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="257.19" y="-1.60" angle="89.99" type="car" speed="5.00" pos="56.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="71.30">
         <vehicle id="v_0" x="257.68" y="-1.60" angle="89.99" type="car" speed="5.00" pos="57.04" lane="E4_0" slope="0.00"/>
@@ -2810,19 +2812,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="v_0" x="259.65" y="-1.60" angle="89.99" type="car" speed="5.00" pos="59.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="71.80">
-        <vehicle id="v_0" x="260.15" y="-1.60" angle="89.99" type="car" speed="5.00" pos="59.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="260.15" y="-1.60" angle="90.00" type="car" speed="5.00" pos="59.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="71.90">
-        <vehicle id="v_0" x="260.64" y="-1.60" angle="89.99" type="car" speed="5.00" pos="60.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="260.64" y="-1.60" angle="90.00" type="car" speed="5.00" pos="60.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="72.00">
-        <vehicle id="v_0" x="261.13" y="-1.60" angle="89.99" type="car" speed="5.00" pos="60.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="261.13" y="-1.60" angle="90.00" type="car" speed="5.00" pos="60.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="72.10">
-        <vehicle id="v_0" x="261.62" y="-1.60" angle="89.99" type="car" speed="5.00" pos="61.04" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="261.62" y="-1.60" angle="90.00" type="car" speed="5.00" pos="61.04" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="72.20">
-        <vehicle id="v_0" x="262.12" y="-1.60" angle="89.99" type="car" speed="5.00" pos="61.54" lane="E4_0" slope="0.00"/>
+        <vehicle id="v_0" x="262.12" y="-1.60" angle="90.00" type="car" speed="5.00" pos="61.54" lane="E4_0" slope="0.00"/>
     </timestep>
     <timestep time="72.30">
         <vehicle id="v_0" x="262.61" y="-1.60" angle="90.00" type="car" speed="5.00" pos="62.04" lane="E4_0" slope="0.00"/>

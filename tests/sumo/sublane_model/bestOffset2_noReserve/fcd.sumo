@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-12-05T11:32:22.588879+01:00 by Eclipse SUMO sumo v1_25_0+0234-9128c7df7d2
+<!-- generated on 2026-12-14T17:41:47.506853+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -25,6 +25,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <lateral-resolution value="0.4"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -174,10 +176,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="L" x="388.94" y="-3.15" angle="90.00" type="t0" speed="13.89" pos="190.29" lane="middle_1" slope="0.00"/>
     </timestep>
     <timestep time="38.00">
-        <vehicle id="L" x="405.65" y="-1.75" angle="83.00" type="t0" speed="13.89" pos="4.18" lane="end_0" slope="0.00"/>
+        <vehicle id="L" x="405.65" y="-1.65" angle="81.38" type="t0" speed="13.89" pos="4.18" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="39.00">
-        <vehicle id="L" x="419.44" y="-1.65" angle="89.59" type="t0" speed="13.89" pos="18.07" lane="end_0" slope="0.00"/>
+        <vehicle id="L" x="419.44" y="-1.65" angle="90.00" type="t0" speed="13.89" pos="18.07" lane="end_0" slope="0.00"/>
     </timestep>
     <timestep time="40.00">
         <vehicle id="L" x="433.22" y="-1.65" angle="90.00" type="t0" speed="13.89" pos="31.96" lane="end_0" slope="0.00"/>
