@@ -128,8 +128,6 @@ ShapeContainer::removePolygonDynamics(const std::string& polyID) {
             assert(i != myTrackingPolygons.end());
             assert(i->second.find(p) != i->second.end());
             i->second.erase(p);
-            // Remove highlighting information
-            clearHighlights(trackedObjID, p);
         }
         delete d->second;
         myPolygonDynamics.erase(d);
@@ -155,6 +153,15 @@ ShapeContainer::removePolygon(const std::string& id, bool /* useLock */) {
 #ifdef DEBUG_DYNAMIC_SHAPES
     std::cout << "ShapeContainer: Removing Polygon '" << id << "'" << std::endl;
 #endif
+    auto highlight = myHighlightedObjects.find(id);
+    if (highlight != myHighlightedObjects.end()) {
+        auto owner = myHighlightPolygons.find(highlight->second.first);
+        owner->second.erase(highlight->second.second);
+        if (owner->second.empty()) {
+            myHighlightPolygons.erase(owner);
+        }
+        myHighlightedObjects.erase(highlight);
+    }
     removePolygonDynamics(id);
     SUMOPolygon* p = myPolygons.get(id);
     if (p != nullptr) {
@@ -168,6 +175,7 @@ ShapeContainer::removePolygon(const std::string& id, bool /* useLock */) {
 
 bool
 ShapeContainer::removePOI(const std::string& id) {
+    removeHighlights(SUMO_TAG_POI, id);
     PointOfInterest* p = myPOIs.get(id);
     if (p != nullptr) {
         for (ShapeListener* listener : myListeners) {
@@ -258,55 +266,36 @@ ShapeContainer::polygonDynamicsUpdate(SUMOTime t, PolygonDynamics* pd) {
 }
 
 void
-ShapeContainer::registerHighlight(const std::string& objectID, const int type, const std::string& polygonID) {
-    std::string toRemove = "";
-    clearHighlight(objectID, type, toRemove);
-    if (toRemove != "") {
-        removePolygon(toRemove);
-    }
-    auto i = myHighlightPolygons.find(objectID);
-    if (i == myHighlightPolygons.end()) {
-        myHighlightPolygons.insert(std::make_pair(objectID, std::map<int, std::string>({std::make_pair(type, polygonID)})));
-    } else {
-        i->second.insert(std::make_pair(type, polygonID));
-    }
-    myHighlightedObjects.insert(std::make_pair(polygonID, objectID));
+ShapeContainer::registerHighlight(SumoXMLTag domain, const std::string& objectID, int type, const std::string& polygonID) {
+    removeHighlights(domain, objectID, type);
+    const HighlightOwner owner(domain, objectID);
+    myHighlightPolygons[owner][type] = polygonID;
+    myHighlightedObjects.emplace(polygonID, std::make_pair(owner, type));
 }
 
-void
-ShapeContainer::clearHighlight(const std::string& objectID, const int type, std::string& toRemove) {
-    auto i = myHighlightPolygons.find(objectID);
-    if (i != myHighlightPolygons.end()) {
-        auto j = i->second.find(type);
-        if (j != i->second.end()) {
-            toRemove = j->second;
-            myHighlightedObjects.erase(toRemove);
-            i->second.erase(j);
-            if (i->second.empty()) {
-                myHighlightPolygons.erase(i);
+
+std::vector<std::string>
+ShapeContainer::getHighlightIDs(SumoXMLTag domain, const std::string& objectID, int type) const {
+    std::vector<std::string> result;
+    const auto owner = myHighlightPolygons.find({domain, objectID});
+    if (owner != myHighlightPolygons.end()) {
+        for (const auto& highlight : owner->second) {
+            if (type == -1 || type == highlight.first) {
+                result.push_back(highlight.second);
             }
         }
     }
+    return result;
 }
 
+
 void
-ShapeContainer::clearHighlights(const std::string& objectID, SUMOPolygon* p) {
-    auto i = myHighlightPolygons.find(objectID);
-    if (i != myHighlightPolygons.end()) {
-        auto j = i->second.begin();
-        while (j != i->second.end()) {
-            if (j->second == p->getID()) {
-                i->second.erase(j);
-                break;
-            } else {
-                ++j;
-            }
-        }
-        if (i->second.empty()) {
-            myHighlightPolygons.erase(i);
-        }
+ShapeContainer::removeHighlights(SumoXMLTag domain, const std::string& objectID, int type, bool useLock) {
+    for (const auto& polygonID : getHighlightIDs(domain, objectID, type)) {
+        removePolygon(polygonID, useLock);
     }
 }
+
 
 void
 ShapeContainer::addPolygonUpdateCommand(std::string polyID, ParametrisedWrappingCommand<ShapeContainer, PolygonDynamics*>* cmd) {

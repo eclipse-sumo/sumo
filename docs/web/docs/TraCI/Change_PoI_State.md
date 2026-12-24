@@ -81,3 +81,5 @@ The highlight method adds a circle of the specified size and color
 centered at the POI. The circles alpha value is animated over the
 specified duration (fade in and out) if a positive value is given,
 maxAlpha <= 0 implies persistent highlighting without animation.
+
+Call `removeHighlight(objectID, type)` to remove one highlight type (0 to 255). Omit `type` to remove every highlight on that object. The removal command uses variable 0x6c with a typed integer. The value -1 selects every type.

@@ -1267,19 +1267,32 @@ Vehicle::setBoardingDuration(const std::string& vehID, double boardingDuration) 
 }
 
 
+std::vector<std::string>
+Vehicle::getHighlightIDs(const std::string& vehID) {
+    return Dom::getStringVector(libsumo::VAR_HIGHLIGHT, vehID);
+}
+
+
+void
+Vehicle::removeHighlight(const std::string& vehID, int type) {
+    Dom::setInt(libsumo::VAR_HIGHLIGHT, vehID, type);
+}
+
+
 void
 Vehicle::highlight(const std::string& vehID, const libsumo::TraCIColor& col, double size, const int alphaMax, const double duration, const int type) {
     tcpip::Storage content;
-    StoHelp::writeCompound(content, alphaMax > 0 ? 5 : 2);
+    const bool withType = alphaMax > 0 || type != 0;
+    StoHelp::writeCompound(content, withType ? 5 : 2);
     content.writeUnsignedByte(libsumo::TYPE_COLOR);
     content.writeUnsignedByte(col.r);
     content.writeUnsignedByte(col.g);
     content.writeUnsignedByte(col.b);
     content.writeUnsignedByte(col.a);
     StoHelp::writeTypedDouble(content, size);
-    if (alphaMax > 0) {
+    if (withType) {
         content.writeUnsignedByte(libsumo::TYPE_UBYTE);
-        content.writeUnsignedByte(alphaMax);
+        content.writeUnsignedByte(alphaMax > 0 ? alphaMax : 0);
         StoHelp::writeTypedDouble(content, duration);
         content.writeUnsignedByte(libsumo::TYPE_UBYTE);
         content.writeUnsignedByte(type);

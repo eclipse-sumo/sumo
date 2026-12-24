@@ -338,6 +338,8 @@ public:
         POIScope(TraCIAPI& parent) : TraCIScopeWrapper(parent, libsumo::CMD_GET_POI_VARIABLE, libsumo::CMD_SET_POI_VARIABLE, libsumo::CMD_SUBSCRIBE_POI_VARIABLE, libsumo::CMD_SUBSCRIBE_POI_CONTEXT) {}
         virtual ~POIScope() {}
 
+        std::vector<std::string> getHighlightIDs(const std::string& poiID) const;
+        void removeHighlight(const std::string& poiID, int type = -1) const;
         std::string getType(const std::string& poiID) const;
         libsumo::TraCIPosition getPosition(const std::string& poiID) const;
         libsumo::TraCIColor getColor(const std::string& poiID) const;
@@ -594,6 +596,8 @@ public:
         std::string getLaneID(const std::string& vehicleID) const;
         std::string getShadowLaneID(const std::string& vehicleID) const;
         int getLaneIndex(const std::string& vehicleID) const;
+        std::vector<std::string> getHighlightIDs(const std::string& vehID) const;
+        void removeHighlight(const std::string& vehID, int type = -1) const;
         std::string getTypeID(const std::string& vehicleID) const;
         std::string getRouteID(const std::string& vehicleID) const;
         int getRouteIndex(const std::string& vehicleID) const;

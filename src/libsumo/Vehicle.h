@@ -221,6 +221,8 @@ public:
     static void remove(const std::string& vehID, char reason = libsumo::REMOVE_VAPORIZED);
     static void setLine(const std::string& vehID, const std::string& line);
     static void setVia(const std::string& vehID, const std::vector<std::string>& edgeList);
+    static std::vector<std::string> getHighlightIDs(const std::string& vehID);
+    static void removeHighlight(const std::string& vehID, int type = -1);
     static void highlight(const std::string& vehID, const libsumo::TraCIColor& col = libsumo::TraCIColor(255, 0, 0, 255), double size = -1, const int alphaMax = -1, const double duration = -1, const int type = 0);
     static void dispatchTaxi(const std::string& vehID,  const std::vector<std::string>& reservations);
     /// @}
