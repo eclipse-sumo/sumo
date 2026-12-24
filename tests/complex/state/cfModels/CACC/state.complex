@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:17:36.020773+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-15T05:08:13.782494+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -30,7 +30,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_28_0+0690-13c0e984c23" time="50.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="micro" version="v1_29_0+0375-7ac04d8c142" time="50.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <rngState default="0" routeHandler="24" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
@@ -106,24 +106,24 @@
         <device id="tripinfo_v.0" state="0/1to1/1_0 0.000000 10.000000 394.900000 4000 0 1 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="0 0"/>
     </vehicle>
-    <vehicle id="v.1" depart="2.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="0.938300" state="2256 2000 1 5.100000 0 1.715249 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="30.006817 25.006817 8.521187" speed="8.521187 7.946645" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+    <vehicle id="v.1" depart="2.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="0.938300" state="2256 2000 1 5.100000 0 2.141595 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="26.006413 21.006413 8.547643" speed="8.547643 8.126507" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
         <param key="caccVehicleMode" value="CC"/>
         <device id="tripinfo_v.1" state="0/1to1/1_0 0.000000 9.383000 394.900000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="0 0"/>
     </vehicle>
-    <vehicle id="v.2" depart="4.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="1.010400" state="2256 5000 1 5.100000 0 3.860487 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="10.669643 5.669643 5.118595" speed="5.118595 4.960423" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+    <vehicle id="v.2" depart="4.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="1.010400" state="2256 5000 1 5.100000 0 4.297355 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="6.255530 1.255530 6.916085" speed="6.916085 6.233231" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
         <param key="caccVehicleMode" value="CACC_GAP_CL"/>
         <device id="tripinfo_v.2" state="0/1to1/1_0 0.000000 9.991500 394.900000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="1 0"/>
     </vehicle>
-    <vehicle id="v.3" depart="6.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="1.082700" state="2256 7000 0 5.100000 0 5.558774 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="399.649154 394.649154 4.269316" speed="4.269316 5.427046" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
-        <param key="caccVehicleMode" value="CACC_CA"/>
-        <device id="tripinfo_v.3" state="0/1to1/1_0 0.000000 10.015500 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
+    <vehicle id="v.3" depart="6.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="1.082700" state="2256 7000 0 5.100000 0 6.437030 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="390.140277 385.140277 5.591173" speed="5.591173 5.240006" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+        <param key="caccVehicleMode" value="CACC_GAP_CL"/>
+        <device id="tripinfo_v.3" state="0/1to1/1_0 0.000000 10.012425 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="1 0"/>
     </vehicle>
-    <vehicle id="v.4" depart="8.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="1.030300" state="2256 9000 0 5.100000 0 2.666742 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="389.744557 384.744557 7.414674" speed="7.414674 9.297877" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
-        <param key="caccVehicleMode" value="CACC_CA"/>
-        <device id="tripinfo_v.4" state="0/1to1/1_0 0.000000 10.029503 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
+    <vehicle id="v.4" depart="8.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="1.030300" state="2256 9000 0 5.100000 0 4.053096 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="375.460956 370.460956 4.961188" speed="4.961188 4.773269" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+        <param key="caccVehicleMode" value="CACC_GAP_CL"/>
+        <device id="tripinfo_v.4" state="0/1to1/1_0 0.000000 10.055953 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="1 0"/>
     </vehicle>
     <vehicle id="v.5" depart="10.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="0.831000" state="2256 11000 0 5.100000 0 0.000000 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="320.880000 315.880000 8.310000" speed="8.310000 8.310000" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
@@ -131,17 +131,17 @@
         <device id="tripinfo_v.5" state="0/1to1/1_0 0.000000 8.310000 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="0 0"/>
     </vehicle>
-    <vehicle id="v.6" depart="12.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="1.045800" state="2256 15000 0 5.100000 0 5.648901 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="301.595792 296.595792 8.340904" speed="8.340904 8.325047" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
-        <param key="caccVehicleMode" value="CACC_GAP_CL"/>
-        <device id="tripinfo_v.6" state="0/1to1/1_0 0.000000 9.767423 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
+    <vehicle id="v.6" depart="12.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="1.045800" state="2256 15000 0 5.100000 0 5.316700 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="305.069954 300.069954 8.310035" speed="8.310035 8.310062" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+        <param key="caccVehicleMode" value="CACC_GAP"/>
+        <device id="tripinfo_v.6" state="0/1to1/1_0 0.000000 9.798006 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="1 0"/>
     </vehicle>
-    <vehicle id="v.7" depart="14.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="0.886000" state="2256 17000 0 5.100000 0 0.319577 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="285.788546 280.788546 8.207589" speed="8.207589 8.215471" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
-        <param key="caccVehicleMode" value="CACC_CA"/>
+    <vehicle id="v.7" depart="14.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="0.886000" state="2256 17000 0 5.100000 0 0.150321 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="287.288156 282.288156 8.569000" speed="8.569000 8.599932" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+        <param key="caccVehicleMode" value="CACC_GAP_CL"/>
         <device id="tripinfo_v.7" state="0/1to1/1_0 0.000000 8.860000 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="1 0"/>
     </vehicle>
-    <vehicle id="v.8" depart="16.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="0.937900" state="2256 20000 0 5.100000 0 0.724576 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="270.295203 265.295203 8.261064" speed="8.261064 8.442601" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+    <vehicle id="v.8" depart="16.000" departSpeed="avg" route="r1" distance="0.000000 0" speedFactor="0.937900" state="2256 20000 0 5.100000 0 0.638787 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="271.099812 266.099812 8.675293" speed="8.675293 8.857949" angle="90.000000" posLat="0.000000" waitingTime="100000 0" lcStateBase="0.000000" lcState2="0 0 0 0 0">
         <param key="caccVehicleMode" value="CACC_CA"/>
         <device id="tripinfo_v.8" state="0/1to1/1_0 0.000000 9.379000 -5.100000 0 0 0 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="CACC" state="1 0"/>
