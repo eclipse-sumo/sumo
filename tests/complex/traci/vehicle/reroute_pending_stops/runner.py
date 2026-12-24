@@ -21,8 +21,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
-import sumolib
-import traci
+import sumolib  # noqa
+import traci  # noqa
 
 
 def stops(vehicle):
