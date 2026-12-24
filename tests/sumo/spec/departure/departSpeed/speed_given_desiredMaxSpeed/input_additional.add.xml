@@ -1,0 +1,8 @@
+<routes>
+    <vType id="pkw_low" desiredMaxSpeed="10" speedFactor="0.9" speedDev="0.02"/>
+    <vType id="pkw_dev" desiredMaxSpeed="15" speedFactor="0.8" speedDev="0.15"/>
+    <vType id="pkw_edge" speedFactor="0.8" speedDev="0.1"/>
+    <vehicle id="1" depart="0" departLane="0" departPos="10" route="1" type="pkw_low" departSpeed="20"/>
+    <vehicle id="2" depart="0" departLane="1" departPos="150" route="1" type="pkw_dev" departSpeed="16"/>
+    <vehicle id="3" depart="0" departLane="2" departPos="300" route="1" type="pkw_edge" departSpeed="27.8"/>
+</routes>
