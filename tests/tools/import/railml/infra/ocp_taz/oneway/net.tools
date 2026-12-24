@@ -60,15 +60,15 @@
         <lane id="tr.150_0" index="0" allow="rail" speed="11.11" length="149.95" shape="250.00,0.00 400.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="dead_end" x="100.00" y="0.00" incLanes="" intLanes="" shape="100.00,1.60 100.00,-1.60"/>
-    <junction id="end" type="dead_end" x="400.00" y="0.00" incLanes="tr.150_0" intLanes="" shape="400.00,-1.60 400.00,1.60"/>
-    <junction id="rbegin" type="dead_end" x="0.00" y="200.00" incLanes="-reverse_0" intLanes="" shape="0.00,201.60 0.00,198.40"/>
-    <junction id="rend" type="dead_end" x="100.00" y="200.00" incLanes="" intLanes="" shape="100.00,198.40 100.00,201.60"/>
+    <junction id="begin" type="dead_end" x="100.00" y="0.00" incLanes="" intLanes="" shape="100.00,1.60 99.90,1.60 99.90,-1.60 100.00,-1.60"/>
+    <junction id="end" type="dead_end" x="400.00" y="0.00" incLanes="tr.150_0" intLanes="" shape="400.00,-1.60 400.10,-1.60 400.10,1.60 400.00,1.60"/>
+    <junction id="rbegin" type="dead_end" x="0.00" y="200.00" incLanes="-reverse_0" intLanes="" shape="0.00,201.60 -0.10,201.60 -0.10,198.40 0.00,198.40"/>
+    <junction id="rend" type="dead_end" x="100.00" y="200.00" incLanes="" intLanes="" shape="100.00,198.40 100.10,198.40 100.10,201.60 100.00,201.60"/>
     <junction id="speed" type="priority" x="200.00" y="0.00" incLanes="tr_0" intLanes=":speed_0_0" shape="200.00,1.60 200.00,-1.60 200.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="tr_closed0_from" type="dead_end" x="220.00" y="0.00" incLanes="tr.100_0" intLanes="" shape="220.00,-1.60 220.00,1.60"/>
-    <junction id="tr_closed0_to" type="dead_end" x="250.00" y="0.00" incLanes="" intLanes="" shape="250.00,1.60 250.00,-1.60"/>
+    <junction id="tr_closed0_from" type="dead_end" x="220.00" y="0.00" incLanes="tr.100_0" intLanes="" shape="220.00,-1.60 220.10,-1.60 220.10,1.60 220.00,1.60"/>
+    <junction id="tr_closed0_to" type="dead_end" x="250.00" y="0.00" incLanes="" intLanes="" shape="250.00,1.60 249.90,1.60 249.90,-1.60 250.00,-1.60"/>
 
     <connection from="tr" to="tr.100" fromLane="0" toLane="0" via=":speed_0_0" dir="s" state="M"/>
 

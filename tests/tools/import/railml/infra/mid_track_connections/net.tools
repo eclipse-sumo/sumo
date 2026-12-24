@@ -161,20 +161,20 @@
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0010" foes="0010" cont="0"/>
     </junction>
-    <junction id="tbA" type="priority" x="0.00" y="0.00" incLanes="-A.1500_0" intLanes=":tbA_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="tbA" type="priority" x="0.00" y="0.00" incLanes="-A.1500_0" intLanes=":tbA_0_0" shape="0.00,1.60 -0.10,1.60 -0.10,-1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="tbX" type="priority" x="0.00" y="20.00" incLanes="-X.500_0" intLanes=":tbX_0_0" shape="0.00,21.60 0.00,18.40 0.00,21.60 0.00,18.40">
+    <junction id="tbX" type="priority" x="0.00" y="20.00" incLanes="-X.500_0" intLanes=":tbX_0_0" shape="0.00,21.60 -0.10,21.60 -0.10,18.40 0.00,18.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="tbY" type="dead_end" x="0.00" y="-20.00" incLanes="-Y.500_0" intLanes="" shape="0.00,-18.40 0.00,-21.60 0.00,-18.40 0.00,-21.60"/>
-    <junction id="teA" type="priority" x="2000.00" y="0.00" incLanes="A.1500_0" intLanes=":teA_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+    <junction id="tbY" type="dead_end" x="0.00" y="-20.00" incLanes="-Y.500_0" intLanes="" shape="0.00,-18.40 -0.10,-18.40 -0.10,-21.60 0.00,-21.60"/>
+    <junction id="teA" type="priority" x="2000.00" y="0.00" incLanes="A.1500_0" intLanes=":teA_0_0" shape="2000.00,-1.60 2000.10,-1.60 2000.10,1.60 2000.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="teB" type="priority" x="2000.00" y="20.00" incLanes="B_0" intLanes=":teB_0_0" shape="2000.06,18.40 1999.94,21.60 2000.06,18.40 1999.94,21.60">
+    <junction id="teB" type="priority" x="2000.00" y="20.00" incLanes="B_0" intLanes=":teB_0_0" shape="2000.06,18.40 2000.16,18.41 2000.04,21.60 1999.94,21.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="teX" type="priority" x="1000.00" y="20.00" incLanes="X.500_0" intLanes=":teX_0_0" shape="1000.00,18.40 1000.00,21.60 1000.00,18.40 1000.00,21.60">
+    <junction id="teX" type="priority" x="1000.00" y="20.00" incLanes="X.500_0" intLanes=":teX_0_0" shape="1000.00,18.40 1000.10,18.40 1000.10,21.60 1000.00,21.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="teY" type="priority" x="1000.00" y="-20.00" incLanes="Y.500_0" intLanes=":teY_0_0" shape="999.34,-18.40 1001.60,-20.66 999.34,-21.60">

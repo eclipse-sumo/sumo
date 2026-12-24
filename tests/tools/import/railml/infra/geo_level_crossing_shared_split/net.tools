@@ -113,22 +113,22 @@
         <lane id="shared_roadB_0" index="0" allow="passenger" speed="13.89" length="51.44" shape="106.26,107.98,350.00 133.19,151.80,350.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="102.82" z="350.00" incLanes="-rail.100_0" intLanes=":begin_0_0" shape="0.04,104.42,350.00 -0.04,101.22,350.00 0.04,104.42,350.00 -0.04,101.22,350.00">
+    <junction id="begin" type="priority" x="0.00" y="102.82" z="350.00" incLanes="-rail.100_0" intLanes=":begin_0_0" shape="0.04,104.42,350.00 -0.06,104.42,350.00 -0.14,101.22,350.00 -0.04,101.22,350.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="branchBegin" type="priority" x="96.78" y="0.00" incLanes="-branch.100_0" intLanes=":branchBegin_0_0" shape="95.18,0.04 98.38,-0.04 95.18,0.04 98.38,-0.04">
+    <junction id="branchBegin" type="priority" x="96.78" y="0.00" incLanes="-branch.100_0" intLanes=":branchBegin_0_0" shape="95.18,0.04 95.18,-0.06 98.38,-0.14 98.38,-0.04">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="branchEnd" type="priority" x="102.28" y="200.17" incLanes="branch.100_0" intLanes=":branchEnd_0_0" shape="103.88,200.13 100.68,200.21 103.88,200.13 100.68,200.21">
+    <junction id="branchEnd" type="priority" x="102.28" y="200.17" incLanes="branch.100_0" intLanes=":branchEnd_0_0" shape="103.88,200.13 103.88,200.23 100.68,200.31 100.68,200.21">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="199.06" y="97.35" z="350.00" incLanes="rail.100_0" intLanes=":end_0_0" shape="199.02,95.75,350.00 199.10,98.95,350.00 199.02,95.75,350.00 199.10,98.95,350.00">
+    <junction id="end" type="priority" x="199.06" y="97.35" z="350.00" incLanes="rail.100_0" intLanes=":end_0_0" shape="199.02,95.75,350.00 199.12,95.75,350.00 199.20,98.95,350.00 199.10,98.95,350.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="raisedCrossing_sideA" type="priority" x="67.23" y="47.53" z="350.00" incLanes="shared_roadA_0" intLanes=":raisedCrossing_sideA_0_0" shape="67.23,47.53,350.00 64.50,49.21,350.00 67.23,47.53,350.00">
+    <junction id="raisedCrossing_sideA" type="priority" x="67.23" y="47.53" z="350.00" incLanes="shared_roadA_0" intLanes=":raisedCrossing_sideA_0_0" shape="64.97,49.96,350.00 62.83,46.48,350.00 68.05,43.27,350.00 70.19,46.75,350.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="raisedCrossing_sideB" type="priority" x="131.83" y="152.64" z="350.00" incLanes="shared_roadB_0" intLanes=":raisedCrossing_sideB_0_0" shape="131.83,152.64,350.00 134.56,150.96,350.00 131.83,152.64,350.00">
+    <junction id="raisedCrossing_sideB" type="priority" x="131.83" y="152.64" z="350.00" incLanes="shared_roadB_0" intLanes=":raisedCrossing_sideB_0_0" shape="134.09,150.21,350.00 136.23,153.69,350.00 131.01,156.90,350.00 128.87,153.42,350.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="shared" type="rail_crossing" x="99.53" y="100.09" z="350.00" incLanes="-branch_0 -shared_roadB_0 -rail_0 branch_0 -shared_roadA_0 rail_0" intLanes=":shared_0_0 :shared_1_0 :shared_2_0 :shared_3_0 :shared_4_0 :shared_5_0" shape="98.22,110.80,350.00 101.42,110.71,350.00 102.17,110.49,350.00 107.62,107.14,350.00 105.88,104.04,350.00 105.42,102.95,350.00 105.24,102.16,350.00 105.33,101.69,350.00 105.69,101.52,350.00 105.60,98.32,350.00 103.07,97.38,350.00 102.15,96.15,350.00 101.48,94.40,350.00 101.04,92.15,350.00 100.84,89.38,350.00 97.64,89.47,350.00 96.89,89.69,350.00 91.44,93.04,350.00 93.18,96.14,350.00 93.64,97.23,350.00 93.82,98.02,350.00 93.73,98.49,350.00 93.37,98.66,350.00 93.46,101.86,350.00 95.99,102.80,350.00 96.91,104.03,350.00 97.58,105.78,350.00 98.02,108.03,350.00">

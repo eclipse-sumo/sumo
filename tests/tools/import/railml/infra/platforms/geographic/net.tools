@@ -68,18 +68,18 @@
         <param key="tunnel" value="tunnel"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="6.36" incLanes="-tr_0" intLanes=":begin_0_0" shape="0.04,7.96 -0.04,4.76 0.04,7.96 -0.04,4.76">
+    <junction id="begin" type="priority" x="0.00" y="6.36" incLanes="-tr_0" intLanes=":begin_0_0" shape="0.04,7.95 -0.06,7.95 -0.14,4.75 -0.04,4.75">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="412.17" y="219.79" incLanes="tr_0" intLanes=":end_0_0" shape="413.33,218.68 411.01,220.90 413.33,218.68 411.01,220.90">
+    <junction id="end" type="priority" x="412.17" y="219.79" incLanes="tr_0" intLanes=":end_0_0" shape="413.33,218.67 413.40,218.75 411.08,220.96 411.01,220.89">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="platform.begin" type="dead_end" x="101.77" y="2.27" incLanes="" intLanes="" shape="101.81,3.87 101.73,0.67"/>
-    <junction id="platform.end" type="dead_end" x="309.22" y="109.55" incLanes="platform_0" intLanes="" shape="310.38,108.44 308.06,110.66"/>
-    <junction id="platformDown.begin" type="dead_end" x="306.58" y="112.08" incLanes="" intLanes="" shape="305.42,113.19 307.74,110.97"/>
-    <junction id="platformDown.end" type="dead_end" x="376.09" y="184.73" incLanes="platformDown_0" intLanes="" shape="377.25,183.62 374.93,185.84"/>
-    <junction id="platformNoLength.begin" type="dead_end" x="25.41" y="3.96" incLanes="" intLanes="" shape="25.45,5.56 25.37,2.36"/>
-    <junction id="platformNoLength.end" type="dead_end" x="222.33" y="18.74" incLanes="platformNoLength_0" intLanes="" shape="223.49,17.63 221.17,19.85"/>
+    <junction id="platform.begin" type="dead_end" x="101.77" y="2.27" incLanes="" intLanes="" shape="101.81,3.87 101.71,3.87 101.63,0.67 101.73,0.67"/>
+    <junction id="platform.end" type="dead_end" x="309.22" y="109.55" incLanes="platform_0" intLanes="" shape="310.38,108.44 310.45,108.52 308.13,110.73 308.06,110.66"/>
+    <junction id="platformDown.begin" type="dead_end" x="306.58" y="112.08" incLanes="" intLanes="" shape="305.42,113.19 305.35,113.11 307.67,110.90 307.74,110.97"/>
+    <junction id="platformDown.end" type="dead_end" x="376.09" y="184.73" incLanes="platformDown_0" intLanes="" shape="377.25,183.62 377.32,183.70 375.00,185.91 374.93,185.84"/>
+    <junction id="platformNoLength.begin" type="dead_end" x="25.41" y="3.96" incLanes="" intLanes="" shape="25.45,5.56 25.35,5.56 25.27,2.36 25.37,2.36"/>
+    <junction id="platformNoLength.end" type="dead_end" x="222.33" y="18.74" incLanes="platformNoLength_0" intLanes="" shape="223.49,17.63 223.56,17.71 221.24,19.92 221.17,19.85"/>
 
     <connection from="-tr" to="tr" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
     <connection from="tr" to="-tr" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>

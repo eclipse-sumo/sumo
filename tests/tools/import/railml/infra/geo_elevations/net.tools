@@ -52,10 +52,10 @@
         <lane id="rail_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,5.47,92.50 99.53,2.74,96.50 199.06,0.00,100.50"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="5.47" z="92.50" incLanes="-rail_0" intLanes=":begin_0_0" shape="0.04,7.07,92.50 -0.04,3.87,92.50 0.04,7.07,92.50 -0.04,3.87,92.50">
+    <junction id="begin" type="priority" x="0.00" y="5.47" z="92.50" incLanes="-rail_0" intLanes=":begin_0_0" shape="0.04,7.07,92.50 -0.06,7.07,92.50 -0.14,3.87,92.50 -0.04,3.87,92.50">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="199.06" y="0.00" z="100.50" incLanes="rail_0" intLanes=":end_0_0" shape="199.02,-1.60,100.50 199.10,1.60,100.50 199.02,-1.60,100.50 199.10,1.60,100.50">
+    <junction id="end" type="priority" x="199.06" y="0.00" z="100.50" incLanes="rail_0" intLanes=":end_0_0" shape="199.02,-1.60,100.50 199.12,-1.60,100.50 199.20,1.60,100.50 199.10,1.60,100.50">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
