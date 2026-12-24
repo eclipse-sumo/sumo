@@ -1,0 +1,5 @@
+# OpenDRIVE junction with connecting roads uses radius 0 while split and direct link nodes keep default radius
+default
+
+# explicit --default.junctions.radius overrides the OpenDRIVE default
+explicit

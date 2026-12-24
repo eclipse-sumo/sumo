@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# default junction radius for OpenDRIVE junctions with connecting roads (ticket #9774)
+junction_radius
