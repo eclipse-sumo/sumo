@@ -3,10 +3,10 @@ Loading detector definitions from 'input_detectors.det.xml' ... done.
 Loading flows from 'input_flows.txt' ... done.
 Computing detector types ... done.
 Computed detector types:
- 3 source detectors
+ 2 source detectors
  2 sink detectors
- 1 in-between detectors
- 2 invalid detectors
+ 2 in-between detectors
+ 0 invalid detectors
 Computing routes ... done.
 Detected PKW speed (27.778) higher than allowed speed (13.900) at 'LI' on edge '11_21'.
 Detected PKW speed (27.778) higher than allowed speed (13.900) at 'LO' on edge '20_10'.

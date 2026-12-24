@@ -1,0 +1,10 @@
+Loading net ... done.
+Loading detector definitions from 'input_detectors.det.xml' ... done.
+Computing detector types ... done.
+Computed detector types:
+ 1 source detectors
+ 1 sink detectors
+ 3 in-between detectors
+ 0 invalid detectors
+Computing routes ... done.
+Success.

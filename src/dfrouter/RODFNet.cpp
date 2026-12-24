@@ -115,15 +115,13 @@ RODFNet::computeTypes(RODFDetectorCon& detcont,
     buildDetectorEdgeDependencies(detcont);
     // compute detector types then
     for (std::vector< RODFDetector*>::const_iterator i = dets.begin(); i != dets.end(); ++i) {
-        if (isSource(**i, detcont, sourcesStrict)) {
-            (*i)->setType(SOURCE_DETECTOR);
-            mySourceNumber++;
-        }
         if (isDestination(**i, detcont)) {
             (*i)->setType(SINK_DETECTOR);
             mySinkNumber++;
-        }
-        if ((*i)->getType() == TYPE_NOT_DEFINED) {
+        } else if (isSource(**i, detcont, sourcesStrict)) {
+            (*i)->setType(SOURCE_DETECTOR);
+            mySourceNumber++;
+        } else {
             (*i)->setType(BETWEEN_DETECTOR);
             myInBetweenNumber++;
         }
@@ -131,8 +129,8 @@ RODFNet::computeTypes(RODFDetectorCon& detcont,
     // recheck sources
     for (std::vector< RODFDetector*>::const_iterator i = dets.begin(); i != dets.end(); ++i) {
         if ((*i)->getType() == SOURCE_DETECTOR && isFalseSource(**i, detcont)) {
-            (*i)->setType(DISCARDED_DETECTOR);
-            myInvalidNumber++;
+            (*i)->setType(BETWEEN_DETECTOR);
+            myInBetweenNumber++;
             mySourceNumber--;
         }
     }
@@ -865,14 +863,11 @@ RODFNet::isFalseSource(const RODFDetector& det, ROEdge* edge, ROEdgeVector& seen
     }
     seen.push_back(edge);
     if (edge != getDetectorEdge(det)) {
-        // ok, we are at one of the edges coming behind
+        // ok, we are at one of the edges in front
         if (hasDetector(edge)) {
             const std::vector<std::string>& dets = myDetectorsOnEdges.find(edge)->second;
             for (std::vector<std::string>::const_iterator i = dets.begin(); i != dets.end(); ++i) {
                 if (detectors.getDetector(*i).getType() == SINK_DETECTOR) {
-                    return false;
-                }
-                if (detectors.getDetector(*i).getType() == BETWEEN_DETECTOR) {
                     return false;
                 }
                 if (detectors.getDetector(*i).getType() == SOURCE_DETECTOR) {
@@ -886,11 +881,11 @@ RODFNet::isFalseSource(const RODFDetector& det, ROEdge* edge, ROEdgeVector& seen
         }
     }
 
-    if (myApproachedEdges.find(edge) == myApproachedEdges.end()) {
+    if (myApproachingEdges.find(edge) == myApproachingEdges.end()) {
         return false;
     }
 
-    const ROEdgeVector& appr  = myApproachedEdges.find(edge)->second;
+    const ROEdgeVector& appr = myApproachingEdges.find(edge)->second;
     bool isall = false;
     for (int i = 0; i < (int)appr.size() && !isall; i++) {
         //printf("checking %s->\n", appr[i].c_str());
