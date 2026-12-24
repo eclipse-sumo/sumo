@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-06-25 12:43:42 by Eclipse SUMO netconvert Version v1_20_0+0790-8b05aee863b
+<!-- generated on 2026-12-22T20:27:26.502620+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -25,9 +25,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
@@ -35,10 +35,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -48,7 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <OpenDRIVE>
-    <header revMajor="1" revMinor="4" name="" version="1.00" date="Tue Jun 25 12:43:42 2024" north="200.00" south="0.00" east="200.00" west="0.00"/>
+    <header revMajor="1" revMinor="4" name="" version="1.00" date="Tue Dec 22 20:27:26 2026" north="200.00" south="0.00" east="200.00" west="0.00"/>
     <road name="" length="89.60000000" id="50" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="1"/>
@@ -426,15 +422,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <userData code="sumoId" value="WC"/>
     </road>
 
-    <road name=":C_0" length="11.67729721" id="58" junction="1">
+    <road name=":C_0" length="11.75948142" id="58" junction="1">
         <link>
             <predecessor elementType="road" elementId="55" contactPoint="end"/>
             <successor elementType="road" elementId="53" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="96.80000000" y="110.40000000" hdg="-1.57079633" length="11.67729721">
-                <paramPoly3 aU="0.00000000" bU="14.40000000" cU="-7.20000000" dU="0.00000000" aV="0.00000000" bV="-0.00000000" cV="-7.20000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="96.80000000" y="110.40000000" hdg="-1.57079633" length="11.75948142">
+                <paramPoly3 aU="0.00000000" bU="14.91168825" cU="-8.22337649" dU="0.51168825" aV="0.00000000" bV="-0.00000000" cV="-6.68831175" dV="-0.51168825" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -513,15 +509,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_3" length="16.86720708" id="60" junction="1">
+    <road name=":C_3" length="16.98591761" id="60" junction="1">
         <link>
             <predecessor elementType="road" elementId="55" contactPoint="end"/>
             <successor elementType="road" elementId="50" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="100.00000000" y="110.40000000" hdg="-1.57079633" length="16.86720708">
-                <paramPoly3 aU="0.00000000" bU="20.80000000" cU="-10.40000000" dU="0.00000000" aV="0.00000000" bV="-0.00000000" cV="10.40000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="100.00000000" y="110.40000000" hdg="-1.57079633" length="16.98591761">
+                <paramPoly3 aU="0.00000000" bU="21.53910524" cU="-11.87821049" dU="0.73910524" aV="0.00000000" bV="-0.00000000" cV="9.66089476" dV="0.73910524" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -592,15 +588,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_5" length="11.67729721" id="62" junction="1">
+    <road name=":C_5" length="11.75948142" id="62" junction="1">
         <link>
             <predecessor elementType="road" elementId="54" contactPoint="end"/>
             <successor elementType="road" elementId="51" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="110.40000000" y="103.20000000" hdg="3.14159265" length="11.67729721">
-                <paramPoly3 aU="0.00000000" bU="14.40000000" cU="-7.20000000" dU="0.00000000" aV="-0.00000000" bV="0.00000000" cV="-7.20000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="110.40000000" y="103.20000000" hdg="3.14159265" length="11.75948142">
+                <paramPoly3 aU="0.00000000" bU="14.91168825" cU="-8.22337649" dU="0.51168825" aV="-0.00000000" bV="0.00000000" cV="-6.68831175" dV="-0.51168825" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -679,15 +675,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_8" length="16.86720708" id="64" junction="1">
+    <road name=":C_8" length="16.98591761" id="64" junction="1">
         <link>
             <predecessor elementType="road" elementId="54" contactPoint="end"/>
             <successor elementType="road" elementId="52" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="110.40000000" y="100.00000000" hdg="3.14159265" length="16.86720708">
-                <paramPoly3 aU="0.00000000" bU="20.80000000" cU="-10.40000000" dU="0.00000000" aV="-0.00000000" bV="0.00000000" cV="10.40000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="110.40000000" y="100.00000000" hdg="3.14159265" length="16.98591761">
+                <paramPoly3 aU="0.00000000" bU="21.53910524" cU="-11.87821049" dU="0.73910524" aV="-0.00000000" bV="0.00000000" cV="9.66089476" dV="0.73910524" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -758,15 +754,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_10" length="11.67729721" id="66" junction="1">
+    <road name=":C_10" length="11.75948142" id="66" junction="1">
         <link>
             <predecessor elementType="road" elementId="56" contactPoint="end"/>
             <successor elementType="road" elementId="50" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="103.20000000" y="89.60000000" hdg="1.57079633" length="11.67729721">
-                <paramPoly3 aU="0.00000000" bU="14.40000000" cU="-7.20000000" dU="0.00000000" aV="0.00000000" bV="0.00000000" cV="-7.20000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="103.20000000" y="89.60000000" hdg="1.57079633" length="11.75948142">
+                <paramPoly3 aU="0.00000000" bU="14.91168825" cU="-8.22337649" dU="0.51168825" aV="0.00000000" bV="0.00000000" cV="-6.68831175" dV="-0.51168825" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -845,15 +841,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_13" length="16.86720708" id="68" junction="1">
+    <road name=":C_13" length="16.98591761" id="68" junction="1">
         <link>
             <predecessor elementType="road" elementId="56" contactPoint="end"/>
             <successor elementType="road" elementId="53" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="100.00000000" y="89.60000000" hdg="1.57079633" length="16.86720708">
-                <paramPoly3 aU="0.00000000" bU="20.80000000" cU="-10.40000000" dU="0.00000000" aV="0.00000000" bV="0.00000000" cV="10.40000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="100.00000000" y="89.60000000" hdg="1.57079633" length="16.98591761">
+                <paramPoly3 aU="0.00000000" bU="21.53910524" cU="-11.87821049" dU="0.73910524" aV="0.00000000" bV="0.00000000" cV="9.66089476" dV="0.73910524" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -924,15 +920,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_15" length="11.67729721" id="70" junction="1">
+    <road name=":C_15" length="11.75948142" id="70" junction="1">
         <link>
             <predecessor elementType="road" elementId="57" contactPoint="end"/>
             <successor elementType="road" elementId="52" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="89.60000000" y="96.80000000" hdg="0.00000000" length="11.67729721">
-                <paramPoly3 aU="0.00000000" bU="14.40000000" cU="-7.20000000" dU="0.00000000" aV="0.00000000" bV="0.00000000" cV="-7.20000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="89.60000000" y="96.80000000" hdg="0.00000000" length="11.75948142">
+                <paramPoly3 aU="0.00000000" bU="14.91168825" cU="-8.22337649" dU="0.51168825" aV="0.00000000" bV="0.00000000" cV="-6.68831175" dV="-0.51168825" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -1011,15 +1007,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":C_18" length="16.86720708" id="72" junction="1">
+    <road name=":C_18" length="16.98591761" id="72" junction="1">
         <link>
             <predecessor elementType="road" elementId="57" contactPoint="end"/>
             <successor elementType="road" elementId="51" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="89.60000000" y="100.00000000" hdg="0.00000000" length="16.86720708">
-                <paramPoly3 aU="0.00000000" bU="20.80000000" cU="-10.40000000" dU="0.00000000" aV="0.00000000" bV="0.00000000" cV="10.40000000" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="89.60000000" y="100.00000000" hdg="0.00000000" length="16.98591761">
+                <paramPoly3 aU="0.00000000" bU="21.53910524" cU="-11.87821049" dU="0.73910524" aV="0.00000000" bV="0.00000000" cV="9.66089476" dV="0.73910524" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
