@@ -36,6 +36,9 @@ roadMark
 # import paramPoly3 with specified pRange attribute
 pRange
 
+# convert road objects with local and road-coordinate outlines
+road_object_outlines
+
 # resample line geometry for smooth z-data
 ticket5314
 
