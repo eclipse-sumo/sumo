@@ -26,6 +26,9 @@ parkingInsertion
 # test aborting after inconsistency
 abort
 
+# cancel schedule constraints after a planned overtake fails across station platforms
+abort_planned_overtake
+
 # add redundant constraints to limit the impact of swapping constraints at runtime
 redundant
 

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T22:00:53.856267+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,20.00" convBoundary="0.00,0.00,450.00,40.00" origBoundary="0.00,-20.00,450.00,20.00" projParameter="!"/>
+
+    <edge id="aApproach" from="aSignal" to="join" priority="-1">
+        <lane id="aApproach_0" index="0" allow="rail" speed="20.00" length="111.80" shape="120.00,38.37 219.87,20.22"/>
+    </edge>
+    <edge id="aPlatform" from="a0" to="aSignal" priority="-1">
+        <lane id="aPlatform_0" index="0" allow="rail" speed="20.00" length="120.00" shape="0.00,38.40 119.71,38.40"/>
+    </edge>
+    <edge id="bApproach" from="bSignal" to="join" priority="-1">
+        <lane id="bApproach_0" index="0" allow="rail" speed="20.00" length="111.80" shape="120.29,-1.57 219.87,16.53"/>
+    </edge>
+    <edge id="bPlatform" from="b0" to="bSignal" priority="-1">
+        <lane id="bPlatform_0" index="0" allow="rail" speed="20.00" length="120.00" shape="0.00,-1.60 120.00,-1.60"/>
+    </edge>
+    <edge id="onward" from="join" to="end" priority="-1">
+        <lane id="onward_0" index="0" allow="rail" speed="20.00" length="220.00" shape="231.79,18.40 450.00,18.40"/>
+    </edge>
+
+    <junction id="a0" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 0.00,36.80"/>
+    <junction id="aSignal" type="rail_signal" x="120.00" y="40.00" incLanes="aPlatform_0" intLanes="" shape="120.28,39.95 119.71,36.80 119.71,40.00 119.92,40.00 120.00,39.99 120.07,39.98">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="b0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="bSignal" type="rail_signal" x="120.00" y="0.00" incLanes="bPlatform_0" intLanes="" shape="120.00,-0.00 120.57,-3.15 120.36,-3.18 120.29,-3.19 120.21,-3.20 120.00,-3.20">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="end" type="dead_end" x="450.00" y="20.00" incLanes="onward_0" intLanes="" shape="450.00,16.80 450.00,20.00"/>
+    <junction id="join" type="priority" x="230.00" y="20.00" incLanes="bApproach_0 aApproach_0" intLanes="" shape="231.79,20.00 231.79,16.80 229.28,16.74 227.44,16.56 225.93,16.27 224.44,15.90 222.62,15.46 220.15,14.96 219.58,18.11 219.58,18.64 220.15,21.79 222.62,21.29 225.93,20.50 227.44,20.23 229.28,20.06">
+        <request index="0" response="00" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+
+    <connection from="aApproach" to="onward" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="aPlatform" to="aApproach" fromLane="0" toLane="0" tl="aSignal" linkIndex="0" dir="s" state="O"/>
+    <connection from="bApproach" to="onward" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="bPlatform" to="bApproach" fromLane="0" toLane="0" tl="bSignal" linkIndex="0" dir="s" state="O"/>
+
+</net>
