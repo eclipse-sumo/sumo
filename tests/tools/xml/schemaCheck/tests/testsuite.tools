@@ -16,6 +16,9 @@ routes
 # Testing SUMO additional files
 additional
 
+# Testing formatted walking wait times
+formatted_walk_wait
+
 # Testing tls definitions
 tls
 
