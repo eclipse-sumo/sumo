@@ -366,6 +366,11 @@ OptionsCont::relocateFiles(const std::string& configuration) const {
             StringVector rawList = StringTokenizer(addresse.second->getValueString(), ",").getVector();
             for (auto& file : rawList) {
                 file = FileHelpers::checkForRelativity(file, configuration);
+                // Undo the escapes written by writeConfiguration before encoding them again.
+                file = StringUtils::replace(file, "%20", " ");
+                file = StringUtils::replace(file, "%3b", ";");
+                file = StringUtils::replace(file, "%3B", ";");
+                file = StringUtils::replace(file, "%25", "%");
             }
             const std::string conv = joinToString(fileList, ',');
             if (conv != joinToString(addresse.second->getStringVector(), ',')) {
