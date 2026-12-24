@@ -34,10 +34,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,50.00" convBoundary="0.00,0.00,300.00,100.00" origBoundary="0.00,-50.00,300.00,50.00" projParameter="!"/>
 
     <edge id=":J_diverge_0" function="internal">
-        <lane id=":J_diverge_0_0" index="0" speed="13.89" length="6.98" shape="197.74,48.40 199.77,48.26 201.11,47.83 202.38,47.11 204.20,46.11"/>
+        <lane id=":J_diverge_0_0" index="0" speed="13.89" length="6.95" shape="197.74,48.40 199.62,48.22 201.09,47.74 202.51,47.01 204.20,46.11"/>
     </edge>
     <edge id=":J_diverge_1" function="internal">
-        <lane id=":J_diverge_1_0" index="0" speed="13.82" length="6.85" shape="197.74,48.40 199.75,48.49 201.11,48.79 202.40,49.38 204.20,50.31"/>
+        <lane id=":J_diverge_1_0" index="0" speed="13.79" length="6.82" shape="197.74,48.40 199.60,48.52 201.09,48.88 202.52,49.48 204.20,50.31"/>
     </edge>
     <edge id=":J_straight_0" function="internal">
         <lane id=":J_straight_0_0" index="0" speed="13.89" length="0.10" shape="100.00,48.40 100.00,48.40"/>
