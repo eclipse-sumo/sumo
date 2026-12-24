@@ -112,6 +112,8 @@ Pressing the center-button (![images/icon_recenter_view.png](images/icon_recente
 "Center")) from the menu bar at the top of the view, will
 reset the viewport so that the complete network is shown.
 
+In **Edit Viewport**, click **Remember** to save the current viewport in the shared settings for SUMO GUI and Netedit. Click **Restore** in another running instance to apply it there. The settings retain one viewport between sessions. With the map or viewport editor focused, <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> remembers a viewport and <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>V</kbd> restores it.
+
 ## Breakpoints
 
 The simulation can be stopped automatically to allow investigating
