@@ -75,8 +75,7 @@ each element of **link** separately -- and **link** is described by:
 | :----------: | :-------: | :---------------: | :------------------------: | :------------: | :-----------------------: | :----------------------------: | :----------------: |
 | consecutive not internal lane | consecutive internal lane | has priority (=1) or not (=0) | is opened (=1) or not (=0) | has approaching foe (=1) or not (=0) | [(current) state](../Networks/SUMO_Road_Networks.md#plain_connections) | [direction](../Networks/SUMO_Road_Networks.md#plain_connections) | length \[m\] - only valid if not using internal lanes |
 
-!!! caution
-    Please note that the information "is opened" and "has approaching foe" currently refer to the current time step; this is rather inappropriate and will be probably changed in the next future.
+Both flags describe a passenger car entering the link at the current simulation time. The estimate accounts for the time its rear would take to clear the junction. The incoming, internal and outgoing speed limits bound its speed. On a minor link, the estimate assumes the driver accelerates from rest when conflicting traffic becomes visible. A red signal closes the link even when there is no approaching foe.
 
 ## Extended retrieval messages
 

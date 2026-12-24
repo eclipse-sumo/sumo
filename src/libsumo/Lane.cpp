@@ -96,13 +96,19 @@ Lane::getLinks(const std::string& laneID) {
     std::vector<TraCIConnection> v;
     const MSLane* const lane = getLane(laneID);
     const SUMOTime currTime = MSNet::getInstance()->getCurrentTimeStep();
+    const SUMOVTypeParameter& type = SUMOVTypeParameter::getDefault();
+    const double accel = SUMOVTypeParameter::getDefaultAccel();
+    const double decel = SUMOVTypeParameter::getDefaultDecel();
     for (const MSLink* const link : lane->getLinkCont()) {
         const std::string approachedLane = link->getLane() != nullptr ? link->getLane()->getID() : "";
         const bool hasPrio = link->havePriority();
-        const double speed = MIN2(lane->getSpeedLimit(), link->getLane()->getSpeedLimit());
-        const bool isOpen = link->opened(currTime, speed, speed, SUMOVTypeParameter::getDefault().length,
-                                         SUMOVTypeParameter::getDefault().impatience, SUMOVTypeParameter::getDefaultDecel(), 0);
-        const bool hasFoe = link->hasApproachingFoe(currTime, currTime, 0, SUMOVTypeParameter::getDefaultDecel());
+        const double speedLimit = MIN3(lane->getSpeedLimit(), link->getViaLaneOrLane()->getSpeedLimit(), link->getLane()->getSpeedLimit());
+        // On a minor link, assume the driver starts accelerating when conflicting traffic becomes visible.
+        const double arrivalSpeed = hasPrio ? speedLimit : MIN2(speedLimit, sqrt(2 * accel * MAX2(0., link->getFoeVisibilityDistance())));
+        const double leaveSpeed = hasPrio ? speedLimit : MIN2(speedLimit, sqrt(arrivalSpeed * arrivalSpeed + 2 * accel * link->getLength()));
+        const SUMOTime leaveTime = link->getLeaveTime(currTime, arrivalSpeed, leaveSpeed, type.length);
+        const bool isOpen = link->opened(currTime, arrivalSpeed, leaveSpeed, type.length, type.impatience, decel, 0);
+        const bool hasFoe = link->hasApproachingFoe(currTime, leaveTime, arrivalSpeed, leaveSpeed, decel);
         const std::string approachedInternal = link->getViaLane() != nullptr ? link->getViaLane()->getID() : "";
         const std::string state = SUMOXMLDefinitions::LinkStates.getString(link->getState());
         const std::string direction = SUMOXMLDefinitions::LinkDirections.getString(link->getDirection());

@@ -23,5 +23,7 @@ bidi
 # A first runtime restriction changes which lanes can reach a branch
 restrict_only_connecting_lane
 
+# Query conflicting traffic over the time needed to cross a junction
+link_clearance
 # getLinks of a lane leading onto a bidi lane with the sublane model
 getLinks_bidi_sublane
