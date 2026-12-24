@@ -1,0 +1,2 @@
+Calling rsync -a --exclude=state_2.00.xml data/ custom_dst
+Loading state_0.00.xml

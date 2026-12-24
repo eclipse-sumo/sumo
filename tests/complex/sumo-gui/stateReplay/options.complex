@@ -1,1 +1,1 @@
-tests/complex/sumo-gui/stateReplay/runner.py
+--src data/ --delay 0 --iterations 1 -v tools/stateReplay.py
