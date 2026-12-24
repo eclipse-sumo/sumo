@@ -1,0 +1,18 @@
+<routes>
+   <vType id="car" sigma="0" vClass="passenger"/>
+   <vType id="tram" vClass="rail" length="30" maxSpeed="15" accel="1.0" decel="1.5" sigma="0"/>
+
+   <vehicle id="c0" type="car" depart="0" departPos="94" departSpeed="2">
+      <route edges="NC CS"/>
+      <stop lane="CS_0" endPos="1.0" duration="15"/>
+   </vehicle>
+   <vehicle id="t0" type="tram" depart="0" departPos="995" departSpeed="0">
+      <route edges="WC CE"/>
+   </vehicle>
+   <vehicle id="t1" type="tram" depart="0" departPos="960" departSpeed="0" insertionChecks="none">
+      <route edges="WC CE"/>
+   </vehicle>
+   <vehicle id="c1" type="car" depart="45" departSpeed="max">
+      <route edges="NC CS"/>
+   </vehicle>
+</routes>

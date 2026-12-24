@@ -26,6 +26,8 @@
 #include <bitset>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSEventControl.h>
+#include <microsim/MSGlobals.h>
+#include <microsim/MSVehicle.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include "MSTrafficLightLogic.h"
@@ -41,7 +43,8 @@
 MSRailCrossing::MSRailCrossing(MSTLLogicControl& tlcontrol,
                                const std::string& id, const std::string& programID, SUMOTime delay,
                                const Parameterised::Map& parameters) :
-    MSSimpleTrafficLightLogic(tlcontrol, id, programID, 0, TrafficLightType::RAIL_CROSSING, Phases(), 0, delay, parameters) {
+    MSSimpleTrafficLightLogic(tlcontrol, id, programID, 0, TrafficLightType::RAIL_CROSSING, Phases(), 0, delay, parameters),
+    myStayRedUntil(SUMOTime_MIN) {
     // dummy phase, used to avoid crashing in MSTrafficLightLogic::setTrafficLightSignals()
     myPhases.push_back(new MSPhaseDefinition(1, std::string(SUMO_MAX_CONNECTIONS, 'X')));
     myDefaultCycleTime = 1;
@@ -119,31 +122,39 @@ MSRailCrossing::trySwitch() {
 SUMOTime
 MSRailCrossing::updateCurrentPhase() {
     const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
-    SUMOTime stayRedUntil = now;
-    // check rail links for approaching foes to determine whether and how long
+    bool stayRed = now < myStayRedUntil;
+    // check rail links for approaching foes to determine whether
     // the crossing must remain closed
     for (const MSLink* const link : myIncomingRailLinks) {
         for (const auto& it_avi : link->getApproaching()) {
             const MSLink::ApproachingVehicleInformation& avi = it_avi.second;
-            if (avi.arrivalTime - myYellowTime - now < myTimeGap) {
-                stayRedUntil = MAX2(stayRedUntil, avi.leavingTime + myOpeningDelay);
-            }
-            if (mySpaceGap >= 0 && avi.dist < mySpaceGap) {
-                // TODO maybe check the incoming lanes because stopped vehicles do not register at the oncoming junction
-                stayRedUntil = MAX2(stayRedUntil, avi.leavingTime + myOpeningDelay);
+            if (avi.arrivalTime < now + myYellowTime + myTimeGap
+                    || (mySpaceGap >= 0 && avi.dist < mySpaceGap)) {
+                stayRed = true;
+                if (avi.leavingTime < SUMOTime_MAX - myOpeningDelay
+                        && ((MSGlobals::gUseMesoSim && avi.arrivalTime <= now + DELTA_T)
+                            || (!MSGlobals::gUseMesoSim && avi.willPass && avi.leavingTime <= now + DELTA_T))) {
+                    myStayRedUntil = MAX2(myStayRedUntil, avi.leavingTime + myOpeningDelay);
+                }
             }
         }
         if (link->getViaLane() != nullptr && link->getViaLane()->getVehicleNumberWithPartials() > 0) {
             // do not open if there is still a train on the crossing
-            stayRedUntil = MAX2(stayRedUntil, now + DELTA_T + myOpeningDelay);
+            myStayRedUntil = MAX2(myStayRedUntil, now + DELTA_T + myOpeningDelay);
+            stayRed = true;
+        } else if (!MSGlobals::gUseMesoSim && link->getViaLane() == nullptr) {
+            const MSVehicle* lastVeh = link->getLane()->getLastAnyVehicle();
+            if (lastVeh != nullptr && lastVeh->getBackPositionOnLane(link->getLane()) < 0) {
+                myStayRedUntil = MAX2(myStayRedUntil, now + DELTA_T + myOpeningDelay);
+                stayRed = true;
+            }
         }
     }
-    //if (getID() == "cluster_1088529493_1260626727") std::cout << SIMTIME << " stayRedUntil=" << stayRedUntil;
-    const SUMOTime wait = stayRedUntil - now;
+    //if (getID() == "cluster_1088529493_1260626727") std::cout << SIMTIME << " stayRed=" << stayRed << " stayRedUntil=" << myStayRedUntil;
 
     if (myStep == 0) {
         // 'G': check whether the crossing can stay open
-        if (wait == 0) {
+        if (!stayRed) {
             return DELTA_T;
         } else {
             myStep++;
@@ -152,24 +163,24 @@ MSRailCrossing::updateCurrentPhase() {
     } else if (myStep == 1) {
         // 'y': yellow time is over. switch to red
         myStep++;
-        return MAX2(DELTA_T, wait);
+        return DELTA_T;
     } else if (myStep == 2) {
         // 'r': check whether we may open again
-        if (wait == 0) {
+        if (!stayRed) {
             myStep++;
             return myOpeningTime;
         } else {
-            return wait;
+            return DELTA_T;
         }
     } else { // (myStep == 3)
         // 'u': opening time is over, switch to green
-        if (wait == 0) {
+        if (!stayRed) {
             myStep = 0;
             return myMinGreenTime;
         } else {
             // train approached during opening sequence, close again
             myStep = 2;
-            return wait;
+            return DELTA_T;
         }
     }
 }
