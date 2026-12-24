@@ -189,6 +189,9 @@ public:
     /// @brief sets multiple colors according to the current scheme index and edge function
     bool setMultiColor(const GUIColorer& c) const;
 
+    /// @brief Get the numeric color value of one mesoscopic segment.
+    double getSegmentColorValue(const MESegment& segment, int activeScheme) const;
+
     /// @brief gets the color value according to the current scheme index
     double getColorValue(const GUIVisualizationSettings& s, int activeScheme) const override;
 

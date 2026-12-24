@@ -831,13 +831,13 @@ GNEViewNet::buildColorRainbow(const GUIVisualizationSettings& s, GUIColorScheme&
     // retrieve range
     bool hasMissingData = false;
     if (objectType == GLO_LANE) {
-        // XXX (see #3409) multi-colors are not currently handled. this is a quick hack
-        if (active == 9) {
-            active = 8; // segment height, fall back to start height
-        } else if (active == 11) {
-            active = 10; // segment incline, fall back to total incline
-        }
         for (const auto& lane : myNet->getAttributeCarriers()->getLanes()) {
+            if (active == 9 || active == 11) {
+                const auto range = lane.second->getLaneGeometry().getShape().getSegmentElevationRange(active == 11);
+                minValue = MIN2(minValue, range.first);
+                maxValue = MAX2(maxValue, range.second);
+                continue;
+            }
             const double val = lane.second->getColorValue(s, active);
             if (val == s.MISSING_DATA) {
                 hasMissingData = true;
