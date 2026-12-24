@@ -1,0 +1,13 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="B0" type="actuated" programID="boundary" offset="0">
+        <param key="detector-gap" value="0"/>
+        <param key="max-gap" value="1"/>
+        <phase duration="4" minDur="4" maxDur="10" state="rG"/>
+        <phase duration="2" state="ry"/>
+        <phase duration="1" state="rr"/>
+        <phase duration="4" minDur="4" maxDur="10" state="Gr"/>
+        <phase duration="2" state="yr"/>
+        <phase duration="1" state="rr"/>
+    </tlLogic>
+    <timedEvent type="SaveTLSSwitchTimes" source="B0" dest="tls_switch.xml"/>
+</additional>
