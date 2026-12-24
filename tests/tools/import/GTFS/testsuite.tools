@@ -18,6 +18,7 @@ import_begin72000_end115200
 import_begin72000_end259200
 mapping
 block_id
+projected_boundary
 
 # handling of coupled trains
 coupling

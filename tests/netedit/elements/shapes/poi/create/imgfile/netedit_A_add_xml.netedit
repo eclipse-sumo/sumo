@@ -15,5 +15,5 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <!-- Shapes -->
-    <poi id="poi_0" x="16.00" y="10.00" imgFile="berlin_icon.ico"/>
+    <poi id="poi_0" x="16.00" y="10.00" color="red" imgFile="berlin_icon.ico"/>
 </additional>

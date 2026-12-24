@@ -1,6 +1,9 @@
 # Tests the gui API
 gui
 
+# Test viewport zoom and aspect ratio changes
+viewport_zoom
+
 # Tests adding polygon dynamics with gui enabled
 polygon_dynamics_gui
 
@@ -15,3 +18,5 @@ vehicle_trip_colors
 
 # Color short and long roads in microscopic and mesoscopic views
 edge_length_color
+# Draw POI and polygon names independently from IDs
+shape_names

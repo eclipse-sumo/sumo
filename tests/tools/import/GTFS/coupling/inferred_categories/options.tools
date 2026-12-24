@@ -1,0 +1,1 @@
+-n net.net.xml.gz --gtfs gtfs.zip --date 20260319 --vtype-output vehtypes.xml --merged-csv-output out.csv --bulk-threads 1 --infer-vehicle-categories tools/import/gtfs/gtfs2pt.py
