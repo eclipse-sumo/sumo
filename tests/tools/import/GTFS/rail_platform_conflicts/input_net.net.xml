@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="-500000,-5600000" convBoundary="-550.00,-8.00,550.00,8.00" origBoundary="-550.00,-8.00,550.00,8.00" projParameter="+proj=utm +zone=32 +datum=WGS84 +units=m +no_defs" />
+    <edge id="A_E" from="westJunction" to="eastJunction" priority="-1" spreadType="center" shape="-200.00,0.00 -100.00,-8.00 100.00,-8.00 200.00,0.00" bidi="A_W">
+        <lane id="A_E_0" index="0" allow="rail" speed="25.00" length="400.64" shape="-178.57,-1.71 -100.00,-8.00 100.00,-8.00 178.57,-1.71" />
+    </edge>
+    <edge id="A_W" from="eastJunction" to="westJunction" priority="-1" spreadType="center" shape="200.00,0.00 100.00,-8.00 -100.00,-8.00 -200.00,0.00" bidi="A_E">
+        <lane id="A_W_0" index="0" allow="rail" speed="25.00" length="400.64" shape="178.57,-1.71 100.00,-8.00 -100.00,-8.00 -178.57,-1.71" />
+    </edge>
+    <edge id="B_E" from="westJunction" to="eastJunction" priority="-1" spreadType="center" shape="-200.00,0.00 -100.00,8.00 100.00,8.00 200.00,0.00" bidi="B_W">
+        <lane id="B_E_0" index="0" allow="rail" speed="25.00" length="400.64" shape="-178.57,1.71 -100.00,8.00 100.00,8.00 178.57,1.71" />
+    </edge>
+    <edge id="B_W" from="eastJunction" to="westJunction" priority="-1" spreadType="center" shape="200.00,0.00 100.00,8.00 -100.00,8.00 -200.00,0.00" bidi="B_E">
+        <lane id="B_W_0" index="0" allow="rail" speed="25.00" length="400.64" shape="178.57,1.71 100.00,8.00 -100.00,8.00 -178.57,1.71" />
+    </edge>
+    <edge id="east_E" from="eastJunction" to="east" priority="-1" spreadType="center" bidi="east_W">
+        <lane id="east_E_0" index="0" allow="rail" speed="25.00" length="350.00" shape="201.56,0.00 550.00,0.00" />
+    </edge>
+    <edge id="east_W" from="east" to="eastJunction" priority="-1" spreadType="center" bidi="east_E">
+        <lane id="east_W_0" index="0" allow="rail" speed="25.00" length="350.00" shape="550.00,0.00 201.56,0.00" />
+    </edge>
+    <edge id="west_E" from="west" to="westJunction" priority="-1" spreadType="center" bidi="west_W">
+        <lane id="west_E_0" index="0" allow="rail" speed="25.00" length="350.00" shape="-550.00,0.00 -201.56,0.00" />
+    </edge>
+    <edge id="west_W" from="westJunction" to="west" priority="-1" spreadType="center" bidi="west_E">
+        <lane id="west_W_0" index="0" allow="rail" speed="25.00" length="350.00" shape="-201.56,0.00 -550.00,0.00" />
+    </edge>
+    <junction id="east" type="dead_end" x="550.00" y="0.00" incLanes="east_E_0" intLanes="" shape="550.00,-1.60 550.00,1.60 550.00,-1.60 550.00,1.60" />
+    <junction id="eastJunction" type="priority" x="200.00" y="0.00" incLanes="east_W_0 A_E_0 B_E_0" intLanes="" shape="201.56,1.60 201.56,-1.60 178.70,-3.31 178.44,-0.12 178.44,0.12 178.70,3.31">
+        <request index="0" response="0000" foes="0000" />
+        <request index="1" response="0000" foes="1000" />
+        <request index="2" response="0000" foes="1000" />
+        <request index="3" response="0110" foes="0110" />
+    </junction>
+    <junction id="west" type="dead_end" x="-550.00" y="0.00" incLanes="west_W_0" intLanes="" shape="-550.00,1.60 -550.00,-1.60 -550.00,1.60 -550.00,-1.60" />
+    <junction id="westJunction" type="priority" x="-200.00" y="0.00" incLanes="B_W_0 A_W_0 west_E_0" intLanes="" shape="-178.70,3.31 -178.44,0.12 -178.44,-0.12 -178.70,-3.31 -201.56,-1.60 -201.56,1.60">
+        <request index="0" response="0010" foes="0010" />
+        <request index="1" response="0000" foes="1001" />
+        <request index="2" response="0000" foes="0000" />
+        <request index="3" response="0010" foes="0010" />
+    </junction>
+    <connection from="A_E" to="east_E" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="A_W" to="west_W" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="B_E" to="east_E" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="B_W" to="west_W" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="east_W" to="B_W" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="east_W" to="A_W" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="west_E" to="A_E" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from="west_E" to="B_E" fromLane="0" toLane="0" dir="s" state="M" />
+</net>
