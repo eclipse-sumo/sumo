@@ -12,6 +12,9 @@ changeLane
 # same tests as in changeLane suite but with sublane model
 changeLane_subLane
 
+# Check urgent cooperation for keep-right and speed-gain requests
+lc_urgency
+
 # various tests for changeSublane (using sublane model)
 changeSublane
 
