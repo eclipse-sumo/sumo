@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.000" lon="13.000"/>
+  <node id="2" lat="52.000" lon="13.002">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="emergency"/>
+  </node>
+  <node id="3" lat="52.000" lon="13.006">
+    <tag k="highway" v="traffic_signals"/>
+    <tag k="traffic_signals" v="signal"/>
+  </node>
+  <node id="4" lat="52.000" lon="13.010"/>
+  <node id="5" lat="52.000" lon="13.014">
+    <tag k="traffic_signals" v="ramp_meter"/>
+    <tag k="highway" v="traffic_signals"/>
+  </node>
+  <node id="6" lat="52.000" lon="13.018"/>
+  <node id="7" lat="52.000" lon="13.016">
+    <tag k="traffic_signals" v="emergency"/>
+    <tag k="highway" v="traffic_signals"/>
+  </node>
+  <way id="100">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="200">
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="tunnel" v="yes"/>
+    <tag k="layer" v="-1"/>
+  </way>
+  <way id="300">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="motorway"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+  <way id="400">
+    <nd ref="4"/>
+    <nd ref="5"/>
+    <nd ref="7"/>
+    <nd ref="6"/>
+    <tag k="highway" v="motorway_link"/>
+    <tag k="oneway" v="yes"/>
+  </way>
+</osm>
