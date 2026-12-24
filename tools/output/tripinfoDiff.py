@@ -47,12 +47,18 @@ def get_options(args=None):
     return options
 
 
+def parse_matching_trips(filename, tag, attr_conversions, substring):
+    for trip in parse(filename, tag, attr_conversions=attr_conversions):
+        if not substring or substring in trip.id:
+            yield trip
+
+
 def write_diff(options):
     attrs = ["depart", "arrival", "timeLoss", "duration", "routeLength"]
     # parseTime works just fine for floats
     attr_conversions = dict([(a, parseTime) for a in attrs])
-    vehicles_orig = OrderedDict([(v.id, v) for v in parse(options.orig, 'tripinfo',
-                                                          attr_conversions=attr_conversions)])
+    vehicles_orig = OrderedDict((v.id, v) for v in parse_matching_trips(
+        options.orig, 'tripinfo', attr_conversions, options.filterIDs))
     descr = ""
     if options.filterIDs:
         descr = " (%s)" % options.filterIDs
@@ -66,10 +72,7 @@ def write_diff(options):
     numMissing = 0
     with open(options.output, 'w') as f:
         f.write("<tripDiffs>\n")
-        for v in parse(options.new, 'tripinfo', attr_conversions=attr_conversions):
-            if options.filterIDs and options.filterIDs not in v.id:
-                del vehicles_orig[v.id]
-                continue
+        for v in parse_matching_trips(options.new, 'tripinfo', attr_conversions, options.filterIDs):
             if v.id in vehicles_orig:
                 vOrig = vehicles_orig[v.id]
                 diffs = [v.getAttribute(a) - vOrig.getAttribute(a) for a in attrs]
@@ -99,15 +102,15 @@ def write_diff(options):
 def write_persondiff(options):
     attrs = ["depart", "arrival", "timeLoss", "duration", "routeLength", "waitingTime"]
     attr_conversions = dict([(a, parseTime) for a in attrs])
-    persons_orig = OrderedDict([(p.id, p) for p in parse(options.orig, 'personinfo',
-                                                         attr_conversions=attr_conversions)])
+    persons_orig = OrderedDict((p.id, p) for p in parse_matching_trips(
+        options.orig, 'personinfo', attr_conversions, options.filterIDs))
     origDurations = Statistics('original durations')
     durations = Statistics('new durations')
     durationDiffs = Statistics('duration differences')
     statAttrs = ["duration", "walkTimeLoss", "rideWait", "walks", "accesses", "rides", "stops"]
     with open(options.output, 'w') as f:
         f.write("<tripDiffs>\n")
-        for p in parse(options.new, 'personinfo', attr_conversions=attr_conversions):
+        for p in parse_matching_trips(options.new, 'personinfo', attr_conversions, options.filterIDs):
             if p.id in persons_orig:
                 pOrig = persons_orig[p.id]
                 stats = plan_stats(p)

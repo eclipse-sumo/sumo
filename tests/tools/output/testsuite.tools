@@ -23,6 +23,7 @@ tripinfoDiff
 
 # difference of tripinfo output with personInfo elements
 tripinfoDiff_persons
+tripinfoDiff_filter
 edgeDepartDelay
 tripinfoByType
 tripinfoByTAZ
