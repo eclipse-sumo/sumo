@@ -96,10 +96,12 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
     oc.addSynonyme("shapefile-prefix", "tiger", true);
     oc.addDescription("shapefile-prefix", "Input", TL("Read shapefiles (ArcView, Tiger, ...) from files starting with 'FILE'"));
 
-    oc.doRegister("dlr-navteq-prefix", new Option_FileName());
-    oc.addSynonyme("dlr-navteq-prefix", "dlr-navteq");
-    oc.addSynonyme("dlr-navteq-prefix", "elmar2", true);
-    oc.addDescription("dlr-navteq-prefix", "Input", TL("Read converted Navteq GDF data (unsplitted Elmar-network) from path 'FILE'"));
+    oc.doRegister("dlr-tdp-prefix", new Option_FileName());
+    oc.addXMLSynonyme("dlr-tdp-prefix", "dlr-navteq-prefix");
+    oc.addXMLSynonyme("dlr-tdp-prefix", "dlr-tdp");
+    oc.addXMLSynonyme("dlr-tdp-prefix", "dlr-navteq");
+    oc.addSynonyme("dlr-tdp-prefix", "elmar2", true);
+    oc.addDescription("dlr-tdp-prefix", "Input", TL("Read a DLR-TDP network converted from Navteq GDF data using FILE as the prefix"));
 
     oc.doRegister("osm-files", new Option_FileName());
     oc.addSynonyme("osm-files", "osm");
@@ -311,12 +313,14 @@ NIFrame::fillOptions(OptionsCont& oc, bool forNetedit) {
     oc.addDescription("shapefile.traditional-axis-mapping", "Formats", TL("Use traditional axis order (lon, lat)"));
 
 
-    // register dlr-navteq options
-    oc.doRegister("dlr-navteq.tolerant-permissions", new Option_Bool(false));
-    oc.addDescription("dlr-navteq.tolerant-permissions", "Formats", TL("Allow more vehicle classes by default"));
+    // register dlr-tdp options
+    oc.doRegister("dlr-tdp.tolerant-permissions", new Option_Bool(false));
+    oc.addXMLSynonyme("dlr-tdp.tolerant-permissions", "dlr-navteq.tolerant-permissions");
+    oc.addDescription("dlr-tdp.tolerant-permissions", "Formats", TL("Allow more vehicle classes by default"));
 
-    oc.doRegister("dlr-navteq.keep-length", new Option_Bool(false));
-    oc.addDescription("dlr-navteq.keep-length", "Formats", TL("The edge lengths given in the DLR Navteq-file will be kept"));
+    oc.doRegister("dlr-tdp.keep-length", new Option_Bool(false));
+    oc.addXMLSynonyme("dlr-tdp.keep-length", "dlr-navteq.keep-length");
+    oc.addDescription("dlr-tdp.keep-length", "Formats", TL("Keep the edge lengths given in the DLR-TDP file"));
 
 
     // register vissim options
@@ -410,16 +414,16 @@ NIFrame::checkOptions(OptionsCont& oc) {
     ok &= oc.checkDependingSuboptions("vissim-file", "vissim.");
 #ifdef PROJ_API_FILE
     int numProjections = oc.getBool("simple-projection") + oc.getBool("proj.utm") + oc.getBool("proj.dhdn") + (oc.getString("proj").length() > 1);
-    if ((oc.isSet("osm-files") || oc.isSet("dlr-navteq-prefix") || oc.isSet("shapefile-prefix")) && numProjections == 0) {
+    if ((oc.isSet("osm-files") || oc.isSet("dlr-tdp-prefix") || oc.isSet("shapefile-prefix")) && numProjections == 0) {
         if (oc.isDefault("proj")) {
             oc.set("proj.utm", "true");
         }
     }
-    if (oc.isSet("dlr-navteq-prefix") && oc.isDefault("proj.scale")) {
+    if (oc.isSet("dlr-tdp-prefix") && oc.isDefault("proj.scale")) {
         oc.setDefault("proj.scale", NIImporter_DlrNavteq::GEO_SCALE);
     }
 #else
-    if ((oc.isSet("osm-files") || oc.isSet("dlr-navteq-prefix") || oc.isSet("shapefile-prefix")) && !oc.getBool("simple-projection")) {
+    if ((oc.isSet("osm-files") || oc.isSet("dlr-tdp-prefix") || oc.isSet("shapefile-prefix")) && !oc.getBool("simple-projection")) {
         WRITE_ERROR(TL("Cannot import network data without PROJ-Library. Please install package proj before building sumo"));
         ok = false;
     }

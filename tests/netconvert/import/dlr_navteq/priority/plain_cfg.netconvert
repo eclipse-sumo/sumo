@@ -20,7 +20,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge-files value="plain.edg.xml"/>
         <connection-files value="plain.con.xml"/>
         <tllogic-files value="plain.tll.xml"/>
-        <dlr-navteq-prefix value="elmar"/>
+        <dlr-tdp-prefix value="elmar"/>
     </input>
 
     <output>
@@ -30,6 +30,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <projection>
         <proj.utm value="true"/>
     </projection>
+
+    <formats>
+        <dlr-tdp.keep-length value="false"/>
+    </formats>
 
     <report>
         <xml-validation value="never"/>

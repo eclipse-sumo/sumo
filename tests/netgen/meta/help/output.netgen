@@ -132,13 +132,13 @@ Output Options:
                                         FILE using MATSim format
   --opendrive-output FILE              The generated net will be written to
                                         FILE using OpenDRIVE format
-  --dlr-navteq-output FILE             The generated net will be written to
-                                        dlr-navteq files with the given PREFIX
-  --dlr-navteq.version STR             The dlr-navteq output format version to
+  --dlr-tdp-output FILE                The generated net will be written to
+                                        dlr-tdp files with the given PREFIX
+  --dlr-tdp.version STR                The dlr-tdp output format version to
                                         write
-  --dlr-navteq.precision INT           The network coordinates are written with
+  --dlr-tdp.precision INT              The network coordinates are written with
                                         the specified level of output precision
-  --dlr-navteq.plain                   Write extra attributes into plain output
+  --dlr-tdp.plain                      Write extra attributes into plain output
   --output.street-names                Street names will be included in the
                                         output (if available)
   --output.original-names              Writes original names, if given, as

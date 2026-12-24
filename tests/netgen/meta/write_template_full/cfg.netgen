@@ -80,10 +80,10 @@
         <amitran-output value="" type="FILE" help="The generated net will be written to FILE using Amitran format"/>
         <matsim-output value="" type="FILE" help="The generated net will be written to FILE using MATSim format"/>
         <opendrive-output value="" type="FILE" help="The generated net will be written to FILE using OpenDRIVE format"/>
-        <dlr-navteq-output value="" type="FILE" help="The generated net will be written to dlr-navteq files with the given PREFIX"/>
-        <dlr-navteq.version value="6.5" type="STR" help="The dlr-navteq output format version to write"/>
-        <dlr-navteq.precision value="2" type="INT" help="The network coordinates are written with the specified level of output precision"/>
-        <dlr-navteq.plain value="false" type="BOOL" help="Write extra attributes into plain output"/>
+        <dlr-tdp-output value="" synonymes="dlr-navteq-output" type="FILE" help="The generated net will be written to dlr-tdp files with the given PREFIX"/>
+        <dlr-tdp.version value="6.5" synonymes="dlr-navteq.version" type="STR" help="The dlr-tdp output format version to write"/>
+        <dlr-tdp.precision value="2" synonymes="dlr-navteq.precision" type="INT" help="The network coordinates are written with the specified level of output precision"/>
+        <dlr-tdp.plain value="false" synonymes="dlr-navteq.plain" type="BOOL" help="Write extra attributes into plain output"/>
         <output.street-names value="false" type="BOOL" help="Street names will be included in the output (if available)"/>
         <output.original-names value="false" type="BOOL" help="Writes original names, if given, as parameter"/>
         <output.removed-nodes value="false" type="BOOL" help="Writes IDs of nodes remove with --geometry.remove into edge param"/>

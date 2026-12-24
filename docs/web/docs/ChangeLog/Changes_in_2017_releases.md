@@ -787,7 +787,7 @@ model](../Simulation/SublaneModel.md) is now 0.6m (down from
 
 - netconvert
   - Networks imported from
-    [DlrNavteq](../Networks/Import/DlrNavteq.md)-format now
+    [DlrNavteq](../Networks/Import/DlrTdp.md)-format now
     process *prohibited_manoeuvres* and *connected_lanes* input
     files. #738
   - Edge types are now imported from a *.net.xml* file. #2508
@@ -1101,7 +1101,7 @@ model](../Simulation/SublaneModel.md) is now 0.6m (down from
   - Added new option **--reserved-ids** {{DT_FILE}} for loading a selecting of node and edge ids
     that shall be avoided in the output network.
   - When importing networks from
-    [DlrNavteq](../Networks/Import/DlrNavteq.md) format, the
+    [DlrNavteq](../Networks/Import/DlrTdp.md) format, the
     new option **--construction-date YYYY-MM-DD** can now be used to interpret the readiness of roads
     under construction.
   - Networks exported to

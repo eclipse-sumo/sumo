@@ -16,7 +16,7 @@ may be visualized using [sumo-gui](sumo-gui.md) and [netedit](netedit.md).
 
 ## Features
 
-- Imports OSM, VISUM, dlr-navteq, XML, ArcView shape files
+- Imports OSM, VISUM, dlr-tdp, XML, ArcView shape files
 - per-type import settings
 - projections using a given proj.4-definition or via a matching
   network
@@ -75,8 +75,8 @@ you can import them via `polyconvert --shapefile /vsizip/myshapes.zip/arcview` (
 | Option | Description |
 |--------|-------------|
 | **-n** {{DT_FILE}}<br> **--net-file** {{DT_FILE}} | Loads SUMO-network FILE as reference to offset and projection |
-| **--dlr-navteq-poly-files** {{DT_FILE}} | Reads polygons from FILE assuming they're coded in DLR-Navteq (Elmar)-format |
-| **--dlr-navteq-poi-files** {{DT_FILE}} | Reads pois from FILE assuming they're coded in DLR-Navteq (Elmar)-format |
+| **--dlr-tdp-poly-files** {{DT_FILE}} | Reads polygons from FILE assuming they're coded in DLR-TDP (Elmar) format |
+| **--dlr-tdp-poi-files** {{DT_FILE}} | Reads pois from FILE assuming they're coded in DLR-TDP (Elmar) format |
 | **--visum-files** {{DT_FILE}} | Reads polygons from FILE assuming it's a Visum-net |
 | **--visum.language-file** {{DT_FILE}} | Load language mappings from FILE |
 | **--xml-files** {{DT_FILE}} | Reads pois and shapes from FILE assuming they're coded in XML |

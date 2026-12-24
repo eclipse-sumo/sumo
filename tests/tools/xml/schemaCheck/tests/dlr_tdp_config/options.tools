@@ -1,0 +1,1 @@
+. input_config.xml tools/build_config/schemaCheck.py

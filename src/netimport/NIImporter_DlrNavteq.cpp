@@ -63,18 +63,18 @@ bool NIImporter_DlrNavteq::keepLength = false;
 void
 NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     // check whether the option is set (properly)
-    if (!oc.isSet("dlr-navteq-prefix")) {
+    if (!oc.isSet("dlr-tdp-prefix")) {
         return;
     }
     time_t csTime;
     time(&csTime);
-    keepLength = oc.getBool("dlr-navteq.keep-length");
+    keepLength = oc.getBool("dlr-tdp.keep-length");
     // parse file(s)
     LineReader lr;
     // load nodes
     std::map<std::string, PositionVector> myGeoms;
     PROGRESS_BEGIN_MESSAGE(TL("Loading nodes"));
-    std::string file = oc.getString("dlr-navteq-prefix") + "_nodes_unsplitted.txt";
+    std::string file = oc.getString("dlr-tdp-prefix") + "_nodes_unsplitted.txt";
     NodesHandler handler1(nb.getNodeCont(), file, myGeoms);
     if (!lr.setFile(file)) {
         throw ProcessError(TLF("The file '%' could not be opened.", file));
@@ -85,7 +85,7 @@ NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     // load street names if given and wished
     std::map<std::string, std::string> streetNames; // nameID : name
     if (oc.getBool("output.street-names")) {
-        file = oc.getString("dlr-navteq-prefix") + "_names.txt";
+        file = oc.getString("dlr-tdp-prefix") + "_names.txt";
         if (lr.setFile(file)) {
             PROGRESS_BEGIN_MESSAGE(TL("Loading street names"));
             NamesHandler handler4(file, streetNames);
@@ -98,7 +98,7 @@ NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
 
     // load edges
     PROGRESS_BEGIN_MESSAGE(TL("Loading edges"));
-    file = oc.getString("dlr-navteq-prefix") + "_links_unsplitted.txt";
+    file = oc.getString("dlr-tdp-prefix") + "_links_unsplitted.txt";
     // parse the file
     EdgesHandler handler2(nb.getNodeCont(), nb.getEdgeCont(), nb.getTypeCont(), file, myGeoms, streetNames);
     if (!lr.setFile(file)) {
@@ -109,7 +109,7 @@ NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     PROGRESS_DONE_MESSAGE();
 
     // load traffic lights if given
-    file = oc.getString("dlr-navteq-prefix") + "_traffic_signals.txt";
+    file = oc.getString("dlr-tdp-prefix") + "_traffic_signals.txt";
     if (lr.setFile(file)) {
         PROGRESS_BEGIN_MESSAGE(TL("Loading traffic lights"));
         TrafficlightsHandler handler3(nb.getNodeCont(), nb.getTLLogicCont(), nb.getEdgeCont(), file);
@@ -118,7 +118,7 @@ NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // load prohibited manoeuvres if given
-    file = oc.getString("dlr-navteq-prefix") + "_prohibited_manoeuvres.txt";
+    file = oc.getString("dlr-tdp-prefix") + "_prohibited_manoeuvres.txt";
     if (lr.setFile(file)) {
         PROGRESS_BEGIN_MESSAGE(TL("Loading prohibited manoeuvres"));
         ProhibitionHandler handler6(nb.getEdgeCont(), file, csTime);
@@ -127,7 +127,7 @@ NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // load connected lanes if given
-    file = oc.getString("dlr-navteq-prefix") + "_connected_lanes.txt";
+    file = oc.getString("dlr-tdp-prefix") + "_connected_lanes.txt";
     if (lr.setFile(file)) {
         PROGRESS_BEGIN_MESSAGE(TL("Loading connected lanes"));
         ConnectedLanesHandler handler7(nb.getEdgeCont());
@@ -136,7 +136,7 @@ NIImporter_DlrNavteq::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     }
 
     // load time restrictions if given
-    file = oc.getString("dlr-navteq-prefix") + "_links_timerestrictions.txt";
+    file = oc.getString("dlr-tdp-prefix") + "_links_timerestrictions.txt";
     if (lr.setFile(file)) {
         PROGRESS_BEGIN_MESSAGE(TL("Loading time restrictions"));
         if (!oc.isDefault("construction-date")) {
@@ -397,7 +397,7 @@ NIImporter_DlrNavteq::EdgesHandler::report(const std::string& result) {
     } else {
         // add vehicle type information to the edge
         const SVCPermissions allPermissions = myTypeCont.getEdgeTypePermissions("");
-        const SVCPermissions defaultPermissions = OptionsCont::getOptions().getBool("dlr-navteq.tolerant-permissions") ? allPermissions : 0;
+        const SVCPermissions defaultPermissions = OptionsCont::getOptions().getBool("dlr-tdp.tolerant-permissions") ? allPermissions : 0;
         if (myVersion < 6.0) {
             NINavTeqHelper::addVehicleClasses(*e, getColumn(st, VEHICLE_TYPE), allPermissions, defaultPermissions);
         } else {

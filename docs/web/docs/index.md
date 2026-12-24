@@ -44,7 +44,7 @@ This Documentation is continuously updated and always refers to the latest devel
     - [from OpenDRIVE](Networks/Import/OpenDRIVE.md)
     - [from MATsim](Networks/Import/MATsim.md)
     - [from ArcView (shapefiles)](Networks/Import/ArcView.md)
-    - [from DlrNavTeq](Networks/Import/DlrNavteq.md)
+    - [from DLR-TDP](Networks/Import/DlrTdp.md)
     - [from Robocup Simulation League](Networks/Import/RoboCup.md)
   - [Importing SUMO networks and Patching](Networks/Import/SUMO_Road_Networks.md)
   - [Building networks for motorway simulation](Simulation/Motorways.md#building_a_network_for_motorway_simulation)

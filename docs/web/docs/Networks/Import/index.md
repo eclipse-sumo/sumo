@@ -17,8 +17,7 @@ supported:
 - MATsim networks, see
   [Networks/Import/MATsim](../../Networks/Import/MATsim.md)
 - ArcView-data base files, see [Importing ArcView networks (shapefiles)](../../Networks/Import/ArcView.md)
-- Elmar Brockfelds unsplitted and splitted NavTeq-data, see
-  [Networks/Import/DlrNavteq](../../Networks/Import/DlrNavteq.md)
+- [DLR-TDP networks converted from Navteq GDF data](DlrTdp.md)
 - RoboCup Rescue League folders, see
   [Networks/Import/RoboCup](../../Networks/Import/RoboCup.md)
 

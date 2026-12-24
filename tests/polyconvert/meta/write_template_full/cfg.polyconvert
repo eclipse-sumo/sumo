@@ -16,8 +16,8 @@
 
     <input>
         <net-file value="" synonymes="n net" type="FILE" help="Loads SUMO-network FILE as reference to offset and projection"/>
-        <dlr-navteq-poly-files value="" type="FILE" help="Reads polygons from FILE assuming they&apos;re coded in DLR-Navteq (Elmar)-format"/>
-        <dlr-navteq-poi-files value="" type="FILE" help="Reads pois from FILE assuming they&apos;re coded in DLR-Navteq (Elmar)-format"/>
+        <dlr-tdp-poly-files value="" synonymes="dlr-navteq-poly-files" type="FILE" help="Reads polygons from FILE assuming they&apos;re coded in DLR-TDP (Elmar) format"/>
+        <dlr-tdp-poi-files value="" synonymes="dlr-navteq-poi-files" type="FILE" help="Reads pois from FILE assuming they&apos;re coded in DLR-TDP (Elmar) format"/>
         <visum-files value="" synonymes="visum" type="FILE" help="Reads polygons from FILE assuming it&apos;s a Visum-net"/>
         <visum.language-file value="" type="FILE" help="Load language mappings from FILE"/>
         <xml-files value="" synonymes="xml" type="FILE" help="Reads pois and shapes from FILE assuming they&apos;re coded in XML"/>
