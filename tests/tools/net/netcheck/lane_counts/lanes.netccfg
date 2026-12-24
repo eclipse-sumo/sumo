@@ -1,0 +1,14 @@
+<configuration>
+    <input>
+        <node-files value="lanes.nod.xml"/>
+        <edge-files value="lanes.edg.xml"/>
+        <connection-files value="lanes.con.xml"/>
+    </input>
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+</configuration>
