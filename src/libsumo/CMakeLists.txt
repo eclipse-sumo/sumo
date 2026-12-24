@@ -115,7 +115,7 @@ if (FOX_FOUND)
         OUTPUT_NAME libsumoguistatic${BINARY_SUFFIX}
         OUTPUT_NAME_DEBUG libsumoguistatic${BINARY_SUFFIX}D)
     target_compile_definitions(libsumoguistatic PUBLIC HAVE_LIBSUMOGUI)
-    target_link_libraries(libsumoguistatic PUBLIC gui guinetload guisim mesogui utils_tests utils_gui_shortcuts
+    target_link_libraries(libsumoguistatic PUBLIC gui utils_tests utils_gui_shortcuts
                           traciserver netload microsim mesosim utils_sysframe)
     if ((GNU_COMPILER OR CLANG_COMPILER) AND NOT APPLE)
         set(sumo_gui_exe_libs -Wl,--whole-archive libsumoguistatic -Wl,--no-whole-archive PARENT_SCOPE)
@@ -127,7 +127,7 @@ if (FOX_FOUND)
     add_library(libsumocpp SHARED ${libsumostatic_STAT_SRCS} GUI.cpp GUI.h)
     target_compile_definitions(libsumocpp PUBLIC HAVE_LIBSUMOGUI)
     set(sumo_main_lib libsumoguistatic)
-    set(sumo_cpp_deps gui guinetload guisim mesogui utils_tests utils_gui_shortcuts traciserver netload microsim mesosim utils_sysframe)
+    set(sumo_cpp_deps gui utils_tests utils_gui_shortcuts traciserver netload microsim mesosim utils_sysframe)
 else ()
     add_library(libsumocpp SHARED ${libsumostatic_STAT_SRCS})
     set(sumo_main_lib libsumostatic)
