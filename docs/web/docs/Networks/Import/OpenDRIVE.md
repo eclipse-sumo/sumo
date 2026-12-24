@@ -124,8 +124,7 @@ as given by the OpenDRIVE `<controller>` items. **This can generate invalid SUMO
 
 ## Referencing original IDs
 
-When using the option **--output.original-names**, each lane will receive a `<param origID="EDGE_ID LANE_INDEX"/>` which can be used with
-the [TraCI function moveToVTD](../../TraCI/Change_Vehicle_State.md).
+When using the option **--output.original-names**, each lane receives `<param key="origId" value="ROAD_ID_LANE_ID"/>` for matching with the [TraCI function moveToXY](../../TraCI/Change_Vehicle_State.md). Each imported road edge also receives `<param key="origId" value="ROAD_ID"/>` and `<param key="origLaneSection" value="SECTION_INDEX"/>`, which record the original OpenDRIVE road ID and the 0-based `<laneSection>` index across edges split for variable lane widths, speed or access changes, or loops. Both edge and lane parameters can be queried through TraCI and `sumolib`.
 
 Furthermore, when exporting to OpenDrive with option **--opendrive-output** and using option **--output.original-names**,
 each `<road>`-element will get an additional element which references the
