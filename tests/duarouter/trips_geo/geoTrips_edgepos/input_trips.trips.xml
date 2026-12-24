@@ -1,0 +1,18 @@
+<routes>
+    <vType id="typeDefaults" departPos="50" arrivalPos="70"/>
+    <trip id="mid" depart="0" fromXY="100,-4.95" toXY="2200,-4.95"/>
+    <trip id="scaled" depart="0" fromXY="501.65,253" toXY="1000,506.15"/>
+    <trip id="explicit" depart="0" fromXY="100,-4.95" toXY="2200,-4.95" departPos="10" arrivalPos="max"/>
+    <trip id="typeDefaults" type="typeDefaults" depart="0" fromXY="100,-4.95" toXY="2200,-4.95"/>
+    <trip id="edges" depart="0" from="beg" to="rend"/>
+    <trip id="stopAtOrigin" depart="0" fromXY="100,-4.95" toXY="2200,-4.95">
+        <stop x="100" y="-4.95" duration="10"/>
+    </trip>
+    <trip id="stopAtDestination" depart="0" fromXY="100,-4.95" toXY="1000,-1.65">
+        <stop x="1000" y="-1.65" duration="10"/>
+    </trip>
+    <trip id="stopAtEdgeStart" depart="0" fromXY="100,-4.95" toXY="504,-1.65">
+        <stop x="504" y="-1.65" duration="10"/>
+    </trip>
+    <flow id="flow" begin="0" end="20" period="10" fromXY="300,-4.95" toXY="2400,-4.95"/>
+</routes>
