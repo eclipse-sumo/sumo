@@ -1096,7 +1096,8 @@ MSVehicle::hasValidRouteStart(std::string& msg) {
                 || (myParameter->departLaneProcedure == DepartLaneDefinition::DEFAULT && MSEdge::getDefaultDepartLaneDefinition() == DepartLaneDefinition::GIVEN)) {
             if ((*myCurrEdge)->getDepartLane(*this) == nullptr) {
                 msg = "Invalid departLane definition for vehicle '" + getID() + "'.";
-                if (myParameter->departLane >= (int)(*myCurrEdge)->getLanes().size()) {
+                const int departLane = myParameter->departLaneProcedure == DepartLaneDefinition::GIVEN ? myParameter->departLane : MSEdge::getDefaultDepartLane();
+                if (departLane >= (int)(*myCurrEdge)->getLanes().size()) {
                     myRouteValidity |= ROUTE_START_INVALID_LANE;
                 } else {
                     myRouteValidity |= ROUTE_START_INVALID_PERMISSIONS;

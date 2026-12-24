@@ -166,6 +166,7 @@ routes:
   the lanes. If you want the old behavior where a vehicle simply
   stopped at the end of the current edge and was possibly "teleported"
   to the next edge after a waiting time, use the Option **--ignore-route-errors**.
+  To discard vehicles with invalid routes, use the Option **--ignore-route-errors.discard**.
 - Routes have to contain at least one edge.
 - The route file has to be sorted by starting times. In fact this is
   only relevant, when you define a lot of routes or have large gaps

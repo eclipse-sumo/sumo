@@ -67,8 +67,10 @@ public:
      * @param[in] maxDepartDelay Vehicles waiting for insertion longer than this time are deleted (-1: no deletion)
      * @param[in] checkEdgesOnce Whether an edge on which a vehicle could not depart should be ignored in the same step
      * @param[in] maxVehicleNumber The maximum number of vehicles that should not be exceeded
+     * @param[in] maxDepartDelayInvalid Vehicles that are not permitted on their departure edge or lane for this time are deleted
      */
-    MSInsertionControl(MSVehicleControl& vc, SUMOTime maxDepartDelay, bool checkEdgesOnce, int maxVehicleNumber, SUMOTime randomDepartOffset);
+    MSInsertionControl(MSVehicleControl& vc, SUMOTime maxDepartDelay, bool checkEdgesOnce, int maxVehicleNumber, SUMOTime randomDepartOffset,
+                       SUMOTime maxDepartDelayInvalid);
 
 
     /// @brief Destructor.
@@ -150,6 +152,15 @@ public:
      * @param[in] time The current simulation time
      */
     void determineCandidates(SUMOTime time);
+
+    /** @brief Checks whether the vehicle must wait for the permission to use its departure edge or lane
+     *
+     * The result is always false unless option max-depart-delay.invalid is active
+     *
+     * @param[in] veh The vehicle to check
+     * @param[out] msg Description why the vehicle is not permitted
+     */
+    bool lacksPermission(SUMOVehicle& veh, std::string& msg) const;
 
     /// @brief return the number of pending emits for the given lane
     int getPendingEmits(const MSLane* lane);
@@ -280,6 +291,9 @@ private:
 
     /// @brief The maximum random offset to be added to vehicles departure times (non-negative)
     SUMOTime myMaxRandomDepartOffset;
+
+    /// @brief The maximum waiting time for vehicles that are not permitted on their departure edge or lane (non-negative)
+    SUMOTime myMaxDepartDelayInvalid;
 
 private:
     /// @brief Invalidated copy constructor.

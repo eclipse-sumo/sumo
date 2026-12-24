@@ -118,6 +118,17 @@ For specialized use cases the following tips may help to achieve even more inser
   Setting this may cause delayed insertion
 - **--max-depart-delay** {{DT_TIME}}: removes vehicles from the insertion queue after a set amount of
   time
+- **--max-depart-delay.invalid** {{DT_TIME}}: keeps vehicles that are not permitted on their departure edge or lane
+  (e.g. due to a [closed edge](Rerouter.md#departure_on_a_closed_edge)) in the insertion queue until the permissions change
+  and discards them with a warning after a set amount of time. By default, such vehicles raise an error or are discarded
+  immediately if option **--ignore-route-errors** is set. This is also the case for vehicles which are inserted by
+  [calibrators](Calibrator.md) because the option does not apply to them.
+  Trips that start at a TAZ without a permitted departure edge do not wait either. They are treated like vehicles without a
+  valid route.
+- **--ignore-route-errors.discard** {{DT_BOOL}}: discards vehicles with a warning if they have no valid route on insertion
+  (e.g. because the route is disconnected) or if they are not permitted on their departure edge or lane.
+  Option **--max-depart-delay.invalid** is ignored in this case. Adding such a vehicle with
+  [traci.vehicle.add](../TraCI/Change_Vehicle_State.md#add_alias_addfull_0x85) fails immediately regardless of both options.
 - **--eager-insert** {{DT_BOOL}}: tries to insert all vehicles that are insertion-delayed on each
   edge. By default, insertion on an edge stops after the first failure
   in each time step

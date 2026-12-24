@@ -29,6 +29,7 @@
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSGlobals.h>
+#include <microsim/MSInsertionControl.h>
 #include <microsim/MSVehicleControl.h>
 #include <mesosim/MEVehicle.h>
 #include <utils/options/OptionsCont.h>
@@ -279,7 +280,8 @@ MSDevice_Routing::rebuildRerouteCommand(SUMOTime start) {
 
 SUMOTime
 MSDevice_Routing::preInsertionReroute(const SUMOTime currentTime) {
-    if (mySkipRouting == currentTime) {
+    std::string msg;
+    if (mySkipRouting == currentTime || MSNet::getInstance()->getInsertionControl().lacksPermission(myHolder, msg)) {
         return DELTA_T;
     }
     if (myPreInsertionPeriod == 0) {
@@ -296,7 +298,6 @@ MSDevice_Routing::preInsertionReroute(const SUMOTime currentTime) {
         }
     }
     try {
-        std::string msg;
         if (myHolder.hasValidRouteStart(msg)) {
             reroute(currentTime, true);
         }
