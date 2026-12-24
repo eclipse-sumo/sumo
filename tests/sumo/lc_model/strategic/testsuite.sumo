@@ -15,3 +15,6 @@ insertion
 
 # see #18034
 connection_disallowed
+
+# A long turn-only lane should stay clear of through vehicles.
+long_turn_lane
