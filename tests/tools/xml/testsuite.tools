@@ -12,3 +12,5 @@ changeAttribute
 
 # Test for removing elements from file
 filterElements
+
+protobuf2xml_template
