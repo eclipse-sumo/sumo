@@ -18,6 +18,8 @@ cross3ltl_siggrpphase
 
 # Test error with the cross3ltl network
 cross3ltl_no_key
+unknown_signal
+undefined_link_after_valid_program
 
 # test input with additional signal states
 extra_states
