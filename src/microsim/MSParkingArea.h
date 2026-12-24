@@ -224,6 +224,9 @@ public:
     /// @brief Returns the last free position on this stop
     double getLastFreePos(const SUMOVehicle& forVehicle, double brakePos = 0) const override;
 
+    /// @brief Return the furthest unoccupied lot at or before the given position, or -1.
+    double getLastFreePosBefore(double pos) const;
+
     /** @brief Returns the last free position on this stop including
      * reservations from the current lane and time step
      *
