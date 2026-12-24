@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<additional>
+    <entryExitDetector id="tt_interior" freq="900" file="time_out.xml">
+        <detEntry lane="1_0" pos="10.00177692528217"/>
+        <detEntry lane="1_1" pos="10.000196329536184"/>
+        <detExit lane="3_0" pos="16.0"/>
+    </entryExitDetector>
+    <entryExitDetector id="tt_clamped" freq="900" file="time_out.xml">
+        <detEntry lane="1_0" pos="40.00"/>
+        <detEntry lane="1_1" pos="40.00"/>
+        <detExit lane="2_0" pos="40.00"/>
+        <detExit lane="2_1" pos="40.00"/>
+    </entryExitDetector>
+    <entryExitDetector id="tt_unimported" freq="900" file="time_out.xml"/>
+</additional>

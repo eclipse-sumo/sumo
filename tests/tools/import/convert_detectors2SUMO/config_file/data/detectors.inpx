@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<network version="100">
+    <links>
+        <link no="1">
+            <geometry>
+                <points3D>
+                    <point3D x="-100.0" y="-50.0" z="0.0"/>
+                    <point3D x="-75.0" y="-49.0" z="0.0"/>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+        <link no="2">
+            <geometry>
+                <points3D>
+                    <point3D x="-50.0" y="-50.0" z="0.0"/>
+                    <point3D x="0.0" y="-50.0" z="0.0"/>
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50"/>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+        <link no="10001">
+            <fromLinkEndPt lane="1 1" pos="50.0"/>
+            <toLinkEndPt lane="2 1" pos="0.0"/>
+            <lanes>
+                <lane width="3.50"/>
+            </lanes>
+        </link>
+    </links>
+    <dataCollectionPoints>
+        <dataCollectionPoint no="10" name="main" lane="1 1" pos="15.0"/>
+    </dataCollectionPoints>
+    <vehicleTravelTimeMeasurements>
+        <vehicleTravelTimeMeasurement no="tt_main">
+            <start link="1" pos="10.0"/>
+            <end link="2" pos="25.0"/>
+        </vehicleTravelTimeMeasurement>
+    </vehicleTravelTimeMeasurements>
+</network>

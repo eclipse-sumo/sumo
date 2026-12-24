@@ -1,0 +1,8 @@
+# Convert VISSIM dataCollectionPoint elements across lanes and polyline segments
+induction_loops
+
+# Convert VISSIM vehicleTravelTimeMeasurement elements with interior, clamped, and unimported links
+travel_time
+
+# Load XML tool configuration converting both induction loops and travel-time detectors
+config_file

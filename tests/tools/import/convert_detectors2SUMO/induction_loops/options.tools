@@ -1,0 +1,1 @@
+-V data/detectors.inpx -S input_net.net.xml -o out tools/import/vissim/convert_detectors2SUMO.py
