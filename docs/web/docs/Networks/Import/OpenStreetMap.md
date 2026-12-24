@@ -321,6 +321,7 @@ By default, only junctions where all incoming arms have an upstream signal (with
 It may be helpful to set option **--tls.guess-signals.slack {{DT_INT}}** to permit {{DT_INT}} number of incoming arms to be without signal (i.e. from service roads)
 To identify the guessed signals in a network they all start with the prefix *GS_*
 before the node id.
+When an intersection is already controlled, upstream signal nodes within range of **--tls.guess-signals.dist** {{DT_FLOAT}} are also absorbed into the intersection controller.
 
 To cover the cases where this heuristic fails, the options below may be
 used to computed a joint tls plan for multiple nodes.
