@@ -39,11 +39,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <type id="driving" priority="1" speed="13.89" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" width="3.65"/>
 
     <edge id=":1_0" function="internal">
-        <lane id=":1_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.51" length="9.03" width="3.20" shape="4.80,42.80 5.15,45.25 6.20,47.00 7.95,48.05 10.40,48.40"/>
+        <lane id=":1_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.53" length="9.09" width="3.20" shape="4.80,42.80 5.13,45.31 6.15,47.05 7.89,48.07 10.40,48.40"/>
     </edge>
     <edge id=":1_1" function="internal">
-        <lane id=":1_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="11.49" width="3.20" shape="4.80,42.80 4.30,46.30 3.20,48.71 2.10,50.96 1.60,54.00"/>
-        <lane id=":1_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="11.49" width="3.20" shape="1.60,42.80 1.60,54.00"/>
+        <lane id=":1_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="11.47" width="3.20" shape="4.80,42.80 4.30,45.94 3.20,48.40 2.10,50.86 1.60,54.00"/>
+        <lane id=":1_1_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="11.47" width="3.20" shape="1.60,42.80 1.60,54.00"/>
     </edge>
 
     <edge id="-40" from="1" to="40.end" priority="1" type="driving" shape="10.40,50.00 50.00,50.00">
