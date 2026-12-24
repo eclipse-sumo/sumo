@@ -62,3 +62,6 @@ serialization
 
 # A vehicle converted to a flow keeps its flow subscription after arrival.
 active_flow_subscription
+
+# A vehicle converted to a flow stays usable after the vehicle is deleted.
+flow_from_vehicle

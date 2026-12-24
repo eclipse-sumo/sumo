@@ -1,0 +1,8 @@
+ Retrying in 1 seconds
+flow 'modified' inserted 4 vehicles
+  type 'DEFAULT_VEHTYPE' departPos 5
+flow 'typed' inserted 3 vehicles
+  type 't0' departPos 50
+  type 't1' departPos 100
+flow 'dotted.id' inserted 3 vehicles
+flow 'distributed' inserted 2 vehicles
