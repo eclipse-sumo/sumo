@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-24T20:06:11.840421+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <save-state.times value="50"/>
+        <save-state.files value="state.xml"/>
+        <save-state.transportables value="true"/>
+    </output>
+
+    <time>
+        <end value="200"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="micro" version="v1_29_0+0853-8cea183e440" time="50.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="!v" state="0" edges="beg middle end"/>
+    <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.06" decel="4.50"/>
+    <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
+    <vType id="DEFAULT_VEHTYPE" personCapacity="6"/>
+    <vehicle id="v" depart="0.00" route="!v" distance="207.00 0" speedFactor="1.0600" state="0 0 2 5.10 0 9.06 36000 1 -13001 1 9223372036854774807 9223372036854774807 9223372036854774807" pos="49.99 44.99 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <stop lane="middle_0" endPos="50.00" expected="a b" started="13.00" ended="14.00"/>
+        <stop lane="end_0" endPos="50.00" expected="*2" started="36.00"/>
+        <device id="person_v" state="1 0 0"/>
+    </vehicle>
+    <transportables type="person" state="2 4 0 2 0 0 0 0 0">
+        <person id="a" type="DEFAULT_PEDTYPE" depart="5.00" departPos="50.00" speedFactor="0.9383" state="8 1 5000 5357 -1 1 14000 v 51.8273">
+            <ride from="middle" to="end" arrivalPos="90.00" lines="v" routeLength="51.83" vehicle="v" started="14.00" ended="-1"/>
+        </person>
+        <person id="b" type="DEFAULT_PEDTYPE" depart="5.00" departPos="50.00" speedFactor="1.0104" state="8 1 5000 5357 -1 1 14000 v 51.8273">
+            <ride from="middle" to="end" arrivalPos="90.00" lines="v" routeLength="51.83" vehicle="v" started="14.00" ended="-1"/>
+        </person>
+        <person id="c" type="DEFAULT_PEDTYPE" depart="100.00" departPos="50.00" speedFactor="1.0827" state="8 0 -1">
+            <ride from="end" to="end" arrivalPos="90.00" lines="v"/>
+        </person>
+        <person id="d" type="DEFAULT_PEDTYPE" depart="150.00" departPos="50.00" speedFactor="1.0303" state="8 0 -1">
+            <ride from="end" to="end" arrivalPos="90.00" lines="v"/>
+        </person>
+    </transportables>
+    <vehicleTransfer id="v" depart="-1" parking="end_0"/>
+</snapshot>

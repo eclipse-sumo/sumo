@@ -114,6 +114,9 @@ save_stopped_until
 # like save_stopped but the input already containts started/ended information
 save_stopped_started_ended
 
+# persons already on board must not count for expected="*<NUMBER>" after loading
+stops_expected_wildcard
+
 # save stops in named routes
 named_route_stops
 
