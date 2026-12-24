@@ -6,3 +6,6 @@
 
 # parallel internal lane sections shifted at the same time
 shifted
+
+# multiple lanes from the same incoming road targeting the same outgoing lane (refs #16586)
+same_target_lane
