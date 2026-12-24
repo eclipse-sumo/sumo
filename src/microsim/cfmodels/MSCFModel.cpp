@@ -1013,8 +1013,16 @@ MSCFModel::maximumSafeFollowSpeed(double gap, double egoSpeed, double predSpeed,
 #endif
             // Don't be riskier than the usual method (myDecel <= safeDecel may occur, because a headway>0 is used above)
             safeDecel = MAX2(safeDecel, myDecel);
-            // don't brake harder than originally planned (possible due to euler/ballistic mismatch)
+            // Don't brake harder than originally planned unless the ballistic trajectories require it.
             safeDecel = MIN2(safeDecel, origSafeDecel);
+            const double closingSpeed = egoSpeed - predSpeed;
+            if (!MSGlobals::gSemiImplicitEulerUpdate && gap > 0 && closingSpeed > 0
+                    && predSpeed * closingSpeed > 2 * gap * predMaxDecel) {
+                // When both vehicles are still moving at the minimum gap, the relative
+                // stopping distance is closingSpeed^2 / (2 * (safeDecel - predMaxDecel)).
+                const double closingDecel = predMaxDecel + closingSpeed * closingSpeed / (2 * gap);
+                safeDecel = MAX2(safeDecel, MIN2(closingDecel, myEmergencyDecel));
+            }
             x = egoSpeed - ACCEL2SPEED(safeDecel);
             if (MSGlobals::gSemiImplicitEulerUpdate) {
                 x = MAX2(x, 0.);
