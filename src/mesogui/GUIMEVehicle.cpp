@@ -308,8 +308,16 @@ GUIMEVehicle::getCenteringBoundary() const {
     // The simulation can move this vehicle while the edge lock is being acquired.
     if (getSegment() == segment && laneIndex < edge.getNumLanes()) {
         const MSLane* const lane = edge.getLanes()[laneIndex];
-        const double pos = onSegment ? getPositionOnLane() : 0.;
-        const double lateralOffset = onSegment && queueIndex != MESegment::PARKING_QUEUE ? getMesoPositionOverlap() * 0.5 : 0.;
+        double pos = onSegment ? getPositionOnLane() : 0.;
+        double lateralOffset = 0.;
+        if (onSegment && queueIndex != MESegment::PARKING_QUEUE) {
+            // vehicles are always drawn at the interpolated position (see GUIEdge::drawMesoVehicles)
+            segment->updateMesoPositions();
+            if (getMesoPosition() >= 0.) {
+                pos = getMesoPosition();
+            }
+            lateralOffset = getMesoPositionOverlap() * 0.5;
+        }
         b.add(lane->geometryPositionAtOffset(pos, lateralOffset));
         b.grow(getVehicleType().getLength());
     }
