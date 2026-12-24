@@ -19,5 +19,8 @@ loops
 # Testing maximum number of edges
 max_edges
 
+# Testing maximum route length
+max_route_length
+
 # Demand outside the routing time window or absent altogether
 time_window
