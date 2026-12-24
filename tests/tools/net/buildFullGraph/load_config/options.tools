@@ -1,0 +1,1 @@
+-c input.toolcfg tools/net/buildFullGraph.py

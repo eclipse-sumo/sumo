@@ -1,0 +1,6 @@
+<edges>
+    <edge id="e0" from="n0" to="n1" numLanes="1" speed="13.89" allow="aircraft"/>
+    <edge id="e1" from="n1" to="n2" numLanes="1" speed="13.89" allow="aircraft"/>
+    <edge id="e2" from="n3" to="n4" numLanes="1" speed="13.89" allow="aircraft"/>
+    <edge id="r0" from="n5" to="n6" numLanes="1" speed="27.78" allow="rail"/>
+</edges>

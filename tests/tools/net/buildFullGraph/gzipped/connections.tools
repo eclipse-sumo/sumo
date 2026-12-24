@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07 03:10:55.041165 by Eclipse SUMO buildFullGraph.py v1_29_0+0074-6ecfa7b9691c
+<configuration>
+    <net value="input_net.net.xml.gz"/>
+    <output-file value="out.net.xml"/>
+    <vclass value="rail"/>
+</configuration>
+-->
+
+<connections xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+</connections>

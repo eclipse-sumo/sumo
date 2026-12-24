@@ -1,0 +1,4 @@
+[collate_file]
+edges:input_net.patch.edg.xml
+connections:input_net.patch.con.xml
+net:patched.input_net.net.xml
