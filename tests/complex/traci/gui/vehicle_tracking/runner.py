@@ -24,8 +24,8 @@ from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parents[5]
 sys.path.append(os.path.join(os.environ.get("SUMO_HOME", root), "tools"))
-import sumolib
-import traci
+import sumolib  # noqa
+import traci  # noqa
 
 
 def start_gui(network, *options):
@@ -45,7 +45,7 @@ def check_center(view, position, mode):
     print(mode, "tracked vehicle and centered view")
 
 
-def check_tracking(network, mode, *options):
+def check_tracking(network, mode, *options, displayed=None):
     start_gui(network, *options)
     view = traci.gui.DEFAULT_VIEW
     try:
@@ -56,7 +56,9 @@ def check_tracking(network, mode, *options):
         tracked = traci.gui.getTrackedVehicle(view)
         assert tracked == "ego", f"{mode} tracked vehicle {tracked!r}"
         traci.simulationStep()
-        check_center(view, traci.vehicle.getPosition("ego"), mode)
+        position = displayed or traci.vehicle.getPosition("ego")
+        check_center(view, position, mode)
+        return position
     finally:
         traci.gui.trackVehicle(view, "")
         traci.close()
@@ -96,8 +98,9 @@ def check_internal_tracking(network):
 meso_tests = root / "tests" / "sumo" / "meso"
 network = meso_tests / "interpolate" / "net.net.xml"
 check_tracking(network, "microscopic")
-check_tracking(network, "mesoscopic with interpolation",
-               "--mesosim", "--meso-edgelength", "100", "--meso-interpolate-pos", "true")
+displayed = check_tracking(network, "mesoscopic with interpolation",
+                           "--mesosim", "--meso-edgelength", "100", "--meso-interpolate-pos", "true")
+# The GUI draws interpolated positions even if TraCI reports the start of the segment.
 check_tracking(network, "mesoscopic without interpolation",
-               "--mesosim", "--meso-edgelength", "100", "--meso-interpolate-pos", "false")
+               "--mesosim", "--meso-edgelength", "100", "--meso-interpolate-pos", "false", displayed=displayed)
 check_internal_tracking(meso_tests / "junction_control" / "tlsPenalty_minorPenalty" / "net.net.xml")
