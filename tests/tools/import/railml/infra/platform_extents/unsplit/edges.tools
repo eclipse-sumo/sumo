@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11 16:37:02.448825 by Eclipse SUMO railml_importInfrastructure.py v0.0.0
+<configuration>
+    <infile value="input.railml"/>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <bidi value="True"/>
+    <all-params value="True"/>
+    <no-speedchanges value="True"/>
+</configuration>
+-->
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="tr" from="begin" to="end" shape="1100,0 3500,0" type="None" routingType="4" distance="1100.0" length="2400.0">
+    </edge>
+    <edge id="-tr" from="end" to="begin" shape="3500,0 1100,0" type="None" routingType="0" distance="-3500.0" length="2400.0">
+    </edge>
+    <edge id="nearA" from="nearA.begin" to="nearA.end" allow="pedestrian" shape="1600,-3 1720,-3" name="Main &amp; West" length="120.0">
+    </edge>
+    <edge id="farA" from="farA.begin" to="farA.end" allow="pedestrian" shape="2600,-3 2675,-3" length="75.0">
+    </edge>
+    <edge id="upB" from="upB.begin" to="upB.end" allow="pedestrian" shape="2290,3 2375,3" length="85.0">
+        <param key="dir" value="up"/>
+    </edge>
+    <edge id="downB" from="downB.begin" to="downB.end" allow="pedestrian" shape="2270,3 2400,3" length="130.0">
+        <param key="dir" value="down"/>
+    </edge>
+</edges>

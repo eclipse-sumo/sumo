@@ -1679,6 +1679,49 @@ def resolveInheritedSpeeds(trackSpeeds, con2End, conRefs, endTerminalCon, switch
                     element.speed = formatSpeed(speed)
 
 
+def getPlatformExtents(track, startOffset):
+    extents = defaultdict(list)
+    if track.trackElements and track.trackElements[0].platformEdges:
+        for platform in track.trackElements[0].platformEdges[0].platformEdge or []:
+            if not platform.ocpRef:
+                continue
+            try:
+                pos = float(platform.pos) - startOffset
+                length = float(platform.length)
+            except (ValueError, TypeError):
+                continue
+            if not math.isfinite(pos) or not math.isfinite(length) or length <= 0:
+                continue
+            otherEnd = pos + (-length if platform.dir == "down" else length)
+            start = max(min(pos, otherEnd), 0)
+            end = min(max(pos, otherEnd), track.length)
+            if start < end:
+                extents[platform.ocpRef].append((start, end, platform))
+    return extents
+
+
+def getPlatformExtent(extents, pos, direction):
+    def distance(extent):
+        start, end, _ = extent
+        return max(start - pos, pos - end, 0), abs((start + end) / 2 - pos)
+
+    compatible = (extent for extent in extents if extent[2].dir in (None, "none", "both", direction))
+    return min(compatible, key=distance, default=None)
+
+
+def fitPlatformToSegment(start, end, splits, trackLength):
+    # A SUMO train stop uses one lane. Keep the part of the platform on the lane containing its midpoint.
+    center = (start + end) / 2
+    for split in splits:
+        if split < 0:
+            split += trackLength
+        if split <= center:
+            start = max(start, split)
+        else:
+            end = min(end, split)
+    return start, end
+
+
 def getStopPositions(options, track, direction, endPos):
     shift = options.stopLength
     if track.ocsElements and track.ocsElements[0].stopPosts and track.ocsElements[0].stopPosts[0].stopPost:
@@ -2163,14 +2206,13 @@ def main(options):
                 splits = [pos for pos, _, _, _ in splits]
                 # write trainStops
                 if track.trackTopology[0].crossSections and track.trackTopology[0].crossSections[0].crossSection:
-                    if splits and splits[0] != 0:
-                        splits = [0] + splits
+                    platforms = getPlatformExtents(track, startOffset)
                     for crossSection in track.trackTopology[0].crossSections[0].crossSection:
                         if crossSection.ocpRef in ocps:
                             ocpCode, ocpName, ocpType, parentOcp = ocps[crossSection.ocpRef]
                             if ocpType in STOP_OCPS or options.waypoints:
-                                endPos = float(crossSection.pos) - startOffset
-                                if isClosed(closures, startOffset, endPos, endPos):
+                                stopPos = float(crossSection.pos) - startOffset
+                                if isClosed(closures, startOffset, stopPos, stopPos):
                                     continue
                                 stationName = ocpCode
                                 if not stationName:
@@ -2193,33 +2235,52 @@ def main(options):
                                     if kilometrage is not None and crossSection.absPos is not None:
                                         params.append(('km', crossSection.absPos))
 
-                                trainStops = []
                                 stopSign = kilometrageSign
                                 if mileageChanges:
                                     # the kilometrage direction may change at a mileageChange
-                                    stopSign = mileageSigns[max(p for p in mileageSigns if p <= endPos + startOffset)]
-                                stopID = "%s@%s" % (track.id, crossSection.ocpRef)
-                                if writeUp:
-                                    stopPos = getStopPositions(options, track, "up", endPos)
-                                    trainStops.append((stopID, track.id, stopPos, stopSign))
-                                if writeDown:
-                                    stopPos = getStopPositions(options, track, "down", endPos)
-                                    trainStops.append(("-" + stopID, "-" + track.id, stopPos,
-                                                       -stopSign))
-                                # block posts get a different color than regular stops
+                                    stopSign = mileageSigns[max(p for p in mileageSigns if p <= stopPos + startOffset)]
+                                # Give non-stopping control points a different color.
                                 stopColor = ' color="orange"' if ocpType not in STOP_OCPS else ''
-                                for stopID, edge, endPos, kmSign in trainStops:
-                                    # kmDir: whether kilometrage increases or decreases when driving along the stop edge
-                                    # make a copy because these parametesr are added per direction
+                                extents = platforms.get(crossSection.ocpRef, ())
+                                for enabled, direction, prefix, kmSign in (
+                                        (writeUp, "up", "", stopSign),
+                                        (writeDown, "down", "-", -stopSign)):
+                                    if not enabled:
+                                        continue
+                                    extent = getPlatformExtent(extents, stopPos, direction)
                                     kmParams = list(params)
+                                    if extent is None:
+                                        endPos = getStopPositions(options, track, direction, stopPos)
+                                        startPos = max(0, endPos - options.stopLength)
+                                        endPos = min(endPos, length)
+                                    else:
+                                        startPos, endPos, platform = extent
+                                        if direction == "down":
+                                            startPos, endPos = length - endPos, length - startPos
+                                            splitOffsets = (endOffset - pos for pos in splits)
+                                        else:
+                                            splitOffsets = (pos - startOffset for pos in splits)
+                                        startPos, endPos = fitPlatformToSegment(
+                                            startPos, endPos, splitOffsets, length)
+                                        forwardStart, forwardEnd = (
+                                            (length - endPos, length - startPos) if direction == "down"
+                                            else (startPos, endPos))
+                                        if isClosed(closures, startOffset, forwardStart, forwardEnd):
+                                            continue
+                                        if options.allParams:
+                                            for key, value in (("platformName", platform.attr_name),
+                                                               ("platformSide", platform.side),
+                                                               ("platformHeight", platform.height)):
+                                                if value is not None:
+                                                    kmParams.append((key, value))
                                     if options.allParams and kilometrage is not None:
                                         kmParams.append(('kmDir', 'up' if kmSign > 0 else 'down'))
                                     paramsClose = ('>\n'
                                                    + ''.join([8 * ' ' + '<param key=%s value=%s/>\n' %
                                                              (quoteattr(k), quoteattr(str(v))) for k, v in kmParams])
                                                    + 4 * ' ' + '</trainStop')
-                                    startPos = max(0, endPos - options.stopLength)
-                                    endPos = min(endPos, length)
+                                    stopID = "%s%s@%s" % (prefix, track.id, crossSection.ocpRef)
+                                    edge = prefix + track.id
                                     fstp.write('    <trainStop id="%s" lane="%s_0" startPos="%.2f" endPos="%.2f"'
                                                ' name=%s friendlyPos="true"%s%s>\n'
                                                % (stopID, edge, startPos, endPos,

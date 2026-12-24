@@ -1,0 +1,4 @@
+[collate_file]
+nodes:out.nod.xml
+edges:out.edg.xml
+connections:out.con.xml
