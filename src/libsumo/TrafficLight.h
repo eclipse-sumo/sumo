@@ -70,6 +70,7 @@ public:
     static void setPhaseName(const std::string& tlsID, const std::string& name);
     static void setProgram(const std::string& tlsID, const std::string& programID);
     static void setPhaseDuration(const std::string& tlsID, const double phaseDuration);
+    static void setPhaseTotalDuration(const std::string& tlsID, int index, double duration);
     static void setProgramLogic(const std::string& tlsID, const libsumo::TraCILogic& logic);
 
     static void addConstraint(const std::string& tlsID, const std::string& tripId, const std::string& foeSignal, const std::string& foeId, const int type = 0, const int limit = 0);

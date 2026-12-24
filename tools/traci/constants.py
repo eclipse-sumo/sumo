@@ -904,6 +904,9 @@ TL_CONSTRAINT_ADD = 0x37
 #  retrieve duration spent in the current phase (get: traffic lights)
 TL_SPENT_DURATION = 0x38
 
+#  change the nominal duration of one program phase (set: traffic lights)
+TL_PHASE_TOTAL_DURATION = 0x39
+
 #  outgoing link number (get: lanes)
 LANE_LINK_NUMBER = 0x30
 

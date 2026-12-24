@@ -417,6 +417,16 @@ class TrafficLightDomain(Domain):
         """
         self._setCmd(tc.TL_PHASE_DURATION, tlsID, "d", phaseDuration)
 
+    def setPhaseTotalDuration(self, tlsID, index, duration):
+        """setPhaseTotalDuration(string, int, double) -> None
+
+        Change the nominal duration in seconds of the indexed phase of the active
+        program. The next visit to a fixed-duration phase uses the new duration.
+        The pending switch keeps its scheduled time. Actuated phases with
+        separate minimum and maximum durations keep those limits.
+        """
+        self._setCmd(tc.TL_PHASE_TOTAL_DURATION, tlsID, "tid", 2, index, duration)
+
     @alias_param("logic", "tls")
     def setProgramLogic(self, tlsID, logic):
         """setProgramLogic(string, Logic) -> None
