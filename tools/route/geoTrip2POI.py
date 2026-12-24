@@ -65,7 +65,7 @@ def main(args):
         max(departLocs.values()),
         max(arrivalLocs.values()))
 
-    with open(options.outfile, 'w') as outf:
+    with sumolib.openz(options.outfile, 'w') as outf:
         sumolib.writeXMLHeader(outf, root="additional", options=options)
         for comment, counts, rgb in (
                 ('departures', departLocs, (1, 0, 0)),

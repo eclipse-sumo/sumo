@@ -19,6 +19,7 @@ findAllRoutes
 # test generating edge selections from a route file
 route2sel
 geoTrip2POI
+geoTrip2POI_gzip
 
 # sort routes and flows
 sort
