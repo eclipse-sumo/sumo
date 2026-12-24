@@ -45,6 +45,8 @@
 // static member definitions
 // ===========================================================================
 SUMOTime MSQueueExport::myIntervalStart = SUMOTime_MIN;
+SUMOTime MSQueueExport::myFirstPeakSample = SUMOTime_MIN;
+MSQueueExport::PeakSamples MSQueueExport::myPeakSamples;
 std::map<const MSEdge*, std::vector<std::pair<double, double> > > MSQueueExport::myEdgeSamples;
 
 
@@ -61,13 +63,22 @@ MSQueueExport::write(OutputDevice& of, SUMOTime timestep) {
     }
     const double threshold = oc.getFloat("queue-output.speed-threshold");
     const SUMOTime aggregation = string2time(oc.getString("queue-output.aggregation"));
-    if (aggregation > 0) {
-        const SUMOTime intervalStart = begin + ((timestep - begin) / aggregation) * aggregation;
-        if (myIntervalStart != SUMOTime_MIN && intervalStart != myIntervalStart) {
-            writeInterval(of, myIntervalStart, myIntervalStart + aggregation);
+    const SUMOTime peakPeriod = string2time(oc.getString("queue-output.max-period"));
+    const SUMOTime interval = MAX2(aggregation, peakPeriod);
+    if (interval > 0) {
+        const SUMOTime start = begin + ((timestep - begin) / interval) * interval;
+        if (start != myIntervalStart) {
+            if (myFirstPeakSample != SUMOTime_MIN) {
+                writePeaks(of);
+            } else if (myIntervalStart != SUMOTime_MIN) {
+                writeInterval(of, myIntervalStart, myIntervalStart + interval);
+            }
+            myIntervalStart = start;
+            if (peakPeriod > 0) {
+                myFirstPeakSample = timestep;
+            }
         }
-        myIntervalStart = intervalStart;
-        writeEdge(nullptr, threshold, [] {});
+        writeEdge(peakPeriod > 0 ? &of : nullptr, threshold, [] {});
         return;
     }
     // The timestep block is opened lazily so that with --queue-output.skip-empty
@@ -95,7 +106,9 @@ MSQueueExport::write(OutputDevice& of, SUMOTime timestep) {
 void
 MSQueueExport::finish(OutputDevice& of, SUMOTime timestep) {
     const SUMOTime aggregation = string2time(OptionsCont::getOptions().getString("queue-output.aggregation"));
-    if (aggregation > 0 && myIntervalStart != SUMOTime_MIN) {
+    if (myFirstPeakSample != SUMOTime_MIN) {
+        writePeaks(of);
+    } else if (aggregation > 0 && myIntervalStart != SUMOTime_MIN) {
         writeInterval(of, myIntervalStart, MIN2(myIntervalStart + aggregation, timestep));
     }
     myIntervalStart = SUMOTime_MIN;
@@ -160,9 +173,7 @@ MSQueueExport::writeLane(OutputDevice* of, const MSLane& lane, double threshold,
     //Output
     if (of != nullptr) {
         if (queueing_length > 1 || queueing_length2 > 1) {
-            ensureOpen();
-            of->openTag("lane").writeAttr("id", lane.getID()).writeAttr("queueing_time", queueing_time).writeAttr("queueing_length", queueing_length);
-            of->writeAttr("queueing_length_experimental", queueing_length2).closeTag();
+            recordQueue(*of, ensureOpen, lane, -1, {SIMSTEP, queueing_time, queueing_length, queueing_length2, queueing_count});
         }
     } else if (queueing_count > 0) {
         myEdgeSamples[&lane.getEdge()].push_back(std::make_pair((double)queueing_count, queueing_length2));
@@ -229,12 +240,63 @@ MSQueueExport::writeMesoQueue(OutputDevice* of, const MSEdge& edge, const MESegm
         return;
     }
     if (of != nullptr) {
-        ensureOpen();
-        of->openTag("lane").writeAttr("id", edge.getLanes()[qIdx]->getID()).writeAttr("segment", segment.getIndex());
-        of->writeAttr("queueing_time", queueing_time).writeAttr("queueing_length", queueing_length).writeAttr("queueing_count", queueing_count).closeTag();
+        recordQueue(*of, ensureOpen, *edge.getLanes()[qIdx], segment.getIndex(), {SIMSTEP, queueing_time, queueing_length, 0., queueing_count});
     } else {
         myEdgeSamples[&edge].push_back(std::make_pair((double)queueing_count, queueing_length));
     }
+}
+
+
+void
+MSQueueExport::QueueSample::write(OutputDevice& of, const std::string& laneID, int segment) const {
+    of.openTag("lane").writeAttr("id", laneID);
+    if (segment >= 0) {
+        of.writeAttr("segment", segment);
+    }
+    of.writeAttr("queueing_time", waiting).writeAttr("queueing_length", length);
+    if (segment >= 0) {
+        of.writeAttr("queueing_count", count);
+    } else {
+        of.writeAttr("queueing_length_experimental", experimentalLength);
+    }
+    of.closeTag();
+}
+
+
+void
+MSQueueExport::recordQueue(OutputDevice& of, const std::function<void()>& ensureOpen, const MSLane& lane, int segment, const QueueSample& sample) {
+    if (myFirstPeakSample == SUMOTime_MIN) {
+        ensureOpen();
+        sample.write(of, lane.getID(), segment);
+    } else {
+        auto inserted = myPeakSamples.try_emplace(std::make_pair(lane.getID(), segment), sample);
+        if (!inserted.second && sample.length > inserted.first->second.length) {
+            inserted.first->second = sample;
+        }
+    }
+}
+
+
+void
+MSQueueExport::writePeaks(OutputDevice& of) {
+    std::map<SUMOTime, std::vector<const PeakSamples::value_type*> > byTime;
+    for (const auto& peak : myPeakSamples) {
+        byTime[peak.second.time].push_back(&peak);
+    }
+    if (byTime.empty() && !OptionsCont::getOptions().getBool("queue-output.skip-empty")) {
+        byTime[myFirstPeakSample];
+    }
+    for (const auto& group : byTime) {
+        of.openTag("data").writeAttr("timestep", time2string(group.first));
+        of.openTag("lanes");
+        for (const auto* peak : group.second) {
+            peak->second.write(of, peak->first.first, peak->first.second);
+        }
+        of.closeTag();
+        of.closeTag();
+    }
+    myPeakSamples.clear();
+    myFirstPeakSample = SUMOTime_MIN;
 }
 
 

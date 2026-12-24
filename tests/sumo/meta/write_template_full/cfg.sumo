@@ -77,6 +77,7 @@
         <full-output value="" type="FILE" help="Save a lot of information for each timestep (very redundant)"/>
         <queue-output value="" type="FILE" help="Save the vehicle queues at the junctions (experimental)"/>
         <queue-output.period value="-1" type="TIME" help="Save vehicle queues with the given period"/>
+        <queue-output.max-period value="-1" type="TIME" help="Write each lane queue at its maximum length within the given period"/>
         <queue-output.aggregation value="-1" type="TIME" help="Write aggregated queue length statistics (max, median, 95th percentile) per edge for the given period (e.g. a traffic light cycle) instead of per-timestep data"/>
         <queue-output.speed-threshold value="1.38889" type="FLOAT" help="Maximum speed for counting a vehicle as queued"/>
         <queue-output.percentile value="95" type="FLOAT" help="The percentile (0-100) to report as percentileQueueLength in aggregated queue output"/>

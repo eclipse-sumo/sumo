@@ -1,6 +1,5 @@
 # The file can not be opened
 file_false
 
-
-
-
+# Conflicting queue output modes
+incompatible_periods
