@@ -375,6 +375,8 @@ Subscribing to simulation.VAR_PARKING_ENDING_VEHICLES_NUMBER.
 Subscribing to simulation.VAR_PARKING_STARTING_VEHICLES_IDS.
 Subscribing to simulation.VAR_PARKING_STARTING_VEHICLES_NUMBER.
 Subscribing to simulation.VAR_PENDING_VEHICLES.
+Subscribing to simulation.VAR_REROUTED_VEHICLES_IDS.
+Subscribing to simulation.VAR_REROUTED_VEHICLES_NUMBER.
 Subscribing to simulation.VAR_SCALE.
 Subscribing to simulation.VAR_TELEPORT_STARTING_VEHICLES_IDS.
 Subscribing to simulation.VAR_TELEPORT_STARTING_VEHICLES_NUMBER.
@@ -985,6 +987,8 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
       129: (),
       137: 0,
       138: (),
+      139: 0,
+      140: (),
       142: 1.0,
       148: (),
       159: ('busstop_0',)}}
