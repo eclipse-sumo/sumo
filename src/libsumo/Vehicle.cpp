@@ -333,7 +333,7 @@ Vehicle::getPersonCapacity(const std::string& vehID) {
 
 double
 Vehicle::getBoardingDuration(const std::string& vehID) {
-    return STEPS2TIME(Helper::getVehicleType(vehID).getLoadingDuration(true));
+    return STEPS2TIME(Helper::getVehicle(vehID)->getBoardingDuration(true));
 }
 
 

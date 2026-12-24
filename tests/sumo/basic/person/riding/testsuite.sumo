@@ -55,6 +55,9 @@ boarding_duration_extension_limited_no_persons
 # busses have a large boarding duration such that the stop duration will be extended by the deboarding of the passengers
 deboarding_duration_extension
 
+# boarding and deboarding slow down linearly when vehicle occupation exceeds boardingThreshold
+boarding_duration_crowded
+
 # person with a public transport ride
 public
 

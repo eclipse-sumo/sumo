@@ -81,6 +81,8 @@ const long long int VTYPEPARS_SEATING_WIDTH_SET = (long long int)1 << 35;
 const long long int VTYPEPARS_SPEEDFACTOR_PREMATURE_SET = (long long int)1 << 36;
 const long long int VTYPEPARS_PARKING_BADGES_SET = (long long int)1 << 37;
 const long long int VTYPEPARS_BOARDING_FACTOR_SET = (long long int)1 << 38;
+const long long int VTYPEPARS_MAX_BOARDING_DURATION_SET = (long long int)1 << 39;
+const long long int VTYPEPARS_BOARDING_THRESHOLD_SET = (long long int)1 << 40;
 
 
 const int VTYPEPARS_DEFAULT_EMERGENCYDECEL_DEFAULT = -1;
@@ -325,6 +327,12 @@ public:
 
     /// @brief The time a person needs to board the vehicle
     SUMOTime boardingDuration;
+
+    /// @brief The time a person needs to board the vehicle at 100% occupation (-1 for unset)
+    SUMOTime maxBoardingDuration;
+
+    /// @brief The occupation fraction in [0, 1] above which boarding duration increases linearly
+    double boardingThreshold;
 
     /// @brief The time a container needs to get loaded on the vehicle
     SUMOTime loadingDuration;

@@ -265,6 +265,12 @@ public:
      */
     virtual int getContainerNumber() const = 0;
 
+    /** @brief Returns the current boarding or loading duration taking vehicle occupation into account
+     * @param[in] isPerson Whether to return person boarding duration (true) or container loading duration (false)
+     * @return The duration for boarding/deboarding a person or loading/unloading a container
+     */
+    virtual SUMOTime getBoardingDuration(const bool isPerson) const = 0;
+
     /// @brief removes a person or container
     virtual void removeTransportable(MSTransportable* t) = 0;
 

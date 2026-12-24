@@ -1068,6 +1068,30 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
                 vType->parametersSet |= VTYPEPARS_BOARDING_DURATION;
             }
         }
+        if (attrs.hasAttribute(SUMO_ATTR_MAX_BOARDING_DURATION)) {
+            bool ok = true;
+            const SUMOTime maxBoardingDuration = attrs.getSUMOTimeReporting(SUMO_ATTR_MAX_BOARDING_DURATION, vType->id.c_str(), ok);
+            if (!ok) {
+                return handleVehicleTypeError(hardFail, vType);
+            } else if (maxBoardingDuration < 0) {
+                return handleVehicleTypeError(hardFail, vType, toString(SUMO_ATTR_MAX_BOARDING_DURATION) + " must be equal or greater than 0");
+            } else {
+                vType->maxBoardingDuration = maxBoardingDuration;
+                vType->parametersSet |= VTYPEPARS_MAX_BOARDING_DURATION_SET;
+            }
+        }
+        if (attrs.hasAttribute(SUMO_ATTR_BOARDING_THRESHOLD)) {
+            bool ok = true;
+            const double boardingThreshold = attrs.get<double>(SUMO_ATTR_BOARDING_THRESHOLD, vType->id.c_str(), ok);
+            if (!ok) {
+                return handleVehicleTypeError(hardFail, vType);
+            } else if (!(boardingThreshold >= 0 && boardingThreshold <= 1)) {
+                return handleVehicleTypeError(hardFail, vType, toString(SUMO_ATTR_BOARDING_THRESHOLD) + " must be between 0 and 1");
+            } else {
+                vType->boardingThreshold = boardingThreshold;
+                vType->parametersSet |= VTYPEPARS_BOARDING_THRESHOLD_SET;
+            }
+        }
         if (attrs.hasAttribute(SUMO_ATTR_LOADING_DURATION)) {
             bool ok = true;
             const SUMOTime loadingDuration = attrs.getSUMOTimeReporting(SUMO_ATTR_LOADING_DURATION, vType->id.c_str(), ok);

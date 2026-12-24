@@ -24,6 +24,7 @@
 
 #include <iostream>
 #include <cassert>
+#include <cmath>
 #include <algorithm>
 #include <functional>
 #include <utils/common/StdDefs.h>
@@ -2583,6 +2584,29 @@ int
 MSBaseVehicle::getContainerNumber() const {
     int loaded = myContainerDevice == nullptr ? 0 : myContainerDevice->size();
     return loaded + myParameter->containerNumber;
+}
+
+
+SUMOTime
+MSBaseVehicle::getBoardingDuration(const bool isPerson) const {
+    const SUMOTime boardingDuration = myType->getLoadingDuration(isPerson);
+    if (!isPerson) {
+        return boardingDuration;
+    }
+    const SUMOTime maxBoardingDuration = myType->getMaxBoardingDuration();
+    const int capacity = myType->getPersonCapacity();
+    if (maxBoardingDuration > boardingDuration && capacity > 0) {
+        const double occupation = (double)getPersonNumber() / capacity;
+        const double threshold = myType->getBoardingThreshold();
+        if (occupation >= 1.0) {
+            return maxBoardingDuration;
+        }
+        if (occupation > threshold) {
+            const double factor = (occupation - threshold) / (1.0 - threshold);
+            return boardingDuration + (SUMOTime)std::llround((double)(maxBoardingDuration - boardingDuration) * factor);
+        }
+    }
+    return boardingDuration;
 }
 
 

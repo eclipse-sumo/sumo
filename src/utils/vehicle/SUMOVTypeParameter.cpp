@@ -342,6 +342,8 @@ SUMOVTypeParameter::SUMOVTypeParameter(const std::string& vtid, const SUMOVehicl
       personCapacity(4),
       containerCapacity(0),
       boardingDuration(500),
+      maxBoardingDuration(-1),
+      boardingThreshold(0.8),
       loadingDuration(90000),
       scale(1),
       width(1.8),
@@ -531,6 +533,12 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
     }
     if (wasSet(VTYPEPARS_BOARDING_DURATION)) {
         dev.writeAttr(SUMO_ATTR_BOARDING_DURATION, time2string(boardingDuration));
+    }
+    if (wasSet(VTYPEPARS_MAX_BOARDING_DURATION_SET)) {
+        dev.writeAttr(SUMO_ATTR_MAX_BOARDING_DURATION, time2string(maxBoardingDuration));
+    }
+    if (wasSet(VTYPEPARS_BOARDING_THRESHOLD_SET)) {
+        dev.writeAttr(SUMO_ATTR_BOARDING_THRESHOLD, boardingThreshold);
     }
     if (wasSet(VTYPEPARS_LOADING_DURATION)) {
         dev.writeAttr(SUMO_ATTR_LOADING_DURATION, time2string(loadingDuration));

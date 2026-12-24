@@ -492,6 +492,12 @@ public:
      */
     int getContainerNumber() const;
 
+    /** @brief Returns the current boarding or loading duration taking vehicle occupation into account
+     * @param[in] isPerson Whether to return person boarding duration (true) or container loading duration (false)
+     * @return The duration for boarding/deboarding a person or loading/unloading a container
+     */
+    SUMOTime getBoardingDuration(const bool isPerson) const;
+
 
     /** @brief Returns this vehicle's devices
      * @return This vehicle's devices
