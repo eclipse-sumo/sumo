@@ -3,6 +3,9 @@
 # test initializing the rerouting device weights with loaded edge weights
 init_with_loaded_weights
 
+# load rerouting output with XML validation enabled
+load_output_weights
+
 # using option --device.rerouting.output
 weight_output
 

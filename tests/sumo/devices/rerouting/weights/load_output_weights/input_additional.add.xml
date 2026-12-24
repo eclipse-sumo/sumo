@@ -1,0 +1,5 @@
+<weights xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+  <interval id="device.rerouting" begin="0.00" end="20.00">
+    <edge id="middle" traveltime="35.97" traveltimeBike="35.97"/>
+  </interval>
+</weights>
