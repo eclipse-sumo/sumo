@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" sigma="0" departEdge="1"/>
+    <flow id="f" type="bus" begin="0" period="10" number="2" line="LV" departPos="5">
+        <route edges="beg middle end"/>
+    </flow>
+    <person id="withFrom" depart="triggered">
+        <ride from="middle" to="end" lines="LV"/>
+    </person>
+    <personFlow id="withoutFrom" begin="triggered" period="10" number="2">
+        <ride to="end" lines="LV"/>
+    </personFlow>
+</routes>

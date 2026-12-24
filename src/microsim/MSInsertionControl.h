@@ -179,6 +179,9 @@ public:
     /// @brief return parameters for the given flow
     const SUMOVehicleParameter* getFlowPars(const std::string& id) const;
 
+    /// @brief return parameters for all active flows with the given line
+    const std::vector<const SUMOVehicleParameter*>& getLineFlowPars(const std::string& line) const;
+
     /// @brief Returns the id of a flow which still inserts vehicles on the given route (empty if there is none)
     std::string getFlowUsingRoute(const std::string& routeID) const;
 
@@ -262,6 +265,9 @@ private:
 
     /// @brief Cache for periodical vehicle ids and their most recent index for quicker checking
     std::map<std::string, int> myFlowIDs;
+
+    /// @brief Index of active flow parameters by line
+    std::map<std::string, std::vector<const SUMOVehicleParameter*> > myLineFlows;
 
     /// @brief The maximum waiting time; vehicles waiting longer are deleted (-1: no deletion)
     SUMOTime myMaxDepartDelay;

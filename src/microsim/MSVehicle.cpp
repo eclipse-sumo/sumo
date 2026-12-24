@@ -1952,7 +1952,7 @@ MSVehicle::processNextStop(double currentVelocity) {
                     ((SUMOVehicleParameter&)getParameter()).setParameter("tripId", stop.pars.tripId);
                 }
                 if (stop.pars.line != "") {
-                    ((SUMOVehicleParameter&)getParameter()).line = stop.pars.line;
+                    MSNet::getInstance()->getVehicleControl().changeVehicleLine(this, stop.pars.line);
                 }
                 if (stop.pars.split != "") {
                     // split the train
