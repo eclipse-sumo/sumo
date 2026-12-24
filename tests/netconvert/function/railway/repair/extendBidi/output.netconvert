@@ -1,4 +1,4 @@
-Parsing sumo-net from 'input_net.net.xml' ... done.
+Parsing sumo-net from 'input_net.net.xml' ... done (1ms).
  Import done:
    17 nodes loaded.
    18 edges loaded.
@@ -37,13 +37,13 @@ Building inner edges ... done (0ms).
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 8
-  Priority junctions          : 8
+  Dead-end junctions          : 6
+  Priority junctions          : 10
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -2.59,-211.81,502.64,0.00
   Applied offset     : 0.00,0.00
   Converted boundary : -2.59,-200.00,502.64,0.00
 -----------------------------------------------------
-Writing network ... done (1ms).
+Writing network ... done (0ms).
 Success.

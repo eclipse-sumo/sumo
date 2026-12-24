@@ -1,10 +1,10 @@
-Parsing sumo-net from 'input_net.net.xml' ... done (1ms).
+Parsing sumo-net from 'input_net.net.xml' ... done (0ms).
 Parsing public transport stops from 'input_ptstops.xml' ... done.
 Parsing public transport lines from 'input_ptlines.xml' ... done.
  Import done:
    4 nodes loaded.
    3 edges loaded.
-Removing self-loops ... done (0ms).
+Removing self-loops ... done (1ms).
 Processing public transport stops ... done (0ms).
 Revising public transport stops based on pt lines ... done (0ms).
 Align pt stop id signs with corresponding edge id signs ... done (0ms).
@@ -43,8 +43,7 @@ Find accesses for pt rail stops ... done (0ms).
 Summary:
  Node type statistics:
   Unregulated junctions       : 0
-  Dead-end junctions          : 2
-  Priority junctions          : 2
+  Priority junctions          : 4
   Right-before-left junctions : 0
  Network boundaries:
   Original boundary  : -100.00,-200.00,200.00,-200.00
