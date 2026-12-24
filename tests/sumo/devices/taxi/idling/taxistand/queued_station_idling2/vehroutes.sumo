@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-17T10:26:17.666838+01:00 by Eclipse SUMO sumo v1_26_0+1238-9348d776a1c
+<!-- generated on 2026-12-15T02:25:27.865342+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,7 +55,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ride from="D1E1" to="B0C0" busStop="bs_0" lines="taxi"/>
     </person>
 
-    <person id="p.1" depart="300.00" arrival="483.00">
+    <person id="p.1" depart="300.00" arrival="482.00">
         <ride from="D1E1" to="B0C0" busStop="bs_0" lines="taxi"/>
     </person>
 
@@ -63,14 +63,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ride from="D1E1" to="B0C0" busStop="bs_0" lines="taxi"/>
     </person>
 
-    <person id="p.3" depart="700.00" arrival="922.00">
+    <person id="p.3" depart="700.00" arrival="902.00">
         <ride from="D1E1" to="B0C0" busStop="bs_0" lines="taxi"/>
     </person>
 
     <vehicle id="taxi.0" type="taxi" depart="0.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="0.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="0.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="11.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="taxi:idling_unblock" replacedAtTime="33.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="rr0:parkingAreaReroute" replacedAtTime="77.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
@@ -78,55 +77,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="B0C0" replacedOnIndex="5" reason="rr0:parkingAreaReroute" replacedAtTime="167.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="5" reason="taxi:idling_unblock" replacedAtTime="252.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="295.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="taxi:idling_unblock" replacedAtTime="320.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="371.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="424.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="475.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="495.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="rr0:parkingAreaReroute" replacedAtTime="526.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="taxi:idling_unblock" replacedAtTime="563.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="rr0:parkingAreaReroute" replacedAtTime="575.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="taxi:idling_unblock" replacedAtTime="631.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="rr0:parkingAreaReroute" replacedAtTime="643.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="taxi:prepare_dispatch" replacedAtTime="720.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="taxi:dispatch" replacedAtTime="720.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 D1E1 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="23" reason="taxi:taxistand" replacedAtTime="922.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="24" reason="rr0:parkingAreaReroute" replacedAtTime="942.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-        </routeDistribution>
-        <stop parkingArea="pa_2" actType="idling"/>
-        <stop parkingArea="pa_2" index="2" actType="idling"/>
-        <stop parkingArea="pa_2" index="3" actType="idling"/>
-        <stop parkingArea="pa_2" index="4" actType="idling"/>
-        <stop parkingArea="pa_2" index="5" actType="idling"/>
-        <stop parkingArea="pa_0" actType="idling"/>
-        <stop parkingArea="pa_0" index="7" actType="idling"/>
-        <stop parkingArea="pa_0" index="8" actType="idling"/>
-        <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.3" actType="pickup p.3 (3)"/>
-        <stop busStop="bs_0" duration="60.00" parking="0" actType="dropOff p.3 (3)"/>
-        <stop parkingArea="pa_0" actType="idling"/>
-    </vehicle>
-
-    <vehicle id="taxi.1" type="taxi" depart="3.00">
-        <routeDistribution>
-            <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="3.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="3.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="14.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="taxi:idling_unblock" replacedAtTime="29.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="rr0:parkingAreaReroute" replacedAtTime="80.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="taxi:idling_unblock" replacedAtTime="119.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="5" reason="rr0:parkingAreaReroute" replacedAtTime="170.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="5" reason="taxi:idling_unblock" replacedAtTime="247.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="298.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="316.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="373.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="392.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="416.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:taxistand" replacedAtTime="541.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="541.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0C0 C0C1 C1D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:idling_unblock" replacedAtTime="909.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="925.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="313.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="369.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="379.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="404.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:idling_unblock" replacedAtTime="670.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="687.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="taxi:idling_unblock" replacedAtTime="819.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="828.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="15" reason="taxi:prepare_dispatch" replacedAtTime="900.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="15" reason="taxi:dispatch" replacedAtTime="900.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 B0C0"/>
+            <route edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
         </routeDistribution>
         <stop parkingArea="pa_2" actType="idling"/>
         <stop parkingArea="pa_2" index="2" actType="idling"/>
@@ -135,12 +96,50 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop parkingArea="pa_1" index="5" actType="idling"/>
         <stop parkingArea="pa_1" actType="idling"/>
         <stop parkingArea="pa_1" index="7" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
+        <stop parkingArea="pa_1" index="9" actType="idling"/>
+        <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.4" actType="pickup p.4 (4)"/>
+    </vehicle>
+
+    <vehicle id="taxi.1" type="taxi" depart="3.00">
+        <routeDistribution>
+            <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="3.00" probability="0" edges="B1B0 B0B1"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="14.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="taxi:idling_unblock" replacedAtTime="29.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="rr0:parkingAreaReroute" replacedAtTime="80.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="taxi:idling_unblock" replacedAtTime="119.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="5" reason="rr0:parkingAreaReroute" replacedAtTime="170.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="5" reason="taxi:idling_unblock" replacedAtTime="247.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="298.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="313.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="372.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="374.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="455.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="taxi:idling_unblock" replacedAtTime="494.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="544.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="taxi:idling_unblock" replacedAtTime="601.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="rr0:parkingAreaReroute" replacedAtTime="657.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="taxi:idling_unblock" replacedAtTime="752.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="802.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="taxi:idling_unblock" replacedAtTime="843.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="893.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="911.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="970.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="971.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route edges="B1B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+        </routeDistribution>
+        <stop parkingArea="pa_2" actType="idling"/>
+        <stop parkingArea="pa_2" index="2" actType="idling"/>
+        <stop parkingArea="pa_2" index="3" actType="idling"/>
+        <stop parkingArea="pa_2" index="5" actType="idling"/>
+        <stop parkingArea="pa_2" index="5" actType="idling"/>
+        <stop parkingArea="pa_2" index="6" actType="idling"/>
+        <stop parkingArea="pa_2" index="7" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.2" type="taxi" depart="6.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="6.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="6.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="16.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="24.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="58.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
@@ -150,37 +149,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="rr0:parkingAreaReroute" replacedAtTime="140.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="taxi:idling_unblock" replacedAtTime="162.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="rr0:parkingAreaReroute" replacedAtTime="181.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="taxi:idling_unblock" replacedAtTime="343.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="rr0:parkingAreaReroute" replacedAtTime="362.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="taxi:idling_unblock" replacedAtTime="519.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="rr0:parkingAreaReroute" replacedAtTime="538.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="taxi:idling_unblock" replacedAtTime="553.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="rr0:parkingAreaReroute" replacedAtTime="580.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="taxi:idling_unblock" replacedAtTime="621.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="rr0:parkingAreaReroute" replacedAtTime="648.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="rr0:parkingAreaReroute" replacedAtTime="721.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="taxi:idling_unblock" replacedAtTime="783.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="18" reason="rr0:parkingAreaReroute" replacedAtTime="802.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="18" reason="rr0:parkingAreaReroute" replacedAtTime="901.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="taxi:idling_unblock" replacedAtTime="538.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="rr0:parkingAreaReroute" replacedAtTime="557.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
         </routeDistribution>
         <stop parkingArea="pa_0" actType="idling"/>
         <stop parkingArea="pa_0" index="2" actType="idling"/>
         <stop parkingArea="pa_0" index="3" actType="idling"/>
         <stop parkingArea="pa_0" index="4" actType="idling"/>
         <stop parkingArea="pa_0" index="5" actType="idling"/>
-        <stop parkingArea="pa_0" index="6" actType="idling"/>
-        <stop parkingArea="pa_0" index="7" actType="idling"/>
-        <stop parkingArea="pa_0" index="8" actType="idling"/>
-        <stop parkingArea="pa_0" actType="idling"/>
-        <stop parkingArea="pa_0" index="10" actType="idling"/>
-        <stop parkingArea="pa_0" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.3" type="taxi" depart="9.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="9.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="9.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="20.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="24.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="61.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
@@ -190,29 +172,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="rr0:parkingAreaReroute" replacedAtTime="142.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="taxi:idling_unblock" replacedAtTime="158.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="rr0:parkingAreaReroute" replacedAtTime="184.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="taxi:idling_unblock" replacedAtTime="338.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="rr0:parkingAreaReroute" replacedAtTime="365.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="taxi:idling_unblock" replacedAtTime="514.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="rr0:parkingAreaReroute" replacedAtTime="541.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="rr0:parkingAreaReroute" replacedAtTime="546.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="600.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0C1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="15" reason="taxi:idling_unblock" replacedAtTime="905.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0C1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="17" reason="rr0:parkingAreaReroute" replacedAtTime="927.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="taxi:idling_unblock" replacedAtTime="534.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="rr0:parkingAreaReroute" replacedAtTime="560.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
         </routeDistribution>
         <stop parkingArea="pa_0" actType="idling"/>
         <stop parkingArea="pa_0" index="2" actType="idling"/>
         <stop parkingArea="pa_0" index="3" actType="idling"/>
         <stop parkingArea="pa_0" index="4" actType="idling"/>
         <stop parkingArea="pa_0" index="5" actType="idling"/>
-        <stop parkingArea="pa_1" actType="idling"/>
-        <stop parkingArea="pa_1" index="7" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.4" type="taxi" depart="12.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="12.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="12.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="22.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="24.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="64.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
@@ -222,18 +195,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="162.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0C1"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="taxi:idling_unblock" replacedAtTime="220.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0C1"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="237.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:taxistand" replacedAtTime="301.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="301.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0C0 C0C1 C1D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="401.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="410.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="389.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="398.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:prepare_dispatch" replacedAtTime="540.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:dispatch" replacedAtTime="540.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 B0C0"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="taxi:taxistand" replacedAtTime="722.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="18" reason="rr0:parkingAreaReroute" replacedAtTime="744.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="18" reason="taxi:idling_unblock" replacedAtTime="778.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="20" reason="rr0:parkingAreaReroute" replacedAtTime="805.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="20" reason="rr0:parkingAreaReroute" replacedAtTime="901.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0C1"/>
-            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0C1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="765.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="19" reason="taxi:idling_unblock" replacedAtTime="810.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="833.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="21" reason="taxi:idling_unblock" replacedAtTime="981.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="996.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
         </routeDistribution>
         <stop parkingArea="pa_0" actType="idling"/>
         <stop parkingArea="pa_1" actType="idling"/>
@@ -242,51 +214,47 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop parkingArea="pa_1" index="5" actType="idling"/>
         <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.2" actType="pickup p.2 (2)"/>
         <stop busStop="bs_0" duration="60.00" parking="0" actType="dropOff p.2 (2)"/>
-        <stop parkingArea="pa_0" actType="idling"/>
-        <stop parkingArea="pa_0" index="9" actType="idling"/>
-        <stop parkingArea="pa_0" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
+        <stop parkingArea="pa_1" index="9" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.5" type="taxi" depart="15.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="15.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="15.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="26.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="66.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="75.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="D1D0" replacedOnIndex="4" reason="taxi:prepare_dispatch" replacedAtTime="120.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0B1"/>
             <route replacedOnEdge="D1D0" replacedOnIndex="4" reason="taxi:dispatch" replacedAtTime="120.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D1E1 B0C0"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="11" reason="taxi:taxistand" replacedAtTime="306.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="rr0:parkingAreaReroute" replacedAtTime="327.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="385.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="467.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="taxi:idling_unblock" replacedAtTime="501.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="546.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="taxi:idling_unblock" replacedAtTime="585.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="628.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="23" reason="taxi:idling_unblock" replacedAtTime="667.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="25" reason="rr0:parkingAreaReroute" replacedAtTime="711.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="25" reason="taxi:idling_unblock" replacedAtTime="737.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="27" reason="rr0:parkingAreaReroute" replacedAtTime="788.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="27" reason="taxi:idling_unblock" replacedAtTime="845.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="29" reason="rr0:parkingAreaReroute" replacedAtTime="897.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="29" reason="taxi:idling_unblock" replacedAtTime="988.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="364.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="taxi:idling_unblock" replacedAtTime="427.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="472.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="491.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="17" reason="rr0:parkingAreaReroute" replacedAtTime="545.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="17" reason="taxi:idling_unblock" replacedAtTime="665.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="690.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="19" reason="taxi:idling_unblock" replacedAtTime="815.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="830.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="21" reason="taxi:idling_unblock" replacedAtTime="985.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="994.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
         </routeDistribution>
         <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.0" actType="pickup p.0 (0)"/>
         <stop busStop="bs_0" duration="60.00" parking="0" actType="dropOff p.0 (0)"/>
-        <stop parkingArea="pa_2" index="3" actType="idling"/>
+        <stop parkingArea="pa_2" actType="idling"/>
         <stop parkingArea="pa_2" index="4" actType="idling"/>
-        <stop parkingArea="pa_2" index="5" actType="idling"/>
-        <stop parkingArea="pa_2" index="6" actType="idling"/>
-        <stop parkingArea="pa_2" index="7" actType="idling"/>
-        <stop parkingArea="pa_2" index="8" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
+        <stop parkingArea="pa_1" index="6" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
+        <stop parkingArea="pa_1" index="8" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.6" type="taxi" depart="18.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="18.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="18.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="28.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="69.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="75.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
@@ -295,31 +263,34 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="234.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="taxi:prepare_dispatch" replacedAtTime="300.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="taxi:dispatch" replacedAtTime="300.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="taxi:taxistand" replacedAtTime="483.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="rr0:parkingAreaReroute" replacedAtTime="504.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="rr0:parkingAreaReroute" replacedAtTime="569.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="18" reason="rr0:parkingAreaReroute" replacedAtTime="609.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="676.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="taxi:idling_unblock" replacedAtTime="742.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="785.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="23" reason="taxi:idling_unblock" replacedAtTime="850.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="25" reason="rr0:parkingAreaReroute" replacedAtTime="893.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="25" reason="taxi:idling_unblock" replacedAtTime="992.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="taxi:taxistand" replacedAtTime="482.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="541.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="taxi:idling_unblock" replacedAtTime="605.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="rr0:parkingAreaReroute" replacedAtTime="655.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="taxi:idling_unblock" replacedAtTime="756.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="799.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="taxi:idling_unblock" replacedAtTime="847.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="890.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="911.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="23" reason="rr0:parkingAreaReroute" replacedAtTime="967.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="23" reason="taxi:idling_unblock" replacedAtTime="977.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="25" reason="rr0:parkingAreaReroute" replacedAtTime="999.00" probability="0" edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
+            <route edges="B1B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0D1"/>
         </routeDistribution>
         <stop parkingArea="pa_1" actType="idling"/>
         <stop parkingArea="pa_1" index="2" actType="idling"/>
         <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.1" actType="pickup p.1 (1)"/>
         <stop busStop="bs_0" duration="60.00" parking="0" actType="dropOff p.1 (1)"/>
-        <stop parkingArea="pa_2" index="6" actType="idling"/>
+        <stop parkingArea="pa_2" actType="idling"/>
         <stop parkingArea="pa_2" index="6" actType="idling"/>
         <stop parkingArea="pa_2" index="7" actType="idling"/>
+        <stop parkingArea="pa_2" index="8" actType="idling"/>
+        <stop parkingArea="pa_1" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.7" type="taxi" depart="20.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="20.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="20.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="32.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="taxi:idling_unblock" replacedAtTime="61.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="rr0:parkingAreaReroute" replacedAtTime="106.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
@@ -328,15 +299,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="204.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="taxi:idling_unblock" replacedAtTime="215.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="240.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:taxistand" replacedAtTime="301.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="rr0:parkingAreaReroute" replacedAtTime="301.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0C0 C0C1 C1D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="396.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="413.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:taxistand" replacedAtTime="541.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="541.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0C0 C0C1 C1D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:idling_unblock" replacedAtTime="913.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="921.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
-            <route edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="9" reason="taxi:idling_unblock" replacedAtTime="384.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="401.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="11" reason="taxi:idling_unblock" replacedAtTime="675.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="684.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="taxi:prepare_dispatch" replacedAtTime="720.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="13" reason="taxi:dispatch" replacedAtTime="720.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="taxi:taxistand" replacedAtTime="902.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="962.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1D0 D0D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
         </routeDistribution>
         <stop parkingArea="pa_2" actType="idling"/>
         <stop parkingArea="pa_1" actType="idling"/>
@@ -345,12 +316,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop parkingArea="pa_1" index="5" actType="idling"/>
         <stop parkingArea="pa_1" actType="idling"/>
         <stop parkingArea="pa_1" index="7" actType="idling"/>
+        <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.3" actType="pickup p.3 (3)"/>
+        <stop busStop="bs_0" duration="60.00" parking="0" actType="dropOff p.3 (3)"/>
+        <stop parkingArea="pa_2" actType="idling"/>
+        <stop parkingArea="pa_2" index="11" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.8" type="taxi" depart="24.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="24.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="24.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="35.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="taxi:idling_unblock" replacedAtTime="57.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="3" reason="rr0:parkingAreaReroute" replacedAtTime="109.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0"/>
@@ -359,35 +333,31 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="207.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
             <route replacedOnEdge="D0D1" replacedOnIndex="7" reason="rr0:parkingAreaReroute" replacedAtTime="211.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="11" reason="rr0:parkingAreaReroute" replacedAtTime="291.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="11" reason="taxi:idling_unblock" replacedAtTime="325.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="11" reason="taxi:idling_unblock" replacedAtTime="317.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="rr0:parkingAreaReroute" replacedAtTime="368.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="taxi:idling_unblock" replacedAtTime="428.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="473.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="taxi:idling_unblock" replacedAtTime="497.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="rr0:parkingAreaReroute" replacedAtTime="548.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="17" reason="taxi:idling_unblock" replacedAtTime="581.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="631.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="taxi:idling_unblock" replacedAtTime="663.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="714.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="734.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="22" reason="rr0:parkingAreaReroute" replacedAtTime="766.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="25" reason="rr0:parkingAreaReroute" replacedAtTime="832.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
-            <route replacedOnEdge="D0D1" replacedOnIndex="27" reason="rr0:parkingAreaReroute" replacedAtTime="898.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route replacedOnEdge="B0C0" replacedOnIndex="31" reason="rr0:parkingAreaReroute" replacedAtTime="977.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
-            <route edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="13" reason="taxi:idling_unblock" replacedAtTime="423.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="475.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="15" reason="rr0:parkingAreaReroute" replacedAtTime="491.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="rr0:parkingAreaReroute" replacedAtTime="524.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="19" reason="rr0:parkingAreaReroute" replacedAtTime="588.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="21" reason="rr0:parkingAreaReroute" replacedAtTime="658.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="25" reason="rr0:parkingAreaReroute" replacedAtTime="739.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="D0D1" replacedOnIndex="27" reason="rr0:parkingAreaReroute" replacedAtTime="803.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="31" reason="rr0:parkingAreaReroute" replacedAtTime="882.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="31" reason="taxi:idling_unblock" replacedAtTime="914.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="B0C0" replacedOnIndex="33" reason="rr0:parkingAreaReroute" replacedAtTime="966.00" probability="0" edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
+            <route edges="B1B0 B0C0 C0B0 B0C0 C0C1 C1D1 D1D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0 C0B0 B0C0 C0C1 C1C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0D0 D0D1 D1D0 D0C0 C0B0 B0C0 C0B0 B0C0"/>
         </routeDistribution>
         <stop parkingArea="pa_2" actType="idling"/>
         <stop parkingArea="pa_2" index="3" actType="idling"/>
         <stop parkingArea="pa_2" index="3" actType="idling"/>
-        <stop parkingArea="pa_2" index="4" actType="idling"/>
+        <stop parkingArea="pa_2" index="7" actType="idling"/>
         <stop parkingArea="pa_2" index="5" actType="idling"/>
-        <stop parkingArea="pa_2" index="6" actType="idling"/>
     </vehicle>
 
     <vehicle id="taxi.9" type="taxi" depart="27.00">
         <routeDistribution>
             <route replacedOnEdge="B1B0" reason="taxi:taxistand" replacedAtTime="27.00" probability="0" edges="B1B0 B0B1"/>
-            <route replacedOnEdge="B1B0" reason="rr0:parkingAreaReroute" replacedAtTime="27.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="38.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
             <route replacedOnEdge="B0C0" replacedOnIndex="1" reason="rr0:parkingAreaReroute" replacedAtTime="54.00" probability="0" edges="B1B0 B0C0 C0B0 B0B1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="2" reason="rr0:parkingAreaReroute" replacedAtTime="86.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0B0 B0B1"/>
@@ -395,31 +365,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <route replacedOnEdge="C0C1" replacedOnIndex="4" reason="rr0:parkingAreaReroute" replacedAtTime="137.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="4" reason="taxi:idling_unblock" replacedAtTime="166.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1"/>
             <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="rr0:parkingAreaReroute" replacedAtTime="178.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="taxi:idling_unblock" replacedAtTime="347.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="rr0:parkingAreaReroute" replacedAtTime="360.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="taxi:idling_unblock" replacedAtTime="524.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="rr0:parkingAreaReroute" replacedAtTime="536.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="10" reason="taxi:idling_unblock" replacedAtTime="558.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="rr0:parkingAreaReroute" replacedAtTime="578.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="12" reason="taxi:idling_unblock" replacedAtTime="626.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="rr0:parkingAreaReroute" replacedAtTime="646.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="rr0:parkingAreaReroute" replacedAtTime="721.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="14" reason="taxi:idling_unblock" replacedAtTime="787.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="rr0:parkingAreaReroute" replacedAtTime="799.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="taxi:prepare_dispatch" replacedAtTime="900.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
-            <route replacedOnEdge="C0C1" replacedOnIndex="16" reason="taxi:dispatch" replacedAtTime="900.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 D1E1 B0C0"/>
-            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1D1 D1E1 E1D1 D1D0 D0C0 C0B0 B0C0"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="6" reason="taxi:idling_unblock" replacedAtTime="542.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route replacedOnEdge="C0C1" replacedOnIndex="8" reason="rr0:parkingAreaReroute" replacedAtTime="555.00" probability="0" edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
+            <route edges="B1B0 B0C0 C0C1 C1C0 C0C1 C1C0 C0C1 C1C0 C0C1"/>
         </routeDistribution>
         <stop parkingArea="pa_0" actType="idling"/>
         <stop parkingArea="pa_0" index="2" actType="idling"/>
         <stop parkingArea="pa_0" index="3" actType="idling"/>
         <stop parkingArea="pa_0" index="4" actType="idling"/>
-        <stop parkingArea="pa_0" index="5" actType="idling"/>
-        <stop parkingArea="pa_0" index="6" actType="idling"/>
-        <stop parkingArea="pa_0" index="7" actType="idling"/>
-        <stop parkingArea="pa_0" actType="idling"/>
-        <stop parkingArea="pa_0" index="9" actType="idling"/>
-        <stop lane="D1E1_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="0" permitted="p.4" actType="pickup p.4 (4)"/>
     </vehicle>
 
     <person id="p.4" depart="900.00">

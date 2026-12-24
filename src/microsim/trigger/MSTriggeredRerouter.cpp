@@ -1017,20 +1017,30 @@ MSTriggeredRerouter::setNumberStoppingPlaceReroutes(SUMOVehicle& veh, int value)
 
 MSParkingArea*
 MSTriggeredRerouter::rerouteParkingArea(const MSTriggeredRerouter::RerouteInterval* rerouteDef,
-                                        SUMOVehicle& veh, bool& newDestination, ConstMSEdgeVector& newRoute) {
-    MSStoppingPlace* destStoppingPlace = veh.getNextParkingArea();
+                                        SUMOVehicle& veh, bool& newDestination, ConstMSEdgeVector& newRoute,
+                                        MSStoppingPlace* destStoppingPlace, const int insertStopIndex) {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
+#endif
     if (destStoppingPlace == nullptr) {
-        // not driving towards the right type of stop
-        return nullptr;
+        destStoppingPlace = veh.getNextParkingArea();
+        if (destStoppingPlace == nullptr) {
+            // not driving towards the right type of stop
+            return nullptr;
+        }
     }
     std::vector<StoppingPlaceVisible> parks;
-    for (auto cand : rerouteDef->parkProbs.getVals()) {
-        if (cand.first->accepts(&veh)) {
-            parks.push_back(cand);
+    std::vector<double> probs;
+    const auto& vals = rerouteDef->parkProbs.getVals();
+    const auto& allProbs = rerouteDef->parkProbs.getProbs();
+    for (int i = 0; i < (int)vals.size(); ++i) {
+        if (vals[i].first->accepts(&veh)) {
+            parks.push_back(vals[i]);
+            probs.push_back(allProbs[i]);
         }
     }
     StoppingPlaceParamMap_t addInput = {};
-    return dynamic_cast<MSParkingArea*>(rerouteStoppingPlace(destStoppingPlace, parks, rerouteDef->parkProbs.getProbs(), veh, newDestination, newRoute, addInput, rerouteDef->getClosed()));
+    return dynamic_cast<MSParkingArea*>(rerouteStoppingPlace(destStoppingPlace, parks, probs, veh, newDestination, newRoute, addInput, rerouteDef->getClosed(), insertStopIndex));
 }
 
 

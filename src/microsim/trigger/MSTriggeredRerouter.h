@@ -285,7 +285,8 @@ public:
 
     /// @brief search for an alternative ParkingArea
     MSParkingArea* rerouteParkingArea(const MSTriggeredRerouter::RerouteInterval* rerouteDef,
-                                      SUMOVehicle& veh, bool& newDestination, ConstMSEdgeVector& newRoute);
+                                      SUMOVehicle& veh, bool& newDestination, ConstMSEdgeVector& newRoute,
+                                      MSStoppingPlace* destStoppingPlace = nullptr, const int insertStopIndex = 0);
 
     /// @brief determine whether veh should switch from main to siding to be overtaken and return the overtaking vehicle or nullptr
     std::pair<const SUMOVehicle*, MSRailSignal*> overtakingTrain(
