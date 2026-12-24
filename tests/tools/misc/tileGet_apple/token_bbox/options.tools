@@ -1,0 +1,1 @@
+-b 13.50,52.40,13.52,52.42 -u apple -k TEST_TOKEN -m roadmap --simulate tools/tileGet.py

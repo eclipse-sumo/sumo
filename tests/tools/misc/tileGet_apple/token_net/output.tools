@@ -1,0 +1,4 @@
+https://snapshot.apple-mapkit.com/api/v1/snapshot?center=52.429379%2C13.534755&spn=0.001974%2C0.003962&size=640x523&t=hybrid&scale=2&token=TEST_TOKEN ./tile0_0.png
+https://snapshot.apple-mapkit.com/api/v1/snapshot?center=52.427405%2C13.534755&spn=0.001974%2C0.003962&size=640x523&t=hybrid&scale=2&token=TEST_TOKEN ./tile0_1.png
+https://snapshot.apple-mapkit.com/api/v1/snapshot?center=52.429379%2C13.538715&spn=0.001974%2C0.003962&size=640x523&t=hybrid&scale=2&token=TEST_TOKEN ./tile1_0.png
+https://snapshot.apple-mapkit.com/api/v1/snapshot?center=52.427405%2C13.538715&spn=0.001974%2C0.003962&size=640x523&t=hybrid&scale=2&token=TEST_TOKEN ./tile1_1.png

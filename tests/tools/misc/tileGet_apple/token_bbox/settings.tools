@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15 03:51:37.596534 by Eclipse SUMO tileGet.py v1_29_0+0377-15e7d32dd20
+<configuration>
+    <bbox value="13.50,52.40,13.52,52.42"/>
+    <key value="TEST_TOKEN"/>
+    <maptype value="roadmap"/>
+    <url value="apple"/>
+    <simulate value="True"/>
+</configuration>
+-->
+
+<viewsettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/viewsettings_file.xsd">
+</viewsettings>

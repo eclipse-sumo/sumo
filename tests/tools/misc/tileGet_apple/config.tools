@@ -1,0 +1,9 @@
+[collate_file]
+settings:settings.xml
+
+[run_dependent_text]
+output:\\{REPLACE /}
+settings:<!-- generated on{[->]}-->
+
+[floating_point_tolerance]
+settings:0.01
