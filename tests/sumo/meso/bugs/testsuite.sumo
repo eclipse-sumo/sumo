@@ -53,3 +53,6 @@ ticket18388
 
 # crash on invalid queue index
 ticket18683
+
+# starvation of a long vehicle at a congested merge
+ticket20905

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,35.00" convBoundary="0.00,0.00,210.00,70.00" origBoundary="0.00,-35.00,210.00,35.00" projParameter="!"/>
+
+    <edge id="e1" from="M" to="T" priority="1">
+        <lane id="e1_0" index="0" speed="13.89" length="40.00" shape="72.26,33.40 110.00,33.40"/>
+    </edge>
+    <edge id="eA" from="A" to="M" priority="1">
+        <lane id="eA_0" index="0" speed="13.89" length="78.26" shape="-0.72,68.57 65.80,35.31"/>
+    </edge>
+    <edge id="eB" from="B" to="M" priority="1">
+        <lane id="eB_0" index="0" speed="13.89" length="78.26" shape="0.72,-1.43 65.80,31.11"/>
+    </edge>
+    <edge id="eOut" from="T" to="E" priority="1">
+        <lane id="eOut_0" index="0" speed="13.89" length="100.00" shape="110.00,33.40 210.00,33.40"/>
+    </edge>
+
+    <tlLogic id="T" type="static" programID="0" offset="0">
+        <phase duration="22" state="r"/>
+        <phase duration="25" state="G"/>
+        <phase duration="3"  state="y"/>
+    </tlLogic>
+
+    <junction id="A" type="dead_end" x="0.00" y="70.00" incLanes="" intLanes="" shape="0.00,70.00 -1.43,67.14"/>
+    <junction id="B" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 1.43,-2.86"/>
+    <junction id="E" type="dead_end" x="210.00" y="35.00" incLanes="eOut_0" intLanes="" shape="210.00,31.80 210.00,35.00"/>
+    <junction id="M" type="zipper" x="70.00" y="35.00" incLanes="eB_0 eA_0" intLanes="" shape="72.26,35.00 72.26,31.80 70.01,31.55 69.26,31.25 68.54,30.84 67.68,30.31 66.51,29.68 65.08,32.54 65.68,32.99 65.75,33.21 65.68,33.43 65.45,33.66 65.08,33.88 66.51,36.74 68.53,35.70 69.26,35.37 70.03,35.15 70.97,35.04">
+        <request index="0" response="10" foes="10"/>
+        <request index="1" response="01" foes="01"/>
+    </junction>
+    <junction id="T" type="traffic_light" x="110.00" y="35.00" incLanes="e1_0" intLanes="" shape="110.00,35.00 110.00,31.80 110.00,35.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="e1" to="eOut" fromLane="0" toLane="0" tl="T" linkIndex="0" dir="s" state="O"/>
+    <connection from="eA" to="e1" fromLane="0" toLane="0" dir="s" state="Z"/>
+    <connection from="eB" to="e1" fromLane="0" toLane="0" dir="s" state="Z"/>
+
+</net>

@@ -1,0 +1,5 @@
+--no-step-log --duration-log.disable
+--net-file net.net.xml --route-files input_routes.rou.xml
+--meso-junction-control --meso-tauff 1.4 --meso-taujf 1.22 --meso-jam-threshold -0.83
+--time-to-teleport 30
+--tripinfo-output tripinfos.xml --device.tripinfo.probability 0 --device.tripinfo.explicit B

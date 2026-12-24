@@ -1,0 +1,8 @@
+<routes>
+    <vType id="car" length="5" minGap="3.5" speedFactor="1"/>
+    <vType id="semi" vClass="trailer" length="16.5" minGap="3.5" speedFactor="1"/>
+    <route id="rA" edges="eA e1 eOut"/>
+    <route id="rB" edges="eB e1 eOut"/>
+    <flow id="A" type="car" route="rA" begin="0" end="65" period="2.5" departSpeed="max"/>
+    <vehicle id="B" type="semi" route="rB" depart="15" departSpeed="max"/>
+</routes>
