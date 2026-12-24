@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:50 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:26.402537+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,7 +29,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
@@ -39,10 +38,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <junctions.scurve-stretch value="1.0"/>
         <junctions.limit-turn-speed value="-1.00"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -56,12 +51,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="1000.00,0.00" convBoundary="-100.00,0.00,2000.00,100.00" origBoundary="-1000.00,0.00,1000.00,100.00" projParameter="!"/>
 
     <edge id=":1_0" function="internal">
-        <lane id=":1_0_0" index="0" speed="30.00" length="8.54" shape="4.00,8.00 1.54,7.50 0.00,6.40 -1.54,5.30 -4.00,4.80"/>
-        <lane id=":1_0_1" index="1" speed="30.00" length="8.54" shape="4.00,4.80 1.54,4.30 0.00,3.20 -1.54,2.10 -4.00,1.60"/>
-        <lane id=":1_0_2" index="2" speed="30.00" length="8.54" shape="4.00,1.60 -4.00,1.60"/>
+        <lane id=":1_0_0" index="0" speed="30.00" length="8.50" shape="4.00,8.00 1.70,7.50 -0.00,6.40 -1.70,5.30 -4.00,4.80"/>
+        <lane id=":1_0_1" index="1" speed="30.00" length="8.50" shape="4.00,4.80 1.70,4.30 -0.00,3.20 -1.70,2.10 -4.00,1.60"/>
+        <lane id=":1_0_2" index="2" speed="30.00" length="8.50" shape="4.00,1.60 -4.00,1.60"/>
     </edge>
     <edge id=":2_0" function="internal">
-        <lane id=":2_0_0" index="0" speed="30.00" length="8.40" shape="508.58,11.20 506.11,11.33 504.45,11.70 502.82,12.29 500.45,13.08"/>
+        <lane id=":2_0_0" index="0" speed="30.00" length="8.38" shape="508.58,11.20 506.30,11.36 504.46,11.77 502.64,12.37 500.45,13.08"/>
     </edge>
     <edge id=":2_1" function="internal">
         <lane id=":2_1_0" index="0" speed="30.00" length="3.46" shape="508.58,8.00 505.11,8.00"/>
@@ -74,7 +69,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":3_0_2" index="2" speed="30.00" length="0.30" shape="1000.15,1.60 999.85,1.60"/>
     </edge>
     <edge id=":4_0" function="internal">
-        <lane id=":4_0_0" index="0" speed="30.00" length="8.40" shape="1499.55,13.08 1497.18,12.29 1495.55,11.70 1493.89,11.33 1491.42,11.20"/>
+        <lane id=":4_0_0" index="0" speed="30.00" length="8.38" shape="1499.55,13.08 1497.36,12.37 1495.54,11.77 1493.70,11.36 1491.42,11.20"/>
     </edge>
     <edge id=":4_1" function="internal">
         <lane id=":4_1_0" index="0" speed="30.00" length="3.46" shape="1494.89,8.00 1491.42,8.00"/>
@@ -87,10 +82,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":s2-AddedOnRampNode_0_2" index="2" speed="30.00" length="8.00" shape="1404.00,1.60 1396.00,1.60"/>
     </edge>
     <edge id=":s3-AddedOffRampNode_0" function="internal">
-        <lane id=":s3-AddedOffRampNode_0_0" index="0" speed="30.00" length="8.20" shape="604.00,8.00 601.54,8.50 600.00,9.60 598.46,10.70 596.00,11.20"/>
-        <lane id=":s3-AddedOffRampNode_0_1" index="1" speed="30.00" length="8.20" shape="604.00,8.00 596.00,8.00"/>
-        <lane id=":s3-AddedOffRampNode_0_2" index="2" speed="30.00" length="8.20" shape="604.00,4.80 596.00,4.80"/>
-        <lane id=":s3-AddedOffRampNode_0_3" index="3" speed="30.00" length="8.20" shape="604.00,1.60 596.00,1.60"/>
+        <lane id=":s3-AddedOffRampNode_0_0" index="0" speed="30.00" length="8.19" shape="604.00,8.00 601.70,8.50 600.00,9.60 598.30,10.70 596.00,11.20"/>
+        <lane id=":s3-AddedOffRampNode_0_1" index="1" speed="30.00" length="8.19" shape="604.00,8.00 596.00,8.00"/>
+        <lane id=":s3-AddedOffRampNode_0_2" index="2" speed="30.00" length="8.19" shape="604.00,4.80 596.00,4.80"/>
+        <lane id=":s3-AddedOffRampNode_0_3" index="3" speed="30.00" length="8.19" shape="604.00,1.60 596.00,1.60"/>
     </edge>
 
     <edge id="gneE0" from="1" to="gneJ0" priority="1">

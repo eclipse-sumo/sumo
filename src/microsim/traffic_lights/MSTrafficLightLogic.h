@@ -372,6 +372,18 @@ public:
         return myAmActive;
     }
 
+    /// @brief lets an inactive program stop stepping through its phases, returns whether it does
+    virtual bool sleep(SUMOTime t) {
+        UNUSED_PARAMETER(t);
+        return false;
+    }
+
+    /// @brief applies the switches that a sleeping program skipped
+    virtual void catchUp() {}
+
+    /// @brief catches up and schedules the next switch of a sleeping program
+    void wakeUp(MSTLLogicControl& tlcontrol);
+
     /// @brief whether the given link index ever turns 'G'
     virtual bool getsMajorGreen(int linkIndex) const;
 
@@ -539,6 +551,9 @@ protected:
 
     /// @brief The current switch command
     SwitchCommand* mySwitchCommand;
+
+    /// @brief The time of the next switch of a sleeping program (-1 if it is not sleeping)
+    SUMOTime myPendingSwitch;
 
     /// @brief The cycle time (without changes)
     SUMOTime myDefaultCycleTime;

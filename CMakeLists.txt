@@ -2,7 +2,7 @@
 set(Python_FIND_REGISTRY LAST)
 # Options
 option(CHECK_OPTIONAL_LIBS "Try to download / enable all optional libraries (use only EPL clean libraries, if set to false)" ON)
-option(MULTITHREADED_BUILD "Use all available cores for building (applies to Visual Studio only)")
+option(MULTITHREADED_BUILD "Use all available cores for building (applies to Visual Studio only)" ON)
 option(ISOLATED_BUILD "Do not pollute the source directory on building")
 option(INSTALL_DLL_RUNTIMES "Copy debug and release runtimes for MSVC" ON)
 option(PROFILING "Enable output of profiling data (applies to gcc/clang builds only)")
@@ -24,6 +24,7 @@ option(ENABLE_EIGEN "Enable Eigen for overhead wire simulation" ON)
 option(ENABLE_FMT "Enable {fmt} library" ON)
 option(ENABLE_GTEST "Enable Google Test for unit testing" ON)
 option(ENABLE_GDAL "Enable GDAL for shapefile and geotiff support" ${CHECK_OPTIONAL_LIBS})
+option(ENABLE_CURL "Enable libcurl for fetching the release news in sumo-gui and netedit" ${CHECK_OPTIONAL_LIBS})
 option(ENABLE_FFMPEG "Enable FFMPEG for video recording" ${CHECK_OPTIONAL_LIBS})
 option(ENABLE_OSG "Enable OpenSceneGraph for 3D view" ${CHECK_OPTIONAL_LIBS})
 option(ENABLE_GL2PS "Enable GL2PS for vector graphics export" ${CHECK_OPTIONAL_LIBS})
@@ -46,6 +47,10 @@ if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   # Set the possible values of build type for cmake-gui
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "RelWithDebInfo")
 endif ()
+# all libraries should use the release version in the RelWithDebInfo build
+if (NOT DEFINED CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO)
+    set(CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO RelWithDebInfo Release "")
+endif()
 
 # the part after ... sets all cmake policies to "new" which have been introduced up to that cmake version
 cmake_minimum_required(VERSION 3.8...3.31 FATAL_ERROR)
@@ -67,7 +72,7 @@ if (NOT SUMO_LIBRARIES)
     # choose the lexicographically highest SUMOLibraries* directory (e.g. SUMOLibraries-1.29 over SUMOLibraries-1.28),
     # a release (SUMOLibraries-1.29.0) ranks above its pre-releases (SUMOLibraries-1.29.0.dev),
     # plain SUMOLibraries sorts last and is thus the fallback
-    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*")
+    file(GLOB SUMO_LIBRARIES_CANDIDATES LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/../SUMOLibraries*" "${CMAKE_SOURCE_DIR}/SUMOLibraries*")
     set(SUMO_LIBRARIES_SORTED "")
     foreach (CANDIDATE ${SUMO_LIBRARIES_CANDIDATES})
         if (IS_DIRECTORY "${CANDIDATE}")
@@ -78,7 +83,8 @@ if (NOT SUMO_LIBRARIES)
             list(APPEND SUMO_LIBRARIES_SORTED "${CANDIDATE}")
         endif ()
     endforeach ()
-    list(SORT SUMO_LIBRARIES_SORTED COMPARE STRING ORDER DESCENDING)
+    list(SORT SUMO_LIBRARIES_SORTED)
+    list(REVERSE SUMO_LIBRARIES_SORTED)
     if (SUMO_LIBRARIES_SORTED)
         list(GET SUMO_LIBRARIES_SORTED 0 SUMO_LIBRARIES)
         string(REGEX REPLACE "~$" "" SUMO_LIBRARIES "${SUMO_LIBRARIES}")
@@ -157,6 +163,8 @@ if (GNU_COMPILER OR CLANG_COMPILER)
     if (GNU_COMPILER)
         # see https://stackoverflow.com/questions/23499909/adjust-variable-tracking-assignment-length
         add_compile_options(--param=max-vartrack-size=5000000)
+        # false positives from inlined std::vector code (e.g. in MSLane.cpp and the SWIG wrappers)
+        add_compile_options(-Wno-free-nonheap-object)
         if (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 9.9 AND CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
             # see the last bulletpoint about ABI at https://gcc.gnu.org/gcc-10/changes.html#cxx
             add_compile_options(-Wno-psabi)
@@ -176,6 +184,10 @@ if (GNU_COMPILER OR CLANG_COMPILER)
     endif ()
 elseif (MSVC)
     add_compile_options(/Wall)
+    if (MSVC_VERSION LESS 1920)
+        # VS 2017: hide warnings caused by the standard library headers, which flood the CI log
+        add_compile_options(/wd4571 /wd4774 /wd4619 /wd4625 /wd4626 /wd5026 /wd5027)
+    endif ()
     # enabling /WX is not possible due to warnings in external headers
     if (CMAKE_BUILD_TYPE STREQUAL "Debug")
         # netedit hits the 4GB limit with incremental linking
@@ -183,7 +195,7 @@ elseif (MSVC)
         set(CMAKE_SHARED_LINKER_FLAGS_DEBUG "${CMAKE_SHARED_LINKER_FLAGS_DEBUG} /PDBPAGESIZE:8192")
     endif ()
     if (MULTITHREADED_BUILD)
-        add_compile_options(/MP)
+        set(CMAKE_VS_GLOBALS "UseMultiToolTask=true" "EnforceProcessCountAcrossBuilds=true")
     endif ()
     # SWIG generates large obj files
     add_compile_options(/bigobj)
@@ -271,10 +283,6 @@ if (MSVC AND ENABLE_PYTHON_BINDINGS)
         message(WARNING "Python language bindings are only supported for 64 bit.")
         set(ENABLE_PYTHON_BINDINGS OFF)
     endif()
-    if (NOT PYTHON_DEBUG_LIBRARY AND CMAKE_BUILD_TYPE STREQUAL "Debug")
-        message(WARNING "Did not find Python debug library. Please reinstall your Python and enable the Python debug libraries in the installer.")
-        set(ENABLE_PYTHON_BINDINGS OFF)
-    endif()
 endif()
 
 # hatchling is required for doing a build without access to pypi.org (offline on open build service, launchpad etc.)
@@ -301,7 +309,7 @@ if (APPLE)
     execute_process(COMMAND brew --prefix RESULT_VARIABLE DETECT_BREW OUTPUT_VARIABLE BREW_PREFIX ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
     if (${DETECT_BREW} EQUAL 0)
         link_directories(${BREW_PREFIX}/lib)
-        include_directories(${BREW_PREFIX}/include)
+        include_directories(SYSTEM ${BREW_PREFIX}/include)
         message(STATUS "Brew detected: ${BREW_PREFIX}")
     endif ()
 
@@ -367,6 +375,7 @@ if (SUMO_LIBRARIES AND WIN32)
     file(GLOB GEOS_PATH "${SUMO_LIBRARIES}/geos-*")
     file(GLOB GRPC_PATH "${SUMO_LIBRARIES}/grpc-*")
     file(GLOB BOOST_PATH "${SUMO_LIBRARIES}/boost-*")
+    file(GLOB CURL_PATH "${SUMO_LIBRARIES}/dependencies/curl-*")
     if (MSVC_VERSION GREATER 1919)
         # fmt and gettext in SUMOLibraries only work with MSVC 2019 and later
         file(GLOB FMT_PATH "${SUMO_LIBRARIES}/fmt-*")
@@ -376,7 +385,7 @@ if (SUMO_LIBRARIES AND WIN32)
     set(ZLIB_ROOT "${ZLIB_PATH}")
 
     # set all paths in prefix
-    set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${ZLIB_PATH};${GRPC_PATH};${EIGEN3_PATH};${XERCES_PATH};${PROJ_PATH};${FOX_PATH};${FREETYPE_PATH};${GETTEXT_PATH};${GETTEXT_PATH}/tools/gettext;${ARROW_PATH};${LZ4_PATH};${ZSTD_PATH};${BZIP2_PATH};${THRIFT_PATH};${GDAL_PATH};${FFMPEG_PATH};${OSG_PATH};${GL2PS_PATH};${GEOS_PATH};${BOOST_PATH}")
+    set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${ZLIB_PATH};${GRPC_PATH};${EIGEN3_PATH};${XERCES_PATH};${PROJ_PATH};${FOX_PATH};${FREETYPE_PATH};${GETTEXT_PATH};${GETTEXT_PATH}/tools/gettext;${ARROW_PATH};${LZ4_PATH};${ZSTD_PATH};${BZIP2_PATH};${THRIFT_PATH};${GDAL_PATH};${FFMPEG_PATH};${OSG_PATH};${GL2PS_PATH};${GEOS_PATH};${BOOST_PATH};${CURL_PATH}")
     # save in variable SUMO_LIBRARIES_DLL all paths to dll files
     file(GLOB SUMO_LIBRARIES_DLL "${XERCES_PATH}/bin/*.dll"
                                  "${ZLIB_PATH}/bin/*.dll"
@@ -417,6 +426,7 @@ if (SUMO_LIBRARIES AND WIN32)
                              "${SUMO_LIBRARIES}/dependencies/compression/minizip-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/compression/zlib-ng-*/bin/*.dll"
                              "${SUMO_LIBRARIES}/dependencies/pcre2-*/bin/pcre2-8*.dll"
+                             "${GEOS_PATH}/bin/*.dll"  # GDAL depends on geos_c
                              "${GDAL_PATH}/bin/gdal*.exe"  # for tileGet.py
                              )
         list(APPEND SUMO_LIBRARIES_DLL ${_GDAL_DLLS})
@@ -626,6 +636,23 @@ if (ENABLE_GDAL)
     endif (GDAL_FOUND)
 endif ()
 
+if (ENABLE_CURL AND HAVE_FOX)
+    # libcurl (for the news feed of the GUI applications)
+    find_package(CURL)
+    if (CURL_FOUND)
+        include_directories(SYSTEM ${CURL_INCLUDE_DIRS})
+        if (NOT TARGET CURL::libcurl)
+            # FindCURL only provides the imported target since CMake 3.12
+            add_library(CURL::libcurl UNKNOWN IMPORTED)
+            set_target_properties(CURL::libcurl PROPERTIES
+                IMPORTED_LOCATION "${CURL_LIBRARY}"
+                INTERFACE_INCLUDE_DIRECTORIES "${CURL_INCLUDE_DIRS}")
+        endif ()
+        set(HAVE_CURL 1)
+        set(ENABLED_FEATURES "${ENABLED_FEATURES} CURL")
+    endif (CURL_FOUND)
+endif ()
+
 if (ENABLE_FFMPEG AND HAVE_FOX)
     # FFMPEG (for recording videos)
     find_package(FFMPEG)
@@ -676,6 +703,10 @@ if (ENABLE_JUPEDSIM)
                 set(HAVE_JUPEDSIM_GRPC 1)
                 set(ENABLED_FEATURES "${ENABLED_FEATURES} JuPedSim_gRPC")
                 message(STATUS "Using protobuf ${Protobuf_VERSION} and gRPC ${gRPC_VERSION}")
+                if (MSVC)
+                    # the debug libs of gRPC and abseil reference pdb files which are not shipped with SUMOLibraries
+                    add_link_options($<$<CONFIG:Debug>:/IGNORE:4099>)
+                endif ()
             endif ()
             message(STATUS "Found JuPedSim: ${jupedsim_DIR} ${jupedsim_VERSION}")
         else (GEOS_FOUND)
@@ -693,7 +724,7 @@ if (ENABLE_BOOST)
         message(STATUS "Boost headers " ${boost_headers_VERSION} " found, enabling stacktrace support")
         set(HAVE_BOOST 1)
         set(BOOST_LIBRARIES Boost::filesystem Boost::headers)
-        include_directories(${Boost_INCLUDE_DIRS})
+        include_directories(SYSTEM ${Boost_INCLUDE_DIRS})
         if (Boost_process_FOUND)
             list(APPEND BOOST_LIBRARIES Boost::process)
         endif()
@@ -705,19 +736,6 @@ endif ()
 
 include_directories(${CMAKE_CURRENT_BINARY_DIR}/src)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-set(commonlibs
-        utils_sysframe utils_distribution utils_handlers utils_shapes utils_options
-        utils_xml utils_geom utils_common utils_importio utils_iodevices utils_traction_wire foreign_tcpip
-        ${XercesC_LIBRARIES} ${ZLIB_LIBRARIES} ${PROJ_LIBRARY} ${Intl_LIBRARIES} ${FMT_LIBRARY} ${PARQUET_LIBRARY} ${CMAKE_DL_LIBS})
-if (WIN32)
-    set(commonlibs ${commonlibs} ws2_32)
-endif ()
-if (PPROF)
-    set(commonlibs ${commonlibs} profiler)
-endif ()
-set(commonvehiclelibs
-        utils_emissions foreign_phemlight foreign_phemlight_V5 utils_vehicle ${commonlibs} ${FOX_LIBRARY})
 
 # set custom name and folder for ALL_BUILD and ZERO_CHECK in visual studio solutions
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)

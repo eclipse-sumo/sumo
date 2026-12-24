@@ -23,7 +23,7 @@
 #include <config.h>
 
 #include <utils/common/StdDefs.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSInsertionControl.h>

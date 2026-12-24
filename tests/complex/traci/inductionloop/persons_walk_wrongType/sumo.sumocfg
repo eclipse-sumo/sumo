@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-06-12 18:31:59 by Eclipse SUMO sumo Version v1_20_0+0443-233e48e5c88
+<!-- generated on 2026-12-04T12:00:05.335538+01:00 by Eclipse SUMO sumo v1_29_0+0016-3033e2d13a5
 -->
 
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
@@ -13,10 +13,14 @@
 
     <processing>
         <time-to-teleport value="-1"/>
-        <pedestrian.striping.dawdling value="0"/>
     </processing>
 
+    <persons>
+        <pedestrian.striping.dawdling value="0"/>
+    </persons>
+
     <report>
+        <xml-validation value="never"/>
         <duration-log.disable value="true"/>
         <no-step-log value="true"/>
     </report>
