@@ -49,12 +49,6 @@ public:
         return new MsgHandlerSynchronized(type);
     }
 
-    /// @brief adds a new error to the list
-    void inform(std::string msg, bool addType = true) {
-        FXMutexLock locker(myLock);
-        MsgHandler::inform(msg, addType);
-    }
-
     /** @brief Begins a process information
      *
      * When a longer action is started, this method should be used to inform the user about it.
@@ -92,6 +86,11 @@ public:
     }
 
 protected:
+    void emit(std::string msg, bool addType) override {
+        FXMutexLock locker(myLock);
+        MsgHandler::emit(std::move(msg), addType);
+    }
+
     bool aggregationThresholdReached(const std::string& format) {
         FXMutexLock locker(myLock);
         return MsgHandler::aggregationThresholdReached(format);

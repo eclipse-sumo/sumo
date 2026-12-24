@@ -127,7 +127,31 @@ MsgHandler::insertLineBreaks(std::string msg, int lineWidth) {
 
 
 void
+MsgHandler::setWarningFilters(const std::vector<std::string>& filters) {
+    const auto configured = filters.empty() ? nullptr : std::make_shared<const std::vector<std::string>>(filters);
+    std::atomic_store(&myWarningFilters, configured);
+}
+
+
+bool
+MsgHandler::matchesWarningFilter(const std::vector<std::string>& filters, const std::string& msg) {
+    return std::any_of(filters.begin(), filters.end(), [&msg](const std::string& filter) {
+        return !filter.empty() && msg.find(filter) != std::string::npos;
+    });
+}
+
+
+void
 MsgHandler::inform(std::string msg, bool addType) {
+    const auto filters = getWarningFilters();
+    if (!filters || !matchesWarningFilter(*filters, msg)) {
+        emit(std::move(msg), addType);
+    }
+}
+
+
+void
+MsgHandler::emit(std::string msg, bool addType) {
     if (addType && !myInitialMessages.empty() && myInitialMessages.size() < 5) {
         myInitialMessages.push_back(msg);
     }
@@ -190,7 +214,7 @@ MsgHandler::clear(bool resetInformed) {
     if (myAggregationThreshold >= 0) {
         for (const auto& i : myAggregationCount) {
             if (i.second > myAggregationThreshold) {
-                inform(toString(i.second) + " total messages of type: " + i.first);
+                emit(toString(i.second) + " total messages of type: " + i.first, true);
             }
         }
     }

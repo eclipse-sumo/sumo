@@ -849,6 +849,9 @@
         <!-- Disables output of warnings -->
         <no-warnings value="false" synonymes="W suppress-warnings" deprecated="suppress-warnings" type="BOOL"/>
 
+        <!-- Suppress warnings containing any of the given case-sensitive substrings -->
+        <filter-warnings value="" type="STR[]"/>
+
         <!-- Aggregate warnings of the same type whenever more than INT occur -->
         <aggregate-warnings value="-1" type="INT"/>
 
