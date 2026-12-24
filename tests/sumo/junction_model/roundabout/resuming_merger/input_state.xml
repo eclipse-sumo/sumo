@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+Three vehicles from Acosta seed 18, with random speed variation disabled.
+The blocker clears the first internal lane as the entering vehicle resumes.
+The circulating vehicle approaches both junctions through a short connector.
+-->
+<snapshot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="micro" version="v1.28.0-0000000000" time="3296.000" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="merging" state="0" edges="56b 77bc 77cd 53cd" />
+    <route id="blocker" state="0" edges="77[1][0] 77ab 77bc 21a 21b" />
+    <route id="ego" state="0" edges="77[1][0] 77ab 77bc 21a 21b" />
+    <delay number="3" begin="3" end="0" depart="0" time="0" speedFactor="1.0" decel="4.5" />
+    <vType id="passenger1" length="5.00000000000000000" minGap="1.50000000000000000" maxSpeed="70.00000000000000000" vClass="passenger" accel="2.6" decel="4.5" sigma="0" />
+    <vType id="passenger2a" length="4.50000000000000000" minGap="1.50000000000000000" maxSpeed="70.00000000000000000" vClass="passenger" accel="3.0" decel="4.5" sigma="0" />
+    <vehicle id="merging" type="passenger1" depart="2923.000" departLane="best" departPos="0.00000000000000000" arrivalPos="-1.00000000000000000" route="merging" distance="465.11000000000001364 0" speedFactor="1.10400000000000009" state="8206 3189000 0 0.00000000000000000 3000 75.62214932621603225 3295000 0 0 0 3292000 3292000 3292000" pos="0.46828640943833133 11.58828640943833221 0.00027583054687840" speed="0.00027583054687840 0.00128798363738941" angle="69.68913037047411763" posLat="0.00000000000000000" waitingTime="100000 2 0 3000 6000 10000" lcStateBase="0.00000000000000000" lcState2="0 0 0 38998949 0" />
+    <vehicle id="blocker" type="passenger2a" depart="3056.000" departLane="best" departPos="0.00000000000000000" arrivalPos="-1.00000000000000000" route="blocker" distance="691.14999999999974989 0" speedFactor="1.04089999999999994" state="8206 3056000 2 0.00000000000000000 6000 190.01057948222415916 3295000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="0.53309670017283428 5.08309670017283466 0.00000000000000000" speed="0.00000000000000000 0.00000000000000000" angle="125.73449487502924171" posLat="0.00000000000000000" waitingTime="100000 2 0 6000 41000 97000" lcStateBase="9.00000000000000000" lcState2="0 0 0 42790359 0" />
+    <vehicle id="ego" type="passenger2a" depart="3080.000" departLane="best" departPos="0.00000000000000000" arrivalPos="-1.00000000000000000" route="ego" distance="647.99999999999988631 0" speedFactor="1.04069999999999996" state="8206 3080000 0 0.00000000000000000 0 168.41898022081616659 3295000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="13.60083052888457189 9.10083052888457189 11.15849520031986941" speed="11.15849520031986941 9.41958385145915855" angle="237.15575908298262675" posLat="0.00000000000000000" waitingTime="100000 2 36000 76000 79000 89000" lcStateBase="2065.00000000000000000" lcState2="0 0 0 111584952 0" />
+    <lane id=":20a_1_1">
+        <link to="77ab_1">
+            <approaching id="ego" arrivalTime="3296772" arrivalSpeed="10.81287299999999973" departSpeed="10.81287299999999973" request="1" arrivalSpeedBraking="0.00000000000000000" waitingTime="0" distance="34.13766467143529582" />
+        </link>
+    </lane>
+    <lane id=":20b_0_1">
+        <vehicles value="merging" />
+        <link to="77bc_1">
+            <approaching id="merging" arrivalTime="3389220" arrivalSpeed="0.00042143186733357" departSpeed="0.00042143186733357" request="1" arrivalSpeedBraking="0.00000000000000000" waitingTime="2000" distance="9.52198942110854674" />
+        </link>
+    </lane>
+    <lane id=":20b_2_1">
+        <link to="77bc_1">
+            <approaching id="ego" arrivalTime="3297537" arrivalSpeed="12.41958385145915855" departSpeed="12.41958385145915855" request="1" arrivalSpeedBraking="0.00000000000000000" waitingTime="0" distance="43.92766467143529496" />
+        </link>
+    </lane>
+    <lane id=":20c_0_0">
+        <link to="21a_0">
+            <approaching id="blocker" arrivalTime="3397469" arrivalSpeed="0.09210776420407141" departSpeed="0.09210776420407141" request="0" arrivalSpeedBraking="0.00000000000000000" waitingTime="5000" distance="10.34690329982716506" />
+        </link>
+    </lane>
+    <lane id=":20c_1_1">
+        <link to="77cd_1">
+            <approaching id="merging" arrivalTime="3298105" arrivalSpeed="6.47796265639165458" departSpeed="6.47796265639165458" request="1" arrivalSpeedBraking="0.00000000000000000" waitingTime="2000" distance="18.52198942110854674" />
+        </link>
+    </lane>
+    <lane id=":21m_0_0">
+        <link to="21b_0">
+            <approaching id="blocker" arrivalTime="3300577" arrivalSpeed="6.88102345877607569" departSpeed="6.88102345877607569" request="1" arrivalSpeedBraking="0.00000000000000000" waitingTime="5000" distance="37.57690329982716548" />
+        </link>
+    </lane>
+    <lane id="77[1][0]_1">
+        <vehicles value="ego" />
+    </lane>
+    <lane id="77bc_0">
+        <vehicles value="blocker" />
+    </lane>
+</snapshot>
