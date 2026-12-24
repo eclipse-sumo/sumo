@@ -1,0 +1,7 @@
+<edges>
+    <edge id="q" from="east" to="west" allow="passenger taxi"/>
+    <edge id="p" from="east" to="west" allow="passenger"/>
+    <edge id="c" from="west" to="east" allow="passenger"/>
+    <edge id="b" from="west" to="east" allow="passenger truck"/>
+    <edge id="a" from="west" to="east" allow="passenger bus"/>
+</edges>
