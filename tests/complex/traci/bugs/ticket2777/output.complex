@@ -15,36 +15,40 @@
 21.0 vehicle v1 on lane=middle_0 pos=0.0 speed=13.89
 21.0 setStop for v1
 21.0 vehicle v1 on lane=middle_0 pos=0.0 speed=13.89
-22.0 vehicle v1 on lane=end_0 pos=7.390000000000001 speed=9.39
-23.0 vehicle v1 on lane=end_0 pos=12.280000000000001 speed=4.890000000000001
-24.0 vehicle v1 on lane=end_0 pos=12.670000000000002 speed=0.39000000000000057
-25.0 vehicle v1 on lane=end_0 pos=12.670000000000002 speed=0.0
-26.0 vehicle v1 on lane=end_0 pos=12.670000000000002 speed=0.0
-27.0 vehicle v1 on lane=end_0 pos=12.670000000000002 speed=0.0
-28.0 vehicle v1 on lane=end_0 pos=12.670000000000002 speed=0.0
-29.0 vehicle v1 on lane=end_0 pos=12.670000000000002 speed=0.0
-30.0 vehicle v1 on lane=end_0 pos=14.382100606015886 speed=1.7121006060158834
+22.0 vehicle v1 on lane=end_0 pos=11.040652830884792 speed=13.040652830884792
+23.0 vehicle v1 on lane=end_0 pos=24.830903293816373 speed=13.790250462931581
+24.0 vehicle v1 on lane=end_0 pos=37.8418087663874 speed=13.01090547257103
+25.0 vehicle v1 on lane=end_0 pos=51.1460736182658 speed=13.304264851878397
+26.0 vehicle v1 on lane=end_0 pos=64.02905502915382 speed=12.882981410888025
+27.0 vehicle v1 on lane=end_0 pos=77.54441377130337 speed=13.515358742149548
+28.0 vehicle v1 on lane=end_0 pos=90.36486777099314 speed=12.82045399968978
 
 41.0 vehicle v2 on lane=beg_0 pos=99.0 speed=13.89
 41.0 setStop for v2
 41.0 vehicle v2 on lane=beg_0 pos=99.0 speed=13.89
-42.0 vehicle v2 on lane=middle_0 pos=2.0 speed=0.0
-43.0 vehicle v2 on lane=middle_0 pos=2.0 speed=0.0
-44.0 vehicle v2 on lane=middle_0 pos=2.0 speed=0.0
-45.0 vehicle v2 on lane=middle_0 pos=2.0 speed=0.0
-46.0 vehicle v2 on lane=middle_0 pos=2.0 speed=0.0
-47.0 vehicle v2 on lane=middle_0 pos=2.0 speed=0.0
-48.0 vehicle v2 on lane=end_0 pos=1.7406035539926963 speed=1.7406035539926963
-49.0 vehicle v2 on lane=end_0 pos=5.896388037106955 speed=4.1557844831142585
-50.0 vehicle v2 on lane=end_0 pos=12.362361608282665 speed=6.46597357117571
+42.0 vehicle v2 on lane=end_0 pos=10.181142201959162 speed=13.181142201959156
+43.0 vehicle v2 on lane=end_0 pos=23.183242807975045 speed=13.002100606015883
+44.0 vehicle v2 on lane=end_0 pos=36.62283599072137 speed=13.439593182746322
+45.0 vehicle v2 on lane=end_0 pos=49.82572148236447 speed=13.202885491643102
+46.0 vehicle v2 on lane=end_0 pos=62.65499342407567 speed=12.829271941711195
+47.0 vehicle v2 on lane=end_0 pos=75.86528570683208 speed=13.210292282756418
+48.0 vehicle v2 on lane=end_0 pos=89.6359295893647 speed=13.770643882532605
 
 61.0 vehicle v3 on lane=beg_0 pos=99.0 speed=13.89
 61.0 setStop for v3
 61.0 vehicle v3 on lane=beg_0 pos=99.0 speed=13.89
-62.0 vehicle v3 on lane=middle_0 pos=2.0 speed=0.0
-63.0 vehicle v3 on lane=middle_0 pos=2.0 speed=0.0
-64.0 vehicle v3 on lane=middle_0 pos=2.0 speed=0.0
-65.0 vehicle v3 on lane=middle_0 pos=2.0 speed=0.0
-66.0 vehicle v3 on lane=middle_0 pos=2.0 speed=0.0
-67.0 vehicle v3 on lane=middle_0 pos=2.0 speed=0.0
 
+81.0 vehicle v4 on lane=beg_0 pos=90.0 speed=13.89
+81.0 setStop for v4
+81.0 vehicle v4 on lane=beg_0 pos=90.0 speed=13.89
+82.0 vehicle v4 on lane=end_0 pos=1.882154383962046 speed=13.882154383962042
+83.0 vehicle v4 on lane=end_0 pos=13.799734866415776 speed=11.91758048245373
+84.0 vehicle v4 on lane=end_0 pos=21.217315348869505 speed=7.4175804824537295
+85.0 vehicle v4 on lane=end_0 pos=24.757991281989966 speed=3.5406759331204616
+86.0 vehicle v4 on lane=end_0 pos=24.982796989843422 speed=0.22480570785345613
+87.0 vehicle v4 on lane=end_0 pos=24.99808245382248 speed=0.015285463979056958
+88.0 vehicle v4 on lane=end_0 pos=24.99808245382248 speed=0.0
+89.0 vehicle v4 on lane=end_0 pos=24.99808245382248 speed=0.0
+90.0 vehicle v4 on lane=end_0 pos=24.99808245382248 speed=0.0
+ Retrying in 1 seconds
+Stop after longer connector reached: True

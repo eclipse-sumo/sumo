@@ -1239,6 +1239,10 @@ private:
     SUMOTime activateRemindersOnReroute(SUMOTime currentTime);
 
 private:
+    /// @brief Add a stop, optionally checking braking distance on downstream normal edges.
+    bool addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& errorMsg, SUMOTime untilOffset,
+                 MSRouteIterator* searchStart, bool checkDownstreamBraking);
+
     /// invalidated assignment operator
     MSBaseVehicle& operator=(const MSBaseVehicle& s) = delete;
 
