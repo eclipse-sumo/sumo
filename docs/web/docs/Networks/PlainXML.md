@@ -700,6 +700,8 @@ If omitted, curvature and grade are inherited from the preceding edge segment.
 Distance follows the usual split behavior: a nonzero distance advances by the
 segment length, while zero remains zero.
 
+Automatic split IDs use the integer part of `pos`. If multiple splits on the same edge would use the same generated ID, netconvert adds a suffix such as `#1` or `#2`.
+
 ## Roundabouts
 
 Edges may be part of a roundabout. This influences the right of way
