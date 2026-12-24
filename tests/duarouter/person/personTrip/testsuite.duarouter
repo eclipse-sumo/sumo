@@ -234,5 +234,7 @@ pt_looped_need_transfer2
 max-traveltime
 errors
 
+# preserve destination stopping place on ride stage (#17181)
+car_dest_stopping_place
 # Only use services with an allowed origin and destination, including a through-only stop.
 passenger_classes
