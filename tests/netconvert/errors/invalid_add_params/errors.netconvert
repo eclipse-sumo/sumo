@@ -1,0 +1,3 @@
+Warning: Invalid format of parameter (broken)
+Error: Invalid value 'bbox=1,2,3,4|broken' for option 'add-params'.
+Quitting (on error).

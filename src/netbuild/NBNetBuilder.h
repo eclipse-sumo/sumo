@@ -28,6 +28,7 @@
 #include <iostream>
 #include <vector>
 #include <set>
+#include <utils/common/Parameterised.h>
 #include <utils/shapes/ShapeContainer.h>
 #include "NBEdgeCont.h"
 #include "NBTypeCont.h"
@@ -104,7 +105,7 @@ class GeoConvHelper;
  *  @bug Removing empty nodes and geometry nodes: Ok, empty nodes should be removed, uh? But this is only done if "geometry.remove" is set.
  * @}
  */
-class NBNetBuilder {
+class NBNetBuilder : public Parameterised {
     friend class GNENet; // for triggering intermediate build steps
 
 public:

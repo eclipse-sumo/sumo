@@ -187,6 +187,11 @@ GNELoadThread::run() {
     GNENet* net = nullptr;
     // check if create a new net
     if (neteditOptions.getBool("new")) {
+        if (neteditOptions.isSet("add-params")) {
+            Parameterised addParams;
+            addParams.setParametersStr(neteditOptions.getString("add-params"));
+            netBuilder->updateParameters(addParams.getParametersMap());
+        }
         // create new network
         net = new GNENet(myApplicationWindow, netBuilder);
     } else {
@@ -212,6 +217,11 @@ GNELoadThread::run() {
             if (MsgHandler::getErrorInstance()->wasInformed()) {
                 throw ProcessError();
             } else {
+                if (neteditOptions.isSet("add-params")) {
+                    Parameterised addParams;
+                    addParams.setParametersStr(neteditOptions.getString("add-params"));
+                    netBuilder->updateParameters(addParams.getParametersMap());
+                }
                 // now create net with al information loaded in net builder
                 net = new GNENet(myApplicationWindow, netBuilder);
                 // check if change traffic direction

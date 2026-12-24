@@ -77,6 +77,11 @@ NBNetBuilder::applyOptions(OptionsCont& oc) {
 
 void
 NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurnarounds, bool mayAddOrRemove) {
+    if (oc.exists("add-params") && oc.isSet("add-params")) {
+        Parameterised addParams;
+        addParams.setParametersStr(oc.getString("add-params"));
+        updateParameters(addParams.getParametersMap());
+    }
     GeoConvHelper& geoConvHelper = GeoConvHelper::getProcessing();
 
     const bool lefthand = oc.getBool("lefthand");

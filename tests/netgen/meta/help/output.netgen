@@ -145,6 +145,9 @@ Output Options:
                                         parameter
   --output.removed-nodes               Writes IDs of nodes remove with
                                         --geometry.remove into edge param
+  --add-params STR                     Add generic network parameters as
+                                        KEY=VAL pairs separated by the pipe
+                                        character
   --street-sign-output FILE            Writes street signs as POIs to FILE
   --opendrive-output.straight-threshold FLOAT  Builds parameterized curves
                                         whenever the angular change between

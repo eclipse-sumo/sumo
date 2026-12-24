@@ -1,0 +1,1 @@
+--sumo-net-file=input_net.net.xml --output=net.net.xml --discard-params drop --add-params "bbox=13.3,52.5,13.4,52.6|source=osm" --xml-validation.net local

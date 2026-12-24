@@ -391,6 +391,9 @@ private:
     /// @brief element to receive parameters
     std::vector<Parameterised*> myLastParameterised;
 
+    /// @brief hierarchy of elements being parsed
+    std::vector<int> myParentElements;
+
     /// @brief the loaded network version
     MMVersion myNetworkVersion;
 
