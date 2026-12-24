@@ -4,4 +4,4 @@ add_executable(testgeom
         PositionVectorTest.cpp
         GeomHelperTest.cpp
         )
-setTestProperties(testgeom utils_geom)
+setTestProperties(testgeom utils_geom utils_sysframe)

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-20T13:21:28.315306+01:00 by Eclipse SUMO netconvert v1_29_0+0664-571b908e759
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,120.00,0.00" origBoundary="0.00,0.00,120.00,0.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="120.00,0.00 120.00,0.00"/>
+    </edge>
+    <edge id=":upFast_0" function="internal" bidi=":upFast_1">
+        <lane id=":upFast_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="40.00,0.00 40.00,0.00"/>
+    </edge>
+    <edge id=":upFast_1" function="internal" bidi=":upFast_0">
+        <lane id=":upFast_1_0" index="0" allow="rail" speed="25.00" length="0.10" shape="40.00,0.00 40.00,0.00"/>
+    </edge>
+
+    <edge id="-rail" from="end" to="upFast" priority="-1" type="mainTrack" routingType="2" length="79.90" bidi="rail.40" distance="-120.00">
+        <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="79.90" shape="120.00,0.00 40.00,0.00"/>
+    </edge>
+    <edge id="-rail.80" from="upFast" to="begin" priority="-1" type="mainTrack" routingType="2" length="39.90" bidi="rail" distance="-40.00">
+        <lane id="-rail.80_0" index="0" allow="rail" speed="13.89" length="39.90" shape="40.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="rail" from="begin" to="upFast" priority="-1" type="mainTrack" routingType="2" length="39.90" bidi="-rail.80">
+        <lane id="rail_0" index="0" allow="rail" speed="20.00" length="39.90" shape="0.00,0.00 40.00,0.00"/>
+    </edge>
+    <edge id="rail.40" from="upFast" to="end" priority="-1" type="mainTrack" routingType="2" length="79.90" bidi="-rail">
+        <lane id="rail.40_0" index="0" allow="rail" speed="30.00" length="79.90" shape="40.00,0.00 120.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="0.00" y="0.00" incLanes="-rail.80_0" intLanes=":begin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="120.00" y="0.00" incLanes="rail.40_0" intLanes=":end_0_0" shape="120.00,-1.60 120.00,1.60 120.00,-1.60 120.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="upFast" type="priority" x="40.00" y="0.00" incLanes="-rail_0 rail_0" intLanes=":upFast_0_0 :upFast_1_0" shape="40.00,1.60 40.00,-1.60 40.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="-rail" to="-rail.80" fromLane="0" toLane="0" via=":upFast_0_0" dir="s" state="M"/>
+    <connection from="-rail.80" to="rail" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="rail" to="rail.40" fromLane="0" toLane="0" via=":upFast_1_0" dir="s" state="M"/>
+    <connection from="rail.40" to="-rail" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-rail" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":upFast_0" to="-rail.80" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":upFast_1" to="rail.40" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
