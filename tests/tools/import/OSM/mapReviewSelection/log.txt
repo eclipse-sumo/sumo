@@ -1,0 +1,2 @@
+Warning: Unrelated edge '300'.
+Error: Check edge '100', lane '200_0', junction '2', lane ':2_0_0', lane '200_00' and edge '999'.

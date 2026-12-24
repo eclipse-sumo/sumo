@@ -14,6 +14,7 @@ taxiStop
 
 # review a simulation diagnostic against the source map
 mapReview
+mapReviewSelection
 
 # check OSM way tags for consistency, plausibility, and neighbor continuity
 check

@@ -575,6 +575,8 @@ You can then edit the report or rerun the command with your own text. For this e
 
 Repeat **--osm-file** for a network built from several extracts. Choose the relevant log line with **--log-line** when there are several diagnostics. You can also select SUMO objects with **--edge**, **--lane** or **--junction**. Use **--way** or **--node** to identify a source feature directly.
 
+Add **--selection-output review-selection.txt** when providing **--net-file** to save the editable edges, lanes, and junctions from the same diagnostic and explicit identifiers. Open the imported network in Netedit and choose **Load** in Selection mode to inspect those elements. [Netedit Selection mode](../../Netedit/editModesCommon.md#selection-operations)
+
 The report lists each matching feature and its highest version in the supplied extracts. Joining can produce multiple source IDs. Generated or removed elements and networks built without original names can leave incomplete provenance. The map pin uses network geometry when available and can fall back to an approximate position on a source way. Supply **--latitude** and **--longitude** together to set the location yourself.
 
 Use **--category map-data** for a verified OpenStreetMap error, **--category import** for a conversion problem, or **--category simulation** for simulation behavior. Keep uncertain findings **unclassified** while you gather evidence. Check the current map and nearby notes. Add a manual note only when the evidence confirms a map issue. Check the report for private information before sharing it. [OpenStreetMap Notes guidance](https://wiki.openstreetmap.org/wiki/Notes)
