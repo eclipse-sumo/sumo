@@ -3,3 +3,6 @@ exhaustive_search
 
 # log traci commands
 tracefile
+
+# Start dispatch with importable SUMO libraries and SUMO_HOME unset
+without_sumo_home
