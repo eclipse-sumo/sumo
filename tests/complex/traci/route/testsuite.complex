@@ -1,5 +1,6 @@
 # Tests the route API
 route
+vehroute_exitTimes
 
 # a route which is still used by a flow cannot be removed
 remove_flow_route
