@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-25T07:05:17.172039+01:00 by Eclipse SUMO marouter v1_28_0+0202-00ab3302464d
+<!-- generated on 2026-12-15T07:52:23.415659+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
 -->
 
 <marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
@@ -260,6 +260,9 @@
 
         <!-- Use FLOAT as (c-)logit&apos;s theta -->
         <logit.theta value="0.01" synonymes="lTheta" deprecated="lTheta" type="FLOAT"/>
+
+        <!-- Use logarithm of route costs for logit probability calculation -->
+        <logit.log-cost value="false" type="BOOL"/>
 
     </processing>
 

@@ -40,7 +40,8 @@ class LogitCalculator : public RouteCostCalculator<R, E, V> {
 public:
     /// Constructor
     LogitCalculator(const double beta, const double gamma,
-                    const double theta) : myBeta(beta), myGamma(gamma), myTheta(theta) {}
+                    const double theta, const bool logCost = false) :
+        myBeta(beta), myGamma(gamma), myTheta(theta), myLogCost(logCost) {}
 
     /// Destructor
     virtual ~LogitCalculator() {}
@@ -80,8 +81,9 @@ public:
         }
         for (const std::shared_ptr<R>& pR : alternatives) {
             double weightedSum = 0;
+            const double costR = getLogitCost(pR);
             for (const std::shared_ptr<R>& pS : alternatives) {
-                weightedSum += exp(theta * (pR->getCosts() - pS->getCosts() + myCommonalities[pR.get()] - myCommonalities[pS.get()]));
+                weightedSum += exp(theta * (costR - getLogitCost(pS) + myCommonalities[pR.get()] - myCommonalities[pS.get()]));
             }
             pR->setProbability(1. / weightedSum);
         }
@@ -89,6 +91,12 @@ public:
 
 
 private:
+    /** @brief return the route cost used in the logit probability calculation */
+    double getLogitCost(const std::shared_ptr<R>& route) const {
+        const double cost = route->getCosts();
+        return myLogCost ? log(MAX2(cost, NUMERICAL_EPS)) : cost;
+    }
+
     /** @brief calculate the scaling factor in the logit model */
     double getBetaForCLogit(const std::vector<std::shared_ptr<R> > alternatives) const {
         double min = std::numeric_limits<double>::max();
@@ -119,11 +127,12 @@ private:
             diff += pow(pR->getCosts() / 3600. - meanCost, 2);
         }
         const double cvCost = sqrt(diff / double(alternatives.size())) / meanCost;
+        const double scale = myLogCost ? 1. : 3600.;
         // @todo re-evaluate function
         if (cvCost > 0) { // all Magic numbers from Lohse book, original says this should be cvCost > 0.04
-            return 3.1415926535897932384626433832795 / (sqrt(6.) * cvCost * (min + 1.1)) / 3600.;
+            return 3.1415926535897932384626433832795 / (sqrt(6.) * cvCost * (min + 1.1)) / scale;
         }
-        return 1. / 3600.;
+        return 1. / scale;
     }
 
 
@@ -136,6 +145,9 @@ private:
 
     /// @brief logit theta - value
     const double myTheta;
+
+    /// @brief whether to apply the natural logarithm to route costs
+    const bool myLogCost;
 
     /// @brief The route commonality factors for c-logit
     // we do not use a shared pointer here to avoid lifetime extension of the route object

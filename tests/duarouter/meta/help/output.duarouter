@@ -1,4 +1,4 @@
-Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
+Eclipse SUMO duarouter v1_29_0+0375-7ac04d8c142
  Copyright (C) 2001-2026 German Aerospace Center (DLR) and others; https://sumo.dlr.de
 Shortest path router and DUE computer for the microscopic, multi-modal traffic
  simulation SUMO.
@@ -183,6 +183,8 @@ Processing Options:
   --logit.gamma FLOAT                 Use FLOAT as logit's gamma
   --logit.theta FLOAT                 Use FLOAT as logit's theta (negative
                                        values mean auto-estimation)
+  --logit.log-cost                    Use logarithm of route costs for logit
+                                       probability calculation
   --persontrip.walkfactor FLOAT       Use FLOAT as a factor on pedestrian
                                        maximum speed during intermodal routing
   --persontrip.walk-opposite-factor FLOAT  Use FLOAT as a factor on walking

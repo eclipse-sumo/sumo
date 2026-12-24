@@ -104,6 +104,7 @@
             <xsd:element name="logit.beta" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="logit.gamma" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="logit.theta" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="logit.log-cost" type="boolOptionType" minOccurs="0"/>
         </xsd:all>
     </xsd:complexType>
 

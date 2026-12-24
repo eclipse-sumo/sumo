@@ -229,6 +229,9 @@ ROMAFrame::addAssignmentOptions() {
     oc.doRegister("logit.theta", new Option_Float(double(0.01)));
     oc.addSynonyme("logit.theta", "lTheta", true);
     oc.addDescription("logit.theta", "Processing", TL("Use FLOAT as (c-)logit's theta"));
+
+    oc.doRegister("logit.log-cost", new Option_Bool(false));
+    oc.addDescription("logit.log-cost", "Processing", TL("Use logarithm of route costs for logit probability calculation"));
 }
 
 
