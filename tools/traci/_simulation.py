@@ -659,6 +659,10 @@ class SimulationDomain(Domain):
     def clearPending(self, routeID=""):
         self._setCmd(tc.CMD_CLEAR_PENDING_VEHICLES, "", "s", routeID)
 
+    def resetIntermodalRouter(self):
+        """Rebuild intermodal routing on the next request using the current public transport schedules."""
+        self._setCmd(tc.CMD_RESET_INTERMODAL_ROUTER, "", "t", 0)
+
     def saveState(self, fileName):
         self._setCmd(tc.CMD_SAVE_SIMSTATE, "", "s", fileName)
 
