@@ -324,7 +324,7 @@ GUIVehicle::drawAction_drawLinkItems(const GUIVisualizationSettings& s) const {
             UNUSED_PARAMETER(avi); // only used for assertion
         }
     }
-    glTranslated(0, 0, getType() - .2); // draw on top of cars
+    glTranslated(0, 0, (double)getType() - .2); // draw on top of cars
 }
 
 

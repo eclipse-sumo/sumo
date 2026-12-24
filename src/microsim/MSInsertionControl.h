@@ -182,6 +182,9 @@ public:
     /// @brief return parameters for all active flows with the given line
     const std::vector<const SUMOVehicleParameter*>& getLineFlowPars(const std::string& line) const;
 
+    /// @brief Returns the id of a flow which still inserts vehicles on the given route (empty if there is none)
+    std::string getFlowUsingRoute(const std::string& routeID) const;
+
     /// @brief return the last vehicle for the given flow
     SUMOVehicle* getLastFlowVehicle(const std::string& id) const;
 
