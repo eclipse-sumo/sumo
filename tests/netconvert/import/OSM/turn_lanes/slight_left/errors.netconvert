@@ -1,0 +1,2 @@
+Warning: Cannot apply turn sign information for edge '10' because there are 2 signed directions and 3 targets (after target pruning)
+Warning: Cannot apply turn sign information for edge '30' because there are 2 signed directions and 3 targets (after target pruning)
