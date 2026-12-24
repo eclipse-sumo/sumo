@@ -164,9 +164,9 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
     if (veh->isOnRoad()) {
         return 1;
     }
-    const bool canInsertCount = (myMaxVehicleNumber < 0 || (int)MSNet::getInstance()->getVehicleControl().getRunningVehicleNo() < myMaxVehicleNumber)
-                                && (!MSDepot::hasDepots() || MSDepot::canDepart(&edge, *veh));
-    if (canInsertCount
+    const bool depotOpen = !MSDepot::hasDepots() || MSDepot::canDepart(&edge, *veh);
+    if (depotOpen
+            && (myMaxVehicleNumber < 0 || (int)MSNet::getInstance()->getVehicleControl().getRunningVehicleNo() < myMaxVehicleNumber)
             && edge.insertVehicle(*veh, time, false, myEagerInsertionCheck || veh->getParameter().departProcedure == DepartDefinition::SPLIT)) {
         // Successful insertion
         if (MSDepot::hasDepots()) {
@@ -192,7 +192,8 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
         // let the vehicle wait one step, we'll retry then
         refusedEmits.push_back(veh);
     }
-    if (canInsertCount) {
+    if (depotOpen) {
+        // an empty depot says nothing about the free space on the edge
         edge.setLastFailedInsertionTime(time);
     }
     return 0;
