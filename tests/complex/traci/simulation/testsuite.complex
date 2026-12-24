@@ -20,3 +20,5 @@ findRoute
 
 # evaluate partial route costs with time-dependent edge weights
 findRoute_weights
+# routing modes which the intermodal router does not support are rejected
+findIntermodalRoute_routingMode

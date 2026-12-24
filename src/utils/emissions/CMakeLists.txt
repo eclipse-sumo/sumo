@@ -30,3 +30,5 @@ set(utils_emissions_STAT_SRCS
 
 add_library(utils_emissions STATIC ${utils_emissions_STAT_SRCS})
 set_property(TARGET utils_emissions PROPERTY PROJECT_LABEL "z_utils_emissions")
+target_link_libraries(utils_emissions PUBLIC foreign_phemlight foreign_phemlight_V5
+                      utils_common utils_options utils_xml)

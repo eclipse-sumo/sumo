@@ -30,7 +30,7 @@
 #include <csignal>
 #include <netload/NLBuilder.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/xml/XMLSubSys.h>
 #include <traci-server/TraCIServer.h>

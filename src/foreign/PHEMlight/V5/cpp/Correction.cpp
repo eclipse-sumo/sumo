@@ -23,13 +23,19 @@
 #include <config.h>
 
 #include <fstream>
-#include <utils/common/StringUtils.h>
 #include "Correction.h"
 #include "Helpers.h"
 #include "Constants.h"
 
 
 namespace PHEMlightdllV5 {
+
+    static std::string euroClass(std::string eClass) {
+        for (size_t pos = eClass.find("EU"); pos != std::string::npos; pos = eClass.find("EU", pos + 5)) {
+            eClass.replace(pos, 2, "EURO ");
+        }
+        return eClass;
+    }
 
     Correction::Correction(const std::vector<std::string>& dataPath)
         : privateDataPath(dataPath) {
@@ -156,7 +162,7 @@ namespace PHEMlightdllV5 {
         if (DETdata.at("Vehicle").contains(Helper->getvClass())) {
             if (DETdata.at("Vehicle").at(Helper->getvClass()).at("PropulsionClass").contains(Helper->getpClass())) {
                 for (const auto& it : DETdata.at("Vehicle").at(Helper->getvClass()).at("PropulsionClass").at(Helper->getpClass()).at("Emission").items()) {
-                    std::string EUclass = StringUtils::replace(Helper->geteClass(), "EU", "EURO ");
+                    std::string EUclass = euroClass(Helper->geteClass());
 
                     //PC special classes check (ab, c, d, d-Temp). If available use otherwise use "EURO 6" if available
                     if ((Helper->getvClass() == Constants::strPKW || Helper->getvClass() == Constants::strLNF) && EUclass.length() > 6) {
@@ -232,7 +238,7 @@ namespace PHEMlightdllV5 {
 
                 if (VMAdata.at("Vehicle").at(Helper->getvClass()).at("PropulsionClass").at(Helper->getpClass()).at("SizeClass").contains(Sclass)) {
                     const nlohmann::json& sclassJson = VMAdata.at("Vehicle").at(Helper->getvClass()).at("PropulsionClass").at(Helper->getpClass()).at("SizeClass").at(Sclass);
-                    std::string EUclass = StringUtils::replace(Helper->geteClass(), "EU", "EURO ");
+                    std::string EUclass = euroClass(Helper->geteClass());
 
                     //PC special classes check (ab, c, d, d-Temp). If available use otherwise use "EURO 6" if available
                     if ((Helper->getvClass() == Constants::strPKW || Helper->getvClass() == Constants::strLNF) && EUclass.length() > 6) {
@@ -331,7 +337,7 @@ namespace PHEMlightdllV5 {
         }
 
         if (TNOxdata.at("Vehicle").contains(Helper->getvClass())) {
-            std::string EUclass = StringUtils::replace(Helper->geteClass(), "EU", "EURO ");
+            std::string EUclass = euroClass(Helper->geteClass());
 
             //PC special classes check (ab, c, d, d-Temp). If available use otherwise use "EURO 6" if available
             if ((Helper->getvClass() == Constants::strPKW || Helper->getvClass() == Constants::strLNF) && EUclass.length() > 6) {
