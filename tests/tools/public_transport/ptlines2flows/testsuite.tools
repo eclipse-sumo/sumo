@@ -36,3 +36,6 @@ missing_edges
 
 # join opposite lines at the terminal stops
 join
+
+# convert lines to trips without running SUMO
+trips_only
