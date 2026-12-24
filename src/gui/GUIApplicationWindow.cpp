@@ -27,6 +27,13 @@
 #include <version.h>
 #endif
 
+#include <cstdlib>
+#include <filesystem>
+
+#ifdef WIN32
+#include <windows.h>
+#endif
+
 #include <fxkeys.h>
 
 #include <guisim/GUILane.h>
@@ -41,8 +48,10 @@
 #include <microsim/traffic_lights/MSTLLogicControl.h>
 #include <netload/NLHandler.h>
 #include <traci-server/TraCIServer.h>
+#include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringUtils.h>
+#include <utils/common/SysUtils.h>
 #include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/foxwidgets/MFXCheckableButton.h>
 #include <utils/gui/foxwidgets/MFXLabelTooltip.h>
@@ -103,6 +112,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_CLOSE,    MID_WINDOW,                 GUIApplicationWindow::onCmdQuit),
     // toolbar
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_N_NEWWINDOW,                  GUIApplicationWindow::onCmdNewWindow),
+    FXMAPFUNC(SEL_COMMAND,  MID_OPEN_OSM_WEB_WIZARD,                           GUIApplicationWindow::onCmdOpenOSMWebWizard),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_O_OPENSIMULATION_OPENNETWORK,       GUIApplicationWindow::onCmdOpenConfiguration),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_N_OPENNETWORK_NEWNETWORK,           GUIApplicationWindow::onCmdOpenNetwork),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_P_OPENSHAPES,                       GUIApplicationWindow::onCmdOpenShapes),
@@ -483,6 +493,7 @@ GUIApplicationWindow::~GUIApplicationWindow() {
     delete myControlMenu;
     delete myLanguageMenu;
     delete myWindowMenu;
+    delete myToolsMenu;
     delete myHelpMenu;
     delete myLoadThread;
 
@@ -713,6 +724,11 @@ GUIApplicationWindow::fillMenuBar() {
                                            TL("Clear Message Window"), "", TL("Clear the message window."),
                                            GUIIconSubSys::getIcon(GUIIcon::CLEARMESSAGEWINDOW), this, MID_CLEARMESSAGEWINDOW);
     // build windows menu
+    myToolsMenu = new FXMenuPane(this);
+    GUIDesigns::buildFXMenuTitle(myMenuBar, TL("&Tools"), nullptr, myToolsMenu);
+    GUIDesigns::buildFXMenuCommandShortcut(myToolsMenu, TL("OpenStreetMap Web Wizard"), "",
+                                           TL("Build a scenario from OpenStreetMap data."),
+                                           nullptr, this, MID_OPEN_OSM_WEB_WIZARD);
     buildLanguageMenu(myMenuBar);
     // build help menu
     myHelpMenu = new FXMenuPane(this);
@@ -1127,6 +1143,97 @@ GUIApplicationWindow::onCmdNewWindow(FXObject*, FXSelector, void*) {
     WRITE_MESSAGEF(TL("Running %."), cmd);
     // yay! fun with dangerous commands... Never use this over the internet
     SysUtils::runHiddenCommand(cmd);
+    return 1;
+}
+
+
+static std::filesystem::path
+findWizardScript(FXApp& app) {
+    namespace fs = std::filesystem;
+#ifdef WIN32
+    const wchar_t* sumoHome = _wgetenv(L"SUMO_HOME");
+#else
+    const char* sumoHome = std::getenv("SUMO_HOME");
+#endif
+    const fs::path script = "tools/osmWebWizard.py";
+    if (sumoHome != nullptr && *sumoHome != 0) {
+        return fs::path(sumoHome) / script;
+    }
+
+    fs::path executable;
+#ifdef WIN32
+    (void)app;
+    std::wstring path(32768, L'\0');
+    const DWORD length = GetModuleFileNameW(nullptr, path.data(), static_cast<DWORD>(path.size()));
+    if (length != 0 && length < path.size()) {
+        path.resize(length);
+        executable = path;
+    }
+#else
+    if (app.getArgc() > 0) {
+        const FXString invocation(app.getArgv()[0]);
+        const FXString path = FXPath::directory(invocation).empty()
+                              ? FXPath::search(FXSystem::getExecPath(), invocation)
+                              : FXPath::absolute(invocation);
+        executable = path.text();
+    }
+#endif
+    if (executable.empty()) {
+        return {};
+    }
+    // Look beside the bin directory in a portable release or inside share in a system install.
+    const fs::path installation = executable.parent_path().parent_path();
+    std::error_code error;
+    if (fs::is_regular_file(installation / script, error)) {
+        return installation / script;
+    }
+    return installation / "share/sumo" / script;
+}
+
+
+static std::filesystem::path
+findWizardPython() {
+    namespace fs = std::filesystem;
+#ifdef WIN32
+    const wchar_t* value = _wgetenv(L"PYTHON");
+    const fs::path program = value != nullptr && *value != 0 ? value : L"python.exe";
+    if (program.has_parent_path()) {
+        return program;
+    }
+    // Search the configured PATH without checking the simulation's working directory.
+    const wchar_t* directories = _wgetenv(L"PATH");
+    if (directories == nullptr || *directories == 0) {
+        return {};
+    }
+    std::wstring path(32768, L'\0');
+    const DWORD length = SearchPathW(directories, program.c_str(), L".exe",
+                                     static_cast<DWORD>(path.size()), path.data(), nullptr);
+    if (length == 0 || length >= path.size()) {
+        return {};
+    }
+    path.resize(length);
+    return path;
+#else
+    const char* value = std::getenv("PYTHON");
+    return value != nullptr && *value != 0 ? value : "python3";
+#endif
+}
+
+
+long
+GUIApplicationWindow::onCmdOpenOSMWebWizard(FXObject*, FXSelector, void*) {
+    const auto script = findWizardScript(*getApp());
+    std::error_code error;
+    if (!std::filesystem::is_regular_file(script, error)) {
+        FXMessageBox::error(this, MBOX_OK, TL("OpenStreetMap Web Wizard"), "%s",
+                            TL("Could not find osmWebWizard.py. Set SUMO_HOME to the SUMO installation directory."));
+        return 1;
+    }
+    const auto python = findWizardPython();
+    if (python.empty() || !SysUtils::startHiddenProcess(python, script)) {
+        FXMessageBox::error(this, MBOX_OK, TL("OpenStreetMap Web Wizard"), "%s",
+                            TL("Could not start Python. Install Python 3 or set PYTHON to its executable."));
+    }
     return 1;
 }
 

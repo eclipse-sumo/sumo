@@ -18,7 +18,9 @@ working directory with the current timestamp (i.e.
 {{SUMO}}/tools/2021-02-22-10-00-00/). If you edit the network, you can use the
 script *build.bat* to rebuild the random demand.
 
-Call:
+Select **Tools > OpenStreetMap Web Wizard** in sumo-gui to launch the wizard. Generating a scenario opens it in a new sumo-gui window.
+
+You can also start the wizard from a terminal.
 
 ```
 python tools/osmWebWizard.py

@@ -27,8 +27,19 @@
 #include "SysUtils.h"
 
 #ifndef WIN32
+#include <cerrno>
+#include <fcntl.h>
+#include <spawn.h>
 #include <sys/time.h>
+#include <sys/wait.h>
+#include <thread>
 #include <unistd.h>
+extern char** environ;
+#if defined(__GLIBC_PREREQ) && defined(__USE_GNU)
+#if __GLIBC_PREREQ(2, 34)
+#define HAVE_SPAWN_CLOSEFROM
+#endif
+#endif
 #else
 #include <windows.h>
 #define stat _stat
@@ -100,6 +111,86 @@ SysUtils::runHiddenCommand(const std::string& cmd) {
 #else
     return (unsigned long)system(cmd.c_str());
 #endif
+}
+
+
+bool
+SysUtils::startHiddenProcess(const std::filesystem::path& executable, const std::filesystem::path& filename) {
+#ifdef WIN32
+    // Windows paths cannot contain double quotes.
+    const std::wstring& program = executable.native();
+    const std::wstring& file = filename.native();
+    if (program.find(L'"') != std::wstring::npos || file.find(L'"') != std::wstring::npos) {
+        return false;
+    }
+    std::wstring command = L"\"" + program + L"\" \"" + file + L"\"";
+    STARTUPINFOW startup = {};
+    startup.cb = sizeof(startup);
+    PROCESS_INFORMATION process = {};
+    if (!CreateProcessW(program.c_str(), command.data(), nullptr, nullptr, FALSE,
+                        CREATE_NO_WINDOW, nullptr, nullptr, &startup, &process)) {
+        return false;
+    }
+    CloseHandle(process.hThread);
+    CloseHandle(process.hProcess);
+#else
+    char* arguments[] = {const_cast<char*>(executable.c_str()), const_cast<char*>(filename.c_str()), nullptr};
+    pid_t process;
+    posix_spawn_file_actions_t actions;
+    if (posix_spawn_file_actions_init(&actions) != 0) {
+        return false;
+    }
+    // Keep simulation file descriptors and TraCI sockets in the parent.
+    int result = 0;
+#ifdef POSIX_SPAWN_CLOEXEC_DEFAULT
+    posix_spawnattr_t attributes;
+    if (posix_spawnattr_init(&attributes) != 0) {
+        posix_spawn_file_actions_destroy(&actions);
+        return false;
+    }
+    result = posix_spawnattr_setflags(&attributes, POSIX_SPAWN_CLOEXEC_DEFAULT);
+    for (int fd = STDIN_FILENO; fd <= STDERR_FILENO && result == 0; ++fd) {
+        if (fcntl(fd, F_GETFD) != -1) {
+            result = posix_spawn_file_actions_addinherit_np(&actions, fd);
+        } else {
+            result = posix_spawn_file_actions_addopen(&actions, fd, "/dev/null",
+                     fd == STDIN_FILENO ? O_RDONLY : O_WRONLY, 0);
+        }
+    }
+    if (result == 0) {
+        result = posix_spawnp(&process, executable.c_str(), &actions, &attributes, arguments, environ);
+    }
+    posix_spawnattr_destroy(&attributes);
+#else
+#ifdef HAVE_SPAWN_CLOSEFROM
+    result = posix_spawn_file_actions_addclosefrom_np(&actions, STDERR_FILENO + 1);
+#else
+    // Older Unix libraries only offer a close action for individual descriptors.
+    const long limit = sysconf(_SC_OPEN_MAX);
+    if (limit < 0) {
+        result = errno != 0 ? errno : EINVAL;
+    }
+    for (int fd = STDERR_FILENO + 1; fd < limit && result == 0; ++fd) {
+        const int flags = fcntl(fd, F_GETFD);
+        if (flags != -1 && (flags & FD_CLOEXEC) == 0) {
+            result = posix_spawn_file_actions_addclose(&actions, fd);
+        }
+    }
+#endif
+    if (result == 0) {
+        result = posix_spawnp(&process, executable.c_str(), &actions, nullptr, arguments, environ);
+    }
+#endif
+    posix_spawn_file_actions_destroy(&actions);
+    if (result != 0) {
+        return false;
+    }
+    std::thread([process]() {
+        while (waitpid(process, nullptr, 0) == -1 && errno == EINTR) {
+        }
+    }).detach();
+#endif
+    return true;
 }
 
 

@@ -1803,6 +1803,9 @@ enum {
 
     /// @{
 
+    /// @brief start the OpenStreetMap Web Wizard
+    MID_OPEN_OSM_WEB_WIZARD,
+
     /// @brief last element of enum (not used)
     MID_LAST
 };
