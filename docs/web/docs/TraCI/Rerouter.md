@@ -2,7 +2,7 @@
 title: Rerouter
 ---
 
-Use TraCI to read a [rerouter's](../Simulation/Rerouter.md) state or override its rerouting probability.
+Use TraCI to read a [rerouter's](../Simulation/Rerouter.md) state or modify its rerouting and route probabilities.
 
 ## Retrieve rerouter values { #command-0x28-get-rerouter-variable }
 
@@ -14,4 +14,4 @@ See the [response format](Rerouter_Value_Retrieval.md#response_0x38_rerouter_var
 
 ## Change rerouter state
 
-See [Change Rerouter State](Change_Rerouter_State.md) to set or reset the rerouting probability.
+See [Change Rerouter State](Change_Rerouter_State.md) to set or reset the rerouting probability or update `routeProbReroute` route probabilities.

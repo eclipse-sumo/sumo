@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<netconvertConfiguration>
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+</netconvertConfiguration>

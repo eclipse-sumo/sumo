@@ -555,7 +555,7 @@ protected:
     double myJamSoundTime = 60;
 
     /// @brief A random number generator used to choose a gaming sound
-    static std::mt19937 myGamingRNG;
+    static std::mt19937 myGamingRNG; // NOSONAR S2245 no security critical random numbers here
 
     /// @brief previous collision number
     int myPreviousCollisionNumber = 0;
