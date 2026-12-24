@@ -107,14 +107,19 @@ can be omitted, but [sumo-gui](sumo-gui.md),
 can be omitted, but import of geo referenced networks like OpenStreetMap
 won't work
 
-- [MIT derived license](https://proj.org/about.html#license)
+- [MIT-derived license](https://github.com/OSGeo/PROJ/blob/9.8.1/COPYING)
 
 ## Optional
 
 ### [GDAL](https://www.gdal.org/) - Geospatial Data Abstraction Library
 
-- [​X11/​MIT
-  License](https://svn.osgeo.org/gdal/trunk/gdal/LICENSE.TXT)
+- [MIT-style license and component notices](https://github.com/OSGeo/gdal/blob/v3.13.1/LICENSE.TXT)
+
+Windows CI uses GDAL 3.13.1 and PROJ 9.8.1 from [SUMOLibraries 1.30.0.dev](https://github.com/DLR-TS/SUMOLibraries/releases/tag/1.30.0.dev). The bundle also contains these geospatial dependencies.
+
+- GEOS 3.14.1 uses the [GNU Lesser General Public License 2.1](https://github.com/libgeos/geos/blob/3.14.1/COPYING).
+- SpatiaLite 5.1.0 offers a choice of MPL 1.1, GPL 2.0 or later, and LGPL 2.1 or later. [SpatiaLite license notice](https://github.com/DLR-TS/SUMOLibraries/blob/1.30.0.dev/libspatialite-5.1.0/include/spatialite.h)
+- SQLite 3.53.1 is in the public domain. [SQLite copyright notice](https://www.sqlite.org/copyright.html)
 
 ### [gl2ps](https://www.geuz.org/gl2ps/) - Printing screenshots as ps or pdf files
 
