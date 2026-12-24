@@ -124,3 +124,8 @@ accel_prohibits_change2
 
 # test for #4360 (loading and writing params on plain connections and crossings)
 connection_params
+
+# see #20389
+# 
+# (since the desired shape turns back, cutting at the node border requires more precision to avoid cutting of too much)
+custom_turn
