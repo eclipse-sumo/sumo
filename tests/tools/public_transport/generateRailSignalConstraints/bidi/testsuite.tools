@@ -49,3 +49,6 @@ duplicate_tripids
 
 # A recorded crossing precedes a train still at its approach stop
 recorded_departure
+
+# avoid deadlocks with bidi constraints (#13909)
+deadlock
