@@ -1,0 +1,7 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0" speedFactor="1" maxSpeed="32"/>
+    <route id="drive" edges="beg"/>
+    <vehicle id="ego" type="car" route="drive" depart="0" departPos="0" departLane="0" departSpeed="10" arrivalPos="120">
+        <stop lane="beg_0" startPos="40" endPos="60" speed="max"/>
+    </vehicle>
+</routes>

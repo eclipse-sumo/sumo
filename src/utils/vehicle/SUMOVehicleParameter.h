@@ -23,6 +23,7 @@
 #pragma once
 #include <config.h>
 
+#include <limits>
 #include <string>
 #include <utils/common/Parameterised.h>
 #include <utils/common/RGBColor.h>
@@ -37,6 +38,7 @@
 // ===========================================================================
 class OutputDevice;
 class OptionsCont;
+class SUMOSAXAttributes;
 
 
 // ===========================================================================
@@ -105,6 +107,7 @@ const int STOP_JUMP_SET = 2 << 20;
 const int STOP_JUMP_UNTIL_SET = 2 << 21;
 const int STOP_PRIORITY_SET = 2 << 22;
 const int STOP_TRAIN_STOP_SET = 2 << 23;
+const int STOP_MAX_SPEED_SET = 2 << 24;
 
 const double MIN_STOP_LENGTH = 2 * POSITION_EPS;
 
@@ -354,6 +357,15 @@ public:
      */
     class Stop : public Parameterised {
     public:
+        /// @brief A waypoint speed that does not impose an extra cap
+        static constexpr double UNBOUNDED_SPEED = std::numeric_limits<double>::max();
+
+        /// @brief Read an optional numeric or unbounded waypoint speed
+        void readSpeed(const SUMOSAXAttributes& attrs, bool& ok);
+
+        /// @brief Return the configured waypoint speed for display
+        std::string getSpeedString() const;
+
         /// @brief Destructor
         virtual ~Stop() {}
 
