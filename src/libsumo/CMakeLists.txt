@@ -260,6 +260,10 @@ if (SWIG_FOUND)
             if (NOT ISOLATED_BUILD)
                 add_custom_command(TARGET libsumo POST_BUILD COMMAND ${CMAKE_COMMAND} -E
                                    $<IF:$<CONFIG:Release>,copy_directory,echo> ${CMAKE_SWIG_OUTDIR} ${CMAKE_SOURCE_DIR}/tools/libsumo)
+                set_property(TARGET libsumo APPEND PROPERTY ADDITIONAL_CLEAN_FILES
+                    "$<$<CONFIG:Release>:${CMAKE_SOURCE_DIR}/tools/libsumo/__init__.py>"
+                    "$<$<CONFIG:Release>:${CMAKE_SOURCE_DIR}/tools/libsumo/libsumo.py>"
+                    "$<$<CONFIG:Release>:${CMAKE_SOURCE_DIR}/tools/libsumo/$<TARGET_FILE_NAME:libsumo>>")
             endif()
             if (NOT ${PYTHON_BUILD_MISSING})
                 # no isolated build here because we need to be able to do it offline (on open build service, launchpad etc.)
