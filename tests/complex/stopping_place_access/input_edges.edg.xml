@@ -1,0 +1,4 @@
+<edges>
+    <edge id="road" from="a" to="b" allow="passenger taxi"/>
+    <edge id="walk" from="c" to="d" allow="pedestrian" speed="2"/>
+</edges>

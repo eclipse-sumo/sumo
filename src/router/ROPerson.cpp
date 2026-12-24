@@ -316,7 +316,8 @@ ROPerson::PersonTrip::saveAsXML(OutputDevice& os, const bool extended, const boo
             }
         }
         if (getStopDest() != "") {
-            os.writeAttr(SUMO_ATTR_BUS_STOP, getStopDest());
+            const std::string element = RONet::getInstance()->getStoppingPlaceElement(getStopDest());
+            os.writeAttr(element, getStopDest());
         }
         if (walkFactor != 1) {
             os.writeAttr(SUMO_ATTR_WALKFACTOR, walkFactor);

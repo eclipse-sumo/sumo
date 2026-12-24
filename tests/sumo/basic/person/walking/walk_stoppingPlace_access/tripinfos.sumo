@@ -40,4 +40,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="338.00" waitingTime="0.00" timeLoss="0.00" traveltime="338.00">
+        <walk depart="0.00" departPos="40.00" arrival="324.00" arrivalPos="490.00" duration="324.00" routeLength="450.00" timeLoss="0.00" maxSpeed="1.39" waitingTime="0.00"/>
+        <access stop="bs" depart="324.00" arrival="338.00" duration="14.00" routeLength="20.25"/>
+    </personinfo>
+    <personinfo id="p2" depart="10.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="356.00" waitingTime="0.00" timeLoss="0.40" traveltime="356.00">
+        <walk depart="10.00" departPos="40.00" arrival="320.00" arrivalPos="470.00" duration="310.00" routeLength="430.00" timeLoss="0.40" maxSpeed="1.39" waitingTime="0.00"/>
+        <access stop="cs" depart="320.00" arrival="366.00" duration="46.00" routeLength="64.82"/>
+    </personinfo>
+    <personinfo id="p3" depart="15.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="365.00" waitingTime="0.00" timeLoss="0.60" traveltime="365.00">
+        <walk depart="15.00" departPos="40.00" arrival="318.00" arrivalPos="460.00" duration="303.00" routeLength="420.00" timeLoss="0.60" maxSpeed="1.39" waitingTime="0.00"/>
+        <access stop="cts" depart="318.00" arrival="380.00" duration="62.00" routeLength="87.17"/>
+    </personinfo>
+    <personinfo id="p4" depart="20.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="374.00" waitingTime="0.00" timeLoss="0.80" traveltime="374.00">
+        <walk depart="20.00" departPos="40.00" arrival="316.00" arrivalPos="450.00" duration="296.00" routeLength="410.00" timeLoss="0.80" maxSpeed="1.39" waitingTime="0.00"/>
+        <access stop="ts" depart="316.00" arrival="394.00" duration="78.00" routeLength="109.52"/>
+    </personinfo>
 </tripinfos>

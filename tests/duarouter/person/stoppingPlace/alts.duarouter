@@ -52,16 +52,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <personTrip from="beg" to="end" arrivalPos="15.00" busStop="bs" walkFactor="0.75" costs="1454.40"/>
     </person>
     <person id="p12" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="80.00" busStop="ts" walkFactor="0.75" costs="1516.80"/>
+        <personTrip from="beg" to="end" arrivalPos="80.00" trainStop="ts" walkFactor="0.75" costs="1516.80"/>
     </person>
     <person id="p13" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="145.00" busStop="cs" walkFactor="0.75" costs="1579.20"/>
+        <personTrip from="beg" to="end" arrivalPos="145.00" containerStop="cs" walkFactor="0.75" costs="1579.20"/>
     </person>
     <person id="p14" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="205.00" busStop="pa" walkFactor="0.75" costs="1636.80"/>
+        <personTrip from="beg" to="end" arrivalPos="205.00" parkingArea="pa" walkFactor="0.75" costs="1636.80"/>
     </person>
     <person id="p15" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="265.00" busStop="cc" walkFactor="0.75" costs="1694.40"/>
+        <personTrip from="beg" to="end" arrivalPos="265.00" chargingStation="cc" walkFactor="0.75" costs="1694.40"/>
     </person>
     <person id="p21" depart="0.00">
         <walk edges="beg middle end" busStop="bs"/>
@@ -97,15 +97,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <personTrip from="beg" to="end" arrivalPos="15.00" busStop="bs" walkFactor="0.75" costs="1454.40"/>
     </person>
     <person id="p42" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="80.00" busStop="ts" walkFactor="0.75" costs="1516.80"/>
+        <personTrip from="beg" to="end" arrivalPos="80.00" trainStop="ts" walkFactor="0.75" costs="1516.80"/>
     </person>
     <person id="p43" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="145.00" busStop="cs" walkFactor="0.75" costs="1579.20"/>
+        <personTrip from="beg" to="end" arrivalPos="145.00" containerStop="cs" walkFactor="0.75" costs="1579.20"/>
     </person>
     <person id="p44" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="205.00" busStop="pa" walkFactor="0.75" costs="1636.80"/>
+        <personTrip from="beg" to="end" arrivalPos="205.00" parkingArea="pa" walkFactor="0.75" costs="1636.80"/>
     </person>
     <person id="p45" depart="0.00">
-        <personTrip from="beg" to="end" arrivalPos="265.00" busStop="cc" walkFactor="0.75" costs="1694.40"/>
+        <personTrip from="beg" to="end" arrivalPos="265.00" chargingStation="cc" walkFactor="0.75" costs="1694.40"/>
     </person>
 </routes>
