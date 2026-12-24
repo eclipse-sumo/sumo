@@ -125,9 +125,6 @@ public:
         }
     }
 
-    /// @brief return the cached route or nullptr on miss
-    static ConstMSRoutePtr getCachedRoute(const std::pair<const MSEdge*, const MSEdge*>& key);
-
     /// @brief the currently published (customized) CCH metric FOR A GIVEN
     /// vehicle class, or nullptr if that class has no CCH metric (then the
     /// caller falls back to A*). Lock-free: a plain atomic pointer read. The
@@ -350,9 +347,6 @@ private:
     /// @brief serialises building the routers when the first queries come from several threads
     static std::mutex myRouterInitLock;
 
-    /// @brief The container of pre-calculated routes
-    static std::map<std::pair<const MSEdge*, const MSEdge*>, ConstMSRoutePtr> myCachedRoutes;
-
     /// @brief Coefficient for factoring edge priority into routing weight
     static double myPriorityFactor;
 
@@ -366,11 +360,6 @@ private:
 
     /// @brief whether extra routing cost modifications are configured
     static bool myHaveExtras;
-
-#ifdef HAVE_FOX
-    /// @brief Mutex for accessing the route cache
-    static FXMutex myRouteCacheMutex;
-#endif
 
     /// @brief the immutable shared CCH topology (built once), or nullptr if inactive
     static MSCCHGraph* myCCHGraph;
