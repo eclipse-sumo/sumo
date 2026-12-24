@@ -12,6 +12,7 @@
                             <xsd:sequence>
                                 <xsd:element minOccurs="0" maxOccurs="unbounded" name="lane" type="edgeLaneDataType"/>
                             </xsd:sequence>
+                            <xsd:attribute name="relativeCapacity" use="optional" type="nonNegativeFloatType"/>
                         </xsd:extension>
                     </xsd:complexContent>
                 </xsd:complexType>
