@@ -5,8 +5,6 @@ fmi/vehicle_moveToXY
 fmi/vehicle_getParameterWithKey
 fmi/vehicle_getIDCount
 fmi/model_validation
-sumo-gui/stateReplay
-sumo-gui/fcdReplay
 sumo-gui/gl_debug
 appdata=dfrouter
 appdata=duarouter
