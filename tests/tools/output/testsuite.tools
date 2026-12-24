@@ -19,6 +19,7 @@ generateMeanDataDefinitions
 # Tests for output converters
 traceExporter
 vehrouteDiff
+vehrouteDiff_gzip
 tripinfoDiff
 
 # difference of tripinfo output with personInfo elements
