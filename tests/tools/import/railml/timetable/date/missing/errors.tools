@@ -1,1 +1,1 @@
-Error: Option --date is mandatory. The timetable is valid from 20261203 to 20261205. Use 'first', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD.
+Error: Option --date is mandatory. The timetable is valid from 20261203 to 20261205. Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD.

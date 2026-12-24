@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-07-21 12:01:58 by Eclipse SUMO netconvert Version v1_23_1+1187-2e7c645f8ed
+<!-- generated on 2026-12-22T20:33:30.718740+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="/tmp/tmppwwgngdv/A__.nod.xml,/tmp/tmppwwgngdv/B__.nod.xml"/>
-        <edge-files value="/tmp/tmppwwgngdv/A__.edg.xml,/tmp/tmppwwgngdv/B__.edg.xml"/>
-        <connection-files value="/tmp/tmppwwgngdv/A__.con.xml,/tmp/tmppwwgngdv/B__.con.xml"/>
-        <tllogic-files value="/tmp/tmppwwgngdv/A__.tll.xml,/tmp/tmppwwgngdv/B__.tll.xml"/>
+        <node-files value="/tmp/tmpj58n1ffk/A__.nod.xml,/tmp/tmpj58n1ffk/B__.nod.xml"/>
+        <edge-files value="/tmp/tmpj58n1ffk/A__.edg.xml,/tmp/tmpj58n1ffk/B__.edg.xml"/>
+        <connection-files value="/tmp/tmpj58n1ffk/A__.con.xml,/tmp/tmpj58n1ffk/B__.con.xml"/>
+        <tllogic-files value="/tmp/tmpj58n1ffk/A__.tll.xml,/tmp/tmpj58n1ffk/B__.tll.xml"/>
     </input>
 
 </netconvertConfiguration>
@@ -18,64 +18,64 @@
     <location netOffset="0.00,500.00" convBoundary="0.00,0.00,4000.00,3000.00" origBoundary="0.00,-500.00,4000.00,2500.00" projParameter="!"/>
 
     <edge id=":A__beg_0" function="internal">
-        <lane id=":A__beg_0_0" index="0" speed="6.51" length="9.03" shape="2492.80,498.40 2495.25,498.05 2497.00,497.00 2498.05,495.25 2498.40,492.80"/>
+        <lane id=":A__beg_0_0" index="0" speed="6.53" length="9.09" shape="2492.80,498.40 2495.31,498.07 2497.05,497.05 2498.07,495.31 2498.40,492.80"/>
     </edge>
     <edge id=":A__beg_1" function="internal">
         <lane id=":A__beg_1_0" index="0" speed="27.80" length="14.44" shape="2492.80,498.40 2507.24,498.40"/>
     </edge>
     <edge id=":A__beg_2" function="internal">
-        <lane id=":A__beg_2_0" index="0" speed="7.91" length="12.19" shape="2492.80,498.40 2496.61,498.76 2499.45,499.85 2501.34,501.66 2502.27,504.20"/>
+        <lane id=":A__beg_2_0" index="0" speed="7.98" length="12.44" shape="2492.80,498.40 2496.48,498.60 2499.30,499.41 2501.23,501.17 2502.27,504.20"/>
     </edge>
     <edge id=":A__begleft_0" function="internal">
-        <lane id=":A__begleft_0_0" index="0" speed="3.93" length="2.18" shape="2569.11,932.45 2569.27,933.01 2569.57,933.42 2570.01,933.68 2570.58,933.80"/>
+        <lane id=":A__begleft_0_0" index="0" speed="3.95" length="2.21" shape="2569.11,932.45 2569.27,933.04 2569.55,933.45 2569.98,933.69 2570.58,933.80"/>
     </edge>
     <edge id=":A__begright_0" function="internal">
-        <lane id=":A__begright_0_0" index="0" speed="3.90" length="2.58" shape="2498.40,0.00 2498.50,-0.70 2498.80,-1.20 2499.30,-1.50 2500.00,-1.60"/>
+        <lane id=":A__begright_0_0" index="0" speed="3.91" length="2.60" shape="2498.40,0.00 2498.49,-0.72 2498.79,-1.21 2499.28,-1.51 2500.00,-1.60"/>
     </edge>
     <edge id=":A__end_0" function="internal">
-        <lane id=":A__end_0_0" index="0" speed="7.33" length="11.73" shape="3498.40,504.00 3498.95,501.55 3500.60,499.80 3503.35,498.75 3507.20,498.40"/>
+        <lane id=":A__end_0_0" index="0" speed="7.40" length="11.97" shape="3498.40,504.00 3499.01,501.10 3500.75,499.40 3503.52,498.60 3507.20,498.40"/>
     </edge>
     <edge id=":A__end_1" function="internal">
-        <lane id=":A__end_1_0" index="0" speed="6.51" length="9.03" shape="3501.60,492.80 3501.95,495.25 3503.00,497.00 3504.75,498.05 3507.20,498.40"/>
+        <lane id=":A__end_1_0" index="0" speed="6.53" length="9.09" shape="3501.60,492.80 3501.93,495.31 3502.95,497.05 3504.69,498.07 3507.20,498.40"/>
     </edge>
     <edge id=":A__end_2" function="internal">
         <lane id=":A__end_2_0" index="0" speed="27.80" length="14.40" shape="3492.80,498.40 3507.20,498.40"/>
     </edge>
     <edge id=":A__endleft_0" function="internal">
-        <lane id=":A__endleft_0_0" index="0" speed="3.90" length="2.71" shape="3496.69,998.17 3497.44,998.11 3497.97,997.83 3498.29,997.31 3498.40,996.57"/>
+        <lane id=":A__endleft_0_0" index="0" speed="3.91" length="2.72" shape="3496.69,998.17 3497.44,998.11 3497.98,997.83 3498.29,997.32 3498.40,996.57"/>
     </edge>
     <edge id=":A__endright_0" function="internal">
-        <lane id=":A__endright_0_0" index="0" speed="3.90" length="2.58" shape="3500.00,-1.60 3500.70,-1.50 3501.20,-1.20 3501.50,-0.70 3501.60,0.00"/>
+        <lane id=":A__endright_0_0" index="0" speed="3.91" length="2.60" shape="3500.00,-1.60 3500.72,-1.51 3501.21,-1.21 3501.51,-0.72 3501.60,0.00"/>
     </edge>
     <edge id=":B__beg_0" function="internal">
-        <lane id=":B__beg_0_0" index="0" speed="6.51" length="9.03" shape="492.80,2498.40 495.25,2498.05 497.00,2497.00 498.05,2495.25 498.40,2492.80"/>
+        <lane id=":B__beg_0_0" index="0" speed="6.53" length="9.09" shape="492.80,2498.40 495.31,2498.07 497.05,2497.05 498.07,2495.31 498.40,2492.80"/>
     </edge>
     <edge id=":B__beg_1" function="internal">
         <lane id=":B__beg_1_0" index="0" speed="27.80" length="14.44" shape="492.80,2498.40 507.24,2498.40"/>
     </edge>
     <edge id=":B__beg_2" function="internal">
-        <lane id=":B__beg_2_0" index="0" speed="7.91" length="12.19" shape="492.80,2498.40 496.61,2498.76 499.45,2499.85 501.34,2501.66 502.27,2504.20"/>
+        <lane id=":B__beg_2_0" index="0" speed="7.98" length="12.44" shape="492.80,2498.40 496.48,2498.60 499.30,2499.41 501.23,2501.17 502.27,2504.20"/>
     </edge>
     <edge id=":B__begleft_0" function="internal">
-        <lane id=":B__begleft_0_0" index="0" speed="3.93" length="2.18" shape="569.11,2932.45 569.27,2933.01 569.57,2933.42 570.01,2933.68 570.58,2933.80"/>
+        <lane id=":B__begleft_0_0" index="0" speed="3.95" length="2.21" shape="569.11,2932.45 569.27,2933.04 569.55,2933.45 569.98,2933.69 570.58,2933.80"/>
     </edge>
     <edge id=":B__begright_0" function="internal">
-        <lane id=":B__begright_0_0" index="0" speed="3.90" length="2.58" shape="498.40,2000.00 498.50,1999.30 498.80,1998.80 499.30,1998.50 500.00,1998.40"/>
+        <lane id=":B__begright_0_0" index="0" speed="3.91" length="2.60" shape="498.40,2000.00 498.49,1999.28 498.79,1998.79 499.28,1998.49 500.00,1998.40"/>
     </edge>
     <edge id=":B__end_0" function="internal">
-        <lane id=":B__end_0_0" index="0" speed="7.33" length="11.73" shape="1498.40,2504.00 1498.95,2501.55 1500.60,2499.80 1503.35,2498.75 1507.20,2498.40"/>
+        <lane id=":B__end_0_0" index="0" speed="7.40" length="11.97" shape="1498.40,2504.00 1499.01,2501.10 1500.75,2499.40 1503.52,2498.60 1507.20,2498.40"/>
     </edge>
     <edge id=":B__end_1" function="internal">
-        <lane id=":B__end_1_0" index="0" speed="6.51" length="9.03" shape="1501.60,2492.80 1501.95,2495.25 1503.00,2497.00 1504.75,2498.05 1507.20,2498.40"/>
+        <lane id=":B__end_1_0" index="0" speed="6.53" length="9.09" shape="1501.60,2492.80 1501.93,2495.31 1502.95,2497.05 1504.69,2498.07 1507.20,2498.40"/>
     </edge>
     <edge id=":B__end_2" function="internal">
         <lane id=":B__end_2_0" index="0" speed="27.80" length="14.40" shape="1492.80,2498.40 1507.20,2498.40"/>
     </edge>
     <edge id=":B__endleft_0" function="internal">
-        <lane id=":B__endleft_0_0" index="0" speed="3.90" length="2.71" shape="1496.69,2998.17 1497.44,2998.11 1497.97,2997.83 1498.29,2997.31 1498.40,2996.57"/>
+        <lane id=":B__endleft_0_0" index="0" speed="3.91" length="2.72" shape="1496.69,2998.17 1497.44,2998.11 1497.98,2997.83 1498.29,2997.32 1498.40,2996.57"/>
     </edge>
     <edge id=":B__endright_0" function="internal">
-        <lane id=":B__endright_0_0" index="0" speed="3.90" length="2.58" shape="1500.00,1998.40 1500.70,1998.50 1501.20,1998.80 1501.50,1999.30 1501.60,2000.00"/>
+        <lane id=":B__endright_0_0" index="0" speed="3.91" length="2.60" shape="1500.00,1998.40 1500.72,1998.49 1501.21,1998.79 1501.51,1999.28 1501.60,2000.00"/>
     </edge>
 
     <edge id="A__beg" from="A__absBeg" to="A__beg" priority="-1">

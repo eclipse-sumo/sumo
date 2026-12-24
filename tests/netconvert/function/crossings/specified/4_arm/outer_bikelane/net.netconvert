@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-26T11:33:01.833473+01:00 by Eclipse SUMO netconvert v1_24_0+1017-55edef68438
+<!-- generated on 2026-12-22T20:27:30.127558+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,116 +40,116 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="100.00,100.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" allow="bicycle" speed="4.16" length="3.63" width="1.50" shape="89.85,112.40 89.71,111.42 89.29,110.71 88.58,110.29 87.60,110.15"/>
+        <lane id=":C_0_0" index="0" allow="bicycle" speed="4.17" length="3.65" width="1.50" shape="89.85,112.40 89.72,111.39 89.31,110.69 88.61,110.28 87.60,110.15"/>
     </edge>
     <edge id=":C_1" function="internal">
         <lane id=":C_1_0" index="0" allow="bicycle" speed="13.89" length="24.80" width="1.50" shape="89.85,112.40 89.85,87.60"/>
     </edge>
     <edge id=":C_2" function="internal">
-        <lane id=":C_2_0" index="0" allow="bicycle" speed="12.44" length="9.97" width="1.50" shape="89.85,112.40 91.26,102.53"/>
+        <lane id=":C_2_0" index="0" allow="bicycle" speed="12.49" length="9.84" width="1.50" shape="89.85,112.40 91.14,102.64"/>
     </edge>
     <edge id=":C_3" function="internal">
-        <lane id=":C_3_0" index="0" allow="passenger" speed="7.48" length="7.05" shape="95.20,112.40 94.72,109.08 93.30,106.70 92.51,106.23"/>
+        <lane id=":C_3_0" index="0" allow="passenger" speed="7.50" length="7.15" shape="95.20,112.40 94.75,109.00 93.37,106.63 92.52,106.14"/>
     </edge>
     <edge id=":C_4" function="internal">
         <lane id=":C_4_0" index="0" allow="passenger" speed="13.89" length="24.80" shape="95.20,112.40 95.20,87.60"/>
         <lane id=":C_4_1" index="1" allow="passenger" speed="13.89" length="24.80" shape="98.40,112.40 98.40,87.60"/>
     </edge>
     <edge id=":C_6" function="internal">
-        <lane id=":C_6_0" index="0" allow="passenger" speed="9.96" length="5.01" shape="98.40,112.40 99.11,107.44"/>
+        <lane id=":C_6_0" index="0" allow="passenger" speed="10.00" length="5.40" shape="98.40,112.40 99.11,107.05"/>
     </edge>
     <edge id=":C_28" function="internal">
-        <lane id=":C_28_0" index="0" allow="bicycle" speed="12.44" length="26.40" width="1.50" shape="91.26,102.53 95.49,95.49 102.53,91.26 112.40,89.85"/>
+        <lane id=":C_28_0" index="0" allow="bicycle" speed="12.49" length="26.78" width="1.50" shape="91.14,102.64 91.18,102.31 95.29,95.29 102.31,91.18 112.40,89.85"/>
     </edge>
     <edge id=":C_29" function="internal">
-        <lane id=":C_29_0" index="0" allow="passenger" speed="7.48" length="5.21" shape="92.51,106.23 90.93,105.28 87.60,104.80"/>
+        <lane id=":C_29_0" index="0" allow="passenger" speed="7.50" length="5.20" shape="92.52,106.14 91.00,105.25 87.60,104.80"/>
     </edge>
     <edge id=":C_30" function="internal">
-        <lane id=":C_30_0" index="0" allow="passenger" speed="9.96" length="17.56" shape="99.11,107.44 99.28,106.28 101.90,101.90 106.28,99.28 112.40,98.40"/>
+        <lane id=":C_30_0" index="0" allow="passenger" speed="10.00" length="17.34" shape="99.11,107.05 99.23,106.14 101.78,101.78 106.14,99.23 112.40,98.40"/>
     </edge>
     <edge id=":C_7" function="internal">
-        <lane id=":C_7_0" index="0" allow="bicycle" speed="4.16" length="3.63" width="1.50" shape="112.40,110.15 111.42,110.29 110.71,110.71 110.29,111.42 110.15,112.40"/>
+        <lane id=":C_7_0" index="0" allow="bicycle" speed="4.17" length="3.65" width="1.50" shape="112.40,110.15 111.39,110.28 110.69,110.69 110.28,111.39 110.15,112.40"/>
     </edge>
     <edge id=":C_8" function="internal">
         <lane id=":C_8_0" index="0" allow="bicycle" speed="13.89" length="24.80" width="1.50" shape="112.40,110.15 87.60,110.15"/>
     </edge>
     <edge id=":C_9" function="internal">
-        <lane id=":C_9_0" index="0" allow="bicycle" speed="12.44" length="22.32" width="1.50" shape="112.40,110.15 102.53,108.74 95.49,104.51 93.36,100.97"/>
+        <lane id=":C_9_0" index="0" allow="bicycle" speed="12.49" length="22.64" width="1.50" shape="112.40,110.15 102.31,108.82 95.29,104.71 93.11,100.98"/>
     </edge>
     <edge id=":C_10" function="internal">
-        <lane id=":C_10_0" index="0" allow="passenger" speed="7.48" length="7.05" shape="112.40,104.80 109.08,105.28 106.70,106.70 106.23,107.49"/>
+        <lane id=":C_10_0" index="0" allow="passenger" speed="7.50" length="7.15" shape="112.40,104.80 109.00,105.25 106.63,106.63 106.14,107.48"/>
     </edge>
     <edge id=":C_11" function="internal">
         <lane id=":C_11_0" index="0" allow="passenger" speed="13.89" length="24.80" shape="112.40,104.80 87.60,104.80"/>
         <lane id=":C_11_1" index="1" allow="passenger" speed="13.89" length="24.80" shape="112.40,101.60 87.60,101.60"/>
     </edge>
     <edge id=":C_13" function="internal">
-        <lane id=":C_13_0" index="0" allow="passenger" speed="9.96" length="5.01" shape="112.40,101.60 107.44,100.89"/>
+        <lane id=":C_13_0" index="0" allow="passenger" speed="10.00" length="5.40" shape="112.40,101.60 107.05,100.89"/>
     </edge>
     <edge id=":C_31" function="internal">
-        <lane id=":C_31_0" index="0" allow="bicycle" speed="12.44" length="14.05" width="1.50" shape="93.36,100.97 91.26,97.47 89.85,87.60"/>
+        <lane id=":C_31_0" index="0" allow="bicycle" speed="12.49" length="13.99" width="1.50" shape="93.11,100.98 91.18,97.69 89.85,87.60"/>
     </edge>
     <edge id=":C_32" function="internal">
-        <lane id=":C_32_0" index="0" allow="passenger" speed="7.48" length="5.21" shape="106.23,107.49 105.28,109.07 104.80,112.40"/>
+        <lane id=":C_32_0" index="0" allow="passenger" speed="7.50" length="5.20" shape="106.14,107.48 105.25,109.00 104.80,112.40"/>
     </edge>
     <edge id=":C_33" function="internal">
-        <lane id=":C_33_0" index="0" allow="passenger" speed="9.96" length="17.56" shape="107.44,100.89 106.28,100.72 101.90,98.10 99.28,93.72 98.40,87.60"/>
+        <lane id=":C_33_0" index="0" allow="passenger" speed="10.00" length="17.34" shape="107.05,100.89 106.14,100.77 101.78,98.22 99.23,93.86 98.40,87.60"/>
     </edge>
     <edge id=":C_14" function="internal">
-        <lane id=":C_14_0" index="0" allow="bicycle" speed="4.16" length="3.63" width="1.50" shape="110.15,87.60 110.29,88.58 110.71,89.29 111.42,89.71 112.40,89.85"/>
+        <lane id=":C_14_0" index="0" allow="bicycle" speed="4.17" length="3.65" width="1.50" shape="110.15,87.60 110.28,88.61 110.69,89.31 111.39,89.72 112.40,89.85"/>
     </edge>
     <edge id=":C_15" function="internal">
         <lane id=":C_15_0" index="0" allow="bicycle" speed="13.89" length="24.80" width="1.50" shape="110.15,87.60 110.15,112.40"/>
     </edge>
     <edge id=":C_16" function="internal">
-        <lane id=":C_16_0" index="0" allow="bicycle" speed="12.44" length="9.97" width="1.50" shape="110.15,87.60 108.74,97.47"/>
+        <lane id=":C_16_0" index="0" allow="bicycle" speed="12.49" length="9.84" width="1.50" shape="110.15,87.60 108.86,97.36"/>
     </edge>
     <edge id=":C_17" function="internal">
-        <lane id=":C_17_0" index="0" allow="passenger" speed="7.48" length="7.05" shape="104.80,87.60 105.28,90.92 106.70,93.30 107.49,93.77"/>
+        <lane id=":C_17_0" index="0" allow="passenger" speed="7.50" length="7.15" shape="104.80,87.60 105.25,91.00 106.63,93.37 107.48,93.86"/>
     </edge>
     <edge id=":C_18" function="internal">
         <lane id=":C_18_0" index="0" allow="passenger" speed="13.89" length="24.80" shape="104.80,87.60 104.80,112.40"/>
         <lane id=":C_18_1" index="1" allow="passenger" speed="13.89" length="24.80" shape="101.60,87.60 101.60,112.40"/>
     </edge>
     <edge id=":C_20" function="internal">
-        <lane id=":C_20_0" index="0" allow="passenger" speed="9.96" length="5.01" shape="101.60,87.60 100.89,92.56"/>
+        <lane id=":C_20_0" index="0" allow="passenger" speed="10.00" length="5.40" shape="101.60,87.60 100.89,92.95"/>
     </edge>
     <edge id=":C_34" function="internal">
-        <lane id=":C_34_0" index="0" allow="bicycle" speed="12.44" length="26.40" width="1.50" shape="108.74,97.47 104.51,104.51 97.47,108.74 87.60,110.15"/>
+        <lane id=":C_34_0" index="0" allow="bicycle" speed="12.49" length="26.78" width="1.50" shape="108.86,97.36 108.82,97.69 104.71,104.71 97.69,108.82 87.60,110.15"/>
     </edge>
     <edge id=":C_35" function="internal">
-        <lane id=":C_35_0" index="0" allow="passenger" speed="7.48" length="5.21" shape="107.49,93.77 109.07,94.72 112.40,95.20"/>
+        <lane id=":C_35_0" index="0" allow="passenger" speed="7.50" length="5.20" shape="107.48,93.86 109.00,94.75 112.40,95.20"/>
     </edge>
     <edge id=":C_36" function="internal">
-        <lane id=":C_36_0" index="0" allow="passenger" speed="9.96" length="17.56" shape="100.89,92.56 100.72,93.72 98.10,98.10 93.72,100.72 87.60,101.60"/>
+        <lane id=":C_36_0" index="0" allow="passenger" speed="10.00" length="17.34" shape="100.89,92.95 100.77,93.86 98.22,98.22 93.86,100.77 87.60,101.60"/>
     </edge>
     <edge id=":C_21" function="internal">
-        <lane id=":C_21_0" index="0" allow="bicycle" speed="4.16" length="3.63" width="1.50" shape="87.60,89.85 88.58,89.71 89.29,89.29 89.71,88.58 89.85,87.60"/>
+        <lane id=":C_21_0" index="0" allow="bicycle" speed="4.17" length="3.65" width="1.50" shape="87.60,89.85 88.61,89.72 89.31,89.31 89.72,88.61 89.85,87.60"/>
     </edge>
     <edge id=":C_22" function="internal">
         <lane id=":C_22_0" index="0" allow="bicycle" speed="13.89" length="24.80" width="1.50" shape="87.60,89.85 112.40,89.85"/>
     </edge>
     <edge id=":C_23" function="internal">
-        <lane id=":C_23_0" index="0" allow="bicycle" speed="12.44" length="22.32" width="1.50" shape="87.60,89.85 97.47,91.26 104.51,95.49 106.64,99.03"/>
+        <lane id=":C_23_0" index="0" allow="bicycle" speed="12.49" length="22.64" width="1.50" shape="87.60,89.85 97.69,91.18 104.71,95.29 106.89,99.02"/>
     </edge>
     <edge id=":C_24" function="internal">
-        <lane id=":C_24_0" index="0" allow="passenger" speed="7.48" length="7.05" shape="87.60,95.20 90.92,94.72 93.30,93.30 93.77,92.51"/>
+        <lane id=":C_24_0" index="0" allow="passenger" speed="7.50" length="7.15" shape="87.60,95.20 91.00,94.75 93.37,93.37 93.86,92.52"/>
     </edge>
     <edge id=":C_25" function="internal">
         <lane id=":C_25_0" index="0" allow="passenger" speed="13.89" length="24.80" shape="87.60,95.20 112.40,95.20"/>
         <lane id=":C_25_1" index="1" allow="passenger" speed="13.89" length="24.80" shape="87.60,98.40 112.40,98.40"/>
     </edge>
     <edge id=":C_27" function="internal">
-        <lane id=":C_27_0" index="0" allow="passenger" speed="9.96" length="5.01" shape="87.60,98.40 92.56,99.11"/>
+        <lane id=":C_27_0" index="0" allow="passenger" speed="10.00" length="5.40" shape="87.60,98.40 92.95,99.11"/>
     </edge>
     <edge id=":C_37" function="internal">
-        <lane id=":C_37_0" index="0" allow="bicycle" speed="12.44" length="14.05" width="1.50" shape="106.64,99.03 108.74,102.53 110.15,112.40"/>
+        <lane id=":C_37_0" index="0" allow="bicycle" speed="12.49" length="13.99" width="1.50" shape="106.89,99.02 108.82,102.31 110.15,112.40"/>
     </edge>
     <edge id=":C_38" function="internal">
-        <lane id=":C_38_0" index="0" allow="passenger" speed="7.48" length="5.21" shape="93.77,92.51 94.72,90.93 95.20,87.60"/>
+        <lane id=":C_38_0" index="0" allow="passenger" speed="7.50" length="5.20" shape="93.86,92.52 94.75,91.00 95.20,87.60"/>
     </edge>
     <edge id=":C_39" function="internal">
-        <lane id=":C_39_0" index="0" allow="passenger" speed="9.96" length="17.56" shape="92.56,99.11 93.72,99.28 98.10,101.90 100.72,106.28 101.60,112.40"/>
+        <lane id=":C_39_0" index="0" allow="passenger" speed="10.00" length="17.34" shape="92.95,99.11 93.86,99.23 98.22,101.78 100.77,106.14 101.60,112.40"/>
     </edge>
     <edge id=":C_c0" function="crossing" crossingEdges="CN NC">
         <lane id=":C_c0_0" index="0" allow="pedestrian" speed="2.78" length="21.80" width="4.50" shape="110.90,110.15 89.10,110.15" outlineShape="107.90,112.40 92.10,112.40 92.80,112.40 89.10,112.40 89.10,107.90 110.90,107.90 110.90,112.40 106.40,112.40 107.20,112.40"/>
@@ -285,18 +285,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="S" type="dead_end" x="100.00" y="0.00" incLanes="CS_0 CS_1 CS_2 CS_3" intLanes="" shape="89.10,0.00 89.10,-0.10 100.00,-0.10 100.00,0.00"/>
     <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="CW_0 CW_1 CW_2 CW_3" intLanes="" shape="0.00,110.90 -0.10,110.90 -0.10,100.00 0.00,100.00"/>
 
-    <junction id=":C_28_0" type="internal" x="91.26" y="102.53" incLanes=":C_2_0 :C_16_0 :C_20_0 SC_0 SC_2 SC_3" intLanes=":C_34_0 :C_36_0 :C_4_0 :C_4_1 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_15_0 :C_16_0 :C_17_0 :C_18_0 :C_18_1 :C_20_0 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c0_0 :C_c1_0"/>
-    <junction id=":C_29_0" type="internal" x="92.51" y="106.23" incLanes=":C_3_0 NC_0" intLanes=":C_1_0 :C_2_0 :C_8_0 :C_11_0 :C_11_1 :C_16_0 :C_20_0 :C_c0_0 :C_c3_0"/>
-    <junction id=":C_30_0" type="internal" x="99.11" y="107.44" incLanes=":C_6_0 :C_16_0 SC_0 SC_2 SC_3" intLanes=":C_34_0 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_15_0 :C_16_0 :C_17_0 :C_18_0 :C_18_1 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c0_0 :C_c1_0"/>
-    <junction id=":C_31_0" type="internal" x="93.36" y="100.97" incLanes=":C_9_0 WC_0 WC_2 WC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1 :C_27_0 :C_c1_0 :C_c2_0"/>
-    <junction id=":C_32_0" type="internal" x="106.23" y="107.49" incLanes=":C_10_0 EC_0" intLanes=":C_8_0 :C_9_0 :C_15_0 :C_18_0 :C_18_1 :C_23_0 :C_27_0 :C_c0_0 :C_c1_0"/>
-    <junction id=":C_33_0" type="internal" x="107.44" y="100.89" incLanes=":C_13_0 WC_0 WC_2 WC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1 :C_c1_0 :C_c2_0"/>
-    <junction id=":C_34_0" type="internal" x="108.74" y="97.47" incLanes=":C_16_0 NC_0 NC_2 NC_3" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_4_1 :C_6_0 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_18_0 :C_18_1 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c2_0 :C_c3_0"/>
-    <junction id=":C_35_0" type="internal" x="107.49" y="93.77" incLanes=":C_17_0 SC_0" intLanes=":C_2_0 :C_6_0 :C_15_0 :C_16_0 :C_22_0 :C_25_0 :C_25_1 :C_c1_0 :C_c2_0"/>
-    <junction id=":C_36_0" type="internal" x="100.89" y="92.56" incLanes=":C_20_0 NC_0 NC_2 NC_3" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_4_1 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c2_0 :C_c3_0"/>
-    <junction id=":C_37_0" type="internal" x="106.64" y="99.03" incLanes=":C_23_0 EC_0 EC_2 EC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_13_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_25_0 :C_25_1 :C_c0_0 :C_c3_0"/>
-    <junction id=":C_38_0" type="internal" x="93.77" y="92.51" incLanes=":C_24_0 WC_0" intLanes=":C_1_0 :C_4_0 :C_4_1 :C_9_0 :C_13_0 :C_22_0 :C_23_0 :C_c2_0 :C_c3_0"/>
-    <junction id=":C_39_0" type="internal" x="92.56" y="99.11" incLanes=":C_27_0 EC_0 EC_2 EC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_c0_0 :C_c3_0"/>
+    <junction id=":C_28_0" type="internal" x="91.14" y="102.64" incLanes=":C_2_0 :C_16_0 :C_20_0 SC_0 SC_2 SC_3" intLanes=":C_34_0 :C_36_0 :C_4_0 :C_4_1 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_15_0 :C_16_0 :C_17_0 :C_18_0 :C_18_1 :C_20_0 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c0_0 :C_c1_0"/>
+    <junction id=":C_29_0" type="internal" x="92.52" y="106.14" incLanes=":C_3_0 NC_0" intLanes=":C_1_0 :C_2_0 :C_8_0 :C_11_0 :C_11_1 :C_16_0 :C_20_0 :C_c0_0 :C_c3_0"/>
+    <junction id=":C_30_0" type="internal" x="99.11" y="107.05" incLanes=":C_6_0 :C_16_0 SC_0 SC_2 SC_3" intLanes=":C_34_0 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_14_0 :C_15_0 :C_16_0 :C_17_0 :C_18_0 :C_18_1 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c0_0 :C_c1_0"/>
+    <junction id=":C_31_0" type="internal" x="93.11" y="100.98" incLanes=":C_9_0 WC_0 WC_2 WC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1 :C_27_0 :C_c1_0 :C_c2_0"/>
+    <junction id=":C_32_0" type="internal" x="106.14" y="107.48" incLanes=":C_10_0 EC_0" intLanes=":C_8_0 :C_9_0 :C_15_0 :C_18_0 :C_18_1 :C_23_0 :C_27_0 :C_c0_0 :C_c1_0"/>
+    <junction id=":C_33_0" type="internal" x="107.05" y="100.89" incLanes=":C_13_0 WC_0 WC_2 WC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_21_0 :C_22_0 :C_23_0 :C_24_0 :C_25_0 :C_25_1 :C_c1_0 :C_c2_0"/>
+    <junction id=":C_34_0" type="internal" x="108.86" y="97.36" incLanes=":C_16_0 NC_0 NC_2 NC_3" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_4_1 :C_6_0 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_18_0 :C_18_1 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c2_0 :C_c3_0"/>
+    <junction id=":C_35_0" type="internal" x="107.48" y="93.86" incLanes=":C_17_0 SC_0" intLanes=":C_2_0 :C_6_0 :C_15_0 :C_16_0 :C_22_0 :C_25_0 :C_25_1 :C_c1_0 :C_c2_0"/>
+    <junction id=":C_36_0" type="internal" x="100.89" y="92.95" incLanes=":C_20_0 NC_0 NC_2 NC_3" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_4_1 :C_8_0 :C_9_0 :C_11_0 :C_11_1 :C_13_0 :C_22_0 :C_23_0 :C_25_0 :C_25_1 :C_27_0 :C_c2_0 :C_c3_0"/>
+    <junction id=":C_37_0" type="internal" x="106.89" y="99.02" incLanes=":C_23_0 EC_0 EC_2 EC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_13_0 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_25_0 :C_25_1 :C_c0_0 :C_c3_0"/>
+    <junction id=":C_38_0" type="internal" x="93.86" y="92.52" incLanes=":C_24_0 WC_0" intLanes=":C_1_0 :C_4_0 :C_4_1 :C_9_0 :C_13_0 :C_22_0 :C_23_0 :C_c2_0 :C_c3_0"/>
+    <junction id=":C_39_0" type="internal" x="92.95" y="99.11" incLanes=":C_27_0 EC_0 EC_2 EC_3" intLanes=":C_1_0 :C_2_0 :C_4_0 :C_4_1 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_11_1 :C_15_0 :C_16_0 :C_18_0 :C_18_1 :C_20_0 :C_c0_0 :C_c3_0"/>
 
     <connection from="EC" to="CN" fromLane="0" toLane="0" via=":C_7_0" tl="C" linkIndex="7" dir="r" state="o"/>
     <connection from="EC" to="CW" fromLane="0" toLane="0" via=":C_8_0" tl="C" linkIndex="8" dir="s" state="o"/>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.org/sumo
+# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
 # Copyright (C) 2010-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
@@ -31,35 +31,36 @@ if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 import railml_common
+from railml_rollingstock import RollingStock
 from sumolib.xml import parse, quoteattr
 
 
-DATE_FORMAT = "%Y-%m-%d"
 KMDIR_PENALTY = 600  # cost for stopping against the direction derived from kilometrage
 NO_ROUTE_COST = 1e6  # cost for unconnected stops (requires a jump)
 ROUTE_COSTS = dict()  # (stopID, stopID) -> cost
 DUAROUTER = sumolib.checkBinary("duarouter")
 
-def get_options(args=None, only_known=False):
-    op = sumolib.options.ArgumentParser(description="Import raiml timetable as SUMO route file",
-                                        allowed_programs=['duarouter'])
-    op.add_argument("infile", nargs="+", category="input", type=op.file_list,
-                    help="define the input data file (mandatory)")
+
+def get_parser(output_required=True, date_default=None, **kwargs):
+    """returns the parser for all timetable options (without the options from railml_common.addCommonOptions)"""
+    kwargs.setdefault("description", "Import raiml timetable as SUMO route file")
+    kwargs.setdefault("allowed_programs", ['duarouter'])
+    op = sumolib.options.ArgumentParser(**kwargs)
     op.add_argument("-n", "--net-file", category="input", dest="netFile", type=op.net_file,
                     help="load net for validating routes")
     op.add_argument("-a", "--stop-files", category="input", dest="stopFiles", type=op.additional_file_list,
                     help="load known stops for filtering the written output")
-    op.add_argument("--date", category="input",
+    op.add_argument("--date", category="input", default=date_default,
                     help="define the day(s) to import: 'YYYYMMDD', a range 'YYYYMMDD-YYYYMMDD', "
-                    "'first' (first day of the timetable) or 'all' (mandatory)")
+                    "'first' (first day), 'firstWeek' (up to seven days from the first day) or 'all' (mandatory)")
     op.add_argument("--vtype", category="output", default="DEFAULT_RAILTYPE",
                     help="define the vehicle type name")
-    op.add_argument("-o", "--output-file", category="output", dest="output", required=True,
+    op.add_argument("-o", "--output-file", category="output", dest="output", required=output_required,
                     help="define the output route file name")
     op.add_argument("--write-routes", action="store_true", dest="writeRoutes",
                     default=False, help="write complete routes instead of trips")
-    op.add_argument("--use-trackinfo", action="store_true", dest="useTrackInfo",
-                    default=False, help="write waypoints in addition to stops")
+    op.add_argument("--ignore-trackinfo", action="store_true", dest="ignoreTrackInfo",
+                    default=False, help="Guess all stop tracks based on routing")
     op.add_argument("--enforce-waypoint-time", action="store_true", dest="enforceWaypointTime",
                     default=False, help="Ensure that trains do not pass a waypoint before the scheduled time")
     op.add_argument("--priority-factor", type=float, dest="rpFactor",
@@ -68,21 +69,29 @@ def get_options(args=None, only_known=False):
                     help="Define minimim stop duration if not set in the input")
     op.add_argument("--debug-train", dest="debugTrainID",
                     help="Write debugging information for the given train ID")  # noqa
-    op.add_argument("-w", "--waypoints", action="store_true",
-                    default=False, help="write waypoints in addition to stops")
+    op.add_argument("--add-jumps", action="store_true", dest="addJumps", default=False,
+                    help="define stops with jumps to bridge gaps between unconnected stops (otherwise a warning is issued)")  # noqa
+    op.add_argument("--fix-all", action="store_true", dest="fixAll", default=False,
+                    help="apply all available automatic fixes (currently: --add-jumps, --ignore-trackinfo)")
     op.add_argument("--include-on-request", action="store_true", dest="includeOnRequest",
                     default=False, help="also import trains that only run on request")
     op.add_argument("--include-canceled", action="store_true", dest="includeCanceled",
                     default=False, help="also import canceled trains and train parts")
-    railml_common.addValidationOptions(op)
-    op.add_argument("-v", "--verbose", action="store_true",
-                    default=False, help="tell me what you are doing")
+    return op
 
+
+def get_options(args=None):
+    op = get_parser()
+    railml_common.addCommonOptions(op)
     try:
-        options = op.parse_known_args(args=args)[0] if only_known else op.parse_args(args=args)
+        options = op.parse_args(args=args)
     except (NotImplementedError, ValueError) as e:
         print(e, file=sys.stderr)
         sys.exit(1)
+    return process_options(options)
+
+
+def process_options(options):
 
     if os.name == "nt":
         # selfmade wildcard expansion which is not done by Windows cmd
@@ -96,6 +105,10 @@ def get_options(args=None, only_known=False):
 
     if options.stopFiles:
         options.stopFiles = options.stopFiles.split(',')
+
+    if options.fixAll:
+        options.addJumps = True
+        options.ignoreTrackInfo = True
 
     options.net = None
     if options.netFile:
@@ -124,35 +137,19 @@ def readStops(options):
 
 
 def readPeriods(options):
-    timeTable = dict() # id -> (start, end)
-    for infile in options.infile:
-        for ttp in parse(infile, 'timetablePeriod', ignoreXmlns=True):
-            timeTable[ttp.id] = (
-                    datetime.strptime(ttp.startDate, DATE_FORMAT),
-                    datetime.strptime(ttp.endDate, DATE_FORMAT))
-
     periods = dict()  # id -> period
     minDate = None
     maxDate = None
-    for infile in options.infile:
-        for op in parse(infile, 'operatingPeriod', ignoreXmlns=True):
-            if op.startDate is None:
-                op.startDate = timeTable[op.timetablePeriodRef][0]
-            else:
-                op.startDate = datetime.strptime(op.startDate, DATE_FORMAT)
-            if op.endDate is None:
-                if op.timetablePeriodRef is None:
-                    op.endDate = op.startDate
-                else:
-                    op.endDate = timeTable[op.timetablePeriodRef][1]
-            else:
-                op.endDate = datetime.strptime(op.endDate, DATE_FORMAT)
-            periods[op.id] = op
-
-            if minDate is None or minDate > op.startDate:
-                minDate = op.startDate
-            if maxDate is None or maxDate < op.endDate:
-                maxDate = op.endDate
+    for op in railml_common.parseOperatingPeriods(options.infile, includeUndated=True):
+        periods[op.id] = op
+        if op.startDate is None:
+            print("Warning: operatingPeriod '%s' has neither startDate nor a valid timetablePeriodRef." %
+                  op.id, file=sys.stderr)
+            continue
+        if minDate is None or minDate > op.startDate:
+            minDate = op.startDate
+        if maxDate is None or maxDate < op.endDate:
+            maxDate = op.endDate
 
     if options.verbose:
         print("Read operating %s periods between %s and %s" % (len(periods), minDate, maxDate))
@@ -168,12 +165,14 @@ def resolveDates(spec, minDate, maxDate):
         sys.exit(1)
     rangeStr = "%s to %s" % (minDate.strftime("%Y%m%d"), maxDate.strftime("%Y%m%d"))
     if spec is None:
-        print("Error: Option --date is mandatory. The timetable is valid from %s. Use 'first', 'all', "
+        print("Error: Option --date is mandatory. The timetable is valid from %s. Use 'first', 'firstWeek', 'all', "
               "YYYYMMDD or YYYYMMDD-YYYYMMDD." % rangeStr, file=sys.stderr)
         sys.exit(1)
     try:
         if spec == "first":
             start = end = minDate
+        elif spec == "firstWeek":
+            start, end = minDate, min(minDate + timedelta(days=6), maxDate)
         elif spec == "all":
             start, end = minDate, maxDate
         else:
@@ -183,7 +182,8 @@ def resolveDates(spec, minDate, maxDate):
             start = datetime.strptime(parts[0], "%Y%m%d")
             end = datetime.strptime(parts[-1], "%Y%m%d")
     except ValueError:
-        print("Error: Invalid value '%s' for option --date. Use 'first', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
+        print("Error: Invalid value '%s' for option --date. "
+              "Use 'first', 'firstWeek', 'all', YYYYMMDD or YYYYMMDD-YYYYMMDD." %
               spec, file=sys.stderr)
         sys.exit(1)
     if end < start:
@@ -200,9 +200,13 @@ def dayTime(time, day):
 
 
 def dateMatch(op, date):
+    if op.startDate is None:
+        return True
     if date >= op.startDate and date <= op.endDate:
-        days = (date - op.startDate).days
-        return op.bitMask[days] == '1'
+        if op.bitMask is None:
+            return True
+        days = (date - op.origin).days
+        return 0 <= days < len(op.bitMask) and op.bitMask[days] == '1'
     else:
         return False
 
@@ -212,9 +216,9 @@ def readTrainParts(options, periods):
     nDateOK = 0
     for infile in options.infile:
         for tp in parse(infile, 'trainPart', ignoreXmlns=True):
-            period = periods[tp.operatingPeriodRef[0].ref]
+            period = periods.get(tp.operatingPeriodRef[0].ref) if tp.operatingPeriodRef else None
             tp.skip = True
-            tp.dateOK = dateMatch(period, options.date)
+            tp.dateOK = period is None or dateMatch(period, options.date)
             tp.runsToday = tp.dateOK
             tp.canceled = tp.dateOK and tp.cancellation in ("true", "1")
             if tp.canceled and not options.includeCanceled:
@@ -240,7 +244,7 @@ def readTrains(options, trainParts):
     nOnRequest = 0
     canceledTrains = []
     nPartlyCanceled = 0
-    trainTypes = defaultdict(lambda : 0)
+    trainTypes = defaultdict(lambda: 0)
     for infile in options.infile:
         for train in parse(infile, 'train', ignoreXmlns=True):
             trainTypes[train.type] += 1
@@ -254,7 +258,7 @@ def readTrains(options, trainParts):
                     if trainParts[tpRef.ref].runsToday:
                         # keep train if at least one part is operational
                         foundParts = True
-                        #train.params['activePart'] = tpRef.ref
+                        # train.params['activePart'] = tpRef.ref
                         break
             if foundParts:
                 if not options.includeCanceled and (train.cancellation in ("true", "1") or
@@ -270,22 +274,15 @@ def readTrains(options, trainParts):
     if options.verbose:
         typesStr = ','.join(['%s:%s' % kv for kv in trainTypes.items()])
         nKeptOp = len([t for t in trains.values() if t.type == "operational"])
-        print("Read %s trains (%s) and found %s operational trains that run on %s" % (nTrains, typesStr, nKeptOp, options.date))
+        print("Read %s trains (%s) and found %s operational trains that run on %s" %
+              (nTrains, typesStr, nKeptOp, options.date))
         if nOnRequest:
             print("Excluded %s on-request trains (use --include-on-request to import them)" % nOnRequest)
         if canceledTrains or nPartlyCanceled:
-            print("Excluded %s canceled trains and the canceled parts of %s trains (use --include-canceled to import them)" %
+            print("Excluded %s canceled trains and the canceled parts of %s trains "
+                  "(use --include-canceled to import them)" %
                   (len(canceledTrains), nPartlyCanceled))
     return trains, canceledTrains
-
-
-def readCategories(options):
-    """returns a dict of category id -> vType id"""
-    categories = dict()
-    for infile in options.infile:
-        for cat in parse(infile, 'category', ignoreXmlns=True):
-            categories[cat.id] = (cat.attr_name or cat.id).replace(' ', '_')
-    return categories
 
 
 def getTrainType(options, train, trainParts, categories):
@@ -341,7 +338,7 @@ def getOCPs(options, train, trainParts, stops):
         kms = [getOCPKm(stops, ocp.ocpRef) for ocp in ocps]
         for i, ocp in enumerate(ocps):
             ocp.kmDir = getKmDir(kms, i)
-            ocp.candidates = findCandidates(ocp, stops, ocp.rawStopID, options.useTrackInfo)
+            ocp.candidates = findCandidates(options, ocp, stops, ocp.rawStopID, options.ignoreTrackInfo, train)
         chooseStops(options, train, stops, [o for o in ocps if o.candidates])
         for ocp in ocps:
             ocp.exists = ocp.stopID in stops
@@ -424,19 +421,20 @@ def sameTrack(trackInfo, trackID):
     return trackID is not None and trackInfo.lstrip('0') == trackID.lstrip('0')
 
 
-def findCandidates(ocp, stops, stopID, useTrackInfo):
+def findCandidates(options, ocp, stops, stopID, ignoreTrackInfo, train):
     """find the trainStops written by railml_importInfrastructure.py that match stopID or ocp
        (ids are 'track@ocp' and '-track@ocp' for the reverse direction)"""
     candidates = [s for s in (stopID, "-" + stopID) if s in stops]
     if not candidates:
         candidates = sorted([s for s, stop in stops.items()
                              if getParam(stop, 'ocp', s.split('@')[-1]) == ocp.ocpRef])
-    if len(candidates) > 1 and ocp.trackInfo and useTrackInfo:
+    if len(candidates) > 1 and ocp.trackInfo and not ignoreTrackInfo:
         # prefer stops on a track whose code or name matches trackInfo
         named = [s for s in candidates
                  if sameTrack(ocp.trackInfo, getParam(stops[s], 'trackCode'))
                  or sameTrack(ocp.trackInfo, getParam(stops[s], 'trackName'))]
-        print(ocp.ocpRef, stopID, "candidates", candidates, "named", named)
+        if train.id == options.debugTrainID:
+            print(ocp.ocpRef, stopID, "candidates", candidates, "named", named)
         if named:
             candidates = named
     return candidates
@@ -458,7 +456,7 @@ def getRouteCost(options, stops, stopID1, stopID2):
         path, cost = options.net.getFastestPath(getStopEdge(options, stop1), getStopEdge(options, stop2),
                                                 vClass="rail", reversalPenalty=300, fromPos=float(stop1.endPos),
                                                 toPos=float(stop2.endPos),
-                                                preferences = options.preferences)
+                                                preferences=options.preferences)
         ROUTE_COSTS[(stopID1, stopID2)] = cost if path else NO_ROUTE_COST
     return ROUTE_COSTS[(stopID1, stopID2)]
 
@@ -478,6 +476,16 @@ def chooseStops(options, train, stops, ocps):
     if best:
         for ocp, stopID in zip(ocps, min(best.values())[1]):
             ocp.stopID = stopID
+
+
+def getAvailableTime(ocp1, ocp2):
+    """scheduled time between leaving the first and arriving at the second ocp (None if not defined)"""
+    leave = ocp1.timesDict['scheduled'].departure or ocp1.timesDict['scheduled'].arrival
+    arrive = ocp2.timesDict['scheduled'].arrival or ocp2.timesDict['scheduled'].departure
+    if not leave or not arrive:
+        return None
+    available = sumolib.miscutils.parseTime(arrive) - sumolib.miscutils.parseTime(leave)
+    return available + 86400 if available < 0 else available
 
 
 def collectTrains(options, trains, trainParts, stops):
@@ -501,9 +509,13 @@ def collectTrains(options, trains, trainParts, stops):
     return trainList, nSkipped
 
 
-def writeTrains(options, periods, stops, ocpInfos, categories):
+def writeTrains(options, periods, stops, ocpInfos, rollingStock):
     nSkipped = 0
-    nJumps = 0
+    nUnconnected = 0
+    nTooSlow = 0
+    categories = rollingStock.categories
+    rollingStock.used_ids.update(categories.values())
+    rollingStock.used_ids.add(options.vtype)
     outfileName = options.trips if options.writeRoutes else options.output
     with sumolib.openz(outfileName, 'w') as fout:
         sumolib.writeXMLHeader(fout, "$Id$", "routes", options=options)
@@ -516,25 +528,36 @@ def writeTrains(options, periods, stops, ocpInfos, categories):
             trains, canceledTrains = readTrains(options, trainParts)
             trainList, skipped = collectTrains(options, trains, trainParts, stops)
             nSkipped += skipped
-            nJumps += writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories)
+            unconnected, tooSlow = writeDay(
+                options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock)
+            nUnconnected += unconnected
+            nTooSlow += tooSlow
         for trainID in canceledTrains:
-            fout.write('    <!-- canceled train %s -->\n' % trainID)
+            fout.write('    <!-- canceled train %s -->\n' % railml_common.comment(trainID))
         fout.write('</routes>\n')
 
     if options.verbose and nSkipped > 0:
         print("Skipped %s trains without stops or waypoints" % nSkipped)
-    if options.verbose and nJumps > 0:
-        print("Added %s jumps between unconnected stops" % nJumps)
+    if nUnconnected > 0:
+        print("%s %s between unconnected stops" % ("Added jumps" if options.addJumps else "Found gaps", nUnconnected),
+              file=sys.stderr)
+    if nTooSlow > 0:
+        print("Found %s connections where the scheduled time is shorter than the minimal travel time" % nTooSlow,
+              file=sys.stderr)
 
 
-def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories):
-    nJumps = 0
+def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categories, rollingStock=None):
+    nUnconnected = 0
+    nTooSlow = 0
     suffix = date2suffix(options, day)
     for depart, trainID, t, ocps in trainList:
         line = next((ocp.line for ocp in ocps if ocp.active and ocp.exists), None)
         lineAttr = ' line=%s' % quoteattr(line) if line else ''
-        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type="%s"%s>\n' % (
-            trainID, suffix, dayTime(depart, day), getTrainType(options, t, trainParts, categories), lineAttr))
+        typeID = getTrainType(options, t, trainParts, categories)
+        if rollingStock is not None:
+            typeID = rollingStock.train_type(fout, typeID, t, trainParts)
+        fout.write('    <trip id="%s%s" depart="%s" departPos="stop" type=%s%s>\n' % (
+            trainID, suffix, dayTime(depart, day), quoteattr(typeID), lineAttr))
 
         for i, ocp in enumerate(ocps):
             actual = ''
@@ -605,16 +628,31 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                     fromEdge = options.net.getEdge(sumolib.net.lane2edge(stop1.lane))
                     toEdge = options.net.getEdge(sumolib.net.lane2edge(stop2.lane))
                     path, cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=300,
-                            fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
+                                                            fromPos=float(stop1.endPos), toPos=float(stop2.endPos))
                     if not path:
-                        jumpAttr = ' jump="0"'
-                        nJumps += 1
-                        if options.verbose:
-                            print("No connection for train '%s' between stops '%s' and '%s'" % (
-                                trainID, ocp.stopID, ocpID2))
+                        nUnconnected += 1
+                        if options.addJumps:
+                            jumpAttr = ' jump="0"'
+                        print("Warning: No connection for train '%s' between stops '%s' and '%s'%s." % (
+                            trainID, ocp.stopID, ocpID2, "" if options.addJumps else
+                            " (use --add-jumps to bridge the gap)"), file=sys.stderr)
+                    else:
+                        available = getAvailableTime(ocp, ocp2)
+                        if available is not None:
+                            # the reversal penalty only serves route choice and is not part of the travel time
+                            cost = options.net.getFastestPath(fromEdge, toEdge, vClass="rail", reversalPenalty=0,
+                                                              fromPos=float(stop1.endPos),
+                                                              toPos=float(stop2.endPos))[1]
+                        if available is not None and available < cost:
+                            nTooSlow += 1
+                            print("Warning: Train '%s' needs at least %ss between stops '%s' and '%s' "
+                                  "but only %ss are scheduled." % (
+                                      trainID, int(cost), ocp.stopID, ocpID2, int(available)), file=sys.stderr)
+            stopDescription = ocp.stopDescription[0] if ocp.stopDescription else None
+            nonCommercial = stopDescription is not None and stopDescription.commercial in ("false", "0")
             onDemand = ''
-            if ocp.stopDescription and ocp.stopDescription[0].stopOnRequest == "true":
-                onDemand += ' onDemand="true"'
+            if stopDescription is not None and not nonCommercial and stopDescription.stopOnRequest == "true":
+                onDemand = ' onDemand="true"'
 
             if 'published' in ocp.timesDict:
                 published = ocp.timesDict['published']
@@ -623,28 +661,35 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 if published.departure:
                     stopParams.append(("published.departure", dayTime(published.departure, day)))
 
-            if ocp.stopDescription and ocp.stopDescription[0].commercial == "false":
+            passengerAccess = ''
+            if nonCommercial:
+                passengerAccess = ' boardingClasses="" unboardingClasses=""'
                 stopParams.append(("commercial", "false"))
-                if ocp.stopDescription[0].operationalStopOrdered in ("true", "1"):
+                if stopDescription.operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
+            elif stopDescription is not None:
+                if stopDescription.onOff == "on":
+                    passengerAccess = ' unboardingClasses=""'
+                elif stopDescription.onOff == "off":
+                    passengerAccess = ' boardingClasses=""'
 
-            extra = '  <!-- %s -->' % ocpInfos[ocp.ocpRef].attr_name
+            extra = '  <!-- %s -->' % railml_common.comment(ocpInfos[ocp.ocpRef].attr_name)
+            stopAttrs = arrival + until + actual + speed + lineAttr + jumpAttr + onDemand + passengerAccess
 
             if stopParams and not commentStart:
-                fout.write(' ' * 8 + '<stop trainStop="%s" %s%s%s%s%s%s%s>%s\n' % (
-                    ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, extra))
+                fout.write(' ' * 8 + '<stop trainStop="%s" %s>%s\n' % (ocp.stopID, stopAttrs, extra))
                 for kv in stopParams:
                     fout.write(' ' * 12 + '<param key="%s" value="%s"/>\n' % kv)
                 fout.write(' ' * 8 + '</stop>\n')
             else:
-                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s%s%s%s%s%s%s/%s>%s\n' % (
-                    commentStart, ocp.stopID, arrival, until, actual, speed, lineAttr, jumpAttr, onDemand, commentEnd, extra))
+                fout.write(' ' * 8 + '<%sstop trainStop="%s" %s/%s>%s\n' % (
+                    commentStart, ocp.stopID, stopAttrs, commentEnd, extra))
 
         for kv in t.params.items():
             fout.write(' ' * 8 + '<param key="%s" value="%s"/>\n' % kv)
 
         fout.write('    </trip>\n')
-    return nJumps
+    return nUnconnected, nTooSlow
 
 
 def date2suffix(options, day):
@@ -661,8 +706,8 @@ def main(options):
     periods = readPeriods(options)
     stops = readStops(options)
     ocpInfos = readOCPS(options)
-    categories = readCategories(options)
-    writeTrains(options, periods, stops, ocpInfos, categories)
+    rollingStock = RollingStock(options.infile)
+    writeTrains(options, periods, stops, ocpInfos, rollingStock)
     if options.writeRoutes:
         duaArgs = [DUAROUTER, "-n", options.netFile,
                    "-a", ','.join(options.stopFiles),

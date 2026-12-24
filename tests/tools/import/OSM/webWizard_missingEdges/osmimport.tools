@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 13:22:08 by Eclipse SUMO netconvert Version v1_24_0+0105-e209ab84cb0
+<!-- generated on 2026-12-22T20:34:27.505645+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <type-files value="${SUMO_HOME}/data/typemap/osmNetconvert.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertUrbanDe.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertPedestrians.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertShips.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertBicycle.typ.xml,${SUMO_HOME}/data/typemap/osmNetconvertAerialway.typ.xml"/>
-        <osm-files value="/home/erdm_ja/.texttest/tmp/tools.01Aug132207.1656923/tools/import/OSM/webWizard_missingEdges/osm_bbox.osm.xml"/>
+        <osm-files value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard_missingEdges/osm_bbox.osm.xml"/>
     </input>
 
     <output>
@@ -23,7 +23,6 @@
 
     <processing>
         <geometry.remove value="true"/>
-        <roundabouts.guess value="true"/>
     </processing>
 
     <tls_building>
@@ -39,7 +38,6 @@
 
     <junctions>
         <junctions.join value="true"/>
-        <junctions.corner-detail value="5"/>
     </junctions>
 
     <pedestrian>
@@ -125,10 +123,10 @@
         <lane id=":260124402_0_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="785.78,1105.76 785.90,1107.20 785.53,1108.01 784.65,1108.20 783.28,1107.76"/>
     </edge>
     <edge id=":260124407_0" function="internal">
-        <lane id=":260124407_0_0" index="0" allow="pedestrian bicycle" speed="4.44" length="4.29" width="1.00" shape="611.99,922.48 611.09,922.00 610.24,922.07 609.45,922.69 608.70,923.88"/>
+        <lane id=":260124407_0_0" index="0" allow="pedestrian bicycle" speed="4.42" length="4.25" width="1.00" shape="611.99,922.48 611.06,922.01 610.19,922.13 609.40,922.77 608.70,923.88"/>
     </edge>
     <edge id=":260124407_1" function="internal">
-        <lane id=":260124407_1_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="6.38" shape="611.99,922.48 610.53,921.27 609.55,920.42 608.61,919.53 607.26,918.20"/>
+        <lane id=":260124407_1_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="6.38" shape="611.99,922.48 610.65,921.36 609.56,920.41 608.51,919.42 607.26,918.20"/>
     </edge>
     <edge id=":260124407_2" function="internal">
         <lane id=":260124407_2_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="1.44" shape="611.99,922.48 611.58,921.10"/>
@@ -137,25 +135,25 @@
         <lane id=":260124407_9_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="3.23" shape="611.58,921.10 611.78,920.23 612.60,919.87 614.03,920.02"/>
     </edge>
     <edge id=":260124407_3" function="internal">
-        <lane id=":260124407_3_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="6.09" shape="609.52,915.93 610.81,917.21 611.71,918.05 612.64,918.87 614.03,920.02"/>
+        <lane id=":260124407_3_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="6.09" shape="609.52,915.93 610.71,917.10 611.72,918.04 612.76,918.95 614.03,920.02"/>
     </edge>
     <edge id=":260124407_4" function="internal">
-        <lane id=":260124407_4_0" index="0" allow="pedestrian bicycle" speed="6.95" length="1.85" width="1.00" shape="609.52,915.93 610.25,917.21 610.27,917.59"/>
+        <lane id=":260124407_4_0" index="0" allow="pedestrian bicycle" speed="6.95" length="2.11" width="1.00" shape="609.52,915.93 610.51,917.57 610.51,917.77"/>
     </edge>
     <edge id=":260124407_5" function="internal">
         <lane id=":260124407_5_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="1.44" shape="609.52,915.93 609.81,917.35"/>
     </edge>
     <edge id=":260124407_10" function="internal">
-        <lane id=":260124407_10_0" index="0" allow="pedestrian bicycle" speed="6.95" length="6.58" width="1.00" shape="610.27,917.59 610.36,918.96 609.84,921.18 608.70,923.88"/>
+        <lane id=":260124407_10_0" index="0" allow="pedestrian bicycle" speed="6.95" length="6.48" width="1.00" shape="610.51,917.77 610.53,919.39 609.84,921.48 608.70,923.88"/>
     </edge>
     <edge id=":260124407_11" function="internal">
         <lane id=":260124407_11_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="3.23" shape="609.81,917.35 609.52,918.20 608.68,918.48 607.26,918.20"/>
     </edge>
     <edge id=":260124407_6" function="internal">
-        <lane id=":260124407_6_0" index="0" allow="pedestrian bicycle" speed="5.75" length="5.66" shape="607.80,923.43 608.35,921.93 608.44,920.55 608.08,919.31 607.26,918.20"/>
+        <lane id=":260124407_6_0" index="0" allow="pedestrian bicycle" speed="5.79" length="5.75" shape="607.80,923.43 608.41,921.93 608.58,920.63 608.21,919.42 607.26,918.20"/>
     </edge>
     <edge id=":260124407_7" function="internal">
-        <lane id=":260124407_7_0" index="0" allow="pedestrian bicycle" speed="5.59" length="8.39" shape="607.80,923.43 609.32,920.94 610.87,919.54 612.44,919.23 614.03,920.02"/>
+        <lane id=":260124407_7_0" index="0" allow="pedestrian bicycle" speed="5.60" length="8.42" shape="607.80,923.43 609.18,921.10 610.66,919.61 612.27,919.19 614.03,920.02"/>
     </edge>
     <edge id=":260124407_8" function="internal">
         <lane id=":260124407_8_0" index="0" allow="pedestrian motorcycle moped bicycle" speed="2.04" length="1.46" width="1.00" shape="607.80,923.43 608.19,923.21 608.47,923.21 608.64,923.43 608.70,923.88"/>
@@ -164,28 +162,28 @@
         <lane id=":260124407_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.95" width="6.40" shape="610.97,923.71 615.06,918.79 614.13,917.78 613.91,917.28 613.85,916.80 613.95,916.33 614.21,915.87 612.62,914.66 612.00,915.21 611.67,915.30 611.34,915.26 611.00,915.09 610.65,914.80 606.13,919.33 607.20,920.70 607.49,921.35 607.61,921.99 607.57,922.61 607.35,923.21 609.15,924.10 609.64,923.46 609.93,923.33 610.25,923.33 610.59,923.46"/>
     </edge>
     <edge id=":260124414_0" function="internal">
-        <lane id=":260124414_0_0" index="0" allow="pedestrian delivery bicycle" speed="8.21" length="7.48" shape="576.93,821.28 576.51,820.11 575.51,818.85 573.94,817.52 571.80,816.11"/>
+        <lane id=":260124414_0_0" index="0" allow="pedestrian delivery bicycle" speed="8.25" length="7.56" shape="576.93,821.28 576.40,819.69 575.30,818.41 573.74,817.28 571.80,816.11"/>
     </edge>
     <edge id=":260124414_1" function="internal">
-        <lane id=":260124414_1_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="9.89" shape="576.93,821.28 576.67,818.37 576.69,816.36 576.93,814.36 577.31,811.45"/>
+        <lane id=":260124414_1_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="9.87" shape="576.93,821.28 576.72,818.59 576.76,816.36 576.98,814.13 577.31,811.45"/>
     </edge>
     <edge id=":260124414_2" function="internal">
         <lane id=":260124414_2_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="576.93,821.28 577.58,820.00 578.33,819.51 579.17,819.81 580.11,820.91"/>
     </edge>
     <edge id=":260124414_3" function="internal">
-        <lane id=":260124414_3_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="9.14" shape="580.49,811.81 580.14,814.51 579.90,816.36 579.87,818.22 580.11,820.91"/>
+        <lane id=":260124414_3_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="9.13" shape="580.49,811.81 580.18,814.30 579.97,816.36 579.92,818.42 580.11,820.91"/>
     </edge>
     <edge id=":260124414_4" function="internal">
-        <lane id=":260124414_4_0" index="0" allow="pedestrian delivery bicycle" speed="6.67" length="12.62" shape="580.49,811.81 579.56,815.41 577.81,817.32 575.22,817.55 571.80,816.11"/>
+        <lane id=":260124414_4_0" index="0" allow="pedestrian delivery bicycle" speed="6.48" length="11.84" shape="580.49,811.81 579.48,814.87 577.50,816.70 574.84,817.16 571.80,816.11"/>
     </edge>
     <edge id=":260124414_5" function="internal">
         <lane id=":260124414_5_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="580.49,811.81 579.56,812.91 578.72,813.22 577.97,812.73 577.31,811.45"/>
     </edge>
     <edge id=":260124414_6" function="internal">
-        <lane id=":260124414_6_0" index="0" allow="pedestrian delivery bicycle" speed="4.72" length="5.62" shape="573.44,813.36 574.96,814.00 576.12,813.90 576.90,813.05 577.31,811.45"/>
+        <lane id=":260124414_6_0" index="0" allow="pedestrian delivery bicycle" speed="4.60" length="5.27" shape="573.44,813.36 574.80,813.83 575.98,813.62 576.86,812.81 577.31,811.45"/>
     </edge>
     <edge id=":260124414_7" function="internal">
-        <lane id=":260124414_7_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="10.39" shape="573.44,813.36 576.19,815.22 578.22,817.10 579.52,819.00 580.11,820.91"/>
+        <lane id=":260124414_7_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="10.52" shape="573.44,813.36 576.04,814.95 578.04,816.52 579.41,818.39 580.11,820.91"/>
     </edge>
     <edge id=":260124414_8" function="internal">
         <lane id=":260124414_8_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="573.44,813.36 574.06,814.66 573.99,815.55 573.24,816.03 571.80,816.11"/>
@@ -245,10 +243,10 @@
         <lane id=":2818727129_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.67" width="2.50" shape="589.95,533.10 589.43,532.24 588.20,533.01 587.45,533.53 586.78,534.09 586.28,534.65 586.06,535.17 588.55,535.37 588.76,534.45 588.96,534.06 589.23,533.70 589.56,533.38"/>
     </edge>
     <edge id=":2818727510_0" function="internal">
-        <lane id=":2818727510_0_0" index="0" allow="pedestrian bicycle" speed="5.89" length="4.92" width="0.50" shape="559.91,800.37 559.72,799.29 559.15,798.33 558.22,797.51 556.93,796.81"/>
+        <lane id=":2818727510_0_0" index="0" allow="pedestrian bicycle" speed="5.93" length="5.01" width="0.50" shape="559.91,800.37 559.71,799.05 559.15,798.13 558.22,797.43 556.93,796.81"/>
     </edge>
     <edge id=":2818727510_1" function="internal">
-        <lane id=":2818727510_1_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="4.83" shape="559.91,800.37 559.92,798.94 560.00,797.96 560.18,796.99 560.49,795.59"/>
+        <lane id=":2818727510_1_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="4.83" shape="559.91,800.37 559.93,799.05 560.03,797.96 560.21,796.88 560.49,795.59"/>
     </edge>
     <edge id=":2818727510_2" function="internal">
         <lane id=":2818727510_2_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="1.44" shape="559.91,800.37 560.70,799.16"/>
@@ -257,25 +255,25 @@
         <lane id=":2818727510_9_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="3.23" shape="560.70,799.16 561.49,798.75 562.30,799.14 563.11,800.33"/>
     </edge>
     <edge id=":2818727510_3" function="internal">
-        <lane id=":2818727510_3_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="4.09" shape="563.62,796.29 563.35,797.47 563.19,798.29 563.12,799.12 563.11,800.33"/>
+        <lane id=":2818727510_3_0" index="0" allow="pedestrian delivery bicycle" speed="8.33" length="4.09" shape="563.62,796.29 563.38,797.38 563.22,798.29 563.13,799.21 563.11,800.33"/>
     </edge>
     <edge id=":2818727510_4" function="internal">
-        <lane id=":2818727510_4_0" index="0" allow="pedestrian bicycle" speed="5.70" length="1.55" width="0.50" shape="563.62,796.29 562.94,797.47 562.77,797.54"/>
+        <lane id=":2818727510_4_0" index="0" allow="pedestrian bicycle" speed="5.79" length="1.76" width="0.50" shape="563.62,796.29 562.79,797.83"/>
     </edge>
     <edge id=":2818727510_5" function="internal">
         <lane id=":2818727510_5_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="1.44" shape="563.62,796.29 562.57,797.28"/>
     </edge>
     <edge id=":2818727510_10" function="internal">
-        <lane id=":2818727510_10_0" index="0" allow="pedestrian bicycle" speed="5.70" length="6.08" width="0.50" shape="562.77,797.54 561.60,797.96 559.60,797.74 556.93,796.81"/>
+        <lane id=":2818727510_10_0" index="0" allow="pedestrian bicycle" speed="5.79" length="6.15" width="0.50" shape="562.79,797.83 561.35,798.23 559.37,797.78 556.93,796.81"/>
     </edge>
     <edge id=":2818727510_11" function="internal">
         <lane id=":2818727510_11_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="3.23" shape="562.57,797.28 561.71,797.50 561.01,796.94 560.49,795.59"/>
     </edge>
     <edge id=":2818727510_6" function="internal">
-        <lane id=":2818727510_6_0" index="0" allow="pedestrian bicycle" speed="3.95" length="4.04" width="0.50" shape="557.13,796.35 558.43,796.77 559.43,796.78 560.11,796.39 560.49,795.59"/>
+        <lane id=":2818727510_6_0" index="0" allow="pedestrian bicycle" speed="3.96" length="4.07" width="0.50" shape="557.13,796.35 558.35,796.77 559.34,796.83 560.07,796.46 560.49,795.59"/>
     </edge>
     <edge id=":2818727510_7" function="internal">
-        <lane id=":2818727510_7_0" index="0" allow="pedestrian bicycle" speed="6.78" length="7.36" width="0.50" shape="557.13,796.35 559.74,797.55 561.61,798.62 562.73,799.54 563.11,800.33"/>
+        <lane id=":2818727510_7_0" index="0" allow="pedestrian bicycle" speed="6.78" length="7.36" width="0.50" shape="557.13,796.35 559.24,797.30 561.16,798.30 562.57,799.33 563.11,800.33"/>
     </edge>
     <edge id=":2818727510_8" function="internal">
         <lane id=":2818727510_8_0" index="0" allow="pedestrian bicycle" speed="5.56" length="0.73" width="0.50" shape="557.13,796.35 557.25,796.54 557.26,796.68 557.15,796.77 556.93,796.81"/>
@@ -290,7 +288,7 @@
         <lane id=":2818727519_w0_0" index="0" allow="pedestrian" speed="2.78" length="0.43" width="1.00" shape="540.19,785.31 540.92,784.64 539.95,784.88 540.00,785.06 540.03,785.12 540.07,785.17 540.12,785.23"/>
     </edge>
     <edge id=":282324125_0" function="internal">
-        <lane id=":282324125_0_0" index="0" allow="ship" speed="5.13" length="12.95" width="7.00" shape="606.74,273.15 603.62,271.03 600.64,270.18 597.79,270.60 595.07,272.29"/>
+        <lane id=":282324125_0_0" index="0" allow="ship" speed="5.13" length="13.13" width="7.00" shape="606.74,273.15 603.68,270.94 600.83,269.98 598.02,270.38 595.07,272.29"/>
     </edge>
     <edge id=":282324125_1" function="internal">
         <lane id=":282324125_1_0" index="0" allow="ship" speed="5.13" length="22.57" width="7.00" shape="606.74,273.15 603.72,268.68 602.54,262.91 603.27,257.06 605.94,252.37"/>
@@ -299,7 +297,7 @@
         <lane id=":282324125_2_0" index="0" allow="ship" speed="3.33" length="10.22" width="7.00" shape="606.74,273.15 605.90,270.11 606.38,268.21 608.19,267.46 611.32,267.86"/>
     </edge>
     <edge id=":282324125_3" function="internal">
-        <lane id=":282324125_3_0" index="0" allow="ship" speed="5.13" length="12.25" width="7.00" shape="610.91,257.29 608.90,260.01 608.30,262.68 609.10,265.30 611.32,267.86"/>
+        <lane id=":282324125_3_0" index="0" allow="ship" speed="5.13" length="12.28" width="7.00" shape="610.91,257.29 608.87,260.03 608.26,262.69 609.08,265.29 611.32,267.86"/>
     </edge>
     <edge id=":282324125_4" function="internal">
         <lane id=":282324125_4_0" index="0" allow="ship" speed="6.94" length="21.81" width="7.00" shape="610.91,257.29 595.07,272.29"/>
@@ -323,10 +321,10 @@
         <lane id=":3057816304_w0_0" index="0" allow="pedestrian" speed="2.78" length="1.33" width="2.00" shape="290.03,198.78 288.62,197.36 289.78,198.99 289.88,198.92 289.91,198.90 289.95,198.87 289.98,198.83"/>
     </edge>
     <edge id=":388542277_0" function="internal">
-        <lane id=":388542277_0_0" index="0" allow="pedestrian bicycle" speed="6.95" length="4.53" width="2.00" shape="276.87,182.04 275.21,182.09 273.92,182.03 273.00,181.86 272.43,181.57"/>
+        <lane id=":388542277_0_0" index="0" allow="pedestrian bicycle" speed="6.95" length="4.59" width="2.00" shape="276.87,182.04 275.51,182.15 274.32,182.21 273.30,182.07 272.43,181.57"/>
     </edge>
     <edge id=":388542277_1" function="internal">
-        <lane id=":388542277_1_0" index="0" allow="pedestrian bicycle" speed="5.34" length="2.37" width="2.00" shape="274.59,179.21 275.10,179.60 275.63,179.87 276.18,180.02 276.75,180.04"/>
+        <lane id=":388542277_1_0" index="0" allow="pedestrian bicycle" speed="5.36" length="2.40" width="2.00" shape="274.59,179.21 275.10,179.63 275.57,179.90 276.09,180.03 276.75,180.04"/>
     </edge>
     <edge id=":388542277_2" function="internal">
         <lane id=":388542277_2_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="274.59,179.21 274.94,180.61 274.69,181.47 273.86,181.79 272.43,181.57"/>
@@ -335,28 +333,28 @@
         <lane id=":388542277_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.36" width="6.40" shape="278.52,182.94 278.28,178.95 275.67,178.03 271.35,182.75"/>
     </edge>
     <edge id=":388542278_0" function="internal">
-        <lane id=":388542278_0_0" index="0" allow="pedestrian bicycle" speed="6.45" length="7.29" width="0.40" shape="242.57,154.27 240.69,152.80 238.98,152.00 237.44,151.87 236.07,152.41"/>
+        <lane id=":388542278_0_0" index="0" allow="pedestrian bicycle" speed="6.53" length="7.48" width="0.40" shape="242.57,154.27 240.89,152.79 239.36,151.85 237.82,151.66 236.07,152.41"/>
     </edge>
     <edge id=":388542278_1" function="internal">
-        <lane id=":388542278_1_0" index="0" allow="pedestrian bicycle" speed="6.95" length="7.94" width="2.00" shape="242.57,154.27 240.91,152.59 239.82,151.35 238.61,150.29 236.59,149.15"/>
+        <lane id=":388542278_1_0" index="0" allow="pedestrian bicycle" speed="6.95" length="7.92" width="2.00" shape="242.57,154.27 241.03,152.73 239.79,151.41 238.44,150.24 236.59,149.15"/>
     </edge>
     <edge id=":388542278_2" function="internal">
         <lane id=":388542278_2_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="242.57,154.27 242.23,152.87 242.47,152.01 243.31,151.68 244.73,151.90"/>
     </edge>
     <edge id=":388542278_3" function="internal">
-        <lane id=":388542278_3_0" index="0" allow="pedestrian bicycle" speed="6.95" length="8.64" width="2.00" shape="237.45,147.35 239.78,148.44 241.36,149.24 242.80,150.23 244.73,151.90"/>
+        <lane id=":388542278_3_0" index="0" allow="pedestrian bicycle" speed="6.95" length="8.63" width="2.00" shape="237.45,147.35 239.59,148.37 241.31,149.30 242.93,150.39 244.73,151.90"/>
     </edge>
     <edge id=":388542278_4" function="internal">
-        <lane id=":388542278_4_0" index="0" allow="pedestrian bicycle" speed="4.83" length="6.86" width="0.40" shape="237.45,147.35 238.70,148.30 238.88,149.46 238.01,150.83 236.07,152.41"/>
+        <lane id=":388542278_4_0" index="0" allow="pedestrian bicycle" speed="4.68" length="6.40" width="0.40" shape="237.45,147.35 238.43,148.29 238.47,149.57 237.66,151.00 236.07,152.41"/>
     </edge>
     <edge id=":388542278_5" function="internal">
         <lane id=":388542278_5_0" index="0" allow="pedestrian bicycle" speed="2.89" length="2.92" width="2.00" shape="237.45,147.35 237.91,148.12 237.92,148.68 237.48,149.03 236.59,149.15"/>
     </edge>
     <edge id=":388542278_6" function="internal">
-        <lane id=":388542278_6_0" index="0" allow="pedestrian bicycle" speed="3.53" length="3.97" width="0.40" shape="235.85,152.08 236.95,151.17 237.45,150.38 237.33,149.71 236.59,149.15"/>
+        <lane id=":388542278_6_0" index="0" allow="pedestrian bicycle" speed="3.40" length="3.68" width="0.40" shape="235.85,152.08 236.75,151.27 237.20,150.44 237.16,149.70 236.59,149.15"/>
     </edge>
     <edge id=":388542278_7" function="internal">
-        <lane id=":388542278_7_0" index="0" allow="pedestrian bicycle" speed="6.95" length="9.67" width="0.40" shape="235.85,152.08 238.35,150.74 240.67,150.26 242.79,150.65 244.73,151.90"/>
+        <lane id=":388542278_7_0" index="0" allow="pedestrian bicycle" speed="6.95" length="9.83" width="0.40" shape="235.85,152.08 238.29,150.66 240.47,150.06 242.57,150.43 244.73,151.90"/>
     </edge>
     <edge id=":388542278_8" function="internal">
         <lane id=":388542278_8_0" index="0" allow="pedestrian bicycle" speed="5.56" length="0.58" width="0.40" shape="235.85,152.08 236.03,152.08 236.13,152.13 236.14,152.24 236.07,152.41"/>
@@ -377,16 +375,16 @@
         <lane id=":454089317_0_0" index="0" allow="pedestrian bicycle" speed="2.89" length="2.92" width="2.00" shape="91.64,0.71 91.46,-0.17 91.63,-0.70 92.16,-0.88 93.04,-0.71"/>
     </edge>
     <edge id=":8019014674_0" function="internal">
-        <lane id=":8019014674_0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="4.62" width="2.00" shape="280.52,185.00 279.82,184.23 278.90,183.23 277.93,182.37 277.07,182.03"/>
+        <lane id=":8019014674_0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="4.58" width="2.00" shape="280.52,185.00 279.74,184.22 278.71,183.23 277.72,182.38 277.07,182.03"/>
     </edge>
     <edge id=":8019014674_1" function="internal">
-        <lane id=":8019014674_1_0" index="0" allow="pedestrian bicycle" speed="2.89" length="0.79" width="2.00" shape="280.52,185.00 280.35,184.22"/>
+        <lane id=":8019014674_1_0" index="0" allow="pedestrian bicycle" speed="2.89" length="2.42" width="2.00" shape="280.52,185.00 280.33,184.12 280.50,183.58 281.02,183.40 281.42,183.47"/>
     </edge>
     <edge id=":8019014674_4" function="internal">
-        <lane id=":8019014674_4_0" index="0" allow="pedestrian bicycle" speed="2.89" length="2.13" width="2.00" shape="280.35,184.22 280.33,184.12 280.50,183.58 281.02,183.40 281.91,183.55"/>
+        <lane id=":8019014674_4_0" index="0" allow="pedestrian bicycle" speed="2.89" length="0.50" width="2.00" shape="281.42,183.47 281.91,183.55"/>
     </edge>
     <edge id=":8019014674_2" function="internal">
-        <lane id=":8019014674_2_0" index="0" allow="pedestrian bicycle" speed="5.56" length="6.17" width="2.00" shape="276.95,180.03 277.71,180.22 278.80,180.87 280.20,181.98 281.91,183.55"/>
+        <lane id=":8019014674_2_0" index="0" allow="pedestrian bicycle" speed="5.56" length="6.23" width="2.00" shape="276.95,180.03 278.17,180.29 279.37,181.10 280.60,182.25 281.91,183.55"/>
     </edge>
     <edge id=":8019014674_3" function="internal">
         <lane id=":8019014674_3_0" index="0" allow="pedestrian bicycle" speed="2.89" length="1.46" width="2.00" shape="276.95,180.03 277.73,180.48 278.01,180.97"/>
@@ -398,7 +396,7 @@
         <lane id=":8019014674_w0_0" index="0" allow="pedestrian" speed="2.78" length="4.23" width="4.00" shape="279.83,185.72 282.60,182.83 283.02,181.72 282.92,179.72 275.29,179.13 275.54,183.12 276.68,183.37 277.36,183.73 278.11,184.23 278.93,184.90"/>
     </edge>
     <edge id=":8019014681_0" function="internal">
-        <lane id=":8019014681_0_0" index="0" allow="pedestrian bicycle" speed="4.58" length="3.39" width="2.00" shape="288.29,201.02 287.96,200.22 287.43,199.63 286.71,199.27 285.80,199.13"/>
+        <lane id=":8019014681_0_0" index="0" allow="pedestrian bicycle" speed="4.61" length="3.44" width="2.00" shape="288.29,201.02 287.95,200.14 287.45,199.57 286.75,199.25 285.80,199.13"/>
     </edge>
     <edge id=":8019014681_1" function="internal">
         <lane id=":8019014681_1_0" index="0" allow="pedestrian bicycle" speed="2.89" length="2.92" width="2.00" shape="288.29,201.02 288.59,200.17 289.01,199.80 289.55,199.92 290.23,200.52"/>
@@ -895,14 +893,14 @@
     <junction id="8923337005" type="unregulated" x="176.48" y="1556.18" incLanes="159428405#1_0" intLanes=":8923337005_0_0" shape="183.70,1556.98 180.37,1565.28 167.92,1560.29 171.25,1551.99"/>
 
     <junction id=":260124407_9_0" type="internal" x="611.58" y="921.10" incLanes=":260124407_2_0 -62450100#0_0 1104401073_0" intLanes=":260124407_3_0 :260124407_7_0"/>
-    <junction id=":260124407_10_0" type="internal" x="610.27" y="917.59" incLanes=":260124407_4_0 62450095_0" intLanes=":260124407_0_0 :260124407_1_0 :260124407_7_0 :260124407_8_0"/>
+    <junction id=":260124407_10_0" type="internal" x="610.51" y="917.77" incLanes=":260124407_4_0 62450095_0" intLanes=":260124407_0_0 :260124407_1_0 :260124407_7_0 :260124407_8_0"/>
     <junction id=":260124407_11_0" type="internal" x="609.81" y="917.35" incLanes=":260124407_5_0 1104401073_0 62450095_0" intLanes=":260124407_1_0 :260124407_6_0"/>
     <junction id=":2818725432_4_0" type="internal" x="592.62" y="653.61" incLanes=":2818725432_1_0 1104407686#1_0" intLanes=":2818725432_2_0"/>
     <junction id=":2818725432_5_0" type="internal" x="593.36" y="658.21" incLanes=":2818725432_3_0 -1104406339#0_0" intLanes=":2818725432_0_0"/>
     <junction id=":2818727510_9_0" type="internal" x="560.70" y="799.16" incLanes=":2818727510_2_0 1104403394_0 62450100#1_0" intLanes=":2818727510_3_0 :2818727510_7_0"/>
-    <junction id=":2818727510_10_0" type="internal" x="562.77" y="797.54" incLanes=":2818727510_4_0 -62450100#2_0" intLanes=":2818727510_0_0 :2818727510_1_0 :2818727510_7_0 :2818727510_8_0"/>
+    <junction id=":2818727510_10_0" type="internal" x="562.79" y="797.83" incLanes=":2818727510_4_0 -62450100#2_0" intLanes=":2818727510_0_0 :2818727510_1_0 :2818727510_7_0 :2818727510_8_0"/>
     <junction id=":2818727510_11_0" type="internal" x="562.57" y="797.28" incLanes=":2818727510_5_0 -62450100#2_0 1104403394_0" intLanes=":2818727510_1_0 :2818727510_6_0"/>
-    <junction id=":8019014674_4_0" type="internal" x="280.35" y="184.22" incLanes=":8019014674_1_0 -860420242_0" intLanes=":8019014674_2_0"/>
+    <junction id=":8019014674_4_0" type="internal" x="281.42" y="183.47" incLanes=":8019014674_1_0 -860420242_0" intLanes=":8019014674_2_0"/>
     <junction id=":8019014674_5_0" type="internal" x="278.01" y="180.97" incLanes=":8019014674_3_0 -860420241#0_0" intLanes=":8019014674_0_0"/>
 
     <connection from="-1104401073" to="1104401073" fromLane="0" toLane="0" via=":260759980_0_0" dir="t" state="M"/>

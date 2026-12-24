@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:46 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:22.546306+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,7 +28,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <tls_building>
@@ -39,12 +38,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -58,16 +52,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-30.00,0.00,30.00,30.00" origBoundary="-30.00,0.00,30.00,30.00" projParameter="!"/>
 
     <edge id=":node_centertl_0" function="internal">
-        <lane id=":node_centertl_0_0" index="0" speed="10.00" length="9.03" shape="-1.60,7.20 -1.95,4.75 -3.00,3.00 -4.75,1.95 -7.20,1.60"/>
+        <lane id=":node_centertl_0_0" index="0" speed="10.00" length="9.09" shape="-1.60,7.20 -1.93,4.69 -2.95,2.95 -4.69,1.93 -7.20,1.60"/>
     </edge>
     <edge id=":node_centertl_1" function="internal">
-        <lane id=":node_centertl_1_0" index="0" speed="10.00" length="14.19" shape="-1.60,7.20 -1.05,3.35 0.60,0.60 3.35,-1.05 7.20,-1.60"/>
+        <lane id=":node_centertl_1_0" index="0" speed="10.00" length="14.29" shape="-1.60,7.20 -1.08,3.26 0.52,0.52 3.26,-1.08 7.20,-1.60"/>
     </edge>
     <edge id=":node_centertl_2" function="internal">
         <lane id=":node_centertl_2_0" index="0" speed="10.00" length="4.67" shape="-1.60,7.20 -0.80,6.00 0.00,5.60 0.80,6.00 1.60,7.20"/>
     </edge>
     <edge id=":node_centertl_3" function="internal">
-        <lane id=":node_centertl_3_0" index="0" speed="10.00" length="9.03" shape="7.20,1.60 4.75,1.95 3.00,3.00 1.95,4.75 1.60,7.20"/>
+        <lane id=":node_centertl_3_0" index="0" speed="10.00" length="9.09" shape="7.20,1.60 4.69,1.93 2.95,2.95 1.93,4.69 1.60,7.20"/>
     </edge>
     <edge id=":node_centertl_4" function="internal">
         <lane id=":node_centertl_4_0" index="0" speed="10.00" length="14.40" shape="7.20,1.60 -7.20,1.60"/>
@@ -79,7 +73,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":node_centertl_6_0" index="0" speed="10.00" length="14.40" shape="-7.20,-1.60 7.20,-1.60"/>
     </edge>
     <edge id=":node_centertl_7" function="internal">
-        <lane id=":node_centertl_7_0" index="0" speed="10.00" length="14.19" shape="-7.20,-1.60 -3.35,-1.05 -0.60,0.60 1.05,3.35 1.60,7.20"/>
+        <lane id=":node_centertl_7_0" index="0" speed="10.00" length="14.29" shape="-7.20,-1.60 -3.26,-1.08 -0.52,0.52 1.08,3.26 1.60,7.20"/>
     </edge>
     <edge id=":node_centertl_8" function="internal">
         <lane id=":node_centertl_8_0" index="0" speed="10.00" length="4.67" shape="-7.20,-1.60 -6.00,-0.80 -5.60,0.00 -6.00,0.80 -7.20,1.60"/>

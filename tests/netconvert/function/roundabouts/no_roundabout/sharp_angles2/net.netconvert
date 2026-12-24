@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:52 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:28.628194+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,19 +28,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
         <roundabouts.guess value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -54,16 +48,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-593345.09,-5779253.43" convBoundary="4215.39,2341.00,4331.69,2716.03" origBoundary="1036887.000000,5215434.000000,1076426.000000,5239923.000000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":54525860_0" function="internal">
-        <lane id=":54525860_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="12.10" shape="4225.83,2541.39 4221.58,2541.86 4219.25,2541.15 4218.86,2539.25 4220.40,2536.16"/>
+        <lane id=":54525860_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="9.54" shape="4225.83,2541.39 4222.91,2541.31 4220.83,2540.08 4219.90,2538.20 4220.40,2536.16"/>
     </edge>
     <edge id=":54525860_1" function="internal">
-        <lane id=":54525860_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="3.26" shape="4224.49,2537.98 4222.79,2539.05 4221.54,2539.11"/>
+        <lane id=":54525860_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="1.85" shape="4224.49,2537.98 4222.93,2538.96"/>
     </edge>
     <edge id=":54525860_2" function="internal">
-        <lane id=":54525860_2_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="3.26" shape="4221.54,2539.11 4220.74,2538.15 4220.40,2536.16"/>
+        <lane id=":54525860_2_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="4.68" shape="4222.93,2538.96 4222.79,2539.05 4221.54,2539.11 4220.74,2538.15 4220.40,2536.16"/>
     </edge>
     <edge id=":54525871_0" function="internal">
-        <lane id=":54525871_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="8.91" shape="4252.60,2511.70 4254.83,2510.42 4256.06,2509.11 4257.04,2507.50 4258.50,2505.28"/>
+        <lane id=":54525871_0_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="8.87" shape="4252.60,2511.70 4254.64,2510.46 4255.99,2509.02 4257.12,2507.31 4258.50,2505.28"/>
     </edge>
     <edge id=":54525871_1" function="internal">
         <lane id=":54525871_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="8.90" shape="4252.60,2511.70 4260.87,2508.39"/>
@@ -72,38 +66,38 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":54525873_0_0" index="0" speed="19.44" length="13.32" shape="4282.99,2462.83 4281.27,2449.62"/>
     </edge>
     <edge id=":54525873_1" function="internal">
-        <lane id=":54525873_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="16.66" length="13.32" shape="4279.36,2462.72 4280.14,2459.30 4280.91,2456.19 4281.38,2453.07 4281.27,2449.62"/>
+        <lane id=":54525873_1_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="16.66" length="13.34" shape="4279.36,2462.72 4280.20,2459.15 4280.98,2456.20 4281.43,2453.23 4281.27,2449.62"/>
     </edge>
     <edge id=":54525875_0" function="internal">
         <lane id=":54525875_0_0" index="0" speed="19.44" length="9.54" shape="4288.60,2505.84 4287.36,2496.38"/>
     </edge>
     <edge id=":54525875_1" function="internal">
-        <lane id=":54525875_1_0" index="0" speed="16.66" length="5.71" shape="4288.60,2505.84 4288.58,2504.05 4289.09,2502.96 4290.13,2502.59 4291.70,2502.91"/>
+        <lane id=":54525875_1_0" index="0" speed="16.66" length="5.25" shape="4288.60,2505.84 4288.69,2504.35 4289.33,2503.28 4290.38,2502.76 4291.70,2502.91"/>
     </edge>
     <edge id=":54525875_2" function="internal">
-        <lane id=":54525875_2_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="16.66" length="8.76" shape="4282.70,2502.64 4284.99,2501.84 4286.53,2500.53 4287.32,2498.71 4287.36,2496.38"/>
+        <lane id=":54525875_2_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="16.66" length="8.84" shape="4282.70,2502.64 4285.06,2501.86 4286.60,2500.61 4287.35,2498.81 4287.36,2496.38"/>
     </edge>
     <edge id=":54525875_3" function="internal">
-        <lane id=":54525875_3_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="9.22" shape="4282.70,2502.64 4285.38,2502.08 4287.28,2501.85 4289.14,2502.08 4291.70,2502.91"/>
+        <lane id=":54525875_3_0" index="0" allow="emergency passenger hov taxi bus delivery truck" speed="13.89" length="9.17" shape="4282.70,2502.64 4285.19,2502.17 4287.26,2501.99 4289.31,2502.20 4291.70,2502.91"/>
     </edge>
     <edge id=":54525876_0" function="internal">
         <lane id=":54525876_0_0" index="0" speed="19.44" length="10.33" shape="4289.93,2516.29 4288.63,2506.04"/>
     </edge>
     <edge id=":54525876_1" function="internal">
-        <lane id=":54525876_1_0" index="0" speed="16.66" length="5.95" shape="4292.56,2508.31 4291.06,2508.98 4289.91,2508.83 4289.10,2507.85 4288.63,2506.04"/>
+        <lane id=":54525876_1_0" index="0" speed="16.66" length="5.56" shape="4292.56,2508.31 4291.23,2508.78 4290.04,2508.51 4289.12,2507.57 4288.63,2506.04"/>
     </edge>
     <edge id=":54525877_0" function="internal">
         <lane id=":54525877_0_0" index="0" speed="19.44" length="14.79" shape="4298.10,2497.40 4300.13,2512.05"/>
         <lane id=":54525877_0_1" index="1" speed="19.44" length="14.79" shape="4294.93,2497.84 4296.96,2512.49"/>
     </edge>
     <edge id=":54525877_2" function="internal">
-        <lane id=":54525877_2_0" index="0" speed="16.66" length="11.09" shape="4294.93,2497.84 4295.22,2501.56 4294.94,2504.53 4294.12,2506.74 4292.73,2508.20"/>
+        <lane id=":54525877_2_0" index="0" speed="16.66" length="11.27" shape="4294.93,2497.84 4295.34,2501.21 4295.33,2504.04 4294.57,2506.36 4292.73,2508.20"/>
     </edge>
     <edge id=":54525877_3" function="internal">
-        <lane id=":54525877_3_0" index="0" speed="16.66" length="11.25" shape="4291.89,2502.98 4293.69,2504.13 4295.13,2506.09 4296.22,2508.88 4296.96,2512.49"/>
+        <lane id=":54525877_3_0" index="0" speed="16.66" length="11.43" shape="4291.89,2502.98 4294.25,2504.40 4295.65,2506.45 4296.44,2509.15 4296.96,2512.49"/>
     </edge>
     <edge id=":54525877_4" function="internal">
-        <lane id=":54525877_4_0" index="0" speed="13.89" length="7.69" shape="4291.89,2502.98 4294.06,2504.10 4294.93,2505.34 4294.48,2506.70 4292.73,2508.20"/>
+        <lane id=":54525877_4_0" index="0" speed="13.89" length="6.61" shape="4291.89,2502.98 4293.40,2504.01 4294.07,2505.43 4293.86,2506.94 4292.73,2508.20"/>
     </edge>
 
     <edge id="-51800054" from="54525876" to="54525875" priority="-1" spreadType="center">
@@ -181,7 +175,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="54525882" type="dead_end" x="4296.89" y="2572.94" incLanes="" intLanes="" shape="4297.60,2565.57 4294.42,2565.96 4293.68,2566.27 4291.16,2568.25"/>
     <junction id="54525903" type="dead_end" x="4331.69" y="2716.03" incLanes="51800087_0 51800087_1" intLanes="" shape="4334.82,2715.37 4334.84,2715.47 4328.58,2716.79 4328.56,2716.69"/>
 
-    <junction id=":54525860_2_0" type="internal" x="4221.54" y="2539.11" incLanes=":54525860_1_0 -51800062_0" intLanes=":54525860_0_0"/>
+    <junction id=":54525860_2_0" type="internal" x="4222.93" y="2538.96" incLanes=":54525860_1_0 -51800062_0" intLanes=":54525860_0_0"/>
 
     <connection from="-51800054" to="-51800056" fromLane="0" toLane="0" via=":54525875_0_0" dir="s" state="M"/>
     <connection from="-51800054" to="51800053" fromLane="0" toLane="0" via=":54525875_1_0" dir="l" state="M"/>

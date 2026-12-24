@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-25T17:14:38.841034+01:00 by Eclipse SUMO netconvert v1_26_0+0834-9d1a5493b8d
+<!-- generated on 2026-12-22T20:27:24.341242+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -93,10 +93,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="3.23" shape="80.92,38.10 80.21,38.64 80.21,39.53 80.93,40.78"/>
     </edge>
     <edge id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_3" function="internal">
-        <lane id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.77" length="17.23" shape="63.75,42.68 65.76,40.68 69.06,40.17 73.64,41.16 79.50,43.65"/>
+        <lane id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.89" length="17.73" shape="63.75,42.68 66.30,39.98 69.80,39.68 74.22,41.13 79.50,43.65"/>
     </edge>
     <edge id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_4" function="internal">
-        <lane id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="18.43" shape="60.88,41.25 62.62,36.25 62.44,32.02 60.34,28.55 56.32,25.85"/>
+        <lane id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="18.54" shape="60.88,41.25 62.68,36.28 62.58,32.09 60.50,28.63 56.32,25.85"/>
     </edge>
     <edge id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_5" function="internal">
         <lane id=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="28.57" shape="53.61,31.65 79.50,43.65"/>
@@ -117,7 +117,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_10593617552_10593617553_395865883_2_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="5.93" shape="147.11,73.70 152.41,76.47"/>
     </edge>
 
-    <edge id="-1136308589#0" from="10589711612" to="9785925880" priority="12" type="highway.primary" shape="24.07,12.12 19.56,9.85 18.03,9.07 8.07,4.06 0.00,-0.00">
+    <edge id="-1136308589#0" from="10589711612" to="9785925880" priority="12" type="highway.primary" shape="24.07,12.12 19.56,9.85 18.03,9.07 8.07,4.06 0.00,0.00">
         <lane id="-1136308589#0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="26.80" shape="26.10,7.77 21.72,5.57 20.19,4.78 10.23,-0.23 2.16,-4.29"/>
         <lane id="-1136308589#0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="26.80" shape="24.66,10.63 20.28,8.42 18.75,7.64 8.79,2.63 0.72,-1.43"/>
         <param key="ref" value="A402"/>
@@ -142,7 +142,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-1136308589#9_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="90.85" shape="235.57,113.64 217.67,104.97 162.37,78.19 153.93,73.65"/>
         <param key="ref" value="A402"/>
     </edge>
-    <edge id="1136308589#0" from="9785925880" to="10589711612" priority="12" type="highway.primary" shape="0.00,-0.00 8.07,4.06 18.03,9.07 19.56,9.85 24.07,12.12">
+    <edge id="1136308589#0" from="9785925880" to="10589711612" priority="12" type="highway.primary" shape="0.00,0.00 8.07,4.06 18.03,9.07 19.56,9.85 24.07,12.12">
         <lane id="1136308589#0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="26.80" shape="-2.16,4.29 5.91,8.35 15.87,13.36 17.40,14.13 21.78,16.34"/>
         <lane id="1136308589#0_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.94" length="26.80" shape="-0.72,1.43 7.35,5.49 17.31,10.50 18.84,11.28 23.22,13.48"/>
         <param key="ref" value="A402"/>
@@ -225,11 +225,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="10592639446" type="dead_end" x="50.69" y="64.67" incLanes="" intLanes="" shape="53.53,66.14 53.49,66.23 47.80,63.29 47.85,63.20"/>
-    <junction id="3936955037" type="priority" x="234.87" y="115.08" incLanes="1136308589#9_0 1136308589#9_1" intLanes=":3936955037_0_0" shape="235.35,112.06 239.03,113.84 234.96,122.23 231.28,120.45">
+    <junction id="10592639446" type="dead_end" x="50.69" y="64.67" incLanes="" intLanes="" shape="47.85,63.20 53.53,66.14"/>
+    <junction id="3936955037" type="priority" x="234.87" y="115.08" incLanes="1136308589#9_0 1136308589#9_1" intLanes=":3936955037_0_0" shape="234.87,115.08 232.08,120.84 234.87,115.08">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="9785925880" type="traffic_light" x="0.00" y="-0.00" incLanes="-1136308589#0_0 -1136308589#0_1" intLanes=":9785925880_0_0" shape="-0.52,3.02 -4.18,1.18 0.02,-7.16 3.67,-5.32">
+    <junction id="9785925880" type="traffic_light" x="0.00" y="-0.00" incLanes="-1136308589#0_0 -1136308589#0_1" intLanes=":9785925880_0_0" shape="-0.00,0.00 2.88,-5.72 -0.00,-0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="cluster_10592639433_10592639440_10592639441_10592639442_#1more" type="traffic_light" x="68.56" y="35.21" incLanes="-1136308589#6_0 -1136308589#6_1 23597065#1_0 23597065#1_1 1136308589#2_0 1136308589#2_1" intLanes=":cluster_10592639433_10592639440_10592639441_10592639442_#1more_0_0 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_0_1 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_8_0 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_3_0 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_4_0 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_5_0 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_5_1 :cluster_10592639433_10592639440_10592639441_10592639442_#1more_9_0" shape="84.49,33.62 78.79,45.08 75.20,43.43 72.13,42.34 69.60,41.78 67.60,41.78 66.12,42.31 65.18,43.40 59.45,40.53 59.52,38.12 58.72,36.89 57.35,35.65 55.43,34.38 52.94,33.10 58.34,21.50">

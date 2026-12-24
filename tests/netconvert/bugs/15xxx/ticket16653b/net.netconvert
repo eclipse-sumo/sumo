@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T08:44:07.794072+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
+<!-- generated on 2026-12-22T20:27:32.741663+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,7 +39,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":102_w0_0" index="0" allow="pedestrian" speed="2.78" length="17.80" width="3.00" shape="25.23,67.60 44.31,75.88 43.12,78.64 24.04,70.35"/>
     </edge>
     <edge id=":104_0" function="internal">
-        <lane id=":104_0_0" index="0" allow="bicycle" speed="7.41" length="11.40" width="1.00" shape="59.76,60.85 56.42,60.36 53.69,60.80 51.59,62.19 50.12,64.51"/>
+        <lane id=":104_0_0" index="0" allow="bicycle" speed="7.47" length="11.57" width="1.00" shape="59.76,60.85 56.46,60.26 53.81,60.54 51.72,61.89 50.12,64.51"/>
     </edge>
     <edge id=":104_1" function="internal">
         <lane id=":104_1_0" index="0" allow="bicycle" speed="8.33" length="36.30" width="1.00" shape="59.76,60.85 25.10,50.04"/>
@@ -65,103 +65,103 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":104_39_0" index="0" allow="bicycle" speed="2.50" length="1.91" width="1.00" shape="59.33,60.40 59.22,60.29 59.11,59.82 59.42,59.44 60.15,59.17"/>
     </edge>
     <edge id=":104_6" function="internal">
-        <lane id=":104_6_0" index="0" allow="bicycle" speed="8.33" length="11.55" width="1.00" shape="61.05,55.27 57.95,55.28 55.10,56.82 52.49,59.89 51.95,60.94"/>
+        <lane id=":104_6_0" index="0" allow="bicycle" speed="8.33" length="12.01" width="1.00" shape="61.05,55.27 57.05,55.15 54.24,56.85 52.10,60.07 51.75,60.85"/>
     </edge>
     <edge id=":104_7" function="internal">
-        <lane id=":104_7_0" index="0" allow="bicycle" speed="11.11" length="34.35" width="1.50" shape="61.05,55.27 57.64,55.58 52.65,59.51 48.82,60.63 41.95,57.85 35.11,54.90 37.38,49.64"/>
+        <lane id=":104_7_0" index="0" allow="bicycle" speed="11.11" length="33.37" width="1.50" shape="61.05,55.27 57.64,55.58 52.65,59.51 48.82,60.63 41.95,57.85 35.11,54.90 36.99,50.54"/>
     </edge>
     <edge id=":104_8" function="internal">
-        <lane id=":104_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.27" length="16.73" shape="61.57,52.98 56.39,52.58 51.93,54.01 48.20,57.28 47.24,58.90"/>
-        <lane id=":104_8_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.80" length="18.97" shape="61.57,52.98 55.02,52.22 49.61,53.32 45.36,56.28 44.46,57.69"/>
+        <lane id=":104_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.34" length="17.03" shape="61.57,52.98 55.92,52.43 51.54,53.82 48.09,57.13 47.14,58.86"/>
+        <lane id=":104_8_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.87" length="19.31" shape="61.57,52.98 54.99,52.02 49.72,52.83 45.56,55.74 44.38,57.66"/>
     </edge>
     <edge id=":104_10" function="internal">
         <lane id=":104_10_0" index="0" allow="bicycle" speed="4.55" length="8.45" width="1.00" shape="62.04,50.93 60.15,59.17"/>
     </edge>
     <edge id=":104_11" function="internal">
-        <lane id=":104_11_0" index="0" allow="bicycle" speed="8.33" length="15.16" width="1.00" shape="62.04,50.93 59.16,51.28 56.22,53.65 53.20,58.06 51.85,60.89"/>
+        <lane id=":104_11_0" index="0" allow="bicycle" speed="8.33" length="15.53" width="1.00" shape="62.04,50.93 58.28,51.29 55.28,54.04 52.68,58.62 51.71,60.84"/>
     </edge>
     <edge id=":104_12" function="internal">
-        <lane id=":104_12_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="9.37" length="3.31" shape="62.29,49.86 59.17,48.74"/>
+        <lane id=":104_12_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="9.26" length="2.93" shape="62.29,49.86 59.56,48.82"/>
     </edge>
     <edge id=":104_40" function="internal">
-        <lane id=":104_40_0" index="0" allow="bicycle" speed="8.33" length="4.01" width="1.00" shape="51.95,60.94 50.12,64.51"/>
+        <lane id=":104_40_0" index="0" allow="bicycle" speed="8.33" length="4.00" width="1.00" shape="51.75,60.85 50.12,64.51"/>
     </edge>
     <edge id=":104_41" function="internal">
-        <lane id=":104_41_0" index="0" allow="bicycle" speed="11.11" length="21.19" width="1.50" shape="37.38,49.64 41.67,39.69 46.54,30.55"/>
+        <lane id=":104_41_0" index="0" allow="bicycle" speed="11.11" length="22.18" width="1.50" shape="36.99,50.54 41.67,39.69 46.54,30.55"/>
     </edge>
     <edge id=":104_42" function="internal">
-        <lane id=":104_42_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.27" length="4.03" shape="47.24,58.90 45.20,62.37"/>
-        <lane id=":104_42_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.80" length="4.05" shape="44.46,57.69 42.27,61.10"/>
+        <lane id=":104_42_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.34" length="4.01" shape="47.14,58.86 45.20,62.37"/>
+        <lane id=":104_42_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.87" length="4.04" shape="44.38,57.66 42.27,61.10"/>
     </edge>
     <edge id=":104_43" function="internal">
-        <lane id=":104_43_0" index="0" allow="bicycle" speed="8.33" length="4.01" width="1.00" shape="51.85,60.89 50.12,64.51"/>
+        <lane id=":104_43_0" index="0" allow="bicycle" speed="8.33" length="4.00" width="1.00" shape="51.71,60.84 50.12,64.51"/>
     </edge>
     <edge id=":104_44" function="internal">
-        <lane id=":104_44_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="9.37" length="21.03" shape="59.17,48.74 54.94,47.22 50.73,43.55 49.68,38.84 51.77,33.09"/>
+        <lane id=":104_44_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="9.26" length="20.83" shape="59.56,48.82 55.58,47.31 51.37,43.52 49.98,38.71 51.77,33.09"/>
     </edge>
     <edge id=":104_13" function="internal">
-        <lane id=":104_13_0" index="0" allow="bicycle" speed="6.10" length="5.95" width="1.50" shape="59.89,37.03 58.83,39.63 59.08,41.71 59.81,42.46"/>
+        <lane id=":104_13_0" index="0" allow="bicycle" speed="6.00" length="5.50" width="1.50" shape="59.89,37.03 59.01,39.48 59.38,41.61 59.87,42.16"/>
     </edge>
     <edge id=":104_14" function="internal">
-        <lane id=":104_14_0" index="0" allow="bicycle" speed="11.11" length="29.28" width="1.00" shape="59.89,37.03 55.47,45.95 52.91,53.73 51.40,60.03 50.12,64.51"/>
+        <lane id=":104_14_0" index="0" allow="bicycle" speed="11.11" length="29.25" width="1.00" shape="59.89,37.03 56.37,44.17 54.41,50.48 52.75,56.94 50.12,64.51"/>
     </edge>
     <edge id=":104_15" function="internal">
-        <lane id=":104_15_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="7.43" length="4.63" shape="57.54,35.89 56.00,39.69 56.07,40.22"/>
+        <lane id=":104_15_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="7.31" length="4.08" shape="57.54,35.89 56.26,39.49 56.31,39.75"/>
     </edge>
     <edge id=":104_16" function="internal">
-        <lane id=":104_16_0" index="0" allow="bicycle" speed="9.94" length="16.59" width="1.00" shape="58.49,36.46 54.30,45.03 53.18,51.67 53.29,51.96"/>
+        <lane id=":104_16_0" index="0" allow="bicycle" speed="9.94" length="17.37" width="1.00" shape="58.49,36.46 54.55,44.33 53.14,50.98 53.70,52.66"/>
     </edge>
     <edge id=":104_17" function="internal">
-        <lane id=":104_17_0" index="0" allow="bicycle" speed="11.11" length="29.45" width="1.00" shape="58.49,36.46 54.27,45.49 52.20,53.46 51.18,59.94 50.12,64.51"/>
+        <lane id=":104_17_0" index="0" allow="bicycle" speed="11.11" length="29.41" width="1.00" shape="58.49,36.46 55.17,43.71 53.70,50.20 52.53,56.83 50.12,64.51"/>
     </edge>
     <edge id=":104_18" function="internal">
-        <lane id=":104_18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.33" shape="57.54,35.89 53.27,43.43 50.75,48.81 48.55,54.35 45.20,62.37"/>
-        <lane id=":104_18_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.33" shape="54.65,34.49 50.36,42.06 47.84,47.47 45.63,53.04 42.27,61.10"/>
+        <lane id=":104_18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.32" shape="57.54,35.89 53.66,42.87 50.85,48.87 48.31,55.00 45.20,62.37"/>
+        <lane id=":104_18_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.32" shape="54.65,34.49 50.75,41.50 47.94,47.53 45.39,53.68 42.27,61.10"/>
     </edge>
     <edge id=":104_20" function="internal">
-        <lane id=":104_20_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="2.89" shape="54.65,34.49 52.92,36.80"/>
+        <lane id=":104_20_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="2.91" shape="54.65,34.49 53.00,36.88"/>
     </edge>
     <edge id=":104_45" function="internal">
-        <lane id=":104_45_0" index="0" allow="bicycle" speed="6.10" length="4.21" width="1.50" shape="59.81,42.46 60.62,43.29 63.48,44.35"/>
+        <lane id=":104_45_0" index="0" allow="bicycle" speed="6.00" length="4.31" width="1.50" shape="59.87,42.16 60.90,43.29 63.48,44.35"/>
     </edge>
     <edge id=":104_46" function="internal">
-        <lane id=":104_46_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="7.43" length="10.36" shape="56.07,40.22 56.39,42.75 58.70,45.07 62.95,46.64"/>
+        <lane id=":104_46_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="7.31" length="10.41" shape="56.31,39.75 56.84,42.62 59.11,45.07 62.95,46.64"/>
     </edge>
     <edge id=":104_47" function="internal">
-        <lane id=":104_47_0" index="0" allow="bicycle" speed="9.94" length="10.53" width="1.00" shape="53.29,51.96 55.13,56.38 60.15,59.17"/>
+        <lane id=":104_47_0" index="0" allow="bicycle" speed="9.94" length="9.74" width="1.00" shape="53.70,52.66 54.82,56.04 60.15,59.17"/>
     </edge>
     <edge id=":104_48" function="internal">
-        <lane id=":104_48_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="32.65" shape="52.92,36.80 48.29,42.96 41.30,48.20 33.69,50.21 25.45,49.00"/>
+        <lane id=":104_48_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="33.23" shape="53.00,36.88 48.69,43.07 42.36,48.53 34.87,50.60 25.45,49.00"/>
     </edge>
     <edge id=":104_21" function="internal">
-        <lane id=":104_21_0" index="0" allow="bicycle" speed="11.11" length="22.64" width="2.00" shape="26.69,45.47 31.41,45.70 36.30,43.29 41.34,38.24 44.32,33.83"/>
-        <lane id=":104_21_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="24.78" shape="26.50,46.04 32.28,46.61 37.94,44.40 43.48,39.43 46.59,34.96"/>
+        <lane id=":104_21_0" index="0" allow="bicycle" speed="11.11" length="23.29" width="2.00" shape="26.69,45.47 32.83,45.95 37.76,43.17 42.11,37.81 44.49,33.91"/>
+        <lane id=":104_21_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="25.59" shape="26.50,46.04 33.91,47.00 39.52,44.53 44.21,39.23 46.79,35.06"/>
     </edge>
     <edge id=":104_23" function="internal">
-        <lane id=":104_23_0" index="0" allow="bicycle" speed="8.33" length="36.78" width="1.50" shape="26.77,45.24 34.45,45.96 43.20,44.72 52.91,43.51 63.48,44.35"/>
-        <lane id=":104_23_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.33" length="36.78" shape="26.50,46.04 34.14,47.00 42.80,46.26 52.42,45.57 62.95,46.64"/>
+        <lane id=":104_23_0" index="0" allow="bicycle" speed="8.33" length="36.93" width="1.50" shape="26.77,45.24 36.65,46.70 45.01,45.34 53.42,43.71 63.48,44.35"/>
+        <lane id=":104_23_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.33" length="36.93" shape="26.50,46.04 36.28,47.72 44.60,46.88 52.98,45.78 62.95,46.64"/>
     </edge>
     <edge id=":104_25" function="internal">
         <lane id=":104_25_0" index="0" allow="bicycle" speed="8.33" length="36.19" width="1.00" shape="26.84,45.00 60.15,59.17"/>
     </edge>
     <edge id=":104_26" function="internal">
-        <lane id=":104_26_0" index="0" allow="bicycle" speed="8.33" length="9.99" width="1.00" shape="26.15,47.09 35.47,50.66"/>
+        <lane id=":104_26_0" index="0" allow="bicycle" speed="8.33" length="12.75" width="1.00" shape="26.15,47.09 36.91,50.91 38.11,51.48"/>
     </edge>
     <edge id=":104_27" function="internal">
-        <lane id=":104_27_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.04" length="13.51" shape="26.50,46.04 34.25,49.01 38.73,51.66"/>
+        <lane id=":104_27_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.12" length="14.81" shape="26.50,46.04 34.31,48.87 40.03,51.97"/>
     </edge>
     <edge id=":104_49" function="internal">
-        <lane id=":104_49_0" index="0" allow="bicycle" speed="11.11" length="3.96" width="2.00" shape="44.32,33.83 46.54,30.55"/>
-        <lane id=":104_49_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="4.00" shape="46.59,34.96 48.88,31.69"/>
+        <lane id=":104_49_0" index="0" allow="bicycle" speed="11.11" length="3.94" width="2.00" shape="44.49,33.91 46.54,30.55"/>
+        <lane id=":104_49_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="3.97" shape="46.79,35.06 48.88,31.69"/>
     </edge>
     <edge id=":104_50" function="internal">
-        <lane id=":104_50_0" index="0" allow="bicycle" speed="8.33" length="21.81" width="1.00" shape="35.47,50.66 37.93,51.60 45.86,56.01 49.92,60.32 50.12,64.51"/>
+        <lane id=":104_50_0" index="0" allow="bicycle" speed="8.33" length="19.57" width="1.00" shape="38.11,51.48 45.18,54.84 49.93,59.25 50.12,64.51"/>
     </edge>
     <edge id=":104_51" function="internal">
-        <lane id=":104_51_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.04" length="11.04" shape="38.73,51.66 39.86,52.34 42.74,56.28 42.27,61.10"/>
+        <lane id=":104_51_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="10.12" length="10.12" shape="40.03,51.97 42.92,55.87 42.27,61.10"/>
     </edge>
     <edge id=":104_28" function="internal">
-        <lane id=":104_28_0" index="0" allow="bicycle" speed="7.35" length="8.99" width="2.00" shape="33.95,57.48 34.12,55.33 32.73,53.30 29.78,51.38 28.99,51.06"/>
+        <lane id=":104_28_0" index="0" allow="bicycle" speed="7.46" length="9.43" width="2.00" shape="33.95,57.48 34.27,54.67 32.65,52.64 29.51,51.05 29.05,50.89"/>
     </edge>
     <edge id=":104_29" function="internal">
         <lane id=":104_29_0" index="0" allow="bicycle" speed="13.89" length="29.82" width="2.00" shape="33.95,57.48 38.26,49.50 41.10,44.14 44.38,37.45 46.54,30.55"/>
@@ -170,35 +170,35 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":104_30_0" index="0" allow="bicycle" speed="11.11" length="27.00" width="1.50" shape="33.95,57.48 36.97,48.85 39.03,43.71 42.18,36.83 43.83,33.41 44.66,33.89"/>
     </edge>
     <edge id=":104_31" function="internal">
-        <lane id=":104_31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.19" length="3.09" shape="36.33,58.52 36.49,55.98 36.17,55.53"/>
+        <lane id=":104_31_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.31" length="3.65" shape="36.33,58.52 36.65,55.20 36.45,54.96"/>
     </edge>
     <edge id=":104_32" function="internal">
-        <lane id=":104_32_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.59" shape="36.33,58.52 39.72,50.39 42.00,44.80 44.59,39.36 48.88,31.69"/>
-        <lane id=":104_32_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.59" shape="39.27,59.79 42.64,51.70 44.92,46.14 47.50,40.72 51.77,33.09"/>
+        <lane id=":104_32_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.58" shape="36.33,58.52 39.48,51.04 42.10,44.85 44.98,38.78 48.88,31.69"/>
+        <lane id=":104_32_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="29.58" shape="39.27,59.79 42.40,52.35 45.02,46.19 47.88,40.15 51.77,33.09"/>
     </edge>
     <edge id=":104_34" function="internal">
-        <lane id=":104_34_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="5.69" shape="39.27,59.79 42.16,54.89"/>
+        <lane id=":104_34_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="7.27" shape="39.27,59.79 42.79,53.43"/>
     </edge>
     <edge id=":104_35" function="internal">
-        <lane id=":104_35_0" index="0" allow="bicycle" speed="10.18" length="3.61" width="1.00" shape="40.28,60.23 42.47,57.96 42.92,57.86"/>
+        <lane id=":104_35_0" index="0" allow="bicycle" speed="10.27" length="4.11" width="1.00" shape="40.28,60.23 43.07,57.20"/>
     </edge>
     <edge id=":104_36" function="internal">
         <lane id=":104_36_0" index="0" allow="bicycle" speed="5.00" length="0.56" width="1.00" shape="40.28,60.23 40.79,60.45"/>
     </edge>
     <edge id=":104_52" function="internal">
-        <lane id=":104_52_0" index="0" allow="bicycle" speed="7.35" length="4.02" width="2.00" shape="28.99,51.06 25.26,49.57"/>
+        <lane id=":104_52_0" index="0" allow="bicycle" speed="7.46" length="4.01" width="2.00" shape="29.05,50.89 25.26,49.57"/>
     </edge>
     <edge id=":104_53" function="internal">
         <lane id=":104_53_0" index="0" allow="bicycle" speed="11.11" length="21.55" width="1.50" shape="44.66,33.89 58.76,42.02 63.48,44.35"/>
     </edge>
     <edge id=":104_54" function="internal">
-        <lane id=":104_54_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.19" length="12.83" shape="36.17,55.53 34.73,53.55 31.05,51.22 25.45,49.00"/>
+        <lane id=":104_54_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="8.31" length="12.78" shape="36.45,54.96 34.60,52.77 30.69,50.83 25.45,49.00"/>
     </edge>
     <edge id=":104_55" function="internal">
-        <lane id=":104_55_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="24.10" shape="42.16,54.89 43.49,52.62 48.84,48.04 55.33,46.05 62.95,46.64"/>
+        <lane id=":104_55_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="11.11" length="22.92" shape="42.79,53.43 43.39,52.35 48.40,47.71 54.77,45.83 62.95,46.64"/>
     </edge>
     <edge id=":104_56" function="internal">
-        <lane id=":104_56_0" index="0" allow="bicycle" speed="10.18" length="17.53" width="1.00" shape="42.92,57.86 46.51,57.03 52.40,57.43 60.15,59.17"/>
+        <lane id=":104_56_0" index="0" allow="bicycle" speed="10.27" length="17.44" width="1.00" shape="43.07,57.20 47.47,56.47 53.25,57.36 60.15,59.17"/>
     </edge>
     <edge id=":104_57" function="internal">
         <lane id=":104_57_0" index="0" allow="bicycle" speed="5.00" length="10.17" width="1.00" shape="40.79,60.45 50.12,64.51"/>
@@ -438,7 +438,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="23" response="0010100001101100000000111111100000000000000" foes="0010100001101100000000111111111000010001100" cont="0"/>
         <request index="24" response="0010100011101100000000111111100000000000000" foes="0010100011101100000000111111101000010011100" cont="0"/>
         <request index="25" response="0010010111101100000000111110100000000000000" foes="0010010111101100000000111110100111101111100" cont="0"/>
-        <request index="26" response="1010001111101100000000111100100101111000010" foes="1010001111101100000000111100100101111000011" cont="1"/>
+        <request index="26" response="1010001111101100000000111100100101111000110" foes="1010001111101100000000111100100101111000111" cont="1"/>
         <request index="27" response="0110001111101100000000111000000001110000010" foes="0110001111101100000000111000000001110000010" cont="1"/>
         <request index="28" response="0110000000000000000000000000000000000000000" foes="0110000000010000000000100000000000000000010" cont="1"/>
         <request index="29" response="0101000000000001100011000000000000010000000" foes="0101000000010001111111100000000000010000010" cont="0"/>
@@ -472,25 +472,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id=":104_38_0" type="internal" x="59.94" y="60.06" incLanes=":104_3_0 0_1" intLanes=":104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_11_0 :104_12_0 :104_13_0 :104_15_0 :104_16_0 :104_23_0 :104_23_1 :104_25_0 :104_30_0 :104_34_0 :104_35_0 :104_c0_0 :104_c1_0"/>
     <junction id=":104_38_1" type="internal" x="59.94" y="60.06" incLanes=":104_3_1 0_1" intLanes=":104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_11_0 :104_12_0 :104_13_0 :104_15_0 :104_16_0 :104_23_0 :104_23_1 :104_25_0 :104_30_0 :104_34_0 :104_35_0 :104_c0_0 :104_c1_0"/>
     <junction id=":104_39_0" type="internal" x="59.33" y="60.40" incLanes=":104_5_0 0_1 3_2 4_3 9_3" intLanes=":104_10_0 :104_16_0 :104_25_0 :104_35_0 :104_c0_0 :104_c0_0"/>
-    <junction id=":104_40_0" type="internal" x="51.95" y="60.94" incLanes=":104_6_0" intLanes=":104_0_0 :104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_11_0 :104_14_0 :104_16_0 :104_17_0 :104_25_0 :104_26_0 :104_35_0 :104_36_0 :104_c1_0 :104_c5_0"/>
-    <junction id=":104_41_0" type="internal" x="37.38" y="49.64" incLanes=":104_7_0 0_1 8_0" intLanes=":104_2_0 :104_3_0 :104_3_1 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_21_0 :104_21_1 :104_23_0 :104_23_1 :104_26_0 :104_27_0 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_35_0 :104_c1_0 :104_c2_0"/>
-    <junction id=":104_42_0" type="internal" x="47.24" y="58.90" incLanes=":104_8_0" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_25_0 :104_26_0 :104_27_0 :104_35_0 :104_36_0 :104_c1_0 :104_c4_0"/>
-    <junction id=":104_42_1" type="internal" x="44.46" y="57.69" incLanes=":104_8_1" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_25_0 :104_26_0 :104_27_0 :104_35_0 :104_36_0 :104_c1_0 :104_c4_0"/>
-    <junction id=":104_43_0" type="internal" x="51.85" y="60.89" incLanes=":104_11_0" intLanes=":104_0_0 :104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_14_0 :104_16_0 :104_17_0 :104_25_0 :104_26_0 :104_35_0 :104_36_0 :104_c1_0 :104_c5_0"/>
-    <junction id=":104_44_0" type="internal" x="59.17" y="48.74" incLanes=":104_12_0 0_1 8_0" intLanes=":104_2_0 :104_3_0 :104_3_1 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_21_0 :104_21_1 :104_23_0 :104_23_1 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_c1_0 :104_c2_0"/>
-    <junction id=":104_45_0" type="internal" x="59.81" y="42.46" incLanes=":104_13_0" intLanes=":104_3_0 :104_3_1 :104_23_0 :104_23_1 :104_30_0 :104_34_0 :104_c1_0 :104_c2_0"/>
-    <junction id=":104_46_0" type="internal" x="56.07" y="40.22" incLanes=":104_15_0 3_1" intLanes=":104_3_0 :104_3_1 :104_14_0 :104_23_0 :104_23_1 :104_30_0 :104_34_0 :104_c1_0 :104_c2_0"/>
-    <junction id=":104_47_0" type="internal" x="53.29" y="51.96" incLanes=":104_16_0 3_1" intLanes=":104_3_0 :104_3_1 :104_5_0 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_10_0 :104_11_0 :104_12_0 :104_14_0 :104_23_0 :104_23_1 :104_25_0 :104_30_0 :104_34_0 :104_35_0 :104_c0_0 :104_c2_0"/>
-    <junction id=":104_48_0" type="internal" x="52.92" y="36.80" incLanes=":104_20_0 9_1 9_2 9_3 :104_30_0" intLanes=":104_53_0 :104_1_0 :104_2_0 :104_7_0 :104_12_0 :104_23_0 :104_23_1 :104_25_0 :104_26_0 :104_27_0 :104_28_0 :104_29_0 :104_30_0 :104_31_0 :104_32_0 :104_32_1 :104_c2_0 :104_c3_0"/>
-    <junction id=":104_49_0" type="internal" x="44.32" y="33.83" incLanes=":104_21_0" intLanes=":104_2_0 :104_7_0 :104_12_0 :104_29_0 :104_32_0 :104_32_1 :104_c2_0 :104_c3_0"/>
-    <junction id=":104_49_1" type="internal" x="46.59" y="34.96" incLanes=":104_21_1" intLanes=":104_2_0 :104_7_0 :104_12_0 :104_29_0 :104_32_0 :104_32_1 :104_c2_0 :104_c3_0"/>
-    <junction id=":104_50_0" type="internal" x="35.47" y="50.66" incLanes=":104_26_0 4_1 4_2 4_3 8_0" intLanes=":104_0_0 :104_1_0 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_11_0 :104_14_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_35_0 :104_36_0 :104_c3_0 :104_c5_0"/>
-    <junction id=":104_51_0" type="internal" x="38.73" y="51.66" incLanes=":104_27_0 4_2 8_0" intLanes=":104_1_0 :104_7_0 :104_8_0 :104_8_1 :104_18_0 :104_18_1 :104_20_0 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_35_0 :104_36_0 :104_c3_0 :104_c4_0"/>
-    <junction id=":104_52_0" type="internal" x="28.99" y="51.06" incLanes=":104_28_0" intLanes=":104_1_0 :104_20_0 :104_31_0 :104_c3_0 :104_c4_0"/>
+    <junction id=":104_40_0" type="internal" x="51.75" y="60.85" incLanes=":104_6_0" intLanes=":104_0_0 :104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_11_0 :104_14_0 :104_16_0 :104_17_0 :104_25_0 :104_26_0 :104_35_0 :104_36_0 :104_c1_0 :104_c5_0"/>
+    <junction id=":104_41_0" type="internal" x="36.99" y="50.54" incLanes=":104_7_0 0_1 8_0" intLanes=":104_2_0 :104_3_0 :104_3_1 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_21_0 :104_21_1 :104_23_0 :104_23_1 :104_26_0 :104_27_0 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_35_0 :104_c1_0 :104_c2_0"/>
+    <junction id=":104_42_0" type="internal" x="47.14" y="58.86" incLanes=":104_8_0" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_25_0 :104_26_0 :104_27_0 :104_35_0 :104_36_0 :104_c1_0 :104_c4_0"/>
+    <junction id=":104_42_1" type="internal" x="44.38" y="57.66" incLanes=":104_8_1" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_25_0 :104_26_0 :104_27_0 :104_35_0 :104_36_0 :104_c1_0 :104_c4_0"/>
+    <junction id=":104_43_0" type="internal" x="51.71" y="60.84" incLanes=":104_11_0" intLanes=":104_0_0 :104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_14_0 :104_16_0 :104_17_0 :104_25_0 :104_26_0 :104_35_0 :104_36_0 :104_c1_0 :104_c5_0"/>
+    <junction id=":104_44_0" type="internal" x="59.56" y="48.82" incLanes=":104_12_0 0_1 8_0" intLanes=":104_2_0 :104_3_0 :104_3_1 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_21_0 :104_21_1 :104_23_0 :104_23_1 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_c1_0 :104_c2_0"/>
+    <junction id=":104_45_0" type="internal" x="59.87" y="42.16" incLanes=":104_13_0" intLanes=":104_3_0 :104_3_1 :104_23_0 :104_23_1 :104_30_0 :104_34_0 :104_c1_0 :104_c2_0"/>
+    <junction id=":104_46_0" type="internal" x="56.31" y="39.75" incLanes=":104_15_0 3_1" intLanes=":104_3_0 :104_3_1 :104_14_0 :104_23_0 :104_23_1 :104_30_0 :104_34_0 :104_c1_0 :104_c2_0"/>
+    <junction id=":104_47_0" type="internal" x="53.70" y="52.66" incLanes=":104_16_0 3_1" intLanes=":104_3_0 :104_3_1 :104_5_0 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_10_0 :104_11_0 :104_12_0 :104_14_0 :104_23_0 :104_23_1 :104_25_0 :104_30_0 :104_34_0 :104_35_0 :104_c0_0 :104_c2_0"/>
+    <junction id=":104_48_0" type="internal" x="53.00" y="36.88" incLanes=":104_20_0 9_1 9_2 9_3 :104_30_0" intLanes=":104_53_0 :104_1_0 :104_2_0 :104_7_0 :104_12_0 :104_23_0 :104_23_1 :104_25_0 :104_26_0 :104_27_0 :104_28_0 :104_29_0 :104_30_0 :104_31_0 :104_32_0 :104_32_1 :104_c2_0 :104_c3_0"/>
+    <junction id=":104_49_0" type="internal" x="44.49" y="33.91" incLanes=":104_21_0" intLanes=":104_2_0 :104_7_0 :104_12_0 :104_29_0 :104_32_0 :104_32_1 :104_c2_0 :104_c3_0"/>
+    <junction id=":104_49_1" type="internal" x="46.79" y="35.06" incLanes=":104_21_1" intLanes=":104_2_0 :104_7_0 :104_12_0 :104_29_0 :104_32_0 :104_32_1 :104_c2_0 :104_c3_0"/>
+    <junction id=":104_50_0" type="internal" x="38.11" y="51.48" incLanes=":104_26_0 4_1 4_2 4_3 8_0" intLanes=":104_0_0 :104_1_0 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_11_0 :104_14_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_35_0 :104_36_0 :104_c3_0 :104_c5_0"/>
+    <junction id=":104_51_0" type="internal" x="40.03" y="51.97" incLanes=":104_27_0 4_2 8_0" intLanes=":104_1_0 :104_7_0 :104_8_0 :104_8_1 :104_18_0 :104_18_1 :104_20_0 :104_29_0 :104_30_0 :104_32_0 :104_32_1 :104_34_0 :104_35_0 :104_36_0 :104_c3_0 :104_c4_0"/>
+    <junction id=":104_52_0" type="internal" x="29.05" y="50.89" incLanes=":104_28_0" intLanes=":104_1_0 :104_20_0 :104_31_0 :104_c3_0 :104_c4_0"/>
     <junction id=":104_53_0" type="internal" x="44.66" y="33.89" incLanes=":104_30_0 3_1 3_2 3_3 9_2 9_3" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_12_0 :104_13_0 :104_14_0 :104_15_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_20_0 :104_23_0 :104_23_1 :104_25_0 :104_26_0 :104_27_0 :104_32_0 :104_32_1 :104_c1_0 :104_c4_0"/>
-    <junction id=":104_54_0" type="internal" x="36.17" y="55.53" incLanes=":104_31_0 9_1" intLanes=":104_1_0 :104_20_0 :104_28_0 :104_29_0 :104_30_0 :104_c3_0 :104_c4_0"/>
-    <junction id=":104_55_0" type="internal" x="42.16" y="54.89" incLanes=":104_34_0 3_1 3_2 3_3" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_12_0 :104_13_0 :104_14_0 :104_15_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_23_0 :104_23_1 :104_25_0 :104_26_0 :104_27_0 :104_c1_0 :104_c4_0"/>
-    <junction id=":104_56_0" type="internal" x="42.92" y="57.86" incLanes=":104_35_0 3_1 3_2 3_3" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_5_0 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_10_0 :104_11_0 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_25_0 :104_26_0 :104_27_0 :104_c0_0 :104_c4_0"/>
+    <junction id=":104_54_0" type="internal" x="36.45" y="54.96" incLanes=":104_31_0 9_1" intLanes=":104_1_0 :104_20_0 :104_28_0 :104_29_0 :104_30_0 :104_c3_0 :104_c4_0"/>
+    <junction id=":104_55_0" type="internal" x="42.79" y="53.43" incLanes=":104_34_0 3_1 3_2 3_3" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_7_0 :104_12_0 :104_13_0 :104_14_0 :104_15_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_23_0 :104_23_1 :104_25_0 :104_26_0 :104_27_0 :104_c1_0 :104_c4_0"/>
+    <junction id=":104_56_0" type="internal" x="43.07" y="57.20" incLanes=":104_35_0 3_1 3_2 3_3" intLanes=":104_1_0 :104_2_0 :104_3_0 :104_3_1 :104_5_0 :104_6_0 :104_7_0 :104_8_0 :104_8_1 :104_10_0 :104_11_0 :104_14_0 :104_16_0 :104_17_0 :104_18_0 :104_18_1 :104_25_0 :104_26_0 :104_27_0 :104_c0_0 :104_c4_0"/>
     <junction id=":104_57_0" type="internal" x="40.79" y="60.45" incLanes=":104_36_0 3_1 3_2 3_3" intLanes=":104_0_0 :104_6_0 :104_8_0 :104_8_1 :104_11_0 :104_14_0 :104_17_0 :104_18_0 :104_18_1 :104_26_0 :104_27_0 :104_c4_0 :104_c5_0"/>
 
     <connection from="0" to="10" fromLane="1" toLane="1" via=":104_21_0" tl="104" linkIndex="19" dir="r" state="o"/>

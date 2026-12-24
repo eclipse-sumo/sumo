@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T08:44:05.548469+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
+<!-- generated on 2026-12-22T20:27:30.401126+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,39 +35,39 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-3.32,-147.13" convBoundary="0.00,0.00,324.34,166.48" origBoundary="-882.72,-1528.66,912.78,899.36" projParameter="!"/>
 
     <edge id=":137_0" function="internal">
-        <lane id=":137_0_0" index="0" allow="passenger" speed="10.30" length="37.53" shape="167.65,156.27 157.95,160.21 149.46,158.85 143.76,152.81 142.40,142.75"/>
-        <lane id=":137_0_1" index="1" allow="passenger" speed="9.24" length="29.90" shape="165.83,153.64 158.07,156.82 151.27,155.82 146.68,151.09 145.58,143.11"/>
+        <lane id=":137_0_0" index="0" allow="passenger" speed="10.12" length="36.18" shape="167.65,156.27 158.36,159.65 149.89,157.82 143.99,151.83 142.40,142.75"/>
+        <lane id=":137_0_1" index="1" allow="passenger" speed="9.09" length="28.82" shape="165.83,153.64 158.37,156.39 151.58,154.98 146.86,150.27 145.58,143.11"/>
     </edge>
     <edge id=":137_2" function="internal">
         <lane id=":137_2_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="165.83,153.64 164.38,153.67 163.60,153.24 163.47,152.36 164.00,151.02"/>
     </edge>
     <edge id=":137_3" function="internal">
-        <lane id=":137_3_0" index="0" allow="passenger" speed="6.21" length="1.08" shape="155.12,144.18 155.13,145.26"/>
-        <lane id=":137_3_1" index="1" allow="passenger" speed="7.93" length="17.56" shape="151.94,143.83 151.98,150.61 154.01,154.07 158.01,154.21 160.44,152.91"/>
+        <lane id=":137_3_0" index="0" allow="passenger" speed="5.70" length="1.41" shape="155.12,144.18 155.35,145.58"/>
+        <lane id=":137_3_1" index="1" allow="passenger" speed="7.25" length="13.59" shape="151.94,143.83 152.69,148.45 155.52,151.53 159.58,152.56 160.08,152.39"/>
     </edge>
     <edge id=":137_5" function="internal">
         <lane id=":137_5_0" index="0" allow="passenger" speed="3.65" length="2.34" shape="148.76,143.47 147.83,144.57 146.99,144.88"/>
     </edge>
     <edge id=":137_9" function="internal">
-        <lane id=":137_9_0" index="0" allow="passenger" speed="6.21" length="11.54" shape="155.13,145.26 155.15,148.15 156.33,150.18 158.67,150.25 162.17,148.39"/>
-        <lane id=":137_9_1" index="1" allow="passenger" speed="7.93" length="4.03" shape="160.44,152.91 164.00,151.02"/>
+        <lane id=":137_9_0" index="0" allow="passenger" speed="5.70" length="8.96" shape="155.35,145.58 155.56,146.89 157.21,148.69 159.59,149.29 162.17,148.39"/>
+        <lane id=":137_9_1" index="1" allow="passenger" speed="7.25" length="4.15" shape="160.08,152.39 164.00,151.02"/>
     </edge>
     <edge id=":137_10" function="internal">
         <lane id=":137_10_0" index="0" allow="passenger" speed="3.65" length="2.34" shape="146.99,144.88 146.24,144.39 145.58,143.11"/>
     </edge>
     <edge id=":137_6" function="internal">
-        <lane id=":137_6_0" index="0" allow="passenger" speed="6.47" length="8.27" shape="131.52,147.47 134.48,148.90 136.75,148.53 138.33,146.36"/>
-        <lane id=":137_6_1" index="1" allow="passenger" speed="8.03" length="15.74" shape="129.67,150.08 134.60,152.55 138.37,152.15 140.97,148.88 141.49,146.67"/>
+        <lane id=":137_6_0" index="0" allow="passenger" speed="6.23" length="7.14" shape="131.52,147.47 134.08,148.40 136.43,147.73 137.74,146.25"/>
+        <lane id=":137_6_1" index="1" allow="passenger" speed="7.70" length="14.01" shape="129.67,150.08 133.91,151.71 137.82,150.82 140.83,147.74 141.18,146.64"/>
     </edge>
     <edge id=":137_8" function="internal">
-        <lane id=":137_8_0" index="0" allow="passenger" speed="13.89" length="34.79" shape="127.83,152.70 136.36,157.03 145.24,158.19 154.45,156.19 160.46,152.93"/>
+        <lane id=":137_8_0" index="0" allow="passenger" speed="13.89" length="35.39" shape="127.83,152.70 137.22,157.79 145.80,159.00 154.44,156.65 160.54,153.05"/>
     </edge>
     <edge id=":137_11" function="internal">
-        <lane id=":137_11_0" index="0" allow="passenger" speed="6.47" length="4.07" shape="138.33,146.36 139.22,142.39"/>
-        <lane id=":137_11_1" index="1" allow="passenger" speed="8.03" length="4.03" shape="141.49,146.67 142.40,142.75"/>
+        <lane id=":137_11_0" index="0" allow="passenger" speed="6.23" length="4.19" shape="137.74,146.25 138.26,145.66 139.22,142.39"/>
+        <lane id=":137_11_1" index="1" allow="passenger" speed="7.70" length="4.08" shape="141.18,146.64 142.40,142.75"/>
     </edge>
     <edge id=":137_12" function="internal">
-        <lane id=":137_12_0" index="0" allow="passenger" speed="13.89" length="4.02" shape="160.46,152.93 164.00,151.02"/>
+        <lane id=":137_12_0" index="0" allow="passenger" speed="13.89" length="4.01" shape="160.54,153.05 164.00,151.02"/>
     </edge>
     <edge id=":137_c0" function="crossing" crossingEdges="-138 138">
         <lane id=":137_c0_0" index="0" allow="pedestrian" speed="2.78" length="12.80" width="4.00" shape="159.62,148.22 166.92,158.73" outlineShape="161.26,147.08 168.57,157.59 166.19,161.17 169.71,159.23 168.57,157.59 165.28,159.87 157.98,149.36 156.98,147.60 157.49,148.23 158.41,148.40 159.67,148.02"/>
@@ -151,12 +151,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="6" type="dead_end" x="0.00" y="64.33" incLanes="" intLanes="" shape="-0.00,64.33 -0.08,64.27 6.61,54.80 6.69,54.86"/>
 
-    <junction id=":137_9_0" type="internal" x="155.13" y="145.26" incLanes=":137_3_0" intLanes=":137_2_0 :137_8_0 :137_c0_0 :137_c1_0"/>
-    <junction id=":137_9_1" type="internal" x="160.44" y="152.91" incLanes=":137_3_1" intLanes=":137_2_0 :137_8_0 :137_c0_0 :137_c1_0"/>
+    <junction id=":137_9_0" type="internal" x="155.35" y="145.58" incLanes=":137_3_0" intLanes=":137_2_0 :137_8_0 :137_c0_0 :137_c1_0"/>
+    <junction id=":137_9_1" type="internal" x="160.08" y="152.39" incLanes=":137_3_1" intLanes=":137_2_0 :137_8_0 :137_c0_0 :137_c1_0"/>
     <junction id=":137_10_0" type="internal" x="146.99" y="144.88" incLanes=":137_5_0 138_1 138_2 333_1 333_2" intLanes=":137_0_0 :137_0_1 :137_6_0 :137_6_1 :137_c1_0 :137_c1_0"/>
-    <junction id=":137_11_0" type="internal" x="138.33" y="146.36" incLanes=":137_6_0" intLanes=":137_0_0 :137_0_1 :137_5_0 :137_c1_0 :137_c2_0"/>
-    <junction id=":137_11_1" type="internal" x="141.49" y="146.67" incLanes=":137_6_1" intLanes=":137_0_0 :137_0_1 :137_5_0 :137_c1_0 :137_c2_0"/>
-    <junction id=":137_12_0" type="internal" x="160.46" y="152.93" incLanes=":137_8_0 -348_1 -348_2" intLanes=":137_0_0 :137_0_1 :137_2_0 :137_3_0 :137_3_1 :137_c0_0 :137_c2_0"/>
+    <junction id=":137_11_0" type="internal" x="137.74" y="146.25" incLanes=":137_6_0" intLanes=":137_0_0 :137_0_1 :137_5_0 :137_c1_0 :137_c2_0"/>
+    <junction id=":137_11_1" type="internal" x="141.18" y="146.64" incLanes=":137_6_1" intLanes=":137_0_0 :137_0_1 :137_5_0 :137_c1_0 :137_c2_0"/>
+    <junction id=":137_12_0" type="internal" x="160.54" y="153.05" incLanes=":137_8_0 -348_1 -348_2" intLanes=":137_0_0 :137_0_1 :137_2_0 :137_3_0 :137_3_1 :137_c0_0 :137_c2_0"/>
 
     <connection from="-138" to="138" fromLane="2" toLane="2" via=":24_0_0" dir="t" state="M"/>
     <connection from="-348" to="-138" fromLane="1" toLane="1" via=":137_3_0" dir="r" state="m"/>

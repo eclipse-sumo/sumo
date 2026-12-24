@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T14:50:31.235796+01:00 by Eclipse SUMO netconvert v1_27_1+0586-eedfd8e7fd0
+<!-- generated on 2026-12-22T20:27:18.060393+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -50,11 +50,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,100.00,200.00,200.00" origBoundary="0.00,0.00,200.00,200.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" speed="13.89" length="9.03" shape="92.00,113.60 91.65,111.15 90.60,109.40 88.85,108.35 86.40,108.00"/>
+        <lane id=":C_0_0" index="0" speed="13.89" length="9.09" shape="92.00,113.60 91.67,111.09 90.65,109.35 88.91,108.33 86.40,108.00"/>
     </edge>
     <edge id=":C_1" function="internal">
-        <lane id=":C_1_0" index="0" speed="13.89" length="29.67" shape="95.20,113.60 96.35,105.55 99.80,99.80 105.55,96.35 113.60,95.20"/>
-        <lane id=":C_1_1" index="1" speed="13.89" length="24.51" shape="98.40,113.60 99.35,106.95 102.20,102.20 106.95,99.35 113.60,98.40"/>
+        <lane id=":C_1_0" index="0" speed="13.89" length="29.88" shape="95.20,113.60 96.29,105.37 99.64,99.64 105.37,96.29 113.60,95.20"/>
+        <lane id=":C_1_1" index="1" speed="13.89" length="24.69" shape="98.40,113.60 99.30,106.80 102.06,102.06 106.80,99.30 113.60,98.40"/>
     </edge>
     <edge id=":C_3" function="internal">
         <lane id=":C_3_0" index="0" speed="13.89" length="2.34" shape="98.40,113.60 99.20,112.40 100.00,112.00"/>
@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_15_0" index="0" speed="13.89" length="2.34" shape="100.00,112.00 100.80,112.40 101.60,113.60"/>
     </edge>
     <edge id=":C_4" function="internal">
-        <lane id=":C_4_0" index="0" speed="13.89" length="9.03" shape="113.60,108.00 111.15,108.35 109.40,109.40 108.35,111.15 108.00,113.60"/>
+        <lane id=":C_4_0" index="0" speed="13.89" length="9.09" shape="113.60,108.00 111.09,108.33 109.35,109.35 108.33,111.09 108.00,113.60"/>
     </edge>
     <edge id=":C_5" function="internal">
         <lane id=":C_5_0" index="0" speed="13.89" length="27.20" shape="113.60,108.00 86.40,108.00"/>
@@ -82,15 +82,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_9_2" index="2" speed="13.89" length="27.20" shape="86.40,98.40 113.60,98.40"/>
     </edge>
     <edge id=":C_12" function="internal">
-        <lane id=":C_12_0" index="0" speed="13.89" length="6.03" shape="86.40,98.40 92.38,99.11"/>
-        <lane id=":C_12_1" index="1" speed="13.89" length="5.01" shape="86.40,98.40 91.36,99.11"/>
+        <lane id=":C_12_0" index="0" speed="13.89" length="7.16" shape="86.40,98.40 93.53,99.10"/>
+        <lane id=":C_12_1" index="1" speed="13.89" length="5.40" shape="86.40,98.40 91.75,99.11"/>
     </edge>
     <edge id=":C_14" function="internal">
         <lane id=":C_14_0" index="0" speed="13.89" length="1.44" shape="86.40,98.40 87.60,99.20"/>
     </edge>
     <edge id=":C_17" function="internal">
-        <lane id=":C_17_0" index="0" speed="13.89" length="21.12" shape="92.38,99.11 94.45,99.35 100.20,102.20 103.65,106.95 104.80,113.60"/>
-        <lane id=":C_17_1" index="1" speed="13.89" length="19.50" shape="91.36,99.11 93.05,99.35 97.80,102.20 100.65,106.95 101.60,113.60"/>
+        <lane id=":C_17_0" index="0" speed="13.89" length="20.24" shape="93.53,99.10 94.35,99.19 100.11,101.76 103.62,106.46 104.80,113.60"/>
+        <lane id=":C_17_1" index="1" speed="13.89" length="19.29" shape="91.75,99.11 93.20,99.30 97.94,102.06 100.70,106.80 101.60,113.60"/>
     </edge>
     <edge id=":C_18" function="internal">
         <lane id=":C_18_0" index="0" speed="13.89" length="3.23" shape="87.60,99.20 88.00,100.00 87.60,100.80 86.40,101.60"/>
@@ -174,8 +174,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id=":C_15_0" type="internal" x="100.00" y="112.00" incLanes=":C_3_0 EC_0 WC_2" intLanes=":C_4_0 :C_12_0 :C_12_1"/>
     <junction id=":C_16_0" type="internal" x="112.40" y="100.80" incLanes=":C_8_0 NC_1 NC_2 WC_0 WC_1 WC_2" intLanes=":C_1_0 :C_1_1 :C_9_0 :C_9_1 :C_9_2"/>
-    <junction id=":C_17_0" type="internal" x="92.38" y="99.11" incLanes=":C_12_0 EC_0 EC_1 EC_2" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_4_0 :C_5_0 :C_5_1 :C_5_2"/>
-    <junction id=":C_17_1" type="internal" x="91.36" y="99.11" incLanes=":C_12_1 EC_0 EC_1 EC_2" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_4_0 :C_5_0 :C_5_1 :C_5_2"/>
+    <junction id=":C_17_0" type="internal" x="93.53" y="99.10" incLanes=":C_12_0 EC_0 EC_1 EC_2" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_4_0 :C_5_0 :C_5_1 :C_5_2"/>
+    <junction id=":C_17_1" type="internal" x="91.75" y="99.11" incLanes=":C_12_1 EC_0 EC_1 EC_2" intLanes=":C_1_0 :C_1_1 :C_3_0 :C_4_0 :C_5_0 :C_5_1 :C_5_2"/>
     <junction id=":C_18_0" type="internal" x="87.60" y="99.20" incLanes=":C_14_0 EC_0 EC_1 EC_2 NC_0" intLanes=":C_0_0 :C_5_0 :C_5_1 :C_5_2"/>
 
     <connection from="CE" to="EC" fromLane="2" toLane="2" via=":E_0_0" dir="t" state="M"/>

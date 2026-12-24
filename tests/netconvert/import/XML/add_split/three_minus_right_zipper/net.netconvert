@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-07-18 14:44:18 by Eclipse SUMO netconvert Version v1_23_1+1163-545452248c6
+<!-- generated on 2026-12-22T20:27:19.561764+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,9 +35,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" speed="28.00" length="8.54" shape="46.00,-8.00 48.46,-7.50 50.00,-6.40 51.54,-5.30 54.00,-4.80"/>
-        <lane id=":C_0_1" index="1" speed="28.00" length="8.54" shape="46.00,-4.80 48.46,-4.30 50.00,-3.20 51.54,-2.10 54.00,-1.60"/>
-        <lane id=":C_0_2" index="2" speed="28.00" length="8.54" shape="46.00,-1.60 54.00,-1.60"/>
+        <lane id=":C_0_0" index="0" speed="28.00" length="8.50" shape="46.00,-8.00 48.30,-7.50 50.00,-6.40 51.70,-5.30 54.00,-4.80"/>
+        <lane id=":C_0_1" index="1" speed="28.00" length="8.50" shape="46.00,-4.80 48.30,-4.30 50.00,-3.20 51.70,-2.10 54.00,-1.60"/>
+        <lane id=":C_0_2" index="2" speed="28.00" length="8.50" shape="46.00,-1.60 54.00,-1.60"/>
     </edge>
 
     <edge id="1" from="0" to="C" priority="-1">

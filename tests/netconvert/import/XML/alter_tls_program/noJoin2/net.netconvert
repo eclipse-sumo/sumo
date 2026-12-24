@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:44 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:20.999706+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,19 +28,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -54,13 +48,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,40.00,20.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":gneJ3_0" function="internal">
-        <lane id=":gneJ3_0_0" index="0" speed="13.89" length="9.03" shape="18.40,7.20 18.05,4.75 17.00,3.00 15.25,1.95 12.80,1.60"/>
+        <lane id=":gneJ3_0_0" index="0" speed="13.89" length="9.09" shape="18.40,7.20 18.07,4.69 17.05,2.95 15.31,1.93 12.80,1.60"/>
     </edge>
     <edge id=":gneJ3_1" function="internal">
-        <lane id=":gneJ3_1_0" index="0" speed="13.89" length="14.19" shape="18.40,7.20 18.95,3.35 20.60,0.60 23.35,-1.05 27.20,-1.60"/>
+        <lane id=":gneJ3_1_0" index="0" speed="13.89" length="14.29" shape="18.40,7.20 18.92,3.26 20.52,0.52 23.26,-1.08 27.20,-1.60"/>
     </edge>
     <edge id=":gneJ3_2" function="internal">
-        <lane id=":gneJ3_2_0" index="0" speed="13.89" length="9.03" shape="27.20,1.60 24.75,1.95 23.00,3.00 21.95,4.75 21.60,7.20"/>
+        <lane id=":gneJ3_2_0" index="0" speed="13.89" length="9.09" shape="27.20,1.60 24.69,1.93 22.95,2.95 21.93,4.69 21.60,7.20"/>
     </edge>
     <edge id=":gneJ3_3" function="internal">
         <lane id=":gneJ3_3_0" index="0" speed="13.89" length="14.40" shape="27.20,1.60 12.80,1.60"/>
@@ -69,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ3_4_0" index="0" speed="13.89" length="14.40" shape="12.80,-1.60 27.20,-1.60"/>
     </edge>
     <edge id=":gneJ3_5" function="internal">
-        <lane id=":gneJ3_5_0" index="0" speed="13.89" length="14.19" shape="12.80,-1.60 16.65,-1.05 19.40,0.60 21.05,3.35 21.60,7.20"/>
+        <lane id=":gneJ3_5_0" index="0" speed="13.89" length="14.29" shape="12.80,-1.60 16.74,-1.08 19.48,0.52 21.08,3.26 21.60,7.20"/>
     </edge>
 
     <edge id="gneE1" from="gneJ2" to="gneJ3" priority="1">

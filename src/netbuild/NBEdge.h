@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <map>
+#include <optional>
 #include <vector>
 #include <string>
 #include <set>
@@ -684,6 +685,11 @@ public:
     /// @brief get distance
     double getDistance() const {
         return myDistance;
+    }
+
+    /// @brief Signed grade in percent along the edge's direction.
+    std::optional<double> getGrade() const {
+        return myGrade;
     }
 
     /// @brief get distance at the given offset
@@ -1431,6 +1437,11 @@ public:
         myDistance = distance;
     }
 
+    /// @brief Sets the explicit grade in percent.
+    void setGrade(std::optional<double> grade) {
+        myGrade = grade;
+    }
+
     /// @brief mark this edge as a bidi edge
     void setBidi(bool isBidi) {
         myIsBidi = isBidi;
@@ -1455,7 +1466,16 @@ public:
         myRoutingType = routingType;
     }
 
-    /// @brief return whether this edge should be a bidi edge
+    /// @brief Sets explicit curvature in inverse metres.
+    void setCurvature(double curvature) {
+        myCurvature = curvature;
+    }
+
+    double getCurvature() const {
+        return myCurvature;
+    }
+
+    /// @brief Returns the routing type of the edge.
     const std::string& getRoutingType() const {
         return myRoutingType;
     }
@@ -1805,6 +1825,9 @@ private:
     /// @brief The mileage/kilometrage at the start of this edge in a linear coordination system
     double myDistance;
 
+    /// @brief Explicit grade in percent in the driving direction.
+    std::optional<double> myGrade;
+
     /** @brief List of connections to following edges
      * @see Connection
      */
@@ -1884,6 +1907,9 @@ private:
 
     /// @brief The routing type of the edge
     std::string myRoutingType;
+
+    /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+    double myCurvature = 0;
 
     /// @brief the index of the edge in the list of all edges. Set by NBEdgeCont and requires re-set whenever the list of edges changes
     int myIndex;

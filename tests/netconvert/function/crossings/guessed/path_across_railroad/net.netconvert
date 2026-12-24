@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-04-28 09:59:07 by Eclipse SUMO netconvert Version v1_19_0+1954-08de32c178f
+<!-- generated on 2026-12-22T20:27:30.893460+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -34,7 +34,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" walkingareas="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -54,7 +54,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_0_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="27.92" shape="692.84,572.84 693.26,544.92"/>
     </edge>
     <edge id=":C_1" function="internal">
-        <lane id=":C_1_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="26.95" shape="692.84,572.84 693.05,563.69 694.63,556.72 697.58,551.94 701.89,549.35"/>
+        <lane id=":C_1_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="27.60" shape="692.84,572.84 692.61,564.40 693.41,557.60 696.18,552.55 701.89,549.35"/>
     </edge>
     <edge id=":C_2" function="internal">
         <lane id=":C_2_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="692.84,572.84 693.59,571.61 694.37,571.17 695.19,571.53 696.04,572.70"/>
@@ -63,16 +63,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_3_0" index="0" allow="rail rail_electric" speed="16.67" length="10.93" shape="700.61,569.56 689.68,569.41"/>
     </edge>
     <edge id=":C_4" function="internal">
-        <lane id=":C_4_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="21.87" shape="701.68,552.75 698.90,554.73 697.03,558.71 696.08,564.70 696.04,572.70"/>
+        <lane id=":C_4_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="22.25" shape="701.68,552.75 698.00,555.25 696.26,559.61 695.81,565.53 696.04,572.70"/>
     </edge>
     <edge id=":C_5" function="internal">
-        <lane id=":C_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="5.56" length="14.02" shape="701.68,552.75 698.10,553.18 695.50,552.02 693.89,549.26 693.26,544.92"/>
+        <lane id=":C_5_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="5.56" length="13.74" shape="701.68,552.75 698.19,553.05 695.58,551.72 693.91,548.95 693.26,544.92"/>
     </edge>
     <edge id=":C_6" function="internal">
         <lane id=":C_6_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="3.73" length="4.98" shape="701.68,552.75 700.45,551.82 700.08,550.94 700.56,550.12 701.89,549.35"/>
     </edge>
     <edge id=":C_7" function="internal">
-        <lane id=":C_7_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="5.56" length="8.64" shape="696.46,544.84 696.86,547.40 697.90,549.01 699.58,549.66 701.89,549.35"/>
+        <lane id=":C_7_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="5.56" length="8.45" shape="696.46,544.84 696.89,547.23 697.98,548.83 699.67,549.57 701.89,549.35"/>
     </edge>
     <edge id=":C_8" function="internal">
         <lane id=":C_8_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="27.86" shape="696.46,544.84 696.04,572.70"/>
@@ -112,15 +112,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="SC_0" index="0" disallow="tram rail_urban rail rail_electric ship" speed="5.56" length="546.74" shape="667.77,-0.28 684.50,94.63 696.46,544.84"/>
     </edge>
 
-    <junction id="1088517596" type="dead_end" x="0.00" y="610.72" incLanes="CW_rail_0" intLanes="" shape="0.29,612.29 0.19,612.31 -0.39,609.16 -0.29,609.15"/>
-    <junction id="3032658464" type="right_before_left" x="1099.87" y="505.88" incLanes="CE_0" intLanes=":3032658464_0_0" shape="1098.53,502.84 1102.57,502.25 1103.46,508.32 1099.42,508.91">
+    <junction id="1088517596" type="dead_end" x="0.00" y="610.72" incLanes="CW_rail_0" intLanes="" shape="0.29,612.29 -0.29,609.15"/>
+    <junction id="3032658464" type="right_before_left" x="1099.87" y="505.88" incLanes="CE_0" intLanes=":3032658464_0_0" shape="1099.87,505.88 1099.41,502.71 1099.87,505.88">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="38891331" type="dead_end" x="792.26" y="570.79" incLanes="" intLanes="" shape="792.28,569.19 792.38,569.19 792.34,572.39 792.24,572.39"/>
-    <junction id="408481556" type="priority" x="696.38" y="614.72" incLanes="CN_0" intLanes=":408481556_0_0" shape="699.54,613.69 699.72,617.77 693.60,618.05 693.41,613.97">
+    <junction id="38891331" type="dead_end" x="792.26" y="570.79" incLanes="" intLanes="" shape="792.28,569.19 792.24,572.39"/>
+    <junction id="408481556" type="priority" x="696.38" y="614.72" incLanes="CN_0" intLanes=":408481556_0_0" shape="696.38,614.72 699.58,614.57 696.38,614.72">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="635894914" type="priority" x="666.19" y="0.00" incLanes="CS_0" intLanes=":635894914_0_0" shape="663.19,1.43 662.48,-2.60 668.52,-3.66 669.23,0.37">
+    <junction id="635894914" type="priority" x="666.19" y="0.00" incLanes="CS_0" intLanes=":635894914_0_0" shape="666.19,-0.00 663.04,0.56 666.19,-0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="C" type="priority" x="694.68" y="561.27" incLanes="NC_0 EC_rail_0 EC_0 SC_0" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_5_0 :C_6_0 :C_7_0 :C_8_0 :C_9_0" shape="691.25,572.92 697.64,572.62 697.93,571.79 698.32,571.51 698.88,571.31 699.61,571.19 700.51,571.16 702.00,547.65 699.86,547.84 699.10,547.51 698.55,546.89 698.20,545.99 698.06,544.80 691.66,544.97 691.78,551.96 691.72,557.67 691.48,562.12 691.06,565.29 690.47,567.19 689.71,567.81 689.66,571.01 690.50,571.23 690.81,571.50 691.03,571.87 691.18,572.34">

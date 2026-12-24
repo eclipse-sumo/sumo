@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:43 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:20.349024+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -31,19 +31,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -57,28 +51,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-40.00,-10.00,40.00,40.00" origBoundary="-40.00,-10.00,40.00,40.00" projParameter="!"/>
 
     <edge id=":node_C_0" function="internal">
-        <lane id=":node_C_0_0" index="0" speed="13.50" length="11.28" shape="9.88,1.80 6.26,2.15 3.67,3.20 2.12,4.95 1.60,7.40"/>
+        <lane id=":node_C_0_0" index="0" speed="13.50" length="11.47" shape="9.88,1.80 6.40,2.02 3.79,2.86 2.16,4.57 1.60,7.40"/>
     </edge>
     <edge id=":node_C_1" function="internal">
-        <lane id=":node_C_1_0" index="0" speed="11.50" length="15.85" shape="9.88,1.80 6.39,1.73 3.01,1.74 -0.86,2.13 -5.83,3.21"/>
+        <lane id=":node_C_1_0" index="0" speed="11.50" length="15.84" shape="9.88,1.80 5.54,1.78 1.95,1.87 -1.61,2.27 -5.83,3.21"/>
     </edge>
     <edge id=":node_C_2" function="internal">
-        <lane id=":node_C_2_0" index="0" speed="13.50" length="17.57" shape="9.88,1.80 4.86,1.16 1.27,-0.77 -0.88,-3.99 -1.60,-8.49"/>
+        <lane id=":node_C_2_0" index="0" speed="13.50" length="17.70" shape="9.88,1.80 4.85,1.23 1.26,-0.57 -0.88,-3.76 -1.60,-8.49"/>
     </edge>
     <edge id=":node_C_3" function="internal">
-        <lane id=":node_C_3_0" index="0" speed="12.50" length="3.21" shape="9.88,1.80 8.28,0.63 7.78,-0.49"/>
+        <lane id=":node_C_3_0" index="0" speed="12.50" length="3.11" shape="9.88,1.80 8.28,0.63 7.82,-0.39"/>
     </edge>
     <edge id=":node_C_8" function="internal">
-        <lane id=":node_C_8_0" index="0" speed="12.50" length="3.21" shape="7.78,-0.49 8.37,-1.57 10.07,-2.60"/>
+        <lane id=":node_C_8_0" index="0" speed="12.50" length="3.32" shape="7.82,-0.39 7.78,-0.49 8.37,-1.57 10.07,-2.60"/>
     </edge>
     <edge id=":node_C_4" function="internal">
-        <lane id=":node_C_4_0" index="0" speed="13.50" length="11.52" shape="1.60,-8.49 2.13,-6.05 3.72,-4.25 6.36,-3.10 10.07,-2.60"/>
+        <lane id=":node_C_4_0" index="0" speed="13.50" length="11.75" shape="1.60,-8.49 2.18,-5.60 3.85,-3.85 6.51,-2.94 10.07,-2.60"/>
     </edge>
     <edge id=":node_C_5" function="internal">
         <lane id=":node_C_5_0" index="0" speed="14.50" length="15.89" shape="1.60,-8.49 1.60,7.40"/>
     </edge>
     <edge id=":node_C_6" function="internal">
-        <lane id=":node_C_6_0" index="0" speed="12.50" length="12.91" shape="1.60,-8.49 1.08,-5.55 -0.46,-3.13 -3.04,-1.25 -6.65,0.12"/>
+        <lane id=":node_C_6_0" index="0" speed="12.50" length="13.14" shape="1.60,-8.49 1.08,-5.05 -0.47,-2.69 -3.05,-1.08 -6.65,0.12"/>
     </edge>
     <edge id=":node_C_7" function="internal">
         <lane id=":node_C_7_0" index="0" speed="14.50" length="4.67" shape="1.60,-8.49 0.80,-7.29 0.00,-6.89 -0.80,-7.29 -1.60,-8.49"/>
@@ -136,7 +130,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="node_U" type="dead_end" x="0.00" y="40.00" incLanes="edge_C2U_0" intLanes="" shape="3.20,40.00 3.20,40.10 0.00,40.10 0.00,40.00"/>
 
-    <junction id=":node_C_8_0" type="internal" x="7.78" y="-0.49" incLanes=":node_C_3_0 edge_D2C_0" intLanes=":node_C_4_0"/>
+    <junction id=":node_C_8_0" type="internal" x="7.82" y="-0.39" incLanes=":node_C_3_0 edge_D2C_0" intLanes=":node_C_4_0"/>
 
     <connection from="edge_C2D" to="edge_D2C" fromLane="0" toLane="0" via=":node_D_0_0" dir="t" state="M"/>
     <connection from="edge_C2R" to="edge_R2C" fromLane="0" toLane="0" via=":node_R_0_0" dir="t" state="M"/>

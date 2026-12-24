@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:09 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:27.595242+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -33,7 +33,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ignore-errors.edge-type value="true"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -58,7 +58,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":313575_0_1" index="1" speed="13.89" length="0.28" shape="158.95,143.39 159.12,143.65"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_0" function="internal">
-        <lane id=":cluster_2292787672_259083790_0_0" index="0" speed="6.40" length="9.05" shape="164.77,168.28 163.01,166.50 161.12,165.75 159.12,166.03 156.99,167.34"/>
+        <lane id=":cluster_2292787672_259083790_0_0" index="0" speed="6.41" length="9.08" shape="164.77,168.28 163.00,166.47 161.13,165.72 159.14,166.01 156.99,167.34"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_1" function="internal">
         <lane id=":cluster_2292787672_259083790_1_0" index="0" speed="13.89" length="14.31" shape="164.77,168.28 156.45,156.58"/>
@@ -75,22 +75,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":cluster_2292787672_259083790_4_1" index="1" speed="13.89" length="13.97" shape="164.50,151.13 172.76,162.46"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_6" function="internal">
-        <lane id=":cluster_2292787672_259083790_6_0" index="0" speed="9.53" length="7.47" shape="164.50,151.13 165.72,154.47 164.88,158.28"/>
+        <lane id=":cluster_2292787672_259083790_6_0" index="0" speed="9.67" length="8.16" shape="164.50,151.13 166.24,155.44 165.28,158.81"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_7" function="internal">
         <lane id=":cluster_2292787672_259083790_7_0" index="0" speed="4.78" length="6.10" shape="164.50,151.13 164.52,154.06 163.62,155.65 162.30,155.83"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_12" function="internal">
-        <lane id=":cluster_2292787672_259083790_12_0" index="0" speed="9.53" length="12.08" shape="164.88,158.28 161.97,162.57 156.99,167.34"/>
+        <lane id=":cluster_2292787672_259083790_12_0" index="0" speed="9.67" length="11.99" shape="165.28,158.81 165.13,159.32 161.83,163.16 156.99,167.34"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_13" function="internal">
         <lane id=":cluster_2292787672_259083790_13_0" index="0" speed="4.78" length="3.43" shape="162.30,155.83 161.82,155.89 159.10,154.78"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_8" function="internal">
-        <lane id=":cluster_2292787672_259083790_8_0" index="0" speed="6.87" length="9.42" shape="154.95,164.88 156.75,162.94 157.60,160.91 157.50,158.79 156.45,156.58"/>
+        <lane id=":cluster_2292787672_259083790_8_0" index="0" speed="6.91" length="9.53" shape="154.95,164.88 156.82,162.95 157.71,160.99 157.60,158.90 156.45,156.58"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_9" function="internal">
-        <lane id=":cluster_2292787672_259083790_9_0" index="0" speed="9.28" length="20.39" shape="154.95,164.88 160.63,160.93 165.49,159.21 169.53,159.72 172.76,162.46"/>
+        <lane id=":cluster_2292787672_259083790_9_0" index="0" speed="9.37" length="20.83" shape="154.95,164.88 160.19,160.95 164.82,158.84 168.97,159.15 172.76,162.46"/>
     </edge>
     <edge id=":cluster_2292787672_259083790_10" function="internal">
         <lane id=":cluster_2292787672_259083790_10_0" index="0" speed="3.65" length="4.67" shape="154.95,164.88 156.38,164.73 157.20,165.09 157.40,165.96 156.99,167.34"/>
@@ -145,17 +145,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="310458128" type="dead_end" x="209.18" y="225.18" incLanes="" intLanes="" shape="211.75,223.27 211.81,223.35 206.67,227.17 206.61,227.09"/>
-    <junction id="310541110" type="right_before_left" x="0.00" y="292.12" incLanes="27488602#2_0" intLanes=":310541110_0_0" shape="2.70,294.05 -0.48,296.62 -4.33,291.85 -1.15,289.28">
+    <junction id="310458128" type="dead_end" x="209.18" y="225.18" incLanes="" intLanes="" shape="211.75,223.27 206.61,227.09"/>
+    <junction id="310541110" type="right_before_left" x="0.00" y="292.12" incLanes="27488602#2_0" intLanes=":310541110_0_0" shape="0.00,292.12 2.01,294.61 0.00,292.12">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="313574" type="dead_end" x="255.77" y="268.94" incLanes="220153138#0_0 220153138#0_1" intLanes="" shape="258.27,266.94 258.33,267.02 253.33,271.02 253.27,270.94"/>
+    <junction id="313574" type="dead_end" x="255.77" y="268.94" incLanes="220153138#0_0 220153138#0_1" intLanes="" shape="258.27,266.94 253.27,270.94"/>
     <junction id="313575" type="traffic_light" x="160.35" y="142.61" incLanes="171952942#3_0 171952942#3_1" intLanes=":313575_0_0 :313575_0_1" shape="157.82,144.57 163.04,140.87 162.92,140.70 157.62,144.29">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="449235" type="dead_end" x="66.78" y="0.00" incLanes="" intLanes="" shape="64.05,1.67 64.00,1.58 69.46,-1.75 69.51,-1.67"/>
-    <junction id="cluster_1679641274_1679797916_2292326589_311578845_449234" type="dead_end" x="60.21" y="10.77" incLanes="220153139#0_0 220153139#0_1" intLanes="" shape="57.87,12.32 57.81,12.24 63.15,8.70 63.20,8.79"/>
+    <junction id="449235" type="dead_end" x="66.78" y="0.00" incLanes="" intLanes="" shape="64.05,1.67 69.51,-1.67"/>
+    <junction id="cluster_1679641274_1679797916_2292326589_311578845_449234" type="dead_end" x="60.21" y="10.77" incLanes="220153139#0_0 220153139#0_1" intLanes="" shape="57.87,12.32 63.20,8.79"/>
     <junction id="cluster_2292787672_259083790" type="priority" x="165.66" y="158.45" incLanes="220153137#1_0 220153137#1_1 220153140#1_0 220153140#1_1 -27488602#1_0" intLanes=":cluster_2292787672_259083790_0_0 :cluster_2292787672_259083790_1_0 :cluster_2292787672_259083790_1_1 :cluster_2292787672_259083790_11_0 :cluster_2292787672_259083790_4_0 :cluster_2292787672_259083790_4_1 :cluster_2292787672_259083790_12_0 :cluster_2292787672_259083790_13_0 :cluster_2292787672_259083790_8_0 :cluster_2292787672_259083790_9_0 :cluster_2292787672_259083790_10_0" shape="163.48,169.22 176.63,159.64 168.47,148.43 155.12,157.47 155.99,159.63 155.94,160.67 155.59,161.69 154.91,162.68 153.92,163.65 158.02,168.57 159.99,167.50 160.92,167.45 161.81,167.72 162.67,168.31">
         <request index="0"  response="00000000000" foes="10001000000" cont="0"/>
         <request index="1"  response="00000000000" foes="01111000000" cont="0"/>
@@ -171,7 +171,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <junction id=":cluster_2292787672_259083790_11_0" type="internal" x="169.56" y="161.49" incLanes=":cluster_2292787672_259083790_3_0 -27488602#1_0 220153140#1_0 220153140#1_1" intLanes=":cluster_2292787672_259083790_4_0 :cluster_2292787672_259083790_4_1 :cluster_2292787672_259083790_9_0"/>
-    <junction id=":cluster_2292787672_259083790_12_0" type="internal" x="164.88" y="158.28" incLanes=":cluster_2292787672_259083790_6_0 220153137#1_0 220153137#1_1" intLanes=":cluster_2292787672_259083790_0_0 :cluster_2292787672_259083790_1_0 :cluster_2292787672_259083790_1_1 :cluster_2292787672_259083790_9_0 :cluster_2292787672_259083790_10_0"/>
+    <junction id=":cluster_2292787672_259083790_12_0" type="internal" x="165.28" y="158.81" incLanes=":cluster_2292787672_259083790_6_0 220153137#1_0 220153137#1_1" intLanes=":cluster_2292787672_259083790_0_0 :cluster_2292787672_259083790_1_0 :cluster_2292787672_259083790_1_1 :cluster_2292787672_259083790_9_0 :cluster_2292787672_259083790_10_0"/>
     <junction id=":cluster_2292787672_259083790_13_0" type="internal" x="162.30" y="155.83" incLanes=":cluster_2292787672_259083790_7_0 -27488602#1_0 220153137#1_0 220153137#1_1" intLanes=":cluster_2292787672_259083790_1_0 :cluster_2292787672_259083790_1_1 :cluster_2292787672_259083790_8_0"/>
 
     <connection from="-27488602#1" to="220153139#0" fromLane="0" toLane="0" via=":cluster_2292787672_259083790_8_0" dir="r" state="m"/>

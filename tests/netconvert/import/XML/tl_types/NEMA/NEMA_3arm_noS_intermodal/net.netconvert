@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:55:55 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:17.621370+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -30,7 +30,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -41,19 +41,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_0_0" index="0" disallow="pedestrian rail_fast" speed="3.65" length="4.67" shape="80.89,18.67,12.00 81.44,20.00,12.00 81.33,20.89,12.00 80.55,21.33,12.00 79.11,21.33,12.00"/>
     </edge>
     <edge id=":gneJ0_0" function="internal">
-        <lane id=":gneJ0_0_0" index="0" disallow="pedestrian" speed="6.60" length="12.01" shape="48.40,11.72 47.98,7.79 46.70,5.38 44.58,4.48 41.61,5.08"/>
+        <lane id=":gneJ0_0_0" index="0" disallow="pedestrian" speed="6.47" length="11.50" shape="48.40,11.72 47.90,8.24 46.51,5.83 44.36,4.70 41.61,5.08"/>
     </edge>
     <edge id=":gneJ0_1" function="internal">
-        <lane id=":gneJ0_1_0" index="0" disallow="pedestrian rail_fast" speed="7.83" length="19.61" shape="48.40,11.72 49.16,5.79 51.46,2.73 55.28,2.52 60.64,5.17"/>
+        <lane id=":gneJ0_1_0" index="0" disallow="pedestrian rail_fast" speed="7.38" length="17.27" shape="48.40,11.72 49.50,7.23 52.36,4.40 56.29,3.60 60.64,5.17"/>
     </edge>
     <edge id=":gneJ0_2" function="internal">
         <lane id=":gneJ0_2_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="48.40,11.72 49.20,10.52 50.00,10.12 50.80,10.52 51.60,11.72"/>
     </edge>
     <edge id=":gneJ0_3" function="internal">
-        <lane id=":gneJ0_3_0" index="0" disallow="pedestrian" speed="6.17" length="11.63" shape="58.86,7.83 55.68,6.26 53.42,6.38 52.05,8.20 51.60,11.72"/>
+        <lane id=":gneJ0_3_0" index="0" disallow="pedestrian" speed="5.84" length="10.25" shape="58.86,7.83 56.28,6.90 53.95,7.38 52.25,9.05 51.60,11.72"/>
     </edge>
     <edge id=":gneJ0_4" function="internal">
-        <lane id=":gneJ0_4_0" index="0" disallow="pedestrian" speed="12.08" length="18.19" shape="58.86,7.83 54.39,5.40 50.02,4.13 45.76,4.02 41.61,5.08"/>
+        <lane id=":gneJ0_4_0" index="0" disallow="pedestrian" speed="12.16" length="18.43" shape="58.86,7.83 54.45,5.18 50.50,3.77 46.41,3.70 41.61,5.08"/>
     </edge>
     <edge id=":gneJ0_5" function="internal">
         <lane id=":gneJ0_5_0" index="0" disallow="pedestrian rail_fast" speed="3.65" length="2.34" shape="58.86,7.83 58.31,6.50 58.42,5.61"/>
@@ -62,19 +62,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ0_9_0" index="0" disallow="pedestrian rail_fast" speed="3.65" length="2.34" shape="58.42,5.61 59.19,5.17 60.64,5.17"/>
     </edge>
     <edge id=":gneJ0_6" function="internal">
-        <lane id=":gneJ0_6_0" index="0" allow="bicycle" speed="13.28" length="22.29" width="2.00" shape="40.64,2.67 46.89,0.73 52.54,0.13 57.61,0.89 62.08,3.00"/>
+        <lane id=":gneJ0_6_0" index="0" allow="bicycle" speed="13.37" length="22.62" width="2.00" shape="40.64,2.67 46.62,0.49 51.74,-0.46 56.66,0.24 62.08,3.00"/>
     </edge>
     <edge id=":gneJ0_7" function="internal">
-        <lane id=":gneJ0_7_0" index="0" allow="bicycle" speed="7.99" length="3.46" width="2.00" shape="40.64,2.67 44.02,1.89"/>
+        <lane id=":gneJ0_7_0" index="0" allow="bicycle" speed="7.80" length="0.82" width="2.00" shape="40.64,2.67 41.45,2.53"/>
     </edge>
     <edge id=":gneJ0_8" function="internal">
-        <lane id=":gneJ0_8_0" index="0" allow="bicycle" speed="3.42" length="2.94" width="2.00" shape="40.64,2.67 42.05,2.96 42.72,3.56 42.67,4.16"/>
+        <lane id=":gneJ0_8_0" index="0" allow="bicycle" speed="3.42" length="2.86" width="2.00" shape="40.64,2.67 42.05,2.96 42.72,3.56 42.68,4.08"/>
     </edge>
     <edge id=":gneJ0_10" function="internal">
-        <lane id=":gneJ0_10_0" index="0" allow="bicycle" speed="7.99" length="15.28" width="2.00" shape="44.02,1.89 45.70,1.50 49.31,2.62 51.48,6.02 52.20,11.72"/>
+        <lane id=":gneJ0_10_0" index="0" allow="bicycle" speed="7.80" length="17.01" width="2.00" shape="41.45,2.53 45.22,1.89 48.89,3.33 51.32,6.70 52.20,11.72"/>
     </edge>
     <edge id=":gneJ0_11" function="internal">
-        <lane id=":gneJ0_11_0" index="0" allow="bicycle" speed="3.42" length="1.73" width="2.00" shape="42.67,4.16 42.65,4.45 41.83,5.64"/>
+        <lane id=":gneJ0_11_0" index="0" allow="bicycle" speed="3.42" length="1.82" width="2.00" shape="42.68,4.08 42.65,4.45 41.83,5.64"/>
     </edge>
     <edge id=":gneJ1_0" function="internal">
         <lane id=":gneJ1_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="51.60,50.00 50.80,51.20 50.00,51.60 49.20,51.20 48.40,50.00"/>
@@ -149,8 +149,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
 
     <junction id=":gneJ0_9_0" type="internal" x="58.42" y="5.61" incLanes=":gneJ0_5_0 -gneE2_1 gneE5_1" intLanes=":gneJ0_1_0 :gneJ0_6_0"/>
-    <junction id=":gneJ0_10_0" type="internal" x="44.02" y="1.89" incLanes=":gneJ0_7_0 gneE0_1" intLanes=":gneJ0_1_0 :gneJ0_2_0 :gneJ0_3_0 :gneJ0_4_0"/>
-    <junction id=":gneJ0_11_0" type="internal" x="42.67" y="4.16" incLanes=":gneJ0_8_0 -gneE2_1 gneE0_1" intLanes=":gneJ0_0_0 :gneJ0_4_0"/>
+    <junction id=":gneJ0_10_0" type="internal" x="41.45" y="2.53" incLanes=":gneJ0_7_0 gneE0_1" intLanes=":gneJ0_1_0 :gneJ0_2_0 :gneJ0_3_0 :gneJ0_4_0"/>
+    <junction id=":gneJ0_11_0" type="internal" x="42.68" y="4.08" incLanes=":gneJ0_8_0 -gneE2_1 gneE0_1" intLanes=":gneJ0_0_0 :gneJ0_4_0"/>
 
     <connection from="-gneE2" to="-gneE5" fromLane="1" toLane="1" via=":gneJ0_0_0" tl="gneJ0" linkIndex="0" dir="r" state="w"/>
     <connection from="-gneE2" to="gneE1" fromLane="1" toLane="2" via=":gneJ0_1_0" tl="gneJ0" linkIndex="1" dir="l" state="w"/>

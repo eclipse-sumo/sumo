@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:00 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:19.719736+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_nodes.nod.xml"/>
@@ -31,7 +31,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -39,12 +39,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,20.00" convBoundary="0.00,0.00,100.00,40.00" origBoundary="0.00,-20.00,100.00,20.00" projParameter="!"/>
 
     <edge id=":new_0" function="internal">
-        <lane id=":new_0_0" index="0" speed="6.51" length="9.03" shape="54.80,6.40 55.15,8.85 56.20,10.60 57.95,11.65 60.40,12.00"/>
-        <lane id=":new_0_1" index="1" speed="8.00" length="14.19" shape="51.60,6.40 52.15,10.25 53.80,13.00 56.55,14.65 60.40,15.20"/>
+        <lane id=":new_0_0" index="0" speed="6.53" length="9.09" shape="54.80,6.40 55.13,8.91 56.15,10.65 57.89,11.67 60.40,12.00"/>
+        <lane id=":new_0_1" index="1" speed="8.03" length="14.29" shape="51.60,6.40 52.12,10.34 53.72,13.08 56.46,14.68 60.40,15.20"/>
     </edge>
     <edge id=":new_2" function="internal">
-        <lane id=":new_2_0" index="0" speed="13.89" length="17.79" shape="51.60,6.40 52.10,11.67 53.20,15.20 54.30,18.73 54.80,24.00"/>
-        <lane id=":new_2_1" index="1" speed="13.89" length="17.79" shape="51.60,6.40 51.60,24.00"/>
+        <lane id=":new_2_0" index="0" speed="13.89" length="17.78" shape="51.60,6.40 52.10,11.26 53.20,15.20 54.30,19.14 54.80,24.00"/>
+        <lane id=":new_2_1" index="1" speed="13.89" length="17.78" shape="51.60,6.40 51.60,24.00"/>
     </edge>
     <edge id=":new_4" function="internal">
         <lane id=":new_4_0" index="0" speed="13.89" length="14.40" shape="46.00,12.00 60.40,12.00"/>

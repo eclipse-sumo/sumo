@@ -322,6 +322,7 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
     myPriority(tpl->getPriority()), mySpeed(tpl->getSpeed()),
     myFriction(tpl->getFriction()),
     myDistance(0),
+    myGrade(tpl->myGrade),
     myTurnDestination(nullptr),
     myPossibleTurnDestination(nullptr),
     myFromJunctionPriority(-1), myToJunctionPriority(-1),
@@ -354,9 +355,13 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
             setEdgeStopOffset(i, tpl->myLanes[tplIndex].laneStopOffset);
         }
     }
+    if (myGrade && to == tpl->getFromNode() && from == tpl->getToNode()) {
+        *myGrade = -*myGrade;
+    }
     if (tpl->myLoadedLength > 0 && to == tpl->getFromNode() && from == tpl->getToNode() && geom == tpl->getGeometry().reverse()) {
         myLoadedLength = tpl->myLoadedLength;
     }
+    myCurvature = tpl->myCurvature;
     updateParameters(tpl->getParametersMap());
 }
 
@@ -390,6 +395,9 @@ NBEdge::reinit(NBNode* from, NBNode* to, const std::string& type,
                const std::string& streetName,
                LaneSpreadFunction spread,
                bool tryIgnoreNodePositions) {
+    if (myGrade && from == myTo && to == myFrom) {
+        *myGrade = -*myGrade;
+    }
     if (myFrom != from) {
         myFrom->removeEdge(this, false);
     }
@@ -3999,6 +4007,10 @@ NBEdge::getCCWBoundaryLine(const NBNode& n, bool allLanes) const {
 
 bool
 NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
+    if (myGrade != possContinuation->myGrade) {
+        reason = "grade";
+        return false;
+    }
     // ok, the number of lanes must match
     if (myLanes.size() != possContinuation->myLanes.size()) {
         reason = "laneNumber";
@@ -4051,6 +4063,10 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
         break;
         default:
             break;
+    }
+    if (myCurvature != possContinuation->myCurvature) {
+        reason = "curvature";
+        return false;
     }
     const double minLength = OptionsCont::getOptions().getFloat("geometry.remove.min-length");
     if (minLength > 0 && (possContinuation->getLoadedLength() < minLength || getLoadedLength() < minLength)) {

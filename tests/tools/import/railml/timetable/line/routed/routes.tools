@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T10:39:35.280582+01:00 by Eclipse SUMO duarouter v1_29_0+0189-698310d1b6c
+<!-- generated on 2026-12-11T22:38:24.411500+01:00 by Eclipse SUMO duarouter v1_29_0+0256-77bbd8a78c5
 <duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
 
     <input>
@@ -28,14 +28,14 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="labelled" type="DEFAULT_RAILTYPE" depart="08:00:00" departPos="stop" line="A &amp; B">
         <route edges="beg"/>
-        <stop busStop="a" duration="00:00:30" until="08:00:00"/>
-        <stop busStop="b" arrival="08:05:00" duration="00:00:30" until="08:06:00"/>
-        <stop busStop="c" arrival="08:10:00" duration="00:00:30" until="08:11:00" line="C &amp; D"/>
-        <stop busStop="d" arrival="08:15:00" duration="00:00:30"/>
+        <stop trainStop="a" duration="00:00:30" until="08:00:00"/>
+        <stop trainStop="b" arrival="08:05:00" duration="00:00:30" until="08:06:00"/>
+        <stop trainStop="c" arrival="08:10:00" duration="00:00:30" until="08:11:00" line="C &amp; D"/>
+        <stop trainStop="d" arrival="08:15:00" duration="00:00:30"/>
     </vehicle>
     <vehicle id="unlabelled_train" type="DEFAULT_RAILTYPE" depart="10:00:00" departPos="stop">
         <route edges="beg"/>
-        <stop busStop="a" duration="00:00:30" until="10:00:00"/>
-        <stop busStop="b" arrival="10:05:00" duration="00:00:30"/>
+        <stop trainStop="a" duration="00:00:30" until="10:00:00"/>
+        <stop trainStop="b" arrival="10:05:00" duration="00:00:30"/>
     </vehicle>
 </routes>

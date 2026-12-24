@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:42 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:19.789437+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,19 +28,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -57,23 +51,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":beg.30_0_0" index="0" speed="13.89" length="8.00" shape="14.87,33.51 22.87,33.56"/>
     </edge>
     <edge id=":beg.60_0" function="internal">
-        <lane id=":beg.60_0_0" index="0" speed="13.89" length="8.40" shape="44.87,33.69 47.33,33.21 48.88,32.12 50.42,31.03 52.89,30.54"/>
-        <lane id=":beg.60_0_1" index="1" speed="13.89" length="8.40" shape="44.87,33.69 52.87,33.74"/>
+        <lane id=":beg.60_0_0" index="0" speed="13.89" length="8.38" shape="44.87,33.69 47.17,33.21 48.88,32.12 50.59,31.03 52.89,30.54"/>
+        <lane id=":beg.60_0_1" index="1" speed="13.89" length="8.38" shape="44.87,33.69 52.87,33.74"/>
     </edge>
     <edge id=":end.30_0" function="internal">
-        <lane id=":end.30_0_0" index="0" speed="13.89" length="8.00" shape="111.06,25.09 118.57,22.33"/>
+        <lane id=":end.30_0_0" index="0" speed="13.89" length="8.00" shape="111.05,25.09 118.56,22.33"/>
     </edge>
     <edge id=":end.60_0" function="internal">
-        <lane id=":end.60_0_0" index="0" speed="13.89" length="8.40" shape="139.22,14.75 141.36,13.43 142.42,11.87 143.49,10.31 145.63,8.99"/>
-        <lane id=":end.60_0_1" index="1" speed="13.89" length="8.40" shape="139.22,14.75 146.73,11.99"/>
+        <lane id=":end.60_0_0" index="0" speed="13.89" length="8.38" shape="139.22,14.75 141.21,13.49 142.43,11.87 143.65,10.25 145.63,8.99"/>
+        <lane id=":end.60_0_1" index="1" speed="13.89" length="8.38" shape="139.22,14.75 146.73,11.99"/>
     </edge>
     <edge id=":gneJ1_0" function="internal">
-        <lane id=":gneJ1_0_0" index="0" speed="13.89" length="10.14" shape="82.65,37.69 82.71,35.22 83.63,33.14 85.41,31.44 88.04,30.13"/>
-        <lane id=":gneJ1_0_1" index="1" speed="13.89" length="5.76" shape="85.82,37.25 85.88,35.96 86.46,34.84 87.55,33.90 89.14,33.13"/>
+        <lane id=":gneJ1_0_0" index="0" speed="13.89" length="10.30" shape="82.65,37.69 82.66,34.93 83.57,32.89 85.36,31.36 88.04,30.13"/>
+        <lane id=":gneJ1_0_1" index="1" speed="13.89" length="5.87" shape="85.82,37.25 85.86,35.72 86.46,34.62 87.56,33.81 89.14,33.13"/>
     </edge>
     <edge id=":gneJ1_2" function="internal">
-        <lane id=":gneJ1_2_0" index="0" speed="13.89" length="9.47" shape="79.26,30.70 81.91,30.84 83.75,30.99 85.55,30.86 88.04,30.13"/>
-        <lane id=":gneJ1_2_1" index="1" speed="13.89" length="9.47" shape="79.25,33.90 82.23,34.03 84.31,34.17 86.33,33.98 89.14,33.13"/>
+        <lane id=":gneJ1_2_0" index="0" speed="13.89" length="9.44" shape="79.26,30.70 81.71,30.80 83.73,30.90 85.72,30.76 88.04,30.13"/>
+        <lane id=":gneJ1_2_1" index="1" speed="13.89" length="9.44" shape="79.24,33.90 82.00,34.00 84.29,34.07 86.53,33.86 89.14,33.13"/>
     </edge>
 
     <edge id="beg" from="beg.30" to="beg.60" priority="1">
@@ -85,22 +79,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id="beg.end" from="beg.60" to="gneJ1" priority="1">
         <lane id="beg.end_0" index="0" speed="13.89" length="26.38" shape="52.89,30.54 79.26,30.70"/>
-        <lane id="beg.end_1" index="1" speed="13.89" length="26.38" shape="52.87,33.74 79.25,33.90"/>
+        <lane id="beg.end_1" index="1" speed="13.89" length="26.38" shape="52.87,33.74 79.24,33.90"/>
     </edge>
     <edge id="beg2" from="gneJ2" to="gneJ1" priority="1">
         <lane id="beg2_0" index="0" speed="13.89" length="103.60" shape="96.66,140.33 82.65,37.69"/>
         <lane id="beg2_1" index="1" speed="13.89" length="103.60" shape="99.83,139.90 85.82,37.25"/>
     </edge>
     <edge id="end" from="end.30" to="end.60" priority="1">
-        <lane id="end_0" index="0" speed="13.89" length="22.00" shape="118.57,22.33 139.22,14.75"/>
+        <lane id="end_0" index="0" speed="13.89" length="22.01" shape="118.56,22.33 139.22,14.75"/>
     </edge>
     <edge id="end.begin" from="gneJ1" to="end.30" priority="1">
         <lane id="end.begin_0" index="0" speed="13.89" length="23.34" shape="88.04,30.13 109.95,22.08"/>
-        <lane id="end.begin_1" index="1" speed="13.89" length="23.34" shape="89.14,33.13 111.06,25.09"/>
+        <lane id="end.begin_1" index="1" speed="13.89" length="23.34" shape="89.14,33.13 111.05,25.09"/>
     </edge>
     <edge id="end.end" from="end.60" to="gneJ3" priority="1">
-        <lane id="end.end_0" index="0" speed="13.89" length="55.04" shape="145.63,8.99 197.30,-9.98"/>
-        <lane id="end.end_1" index="1" speed="13.89" length="55.04" shape="146.73,11.99 198.40,-6.97"/>
+        <lane id="end.end_0" index="0" speed="13.89" length="55.03" shape="145.63,8.99 197.30,-9.98"/>
+        <lane id="end.end_1" index="1" speed="13.89" length="55.03" shape="146.73,11.99 198.40,-6.97"/>
     </edge>
 
     <tlLogic id="gneJ1" type="static" programID="0" offset="0">
@@ -117,10 +111,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="end.30" type="priority" x="115.36" y="25.21" incLanes="end.begin_0 end.begin_1" intLanes=":end.30_0_0" shape="119.12,23.83 118.01,20.83 109.40,20.58 111.61,26.59">
+    <junction id="end.30" type="priority" x="115.36" y="25.21" incLanes="end.begin_0 end.begin_1" intLanes=":end.30_0_0" shape="119.11,23.83 118.01,20.83 109.40,20.58 111.61,26.59">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end.60" type="priority" x="143.53" y="14.87" incLanes="end_0" intLanes=":end.60_0_0 :end.60_0_1" shape="147.28,13.50 145.07,7.49 138.67,13.25 139.77,16.25">
+    <junction id="end.60" type="priority" x="143.53" y="14.87" incLanes="end_0" intLanes=":end.60_0_0 :end.60_0_1" shape="147.29,13.49 145.08,7.48 138.67,13.24 139.78,16.25">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>

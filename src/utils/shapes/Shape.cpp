@@ -77,7 +77,8 @@ Shape::writeShapeAttributes(OutputDevice& device, const RGBColor& defaultColor, 
         device.writeAttr(SUMO_ATTR_TYPE, StringUtils::escapeXML(myType));
     }
     // color
-    if (myColor != defaultColor) {
+    // An image changes the implicit color when the file is loaded.
+    if (myColor != defaultColor || myImgFile != DEFAULT_IMG_FILE) {
         device.writeAttr(SUMO_ATTR_COLOR, myColor);
     }
     // layer

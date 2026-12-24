@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:13 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-22T20:27:32.035640+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_plain.nod.xml"/>
@@ -34,7 +34,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -42,11 +42,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-71652.59,-353610.43" convBoundary="0.00,0.00,395.44,371.31" origBoundary="71626.16,353610.43,72048.03,353973.81" projParameter="!"/>
 
     <edge id=":N15460004708_0" function="internal">
-        <lane id=":N15460004708_0_0" index="0" speed="24.87" length="39.47" shape="109.27,252.60 103.62,255.24 95.12,260.35 85.88,267.44 77.97,276.02"/>
+        <lane id=":N15460004708_0_0" index="0" speed="25.00" length="39.94" shape="109.27,252.60 99.10,256.66 91.35,261.28 84.74,267.41 77.97,276.02"/>
     </edge>
     <edge id=":N15460004708_1" function="internal">
-        <lane id=":N15460004708_1_0" index="0" speed="33.33" length="42.18" shape="104.00,243.90 97.49,249.57 90.05,256.82 82.44,265.17 75.37,274.16"/>
-        <lane id=":N15460004708_1_1" index="1" speed="33.33" length="42.18" shape="101.98,241.42 95.37,247.19 87.74,254.65 79.92,263.21 72.77,272.30"/>
+        <lane id=":N15460004708_1_0" index="0" speed="33.33" length="42.26" shape="104.00,243.90 95.26,251.28 88.42,257.84 82.22,265.00 75.37,274.16"/>
+        <lane id=":N15460004708_1_1" index="1" speed="33.33" length="42.26" shape="101.98,241.42 93.06,248.95 86.09,255.65 79.76,262.95 72.77,272.30"/>
     </edge>
 
     <edge id="E15460004710To" from="N15460004708" to="N15460004709" priority="10" length="152.63" shape="83.69,254.27 0.01,371.31">

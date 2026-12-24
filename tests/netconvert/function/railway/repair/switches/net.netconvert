@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:55 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:31.158115+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,19 +27,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <railway>
         <railway.topology.repair value="true"/>
@@ -58,22 +51,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-185.46,-403.76,434.96,-32.02" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":gneJ38_0" function="internal">
-        <lane id=":gneJ38_0_0" index="0" allow="rail" speed="27.78" length="9.58" shape="-16.08,-70.45 -18.88,-70.26 -20.75,-69.77 -22.58,-69.00 -25.25,-67.99"/>
+        <lane id=":gneJ38_0_0" index="0" allow="rail" speed="27.78" length="9.56" shape="-16.08,-70.45 -18.66,-70.23 -20.74,-69.68 -22.78,-68.90 -25.25,-67.99"/>
     </edge>
     <edge id=":gneJ38_1" function="internal">
-        <lane id=":gneJ38_1_0" index="0" allow="rail" speed="27.78" length="9.57" shape="-25.52,-71.82 -22.73,-71.25 -20.83,-70.81 -18.90,-70.54 -16.08,-70.45"/>
+        <lane id=":gneJ38_1_0" index="0" allow="rail" speed="27.78" length="9.57" shape="-25.52,-71.82 -22.95,-71.31 -20.82,-70.86 -18.68,-70.56 -16.08,-70.45"/>
     </edge>
     <edge id=":gneJ39_0" function="internal">
-        <lane id=":gneJ39_0_0" index="0" allow="rail" speed="27.78" length="8.64" shape="187.21,-69.27 184.76,-70.04 183.08,-70.61 181.36,-70.98 178.82,-71.09"/>
+        <lane id=":gneJ39_0_0" index="0" allow="rail" speed="27.78" length="8.63" shape="187.21,-69.27 184.95,-69.96 183.07,-70.54 181.17,-70.95 178.82,-71.09"/>
     </edge>
     <edge id=":gneJ39_1" function="internal">
-        <lane id=":gneJ39_1_0" index="0" allow="rail" speed="27.78" length="8.64" shape="178.82,-71.09 181.36,-71.24 183.06,-71.66 184.72,-72.32 187.14,-73.19"/>
+        <lane id=":gneJ39_1_0" index="0" allow="rail" speed="27.78" length="8.62" shape="178.82,-71.09 181.16,-71.27 183.05,-71.74 184.90,-72.40 187.14,-73.19"/>
     </edge>
     <edge id=":gneJ45_0" function="internal">
-        <lane id=":gneJ45_0_0" index="0" allow="rail" speed="27.78" length="7.32" shape="-45.18,-226.79 -47.31,-226.63 -48.71,-226.17 -50.05,-225.42 -51.96,-224.38"/>
+        <lane id=":gneJ45_0_0" index="0" allow="rail" speed="27.78" length="7.29" shape="-45.18,-226.79 -47.15,-226.59 -48.69,-226.08 -50.18,-225.31 -51.96,-224.38"/>
     </edge>
     <edge id=":gneJ45_1" function="internal">
-        <lane id=":gneJ45_1_0" index="0" allow="rail" speed="27.78" length="7.33" shape="-52.26,-228.46 -50.20,-227.72 -48.79,-227.20 -47.34,-226.89 -45.18,-226.79"/>
+        <lane id=":gneJ45_1_0" index="0" allow="rail" speed="27.78" length="7.31" shape="-52.26,-228.46 -50.36,-227.80 -48.78,-227.27 -47.17,-226.91 -45.18,-226.79"/>
     </edge>
     <edge id=":gneJ46_0" function="internal" bidi=":gneJ46_1">
         <lane id=":gneJ46_0_0" index="0" allow="rail" speed="27.78" length="0.29" shape="61.42,-227.38 61.12,-227.38"/>
@@ -88,22 +81,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":gneJ47_1_0" index="0" allow="rail" speed="27.78" length="0.30" shape="138.14,-226.78 138.44,-226.78"/>
     </edge>
     <edge id=":gneJ48_0" function="internal">
-        <lane id=":gneJ48_0_0" index="0" allow="rail" speed="27.78" length="8.35" shape="318.52,-224.92 316.16,-225.71 314.54,-226.29 312.89,-226.65 310.44,-226.78"/>
+        <lane id=":gneJ48_0_0" index="0" allow="rail" speed="27.78" length="8.34" shape="318.52,-224.92 316.34,-225.63 314.54,-226.22 312.70,-226.63 310.44,-226.78"/>
     </edge>
     <edge id=":gneJ48_1" function="internal">
-        <lane id=":gneJ48_1_0" index="0" allow="rail" speed="27.78" length="8.35" shape="310.44,-226.78 312.88,-226.92 314.52,-227.33 316.12,-227.99 318.45,-228.87"/>
+        <lane id=":gneJ48_1_0" index="0" allow="rail" speed="27.78" length="8.33" shape="310.44,-226.78 312.70,-226.95 314.51,-227.41 316.30,-228.08 318.45,-228.87"/>
     </edge>
     <edge id=":gneJ53_0" function="internal">
-        <lane id=":gneJ53_0_0" index="0" allow="rail" speed="27.78" length="6.67" shape="-39.59,-363.07 -37.75,-362.33 -36.47,-361.82 -35.15,-361.52 -33.19,-361.43"/>
+        <lane id=":gneJ53_0_0" index="0" allow="rail" speed="27.78" length="6.66" shape="-39.59,-363.07 -37.89,-362.41 -36.46,-361.89 -35.00,-361.55 -33.19,-361.43"/>
     </edge>
     <edge id=":gneJ54_0" function="internal">
         <lane id=":gneJ54_0_0" index="0" allow="rail" speed="27.78" length="0.10" shape="68.50,-361.43 68.50,-361.43"/>
     </edge>
     <edge id=":gneJ55_0" function="internal">
-        <lane id=":gneJ55_0_0" index="0" allow="rail" speed="27.78" length="7.34" shape="240.14,-361.43 242.28,-361.58 243.70,-362.01 245.05,-362.72 247.00,-363.71"/>
+        <lane id=":gneJ55_0_0" index="0" allow="rail" speed="27.78" length="7.31" shape="240.14,-361.43 242.12,-361.61 243.68,-362.10 245.19,-362.82 247.00,-363.71"/>
     </edge>
     <edge id=":gneJ55_1" function="internal">
-        <lane id=":gneJ55_1_0" index="0" allow="rail" speed="27.78" length="7.35" shape="240.14,-361.43 242.30,-361.32 243.74,-360.98 245.16,-360.41 247.20,-359.63"/>
+        <lane id=":gneJ55_1_0" index="0" allow="rail" speed="27.78" length="7.33" shape="240.14,-361.43 242.13,-361.29 243.74,-360.90 245.31,-360.33 247.20,-359.63"/>
     </edge>
 
     <edge id="-gneE31" from="gneJ39" to="gneJ38" priority="-1" spreadType="center" bidi="gneE31">
