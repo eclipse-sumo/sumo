@@ -528,7 +528,7 @@ GNEVehicleTypeDialog::VTypeAttributes::VTypeAttributeRow::setVariable() {
             if (myVTypeAttributesParent->myVehicleTypeDialog->myElement->getTagProperty()->getDefaultStringValue(SUMO_ATTR_COLOR) != myTextField->getText().text()) {
                 myTextField->setTextColor(GUIDesignTextColorBlack);
             } else {
-                myTextField->setTextColor(FXRGB(195, 195, 195));
+                myTextField->setTextColor(GUIDesignTextColorBlue);
             }
             myVTypeAttributesParent->myVehicleTypeDialog->myElement->setAttribute(SUMO_ATTR_COLOR, myTextField->getText().text(), myVTypeAttributesParent->myVehicleTypeDialog->myElement->getNet()->getUndoList());
         } else {
@@ -600,7 +600,7 @@ GNEVehicleTypeDialog::VTypeAttributes::VTypeAttributeRow::updateValue() {
         if (myVTypeAttributesParent->myVehicleTypeDialog->myElement->getTagProperty()->getDefaultStringValue(myAttr) != myComboBox->getText().text()) {
             myComboBox->setTextColor(GUIDesignTextColorBlack);
         } else {
-            myComboBox->setTextColor(FXRGB(195, 195, 195));
+            myComboBox->setTextColor(GUIDesignTextColorBlue);
         }
     } else if (myRowAttrType == ROWTYPE_COLOR) {
         // set field color
@@ -609,7 +609,7 @@ GNEVehicleTypeDialog::VTypeAttributes::VTypeAttributeRow::updateValue() {
         if (myVTypeAttributesParent->myVehicleTypeDialog->myElement->getTagProperty()->getDefaultStringValue(myAttr) != myTextField->getText().text()) {
             myTextField->setTextColor(GUIDesignTextColorBlack);
         } else {
-            myTextField->setTextColor(FXRGB(195, 195, 195));
+            myTextField->setTextColor(GUIDesignTextColorBlue);
         }
     } else if (myAttr == GNE_ATTR_PARAMETERS) {
         // get parameters
@@ -637,7 +637,7 @@ GNEVehicleTypeDialog::VTypeAttributes::VTypeAttributeRow::updateValue() {
         if (myVTypeAttributesParent->myVehicleTypeDialog->myElement->getTagProperty()->getDefaultStringValue(myAttr) != myTextField->getText().text()) {
             myTextField->setTextColor(GUIDesignTextColorBlack);
         } else {
-            myTextField->setTextColor(FXRGB(195, 195, 195));
+            myTextField->setTextColor(GUIDesignTextColorBlue);
         }
     }
 }
@@ -658,7 +658,7 @@ GNEVehicleTypeDialog::VTypeAttributes::VTypeAttributeRow::updateValue(const std:
         if (defaultValue != myComboBox->getText().text()) {
             myComboBox->setTextColor(GUIDesignTextColorBlack);
         } else {
-            myComboBox->setTextColor(FXRGB(195, 195, 195));
+            myComboBox->setTextColor(GUIDesignTextColorBlue);
         }
     } else {
         // set text of myTextField using current value of VType
@@ -667,7 +667,7 @@ GNEVehicleTypeDialog::VTypeAttributes::VTypeAttributeRow::updateValue(const std:
         if (defaultValue != myTextField->getText().text()) {
             myTextField->setTextColor(GUIDesignTextColorBlack);
         } else {
-            myTextField->setTextColor(FXRGB(195, 195, 195));
+            myTextField->setTextColor(GUIDesignTextColorBlue);
         }
     }
 }
@@ -1859,7 +1859,7 @@ GNEVehicleTypeDialog::CarFollowingModelParameters::CarFollowingModelRow::setVari
         if (myCarFollowingModelParametersParent->myVehicleTypeDialog->myElement->getTagProperty()->getDefaultStringValue(myAttr) != myTextField->getText().text()) {
             myTextField->setTextColor(GUIDesignTextColorBlack);
         } else {
-            myTextField->setTextColor(FXRGB(195, 195, 195));
+            myTextField->setTextColor(GUIDesignTextColorBlue);
         }
         myCarFollowingModelParametersParent->myVehicleTypeDialog->myElement->setAttribute(myAttr, myTextField->getText().text(),
                 myCarFollowingModelParametersParent->myVehicleTypeDialog->myElement->getNet()->getUndoList());
@@ -1882,7 +1882,7 @@ GNEVehicleTypeDialog::CarFollowingModelParameters::CarFollowingModelRow::updateV
     if (myCarFollowingModelParametersParent->myVehicleTypeDialog->myElement->getTagProperty()->getDefaultStringValue(myAttr) != myTextField->getText().text()) {
         myTextField->setTextColor(GUIDesignTextColorBlack);
     } else {
-        myTextField->setTextColor(FXRGB(195, 195, 195));
+        myTextField->setTextColor(GUIDesignTextColorBlue);
     }
 }
 
