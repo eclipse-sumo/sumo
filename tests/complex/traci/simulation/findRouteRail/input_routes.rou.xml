@@ -1,0 +1,3 @@
+<routes>
+    <vType id="train" vClass="rail" length="120"/>
+</routes>
