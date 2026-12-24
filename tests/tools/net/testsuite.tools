@@ -33,6 +33,7 @@ remap_renamed
 remap_network
 netduplicate
 patchRailConflicts
+patchVClasses
 
 # set new priorities in network based on loaded routes
 patchRailPriorities
