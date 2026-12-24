@@ -23,6 +23,7 @@
 
 #include "fxheader.h"
 #include <utils/common/StdDefs.h>
+#include <utils/common/UtilExceptions.h>
 /*
 #include <fxdefs.h>
 #include <FXString.h>
@@ -35,6 +36,7 @@
 #include <FXApp.h>
 */
 #ifndef WIN32
+#include <fcntl.h>
 #include <unistd.h>
 #endif
 
@@ -72,6 +74,16 @@ MFXThreadEvent::MFXThreadEvent(FXObject* tgt, FXSelector sel) : MFXBaseObject(tg
     event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
     FXASSERT(event != NULL);
     getApp()->addInput(event, INPUT_READ, this, ID_THREAD_EVENT);
+#endif
+}
+
+void
+MFXThreadEvent::setNonBlocking() {
+#ifndef WIN32
+    const int flags = ::fcntl(event[PIPE_WRITE], F_GETFL);
+    if (flags == -1 || ::fcntl(event[PIPE_WRITE], F_SETFL, flags | O_NONBLOCK) == -1) {
+        throw ProcessError("Could not set the GUI notification pipe to nonblocking.");
+    }
 #endif
 }
 
