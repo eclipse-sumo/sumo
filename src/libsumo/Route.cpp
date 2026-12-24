@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <microsim/MSNet.h>
+#include <microsim/MSInsertionControl.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSRoute.h>
 #include <libsumo/TraCIConstants.h>
@@ -108,6 +109,10 @@ Route::add(const std::string& routeID, const std::vector<std::string>& edgeIDs) 
 void
 Route::remove(const std::string& routeID) {
     MSRoute* r = const_cast<MSRoute*>(getRoute(routeID).get());
+    const std::string flowID = MSNet::getInstance()->getInsertionControl().getFlowUsingRoute(routeID);
+    if (flowID != "") {
+        throw TraCIException("Route '" + routeID + "' cannot be removed, it is used by flow '" + flowID + "'.");
+    }
     r->checkRemoval(true);
 }
 
