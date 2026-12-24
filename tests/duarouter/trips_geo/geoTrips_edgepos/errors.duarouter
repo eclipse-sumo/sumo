@@ -1,0 +1,4 @@
+Error: On processing option '--mapmatch.edgepos':
+ No option with the name 'mapmatch.edgepos' exists.
+Error: Could not parse commandline options.
+Quitting (on error).
