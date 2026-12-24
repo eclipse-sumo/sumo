@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Café -->
+<!-- generated on 2026-12-18 18:55:42.545416 by Eclipse SUMO sort_routes.py v0.0.0
+  options: input_routes.rou.xml -o out.rou.xml.gz
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="ā" depart="1"/>
+    <vehicle id="café" depart="2"/>
+</routes>
