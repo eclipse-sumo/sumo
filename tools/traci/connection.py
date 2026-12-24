@@ -88,7 +88,8 @@ class Connection(StepManager):
         self._string = bytes()
         self._queue = []
         self._subscriptionMapping = {}
-        self._lock = threading.Lock()
+        self._filterContextID = None
+        self._lock = threading.RLock()
         for domain in DOMAINS:
             domain._register(self, self._subscriptionMapping)
         if traceFile is not None:
@@ -313,27 +314,30 @@ class Connection(StepManager):
 
     def _subscribeContext(self, cmdID, begin, end, objID, domain, dist, varIDs, parameters=None):
         format, args = self._subscriptionArgs(varIDs, parameters)
-        result = self._sendCmd(cmdID, (begin, end), objID, "uD" + format, domain, dist, *args)
-        if varIDs:
-            objectID, response = self._readSubscription(result)
-            if response - cmdID != 16 or objectID != objID:
-                raise FatalTraCIError("Received answer %02x,%s for context subscription command %02x,%s." % (
-                    response, objectID, cmdID, objID))
+        with self._lock:
+            result = self._sendCmd(cmdID, (begin, end), objID, "uD" + format, domain, dist, *args)
+            if varIDs:
+                objectID, response = self._readSubscription(result)
+                if response - cmdID != 16 or objectID != objID:
+                    raise FatalTraCIError("Received answer %02x,%s for context subscription command %02x,%s." % (
+                        response, objectID, cmdID, objID))
+                if cmdID == tc.CMD_SUBSCRIBE_VEHICLE_CONTEXT:
+                    self._filterContextID = objID
 
     def _addSubscriptionFilter(self, filterType, params=None):
         if filterType in (tc.FILTER_TYPE_NONE, tc.FILTER_TYPE_NOOPPOSITE,
                           tc.FILTER_TYPE_LEAD_FOLLOW):
             # filter without parameter
             assert params is None
-            self._sendCmd(tc.CMD_ADD_SUBSCRIPTION_FILTER, None, None, "u", filterType)
+            fmt, values = "u", (filterType,)
         elif filterType in (tc.FILTER_TYPE_DOWNSTREAM_DIST, tc.FILTER_TYPE_UPSTREAM_DIST,
                             tc.FILTER_TYPE_TURN, tc.FILTER_TYPE_FIELD_OF_VISION,
                             tc.FILTER_TYPE_LATERAL_DIST):
             # filter with float parameter
-            self._sendCmd(tc.CMD_ADD_SUBSCRIPTION_FILTER, None, None, "ud", filterType, params)
+            fmt, values = "ud", (filterType, params)
         elif filterType in (tc.FILTER_TYPE_VCLASS, tc.FILTER_TYPE_VTYPE):
             # filter with list(string) parameter
-            self._sendCmd(tc.CMD_ADD_SUBSCRIPTION_FILTER, None, None, "ul", filterType, params)
+            fmt, values = "ul", (filterType, params)
         elif filterType == tc.FILTER_TYPE_LANES:
             # filter with list(byte) parameter
             # check uniqueness of given lanes in list
@@ -345,8 +349,14 @@ class Connection(StepManager):
                 lanes.add(lane)
             if len(lanes) < len(list(params)):
                 warnings.warn("Ignoring duplicate lane specification for subscription filter.")
-            self._sendCmd(tc.CMD_ADD_SUBSCRIPTION_FILTER, None, None,
-                          (len(lanes) + 2) * "u", filterType, len(lanes), *lanes)
+            fmt, values = (len(lanes) + 2) * "u", (filterType, len(lanes), *lanes)
+        else:
+            return
+        with self._lock:
+            self._sendCmd(tc.CMD_ADD_SUBSCRIPTION_FILTER, None, None, fmt, *values)
+            results = self._subscriptionMapping[tc.RESPONSE_SUBSCRIBE_VEHICLE_CONTEXT].getContext()
+            if self._filterContextID in results:
+                results[self._filterContextID] = {}
 
     def hasGUI(self):
         try:
@@ -361,9 +371,11 @@ class Connection(StepManager):
         """
         if self._traceFile:
             self._traceFile.write("traci.load(%s)\n" % repr(args))
-        self._sendCmd(tc.CMD_LOAD, None, None, "l", args)
-        for subscriptionResults in self._subscriptionMapping.values():
-            subscriptionResults.reset()
+        with self._lock:
+            self._sendCmd(tc.CMD_LOAD, None, None, "l", args)
+            for subscriptionResults in self._subscriptionMapping.values():
+                subscriptionResults.reset()
+            self._filterContextID = None
 
     def simulationStep(self, step=0.):
         """
@@ -376,14 +388,15 @@ class Connection(StepManager):
             self._traceFile.write("traci.simulationStep(%s)\n" % args)
         if type(step) is int and step >= 1000:
             warnings.warn("API change now handles step as floating point seconds", stacklevel=2)
-        result = self._sendCmd(tc.CMD_SIMSTEP, None, None, "D", step)
-        for subscriptionResults in self._subscriptionMapping.values():
-            subscriptionResults.reset()
-        numSubs = result.readInt()
-        responses = []
-        while numSubs > 0:
-            responses.append(self._readSubscription(result))
-            numSubs -= 1
+        with self._lock:
+            result = self._sendCmd(tc.CMD_SIMSTEP, None, None, "D", step)
+            for subscriptionResults in self._subscriptionMapping.values():
+                subscriptionResults.reset()
+            numSubs = result.readInt()
+            responses = []
+            while numSubs > 0:
+                responses.append(self._readSubscription(result))
+                numSubs -= 1
         self.manageStepListeners(step)
         return responses
 

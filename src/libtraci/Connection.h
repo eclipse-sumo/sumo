@@ -187,6 +187,7 @@ private:
 
     std::map<int, libsumo::SubscriptionResults> mySubscriptionResults;
     std::map<int, libsumo::ContextSubscriptionResults> myContextSubscriptionResults;
+    std::string myFilterContextID;
 
     static Connection* myActive;
     static std::map<const std::string, Connection*> myConnections;

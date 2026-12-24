@@ -343,6 +343,9 @@ TraCIAPI::processSet(int command) {
         mySocket->sendExact(myOutput);
         myInput.reset();
         check_resultState(myInput, command);
+        if (command == libsumo::CMD_ADD_SUBSCRIPTION_FILTER) {
+            vehicle.getModifiableContextSubscriptionResults(myFilterContextID).clear();
+        }
         return true;
     }
     return false;
@@ -3893,8 +3896,13 @@ TraCIAPI::TraCIScopeWrapper::subscribeContext(const std::string& objID, int doma
     myParent.send_commandSubscribeObjectContext(myContextSubscribeID, objID, beginTime, endTime, domain, range, vars);
     tcpip::Storage inMsg;
     myParent.check_resultState(inMsg, myContextSubscribeID);
-    myParent.check_commandGetResult(inMsg, myContextSubscribeID);
-    myParent.readContextSubscription(myContextSubscribeID + 0x60, inMsg);
+    if (!vars.empty()) {
+        myParent.check_commandGetResult(inMsg, myContextSubscribeID);
+        myParent.readContextSubscription(myContextSubscribeID + 0x60, inMsg);
+        if (myContextSubscribeID == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT) {
+            myParent.myFilterContextID = objID;
+        }
+    }
 }
 
 

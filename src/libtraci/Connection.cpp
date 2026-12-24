@@ -256,6 +256,9 @@ Connection::subscribe(int domID, const std::string& objID, double beginTime, dou
         const int responseID = check_commandGetResult(inMsg, domID);
         if (isContext) {
             readContextSubscription(responseID, inMsg);
+            if (domID == libsumo::CMD_SUBSCRIBE_VEHICLE_CONTEXT) {
+                myFilterContextID = objID;
+            }
         } else {
             readVariableSubscription(responseID, inMsg);
         }
@@ -345,6 +348,7 @@ Connection::addFilter(int var, tcpip::Storage* add) {
     mySocket.sendExact(myOutput);
     myInput.reset();
     check_resultState(myInput, libsumo::CMD_ADD_SUBSCRIPTION_FILTER);
+    myContextSubscriptionResults[libsumo::RESPONSE_SUBSCRIBE_VEHICLE_CONTEXT][myFilterContextID].clear();
 }
 
 
