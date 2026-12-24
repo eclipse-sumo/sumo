@@ -3697,6 +3697,12 @@ MSVehicle::checkLinkLeader(const MSLink* link, const MSLane* lane, double seen,
                 // we are not yet on the junction with this linkLeader.
                 // at least we can drive up to the previous link and stop there
                 v = MAX2(v, lastLink->myVLinkWait);
+                // Even a positive following gap may put us across the lane the leader needs.
+                if (it->blockedCrossing() && lastLink->myLink->isEntryLink() && keepClear(lastLink->myLink)
+                        && lastLink->myDistance >= getBrakeGap() && !ignoreFoe(leader)) {
+                    lastLink->mySetRequest = false;
+                    setRequest = false;
+                }
             }
             // if blocked by a leader from the same or next lane we must yield our request
             // also, if blocked by a stopped or blocked leader
