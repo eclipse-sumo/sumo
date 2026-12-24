@@ -145,6 +145,21 @@ class TransportTest(unittest.TestCase):
             con.setOrder(4)
         self.assertTrue(peer.closed)
 
+    def test_interrupted_reply_is_not_read_by_next_command(self):
+        for error in (KeyboardInterrupt, SystemExit):
+            with self.subTest(error=error.__name__):
+                process = Mock()
+                peer = ProtocolSocket([response(tc.CMD_SIMSTEP), response(tc.CMD_SETORDER)])
+                con = self.connect(peer, process=process)
+                with patch.object(peer, 'recv', side_effect=error):
+                    with self.assertRaises(error):
+                        con.setOrder(4)
+                self.assertTrue(peer.closed)
+                with self.assertRaisesRegex(traci.FatalTraCIError, 'already closed'):
+                    con.setOrder(4)
+                con.close()
+                process.wait.assert_called_once_with()
+
     def test_close_after_eof_releases_active_label(self):
         label = 'transport-recovery'
         peer = ProtocolSocket([b''])
