@@ -23,7 +23,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <string>
+#include <utility>
 #include <map>
 #include <fstream>
 #include <utils/common/UtilExceptions.h>
@@ -144,6 +146,7 @@ PCLoaderOSM::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill, PCTypeMap& tm) 
     // build all
     const bool useName = oc.getBool("osm.use-name");
     const double mergeRelationsThreshold = OptionsCont::getOptions().getFloat("osm.merge-relations");
+    std::map<long long int, std::vector<std::vector<long long int> > > additionalRings;
     // create polygons from relations
     if (mergeRelationsThreshold >= 0) {
         for (PCOSMRelation* rel : relations) {
@@ -178,9 +181,18 @@ PCLoaderOSM::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill, PCTypeMap& tm) 
             e->standalone = true;
 
             std::vector<std::vector<long long int> > snippets;
+            std::vector<std::vector<long long int> > rings;
+            // A closed outer ring is complete. Do not bridge it to another component.
+            const auto collectRing = [&]() {
+                if (snippets.back().front() == snippets.back().back()) {
+                    rings.push_back(std::move(snippets.back()));
+                    snippets.pop_back();
+                }
+            };
             for (const long long int wayID : rel->myWays) {
                 PCOSMEdge* edge = edges[wayID];
                 snippets.push_back(edge->myCurrentNodes);
+                collectRing();
             }
             double maxDist = 0.;
             bool ok = true;
@@ -190,26 +202,38 @@ PCLoaderOSM::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill, PCTypeMap& tm) 
                     ok = false;
                     break;
                 }
+                collectRing();
             }
             if (ok) {
-                e->myCurrentNodes = snippets.front();
-                edges[e->id] = e;
                 double frontBackDist = 0;
-                if (e->myCurrentNodes.front() != e->myCurrentNodes.back()) {
-                    // should be filled
-                    const Position posFront = convertNodePosition(nodes[e->myCurrentNodes.front()]);
-                    const Position posBack = convertNodePosition(nodes[e->myCurrentNodes.back()]);
+                if (!snippets.empty()) {
+                    auto& openRing = snippets.front();
+                    const Position posFront = convertNodePosition(nodes[openRing.front()]);
+                    const Position posBack = convertNodePosition(nodes[openRing.back()]);
                     frontBackDist = posFront.distanceTo2D(posBack);
                     if (frontBackDist < mergeRelationsThreshold) {
-                        e->myCurrentNodes.push_back(e->myCurrentNodes.front());
+                        openRing.push_back(openRing.front());
                         frontBackDist = 0;
                     }
+                    rings.push_back(std::move(openRing));
                 }
+                std::stable_sort(rings.begin(), rings.end(), [](const auto& lhs, const auto& rhs) {
+                    return *std::min_element(lhs.begin(), lhs.end()) < *std::min_element(rhs.begin(), rhs.end());
+                });
+                e->myCurrentNodes = std::move(rings.front());
+                edges[e->id] = e;
                 std::string frontBackMsg = "";
                 if (frontBackDist > 0) {
                     frontBackMsg = TLF(", (front-to-back dist: %)", frontBackDist);
                 }
-                WRITE_MESSAGEF(TL("Assembled polygon from relation '%' (name:%)%"), toString(rel->id), e->name, frontBackMsg);
+                if (rings.size() == 1) {
+                    additionalRings.erase(e->id);
+                    WRITE_MESSAGEF(TL("Assembled polygon from relation '%' (name:%)%"), toString(rel->id), e->name, frontBackMsg);
+                } else {
+                    WRITE_MESSAGEF(TL("Assembled % polygons from relation '%' (name:%)%"), rings.size(), toString(rel->id), e->name, frontBackMsg);
+                    rings.erase(rings.begin());
+                    additionalRings[e->id] = std::move(rings);
+                }
             } else {
                 WRITE_WARNINGF(TL("Could not import polygon from relation '%' (name:% reason: found gap of %m)."), rel->id, rel->name, maxDist)
                 delete e;
@@ -238,14 +262,26 @@ PCLoaderOSM::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill, PCTypeMap& tm) 
             continue;
         }
         // compute shape
-        PositionVector vec;
-        for (std::vector<long long int>::iterator j = e->myCurrentNodes.begin(); j != e->myCurrentNodes.end(); ++j) {
-            PCOSMNode* n = nodes.find(*j)->second;
-            Position pos(n->lon, n->lat);
-            if (!GeoConvHelper::getProcessing().x2cartesian(pos)) {
-                WRITE_WARNINGF(TL("Unable to project coordinates for polygon '%'."), e->id);
+        const auto projectShape = [&](const std::vector<long long int>& shape) {
+            PositionVector result;
+            for (const auto nodeID : shape) {
+                const PCOSMNode* n = nodes.find(nodeID)->second;
+                Position pos(n->lon, n->lat);
+                if (!GeoConvHelper::getProcessing().x2cartesian(pos)) {
+                    WRITE_WARNINGF(TL("Unable to project coordinates for polygon '%'."), e->id);
+                }
+                result.push_back_noDoublePos(pos);
             }
-            vec.push_back_noDoublePos(pos);
+            return result;
+        };
+        const PositionVector vec = projectShape(e->myCurrentNodes);
+        std::vector<PositionVector> extraShapes;
+        const auto extra = additionalRings.find(e->id);
+        if (extra != additionalRings.end()) {
+            extraShapes.reserve(extra->second.size());
+            for (const auto& ring : extra->second) {
+                extraShapes.push_back(projectShape(ring));
+            }
         }
         const bool ignorePruning = OptionsCont::getOptions().isInStringVector("prune.keep-list", toString(e->id));
         // first check whether any discarded key is matching this way
@@ -275,17 +311,17 @@ PCLoaderOSM::loadIfSet(OptionsCont& oc, PCPolyContainer& toFill, PCTypeMap& tm) 
             const std::string fullType = key + "." + value;
             if (tm.has(key + "." + value)) {
                 auto def = tm.get(isInner ? "inner" : fullType);
-                index = addPolygon(e, vec, def, fullType, index, useName, toFill, ignorePruning, withAttributes, toDiscard);
+                index = addPolygon(e, vec, extraShapes, def, fullType, index, useName, toFill, ignorePruning, withAttributes, toDiscard);
             } else if (tm.has(key)) {
                 auto def = tm.get(isInner ? "inner" : key);
-                index = addPolygon(e, vec, def, fullType, index, useName, toFill, ignorePruning, withAttributes, toDiscard);
+                index = addPolygon(e, vec, extraShapes, def, fullType, index, useName, toFill, ignorePruning, withAttributes, toDiscard);
             } else if (MyKeysToInclude.count(key) > 0) {
                 unknownPolyType = fullType;
             }
         }
         const PCTypeMap::TypeDef& def = tm.getDefault();
         if (index == 0 && !def.discard && unknownPolyType != "") {
-            addPolygon(e, vec, def, unknownPolyType, index, useName, toFill, ignorePruning, withAttributes, toDiscard);
+            addPolygon(e, vec, extraShapes, def, unknownPolyType, index, useName, toFill, ignorePruning, withAttributes, toDiscard);
         }
     }
 
@@ -360,33 +396,37 @@ PCLoaderOSM::parseHeight(const std::map<std::string, std::string>& attrs, long l
 
 
 int
-PCLoaderOSM::addPolygon(const PCOSMEdge* edge, const PositionVector& vec, const PCTypeMap::TypeDef& def, const std::string& fullType, int index, bool useName, PCPolyContainer& toFill, bool ignorePruning, bool withAttributes, const std::string& toDiscard) {
+PCLoaderOSM::addPolygon(const PCOSMEdge* edge, const PositionVector& vec, const std::vector<PositionVector>& extraShapes, const PCTypeMap::TypeDef& def, const std::string& fullType, int index, bool useName, PCPolyContainer& toFill, bool ignorePruning, bool withAttributes, const std::string& toDiscard) {
     if (def.discard) {
         return index;
     } else if (toDiscard != "") {
         WRITE_WARNINGF(TL("Discarding polygon '%' (%) because it was combined with discarded type '%'."), toString(edge->id), fullType, toDiscard);
         return index;
     } else {
-        const bool closedShape = vec.front() == vec.back();
         const std::string idSuffix = (index == 0 ? "" : "#" + toString(index));
-        const std::string id = def.prefix + (useName && edge->name != "" ? edge->name : toString(edge->id)) + idSuffix;
-        bool fill = def.allowFill == PCTypeMap::Filltype::FORCE || (def.allowFill == PCTypeMap::Filltype::FILL && closedShape);
-        SUMOPolygon* poly = new SUMOPolygon(
-            StringUtils::escapeXML(id),
-            StringUtils::escapeXML(myFullType ? fullType : def.id),
-            def.color, vec, false, fill, 1, def.layer,
-            SUMOPolygon::DEFAULT_ANGLE,
-            SUMOPolygon::DEFAULT_IMG_FILE,
-            SUMOPolygon::DEFAULT_NAME,
-            parseHeight(edge->myAttributes, edge->id));
-        if (withAttributes) {
-            poly->updateParameters(edge->myAttributes);
+        const std::string baseID = def.prefix + (useName && edge->name != "" ? edge->name : toString(edge->id));
+        const double height = parseHeight(edge->myAttributes, edge->id);
+        const auto addShape = [&](const PositionVector& shape, const std::string& partSuffix) {
+            const bool closedShape = shape.front() == shape.back();
+            const bool fill = def.allowFill == PCTypeMap::Filltype::FORCE || (def.allowFill == PCTypeMap::Filltype::FILL && closedShape);
+            SUMOPolygon* poly = new SUMOPolygon(
+                StringUtils::escapeXML(baseID + partSuffix + idSuffix),
+                StringUtils::escapeXML(myFullType ? fullType : def.id),
+                def.color, shape, false, fill, 1, def.layer,
+                SUMOPolygon::DEFAULT_ANGLE,
+                SUMOPolygon::DEFAULT_IMG_FILE,
+                SUMOPolygon::DEFAULT_NAME,
+                height);
+            if (withAttributes) {
+                poly->updateParameters(edge->myAttributes);
+            }
+            return toFill.add(poly, ignorePruning);
+        };
+        bool added = addShape(vec, "");
+        for (size_t i = 0; i < extraShapes.size(); ++i) {
+            added |= addShape(extraShapes[i], "#outer" + toString(i + 1));
         }
-        if (!toFill.add(poly, ignorePruning)) {
-            return index;
-        } else {
-            return index + 1;
-        }
+        return added ? index + 1 : index;
     }
 }
 

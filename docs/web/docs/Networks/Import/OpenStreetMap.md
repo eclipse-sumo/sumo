@@ -186,6 +186,11 @@ produces a Sumo-polygon file.
 polyconvert --net-file berlin.net.xml --osm-files berlin.osm --type-file typemap.xml -o berlin.poly.xml
 ```
 
+Set **--osm.merge-relations** to a nonnegative distance in meters to assemble
+outer rings from relation member ways. Polyconvert writes each complete outer
+ring as a separate polygon. Additional rings have IDs with `#outerN` suffixes.
+Inner members are exported as separate shapes with the configured inner type.
+
 The created polygon file *berlin.poly.xml* can then be added to a
 `sumo-gui` configuration:
 
