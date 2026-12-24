@@ -1,0 +1,5 @@
+[collate_file]
+kml:output.kml.gz
+
+[collate_script]
+kml:$SUMO_HOME/tests/unzip.py

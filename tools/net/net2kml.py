@@ -56,7 +56,7 @@ if __name__ == "__main__":
     net = sumolib.net.readNet(options.netFile, withInternal=options.internal)
     geomType = 'lane' if options.lanes else 'edge'
 
-    with open(options.outFile, 'w') as outf:
+    with sumolib.openz(os.path.join(os.curdir, options.outFile), 'w') as outf:
         outf.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         outf.write('<kml xmlns="http://www.opengis.net/kml/2.2">\n')
         outf.write('<Document>\n')
