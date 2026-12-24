@@ -1,0 +1,35 @@
+name: Cache Qhull for Matplotlib
+description: Prefetch the verified Qhull source archive used by Matplotlib 3.6.3
+runs:
+  using: composite
+  steps:
+    - shell: pwsh
+      run: |
+        $sha256 = 'b5c2d7eb833278881b952c8a52d20179eab87766b00b865000469a45c1838b7e'
+        $url = 'https://deb.debian.org/debian/pool/main/q/qhull/qhull_2020.2.orig.tar.gz'
+        $xdgCache = $env:XDG_CACHE_HOME
+        if (-not $xdgCache) {
+          $xdgCache = Join-Path $env:RUNNER_TEMP 'xdg-cache'
+        }
+        $matplotlibCache = Join-Path $xdgCache 'matplotlib'
+        $cachedArchive = Join-Path $matplotlibCache $sha256
+        $temporaryArchive = $null
+        try {
+          if (-not (Test-Path -LiteralPath $cachedArchive -PathType Leaf) -or
+              (Get-FileHash -LiteralPath $cachedArchive -Algorithm SHA256).Hash -ne $sha256) {
+            New-Item -ItemType Directory -Path $matplotlibCache -Force | Out-Null
+            $temporaryArchive = Join-Path $matplotlibCache ([System.IO.Path]::GetRandomFileName())
+            Invoke-WebRequest -Uri $url -TimeoutSec 20 -OutFile $temporaryArchive
+            if ((Get-FileHash -LiteralPath $temporaryArchive -Algorithm SHA256).Hash -ne $sha256) {
+              throw 'The Qhull source archive does not match Matplotlib 3.6.3.'
+            }
+            Move-Item -LiteralPath $temporaryArchive -Destination $cachedArchive -Force
+          }
+          "XDG_CACHE_HOME=$xdgCache" | Out-File -LiteralPath $env:GITHUB_ENV -Encoding utf8 -Append
+        } catch {
+          Write-Warning "Could not prefetch Qhull for Matplotlib. Pip will use the regular setup. $_"
+        } finally {
+          if ($temporaryArchive -and (Test-Path -LiteralPath $temporaryArchive -PathType Leaf)) {
+            Remove-Item -LiteralPath $temporaryArchive -Force
+          }
+        }

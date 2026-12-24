@@ -70,6 +70,9 @@ jobs:
     - name: "Set up MSVC Developer Command Prompt"
       uses: compnerd/gha-setup-vsdevenv@v7
 
+    - name: Preparing Matplotlib source cache
+      uses: ./.github/actions/cache-matplotlib-qhull
+
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
@@ -188,6 +191,9 @@ jobs:
         esac
         zstd.exe -q -dc "windows-${{ matrix.build_type }}-build.tar.zst" |
           /usr/bin/tar.exe --ignore-case --anchored "${netedit_exclude[@]}" -xf -
+
+    - name: Preparing Matplotlib source cache
+      uses: ./.github/actions/cache-matplotlib-qhull
 
     - name: Set up Python
       uses: actions/setup-python@v7
