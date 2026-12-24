@@ -1,0 +1,1 @@
+-r input_routes.rou.xml -d input_edgedata.xml --edgedata-attribute count -n net.net.xml -o out.rou.xml -I --write-flows number --weighted --max-flow 4

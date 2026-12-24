@@ -1,0 +1,2 @@
+Wrote 11 routes (4 distinct) achieving total count 21 (75.00%) at 4 locations. GEH<5 for 100.00%
+Warning: underflow locations: count 2, min 3.00 (('C2N',)), max 4.00 (('S2C',)), mean 3.50, Q1 3.00, median 4.00, Q3 4.00 (total 7)
