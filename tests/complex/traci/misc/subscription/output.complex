@@ -427,7 +427,9 @@ Subscribing to vehicle.VAR_EDGE_TRAVELTIME.
 Subscribing to vehicle.VAR_ALLOWED_SPEED.
 Subscribing to vehicle.VAR_ANGLE.
 Subscribing to vehicle.VAR_APPARENT_DECEL.
+Subscribing to vehicle.VAR_ARRIVALLANE.
 Subscribing to vehicle.VAR_ARRIVALPOS.
+Subscribing to vehicle.VAR_ARRIVALSPEED.
 Subscribing to vehicle.VAR_BEST_LANES.
 Subscribing to vehicle.VAR_BOARDING_DURATION.
 Subscribing to vehicle.VAR_CO2EMISSION.
@@ -1201,6 +1203,8 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
                114: 1.750652830884792,
                116: (StopData(lane=1si_0, startPos=99.8, endPos=100.0, stopFlags=3, duration=-0.001),),
                117: 250.0,
+               118: -1,
+               119: -1.0,
                120: ('', -1.0),
                122: 0.0,
                123: 9.0,

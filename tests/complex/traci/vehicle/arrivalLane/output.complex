@@ -1,0 +1,21 @@
+default -1
+current -1
+explicit 2
+first 0
+random lane valid True
+random lane stable True
+default arrival speed -1.0
+current arrival speed -1.0
+explicit arrival speed 5.5
+updated arrival speed 0.0
+arrival speed after rejected values 0.0
+current arrival speed -1.0
+updated arrival lane 1
+arrival lane after rejected values 1
+current arrival lane -1
+updated arrival position 120.0
+negative arrival offset True
+arrival position after rejected values True
+arrival lane unchanged by position update True
+lane on arrival edge before route end 2
+position on arrival edge before route end 100.0

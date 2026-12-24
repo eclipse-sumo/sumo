@@ -422,6 +422,21 @@ class VehicleDomain(VTypeDomain):
         """
         return self._getUniversal(tc.VAR_ARRIVALPOS, vehID)
 
+    def getArrivalLane(self, vehID):
+        """getArrivalLane(string) -> integer
+
+        Returns the planned lane index on the vehicle's arrival edge,
+        or -1 if no lane index is resolved.
+        """
+        return self._getUniversal(tc.VAR_ARRIVALLANE, vehID)
+
+    def getArrivalSpeed(self, vehID):
+        """getArrivalSpeed(string) -> double
+
+        Returns the configured arrival speed in m/s, or -1 for current speed.
+        """
+        return self._getUniversal(tc.VAR_ARRIVALSPEED, vehID)
+
     def getCO2Emission(self, vehID):
         """getCO2Emission(string) -> double
 
@@ -1362,6 +1377,30 @@ class VehicleDomain(VTypeDomain):
         Calling with speed=-1 hands the vehicle control back to SUMO.
         """
         self._setCmd(tc.VAR_SPEED, vehID, "d", speed)
+
+    def setArrivalPos(self, vehID, position):
+        """setArrivalPos(string, double) -> None
+
+        Sets the target position in meters on the arrival edge. A negative
+        position is measured from the end of the edge.
+        """
+        self._setCmd(tc.VAR_ARRIVALPOS, vehID, "d", position)
+
+    def setArrivalLane(self, vehID, laneIndex):
+        """setArrivalLane(string, integer) -> None
+
+        Sets the target lane index on the arrival edge. Pass -1 to use the
+        current lane at arrival.
+        """
+        self._setCmd(tc.VAR_ARRIVALLANE, vehID, "i", laneIndex)
+
+    def setArrivalSpeed(self, vehID, speed):
+        """setArrivalSpeed(string, double) -> None
+
+        Sets the target arrival speed in m/s. Pass -1 to use current speed at
+        arrival.
+        """
+        self._setCmd(tc.VAR_ARRIVALSPEED, vehID, "d", speed)
 
     def setAcceleration(self, vehID, acceleration, duration):
         """setAcceleration(string, double, double) -> None

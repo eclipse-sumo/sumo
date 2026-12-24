@@ -266,6 +266,17 @@ Vehicle::getArrivalPos(const std::string& vehID) {
     return Helper::getVehicle(vehID)->getArrivalPos();
 }
 
+int
+Vehicle::getArrivalLane(const std::string& vehID) {
+    return Helper::getVehicle(vehID)->getArrivalLane();
+}
+
+double
+Vehicle::getArrivalSpeed(const std::string& vehID) {
+    const SUMOVehicleParameter& params = Helper::getVehicle(vehID)->getParameter();
+    return params.arrivalSpeedProcedure == ArrivalSpeedDefinition::GIVEN ? params.arrivalSpeed : -1.;
+}
+
 double
 Vehicle::getLateralLanePosition(const std::string& vehID) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
@@ -2445,6 +2456,31 @@ Vehicle::setLine(const std::string& vehID, const std::string& line) {
 
 
 void
+Vehicle::setArrivalPos(const std::string& vehID, double position) {
+    if (!Helper::getVehicle(vehID)->setArrivalPosition(position)) {
+        throw TraCIException("Arrival position must be a finite offset within the arrival edge.");
+    }
+}
+
+
+void
+Vehicle::setArrivalLane(const std::string& vehID, int laneIndex) {
+    if (!Helper::getVehicle(vehID)->setArrivalLane(laneIndex)) {
+        throw TraCIException("Arrival lane must allow the vehicle on the arrival edge, or be -1 for the current lane.");
+    }
+}
+
+
+void
+Vehicle::setArrivalSpeed(const std::string& vehID, double speed) {
+    if (!std::isfinite(speed) || (speed < 0. && speed != -1.)) {
+        throw TraCIException("Arrival speed must be finite and nonnegative, or -1 for current speed.");
+    }
+    Helper::getVehicle(vehID)->setArrivalSpeed(speed);
+}
+
+
+void
 Vehicle::setVia(const std::string& vehID, const std::vector<std::string>& edgeList) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     try {
@@ -2954,6 +2990,10 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
             return wrapper->wrapDouble(objID, variable, getLanePosition(objID));
         case VAR_ARRIVALPOS:
             return wrapper->wrapDouble(objID, variable, getArrivalPos(objID));
+        case VAR_ARRIVALLANE:
+            return wrapper->wrapInt(objID, variable, getArrivalLane(objID));
+        case VAR_ARRIVALSPEED:
+            return wrapper->wrapDouble(objID, variable, getArrivalSpeed(objID));
         case VAR_LANEPOSITION_LAT:
             return wrapper->wrapDouble(objID, variable, getLateralLanePosition(objID));
         case VAR_CO2EMISSION:
