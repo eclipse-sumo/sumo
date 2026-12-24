@@ -18,6 +18,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+import locale
 import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
@@ -69,7 +70,7 @@ if __name__ == "__main__":
     if options.verbose:
         print("Reading routes ...")
 
-    f = open(options.output, "w")
+    f = sumolib.openz(options.output, "w", encoding=locale.getpreferredencoding(False))
     for route in sumolib.output.parse_fast(options.routes, "route", ["id", "edges"]):
         edges = [net.getEdge(e) for e in route.edges.split()]
         trace = generateTrace(edges, options.step, options.x_offset, options.y_offset)

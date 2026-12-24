@@ -19,6 +19,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+import locale
 import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
@@ -58,7 +59,7 @@ def readFCD(traceFile, net, geo):
 
 
 def readLines(traceFile, net, geo):
-    with open(traceFile) as traces:
+    with sumolib.openz(traceFile, encoding=locale.getpreferredencoding(False)) as traces:
         for line in traces:
             tid, traceString = line.split(":")
             trace = [tuple(map(float, pos.split(","))) for pos in traceString.split()]
@@ -118,7 +119,7 @@ if __name__ == "__main__":
             outfile = options.output
         else:
             outfile = os.path.basename(t).split('.')[0] + '.tc.xml'
-        with open(outfile, "w") as outf:
+        with sumolib.openz(outfile, "w") as outf:
             sumolib.xml.writeHeader(outf, root='routes')
             poiOut = None
             if options.poi_output is not None:
@@ -126,7 +127,7 @@ if __name__ == "__main__":
                     poi_output = options.poi_output
                 else:
                     poi_output = os.path.basename(t).split('.')[0] + '.poi.xml'
-                poiOut = open(poi_output, "w")
+                poiOut = sumolib.openz(poi_output, "w")
                 sumolib.xml.writeHeader(poiOut, root='additional')
             polyOut = None
             if options.polygon_output is not None:
@@ -134,11 +135,11 @@ if __name__ == "__main__":
                     polygon_output = options.polygon_output
                 else:
                     polygon_output = os.path.basename(t).split('.')[0] + '.poly.xml'
-                polyOut = open(polygon_output, "w")
+                polyOut = sumolib.openz(polygon_output, "w")
                 sumolib.xml.writeHeader(polyOut, root='additional')
                 colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))
             # determine file type by reading the first 10000 bytes
-            with open(t) as peek:
+            with sumolib.openz(t, encoding=locale.getpreferredencoding(False)) as peek:
                 head = peek.read(10000)
             if "<poi" in head:
                 traces = readPOI(t, net)
