@@ -881,13 +881,36 @@ if (SUMO_LIBRARIES AND WIN32)
     # copy OSG dlls
     if (HAVE_OSG)
         file(GLOB OSG_PLUGIN_DLL "${OSG_PATH}/bin/osgPlugins*/osgdb_osg.dll")
-        get_filename_component(OSG_PLUGIN_DLL_BASENAME ${OSG_PLUGIN_DLL} NAME)
-        get_filename_component(OSG_PLUGIN_DIR ${OSG_PLUGIN_DLL} DIRECTORY)
-        get_filename_component(OSG_PLUGIN_DIR ${OSG_PLUGIN_DIR} NAME)
-        set(OSG_TARGET ${TARGET_DIR}/bin/${OSG_PLUGIN_DIR}/${OSG_PLUGIN_DLL_BASENAME})
-        add_custom_command(OUTPUT ${OSG_TARGET}
-                           COMMAND ${CMAKE_COMMAND} -E copy_directory ${OSG_PATH}/bin/${OSG_PLUGIN_DIR} ${TARGET_DIR}/bin/${OSG_PLUGIN_DIR}
-                           DEPENDS ${OSG_PLUGIN_DLL})
+        get_filename_component(OSG_PLUGIN_SOURCE ${OSG_PLUGIN_DLL} DIRECTORY)
+        get_filename_component(OSG_PLUGIN_DIR ${OSG_PLUGIN_SOURCE} NAME)
+        set(OSG_PLUGIN_DESTINATION ${TARGET_DIR}/bin/${OSG_PLUGIN_DIR})
+        if (CMAKE_VERSION VERSION_LESS 3.20)
+            # Configuration-dependent OUTPUT was added in CMake 3.20.
+            set(OSG_TARGET ${OSG_PLUGIN_DESTINATION}/osgdb_osg.dll)
+            add_custom_command(OUTPUT ${OSG_TARGET}
+                               COMMAND ${CMAKE_COMMAND} -E copy_directory ${OSG_PLUGIN_SOURCE} ${OSG_PLUGIN_DESTINATION}
+                               DEPENDS ${OSG_PLUGIN_DLL})
+        else ()
+            file(GLOB OSG_PLUGIN_DLLS RELATIVE "${OSG_PLUGIN_SOURCE}" "${OSG_PLUGIN_SOURCE}/*.dll")
+            execute_process(COMMAND ${Python_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/build_config/filterDebugDLL.py ${OSG_PLUGIN_DLLS}
+                            OUTPUT_VARIABLE OSG_RELEASE_PLUGIN_DLLS RESULT_VARIABLE OSG_FILTER_STATUS)
+            if (NOT OSG_FILTER_STATUS STREQUAL "0")
+                message(FATAL_ERROR "Could not identify the release OpenSceneGraph plug-ins.")
+            endif ()
+            foreach (OSG_PLUGIN ${OSG_RELEASE_PLUGIN_DLLS})
+                list(APPEND OSG_RELEASE_PLUGIN_FILES ${OSG_PLUGIN_SOURCE}/${OSG_PLUGIN})
+            endforeach ()
+            file(GLOB_RECURSE OSG_PLUGIN_FILES LIST_DIRECTORIES false "${OSG_PLUGIN_SOURCE}/*")
+            set(OSG_TARGET ${OSG_PLUGIN_DESTINATION}/.sumo-osg-$<CONFIG>.stamp)
+            add_custom_command(OUTPUT ${OSG_TARGET}
+                               COMMAND ${CMAKE_COMMAND} -E make_directory ${OSG_PLUGIN_DESTINATION}
+                               COMMAND ${CMAKE_COMMAND} -E "$<IF:$<CONFIG:Debug>,copy_directory,copy_if_different>"
+                                       "$<IF:$<CONFIG:Debug>,.,${OSG_RELEASE_PLUGIN_DLLS}>" ${OSG_PLUGIN_DESTINATION}
+                               COMMAND ${CMAKE_COMMAND} -E touch ${OSG_TARGET}
+                               WORKING_DIRECTORY ${OSG_PLUGIN_SOURCE}
+                               DEPENDS "$<IF:$<CONFIG:Debug>,${OSG_PLUGIN_FILES},${OSG_RELEASE_PLUGIN_FILES}>"
+                               COMMAND_EXPAND_LISTS VERBATIM)
+        endif ()
     endif (HAVE_OSG)
     if (PROJ_DATA_DIR)
         # proj 7 needs to copy "share/proj" folder in SUMO_HOME/data
