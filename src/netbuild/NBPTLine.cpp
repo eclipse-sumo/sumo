@@ -89,6 +89,9 @@ NBPTLine::write(OutputDevice& device) {
     if (myNightService != "") {
         device.writeAttr("nightService", myNightService);
     }
+    if (myService != "") {
+        device.writeAttr("service", StringUtils::escapeXML(myService));
+    }
 
     if (myColor.isValid()) {
         device.writeAttr(SUMO_ATTR_COLOR, myColor);

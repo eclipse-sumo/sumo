@@ -810,7 +810,10 @@ def main(options):
             print("Warning! GTFS data did not contain any trips with stops within the given bounding box area.",
                   file=sys.stderr)
             return
-        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged)
+        netRoutingTypes = set(e.getRoutingType() for e in net.getEdges())
+        useServiceRouting = (options.rpFactor is not None
+                             and any(gtfsutils.parse_rail_routing_type(rt)[1] for rt in netRoutingTypes))
+        vehicles, geoRoutes = gtfs2fcd.groupRoutes(options, full_data_merged, useServiceRouting)
 
         if not geoRoutes:
             print("Warning! No infrastructure for the given modes %s." % options.modes, file=sys.stderr)
@@ -822,9 +825,6 @@ def main(options):
         gtfsutils.write_vtypes(options, getattr(options, "_vtypes", sorted(vehicles.keys())))
 
         routeServices = getattr(options, "_routeServices", {})
-        netRoutingTypes = set(e.getRoutingType() for e in net.getEdges())
-        useServiceRouting = (options.rpFactor is not None
-                             and any(gtfsutils.parse_rail_routing_type(rt)[1] for rt in netRoutingTypes))
         modePreferences = collections.defaultdict(dict)
         if options.rpFactor is not None:
             for mode in ['train', 'light_rail', 'subway', 'tram']:

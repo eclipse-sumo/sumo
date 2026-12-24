@@ -104,7 +104,7 @@ def dataAvailable(options):
     return False
 
 
-def groupRoutes(options, full_data_merged):
+def groupRoutes(options, full_data_merged, useServiceRouting=False):
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
@@ -178,7 +178,7 @@ def groupRoutes(options, full_data_merged):
             mode = GTFS2OSM_MODES[d.route_type]
             if mode in modes:
                 railService = (gtfsutils.infer_rail_service(d.route_type, d.route_short_name, cat_id, cat_name)
-                               if mode == 'train' else None)
+                               if useServiceRouting and mode == 'train' else None)
                 seqKey = (tuple(stopSeq), railService)
                 if seqKey not in seqs:
                     lineID = d.route_short_name.replace(" ", "_")
