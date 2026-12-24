@@ -50,7 +50,42 @@ class NBRailwayTopologyAnalyzer {
 public:
     static void analyzeTopology(NBEdgeCont& ec);
     static int repairTopology(NBEdgeCont& ec, NBPTStopCont& sc, NBPTLineCont& lc);
-    static int makeAllBidi(NBEdgeCont& ec);
+    struct ReversedLaneRange {
+        NBEdge* edge;
+        int originalStart;
+        int reverseStart;
+        int count;
+        bool added;
+
+        bool containsOriginal(int lane) const {
+            return lane >= originalStart && lane < originalStart + count;
+        }
+
+        bool containsReverse(int lane) const {
+            return lane >= reverseStart && lane < reverseStart + count;
+        }
+
+        int reverseLane(int lane) const {
+            return reverseStart + lane - originalStart;
+        }
+    };
+    struct ReversedConnection {
+        NBEdge* from;
+        NBEdge* to;
+        ReversedLaneRange fromLanes;
+        ReversedLaneRange toLanes;
+        bool mirror;
+    };
+    struct BidiTrack {
+        NBEdge* forward;
+        NBEdge* reverse;
+        int forwardLanes;
+        int reverseLanes;
+        bool addedReverse;
+    };
+    static int makeAllBidi(NBEdgeCont& ec, std::vector<BidiTrack>& tracks);
+    static std::vector<ReversedConnection> planReversedConnections(const NBEdgeCont& ec, const std::vector<BidiTrack>& tracks);
+    static void applyReversedConnections(const std::vector<ReversedConnection>& connections);
     static void setPTLinePriority(NBEdgeCont& ec, NBPTLineCont& lc, SVCPermissions vClasses);
     static void extendDirectionPriority(NBEdgeCont& ec, bool fromUniDir);
 

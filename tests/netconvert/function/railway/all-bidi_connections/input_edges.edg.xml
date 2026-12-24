@@ -1,0 +1,10 @@
+<edges>
+    <edge id="approach" from="A" to="B" allow="rail rail_urban" shape="-100,0 -55,-5 0,0" spreadType="center"/>
+    <edge id="main" from="B" to="C" allow="rail rail_urban" spreadType="center"/>
+    <edge id="branch" from="B" to="D" allow="rail rail_urban" spreadType="center"/>
+    <edge id="isolatedWest" from="F" to="G" allow="rail" spreadType="center"/>
+    <edge id="isolatedEast" from="H" to="G" allow="rail" spreadType="center"/>
+    <edge id="west" from="J" to="K" allow="rail" spreadType="center"/>
+    <edge id="northeast" from="J" to="L" allow="rail" spreadType="center"/>
+    <edge id="incoming" from="M" to="J" allow="rail" spreadType="center"/>
+</edges>

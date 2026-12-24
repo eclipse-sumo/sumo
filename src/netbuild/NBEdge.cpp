@@ -1393,6 +1393,15 @@ NBEdge::isConnectedTo(const NBEdge* e, const bool ignoreTurnaround) const {
 }
 
 
+bool
+NBEdge::hasConnectionRemoval(const NBEdge* destEdge) const {
+    return std::any_of(myConnectionsToDelete.begin(), myConnectionsToDelete.end(),
+                       [destEdge](const Connection& connection) {
+        return connection.toEdge == destEdge && connection.fromLane < 0 && connection.toLane < 0;
+    });
+}
+
+
 const EdgeVector*
 NBEdge::getConnectedSorted() {
     // check whether connections exist and if not, use edges from the node
@@ -3869,7 +3878,11 @@ NBEdge::moveOutgoingConnectionsFrom(NBEdge* e, int laneOff) {
     for (int i = 0; i < lanes; i++) {
         for (const NBEdge::Connection& el : e->getConnectionsFromLane(i)) {
             assert(el.tlID == "");
-            addLane2LaneConnection(i + laneOff, el.toEdge, el.toLane, Lane2LaneInfoType::COMPUTED);
+            addLane2LaneConnection(i + laneOff, el.toEdge, el.toLane, Lane2LaneInfoType::COMPUTED,
+                                  false, false, KEEPCLEAR_UNSPECIFIED, UNSPECIFIED_CONTPOS,
+                                  UNSPECIFIED_VISIBILITY_DISTANCE, UNSPECIFIED_SPEED, UNSPECIFIED_FRICTION,
+                                  myDefaultConnectionLength, PositionVector::EMPTY,
+                                  UNSPECIFIED_CONNECTION_UNCONTROLLED, el.permissions);
         }
     }
 }

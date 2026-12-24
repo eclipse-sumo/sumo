@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T22:31:27.355860+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+        <node-files value="input_nodes2.nod.xml"/>
+    </input>
+
+    <output>
+        <write-metadata value="false"/>
+        <output-file value="net.netconvert"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.all-bidi value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,2.00" convBoundary="0.00,0.00,200.00,222.00" origBoundary="-100.00,-2.00,100.00,220.00" projParameter="!"/>
+
+    <edge id="-approachTail" from="C" to="W" priority="-1" spreadType="center" shape="100.00,2.00 50.00,0.00 0.00,2.00" bidi="approachHead">
+        <lane id="-approachTail_0" index="0" allow="rail rail_electric" speed="13.89" length="100.08" shape="98.38,1.94 50.00,0.00 -0.00,2.00"/>
+    </edge>
+    <edge id="-branchTail" from="N" to="C" priority="-1" spreadType="center" shape="200.00,22.00 150.00,12.00 100.00,2.00" bidi="branchHead">
+        <lane id="-branchTail_0" index="0" allow="rail rail_electric" speed="13.89" length="101.98" shape="200.00,22.00 150.00,12.00 117.32,5.46"/>
+    </edge>
+    <edge id="-japproach" from="joined" to="JW" priority="-1" spreadType="center" shape="100.00,202.00 0.00,202.00" bidi="japproach">
+        <lane id="-japproach_0" index="0" allow="rail rail_electric" speed="13.89" length="102.50" shape="100.00,202.00 0.00,202.00"/>
+    </edge>
+    <edge id="-jbranch" from="JN" to="joined" priority="-1" spreadType="center" shape="200.00,222.00 105.00,202.00" bidi="jbranch">
+        <lane id="-jbranch_0" index="0" allow="rail rail_electric" speed="13.89" length="99.54" shape="200.00,222.00 121.50,205.47"/>
+    </edge>
+    <edge id="-jmain" from="JE" to="joined" priority="-1" spreadType="center" shape="200.00,202.00 105.00,202.00" bidi="jmain">
+        <lane id="-jmain_0" index="0" allow="rail rail_electric" speed="13.89" length="97.50" shape="200.00,202.00 121.87,202.00"/>
+    </edge>
+    <edge id="-main" from="E" to="C" priority="-1" spreadType="center" bidi="main">
+        <lane id="-main_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="200.00,2.00 117.66,2.00"/>
+    </edge>
+    <edge id="approachHead" from="W" to="C" priority="-1" spreadType="center" shape="0.00,2.00 50.00,0.00 100.00,2.00" bidi="-approachTail">
+        <lane id="approachHead_0" index="0" allow="rail rail_electric" speed="13.89" length="100.08" shape="-0.00,2.00 50.00,0.00 98.38,1.94"/>
+    </edge>
+    <edge id="branchHead" from="C" to="N" priority="-1" spreadType="center" shape="100.00,2.00 150.00,12.00 200.00,22.00" bidi="-branchTail">
+        <lane id="branchHead_0" index="0" allow="rail rail_electric" speed="13.89" length="101.98" shape="117.32,5.46 150.00,12.00 200.00,22.00"/>
+    </edge>
+    <edge id="japproach" from="JW" to="joined" priority="-1" spreadType="center" shape="0.00,202.00 100.00,202.00" bidi="-japproach">
+        <lane id="japproach_0" index="0" allow="rail rail_electric" speed="13.89" length="102.50" shape="0.00,202.00 100.00,202.00"/>
+    </edge>
+    <edge id="jbranch" from="joined" to="JN" priority="-1" spreadType="center" shape="105.00,202.00 200.00,222.00" bidi="-jbranch">
+        <lane id="jbranch_0" index="0" allow="rail rail_electric" speed="13.89" length="99.54" shape="121.50,205.47 200.00,222.00"/>
+    </edge>
+    <edge id="jmain" from="joined" to="JE" priority="-1" spreadType="center" shape="105.00,202.00 200.00,202.00" bidi="-jmain">
+        <lane id="jmain_0" index="0" allow="rail rail_electric" speed="13.89" length="97.50" shape="121.87,202.00 200.00,202.00"/>
+    </edge>
+    <edge id="main" from="C" to="E" priority="-1" spreadType="center" bidi="-main">
+        <lane id="main_0" index="0" allow="rail rail_electric" speed="13.89" length="100.00" shape="117.66,2.00 200.00,2.00"/>
+    </edge>
+
+    <junction id="C" type="priority" x="100.00" y="2.00" incLanes="-branchTail_0 -main_0 approachHead_0" intLanes="" shape="117.00,7.03 117.63,3.89 117.66,3.60 117.66,0.40 98.44,0.34 98.31,3.53 102.35,3.80 105.31,4.20 107.72,4.73 110.12,5.38 113.04,6.15">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="E" type="dead_end" x="200.00" y="2.00" incLanes="main_0" intLanes="" shape="200.00,0.40 200.00,3.60 200.00,0.40 200.00,3.60"/>
+    <junction id="JE" type="dead_end" x="200.00" y="202.00" incLanes="jmain_0" intLanes="" shape="200.00,200.40 200.00,203.60 200.00,200.40 200.00,203.60"/>
+    <junction id="JN" type="dead_end" x="200.00" y="222.00" incLanes="jbranch_0" intLanes="" shape="200.33,220.43 199.67,223.57 200.33,220.43 199.67,223.57"/>
+    <junction id="JW" type="dead_end" x="0.00" y="202.00" incLanes="-japproach_0" intLanes="" shape="0.00,203.60 0.00,200.40 0.00,203.60 0.00,200.40"/>
+    <junction id="N" type="dead_end" x="200.00" y="22.00" incLanes="branchHead_0" intLanes="" shape="200.31,20.43 199.69,23.57 200.31,20.43 199.69,23.57"/>
+    <junction id="W" type="dead_end" x="0.00" y="2.00" incLanes="-approachTail_0" intLanes="" shape="0.06,3.60 -0.06,0.40 0.06,3.60 -0.06,0.40"/>
+    <junction id="joined" type="priority" x="102.50" y="202.00" incLanes="-jbranch_0 -jmain_0 japproach_0" intLanes="" shape="121.18,207.04 121.83,203.91 121.87,203.60 121.87,200.40 100.00,200.40 100.00,203.60 104.56,203.70 107.92,204.00 110.67,204.49 113.40,205.17 116.71,206.02">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+
+    <connection from="-jmain" to="-japproach" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-main" to="-approachTail" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="approachHead" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="japproach" to="jmain" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

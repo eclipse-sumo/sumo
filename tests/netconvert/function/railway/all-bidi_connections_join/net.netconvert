@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-18T18:30:15.581298+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.netconvert"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+        <edges.join value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.all-bidi value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,25.00" convBoundary="0.00,0.00,200.00,55.00" origBoundary="-100.00,-25.00,100.00,30.00" projParameter="!"/>
+
+    <edge id="-a+-b" from="C" to="W" priority="-1" spreadType="center" bidi="b+a">
+        <lane id="-a+-b_0" index="0" allow="rail rail_electric" speed="13.89" length="119.56" shape="108.70,29.80 0.00,29.80"/>
+        <lane id="-a+-b_1" index="1" allow="rail rail_electric" speed="13.89" length="119.56" shape="108.70,26.60 0.00,26.60"/>
+        <lane id="-a+-b_2" index="2" allow="rail rail_electric" speed="13.89" length="119.56" shape="108.70,23.40 0.00,23.40"/>
+        <lane id="-a+-b_3" index="3" allow="rail rail_electric" speed="13.89" length="119.56" shape="108.70,20.20 0.00,20.20"/>
+    </edge>
+    <edge id="-branch" from="S" to="C" priority="-1" spreadType="center" bidi="branch">
+        <lane id="-branch_0" index="0" allow="rail rail_electric" speed="13.89" length="85.78" shape="200.39,1.55 127.06,19.88"/>
+        <lane id="-branch_1" index="1" allow="rail rail_electric" speed="13.89" length="85.78" shape="199.61,-1.55 126.28,16.78"/>
+    </edge>
+    <edge id="-main" from="E" to="C" priority="-1" spreadType="center" bidi="main">
+        <lane id="-main_0" index="0" allow="rail rail_electric" speed="13.89" length="80.49" shape="200.00,26.60 127.49,26.60"/>
+        <lane id="-main_1" index="1" allow="rail rail_electric" speed="13.89" length="80.49" shape="200.00,23.40 127.49,23.40"/>
+    </edge>
+    <edge id="-north" from="N" to="C" priority="-1" spreadType="center" bidi="north">
+        <lane id="-north_0" index="0" allow="rail rail_electric" speed="13.89" length="87.79" shape="199.54,56.53 121.86,33.23"/>
+        <lane id="-north_1" index="1" allow="rail rail_electric" speed="13.89" length="87.79" shape="200.46,53.47 122.78,30.16"/>
+    </edge>
+    <edge id="b+a" from="W" to="C" priority="-1" spreadType="center" bidi="-a+-b">
+        <lane id="b+a_0" index="0" allow="rail rail_electric" speed="13.89" length="119.56" shape="0.00,20.20 108.70,20.20"/>
+        <lane id="b+a_1" index="1" allow="rail rail_electric" speed="13.89" length="119.56" shape="0.00,23.40 108.70,23.40"/>
+        <lane id="b+a_2" index="2" allow="rail rail_electric" speed="13.89" length="119.56" shape="0.00,26.60 108.70,26.60"/>
+        <lane id="b+a_3" index="3" allow="rail rail_electric" speed="13.89" length="119.56" shape="0.00,29.80 108.70,29.80"/>
+    </edge>
+    <edge id="branch" from="C" to="S" priority="-1" spreadType="center" bidi="-branch">
+        <lane id="branch_0" index="0" allow="rail rail_electric" speed="13.89" length="85.78" shape="126.28,16.78 199.61,-1.55"/>
+        <lane id="branch_1" index="1" allow="rail rail_electric" speed="13.89" length="85.78" shape="127.06,19.88 200.39,1.55"/>
+    </edge>
+    <edge id="main" from="C" to="E" priority="-1" spreadType="center" bidi="-main">
+        <lane id="main_0" index="0" allow="rail rail_electric" speed="13.89" length="80.49" shape="127.49,23.40 200.00,23.40"/>
+        <lane id="main_1" index="1" allow="rail rail_electric" speed="13.89" length="80.49" shape="127.49,26.60 200.00,26.60"/>
+    </edge>
+    <edge id="north" from="C" to="N" priority="-1" spreadType="center" bidi="-north">
+        <lane id="north_0" index="0" allow="rail rail_electric" speed="13.89" length="87.79" shape="122.78,30.16 200.46,53.47"/>
+        <lane id="north_1" index="1" allow="rail rail_electric" speed="13.89" length="87.79" shape="121.86,33.23 199.54,56.53"/>
+    </edge>
+
+    <junction id="C" type="priority" x="100.00" y="25.00" incLanes="-north_0 -north_1 -main_0 -main_1 -branch_0 -branch_1 b+a_0 b+a_1 b+a_2 b+a_3" intLanes="" shape="121.40,34.76 123.24,28.63 123.07,28.39 123.58,28.31 124.49,28.25 125.79,28.21 127.49,28.20 127.49,21.80 127.45,21.44 125.90,15.23 122.28,16.22 119.61,17.05 117.40,17.71 115.16,18.20 112.42,18.50 108.70,18.60 108.70,31.40 111.48,31.52 113.51,31.85 115.15,32.37 116.77,33.05 118.73,33.86">
+        <request index="0" response="00000000" foes="00000000"/>
+        <request index="1" response="00000000" foes="00000000"/>
+        <request index="2" response="00000000" foes="11000000"/>
+        <request index="3" response="00000000" foes="11000000"/>
+        <request index="4" response="00000000" foes="00000000"/>
+        <request index="5" response="00000000" foes="00000000"/>
+        <request index="6" response="00001100" foes="00001100"/>
+        <request index="7" response="00001100" foes="00001100"/>
+    </junction>
+    <junction id="E" type="dead_end" x="200.00" y="25.00" incLanes="main_0 main_1" intLanes="" shape="200.00,21.80 200.00,28.20 200.00,21.80 200.00,28.20"/>
+    <junction id="N" type="dead_end" x="200.00" y="55.00" incLanes="north_0 north_1" intLanes="" shape="200.92,51.93 199.08,58.07 200.92,51.93 199.08,58.07"/>
+    <junction id="S" type="dead_end" x="200.00" y="0.00" incLanes="branch_0 branch_1" intLanes="" shape="199.22,-3.10 200.78,3.10 199.22,-3.10 200.78,3.10"/>
+    <junction id="W" type="dead_end" x="0.00" y="25.00" incLanes="-a+-b_0 -a+-b_1 -a+-b_2 -a+-b_3" intLanes="" shape="0.00,31.40 0.00,18.60 0.00,31.40 0.00,18.60"/>
+
+    <connection from="-main" to="-a+-b" fromLane="0" toLane="2" allow="rail" dir="s" state="M"/>
+    <connection from="-main" to="-a+-b" fromLane="1" toLane="3" allow="rail_electric" dir="s" state="M"/>
+    <connection from="-north" to="-a+-b" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-north" to="-a+-b" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="b+a" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="b+a" to="main" fromLane="1" toLane="1" allow="rail_electric" dir="s" state="M"/>
+    <connection from="b+a" to="north" fromLane="2" toLane="0" dir="L" state="M"/>
+    <connection from="b+a" to="north" fromLane="3" toLane="1" dir="L" state="M"/>
+
+</net>

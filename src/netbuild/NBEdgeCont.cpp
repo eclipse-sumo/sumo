@@ -173,6 +173,8 @@ NBEdgeCont::clear() {
         delete e;
     }
     myEdgeCemetery.clear();
+    myAppendedEdges.clear();
+    myJoinedEdges.clear();
 }
 
 
@@ -431,6 +433,16 @@ NBEdgeCont::extract(NBDistrictCont& dc, NBEdge* edge, bool remember) {
     edge->myFrom->removeEdge(edge);
     edge->myTo->removeEdge(edge);
     dc.removeFromSinksAndSources(edge);
+}
+
+
+void
+NBEdgeCont::extractAppendedEdge(NBDistrictCont& dc, NBEdge* continuation, NBEdge* begin) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (oc.exists("railway.topology.all-bidi") && oc.getBool("railway.topology.all-bidi")) {
+        myAppendedEdges[continuation] = begin;
+    }
+    extract(dc, continuation, true);
 }
 
 
@@ -790,6 +802,32 @@ NBEdgeCont::getAllNames() const {
 }
 
 
+NBEdgeCont::EdgeEndpoint
+NBEdgeCont::resolveEdgeEndpoint(NBEdge* edge, bool incoming) const {
+    int laneOffset = 0;
+    while (edge != nullptr) {
+        const auto appended = myAppendedEdges.find(edge);
+        if (appended != myAppendedEdges.end()) {
+            // Appending removes the start node of the continuation.
+            edge = incoming ? appended->second : nullptr;
+            continue;
+        }
+        const auto joined = myJoinedEdges.find(edge);
+        if (joined != myJoinedEdges.end()) {
+            edge = joined->second.edge;
+            laneOffset += joined->second.laneOffset;
+            continue;
+        }
+        const auto* split = getSplit(edge);
+        if (split == nullptr) {
+            break;
+        }
+        edge = incoming ? split->second : split->first;
+    }
+    return {edge, laneOffset};
+}
+
+
 NBEdge*
 NBEdgeCont::getSplitBase(const std::string& edgeID) const {
     NBEdge* longest = nullptr;
@@ -1065,8 +1103,13 @@ NBEdgeCont::joinSameNodeConnectingEdges(NBDistrictCont& dc,
             }
         }
         //  copy outgoing connections to the new edge
+        const OptionsCont& oc = OptionsCont::getOptions();
+        const bool preserveBidiLanes = oc.exists("railway.topology.all-bidi") && oc.getBool("railway.topology.all-bidi");
         int currLane = 0;
         for (i = edges.begin(); i != edges.end(); i++) {
+            if (preserveBidiLanes) {
+                myJoinedEdges[*i] = {newEdge, currLane};
+            }
             newEdge->moveOutgoingConnectionsFrom(*i, currLane);
             currLane += (*i)->getNumLanes();
         }

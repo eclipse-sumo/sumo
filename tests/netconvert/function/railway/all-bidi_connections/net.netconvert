@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17T22:19:39.773304+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <write-metadata value="false"/>
+        <output-file value="net.netconvert"/>
+    </output>
+
+    <processing>
+        <geometry.split value="true"/>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <railway>
+        <railway.topology.all-bidi value="true"/>
+    </railway>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,5.00" convBoundary="0.00,0.00,300.00,505.00" origBoundary="-100.00,-5.00,200.00,500.00" projParameter="!"/>
+
+    <edge id="-approach" from="B" to="-approach.55" priority="-1" spreadType="center">
+        <lane id="-approach_0" index="0" allow="rail_urban rail" speed="13.89" length="55.23" shape="98.42,4.86 45.16,0.01"/>
+    </edge>
+    <edge id="-approach.55" from="-approach.55" to="A" priority="-1" spreadType="center">
+        <lane id="-approach.55_0" index="0" allow="rail_urban rail" speed="13.89" length="45.28" shape="44.84,0.02 0.00,5.00"/>
+    </edge>
+    <edge id="-branch" from="D" to="B" priority="-1" spreadType="center" bidi="branch">
+        <lane id="-branch_0" index="0" allow="rail_urban rail" speed="13.89" length="101.98" shape="200.00,25.00 117.32,8.46"/>
+    </edge>
+    <edge id="-incoming" from="J" to="M" priority="-1" spreadType="center" bidi="incoming">
+        <lane id="-incoming_0" index="0" allow="rail" speed="13.89" length="101.12" shape="102.97,404.55 200.00,390.00"/>
+    </edge>
+    <edge id="-isolatedEast" from="G" to="H" priority="-1" spreadType="center" bidi="isolatedEast">
+        <lane id="-isolatedEast_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,205.00 300.00,205.00"/>
+    </edge>
+    <edge id="-isolatedWest" from="G" to="F" priority="-1" spreadType="center" bidi="isolatedWest">
+        <lane id="-isolatedWest_0" index="0" allow="rail" speed="13.89" length="100.00" shape="200.00,205.00 100.00,205.00"/>
+    </edge>
+    <edge id="-main" from="C" to="B" priority="-1" spreadType="center" bidi="main">
+        <lane id="-main_0" index="0" allow="rail_urban rail" speed="13.89" length="100.00" shape="200.00,5.00 117.66,5.00"/>
+    </edge>
+    <edge id="-northeast" from="L" to="J" priority="-1" spreadType="center" bidi="northeast">
+        <lane id="-northeast_0" index="0" allow="rail" speed="13.89" length="100.40" shape="109.00,505.00 100.27,408.00"/>
+    </edge>
+    <edge id="-west" from="K" to="J" priority="-1" spreadType="center" bidi="west">
+        <lane id="-west_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,405.00 97.04,405.00"/>
+    </edge>
+    <edge id="approach" from="A" to="approach.45" priority="-1" spreadType="center">
+        <lane id="approach_0" index="0" allow="rail_urban rail" speed="13.89" length="45.28" shape="0.00,5.00 44.84,0.02"/>
+    </edge>
+    <edge id="approach.45" from="approach.45" to="B" priority="-1" spreadType="center">
+        <lane id="approach.45_0" index="0" allow="rail_urban rail" speed="13.89" length="55.23" shape="45.16,0.01 98.42,4.86"/>
+    </edge>
+    <edge id="branch" from="B" to="D" priority="-1" spreadType="center" bidi="-branch">
+        <lane id="branch_0" index="0" allow="rail_urban rail" speed="13.89" length="101.98" shape="117.32,8.46 200.00,25.00"/>
+    </edge>
+    <edge id="incoming" from="M" to="J" priority="-1" spreadType="center" bidi="-incoming">
+        <lane id="incoming_0" index="0" allow="rail" speed="13.89" length="101.12" shape="200.00,390.00 102.97,404.55"/>
+    </edge>
+    <edge id="isolatedEast" from="H" to="G" priority="-1" spreadType="center" bidi="-isolatedEast">
+        <lane id="isolatedEast_0" index="0" allow="rail" speed="13.89" length="100.00" shape="300.00,205.00 200.00,205.00"/>
+    </edge>
+    <edge id="isolatedWest" from="F" to="G" priority="-1" spreadType="center" bidi="-isolatedWest">
+        <lane id="isolatedWest_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,205.00 200.00,205.00"/>
+    </edge>
+    <edge id="main" from="B" to="C" priority="-1" spreadType="center" bidi="-main">
+        <lane id="main_0" index="0" allow="rail_urban rail" speed="13.89" length="100.00" shape="117.66,5.00 200.00,5.00"/>
+    </edge>
+    <edge id="northeast" from="J" to="L" priority="-1" spreadType="center" bidi="-northeast">
+        <lane id="northeast_0" index="0" allow="rail" speed="13.89" length="100.40" shape="100.27,408.00 109.00,505.00"/>
+    </edge>
+    <edge id="west" from="J" to="K" priority="-1" spreadType="center" bidi="-west">
+        <lane id="west_0" index="0" allow="rail" speed="13.89" length="100.00" shape="97.04,405.00 0.00,405.00"/>
+    </edge>
+
+    <junction id="-approach.55" type="priority" x="45.00" y="0.00" incLanes="-approach_0" intLanes="" shape="45.02,1.61 45.31,-1.58 45.07,-1.60 44.98,-1.60 44.90,-1.60 44.80,-1.59 44.66,-1.57">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="A" type="dead_end" x="0.00" y="5.00" incLanes="-approach.55_0" intLanes="" shape="0.18,6.59 -0.18,3.41 0.18,6.59 -0.18,3.41"/>
+    <junction id="B" type="priority" x="100.00" y="5.00" incLanes="-branch_0 -main_0 approach.45_0" intLanes="" shape="117.00,10.03 117.63,6.89 117.66,6.60 117.66,3.40 113.59,3.45 110.58,3.56 108.10,3.66 105.62,3.68 102.62,3.57 98.57,3.26 98.28,6.45 102.31,6.89 105.27,7.35 107.69,7.86 110.10,8.46 113.03,9.18">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="C" type="dead_end" x="200.00" y="5.00" incLanes="main_0" intLanes="" shape="200.00,3.40 200.00,6.60 200.00,3.40 200.00,6.60"/>
+    <junction id="D" type="dead_end" x="200.00" y="25.00" incLanes="branch_0" intLanes="" shape="200.31,23.43 199.69,26.57 200.31,23.43 199.69,26.57"/>
+    <junction id="F" type="dead_end" x="100.00" y="205.00" incLanes="-isolatedWest_0" intLanes="" shape="100.00,206.60 100.00,203.40 100.00,206.60 100.00,203.40"/>
+    <junction id="G" type="priority" x="200.00" y="205.00" incLanes="isolatedEast_0 isolatedWest_0" intLanes="" shape="200.00,206.60 200.00,203.40 200.00,206.60">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="H" type="dead_end" x="300.00" y="205.00" incLanes="-isolatedEast_0" intLanes="" shape="300.00,203.40 300.00,206.60 300.00,203.40 300.00,206.60"/>
+    <junction id="J" type="priority" x="100.00" y="405.00" incLanes="-northeast_0 incoming_0 -west_0" intLanes="" shape="98.68,408.14 101.86,407.85 101.95,407.00 102.13,406.68 102.40,406.43 102.76,406.25 103.21,406.14 102.74,402.97 100.64,403.27 99.90,403.34 99.16,403.38 98.26,403.40 97.04,403.40 97.04,406.60 97.89,406.77 98.20,406.98 98.43,407.28 98.59,407.67">
+        <request index="0" response="0010" foes="0010"/>
+        <request index="1" response="0000" foes="1001"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0010" foes="0010"/>
+    </junction>
+    <junction id="K" type="dead_end" x="0.00" y="405.00" incLanes="west_0" intLanes="" shape="0.00,406.60 0.00,403.40 0.00,406.60 0.00,403.40"/>
+    <junction id="L" type="dead_end" x="109.00" y="505.00" incLanes="northeast_0" intLanes="" shape="110.59,504.86 107.41,505.14 110.59,504.86 107.41,505.14"/>
+    <junction id="M" type="dead_end" x="200.00" y="390.00" incLanes="-incoming_0" intLanes="" shape="199.76,388.42 200.24,391.58 199.76,388.42 200.24,391.58"/>
+    <junction id="approach.45" type="priority" x="45.00" y="0.00" incLanes="approach_0" intLanes="" shape="45.02,1.61 45.31,-1.58 45.07,-1.60 44.98,-1.60 44.90,-1.60 44.80,-1.59 44.66,-1.57">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="-approach" to="-approach.55" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-main" to="-approach" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="-northeast" to="west" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="-west" to="-incoming" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-west" to="northeast" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="approach" to="approach.45" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="approach.45" to="main" fromLane="0" toLane="0" allow="rail" dir="s" state="M"/>
+    <connection from="incoming" to="west" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="isolatedEast" to="-isolatedWest" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="isolatedWest" to="-isolatedEast" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

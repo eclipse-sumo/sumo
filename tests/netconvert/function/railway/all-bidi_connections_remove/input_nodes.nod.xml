@@ -1,0 +1,13 @@
+<nodes>
+    <node id="C" x="0" y="0"/>
+    <node id="W" x="-100" y="0"/>
+    <node id="Wmid" x="-50" y="-2"/>
+    <node id="E" x="100" y="0"/>
+    <node id="Nmid" x="50" y="10"/>
+    <node id="N" x="100" y="20"/>
+    <node id="JW" x="-100" y="200"/>
+    <node id="JC1" x="0" y="200"/>
+    <node id="JC2" x="5" y="200"/>
+    <node id="JE" x="100" y="200"/>
+    <node id="JN" x="100" y="220"/>
+</nodes>

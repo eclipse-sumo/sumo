@@ -166,6 +166,9 @@ public:
      */
     void extract(NBDistrictCont& dc, NBEdge* edge, bool remember = false);
 
+    /// @brief Records and extracts the continuation appended to another edge.
+    void extractAppendedEdge(NBDistrictCont& dc, NBEdge* continuation, NBEdge* begin);
+
     /** @brief Returns the pointer to the begin of the stored edges
      * @return The iterator to the beginning of stored edges
      */
@@ -314,6 +317,14 @@ public:
         }
         return &split->second;
     }
+
+    struct EdgeEndpoint {
+        NBEdge* edge;
+        int laneOffset;
+    };
+
+    /// @brief Resolves an endpoint and lane offset after geometry changes and edge joins.
+    EdgeEndpoint resolveEdgeEndpoint(NBEdge* edge, bool incoming) const;
 
     NBEdge* getSplitBase(const std::string& edgeID) const;
 
@@ -763,6 +774,10 @@ private:
 
     /// @brief the number of splits of edges during the building
     std::map<const NBEdge*, std::pair<NBEdge*, NBEdge*> > myEdgesSplit;
+    /// @brief Maps an appended continuation to the edge retaining its end node.
+    std::map<const NBEdge*, NBEdge*> myAppendedEdges;
+    /// @brief Maps a joined edge to its replacement and the first lane it occupies.
+    std::map<const NBEdge*, EdgeEndpoint> myJoinedEdges;
     /// @brief the edges that were created as result of splitting
     std::set<const NBEdge*> myWasSplit;
 

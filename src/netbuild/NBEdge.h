@@ -1052,6 +1052,9 @@ public:
      */
     bool isConnectedTo(const NBEdge* e, const bool ignoreTurnaround = false) const;
 
+    /// @brief Whether the movement to a destination is scheduled for removal on every lane.
+    bool hasConnectionRemoval(const NBEdge* destEdge) const;
+
     /** @brief Returns the connections
      * @return This edge's connections to following edges
      */

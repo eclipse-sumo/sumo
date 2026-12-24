@@ -529,7 +529,7 @@ NBNodeCont::removeUnwishedNodes(NBDistrictCont& dc, NBEdgeCont& ec,
             }
             sc.replaceEdge(continuation->getID(), { begin });
             lc.replaceEdge(continuation->getID(), { begin });
-            ec.extract(dc, continuation, true);
+            ec.extractAppendedEdge(dc, continuation, begin);
             if (outputRemoved) {
                 begin->updateRemovedNodes(current->getID());
             }

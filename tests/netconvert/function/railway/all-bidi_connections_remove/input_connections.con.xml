@@ -1,0 +1,7 @@
+<connections>
+    <connection from="approachHead" to="approachTail" fromLane="0" toLane="0"/>
+    <connection from="approachTail" to="main" fromLane="0" toLane="0" allow="rail"/>
+    <connection from="branchHead" to="branchTail" fromLane="0" toLane="0"/>
+    <connection from="japproach" to="jconnector" fromLane="0" toLane="0"/>
+    <connection from="jconnector" to="jmain" fromLane="0" toLane="0"/>
+</connections>

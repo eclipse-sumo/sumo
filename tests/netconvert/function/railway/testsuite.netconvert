@@ -9,6 +9,11 @@ all-bidi
 # preserve connectivity (onl add reverse connections)
 all-bidi_crossing
 
+# preserve the loaded route through a branch and add reverse connections
+all-bidi_connections
+all-bidi_connections_remove
+all-bidi_connections_join
+
 # make all tracks listed in file usable in both directions
 all-bidi.input-file
 
