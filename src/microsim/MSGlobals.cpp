@@ -99,6 +99,7 @@ double MSGlobals::gTLSYellowMinDecel;
 bool MSGlobals::gLefthand(false);
 
 double MSGlobals::gWeightsSeparateTurns(0);
+bool MSGlobals::gWeightsDefaultEffortTravelTime(false);
 
 SUMOTime MSGlobals::gStartupWaitThreshold(0);
 

@@ -131,6 +131,9 @@ Processing Options:
                                        boundaries
   --weights.expand                    Expand the end of the last loaded weight
                                        interval to infinity
+  --weights.default-effort-traveltime  Use traveltime as default effort for
+                                       edges without loaded effort (except
+                                       connectors)
   --weights.minor-penalty FLOAT       Apply the given time penalty when
                                        computing routing costs for minor-link
                                        internal lanes

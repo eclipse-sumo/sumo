@@ -509,9 +509,17 @@ public:
 
     static double getNoiseEffort(const ROEdge* const edge, const ROVehicle* const veh, double time);
 
-    static double getStoredEffort(const ROEdge* const edge, const ROVehicle* const /*veh*/, double time) {
+    static double getStoredEffort(const ROEdge* const edge, const ROVehicle* const veh, double time) {
         double ret = 0;
-        edge->getStoredEffort(time, ret);
+        if (!edge->getStoredEffort(time, ret)) {
+            if (edge->isTazConnector()) {
+                return 0;
+            }
+            if (myDefaultEffortTravelTime) {
+                return veh != nullptr ? getTravelTimeStatic(edge, veh, time) : edge->getTravelTime(veh, time);
+            }
+            return edge->isInternal() ? 0 : NUMERICAL_EPS;
+        }
         return ret;
     }
     //@}
@@ -524,8 +532,9 @@ public:
     /** @brief Returns all ROEdges */
     static const ROEdgeVector& getAllEdges();
 
-    static void setGlobalOptions(const bool interpolate) {
+    static void setGlobalOptions(const bool interpolate, const bool defaultEffortTravelTime = false) {
         myInterpolate = interpolate;
+        myDefaultEffortTravelTime = defaultEffortTravelTime;
     }
 
     static void disableTimelineWarning() {
@@ -657,6 +666,9 @@ protected:
 
     /// @brief Information whether to interpolate at interval boundaries
     static bool myInterpolate;
+
+    /// @brief Information whether edges without stored effort default to traveltime (except connectors)
+    static bool myDefaultEffortTravelTime;
 
     /// @brief Information whether the edge has reported missing weights
     static bool myHaveEWarned;

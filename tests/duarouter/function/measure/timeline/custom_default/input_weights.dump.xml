@@ -1,0 +1,5 @@
+<meandata>
+    <interval begin="0" end="400" id="custom">
+        <edge id="beg" custom="1.0"/>
+    </interval>
+</meandata>

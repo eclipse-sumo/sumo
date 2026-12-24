@@ -182,6 +182,9 @@ public:
     /// @brief Whether turning specific weights are estimated (and how much)
     static double gWeightsSeparateTurns;
 
+    /// @brief Whether edges without stored effort default to traveltime (except connectors)
+    static bool gWeightsDefaultEffortTravelTime;
+
     /// @brief The minimum waiting time before applying startupDelay
     static SUMOTime gStartupWaitThreshold;
 
