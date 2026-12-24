@@ -83,19 +83,63 @@ MELoop::simulate(SUMOTime tMax) {
         if (e.time > tMax) {
             return;
         }
-        myLeaderCars.pop();
         while (!myInvalidatedLeaderCars.empty() && e.time > myInvalidatedLeaderCars.top().time) {
             myInvalidatedLeaderCars.pop();
         }
         if (!myInvalidatedLeaderCars.empty()) {
             if (wasInvalidated(e)) {
+                myLeaderCars.pop();
                 continue;
             }
         }
         //std::cout << SIMTIME << " checkChar " << e.veh->getID() << " on=" << e.veh->getSegment()->getID() << " t=" << e.time << " nid=" << e.veh->getNumericalID() << "\n";
-        checkCar(e.veh);
+        // The first event scheduled by checkCar can replace the event being processed.
+        if (myKeepLegacyLeaderOrder) {
+            myLeaderCars.pop();
+        } else {
+            myReplaceLeader = true;
+        }
+        try {
+            checkCar(e.veh);
+        } catch (...) {
+            if (myReplaceLeader) {
+                myLeaderCars.pop();
+                myReplaceLeader = false;
+            }
+            throw;
+        }
+        if (myReplaceLeader) {
+            myLeaderCars.pop();
+            myReplaceLeader = false;
+        }
         assert(myLeaderCars.empty() || myLeaderCars.top().time >= e.time);
     }
+}
+
+
+void
+MELoop::LeaderEventQueue::replaceTop(const LeaderEvent& replacement) {
+    assert(!c.empty());
+    // Move the higher-priority children up, then insert the replacement.
+    size_t parent = 0;
+    const size_t size = c.size();
+    while (parent < size / 2) {
+        size_t child = 2 * parent + 1;
+        if (child + 1 < size && comp(c[child], c[child + 1])) {
+            ++child;
+        }
+        c[parent] = c[child];
+        parent = child;
+    }
+    while (parent != 0) {
+        const size_t above = (parent - 1) / 2;
+        if (!comp(c[above], replacement)) {
+            break;
+        }
+        c[parent] = c[above];
+        parent = above;
+    }
+    c[parent] = replacement;
 }
 
 
@@ -331,14 +375,25 @@ void
 MELoop::addLeaderCar(MEVehicle* veh, MSLink* link, const bool fromState) {
     if (!fromState) {
         veh->setEventIndex(LeaderEvent::myEventCounter++);
+    } else if (veh->getEventIndex() < 0) {
+        // Older checkpoints may have several leader events with the same sort key.
+        myKeepLegacyLeaderOrder = true;
     }
-    myLeaderCars.push(LeaderEvent(veh));
+    const LeaderEvent event(veh);
+    if (myReplaceLeader) {
+        myReplaceLeader = false;
+        myLeaderCars.replaceTop(event);
+    } else {
+        myLeaderCars.push(event);
+    }
     veh->setApproaching(link);
 }
 
 
 void
 MELoop::clearState() {
+    myReplaceLeader = false;
+    myKeepLegacyLeaderOrder = false;
     myLeaderCars = LeaderEventQueue();
     myInvalidatedLeaderCars = LeaderEventQueue();
 }
