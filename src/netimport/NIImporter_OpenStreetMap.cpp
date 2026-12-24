@@ -394,7 +394,7 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
     // load relations (after edges are built since we want to apply
     // turn-restrictions directly to NBEdges)
     RelationHandler relationHandler(myOSMNodes, myEdges, &(nb.getPTStopCont()), myPlatformShapes,
-                                    &nb.getPTLineCont(), oc);
+                                    &nb.getPTLineCont(), oc, nb);
     idx = 0;
     for (const std::string& file : files) {
         if (readers[idx] != nullptr) {
@@ -3027,13 +3027,14 @@ NIImporter_OpenStreetMap::RelationHandler::RelationHandler(
     const std::map<long long int, Edge*>& osmEdges, NBPTStopCont* nbptStopCont,
     const std::map<long long int, Edge*>& platformShapes,
     NBPTLineCont* nbptLineCont,
-    const OptionsCont& oc) :
+    const OptionsCont& oc, NBNetBuilder& netBuilder) :
     SUMOSAXHandler("osm - file"),
     myOSMNodes(osmNodes),
     myOSMEdges(osmEdges),
     myPlatformShapes(platformShapes),
     myNBPTStopCont(nbptStopCont),
     myNBPTLineCont(nbptLineCont),
+    myNetBuilder(netBuilder),
     myOptionsCont(oc) {
     resetValues();
 }
@@ -3046,6 +3047,9 @@ void
 NIImporter_OpenStreetMap::RelationHandler::resetValues() {
     myCurrentRelation = INVALID_ID;
     myIsRestriction = false;
+    myIsConnectivity = false;
+    myConnectivityAmbiguous = false;
+    myConnectivity.clear();
     myRestrictionException = SVC_IGNORING;
     myFromWay = INVALID_ID;
     myToWay = INVALID_ID;
@@ -3087,6 +3091,8 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
         std::string role = attrs.hasAttribute("role") ? attrs.getStringSecure("role", "") : "";
         const long long int ref = attrs.get<long long int>(SUMO_ATTR_REF, nullptr, ok);
         if (role == "via") {
+            myConnectivityAmbiguous |= myViaNode != INVALID_ID || myViaWay != INVALID_ID
+                                       || attrs.getStringSecure("type", "") != "node";
             // u-turns for divided ways may be given with 2 via-nodes or 1 via-way
             std::string memberType = attrs.get<std::string>(SUMO_ATTR_TYPE, nullptr, ok);
             if (memberType == "way" && checkEdgeRef(ref)) {
@@ -3098,10 +3104,14 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
                     WRITE_WARNINGF(TL("No node found for reference '%' in relation '%'."), toString(ref), toString(myCurrentRelation));
                 }
             }
-        } else if (role == "from" && checkEdgeRef(ref)) {
-            myFromWay = ref;
-        } else if (role == "to" && checkEdgeRef(ref)) {
-            myToWay = ref;
+        } else if (role == "from" || role == "to") {
+            long long int& member = role == "from" ? myFromWay : myToWay;
+            myConnectivityAmbiguous |= member != INVALID_ID || attrs.getStringSecure("type", "") != "way";
+            if (checkEdgeRef(ref)) {
+                member = ref;
+            } else {
+                myConnectivityAmbiguous = true;
+            }
         } else if (StringUtils::startsWith(role, "stop")) {
             // permit _entry_only and _exit_only variants
             myStops.push_back(ref);
@@ -3158,6 +3168,10 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
                 myIsRoute = true;
                 return;
             }
+            if (key == "type" && value == "connectivity") {
+                myIsConnectivity = true;
+                return;
+            }
             if (key == "restriction") {
                 // @note: the 'right/left/straight' part is ignored since the information is
                 // redundantly encoded in the 'from', 'to' and 'via' members
@@ -3170,6 +3184,8 @@ NIImporter_OpenStreetMap::RelationHandler::myStartElement(int element, const SUM
                 }
                 return;
             }
+        } else if (key == "connectivity") {
+            myConnectivity = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentRelation).c_str(), ok, false);
         } else if (key == "except") {
             std::string value = attrs.get<std::string>(SUMO_ATTR_V, toString(myCurrentRelation).c_str(), ok, false);
             for (const std::string& v : StringTokenizer(value, ";").getVector()) {
@@ -3251,6 +3267,10 @@ NIImporter_OpenStreetMap::RelationHandler::myEndElement(int element) {
             }
             if (ok && !applyRestriction()) {
                 WRITE_WARNINGF(TL("Ignoring restriction relation '%'."), toString(myCurrentRelation));
+            }
+        } else if (myIsConnectivity) {
+            if (!queueConnectivity()) {
+                WRITE_WARNINGF(TL("Ignoring invalid or unsupported lane connectivity relation '%'."), toString(myCurrentRelation));
             }
         } else if (myIsStopArea) {
             for (long long ref : myStops) {
@@ -3461,6 +3481,61 @@ NIImporter_OpenStreetMap::RelationHandler::applyRestriction() const {
     }
     return true;
 }
+
+bool
+NIImporter_OpenStreetMap::RelationHandler::queueConnectivity() const {
+    if (myConnectivityAmbiguous || myFromWay == INVALID_ID || myToWay == INVALID_ID
+            || myViaNode == INVALID_ID || myViaWay != INVALID_ID || myConnectivity.empty()) {
+        return false;
+    }
+    NBNode* via = myOSMNodes.at(myViaNode)->node;
+    if (via == nullptr) {
+        return false;
+    }
+    NBEdge* from = findEdgeRef(myFromWay, via->getIncomingEdges());
+    NBEdge* to = findEdgeRef(myToWay, via->getOutgoingEdges());
+    if (from == nullptr || to == nullptr) {
+        return false;
+    }
+
+    std::vector<std::pair<int, int>> connections;
+    std::set<int> sources;
+    try {
+        for (const std::string& group : StringTokenizer(myConnectivity, "|").getVector()) {
+            const size_t separator = group.find(':');
+            if (separator == std::string::npos) {
+                return false;
+            }
+            const int fromLane = StringUtils::toInt(group.substr(0, separator));
+            if (fromLane <= 0 || !sources.insert(fromLane).second) {
+                return false;
+            }
+            for (const std::string& target : StringTokenizer(group.substr(separator + 1), ",").getVector()) {
+                const bool laneChange = target.size() > 2 && target.front() == '(' && target.back() == ')';
+                const int toLane = StringUtils::toInt(laneChange ? target.substr(1, target.size() - 2) : target);
+                if (toLane <= 0) {
+                    return false;
+                }
+                // A parenthesized destination is reachable only after a lane change.
+                if (!laneChange) {
+                    connections.emplace_back(fromLane, toLane);
+                }
+            }
+        }
+    } catch (const NumberFormatException&) {
+        return false;
+    } catch (const EmptyData&) {
+        return false;
+    }
+    std::sort(connections.begin(), connections.end());
+    connections.erase(std::unique(connections.begin(), connections.end()), connections.end());
+    if (!myNetBuilder.getEdgeCont().addOSMLaneConnectivity(from, to, connections)) {
+        return false;
+    }
+    myNetBuilder.getNodeCont().addJoinExclusion({via->getID()});
+    return true;
+}
+
 
 NBEdge*
 NIImporter_OpenStreetMap::RelationHandler::findEdgeRef(long long int wayRef,

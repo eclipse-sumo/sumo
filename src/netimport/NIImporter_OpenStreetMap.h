@@ -729,7 +729,7 @@ protected:
         RelationHandler(const std::map<long long int, NIOSMNode*>& osmNodes,
                         const std::map<long long int, Edge*>& osmEdges, NBPTStopCont* nbptStopCont,
                         const std::map<long long int, Edge*>& platfromShapes, NBPTLineCont* nbptLineCont,
-                        const OptionsCont& oc);
+                        const OptionsCont& oc, NBNetBuilder& netBuilder);
 
 
         /// @brief Destructor
@@ -781,6 +781,12 @@ protected:
         /// @brief whether the currently parsed relation is a restriction
         bool myIsRestriction;
 
+        /// @brief lane connectivity of the current relation
+        bool myIsConnectivity;
+        bool myConnectivityAmbiguous;
+        std::string myConnectivity;
+        NBNetBuilder& myNetBuilder;
+
         /// @brief exceptions to the restriction currenlty being parsed
         SVCPermissions myRestrictionException;
 
@@ -821,6 +827,9 @@ protected:
 
         /// @brief try to apply the parsed restriction and return whether successful
         bool applyRestriction() const;
+
+        /// @brief queue a lane connectivity relation that uses a single via node
+        bool queueConnectivity() const;
 
         /// @brief try to find the way segment among candidates
         NBEdge* findEdgeRef(long long int wayRef, const std::vector<NBEdge*>& candidates) const;
