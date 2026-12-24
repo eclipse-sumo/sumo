@@ -185,12 +185,14 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
         // entered the detector by move
         const double timeBeforeEnter = MSCFModel::passingTime(oldPos, myPosition, newPos, oldSpeed, newSpeed);
         const double entryTime = SIMTIME + timeBeforeEnter;
-        if (!myVehiclesOnDet.empty()) {
-            myLastNetTimeGap = 0;
-        } else if (myLastRearExitTime != INVALID_DOUBLE) {
-            myLastNetTimeGap = MAX2(0., entryTime - myLastRearExitTime);
+        if (myLastFrontEntryTime == INVALID_DOUBLE || entryTime > myLastFrontEntryTime) {
+            myLastFrontEntryTime = entryTime;
+            myPreviousRearExitTime = myLastRearExitTime;
+        } else if (entryTime == myLastFrontEntryTime) {
+            // simultaneous entries overlap
+            myPreviousRearExitTime = entryTime;
         }
-        myLastFrontEntryTime = entryTime;
+        updateNetTimeGap();
         myVehiclesOnDet[&veh] = entryTime;
         myEnteredVehicleNumber++;
 #ifdef DEBUG_E1_NOTIFY_MOVE
@@ -214,7 +216,7 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
                 assert(entryTime <= leaveTime);
                 myVehicleDataCont.push_back(VehicleData(veh, entryTime, leaveTime, false, myEndPosition - myPosition));
                 myLastLeaveTime = leaveTime;
-                updateNetTimeGap(leaveTime);
+                recordRearExit(entryTime, leaveTime);
 #ifdef DEBUG_E1_NOTIFY_MOVE
                 if (DEBUG_COND) {
                     std::cout << SIMTIME << " det=" << getID() << " leftVeh=" << veh.getID() << " oldBackPos=" << oldBackPos << " newBackPos=" << newBackPos << "\n";
@@ -230,8 +232,11 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
         } else {
             // vehicle is already beyond the detector...
             // This can happen even if it is still registered in myVehiclesOnDet, e.g., after teleport.
-            if (myVehiclesOnDet.erase(&veh) != 0) {
-                myLastRearExitTime = INVALID_DOUBLE;
+            const std::map<SUMOTrafficObject*, double>::iterator it = myVehiclesOnDet.find(&veh);
+            if (it != myVehiclesOnDet.end()) {
+                const double entryTime = it->second;
+                myVehiclesOnDet.erase(it);
+                recordRearExit(entryTime, INVALID_DOUBLE);
             }
 #ifdef DEBUG_E1_NOTIFY_MOVE
             if (DEBUG_COND) {
@@ -312,7 +317,7 @@ MSInductLoop::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder
             myVehiclesOnDet.erase(it);
             myVehicleDataCont.push_back(VehicleData(veh, entryTime, leaveTime, true));
             myLastLeaveTime = leaveTime;
-            myLastRearExitTime = INVALID_DOUBLE;
+            recordRearExit(entryTime, INVALID_DOUBLE);
         }
         return false;
     }
@@ -388,20 +393,39 @@ MSInductLoop::getTimeSinceLastDetection() const {
 
 
 void
-MSInductLoop::updateNetTimeGap(const double leaveTime) {
-    // A leader on the next lane may move after its follower has already entered in the same step.
-    if (myLastFrontEntryTime != INVALID_DOUBLE && leaveTime < myLastFrontEntryTime) {
-        const bool covered = std::any_of(myVehiclesOnDet.begin(), myVehiclesOnDet.end(),
-        [this](const std::pair<SUMOTrafficObject* const, double>& item) {
-            return item.second < myLastFrontEntryTime;
-        });
-        if (!covered) {
-            const bool exitBeforeEntry = myLastRearExitTime <= myLastFrontEntryTime;
-            myLastNetTimeGap = myLastFrontEntryTime - (exitBeforeEntry ? MAX2(leaveTime, myLastRearExitTime) : leaveTime);
+MSInductLoop::recordRearExit(const double entryTime, const double leaveTime) {
+    const bool beforeLastEntry = myLastFrontEntryTime != INVALID_DOUBLE && entryTime < myLastFrontEntryTime;
+    if (leaveTime == INVALID_DOUBLE) {
+        myLastRearExitTime = INVALID_DOUBLE;
+        if (beforeLastEntry) {
+            // keep the current gap because the exit that determines it is unknown
+            myLastFrontEntryTime = INVALID_DOUBLE;
         }
+        return;
     }
     if (myLastRearExitTime == INVALID_DOUBLE || leaveTime > myLastRearExitTime) {
         myLastRearExitTime = leaveTime;
+    }
+    if (beforeLastEntry) {
+        if (myPreviousRearExitTime == INVALID_DOUBLE || leaveTime > myPreviousRearExitTime) {
+            myPreviousRearExitTime = leaveTime;
+        }
+        updateNetTimeGap();
+    }
+}
+
+
+void
+MSInductLoop::updateNetTimeGap() {
+    // Vehicles on different lanes may move in any order within a step, so a leader may be processed after its follower.
+    const bool covered = std::any_of(myVehiclesOnDet.begin(), myVehiclesOnDet.end(),
+    [this](const std::pair<SUMOTrafficObject* const, double>& item) {
+        return item.second < myLastFrontEntryTime;
+    });
+    if (covered) {
+        myLastNetTimeGap = 0;
+    } else if (myPreviousRearExitTime != INVALID_DOUBLE) {
+        myLastNetTimeGap = MAX2(0., myLastFrontEntryTime - myPreviousRearExitTime);
     }
 }
 
