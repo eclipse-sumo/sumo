@@ -23,27 +23,27 @@
                 <xsd:element minOccurs="0" ref="battery"/>
             </xsd:choice>
             <xsd:attribute name="id" use="required" type="xsd:string"/>
-            <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="departLane" use="required" type="xsd:string"/>
-            <xsd:attribute name="departPos" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
+            <xsd:attribute name="depart" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="departLane" type="xsd:string"/>
+            <xsd:attribute name="departPos" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="departPosLat" use="optional" type="floatType"/>
-            <xsd:attribute name="departSpeed" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
-            <xsd:attribute name="departDelay" use="required" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="arrival" use="required" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="arrivalLane" use="required" type="xsd:string"/>
-            <xsd:attribute name="arrivalPos" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
+            <xsd:attribute name="departSpeed" type="nonNegativeFloatTypeWithErrorValue"/>
+            <xsd:attribute name="departDelay" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="arrival" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="arrivalLane" type="xsd:string"/>
+            <xsd:attribute name="arrivalPos" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="arrivalPosLat" use="optional" type="floatType"/>
-            <xsd:attribute name="arrivalSpeed" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
-            <xsd:attribute name="duration" use="required" type="timeType"/>
-            <xsd:attribute name="routeLength" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
-            <xsd:attribute name="waitingTime" use="required" type="timeType"/>
-            <xsd:attribute name="waitingCount" use="required" type="xsd:nonNegativeInteger"/>
-            <xsd:attribute name="stopTime" use="required" type="timeType"/>
+            <xsd:attribute name="arrivalSpeed" type="nonNegativeFloatTypeWithErrorValue"/>
+            <xsd:attribute name="duration" type="timeType"/>
+            <xsd:attribute name="routeLength" type="nonNegativeFloatTypeWithErrorValue"/>
+            <xsd:attribute name="waitingTime" type="timeType"/>
+            <xsd:attribute name="waitingCount" type="xsd:nonNegativeInteger"/>
+            <xsd:attribute name="stopTime" type="timeType"/>
             <xsd:attribute name="timeLoss" use="optional" type="timeType"/>
-            <xsd:attribute name="rerouteNo" type="xsd:nonNegativeInteger" use="required"/>
-            <xsd:attribute name="devices" use="required" type="xsd:string"/>
-            <xsd:attribute name="vType" use="required" type="xsd:string"/>
-            <xsd:attribute name="speedFactor" use="required" type="positiveFloatType"/>
+            <xsd:attribute name="rerouteNo" type="xsd:nonNegativeInteger"/>
+            <xsd:attribute name="devices" type="xsd:string"/>
+            <xsd:attribute name="vType" type="xsd:string"/>
+            <xsd:attribute name="speedFactor" type="positiveFloatType"/>
             <xsd:attribute name="vaporized" use="optional">
                 <xsd:simpleType>
                     <xsd:restriction base="xsd:string">
@@ -111,8 +111,8 @@
                 <xsd:element minOccurs="0" ref="access"/>
             </xsd:choice>
             <xsd:attribute name="id" use="required" type="xsd:string"/>
-            <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="type" use="required" type="xsd:string"/>
+            <xsd:attribute name="depart" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="type" type="xsd:string"/>
             <xsd:attribute name="speedFactor" type="positiveFloatType"/>
             <xsd:attribute name="duration" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="waitingTime" type="timeTypeWithErrorValue"/>
@@ -129,8 +129,8 @@
                 <xsd:element minOccurs="0" ref="tranship"/>
             </xsd:choice>
             <xsd:attribute name="id" use="required" type="xsd:string"/>
-            <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
-            <xsd:attribute name="type" use="required" type="xsd:string"/>
+            <xsd:attribute name="depart" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="type" type="xsd:string"/>
             <xsd:attribute name="duration" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="waitingTime" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="timeLoss" type="timeTypeWithErrorValue"/>

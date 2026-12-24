@@ -112,6 +112,7 @@
             <xsd:element name="summary-output.period" type="timeOptionType" minOccurs="0"/>
             <xsd:element name="person-summary-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="tripinfo-output" type="fileOptionType" minOccurs="0"/>
+            <xsd:element name="tripinfo-output.attributes" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="tripinfo-output.write-unfinished" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tripinfo-output.write-undeparted" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="personinfo-output" type="fileOptionType" minOccurs="0"/>

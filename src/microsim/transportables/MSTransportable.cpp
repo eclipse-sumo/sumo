@@ -31,6 +31,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSNet.h>
+#include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleControl.h>
@@ -228,10 +229,11 @@ MSTransportable::tripInfoOutput(OutputDevice& os) const {
     SUMOTime departure = myPlan->front()->getDeparted();
     os.openTag(isPerson() ? "personinfo" : "containerinfo");
     os.writeAttr(SUMO_ATTR_ID, getID());
-    os.writeAttr(SUMO_ATTR_DEPART, departure >= 0 ? time2string(departure) : "-1");
-    os.writeAttr(SUMO_ATTR_TYPE, getVehicleType().getID());
+    const auto write = MSDevice_Tripinfo::getAttributeWriter(os);
+    write("depart", departure >= 0 ? time2string(departure) : "-1");
+    write("type", getVehicleType().getID());
     if (isPerson()) {
-        os.writeAttr(SUMO_ATTR_SPEEDFACTOR, getChosenSpeedFactor());
+        write("speedFactor", getChosenSpeedFactor());
     }
     SUMOTime duration = 0;
     SUMOTime waitingTime = 0;
@@ -267,10 +269,10 @@ MSTransportable::tripInfoOutput(OutputDevice& os) const {
             travelTimeOK = false;
         }
     }
-    os.writeAttr(SUMO_ATTR_DURATION, durationOK ? time2string(duration) : "-1");
-    os.writeAttr(SUMO_ATTR_WAITINGTIME, waitingTimeOK ? time2string(waitingTime) : "-1");
-    os.writeAttr(SUMO_ATTR_TIMELOSS, timeLossOK ? time2string(timeLoss) : "-1");
-    os.writeAttr(SUMO_ATTR_TRAVELTIME, travelTimeOK ? time2string(travelTime) : "-1");
+    write("duration", durationOK ? time2string(duration) : "-1");
+    write("waitingTime", waitingTimeOK ? time2string(waitingTime) : "-1");
+    write("timeLoss", timeLossOK ? time2string(timeLoss) : "-1");
+    write("traveltime", travelTimeOK ? time2string(travelTime) : "-1");
     for (MSStage* const i : *myPlan) {
         i->tripInfoOutput(os, this);
     }
