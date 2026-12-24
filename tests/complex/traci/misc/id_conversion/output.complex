@@ -1,18 +1,33 @@
 add None
-getSpeed FatalTraCIError Received answer 180,64,0 for command 164,64,0.
+    UserWarning (runner.py, time 0.0): Converting object ID of type int to str.
+getSpeed 0.0
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
 setSpeed int value None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
 setSpeed str value None
+    UserWarning (runner.py, time 1.0): Converting str argument to a number.
 setParameter None
-getParameter FatalTraCIError Received answer 180,126,0 for command 164,126,0.
-getParameterWithKey FatalTraCIError Received answer 180,62,0 for command 164,62,0.
-subscribe FatalTraCIError Received answer e4,0 for subscription command d4,0.
-subscribeContext FatalTraCIError Received answer 94,0 for context subscription command 84,0.
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+getParameter 42
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+getParameterWithKey ('foo', '42')
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+subscribe None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+subscribeContext None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
 simulationStep str value None
-getSubscriptionResults {}
-getContextSubscriptionResults {}
+    UserWarning (runner.py, time 1.0): Converting str argument to a number.
+getSubscriptionResults {64: 2.6}
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
+getContextSubscriptionResults {'0': {64: 2.6}}
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
 unsubscribe None
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
 unsubscribeContext None
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
 after unsubscribe {}
 after unsubscribeContext {}
-subscribeParameterWithKey FatalTraCIError Received answer e4,0 for subscription command d4,0.
+subscribeParameterWithKey None
+    UserWarning (runner.py, time 3.0): Converting object ID of type int to str.
 parameter subscription {62: ('foo', '42')}
