@@ -180,6 +180,8 @@ tripinfoParameters
 # see #19194
 remove_stopped
 
+# preserve and recover pending stops across predeparture rerouting
+reroute_pending_stops
 # distances to positions far outside the network
 getDrivingDistance2D_far
 

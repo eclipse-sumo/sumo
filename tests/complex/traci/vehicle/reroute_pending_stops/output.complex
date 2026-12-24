@@ -1,0 +1,8 @@
+updated [('2si_0', 15.0, 9.0)]
+cancelled []
+mixed [('2fi_0', 25.0, 8.0), ('2si_0', 25.0, 11.0), ('1si_0', 15.0, 7.0)]
+recovered [('2fi_0', 25.0, 8.0), ('2si_0', 25.0, 10.0), ('1si_0', 15.0, 7.0), ('3fi_0', 25.0, 11.0)]
+ordered [('2si_0', 15.0, 7.0), ('3fi_0', 25.0, 11.0), ('1si_0', 25.0, 13.0)]
+repeated [('2fi_0', 25.0, 8.0), ('2fi_0', 25.0, 7.0)]
+repeated served route indices [0, 3]
+numeric served route indices [1, 3, 9]

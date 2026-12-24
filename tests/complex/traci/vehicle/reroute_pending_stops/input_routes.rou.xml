@@ -1,0 +1,29 @@
+<routes>
+    <vType id="cycle" vClass="bicycle"/>
+    <route id="plain" edges="2fi 2si 1o 1fi 1si"/>
+    <route id="scheduled" edges="2fi 2si 1o 1fi 1si">
+        <stop lane="2fi_0" endPos="25" duration="8"/>
+    </route>
+    <route id="loop" edges="2fi 2si 2o 2fi 2si 1o 1fi 1si">
+        <stop lane="2fi_0" endPos="25" duration="8"/>
+    </route>
+    <route id="twoStops" edges="2fi 2si 1o 1fi 1si">
+        <stop lane="2fi_0" endPos="25" duration="8"/>
+        <stop lane="2si_0" endPos="25" duration="10"/>
+    </route>
+    <vehicle id="numeric" type="cycle" depart="335">
+        <route edges="2fi 2si 1o 1fi 1si 3o 3fi 3si"/>
+        <stop lane="2si_0" endPos="25" duration="8"/>
+        <stop lane="3fi_0" endPos="25" duration="11" index="2"/>
+    </vehicle>
+    <vehicle id="mixed" route="scheduled" depart="1000">
+        <stop lane="2si_0" endPos="25" duration="11"/>
+    </vehicle>
+    <vehicle id="recovered" route="twoStops" depart="1000">
+        <stop lane="3fi_0" endPos="25" duration="11"/>
+    </vehicle>
+    <vehicle id="ordered" route="plain" depart="1000">
+        <stop lane="3fi_0" endPos="25" duration="11"/>
+        <stop lane="1si_0" endPos="25" duration="13"/>
+    </vehicle>
+</routes>
