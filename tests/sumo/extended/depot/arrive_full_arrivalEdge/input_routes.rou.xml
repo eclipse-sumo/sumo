@@ -1,0 +1,9 @@
+<routes>
+    <vType id="bus" vClass="bus" sigma="0"/>
+    <vehicle id="waiting" type="bus" depart="0" arrivalEdge="1">
+        <route edges="1fi 1si 2o"/>
+    </vehicle>
+    <vehicle id="opening" type="bus" depart="100">
+        <route edges="2fi 2si"/>
+    </vehicle>
+</routes>

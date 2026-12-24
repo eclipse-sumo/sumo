@@ -166,3 +166,6 @@ cch_vTypeDistribution
 
 # vehicles waiting for insertion do not repeat their pre-insertion reroute after loading state (#18366)
 preinsertion_reroute
+
+# counter of a depot
+depot

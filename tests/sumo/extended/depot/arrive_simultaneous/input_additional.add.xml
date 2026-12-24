@@ -1,0 +1,3 @@
+<additional>
+    <depot id="depot" edges="1si 2si 3fi" type="bus" maxCount="1" file="detector.xml"/>
+</additional>
