@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6">
+    <node id="1" lon="8" lat="49" />
+    <node id="2" lon="8.001" lat="49">
+        <tag k="railway" v="signal" />
+        <tag k="railway:signal:main" v="DE-ESO:hp" />
+        <tag k="railway:signal:direction" v="forward" />
+        <tag k="railway:signal:position" v="right" />
+    </node>
+    <node id="3" lon="8.002" lat="49">
+        <tag k="railway" v="signal" />
+        <tag k="railway:signal:main" v="DE-ESO:hp" />
+        <tag k="railway:signal:direction" v="forward" />
+        <tag k="railway:signal:position" v="right" />
+    </node>
+    <node id="4" lon="8.004" lat="49" />
+    <node id="5" lon="8.006" lat="49">
+        <tag k="railway" v="signal" />
+        <tag k="railway:signal:main" v="DE-ESO:hp" />
+        <tag k="railway:signal:direction" v="forward" />
+        <tag k="railway:signal:position" v="right" />
+    </node>
+    <node id="6" lon="8.007" lat="49">
+        <tag k="railway" v="signal" />
+        <tag k="railway:signal:main" v="DE-ESO:hp" />
+        <tag k="railway:signal:direction" v="forward" />
+        <tag k="railway:signal:position" v="right" />
+    </node>
+    <node id="7" lon="8.008" lat="49" />
+    <way id="100">
+        <nd ref="1" />
+        <nd ref="2" />
+        <nd ref="3" />
+        <nd ref="4" />
+        <tag k="railway" v="rail" />
+        <tag k="oneway" v="yes" />
+    </way>
+    <way id="200">
+        <nd ref="4" />
+        <nd ref="5" />
+        <nd ref="6" />
+        <nd ref="7" />
+        <tag k="railway" v="rail" />
+        <tag k="oneway" v="yes" />
+    </way>
+</osm>
