@@ -2250,6 +2250,22 @@ TraCIAPI::VehicleScope::getSecureGap(const std::string& vehicleID, double speed,
 }
 
 double
+TraCIAPI::VehicleScope::getMinNextSpeed(const std::string& vehicleID, double speed) const {
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+    content.writeDouble(speed);
+    return getDouble(libsumo::VAR_MIN_NEXT_SPEED, vehicleID, &content);
+}
+
+double
+TraCIAPI::VehicleScope::getMaxNextSpeed(const std::string& vehicleID, double speed) const {
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+    content.writeDouble(speed);
+    return getDouble(libsumo::VAR_MAX_NEXT_SPEED, vehicleID, &content);
+}
+
+double
 TraCIAPI::VehicleScope::getStopSpeed(const std::string& vehicleID, double speed, double gap) const {
     tcpip::Storage content;
     content.writeUnsignedByte(libsumo::TYPE_COMPOUND);

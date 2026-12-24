@@ -796,6 +796,10 @@ public class Constants {
     // carFollowModel function followSpeed (get: vehicle)
     public static final int VAR_FOLLOW_SPEED = 0x1c;
 
+    // carFollowModel speed bounds for the next simulation step (get: vehicle)
+    public static final int VAR_MIN_NEXT_SPEED = 0x34;
+    public static final int VAR_MAX_NEXT_SPEED = 0x35;
+
     // carFollowModel function stopSpeed (get: vehicle)
     public static final int VAR_STOP_SPEED = 0x1d;
 
