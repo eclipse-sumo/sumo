@@ -1,0 +1,26 @@
+<configuration>
+    <route-files value="None" type="string" help="Input route file (vehroute-output)" category="processing"/>
+    <turn-files value="None" type="string" help="Input turn-count file" category="processing"/>
+    <turn-ratio-files value="None" type="file" help="Input turn-ratio file" category="input" listSeparator=","/>
+    <edgedata-files value="None" type="string" help="Input edgeData file (for counts)" category="processing"/>
+    <od-files value="None" type="file" help="Input edgeRelation and tazRelation files for origin-destination counts" category="input" listSeparator=","/>
+    <taz-files value="None" type="file" help="Input TAZ (district) definitions for interpreting tazRelation files" category="input" listSeparator=","/>
+    <edgedata-attribute value="entered" type="string" help="Read edgeData counts from the given attribute" category="processing"/>
+    <arrival-attribute value="None" type="string" help="Read arrival counts from the given edgeData file attribute" category="processing"/>
+    <depart-attribute value="None" type="string" help="Read departure counts from the given edgeData file attribute" category="processing"/>
+    <turn-attribute value="count" type="string" help="Read turning counts from the given attribute" category="processing"/>
+    <turn-ratio-attribute value="probability" type="string" help="Read turning ratios from the given attribute" category="processing"/>
+    <turn-ratio-total value="1" type="float" help="Set value for normalizing turning ratios (default 1)" category="processing"/>
+    <turn-max-gap value="0" type="int" help="Allow at most a gap of INT edges between from-edge and to-edge" category="processing"/>
+    <mismatch-files value="None" type="string" help="Input mismatch file (as computed by routeSampler.py) to compensate sampling errors" category="processing"/>
+    <prefix value="" type="string" help="prefix for the vehicle ids" category="processing"/>
+    <type value="None" type="string" help="vehiclet type to filter by" category="processing"/>
+    <mismatch-output value="mismatch.xml" type="string" help="write count-data with overflow/underflow information to FILE" category="processing"/>
+    <geh-ok value="5" type="float" help="threshold for acceptable GEH values" category="processing"/>
+    <pedestrians value="False" type="bool" help="compare person walks instead of vehicle routes" category="processing"/>
+    <begin value="None" type="string" help="custom begin time (seconds or H:M:S)" category="processing"/>
+    <end value="None" type="string" help="custom end time (seconds or H:M:S)" category="processing"/>
+    <interval value="None" type="string" help="custom aggregation interval (seconds or H:M:S)" category="processing"/>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+    <verbose.histograms value="False" type="bool" help="print histograms of edge numbers and detector passing count" category="processing"/>
+</configuration>
