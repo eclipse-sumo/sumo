@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T08:44:05.612384+01:00 by Eclipse SUMO netconvert v1_29_0+0136-b6f4fba7ca0a
+<!-- generated on 2026-12-22T20:27:30.430864+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,14 +40,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="102.13,21.02" convBoundary="0.00,0.00,202.13,69.22" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" allow="tram" speed="13.89" length="35.61" shape="126.87,36.37 120.70,30.59 114.94,22.50 108.96,15.12 102.13,11.50"/>
+        <lane id=":C_0_0" index="0" allow="tram" speed="13.89" length="36.40" shape="126.87,36.37 119.72,29.66 115.64,21.82 110.99,15.04 102.13,11.50"/>
     </edge>
     <edge id=":C_1" function="internal">
         <lane id=":C_1_0" index="0" allow="passenger" speed="13.89" length="28.25" shape="130.38,25.82 102.13,25.82"/>
         <lane id=":C_1_1" index="1" allow="passenger" speed="13.89" length="28.25" shape="130.38,22.62 102.13,22.62"/>
     </edge>
     <edge id=":C_3" function="internal">
-        <lane id=":C_3_0" index="0" allow="tram" speed="13.89" length="36.94" shape="102.13,8.29 109.20,11.97 115.71,19.49 122.00,27.72 128.40,33.56"/>
+        <lane id=":C_3_0" index="0" allow="tram" speed="13.89" length="37.74" shape="102.13,8.29 111.36,11.87 116.39,18.72 120.86,26.68 128.40,33.56"/>
     </edge>
     <edge id=":C_4" function="internal">
         <lane id=":C_4_0" index="0" allow="passenger" speed="13.89" length="28.25" shape="102.13,16.22 130.38,16.22"/>

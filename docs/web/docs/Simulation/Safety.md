@@ -185,7 +185,7 @@ are safety related:
   takes the same value as **decel**
 - [driver imperfection modeled with the
   *driverstate*-device](../Driver_State.md)
-- option **--emergency-insert** permits insertion of vehicles at *dangerous* speeds as long as they are are still recoverable with the use of emergency braking
+- option **--emergency-insert** permits insertion of vehicles at *dangerous* speeds as long as they are still recoverable with the use of emergency braking
 - option **--insertion-safety-factor** scales the required car-following gap during vehicle insertion (values below 1 relax gap constraints and values above 1 increase the required gap)
 
 ## Lane-Changing Model

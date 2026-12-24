@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12T17:16:22.105803+01:00 by Eclipse SUMO sumo v1_29_0+0292-bdf88e87b69b
+<!-- generated on 2026-12-17T20:46:08.219719+01:00 by Eclipse SUMO sumo v1_29_0+0292-bdf88e87b69b
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -272,11 +272,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <walk depart="175.00" departPos="0.00" arrival="195.00" arrivalPos="26.16" duration="20.00" routeLength="29.03" timeLoss="-0.90" maxSpeed="1.39" waitingTime="0.00"/>
         <walk depart="195.00" departPos="26.16" arrival="267.00" arrivalPos="44.16" duration="72.00" routeLength="84.88" timeLoss="10.89" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
-    <personinfo id="pf_2.24" depart="192.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="75.00" waitingTime="0.00" timeLoss="16.49" traveltime="75.00">
-        <walk depart="192.00" departPos="0.00" arrival="267.00" arrivalPos="44.16" duration="75.00" routeLength="81.26" timeLoss="16.49" maxSpeed="1.39" waitingTime="0.00"/>
-    </personinfo>
     <personinfo id="pf_2.23" depart="184.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="84.00" waitingTime="0.00" timeLoss="25.49" traveltime="84.00">
         <walk depart="184.00" departPos="0.00" arrival="268.00" arrivalPos="44.16" duration="84.00" routeLength="81.26" timeLoss="25.49" maxSpeed="1.39" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="pf_2.24" depart="192.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="76.00" waitingTime="0.00" timeLoss="17.49" traveltime="76.00">
+        <walk depart="192.00" departPos="0.00" arrival="268.00" arrivalPos="44.16" duration="76.00" routeLength="81.26" timeLoss="17.49" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
     <personinfo id="pf_1.18" depart="186.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="84.00" waitingTime="0.00" timeLoss="1.99" traveltime="84.00">
         <walk depart="186.00" departPos="0.00" arrival="206.00" arrivalPos="26.16" duration="20.00" routeLength="29.03" timeLoss="-0.90" maxSpeed="1.39" waitingTime="0.00"/>

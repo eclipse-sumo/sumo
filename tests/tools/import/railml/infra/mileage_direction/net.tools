@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T15:57:11.408842+01:00 by Eclipse SUMO netconvert v1_29_0+0435-d70143149d9
+<!-- generated on 2026-12-16T20:52:52.417605+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -58,22 +58,22 @@
         <lane id=":raisingEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="2100.00,200.00 2100.00,200.00"/>
     </edge>
 
-    <edge id="-falling" from="fallingEnd" to="fallingSignal" priority="-1" type="None" length="199.90" bidi="falling.100" distance="1000.00">
+    <edge id="-falling" from="fallingEnd" to="fallingSignal" priority="-1" type="None" routingType="0" length="199.90" bidi="falling.100" distance="1000.00">
         <lane id="-falling_0" index="0" allow="rail" speed="13.89" length="199.90" shape="1000.00,0.00 1200.00,0.00"/>
     </edge>
-    <edge id="-falling.200" from="fallingSignal" to="fallingBegin" priority="-1" type="None" length="99.90" bidi="falling" distance="1200.00">
+    <edge id="-falling.200" from="fallingSignal" to="fallingBegin" priority="-1" type="None" routingType="0" length="99.90" bidi="falling" distance="1200.00">
         <lane id="-falling.200_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1200.00,0.00 1300.00,0.00"/>
     </edge>
-    <edge id="-raising" from="raisingEnd" to="raisingBegin" priority="-1" type="None" length="300.00" bidi="raising" distance="-2100.00">
+    <edge id="-raising" from="raisingEnd" to="raisingBegin" priority="-1" type="None" routingType="0" length="300.00" bidi="raising" distance="-2100.00">
         <lane id="-raising_0" index="0" allow="rail" speed="13.89" length="300.00" shape="2100.00,200.00 1800.00,200.00"/>
     </edge>
-    <edge id="falling" from="fallingBegin" to="fallingSignal" priority="-1" type="None" length="99.90" bidi="-falling.200" distance="-1300.00">
+    <edge id="falling" from="fallingBegin" to="fallingSignal" priority="-1" type="None" routingType="4" length="99.90" bidi="-falling.200" distance="-1300.00">
         <lane id="falling_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1300.00,0.00 1200.00,0.00"/>
     </edge>
-    <edge id="falling.100" from="fallingSignal" to="fallingEnd" priority="-1" type="None" length="199.90" bidi="-falling" distance="-1200.00">
+    <edge id="falling.100" from="fallingSignal" to="fallingEnd" priority="-1" type="None" routingType="4" length="199.90" bidi="-falling" distance="-1200.00">
         <lane id="falling.100_0" index="0" allow="rail" speed="13.89" length="199.90" shape="1200.00,0.00 1000.00,0.00"/>
     </edge>
-    <edge id="raising" from="raisingBegin" to="raisingEnd" priority="-1" type="None" length="300.00" bidi="-raising" distance="1800.00">
+    <edge id="raising" from="raisingBegin" to="raisingEnd" priority="-1" type="None" routingType="4" length="300.00" bidi="-raising" distance="1800.00">
         <lane id="raising_0" index="0" allow="rail" speed="13.89" length="300.00" shape="1800.00,200.00 2100.00,200.00"/>
     </edge>
 

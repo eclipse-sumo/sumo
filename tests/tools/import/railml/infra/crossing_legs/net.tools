@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-15T10:49:00.646651+01:00 by Eclipse SUMO netconvert v1_29_0+0171-903c2ca058e
+<!-- generated on 2026-12-16T20:52:57.091928+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -64,28 +64,28 @@
         <lane id=":x_3_0" index="0" allow="rail" speed="13.89" length="83.09" shape="998.44,-0.03 1081.47,-3.26"/>
     </edge>
 
-    <edge id="-M" from="teM" to="x" priority="-1" type="mainTrack" length="958.40" bidi="M.1000" distance="-2000.00">
+    <edge id="-M" from="teM" to="x" priority="-1" type="mainTrack" routingType="2" length="958.40" bidi="M.1000" distance="-2000.00">
         <lane id="-M_0" index="0" allow="rail" speed="13.89" length="958.40" shape="2000.00,0.00 1081.53,0.00"/>
     </edge>
-    <edge id="-M.1000" from="x" to="tbM" priority="-1" type="mainTrack" length="958.40" bidi="M" distance="-1000.00">
+    <edge id="-M.1000" from="x" to="tbM" priority="-1" type="mainTrack" routingType="2" length="958.40" bidi="M" distance="-1000.00">
         <lane id="-M.1000_0" index="0" allow="rail" speed="13.89" length="958.40" shape="998.44,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-Q" from="x" to="tbQ" priority="-1" type="None" length="500.00" bidi="Q" distance="-500.00">
+    <edge id="-Q" from="x" to="tbQ" priority="-1" type="None" routingType="2" length="500.00" bidi="Q" distance="-500.00">
         <lane id="-Q_0" index="0" allow="rail" speed="13.89" length="500.00" shape="998.44,-0.03 0.00,-20.00"/>
     </edge>
-    <edge id="-R" from="teR" to="x" priority="-1" type="None" length="500.00" bidi="R" distance="-1500.00">
+    <edge id="-R" from="teR" to="x" priority="-1" type="None" routingType="2" length="500.00" bidi="R" distance="-1500.00">
         <lane id="-R_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1500.00,-20.00 1081.47,-3.26"/>
     </edge>
-    <edge id="M" from="tbM" to="x" priority="-1" type="mainTrack" length="958.40" bidi="-M.1000">
+    <edge id="M" from="tbM" to="x" priority="-1" type="mainTrack" routingType="2" length="958.40" bidi="-M.1000">
         <lane id="M_0" index="0" allow="rail" speed="13.89" length="958.40" shape="0.00,0.00 998.44,0.00"/>
     </edge>
-    <edge id="M.1000" from="x" to="teM" priority="-1" type="mainTrack" length="958.40" bidi="-M">
+    <edge id="M.1000" from="x" to="teM" priority="-1" type="mainTrack" routingType="2" length="958.40" bidi="-M">
         <lane id="M.1000_0" index="0" allow="rail" speed="13.89" length="958.40" shape="1081.53,0.00 2000.00,0.00"/>
     </edge>
-    <edge id="Q" from="tbQ" to="x" priority="-1" type="None" length="500.00" bidi="-Q">
+    <edge id="Q" from="tbQ" to="x" priority="-1" type="None" routingType="2" length="500.00" bidi="-Q">
         <lane id="Q_0" index="0" allow="rail" speed="13.89" length="500.00" shape="0.00,-20.00 998.44,-0.03"/>
     </edge>
-    <edge id="R" from="x" to="teR" priority="-1" type="None" length="500.00" bidi="-R" distance="1000.00">
+    <edge id="R" from="x" to="teR" priority="-1" type="None" routingType="2" length="500.00" bidi="-R" distance="1000.00">
         <lane id="R_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1081.47,-3.26 1500.00,-20.00"/>
     </edge>
 

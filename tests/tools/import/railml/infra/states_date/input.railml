@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="inf01">
+    <tracks>
+      <track id="tr1" mainDir="up">
+        <states>
+          <state disabled="true" startDateTime="2021-02-10T20:00:00" endDateTime="2021-02-11T22:00:00"/>
+        </states>
+        <trackTopology>
+          <trackBegin id="tb1" pos="0" absPos="0"/>
+          <trackEnd id="te1" pos="1000" absPos="1000"/>
+        </trackTopology>
+      </track>
+      <track id="tr2" mainDir="up">
+        <states>
+          <state disabled="true" operatingPeriodRef="opp1" startTime="20:00:00" endTime="22:00:00"/>
+        </states>
+        <trackTopology>
+          <trackBegin id="tb2" pos="0" absPos="0"/>
+          <trackEnd id="te2" pos="1000" absPos="1000"/>
+        </trackTopology>
+      </track>
+      <track id="tr3" mainDir="up">
+        <states>
+          <state disabled="true" operatingPeriodRef="opp2" startTime="20:00:00" endTime="22:00:00"/>
+        </states>
+        <trackTopology>
+          <trackBegin id="tb3" pos="0" absPos="0"/>
+          <trackEnd id="te3" pos="1000" absPos="1000"/>
+        </trackTopology>
+      </track>
+      <track id="tr4" mainDir="up">
+        <states>
+          <state disabled="true" startDateTime="2021-02-12T00:00:00"/>
+          <state disabled="false" status="operational" endDateTime="2021-02-11T00:00:00"/>
+        </states>
+        <trackTopology>
+          <trackBegin id="tb4" pos="0" absPos="0"/>
+          <trackEnd id="te4" pos="1000" absPos="1000"/>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+  <timetable>
+    <timetablePeriods>
+      <timetablePeriod id="ttp1" startDate="2021-02-08" endDate="2021-02-14"/>
+    </timetablePeriods>
+    <operatingPeriods>
+      <operatingPeriod id="opp1" timetablePeriodRef="ttp1" startDate="2021-02-10" bitMask="1"/>
+      <operatingPeriod id="opp2" startDate="2021-02-11"/>
+    </operatingPeriods>
+  </timetable>
+</railml>

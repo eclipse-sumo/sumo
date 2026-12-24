@@ -180,7 +180,8 @@ def main(args=None):
         lib_paths = (glob(os.environ.get("SUMO_LIBRARIES", "")) +
                      glob(os.path.join(os.path.dirname(options.sumo_home), "SUMOLibraries*")) +
                      glob(os.path.join(options.sumo_home, "SUMOLibraries*")))
-        if paths := sum([glob(os.path.join(p, "gettext-*", "tools", "gettext", "bin")) for p in lib_paths], []):
+        paths = sum([glob(os.path.join(p, "gettext-*", "tools", "gettext", "bin")) for p in lib_paths], [])
+        if paths:
             path = paths[0] + os.path.sep
     if options.lang is None:
         options.lang = [os.path.basename(p)[:-8] for p in glob(options.sumo_home + "/data/po/*_sumo.po")]
