@@ -1014,7 +1014,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
     # split at speedChanges (the speed per direction is written later, see setSpeed)
     if (track.trackElements and track.trackElements[0].speedChanges
             and track.trackElements[0].speedChanges[0].speedChange):
-        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeeds)
+        validChanges = defaultdict(dict)  # dir -> pos -> (speedChange, categorySpeed)
         # process in driving direction so that the first profileRef of each direction is the one at its start
         for speedChange in sorted(track.trackElements[0].speedChanges[0].speedChange,
                                   key=lambda sc: -float(sc.pos) if sc.dir == 'down' else float(sc.pos)):
@@ -1027,13 +1027,20 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
             # profileRef to infraAttributes with category speeds denotes a speed level
             # (without --train-category or for unknown profiles vMax is used)
             categorySpeeds = options.speedProfiles.get(speedChange.profileRef)
+            categorySpeed = getCategorySpeed(options, categorySpeeds) if categorySpeeds else None
             if (options.trainCategory and speedChange.profileRef
-                    and speedChange.profileRef not in options.warnedProfiles
-                    and (categorySpeeds is None or getCategorySpeed(options, categorySpeeds) is None)):
+                    and speedChange.profileRef not in options.warnedProfiles and categorySpeed is None):
                 options.warnedProfiles.add(speedChange.profileRef)
                 print("Warning: Cannot determine the speed of train category '%s' from profile '%s' "
                       "of speedChange '%s' on track '%s', using vMax." %
                       (options.trainCategory, speedChange.profileRef, speedChange.id, track.id), file=sys.stderr)
+            effectiveSpeed = categorySpeed
+            if effectiveSpeed is None and speedChange.vMax != "end":
+                effectiveSpeed = float(speedChange.vMax)
+            if effectiveSpeed is not None and effectiveSpeed <= 0:
+                print("Ignoring speedChange with speed %s at pos %s for track %s" %
+                      (effectiveSpeed, speedChange.pos, track.id), file=sys.stderr)
+                continue
             if speedChange.dir == 'both':
                 dirs = ['up', 'down']
             elif speedChange.dir == 'down':
@@ -1046,7 +1053,7 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                 if (previous is None or
                     (speedChange.vMax != "end" and
                      (previous[0].vMax == "end" or float(speedChange.vMax) < float(previous[0].vMax)))):
-                    validChanges[d][pos] = (speedChange, categorySpeeds)
+                    validChanges[d][pos] = (speedChange, categorySpeed)
 
         for d, changes in validChanges.items():
             speeds = []
@@ -1054,9 +1061,9 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
             # a first speedChange behind the track start leaves the upstream speed valid before it
             startsWithoutSpeed = min(abs(pos - startPos) for pos in changes) > 0 if changes else False
             # process in driving direction
-            for pos, (speedChange, categorySpeeds) in sorted(changes.items(), reverse=(d == 'down')):
-                if categorySpeeds and getCategorySpeed(options, categorySpeeds) is not None:
-                    speed = getCategorySpeed(options, categorySpeeds)
+            for pos, (speedChange, categorySpeed) in sorted(changes.items(), reverse=(d == 'down')):
+                if categorySpeed is not None:
+                    speed = categorySpeed
                 elif speedChange.vMax == "end" or float(speedChange.vMax) >= 999:
                     # "end" and (before railML 2.3) 999.9 restore the speed valid before the restriction
                     if len(speeds) > 1:
@@ -1072,11 +1079,6 @@ def findSplits(options, track, posCoords, crossingEdges, fpoi, fnod, useGeo, tra
                         continue
                 else:
                     speed = float(speedChange.vMax)
-
-                if speed is not None and speed <= 0:
-                    print("Ignoring speedChange with speed %s at pos %s for track %s" %
-                          (speed, speedChange.pos, track.id), file=sys.stderr)
-                    continue
                 if not options.noSpeeds:
                     if ((speeds and formatSpeed(speed) != formatSpeed(speeds[-1]))
                             or (not speeds and pos != (beginPos if d == 'up' else endPos))):
