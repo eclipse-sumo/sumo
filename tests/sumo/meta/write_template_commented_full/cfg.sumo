@@ -1422,6 +1422,12 @@
         <!-- Enables the meso-LTM (LIFT) model -->
         <meso-ltm value="false" type="BOOL"/>
 
+        <!-- Use up to this many threads for independent meso-LTM events (0 or 1 keeps serial processing) -->
+        <meso-threads value="0" type="INT"/>
+
+        <!-- Load meso-LTM worker groups from the edge memberships of a TAZ file -->
+        <meso-threads.partition-file value="" type="FILE"/>
+
         <!-- Length of an edge segment in mesoscopic simulation -->
         <meso-edgelength value="98" type="FLOAT"/>
 
