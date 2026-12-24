@@ -26,7 +26,7 @@ import warnings
 from functools import wraps
 
 from . import constants as tc
-from .exceptions import FatalTraCIError, alias_param
+from .exceptions import FatalTraCIError, alias_param, warn_caller
 
 DOMAINS = []
 DOMAIN_BY_ID = {}
@@ -37,6 +37,13 @@ def _readParameterWithKey(result):
     key = result.readTypedString()
     val = result.readTypedString()
     return key, val
+
+
+def _convertID(objectID):
+    if objectID is None or isinstance(objectID, (str, type(u""))):
+        return objectID
+    warn_caller("Converting object ID of type %s to str." % type(objectID).__name__)
+    return str(objectID)
 
 
 def _parse(valueFunc, varID, data):
@@ -172,6 +179,7 @@ class Domain:
     def _getCmd(self, varID, objID, format="", *values):
         if self._connection is None:
             raise FatalTraCIError("Not connected.")
+        objID = _convertID(objID)
         r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
         r.readLength()
         response, retVarID = r.read("!BB")
@@ -184,7 +192,7 @@ class Domain:
     def _setCmd(self, varID, objectID, format="", *values):
         if self._connection is None:
             raise FatalTraCIError("Not connected.")
-        self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+        self._connection._sendCmd(self._cmdSetID, varID, _convertID(objectID), format, *values)
 
     def getIDList(self):
         """getIDList() -> tuple(string)
@@ -217,7 +225,7 @@ class Domain:
         """
         if varIDs is None:
             varIDs = self._subscriptionDefault
-        self._connection._subscribe(self._subscribeID, begin, end, objectID, varIDs, parameters)
+        self._connection._subscribe(self._subscribeID, begin, end, _convertID(objectID), varIDs, parameters)
 
     def unsubscribe(self, objectID):
         """unsubscribe(string) -> None
@@ -225,7 +233,7 @@ class Domain:
         Unsubscribe from receiving object values.
         """
         self._connection._subscribe(self._subscribeID, tc.INVALID_DOUBLE_VALUE, tc.INVALID_DOUBLE_VALUE,
-                                    objectID, [], None)
+                                    _convertID(objectID), [], None)
 
     def getSubscriptionResults(self, objectID):
         """getSubscriptionResults(string) -> dict(integer: <value_type>)
@@ -236,7 +244,7 @@ class Domain:
         It is not possible to retrieve older subscription results than the ones
         from the last time step.
         """
-        return self._connection._getSubscriptionResults(self._subscribeResponseID).get(objectID)
+        return self._connection._getSubscriptionResults(self._subscribeResponseID).get(_convertID(objectID))
 
     def getAllSubscriptionResults(self):
         """getAllSubscriptionResults() -> dict(string: dict(integer: <value_type>))
@@ -257,14 +265,15 @@ class Domain:
         """
         if varIDs is None:
             varIDs = DOMAIN_BY_ID.get(domain, self)._subscriptionDefault
-        self._connection._subscribeContext(self._contextID, begin, end, objectID, domain, dist, varIDs, parameters)
+        self._connection._subscribeContext(self._contextID, begin, end, _convertID(objectID), domain, dist,
+                                           varIDs, parameters)
 
     def unsubscribeContext(self, objectID, domain, dist):
         self._connection._subscribeContext(self._contextID, tc.INVALID_DOUBLE_VALUE, tc.INVALID_DOUBLE_VALUE,
-                                           objectID, domain, dist, [], None)
+                                           _convertID(objectID), domain, dist, [], None)
 
     def getContextSubscriptionResults(self, objectID):
-        return self._connection._getSubscriptionResults(self._contextResponseID).getContext(objectID)
+        return self._connection._getSubscriptionResults(self._contextResponseID).getContext(_convertID(objectID))
 
     def getAllContextSubscriptionResults(self):
         return self._connection._getSubscriptionResults(self._contextResponseID).getContext(None)

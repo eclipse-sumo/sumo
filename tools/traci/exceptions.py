@@ -22,7 +22,19 @@
 from __future__ import print_function
 from __future__ import absolute_import
 import functools
+import os
+import sys
 import warnings
+
+
+def warn_caller(msg):
+    """Emit a warning which points to the first caller outside of the traci package"""
+    frame = sys._getframe()
+    level = 1
+    while frame.f_back is not None and os.path.dirname(frame.f_code.co_filename) == os.path.dirname(__file__):
+        frame = frame.f_back
+        level += 1
+    warnings.warn(msg, stacklevel=level)
 
 
 def deprecated(new_name=None):
