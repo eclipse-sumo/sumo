@@ -1717,6 +1717,22 @@ NBNode::recheckSpecialConnections(NBEdge* incoming, NBEdge* currentOutgoing, SVC
     if (incoming->getStep() <= NBEdge::EdgeBuildingStep::LANES2LANES_DONE
             && ((specialTarget >= 0 && dir != LinkDirection::TURN)
                 || dir == LinkDirection::RIGHT || dir == LinkDirection::PARTRIGHT || dir == LinkDirection::STRAIGHT)) {
+        const int bikeLane = svcSpecial == SVC_BICYCLE && currentOutgoing->getPermissions() == SVC_BICYCLE
+                             ? incoming->getSpecialLane(SVC_BICYCLE) : -1;
+        if (bikeLane >= 0 && !incoming->getLaneStruct(bikeLane).connectionsDone) {
+            // Use the dedicated bicycle lane for guessed connections to bicycle-only edges.
+            for (const NBEdge::Connection& con : incoming->getConnectionsFromLane(-1, currentOutgoing)) {
+                if (con.fromLane < 0 || con.toLane < 0 || incoming->getPermissions(con.fromLane) == SVC_BICYCLE
+                        || currentOutgoing->getPermissions(con.toLane) != SVC_BICYCLE) {
+                    continue;
+                }
+                if (incoming->getConnectionsFromLane(bikeLane, currentOutgoing, con.toLane).empty()) {
+                    incoming->getConnectionRef(con.fromLane, currentOutgoing, con.toLane).fromLane = bikeLane;
+                } else {
+                    incoming->removeFromConnections(con);
+                }
+            }
+        }
         bool builtConnection = false;
         for (int i = 0; i < (int)incoming->getNumLanes(); i++) {
             if (incoming->getPermissions(i) == svcSpecial
