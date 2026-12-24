@@ -288,7 +288,9 @@ MSDevice_Routing::preInsertionReroute(const SUMOTime currentTime) {
     }
     const MSEdge* source = *myHolder.getRoute().begin();
     const MSEdge* dest = myHolder.getRoute().getLastEdge();
-    if (source->isTazConnector() && dest->isTazConnector()) {
+    // Initial routing resolves the arrival edge before validating join stops.
+    if (source->isTazConnector() && dest->isTazConnector()
+            && !myHolder.getParameter().wasSet(VEHPARS_VALIDATE_JOIN_STOPS)) {
         ConstMSRoutePtr cached = MSRoutingEngine::getCachedRoute(std::make_pair(source, dest));
         if (cached != nullptr && cached->size() > 2) {
             myHolder.replaceRoute(cached, "device.rerouting", true);

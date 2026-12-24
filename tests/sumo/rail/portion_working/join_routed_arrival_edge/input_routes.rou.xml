@@ -1,0 +1,9 @@
+<routes>
+    <vType id="train" vClass="rail" length="50"/>
+    <trip id="continuing" type="train" depart="0" from="a" to="c2">
+        <stop busStop="platform" duration="60" triggered="join" extension="300"/>
+    </trip>
+    <trip id="joining" type="train" depart="30" from="d" to="c2" arrivalEdge="2">
+        <stop busStop="platform" duration="5" join="continuing"/>
+    </trip>
+</routes>

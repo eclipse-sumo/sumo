@@ -7881,7 +7881,7 @@ MSVehicle::saveState(OutputDevice& out) {
     MSBaseVehicle::saveState(out);
     // here starts the vehicle internal part (see loading)
     std::vector<std::string> internals;
-    internals.push_back(toString(myParameter->parametersSet));
+    internals.push_back(toString(myParameter->parametersSet & ~VEHPARS_VALIDATE_JOIN_STOPS));
     internals.push_back(toString(myDeparture));
     internals.push_back(toString(distance(myRoute->begin(), myCurrEdge)));
     internals.push_back(toString(myDepartPos));
@@ -7945,6 +7945,7 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
 
     std::istringstream bis(attrs.getString(SUMO_ATTR_STATE));
     bis >> myParameter->parametersSet;
+    myParameter->parametersSet &= ~VEHPARS_VALIDATE_JOIN_STOPS;
     bis >> myDeparture;
     bis >> routeOffset;
     bis >> myDepartPos;

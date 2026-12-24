@@ -551,6 +551,10 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
         }
         setDepartAndArrivalEdge();
         calculateArrivalParams(onInit);
+        if (!edges.empty() && myParameter->wasSet(VEHPARS_VALIDATE_JOIN_STOPS)) {
+            const_cast<SUMOVehicleParameter*>(myParameter)->parametersSet &= ~VEHPARS_VALIDATE_JOIN_STOPS;
+            validateJoinStops(!MSGlobals::gCheckRoutes);
+        }
     }
     return !edges.empty();
 }
@@ -1827,6 +1831,41 @@ MSBaseVehicle::addStops(const bool ignoreStopErrors, MSRouteIterator* searchStar
         if (errorMsg != "") {
             WRITE_WARNING(errorMsg);
         }
+    }
+}
+
+
+void
+MSBaseVehicle::validateRouteFileJoinStops(bool ignoreStopErrors) {
+    if (std::none_of(myStops.begin(), myStops.end(), [](const MSStop& stop) {
+        return !stop.pars.join.empty();
+    })) {
+        return;
+    }
+    if (myParameter->wasSet(VEHPARS_FORCE_REROUTE)) {
+        const_cast<SUMOVehicleParameter*>(myParameter)->parametersSet |= VEHPARS_VALIDATE_JOIN_STOPS;
+    } else {
+        validateJoinStops(ignoreStopErrors);
+    }
+}
+
+
+void
+MSBaseVehicle::validateJoinStops(bool ignoreStopErrors) {
+    const int lastEdge = myRoute->size() - 1;
+    const MSRouteIterator arrival = myRoute->begin() + (myParameter->arrivalEdge < 0
+                                    ? lastEdge : MIN2(myParameter->arrivalEdge, lastEdge));
+    for (auto stop = myStops.begin(); stop != myStops.end();) {
+        if (stop->pars.join.empty() || stop->edge == arrival) {
+            ++stop;
+            continue;
+        }
+        const std::string msg = TLF("Join stop for vehicle '%' must be on the final edge of its route.", getID());
+        if (!ignoreStopErrors) {
+            throw ProcessError(msg);
+        }
+        WRITE_WARNING(msg);
+        stop = myStops.erase(stop);
     }
 }
 
