@@ -22,6 +22,7 @@
 #pragma once
 #include <config.h>
 
+#include <utility>
 #include "MSVehicleDevice.h"
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicle.h>
@@ -151,12 +152,15 @@ public:
         /// @brief Map needed to sort vehicles by departure time
         std::map<const SUMOTime, int> departureCounts;
 
-        /// @brief pregenerated route output sorted by time and creation
-        std::map<const SUMOTime, std::map<const SUMOTrafficObject::NumericalID, std::string> > routeXML;
+        /// @brief Order by numerical ID, with vehicles first when IDs match.
+        using RouteOrder = std::pair<SUMOTrafficObject::NumericalID, bool>;
+
+        /// @brief Pregenerated route output grouped by departure time.
+        std::map<const SUMOTime, std::map<RouteOrder, std::string> > routeXML;
     };
 
     static void registerTransportableDepart(SUMOTime depart);
-    static void writeSortedOutput(SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, const std::string& xmlOutput);
+    static void writeSortedOutput(SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject& trafficObject, const std::string& xmlOutput);
 
 private:
     /** @brief Constructor
