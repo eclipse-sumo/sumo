@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="4" name="crossings_test" version="1.00" date="2026-12-14" north="92.0" south="-92.0" east="112.0" west="-112.0"/>
+    <road name="west" length="100.0" id="1" junction="-1">
+        <link>
+            <successor elementType="junction" elementId="1"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="-112.0" y="0.0" hdg="0.0" length="100.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="cw_mid" type="crosswalk" s="50.0" t="0.0" hdg="0.0">
+                <outline>
+                    <cornerRoad s="48.25" t="-3.2" dz="0.0"/>
+                    <cornerRoad s="51.75" t="-3.2" dz="0.0"/>
+                    <cornerRoad s="51.75" t="3.2" dz="0.0"/>
+                    <cornerRoad s="48.25" t="3.2" dz="0.0"/>
+                </outline>
+            </object>
+        </objects>
+    </road>
+    <road name="east" length="100.0" id="2" junction="-1">
+        <link>
+            <predecessor elementType="junction" elementId="1"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="12.0" y="0.0" hdg="0.0" length="100.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="cw_east" type="crosswalk" s="2.0" t="0.0" hdg="1.57079633" length="6.4" width="4.5"/>
+            <object id="tree_east" type="tree" s="30.0" t="-6.0" radius="1.0"/>
+            <object id="cw_east_mid" type="crosswalk" s="50.0" t="0.0"/>
+        </objects>
+    </road>
+    <road name="north_out" length="80.0" id="3" junction="-1">
+        <link>
+            <predecessor elementType="junction" elementId="1"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="12.0" hdg="1.57079633" length="80.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="cw_north" type="crosswalk" s="0.0" t="0.0" hdg="0.0" length="4.0" width="6.4"/>
+        </objects>
+    </road>
+    <road name="north_in" length="80.0" id="30" junction="-1">
+        <link>
+            <successor elementType="junction" elementId="1"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="92.0" hdg="-1.57079633" length="80.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="south" length="80.0" id="4" junction="-1">
+        <link>
+            <successor elementType="junction" elementId="1"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="-92.0" hdg="1.57079633" length="80.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <left>
+                    <lane id="2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                    <lane id="-2" type="sidewalk" level="false">
+                        <width sOffset="0.0" a="2.0" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="cw_south" type="crosswalk" s="78.0" t="0.0" hdg="0.0">
+                <outline>
+                    <cornerLocal u="-2.0" v="-3.2" z="0.0"/>
+                    <cornerLocal u="2.0" v="-3.2" z="0.0"/>
+                    <cornerLocal u="2.0" v="3.2" z="0.0"/>
+                    <cornerLocal u="-2.0" v="3.2" z="0.0"/>
+                </outline>
+            </object>
+        </objects>
+    </road>
+    <road name="conn_w_e" length="24.0" id="10" junction="1">
+        <link>
+            <predecessor elementType="road" elementId="1" contactPoint="end"/>
+            <successor elementType="road" elementId="2" contactPoint="start"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="-12.0" y="0.0" hdg="0.0" length="24.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="cw_west_conn" type="crosswalk" s="2.0" t="-1.6" hdg="0.0" length="5.0" width="3.2"/>
+        </objects>
+    </road>
+    <road name="conn_e_w" length="24.0" id="11" junction="1">
+        <link>
+            <predecessor elementType="road" elementId="2" contactPoint="start"/>
+            <successor elementType="road" elementId="1" contactPoint="end"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="12.0" y="0.0" hdg="3.14159265" length="24.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="1"/>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects>
+            <object id="cw_west_conn_dup" type="crosswalk" s="22.0" t="-1.6" hdg="0.0" length="5.0" width="3.2"/>
+        </objects>
+    </road>
+    <road name="conn_s_n" length="24.0" id="12" junction="1">
+        <link>
+            <predecessor elementType="road" elementId="4" contactPoint="end"/>
+            <successor elementType="road" elementId="3" contactPoint="start"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="-12.0" hdg="1.57079633" length="24.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="-1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <road name="conn_n_s" length="24.0" id="13" junction="1">
+        <link>
+            <predecessor elementType="road" elementId="30" contactPoint="end"/>
+            <successor elementType="road" elementId="4" contactPoint="end"/>
+        </link>
+        <planView>
+            <geometry s="0.0" x="0.0" y="12.0" hdg="-1.57079633" length="24.0">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0.0">
+                <center>
+                    <lane id="0" type="none" level="false"/>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link>
+                            <predecessor id="-1"/>
+                            <successor id="1"/>
+                        </link>
+                        <width sOffset="0.0" a="3.2" b="0.0" c="0.0" d="0.0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <junction id="1" name="center">
+        <connection id="0" incomingRoad="1" connectingRoad="10" contactPoint="start">
+            <laneLink from="-1" to="-1"/>
+        </connection>
+        <connection id="1" incomingRoad="2" connectingRoad="11" contactPoint="start">
+            <laneLink from="1" to="-1"/>
+        </connection>
+        <connection id="2" incomingRoad="4" connectingRoad="12" contactPoint="start">
+            <laneLink from="-1" to="-1"/>
+        </connection>
+        <connection id="3" incomingRoad="30" connectingRoad="13" contactPoint="start">
+            <laneLink from="-1" to="-1"/>
+        </connection>
+    </junction>
+</OpenDRIVE>

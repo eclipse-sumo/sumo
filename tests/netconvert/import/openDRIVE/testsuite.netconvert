@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# import pedestrian crossings from road objects (ticket #13198)
+crossings

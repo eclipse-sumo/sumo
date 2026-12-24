@@ -1,0 +1,1 @@
+--opendrive opendrive.xodr --type-files $SUMO_HOME/data/typemap/opendriveNetconvert.typ.xml,$SUMO_HOME/data/typemap/opendriveNetconvertPedestrians.typ.xml --no-turnarounds --offset.disable-normalization --output net.net.xml
