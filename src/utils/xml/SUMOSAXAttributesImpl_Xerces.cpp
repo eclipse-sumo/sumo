@@ -64,7 +64,7 @@ std::string
 SUMOSAXAttributesImpl_Xerces::getString(int id, bool* isPresent) const {
     const XMLCh* const xString = getAttributeValueSecure(id);
     if (xString != nullptr) {
-        return XMLSubSys::transcode(getAttributeValueSecure(id));
+        return XMLSubSys::transcode(xString);
     }
     *isPresent = false;
     return "";
@@ -73,13 +73,11 @@ SUMOSAXAttributesImpl_Xerces::getString(int id, bool* isPresent) const {
 
 std::string
 SUMOSAXAttributesImpl_Xerces::getStringSecure(int id, const std::string& str) const {
-    const XMLCh* utf16 = getAttributeValueSecure(id);
-    if (XERCES_CPP_NAMESPACE::XMLString::stringLen(utf16) == 0) {
-        // TranscodeToStr and debug_new interact badly in this case;
+    const XMLCh* const utf16 = getAttributeValueSecure(id);
+    if (utf16 == nullptr || utf16[0] == 0) {
         return str;
-    } else {
-        return getString(id);
     }
+    return XMLSubSys::transcode(utf16);
 }
 
 
