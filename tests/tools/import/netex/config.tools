@@ -1,0 +1,14 @@
+copy_test_path:netex.xml
+copy_test_path:netex.zip
+copy_test_path:stops.xml
+copy_test_path:timetable.xml
+
+[collate_file]
+netex_additional:netex_pt_stops.add.xml
+netex_routes:netex_pt_vehicles.add.xml
+
+[run_dependent_text]
+netex_additional:<!-- generated on{[->]}-->
+netex_routes:<!-- generated on{[->]}-->
+errors:Pandas4Warning: The 'mode.chained_assignment' option is deprecated.{LINES 2}
+errors:Pandas4Warning: The inplace keyword in DataFrame.* is deprecated{LINES 3}

@@ -38,23 +38,28 @@ import gtfsutils  # noqa
 from gtfsutils import OSM2SUMO_MODES, GTFS2OSM_MODES  # noqa
 
 
-def add_options():
+def add_options(add_input_group=True, default_region="gtfs", description=None,
+                include_fcd=True, source_label="GTFS"):
     op = sumolib.options.ArgumentParser(
-        description="converts GTFS data into separate fcd traces for every distinct trip")
-    op.add_argument("-r", "--region", default="gtfs", category="input",
+        description=description or "converts GTFS data into separate fcd traces for every distinct trip")
+    op.add_argument("-r", "--region", default=default_region, category="input",
                     help="define the region to process")
-    gp = op.add_mutually_exclusive_group(required=True)
-    gp.add_argument("--gtfs", category="input", type=op.file_list, fix_path=True,
-                    help="comma-separated list of GTFS ZIP files to load")
-    gp.add_argument("--merged-csv", category="input", type=op.data_file, dest="mergedCSV", fix_path=True,
-                    help="define csv file for loading merged data (instead of gtfs data)")
+    if add_input_group:
+        gp = op.add_mutually_exclusive_group(required=True)
+        gp.add_argument("--gtfs", category="input", type=op.file_list, fix_path=True,
+                        help="comma-separated list of GTFS ZIP files to load")
+        gp.add_argument("--merged-csv", category="input", type=op.data_file, dest="mergedCSV", fix_path=True,
+                        help="define csv file for loading merged data (instead of gtfs data)")
     op.add_argument("--merged-csv-output", category="output", type=op.data_file, dest="mergedCSVOutput",
-                    help="define csv file for saving merged GTFS data")
-    op.add_argument("--date", category="input", required=False, help="define the day to import, format: 'YYYYMMDD'")
-    op.add_argument("--fcd", category="input", type=op.data_file,
-                    help="directory to write / read the generated FCD files to / from")
-    op.add_argument("--gpsdat", category="input", type=op.data_file,
-                    help="directory to write / read the generated gpsdat files to / from")
+                    help="define csv file for saving merged %s data" % source_label)
+    date_help = ("define the day to import, format: 'YYYYMMDD'" if source_label == "GTFS"
+                 else "define the day to import, format: 'YYYYMMDD' or 'YYYY-MM-DD'")
+    op.add_argument("--date", category="input", required=False, help=date_help)
+    if include_fcd:
+        op.add_argument("--fcd", category="input", type=op.data_file,
+                        help="directory to write / read the generated FCD files to / from")
+        op.add_argument("--gpsdat", category="input", type=op.data_file,
+                        help="directory to write / read the generated gpsdat files to / from")
     op.add_argument("--modes", category="input", help="comma separated list of modes to import (%s)" %
                     (", ".join(OSM2SUMO_MODES.keys())))
     op.add_argument("--sbahn-is-light-rail", action="store_true", default=False, dest="sbahnLR", category="input",
@@ -79,18 +84,20 @@ def add_options():
                     help="Defines the begin time to export")
     op.add_argument("-e", "--end", default=86400, category="time", type=op.time,
                     help="Defines the end time for the export")
-    op.add_argument("--bbox", category="input", help="define the bounding box to filter the gtfs data, format: W,S,E,N")
+    bbox_label = "gtfs" if source_label == "GTFS" else source_label
+    op.add_argument("--bbox", category="input",
+                    help="define the bounding box to filter the %s data, format: W,S,E,N" % bbox_label)
     return op
 
 
 def check_options(options):
-    if options.fcd is None:
+    if hasattr(options, "fcd") and options.fcd is None:
         options.fcd = os.path.join('fcd', options.region)
-    if options.gpsdat is None:
+    if hasattr(options, "gpsdat") and options.gpsdat is None:
         options.gpsdat = os.path.join('input', options.region)
     if options.modes is None:
         options.modes = ",".join(OSM2SUMO_MODES.keys())
-    if options.gtfs and not options.date:
+    if getattr(options, "gtfs", None) and not options.date:
         raise ValueError("When option --gtfs is set, option --date must be set as well")
     options.ft = humanReadableTime if options.hrtime else lambda x: x
 
@@ -104,7 +111,7 @@ def dataAvailable(options):
     return False
 
 
-def groupRoutes(options, full_data_merged):
+def groupRoutes(options, full_data_merged, param_prefix="gtfs"):
     Stop = namedtuple("Stop", ["lon", "lat", "arrival", "until", "name", "gtfsid",
                                "block", "fareZone", "fareSymbol", "startFare", "fcdtime"])
     vehicles = defaultdict(list)  # mode -> [(trip_id, route, type, depart, line, params), ...]
@@ -193,14 +200,15 @@ def groupRoutes(options, full_data_merged):
                 # as per https://sumo.dlr.de/docs/Specification/Persons.html#rides
                 # The spaces in the route name are replaced by underscores to allow for space-separated lists of lines.
                 routeID, lineID = seqs[stopSeq]
-                params = [("gtfs.route_name", d.route_short_name)]
+                params = [("%s.route_name" % param_prefix, d.route_short_name)]
                 if d.trip_headsign:
-                    params.append(("gtfs.trip_headsign", d.trip_headsign))
+                    params.append(("%s.trip_headsign" % param_prefix, d.trip_headsign))
                 if options.writeTerminals:
-                    params += [("gtfs.origin_stop", firstStop),
-                               ("gtfs.origin_depart", options.ft(firstDep)),
-                               ("gtfs.destination_stop", lastStop),
-                               ("gtfs.destination_arrrival", options.ft(lastArrival))]
+                    dest_arrival_key = "destination_arrrival" if param_prefix == "gtfs" else "destination_arrival"
+                    params += [("%s.origin_stop" % param_prefix, firstStop),
+                               ("%s.origin_depart" % param_prefix, options.ft(firstDep)),
+                               ("%s.destination_stop" % param_prefix, lastStop),
+                               ("%s.%s" % (param_prefix, dest_arrival_key), options.ft(lastArrival))]
                 vtype = gtfsutils.register_vtype(vtypes, mode, cat_id, person_cap, cat_name)
                 vehicles[mode].append((trip_id, routeID, vtype, firstDep, lineID, params))
 

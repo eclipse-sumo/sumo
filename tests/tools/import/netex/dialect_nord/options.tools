@@ -1,0 +1,1 @@
+-n net.net.xml --netex netex.zip --netex-dialect NORD --date 2026-05-04 --begin 82800 --end 90000 --vtype-output vehtypes.xml --sort tools/import/netex/netex2pt.py

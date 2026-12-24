@@ -1,0 +1,1 @@
+-n net.net.xml --netex netex.xml --date 20260504 --vtype-output vehtypes.xml --use-netex-stopids --write-arrival --write-terminals --merged-csv-output out.csv --sort tools/import/netex/netex2pt.py

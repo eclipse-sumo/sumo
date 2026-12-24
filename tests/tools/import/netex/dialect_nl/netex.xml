@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:gml="http://www.opengis.net/gml/3.2" version="ntx:1.1">
+  <PublicationTimestamp>2026-05-01T00:00:00Z</PublicationTimestamp>
+  <ParticipantRef>BISON</ParticipantRef>
+  <dataObjects>
+    <CompositeFrame id="NL:BISON:CompositeFrame:1" version="1">
+      <TypeOfFrameRef ref="NL:BISON:TypeOfFrame:NL_TT_BASELINE"/>
+      <FrameDefaults>
+        <DefaultLocationSystem>urn:ogc:def:crs:EPSG::28992</DefaultLocationSystem>
+      </FrameDefaults>
+      <frames>
+        <ServiceFrame id="NL:BISON:ServiceFrame:1" version="1">
+          <lines>
+            <Line id="NL:BISON:Line:401" version="1">
+              <Name>Eindhoven Shuttle</Name>
+              <TransportMode>bus</TransportMode>
+              <PublicCode>401</PublicCode>
+            </Line>
+          </lines>
+          <destinationDisplays>
+            <DestinationDisplay id="NL:BISON:DD:Centrum" version="1">
+              <FrontText>Helmond Centrum</FrontText>
+            </DestinationDisplay>
+          </destinationDisplays>
+          <scheduledStopPoints>
+            <ScheduledStopPoint id="NL:CHB:SSP:56001" version="1">
+              <Name>Halte West</Name>
+              <privateCodes>
+                <PrivateCode type="UserStopCode">56001</PrivateCode>
+              </privateCodes>
+              <Centroid>
+                <Location>
+                  <gml:pos>166708.35 385592.29</gml:pos>
+                </Location>
+              </Centroid>
+            </ScheduledStopPoint>
+            <ScheduledStopPoint id="NL:CHB:SSP:56002" version="1">
+              <Name>Halte Oost</Name>
+              <privateCodes>
+                <PrivateCode type="UserStopCode">56002</PrivateCode>
+              </privateCodes>
+              <Centroid>
+                <Location>
+                  <gml:pos>166862.32 385588.87</gml:pos>
+                </Location>
+              </Centroid>
+            </ScheduledStopPoint>
+          </scheduledStopPoints>
+          <journeyPatterns>
+            <ServiceJourneyPattern id="NL:BISON:SJP:401_1" version="1">
+              <RouteView>
+                <LineRef ref="NL:BISON:Line:401"/>
+              </RouteView>
+              <DestinationDisplayRef ref="NL:BISON:DD:Centrum"/>
+              <pointsInSequence>
+                <StopPointInJourneyPattern id="NL:BISON:SPIJP:1" version="1" order="1">
+                  <ScheduledStopPointRef ref="NL:CHB:SSP:56001"/>
+                </StopPointInJourneyPattern>
+                <StopPointInJourneyPattern id="NL:BISON:SPIJP:2" version="1" order="2">
+                  <ScheduledStopPointRef ref="NL:CHB:SSP:56002"/>
+                </StopPointInJourneyPattern>
+              </pointsInSequence>
+            </ServiceJourneyPattern>
+          </journeyPatterns>
+        </ServiceFrame>
+        <TimetableFrame id="NL:BISON:TimetableFrame:1" version="1">
+          <validityConditions>
+            <AvailabilityCondition id="NL:BISON:AC:ActiveMon" version="1">
+              <FromDate>2026-05-04T00:00:00</FromDate>
+              <ToDate>2026-05-08T23:59:59</ToDate>
+              <ValidDayBits>11111</ValidDayBits>
+            </AvailabilityCondition>
+            <AvailabilityCondition id="NL:BISON:AC:InactiveMon" version="1">
+              <FromDate>2026-05-04T00:00:00</FromDate>
+              <ToDate>2026-05-08T23:59:59</ToDate>
+              <ValidDayBits>01111</ValidDayBits>
+            </AvailabilityCondition>
+          </validityConditions>
+          <vehicleJourneys>
+            <ServiceJourney id="NL:BISON:SJ:Active" version="1">
+              <validityConditions>
+                <AvailabilityConditionRef ref="NL:BISON:AC:ActiveMon"/>
+              </validityConditions>
+              <ServiceJourneyPatternRef ref="NL:BISON:SJP:401_1"/>
+              <passingTimes>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="NL:BISON:SPIJP:1"/>
+                  <DepartureTime>07:15:00</DepartureTime>
+                </TimetabledPassingTime>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="NL:BISON:SPIJP:2"/>
+                  <ArrivalTime>07:18:00</ArrivalTime>
+                  <WaitingTime>PT30S</WaitingTime>
+                </TimetabledPassingTime>
+              </passingTimes>
+            </ServiceJourney>
+            <ServiceJourney id="NL:BISON:SJ:Skipped" version="1">
+              <validityConditions>
+                <AvailabilityConditionRef ref="NL:BISON:AC:InactiveMon"/>
+              </validityConditions>
+              <ServiceJourneyPatternRef ref="NL:BISON:SJP:401_1"/>
+              <passingTimes>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="NL:BISON:SPIJP:1"/>
+                  <DepartureTime>07:45:00</DepartureTime>
+                </TimetabledPassingTime>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="NL:BISON:SPIJP:2"/>
+                  <ArrivalTime>07:48:00</ArrivalTime>
+                </TimetabledPassingTime>
+              </passingTimes>
+            </ServiceJourney>
+          </vehicleJourneys>
+        </TimetableFrame>
+      </frames>
+    </CompositeFrame>
+  </dataObjects>
+</PublicationDelivery>

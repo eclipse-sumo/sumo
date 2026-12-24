@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="1.1">
+  <PublicationTimestamp>2026-05-01T00:00:00Z</PublicationTimestamp>
+  <ParticipantRef>CEN_DEMO</ParticipantRef>
+  <dataObjects>
+    <CompositeFrame id="CEN:CompositeFrame:1" version="1">
+      <frames>
+        <SiteFrame id="CEN:SiteFrame:1" version="1">
+          <stopPlaces>
+            <StopPlace id="CEN:StopPlace:West" version="1">
+              <Name>West Station</Name>
+              <quays>
+                <Quay id="CEN:Quay:West_1" version="1">
+                  <Centroid>
+                    <Location>
+                      <Longitude>10.508417</Longitude>
+                      <Latitude>52.255642</Latitude>
+                    </Location>
+                  </Centroid>
+                </Quay>
+              </quays>
+            </StopPlace>
+            <StopPlace id="CEN:StopPlace:East" version="1">
+              <Name>East Station</Name>
+              <quays>
+                <Quay id="CEN:Quay:East_1" version="1">
+                  <Centroid>
+                    <Location>
+                      <Longitude>10.511346</Longitude>
+                      <Latitude>52.255605</Latitude>
+                    </Location>
+                  </Centroid>
+                </Quay>
+              </quays>
+            </StopPlace>
+          </stopPlaces>
+        </SiteFrame>
+        <ServiceFrame id="CEN:ServiceFrame:1" version="1">
+          <lines>
+            <Line id="CEN:Line:10" version="1">
+              <Name>Line 10</Name>
+              <TransportMode>bus</TransportMode>
+              <PublicCode>10</PublicCode>
+            </Line>
+          </lines>
+          <routes>
+            <Route id="CEN:Route:10_out" version="1">
+              <Name>West to East</Name>
+              <LineRef ref="CEN:Line:10"/>
+              <DirectionType>outbound</DirectionType>
+            </Route>
+          </routes>
+          <destinationDisplays>
+            <DestinationDisplay id="CEN:DestinationDisplay:East" version="1">
+              <FrontText>East Station</FrontText>
+            </DestinationDisplay>
+          </destinationDisplays>
+          <scheduledStopPoints>
+            <ScheduledStopPoint id="CEN:SSP:West" version="1">
+              <Name>West Station</Name>
+              <TariffZoneRef ref="ZoneA"/>
+            </ScheduledStopPoint>
+            <ScheduledStopPoint id="CEN:SSP:Pass" version="1">
+              <Name>Technical Timing Point</Name>
+            </ScheduledStopPoint>
+            <ScheduledStopPoint id="CEN:SSP:East" version="1">
+              <Name>East Station</Name>
+              <TariffZoneRef ref="ZoneB"/>
+            </ScheduledStopPoint>
+          </scheduledStopPoints>
+          <stopAssignments>
+            <PassengerStopAssignment id="CEN:PSA:1" version="1" order="1">
+              <ScheduledStopPointRef ref="CEN:SSP:West"/>
+              <StopPlaceRef ref="CEN:StopPlace:West"/>
+              <QuayRef ref="CEN:Quay:West_1"/>
+            </PassengerStopAssignment>
+            <PassengerStopAssignment id="CEN:PSA:2" version="1" order="1">
+              <ScheduledStopPointRef ref="CEN:SSP:East"/>
+              <StopPlaceRef ref="CEN:StopPlace:East"/>
+              <QuayRef ref="CEN:Quay:East_1"/>
+            </PassengerStopAssignment>
+          </stopAssignments>
+          <journeyPatterns>
+            <ServiceJourneyPattern id="CEN:SJP:10_out" version="1">
+              <RouteRef ref="CEN:Route:10_out"/>
+              <DestinationDisplayRef ref="CEN:DestinationDisplay:East"/>
+              <pointsInSequence>
+                <StopPointInJourneyPattern id="CEN:SPIJP:1" version="1" order="1">
+                  <ScheduledStopPointRef ref="CEN:SSP:West"/>
+                </StopPointInJourneyPattern>
+                <StopPointInJourneyPattern id="CEN:SPIJP:2" version="1" order="2">
+                  <ScheduledStopPointRef ref="CEN:SSP:Pass"/>
+                  <ForBoarding>false</ForBoarding>
+                  <ForAlighting>false</ForAlighting>
+                </StopPointInJourneyPattern>
+                <StopPointInJourneyPattern id="CEN:SPIJP:3" version="1" order="3">
+                  <ScheduledStopPointRef ref="CEN:SSP:East"/>
+                </StopPointInJourneyPattern>
+              </pointsInSequence>
+            </ServiceJourneyPattern>
+          </journeyPatterns>
+        </ServiceFrame>
+        <ResourceFrame id="CEN:ResourceFrame:1" version="1">
+          <vehicleTypes>
+            <VehicleType id="CEN:VT:CityBus" version="1">
+              <Name>Electric City Bus</Name>
+              <capacities>
+                <PassengerCapacity>
+                  <TotalCapacity>85</TotalCapacity>
+                </PassengerCapacity>
+              </capacities>
+            </VehicleType>
+          </vehicleTypes>
+        </ResourceFrame>
+        <ServiceCalendarFrame id="CEN:ServiceCalendarFrame:1" version="1">
+          <dayTypes>
+            <DayType id="CEN:DayType:Weekday" version="1">
+              <properties>
+                <PropertyOfDay>
+                  <DaysOfWeek>Monday Tuesday Wednesday Thursday Friday</DaysOfWeek>
+                </PropertyOfDay>
+              </properties>
+            </DayType>
+            <DayType id="CEN:DayType:Weekend" version="1">
+              <properties>
+                <PropertyOfDay>
+                  <DaysOfWeek>Saturday Sunday</DaysOfWeek>
+                </PropertyOfDay>
+              </properties>
+            </DayType>
+          </dayTypes>
+          <operatingPeriods>
+            <UicOperatingPeriod id="CEN:UicOP:Week1" version="1">
+              <FromDate>2026-05-04T00:00:00</FromDate>
+              <ToDate>2026-05-10T23:59:59</ToDate>
+              <ValidDayBits>1111100</ValidDayBits>
+            </UicOperatingPeriod>
+            <UicOperatingPeriod id="CEN:UicOP:Weekend1" version="1">
+              <FromDate>2026-05-04T00:00:00</FromDate>
+              <ToDate>2026-05-10T23:59:59</ToDate>
+              <ValidDayBits>0000011</ValidDayBits>
+            </UicOperatingPeriod>
+          </operatingPeriods>
+          <dayTypeAssignments>
+            <DayTypeAssignment id="CEN:DTA:1" version="1" order="1">
+              <OperatingPeriodRef ref="CEN:UicOP:Week1"/>
+              <DayTypeRef ref="CEN:DayType:Weekday"/>
+              <isAvailable>true</isAvailable>
+            </DayTypeAssignment>
+            <DayTypeAssignment id="CEN:DTA:2" version="1" order="1">
+              <OperatingPeriodRef ref="CEN:UicOP:Weekend1"/>
+              <DayTypeRef ref="CEN:DayType:Weekend"/>
+              <isAvailable>true</isAvailable>
+            </DayTypeAssignment>
+          </dayTypeAssignments>
+        </ServiceCalendarFrame>
+        <TimetableFrame id="CEN:TimetableFrame:1" version="1">
+          <vehicleJourneys>
+            <ServiceJourney id="CEN:SJ:1" version="1">
+              <dayTypes>
+                <DayTypeRef ref="CEN:DayType:Weekday"/>
+              </dayTypes>
+              <ServiceJourneyPatternRef ref="CEN:SJP:10_out"/>
+              <VehicleTypeRef ref="CEN:VT:CityBus"/>
+              <passingTimes>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:1"/>
+                  <DepartureTime>08:00:00</DepartureTime>
+                </TimetabledPassingTime>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:2"/>
+                  <ArrivalTime>08:02:00</ArrivalTime>
+                  <DepartureTime>08:02:00</DepartureTime>
+                </TimetabledPassingTime>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:3"/>
+                  <ArrivalTime>08:05:00</ArrivalTime>
+                </TimetabledPassingTime>
+              </passingTimes>
+            </ServiceJourney>
+            <ServiceJourney id="CEN:SJ:2" version="1">
+              <dayTypes>
+                <DayTypeRef ref="CEN:DayType:Weekday"/>
+              </dayTypes>
+              <ServiceJourneyPatternRef ref="CEN:SJP:10_out"/>
+              <VehicleTypeRef ref="CEN:VT:CityBus"/>
+              <passingTimes>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:1"/>
+                  <DepartureTime>08:30:00</DepartureTime>
+                </TimetabledPassingTime>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:3"/>
+                  <ArrivalTime>08:35:00</ArrivalTime>
+                </TimetabledPassingTime>
+              </passingTimes>
+            </ServiceJourney>
+            <ServiceJourney id="CEN:SJ:WeekendOnly" version="1">
+              <dayTypes>
+                <DayTypeRef ref="CEN:DayType:Weekend"/>
+              </dayTypes>
+              <ServiceJourneyPatternRef ref="CEN:SJP:10_out"/>
+              <passingTimes>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:1"/>
+                  <DepartureTime>09:00:00</DepartureTime>
+                </TimetabledPassingTime>
+                <TimetabledPassingTime>
+                  <StopPointInJourneyPatternRef ref="CEN:SPIJP:3"/>
+                  <ArrivalTime>09:05:00</ArrivalTime>
+                </TimetabledPassingTime>
+              </passingTimes>
+            </ServiceJourney>
+          </vehicleJourneys>
+        </TimetableFrame>
+        <VehicleScheduleFrame id="CEN:VSF:1" version="1">
+          <blocks>
+            <Block id="CEN:Block:B1" version="1">
+              <journeys>
+                <ServiceJourneyRef ref="CEN:SJ:1"/>
+                <ServiceJourneyRef ref="CEN:SJ:2"/>
+              </journeys>
+            </Block>
+          </blocks>
+        </VehicleScheduleFrame>
+      </frames>
+    </CompositeFrame>
+  </dataObjects>
+</PublicationDelivery>

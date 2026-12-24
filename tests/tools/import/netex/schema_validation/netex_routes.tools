@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:44.936245 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <vtype-output value="vehtypes.xml"/>
+    <netex value="stops.xml,timetable.xml"/>
+    <schema value="input_schema.xsd"/>
+    <network value="net.net.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="SJ:5_1" edges="beg beg.196">
+        <stop busStop="SJ:5_1.0" duration="10" until="0"/> <!-- Stop A -->
+        <stop busStop="SJ:5_1.1" duration="10" until="300"/> <!-- Stop B -->
+    </route>
+    <vehicle id="SJ:5_1.0" route="SJ:5_1" type="bus" depart="43190" line="5">
+        <param key="netex.route_name" value="5"/>
+    </vehicle>
+</routes>

@@ -1,0 +1,5 @@
+trip_id;block_id;route_id;route_short_name;route_type;stop_id;stop_name;stop_lat;stop_lon;stop_sequence;fare_zone;fare_token;start_char;trip_headsign;arrival_time;departure_time;vehicle_category_id;vehicle_category_name;person_capacity
+CEN:SJ:1;CEN:Block:B1;CEN:Line:10;10;3;CEN:Quay:West_1;West Station;52.255642;10.508417;1.0;ZoneA;;;East Station;28800;28800;CEN:VT:CityBus;Electric City Bus;85
+CEN:SJ:1;CEN:Block:B1;CEN:Line:10;10;3;CEN:Quay:East_1;East Station;52.255605;10.511346;2.0;ZoneB;;;East Station;29100;29100;CEN:VT:CityBus;Electric City Bus;85
+CEN:SJ:2;CEN:Block:B1;CEN:Line:10;10;3;CEN:Quay:West_1;West Station;52.255642;10.508417;1.0;ZoneA;;;East Station;30600;30600;CEN:VT:CityBus;Electric City Bus;85
+CEN:SJ:2;CEN:Block:B1;CEN:Line:10;10;3;CEN:Quay:East_1;East Station;52.255605;10.511346;2.0;ZoneB;;;East Station;30900;30900;CEN:VT:CityBus;Electric City Bus;85

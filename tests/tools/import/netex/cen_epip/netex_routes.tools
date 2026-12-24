@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:44.928198 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <merged-csv-output value="out.csv"/>
+    <date value="20260504"/>
+    <vtype-output value="vehtypes.xml"/>
+    <write-terminals value="True"/>
+    <netex value="netex.xml"/>
+    <use-netex-stopids value="True"/>
+    <network value="net.net.xml"/>
+    <write-arrival value="True"/>
+    <sort value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="CEN:SJ:1" edges="beg beg.196">
+        <stop busStop="netex_CEN:Quay:West_1" arrival="0" duration="10" until="0"/> <!-- West Station -->
+        <stop busStop="netex_CEN:Quay:East_1" arrival="290" duration="10" until="300"/> <!-- East Station -->
+    </route>
+    <vehicle id="CEN:SJ:1.0" route="CEN:SJ:1" type="CEN:VT:CityBus" depart="28790" line="10">
+        <param key="netex.route_name" value="10"/>
+        <param key="netex.trip_headsign" value="East Station"/>
+        <param key="netex.origin_stop" value="West Station"/>
+        <param key="netex.origin_depart" value="28800"/>
+        <param key="netex.destination_stop" value="East Station"/>
+        <param key="netex.destination_arrival" value="29100"/>
+    </vehicle>
+    <vehicle id="CEN:SJ:2.0" route="CEN:SJ:1" type="CEN:VT:CityBus" depart="30590" line="10">
+        <param key="netex.route_name" value="10"/>
+        <param key="netex.trip_headsign" value="East Station"/>
+        <param key="netex.origin_stop" value="West Station"/>
+        <param key="netex.origin_depart" value="30600"/>
+        <param key="netex.destination_stop" value="East Station"/>
+        <param key="netex.destination_arrival" value="30900"/>
+    </vehicle>
+</routes>

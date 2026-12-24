@@ -1,0 +1,14 @@
+# Generic CEN NeTEx / EPIP with UicOperatingPeriod, VehicleType, and Block joining
+cen_epip
+
+# Dutch BISON NeTEx-NL with EPSG:28992 RD New coordinates and AvailabilityCondition ValidDayBits
+dialect_nl
+
+# Nordic NeTEx profile (Entur) packaged as a multi-file ZIP with DatedServiceJourney and cancellation
+dialect_nord
+
+# French NeTEx profile (Profil France) with DayTypeAssignment exception and bidirectional journeys
+dialect_fr
+
+# Local XSD schema validation warning and comma-separated multi-file input
+schema_validation
