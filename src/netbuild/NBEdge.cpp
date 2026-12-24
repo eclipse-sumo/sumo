@@ -1758,6 +1758,9 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
     const bool higherSpeed = oc.getBool("junctions.higher-speed");
     const double interalJunctionVehicleWidth = oc.getFloat("internal-junctions.vehicle-width");
     const double defaultContPos = oc.getFloat("default.connection.cont-pos");
+    const bool checkLaneFoes = (oc.getBool("check-lane-foes.all")
+                                || (oc.getBool("check-lane-foes.roundabout") && n.isRoundabout())
+                                || n.getType() == SumoXMLNodeType::ZIPPER);
     const bool fromRail = isRailway(getPermissions());
     std::string innerID = ":" + n.getID();
     NBEdge* toEdge = nullptr;
@@ -1818,8 +1821,9 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                         width2 *= 0.5;
                     }
                     const bool foes = n.foes(this, con.toEdge, i2, k2.toEdge);
+                    const bool laneConflict = !checkLaneFoes || n.laneConflict(this, con.toEdge, con.toLane, i2, k2.toEdge, k2.toLane);
                     LinkDirection dir2 = n.getDirection(i2, k2.toEdge);
-                    bool needsCont = !isRailway(conPermissions) && (n.needsCont(this, i2, con, k2) || (con.contPos != UNSPECIFIED_CONTPOS && !con.indirectLeft));
+                    bool needsCont = !isRailway(conPermissions) && ((n.needsCont(this, i2, con, k2) && laneConflict) || (con.contPos != UNSPECIFIED_CONTPOS && !con.indirectLeft));
                     const bool avoidIntersectCandidate = !foes && bothLeftTurns(dir, i2, dir2);
                     bool oppositeLeftIntersect = avoidIntersectCandidate && haveIntersection(n, shape, i2, k2, numPoints, width1OppositeLeft, width2);
                     int shapeFlag = 0;
@@ -1886,7 +1890,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                     const bool mergeResponse = myTo->mergeConflict(this, con, i2, k2, false);
                     const bool bidiConflict = myTo->bidiConflict(this, con, i2, k2, true);
                     // compute foe internal lanes
-                    if (foes || rightTurnConflict || oppositeLeftIntersect || mergeConflict || indirectTurnConflit || bidiConflict) {
+                    if ((foes && laneConflict) || rightTurnConflict || oppositeLeftIntersect || mergeConflict || indirectTurnConflit || bidiConflict) {
                         foeInternalLinks.push_back(index);
                     }
                     // only warn once per pair of intersecting turns
@@ -1903,7 +1907,7 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                     }
                     // compute foe incoming lanes
                     const bool signalised = hasSignalisedConnectionTo(con.toEdge);
-                    if ((n.forbids(i2, k2.toEdge, this, con.toEdge, signalised) || rightTurnConflict || indirectTurnConflit || mergeResponse)
+                    if (((n.forbids(i2, k2.toEdge, this, con.toEdge, signalised) && laneConflict) || rightTurnConflict || indirectTurnConflit || mergeResponse)
                             && (needsCont || dir == LinkDirection::TURN || (!signalised && this != i2 && !con.indirectLeft))) {
                         tmpFoeIncomingLanes.insert(i2->getID() + "_" + toString(k2.fromLane));
                     }

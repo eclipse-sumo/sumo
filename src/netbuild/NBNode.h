@@ -510,6 +510,12 @@ public:
     bool bidiConflict(const NBEdge* from, const NBEdge::Connection& con,
                       const NBEdge* prohibitorFrom, const NBEdge::Connection& prohibitorCon, bool foes) const;
 
+    /** @brief return whether the given laneToLane connections prohibit each other
+     * under the assumption that the edge2edge connections are in conflict
+     */
+    bool laneConflict(const NBEdge* from, const NBEdge* to, int toLane,
+                      const NBEdge* prohibitorFrom, const NBEdge* prohibitorTo, int prohibitorToLane) const;
+
     bool zipperConflict(const NBEdge* incoming, const NBEdge* outgoing, int fromLane, int toLane) const;
 
     /// @brief return whether the given laneToLane connection originate from the same edge and are in conflict due to turning across each other
