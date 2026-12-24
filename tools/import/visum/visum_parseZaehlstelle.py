@@ -41,41 +41,42 @@ if __name__ == '__main__':
                   help="provide the output file name including the path")
     args = op.parse_args()
 
-print("Reading net...")
-net = sumolib.net.readNet(args.sumoNet)
+    print("Reading net...")
+    net = sumolib.net.readNet(args.sumoNet)
 
-print("Reading VISUM...")
-fd = open(args.vissumNet)
-fdo = open(args.output, "w")
-fdo.write("<pois>\n")
-parsingCounts = False
-lastKnown = ""
-for line in fd:
-    if parsingCounts:
-        if line[0] == '*' or line[0] == '$' or line.find(";") < 0:
-            parsingCounts = False
-            continue
+    print("Reading VISUM...")
+    with sumolib.openz(args.vissumNet, encoding="latin1") as fd, sumolib.openz(args.output, "w") as fdo:
+        fdo.write("<pois>\n")
+        parsingCounts = False
+        lastKnown = 0
+        for line in fd:
+            if parsingCounts:
+                if line[0] == '*' or line[0] == '$' or line.find(";") < 0:
+                    parsingCounts = False
+                else:
+                    line = line.rstrip("\r\n")
+                    print(line)
+                    vals = line.split(";")
+                    poiID = vals[0] + ";" + vals[1]
+                    fromNode = vals[3]
+                    strID = vals[5]
+                    rest = ";".join(vals[lastKnown + 1:]).strip()
+                    me = None
+                    if net.hasNode(fromNode):
+                        fN = net.getNode(fromNode)
+                        for e in fN.getOutgoing():
+                            if e.getID() == strID or e.getID() == "-" + strID:
+                                me = e
+                    if me is None:
+                        print("Not found " + line)
+                    else:
+                        p = me.getLength() * float(vals[6])
+                        fdo.write(
+                            '    <poi id="%s" type="%s" lane="%s_0" pos="%s" color="0,1,0" values="%s" layer="1"/>\n'
+                            % (poiID, vals[7], me.getID(), p, rest)
+                        )
 
-        print(line)
-        vals = line.split(";")
-        id = vals[0] + ";" + vals[1]
-        fromNode = vals[3]
-        toNode = vals[4]
-        strID = vals[5]
-        rest = ";".join(vals[lastKnown + 1:]).strip()
-        fN = net.getID(fromNode)
-        me = None
-        for e in fN._outgoing:
-            if e._id == strID or e._id == "-" + strID:
-                me = e
-        if me is None:
-            print("Not found " + line)
-        else:
-            p = me._length * float(vals[6])
-            fdo.write('    <poi id="%s" type="%s" lane="%s_0" pos="%s" color="0,1,0" values="%s" layer="1"/>\n' %
-                      (id, vals[7], me._id, p, rest))
-
-    if line.find("$ZAEHLSTELLE") == 0:
-        parsingCounts = True
-        lastKnown = line.split(";").index("ISTINAUSWAHL")
-fdo.write("</pois>\n")
+            if line.upper().startswith("$ZAEHLSTELLE:"):
+                parsingCounts = True
+                lastKnown = [c.upper() for c in line.strip().split(";")].index("ISTINAUSWAHL")
+        fdo.write("</pois>\n")
