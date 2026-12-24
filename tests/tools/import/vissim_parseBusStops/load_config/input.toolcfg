@@ -1,0 +1,4 @@
+<configuration>
+    <vissimNet value="vissim.inp"/>
+    <outputPrefix value="out"/>
+</configuration>
