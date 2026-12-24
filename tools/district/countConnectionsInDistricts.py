@@ -17,15 +17,15 @@
 # @author  Mirko Barthauer
 # @date    2007-07-26
 
-from __future__ import absolute_import
-from __future__ import print_function
 import os
 import sys
-from xml.sax import make_parser, handler
+from collections import Counter, defaultdict
+from xml.sax import handler, make_parser
+
 SUMO_HOME = os.environ.get('SUMO_HOME',
                            os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.append(os.path.join(SUMO_HOME, 'tools'))
-from sumolib.options import ArgumentParser  # noqa
+from sumolib.options import ArgumentParser
 
 # written into the net. All members are "private".
 
@@ -34,40 +34,27 @@ class NetDistrictConnectionCountingHandler(handler.ContentHandler):
 
     def __init__(self):
         self._currentID = ""
-        self._districtSinkNo = {}
-        self._districtSourceNo = {}
+        self._districtCounts = defaultdict(Counter)
 
     def startElement(self, name, attrs):
         if name == 'taz':
             self._currentID = attrs['id']
-        elif name == 'tazSink':
-            if self._currentID in self._districtSinkNo:
-                self._districtSinkNo[self._currentID] = self._districtSinkNo[
-                    self._currentID] + 1
-            else:
-                self._districtSinkNo[self._currentID] = 1
-        elif name == 'tazSource':
-            if self._currentID in self._districtSinkNo:
-                self._districtSourceNo[self._currentID] = self._districtSourceNo[
-                    self._currentID] + 1
-            else:
-                self._districtSourceNo[self._currentID] = 1
+        elif name in ('tazSource', 'tazSink'):
+            self._districtCounts[self._currentID][name] += 1
 
     def writeResults(self, output):
-        fd = open(output, "w")
-        for district in self._districtSourceNo:
-            fd.write(district + ";" + str(self._districtSourceNo[district]) + ";" + str(
-                self._districtSinkNo[district]) + "\n")
-        fd.close()
+        with open(output, "w") as output_file:
+            for district, counts in self._districtCounts.items():
+                print(district, counts["tazSource"], counts["tazSink"], sep=";", file=output_file)
 
 
 ap = ArgumentParser()
 ap.add_argument("-v", "--verbose", action="store_true", dest="verbose",
                 default=False, help="tell me what you are doing")
 ap.add_argument("-n", "--net-file", dest="netfile", category="input", type=ap.net_file, required=True,
-                help="read SUMO network(s) from FILE(s) (mandatory)", metavar="FILE")
-ap.add_argument("-o", "--output", dest="output", category="output", type=ap.net_file, required=True,
-                help="read SUMO network(s) from FILE(s) (mandatory)", metavar="FILE")
+                help="read TAZ definitions from FILE", metavar="FILE")
+ap.add_argument("-o", "--output", dest="output", category="output", type=ap.file, required=True,
+                help="write semicolon-separated source and sink counts to FILE", metavar="FILE")
 options = ap.parse_args()
 
 parser = make_parser()

@@ -2,6 +2,14 @@
 title: District
 ---
 
+## countConnectionsInDistricts.py
+
+Count the explicit source and sink entries in each traffic assignment zone (TAZ). The output has one row per zone with explicit `tazSource` or `tazSink` elements. Each row contains the zone ID, source count, and sink count, separated by semicolons. A zone with only sources or only sinks has a zero count for the other direction. The tool counts entries independently of their weights and skips zones that only use the `edges` attribute.
+
+```
+python tools/district/countConnectionsInDistricts.py -n <taz-file> -o <output-file>
+```
+
 ## districts2poly.py
 
 Transform

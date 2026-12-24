@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<tazs>
+    <taz id="mixed">
+        <tazSink id="a" weight="1"/>
+        <tazSource id="b" weight="2.5"/>
+        <tazSource id="c" weight="1.5"/>
+    </taz>
+    <taz id="sources">
+        <tazSource id="d" weight="1"/>
+        <tazSource id="e" weight="1"/>
+    </taz>
+    <taz id="sinks">
+        <tazSink id="f" weight="1"/>
+        <tazSink id="g" weight="1"/>
+    </taz>
+    <taz id="shorthand" edges="h i"/>
+</tazs>
