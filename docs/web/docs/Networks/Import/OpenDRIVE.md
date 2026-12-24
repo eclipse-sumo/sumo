@@ -146,6 +146,10 @@ exported as [loadable shapes](../../Simulation/Shapes.md). If the
 option **--proj.plain-geo true** is set and the input network is geo-referenced, generated shapes
 will be written with geo-coordinate as well.
 
+# Parking Areas
+
+By setting the option **--parking-output** {{DT_FILE}}, lanes of type `parking` are exported as [parking areas](../../Simulation/ParkingArea.md). When parking lanes are kept in the network, the generated `<parkingArea>` elements use `onRoad="true"` on the parking lane. When parking lanes are discarded via a custom type map, off-road `<parkingArea>` elements are attached to the adjacent passenger lane instead.
+
 # Supported Versions and Features
 
 [netconvert](../../netconvert.md) aims to support as many features as possible across OpenDRIVE versions.

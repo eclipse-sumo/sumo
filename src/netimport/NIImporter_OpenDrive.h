@@ -37,6 +37,7 @@ class NBEdge;
 class OptionsCont;
 class NBNode;
 class NBNodeCont;
+class NBParkingCont;
 
 
 #define UNSET_CONNECTION 100000
@@ -759,11 +760,11 @@ protected:
 
     static std::pair<NBEdge*, NBEdge*> retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane);
 
-    static void splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist);
+    static void splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, double minDist, bool importParking);
 
     static void findWidthSplit(const NBTypeCont& tc, std::vector<OpenDriveLane>& lanes,
                                int section, double sectionStart, double sectionEnd,
-                               std::vector<double>& splitPositions);
+                               std::vector<double>& splitPositions, bool importParking);
 
     static void sanitizeWidths(OpenDriveEdge* e);
     static void sanitizeWidths(std::vector<OpenDriveLane>& lanes, double length);
@@ -772,6 +773,7 @@ protected:
     static void recomputeWidths(OpenDriveLaneSection& sec, double start, double end, double sectionStart, double sectionEnd);
     static void recomputeWidths(std::vector<OpenDriveLane>& lanes, double start, double end, double sectionStart, double sectionEnd);
     static void setLaneAttributes(const OpenDriveEdge* e, NBEdge::Lane& sumoLane, const OpenDriveLane& odLane, bool saveOrigIDs, const NBTypeCont& tc);
+    static void buildParkingAreas(const OpenDriveLaneSection& sec, NBEdge* currRight, NBEdge* currLeft, const NBTypeCont& tc, NBParkingCont& pc);
     static void writeRoadObjects(const OpenDriveEdge* e);
 
     /// The names of openDrive-XML elements (for passing to GenericSAXHandler)
