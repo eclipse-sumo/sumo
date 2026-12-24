@@ -20,6 +20,8 @@ The type of the return
 value is also shown in the table. It is not possible to subscribe to
 next stops (0x73).
 
+In mesoscopic simulations, `getPosition` and `getLanePosition` report the start of the vehicle's current segment by default. Start SUMO with **--meso-interpolate-pos** to report estimated positions within that segment.
+
 ### Overview Retrievable Vehicle Variables
 
 | Variable | ValueType | Description | [Python Method](Interfacing_TraCI_from_Python.md) |
