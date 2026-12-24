@@ -1,0 +1,7 @@
+<nodes>
+    <node id="a" x="0" y="0"/>
+    <node id="b" x="200" y="0" type="rail_signal"/>
+    <node id="c" x="400" y="0"/>
+    <node id="x" x="0" y="100"/>
+    <node id="y" x="200" y="100"/>
+</nodes>
