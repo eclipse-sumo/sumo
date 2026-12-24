@@ -27,6 +27,7 @@
 #include <map>
 
 #include <utils/common/MsgHandler.h>
+#include <utils/common/RandHelper.h>
 #include <utils/common/StringTokenizer.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/options/Option.h>
@@ -399,12 +400,19 @@ NLBuilder::init(const bool isLibsumo) {
 void
 NLBuilder::initRandomness() {
     SystemFrame::initRandGlobal();
-    SystemFrame::initRandGlobal(MSRouteHandler::getParsingRNG());
-    SystemFrame::initRandGlobal(MSDevice::getEquipmentRNG());
-    SystemFrame::initRandGlobal(OUProcess::getRNG());
-    SystemFrame::initRandGlobal(MSDevice_ToC::getResponseTimeRNG());
-    SystemFrame::initRandGlobal(MSDevice_BTreceiver::getRecognitionRNG());
-    MSLane::initRNGs(OptionsCont::getOptions());
+    OptionsCont& options = OptionsCont::getOptions();
+    const int seed = RandHelper::getSeed();
+    if (options.getBool("random")) {
+        // Record the seed used by this run in the output configuration.
+        options.resetWritable("seed");
+        options.set("seed", toString(seed));
+    }
+    RandHelper::initRand(MSRouteHandler::getParsingRNG(), false, seed);
+    RandHelper::initRand(MSDevice::getEquipmentRNG(), false, seed);
+    RandHelper::initRand(OUProcess::getRNG(), false, seed);
+    RandHelper::initRand(MSDevice_ToC::getResponseTimeRNG(), false, seed);
+    RandHelper::initRand(MSDevice_BTreceiver::getRecognitionRNG(), false, seed);
+    MSLane::initRNGs(options);
 }
 
 
