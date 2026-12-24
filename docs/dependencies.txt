@@ -17,8 +17,9 @@ pkg:github/osgeo/gdal@v3.9.3
 pkg:generic/gl2ps@1.4.2?download_url=https://geuz.org/gl2ps/src/gl2ps-1.4.2.tgz
 pkg:generic/gettext@v0.21?download_url=https://ftp.gnu.org/pub/gnu/gettext/gettext-0.21.tar.gz#gettext-runtime/intl
 pkg:github/PedestrianDynamics/jupedsim@v1.3.0
-pkg:github/google/googletest@v1.15.2
-pkg:generic/eigen@3.4.0?download_url=https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip
+pkg:github/apache/arrow@apache-arrow-23.0.0
+pkg:github/google/googletest@v1.17.0
+pkg:generic/eigen@5.0.1?download_url=https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.zip
 pkg:github/nigels-com/glew@glew-2.2.0
 pkg:github/g-truc/glm@0.9.9.8
 
@@ -30,7 +31,7 @@ pkg:github/g-truc/glm@0.9.9.8
 # there seems to be no bzip2-1.1.0 yet, see https://github.com/eclipse-sumo/sumo/issues/16684
 pkg:generic/bzip2@1.0.8?download_url=https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
 pkg:github/curl/curl@curl-8_10_1
-pkg:github/fmtlib/fmt@11.0.2
+pkg:github/fmtlib/fmt@12.1.0
 pkg:github/freeglut/freeglut@v3.6.0
 pkg:github/freetype/freetype@VER-2-13-3
 pkg:generic/freexl@2.0.0?download_url=https://www.gaia-gis.it/gaia-sins/freexl-2.0.0.zip&checksum=sha256:ccac8445f1f939b31f61a0ac92425e3fcbddc62e0369f53422649417130c05b0
