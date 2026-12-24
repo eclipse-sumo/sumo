@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <timetable id="tt01"/>
+</railml>

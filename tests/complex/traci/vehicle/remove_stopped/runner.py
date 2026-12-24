@@ -33,7 +33,6 @@ traci.start([sumolib.checkBinary('sumo'),
              "--no-step-log"] + sys.argv[1:])
 
 
-
 for i in range(200):
     if i == 100:
         traci.vehicle.remove("stopped")
