@@ -350,8 +350,8 @@ and finally gets into a car and drives away.
 
 ```xml
 <routes>
-    <person id="person0" depart="0">
-        <walk from="2/3to1/3" to="1/3to0/3" departPos="80" arrivalPos="55"/>
+    <person id="person0" depart="0" departPos="80">
+        <walk from="2/3to1/3" to="1/3to0/3" arrivalPos="55"/>
         <ride from="1/3to0/3" to="0/4to1/4" lines="train0"/>
         <walk from="0/4to1/4" to="1/4to2/4" arrivalPos="30"/>
         <stop lane="1/4to2/4_0" duration="20" startPos="40" actType="singing"/>
@@ -378,8 +378,8 @@ should have access lanes. The movement of person0 in the example above
 could also be written as
 
 ```xml
-<person id="person0" depart="0">
-    <walk from="2/3to1/3" busStop="busStop0" departPos="80" arrivalPos="55"/>
+<person id="person0" depart="0" departPos="80">
+    <walk from="2/3to1/3" busStop="busStop0" arrivalPos="55"/>
     <ride busStop="busStop1" lines="train0"/>
     <walk to="1/4to2/4" arrivalPos="30"/>
     <stop lane="1/4to2/4_0" duration="20" startPos="40" actType="singing"/>

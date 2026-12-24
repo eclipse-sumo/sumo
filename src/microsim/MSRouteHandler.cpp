@@ -1842,13 +1842,12 @@ MSRouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
         }
         // values from preceding stage:
         const MSEdge* preEdge = nullptr;
-        double prePos = 0;
         if (!myActiveTransportablePlan->empty()) {
             preEdge = myActiveTransportablePlan->back()->getDestination();
-            prePos = myActiveTransportablePlan->back()->getArrivalPos();
         }
-        // set depart position as given attribute value, arrival position of preceding stage or default (=0)
-        double departPos = attrs.getOpt<double>(SUMO_ATTR_DEPARTPOS, cid.c_str(), ok, prePos);
+        if (attrs.hasAttribute(SUMO_ATTR_DEPARTPOS)) {
+            WRITE_WARNING(TL("The attribute departPos is no longer supported for tranships, please use the container attribute, the arrivalPos of the previous step or explicit stops."));
+        }
 
         if (attrs.hasAttribute(SUMO_ATTR_EDGES)) {
             MSEdge::parseEdgesList(attrs.get<std::string>(SUMO_ATTR_EDGES, cid.c_str(), ok), myActiveRoute, myActiveRouteID);
@@ -1890,10 +1889,15 @@ MSRouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
         if (myActiveRoute.empty()) {
             throw ProcessError(TLF("No edges to tranship container '%'.", cid));
         }
-        if (preEdge == nullptr) { // additional 'stop' to start the container plan
+        if (myActiveTransportablePlan->empty()) { // additional 'stop' to start the container plan
+            double initialDepartPos = myVehicleParameter->departPos;
+            if (myVehicleParameter->departPosProcedure == DepartPosDefinition::RANDOM) {
+                initialDepartPos = RandHelper::rand(myActiveRoute.front()->getLength(), &myParsingRNG);
+            }
             myActiveTransportablePlan->push_back(new MSStageWaiting(
-                    myActiveRoute.front(), nullptr, -1, myVehicleParameter->depart, departPos, "start", true));
+                    myActiveRoute.front(), nullptr, -1, myVehicleParameter->depart, initialDepartPos, "start", true));
         }
+        const double departPos = myActiveTransportablePlan->back()->getArrivalPos();
         double arrivalPos = attrs.getOpt<double>(SUMO_ATTR_ARRIVALPOS, cid.c_str(), ok,
                             cs == nullptr ? myActiveRoute.back()->getLength() : cs->getEndLanePosition());
         myActiveTransportablePlan->push_back(new MSStageTranship(myActiveRoute, cs, speed, departPos, arrivalPos));

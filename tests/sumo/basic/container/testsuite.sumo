@@ -98,3 +98,6 @@ transport_default_ANY
 # specify the persons that may enter
 permitted
 errors
+
+# container departPos handling and deprecated tranship departPos attribute
+tranship_departPos

@@ -1,0 +1,1 @@
+Warning: The attribute departPos is no longer supported for tranships, please use the container attribute, the arrivalPos of the previous step or explicit stops.
