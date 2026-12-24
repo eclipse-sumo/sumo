@@ -1,6 +1,9 @@
 # test loading a simulation state
 repeat
 
+# preserve active induction-loop passages across checkpoint loading
+e1_active_passage
+
 # test that rail_signal switches correctly after loading a simulation state
 railSignal
 
