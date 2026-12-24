@@ -529,6 +529,27 @@ void NIXMLEdgesHandler::addSplit(const SUMOSAXAttributes& attrs) {
         if (attrs.hasAttribute(SUMO_ATTR_SPEED) && myOptions.getBool("speed-in-kmh")) {
             e.speed /= 3.6;
         }
+        if (attrs.hasAttribute(SUMO_ATTR_DISTANCE)) {
+            e.distance = attrs.get<double>(SUMO_ATTR_DISTANCE, myCurrentID.c_str(), ok);
+            if (ok && !std::isfinite(*e.distance)) {
+                WRITE_ERRORF(TL("Distance for edge '%' must be finite."), myCurrentID);
+                ok = false;
+            }
+        }
+        if (attrs.hasAttribute(SUMO_ATTR_CURVATURE)) {
+            e.curvature = attrs.get<double>(SUMO_ATTR_CURVATURE, myCurrentID.c_str(), ok);
+            if (ok && !std::isfinite(*e.curvature)) {
+                WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), myCurrentID);
+                ok = false;
+            }
+        }
+        if (attrs.hasAttribute(SUMO_ATTR_GRADE)) {
+            e.grade = attrs.get<double>(SUMO_ATTR_GRADE, myCurrentID.c_str(), ok);
+            if (ok && !std::isfinite(*e.grade)) {
+                WRITE_ERRORF(TL("Grade for edge '%' must be finite."), myCurrentID);
+                ok = false;
+            }
+        }
         e.idBefore = attrs.getOpt(SUMO_ATTR_ID_BEFORE, nullptr, ok, std::string(""));
         e.idAfter = attrs.getOpt(SUMO_ATTR_ID_AFTER, nullptr, ok, std::string(""));
         if (!ok) {

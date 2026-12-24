@@ -12,9 +12,10 @@
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 # @file    runner.py
+# @author  Mark Colley
 # @date    2026-12-10
 
-# A person turning around at a dead end must stay inside the walkingarea
+"""A person turning around at a dead end must stay inside the walkingarea"""
 
 import os
 import subprocess

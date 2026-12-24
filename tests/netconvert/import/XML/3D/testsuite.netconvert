@@ -9,3 +9,6 @@ internal_lanes
 
 # see #13318
 large_junction
+
+# load signed edge grades from plain XML
+grade
