@@ -67,3 +67,6 @@ disconnectedPersonTrip
 
 # assigning a person its own vehicle specific type
 setType_singular
+
+# Create a person at a stopping place and board from it
+add_at_stop

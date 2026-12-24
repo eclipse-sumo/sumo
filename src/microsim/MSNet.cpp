@@ -1104,6 +1104,7 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
                     link->clearState();
                 }
             }
+            edge->clearState();
         }
     } else {
         for (MSEdge* const edge : MSEdge::getAllEdges()) {

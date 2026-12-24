@@ -218,11 +218,11 @@ void
 MSStageWaiting::loadState(MSTransportable* transportable, std::istringstream& state) {
     state >> myDeparted;
     const SUMOTime until = MAX3(myDeparted, myDeparted + myWaitingDuration, myWaitingUntil);
-    if (myDestinationStop != nullptr) {
-        myDestinationStop->addTransportable(transportable);
-        myStopWaitPos = myDestinationStop->getWaitPosition(transportable);
-    }
     if (myDeparted >= 0) {
+        if (myDestinationStop != nullptr) {
+            myDestinationStop->addTransportable(transportable);
+            myStopWaitPos = myDestinationStop->getWaitPosition(transportable);
+        }
         myDestination->addTransportable(transportable);
         MSNet* net = MSNet::getInstance();
         if (transportable->isPerson()) {

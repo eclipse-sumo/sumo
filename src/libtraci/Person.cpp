@@ -368,10 +368,10 @@ Person::setBoardingDuration(const std::string& personID, double boardingDuration
 }
 
 void
-Person::add(const std::string& personID, const std::string& edgeID, double pos, double departInSecs, const std::string typeID) {
+Person::add(const std::string& personID, const std::string& edgeID, double pos, double departInSecs, const std::string typeID, const std::string& stopID) {
     tcpip::Storage content;
     content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
-    content.writeInt(4);
+    content.writeInt(stopID.empty() ? 4 : 5);
     content.writeUnsignedByte(libsumo::TYPE_STRING);
     content.writeString(typeID);
     content.writeUnsignedByte(libsumo::TYPE_STRING);
@@ -380,6 +380,10 @@ Person::add(const std::string& personID, const std::string& edgeID, double pos, 
     content.writeDouble(departInSecs);
     content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
     content.writeDouble(pos);
+    if (!stopID.empty()) {
+        content.writeUnsignedByte(libsumo::TYPE_STRING);
+        content.writeString(stopID);
+    }
     Dom::set(libsumo::ADD, personID, &content);
 }
 

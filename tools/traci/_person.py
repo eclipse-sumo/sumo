@@ -268,15 +268,18 @@ class PersonDomain(VTypeDomain):
             self.removeStage(personID, 1)
         self.removeStage(personID, 0)
 
-    def add(self, personID, edgeID, pos, depart=tc.DEPARTFLAG_NOW, typeID="DEFAULT_PEDTYPE"):
-        """add(string, string, double, double, string)
+    def add(self, personID, edgeID="", pos=tc.INVALID_DOUBLE_VALUE, depart=tc.DEPARTFLAG_NOW,
+            typeID="DEFAULT_PEDTYPE", stopID=""):
+        """add(string, string, double, double, string, string)
         Inserts a new person to the simulation at the given edge, position and
         time (in s). This function should be followed by appending Stages or the person
-        will immediately vanish on departure.
+        will immediately vanish on departure. With stopID, the initial edge and
+        position default to the stop's edge and midpoint.
         """
-        format = "tssdd"
-        values = [4, typeID, edgeID, depart, pos]
-        self._setCmd(tc.ADD, personID, format, *values)
+        if stopID:
+            self._setCmd(tc.ADD, personID, "tssdds", 5, typeID, edgeID, depart, pos, stopID)
+        else:
+            self._setCmd(tc.ADD, personID, "tssdd", 4, typeID, edgeID, depart, pos)
 
     def appendWaitingStage(self, personID, duration, description="waiting", stopID=""):
         """appendWaitingStage(string, float, string, string)
