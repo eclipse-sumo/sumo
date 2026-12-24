@@ -3,33 +3,15 @@ set(utils_foxtools_STAT_SRCS
    fxheader.h
    MFXBaseObject.cpp
    MFXBaseObject.h
-   MFXButtonTooltip.cpp
-   MFXButtonTooltip.h
-   MFXCheckButtonTooltip.cpp
-   MFXCheckButtonTooltip.h
-   MFXCheckableButton.cpp
-   MFXCheckableButton.h
-   MFXComboBoxIcon.cpp
-   MFXComboBoxIcon.h
-   MFXDecalsTable.cpp
-   MFXDecalsTable.h
    MFXDynamicLabel.cpp
    MFXDynamicLabel.h
    MFXImageHelper.cpp
    MFXImageHelper.h
    MFXInterThreadEventClient.h
-   MFXLCDLabel.cpp
-   MFXLCDLabel.h
-   MFXLabelTooltip.cpp
-   MFXLabelTooltip.h
-   MFXLinkLabel.cpp
-   MFXLinkLabel.h
    MFXListIcon.cpp
    MFXListIcon.h
    MFXListIconItem.cpp
    MFXListIconItem.h
-   MFXMenuButtonTooltip.cpp
-   MFXMenuButtonTooltip.h
    MFXMenuCheckIcon.cpp
    MFXMenuCheckIcon.h
    MFXMenuHeader.cpp
@@ -38,24 +20,12 @@ set(utils_foxtools_STAT_SRCS
    MFXRealSpinner.h
    MFXRecentNetworks.cpp
    MFXRecentNetworks.h
-   MFXSevenSegment.cpp
-   MFXSevenSegment.h
    MFXSingleEventThread.cpp
    MFXSingleEventThread.h
-   MFXStaticToolTip.cpp
-   MFXStaticToolTip.h
    MFXSynchQue.h
    MFXSynchSet.h
-   MFXTextFieldIcon.cpp
-   MFXTextFieldIcon.h
-   MFXTextFieldSearch.cpp
-   MFXTextFieldSearch.h
    MFXThreadEvent.cpp
    MFXThreadEvent.h
-   MFXToggleButtonTooltip.cpp
-   MFXToggleButtonTooltip.h
-   MFXTreeListDynamic.cpp
-   MFXTreeListDynamic.h
    MFXUtils.cpp
    MFXUtils.h
    MFXWorkerThread.h
@@ -66,3 +36,4 @@ set(utils_foxtools_STAT_SRCS
 
 add_library(utils_foxtools STATIC ${utils_foxtools_STAT_SRCS})
 set_property(TARGET utils_foxtools PROPERTY PROJECT_LABEL "z_utils_foxtools")
+target_link_libraries(utils_foxtools PUBLIC utils_common)

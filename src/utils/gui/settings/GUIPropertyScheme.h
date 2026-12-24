@@ -25,7 +25,7 @@
 #include <cassert>
 #include <vector>
 #include <utils/common/RGBColor.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/gui/images/GUIIcons.h>
 
 
