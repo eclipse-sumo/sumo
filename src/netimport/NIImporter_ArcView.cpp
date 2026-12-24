@@ -254,7 +254,8 @@ NIImporter_ArcView::load() {
             return;
         }
         OGRLineString* cgeom = (OGRLineString*) poGeometry;
-        if (poCT == nullptr && warnMissingProjection) {
+        // Detect unreferenced Cartesian coordinates before using a guessed projection.
+        if (warnMissingProjection && (origTransf == nullptr || poCT == nullptr)) {
             int outOfRange = 0;
             for (int j = 0; j < cgeom->getNumPoints(); j++) {
                 if (fabs(cgeom->getX(j)) > 180 || fabs(cgeom->getY(j)) > 90) {
@@ -262,9 +263,13 @@ NIImporter_ArcView::load() {
                 }
             }
             if (2 * outOfRange > cgeom->getNumPoints()) {
+                if (poCT != nullptr) {
+                    OCTDestroyCoordinateTransformation(poCT);
+                    poCT = nullptr;
+                }
                 WRITE_WARNING(TL("No coordinate system found and coordinates look already projected."));
                 GeoConvHelper::init("!", GeoConvHelper::getProcessing().getOffset(), GeoConvHelper::getProcessing().getOrigBoundary(), GeoConvHelper::getProcessing().getConvBoundary());
-            } else {
+            } else if (poCT == nullptr) {
                 WRITE_WARNING(TL("Could not find geo coordinate system, assuming WGS84."));
             }
             warnMissingProjection = false;
