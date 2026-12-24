@@ -1,0 +1,11 @@
+<configuration>
+    <orig value="None" type="string" help="original data file" category="processing" required="true" positional="true"/>
+    <new value="None" type="string" help="modified data file" category="processing" required="true" positional="true"/>
+    <out value="None" type="string" help="diff output file" category="processing" required="true" positional="true"/>
+    <relative value="False" type="bool" help="write relative instead of absolute differences" category="processing"/>
+    <geh value="False" type="bool" help="write geh value instead of absolute differences" category="processing"/>
+    <geh-scale value="None" type="float" help="Should be set to 0.1 when loading traffic for a full day (estimating peak hour traffic as 1/10 of daily traffic)" category="processing"/>
+    <undefined value="-1001" type="float" help="value to use if the difference is undefined" category="processing"/>
+    <attributes value="None" type="string" help="compare list of custom attributes (A1,A2,B1,B2,C1,C2,...)" category="processing"/>
+    <no-statistics value="False" type="bool" help="otherwise: handle attributes starting with 'std_' as standarddeviation and calculate propagated error" category="processing"/>
+</configuration>

@@ -26,16 +26,12 @@ import os
 import sys
 from math import sqrt
 
-import pandas as pd
-
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 from sumolib.miscutils import parseTime, humanReadableTime  # noqa
 from sumolib.statistics import Statistics  # noqa
 from sumolib.xml import parse_fast_nested  # noqa
-
-pd.options.display.width = 0  # auto-detect terminal width
 
 GROUPSTATS = {
     'mean': lambda s: s.avg(),
@@ -87,6 +83,8 @@ def key(row):
 
 
 def getDataFrame(options, fname, attrs, columns, tripId):
+    import pandas as pd
+
     data = []
     if tripId:
         orderedAttrs = attrs[2:] + [attrs[0]]
@@ -103,6 +101,9 @@ def getDataFrame(options, fname, attrs, columns, tripId):
 
 
 def main(options):
+    import pandas as pd
+
+    pd.options.display.width = 0  # auto-detect terminal width
     idAttr = 'tripId' if options.tripId else 'id'
     attrs = [
         idAttr,

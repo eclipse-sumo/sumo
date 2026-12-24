@@ -1,0 +1,13 @@
+<configuration>
+    <old value="None" type="string" help="the first fcd file" category="processing" required="true" positional="true"/>
+    <new value="None" type="string" help="the second fcd file" category="processing" required="true" positional="true"/>
+    <xml-output value="None" type="string" help="xml output file" category="processing"/>
+    <csv-output value="None" type="string" help="write diff as csv" category="processing"/>
+    <filter-ids value="None" type="string" help="only include data points from the given list of ids" category="processing"/>
+    <exclude-ids value="None" type="string" help="skip data points from the given list of ids" category="processing"/>
+    <human-readable-time value="False" type="bool" help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds" category="processing"/>
+    <tripid value="False" type="bool" help="use attr tripId for matching instead of vehicle id" category="processing"/>
+    <histogram value="None" type="float" help="histogram bin size" category="processing"/>
+    <grouped value="False" type="bool" help="provide statistics grouped by id" category="processing"/>
+    <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
+</configuration>
