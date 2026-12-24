@@ -1,0 +1,24 @@
+<routes>
+    <vType id="car" sigma="0" accel="5" decel="5"/>
+    <route id="route" edges="1to2 out"/>
+    <person id="allowed" depart="0" departPos="55">
+        <ride from="1to2" to="out" arrivalPos="90" lines="serving"/>
+    </person>
+    <person id="denied" depart="0" departPos="55">
+        <ride from="1to2" to="out" arrivalPos="90" lines="skipping"/>
+    </person>
+    <vehicle id="serving" depart="5" departPos="0" type="car" route="route">
+        <stop edge="1to2" startPos="25" endPos="30" duration="15" onDemand="true" boardingClasses="custom1"/>
+        <stop edge="1to2" startPos="54" endPos="60" duration="50" onDemand="true" boardingClasses="pedestrian"/>
+    </vehicle>
+    <vehicle id="skipping" depart="110" departPos="0" type="car" route="route">
+        <stop edge="1to2" startPos="25" endPos="30" duration="15" onDemand="true" boardingClasses="pedestrian"/>
+        <stop edge="1to2" startPos="54" endPos="60" duration="50" onDemand="true" boardingClasses="custom1"/>
+    </vehicle>
+    <vehicle id="holding" depart="210" departPos="0" type="car" route="route">
+        <stop edge="1to2" startPos="54" endPos="60" duration="50" until="285" onDemand="true" boardingClasses="pedestrian"/>
+    </vehicle>
+    <person id="late" depart="225" departPos="55">
+        <ride from="1to2" to="out" arrivalPos="90" lines="holding"/>
+    </person>
+</routes>
