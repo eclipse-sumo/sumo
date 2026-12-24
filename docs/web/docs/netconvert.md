@@ -518,6 +518,7 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--osm.lane-access** {{DT_BOOL}} | Import lane-specific access restrictions; *default:* **false** |
 | **--osm.bike-access** {{DT_BOOL}} | Import bike lanes and fix directions and permissions on bike paths; *default:* **false** |
 | **--osm.sidewalks** {{DT_BOOL}} | Import sidewalks; *default:* **false** |
+| **--osm.service-road-connectors** {{DT_BOOL}} | Allow passenger cars on unrestricted service ways connecting roads at both ends; *default:* **false** |
 | **--osm.oneway-reverse-sidewalk** {{DT_BOOL}} | Default to building two sidewalks on oneway streets (may affect divided roads); *default:* **false** |
 | **--osm.crossings** {{DT_BOOL}} | Import crossings; *default:* **false** |
 | **--osm.turn-lanes** {{DT_BOOL}} | Import turning arrows from OSM to help with connection building; *default:* **false** |
