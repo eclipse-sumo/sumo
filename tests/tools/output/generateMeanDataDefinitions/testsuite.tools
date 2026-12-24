@@ -33,3 +33,5 @@ empty_suffix
 
 # no output suffix, reading from config
 empty_suffix_config
+
+invalid_input
