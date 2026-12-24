@@ -236,7 +236,7 @@ ROPerson::Walk::saveAsXML(OutputDevice& os, const bool extended, OptionsCont& op
         if (name != "") {
             comment =  " <!-- " + name + " -->";
         }
-    } else if (arr != 0 && arr != std::numeric_limits<double>::infinity()) {
+    } else if (arr != std::numeric_limits<double>::infinity()) {
         os.writeAttr(SUMO_ATTR_ARRIVALPOS, arr);
     }
     os.closeTag(comment);
@@ -365,21 +365,17 @@ ROPerson::computeIntermodal(SUMOTime time, const RORouterProvider& provider,
                 double depPos = trip->getDepartPos(false);
                 double arrPos = trip->getArrivalPos(false);
                 if (trip->getOrigin()->isTazConnector()) {
-                    // walk the whole length of the first edge
-                    const ROEdge* first = item.edges.front();
-                    if (std::find(first->getPredecessors().begin(), first->getPredecessors().end(), trip->getOrigin()) != first->getPredecessors().end()) {
-                        depPos = 0;
-                    } else {
-                        depPos = first->getLength();
-                    }
+                    depPos = item.resolvedTazDeparture ? item.departPos : std::numeric_limits<double>::infinity();
                 }
                 if (trip->getDestination()->isTazConnector()) {
                     // walk the whole length of the last edge
                     const ROEdge* last = item.edges.back();
-                    if (std::find(last->getSuccessors().begin(), last->getSuccessors().end(), trip->getDestination()) != last->getSuccessors().end()) {
+                    if (item.resolvedTazArrival) {
+                        arrPos = item.arrivalPos;
+                    } else if (std::find(last->getSuccessors().begin(), last->getSuccessors().end(), trip->getDestination()) != last->getSuccessors().end()) {
                         arrPos = last->getLength();
                     } else {
-                        arrPos = 0;
+                        arrPos = std::numeric_limits<double>::infinity();
                     }
                 }
                 if (&item == &result.back() && trip->getStopDest() == "") {
@@ -571,13 +567,34 @@ ROPerson::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAlterna
         getType()->saved = asAlternatives;
     }
     const SumoXMLTag tag = writeFlow ? SUMO_TAG_PERSONFLOW : SUMO_TAG_PERSON;
-    // write the person
-    if (cloneIndex == 0) {
+    double departPos = getParameter().departPos;
+    bool overrideDepartPos = false;
+    if (!asAlternatives && !writeTrip && !myPlan.empty()) {
+        const auto* trip = dynamic_cast<const PersonTrip*>(myPlan.front());
+        if (trip != nullptr && trip->getOrigin() != nullptr && trip->getOrigin()->isTazConnector()
+                && !trip->getTripItems().empty()) {
+            const auto* walk = dynamic_cast<const Walk*>(trip->getTripItems().front());
+            if (walk != nullptr && walk->getDepartPos() != std::numeric_limits<double>::infinity()) {
+                departPos = walk->getDepartPos();
+                const auto procedure = getParameter().departPosProcedure;
+                overrideDepartPos = departPos != getParameter().departPos
+                                    || (procedure != DepartPosDefinition::DEFAULT && procedure != DepartPosDefinition::GIVEN);
+            }
+        }
+    }
+    if (cloneIndex == 0 && !overrideDepartPos) {
         getParameter().write(os, options, tag);
     } else {
         SUMOVehicleParameter p = getParameter();
-        // @note id collisions may occur if scale-suffic occurs in other vehicle ids
-        p.id += options.getString("scale-suffix") + toString(cloneIndex);
+        if (cloneIndex != 0) {
+            // @note id collisions may occur if scale-suffic occurs in other vehicle ids
+            p.id += options.getString("scale-suffix") + toString(cloneIndex);
+        }
+        if (overrideDepartPos) {
+            p.departPos = departPos;
+            p.departPosProcedure = DepartPosDefinition::GIVEN;
+            p.parametersSet |= VEHPARS_DEPARTPOS_SET;
+        }
         p.write(os, options, tag);
     }
 
