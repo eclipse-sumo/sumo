@@ -445,6 +445,17 @@ MSInsertionControl::computeRandomDepartOffset() const {
     return 0;
 }
 
+std::string
+MSInsertionControl::getFlowUsingRoute(const std::string& routeID) const {
+    for (const Flow& flow : myFlows) {
+        if (flow.pars->routeid == routeID) {
+            return flow.pars->id;
+        }
+    }
+    return "";
+}
+
+
 const SUMOVehicleParameter*
 MSInsertionControl::getFlowPars(const std::string& id) const {
     if (hasFlow(id)) {

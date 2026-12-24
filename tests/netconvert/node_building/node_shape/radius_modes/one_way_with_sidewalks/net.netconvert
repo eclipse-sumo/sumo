@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-08-01 10:11:18 by Eclipse SUMO netconvert Version v1_24_0+0102-c3f50d280c3
+<!-- generated on 2026-12-22T20:27:16.484006+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -35,7 +35,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="100.00,100.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" speed="6.51" length="9.03" shape="107.20,101.60 104.75,101.95 103.00,103.00 101.95,104.75 101.60,107.20"/>
+        <lane id=":C_0_0" index="0" speed="6.53" length="9.09" shape="107.20,101.60 104.69,101.93 102.95,102.95 101.93,104.69 101.60,107.20"/>
     </edge>
     <edge id=":C_1" function="internal">
         <lane id=":C_1_0" index="0" speed="13.89" length="14.40" shape="107.20,101.60 92.80,101.60"/>
@@ -44,10 +44,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_2_0" index="0" speed="13.89" length="14.40" shape="101.60,92.80 101.60,107.20"/>
     </edge>
     <edge id=":C_3" function="internal">
-        <lane id=":C_3_0" index="0" speed="8.00" length="7.62" shape="101.60,92.80 101.05,96.65 99.40,99.40 98.95,99.67"/>
+        <lane id=":C_3_0" index="0" speed="8.03" length="7.59" shape="101.60,92.80 101.08,96.74 99.48,99.48 99.10,99.70"/>
     </edge>
     <edge id=":C_4" function="internal">
-        <lane id=":C_4_0" index="0" speed="8.00" length="6.57" shape="98.95,99.67 96.65,101.05 92.80,101.60"/>
+        <lane id=":C_4_0" index="0" speed="8.03" length="6.71" shape="99.10,99.70 96.74,101.08 92.80,101.60"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="-1">
@@ -86,7 +86,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="S" type="dead_end" x="100.00" y="0.00" incLanes="CS_0" intLanes="" shape="100.00,0.00 96.80,0.00 100.00,0.00"/>
     <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="CW_0" intLanes="" shape="0.00,100.00 0.00,103.20 0.00,100.00"/>
 
-    <junction id=":C_4_0" type="internal" x="98.95" y="99.67" incLanes=":C_3_0 EC_0" intLanes=":C_1_0"/>
+    <junction id=":C_4_0" type="internal" x="99.10" y="99.70" incLanes=":C_3_0 EC_0" intLanes=":C_1_0"/>
 
     <connection from="EC" to="CN" fromLane="0" toLane="0" via=":C_0_0" dir="r" state="M"/>
     <connection from="EC" to="CW" fromLane="0" toLane="0" via=":C_1_0" dir="s" state="M"/>

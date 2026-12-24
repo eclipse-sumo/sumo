@@ -21,3 +21,6 @@ opendrive_roundtrip
 osm_sidewalk_access
 
 plain_roundtrip
+
+# explicit scalar grade on edges
+edge_grade
