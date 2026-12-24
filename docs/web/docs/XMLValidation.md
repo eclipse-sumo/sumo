@@ -78,6 +78,8 @@ installation. If the [environment variable *SUMO_HOME* is
 set](Basics/Basic_Computer_Skills.md#sumo_home),
 these files will be used when validating inputs.
 
+On Windows, SUMO also looks for `data/xsd` in the installation directory when `SUMO_HOME` is unset.
+
 Otherwise, the files are loaded from
 *<https://sumo.dlr.de/xsd/SCHEMA_FILE>* which may slow down the
 application (or fail if there is no internet connection).
