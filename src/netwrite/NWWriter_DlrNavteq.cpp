@@ -101,9 +101,12 @@ NWWriter_DlrNavteq::writeNodesUnsplitted(const OptionsCont& oc, const NBNodeCont
     min.mul(geoScale);
     gch.cartesian2geo(max);
     max.mul(geoScale);
+    const bool includeEndpoints = oc.getBool("dlr-navteq.geometry-endpoints");
+    const int minGeometrySize = includeEndpoints ? 2 : 3;
+    const int start = includeEndpoints ? 0 : 1;
     int multinodes = 0;
     for (std::map<std::string, NBEdge*>::const_iterator i = ec.begin(); i != ec.end(); ++i) {
-        if ((*i).second->getGeometry().size() > 2) {
+        if ((int)(*i).second->getGeometry().size() >= minGeometrySize) {
             multinodes++;
         }
     }
@@ -133,7 +136,7 @@ NWWriter_DlrNavteq::writeNodesUnsplitted(const OptionsCont& oc, const NBNodeCont
         NBHelpers::loadPrefixedIDsFomFile(oc.getString("reserved-ids"), "node:", reservedNodeIDs); // backward compatibility
         NBHelpers::loadPrefixedIDsFomFile(oc.getString("reserved-ids"), "junction:", reservedNodeIDs); // selection format
     }
-    if (numericalIDs) {
+    if (numericalIDs || includeEndpoints) {
         avoid = nc.getAllNames();
         std::vector<std::string> avoid2 = ec.getAllNames();
         avoid.insert(avoid.end(), avoid2.begin(), avoid2.end());
@@ -143,7 +146,7 @@ NWWriter_DlrNavteq::writeNodesUnsplitted(const OptionsCont& oc, const NBNodeCont
     for (const auto& edgeIt : ec) {
         const NBEdge* const e = edgeIt.second;
         PositionVector geom = e->getGeometry();
-        if (geom.size() > 2) {
+        if ((int)geom.size() >= minGeometrySize) {
             // the import NIImporter_DlrNavteq checks for the presence of a
             // negated edge id to determine spread type. We may need to do some
             // shifting to make this consistent
@@ -164,22 +167,22 @@ NWWriter_DlrNavteq::writeNodesUnsplitted(const OptionsCont& oc, const NBNodeCont
                 }
             }
 
-            if (geom.size() > 2) { // move2side might have changed the number of nodes
+            if ((int)geom.size() >= minGeometrySize) { // move2side might have changed the number of nodes
                 std::string internalNodeID = e->getID();
                 if (internalNodeID == UNDEFINED
                         || (nc.retrieve(internalNodeID) != nullptr)
                         || reservedNodeIDs.count(internalNodeID) > 0
                    ) {
                     // need to invent a new name to avoid clashing with the id of a 'real' node or a reserved name
-                    if (numericalIDs) {
+                    if (numericalIDs || includeEndpoints) {
                         internalNodeID = idSupplier.getNext();
                     } else {
                         internalNodeID += "_geometry";
                     }
                 }
                 internalNodes[e] = internalNodeID;
-                device << internalNodeID << "\t1\t" << geom.size() - 2;
-                for (int ii = 1; ii < (int)geom.size() - 1; ++ii) {
+                device << internalNodeID << "\t1\t" << geom.size() - 2 * start;
+                for (int ii = start; ii < (int)geom.size() - start; ++ii) {
                     Position pos = geom[(int)ii];
                     gch.cartesian2geo(pos);
                     pos.mul(geoScale);

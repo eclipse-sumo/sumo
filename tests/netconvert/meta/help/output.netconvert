@@ -98,6 +98,8 @@ Output Options:
                                         write
   --dlr-navteq.precision INT           The network coordinates are written with
                                         the specified level of output precision
+  --dlr-navteq.geometry-endpoints      Read and write DLR Navteq link shapes
+                                        with their endpoints
   --dlr-navteq.plain                   Write extra attributes into plain output
   --output.street-names                Street names will be included in the
                                         output (if available)

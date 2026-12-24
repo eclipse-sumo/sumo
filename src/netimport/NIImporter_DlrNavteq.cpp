@@ -261,6 +261,7 @@ NIImporter_DlrNavteq::EdgesHandler::EdgesHandler(NBNodeCont& nc, NBEdgeCont& ec,
     myTypeCont(tc),
     myGeoms(geoms),
     myStreetNames(streetNames),
+    myTryIgnoreNodePositions(OptionsCont::getOptions().getBool("dlr-navteq.geometry-endpoints")),
     myVersion(0),
     myFile(file) {
 }
@@ -378,11 +379,14 @@ NIImporter_DlrNavteq::EdgesHandler::report(const std::string& result) {
         if (getColumn(st, CONNECTION, "0") == "1") {
             geoms = geoms.reverse();
         }
-        geoms.insert(geoms.begin(), from->getPosition());
-        geoms.push_back(to->getPosition());
+        if (!myTryIgnoreNodePositions || geoms.size() < 2) {
+            geoms.insert(geoms.begin(), from->getPosition());
+            geoms.push_back(to->getPosition());
+        }
         const std::string origID = OptionsCont::getOptions().getBool("output.original-names") ? id : "";
         e = new NBEdge(id, from, to, myTypeCont.knows(navTeqTypeId) ? navTeqTypeId : "", speed, NBEdge::UNSPECIFIED_FRICTION, numLanes, priority,
-                       NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, geoms, LaneSpreadFunction::CENTER, streetName, origID);
+                       NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, geoms, LaneSpreadFunction::CENTER, streetName, origID,
+                       myTryIgnoreNodePositions);
     }
 
     //Import length or edges from input file
