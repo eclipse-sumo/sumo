@@ -1,0 +1,22 @@
+<additional>
+    <laneAreaDetector id="left1" lane="1si_1" pos="240" length="10" file="NUL"/>
+    <laneAreaDetector id="left5" lane="2si_1" pos="240" length="10" file="NUL"/>
+    <tlLogic id="0" programID="staggered" type="NEMA" offset="0">
+        <param key="ring1" value="1,2,0,4"/>
+        <param key="ring2" value="5,6,0,8"/>
+        <param key="barrierPhases" value="4,8"/>
+        <param key="coordinatePhases" value="2,6"/>
+        <param key="coordinate-mode" value="true"/>
+        <param key="total-cycle-length" value="90"/>
+        <param key="minRecall" value="1,5"/>
+        <param key="maxRecall" value="2,4,6,8"/>
+        <param key="1si_1" value="left1"/>
+        <param key="2si_1" value="left5"/>
+        <phase duration="16" minDur="4" maxDur="10.2" vehext="3" yellow="3.5" red="2.3" name="1" state="srrsrrsrrsrG"/>
+        <phase duration="32" minDur="0" maxDur="26.2" yellow="3.5" red="2.3" name="2" state="srrGGrsrrsrr"/>
+        <phase duration="42" minDur="0" maxDur="36" yellow="3.5" red="2.5" name="4" state="srrsrrGGgsrr"/>
+        <phase duration="16" minDur="4" maxDur="10.2" vehext="3" yellow="3.5" red="2.3" name="5" state="srrsrGsrrsrr"/>
+        <phase duration="32" minDur="0" maxDur="26.2" yellow="3.5" red="2.3" name="6" state="srrsrrsrrGGr"/>
+        <phase duration="42" minDur="0" maxDur="36" yellow="3.5" red="2.5" name="8" state="GGgsrrsrrsrr"/>
+    </tlLogic>
+</additional>

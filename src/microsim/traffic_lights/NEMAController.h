@@ -299,10 +299,10 @@ public:
     bool coordinateMode;
 
     /**
-     * @brief implement any pending traci changes
-     * This function is called once per cycle
+     * @brief Implement pending TraCI changes at the start of a coordinated phase
+     * @return Whether a timing change was applied
      */
-    void implementTraciChanges(void);
+    bool implementTraciChanges(void);
 
     /// @brief a store of the coordinated phase objects. Only used meaningfully when the controller is
     /// in coordinated mode

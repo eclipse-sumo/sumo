@@ -1280,19 +1280,19 @@ NEMALogic::trySwitch() {
 }
 
 
-void
+bool
 NEMALogic::implementTraciChanges(void) {
-    // Implement Traci Updates on the start of ring1 coordinated phase (rising edge of it turning green)
-    if (queuedTraciChanges) {
-        for (auto& p : myPhaseObjs) {
-            p->maxDuration = p->nextMaxDuration;
-        }
-        offset = myNextOffset;
-        myCycleLength = myNextCycleLength;
-        // now that we have set the cycle length, offset and max duration, we need to update force off times
-        calculateForceOffs();
-        queuedTraciChanges = false;
+    if (!queuedTraciChanges) {
+        return false;
     }
+    for (auto& p : myPhaseObjs) {
+        p->maxDuration = p->nextMaxDuration;
+    }
+    offset = myNextOffset;
+    myCycleLength = myNextCycleLength;
+    calculateForceOffs();
+    queuedTraciChanges = false;
+    return true;
 }
 
 
@@ -1467,10 +1467,8 @@ NEMAPhase::enter(NEMALogic* controller, NEMAPhase* lastPhase) {
     myLastPhaseInstance = lastPhase;
     readyToSwitch = false;
 
-    // implement the new timing parameters on the first coordinated phase to appear
-    if (phaseName == controller->coordinatePhaseObjs[ringNum]->phaseName) {
-        controller->implementTraciChanges();
-    }
+    const bool timingChanged = phaseName == controller->coordinatePhaseObjs[ringNum]->phaseName
+                               && controller->implementTraciChanges();
 
     // a coordinated phase with reservice that is entered from its lagging phase between its force off and its next start
     // is served again in this cycle: it times its minimum green only, so that a later call on the other side of the barrier
@@ -1478,6 +1476,19 @@ NEMAPhase::enter(NEMALogic* controller, NEMAPhase* lastPhase) {
     const SUMOTime cycle = controller->getCurrentCycleLength();
     myReserviced = reservice && lastPhase != this && lastPhase->barrierNum == barrierNum
                    && controller->ModeCycle(controller->getTimeInCycle() - forceOffTime, cycle) < controller->ModeCycle(-maxDuration, cycle);
+
+    if (timingChanged && controller->coordinateMode && !myReserviced) {
+        NEMAPhase* other = controller->getOtherPhase(this);
+        if (other->coordinatePhase && other->myLightState == LightState::Green && !other->myReserviced) {
+            // The other ring can enter its coordinated phase early. Retain its elapsed green time
+            // and align its remaining green with the new force-off.
+            const SUMOTime remaining = controller->ModeCycle(other->forceOffTime - controller->getTimeInCycle(), cycle);
+            const SUMOTime elapsed = controller->getCurrentTime() - other->myStartTime;
+            other->myExpectedDuration = MAX2(other->minDuration, elapsed + remaining);
+            // Let the next update evaluate readiness under the new timing plan.
+            other->readyToSwitch = false;
+        }
+    }
 
     // Handle Green Rest Peculiarities
     if (!controller->coordinateMode && isGreenRest) {
