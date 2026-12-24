@@ -1,0 +1,7 @@
+--no-step-log --no-duration-log --net-file=closing_walk_ride_walk_detour/net.net.xml --route-files=closing_walk_ride_walk_detour/input_routes.rou.xml
+--additional-files=input_additional.add.xml,closing_walk_ride_walk_detour/input_additional2.add.xml
+--personroute-output vehroutes.xml
+--vehroute-output.write-unfinished
+--personinfo-output tripinfos.xml
+--tripinfo-output.write-unfinished
+--ignore-route-errors
