@@ -172,7 +172,7 @@ MSQueueExport::writeLane(OutputDevice* of, const MSLane& lane, double threshold,
 
 void
 MSQueueExport::writeMesoQueue(OutputDevice* of, const MSEdge& edge, const MESegment& segment, int qIdx, double segmentOffset, double threshold, const std::function<void()>& ensureOpen) {
-    const std::vector<MEVehicle*>& queue = segment.getQueue(qIdx);
+    const auto& queue = segment.getQueue(qIdx);
     const int queueSize = (int)queue.size();
     // maximum of all vehicle waiting times
     double queueing_time = 0.0;
