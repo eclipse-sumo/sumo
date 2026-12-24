@@ -1747,7 +1747,7 @@ NIImporter_OpenDrive::revisitLaneSections(const NBTypeCont& tc, std::map<std::st
         std::vector<OpenDriveLaneSection> newSections;
         for (OpenDriveLaneSection& section : e.laneSections) {
             std::vector<OpenDriveLaneSection> splitSections;
-            const bool splitByAttrChange = section.buildAttributeChanges(tc, splitSections);
+            const bool splitByAttrChange = section.buildAttributeChanges(tc, splitSections, e.id);
             if (!splitByAttrChange) {
                 newSections.push_back(section);
             } else {
@@ -2113,24 +2113,17 @@ NIImporter_OpenDrive::OpenDriveLaneSection
 NIImporter_OpenDrive::OpenDriveLaneSection::buildLaneSection(const NBTypeCont& tc, double startPos) {
     OpenDriveLaneSection ret(*this);
     ret.s += startPos;
-    for (int k = 0; k < (int)ret.lanesByDir[OPENDRIVE_TAG_RIGHT].size(); ++k) {
-        OpenDriveLane& l = ret.lanesByDir[OPENDRIVE_TAG_RIGHT][k];
-        l.speed = 0;
-        l.permission = 0;
-        std::vector<std::pair<double, LaneAttributeChange> >::const_iterator it = std::find_if(l.attributeChanges.begin(), l.attributeChanges.end(), same_position_finder(startPos));
-        if (it != l.attributeChanges.end()) {
-            l.speed = (*it).second.speed;
-            l.permission = l.computePermission(tc, (*it).second.allowed, (*it).second.denied);
-        }
-    }
-    for (int k = 0; k < (int)ret.lanesByDir[OPENDRIVE_TAG_LEFT].size(); ++k) {
-        OpenDriveLane& l = ret.lanesByDir[OPENDRIVE_TAG_LEFT][k];
-        l.speed = 0;
-        l.permission = 0;
-        std::vector<std::pair<double, LaneAttributeChange> >::const_iterator it = std::find_if(l.attributeChanges.begin(), l.attributeChanges.end(), same_position_finder(startPos));
-        if (it != l.attributeChanges.end()) {
-            l.speed = (*it).second.speed;
-            l.permission = l.computePermission(tc, (*it).second.allowed, (*it).second.denied);
+    for (const OpenDriveXMLTag dir : {OPENDRIVE_TAG_RIGHT, OPENDRIVE_TAG_LEFT}) {
+        for (OpenDriveLane& l : ret.lanesByDir[dir]) {
+            l.speed = 0;
+            l.permission = 0;
+            std::vector<std::pair<double, LaneAttributeChange> >::const_iterator it = std::find_if(l.attributeChanges.begin(), l.attributeChanges.end(), same_position_finder(startPos));
+            if (it != l.attributeChanges.end()) {
+                l.speed = (*it).second.speed;
+                if (!(*it).second.allowed.empty() || !(*it).second.denied.empty()) {
+                    l.permission = l.computePermission(tc, (*it).second.allowed, (*it).second.denied);
+                }
+            }
         }
     }
     return ret;
@@ -2208,24 +2201,61 @@ NIImporter_OpenDrive::OpenDriveLane::computePermission(const NBTypeCont& tc, con
 
 
 bool
-NIImporter_OpenDrive::OpenDriveLaneSection::buildAttributeChanges(const NBTypeCont& tc, std::vector<OpenDriveLaneSection>& newSections) {
-    std::set<double> attributeChangePositions;
-    // collect speed change and access restriction positions and apply initial values to the begin
-    for (std::vector<OpenDriveLane>::iterator k = lanesByDir[OPENDRIVE_TAG_RIGHT].begin(); k != lanesByDir[OPENDRIVE_TAG_RIGHT].end(); ++k) {
-        for (std::vector<std::pair<double, LaneAttributeChange> >::const_iterator l = (*k).attributeChanges.begin(); l != (*k).attributeChanges.end(); ++l) {
-            attributeChangePositions.insert((*l).first);
-            if ((*l).first == 0) {
-                (*k).speed = (*l).second.speed;
-                (*k).permission = (*k).computePermission(tc, (*l).second.allowed, (*l).second.denied);
+NIImporter_OpenDrive::OpenDriveLaneSection::buildAttributeChanges(const NBTypeCont& tc, std::vector<OpenDriveLaneSection>& newSections, const std::string& edgeID) {
+    const std::vector<OpenDriveXMLTag> dirs = {OPENDRIVE_TAG_RIGHT, OPENDRIVE_TAG_LEFT};
+    const auto isMotorizedRoadLane = [&tc](const OpenDriveLane& lane) -> bool {
+        return lane.type != "parking" && (tc.getEdgeTypePermissions(lane.type) & SVC_PASSENGER) != 0;
+    };
+    const auto isCompatibleForSpeedChange = [&](const OpenDriveLane& src, double srcPrevSpeed,
+            const OpenDriveLane& dst, double dstPrevSpeed) -> bool {
+        if (src.type == dst.type) {
+            return true;
+        }
+        return isMotorizedRoadLane(src) && isMotorizedRoadLane(dst) && fabs(srcPrevSpeed - dstPrevSpeed) <= NUMERICAL_EPS;
+    };
+    const auto unifyLaneSpeeds = [&](OpenDriveXMLTag dir, std::vector<OpenDriveLane>& lanes,
+                                     const std::vector<double>& prevEffSpeeds, double pos) {
+        std::vector<double> explicitSpeeds(lanes.size(), 0);
+        std::vector<bool> speedChanged(lanes.size(), false);
+        for (int j = 0; j < (int)lanes.size(); ++j) {
+            explicitSpeeds[j] = lanes[j].speed;
+            speedChanged[j] = explicitSpeeds[j] > 0 && fabs(explicitSpeeds[j] - prevEffSpeeds[j]) > NUMERICAL_EPS;
+        }
+        const std::string dirEdgeID = dir == OPENDRIVE_TAG_RIGHT ? "-" + edgeID : edgeID;
+        std::set<double> warnedSpeeds;
+        for (int j = 0; j < (int)lanes.size(); ++j) {
+            if (laneMap.find(lanes[j].id) == laneMap.end() || explicitSpeeds[j] > 0) {
+                continue;
+            }
+            for (int k = 0; k < (int)lanes.size(); ++k) {
+                if (laneMap.find(lanes[k].id) == laneMap.end() || !speedChanged[k]) {
+                    continue;
+                }
+                if (fabs(explicitSpeeds[k] - prevEffSpeeds[j]) > NUMERICAL_EPS
+                        && isCompatibleForSpeedChange(lanes[k], prevEffSpeeds[k], lanes[j], prevEffSpeeds[j])) {
+                    lanes[j].speed = explicitSpeeds[k];
+                    if (warnedSpeeds.insert(explicitSpeeds[k]).second) {
+                        WRITE_WARNINGF(TL("Speed change at s=% on edge '%' does not apply to all lanes; applying speed % to all lanes."),
+                                       toString(s + pos), dirEdgeID, toString(explicitSpeeds[k]));
+                    }
+                    break;
+                }
             }
         }
-    }
-    for (std::vector<OpenDriveLane>::iterator k = lanesByDir[OPENDRIVE_TAG_LEFT].begin(); k != lanesByDir[OPENDRIVE_TAG_LEFT].end(); ++k) {
-        for (std::vector<std::pair<double, LaneAttributeChange> >::const_iterator l = (*k).attributeChanges.begin(); l != (*k).attributeChanges.end(); ++l) {
-            attributeChangePositions.insert((*l).first);
-            if ((*l).first == 0) {
-                (*k).speed = (*l).second.speed;
-                (*k).permission = (*k).computePermission(tc, (*l).second.allowed, (*l).second.denied);
+    };
+
+    std::set<double> attributeChangePositions;
+    // collect speed change and access restriction positions and apply initial values to the begin
+    for (const OpenDriveXMLTag dir : dirs) {
+        for (OpenDriveLane& lane : lanesByDir[dir]) {
+            for (const auto& change : lane.attributeChanges) {
+                attributeChangePositions.insert(change.first);
+                if (change.first == 0) {
+                    lane.speed = change.second.speed;
+                    if (!change.second.allowed.empty() || !change.second.denied.empty()) {
+                        lane.permission = lane.computePermission(tc, change.second.allowed, change.second.denied);
+                    }
+                }
             }
         }
     }
@@ -2240,38 +2270,58 @@ NIImporter_OpenDrive::OpenDriveLaneSection::buildAttributeChanges(const NBTypeCo
     }
 #ifdef DEBUG_VARIABLE_SPEED
     if (gDebugFlag1) std::cout
-                << "  buildSpeedChanges sectionStart=" << s
-                << " speedChangePositions=" << joinToString(speedChangePositions, ", ")
+                << "  buildAttributeChanges sectionStart=" << s
+                << " attributeChangePositions=" << joinToString(attributeChangePositions, ", ")
                 << "\n";
 #endif
+    for (const OpenDriveXMLTag dir : dirs) {
+        std::vector<OpenDriveLane>& lanes = lanesByDir[dir];
+        std::vector<double> defaultSpeeds(lanes.size(), 0);
+        for (int j = 0; j < (int)lanes.size(); ++j) {
+            defaultSpeeds[j] = tc.getEdgeTypeSpeed(lanes[j].type);
+        }
+        unifyLaneSpeeds(dir, lanes, defaultSpeeds, 0);
+    }
+
+    newSections.push_back(*this);
     for (std::set<double>::iterator i = attributeChangePositions.begin(); i != attributeChangePositions.end(); ++i) {
         if (i == attributeChangePositions.begin()) {
-            newSections.push_back(*this);
-        } else {
-            newSections.push_back(buildLaneSection(tc, *i));
+            continue;
         }
-    }
-    // propagate speeds and access restrictions
-    for (int i = 0; i != (int)newSections.size(); ++i) {
-        for (auto& k : newSections[i].lanesByDir) {
-            for (int j = 0; j != (int)k.second.size(); ++j) {
-                OpenDriveLane& l = k.second[j];
+        const double pos = *i;
+        const OpenDriveLaneSection& prevSection = newSections.back();
+        OpenDriveLaneSection cand = buildLaneSection(tc, pos);
+        bool sectionChanged = false;
+        for (const OpenDriveXMLTag dir : dirs) {
+            const std::vector<OpenDriveLane>& prevLanes = prevSection.lanesByDir.find(dir)->second;
+            std::vector<OpenDriveLane>& candLanes = cand.lanesByDir[dir];
+            std::vector<double> prevEffSpeeds(candLanes.size(), 0);
+            for (int j = 0; j < (int)candLanes.size(); ++j) {
+                prevEffSpeeds[j] = prevLanes[j].speed != 0 ? prevLanes[j].speed : tc.getEdgeTypeSpeed(prevLanes[j].type);
+            }
+            unifyLaneSpeeds(dir, candLanes, prevEffSpeeds, pos);
+            // propagate speeds and access restrictions from the previous section
+            for (int j = 0; j < (int)candLanes.size(); ++j) {
+                OpenDriveLane& l = candLanes[j];
                 if (l.speed == 0) {
-                    if (i > 0) {
-                        l.speed = newSections[i - 1].lanesByDir[k.first][j].speed;
-                    } else {
-                        tc.getEdgeTypeSpeed(l.type);
-                    }
+                    l.speed = prevLanes[j].speed;
                 }
                 if (l.permission == 0) {
-                    if (i > 0) {
-                        l.permission = newSections[i - 1].lanesByDir[k.first][j].permission;
-                        l.type = newSections[i - 1].lanesByDir[k.first][j].type;
-                    } else {
-                        tc.getEdgeTypePermissions(l.type);
+                    l.permission = prevLanes[j].permission;
+                    l.type = prevLanes[j].type;
+                }
+                if (laneMap.find(l.id) != laneMap.end()) {
+                    const double candEffSpeed = l.speed != 0 ? l.speed : tc.getEdgeTypeSpeed(l.type);
+                    const SVCPermissions prevEffPerm = prevLanes[j].permission != 0 ? prevLanes[j].permission : tc.getEdgeTypePermissions(prevLanes[j].type);
+                    const SVCPermissions candEffPerm = l.permission != 0 ? l.permission : tc.getEdgeTypePermissions(l.type);
+                    if (fabs(candEffSpeed - prevEffSpeeds[j]) > NUMERICAL_EPS || candEffPerm != prevEffPerm) {
+                        sectionChanged = true;
                     }
                 }
             }
+        }
+        if (sectionChanged) {
+            newSections.push_back(cand);
         }
     }
     return true;

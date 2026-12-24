@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="4" name="TestSpeedChange" version="1" date="2026-01-01" north="100" south="-100" east="100" west="-100"/>
+    <road name="r1" length="100" id="1" junction="-1">
+        <link/>
+        <planView>
+            <geometry s="0" x="0" y="0" hdg="0" length="100">
+                <line/>
+            </geometry>
+        </planView>
+        <elevationProfile/>
+        <lateralProfile/>
+        <lanes>
+            <laneSection s="0">
+                <left>
+                    <lane id="2" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="13.89"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="13.89"/>
+                        <speed sOffset="40" max="11.11"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <link/>
+                        <width sOffset="0" a="0" b="0" c="0" d="0"/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="13.89"/>
+                        <speed sOffset="20" max="22.22"/>
+                        <speed sOffset="60" max="16.67"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="13.89"/>
+                        <speed sOffset="25" max="22.22"/>
+                        <speed sOffset="65" max="16.67"/>
+                    </lane>
+                    <lane id="-3" type="border" level="false">
+                        <link/>
+                        <width sOffset="0" a="0.5" b="0" c="0" d="0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects/>
+        <signals/>
+    </road>
+    <road name="r2" length="50" id="2" junction="-1">
+        <link/>
+        <planView>
+            <geometry s="0" x="0" y="30" hdg="0" length="50">
+                <line/>
+            </geometry>
+        </planView>
+        <elevationProfile/>
+        <lateralProfile/>
+        <lanes>
+            <laneSection s="0">
+                <left>
+                    <lane id="2" type="exit" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="22.22"/>
+                        <speed sOffset="25" max="16.67"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="22.22"/>
+                        <speed sOffset="20" max="16.67"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <link/>
+                        <width sOffset="0" a="0" b="0" c="0" d="0"/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0" max="22.22"/>
+                        <speed sOffset="25" max="16.67"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <link/>
+                        <width sOffset="0" a="3" b="0" c="0" d="0"/>
+                        <speed sOffset="0.5" max="22.22"/>
+                        <speed sOffset="25" max="16.67"/>
+                    </lane>
+                    <lane id="-3" type="parking" level="false">
+                        <link/>
+                        <width sOffset="0" a="2.5" b="0" c="0" d="0"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+        <objects/>
+        <signals/>
+    </road>
+</OpenDRIVE>
