@@ -1016,7 +1016,14 @@ NLTriggerBuilder::getPosition(const SUMOSAXAttributes& attrs,
         throw InvalidArgument("Error on parsing a position information.");
     }
     if (pos < 0) {
-        pos = length + pos;
+        pos += length;
+        if (pos < 0) {
+            if (friendlyPos) {
+                return MIN2(0.1, length);
+            }
+            const std::string location = lane != nullptr ? "lane '" + lane->getID() : "edge '" + edge->getID();
+            throw InvalidArgument("The position of " + tt + " '" + tid + "' lies before the start of the " + location + "'.");
+        }
     }
     if (pos > length) {
         if (friendlyPos) {

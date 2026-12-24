@@ -1,0 +1,5 @@
+<additional>
+    <calibrator id="outside" lane="middle_0" pos="-1001">
+        <flow begin="0" end="1" speed="10"/>
+    </calibrator>
+</additional>
