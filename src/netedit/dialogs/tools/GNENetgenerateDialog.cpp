@@ -19,6 +19,7 @@
 /****************************************************************************/
 
 #include <netedit/GNEApplicationWindow.h>
+#include <utils/common/StringUtils.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNENetgenerateDialog.h"
@@ -29,6 +30,7 @@
 
 FXDEFMAP(GNENetgenerateDialog) GNENetgenerateDialogMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_GNE_OPEN,                   GNENetgenerateDialog::onCmdOpenOutputFile),
+    FXMAPFUNC(SEL_CHANGED,  MID_GNE_SET_ATTRIBUTE,          GNENetgenerateDialog::onCmdSetOutput),
     FXMAPFUNC(SEL_COMMAND,  MID_GNE_SET_ATTRIBUTE,          GNENetgenerateDialog::onCmdSetOutput),
     FXMAPFUNC(SEL_COMMAND,  MID_GNE_NETGENERATE_GRID,       GNENetgenerateDialog::onCmdSetGridNetwork),
     FXMAPFUNC(SEL_COMMAND,  MID_GNE_NETGENERATE_SPIDER,     GNENetgenerateDialog::onCmdSetSpiderNetwork),
@@ -125,15 +127,16 @@ GNENetgenerateDialog::onCmdOpenOutputFile(FXObject*, FXSelector, void*) {
 
 
 long
-GNENetgenerateDialog::onCmdSetOutput(FXObject*, FXSelector, void*) {
-    auto& generateOptions = myApplicationWindow->getNetgenerateOptions();
-    generateOptions.resetWritable();
-    // check if filename is valid
-    if (StringUtils::isValidFilename(myOutputTextField->getText().text()) == false) {
-        myOutputTextField->setTextColor(GUIDesignTextColorRed);
-    } else {
-        generateOptions.set("output-file", myOutputTextField->getText().text());
-        myOutputTextField->setTextColor(GUIDesignTextColorBlack);
+GNENetgenerateDialog::onCmdSetOutput(FXObject*, FXSelector sel, void*) {
+    std::string filename = myOutputTextField->getText().text();
+    if (FXSELTYPE(sel) == SEL_COMMAND && !filename.empty() && StringUtils::isValidFilename(filename)) {
+        if (!StringUtils::endsWith(filename, ".xml") && !StringUtils::endsWith(filename, ".xml.gz")) {
+            filename += ".net.xml";
+            myOutputTextField->setText(filename.c_str());
+        }
+        auto& generateOptions = myApplicationWindow->getNetgenerateOptions();
+        generateOptions.resetWritable();
+        generateOptions.set("output-file", filename);
     }
     updateRunButtons();
     return 1;
@@ -247,6 +250,10 @@ GNENetgenerateDialog::onCmdSetRandomNetwork(FXObject*, FXSelector, void*) {
 
 long
 GNENetgenerateDialog::onCmdRun(FXObject*, FXSelector, void*) {
+    onCmdSetOutput(myOutputTextField, FXSEL(SEL_COMMAND, MID_GNE_SET_ATTRIBUTE), nullptr);
+    if (!myRunButton->isEnabled()) {
+        return 1;
+    }
     // close dialog
     closeDialogCanceling();
     // run netgenerate
@@ -256,6 +263,10 @@ GNENetgenerateDialog::onCmdRun(FXObject*, FXSelector, void*) {
 
 long
 GNENetgenerateDialog::onCmdAdvanced(FXObject*, FXSelector, void*) {
+    onCmdSetOutput(myOutputTextField, FXSEL(SEL_COMMAND, MID_GNE_SET_ATTRIBUTE), nullptr);
+    if (!myAdvancedButton->isEnabled()) {
+        return 1;
+    }
     // close dialog
     closeDialogCanceling();
     // open netgenerate option dialog
@@ -265,8 +276,10 @@ GNENetgenerateDialog::onCmdAdvanced(FXObject*, FXSelector, void*) {
 
 void
 GNENetgenerateDialog::updateRunButtons() {
-    // enable or disable run and advanced buttons depending of flags
-    if ((myOutputTextField->getText().length() > 0) && mySelectedNetworktypeFlag) {
+    const std::string filename = myOutputTextField->getText().text();
+    const bool valid = StringUtils::isValidFilename(filename);
+    myOutputTextField->setTextColor(valid ? GUIDesignTextColorBlack : GUIDesignTextColorRed);
+    if (!filename.empty() && valid && mySelectedNetworktypeFlag) {
         myRunButton->enable();
         myAdvancedButton->enable();
     } else {
