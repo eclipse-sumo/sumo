@@ -170,7 +170,7 @@ MSStage::setArrived(MSNet* /* net */, MSTransportable* /* transportable */, SUMO
 }
 
 bool
-MSStage::isWaitingFor(const SUMOVehicle* /*vehicle*/) const {
+MSStage::isWaitingFor(const SUMOVehicle* /*vehicle*/, SUMOVehicleClass /*personClass*/) const {
     return false;
 }
 
