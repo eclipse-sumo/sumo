@@ -105,22 +105,26 @@ public:
      *
      * @param[in] veh The entering vehicle.
      * @param[in] reason how the vehicle enters the lane
-     * @return Always false
+     * @param[in] enteredLane The entered lane in microscopic simulation.
+     * @return Whether the device needs further notifications to sample turns.
      * @see MSMoveReminder::notifyEnter
      * @see MSMoveReminder::Notification
      * @see MSVehicle::reroute
      * @see MSEventHandler
      * @see WrappingCommand
      */
-    bool notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane = 0);
+    bool notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane = 0) override;
+
+    bool notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason,
+                     const MSLane* enteredLane = nullptr) override;
 
     /// @brief called to do the rerouting we missed whuile stopping
-    void notifyStopEnded();
+    void notifyStopEnded() override;
 
     /// @}
 
     /// @brief return the name for this type of device
-    const std::string deviceName() const {
+    const std::string deviceName() const override {
         return "rerouting";
     }
 
@@ -128,13 +132,13 @@ public:
      *
      * @param[in] out The OutputDevice to write the information into
      */
-    void saveState(OutputDevice& out) const;
+    void saveState(OutputDevice& out) const override;
 
     /** @brief Loads the state of the device from the given description
      *
      * @param[in] attrs XML attributes describing the current state
      */
-    void loadState(const SUMOSAXAttributes& attrs);
+    void loadState(const SUMOSAXAttributes& attrs) override;
 
     /// @brief initiate the rerouting, create router / thread pool on first use
     void reroute(const SUMOTime currentTime, const bool onInit = false);
@@ -162,10 +166,10 @@ public:
     }
 
     /// @brief try to retrieve the given parameter from this device. Throw exception for unsupported key
-    std::string getParameter(const std::string& key) const;
+    std::string getParameter(const std::string& key) const override;
 
     /// @brief try to set the given parameter for this device. Throw exception for unsupported key
-    void setParameter(const std::string& key, const std::string& value);
+    void setParameter(const std::string& key, const std::string& value) override;
 
     void setActive(bool active) {
         myActive = active;
@@ -236,8 +240,8 @@ private:
     /// @brief Whether the equipped vehicle may receive dispatch information at a rail signal
     bool myRerouteRailSignal;
 
-    /// @brief the previous time that a vehicle entered a lane
-    SUMOTime myLastLaneEntryTime;
+    /// @brief The time the vehicle entered the previous edge.
+    SUMOTime myLastEdgeEntryTime;
 
     /// @brief Whether the equipped vehicle missed a reroute while stopping and should do so after the stop has ended
     bool myRerouteAfterStop;

@@ -32,7 +32,13 @@ Use [TextTest](docs/web/docs/Developer/Tests.md) for application regressions and
 texttest -a sumo -ts basic/routes/simtime_fractional -con
 ```
 
-Place regression fixtures in the affected application suite. Reuse an existing test network when it covers the case. Check related open pull requests for suitable fixtures. If no existing network covers the case, generate the network with netconvert or netgenerate and record the generator inputs and command. Keep fixtures, simulation horizons, and written output attributes minimal (generally under 50 KB) so test suites stay fast. Check the relevant simulation or routing variants when a change affects shared behavior. Inspect differences before updating expected output.
+Place regression fixtures in the affected application suite. Reuse an existing test network when it covers the case. Check related open pull requests for suitable fixtures. If no existing network covers the case, generate the network with netconvert or netgenerate. Keep fixtures, simulation horizons, and written output attributes minimal (generally under 50 KB) so test suites stay fast. Check the relevant simulation or routing variants when a change affects shared behavior. Inspect differences before updating expected output.
+
+Tests that are only relevant for mesosim are placed in `tests/sumo/meso`. All other meso tests are defined in `tests/sumo` and launched with the texttest
+variant `-a sumo.meso`. Place `options.sumo.meso` files in relevant test suites to activate additional meso options that are required (i.e. with `--meso-junction-control`).
+
+Tests for saving or loading simulation state should be placed in complex/state and use tests/complex/state/runner.py to run a first simulation pass for saving the state
+and a second pass for loading the state.
 
 For Python tools under `tests/tools`, follow the declarative TextTest paradigm with [toolrunner.py](tests/toolrunner.py) and [config.tools](tests/tools/config.tools): specify options and the target tool script (listed last) in `options.tools`, provide small static input files, and check expected results (`output.tools`, `errors.tools`, and collated files). Keep as little code as possible in tests. Do not add custom `runner.py` scripts to `tests/tools` unless testing `sumolib` as a Python library; reserve `tests/complex` for scenarios that require multiple application or tool calls or TraCI scripts.
 
@@ -40,7 +46,7 @@ For tests selected by `complex.libsumo`, drive the simulation through `traci.sta
 
 Existing test and code coverage is limited, so passing current suites alone does not confirm that modified code paths are exercised. Check the [daily LCOV coverage report](https://sumo.dlr.de/daily/lcov/html/) to verify whether touched code is covered and identify gaps that need targeted tests.
 
-Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows.
+Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows. When the newly added tests behave as desired, run all tests for that application locally to check for regressions before pushing.
 
 Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation tests), `./runToolTests.sh` (Python tools), `./runNeteditInternalTests.sh` (netedit), `--gui` as first argument to run with GUI. Extract a single test without texttest with `python tools/extractTest.py <path/to/test>`. Key CMake options: `ENABLE_NETEDIT`, `ENABLE_PYTHON_BINDINGS`, `ENABLE_GTEST`, `ENABLE_FOX`; `SUMO_HOME` must point to the repo root.
 
@@ -51,14 +57,30 @@ Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation 
 - Keep the C++ and Python TraCI interfaces consistent when changing a shared command. Check the server, client, and binding paths that the change affects.
 - Update the relevant [schemas](data/xsd) and user documentation when changing an XML format or an option. The [configuration generator](tools/build_config/rebuildConfigDocsAndXsd.py) updates application option documentation and configuration schemas.
 
+## Notes on Preserving Compatibility
+
+Unless given as an explicit design request, a changeset should abide by the
+following compatibility constraints:
+
+- Older input files must be loadable. The exception are state files which need
+  not be loadable (and not compapatibility code should be written for state files)
+- Appplication features that change behavior should be optional. This should be
+  accomplished with an option that restores old behavior or activates the new behavior. The choice is guided by what would be useful to the majority of users.
+  If the change reflects a bugfix rather than a feature, the change should generally not be optional.
+- TraCI scripts should still work. Whenever a method signature changes, new
+  parameters should be appended and made optional in the protocol.
+- If possible newer network files should still be loadable by older SUMO versions.
+  There is some tradeoff between readability (of files and code) and compatibility that must be carefully evaluated in such cases
+- Any break in compatibility (forward or backward) must be carefully documented
+
 ## Submit changes
 
 - Break oversized issues and broad tasks into smaller, well-scoped issues and atomic, single-topic pull requests that can be reviewed and merged independently.
 - Keep standalone test-coverage additions and test-suite cleanups in dedicated test-only pull requests rather than combining them with functional code changes.
 - Structure pull requests that modify application or tool behavior into three commits as specified in [CONTRIBUTING.md](CONTRIBUTING.md):
-  1. One commit that adds the new test.
+  1. One commit that adds the new test (including the "old" outputs).
   2. One commit that modifies the source code.
-  3. One commit that updates the results of all affected tests.
+  3. One commit that updates the results of all affected tests and thereby shows the difference in behavior.
 - Use context-based rebasing on open pull requests. Rebasing and force-pushing clears completed CI check results, requires workflows to run again, and disrupts the review flow. Inspect upstream `main` changes first and rebase only when semantically needed, such as for merge conflicts, upstream changes that affect the touched code, interfaces, schemas, or expected test outputs, or an explicit maintainer request.
 - Link the relevant issue and report the reproduction and verification in the PR. Sign off the commits, complete the Eclipse Contributor Agreement, and allow maintainer edits.
 - Declare co-authorship on every commit by adding option `--trailer "Co-authored-by: <Agent Name> <email>"` (i.e. `--trailer "Co-authored-by: Claude <noreply@anthropic.com>"`)

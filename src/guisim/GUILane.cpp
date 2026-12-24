@@ -517,28 +517,57 @@ GUILane::drawArrows(const GUIVisualizationSettings& s, const RGBColor& color) co
 
 
 void
-GUILane::drawLane2LaneConnections(double exaggeration, bool s2) const {
+GUILane::drawLane2LaneConnections(double junctionExaggeration, double laneExaggeration, bool s2,
+                                  bool spreadSuperposed, const GUIVisualizationSettings& s) const {
     Position centroid;
-    if (exaggeration > 1) {
+    if (junctionExaggeration > 1) {
         centroid = myEdge->getToJunction()->getShape().getCentroid();
     }
+    const auto getShift = [&](const GUILane* lane, const bool atEnd) {
+        double offset = lane->myQuarterLaneWidth;
+        if (lane->drawAsRailway(s)) {
+            const double width = lane->myWidth;
+            const double halfGauge = 0.5 * (width == SUMO_const_laneWidth ? 1.4350 : width) * laneExaggeration;
+            offset = halfGauge * 0.8;
+        }
+        offset *= MSGlobals::gLefthand ? -1 : 1;
+        const auto& rotations = lane->getShapeRotations(s2);
+        const double angle = DEG2RAD(atEnd ? rotations.back() : rotations.front());
+        return Position(-offset * cos(angle), -offset * sin(angle));
+    };
     for (const MSLink* const link : myLinks) {
         const GUILane* connected = dynamic_cast<GUILane*>(link->getLane());
         if (connected == nullptr) {
             continue;
         }
-        GLHelper::setColor(GUIVisualizationSettings::getLinkColor(link->getState()));
-        glBegin(GL_LINES);
         Position p1 = myEdge->isWalkingArea() ? getShape(s2).getCentroid() : getShape(s2)[-1];
         Position p2 = connected->isWalkingArea() ? connected->getShape(s2).getCentroid() : connected->getShape(s2)[0];
-        if (exaggeration > 1) {
-            p1 = centroid + ((p1 - centroid) * exaggeration);
-            p2 = centroid + ((p2 - centroid) * exaggeration);
+        if (junctionExaggeration > 1) {
+            p1 = centroid + ((p1 - centroid) * junctionExaggeration);
+            p2 = centroid + ((p2 - centroid) * junctionExaggeration);
         }
+        if (spreadSuperposed) {
+            p1.add(getShift(this, true));
+            p2.add(getShift(connected, false));
+        }
+        GLHelper::setColor(RGBColor::BLACK);
+        glLineWidth(3);
+        glBegin(GL_LINES);
+        glVertex2d(p1.x(), p1.y());
+        glVertex2d(p2.x(), p2.y());
+        glEnd();
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        GLHelper::drawTriangleAtEnd(p1, p2, (double) .4, (double) .2);
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+        glLineWidth(1);
+        glTranslated(0, 0, .01);
+        GLHelper::setColor(GUIVisualizationSettings::getLinkColor(link->getState()));
+        glBegin(GL_LINES);
         glVertex2d(p1.x(), p1.y());
         glVertex2d(p2.x(), p2.y());
         glEnd();
         GLHelper::drawTriangleAtEnd(p1, p2, (double) .4, (double) .2);
+        glTranslated(0, 0, -.01);
     }
 }
 
@@ -570,16 +599,16 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
         } else {
             if (isCrossing) {
                 // draw internal lanes on top of junctions
-                glTranslated(0, 0, GLO_JUNCTION + 0.1);
+                glTranslated(0, 0, (double)GLO_JUNCTION + 0.1);
             } else if (isWalkingArea) {
                 // draw internal lanes on top of junctions
-                glTranslated(0, 0, GLO_JUNCTION + 0.3);
+                glTranslated(0, 0, (double)GLO_JUNCTION + 0.3);
             } else if (isWaterway(myPermissions)) {
                 // draw waterways below normal roads
-                glTranslated(0, 0, getType() - 0.2);
+                glTranslated(0, 0, (double)getType() - 0.2);
             } else if (myPermissions == SVC_SUBWAY) {
                 // draw subways further below
-                glTranslated(0, 0, getType() - 0.4);
+                glTranslated(0, 0, (double)getType() - 0.4);
             } else {
                 glTranslated(0, 0, getType());
             }
@@ -770,7 +799,7 @@ GUILane::drawGL(const GUIVisualizationSettings& s) const {
                 }
                 if ((drawDetails || junctionExaggeration > 1) && s.showLane2Lane) {
                     //  draw from end of first to the begin of second but respect junction scaling
-                    drawLane2LaneConnections(junctionExaggeration, s.secondaryShape);
+                    drawLane2LaneConnections(junctionExaggeration, exaggeration, s.secondaryShape, spreadSuperposed, s);
                 }
                 GLHelper::popMatrix();
                 // make sure link rules are drawn so tls can be selected via right-click
@@ -876,7 +905,7 @@ GUILane::drawBikeMarkings(const RGBColor& color) const {
     const double mw = myHalfLaneWidth;
     for (int i = 0; i < e; ++i) {
         GLHelper::pushMatrix();
-        glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), GLO_JUNCTION + 0.4);
+        glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), (double)GLO_JUNCTION + 0.4);
         glRotated(getShapeRotations(s2)[i], 0, 0, 1);
         for (double t = 0; t < getShapeLengths(s2)[i]; t += 0.5) {
             // left and right marking
@@ -934,7 +963,7 @@ GUILane::drawJunctionChangeProhibitions(const RGBColor& color) const {
         int e = (int) getShape(s2).size() - 1;
         for (int i = 0; i < e; ++i) {
             GLHelper::pushMatrix();
-            glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), GLO_JUNCTION + 0.4);
+            glTranslated(getShape(s2)[i].x(), getShape(s2)[i].y(), (double)GLO_JUNCTION + 0.4);
             glRotated(getShapeRotations(s2)[i], 0, 0, 1);
             for (double t = 0; t < getShapeLengths(s2)[i]; t += 6) {
                 const double lengthSolid = MIN2(6.0, getShapeLengths(s2)[i] - t);
@@ -1087,6 +1116,12 @@ GUILane::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView& view) {
     ret->mkItem(TL("type"), false, myLaneType);
     ret->mkItem(TL("priority"), false, myEdge->getPriority());
     ret->mkItem(TL("distance [km]"), false, myEdge->getDistance() / 1000);
+    if (myEdge->getCurvature() != 0) {
+        ret->mkItem(TL("curve radius"), false, 1 / myEdge->getCurvature());
+    }
+    if (myEdge->getGradeSlope().has_value()) {
+        ret->mkItem(TL("grade [%]"), false, myEdge->getGrade().value());
+    }
     ret->mkItem(TL("allowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(myPermissions), 60));
     ret->mkItem(TL("disallowed vehicle class"), false, StringUtils::wrapText(getVehicleClassNames(~myPermissions), 60));
     ret->mkItem(TL("permission code"), false, myPermissions);
@@ -1287,7 +1322,9 @@ GUILane::setMultiColor(const GUIVisualizationSettings& s, const GUIColorer& c, R
             return true;
         case 24: // color by inclination  at segment start
             for (int ii = 1; ii < (int)shape.size(); ++ii) {
-                const double inc = shape.getSegmentGrade(ii - 1);
+                const double inc = myEdge->getGrade()
+                    ? myEdge->getGrade().value()
+                    : shape.getSegmentGrade(ii - 1);
                 shapeColors.push_back(c.getScheme().getColor(inc));
             }
             col = c.getScheme().getColor(getColorValue(s, 23));
@@ -1410,8 +1447,8 @@ GUILane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
             return getShape(s.secondaryShape)[0].z();
         }
         case 23: {
-            // color by incline
-            return (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
+            // color by grade (explicit or computed from z)
+            return (myEdge->getGrade()) ? myEdge->getGrade().value() : (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
         }
         case 25: {
             // color by average speed

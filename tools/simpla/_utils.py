@@ -154,7 +154,6 @@ class GapController(traci.StepListener):
         self._speedControlActive = True
 
     def cleanUp(self):
-        global _activeGapControllers
         del _activeGapControllers[self._vehID]
         traci.StepListener.cleanUp(self)
         self._releaseControl()
@@ -178,8 +177,6 @@ def openGap(vehID, desiredGap, desiredSpeedDiff, maximumDecel, duration):
     given speedDifference, while not braking harder than maximumDecel.
     An object of the class GapCreator is created to manage the vehicle state and is added to traci as a stepListener.
     '''
-    global _activeGapControllers
-
     if DEBUG_GAP_CONTROL:
         print("openGap()")
 
@@ -211,7 +208,6 @@ def removeGapController(vehID):
     '''
     Removes any current gap controller
     '''
-    global _activeGapControllers
     if DEBUG_GAP_CONTROL:
         print("removeGapController(%s)\nactive: %s." % (vehID, _activeGapControllers))
     if vehID in _activeGapControllers:

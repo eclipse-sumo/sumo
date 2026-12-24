@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16 16:39:33.675360 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0532-6c43c4d0173
+<configuration>
+    <output-basename value="out"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="diverge" x="100.0" y="0.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
+    <poi id="merge" x="200.0" y="0.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
+</additional>

@@ -1,0 +1,9 @@
+<routes>
+    <vType id="train" vClass="rail" length="60" accel="1" decel="2" emergencyDecel="4" maxSpeed="20" sigma="0" speedFactor="1"/>
+    <vehicle id="train" type="train" depart="0" departSpeed="max">
+        <route edges="approach short exit"/>
+    </vehicle>
+    <vehicle id="near_switch" type="train" depart="40" departPos="110" departSpeed="max">
+        <route edges="approach short exit"/>
+    </vehicle>
+</routes>

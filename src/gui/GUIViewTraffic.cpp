@@ -207,7 +207,11 @@ GUIViewTraffic::buildColorRainbow(const GUIVisualizationSettings& s, GUIColorSch
                 for (std::vector<MSLane*>::const_iterator it_l = lanes.begin(); it_l != lanes.end(); it_l++) {
                     const GUILane* lane = static_cast<GUILane*>(*it_l);
                     if (active == 22 || active == 24) {
-                        const auto range = lane->getShape(s.secondaryShape).getSegmentElevationRange(active == 24);
+                        auto range = lane->getShape(s.secondaryShape).getSegmentElevationRange(active == 24);
+                        if (active == 24 && (*it)->getGrade()) {
+                            // an explicit grade applies to every segment (see GUILane::setMultiColor)
+                            range.first = range.second = (*it)->getGrade().value();
+                        }
                         minValue = MIN2(minValue, range.first);
                         maxValue = MAX2(maxValue, range.second);
                         continue;

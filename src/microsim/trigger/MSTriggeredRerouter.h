@@ -162,6 +162,18 @@ public:
             }
             return v;
         }
+
+        /// @brief the closed edges which the given vehicle class may not use
+        MSEdgeVector getClosedEdges(SUMOVehicleClass svc) const {
+            MSEdgeVector v;
+            for (const auto& settings : closed) {
+                const SVCPermissions permissions = settings.second.first;
+                if (permissions == SVC_UNSPECIFIED || (permissions & svc) != svc) {
+                    v.push_back(settings.first);
+                }
+            }
+            return v;
+        }
     };
 
     /** @brief Tries to reroute the vehicle
@@ -228,6 +240,12 @@ public:
 
     /// Returns the rerouting probability given by the user
     double getUserProbability() const;
+
+    /// @brief Returns the configured probability of a routeProbReroute entry in an active interval, or -1 if absent
+    double getRouteProbability(SUMOTime time, const std::string& routeID) const;
+
+    /// @brief Sets the probability of a routeProbReroute entry in the active interval (adding it if absent)
+    bool setRouteProbability(SUMOTime time, ConstMSRoutePtr route, double prob);
 
     // @brief return whether this moveReminder triggers parking reroute
     bool isParkingRerouter() const {
