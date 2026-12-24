@@ -182,6 +182,9 @@ remove_stopped
 
 # test getSpeedWithoutTraCI under speed and speedMode influence (#10947)
 getSpeedWithoutTraCI
+# the computation of the uninfluenced speed must not change the trajectory of EIDM vehicles at a zipper junction (#10947)
+getSpeedWithoutTraCI_zipper
+
 # distances to positions far outside the network
 getDrivingDistance2D_far
 
