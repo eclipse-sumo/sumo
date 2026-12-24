@@ -46,7 +46,7 @@ For tests selected by `complex.libsumo`, drive the simulation through `traci.sta
 
 Existing test and code coverage is limited, so passing current suites alone does not confirm that modified code paths are exercised. Check the [daily LCOV coverage report](https://sumo.dlr.de/daily/lcov/html/) to verify whether touched code is covered and identify gaps that need targeted tests.
 
-Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows.
+Prioritize shared testing resources. Run targeted builds, unit tests, and focused TextTest selections locally first rather than relying on full CI matrices for iteration, and avoid unnecessary pushes that re-trigger multi-platform workflows. When the newly added tests behave as desired, run all tests for that application locally to check for regressions before pushing.
 
 Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation tests), `./runToolTests.sh` (Python tools), `./runNeteditInternalTests.sh` (netedit), `--gui` as first argument to run with GUI. Extract a single test without texttest with `python tools/extractTest.py <path/to/test>`. Key CMake options: `ENABLE_NETEDIT`, `ENABLE_PYTHON_BINDINGS`, `ENABLE_GTEST`, `ENABLE_FOX`; `SUMO_HOME` must point to the repo root.
 
@@ -56,6 +56,22 @@ Other useful test commands: `cd tests && ./runTests.sh -a sumo` (all simulation 
 - Preserve the units used by `SUMOTime` and use the repository's time conversion helpers.
 - Keep the C++ and Python TraCI interfaces consistent when changing a shared command. Check the server, client, and binding paths that the change affects.
 - Update the relevant [schemas](data/xsd) and user documentation when changing an XML format or an option. The [configuration generator](tools/build_config/rebuildConfigDocsAndXsd.py) updates application option documentation and configuration schemas.
+
+## Notes on Preserving Compatibility
+
+Unless given as an explicit design request, a changeset should abide by the
+following compatibility constraints:
+
+- Older input files must be loadable. The exception are state files which need
+  not be loadable (and not compapatibility code should be written for state files)
+- Appplication features that change behavior should be optional. This should be
+  accomplished with an option that restores old behavior or activates the new behavior. The choice is guided by what would be useful to the majority of users.
+  If the change reflects a bugfix rather than a feature, the change should generally not be optional.
+- TraCI scripts should still work. Whenever a method signature changes, new
+  parameters should be appended and made optional in the protocol.
+- If possible newer network files should still be loadable by older SUMO versions.
+  There is some tradeoff between readability (of files and code) and compatibility that must be carefully evaluated in such cases
+- Any break in compatibility (forward or backward) must be carefully documented
 
 ## Submit changes
 

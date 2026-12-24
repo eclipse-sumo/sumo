@@ -816,6 +816,12 @@ MSActuatedTrafficLightLogic::loadState(MSTLLogicControl& tlcontrol, SUMOTime t, 
     MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(mySwitchCommand, nextSwitch);
     if (myAmActive) {
         setTrafficLightSignals(lastSwitch);
+        // make this the current program of its traffic light (as in MSTrafficLightLogic::loadState),
+        // otherwise WAUT switches after loading start from the wrong program
+        tlcontrol.get(getID()).switchToLoaded(this);
+        if (MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0) {
+            initMesoTLSPenalties();
+        }
     }
     tlcontrol.get(getID()).executeOnSwitchActions();
 }

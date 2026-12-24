@@ -162,6 +162,18 @@ public:
             }
             return v;
         }
+
+        /// @brief the closed edges which the given vehicle class may not use
+        MSEdgeVector getClosedEdges(SUMOVehicleClass svc) const {
+            MSEdgeVector v;
+            for (const auto& settings : closed) {
+                const SVCPermissions permissions = settings.second.first;
+                if (permissions == SVC_UNSPECIFIED || (permissions & svc) != svc) {
+                    v.push_back(settings.first);
+                }
+            }
+            return v;
+        }
     };
 
     /** @brief Tries to reroute the vehicle
