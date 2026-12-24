@@ -83,6 +83,13 @@ process really finishes. You can disable this by calling:
 traci.close(False)
 ```
 
+You can also connect to the command-line simulator before choosing a network. Call `traci.load` with the SUMO arguments for the first simulation. You can reuse the same connection for subsequent loads.
+
+```python
+traci.start(["sumo"])
+traci.load(["-c", "yourConfiguration.sumocfg"])
+```
+
 ## Subscriptions
 
 Subscriptions can be thought of as a batch mode for retrieving
