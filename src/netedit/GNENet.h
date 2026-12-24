@@ -138,11 +138,12 @@ public:
     const std::map<std::string, int>& getEdgesAndNumberOfLanes() const;
 
     /**@brief creates a new junction
-     * @param[in] position The position of the new junction
+     * @param[in] pos The position of the new junction
      * @param[in] undoList The undolist in which to mark changes
+     * @param[in] junctionType The junction type, or empty to use the configured default
      * @return the new junction
      */
-    GNEJunction* createJunction(const Position& pos, GNEUndoList* undoList);
+    GNEJunction* createJunction(const Position& pos, GNEUndoList* undoList, const std::string& junctionType = "");
 
     /**@brief creates a new edge (unless an edge with the same geometry already
      * exists)
