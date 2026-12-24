@@ -1,0 +1,7 @@
+<routes>
+    <vType id="tracked" speedDev="0" sigma="0"/>
+    <vType id="untracked" speedDev="0" sigma="0"/>
+    <route id="loop" edges="0/0to1/0 1/0to1/1 1/1to0/1 0/1to0/0 0/0to1/0 1/0to1/1"/>
+    <vehicle id="looper" type="tracked" route="loop" depart="0" departSpeed="max"/>
+    <vehicle id="filtered" type="untracked" route="loop" depart="10" departSpeed="max"/>
+</routes>

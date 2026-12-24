@@ -231,6 +231,8 @@ public:
 
         /// @name Methods inherited from MSMoveReminder
         /// @{
+        /// @brief Release the tracked entry after the microscopic reminder finishes
+        bool notifyMove(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed) override;
 
         /** @brief Internal notification about the vehicle moves
          *  @see MSMoveReminder::notifyMoveInternal().
