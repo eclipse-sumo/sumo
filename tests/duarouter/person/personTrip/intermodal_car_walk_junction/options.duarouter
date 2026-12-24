@@ -1,1 +1,1 @@
---net-file=input_net.net.xml --route-files=input_routes.rou.xml -o routes.rou.xml --persontrip.transfer.car-walk allJunctions
+--net-file=input_net.net.xml --route-files=input_routes.rou.xml -o routes.rou.xml --persontrip.transfer.car-walk all
