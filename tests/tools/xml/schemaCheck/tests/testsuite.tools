@@ -25,5 +25,8 @@ jtrrouter
 # Testing simulation outputs
 sim_outputs
 
+# Testing formatted queue timestamps
+formatted_queue_timestep
+
 # Testing data files (i.e. tazRelations)
 data
