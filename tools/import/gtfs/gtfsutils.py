@@ -750,7 +750,8 @@ def _get_merged_feed(options, filename):
                 options, gtfsZip, include_vehicle_categories=True, filename=filename)
             zones = None
             if "fare_stops.txt" in gtfsZip.namelist():
-                zones = pd.read_csv(gtfsZip.open("fare_stops.txt"), dtype=str)
+                with gtfsZip.open("fare_stops.txt") as fareSource:
+                    zones = pd.read_csv(fareSource, dtype=str)
 
     if options.bbox or hasattr(options, 'bboxFilter'):
         stops['stop_lat'] = stops['stop_lat'].astype(float)
