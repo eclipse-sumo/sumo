@@ -4419,6 +4419,34 @@ NBNode::extraConflict(int index, int foeIndex) const {
 }
 
 
+bool
+NBNode::hasSwappedDirections(const NBEdge* incoming, const NBEdge* outgoing) {
+    PositionVector inGeom = incoming->getGeometry();
+    PositionVector outGeom = outgoing->getGeometry();
+    if (incoming->getLaneSpreadFunction() != LaneSpreadFunction::CENTER) {
+        inGeom.move2side(incoming->getTotalWidth() / 2);
+    }
+    if (outgoing->getLaneSpreadFunction() != LaneSpreadFunction::CENTER) {
+        outGeom.move2side(outgoing->getTotalWidth() / 2);
+    }
+    const double inLen = inGeom.length2D();
+    const double outLen = outGeom.length2D();
+    if (inLen < POSITION_EPS || outLen < POSITION_EPS) {
+        return false;
+    }
+    const double lookahead = MIN3(inLen / 2, outLen / 2, 10.0);
+    const PositionVector inNear = inGeom.getSubpart2D(MAX2(0.0, inLen - 2 * lookahead), inLen);
+    const PositionVector outNear = outGeom.getSubpart2D(0.0, MIN2(outLen, 2 * lookahead));
+    if (inNear.length2D() < POSITION_EPS || outNear.length2D() < POSITION_EPS) {
+        return false;
+    }
+    const Position relIn = inNear.transformToVectorCoordinates(outGeom.positionAtOffset2D(lookahead), true);
+    const Position relOut = outNear.transformToVectorCoordinates(inGeom.positionAtOffset2D(inLen - lookahead), true);
+    return relIn != Position::INVALID && relOut != Position::INVALID
+           && relIn.y() > POSITION_EPS && relOut.y() > POSITION_EPS;
+}
+
+
 void
 NBNode::sortEdges(bool useNodeShape) {
     if (myAllEdges.size() == 0) {
@@ -4470,18 +4498,25 @@ NBNode::sortEdges(bool useNodeShape) {
 
     // fixing some pathological all edges orderings
     // if every of the edges a,b,c has a turning edge a',b',c' the all edges ordering should be a,a',b,b',c,c'
+    // (or a',a when a turning pair has swapped directions with the incoming edge left of the outgoing edge)
     if (incoming.size() == outgoing.size() && incoming.front() == allEdges.front()) {
         std::vector<NBEdge*>::const_iterator in, out;
         std::vector<NBEdge*> allTmp;
         for (in = incoming.begin(), out = outgoing.begin(); in != incoming.end(); ++in, ++out) {
             if ((*in)->isTurningDirectionAt(*out)) {
-                allTmp.push_back(*in);
-                allTmp.push_back(*out);
+                if (hasSwappedDirections(*in, *out)) {
+                    allTmp.push_back(*out);
+                    allTmp.push_back(*in);
+                } else {
+                    allTmp.push_back(*in);
+                    allTmp.push_back(*out);
+                }
             } else {
                 break;
             }
         }
         if (allTmp.size() == allEdges.size()) {
+            rotate(allTmp.begin(), std::find(allTmp.begin(), allTmp.end(), firstOfAll), allTmp.end());
             allEdges = allTmp;
         }
     }
