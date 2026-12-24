@@ -14,8 +14,11 @@ on_request
 # stop duration is minimalTime plus additionalReserve, both reserves are written as params
 stop_durations
 
-# non-commercial stops are marked by params
+# non-commercial stops restrict boarding and alighting
 non_commercial
+
+# onOff restricts boarding or alighting
+on_off
 
 # canceled trains are excluded
 canceled
@@ -30,3 +33,12 @@ input_errors
 
 # the input is validated against a schema, problems are reported as warnings
 validation
+
+# double hyphens in names must not break XML comments
+comment_escape
+
+# bitMask counts from the start of the timetablePeriod, operatingPeriods without bitMask run every day
+bitmask_origin
+
+# rolling-stock formation attributes become SUMO vehicle types
+rolling_stock
