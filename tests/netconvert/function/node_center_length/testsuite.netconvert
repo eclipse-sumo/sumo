@@ -1,0 +1,11 @@
+# subtract junction sizes from custom node-center lengths
+basic
+
+# preserve node-center custom lengths when internal links are disabled
+no_internal_links
+
+# combine node-center custom lengths with split edges, s-curve stretching, and opposites
+split_and_stretch
+
+# combine node-center custom lengths with joined junctions
+joined_junction

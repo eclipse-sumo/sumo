@@ -514,6 +514,11 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
         oc.resetWritable();
         oc.set("no-internal-links", "false");
     }
+    const bool nodeCenterLength = oc.exists("edges.node-center-length") && oc.getBool("edges.node-center-length");
+    std::map<NBEdge*, double> nodeCenterAdjusted;
+    if (nodeCenterLength && !oc.getBool("no-internal-links")) {
+        nodeCenterAdjusted = myEdgeCont.fixNodeCenterCustomLength();
+    }
 
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Computing priorities"));
@@ -649,9 +654,16 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
         for (const auto& item : myNodeCont) {
             item.second->buildInnerEdges();
         }
+        for (const auto& item : nodeCenterAdjusted) {
+            NBEdge* const e = item.first;
+            const double extraCut = MAX2(0., item.second - e->getLength());
+            if (extraCut > 0.) {
+                e->setLoadedLength(MAX2(POSITION_EPS, e->getLoadedLength() - extraCut));
+            }
+        }
         PROGRESS_TIME_MESSAGE(before);
     }
-    if (myEdgeCont.getNumEdgeSplits() > 0 && !oc.getBool("no-internal-links")) {
+    if (myEdgeCont.getNumEdgeSplits() > 0 && !oc.getBool("no-internal-links") && !nodeCenterLength) {
         // edges with custom lengths were split, this has to take into account
         // internal edge lengths (after geometry computation)
         myEdgeCont.fixSplitCustomLength();

@@ -176,6 +176,7 @@
             <xsd:element name="speed.factor" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="speed.minimum" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="edges.join-tram-dist" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="edges.node-center-length" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tls.actuated.jam-threshold" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="tls.actuated.show-detectors" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="tls.actuated.passing-time" type="floatOptionType" minOccurs="0"/>

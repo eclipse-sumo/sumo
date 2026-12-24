@@ -396,6 +396,9 @@
         <!-- Joins tram edges into road lanes with similar geometry (within FLOAT distance) -->
         <edges.join-tram-dist value="-1" type="FLOAT"/>
 
+        <!-- Interpret custom edge lengths as node-center to node-center and subtract junction sizes -->
+        <edges.node-center-length value="false" type="BOOL"/>
+
         <!-- Sets default jam-threshold parameter for all actuation detectors -->
         <tls.actuated.jam-threshold value="-1" type="FLOAT"/>
 

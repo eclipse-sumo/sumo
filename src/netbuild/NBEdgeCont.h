@@ -618,6 +618,9 @@ public:
     /// @brief adapt custom lengths of split edges to account for intersection size
     void fixSplitCustomLength();
 
+    /// @brief subtract junction sizes from custom edge lengths interpreted as node-center to node-center
+    std::map<NBEdge*, double> fixNodeCenterCustomLength();
+
     /// @brief compute all edge angles
     void computeAngles();
 
@@ -765,6 +768,9 @@ private:
     std::map<const NBEdge*, std::pair<NBEdge*, NBEdge*> > myEdgesSplit;
     /// @brief the edges that were created as result of splitting
     std::set<const NBEdge*> myWasSplit;
+
+    /// @brief edges whose custom lengths were already adjusted for node-center interpretation
+    std::set<const NBEdge*> myAdjustedNodeCenterLengths;
 
     /// @name Settings for accepting/dismissing edges
     /// @{

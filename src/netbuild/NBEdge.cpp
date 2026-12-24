@@ -339,6 +339,8 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
     mySignalNode(to == tpl->myTo ? tpl->mySignalNode : nullptr),
     myIsOffRamp(false),
     myIsBidi(tpl->myIsBidi),
+    myFromNodeJoined(from == tpl->myFrom ? tpl->myFromNodeJoined : false),
+    myToNodeJoined(to == tpl->myTo ? tpl->myToNodeJoined : false),
     myRoundaboutGuessExcluded(tpl->myRoundaboutGuessExcluded),
     myIndex(-1) {
     init(numLanes > 0 ? numLanes : tpl->getNumLanes(), myGeom.size() > 0, "");
@@ -411,6 +413,8 @@ NBEdge::reinit(NBNode* from, NBNode* to, const std::string& type,
     //?myTurnDestination(0),
     //?myFromJunctionPriority(-1), myToJunctionPriority(-1),
     myGeom = geom;
+    myFromNodeJoined = false;
+    myToNodeJoined = false;
     myLaneSpreadFunction = spread;
     myLoadedLength = UNSPECIFIED_LOADED_LENGTH;
     myStreetName = streetName;
@@ -449,9 +453,15 @@ NBEdge::reinitNodes(NBNode* from, NBNode* to) {
         throw ProcessError(TLF("At least one of edge's '%' nodes is not known.", myID));
     }
     if (myFrom != from) {
+        if (myFrom->getPosition() != from->getPosition()) {
+            myFromNodeJoined = true;
+        }
         myFrom->removeEdge(this, false);
     }
     if (myTo != to) {
+        if (myTo->getPosition() != to->getPosition()) {
+            myToNodeJoined = true;
+        }
         myTo->removeEdge(this, false);
     }
     // remove first from both nodes and then add to the new nodes
@@ -2350,6 +2360,11 @@ NBEdge::computeLaneShapes() {
             myLanes[i].shape = myGeom;
         }
     }
+    double uncutSum = 0.;
+    for (const Lane& lane : myLanes) {
+        uncutSum += lane.shape.length();
+    }
+    myUncutLength = myLanes.empty() ? myGeom.length() : uncutSum / (double)myLanes.size();
 }
 
 
@@ -4174,6 +4189,7 @@ NBEdge::append(NBEdge* e) {
     updateRemovedNodes(e->getParameter(SUMO_PARAM_REMOVED_NODES));
     // set the node
     myTo = e->myTo;
+    myToNodeJoined = e->myToNodeJoined;
     myTurnSignTarget = e->myTurnSignTarget;
     myToBorder = e->myToBorder;
     mergeParameters(e->getParametersMap());
@@ -4935,6 +4951,32 @@ NBEdge::geometryPositionAtOffset(double offset) const {
     } else {
         return myGeom.positionAtOffset(offset);
     }
+}
+
+
+double
+NBEdge::getUncutLength() const {
+    double result = myUncutLength > 0. ? myUncutLength : myGeom.length();
+    // include longitudinal distance from node centers when custom edge shapes stop at junction borders
+    if (myGeom.size() >= 2) {
+        if (!myFromNodeJoined && !hasDefaultGeometryEndpointAtNode(myFrom)) {
+            const Position dir = myGeom[1] - myGeom[0];
+            const double segLen = dir.length();
+            if (segLen > POSITION_EPS) {
+                const Position diff = myGeom[0] - myFrom->getPosition();
+                result += MAX2(0., (diff.x() * dir.x() + diff.y() * dir.y() + diff.z() * dir.z()) / segLen);
+            }
+        }
+        if (!myToNodeJoined && !hasDefaultGeometryEndpointAtNode(myTo)) {
+            const Position dir = myGeom[-1] - myGeom[-2];
+            const double segLen = dir.length();
+            if (segLen > POSITION_EPS) {
+                const Position diff = myTo->getPosition() - myGeom[-1];
+                result += MAX2(0., (diff.x() * dir.x() + diff.y() * dir.y() + diff.z() * dir.z()) / segLen);
+            }
+        }
+    }
+    return result;
 }
 
 

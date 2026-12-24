@@ -109,3 +109,6 @@ flipY_lefthand
 # build networks with higher junction speed when incoming and outgoing edge have different speeds
 junctions.higherSpeed
 tls_extended_attributes
+
+# interpret custom edge length as node-center to node-center
+node_center_length
