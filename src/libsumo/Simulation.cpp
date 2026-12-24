@@ -95,7 +95,7 @@ Simulation::start(const std::vector<std::string>& cmd, int /* port */, int /* nu
         return getVersion();
     }
 #endif
-    load(std::vector<std::string>(cmd.begin() + 1, cmd.end()));
+    loadInternal(std::vector<std::string>(cmd.begin() + 1, cmd.end()), false);
     return getVersion();
 }
 
@@ -126,6 +126,12 @@ Simulation::setOrder(int /* order */) {
 
 void
 Simulation::load(const std::vector<std::string>& args) {
+    loadInternal(args, args.empty() && isLoaded());
+}
+
+
+void
+Simulation::loadInternal(const std::vector<std::string>& args, const bool reuseOptions) {
 #ifdef HAVE_LIBSUMOGUI
     if (GUI::load(args)) {
         return;
@@ -136,7 +142,9 @@ Simulation::load(const std::vector<std::string>& args) {
         OptionsCont::getOptions().setApplicationName("libsumo", "Eclipse SUMO libsumo " VERSION_STRING);
         gSimulation = true;
         XMLSubSys::init();
-        OptionsIO::setArgs(args);
+        if (!reuseOptions) {
+            OptionsIO::setArgs(args);
+        }
         if (NLBuilder::init(true) != nullptr) {
             const SUMOTime begin = string2time(OptionsCont::getOptions().getString("begin"));
             MSNet::getInstance()->setCurrentTimeStep(begin); // needed for state loading

@@ -9,6 +9,9 @@ collisions
 # test loading a simulation
 load
 
+# reload the active scenario with its original or most recently loaded options
+reload_current
+
 # test savign a state with a changed vtype
 state_save_vtype
 
