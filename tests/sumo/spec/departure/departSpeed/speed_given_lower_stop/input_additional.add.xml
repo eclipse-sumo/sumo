@@ -1,0 +1,11 @@
+<routes>
+    <vehicle id="v_cur_stop" depart="0" route="1" departPos="5.1" departSpeed="20">
+        <stop edge="beg" endPos="10" duration="1"/>
+    </vehicle>
+    <vehicle id="v_next_stop" depart="10" route="1" departPos="-5" departSpeed="20">
+        <stop edge="end" endPos="10" duration="1"/>
+    </vehicle>
+    <vehicle id="v_arrival" depart="20" departPos="-10" departSpeed="20" arrivalSpeed="0">
+        <route edges="beg"/>
+    </vehicle>
+</routes>

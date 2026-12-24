@@ -117,6 +117,9 @@ with_vehtype_dist
 # same as noid_increasing_time, but a vehicle type distribution is used and written
 with_vehtype_keepdist
 
+# departure and arrival defaults for selected and retained types
+vtype_depart_arrival
+
 # test whether CHRouter detects vClass specific connectivity issues
 CHWrapper_lane_connectivity
 

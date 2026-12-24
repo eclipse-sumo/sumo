@@ -1,0 +1,1 @@
+-n net.net.xml.gz --gtfs gtfs.zip --date 20260319 --vtype-output vehtypes.xml --merged-csv-output out.csv tools/import/gtfs/gtfs2pt.py
