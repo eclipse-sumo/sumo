@@ -59,8 +59,19 @@ and then again
 sudo apt-get install sumo sumo-tools sumo-doc
 ```
 
+The Debian and Ubuntu packages install SUMO's shared files under `/usr/share/sumo`. This directory contains the `data` directory
+with the XML schemas and the `tools` directory from the `sumo-tools` package, etc. This is the directory `SUMO_HOME` should point to
+which is ensured by a profile script for new login shells which is part of the package. If you do not want to start a new shell
+or this profile script is for some reason not executed you should consider adding
+
+```sh
+export SUMO_HOME=/usr/share/sumo
+```
+
+to your profile / bashrc.
+
 Precompiled binaries for different distributions like openSUSE and
-Fedora can be found at these [repositories for binary Linux versions](https://download.opensuse.org/repositories/home:/behrisch/).
+Fedora can be found at these [repositories for binary Linux versions](https://download.opensuse.org/repositories/science:/dlr/).
 These repositories contain nightly builds as well. In the case your
 system is not listed here or you need to modify the sources, [you have to build SUMO from sources](Linux_Build.md).
 
@@ -169,3 +180,7 @@ Building and installing SUMO from source is not an easy task for beginner users.
 Docker is a popular tool to solve this issue.
 SUMO provides [Dockerfiles](https://github.com/eclipse-sumo/sumo/blob/main/build_config/docker) and [prebuilt Docker images](https://github.com/eclipse-sumo/sumo/pkgs/container/sumo/versions) to use.
 For more details check out [the documentation on dockerized SUMO](../Developer/Docker.md) or [the tutorial on dockerized SUMO](../Tutorials/Containerized_SUMO.md).
+
+# using pip
+
+see the [Download information](../Downloads.md#python_packages_virtual_environments).

@@ -62,13 +62,15 @@ public:
      * @param[in] step The initial phase index
      * @param[in] delay The time to wait before the first switch
      * @param[in] parameters Additional parameters (especially for actuated logics)
+     * @param[in] initialPhaseSpent Time already elapsed in the initial phase at simulation begin
      */
     MSSimpleTrafficLightLogic(MSTLLogicControl& tlcontrol,
                               const std::string& id, const std::string& programID,
                               const SUMOTime offset,
                               const TrafficLightType logicType,
                               const Phases& phases, int step, SUMOTime delay,
-                              const Parameterised::Map& parameters);
+                              const Parameterised::Map& parameters,
+                              const SUMOTime initialPhaseSpent = 0);
 
 
     /// @brief Destructor
@@ -82,6 +84,12 @@ public:
      * @see MSTrafficLightLogic::trySwitch
      */
     virtual SUMOTime trySwitch() override;
+
+    /// @brief lets an inactive static program stop stepping through its phases
+    bool sleep(SUMOTime t) override;
+
+    /// @brief applies the switches that a sleeping program skipped
+    void catchUp() override;
     /// @}
 
 
@@ -224,5 +232,8 @@ protected:
 private:
     /// @brief frees memory responsibilities
     void deletePhases();
+
+    /// @brief switches to the next phase at time t, returns the duration until the next switch
+    SUMOTime switchAt(SUMOTime t);
 
 };
