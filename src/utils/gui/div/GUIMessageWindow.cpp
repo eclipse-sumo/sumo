@@ -97,6 +97,15 @@ GUIMessageWindow::~GUIMessageWindow() {
 }
 
 
+void
+GUIMessageWindow::copyToClipboard(const FXString& text) {
+    const FXDragType types[] = {stringType, textType, utf8Type, utf16Type};
+    if (acquireClipboard(types, ARRAYNUMBER(types))) {
+        clipped = text;
+    }
+}
+
+
 bool
 GUIMessageWindow::findObjectTypeID(const FXString& text, const FXint pos, const FXint lineS, const FXint lineE, std::string& id, std::string& type) {
     const FXint idS = MAX2(text.rfind(" '", pos), text.rfind("='", pos));

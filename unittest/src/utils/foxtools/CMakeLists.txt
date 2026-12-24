@@ -1,2 +1,6 @@
 add_executable(testfoxtools MFXWorkerThreadTest.cpp)
 setTestProperties(testfoxtools utils_foxtools ${FOX_LIBRARY})
+if (TARGET utils_gui)
+    target_sources(testfoxtools PRIVATE GUIMessageWindowTest.cpp)
+    target_link_libraries(testfoxtools utils_gui)
+endif ()

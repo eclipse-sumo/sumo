@@ -30,6 +30,7 @@
 // ===========================================================================
 
 FXDEFMAP(GNERunDialog) GNERunDialogMap[] = {
+    FXMAPFUNC(SEL_COMMAND,              MID_GNE_BUTTON_COPY,    GNERunDialog::onCmdCopyLog),
     FXMAPFUNC(SEL_COMMAND,              MID_GNE_BUTTON_SAVE,    GNERunDialog::onCmdSaveLog),
     FXMAPFUNC(FXEX::SEL_THREAD_EVENT,   ID_LOADTHREAD_EVENT,    GNERunDialog::onThreadEvent),
     FXMAPFUNC(FXEX::SEL_THREAD,         ID_LOADTHREAD_EVENT,    GNERunDialog::onThreadEvent)
@@ -57,6 +58,8 @@ GNERunDialog::GNERunDialog(GNEApplicationWindow* applicationWindow, const std::s
     headerFrame->setPadRight(0);
     GUIDesigns::buildFXButton(headerFrame, "", "", + TL("Save output"), GUIIconSubSys::getIcon(GUIIcon::SAVE),
                               this, MID_GNE_BUTTON_SAVE, GUIDesignButtonIcon);
+    GUIDesigns::buildFXButton(headerFrame, "", "", TL("Copy output to clipboard"), GUIIconSubSys::getIcon(GUIIcon::COPY),
+                              this, MID_GNE_BUTTON_COPY, GUIDesignButtonIcon);
     new FXLabel(headerFrame, TL("Console output"), nullptr, GUIDesignLabelThick(JUSTIFY_LEFT));
     // create text
     auto textFrame = new FXVerticalFrame(myContentFrame, GUIDesignFrameThick);
@@ -110,6 +113,13 @@ GNERunDialog::onCmdRun(FXObject*, FXSelector, void*) {
         // abort external runner
         myApplicationWindow->getExternalRunner()->runTool(this);
     }
+    return 1;
+}
+
+
+long
+GNERunDialog::onCmdCopyLog(FXObject*, FXSelector, void*) {
+    myApplicationWindow->copyToolOutput(myText->getText());
     return 1;
 }
 

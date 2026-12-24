@@ -70,6 +70,9 @@ public:
     /// @brief event after press close button
     virtual long onCmdAccept(FXObject*, FXSelector, void*) = 0;
 
+    /// @brief Copy the full console output
+    long onCmdCopyLog(FXObject*, FXSelector, void*);
+
     /// @brief event after press save button
     long onCmdSaveLog(FXObject*, FXSelector, void*);
 
