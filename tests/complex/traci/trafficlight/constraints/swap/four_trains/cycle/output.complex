@@ -1,0 +1,3 @@
+Reversed dependency: t3 at H waits for t2 at C
+Additional swaps: 1
+Arrived trains: ['t0', 't1', 't2', 't3']

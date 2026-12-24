@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T21:52:43.016139+00:00 by Eclipse SUMO netconvert v1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,600.00,120.00" origBoundary="0.00,0.00,600.00,120.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,80.00 200.00,80.00"/>
+    </edge>
+    <edge id=":D_0" function="internal">
+        <lane id=":D_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,40.00 200.00,40.00"/>
+    </edge>
+    <edge id=":D2_0" function="internal">
+        <lane id=":D2_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="400.00,40.00 400.00,40.00"/>
+    </edge>
+    <edge id=":H_0" function="internal">
+        <lane id=":H_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="200.00,120.00 200.00,120.00"/>
+    </edge>
+
+    <edge id="after_A" from="A" to="end_A" priority="-1" spreadType="center">
+        <lane id="after_A_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,0.00 400.00,0.00"/>
+    </edge>
+    <edge id="after_C" from="C" to="end_C" priority="-1" spreadType="center">
+        <lane id="after_C_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,80.00 400.00,80.00"/>
+    </edge>
+    <edge id="after_D" from="D" to="D2" priority="-1" spreadType="center">
+        <lane id="after_D_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,40.00 400.00,40.00"/>
+    </edge>
+    <edge id="after_D2" from="D2" to="end_D" priority="-1" spreadType="center">
+        <lane id="after_D2_0" index="0" allow="rail" speed="13.89" length="200.00" shape="400.00,40.00 600.00,40.00"/>
+    </edge>
+    <edge id="after_H" from="H" to="end_H" priority="-1" spreadType="center">
+        <lane id="after_H_0" index="0" allow="rail" speed="13.89" length="200.00" shape="200.00,120.00 400.00,120.00"/>
+    </edge>
+    <edge id="before_A" from="start_A" to="A" priority="-1" spreadType="center">
+        <lane id="before_A_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,0.00 200.00,0.00"/>
+    </edge>
+    <edge id="before_C" from="start_C" to="C" priority="-1" spreadType="center">
+        <lane id="before_C_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,80.00 200.00,80.00"/>
+    </edge>
+    <edge id="before_D" from="start_D" to="D" priority="-1" spreadType="center">
+        <lane id="before_D_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,40.00 200.00,40.00"/>
+    </edge>
+    <edge id="before_H" from="start_H" to="H" priority="-1" spreadType="center">
+        <lane id="before_H_0" index="0" allow="rail" speed="13.89" length="200.00" shape="0.00,120.00 200.00,120.00"/>
+    </edge>
+
+    <junction id="A" type="rail_signal" x="200.00" y="0.00" incLanes="before_A_0" intLanes=":A_0_0" shape="200.00,1.60 200.00,-1.60 200.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="C" type="rail_signal" x="200.00" y="80.00" incLanes="before_C_0" intLanes=":C_0_0" shape="200.00,81.60 200.00,78.40 200.00,81.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="D" type="rail_signal" x="200.00" y="40.00" incLanes="before_D_0" intLanes=":D_0_0" shape="200.00,41.60 200.00,38.40 200.00,41.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="D2" type="rail_signal" x="400.00" y="40.00" incLanes="after_D_0" intLanes=":D2_0_0" shape="400.00,41.60 400.00,38.40 400.00,41.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="H" type="rail_signal" x="200.00" y="120.00" incLanes="before_H_0" intLanes=":H_0_0" shape="200.00,121.60 200.00,118.40 200.00,121.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end_A" type="dead_end" x="400.00" y="0.00" incLanes="after_A_0" intLanes="" shape="400.00,-1.60 400.00,1.60"/>
+    <junction id="end_C" type="dead_end" x="400.00" y="80.00" incLanes="after_C_0" intLanes="" shape="400.00,78.40 400.00,81.60"/>
+    <junction id="end_D" type="dead_end" x="600.00" y="40.00" incLanes="after_D2_0" intLanes="" shape="600.00,38.40 600.00,41.60"/>
+    <junction id="end_H" type="dead_end" x="400.00" y="120.00" incLanes="after_H_0" intLanes="" shape="400.00,118.40 400.00,121.60"/>
+    <junction id="start_A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60"/>
+    <junction id="start_C" type="dead_end" x="0.00" y="80.00" incLanes="" intLanes="" shape="0.00,81.60 0.00,78.40"/>
+    <junction id="start_D" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,41.60 0.00,38.40"/>
+    <junction id="start_H" type="dead_end" x="0.00" y="120.00" incLanes="" intLanes="" shape="0.00,121.60 0.00,118.40"/>
+
+    <connection from="after_D" to="after_D2" fromLane="0" toLane="0" via=":D2_0_0" tl="D2" linkIndex="0" dir="s" state="O"/>
+    <connection from="before_A" to="after_A" fromLane="0" toLane="0" via=":A_0_0" tl="A" linkIndex="0" dir="s" state="O"/>
+    <connection from="before_C" to="after_C" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="s" state="O"/>
+    <connection from="before_D" to="after_D" fromLane="0" toLane="0" via=":D_0_0" tl="D" linkIndex="0" dir="s" state="O"/>
+    <connection from="before_H" to="after_H" fromLane="0" toLane="0" via=":H_0_0" tl="H" linkIndex="0" dir="s" state="O"/>
+
+    <connection from=":A_0" to="after_A" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_0" to="after_C" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":D_0" to="after_D" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":D2_0" to="after_D2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":H_0" to="after_H" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
