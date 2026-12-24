@@ -114,9 +114,17 @@ jobs:
       run: |
         # indirect GLX is the only mode that works on the headless runner (direct rendering fails with GLXBadFBConfig)
         defaults write org.xquartz.X11 enable_iglx -bool true
-        open -a XQuartz
-        for i in $(seq 60); do /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1 && break; sleep 1; done
-        /opt/X11/bin/xdpyinfo -display :0 | head -3
+        x_up() { /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1; }
+        for attempt in 1 2 3; do
+          open -a XQuartz
+          for i in $(seq 40); do x_up && break; sleep 1; done
+          # the display has been seen to vanish right after coming up, so require it to be stable
+          sleep 5
+          x_up && break
+          echo "XQuartz not stable on attempt $attempt, restarting"
+          pkill -x X11.bin; pkill -x Xquartz; pkill -x xinit; sleep 3
+        done
+        x_up
         echo "DISPLAY=:0" >> "$GITHUB_ENV"
         echo "LIBGL_ALWAYS_INDIRECT=1" >> "$GITHUB_ENV"
         # /opt/X11/bin stays off the PATH: otherwise texttest starts the XQuartz Xvfb (no usable GLX) instead of using DISPLAY
