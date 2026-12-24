@@ -1,0 +1,7 @@
+<edges>
+    <edge id="H" from="west" to="east" allow="rail" speed="30" spreadType="center"/>
+    <edge id="-H" from="east" to="west" allow="rail" speed="30" spreadType="center"/>
+    <edge id="V" from="south" to="north" allow="rail" speed="30" spreadType="center"/>
+    <edge id="-V" from="north" to="south" allow="rail" speed="30" spreadType="center"/>
+    <edge id="H2" from="west2" to="east2" allow="rail" speed="30" spreadType="center"/>
+</edges>

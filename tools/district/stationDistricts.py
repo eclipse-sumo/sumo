@@ -47,6 +47,8 @@ def get_options():
                   help="output taz file")
     ap.add_option("--split-output", dest="splitOutput", category="output", type=ap.file,
                   help="generate splits for edges assigned to multiple stations")
+    ap.add_option("--split-crossings", action="store_true", dest="splitCrossings",
+                  help="assign crossing platforms of a station to separate districts")
     ap.add_option("--poi-output", dest="poiOutput", category="output", type=ap.file,
                   help="generate a point of interest for every station")
     ap.add_option("--vclasses", default="rail,rail_urban,subway", type=str,
@@ -85,6 +87,7 @@ class Station:
         self.name = None
         self.platforms = []
         self.coord = None
+        self.axis = None
 
     def write(self, outf, outf_poi, index, color):
         outf.write(u'    <taz id="%s" name="%s" color="%s" edges="%s">\n' %
@@ -107,6 +110,7 @@ def allowsAny(edge, vclasses):
 
 def initStations(options, net):
     stations = defaultdict(Station)
+    platformEdges = defaultdict(list)
 
     numStops = 0
     numIgnoredStops = 0
@@ -126,7 +130,12 @@ def initStations(options, net):
         begCoord = sumolib.geomhelper.positionAtShapeOffset(edge.getShape(), float(stop.startPos))
         endCoord = sumolib.geomhelper.positionAtShapeOffset(edge.getShape(), float(stop.endPos))
         station.platforms.append([begCoord, endCoord])
+        if options.splitCrossings:
+            platformEdges[name].append(edge)
         numStops += 1
+
+    if options.splitCrossings:
+        splitCrossingStations(stations, platformEdges)
 
     if options.verbose:
         print("Read %s stops and %s stations" % (numStops, len(stations)))
@@ -137,12 +146,72 @@ def initStations(options, net):
     return stations
 
 
+def sameAxis(first, second):
+    difference = gh.minAngleDegreeDiff(first, second)
+    return min(difference, 180 - difference) < 45
+
+
+def splitCrossingStations(stations, platformEdges):
+    for name, station in list(stations.items()):
+        groups = []
+        platforms = sorted(zip(platformEdges[name], station.platforms), key=lambda item: item[0].getID())
+        for edge, platform in platforms:
+            axis = gh.naviDegree(gh.angleTo2D(*platform)) if platform[0] != platform[1] else None
+            group = next((group for group in groups if edge in group.edges or axis is None
+                          or group.axis is None or sameAxis(group.axis, axis)), None)
+            if group is None:
+                group = Station()
+                groups.append(group)
+            if group.axis is None:
+                group.axis = axis
+            group.platforms.append(platform)
+            group.edges.add(edge)
+
+        if len(groups) > 1 and haveSeparatePlatformNodes(groups):
+            del stations[name]
+            index = 1
+            for group in groups:
+                while f"{name} ({index})" in stations:
+                    index += 1
+                group.name = f"{name} ({index})"
+                stations[group.name] = group
+                index += 1
+
+
+def haveSeparatePlatformNodes(groups):
+    # Shared junctions must retain a single geometry when the regions are optimized.
+    seen = set()
+    for group in groups:
+        nodes = {node for edge in group.edges for node in (edge.getFromNode(), edge.getToNode())}
+        if not nodes.isdisjoint(seen):
+            return False
+        seen.update(nodes)
+    return True
+
+
+def isAligned(edge, station):
+    shape = edge.getShape()
+    if len(shape) < 2:
+        return False
+    offset = gh.polygonOffsetWithMinimumDistanceToPoint(station.coord, shape)
+    angle = gh.rotationAtShapeOffset(shape, offset)
+    if angle is None:
+        angle = gh.angleTo2D(*shape[-2:])
+    return sameAxis(station.axis, gh.naviDegree(angle))
+
+
 def findParallel(options, net, stations):
     for station in stations.values():
         coords = sum(station.platforms, [])
         station.coord = (
             round(sum([c[0] for c in coords]) / len(coords), 3),
             round(sum([c[1] for c in coords]) / len(coords), 3))
+
+        if station.axis is not None:
+            nearby = net.getNeighboringEdges(station.coord[0], station.coord[1], options.parallelRadius)
+            station.edges.update(edge for edge, _ in nearby
+                                 if allowsAny(edge, options.vclasses) and isAligned(edge, station))
+            continue
 
         for edge, dist in net.getNeighboringEdges(station.coord[0], station.coord[1], options.parallelRadius):
             station.edges.add(edge)
