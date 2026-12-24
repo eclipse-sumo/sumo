@@ -727,7 +727,7 @@ MESegment::computeHeadway(Queue& /*q*/, const Queue& qNext, const MESegment* con
     const bool nextFree = qNext.getOccupancy() <= next->myJamThreshold;
     const SUMOTime tau = (!veh->wasJammed()
                           ? (nextFree ? myTau_ff : myTau_fj)
-                          : (nextFree ? myTau_jf : getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold)));
+                          : (nextFree ? myTau_jf : getTauJJ((double)qNext.size(), next)));
     assert(tau >= 0);
     SUMOTime headway = tauWithVehLength(tau, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime());
     if (myTLSPenalty) {
@@ -769,28 +769,29 @@ MESegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMOT
 
 
 SUMOTime
-MESegment::getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold) const {
+MESegment::getTauJJ(double nextQueueSize, const MESegment* const next) const {
     // compute coefficients for the jam-jam headway function
     // this function models the effect that "empty space" needs to move
     // backwards through the downstream segment before the upstream segment may
-    // send annother vehicle.
+    // send another vehicle.
     // this allows jams to clear and move upstream.
     // the headway function f(x) depends on the number of vehicles in the
     // downstream segment x
     // f is a linear function that passes through the following fixed points:
     // f(n_jam_threshold) = tau_jf_withLength (for continuity)
-    // f(headwayCapacity) = myTau_jj * headwayCapacity
+    // f(headwayCapacity) = next->myTau_jj * headwayCapacity
 
     const SUMOTime tau_jf_withLength = tauWithVehLength(myTau_jf, DEFAULT_VEH_LENGTH_WITH_GAP, 1.);
     // number of vehicles that fit into the NEXT queue (could be larger than expected with DEFAULT_VEH_LENGTH_WITH_GAP!)
-    const double headwayCapacity = MAX2(nextQueueSize, nextQueueCapacity / DEFAULT_VEH_LENGTH_WITH_GAP);
+    const double headwayCapacity = MAX2(nextQueueSize, next->myQueueCapacity / DEFAULT_VEH_LENGTH_WITH_GAP);
     // number of vehicles above which the NEXT queue is jammed
-    const double n_jam_threshold = headwayCapacity * nextJamThreshold / nextQueueCapacity;
+    const double n_jam_threshold = headwayCapacity * next->myJamThreshold / next->myQueueCapacity;
 
     // slope a and axis offset b for the jam-jam headway function
     // solving f(x) = a * x + b
-    const double a = (STEPS2TIME(myTau_jj) * headwayCapacity - STEPS2TIME(tau_jf_withLength)) / (headwayCapacity - n_jam_threshold);
-    const double b = headwayCapacity * (STEPS2TIME(myTau_jj) - a);
+    const double nextTauJJ = STEPS2TIME(next->myTau_jj);
+    const double a = (nextTauJJ * headwayCapacity - STEPS2TIME(tau_jf_withLength)) / (headwayCapacity - n_jam_threshold);
+    const double b = headwayCapacity * (nextTauJJ - a);
 
     // it is only well defined for nextQueueSize >= n_jam_threshold (which may not be the case for longer vehicles), so we take the MAX
     return TIME2STEPS(a * MAX2(nextQueueSize, n_jam_threshold) + b);

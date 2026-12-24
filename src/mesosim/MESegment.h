@@ -595,7 +595,7 @@ protected:
         return (SUMOTime)((double)tau * vehicleTau + lengthWithGap * myTau_length);
     }
 
-    SUMOTime getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold) const;
+    SUMOTime getTauJJ(double nextQueueSize, const MESegment* const next) const;
 
     /// @brief compute current headway depending on traffic state
     virtual SUMOTime computeHeadway(Queue& q, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const;
