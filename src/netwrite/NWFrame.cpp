@@ -87,6 +87,9 @@ NWFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("matsim-output", new Option_FileName());
     oc.addDescription("matsim-output", "Output", TL("The generated net will be written to FILE using MATSim format"));
 
+    oc.doRegister("matsim-output.geometry", new Option_Bool(false));
+    oc.addDescription("matsim-output.geometry", "Output", TL("Include edge geometry in MATSim version 2 output"));
+
     oc.doRegister("opendrive-output", new Option_FileName());
     oc.addDescription("opendrive-output", "Output", TL("The generated net will be written to FILE using OpenDRIVE format"));
 

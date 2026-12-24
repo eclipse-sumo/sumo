@@ -153,6 +153,9 @@
         <!-- The generated net will be written to FILE using MATSim format -->
         <matsim-output value="" type="FILE"/>
 
+        <!-- Include edge geometry in MATSim version 2 output -->
+        <matsim-output.geometry value="false" type="BOOL"/>
+
         <!-- The generated net will be written to FILE using OpenDRIVE format -->
         <opendrive-output value="" type="FILE"/>
 
