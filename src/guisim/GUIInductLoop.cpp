@@ -156,7 +156,7 @@ GUIInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
     ret->mkItem(TL("vehicle length [m]"), true,
                 new FuncBinding_IntParam<GUIInductLoop, double>(&myDetector, &GUIInductLoop::getVehicleLength, 0));
     ret->mkItem(TL("empty time [s]"), true,
-                new FunctionBinding<GUIInductLoop, double>(&myDetector, &GUIInductLoop::getTimeSinceLastDetection));
+                new FunctionBinding<MSInductLoop, double>(&myDetector, &MSInductLoop::getDisplayTimeSinceLastDetection));
     ret->mkItem(TL("occupied time [s]"), true,
                 new FunctionBinding<GUIInductLoop, double>(&myDetector, &GUIInductLoop::getOccupancyTime));
     ret->mkItem(TL("interval entered vehicles [#]"), true,

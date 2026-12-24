@@ -499,7 +499,7 @@ Helper::convertCartesianToRoadMap(const Position& pos, const SUMOVehicleClass vC
     double range = 1000.;
     const Boundary& netBounds = GeoConvHelper::getFinal().getConvBoundary();
     const double maxRange = MAX2(1001., netBounds.getWidth() + netBounds.getHeight() + netBounds.distanceTo2D(pos));
-    while (range < maxRange) {
+    while (true) {
         std::set<const Named*> lanes;
         collectObjectsInRange(libsumo::CMD_GET_LANE_VARIABLE, shape, range, lanes);
         double minDistance = std::numeric_limits<double>::max();
@@ -522,7 +522,11 @@ Helper::convertCartesianToRoadMap(const Position& pos, const SUMOVehicleClass vC
             result.second = result.first->interpolateGeometryPosToLanePos(result.first->getShape().nearest_offset_to_point2D(pos, false));
             break;
         }
-        range *= 2;
+        if (range >= maxRange) {
+            break;
+        }
+        // the last search has to cover the whole range, positions far outside the network are mapped as well
+        range = MIN2(2 * range, maxRange);
     }
     return result;
 }
