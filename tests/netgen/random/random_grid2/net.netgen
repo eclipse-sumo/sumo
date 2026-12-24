@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:15.834062+01:00 by Eclipse SUMO netgenerate v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T10:15:01.483133+01:00 by Eclipse SUMO netgenerate v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -9068,7 +9068,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7" response="000011010" foes="000011110" cont="0"/>
         <request index="8" response="000010001" foes="000010001" cont="0"/>
     </junction>
-    <junction id="2322" type="priority" x="500.00" y="700.00" incLanes="2323_0 2490_0 -2495_0" intLanes=":2322_0_0 :2322_9_0 :2322_10_0 :2322_3_0 :2322_4_0 :2322_5_0 :2322_6_0 :2322_7_0 :2322_11_0" shape="496.80,705.33 503.20,705.33 503.41,702.47 504.04,700.44 505.08,698.91 506.52,697.54 508.35,696.00 510.55,693.97 506.03,689.45 504.46,690.57 503.91,690.57 503.51,690.18 503.28,689.42 503.20,688.27 496.80,688.27">
+    <junction id="2322" type="priority" x="500.00" y="700.00" incLanes="2323_0 2490_0 -2495_0" intLanes=":2322_0_0 :2322_9_0 :2322_10_0 :2322_3_0 :2322_4_0 :2322_5_0 :2322_6_0 :2322_7_0 :2322_11_0" shape="496.80,705.33 503.20,705.33 504.02,702.29 505.04,700.49 506.47,698.50 508.31,696.33 510.55,693.97 506.03,689.45 504.46,690.57 503.91,690.57 503.51,690.18 503.28,689.42 503.20,688.27 496.80,688.27">
         <request index="0" response="000000000" foes="100010000" cont="0"/>
         <request index="1" response="011000000" foes="011110000" cont="1"/>
         <request index="2" response="010001000" foes="010001000" cont="1"/>
@@ -9827,7 +9827,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="4686" type="priority" x="1300.00" y="200.00" incLanes="4687_0 4688_0" intLanes=":4686_0_0 :4686_1_0" shape="1296.80,201.33 1303.20,201.33 1303.10,199.45 1302.91,198.79 1302.58,198.20 1302.07,197.57 1301.33,196.80">
+    <junction id="4686" type="priority" x="1300.00" y="200.00" incLanes="4687_0 4688_0" intLanes=":4686_0_0 :4686_1_0" shape="1296.80,201.33 1303.20,201.33 1302.99,199.64 1302.73,198.87 1302.37,198.14 1301.90,197.45 1301.33,196.80">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>

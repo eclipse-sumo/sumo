@@ -1030,6 +1030,10 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
                 double maxOncomingWidth = 0;
                 if (ili.viaLink->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, false, 0, decel, 0,
                             MSGlobals::gLateralResolution ? &bidiApproachFoes : nullptr, ego) || bidiApproachFoes.size() > 0) {
+                    if (ego == nullptr) {
+                        // like oncoming vehicles on the bidi lane, see above
+                        return false;
+                    }
                     if (MSGlobals::gLateralResolution > 0) {
                         for (const SUMOTrafficObject* foe : bidiApproachFoes) {
                             maxOncomingWidth = MAX2(maxOncomingWidth, foe->getVehicleType().getWidth());
