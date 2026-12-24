@@ -44,3 +44,6 @@ fmi
 
 # tests involving sumo-gui
 sumo-gui
+
+# GTFS bulk route cache
+gtfs_router_cache
