@@ -734,6 +734,10 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
         myEdgeCont.updateAllChangeRestrictions(ignoring);
     }
 
+    if (oc.exists("railway.kilometrage.extend") && oc.getBool("railway.kilometrage.extend")) {
+        NBRailwayTopologyAnalyzer::extendKilometrage(myEdgeCont);
+    }
+
     NBRequest::reportWarnings();
     // report on very large networks
     if (MAX2(geoConvHelper.getConvBoundary().xmax(), geoConvHelper.getConvBoundary().ymax()) > 1000000 ||
