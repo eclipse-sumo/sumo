@@ -29,34 +29,36 @@ vehicle parameters](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#devi
 Additional properties of the vehicle and its electrical components must
 then be defined via [parameters of the vehicle or its
 type](../Simulation/GenericParameters.md).
-Note, that some parameters are specific to the battery device and thus carry the `device.battery` prefix. These can be defined either in the `<vType>` or the `<vehicle`.
-Other parameters are more general and also used by other models (i.e. emission models) and thus carry no prefix. All of the later must be defined in the `<vType>`.
+Note that some parameters are specific to the battery device and carry the `device.battery` prefix. These can be defined either in `<vType>` or `<vehicle>`, and numeric `device.battery.*` parameters also accept [distribution strings](../Simulation/Randomness.md#specifying_distributed_input_values) sampled once per equipped vehicle.
+Other parameters are more general and also used by other models (i.e. emission models) and thus carry no prefix. All of the latter must be defined in `<vType>`.
 
 These values have the following meanings (the defaults are from the Kia below):
 
-| key                               | Value Type | Default           | Description                                             |
-| --------------------------------- | ---------- | ----------------- | ------------------------------------------------------- |
-| device.battery.capacity           | float      | 35000 (Wh)        | Maximum battery capacity *E<sub>max</sub>*              |
-| device.battery.maximumChargeRate  | float      | 150000 (W)        | Maximum charging rate of the battery                    |
-| device.battery.chargeLevelTable   | float list |                   | Ordered list of state of charge values (from 0 to 1) for which maximum charge rates are defined in `device.battery.chargeCurveTable` |
-| device.battery.chargeCurveTable   | float list |                   | Corresponding maximum charge rates to each state of charge value in `device.battery.chargeLevelTable` |
-| maximumPower                      | float      | 150000 (W)        | Maximum power which the vehicle can reach (unused)      |
-| vehicleMass                       | float      | 1830 (kg)         | Vehicle mass *m<sub>veh</sub>* (deprecated)             |
-| loading                           | float      | 0 (kg)            | Additional mass **(to be defined in the vehicle type)** |
-| frontSurfaceArea                  | float      | 2.6 (m<sup>2</sup>) | Front surface area *A<sub>veh</sub>*                  |
-| airDragCoefficient                | float      | 0.35              | Air drag coefficient *c<sub>w</sub>*                    |
-| rotatingMass                      | float      | 40 (kg)           | (Equivalent) mass of internal rotating elements         |
-| radialDragCoefficient             | float      | 0.1               | Radial drag coefficient c<sub>rad</sub>                 |
-| rollDragCoefficient               | float      | 0.01              | Rolling resistance coefficient *c<sub>roll</sub>*       |
-| constantPowerIntake               | float      | 100 (W)           | Avg. (constant) power of consumers *P<sub>const</sub>*  |
-| propulsionEfficiency              | float      | 0.98              | Drive efficiency *η<sub>prop</sub>*                     |
-| recuperationEfficiency            | float      | 0.96              | Recuperation efficiency *η<sub>recup</sub>*             |
-| stoppingThreshold                 | float      | 0.1 (m/s)         | Maximum velocity to start charging                      |
+| key                               | Value Type           | Default             | Description                                             |
+| --------------------------------- | -------------------- | ------------------- | ------------------------------------------------------- |
+| device.battery.capacity           | float / distribution | 35000 (Wh)          | Maximum battery capacity *E<sub>max</sub>*              |
+| device.battery.chargeLevel        | float / distribution | 0.5 * capacity (Wh) | Initial energy content of the battery                   |
+| device.battery.maximumChargeRate  | float / distribution | 150000 (W)          | Maximum charging rate of the battery                    |
+| device.battery.stoppingThreshold  | float / distribution | 0.1 (m/s)           | Maximum velocity to start charging                      |
+| device.battery.chargeLevelTable   | float list           |                     | Ordered list of state of charge values (from 0 to 1) for which maximum charge rates are defined in `device.battery.chargeCurveTable` |
+| device.battery.chargeCurveTable   | float list           |                     | Corresponding maximum charge rates to each state of charge value in `device.battery.chargeLevelTable` |
+| maximumPower                      | float                | 150000 (W)          | Maximum power which the vehicle can reach (unused)      |
+| vehicleMass                       | float                | 1830 (kg)           | Vehicle mass *m<sub>veh</sub>* (deprecated)             |
+| loading                           | float                | 0 (kg)              | Additional mass **(to be defined in the vehicle type)** |
+| frontSurfaceArea                  | float                | 2.6 (m<sup>2</sup>) | Front surface area *A<sub>veh</sub>*                    |
+| airDragCoefficient                | float                | 0.35                | Air drag coefficient *c<sub>w</sub>*                    |
+| rotatingMass                      | float                | 40 (kg)             | (Equivalent) mass of internal rotating elements         |
+| radialDragCoefficient             | float                | 0.1                 | Radial drag coefficient c<sub>rad</sub>                 |
+| rollDragCoefficient               | float                | 0.01                | Rolling resistance coefficient *c<sub>roll</sub>*       |
+| constantPowerIntake               | float                | 100 (W)             | Avg. (constant) power of consumers *P<sub>const</sub>*  |
+| propulsionEfficiency              | float                | 0.98                | Drive efficiency *η<sub>prop</sub>*                     |
+| recuperationEfficiency            | float                | 0.96                | Recuperation efficiency *η<sub>recup</sub>*             |
 
 !!! note
-    Before SUMO 1.20.0 the `rotatingMass` was called `internalMomentOfInertia` but it has been renamed to make clear
-    that it is a mass and not a moment of inertia. The old parameter is considered deprecated.
-    Also the `vehicleMass` has been deprecated in favor of the new `mass` attribute of vehicles / vehicle types.
+    Before SUMO 1.20.0 the `rotatingMass` was called `internalMomentOfInertia` and has been renamed to clarify
+    that it represents a mass. The old parameter is deprecated.
+    Also `vehicleMass` has been deprecated in favor of the `mass` attribute of vehicles and vehicle types.
+    The legacy battery parameters `actualBatteryCapacity`, `maximumBatteryCapacity`, and `stoppingThreshold` are deprecated in favor of `device.battery.chargeLevel`, `device.battery.capacity`, and `device.battery.stoppingThreshold`. Distribution strings require the prefixed `device.battery.*` keys.
 
 An example of a vehicle with electric attribute (those are the values for a city bus from the original publication):
 
@@ -74,7 +76,7 @@ An example of a vehicle with electric attribute (those are the values for a city
         <param key="constantPowerIntake" value="100"/>
         <param key="propulsionEfficiency" value="0.9"/>
         <param key="recuperationEfficiency" value="0.9"/>
-        <param key="stoppingThreshold" value="0.1"/>
+        <param key="device.battery.stoppingThreshold" value="0.1"/>
         <param key="device.battery.maximumChargeRate" value="150000"/>
     </vType>
 </routes>
@@ -86,14 +88,25 @@ It will not use the [default emission class](../Vehicle_Type_Parameter_Defaults.
 This is for backward compatibility and will issue a warning because in general it is preferable to set the emission class explicitly.
 Most of the parameters above do actually apply to this emission class and not to the battery device itself.
 
-The initial energy content of the battery (by default `0.5*device.battery.capacity`) can
-be set in the vehicle definitions
+The initial energy content of the battery (by default `0.5*device.battery.capacity`) can be set in `<vehicle>` or `<vType>` definitions using `device.battery.chargeLevel`:
 
 ```xml
 <routes>
     <vehicle id="0" type="type1" depart="0" color="1,0,0">
         <param key="device.battery.chargeLevel" value="500"/>
     </vehicle>
+</routes>
+```
+
+To vary the initial charge level across vehicles of the same type, set `device.battery.chargeLevel` on `<vType>` to a [distribution string](../Simulation/Randomness.md#specifying_distributed_input_values) such as `norm(mean,dev)` or `normc(mean,dev,min,max)`. SUMO samples an individual starting charge level for each created vehicle. Use `normc` to keep sampled values within valid battery bounds such as `[0, device.battery.capacity]`. Values sampled above `device.battery.capacity` are clamped to `device.battery.capacity` with a warning:
+
+```xml
+<routes>
+    <vType id="ElectricCar" emissionClass="Energy/unknown">
+        <param key="has.battery.device" value="true"/>
+        <param key="device.battery.capacity" value="35000"/>
+        <param key="device.battery.chargeLevel" value="normc(13000,1000,10000,16000)"/>
+    </vType>
 </routes>
 ```
 
@@ -453,7 +466,7 @@ The values are provided by courtesy of Jim Div based on his own calibration.
     <param key="radialDragCoefficient" value="0.1"/>     <!-- as above -->
     <param key="recuperationEfficiency" value=".96"/>    <!-- as above -->
     <param key="rollDragCoefficient" value="0.01"/>      <!-- as above -->
-    <param key="stoppingThreshold" value="0.1"/>         <!-- as above -->
+    <param key="device.battery.stoppingThreshold" value="0.1"/> <!-- as above -->
 </vType>
 ```
 
