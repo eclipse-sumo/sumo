@@ -27,6 +27,7 @@ import stat
 import traceback
 import webbrowser
 import datetime
+import csv
 import json
 import threading
 import subprocess
@@ -38,7 +39,9 @@ import ssl
 import collections
 import gettext
 from http.server import HTTPServer, SimpleHTTPRequestHandler
+from io import TextIOWrapper
 from urllib.parse import urlsplit, parse_qs
+from urllib.request import build_opener, HTTPRedirectHandler, urlopen
 import time
 
 import osmGet
@@ -51,6 +54,8 @@ from webWizard.SimpleWebSocketServer import SimpleWebSocketServer, WebSocket
 
 SUMO_HOME = os.environ.get("SUMO_HOME", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DEFAULT_PORT = 8010
+GTFS_CATALOG_BASE = "https://files.mobilitydatabase.org/"
+GTFS_CATALOG_FIELDS = ("minimum_longitude", "minimum_latitude", "maximum_longitude", "maximum_latitude")
 DEFAULT_PT_MODES = "bus,tram,train,subway,light_rail,monorail,trolleybus,minibus,share_taxi,aerialway,ferry"
 
 try:
@@ -151,6 +156,7 @@ class Builder(object):
         self.files = {}
         self.files_relative = {}
         self.data = data
+        self.local = local
 
         self.tmp = None
         if local:
@@ -196,6 +202,10 @@ class Builder(object):
         return result
 
     def build(self):
+        gtfs_url = None
+        if self.data.get("gtfsFeed") is not None or self.data.get("gtfsDate") is not None:
+            gtfs_url = resolve_gtfs_feed(self.data)
+
         # output name for the osm file, will be used by osmBuild, can be
         # deleted after the process (but should generally be kept for rebuilding)
         self.filename("osm", "_bbox.osm.xml.gz")
@@ -267,12 +277,15 @@ class Builder(object):
         # special treatment for public transport
         if self.data.get("publicTransport"):
             self.filename("stops", "_stops.add.xml")
-            netconvertOptions += ",--ptstop-output,%s" % self.files["stops"]
+            if gtfs_url:
+                self.filename("osmStops", "_osm_stops.add.xml")
+            netconvertOptions += ",--ptstop-output,%s" % self.files.get("osmStops", self.files["stops"])
             netconvertOptions += ",--ptline-clean-up"
             self.filename("ptlines", "_ptlines.xml")
             self.filename("ptroutes", "_pt.rou.xml")
             netconvertOptions += ",--ptline-output,%s" % self.files["ptlines"]
-            self.additionalFiles.append(self.files["stops"])
+            if not gtfs_url:
+                self.additionalFiles.append(self.files["stops"])
             netconvertOptions += ",--railway.topology.repair"
             typefiles.append(typemaps["aerialway"])
         if self.data.get("leftHand"):
@@ -298,9 +311,13 @@ class Builder(object):
         self.report(self.TL("Converting map data"))
         osmBuild.build(options)
         ptOptions = None
+        gtfsOptions = None
         hasPTFlows = False
         begin = self.data.get("begin", 0)
-        if self.data.get("publicTransport"):
+        if gtfs_url:
+            gtfsOptions = self.importGTFS(gtfs_url, begin)
+            hasPTFlows = True
+        elif self.data.get("publicTransport"):
             self.report(self.TL("Generating public transport schedule"))
             self.filename("pt_stopinfos", "stopinfos.xml", False)
             self.filename("pt_vehroutes", "vehroutes.xml", False)
@@ -380,6 +397,8 @@ class Builder(object):
 
                 if vehicle == "pedestrian" and self.data.get("publicTransport"):
                     addFiles = [self.files["stops"]]
+                    if gtfsOptions is not None:
+                        addFiles.append(self.files["gtfsTypes"])
                     if hasPTFlows:
                         addFiles.append(self.files["ptroutes"])
                     options += ["--additional-files", ",".join(addFiles)]
@@ -426,10 +445,48 @@ class Builder(object):
                 if ptOptions is not None:
                     f.write('python "%s" %s\n' %
                             (ptlines2flowsPath, " ".join(map(quoted_str, self.getRelative(ptOptions)))))
+                if gtfsOptions is not None and self.local:
+                    gtfsPath = os.path.join(SUMO_HOME_VAR, "tools", "import", "gtfs", "gtfs2pt.py")
+                    f.write('python "%s" %s\n' %
+                            (gtfsPath, " ".join(map(quoted_str, self.getRelative(gtfsOptions)))))
                 for opts in randomTripsCalls:
                     f.write('python "%s" %s\n' %
                             (randomTripsPath, " ".join(map(quoted_str, self.getRelative(opts)))))
             os.chmod(batchFile, BATCH_MODE)
+
+    def importGTFS(self, url, begin):
+        self.report(self.TL("Importing GTFS schedules"))
+        self.filename("gtfs", "_gtfs.zip")
+        self.filename("gtfsTypes", "_gtfs_types.add.xml")
+
+        opener = build_opener(GTFSCatalogRedirectHandler)
+        with opener.open(url, timeout=60) as response:
+            with open(self.files["gtfs"], "wb") as archive:
+                shutil.copyfileobj(response, archive)
+
+        modes = ",".join(mode for mode, enabled in self.data["ptModes"].items() if enabled)
+        options = [
+            "--gtfs", self.files["gtfs"],
+            "--date", self.data["gtfsDate"].replace("-", ""),
+            "--network", self.files["net"],
+            "--bbox=" + ",".join(map(str, self.data["coords"])),
+            "--modes", modes,
+            "--begin", str(sumolib.miscutils.intIfPossible(begin)),
+            "--end", str(sumolib.miscutils.intIfPossible(begin + self.data["duration"])),
+            "--stops", self.files["osmStops"],
+            "--route-output", self.files["ptroutes"],
+            "--additional-output", self.files["stops"],
+            "--vtype-output", self.files["gtfsTypes"],
+            "--sort",
+            "--bulk-prefix=",
+        ]
+        tool = os.path.join(SUMO_HOME, "tools", "import", "gtfs", "gtfs2pt.py")
+        subprocess.check_call([sys.executable, tool] + options, cwd=self.tmp, env=dict(os.environ, SUMO_HOME=SUMO_HOME))
+        if not os.path.isfile(self.files["ptroutes"]) or next(
+                sumolib.xml.parse_fast(self.files["ptroutes"], "vehicle", ["id"]), None) is None:
+            raise ValueError(self.TL("No GTFS vehicles could be mapped for the selected area and service time."))
+        self.additionalFiles.extend([self.files["gtfsTypes"], self.files["stops"]])
+        return options
 
     def parseTripOpts(self, vehicle, options, publicTransport):
         "Return an option list for randomTrips.py for a given vehicle"
@@ -496,6 +553,9 @@ class Builder(object):
 
         if self.data.get("publicTransport"):
             opts += ["--stop-output", "stopinfos.xml"]
+        if self.data.get("gtfsFeed"):
+            begin = self.data.get("begin", 0)
+            opts += ["--begin", str(begin), "--end", str(begin + self.data["duration"])]
 
         if len(self.additionalFiles) > 0:
             opts += ["-a", ",".join(self.getRelative(self.additionalFiles))]
@@ -551,9 +611,11 @@ class Builder(object):
 
             if self.routenames:
                 files += self.routenames
+            if self.data.get("gtfsFeed"):
+                files += self.additionalFiles
 
             # add the files to the zip
-            for name in files:
+            for name in dict.fromkeys(files):
                 zipfile.write(name)
 
         # now open the zip file as raw
@@ -639,6 +701,8 @@ class OSMImporterHTTPHandler(SimpleHTTPRequestHandler):
         builder.report = self.report
 
         self.steps = len(data["vehicles"]) + 4
+        if data.get("gtfsFeed"):
+            self.steps += 1 + bool(data.get("decal"))
         self.server.messages.append(u"steps %s" % self.steps)
 
         try:
@@ -649,7 +713,7 @@ class OSMImporterHTTPHandler(SimpleHTTPRequestHandler):
             if self.server.local:
                 builder.openSUMO()
             else:
-                self.server.messages.append(b"zip " + builder.createZip())
+                self.server.messages.append("zip " + builder.createZip().decode("ascii"))
                 builder.finalize()
         except ssl.CertificateError:
             self.report(builder.TL("Error with SSL certificate, try 'pip install -U certifi'."))
@@ -660,7 +724,10 @@ class OSMImporterHTTPHandler(SimpleHTTPRequestHandler):
                 self.report(builder.TL("%s, recovering.") % e)
             if os.path.isdir(builder.tmp) and not os.listdir(builder.tmp):
                 os.rmdir(builder.tmp)
-        os.chdir(builder.origDir)
+        finally:
+            if data.get("gtfsFeed") and not self.server.local and os.path.isdir(builder.tmp):
+                builder.finalize()
+            os.chdir(builder.origDir)
 
     def log_message(self, format, *args):
         pass  # disable default logging
@@ -685,6 +752,21 @@ class OSMImporterHTTPHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(json.dumps({"language": lang, "messages": messages}).encode())
+        elif url.path == "/gtfs-feeds":
+            try:
+                bbox = parse_gtfs_bounds(parse_qs(url.query).get("bbox", [""])[0].split(","))
+            except ValueError:
+                self.send_error(400, "Invalid bounding box")
+                return
+            try:
+                feeds = get_gtfs_feeds(bbox)
+            except (OSError, ValueError, csv.Error):
+                self.send_error(502, "GTFS catalog unavailable")
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(feeds).encode())
         elif self.path == "/progress":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -741,6 +823,12 @@ def get_parser():
                         help="Run non-interactively on '--osm-file' or '--bbox' and " +
                         "write output to the given directory.")
     parser.add_argument("--bbox", help="bounding box to retrieve in geo coordinates west,south,east,north.")
+    parser.add_argument("--list-gtfs-feeds", action="store_true",
+                        help="List public GTFS schedules for the selected bounding box as JSON.")
+    parser.add_argument("--gtfs-catalog", type=parser.data_file, fix_path=True,
+                        help="Read GTFS feed metadata from a local Mobility Database CSV.")
+    parser.add_argument("--gtfs-feed", help="Mobility Database catalog ID to import into the scenario.")
+    parser.add_argument("--gtfs-date", help="GTFS service date in YYYY-MM-DD format.")
     parser.add_argument("-o", "--output", dest="outputDir",
                         help="Write output to the given folder rather than creating a name based on the timestamp")
     parser.add_argument("--address", default="", help="Address for the web socket or server.")
@@ -805,7 +893,7 @@ def options_to_data(options):
         "duration": options.end - options.begin,
         "vehicles": demand,
         "poly": options.poly,
-        "publicTransport": options.publicTransport,
+        "publicTransport": options.publicTransport or options.gtfs_feed is not None,
         "ptModes": ptModes,
         "leftHand": options.leftHand,
         "decal": options.decal,
@@ -817,6 +905,10 @@ def options_to_data(options):
     }
     if osmFile is not None:
         data["osm"] = os.path.abspath(osmFile)
+    if options.gtfs_feed is not None:
+        data["gtfsFeed"] = options.gtfs_feed
+    if options.gtfs_date is not None:
+        data["gtfsDate"] = options.gtfs_date
     if options.language:
         data["language"] = options.language
     outputDir = options.testOutputDir if options.testOutputDir is not None else options.outputDir
@@ -868,6 +960,9 @@ def data_to_args(data, baseDir=None):
         args.append("--poly")
     if data.get("publicTransport"):
         args.append("--public-transport")
+    if data.get("gtfsFeed"):
+        args.append("--gtfs-feed=" + data["gtfsFeed"])
+        args.append("--gtfs-date=" + data["gtfsDate"])
     if data.get("ptModes") is not None:
         defaultModes = DEFAULT_PT_MODES.split(",")
         enabled = [m for m in defaultModes if data["ptModes"].get(m)]
@@ -892,7 +987,97 @@ def data_to_args(data, baseDir=None):
     return args
 
 
+def parse_gtfs_bounds(values):
+    west, south, east, north = map(float, values)
+    if not (-180 <= west <= east <= 180 and -90 <= south <= north <= 90):
+        raise ValueError("invalid geographic bounds")
+    return west, south, east, north
+
+
+def find_gtfs_feeds(catalog, bounds):
+    reader = csv.DictReader(catalog)
+    bounds_fields = ["location.bounding_box." + field for field in GTFS_CATALOG_FIELDS]
+    required = {"id", "data_type", "provider", "status", "urls.latest", "urls.authentication_type", *bounds_fields}
+    if not required.issubset(reader.fieldnames or []):
+        raise ValueError("expected the Mobility Database v2 CSV columns")
+
+    west, south, east, north = bounds
+    feeds = []
+    for row in reader:
+        feed_id = row["id"]
+        url = (row["urls.latest"] or "").strip()
+        if (not feed_id or row["data_type"] != "gtfs" or row["status"] not in ("", "active")
+                or row["urls.authentication_type"] not in ("", "0") or not url.startswith(GTFS_CATALOG_BASE)):
+            continue
+        try:
+            feed_west, feed_south, feed_east, feed_north = parse_gtfs_bounds([row[field] for field in bounds_fields])
+        except (TypeError, ValueError):
+            continue
+        if feed_west <= east and west <= feed_east and feed_south <= north and south <= feed_north:
+            feeds.append({"id": feed_id, "provider": row["provider"], "url": url})
+    return sorted(feeds, key=lambda feed: feed["id"])
+
+
+class GTFSCatalogRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, newurl):
+        if not newurl.startswith(GTFS_CATALOG_BASE):
+            raise ValueError("GTFS archive redirect left the Mobility Database")
+        return super().redirect_request(request, fp, code, message, headers, newurl)
+
+
+def get_gtfs_feeds(bounds, catalog_path=None):
+    if catalog_path:
+        with open(catalog_path, encoding="utf-8-sig", newline="") as catalog:
+            return find_gtfs_feeds(catalog, bounds)
+    with urlopen(GTFS_CATALOG_BASE + "feeds_v2.csv", timeout=20) as response:
+        with TextIOWrapper(response, encoding="utf-8-sig", newline="") as catalog:
+            return find_gtfs_feeds(catalog, bounds)
+
+
+def resolve_gtfs_feed(data):
+    if not data.get("publicTransport") or not data.get("gtfsFeed") or not data.get("gtfsDate"):
+        raise ValueError("GTFS import requires a feed and service date.")
+    try:
+        date = datetime.date.fromisoformat(data["gtfsDate"])
+        if date.isoformat() != data["gtfsDate"]:
+            raise ValueError
+    except (TypeError, ValueError):
+        raise ValueError("GTFS service date must be in YYYY-MM-DD format.") from None
+    try:
+        bounds = parse_gtfs_bounds(data.get("coords") or [])
+    except (TypeError, ValueError):
+        raise ValueError("GTFS import requires a valid bounding box.") from None
+    if not any(data.get("ptModes", {}).values()):
+        raise ValueError("Select a public transport mode for the GTFS import.")
+    if not data.get("duration") or data["duration"] <= 0:
+        raise ValueError("GTFS import requires a positive duration.")
+    for feed in get_gtfs_feeds(bounds):
+        if data["gtfsFeed"] == feed["id"]:
+            return feed["url"]
+    raise ValueError("The selected GTFS feed is unavailable for this area.")
+
+
+def list_gtfs_feeds(options):
+    if options.bbox is None:
+        sys.exit("Error: --list-gtfs-feeds requires --bbox.")
+    try:
+        bounds = parse_gtfs_bounds(options.bbox.split(","))
+    except ValueError:
+        sys.exit("Error: --bbox must contain valid coordinates in west,south,east,north order.")
+    try:
+        feeds = get_gtfs_feeds(bounds, options.gtfs_catalog)
+    except (OSError, ValueError, csv.Error) as exc:
+        sys.exit("Error reading GTFS catalog: %s" % exc)
+    print(json.dumps(feeds, indent=2))
+
+
 def main(options):
+    if options.list_gtfs_feeds:
+        list_gtfs_feeds(options)
+        return
+    if (options.gtfs_feed is not None or options.gtfs_date is not None) and (
+            not options.gtfs_feed or not options.gtfs_date or not options.bbox):
+        sys.exit("Error: GTFS scenario generation requires --gtfs-feed, --gtfs-date, and --bbox.")
     if options.port is None:
         options.port = DEFAULT_PORT if options.remote else 0
     if options.testOutputDir is not None or options.bbox is not None or options.osmFile is not None:

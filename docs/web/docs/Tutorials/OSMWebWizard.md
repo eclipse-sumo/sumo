@@ -66,6 +66,28 @@ The infrastructure import from OSM into the SUMO simulation are affected by diff
 !!! caution
     When "Satellite background" is enabled and GDAL (`gdalwarp` and `gdal_translate`) is available on your `PATH`, `osmWebWizard.py` reprojects the downloaded tiles to match the network. When `gdalwarp` or `gdal_translate` is missing, the tiles do not mach the network as precise and show small gaps and distortions. Before 1.28.0 `osmWebWizard.py` switched `netconvert` to the Web Mercator projection (`+proj=merc`) which inflates horizontal distances by approximately `1 / cos(latitude)`. This exaggerates edge lengths and route travel times away from the equator. So if you built your network with background tiles back then, it is recommended to rebuild it.
 
+## Import GTFS schedules
+
+Enable **Import Public Transport** and **Use GTFS schedules** in the Web Wizard. Select a map area and choose **Find feeds for selected area**. Select a feed and enter a service date and start time. The Wizard maps trips for the selected duration to the generated network and includes the mapped stops and vehicles in the scenario.
+
+Feed matches use the published bounding boxes. Select a date covered by the current published archive. GTFS import uses the dependencies described in the GTFS guide. [GTFS import guide](../Tools/Import/GTFS.md)
+
+### Find GTFS schedule feeds from the command line
+
+Use the Wizard's command line to list public GTFS schedule feeds for a map area. [GTFS import guide](../Tools/Import/GTFS.md)
+
+```sh
+python osmWebWizard.py --bbox 13.30,52.44,13.51,52.59 --list-gtfs-feeds
+```
+
+The command prints a JSON list of feed IDs, providers, and archive links from the Mobility Database. A match means the feed's published bounding box overlaps the selected area. Add `--gtfs-catalog data.csv` to repeat a query using a saved copy of the v2 CSV. [Mobility Database catalog](https://github.com/MobilityData/mobility-database-catalogs)
+
+Use the selected catalog ID and service date to generate a scheduled scenario from the command line.
+
+```sh
+python osmWebWizard.py --bbox 13.30,52.44,13.51,52.59 --gtfs-feed mdb-782 --gtfs-date 2026-12-14 --begin 08:00:00 --end 09:00:00
+```
+
 # Demand Generation
 
 The demand is defined by the demand generation panel. You activate this
