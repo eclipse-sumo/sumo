@@ -557,7 +557,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-607466636_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="63.97" shape="4093.55,331.02 4065.63,343.49 4060.54,346.20 4055.07,350.38 4053.60,351.90"/>
     </edge>
     <edge id="-851621832#0" from="7943018599" to="7943018595" priority="1" type="highway.path">
-        <lane id="-851621832#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="3.74" width="2.00" shape="4101.54,477.54 4101.42,477.70"/>
+        <lane id="-851621832#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="2.51" width="2.00" shape="4101.93,477.06 4101.80,477.21"/>
     </edge>
     <edge id="-851621832#1" from="7943018598" to="7943018599" priority="1" type="highway.path" shape="4132.00,439.66 4119.75,459.14 4108.00,467.78 4102.58,474.63">
         <lane id="-851621832#1_0" index="0" allow="pedestrian bicycle" speed="5.56" length="46.33" width="2.00" shape="4132.85,440.19 4120.50,459.83 4108.70,468.51 4105.55,472.49"/>
@@ -1382,7 +1382,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="607466636_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="63.97" shape="4050.72,350.27 4052.93,347.98 4058.80,343.50 4064.23,340.61 4092.25,328.10"/>
     </edge>
     <edge id="851621832#0" from="7943018595" to="7943018599" priority="1" type="highway.path">
-        <lane id="851621832#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="3.74" width="2.00" shape="4099.85,476.45 4099.98,476.29"/>
+        <lane id="851621832#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="2.51" width="2.00" shape="4100.24,475.97 4100.36,475.81"/>
     </edge>
     <edge id="851621832#1" from="7943018599" to="7943018598" priority="1" type="highway.path" shape="4102.58,474.63 4108.00,467.78 4119.75,459.14 4132.00,439.66">
         <lane id="851621832#1_0" index="0" allow="pedestrian bicycle" speed="5.56" length="46.33" width="2.00" shape="4103.98,471.24 4107.30,467.05 4119.00,458.45 4131.15,439.13"/>

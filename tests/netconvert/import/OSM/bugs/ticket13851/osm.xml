@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6">
+    <node id="1" lon="-0.8876009615384616" lat="41.683" />
+    <node id="2" lon="-0.887" lat="41.683">
+        <tag k="highway" v="crossing" />
+    </node>
+    <node id="3" lon="-0.8863990384615384" lat="41.683" />
+    <node id="4" lon="-0.887" lat="41.68255003599712" />
+    <node id="5" lon="-0.887" lat="41.68307199424046" />
+    <way id="100">
+        <nd ref="1" />
+        <nd ref="2" />
+        <nd ref="3" />
+        <tag k="highway" v="secondary" />
+        <tag k="lanes" v="4" />
+        <tag k="sidewalk" v="both" />
+    </way>
+    <way id="200">
+        <nd ref="4" />
+        <nd ref="2" />
+        <nd ref="5" />
+        <tag k="highway" v="cycleway" />
+        <tag k="foot" v="yes" />
+        <tag k="bicycle" v="designated" />
+    </way>
+</osm>
