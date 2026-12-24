@@ -1,0 +1,11 @@
+<edges>
+    <edge id="typeValues" from="A" to="B" type="full"/>
+    <edge id="ownValues" from="B" to="A" type="full" priority="4" numLanes="1" speed="15" width="2" allow="bus"/>
+    <edge id="allowAll" from="A" to="B" type="full" allow="all"/>
+    <edge id="laneSpeed" from="B" to="A" type="full">
+        <lane index="1" speed="5"/>
+    </edge>
+    <edge id="unsetInType" from="A" to="B" type="bare"/>
+    <edge id="roundedInType" from="A" to="B" type="rounded"/>
+    <edge id="untyped" from="B" to="A" priority="3" numLanes="2" speed="20"/>
+</edges>

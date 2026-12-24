@@ -1,0 +1,5 @@
+<types>
+    <type id="full" priority="3" numLanes="2" speed="20" width="3" disallow="tram"/>
+    <type id="bare" speed="10"/>
+    <type id="rounded" speed="13.889" width="3.333" spreadType="center"/>
+</types>

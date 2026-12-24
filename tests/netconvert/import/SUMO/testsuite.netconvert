@@ -95,6 +95,9 @@ remove_lane
 
 # load a network with edge types and write it to plain-xml and .net.xml
 edge_types
+
+# write plain-xml without the values that are defined by the edge type (#9809)
+edge_types_omit_defaults
 params
 
 # discarding params
