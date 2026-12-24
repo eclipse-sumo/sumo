@@ -45,7 +45,7 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
-RONetHandler::RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ignoreInternal, const double minorPenalty, double tlsPenalty, double turnaroundPenalty) :
+RONetHandler::RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ignoreInternal, const double minorPenalty, double tlsPenalty, double turnaroundPenalty, const double tlsFlowPenalty) :
     SUMOSAXHandler("sumo-network"),
     myNet(net),
     myNetworkVersion(0, 0),
@@ -53,7 +53,8 @@ RONetHandler::RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ign
     myCurrentName(), myCurrentEdge(nullptr), myCurrentStoppingPlace(nullptr),
     myMinorPenalty(minorPenalty),
     myTLSPenalty(tlsPenalty),
-    myTurnaroundPenalty(turnaroundPenalty)
+    myTurnaroundPenalty(turnaroundPenalty),
+    myTLSFlowPenalty(tlsFlowPenalty)
 {}
 
 
@@ -86,6 +87,31 @@ RONetHandler::myStartElement(int element,
             break;
         case SUMO_TAG_CONNECTION:
             parseConnection(attrs);
+            break;
+        case SUMO_TAG_TLLOGIC:
+            if (myTLSFlowPenalty > 0) {
+                parseTLLogic(attrs);
+            }
+            break;
+        case SUMO_TAG_PHASE:
+            if (myTLSFlowPenalty > 0) {
+                parsePhase(attrs);
+            }
+            break;
+        case SUMO_TAG_WAUT:
+            if (myTLSFlowPenalty > 0) {
+                parseWAUT(attrs);
+            }
+            break;
+        case SUMO_TAG_WAUT_SWITCH:
+            if (myTLSFlowPenalty > 0) {
+                parseWAUTSwitch(attrs);
+            }
+            break;
+        case SUMO_TAG_WAUT_JUNCTION:
+            if (myTLSFlowPenalty > 0) {
+                parseWAUTJunction(attrs);
+            }
             break;
         case SUMO_TAG_BUS_STOP:
         case SUMO_TAG_TRAIN_STOP:
@@ -204,6 +230,14 @@ RONetHandler::myStartElement(int element,
 void
 RONetHandler::myEndElement(int element) {
     switch (element) {
+        case SUMO_TAG_TLLOGIC:
+            if (myTLSFlowPenalty > 0) {
+                closeTLLogic();
+            }
+            break;
+        case SUMO_TAG_WAUT:
+            myCurrentWAUTID = "";
+            break;
         case SUMO_TAG_REROUTER:
             myRerouterID = "";
             break;
@@ -384,6 +418,14 @@ RONetHandler::parseConnection(const SUMOSAXAttributes& attrs) {
     if ((int)to->getLanes().size() <= toLane) {
         throw ProcessError("invalid toLane '" + toString(toLane) + "' in connection to '" + toID + "'.");
     }
+    if (myTLSFlowPenalty > 0 && from->isNormal() && to->isNormal() && fromLane >= 0) {
+        int tlLinkIndex = -1;
+        if (tlID != "" && attrs.hasAttribute(SUMO_ATTR_TLLINKINDEX)) {
+            tlLinkIndex = attrs.get<int>(SUMO_ATTR_TLLINKINDEX, nullptr, ok);
+        }
+        const bool isTurnaround = (dir == toString(LinkDirection::TURN) || dir == toString(LinkDirection::TURN_LEFTHAND));
+        myEdgeLaneConnections[from][fromLane].push_back({tlID, tlLinkIndex, isTurnaround});
+    }
     if (myIgnoreInternal || viaID == "") {
         std::string allow = attrs.getOpt<std::string>(SUMO_ATTR_ALLOW, nullptr, ok, "");
         std::string disallow = attrs.getOpt<std::string>(SUMO_ATTR_DISALLOW, nullptr, ok, "");
@@ -515,6 +557,237 @@ RONetHandler::parseDistrictEdge(const SUMOSAXAttributes& attrs, bool isSource) {
     std::string id = attrs.get<std::string>(SUMO_ATTR_ID, myCurrentName.c_str(), ok);
     myNet.addDistrictEdge(myCurrentName, id, isSource);
 }
+
+void
+RONetHandler::parseTLLogic(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    myCurrentTLID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    if (!ok) {
+        myCurrentTLID = "";
+        return;
+    }
+    myCurrentTLProgramID = attrs.getOpt<std::string>(SUMO_ATTR_PROGRAMID, myCurrentTLID.c_str(), ok, "");
+    if (myCurrentTLProgramID.empty()) {
+        myCurrentTLProgramID = "default";
+    }
+    const std::string typeS = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, myCurrentTLID.c_str(), ok, "");
+    if (!typeS.empty() && SUMOXMLDefinitions::TrafficLightTypes.hasString(typeS)) {
+        myCurrentTLType = SUMOXMLDefinitions::TrafficLightTypes.get(typeS);
+    } else if (myCurrentTLProgramID == "off") {
+        myCurrentTLType = TrafficLightType::OFF;
+    } else if (myTLSPrograms.count(myCurrentTLID) > 0 && myTLSPrograms[myCurrentTLID].count(myCurrentTLProgramID) > 0) {
+        myCurrentTLType = myTLSPrograms[myCurrentTLID][myCurrentTLProgramID].type;
+    } else {
+        myCurrentTLType = TrafficLightType::STATIC;
+    }
+    myCurrentTLPhases.clear();
+}
+
+
+void
+RONetHandler::parsePhase(const SUMOSAXAttributes& attrs) {
+    if (myCurrentTLID.empty()) {
+        return;
+    }
+    bool ok = true;
+    const SUMOTime duration = attrs.getSUMOTimeReporting(SUMO_ATTR_DURATION, myCurrentTLID.c_str(), ok);
+    const std::string state = attrs.get<std::string>(SUMO_ATTR_STATE, myCurrentTLID.c_str(), ok);
+    if (ok && duration > 0 && !state.empty()) {
+        myCurrentTLPhases.push_back({STEPS2TIME(duration), state});
+    }
+}
+
+
+void
+RONetHandler::closeTLLogic() {
+    if (!myCurrentTLID.empty()) {
+        if (myCurrentTLProgramID == "off" || myCurrentTLType == TrafficLightType::OFF) {
+            myTLSPrograms[myCurrentTLID][myCurrentTLProgramID] = {TrafficLightType::OFF, {}};
+            myActiveTLSProgram[myCurrentTLID] = myCurrentTLProgramID;
+        } else if (myCurrentTLType == TrafficLightType::RAIL_SIGNAL || myCurrentTLType == TrafficLightType::RAIL_CROSSING) {
+            myTLSPrograms[myCurrentTLID][myCurrentTLProgramID] = {myCurrentTLType, {}};
+            myActiveTLSProgram[myCurrentTLID] = myCurrentTLProgramID;
+        } else if (!myCurrentTLPhases.empty()) {
+            myTLSPrograms[myCurrentTLID][myCurrentTLProgramID] = {myCurrentTLType, myCurrentTLPhases};
+            myActiveTLSProgram[myCurrentTLID] = myCurrentTLProgramID;
+        } else if (myTLSPrograms.count(myCurrentTLID) > 0 && myTLSPrograms[myCurrentTLID].count(myCurrentTLProgramID) > 0) {
+            myActiveTLSProgram[myCurrentTLID] = myCurrentTLProgramID;
+        }
+    }
+    myCurrentTLID = "";
+    myCurrentTLProgramID = "";
+    myCurrentTLPhases.clear();
+}
+
+
+void
+RONetHandler::parseWAUT(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    const std::string id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    if (!ok) {
+        myCurrentWAUTID = "";
+        return;
+    }
+    WAUTDef waut;
+    waut.refTime = attrs.getOptSUMOTimeReporting(SUMO_ATTR_REF_TIME, id.c_str(), ok, 0);
+    waut.period = attrs.getOptSUMOTimeReporting(SUMO_ATTR_PERIOD, id.c_str(), ok, 0);
+    waut.startProg = attrs.get<std::string>(SUMO_ATTR_START_PROG, id.c_str(), ok);
+    if (ok) {
+        myCurrentWAUTID = id;
+        myWAUTs[id] = waut;
+    } else {
+        myCurrentWAUTID = "";
+    }
+}
+
+
+void
+RONetHandler::parseWAUTSwitch(const SUMOSAXAttributes& attrs) {
+    if (myCurrentWAUTID.empty() || myWAUTs.count(myCurrentWAUTID) == 0) {
+        return;
+    }
+    bool ok = true;
+    const SUMOTime t = attrs.getSUMOTimeReporting(SUMO_ATTR_TIME, myCurrentWAUTID.c_str(), ok);
+    const std::string to = attrs.get<std::string>(SUMO_ATTR_TO, myCurrentWAUTID.c_str(), ok);
+    if (ok) {
+        WAUTDef& waut = myWAUTs[myCurrentWAUTID];
+        SUMOTime when = waut.refTime + t;
+        if (waut.period > 0) {
+            when %= waut.period;
+        }
+        waut.switches.push_back({when, to});
+    }
+}
+
+
+void
+RONetHandler::parseWAUTJunction(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    const std::string wautID = attrs.get<std::string>(SUMO_ATTR_WAUT_ID, nullptr, ok);
+    const std::string junctionID = attrs.get<std::string>(SUMO_ATTR_JUNCTION_ID, nullptr, ok);
+    if (ok) {
+        myWAUTJunctions[junctionID] = wautID;
+    }
+}
+
+
+void
+RONetHandler::applyTLSGreenFractions(const SUMOTime begin) {
+    if (myTLSFlowPenalty <= 0) {
+        return;
+    }
+    for (const auto& entry : myWAUTJunctions) {
+        const auto wIt = myWAUTs.find(entry.second);
+        if (wIt == myWAUTs.end()) {
+            continue;
+        }
+        const WAUTDef& waut = wIt->second;
+        const SUMOTime effectiveTime = waut.period > 0 ? (begin % waut.period) : begin;
+        std::string activeProg = waut.startProg;
+        SUMOTime bestTime = -1;
+        for (const WAUTSwitch& sw : waut.switches) {
+            if (sw.when <= effectiveTime && sw.when >= bestTime) {
+                bestTime = sw.when;
+                activeProg = sw.to;
+            }
+        }
+        if (activeProg == "off" || (myTLSPrograms.count(entry.first) > 0 && myTLSPrograms[entry.first].count(activeProg) > 0)) {
+            myActiveTLSProgram[entry.first] = activeProg;
+        }
+    }
+    std::map<std::string, std::vector<double> > linkGreenFractions;
+    for (const auto& active : myActiveTLSProgram) {
+        const std::string& tlID = active.first;
+        const std::string& progID = active.second;
+        if (progID == "off") {
+            continue;
+        }
+        const auto tlIt = myTLSPrograms.find(tlID);
+        if (tlIt == myTLSPrograms.end()) {
+            continue;
+        }
+        const auto progIt = tlIt->second.find(progID);
+        if (progIt == tlIt->second.end()) {
+            continue;
+        }
+        const TLSProgram& prog = progIt->second;
+        if (prog.type == TrafficLightType::OFF
+                || prog.type == TrafficLightType::RAIL_SIGNAL
+                || prog.type == TrafficLightType::RAIL_CROSSING
+                || prog.phases.empty()) {
+            continue;
+        }
+        const int numLinks = (int)prog.phases.front().state.size();
+        if (numLinks == 0) {
+            continue;
+        }
+        double cycleDuration = 0.;
+        std::vector<double> totalRedDuration(numLinks, 0.);
+        for (const TLSPhase& phase : prog.phases) {
+            cycleDuration += phase.duration;
+            const int n = MIN2(numLinks, (int)phase.state.size());
+            for (int j = 0; j < n; ++j) {
+                const LinkState ls = (LinkState)phase.state[j];
+                if (ls == LINKSTATE_TL_RED || ls == LINKSTATE_TL_REDYELLOW) {
+                    totalRedDuration[j] += phase.duration;
+                }
+            }
+        }
+        if (cycleDuration <= 0.) {
+            continue;
+        }
+        std::vector<double> fractions(numLinks, 1.);
+        for (int j = 0; j < numLinks; ++j) {
+            const double rawFraction = (cycleDuration - totalRedDuration[j]) / cycleDuration;
+            fractions[j] = MAX2(MIN2(rawFraction / myTLSFlowPenalty, 1.0), 0.01);
+        }
+        linkGreenFractions[tlID] = std::move(fractions);
+    }
+    std::set<std::pair<std::string, int> > warnedLinks;
+    for (const auto& edgeEntry : myEdgeLaneConnections) {
+        ROEdge* const edge = edgeEntry.first;
+        double edgeGreenSum = 0.;
+        int activeLanes = 0;
+        for (const auto& laneEntry : edgeEntry.second) {
+            const std::vector<TLSConnection>& conns = laneEntry.second;
+            bool hasNonTurnaround = false;
+            for (const TLSConnection& conn : conns) {
+                if (!conn.isTurnaround) {
+                    hasNonTurnaround = true;
+                    break;
+                }
+            }
+            double laneGreenSum = 0.;
+            int laneConnCount = 0;
+            for (const TLSConnection& conn : conns) {
+                if (hasNonTurnaround && conn.isTurnaround) {
+                    continue;
+                }
+                double gf = 1.0;
+                if (!conn.tlID.empty() && conn.linkIndex >= 0) {
+                    const auto tlIt = linkGreenFractions.find(conn.tlID);
+                    if (tlIt != linkGreenFractions.end() && conn.linkIndex < (int)tlIt->second.size()) {
+                        gf = tlIt->second[conn.linkIndex];
+                        if (gf == 0.01 && warnedLinks.insert(std::make_pair(conn.tlID, conn.linkIndex)).second) {
+                            WRITE_WARNINGF(TL("Green fraction is only 1% for link % in tlLogic '%', program '%'."),
+                                           "%", conn.linkIndex, conn.tlID, myActiveTLSProgram[conn.tlID]);
+                        }
+                    }
+                }
+                laneGreenSum += gf;
+                laneConnCount++;
+            }
+            if (laneConnCount > 0) {
+                edgeGreenSum += laneGreenSum / (double)laneConnCount;
+                activeLanes++;
+            }
+        }
+        if (activeLanes > 0) {
+            edge->setGreenFraction(edgeGreenSum / (double)activeLanes);
+        }
+    }
+}
+
 
 void
 RONetHandler::setLocation(const SUMOSAXAttributes& attrs) {

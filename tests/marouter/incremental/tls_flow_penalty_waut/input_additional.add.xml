@@ -1,0 +1,11 @@
+<additional>
+    <tlLogic id="13" type="static" programID="1" offset="0">
+        <phase duration="10" state="Gr"/>
+        <phase duration="90" state="rG"/>
+    </tlLogic>
+    <tlLogic id="13" programID="1" offset="5"/>
+    <WAUT refTime="0" id="w1" startProg="off">
+        <wautSwitch time="3600" to="1"/>
+    </WAUT>
+    <wautJunction wautID="w1" junctionID="13"/>
+</additional>

@@ -18,3 +18,6 @@ false_input
 
 # no data loaded for the given weight attribute
 unknown_measure
+
+# negative capacities.tls-flow-penalty must be rejected
+negative_tls_flow_penalty

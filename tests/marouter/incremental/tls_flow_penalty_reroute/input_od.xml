@@ -1,0 +1,5 @@
+<data>
+    <interval id="DEFAULT_VEHTYPE" begin="0" end="3600">
+        <tazRelation from="orig" to="dest" count="2000"/>
+    </interval>
+</data>

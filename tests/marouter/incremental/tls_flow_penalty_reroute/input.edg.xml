@@ -1,0 +1,11 @@
+<edges>
+    <edge id="in" from="orig" to="split" numLanes="2" speed="15" priority="1"/>
+    <edge id="top1" from="split" to="tl" numLanes="2" speed="15" priority="1"/>
+    <edge id="top1_rev" from="tl" to="split" numLanes="1" speed="15" priority="1"/>
+    <edge id="top2" from="tl" to="merge" numLanes="2" speed="15" priority="1"/>
+    <edge id="cross_in" from="cross_s" to="tl" numLanes="1" speed="15" priority="1"/>
+    <edge id="cross_out" from="tl" to="cross_n" numLanes="1" speed="15" priority="1"/>
+    <edge id="bot1" from="split" to="unreg" numLanes="2" speed="15" priority="1"/>
+    <edge id="bot2" from="unreg" to="merge" numLanes="2" speed="15" priority="1"/>
+    <edge id="out" from="merge" to="dest" numLanes="2" speed="15" priority="1"/>
+</edges>

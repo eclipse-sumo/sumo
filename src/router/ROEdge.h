@@ -151,6 +151,14 @@ public:
         return myTimePenalty;
     }
 
+    inline void setGreenFraction(double value) {
+        myGreenFraction = value;
+    }
+
+    inline double getGreenFraction() const {
+        return myGreenFraction;
+    }
+
     /// @brief return whether this edge is a normal edge
     inline bool isNormal() const {
         return myFunction == SumoXMLEdgeFunc::NORMAL;
@@ -694,6 +702,9 @@ protected:
 
     /// @brief flat penalty when computing traveltime
     double myTimePenalty;
+
+    /// @brief traffic light green fraction scaling edge capacity
+    double myGreenFraction;
 
     /// @brief cached value of parameters which may restrict access
     std::vector<double> myParamRestrictions;

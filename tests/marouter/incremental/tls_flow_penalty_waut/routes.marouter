@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T07:25:09.631756+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <additional-files value="input_taz.taz.xml,input_additional.add.xml"/>
+        <od-matrix-files value="input_od_vm.fma"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+        <netload-output value="aggregated.xml"/>
+    </output>
+
+    <processing>
+        <capacities.tls-flow-penalty value="20"/>
+    </processing>
+
+    <time>
+        <begin value="3600"/>
+        <end value="7200"/>
+    </time>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</marouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <flow id="0" begin="3600.00" end="7200.00" number="33" type="1" fromTaz="91" toTaz="93" departLane="free" departSpeed="max">
+        <routeDistribution>
+            <route cost="458.54" probability="200.00000000" edges="D1 L2 L5 L8 L9 L14 L15 L16 D3"/>
+            <route cost="458.56" probability="280.00000000" edges="D1 L2 L5 L7 L6 L10 L13 L15 L16 D3"/>
+            <route cost="467.90" probability="320.00000000" edges="D1 L2 L4 L12 L16 D3"/>
+        </routeDistribution>
+    </flow>
+    <flow id="1" begin="3600.00" end="7200.00" number="8" type="1" fromTaz="92" toTaz="93" departLane="free" departSpeed="max">
+        <routeDistribution>
+            <route cost="455.46" probability="50.00000000" edges="D2 L3 L5 L8 L9 L14 L15 L16 D3"/>
+            <route cost="455.48" probability="70.00000000" edges="D2 L3 L5 L7 L6 L10 L13 L15 L16 D3"/>
+            <route cost="464.82" probability="80.00000000" edges="D2 L3 L4 L12 L16 D3"/>
+        </routeDistribution>
+    </flow>
+</routes>

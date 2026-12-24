@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-25T07:05:17.172039+01:00 by Eclipse SUMO marouter v1_28_0+0202-00ab3302464d
+<!-- generated on 2026-12-15T07:25:24.407744+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c142
 -->
 
 <marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
@@ -182,6 +182,9 @@
 
         <!-- Ignore edge priorities when calculating capacities and restraints -->
         <capacities.default value="false" type="BOOL"/>
+
+        <!-- Scale capacities of traffic-light controlled edges based on green split using FLOAT as penalty factor -->
+        <capacities.tls-flow-penalty value="0" type="FLOAT"/>
 
         <!-- Consider edge priorities in addition to travel times, weighted by factor -->
         <weights.priority-factor value="0" type="FLOAT"/>

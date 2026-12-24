@@ -18,3 +18,15 @@ cch
 
 # multi threaded incremental assignment with CCH routing
 cch_threading
+
+# scale capacities of TLS-controlled edges by green fraction
+tls_flow_penalty
+
+# TLS capacity reduction redistributes demand away from signalized multi-lane corridor
+tls_flow_penalty_reroute
+
+# WAUT program selection, offset-only tlLogic override, and 1% green-fraction floor
+tls_flow_penalty_waut
+
+# off TLS program leaves capacities unscaled
+tls_flow_penalty_off
