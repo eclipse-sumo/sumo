@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:25.769400+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T10:14:50.992577+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -387,7 +387,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":273218060_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="4.67" shape="498.34,212.74 498.59,214.16 498.29,215.00 497.44,215.27 496.03,214.96"/>
     </edge>
     <edge id=":356267937_0" function="internal">
-        <lane id=":356267937_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="18.05" length="4.26" shape="823.14,347.76 824.86,351.75"/>
+        <lane id=":356267937_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="18.05" length="4.26" shape="823.14,347.76 823.40,348.39 824.00,349.76 824.60,351.13 824.86,351.75"/>
         <lane id=":356267937_0_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="18.05" length="4.26" shape="819.92,347.05 821.82,350.76"/>
     </edge>
     <edge id=":356267937_2" function="internal">
@@ -1584,7 +1584,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="2" response="0000" foes="0000" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
-    <junction id="443845" type="priority" x="639.00" y="368.47" incLanes="4534449_0 198171539#0_0 198171539#0_1" intLanes=":443845_0_0 :443845_1_0 :443845_1_1" shape="635.79,370.61 638.22,364.69 635.31,363.56 633.04,362.67 631.24,361.75 629.76,360.50 628.42,358.66 627.07,355.94 625.08,358.61 625.97,360.04 625.92,360.46 625.55,360.68 624.85,360.70 623.82,360.51 621.95,366.65 624.95,367.33 627.17,367.81 629.00,368.23 630.80,368.74 632.94,369.49">
+    <junction id="443845" type="priority" x="639.00" y="368.47" incLanes="4534449_0 198171539#0_0 198171539#0_1" intLanes=":443845_0_0 :443845_1_0 :443845_1_1" shape="635.79,370.61 638.22,364.69 635.32,363.55 633.04,362.61 631.22,361.63 629.71,360.36 628.38,358.55 627.07,355.94 625.08,358.61 625.97,360.04 625.92,360.46 625.55,360.68 624.85,360.70 623.82,360.51 621.95,366.65 624.95,367.33 627.17,367.81 629.00,368.23 630.80,368.74 632.94,369.49">
         <request index="0" response="110" foes="110" cont="0"/>
         <request index="1" response="000" foes="001" cont="0"/>
         <request index="2" response="000" foes="001" cont="0"/>
