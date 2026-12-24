@@ -42,5 +42,8 @@ try:
     traci.simulationStep()
     with gzip.open(detector, "rt", encoding="utf-8") as stream:
         print("Completed detector interval written:", '<interval begin="0.00" end="2.00"' in stream.read())
+    size = os.path.getsize(detector)
+    traci.simulationStep()
+    print("Detector file unchanged without new data:", os.path.getsize(detector) == size)
 finally:
     traci.close()
