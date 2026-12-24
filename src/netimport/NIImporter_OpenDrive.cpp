@@ -219,6 +219,18 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         XMLSubSys::runParser(handler, file, false, false, true);
         PROGRESS_DONE_MESSAGE();
     }
+    bool hasLHT = false;
+    for (const auto& item : edges) {
+        if (item.second->isLefthand) {
+            hasLHT = true;
+            break;
+        }
+    }
+    OptionsCont& rwOc = OptionsCont::getOptions();
+    if (hasLHT && rwOc.isWriteable("lefthand") && oc.isDefault("lefthand")) {
+        rwOc.set("lefthand", "true");
+    }
+    const bool lefthand = oc.getBool("lefthand");
     // apply signal reference information
     for (auto& item : edges) {
         for (OpenDriveSignal& signal : item.second->signals) {
@@ -464,8 +476,8 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         /// @todo: probably, the lane offsets to the center are not right
         NBNode* sFrom = e->from;
         NBNode* sTo = e->to;
-        int priorityR = e->getPriority(OPENDRIVE_TAG_RIGHT);
-        int priorityL = e->getPriority(OPENDRIVE_TAG_LEFT);
+        int priorityR = e->getPriority(OPENDRIVE_TAG_RIGHT, lefthand);
+        int priorityL = e->getPriority(OPENDRIVE_TAG_LEFT, lefthand);
         double sB = 0;
         double sE = e->length;
         // 0-length geometries are possible if only the inner points are represented
@@ -554,8 +566,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 }
 #endif
                 PositionVector laneGeom = rightGeom;
-                currRight = new NBEdge("-" + id, sFrom, sTo, (*j).rightType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).rightLaneNumber, priorityR,
-                                       NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, rightGeom, LaneSpreadFunction::RIGHT, e->streetName, "", true);
+                currRight = new NBEdge("-" + id, lefthand ? sTo : sFrom, lefthand ? sFrom : sTo,
+                                       (*j).rightType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).rightLaneNumber, priorityR,
+                                       NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
+                                       lefthand ? rightGeom.reverse() : rightGeom, LaneSpreadFunction::RIGHT, e->streetName, "", true);
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_RIGHT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
@@ -568,7 +582,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                         if (useOffsets) {
                             PositionVector laneShape = laneGeom;
                             laneShape.move2sideCustom(offsets);
-                            currRight->getLaneStruct(sumoLaneIndex).customShape = laneShape;
+                            currRight->getLaneStruct(sumoLaneIndex).customShape = lefthand ? laneShape.reverse() : laneShape;
                         }
                     } else if (customLaneShapes) {
                         useOffsets = true;
@@ -585,14 +599,16 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 } else {
                     // connect lane sections
                     if (prevRight != nullptr) {
-                        std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_RIGHT, *(j - 1));
+                        std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_RIGHT, *(j - 1), lefthand);
+                        NBEdge* const fromSec = lefthand ? currRight : prevRight;
+                        NBEdge* const toSec = lefthand ? prevRight : currRight;
                         for (std::map<int, int>::const_iterator k = connections.begin(); k != connections.end(); ++k) {
 #ifdef DEBUG_CONNECTIONS
                             if (DEBUG_COND(e)) {
-                                std::cout << "addCon1 from=" << prevRight->getID() << "_" << (*k).first << " to=" << currRight->getID() << "_" << (*k).second << "\n";
+                                std::cout << "addCon1 from=" << fromSec->getID() << "_" << (*k).first << " to=" << toSec->getID() << "_" << (*k).second << "\n";
                             }
 #endif
-                            prevRight->addLane2LaneConnection((*k).first, currRight, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            fromSec->addLane2LaneConnection((*k).first, toSec, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
                         }
                     }
                     prevRight = currRight;
@@ -612,8 +628,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     std::cout << " " << id << "_geom=" << geom << " " << id << "_leftGeom=" << leftGeom << "\n";
                 }
 #endif
-                currLeft = new NBEdge(id, sTo, sFrom, (*j).leftType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).leftLaneNumber, priorityL,
-                                      NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, leftGeom.reverse(), LaneSpreadFunction::RIGHT, e->streetName, "", true);
+                currLeft = new NBEdge(id, lefthand ? sFrom : sTo, lefthand ? sTo : sFrom,
+                                      (*j).leftType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).leftLaneNumber, priorityL,
+                                      NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
+                                      lefthand ? leftGeom : leftGeom.reverse(), LaneSpreadFunction::RIGHT, e->streetName, "", true);
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_LEFT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
@@ -626,7 +644,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                         if (useOffsets) {
                             PositionVector laneShape = laneGeom;
                             laneShape.move2sideCustom(offsets);
-                            currLeft->getLaneStruct(sumoLaneIndex).customShape = laneShape.reverse();
+                            currLeft->getLaneStruct(sumoLaneIndex).customShape = lefthand ? laneShape : laneShape.reverse();
                         }
                     } else if (customLaneShapes) {
                         useOffsets = true;
@@ -643,14 +661,16 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 } else {
                     // connect lane sections
                     if (prevLeft != nullptr) {
-                        std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_LEFT, *(j - 1));
+                        std::map<int, int> connections = (*j).getInnerConnections(OPENDRIVE_TAG_LEFT, *(j - 1), lefthand);
+                        NBEdge* const fromSec = lefthand ? prevLeft : currLeft;
+                        NBEdge* const toSec = lefthand ? currLeft : prevLeft;
                         for (std::map<int, int>::const_iterator k = connections.begin(); k != connections.end(); ++k) {
 #ifdef DEBUG_CONNECTIONS
                             if (DEBUG_COND(e)) {
-                                std::cout << "addCon2 from=" << currLeft->getID() << "_" << (*k).first << " to=" << prevLeft->getID() << "_" << (*k).second << "\n";
+                                std::cout << "addCon2 from=" << fromSec->getID() << "_" << (*k).first << " to=" << toSec->getID() << "_" << (*k).second << "\n";
                             }
 #endif
-                            currLeft->addLane2LaneConnection((*k).first, prevLeft, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            fromSec->addLane2LaneConnection((*k).first, toSec, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
                         }
                     }
                     prevLeft = currLeft;
@@ -680,7 +700,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     // -------------------------
     // generate explicit lane-to-lane connections
     for (std::map<std::string, OpenDriveEdge*>::iterator i = edges.begin(); i != edges.end(); ++i) {
-        setEdgeLinks2(*(*i).second, edges);
+        setEdgeLinks2(*(*i).second, edges, lefthand);
     }
     // compute connections across intersections, if any
     std::vector<Connection> connections2;
@@ -694,7 +714,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
             if (innerEdges.find((*i).toEdge) != innerEdges.end()) {
                 std::set<Connection> seen;
-                buildConnectionsToOuter(*i, innerEdges, edges, tc, connections2, seen);
+                buildConnectionsToOuter(*i, innerEdges, edges, tc, connections2, seen, lefthand);
             } else {
                 connections2.push_back(*i);
             }
@@ -712,7 +732,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         }
         OpenDriveEdge* odFrom = edges[fromEdge];
         int fromLane = (*i).fromLane;
-        bool fromLast = ((*i).fromCP == OPENDRIVE_CP_END) && ((*i).fromLane < 0);
+        bool fromLast = ((*i).fromCP == OPENDRIVE_CP_END) && (lefthand ? ((*i).fromLane > 0) : ((*i).fromLane < 0));
         fromEdge = fromLast ? odFrom->laneSections.back().sumoID : odFrom->laneSections[0].sumoID;
 
         std::string toEdge = (*i).toEdge;
@@ -723,7 +743,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
 
         OpenDriveEdge* odTo = edges[toEdge];
         int toLane = (*i).toLane;
-        bool toLast = ((*i).toCP == OPENDRIVE_CP_END) || ((*i).toLane > 0);
+        bool toLast = ((*i).toCP == OPENDRIVE_CP_END) || (lefthand ? ((*i).toLane < 0) : ((*i).toLane > 0));
         toEdge = toLast ? odTo->laneSections.back().sumoID : odTo->laneSections[0].sumoID;
 
         if (fromLane == UNSET_CONNECTION) {
@@ -793,7 +813,8 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
             std::string junctionID;
             for (auto connection : e->connections) {
-                if ((connection.fromLane < 0 && signal.orientation < 0) || (connection.fromLane > 0 && signal.orientation > 0)) {
+                const bool laneForward = lefthand ? (connection.fromLane > 0) : (connection.fromLane < 0);
+                if ((laneForward && signal.orientation < 0) || (!laneForward && signal.orientation > 0)) {
                     continue;
                 }
                 if ((signal.minLane == 0 && signal.maxLane == 0) || (signal.maxLane >= connection.fromLane && signal.minLane <= connection.fromLane)) {
@@ -847,12 +868,12 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                             const OpenDriveEdge* const ode = edges[(*l).elementID];
                             if ((*l).contactPoint == OPENDRIVE_CP_START) {
                                 fromID = ode->laneSections[0].sumoID;
-                                if (signal.orientation < 0) {
+                                if (lefthand ? (signal.orientation >= 0) : (signal.orientation < 0)) {
                                     fromID = "-" + fromID;
                                 }
                             } else {
                                 fromID = ode->laneSections.back().sumoID;
-                                if (signal.orientation > 0) {
+                                if (lefthand ? (signal.orientation < 0) : (signal.orientation > 0)) {
                                     fromID = "-" + fromID;
                                 }
                             }
@@ -868,7 +889,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     // figure out the correct combination of directions
                     NBEdge* from;
                     NBEdge* to;
-                    auto fromTo = retrieveSignalEdges(nb, fromID, toID, signal.minLane);
+                    auto fromTo = retrieveSignalEdges(nb, fromID, toID, signal.minLane, lefthand);
                     from = fromTo.first;
                     to = fromTo.second;
                     if (from == nullptr) {
@@ -883,7 +904,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                         if (fromForward != lanesForward) {
                             std::swap(fromID, toID);
 
-                            const auto& signalFromTo = retrieveSignalEdges(nb, fromID, toID, signal.minLane);
+                            const auto& signalFromTo = retrieveSignalEdges(nb, fromID, toID, signal.minLane, lefthand);
                             from = signalFromTo.first;
                             to = signalFromTo.second;
                             if (from == nullptr) {
@@ -928,8 +949,8 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 }
             } else {
                 // traffic light on normal road
-                if (signal.orientation == 1) {
-                    // forward direction has negative lane indices and gets a negative prefix in sumo
+                if ((!lefthand && signal.orientation == 1) || (lefthand && signal.orientation == -1)) {
+                    // right-hand lanes have negative lane indices and get a negative prefix in sumo
                     id = "-" + id;
                 }
                 NBEdge* edge = nb.getEdgeCont().retrieve(id);
@@ -1031,7 +1052,7 @@ NIImporter_OpenDrive::writeRoadObjects(const OpenDriveEdge* e) {
 
 
 std::pair<NBEdge*, NBEdge*>
-NIImporter_OpenDrive::retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane) {
+NIImporter_OpenDrive::retrieveSignalEdges(NBNetBuilder& nb, const std::string& fromID, const std::string& toID, int signalMinLane, bool lefthand) {
     NBEdge* from;
     NBEdge* to;
     NBEdge* fromReverse;
@@ -1048,9 +1069,9 @@ NIImporter_OpenDrive::retrieveSignalEdges(NBNetBuilder& nb, const std::string& f
         to = toReverse;
     }
     if (from != nullptr && to != nullptr && from->getToNode() != to->getFromNode()) {
-        if (from->getFromNode() == to->getToNode() && signalMinLane >= 0) {
+        if (from->getFromNode() == to->getToNode() && (lefthand ? signalMinLane <= 0 : signalMinLane >= 0)) {
             std::swap(from, to);
-        } else if (fromReverse != nullptr && toReverse != nullptr && fromReverse->getToNode() == toReverse->getFromNode() && signalMinLane <= 0) {
+        } else if (fromReverse != nullptr && toReverse != nullptr && fromReverse->getToNode() == toReverse->getFromNode() && (lefthand ? signalMinLane >= 0 : signalMinLane <= 0)) {
             from = fromReverse;
             to = toReverse;
         } else {
@@ -1129,7 +1150,7 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
         const std::map<std::string, OpenDriveEdge*>& innerEdges,
         const std::map<std::string, OpenDriveEdge*>& edges,
         const NBTypeCont& tc,
-        std::vector<Connection>& into, std::set<Connection>& seen) {
+        std::vector<Connection>& into, std::set<Connection>& seen, bool lefthand) {
 
     OpenDriveEdge* dest = innerEdges.find(c.toEdge)->second;
 #ifdef DEBUG_CONNECTIONS
@@ -1157,7 +1178,7 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
         if (innerEdgesIt != innerEdges.end()) {
             std::vector<Connection> t;
             if (seen.count(destCon) == 0) {
-                buildConnectionsToOuter(destCon, innerEdges, edges, tc, t, seen);
+                buildConnectionsToOuter(destCon, innerEdges, edges, tc, t, seen, lefthand);
                 for (std::vector<Connection>::const_iterator j = t.begin(); j != t.end(); ++j) {
                     // @todo this section is unverified
                     Connection cn = (*j);
@@ -1196,14 +1217,13 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                 cn.origID = c.toEdge;
                 cn.origLane = c.toLane;
                 if (myImportInternalShapes) {
-                    OpenDriveXMLTag lanesDir;
+                    const bool useLeft = (c.toCP == OPENDRIVE_CP_END) != lefthand;
+                    OpenDriveXMLTag lanesDir = useLeft ? OPENDRIVE_TAG_LEFT : OPENDRIVE_TAG_RIGHT;
                     cn.shape = dest->geom;
                     // determine which lane of dest belongs to this connection
                     int referenceLane = 0;
-                    int offsetFactor = 1;
+                    int offsetFactor = useLeft ? -1 : 1;
                     if (c.toCP == OPENDRIVE_CP_END) {
-                        offsetFactor = -1;
-                        lanesDir = OPENDRIVE_TAG_LEFT;
                         for (const auto& destLane : dest->laneSections.front().lanesByDir[lanesDir]) {
                             if (destLane.successor == c.fromLane) {
                                 referenceLane = destLane.id;
@@ -1211,7 +1231,6 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                             }
                         }
                     } else {
-                        lanesDir = OPENDRIVE_TAG_RIGHT;
                         for (const auto& destLane : dest->laneSections.front().lanesByDir[lanesDir]) {
                             if (destLane.predecessor == c.fromLane) {
                                 referenceLane = destLane.id;
@@ -1379,7 +1398,9 @@ NIImporter_OpenDrive::laneSectionsConnected(OpenDriveEdge* edge, int in, int out
 
 
 void
-NIImporter_OpenDrive::setEdgeLinks2(OpenDriveEdge& e, const std::map<std::string, OpenDriveEdge*>& edges) {
+NIImporter_OpenDrive::setEdgeLinks2(OpenDriveEdge& e, const std::map<std::string, OpenDriveEdge*>& edges, bool lefthand) {
+    const OpenDriveXMLTag forwardDir = lefthand ? OPENDRIVE_TAG_LEFT : OPENDRIVE_TAG_RIGHT;
+    const OpenDriveXMLTag backwardDir = lefthand ? OPENDRIVE_TAG_RIGHT : OPENDRIVE_TAG_LEFT;
     for (std::vector<OpenDriveLink>::iterator i = e.links.begin(); i != e.links.end(); ++i) {
         OpenDriveLink& l = *i;
         if (l.elementType != OPENDRIVE_ET_ROAD) {
@@ -1398,8 +1419,8 @@ NIImporter_OpenDrive::setEdgeLinks2(OpenDriveEdge& e, const std::map<std::string
             std::cout << joinToString(laneMap, "\n", ":") << "\n";
         }
 #endif
-        if (laneSection.lanesByDir.find(OPENDRIVE_TAG_RIGHT) != laneSection.lanesByDir.end()) {
-            const std::vector<OpenDriveLane>& lanes = laneSection.lanesByDir.find(OPENDRIVE_TAG_RIGHT)->second;
+        if (laneSection.lanesByDir.find(forwardDir) != laneSection.lanesByDir.end()) {
+            const std::vector<OpenDriveLane>& lanes = laneSection.lanesByDir.find(forwardDir)->second;
             for (std::vector<OpenDriveLane>::const_iterator j = lanes.begin(); j != lanes.end(); ++j) {
                 if (!myImportAllTypes && laneMap.find((*j).id) == laneMap.end()) {
                     continue;
@@ -1431,8 +1452,8 @@ NIImporter_OpenDrive::setEdgeLinks2(OpenDriveEdge& e, const std::map<std::string
                 }
             }
         }
-        if (laneSection.lanesByDir.find(OPENDRIVE_TAG_LEFT) != laneSection.lanesByDir.end()) {
-            const std::vector<OpenDriveLane>& lanes = laneSection.lanesByDir.find(OPENDRIVE_TAG_LEFT)->second;
+        if (laneSection.lanesByDir.find(backwardDir) != laneSection.lanesByDir.end()) {
+            const std::vector<OpenDriveLane>& lanes = laneSection.lanesByDir.find(backwardDir)->second;
             for (std::vector<OpenDriveLane>::const_iterator j = lanes.begin(); j != lanes.end(); ++j) {
                 if (!myImportAllTypes && laneMap.find((*j).id) == laneMap.end()) {
                     continue;
@@ -2071,7 +2092,7 @@ NIImporter_OpenDrive::OpenDriveLaneSection::buildLaneMapping(const NBTypeCont& t
 
 
 std::map<int, int>
-NIImporter_OpenDrive::OpenDriveLaneSection::getInnerConnections(OpenDriveXMLTag dir, const OpenDriveLaneSection& prev) {
+NIImporter_OpenDrive::OpenDriveLaneSection::getInnerConnections(OpenDriveXMLTag dir, const OpenDriveLaneSection& prev, bool lefthand) {
     std::map<int, int> ret;
     const std::vector<OpenDriveLane>& dirLanes = lanesByDir.find(dir)->second;
     for (std::vector<OpenDriveLane>::const_reverse_iterator i = dirLanes.rbegin(); i != dirLanes.rend(); ++i) {
@@ -2097,7 +2118,7 @@ NIImporter_OpenDrive::OpenDriveLaneSection::getInnerConnections(OpenDriveXMLTag 
             if (ret.find(from) != ret.end()) {
 //        WRITE_WARNING(TL("double connection"));
             }
-            if (dir == OPENDRIVE_TAG_LEFT) {
+            if ((dir == OPENDRIVE_TAG_LEFT) != lefthand) {
                 std::swap(from, to);
             }
             ret[from] = to;
@@ -2283,8 +2304,10 @@ NIImporter_OpenDrive::OpenDriveLaneSection::buildAttributeChanges(const NBTypeCo
 // edge
 // ---------------------------------------------------------------------------
 int
-NIImporter_OpenDrive::OpenDriveEdge::getPriority(OpenDriveXMLTag dir) const {
+NIImporter_OpenDrive::OpenDriveEdge::getPriority(OpenDriveXMLTag dir, bool lefthand) const {
     // for signal interpretations see https://de.wikipedia.org/wiki/Bildtafel_der_Verkehrszeichen_in_der_Bundesrepublik_Deutschland_seit_2013
+    const OpenDriveXMLTag forwardDir = lefthand ? OPENDRIVE_TAG_LEFT : OPENDRIVE_TAG_RIGHT;
+    const OpenDriveXMLTag backwardDir = lefthand ? OPENDRIVE_TAG_RIGHT : OPENDRIVE_TAG_LEFT;
     int prio = 1;
     for (std::vector<OpenDriveSignal>::const_iterator i = signals.begin(); i != signals.end(); ++i) {
         int tmp = 1;
@@ -2294,10 +2317,10 @@ NIImporter_OpenDrive::OpenDriveEdge::getPriority(OpenDriveXMLTag dir) const {
         if ((*i).type == "205" /*|| (*i).type == "206"*/) { // yield or stop
             tmp = 0;
         }
-        if (tmp != 1 && dir == OPENDRIVE_TAG_RIGHT && (*i).orientation > 0) {
+        if (tmp != 1 && dir == forwardDir && (*i).orientation > 0) {
             prio = tmp;
         }
-        if (tmp != 1 && dir == OPENDRIVE_TAG_LEFT && (*i).orientation < 0) {
+        if (tmp != 1 && dir == backwardDir && (*i).orientation < 0) {
             prio = tmp;
         }
 
@@ -2360,7 +2383,8 @@ NIImporter_OpenDrive::myStartElement(int element,
             std::string streetName = attrs.getOpt<std::string>(OPENDRIVE_ATTR_NAME, nullptr, ok, "", false);
             std::string junction = attrs.get<std::string>(OPENDRIVE_ATTR_JUNCTION, id.c_str(), ok);
             double length = attrs.get<double>(OPENDRIVE_ATTR_LENGTH, id.c_str(), ok);
-            myCurrentEdge = OpenDriveEdge(id, streetName, junction, length);
+            const std::string rule = StringUtils::to_lower_case(attrs.getOpt<std::string>(OPENDRIVE_ATTR_RULE, id.c_str(), ok, "", false));
+            myCurrentEdge = OpenDriveEdge(id, streetName, junction, length, rule == "lht");
         }
         break;
         case OPENDRIVE_TAG_PREDECESSOR: {
