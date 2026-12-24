@@ -23,7 +23,7 @@
                 <xsd:element minOccurs="0" ref="battery"/>
             </xsd:choice>
             <xsd:attribute name="id" use="required" type="xsd:string"/>
-            <xsd:attribute name="depart" use="required" type="timeTypeWithErrorValue"/>
+            <xsd:attribute name="depart" use="required" type="signedTimeType"/>
             <xsd:attribute name="departLane" use="required" type="xsd:string"/>
             <xsd:attribute name="departPos" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="departPosLat" use="optional" type="floatType"/>
