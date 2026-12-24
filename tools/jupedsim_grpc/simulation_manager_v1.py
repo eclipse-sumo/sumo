@@ -73,7 +73,7 @@ class SimulationManagerV1(SimulationManager):
                               trajectory_writer=writer), ""
 
     def _adapt_model_parameters(self, model_class, param_dict):
-        return param_dict
+        return param_dict, {}
 
     def create_agent(self, simulation_id, agent_model_class, parameters):
         if (simulation := self._simulations.get(simulation_id, None)) is None:
