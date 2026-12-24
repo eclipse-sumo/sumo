@@ -5,7 +5,7 @@
 
     <input>
         <sumo-net-file value="net.tmp.net.xml"/>
-        <node-files value="/home/mark/sumo-goal-20261224/tmp/tmpg99k4na_/crossing-roads.nod.xml"/>
+        <node-files value="/tmp/tmp8vf2ww3l/crossing-roads.nod.xml"/>
         <connection-files value="net.con.xml"/>
     </input>
 
