@@ -509,7 +509,7 @@ GUIEdge::setMultiColor(const GUIColorer& c) const {
         case 14: // by segment flow
             for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
                     segment != nullptr; segment = segment->getNextSegment()) {
-                mySegmentColors.push_back(c.getScheme().getColor(3600 * segment->getCarNumber() * segment->getMeanSpeed() / segment->getLength()));
+                mySegmentColors.push_back(c.getScheme().getColor(segment->getFlow()));
             }
             return true;
         case 15: // by segment relative speed

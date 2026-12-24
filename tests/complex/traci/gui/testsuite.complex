@@ -16,5 +16,7 @@ b50
 # Color vehicles by time and distance since departure
 vehicle_trip_colors
 
+# Consistent mesoscopic GUI flow under congestion (#16732)
+meso_flow
 # Draw POI and polygon names independently from IDs
 shape_names

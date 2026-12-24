@@ -1,0 +1,5 @@
+<routes>
+    <vType id="car" length="5" minGap="2.5"/>
+    <route id="r0" edges="1fi 1si 2o"/>
+    <flow id="f0" type="car" route="r0" begin="0" end="450" vehsPerHour="1500"/>
+</routes>

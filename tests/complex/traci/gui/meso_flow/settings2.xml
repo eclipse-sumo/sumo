@@ -1,0 +1,12 @@
+<viewsettings>
+    <scheme name="meso_segment_flow">
+        <edges laneEdgeMode="14">
+            <colorScheme name="meso:by current flow (segmentwise)" interpolated="0">
+                <entry color="19,73,151" threshold="0"/>
+                <entry color="46,160,67" threshold="150"/>
+                <entry color="173,41,83" threshold="650"/>
+            </colorScheme>
+        </edges>
+        <vehicles vehicle_exaggeration="0" vehicle_minSize="1000"/>
+    </scheme>
+</viewsettings>
