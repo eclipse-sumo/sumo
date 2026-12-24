@@ -1,0 +1,58 @@
+> Executing step 0
+>> Running router on input_routes.rou.xml
+>>> Begin time: 2026-12-02 16:34:32.760473
+>>> End time: 2026-12-02 16:34:33.925952
+>>> Duration: 0:00:01.165479
+<<
+>> Running router on input_routes2.rou.xml
+>>> Begin time: 2026-12-02 16:34:33.926038
+>>> End time: 2026-12-02 16:34:34.218331
+>>> Duration: 0:00:00.292293
+<<
+>> Running simulation
+>>> Begin time: 2026-12-02 16:34:34.241164
+>>> End time: 2026-12-02 16:34:36.338784
+>>> Duration: 0:00:02.097620
+<<
+< Step 0 ended (duration: 0:00:03.578388)
+------------------
+
+> Executing step 1
+>> Running router on 000/input_routes_000.rou.alt.gz
+>>> Begin time: 2026-12-02 16:34:36.340811
+>>> End time: 2026-12-02 16:34:36.635599
+>>> Duration: 0:00:00.294788
+<<
+>> Running router on 000/input_routes2_000.rou.alt.gz
+>>> Begin time: 2026-12-02 16:34:36.635663
+>>> End time: 2026-12-02 16:34:36.968887
+>>> Duration: 0:00:00.333224
+<<
+>> Running simulation
+>>> Begin time: 2026-12-02 16:34:36.993911
+>>> End time: 2026-12-02 16:34:38.279969
+>>> Duration: 0:00:01.286058
+<<
+< Step 1 ended (duration: 0:00:01.939257)
+------------------
+
+> Executing step 2
+>> Running router on 001/input_routes_001.rou.alt.gz
+>>> Begin time: 2026-12-02 16:34:38.281221
+>>> End time: 2026-12-02 16:34:38.547567
+>>> Duration: 0:00:00.266346
+<<
+>> Running router on 001/input_routes2_001.rou.alt.gz
+>>> Begin time: 2026-12-02 16:34:38.547642
+>>> End time: 2026-12-02 16:34:38.956696
+>>> Duration: 0:00:00.409054
+<<
+>> Running simulation
+>>> Begin time: 2026-12-02 16:34:38.979651
+>>> End time: 2026-12-02 16:34:41.290389
+>>> Duration: 0:00:02.310738
+<<
+< Step 2 ended (duration: 0:00:03.009240)
+------------------
+
+dua-iterate ended (duration: 0:00:08.531411)
