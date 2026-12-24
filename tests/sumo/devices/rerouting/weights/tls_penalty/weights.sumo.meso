@@ -86,7 +86,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="CW" traveltime="6.62"/>
         <edge id="EC" traveltime="6.62"/>
         <edge id="NC" traveltime="6.62"/>
-        <edge id="SC" traveltime="6.85"/>
+        <edge id="SC" traveltime="6.62"/>
         <edge id="WC" traveltime="6.62"/>
     </interval>
 </weights>
