@@ -40,8 +40,7 @@ modify the traffic light phases, or query the current state of the simulation.
 
 ## Documentation
 
-The TraCI documentation is available online at
-[http://sumo.dlr.de/docs/TraCI.html](http://sumo.dlr.de/docs/TraCI.html). The documentation provides detailed
+The [TraCI documentation is available online] (https://sumo.dlr.de/docs/TraCI.html). The documentation provides detailed
 information on the TraCI API, including a list of available functions and their parameters.
 
 ## Examples
@@ -50,10 +49,10 @@ There are some [TraCI Tutorials](https://sumo.dlr.de/docs/Tutorials/index.html#t
 
 ## Contributing
 
-If you find a bug in TraCI or have a suggestion for a new feature, please report it on the SUMO issue tracker at
-[https://github.com/eclipse-sumo/sumo/issues](https://github.com/eclipse-sumo/sumo/issues).
-If you would like to contribute code to TraCI, please submit a pull request to the SUMO repository at
-[https://github.com/eclipse-sumo/sumo](https://github.com/eclipse-sumo/sumo).
+If you find a bug in TraCI or have a suggestion for a new feature, please report it
+on the [SUMO issue tracker](https://github.com/eclipse-sumo/sumo/issues).
+If you would like to contribute code to TraCI, please submit a pull request
+to the [SUMO repository](https://github.com/eclipse-sumo/sumo).
 
 ## License
 

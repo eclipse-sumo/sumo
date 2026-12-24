@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-09T16:38:01.816476+01:00 by Eclipse SUMO sumo v1_26_0+1034-8d7c6592743
+<!-- generated on 2026-12-11T19:40:30.445412+01:00 by Eclipse SUMO sumo v1_29_0+0238-deb71f93e85
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -26,6 +26,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -53,10 +55,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="C2_0 F_0"/>
                 <foes driveWays="A.0 C.d0 C2.0.3 F.0.0 G.d0"/>
-                <sidings foe="F.0.0">
+                <sidings foe="G.d0">
                     <siding start="c" end="d" length="194.64"/>
                 </sidings>
-                <sidings foe="G.d0">
+                <sidings foe="F.0.0">
                     <siding start="c" end="d" length="194.64"/>
                 </sidings>
             </driveWay>
@@ -127,12 +129,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="A_0 D_0 J0_0 J2_0 J5_0"/>
                 <foes driveWays="A.0.0 D.0 D.1.0 F.0 J0.0 J1.d0 J2.0 J5.0"/>
-                <sidings foe="A.0.0">
-                    <siding start="-e2" end="-d2" length="234.07"/>
-                </sidings>
-                <sidings foe="J0.0">
-                    <siding start="-e2" end="-d2" length="234.07"/>
-                </sidings>
                 <sidings foe="J1.d0">
                     <siding start="-e2" end="-d2" length="234.07"/>
                 </sidings>
@@ -140,6 +136,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                     <siding start="-e2" end="-d2" length="234.07"/>
                 </sidings>
                 <sidings foe="J5.0">
+                    <siding start="-e2" end="-d2" length="234.07"/>
+                </sidings>
+                <sidings foe="J0.0">
+                    <siding start="-e2" end="-d2" length="234.07"/>
+                </sidings>
+                <sidings foe="A.0.0">
                     <siding start="-e2" end="-d2" length="234.07"/>
                 </sidings>
             </driveWay>
@@ -157,10 +159,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="C2_0 F_0"/>
                 <foes driveWays="C2.0.2 F.0.0 G.d0 J0.0"/>
-                <sidings foe="F.0.0">
+                <sidings foe="G.d0">
                     <siding start="c" end="d" length="194.64"/>
                 </sidings>
-                <sidings foe="G.d0">
+                <sidings foe="F.0.0">
                     <siding start="c" end="d" length="194.64"/>
                 </sidings>
             </driveWay>
@@ -175,10 +177,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="C2_0 F_0"/>
                 <foes driveWays="C2.0.0 F.0.0 G.d0 J2.0"/>
-                <sidings foe="F.0.0">
+                <sidings foe="G.d0">
                     <siding start="c" end="d" length="194.64" intermediateEnds="a E1.200"/>
                 </sidings>
-                <sidings foe="G.d0">
+                <sidings foe="F.0.0">
                     <siding start="c" end="d" length="194.64" intermediateEnds="a E1.200"/>
                 </sidings>
             </driveWay>
@@ -193,10 +195,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <flank lanes=""/>
                 <conflictLinks signals="C2_0 F_0"/>
                 <foes driveWays="C2.0.1 F.0.0 G.d0 J5.0"/>
-                <sidings foe="F.0.0">
+                <sidings foe="G.d0">
                     <siding start="c" end="d" length="194.64" intermediateEnds="a"/>
                 </sidings>
-                <sidings foe="G.d0">
+                <sidings foe="F.0.0">
                     <siding start="c" end="d" length="194.64" intermediateEnds="a"/>
                 </sidings>
             </driveWay>
@@ -210,12 +212,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="A_0 D_0 J0_0 J2_0 J5_0"/>
             <foes driveWays="A.0.0 D.1 G.d0 J0.0 J1.d0 J2.0 J5.0"/>
-            <sidings foe="A.0.0">
-                <siding start="-e2" end="-d2" length="234.07"/>
-            </sidings>
-            <sidings foe="J0.0">
-                <siding start="-e2" end="-d2" length="234.07"/>
-            </sidings>
             <sidings foe="J1.d0">
                 <siding start="-e2" end="-d2" length="234.07"/>
             </sidings>
@@ -223,6 +219,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                 <siding start="-e2" end="-d2" length="234.07"/>
             </sidings>
             <sidings foe="J5.0">
+                <siding start="-e2" end="-d2" length="234.07"/>
+            </sidings>
+            <sidings foe="J0.0">
+                <siding start="-e2" end="-d2" length="234.07"/>
+            </sidings>
+            <sidings foe="A.0.0">
                 <siding start="-e2" end="-d2" length="234.07"/>
             </sidings>
         </driveWay>
@@ -235,10 +237,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <flank lanes=""/>
             <conflictLinks signals="C2_0 F_0"/>
             <foes driveWays="C2.0 F.0.0 G.d0 J1.d0"/>
-            <sidings foe="F.0.0">
+            <sidings foe="G.d0">
                 <siding start="c" end="d" length="194.64" intermediateEnds="a E1.200 E1"/>
             </sidings>
-            <sidings foe="G.d0">
+            <sidings foe="F.0.0">
                 <siding start="c" end="d" length="194.64" intermediateEnds="a E1.200 E1"/>
             </sidings>
         </driveWay>
