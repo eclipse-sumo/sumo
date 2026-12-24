@@ -270,6 +270,11 @@ Using the `depart...` and
 `arrival...`-attributes, it is possible to
 control how a vehicle is inserted into the network and how it leaves it.
 
+Except for the departure time itself, these attributes may also be set on a
+`vType`. They then act as defaults for vehicles using that type, including
+vehicles sampled from a `vTypeDistribution`. Explicit attributes on a vehicle,
+trip or flow take precedence over the type defaults.
+
 ### depart
 
 Determines the time at which the vehicle enters the network (for `<flow>` the

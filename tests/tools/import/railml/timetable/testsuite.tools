@@ -17,6 +17,9 @@ stop_durations
 # non-commercial stops restrict boarding and alighting
 non_commercial
 
+# onOff restricts boarding or alighting
+on_off
+
 # canceled trains are excluded
 canceled
 
@@ -33,6 +36,9 @@ validation
 
 # double hyphens in names must not break XML comments
 comment_escape
+
+# bitMask counts from the start of the timetablePeriod, operatingPeriods without bitMask run every day
+bitmask_origin
 
 # rolling-stock formation attributes become SUMO vehicle types
 rolling_stock

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-18T10:09:19.418485+01:00 by Eclipse SUMO netconvert v1_29_0+0599-26b8ebf541a
+<!-- generated on 2026-12-18T16:37:47.842515+01:00 by Eclipse SUMO netconvert v1_29_0+0657-07eae40b14a
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -37,7 +37,7 @@
 
 <net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="0.00,0.00" convBoundary="0.00,-50.03,300.00,150.03" origBoundary="0.00,-50.00,300.00,150.00" projParameter="!"/>
+    <location netOffset="0.00,0.00" convBoundary="0.00,-50.00,300.00,150.00" origBoundary="0.00,-50.00,300.00,150.00" projParameter="!"/>
 
     <edge id=":lx_0" function="internal">
         <lane id=":lx_0_0" index="0" allow="passenger" speed="13.89" length="6.20" shape="98.40,53.10 98.40,46.90"/>
@@ -52,10 +52,10 @@
         <lane id=":lx_3_0" index="0" allow="rail" speed="13.89" length="9.40" shape="95.30,50.00 104.70,50.00"/>
     </edge>
     <edge id=":lx_sideA_0" function="internal">
-        <lane id=":lx_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="101.60,150.03 100.80,151.23 100.00,151.63 99.20,151.23 98.40,150.03"/>
+        <lane id=":lx_sideA_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="101.60,150.00 100.80,151.20 100.00,151.60 99.20,151.20 98.40,150.00"/>
     </edge>
     <edge id=":lx_sideB_0" function="internal">
-        <lane id=":lx_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="98.40,-50.03 99.20,-51.23 100.00,-51.63 100.80,-51.23 101.60,-50.03"/>
+        <lane id=":lx_sideB_0_0" index="0" allow="passenger" speed="13.89" length="4.67" shape="98.40,-50.00 99.20,-51.20 100.00,-51.60 100.80,-51.20 101.60,-50.00"/>
     </edge>
     <edge id=":railBegin_0" function="internal">
         <lane id=":railBegin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,50.00 0.00,50.00"/>
@@ -64,11 +64,11 @@
         <lane id=":railEnd_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="300.00,50.00 300.00,50.00"/>
     </edge>
 
-    <edge id="-lx_roadA" from="lx_sideA" to="lx" priority="-1" shape="98.40,150.03 98.40,50.00">
-        <lane id="-lx_roadA_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="98.40,150.03 98.40,53.10"/>
+    <edge id="-lx_roadA" from="lx_sideA" to="lx" priority="-1" spreadType="right">
+        <lane id="-lx_roadA_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="98.40,150.00 98.40,53.10"/>
     </edge>
-    <edge id="-lx_roadB" from="lx_sideB" to="lx" priority="-1" shape="101.60,-50.03 101.60,50.00">
-        <lane id="-lx_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="101.60,-50.03 101.60,46.90"/>
+    <edge id="-lx_roadB" from="lx_sideB" to="lx" priority="-1" spreadType="right">
+        <lane id="-lx_roadB_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="101.60,-50.00 101.60,46.90"/>
     </edge>
     <edge id="-rail" from="railEnd" to="lx" priority="-1" type="None" routingType="0" length="195.25" bidi="rail.100" distance="-300.00">
         <lane id="-rail_0" index="0" allow="rail" speed="13.89" length="195.25" shape="300.00,50.00 104.70,50.00"/>
@@ -76,11 +76,11 @@
     <edge id="-rail.200" from="lx" to="railBegin" priority="-1" type="None" routingType="0" length="95.25" bidi="rail" distance="-100.00">
         <lane id="-rail.200_0" index="0" allow="rail" speed="13.89" length="95.25" shape="95.30,50.00 0.00,50.00"/>
     </edge>
-    <edge id="lx_roadA" from="lx" to="lx_sideA" priority="-1" shape="101.60,50.00 101.60,150.03">
-        <lane id="lx_roadA_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="101.60,53.10 101.60,150.03"/>
+    <edge id="lx_roadA" from="lx" to="lx_sideA" priority="-1" spreadType="right">
+        <lane id="lx_roadA_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="101.60,53.10 101.60,150.00"/>
     </edge>
-    <edge id="lx_roadB" from="lx" to="lx_sideB" priority="-1" shape="98.40,50.00 98.40,-50.03">
-        <lane id="lx_roadB_0" index="0" allow="passenger" speed="13.89" length="96.93" shape="98.40,46.90 98.40,-50.03"/>
+    <edge id="lx_roadB" from="lx" to="lx_sideB" priority="-1" spreadType="right">
+        <lane id="lx_roadB_0" index="0" allow="passenger" speed="13.89" length="96.90" shape="98.40,46.90 98.40,-50.00"/>
     </edge>
     <edge id="rail" from="railBegin" to="lx" priority="-1" type="None" routingType="4" length="95.25" bidi="-rail.200">
         <lane id="rail_0" index="0" allow="rail" speed="13.89" length="95.25" shape="0.00,50.00 95.30,50.00"/>

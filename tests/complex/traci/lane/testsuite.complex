@@ -25,3 +25,5 @@ restrict_only_connecting_lane
 
 # Preserve the length of curved connections when internal lanes are disabled
 linkLengthWithoutInternal
+# getLinks of a lane leading onto a bidi lane with the sublane model
+getLinks_bidi_sublane
