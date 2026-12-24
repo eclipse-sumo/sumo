@@ -325,13 +325,17 @@ GNEMatchAttribute::onCmdTagSelected(FXObject* obj, FXSelector, void*) {
 
 
 long
-GNEMatchAttribute::onCmdAttributeSelected(FXObject* object, FXSelector, void*) {
+GNEMatchAttribute::onCmdAttributeSelected(FXObject* object, FXSelector sel, void*) {
     if (object == myDataAttributeList) {
         const int index = myDataAttributeList->getCurrentItemIndex();
         if (index >= 0) {
             myDataAttributeList->selectItem(myDataAttributeList->getItem(index));
         }
         return 1;
+    }
+    if (FXSELTYPE(sel) == SEL_CHANGED) {
+        // sent for every character typed into the attribute combo box, a refresh would overwrite the text
+        return 0;
     }
     myCurrentEditedProperties->setAttributeProperties(myAttributeComboBox->getCurrentAttrProperty());
     refreshMatchAttribute();
@@ -451,10 +455,9 @@ GNEMatchAttribute::getMatches(const char compOp, const double val, const std::st
     const bool numeric = dataMode ? dataAttribute->numeric : property->isNumerical();
     const auto tag = myCurrentEditedProperties->getTagProperties()->getTag();
     const auto carriers = mySelectorFrameParent->getViewNet()->getNet()->getAttributeCarriers()->retrieveAttributeCarriers(tag);
+    // an empty expression matches every element with the attribute, its value must not be read (it may be undefined)
+    const bool matchAll = expr.empty() && compOp == '@';
     const auto matches = [&](const std::string& value) {
-        if (expr.empty() && compOp == '@') {
-            return true;
-        }
         if (numeric) {
             double number;
             std::istringstream stream(value);
@@ -489,13 +492,13 @@ GNEMatchAttribute::getMatches(const char compOp, const double val, const std::st
         if (property != nullptr) {
             const auto attr = property->getAttr();
             if (carrier->getTagProperty()->hasAttribute(attr) &&
-                    (numeric ? matches(carrier->getAttribute(attr)) : matches(carrier->getAttributeForSelection(attr)))) {
+                    (matchAll || matches(numeric ? carrier->getAttribute(attr) : carrier->getAttributeForSelection(attr)))) {
                 result.push_back(carrier);
             }
         } else if (carrier->getTagProperty()->isGenericData()) {
             const auto& parameterMap = static_cast<const GNEGenericData*>(carrier)->getParametersMap();
             const auto value = parameterMap.find(dataAttribute->name);
-            if (value != parameterMap.end() && matches(value->second)) {
+            if (value != parameterMap.end() && (matchAll || matches(value->second))) {
                 result.push_back(carrier);
             }
         }
