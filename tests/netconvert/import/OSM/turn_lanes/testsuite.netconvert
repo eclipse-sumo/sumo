@@ -1,6 +1,9 @@
 # import turn-lane information
 turn-lanes
 
+# OSM lane lists include a bicycle-only slot excluded from lanes= (#14477)
+dedicated_bicycle_slot
+
 # import turn-lane information merge_to_right
 turn-lanes2
 
