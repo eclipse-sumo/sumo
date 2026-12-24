@@ -1,0 +1,10 @@
+<configuration>
+    <datafiles value="None" type="data_file" help="XML files to analyze" category="input" required="true" positional="true" listSeparator=" "/>
+    <verbose value="False" type="bool" help="Give more output" category="processing"/>
+    <element value="None" type="string" help="element to analyze" category="processing"/>
+    <attribute value="None" type="string" help="attribute to analyze" category="processing"/>
+    <id-attribute value="None" type="string" help="extra attribute to distinguish values" category="processing"/>
+    <label-attribute value="None" type="string" help="extra attribute to label values" category="processing"/>
+    <xml-output value="None" type="string" help="write differences to xml file" category="processing"/>
+    <precision value="2" type="int" help="Set output precision" category="processing"/>
+</configuration>
