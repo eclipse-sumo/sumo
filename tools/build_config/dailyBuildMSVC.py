@@ -220,9 +220,9 @@ def main(options, platform="x64"):
 
     if options.suffix == "extra":
         try:
-            buildWindowsSUMOWheel.main()
-            for f in glob.glob(os.path.join(SUMO_HOME, "dist", "*")):
-                shutil.copy(f, os.path.join(options.remoteDir, "wheels"))
+            with tempfile.TemporaryDirectory(prefix="wheels-", dir=buildDir) as wheelDir:
+                for wheel in buildWindowsSUMOWheel.main(wheelDir):
+                    shutil.copy(wheel, os.path.join(options.remoteDir, "wheels"))
         except Exception as e:
             status.printLog("Warning: Could not create nightly sumo wheel! (%s)" % e)
 
