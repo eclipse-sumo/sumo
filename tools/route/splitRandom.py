@@ -98,7 +98,7 @@ def main(options):
     for fname, trips in [
         (options.outputA, tripsArrayA),
             (options.outputB, tripsArrayB)]:
-        with open(fname, 'w') as outf:
+        with sumolib.openz(fname, 'w') as outf:
             # write header
             sumolib.writeXMLHeader(outf, "$Id$", "routes")  # noqa
             # iterate over trips

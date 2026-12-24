@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 21:01:51.855493 by Eclipse SUMO splitRandom.py v1_29_0+0009-35e5133e3090
+  options: -r input_routes.rou.xml -n 1 -a outA.rou.xml.gz -b outB.rou.xml.gz -s 42
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="second" depart="8" from="b" to="c"/>
+</routes>
