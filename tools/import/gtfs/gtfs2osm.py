@@ -432,7 +432,8 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
             stop_list = gtfs_data.take(stop_rows.get(row.trip_id, ())).sort_values("stop_sequence")
             stops = tuple(stop_list.itertuples())
             last_sequence = stop_list.stop_sequence.max()
-            _, edges_list, color = map_routes[main_shape]
+            _, edges_list, osm_color = map_routes[main_shape]
+            color = gtfsutils.getRouteColor(getattr(row, 'route_color', None)) or osm_color
             pt_color = ' color="%s"' % color if color is not None else ""
             pt_type = GTFS2OSM_MODES[row.route_type]
             vtype_out = gtfsutils.register_vtype(

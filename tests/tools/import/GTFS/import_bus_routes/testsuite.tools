@@ -27,3 +27,6 @@ gtfs2pt_osm_missingShapes
 
 # combine feeds with overlapping IDs and different calendars
 multiple_feeds
+
+# assign route colors from routes.txt
+route_color
