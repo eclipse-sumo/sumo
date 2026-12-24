@@ -58,6 +58,8 @@ class OutputDevice;
  */
 class MSTLLogicControl {
 public:
+    static constexpr char ONLINE_PROGRAM[] = "online";
+
     /**
      * @class OnSwitchAction
      * @brief Base class for things to execute if a tls switches to a new phase
@@ -116,7 +118,7 @@ public:
         bool isActive(const MSTrafficLightLogic* tl) const;
         MSTrafficLightLogic* getActive() const;
 
-        /// @brief return the default program (that last used program except TRACI_PROGRAM)
+        /// @brief return the default program (that last used program except ONLINE_PROGRAM)
         MSTrafficLightLogic* getDefault() const;
 
         void switchTo(MSTLLogicControl& tlc, const std::string& programID);
@@ -129,10 +131,9 @@ public:
         MSTrafficLightLogic* getLogicInstantiatingOff(MSTLLogicControl& tlc,
                 const std::string& programID);
 
-        /* @brief sets the state to the given string get for the special program "online"
-         * this program is instantiated only once */
-        void setStateInstantiatingOnline(MSTLLogicControl& tlc,
-                                         const std::string& state);
+        /// @brief Set the online program's signals, creating the program if needed.
+        /// During checkpoint loading, activation is handled after restoring the timing.
+        MSTrafficLightLogic* setStateInstantiatingOnline(MSTLLogicControl& tlc, const std::string& state, bool activate = true);
 
 
         void executeOnSwitchActions() const;
