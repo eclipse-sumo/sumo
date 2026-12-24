@@ -9,7 +9,7 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <busStop id="132.0" lane="-5148300_0" startPos="0.00" endPos="13.00" friendlyPos="true" name="Braunschweig Rathaus"/>
+    <busStop id="132.0" lane="-198087353#0_0" startPos="0.00" endPos="7.39" friendlyPos="true" name="Braunschweig Rathaus"/>
     <busStop id="132.1" lane="37983000_0" startPos="31.86" endPos="44.86" friendlyPos="true" name="Braunschweig Packhof"/>
     <busStop id="132.2" lane="30425275#0_0" startPos="31.86" endPos="44.86" friendlyPos="true" name="Braunschweig Hintern Bruedern"/>
 </additional>
