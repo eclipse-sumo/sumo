@@ -29,6 +29,7 @@
 #include <iomanip>
 #include <fstream>
 #include <ctime>
+#include <cmath>
 #include <utils/options/OptionsCont.h>
 #include <utils/options/Option.h>
 #include <utils/common/MsgHandler.h>
@@ -501,6 +502,9 @@ MSFrame::fillOptions() {
     oc.doRegister("insertion-checks", new Option_String("all"));
     oc.addDescription("insertion-checks", "Processing", TL("Override default value for vehicle attribute insertionChecks"));
 
+    oc.doRegister("insertion-safety-factor", new Option_Float(1.));
+    oc.addDescription("insertion-safety-factor", "Processing", TL("Scale the required gap when checking car-following constraints at vehicle insertion"));
+
     oc.doRegister("lower-departspeed", new Option_Bool(false));
     oc.addDescription("lower-departspeed", "Processing", TL("Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links)"));
 
@@ -970,6 +974,11 @@ MSFrame::checkOptions() {
         WRITE_ERROR(TL("Invalid scaling factor."));
         ok = false;
     }
+    const double insertionSafetyFactor = oc.getFloat("insertion-safety-factor");
+    if (!std::isfinite(insertionSafetyFactor) || insertionSafetyFactor < 0.) {
+        WRITE_ERROR(TL("The insertion-safety-factor must be finite and nonnegative."));
+        ok = false;
+    }
     if (oc.getBool("vehroute-output.exit-times") && !oc.isSet("vehroute-output")) {
         WRITE_ERROR(TL("A vehroute-output file is needed for exit times."));
         ok = false;
@@ -1220,6 +1229,7 @@ MSFrame::setMSGlobals(OptionsCont& oc) {
     MSGlobals::gOverheadWireRecuperation = oc.getBool("overhead-wire.recuperation");
     Circuit::enforceCurrentLimits(oc.getBool("overhead-wire.substation-current-limits"));
     MSGlobals::gInsertionChecks = SUMOVehicleParameter::parseInsertionChecks(oc.getString("insertion-checks"));
+    MSGlobals::gInsertionSafetyFactor = oc.getFloat("insertion-safety-factor");
     MSGlobals::gMaxRailSignalBlockLength = oc.getFloat("railsignal.max-block-length");
 
     MSLane::initCollisionOptions(oc);

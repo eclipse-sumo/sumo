@@ -191,6 +191,9 @@ public:
     /// @brief The default value for insertion checks
     static int gInsertionChecks;
 
+    /// @brief Factor for scaling the required gap during vehicle insertion
+    static double gInsertionSafetyFactor;
+
     /// @brief The maximum length of a rail signal block
     static double gMaxRailSignalBlockLength;
 };

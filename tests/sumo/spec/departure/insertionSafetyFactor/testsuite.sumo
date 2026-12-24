@@ -1,0 +1,26 @@
+# allow smaller leader gap with factor < 1
+leaderGap_relaxed
+
+# require larger leader gap with factor > 1
+leaderGap_strict
+
+# allow smaller follower gap with factor < 1
+followerGap_relaxed
+
+# require larger follower gap with factor > 1
+followerGap_strict
+
+# scale leader gap when computing departPos=last
+departPos_last
+
+# scale leader gap when computing departPos=free and patching departSpeed=max
+departPos_free
+
+# allow zero car-following gap while keeping collision check active
+zero
+
+# reject negative safety factor
+negative_error
+
+# reject a non-finite safety factor
+nonfinite_error
