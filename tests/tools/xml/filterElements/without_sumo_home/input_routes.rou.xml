@@ -1,0 +1,4 @@
+<routes>
+    <trip id="kept" depart="0" from="A" to="B" type="small"/>
+    <trip id="removed" depart="1" from="A" to="B" type="large"/>
+</routes>
