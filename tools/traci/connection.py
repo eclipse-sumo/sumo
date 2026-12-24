@@ -128,9 +128,15 @@ class Connection(StepManager):
         length = struct.pack("!i", len(self._string) + 4)
         if _DEBUG:
             print("sending", Storage(length + self._string).getDebugString())
-        # sendall makes sure that the complete framed message is sent across partial writes.
-        self._socket.sendall(length + self._string)
-        result = self._recvExact()
+        try:
+            # sendall makes sure that the complete framed message is sent across partial writes.
+            self._socket.sendall(length + self._string)
+            result = self._recvExact()
+        except BaseException:
+            # The reply may still be pending (e.g. after a KeyboardInterrupt), so no later command may use this socket.
+            self._socket.close()
+            self._socket = None
+            raise
         if _DEBUG:
             print("receiving", result.getDebugString())
         if not result:
