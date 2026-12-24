@@ -1,0 +1,18 @@
+usage: citybrain_flow.py [-h] [-c FILE] [-C FILE] [--save-template FILE]
+                         [-f FLOWFILE] [-o OUTPUT] [-p PREFIX]
+
+Import citybrains traffic demand
+
+options:
+  -h, --help            show this help message and exit
+  -c FILE, --configuration-file FILE
+                        read configuration from FILE
+  -C FILE, --save-configuration FILE
+                        save configuration to FILE and exit
+  --save-template FILE  save configuration template to FILE and exit
+  -f FLOWFILE, --flow-file FLOWFILE
+                        citybrains flow file to import
+  -o OUTPUT, --output OUTPUT
+                        define the output sumo route filename
+  -p PREFIX, --prefix PREFIX
+                        prefix generated flow ids
