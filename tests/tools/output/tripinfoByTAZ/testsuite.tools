@@ -7,5 +7,8 @@ taz_file
 # read attribute route length
 routeLength
 
+# write compressed XML output
+gzip_output
+
 # write xml output
 xml_out

@@ -1,0 +1,5 @@
+[collate_file]
+xml:out.xml.gz
+
+[collate_script]
+xml:$SUMO_HOME/tests/unzip.py
