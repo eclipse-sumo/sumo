@@ -194,7 +194,7 @@ void Test_MultipleTaskProducers(WorkStealingThreadPool<>& taskSystem) {
     }
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     std::vector<int> pseudoContext(std::thread::hardware_concurrency(), 0);
     WorkStealingThreadPool<int> stealingTaskSystem(true, pseudoContext);
     WorkStealingThreadPool<int> multiQueueTaskSystem(false, pseudoContext);
@@ -210,7 +210,8 @@ int main() {
     std::cout << "            PERFORMANCE TESTS             " << std::endl;
     std::cout << "==========================================" << std::endl;
     std::cout << "Number of cores: " << std::thread::hardware_concurrency() << std::endl;
-    constexpr size_t NumOfRuns = 10;
+    // CTest exercises each workload once. Standalone runs retain the averages.
+    const size_t NumOfRuns = argc == 2 && std::string(argv[1]) == "--single-benchmark-run" ? 1 : 10;
     std::cout << std::endl;
     DO_BENCHMARK_TEST_WITH_DESCRIPTION("thread pool based on multiple task queues", NumOfRuns, Test_RandomTaskExecutionTime, multiQueueTaskSystem);
     DO_BENCHMARK_TEST_WITH_DESCRIPTION("thread pool based on work stealing queue ", NumOfRuns, Test_RandomTaskExecutionTime, stealingTaskSystem);
