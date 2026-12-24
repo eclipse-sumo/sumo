@@ -1,0 +1,10 @@
+<edges>
+    <edge id="ce" from="c" to="e" priority="3" numLanes="1" speed="10" sidewalkWidth="2"/>
+    <edge id="ec" from="e" to="c" priority="3" numLanes="1" speed="10" sidewalkWidth="2"/>
+    <edge id="cn" from="c" to="n" priority="3" numLanes="2" speed="10" sidewalkWidth="2"/>
+    <edge id="nc" from="n" to="c" priority="3" numLanes="2" speed="10" sidewalkWidth="2"/>
+    <edge id="cs" from="c" to="s" priority="1" numLanes="1" speed="10" sidewalkWidth="2"/>
+    <edge id="sc" from="s" to="c" priority="1" numLanes="1" speed="10" sidewalkWidth="2"/>
+    <edge id="cw" from="c" to="w" priority="3" numLanes="1" speed="10" sidewalkWidth="2"/>
+    <edge id="wc" from="w" to="c" priority="1" numLanes="1" speed="10" sidewalkWidth="2"/>
+</edges>

@@ -83,3 +83,6 @@ roundabout
 
 # roundabout with crossings on all sides
 roundabout_noPriority
+
+# Guess priority from the crossed edges and traffic lane count
+edge_priority
