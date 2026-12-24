@@ -1,0 +1,3 @@
+usage: analyzePersonPlans.py [-h] [-c FILE] [-C FILE] [--save-template FILE]
+                             -r ROUTEFILES [-w] [-p PUBLIC] [-i IDS]
+analyzePersonPlans.py: error: the following arguments are required: -r/--route-files
