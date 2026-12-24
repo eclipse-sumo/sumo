@@ -1,0 +1,1 @@
+{CLEAR -b 15} -r input_routes.rou.xml -b 120 -e 175

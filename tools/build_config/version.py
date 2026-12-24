@@ -49,7 +49,7 @@ def get_pep440_version():
         return v[:-11] + ".post0"
     v = v[1:v.rfind("-")]
     vs = v.split(".")
-    if len(vs) == 4 and vs[3] == "post0":
+    if len(vs) >= 4 and vs[-1] == "post0":
         return v[:-6]
     return v
 
