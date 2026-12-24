@@ -1721,8 +1721,13 @@ MSLCM_LC2013::_wantsChange(
         adaptSpeedToPedestrians(&neighLane, neighLaneVSafe);
     }
 
-    const double relativeGain = (neighLaneVSafe - thisLaneVSafe) / MAX2(neighLaneVSafe,
-                                RELGAIN_NORMALIZATION_MIN_SPEED);
+    double stayingSpeed = thisLaneVSafe;
+    double changingSpeed = neighLaneVSafe;
+    if (mySpeedGainDownstreamLookahead > 0 && !checkOpposite) {
+        stayingSpeed = MIN2(stayingSpeed, forecastDownstreamSpeed(*curr->lane, curr->lane->getVehicleMaxSpeed(&myVehicle)));
+        changingSpeed = MIN2(changingSpeed, forecastDownstreamSpeed(neighLane, neighLane.getVehicleMaxSpeed(&myVehicle)));
+    }
+    const double relativeGain = (changingSpeed - stayingSpeed) / MAX2(changingSpeed, RELGAIN_NORMALIZATION_MIN_SPEED);
 
 #ifdef DEBUG_WANTS_CHANGE
     if (DEBUG_COND) {
@@ -1739,7 +1744,7 @@ MSLCM_LC2013::_wantsChange(
 
     if (right) {
         // ONLY FOR CHANGING TO THE RIGHT
-        if (thisLaneVSafe - 5 / 3.6 > neighLaneVSafe) {
+        if (stayingSpeed - 5 / 3.6 > changingSpeed) {
             // ok, the current lane is faster than the right one...
             mySpeedGainProbabilityRight = (long long int)((double)mySpeedGainProbabilityRight * pow(0.5, myVehicle.getActionStepLengthSecs()));
             //myKeepRightProbability /= 2.0;
@@ -1846,10 +1851,10 @@ MSLCM_LC2013::_wantsChange(
         }
     } else {
         // ONLY FOR CHANGING TO THE LEFT
-        if (thisLaneVSafe > neighLaneVSafe) {
+        if (stayingSpeed > changingSpeed) {
             // this lane is better
             mySpeedGainProbabilityLeft = (long long int)((double)mySpeedGainProbabilityLeft * pow(0.5, myVehicle.getActionStepLengthSecs()));
-        } else if (thisLaneVSafe == neighLaneVSafe) {
+        } else if (stayingSpeed == changingSpeed) {
             mySpeedGainProbabilityLeft = (long long int)((double)mySpeedGainProbabilityLeft * pow(0.8, myVehicle.getActionStepLengthSecs()));
         } else {
             mySpeedGainProbabilityLeft += (long long int)(myVehicle.getActionStepLengthSecs() * relativeGain * HYST_PRECISION);
@@ -2165,6 +2170,8 @@ MSLCM_LC2013::getParameter(const std::string& key) const {
         return toString(myStrategicLookahead);
     } else if (key == toString(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD)) {
         return toString(mySpeedGainLookahead);
+    } else if (key == toString(SUMO_ATTR_LCA_SPEEDGAIN_DOWNSTREAM_LOOKAHEAD)) {
+        return toString(mySpeedGainDownstreamLookahead);
     } else if (key == toString(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME)) {
         return toString(mySpeedGainRemainTime);
     } else if (key == toString(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT)) {
@@ -2234,6 +2241,8 @@ MSLCM_LC2013::setParameter(const std::string& key, const std::string& value) {
         myStrategicLookahead = doubleValue;
     } else if (key == toString(SUMO_ATTR_LCA_SPEEDGAIN_LOOKAHEAD)) {
         mySpeedGainLookahead = doubleValue;
+    } else if (key == toString(SUMO_ATTR_LCA_SPEEDGAIN_DOWNSTREAM_LOOKAHEAD)) {
+        setSpeedGainDownstreamLookahead(doubleValue);
     } else if (key == toString(SUMO_ATTR_LCA_SPEEDGAIN_REMAIN_TIME)) {
         mySpeedGainRemainTime = doubleValue;
     } else if (key == toString(SUMO_ATTR_LCA_COOPERATIVE_ROUNDABOUT)) {

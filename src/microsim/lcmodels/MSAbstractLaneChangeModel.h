@@ -25,6 +25,8 @@
 #pragma once
 #include <config.h>
 
+#include <list>
+
 #include <microsim/MSGlobals.h>
 #include <microsim/MSLeaderInfo.h>
 #include <microsim/MSVehicle.h>
@@ -132,6 +134,9 @@ public:
 
     /// @brief init global model parameters
     void static initGlobalOptions(const OptionsCont& oc);
+
+    /// @brief Observe active lane speeds before any lane changes in this step.
+    static void captureDownstreamSpeeds(SUMOTime time, const std::list<MSLane*>& activeLanes);
 
     /** @brief Factory method for instantiating new lane changing models
      * @param[in] lcm The type of model to build
@@ -652,6 +657,12 @@ protected:
 
     virtual bool predInteraction(const std::pair<MSVehicle*, double>& leader);
 
+    /// @brief Estimate speed over the configured horizon using downstream continuation lanes.
+    double forecastDownstreamSpeed(const MSLane& lane, double freeSpeed) const;
+
+    /// @brief Set the downstream forecast horizon in seconds.
+    void setSpeedGainDownstreamLookahead(double seconds);
+
     /// @brief whether the influencer cancels the given request
     bool cancelRequest(int state, int laneOffset);
 
@@ -773,6 +784,9 @@ protected:
     bool myDontResetLCGaps;
 
     double myStrategicLookahead;
+
+    /// @brief Horizon for anticipating downstream speed differences in seconds.
+    double mySpeedGainDownstreamLookahead;
     // @brief the maximum lateral speed for non-strategic changes when standing
     double myMaxSpeedLatStanding;
     // @brief the factor of maximum lateral speed to longitudinal speed for non-strategic changes

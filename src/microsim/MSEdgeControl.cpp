@@ -27,6 +27,7 @@
 #include <vector>
 #include <utils/options/OptionsCont.h>
 #include <mesosim/MELoop.h>
+#include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include "MSEdgeControl.h"
 #include "MSVehicleControl.h"
 #include "MSGlobals.h"
@@ -295,6 +296,7 @@ MSEdgeControl::executeMovements(SUMOTime t) {
 
 void
 MSEdgeControl::changeLanes(const SUMOTime t) {
+    MSAbstractLaneChangeModel::captureDownstreamSpeeds(t, myActiveLanes);
     std::vector<MSLane*> toAdd;
 #ifdef PARALLEL_CHANGE_LANES
     std::vector<const MSEdge*> recheckLaneUsage;
