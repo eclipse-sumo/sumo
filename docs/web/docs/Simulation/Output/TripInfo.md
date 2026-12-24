@@ -168,6 +168,8 @@ will be added to the output:
 
 When setting option **--personinfo-output FILE**, the above elements will be written to the given filename instead of written together with the vehicle `<tripinfo>` elements.
 
+SUMO writes a record for each person by default. Use **--person-device.tripinfo.explicit** with a comma-separated list of person IDs or **--person-device.tripinfo.probability** with a fraction between 0 and 1 to select people for either output file. Combine the probability with **--person-device.tripinfo.deterministic** to select that fraction in person loading order. Set the generic parameter `has.tripinfo.device` to `true` or `false` on a person or person type to control its selection. A person type can also set the generic parameter `person-device.tripinfo.probability`. Person selection affects only individual person records. Aggregate walking and riding statistics still include all persons.
+
 The `<personinfo>` / `<containerinfo>` attributes have the following meaning:
 
 | Name   | Type                 | Description                                                |

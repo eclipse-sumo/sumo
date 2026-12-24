@@ -1437,6 +1437,7 @@ enum SumoXMLAttr {
     SUMO_ATTR_DIR,
     /// @brief The state of a link
     SUMO_ATTR_STATE,
+    SUMO_ATTR_TRIPINFO,
     /// @brief The state of the lanechange model
     SUMO_ATTR_LCSTATE,
     SUMO_ATTR_LCSTATE2,

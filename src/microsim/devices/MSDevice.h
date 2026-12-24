@@ -27,6 +27,7 @@
 #include <map>
 #include <set>
 #include <random>
+#include <optional>
 #include <microsim/MSMoveReminder.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicleType.h>
@@ -65,6 +66,9 @@ public:
      * @param[filled] oc The options container to add the options to
      */
     static void insertOptions(OptionsCont& oc);
+
+    /// @brief Return the configured person tripinfo assignment, if any.
+    static std::optional<bool> getPersonTripinfoAssignment(MSTransportable& person);
 
     /** @brief check device-specific options
      * @param[filled] oc The options container with the user-defined options
@@ -174,23 +178,21 @@ protected:
      * @param[in] v The vehicle to determine whether it shall be equipped or not
      */
     template<class DEVICEHOLDER>
-    static bool equippedByDefaultAssignmentOptions(const OptionsCont& oc, const std::string& deviceName, DEVICEHOLDER& v, bool outputOptionSet, const bool isPerson = false);
+    static bool equippedByDefaultAssignmentOptions(const OptionsCont& oc, const std::string& deviceName, DEVICEHOLDER& v,
+            bool outputOptionSet, const bool isPerson = false, const int assignmentIndex = -1, const double randomSample = -1.);
     /// @}
 
 
 private:
-    /// @brief vehicles which explicitly carry a device, sorted by device, first
-    static std::map<std::string, std::set<std::string> > myExplicitIDs;
-
     /// @brief the option values of a device's default assignment (all callers pass the global options, which do not change during a run)
     struct DefaultAssignment {
-        std::string prefix;
         std::string parameterKey;
         std::string probabilityKey;
         bool deterministic = false;
         bool numberGiven = false;
         double probability = 0;
         bool nameGiven = false;
+        std::set<std::string> explicitIDs;
     };
     static const DefaultAssignment& getDefaultAssignment(const OptionsCont& oc, const std::string& deviceName, const bool isPerson);
     static std::map<std::string, DefaultAssignment> myDefaultAssignments[2];
@@ -210,23 +212,15 @@ private:
 
 
 template<class DEVICEHOLDER> bool
-MSDevice::equippedByDefaultAssignmentOptions(const OptionsCont& oc, const std::string& deviceName, DEVICEHOLDER& v, bool outputOptionSet, const bool isPerson) {
+MSDevice::equippedByDefaultAssignmentOptions(const OptionsCont& oc, const std::string& deviceName, DEVICEHOLDER& v,
+        bool outputOptionSet, const bool isPerson, const int assignmentIndex, const double randomSample) {
     const DefaultAssignment& defaults = getDefaultAssignment(oc, deviceName, isPerson);
-    const std::string& prefix = defaults.prefix;
     // assignment by number
     bool numberGiven = defaults.numberGiven;
     double probability = defaults.probability;
     // assignment by name
-    bool haveByName = false;
     const bool nameGiven = defaults.nameGiven;
-    if (nameGiven) {
-        if (myExplicitIDs.find(deviceName) == myExplicitIDs.end()) {
-            myExplicitIDs[deviceName] = std::set<std::string>();
-            const std::vector<std::string> idList = OptionsCont::getOptions().getStringVector(prefix + ".explicit");
-            myExplicitIDs[deviceName].insert(idList.begin(), idList.end());
-        }
-        haveByName = myExplicitIDs[deviceName].count(v.getID()) > 0;
-    }
+    const bool haveByName = nameGiven && defaults.explicitIDs.count(v.getID()) > 0;
     // assignment by abstract parameters
     bool haveByParameter = false;
     bool parameterGiven = false;
@@ -253,6 +247,9 @@ MSDevice::equippedByDefaultAssignmentOptions(const OptionsCont& oc, const std::s
         return haveByParameter;
     } else if (numberGiven) {
         if (defaults.deterministic) {
+            if (assignmentIndex >= 0) {
+                return getScalingQuota(probability < 0 ? oc.getFloat("scale") : probability, assignmentIndex) == 1;
+            }
             return MSNet::getInstance()->getVehicleControl().getQuota(probability) == 1;
         } else if (probability > 0) {
             if (v.getParameter().hasParameter(LOADSTATE_DEVICENAMES)) {
@@ -260,7 +257,7 @@ MSDevice::equippedByDefaultAssignmentOptions(const OptionsCont& oc, const std::s
                 const std::vector<std::string> lsdn = StringTokenizer(v.getParameter().getParameter(LOADSTATE_DEVICENAMES)).getVector();
                 return std::find(lsdn.begin(), lsdn.end(), deviceName) != lsdn.end();
             } else {
-                return RandHelper::rand(&myEquipmentRNG) < probability;
+                return (randomSample < 0 ? RandHelper::rand(&myEquipmentRNG) : randomSample) < probability;
             }
         } else {
             return false;

@@ -36,6 +36,9 @@ persons2
 # then load the state 
 persons_include
 
+# keep person tripinfo selection while restoring persons
+person_tripinfo_selection
+
 # test that calibrator is reset when loading a simulation state	
 calibrator
 

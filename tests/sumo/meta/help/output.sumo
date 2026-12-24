@@ -995,6 +995,12 @@ Tripinfo Device Options:
                                         vehicles
   --device.tripinfo.deterministic      The 'tripinfo' devices are set
                                         deterministic using a fraction of 1000
+  --person-device.tripinfo.probability FLOAT  The probability for a person to
+                                        have a 'tripinfo' device
+  --person-device.tripinfo.explicit STR[]  Assign a 'tripinfo' device to named
+                                        persons
+  --person-device.tripinfo.deterministic  The 'tripinfo' devices are set
+                                        deterministic using a fraction of 1000
 
 Vehroutes Device Options:
   --device.vehroute.probability FLOAT  The probability for a vehicle to have a
