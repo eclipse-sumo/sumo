@@ -13,6 +13,7 @@ join-turns
 
 # limit speed on junctions based on radius
 limit-turn-speed
+turn_speed_min_angles
 
 # more geometry points for internal lanes
 cross_more_detail

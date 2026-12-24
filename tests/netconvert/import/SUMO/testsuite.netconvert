@@ -129,6 +129,9 @@ limit-turn-speed
 # re-import limited speed on junctions based on radius and overwrite with a new limit argument
 limit-turn-speed_overwrite
 
+# re-import stored road and rail minimum turn speed angles
+turn_speed_min_angles
+
 # import check-lane-foes options from .net.xml
 checkLaneFoes
 

@@ -90,6 +90,12 @@ NWWriter_SUMO::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     if (oc.getFloat("junctions.limit-turn-speed") > 0) {
         attrs[SUMO_ATTR_LIMIT_TURN_SPEED] = toString(oc.getFloat("junctions.limit-turn-speed"));
     }
+    if (!oc.isDefault("junctions.limit-turn-speed.min-angle")) {
+        attrs[SUMO_ATTR_LIMIT_TURN_SPEED_MIN_ANGLE] = oc.getValueString("junctions.limit-turn-speed.min-angle");
+    }
+    if (!oc.isDefault("junctions.limit-turn-speed.min-angle.railway")) {
+        attrs[SUMO_ATTR_LIMIT_TURN_SPEED_MIN_ANGLE_RAILWAY] = oc.getValueString("junctions.limit-turn-speed.min-angle.railway");
+    }
     if (!oc.isDefault("check-lane-foes.all")) {
         attrs[SUMO_ATTR_CHECKLANEFOES_ALL] = toString(oc.getBool("check-lane-foes.all"));
     }

@@ -73,6 +73,10 @@ the following formats:
   GDF](Networks/Import/DlrNavteq.md) (Elmar format)
 
 ### Merging networks
+
+When a SUMO network records the minimum turn angles for road or rail connections, netconvert reuses those settings on import.
+Set **--junctions.limit-turn-speed.min-angle** or **--junctions.limit-turn-speed.min-angle.railway** to override the corresponding setting.
+
 - any input files may be combined
 - "plain XML" files will be applied last and can be used to patch/update previously loaded elements
 - multiple sumo networks (.net.xml) may be merged by giving a list of files: **--sumo-net-file FILE1,FILE2**. The offsets will be handled automatically for geo-referenced network data

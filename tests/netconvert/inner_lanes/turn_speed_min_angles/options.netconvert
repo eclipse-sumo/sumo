@@ -1,0 +1,1 @@
+--node-files input_nodes.nod.xml --edge-files input_edges.edg.xml --junctions.limit-turn-speed.min-angle 2.34567 --junctions.limit-turn-speed.min-angle.railway 11.23456 --output-file net.net.xml --junctions.limit-turn-speed.warn.turn 100

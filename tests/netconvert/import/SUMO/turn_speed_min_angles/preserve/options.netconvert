@@ -1,0 +1,1 @@
+--sumo-net-file input_net.net.xml --xml-validation.net always --output-file net.net.xml --junctions.limit-turn-speed.warn.turn 100
