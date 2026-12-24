@@ -151,9 +151,13 @@ MSRailSignal::updateCurrentPhase() {
             MSDriveWay& driveway = li.getDriveWay(closest.first);
             //std::cout << SIMTIME << " signal=" << getTLLinkID(li.myLink) << " veh=" << closest.first->getID() << " dw:\n";
             //driveway.writeBlocks(*OutputDevice_COUT::getDevice());
-            const bool mustWait = !constraintsAllow(closest.first, true);
+            const MSRailSignalConstraint* blockingConstraint = nullptr;
+            const bool mustWait = !constraintsAllow(closest.first, true, &blockingConstraint);
             MSEdgeVector occupied;
             if (mustWait || !driveway.reserve(closest, occupied)) {
+                if (mustWait && blockingConstraint != nullptr) {
+                    driveway.recordConstraintConflict(closest, blockingConstraint);
+                }
                 state[li.myLink->getTLIndex()] = 'r';
                 if (occupied.size() > 0) {
                     li.reroute(const_cast<SUMOVehicle*>(closest.first), occupied);
@@ -219,7 +223,8 @@ MSRailSignal::updateCurrentPhase() {
 
 
 bool
-MSRailSignal::constraintsAllow(const SUMOVehicle* veh, bool storeWaitRelation) const {
+MSRailSignal::constraintsAllow(const SUMOVehicle* veh, bool storeWaitRelation,
+                               const MSRailSignalConstraint** blockingConstraint) const {
     if (myConstraints.size() == 0) {
         return true;
     } else {
@@ -240,6 +245,9 @@ MSRailSignal::constraintsAllow(const SUMOVehicle* veh, bool storeWaitRelation) c
                         if (foe != nullptr) {
                             MSRailSignalControl::getInstance().addWaitRelation(veh, this, foe, c);
                         }
+                    }
+                    if (blockingConstraint != nullptr) {
+                        *blockingConstraint = c;
                     }
                     if (myStoreVehicles) {
                         myConstraintInfo = c->getDescription();

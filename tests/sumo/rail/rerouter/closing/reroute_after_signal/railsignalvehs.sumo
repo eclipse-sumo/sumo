@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-25T10:04:31.550234+01:00 by Eclipse SUMO sumo v1_26_0+1375-6f95ba65925
+<!-- generated on 2026-12-15T01:14:44.751545+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,6 +46,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="J3">
         <link linkIndex="0" from="E2_0" to=":J3_0_0">
             <driveWay id="J3.0">
+                <conflict id="t0" time="31.00" foe="t1" foeDriveWay="J4c.0" delay="0.93" reason="arrivalSpeedBraking"/>
                 <entry id="t0" time="35.00" reason="junction"/>
                 <exit id="t0" time="36.00" reason="reroute"/>
             </driveWay>
@@ -67,6 +68,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <railSignal id="J4c">
         <link linkIndex="0" from="E3c_0" to=":J4c_0_0">
             <driveWay id="J4c.0">
+                <conflict id="t1" time="32.00" foe="t0" foeDriveWay="J3.0" delay="1.00" reason="arrivalTime"/>
                 <entry id="t1" time="50.00" reason="junction"/>
                 <exit id="t1" time="92.00" reason="arrived"/>
             </driveWay>

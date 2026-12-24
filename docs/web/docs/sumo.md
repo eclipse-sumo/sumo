@@ -152,7 +152,7 @@ configuration:
 | **--personroute-output** {{DT_FILE}} | Save person and container routes to separate FILE |
 | **--link-output** {{DT_FILE}} | Save links states into FILE |
 | **--railsignal-block-output** {{DT_FILE}} | Save railsignal-blocks into FILE |
-| **--railsignal-vehicle-output** {{DT_FILE}} | Record entry and exit times of vehicles for railsignal blocks into FILE |
+| **--railsignal-vehicle-output** {{DT_FILE}} | Record entry, exit, and conflict events of vehicles for railsignal blocks into FILE |
 | **--bt-output** {{DT_FILE}} | Save bluetooth visibilities into FILE (in conjunction with device.btreceiver and device.btsender) |
 | **--lanechange-output** {{DT_FILE}} | Record lane changes and their motivations for all vehicles into FILE |
 | **--lanechange-output.started** {{DT_BOOL}} | Record start of lane change manoeuvres; *default:* **false** |

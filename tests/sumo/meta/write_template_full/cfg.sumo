@@ -107,7 +107,7 @@
         <personroute-output value="" synonymes="personroutes" type="FILE" help="Save person and container routes to separate FILE"/>
         <link-output value="" type="FILE" help="Save links states into FILE"/>
         <railsignal-block-output value="" type="FILE" help="Save railsignal-blocks into FILE"/>
-        <railsignal-vehicle-output value="" type="FILE" help="Record entry and exit times of vehicles for railsignal blocks into FILE"/>
+        <railsignal-vehicle-output value="" type="FILE" help="Record entry, exit, and conflict events of vehicles for railsignal blocks into FILE"/>
         <bt-output value="" type="FILE" help="Save bluetooth visibilities into FILE (in conjunction with device.btreceiver and device.btsender)"/>
         <lanechange-output value="" type="FILE" help="Record lane changes and their motivations for all vehicles into FILE"/>
         <lanechange-output.started value="false" type="BOOL" help="Record start of lane change manoeuvres"/>
