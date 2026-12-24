@@ -1,0 +1,6 @@
+<additional>
+    <parkingArea id="northA" lane="CN_3" startPos="10" endPos="30" roadsideCapacity="3"/>
+    <parkingArea id="northB" lane="CN_3" startPos="40" endPos="60" roadsideCapacity="3"/>
+    <parkingArea id="northBike" lane="CN_2" startPos="40" endPos="60" roadsideCapacity="3"/>
+    <parkingArea id="offRoute" lane="CE_3" startPos="40" endPos="60" roadsideCapacity="3"/>
+</additional>

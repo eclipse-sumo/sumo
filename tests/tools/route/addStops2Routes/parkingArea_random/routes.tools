@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 13:43:27.196950 by Eclipse SUMO addStops2Routes.py v1_28_0+1054-a1713d88cac1
+<configuration>
+    <net-file value="input_net.net.xml"/>
+    <route-files value="input_routes.rou.xml"/>
+    <output-file value="out.rou.xml"/>
+    <duration value="20"/>
+    <reledge value="random"/>
+    <parking-areas value="input_additional.add.xml"/>
+    <seed value="4"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bike" vClass="bicycle"/>
+    <vehicle id="carA" depart="0">
+        <route edges="SC CN"/>
+        <stop duration="20" parkingArea="northA"/>
+    </vehicle>
+    <trip id="carB" depart="10" from="SC" via="CN" to="NC">
+        <stop duration="20" parkingArea="northB"/>
+    </trip>
+    <vehicle id="rider" type="bike" depart="20">
+        <route edges="SC CN"/>
+        <stop duration="20" parkingArea="northBike"/>
+    </vehicle>
+    <vehicle id="missing" depart="30">
+        <route edges="SC CW"/>
+    </vehicle>
+</routes>

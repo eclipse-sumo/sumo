@@ -374,7 +374,7 @@ Declares vehicles to stop at the end of their route (or at some other defined / 
 python tools/route/addStops2Routes.py -n <net-file> -r <route-file> -t <vType-file> -o <output-file> -d <stop duration in seconds> -u <stop until time>
 ```
 
-Either the "duration" or "until" for stop must be given. Using the option **-p**, the vehicle stops besides the road without blocking other vehicles. Example:
+Either the "duration" or "until" for stop must be given. Using the option **-p**, the vehicle stops besides the road without blocking other vehicles. Combine **--parking-areas** with **--reledge random** to select an accessible parking area on the route at random. Example:
 
 ```xml
 <routes>
