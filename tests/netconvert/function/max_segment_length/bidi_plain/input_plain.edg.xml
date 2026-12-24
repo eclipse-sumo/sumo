@@ -1,0 +1,12 @@
+<edges>
+    <edge id="forward" from="A" to="B" allow="rail" spreadType="center" bidi="reverse"
+          shape="0,0 60,20 100,0"/>
+    <edge id="reverse" from="B" to="A" allow="rail" spreadType="center" bidi="forward"
+          shape="100,0 60,20 0,0"/>
+    <edge id="straight" from="C" to="D" allow="rail" spreadType="center"/>
+    <edge id="-straight" from="D" to="C" allow="rail" spreadType="center"/>
+    <edge id="separate1" from="E" to="F" allow="rail" spreadType="center"
+          shape="0,300 60,318 100,300"/>
+    <edge id="separate2" from="F" to="E" allow="rail" spreadType="center"
+          shape="100,300 60,320 0,300"/>
+</edges>

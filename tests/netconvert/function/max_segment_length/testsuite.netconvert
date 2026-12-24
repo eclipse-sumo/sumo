@@ -12,3 +12,7 @@ plain
 
 # test modifying segements when loading .edg.xml without shape attribute
 plain_noshape
+
+# preserve the bidirectional pairing when segmenting rail geometry
+bidi_plain
+bidi_sumonet
