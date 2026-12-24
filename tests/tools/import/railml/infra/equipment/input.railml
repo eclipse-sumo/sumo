@@ -29,18 +29,36 @@
                 <ocsElements>
                     <signals>
                         <signal id="distant" type="distant" dir="up" pos="50"/>
+                        <signal id="distantDown" type="distant" dir="down" pos="100"/>
+                        <signal id="distantBoth" type="distant" dir="both" pos="150"/>
+                        <signal id="main" type="main" dir="up" pos="300">
+                            <geoCoord coord="52.5007 13.404" epsgCode="urn:ogc:def:crs:EPSG::4326"/>
+                        </signal>
                     </signals>
                     <trainDetectionElements>
                         <trainDetector id="detector" name="Exit &amp; entrance" pos="125"/>
                         <trainDetector pos="150"/>
                         <trackCircuitBorder id="border" pos="200"/>
+                        <trackCircuitBorder id="borderUp" dir="up" pos="0"/>
+                        <trackCircuitBorder id="borderDown" dir="down" pos="200"/>
+                        <trackCircuitBorder id="borderBoth" dir="both" pos="250"/>
                     </trainDetectionElements>
                     <balises>
                         <balise id="balise" pos="250"><geoCoord coord="52.5005 13.404" epsgCode="urn:ogc:def:crs:EPSG::4326"/></balise>
+                        <balise id="baliseUp" dir="up" pos="250"><geoCoord coord="52.5005 13.404" epsgCode="urn:ogc:def:crs:EPSG::4326"/></balise>
+                        <balise id="baliseDown" dir="down" pos="250"/>
+                        <balise id="baliseBoth" dir="both" pos="350"/>
                     </balises>
                     <derailers>
                         <derailer id="derailer" pos="500"/>
+                        <derailer id="derailerUp" dir="up" pos="500"/>
+                        <derailer id="derailerDown" dir="down" pos="400"/>
+                        <derailer id="derailerBoth" dir="both" pos="450"/>
                     </derailers>
+                    <stopPosts>
+                        <stopPost id="stopPost" pos="125" dir="up" trainLength="200"/>
+                        <stopPost id="stopPostDown" pos="125" dir="down"/>
+                    </stopPosts>
                 </ocsElements>
             </track>
         </tracks>
