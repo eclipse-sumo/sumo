@@ -1,0 +1,2 @@
+-n input_net.net.xml -o out.add.xml --vtypes bus -d 300 --use-next-edges --reuse-phases --red-time 0 --meso-tls --show-detectors
+tools/tls/busPriority.py

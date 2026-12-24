@@ -1,0 +1,10 @@
+conflicting_preemption [base]: bus_SC(wait=0.0,loss=6.9) prio_events=none
+conflicting_preemption [default]: bus_SC(wait=0.0,loss=0.0) prio_events=29:rryyrryy,34:rrrrGGrr
+green_extension [base]: bus_SC(wait=41.0,loss=48.4) prio_events=none
+green_extension [default]: bus_SC(wait=0.0,loss=0.0) prio_events=46:yyrrGgrr,51:rrrrGGrr
+green_extension [nextEdges]: bus_SC(wait=0.0,loss=0.0) prio_events=55:yyrryyrr
+protected_left_turn [base]: bus_SC_left(wait=16.0,loss=27.5) prio_events=none
+protected_left_turn [default]: bus_SC_left(wait=0.0,loss=1.1) prio_events=21:rryyrryy,26:rrrrGGrr
+protected_left_turn [nextEdges]: bus_SC_left(wait=0.0,loss=1.1) prio_events=21:rryyrryy
+simultaneous_buses_limitation [base]: bus_EC(wait=14.0,loss=21.5) bus_SC(wait=0.0,loss=0.0) prio_events=none
+simultaneous_buses_limitation [default]: bus_EC(wait=1.0,loss=8.5) bus_SC(wait=14.0,loss=21.4) prio_events=37:rrGGrrrr
