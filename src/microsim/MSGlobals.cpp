@@ -46,6 +46,7 @@ bool MSGlobals::gCheck4Accidents;
 
 bool MSGlobals::gCheckRoutes;
 bool MSGlobals::gEmergencyInsert;
+bool MSGlobals::gLowerDepartSpeed(false);
 
 SUMOTime MSGlobals::gLaneChangeDuration;
 

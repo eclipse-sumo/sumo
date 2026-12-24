@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-07-04 14:14:01 by Eclipse SUMO netedit Version v1_20_0+0930-542f1297b48
+<!-- generated on 2026-12-22T21:06:49.135981+01:00 by Eclipse SUMO netedit v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,19 +14,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
-        <additional-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\input_additionals_A.add.xml"/>
-        <route-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\input_routes_A.rou.xml"/>
-        <data-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\input_datas_A.dat.xml"/>
-        <sumo-net-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\input_net_A.net.xml"/>
+        <sumocfg-file value="sumo.sumocfg"/>
+        <additional-files value="input_additionals_A.add.xml"/>
+        <route-files value="input_routes_A.rou.xml"/>
+        <data-files value="input_datas_A.dat.xml"/>
+        <meandata-files value="input_meandatas_A.add.xml"/>
+        <sumo-net-file value="input_net_A.net.xml"/>
     </input>
 
     <output>
         <write-license value="true"/>
-        <output-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\input_net_A.net.xml"/>
+        <output-file value="input_net_A.net.xml"/>
     </output>
 
     <processing>
         <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
         <lefthand value="0"/>
@@ -46,19 +49,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <netedit>
         <ignore-supermode-question value="true"/>
+        <force-saving value="true"/>
     </netedit>
 
-    <visualisation>
-        <gui-settings-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\gui-settings.xml"/>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
         <window-size value="1280, 720"/>
         <window-pos value="50,50"/>
         <gui-testing value="true"/>
-        <gui-testing.setting-output value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\guisettingsoutput.xml"/>
-    </visualisation>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
 
     <report>
         <no-warnings value="true"/>
-        <error-log value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.04Jul141310.17808\netedit.gui\selection\viewoptions\automatic_junctions\log.txt"/>
+        <error-log value="log.txt"/>
     </report>
 
 </neteditConfiguration>
@@ -83,22 +87,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J2_1_1" index="1" disallow="pedestrian" speed="8.00" length="0.10" shape="36.60,0.00 36.60,0.00"/>
     </edge>
     <edge id=":J3_0" function="internal">
-        <lane id=":J3_0_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="36.60,17.80 36.05,21.65 34.40,24.40 31.65,26.05 27.80,26.60"/>
+        <lane id=":J3_0_0" index="0" disallow="pedestrian" speed="8.00" length="14.29" shape="36.60,17.80 36.08,21.74 34.48,24.48 31.74,26.08 27.80,26.60"/>
     </edge>
     <edge id=":J3_1" function="internal">
-        <lane id=":J3_1_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="27.80,23.40 30.25,23.05 32.00,22.00 33.05,20.25 33.40,17.80"/>
+        <lane id=":J3_1_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="27.80,23.40 30.31,23.07 32.05,22.05 33.07,20.31 33.40,17.80"/>
     </edge>
     <edge id=":J4_0" function="internal">
-        <lane id=":J4_0_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="-27.80,26.60 -31.65,26.05 -34.40,24.40 -36.05,21.65 -36.60,17.80"/>
+        <lane id=":J4_0_0" index="0" disallow="pedestrian" speed="8.00" length="14.29" shape="-27.80,26.60 -31.74,26.08 -34.48,24.48 -36.08,21.74 -36.60,17.80"/>
     </edge>
     <edge id=":J4_1" function="internal">
-        <lane id=":J4_1_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="-33.40,17.80 -33.05,20.25 -32.00,22.00 -30.25,23.05 -27.80,23.40"/>
+        <lane id=":J4_1_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="-33.40,17.80 -33.07,20.31 -32.05,22.05 -30.31,23.07 -27.80,23.40"/>
     </edge>
     <edge id=":J5_0" function="internal">
-        <lane id=":J5_0_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="-36.60,-17.80 -36.05,-21.65 -34.40,-24.40 -31.65,-26.05 -27.80,-26.60"/>
+        <lane id=":J5_0_0" index="0" disallow="pedestrian" speed="8.00" length="14.29" shape="-36.60,-17.80 -36.08,-21.74 -34.48,-24.48 -31.74,-26.08 -27.80,-26.60"/>
     </edge>
     <edge id=":J5_1" function="internal">
-        <lane id=":J5_1_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="-27.80,-23.40 -30.25,-23.05 -32.00,-22.00 -33.05,-20.25 -33.40,-17.80"/>
+        <lane id=":J5_1_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="-27.80,-23.40 -30.31,-23.07 -32.05,-22.05 -33.07,-20.31 -33.40,-17.80"/>
     </edge>
     <edge id=":J6_0" function="internal">
         <lane id=":J6_0_0" index="0" disallow="pedestrian" speed="8.00" length="0.10" shape="0.00,-23.40 0.00,-23.40"/>
@@ -107,10 +111,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":J6_1_0" index="0" disallow="pedestrian" speed="8.00" length="0.10" shape="0.00,-26.60 0.00,-26.60"/>
     </edge>
     <edge id=":J7_0" function="internal">
-        <lane id=":J7_0_0" index="0" disallow="pedestrian" speed="6.51" length="9.03" shape="33.40,-17.80 33.05,-20.25 32.00,-22.00 30.25,-23.05 27.80,-23.40"/>
+        <lane id=":J7_0_0" index="0" disallow="pedestrian" speed="6.53" length="9.09" shape="33.40,-17.80 33.07,-20.31 32.05,-22.05 30.31,-23.07 27.80,-23.40"/>
     </edge>
     <edge id=":J7_1" function="internal">
-        <lane id=":J7_1_0" index="0" disallow="pedestrian" speed="8.00" length="14.19" shape="27.80,-26.60 31.65,-26.05 34.40,-24.40 36.05,-21.65 36.60,-17.80"/>
+        <lane id=":J7_1_0" index="0" disallow="pedestrian" speed="8.00" length="14.29" shape="27.80,-26.60 31.74,-26.08 34.48,-24.48 36.08,-21.74 36.60,-17.80"/>
     </edge>
     <edge id=":J8_0" function="internal">
         <lane id=":J8_0_0" index="0" disallow="pedestrian" speed="8.00" length="0.10" shape="0.00,26.60 0.00,26.60"/>

@@ -207,11 +207,8 @@
 /* defined if JuPedSim is available as library */
 #cmakedefine HAVE_JUPEDSIM_LEGACY
 
-/* defined if JuPedSim is available via gRPC (never in Windows debug builds, see src/microsim/transportables/CMakeLists.txt) */
+/* defined if JuPedSim is available via gRPC */
 #cmakedefine HAVE_JUPEDSIM_GRPC
-#if defined(HAVE_JUPEDSIM_GRPC) && defined(_WIN32) && defined(_DEBUG)
-#undef HAVE_JUPEDSIM_GRPC
-#endif
 
 /* defined if osg is available */
 #cmakedefine HAVE_OSG
@@ -238,7 +235,7 @@
 #define HAVE_VERSION_H
 #ifndef HAVE_VERSION_H
     /* Define if auto-generated version.h is unavailable. */
-    #define VERSION_STRING "1.28.0"
+    #define VERSION_STRING "1.29.0"
 #endif
 
 /* defines the epsilon to use on general floating point comparison */
