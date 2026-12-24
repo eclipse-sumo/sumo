@@ -62,6 +62,7 @@
 
 #include <mesosim/MELoop.h>
 #include <mesosim/MESegment.h>
+#include <mesosim/MEVehicle.h>
 
 //#define DEBUG_REROUTER
 //#define DEBUG_OVERTAKING
@@ -72,6 +73,9 @@
 /// assume that a faster train has more priority and a slower train doesn't matter
 #define DEFAULT_PRIO_OVERTAKER 1
 #define DEFAULT_PRIO_OVERTAKEN 0.001
+#define DEFAULT_PRIO_STATION 1.0
+#define DEFAULT_STATION_MINSAVING 60.0
+#define DEFAULT_STATION_MAXDETOUR 1000.0
 
 // ===========================================================================
 // static member definition
@@ -317,16 +321,83 @@ MSTriggeredRerouter::myStartElement(int element,
         myParsedRerouteInterval.overtakeLocations.push_back(oloc);
     }
     if (element == SUMO_TAG_STATION_REROUTE) {
-        // for letting a train switch it's stopping place in case of conflict
-        const std::string stopID = attrs.getStringSecure(SUMO_ATTR_ID, "");
-        if (stopID == "") {
-            throw ProcessError(TLF("rerouter '%': stationReroute requires a stopping place id.", getID()));
+        // for letting a train switch its stopping place in case of conflict
+        bool ok = true;
+        const std::string stopID = attrs.getOpt<std::string>(SUMO_ATTR_ID, getID().c_str(), ok, "");
+        const std::string stopName = attrs.getOpt<std::string>(SUMO_ATTR_NAME, getID().c_str(), ok, "");
+        const bool hasMinSaving = attrs.hasAttribute(SUMO_ATTR_MINSAVING);
+        const double minSaving = attrs.getOpt<double>(SUMO_ATTR_MINSAVING, getID().c_str(), ok, DEFAULT_STATION_MINSAVING);
+        const bool hasPriority = attrs.hasAttribute(SUMO_ATTR_PRIORITY);
+        const double priority = attrs.getOpt<double>(SUMO_ATTR_PRIORITY, getID().c_str(), ok, 0.0);
+        const bool hasDistance = attrs.hasAttribute(SUMO_ATTR_DISTANCE);
+        const double maxLookback = attrs.getOpt<double>(SUMO_ATTR_DISTANCE, getID().c_str(), ok, -1.0);
+        if (stopID == "" && stopName == "") {
+            throw ProcessError(TLF("rerouter '%': stationReroute requires a stopping place id or name.", getID()));
         }
-        MSStoppingPlace* stop = MSNet::getInstance()->getStoppingPlace(stopID);
-        if (stop == nullptr) {
-            throw ProcessError(TLF("rerouter '%': stopping place '%' is not known.", getID(), stopID));
+        if (stopID != "") {
+            MSStoppingPlace* stop = MSNet::getInstance()->getStoppingPlace(stopID);
+            if (stop == nullptr) {
+                throw ProcessError(TLF("rerouter '%': stopping place '%' is not known.", getID(), stopID));
+            }
+            bool updated = false;
+            for (StationAlternative& alt : myParsedRerouteInterval.stationAlternatives) {
+                if (alt.stop == stop) {
+                    if (hasMinSaving) {
+                        alt.minSaving = minSaving;
+                        alt.hasMinSaving = true;
+                    }
+                    if (hasPriority) {
+                        alt.priority = priority;
+                    }
+                    if (hasDistance) {
+                        alt.maxLookback = maxLookback;
+                        alt.hasMaxLookback = true;
+                    }
+                    updated = true;
+                }
+            }
+            if (!updated) {
+                myParsedRerouteInterval.stationAlternatives.push_back(
+                    {stop, minSaving, hasMinSaving, priority, maxLookback, hasDistance, ""});
+            }
+        } else {
+            static const std::vector<SumoXMLTag> categories = {
+                SUMO_TAG_BUS_STOP, SUMO_TAG_CONTAINER_STOP, SUMO_TAG_PARKING_AREA,
+                SUMO_TAG_CHARGING_STATION, SUMO_TAG_OVERHEAD_WIRE_SEGMENT
+            };
+            std::vector<MSStoppingPlace*> namedStops;
+            for (SumoXMLTag cat : categories) {
+                const std::vector<MSStoppingPlace*>& found = MSNet::getInstance()->getStoppingPlaceAlternatives(stopName, cat);
+                namedStops.insert(namedStops.end(), found.begin(), found.end());
+            }
+            if (namedStops.empty()) {
+                throw ProcessError(TLF("rerouter '%': no stopping places with name '%' are known.", getID(), stopName));
+            }
+            for (MSStoppingPlace* stop : namedStops) {
+                bool updated = false;
+                for (StationAlternative& alt : myParsedRerouteInterval.stationAlternatives) {
+                    if (alt.stop == stop && (alt.group.empty() || alt.group == stopName)) {
+                        alt.group = stopName;
+                        if (!alt.hasMinSaving && hasMinSaving) {
+                            alt.minSaving = minSaving;
+                            alt.hasMinSaving = true;
+                        }
+                        if (!alt.hasMaxLookback && hasDistance) {
+                            alt.maxLookback = maxLookback;
+                            alt.hasMaxLookback = true;
+                        }
+                        if (alt.priority == 0.0 && hasPriority) {
+                            alt.priority = priority;
+                        }
+                        updated = true;
+                    }
+                }
+                if (!updated) {
+                    myParsedRerouteInterval.stationAlternatives.push_back(
+                        {stop, minSaving, hasMinSaving, priority, maxLookback, hasDistance, stopName});
+                }
+            }
         }
-        myParsedRerouteInterval.stopAlternatives.push_back(std::make_pair(stop, true));
     }
 }
 
@@ -440,7 +511,7 @@ MSTriggeredRerouter::getCurrentReroute(SUMOTime time, SUMOTrafficObject& obj) co
                 // parkingZoneReroute
                 ri.parkProbs.getOverallProb() > 0 ||
                 // stationReroute
-                ri.stopAlternatives.size() > 0) {
+                ri.stationAlternatives.size() > 0) {
                 return &ri;
             }
             if (!ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty()) {
@@ -467,7 +538,8 @@ MSTriggeredRerouter::getCurrentReroute(SUMOTime time) const {
     for (const RerouteInterval& ri : myIntervals) {
         if (ri.begin <= time && ri.end > time) {
             if (ri.edgeProbs.getOverallProb() != 0 || ri.routeProbs.getOverallProb() != 0 || ri.parkProbs.getOverallProb() != 0
-                    || !ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty()) {
+                    || !ri.closed.empty() || !ri.closedLanesAffected.empty() || !ri.overtakeLocations.empty()
+                    || !ri.stationAlternatives.empty()) {
                 return &ri;
             }
         }
@@ -663,7 +735,7 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
         }
         return false;
     }
-    if (rerouteDef->stopAlternatives.size() > 0) {
+    if (rerouteDef->stationAlternatives.size() > 0) {
         // somewhat similar to parkProbs but taking into account public transport schedule
         if (!tObject.isVehicle()) {
             return false;
@@ -968,14 +1040,9 @@ MSTriggeredRerouter::getLastStepStoppingPlaceOccupancy(MSStoppingPlace* sp, cons
 
 double
 MSTriggeredRerouter::getStoppingPlaceCapacity(MSStoppingPlace* sp) {
-    if (myBlockedStoppingPlaces.count(sp) == 0) {
-        return (double)(sp->getElement() == SUMO_TAG_PARKING_AREA
-                        ? dynamic_cast<MSParkingArea*>(sp)->getCapacity()
-                        // assume only one vehicle at a time (for stationReroute)
-                        : 1.);
-    } else {
-        return 0.;
-    }
+    return (double)(sp->getElement() == SUMO_TAG_PARKING_AREA
+                    ? dynamic_cast<MSParkingArea*>(sp)->getCapacity()
+                    : 1.);
 }
 
 
@@ -1156,9 +1223,218 @@ MSTriggeredRerouter::overtakingTrain(const SUMOVehicle& veh,
 }
 
 
+std::pair<double, double>
+MSTriggeredRerouter::estimateTimeAndDistToEdge(const MSBaseVehicle& veh,
+        MSRouteIterator targetEdgeIt, double targetPos) {
+    if (!MSGlobals::gUseMesoSim && veh.hasStops() && !veh.isStopped() && targetEdgeIt == veh.getNextStop().edge) {
+        const std::pair<double, double> td = veh.estimateTimeToNextStop();
+        if (td.first >= 0) {
+            return td;
+        }
+    }
+    MSRouteIterator currIt = veh.getCurrentRouteEdge();
+    if (targetEdgeIt < currIt) {
+        return {0.0, 0.0};
+    }
+    const double targetLen = (*targetEdgeIt)->getLength();
+    const double clampedTarget = MIN2(MAX2(0.0, targetPos), targetLen);
+    if (currIt == targetEdgeIt) {
+        const double pos = MIN2(targetLen, MAX2(0.0, veh.getPositionOnLane()));
+        if (pos < clampedTarget) {
+            const double dist = clampedTarget - pos;
+            const double travelTime = targetLen > 0 ? (*currIt)->getMinimumTravelTime(&veh) * dist / targetLen : 0.0;
+            return {travelTime, dist};
+        }
+        return {0.0, 0.0};
+    }
+    const double currLen = (*currIt)->getLength();
+    const double currPos = MIN2(currLen, MAX2(0.0, veh.getPositionOnLane()));
+    const double remCurr = MAX2(0.0, currLen - currPos);
+    double dist = remCurr;
+    double travelTime = currLen > 0 ? (*currIt)->getMinimumTravelTime(&veh) * remCurr / currLen : 0.0;
+    if (veh.isStopped() && veh.hasStops()) {
+        if (MSGlobals::gUseMesoSim) {
+            const MEVehicle* mveh = dynamic_cast<const MEVehicle*>(&veh);
+            if (mveh != nullptr && mveh->getEventTime() != SUMOTime_MAX && mveh->getEventTime() >= SIMSTEP) {
+                travelTime = STEPS2TIME(mveh->getEventTime() - SIMSTEP);
+            } else {
+                travelTime = STEPS2TIME(MAX2((SUMOTime)0, veh.getNextStop().getMinDuration(SIMSTEP)));
+            }
+        } else {
+            travelTime += STEPS2TIME(MAX2((SUMOTime)0, veh.getStopDuration()));
+        }
+    }
+    for (auto it = currIt + 1; it < targetEdgeIt; ++it) {
+        dist += (*it)->getLength();
+        travelTime += (*it)->getMinimumTravelTime(&veh);
+        for (const MSStop& s : veh.getStops()) {
+            if (!s.reached && s.edge == it && s.pars.speed <= 0) {
+                const SUMOTime estArr = SIMSTEP + TIME2STEPS(travelTime);
+                const SUMOTime minDur = MAX2((SUMOTime)0, s.getMinDuration(estArr));
+                travelTime += STEPS2TIME(minDur);
+            }
+        }
+    }
+    dist += clampedTarget;
+    travelTime += targetLen > 0 ? (*targetEdgeIt)->getMinimumTravelTime(&veh) * clampedTarget / targetLen : 0.0;
+    return {travelTime, dist};
+}
+
+
+std::vector<MSTriggeredRerouter::StopConflict>
+MSTriggeredRerouter::collectStopConflicts(const MSBaseVehicle& ego,
+        const MSEdge* targetEdge, double maxLookback) {
+    std::vector<StopConflict> conflicts;
+    const MSEdge* const bidiEdge = targetEdge->getBidiEdge();
+    MSVehicleControl& c = MSNet::getInstance()->getVehicleControl();
+    for (MSVehicleControl::constVehIt it_veh = c.loadedVehBegin(); it_veh != c.loadedVehEnd(); ++it_veh) {
+        const MSBaseVehicle* veh = dynamic_cast<const MSBaseVehicle*>((*it_veh).second);
+        if (veh == nullptr || veh == &ego || veh->hasArrived() || (!veh->isOnRoad() && !veh->isStopped())) {
+            continue;
+        }
+        const double prio = veh->getFloatParam(toString(SUMO_TAG_STATION_REROUTE) + ".prio", false, DEFAULT_PRIO_STATION, false);
+        const MSEdge* const vehEdge = veh->getEdge();
+        if (veh->isStopped() && (vehEdge == targetEdge || (bidiEdge != nullptr && vehEdge == bidiEdge))) {
+            const MSStop& vStop = veh->getNextStop();
+            SUMOTime remStop = 0;
+            if (MSGlobals::gUseMesoSim) {
+                const MEVehicle* mveh = dynamic_cast<const MEVehicle*>(veh);
+                if (mveh != nullptr && mveh->getEventTime() != SUMOTime_MAX && mveh->getEventTime() >= SIMSTEP) {
+                    remStop = mveh->getEventTime() - SIMSTEP;
+                } else {
+                    remStop = MAX2((SUMOTime)0, vStop.getMinDuration(SIMSTEP));
+                }
+            } else {
+                remStop = MAX2((SUMOTime)0, veh->getStopDuration());
+            }
+            const double clearDist = MAX2(0.0, vehEdge->getLength() - vStop.pars.endPos) + veh->getLength();
+            const double vMax = vehEdge->getVehicleMaxSpeed(veh);
+            const SUMOTime clearTime = vMax > 0 ? TIME2STEPS(clearDist / vMax) : 0;
+            conflicts.push_back({veh, SIMSTEP, SIMSTEP + remStop + clearTime, prio, true,
+                                 vStop.getUntil(), vStop.getArrival(), MAX2((SUMOTime)0, vStop.duration)});
+            continue;
+        }
+        const ConstMSEdgeVector& vehEdges = veh->getRoute().getEdges();
+        for (auto it = veh->getCurrentRouteEdge(); it != vehEdges.end(); ++it) {
+            if (*it != targetEdge && (bidiEdge == nullptr || *it != bidiEdge)) {
+                continue;
+            }
+            const MSEdge* const edge = *it;
+            const double vMax = edge->getVehicleMaxSpeed(veh);
+            const MSStop* vehStop = nullptr;
+            for (const MSStop& s : veh->getStops()) {
+                if (!s.reached && s.edge == it) {
+                    vehStop = &s;
+                    break;
+                }
+            }
+            if (it == veh->getCurrentRouteEdge()) {
+                if (vehStop != nullptr && vehStop->pars.speed <= 0) {
+                    const std::pair<double, double> td = estimateTimeAndDistToEdge(*veh, it, vehStop->pars.endPos);
+                    const SUMOTime enter = SIMSTEP + TIME2STEPS(td.first);
+                    const SUMOTime stopDur = MAX2((SUMOTime)0, vehStop->getMinDuration(enter));
+                    const double clearDist = MAX2(0.0, edge->getLength() - vehStop->pars.endPos) + veh->getLength();
+                    const SUMOTime clearTime = vMax > 0 ? TIME2STEPS(clearDist / vMax) : 0;
+                    conflicts.push_back({veh, enter, enter + stopDur + clearTime, prio, true,
+                                         vehStop->getUntil(), vehStop->getArrival(), MAX2((SUMOTime)0, vehStop->duration)});
+                } else {
+                    const double remDist = MAX2(0.0, edge->getLength() - veh->getPositionOnLane()) + veh->getLength();
+                    const SUMOTime leave = SIMSTEP + (vMax > 0 ? TIME2STEPS(remDist / vMax) : 0);
+                    conflicts.push_back({veh, SIMSTEP, leave, prio, false, -1, -1, 0});
+                }
+                break;
+            }
+            const std::pair<double, double> entryTD = estimateTimeAndDistToEdge(*veh, it, 0.0);
+            if (maxLookback >= 0.0 && entryTD.second > maxLookback) {
+                break;
+            }
+            if (vehStop != nullptr && vehStop->pars.speed <= 0) {
+                const std::pair<double, double> stopTD = estimateTimeAndDistToEdge(*veh, it, vehStop->pars.endPos);
+                const SUMOTime enter = SIMSTEP + TIME2STEPS(stopTD.first);
+                const SUMOTime stopDur = MAX2((SUMOTime)0, vehStop->getMinDuration(enter));
+                const double clearDist = MAX2(0.0, edge->getLength() - vehStop->pars.endPos) + veh->getLength();
+                const SUMOTime clearTime = vMax > 0 ? TIME2STEPS(clearDist / vMax) : 0;
+                conflicts.push_back({veh, enter, enter + stopDur + clearTime, prio, true,
+                                     vehStop->getUntil(), vehStop->getArrival(), MAX2((SUMOTime)0, vehStop->duration)});
+            } else {
+                const SUMOTime enter = SIMSTEP + TIME2STEPS(entryTD.first);
+                const double passDist = edge->getLength() + veh->getLength();
+                const SUMOTime passTime = vMax > 0 ? TIME2STEPS(passDist / vMax) : 0;
+                conflicts.push_back({veh, enter, enter + passTime, prio, false, -1, -1, 0});
+            }
+            break;
+        }
+    }
+    return conflicts;
+}
+
+
+std::pair<SUMOTime, double>
+MSTriggeredRerouter::evaluateStopConflicts(const std::vector<StopConflict>& conflicts,
+        SUMOTime egoEnterFree, const MSStop& egoStop, SUMOTime egoClearTime) {
+    std::vector<StopConflict> sorted = conflicts;
+    std::sort(sorted.begin(), sorted.end(), [](const StopConflict& a, const StopConflict& b) {
+        if (a.enter != b.enter) {
+            return a.enter < b.enter;
+        }
+        return a.veh->getID() < b.veh->getID();
+    });
+
+    const bool egoIsWaypoint = egoStop.pars.speed > 0;
+    const SUMOTime egoUntil = egoStop.getUntil();
+    const SUMOTime egoDur = egoIsWaypoint ? 0 : MAX2((SUMOTime)0, egoStop.duration);
+
+    SUMOTime egoEnter = egoEnterFree;
+    std::vector<bool> precedesEgo(sorted.size(), false);
+    for (int i = 0; i < (int)sorted.size(); ++i) {
+        if (sorted[i].enter <= egoEnterFree) {
+            precedesEgo[i] = true;
+            if (sorted[i].leave > egoEnter) {
+                egoEnter = sorted[i].leave;
+            }
+        }
+    }
+
+    SUMOTime egoDepart = egoEnter + egoDur;
+    if (!egoIsWaypoint && egoUntil >= 0) {
+        egoDepart = MAX2(egoUntil, egoDepart);
+    }
+    const SUMOTime egoLeave = egoDepart + egoClearTime;
+
+    double otherWeightedLoss = 0.0;
+    for (int i = 0; i < (int)sorted.size(); ++i) {
+        if (precedesEgo[i]) {
+            continue;
+        }
+        const StopConflict& c = sorted[i];
+        if (c.enter < egoLeave) {
+            double loss = 0.0;
+            if (c.hasStop) {
+                if (c.stopUntil >= 0) {
+                    const SUMOTime origDepart = MAX2(c.stopUntil, c.enter + c.stopDuration);
+                    const SUMOTime newDepart = MAX2(c.stopUntil, egoLeave + c.stopDuration);
+                    loss = MAX2(loss, STEPS2TIME(newDepart - origDepart));
+                }
+                if (c.stopArrival >= 0) {
+                    loss = MAX2(loss, STEPS2TIME(MAX2(c.stopArrival, egoLeave) - MAX2(c.stopArrival, c.enter)));
+                }
+                if (c.stopUntil < 0 && c.stopArrival < 0) {
+                    loss = STEPS2TIME(egoLeave - c.enter);
+                }
+            } else {
+                loss = STEPS2TIME(egoLeave - c.enter);
+            }
+            if (loss > 0.0) {
+                otherWeightedLoss += c.prio * loss;
+            }
+        }
+    }
+    return {egoEnter, otherWeightedLoss};
+}
+
+
 void
 MSTriggeredRerouter::checkStopSwitch(MSBaseVehicle& ego, const MSTriggeredRerouter::RerouteInterval* def) {
-    myBlockedStoppingPlaces.clear();
 #ifdef DEBUG_REROUTER
     std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID() << "\n";
 #endif
@@ -1169,124 +1445,249 @@ MSTriggeredRerouter::checkStopSwitch(MSBaseVehicle& ego, const MSTriggeredRerout
     if (stop.reached || stop.joinTriggered || (stop.pars.arrival < 0 && stop.pars.until < 0)) {
         return;
     }
-    MSStoppingPlace* cur = nullptr;
+    const StationAlternative* curAlt = nullptr;
     for (MSStoppingPlace* sp : stop.getPlaces()) {
-        for (auto item : def->stopAlternatives) {
-            if (sp == item.first) {
-                cur = sp;
+        for (const StationAlternative& item : def->stationAlternatives) {
+            if (sp == item.stop) {
+                curAlt = &item;
                 break;
             }
         }
-    }
-    if (cur == nullptr) {
-        return;
-    }
-    std::vector<const SUMOVehicle*> stopped = cur->getStoppedVehicles();
-#ifdef DEBUG_REROUTER
-    std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID() << " stopped=" << toString(stopped) << "\n";
-#endif
-    SUMOTime stoppedDuration = -1;
-    if (stopped.empty()) {
-        /// look upstream for vehicles that stop on this lane before ego arrives
-        const MSLane& stopLane = cur->getLane();
-        MSVehicleControl& c = MSNet::getInstance()->getVehicleControl();
-        for (MSVehicleControl::constVehIt it_veh = c.loadedVehBegin(); it_veh != c.loadedVehEnd(); ++it_veh) {
-            const MSBaseVehicle* veh = dynamic_cast<const MSBaseVehicle*>((*it_veh).second);
-            if (veh->isOnRoad() && veh->hasStops()) {
-                const MSStop& vehStop = veh->getNextStop();
-                if (vehStop.pars.lane == stopLane.getID()) {
-                    myBlockedStoppingPlaces.insert(cur);
-                    if (veh->isStopped()) {
-                        // stopped somewhere else on the same lane
-                        stoppedDuration = MAX3((SUMOTime)0, stoppedDuration, veh->getStopDuration());
-                    } else {
-                        std::pair<double, double> timeDist = veh->estimateTimeToNextStop();
-                        SUMOTime timeTo = TIME2STEPS(timeDist.first);
-                        stoppedDuration = MAX3((SUMOTime)0, stoppedDuration, timeTo + vehStop.getMinDuration(SIMSTEP + timeTo));
-                    }
-                }
-            }
-        }
-    } else {
-        stoppedDuration = 0;
-        for (const SUMOVehicle* veh : cur->getStoppedVehicles()) {
-            stoppedDuration = MAX2(stoppedDuration, veh->getStopDuration());
+        if (curAlt != nullptr) {
+            break;
         }
     }
-    if (stoppedDuration < 0) {
+    if (curAlt == nullptr) {
         return;
     }
-    /// @todo: consider time for conflict veh to leave the block
-    const SUMOTime stopFree = SIMSTEP + stoppedDuration;
-    const SUMOTime scheduledArrival = stop.pars.arrival >= 0 ? stop.pars.arrival : stop.pars.until - stop.pars.duration;
-#ifdef DEBUG_REROUTER
-    std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID() << " stopFree=" << stopFree << " scheduledArrival=" << time2string(scheduledArrival) << "\n";
-#endif
-    if (stopFree < scheduledArrival) {
-        // no conflict according to the schedule
-        return;
-    }
-    const SUMOTime estimatedArrival = SIMSTEP + (stop.pars.arrival >= 0
-                                      ? TIME2STEPS(ego.getStopArrivalDelay())
-                                      : TIME2STEPS(ego.getStopDelay()) - stop.pars.duration);
-#ifdef DEBUG_REROUTER
-    std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID() << " stopFree=" << stopFree << " estimatedArrival=" << time2string(estimatedArrival) << "\n";
-#endif
-    if (stopFree < estimatedArrival) {
-        // no conflict when considering current delay
-        return;
-    }
-    const std::vector<double> probs(def->stopAlternatives.size(), 1.);
-    StoppingPlaceParamMap_t scores = {};
-    bool newDestination;
-    ConstMSEdgeVector newRoute;
-    // @todo: consider future conflicts caused by rerouting
-    // @todo: reject alternatives with large detour
-    const MSStoppingPlace* alternative = rerouteStoppingPlace(nullptr, def->stopAlternatives, probs, ego, newDestination, newRoute, scores);
-#ifdef DEBUG_REROUTER
-    std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID() << " alternative=" << Named::getIDSecure(alternative) << "\n";
-#endif
-    if (alternative != nullptr) {
-        // @todo adapt plans of any riders
-        //for (MSTransportable* p : ego.getPersons()) {
-        //    p->rerouteParkingArea(ego.getNextParkingArea(), newParkingArea);
-        //}
+    MSStoppingPlace* const cur = curAlt->stop;
+    const MSEdge* const curEdge = &cur->getLane().getEdge();
 
+    const ConstMSEdgeVector& oldEdges = ego.getRoute().getEdges();
+    const int junctionOffset = (ego.getLane() != nullptr && ego.getLane()->isInternal()) ? 1 : 0;
+    MSRouteIterator itStart = ego.getCurrentRouteEdge() + junctionOffset;
+    if (itStart >= oldEdges.end() || itStart > stop.edge) {
+        return;
+    }
+    const double startPos = junctionOffset == 0 ? MIN2((*itStart)->getLength(), MAX2(0.0, ego.getPositionOnLane())) : 0.0;
+    const bool newDestination = (ego.getStops().size() == 1 && stop.edge == oldEdges.end() - 1);
+    MSRouteIterator itEnd = oldEdges.end() - 1;
+    double endPos = ego.getArrivalPos();
+    if (ego.getStops().size() > 1) {
+        auto secondStopIt = ego.getStops().begin();
+        ++secondStopIt;
+        itEnd = secondStopIt->edge;
+        endPos = secondStopIt->pars.endPos;
+    }
+    endPos = MIN2(MAX2(0.0, endPos), (*itEnd)->getLength());
+
+    SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = ego.getRouterTT();
+    ConstMSEdgeVector origToEdges(itStart, stop.edge + 1);
+    double origToDist = 0.0;
+    const double baseToCurCost = router.recomputeCostsPos(origToEdges, &ego, startPos, stop.pars.endPos, SIMSTEP, &origToDist);
+    double origFromDist = 0.0;
+    double baseFromCurCost = 0.0;
+    if (!newDestination) {
+        ConstMSEdgeVector origFromEdges(stop.edge, itEnd + 1);
+        baseFromCurCost = router.recomputeCostsPos(origFromEdges, &ego, stop.pars.endPos, endPos, SIMSTEP, &origFromDist);
+    }
+    const double origRouteDist = origToDist + origFromDist;
+
+    const std::pair<double, double> egoTD = estimateTimeAndDistToEdge(ego, stop.edge, stop.pars.endPos);
+    const double egoTimeToCur = egoTD.first >= 0.0 ? egoTD.first : baseToCurCost;
+    const SUMOTime egoEnterCurFree = SIMSTEP + TIME2STEPS(egoTimeToCur);
+
+    const bool egoIsWaypoint = stop.pars.speed > 0;
+    const SUMOTime egoUntil = stop.getUntil();
+    const SUMOTime egoArrival = stop.getArrival();
+    const SUMOTime egoDur = egoIsWaypoint ? 0 : MAX2((SUMOTime)0, stop.duration);
+
+    auto computeEgoDelay = [&](SUMOTime enterActual, SUMOTime enterBase) -> double {
+        double delay = 0.0;
+        if (!egoIsWaypoint && egoUntil >= 0) {
+            const SUMOTime depBase = MAX2(egoUntil, enterBase + egoDur);
+            const SUMOTime depAct = MAX2(egoUntil, enterActual + egoDur);
+            delay = MAX2(delay, STEPS2TIME(depAct - depBase));
+        }
+        if (egoArrival >= 0) {
+            delay = MAX2(delay, STEPS2TIME(MAX2(egoArrival, enterActual) - MAX2(egoArrival, enterBase)));
+        }
+        return delay;
+    };
+
+    const double curVMax = curEdge->getVehicleMaxSpeed(&ego);
+    const double curClearDist = MAX2(0.0, curEdge->getLength() - stop.pars.endPos) + ego.getLength();
+    const SUMOTime curClearTime = curVMax > 0 ? TIME2STEPS(curClearDist / curVMax) : 0;
+    const double curLookback = curAlt->hasMaxLookback ? curAlt->maxLookback : -1.0;
+
+    const std::vector<StopConflict> curConflicts = collectStopConflicts(ego, curEdge, curLookback);
+    if (curConflicts.empty()) {
+        return;
+    }
+    const std::pair<SUMOTime, double> curEval = evaluateStopConflicts(curConflicts, egoEnterCurFree, stop, curClearTime);
+    const double curEgoConflictDelay = computeEgoDelay(curEval.first, egoEnterCurFree);
+    const double curOtherWeightedLoss = curEval.second;
+#ifdef DEBUG_REROUTER
+    std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID()
+              << " cur=" << cur->getID()
+              << " egoEnterCurFree=" << time2string(egoEnterCurFree)
+              << " curEgoEnter=" << time2string(curEval.first)
+              << " curDelay=" << curEgoConflictDelay
+              << " curOtherLoss=" << curOtherWeightedLoss << "\n";
+#endif
+    if (curEgoConflictDelay <= 0.0 && curOtherWeightedLoss <= 0.0) {
+        return;
+    }
+
+    const double prioEgo = ego.getFloatParam(toString(SUMO_TAG_STATION_REROUTE) + ".prio", false, DEFAULT_PRIO_STATION, false);
+    const double maxDetour = ego.getFloatParam(toString(SUMO_TAG_STATION_REROUTE) + ".maxDetour", false, DEFAULT_STATION_MAXDETOUR, false);
+    const double brakeGap = ego.getBrakeGap();
+
+    MSStoppingPlace* bestAlt = nullptr;
+    double bestConflictNetSaving = -std::numeric_limits<double>::max();
+    double bestPriority = -std::numeric_limits<double>::max();
+    double bestProximity = std::numeric_limits<double>::max();
+    double bestNetSaving = -std::numeric_limits<double>::max();
+
+    for (const StationAlternative& cand : def->stationAlternatives) {
+        if (cand.group != curAlt->group || cand.stop == cur) {
+            continue;
+        }
+        MSStoppingPlace* const alt = cand.stop;
+        if (!alt->getLane().allowsVehicleClass(ego.getVClass(), ego.getRoutingMode())) {
+            continue;
+        }
+        if (!egoIsWaypoint && ego.getLength() > alt->getParkingLength() + POSITION_EPS) {
+            continue;
+        }
+        const MSEdge* const altEdge = &alt->getLane().getEdge();
+        const double altEndPos = alt->getEndLanePosition();
+
+        ConstMSEdgeVector toAltEdges;
+        router.compute(*itStart, startPos, altEdge, altEndPos, &ego, SIMSTEP, toAltEdges, true);
+        if (toAltEdges.empty()) {
+            continue;
+        }
+        double toAltDist = 0.0;
+        const double baseToAltCost = router.recomputeCostsPos(toAltEdges, &ego, startPos, altEndPos, SIMSTEP, &toAltDist);
+        if ((!egoIsWaypoint && toAltDist < brakeGap) || (egoIsWaypoint && toAltDist < 0.0)) {
+            continue;
+        }
+
+        double fromAltDist = 0.0;
+        double baseFromAltCost = 0.0;
+        if (!newDestination) {
+            ConstMSEdgeVector fromAltEdges;
+            router.compute(altEdge, altEndPos, *itEnd, endPos, &ego, SIMSTEP, fromAltEdges, true);
+            if (fromAltEdges.empty()) {
+                continue;
+            }
+            baseFromAltCost = router.recomputeCostsPos(fromAltEdges, &ego, altEndPos, endPos, SIMSTEP, &fromAltDist);
+        }
+
+        const double altRouteDist = toAltDist + fromAltDist;
+        const double detourDist = altRouteDist - origRouteDist;
+        if (maxDetour >= 0.0 && detourDist > maxDetour) {
+            continue;
+        }
+
+        const double deltaToTime = baseToAltCost - baseToCurCost;
+        const double deltaFromTime = baseFromAltCost - baseFromCurCost;
+        const SUMOTime egoEnterAltFree = SIMSTEP + TIME2STEPS(MAX2(0.0, egoTimeToCur + deltaToTime));
+
+        const double altVMax = altEdge->getVehicleMaxSpeed(&ego);
+        const double altClearDist = MAX2(0.0, altEdge->getLength() - altEndPos) + ego.getLength();
+        const SUMOTime altClearTime = altVMax > 0 ? TIME2STEPS(altClearDist / altVMax) : 0;
+        const double altLookback = cand.hasMaxLookback ? cand.maxLookback : curLookback;
+
+        const std::vector<StopConflict> altConflicts = collectStopConflicts(ego, altEdge, altLookback);
+        const std::pair<SUMOTime, double> altEval = evaluateStopConflicts(altConflicts, egoEnterAltFree, stop, altClearTime);
+        const double altEgoConflictDelay = computeEgoDelay(altEval.first, egoEnterAltFree);
+        const double altOtherWeightedLoss = altEval.second;
+
+        const double approachDetourLoss = MAX2(0.0, computeEgoDelay(egoEnterAltFree, egoEnterCurFree));
+        const double detourLoss = approachDetourLoss + MAX2(0.0, deltaFromTime);
+        const double conflictNetSaving = prioEgo * (curEgoConflictDelay - altEgoConflictDelay)
+                                         + (curOtherWeightedLoss - altOtherWeightedLoss);
+        const double netSaving = conflictNetSaving - prioEgo * detourLoss;
+        const double reqMinSaving = cand.hasMinSaving ? cand.minSaving : (curAlt->hasMinSaving ? curAlt->minSaving : DEFAULT_STATION_MINSAVING);
+#ifdef DEBUG_REROUTER
+        std::cout << "  cand=" << alt->getID()
+                  << " altDelay=" << altEgoConflictDelay
+                  << " altOtherLoss=" << altOtherWeightedLoss
+                  << " detourDist=" << detourDist
+                  << " detourLoss=" << detourLoss
+                  << " conflictNetSaving=" << conflictNetSaving
+                  << " netSaving=" << netSaving
+                  << " reqMinSaving=" << reqMinSaving << "\n";
+#endif
+        if (netSaving <= 0.0 || netSaving + NUMERICAL_EPS < reqMinSaving) {
+            continue;
+        }
+
+        const double proximityCost = cur->getCenterPos().distanceTo2D(alt->getCenterPos()) + MAX2(0.0, detourDist);
+        bool isBetter = false;
+        if (bestAlt == nullptr) {
+            isBetter = true;
+        } else if (fabs(conflictNetSaving - bestConflictNetSaving) > 1e-3) {
+            isBetter = conflictNetSaving > bestConflictNetSaving;
+        } else if (fabs(cand.priority - bestPriority) > 1e-6) {
+            isBetter = cand.priority > bestPriority;
+        } else if (fabs(proximityCost - bestProximity) > 1e-3) {
+            isBetter = proximityCost < bestProximity;
+        } else if (fabs(netSaving - bestNetSaving) > 1e-3) {
+            isBetter = netSaving > bestNetSaving;
+        } else {
+            isBetter = alt->getID() < bestAlt->getID();
+        }
+        if (isBetter) {
+            bestAlt = alt;
+            bestConflictNetSaving = conflictNetSaving;
+            bestPriority = cand.priority;
+            bestProximity = proximityCost;
+            bestNetSaving = netSaving;
+        }
+    }
+
+#ifdef DEBUG_REROUTER
+    std::cout << SIMTIME << " " << getID() << " ego=" << ego.getID() << " alternative=" << Named::getIDSecure(bestAlt) << "\n";
+#endif
+    if (bestAlt != nullptr) {
         if (newDestination && ego.getParameter().arrivalPosProcedure != ArrivalPosDefinition::DEFAULT) {
             // update arrival parameters
             SUMOVehicleParameter* newParameter = new SUMOVehicleParameter();
             *newParameter = ego.getParameter();
             newParameter->arrivalPosProcedure = ArrivalPosDefinition::GIVEN;
-            newParameter->arrivalPos = alternative->getEndLanePosition();
+            newParameter->arrivalPos = bestAlt->getEndLanePosition();
             ego.replaceParameter(newParameter);
         }
 
         SUMOVehicleParameter::Stop newStop = stop.pars;
-        newStop.lane = alternative->getLane().getID();
-        newStop.startPos = alternative->getBeginLanePosition();
-        newStop.endPos = alternative->getEndLanePosition();
-        switch (alternative->getElement()) {
+        newStop.lane = bestAlt->getLane().getID();
+        newStop.startPos = bestAlt->getBeginLanePosition();
+        newStop.endPos = bestAlt->getEndLanePosition();
+        switch (bestAlt->getElement()) {
             case SUMO_TAG_PARKING_AREA:
-                newStop.parkingarea = alternative->getID();
+                newStop.parkingarea = bestAlt->getID();
                 break;
             case SUMO_TAG_CONTAINER_STOP:
-                newStop.containerstop = alternative->getID();
+                newStop.containerstop = bestAlt->getID();
                 break;
             case SUMO_TAG_CHARGING_STATION:
-                newStop.chargingStation = alternative->getID();
+                newStop.chargingStation = bestAlt->getID();
                 break;
             case SUMO_TAG_OVERHEAD_WIRE_SEGMENT:
-                newStop.overheadWireSegment = alternative->getID();
+                newStop.overheadWireSegment = bestAlt->getID();
                 break;
             case SUMO_TAG_BUS_STOP:
             case SUMO_TAG_TRAIN_STOP:
             default:
-                newStop.busstop = alternative->getID();
+                newStop.busstop = bestAlt->getID();
         }
         std::string errorMsg;
         if (!ego.replaceStop(0, newStop, getID() + ":" + toString(SUMO_TAG_STATION_REROUTE), false, errorMsg)) {
             WRITE_WARNING("Vehicle '" + ego.getID() + "' at rerouter '" + getID()
-                          + "' could not perform stationReroute to '" + alternative->getID()
+                          + "' could not perform stationReroute to '" + bestAlt->getID()
                           + "' reason=" + errorMsg + ", time=" + time2string(MSNet::getInstance()->getCurrentTimeStep()) + ".");
         }
     }

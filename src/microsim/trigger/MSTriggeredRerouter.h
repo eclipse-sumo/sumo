@@ -105,6 +105,27 @@ public:
     };
 
     /**
+     * @struct StationAlternative
+     * Groups data for a stationReroute candidate stopping place
+     */
+    struct StationAlternative {
+        /// @brief The candidate stopping place
+        MSStoppingPlace* stop = nullptr;
+        /// @brief Minimum weighted time saving (s) required to switch
+        double minSaving = 60.0;
+        /// @brief Whether minSaving was explicitly set
+        bool hasMinSaving = false;
+        /// @brief Optional track preference priority (higher is preferred)
+        double priority = 0.0;
+        /// @brief Maximum lookback distance (m) for conflicting trains (< 0 means unlimited)
+        double maxLookback = -1.0;
+        /// @brief Whether maxLookback was explicitly set
+        bool hasMaxLookback = false;
+        /// @brief Station group identifier (empty for explicit id list, or station name)
+        std::string group;
+    };
+
+    /**
      * @struct RerouteInterval
      * Describes the rerouting definitions valid for an interval
      */
@@ -139,7 +160,7 @@ public:
 
         /// @name stationReroute
         ///@{
-        std::vector<MSStoppingPlaceRerouter::StoppingPlaceVisible> stopAlternatives;
+        std::vector<StationAlternative> stationAlternatives;
         //}
 
         Prohibitions getClosed() const {
@@ -357,6 +378,30 @@ protected:
 
     static bool affected(const std::set<SUMOTrafficObject::NumericalID>& edgeIndices, const MSEdgeVector& closed);
 
+    /// @brief Occupancy window of another train on a stop edge or its bidi edge
+    struct StopConflict {
+        const MSBaseVehicle* veh = nullptr;
+        SUMOTime enter = 0;
+        SUMOTime leave = 0;
+        double prio = 1.0;
+        bool hasStop = false;
+        SUMOTime stopUntil = -1;
+        SUMOTime stopArrival = -1;
+        SUMOTime stopDuration = 0;
+    };
+
+    /// @brief Estimate travel time (s) and distance (m) along veh's route to targetEdgeIt at targetPos
+    static std::pair<double, double> estimateTimeAndDistToEdge(const MSBaseVehicle& veh,
+            MSRouteIterator targetEdgeIt, double targetPos);
+
+    /// @brief Collect occupancy windows of other trains using targetEdge or its bidi edge within maxLookback
+    static std::vector<StopConflict> collectStopConflicts(const MSBaseVehicle& ego,
+            const MSEdge* targetEdge, double maxLookback);
+
+    /// @brief Compute ego arrival time and total weighted loss inflicted on other trains at a stop
+    static std::pair<SUMOTime, double> evaluateStopConflicts(const std::vector<StopConflict>& conflicts,
+            SUMOTime egoEnterFree, const MSStop& egoStop, SUMOTime egoClearTime);
+
 protected:
     /// @brief edges where vehicles are notified
     const MSEdgeVector myEdges;
@@ -393,8 +438,6 @@ protected:
 
     /// @brief whether closed edges with known duration are loaded
     bool myHaveClosingUntil;
-
-    std::set<const MSStoppingPlace*> myBlockedStoppingPlaces;
 
     /// @brief special destination values
     static MSEdge mySpecialDest_keepDestination;

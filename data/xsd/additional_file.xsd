@@ -122,8 +122,11 @@
                         </xsd:element>
                         <xsd:element name="stationReroute">
                             <xsd:complexType>
-                                <xsd:attribute name="id" type="xsd:string" use="required"/>
+                                <xsd:attribute name="id" type="xsd:string" use="optional"/>
+                                <xsd:attribute name="name" type="xsd:string" use="optional"/>
                                 <xsd:attribute name="minSaving" type="nonNegativeFloatType" use="optional"/>
+                                <xsd:attribute name="priority" type="floatType" use="optional"/>
+                                <xsd:attribute name="distance" type="nonNegativeFloatType" use="optional"/>
                             </xsd:complexType>
                         </xsd:element>
                     </xsd:choice>
@@ -408,8 +411,11 @@
                         </xsd:element>
                         <xsd:element name="stationReroute">
                             <xsd:complexType>
-                                <xsd:attribute name="id" type="xsd:string" use="required"/>
+                                <xsd:attribute name="id" type="xsd:string" use="optional"/>
+                                <xsd:attribute name="name" type="xsd:string" use="optional"/>
                                 <xsd:attribute name="minSaving" type="nonNegativeFloatType" use="optional"/>
+                                <xsd:attribute name="priority" type="floatType" use="optional"/>
+                                <xsd:attribute name="distance" type="nonNegativeFloatType" use="optional"/>
                             </xsd:complexType>
                         </xsd:element>
                     </xsd:choice>
