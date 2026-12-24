@@ -1,6 +1,9 @@
 # tests for mapping vehicles outside the road network
 keepRoute2
 
+# keep a vehicle on the road when its position overlaps the opposite lane (#2835)
+opposite_lane_overlap
+
 # move a parked vehicle
 keepRoute2_parking
 

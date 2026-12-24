@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.org/sumo
+# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
 # Copyright (C) 2010-2026 German Aerospace Center (DLR) and others.
 # This program and the accompanying materials are made available under the
 # terms of the Eclipse Public License 2.0 which is available at
@@ -24,14 +24,39 @@ import tempfile
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime
 import sumolib
 
 XSI_LOCATION = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
 MAX_SCHEMA_ERRORS = 5
 
 
+def parseOperatingPeriods(infiles, includeUndated=False):
+    """yield operating periods with their start and end dates resolved"""
+    timeTable = {}
+    for infile in infiles:
+        for ttp in sumolib.xml.parse(infile, 'timetablePeriod', ignoreXmlns=True):
+            timeTable[ttp.id] = (datetime.strptime(ttp.startDate[:10], "%Y-%m-%d") if ttp.startDate else None,
+                                 datetime.strptime(ttp.endDate[:10], "%Y-%m-%d") if ttp.endDate else None)
+    for infile in infiles:
+        for op in sumolib.xml.parse(infile, 'operatingPeriod', ignoreXmlns=True):
+            ttp = timeTable.get(op.timetablePeriodRef)
+            op.startDate = (datetime.strptime(op.startDate[:10], "%Y-%m-%d") if op.startDate
+                            else (ttp[0] if ttp else None))
+            op.endDate = (datetime.strptime(op.endDate[:10], "%Y-%m-%d") if op.endDate
+                          else (ttp[1] if ttp and ttp[1] else op.startDate))
+            op.origin = ttp[0] if ttp and ttp[0] else op.startDate
+            if op.startDate is not None or includeUndated:
+                yield op
+
+
 def localName(tag):
     return tag.split('}')[-1]
+
+
+def comment(text):
+    """returns text that can safely be put into an XML comment"""
+    return re.sub(r"-(?=-)", "- ", str(text)).rstrip("-")
 
 
 def checkInput(infiles, required):
@@ -74,7 +99,16 @@ def _scan(f, infile, required, found):
     return None
 
 
-def addValidationOptions(op):
+def addCommonOptions(op):
+    # added after combining parsers because positional arguments cannot be merged by conflict_handler="resolve"
+    op.add_argument("infile", nargs="+", category="input", type=op.file_list,
+                    help="define the input data file (mandatory)")
+    op.add_argument("-w", "--waypoints", action="store_true", dest="waypoints", default=False,
+                    help="write trainStops for block posts and other control points that can be used as "
+                    "waypoints by the timetable import (infrastructure) and write waypoints in addition to "
+                    "stops (timetable)")
+    op.add_argument("-v", "--verbose", action="store_true", dest="verbose", default=False,
+                    help="tell me what you are doing")
     op.add_argument("--schema", category="input", dest="schema", metavar="FILE",
                     help="validate the input against this XML schema instead of the one the input file refers to "
                     "in xsi:schemaLocation")
