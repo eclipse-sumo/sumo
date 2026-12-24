@@ -1654,6 +1654,7 @@ StringBijection<LaneChangeAction>::Entry SUMOXMLDefinitions::laneChangeActionVal
     { "strategic",   LCA_STRATEGIC },
     { "cooperative", LCA_COOPERATIVE },
     { "speedGain",   LCA_SPEEDGAIN },
+    { "dedicated",   LCA_DEDICATED },
     { "keepRight",   LCA_KEEPRIGHT },
     { "sublane",     LCA_SUBLANE },
     { "traci",       LCA_TRACI },

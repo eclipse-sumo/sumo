@@ -116,7 +116,7 @@ MSLCM_DK2008::wantsChangeToRight(MSAbstractLaneChangeModel::MSLCMessager& msgPas
     }
 
     // keep information about being a leader/follower
-    int ret = (myOwnState & 0xffff0000);
+    int ret = (myOwnState & 0xffff0000 & ~LCA_DEDICATED);
 
     if (leader.first != 0
             &&
@@ -322,7 +322,7 @@ MSLCM_DK2008::wantsChangeToLeft(MSAbstractLaneChangeModel::MSLCMessager& msgPass
         }
     }
     // keep information about being a leader/follower
-    int ret = (myOwnState & 0xffff0000);
+    int ret = (myOwnState & 0xffff0000 & ~LCA_DEDICATED);
 
     // ?!!!
     if (leader.first != 0

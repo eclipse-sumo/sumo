@@ -1,0 +1,10 @@
+LC2013 open 1 2(dedicated)
+LC2013 blocked 1 0(keepRight)
+LC2013 two_lanes 0 1(dedicated) 2(dedicated)
+LC2013 blocked_second 0
+LC2013 slower_dedicated 0 1(speedGain)
+SL2015 open 1 2(dedicated)
+SL2015 blocked 1 0(keepRight)
+SL2015 two_lanes 0 1(dedicated) 2(dedicated)
+SL2015 blocked_second 0
+SL2015 slower_dedicated 0 1(speedGain)
