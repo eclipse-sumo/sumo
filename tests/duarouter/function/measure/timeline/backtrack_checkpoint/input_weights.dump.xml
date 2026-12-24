@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<meandata>
+    <interval begin="0" end="25">
+        <edge id="D" traveltime="1" />
+        <edge id="K" traveltime="10" />
+        <edge id="L" traveltime="10" />
+        <edge id="M" traveltime="5" />
+        <edge id="O" traveltime="5" />
+        <edge id="P" traveltime="2" />
+        <edge id="Q" traveltime="25" />
+        <edge id="R" traveltime="25" />
+        <edge id="S" traveltime="40" />
+        <edge id="U" traveltime="2" />
+        <edge id="V" traveltime="20" />
+        <edge id="X" traveltime="10" />
+        <edge id="Y" traveltime="2" />
+    </interval>
+    <interval begin="25" end="30">
+        <edge id="D" traveltime="1" />
+        <edge id="K" traveltime="10" />
+        <edge id="L" traveltime="10" />
+        <edge id="M" traveltime="5" />
+        <edge id="O" traveltime="5" />
+        <edge id="P" traveltime="2" />
+        <edge id="Q" traveltime="25" />
+        <edge id="R" traveltime="25" />
+        <edge id="S" traveltime="2" />
+        <edge id="U" traveltime="2" />
+        <edge id="V" traveltime="20" />
+        <edge id="X" traveltime="10" />
+        <edge id="Y" traveltime="2" />
+    </interval>
+    <interval begin="30" end="34">
+        <edge id="D" traveltime="1" />
+        <edge id="K" traveltime="10" />
+        <edge id="L" traveltime="10" />
+        <edge id="M" traveltime="5" />
+        <edge id="O" traveltime="5" />
+        <edge id="P" traveltime="2" />
+        <edge id="Q" traveltime="25" />
+        <edge id="R" traveltime="25" />
+        <edge id="S" traveltime="40" />
+        <edge id="U" traveltime="2" />
+        <edge id="V" traveltime="20" />
+        <edge id="X" traveltime="10" />
+        <edge id="Y" traveltime="2" />
+    </interval>
+    <interval begin="34" end="40">
+        <edge id="D" traveltime="1" />
+        <edge id="K" traveltime="10" />
+        <edge id="L" traveltime="10" />
+        <edge id="M" traveltime="5" />
+        <edge id="O" traveltime="5" />
+        <edge id="P" traveltime="25" />
+        <edge id="Q" traveltime="2" />
+        <edge id="R" traveltime="25" />
+        <edge id="S" traveltime="40" />
+        <edge id="U" traveltime="2" />
+        <edge id="V" traveltime="20" />
+        <edge id="X" traveltime="10" />
+        <edge id="Y" traveltime="2" />
+    </interval>
+    <interval begin="40" end="44">
+        <edge id="D" traveltime="1" />
+        <edge id="K" traveltime="10" />
+        <edge id="L" traveltime="10" />
+        <edge id="M" traveltime="5" />
+        <edge id="O" traveltime="5" />
+        <edge id="P" traveltime="25" />
+        <edge id="Q" traveltime="25" />
+        <edge id="R" traveltime="2" />
+        <edge id="S" traveltime="40" />
+        <edge id="U" traveltime="2" />
+        <edge id="V" traveltime="20" />
+        <edge id="X" traveltime="10" />
+        <edge id="Y" traveltime="2" />
+    </interval>
+    <interval begin="44" end="1000">
+        <edge id="D" traveltime="1" />
+        <edge id="K" traveltime="10" />
+        <edge id="L" traveltime="10" />
+        <edge id="M" traveltime="5" />
+        <edge id="O" traveltime="5" />
+        <edge id="P" traveltime="25" />
+        <edge id="Q" traveltime="25" />
+        <edge id="R" traveltime="2" />
+        <edge id="S" traveltime="40" />
+        <edge id="U" traveltime="20" />
+        <edge id="V" traveltime="2" />
+        <edge id="X" traveltime="10" />
+        <edge id="Y" traveltime="2" />
+    </interval>
+</meandata>

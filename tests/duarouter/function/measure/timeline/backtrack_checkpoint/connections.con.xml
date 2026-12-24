@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+    <connection from="O" to="M" />
+    <connection from="M" to="K" />
+    <connection from="M" to="S" />
+    <connection from="K" to="L" />
+    <connection from="K" to="P" />
+    <connection from="K" to="Q" />
+    <connection from="K" to="R" />
+    <connection from="X" to="Y" />
+    <connection from="P" to="Y" />
+    <connection from="Q" to="Y" />
+    <connection from="R" to="Y" />
+    <connection from="Y" to="U" />
+    <connection from="Y" to="V" />
+    <connection from="U" to="D" />
+    <connection from="V" to="D" />
+    <connection from="S" to="D" />
+</connections>
