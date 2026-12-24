@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T23:30:35.466786+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <railway>
+        <railway.geometry.straighten value="true"/>
+    </railway>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,86.60" origBoundary="0.00,0.00,100.00,86.60" projParameter="!"/>
+
+    <edge id=":t0_0" function="internal">
+        <lane id=":t0_0_0" index="0" allow="rail" speed="4.29" length="3.78" shape="1.39,2.40 0.95,1.35 1.04,0.60 1.65,0.15 2.77,0.00"/>
+    </edge>
+    <edge id=":t1_0" function="internal">
+        <lane id=":t1_0_0" index="0" allow="rail" speed="4.29" length="3.78" shape="97.23,0.00 98.35,0.15 98.96,0.60 99.05,1.35 98.61,2.40"/>
+    </edge>
+    <edge id=":t2_0" function="internal">
+        <lane id=":t2_0_0" index="0" allow="rail" speed="4.29" length="3.78" shape="51.39,84.20 50.69,85.10 50.00,85.40 49.31,85.10 48.61,84.20"/>
+    </edge>
+
+    <edge id="te0" from="t0" to="t1" priority="-1" spreadType="center">
+        <lane id="te0_0" index="0" allow="rail" speed="13.89" length="94.46" shape="2.77,0.00 97.23,0.00"/>
+    </edge>
+    <edge id="te1" from="t1" to="t2" priority="-1" spreadType="center">
+        <lane id="te1_0" index="0" allow="rail" speed="13.89" length="94.46" shape="98.61,2.40 51.39,84.20"/>
+    </edge>
+    <edge id="te2" from="t2" to="t0" priority="-1" spreadType="center">
+        <lane id="te2_0" index="0" allow="rail" speed="13.89" length="94.46" shape="48.61,84.20 1.39,2.40"/>
+    </edge>
+
+    <junction id="t0" type="priority" x="0.00" y="0.00" incLanes="te2_0" intLanes=":t0_0_0" shape="0.00,3.20 2.77,1.60 2.77,-1.60 0.00,-1.07 -0.69,-0.40 -0.92,0.53 -0.69,1.73">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="t1" type="priority" x="100.00" y="0.00" incLanes="te0_0" intLanes=":t1_0_0" shape="97.23,-1.60 97.23,1.60 100.00,3.20 100.92,0.53 100.69,-0.40 100.00,-1.07 98.85,-1.47">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="t2" type="priority" x="50.00" y="86.60" incLanes="te1_0" intLanes=":t2_0_0" shape="52.77,85.00 50.00,83.40 47.23,85.00 49.08,87.13 50.00,87.40 50.92,87.13 51.85,86.33">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="te0" to="te1" fromLane="0" toLane="0" via=":t1_0_0" dir="l" state="M"/>
+    <connection from="te1" to="te2" fromLane="0" toLane="0" via=":t2_0_0" dir="l" state="M"/>
+    <connection from="te2" to="te0" fromLane="0" toLane="0" via=":t0_0_0" dir="l" state="M"/>
+
+    <connection from=":t0_0" to="te0" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":t1_0" to="te1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":t2_0" to="te2" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>

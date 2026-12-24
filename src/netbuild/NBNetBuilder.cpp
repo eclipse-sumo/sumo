@@ -207,7 +207,7 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     }
     if (oc.exists("railway.geometry.straighten") && oc.getBool("railway.geometry.straighten")) {
         NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false); // recompute after new edges were added
-        NBRailwayGeometryHelper::straigthenCorrdidor(myEdgeCont, oc.getFloat("geometry.max-angle"));
+        NBRailwayGeometryHelper::straightenCorridor(myEdgeCont, oc.getFloat("geometry.max-angle"));
     }
 
 
