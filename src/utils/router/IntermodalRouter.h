@@ -344,6 +344,9 @@ private:
 
     bool loopedLineTransfer(const _IntermodalEdge* prev, const _IntermodalEdge* cur, double prevTime, double time) {
         assert(prev != nullptr);
+        if (prev->getPTPattern() != cur->getPTPattern()) {
+            return true;
+        }
         if (myIntermodalNet->isLooped(cur->getLine())) {
             // check if the last two edges are served by different vehicles
             std::string intended1;

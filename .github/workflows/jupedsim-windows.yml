@@ -15,6 +15,7 @@ on:
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: windows-latest
     strategy:
       # Allow all other matrix-jobs to continue running, even if one of the jobs fails
@@ -69,19 +70,16 @@ jobs:
         save: ${{ github.ref == 'refs/heads/main' }}
 
     - name: Building jupedsim C API
+      # C-API got removed for JuPedSim 2.0
+      if: matrix.jps_version == 'rls-1.4'
       run: |
         python -m pip install -r jupedsim/requirements.txt
         cmake -B jupedsim-build-${{ matrix.build_config }} -DCMAKE_INSTALL_PREFIX=jupedsim-install-${{ matrix.build_config }} jupedsim
         cmake --build jupedsim-build-${{ matrix.build_config }} -j4 --config ${{ matrix.build_config }}
         cmake --install jupedsim-build-${{ matrix.build_config }} --config ${{ matrix.build_config }}
 
-    - name: Building jupedsim Python module
-      run: |
-        cd jupedsim
-        python -m pip install -r requirements.txt
-        python -m pip install .
-
     - name: Uploading artifacts
+      if: matrix.jps_version == 'rls-1.4'
       uses: actions/upload-artifact@v7
       with:
         name: jupedsim-${{ matrix.jps_version }}-${{ matrix.build_config }}
