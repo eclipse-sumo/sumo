@@ -21,3 +21,6 @@ plain_roundtrip
 
 # explicit scalar grade on edges
 edge_grade
+
+# Round-trip networks written without internal links
+no_internal_lane_attributes

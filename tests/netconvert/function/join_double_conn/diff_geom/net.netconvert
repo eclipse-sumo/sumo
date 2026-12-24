@@ -63,16 +63,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="ry"/>
     </tlLogic>
 
-    <junction id="1" type="priority" x="500.00" y="50.00" incLanes="91to1_0" intLanes="" shape="517.25,51.73 517.57,48.54 517.57,48.24 517.25,45.06 513.27,45.51 510.32,45.93 507.89,46.28 505.47,46.56 502.51,46.74 498.50,46.80 498.50,50.00 502.51,50.06 505.47,50.24 507.89,50.51 510.32,50.86 513.27,51.27">
+    <junction id="1" type="priority" x="500.00" y="50.00" incLanes="91to1_0" shape="517.25,51.73 517.57,48.54 517.57,48.24 517.25,45.06 513.27,45.51 510.32,45.93 507.89,46.28 505.47,46.56 502.51,46.74 498.50,46.80 498.50,50.00 502.51,50.06 505.47,50.24 507.89,50.51 510.32,50.86 513.27,51.27">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="2" type="traffic_light" x="1500.00" y="50.00" incLanes="1to22_0 1to21_0" intLanes="" shape="1501.66,50.00 1501.66,46.80 1497.62,46.74 1494.64,46.56 1492.19,46.28 1489.74,45.93 1486.77,45.52 1482.75,45.06 1482.43,48.24 1482.43,48.54 1482.75,51.73 1486.77,51.27 1489.74,50.86 1492.19,50.51 1494.64,50.24 1497.62,50.06">
+    <junction id="2" type="traffic_light" x="1500.00" y="50.00" incLanes="1to22_0 1to21_0" shape="1501.66,50.00 1501.66,46.80 1497.62,46.74 1494.64,46.56 1492.19,46.28 1489.74,45.93 1486.77,45.52 1482.75,45.06 1482.43,48.24 1482.43,48.54 1482.75,51.73 1486.77,51.27 1489.74,50.86 1492.19,50.51 1494.64,50.24 1497.62,50.06">
         <request index="0" response="00" foes="10"/>
         <request index="1" response="01" foes="01"/>
     </junction>
-    <junction id="3" type="dead_end" x="1800.00" y="50.00" incLanes="out_0" intLanes="" shape="1800.00,46.80 1800.00,50.00"/>
-    <junction id="91" type="dead_end" x="0.00" y="50.00" incLanes="" intLanes="" shape="0.00,50.00 0.00,46.80"/>
+    <junction id="3" type="dead_end" x="1800.00" y="50.00" incLanes="out_0" shape="1800.00,46.80 1800.00,50.00"/>
+    <junction id="91" type="dead_end" x="0.00" y="50.00" incLanes="" shape="0.00,50.00 0.00,46.80"/>
 
     <connection from="1to21" to="out" fromLane="0" toLane="0" tl="2" linkIndex="1" dir="s" state="o"/>
     <connection from="1to22" to="out" fromLane="0" toLane="0" tl="2" linkIndex="0" dir="s" state="O"/>

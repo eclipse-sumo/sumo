@@ -1,0 +1,2 @@
+Networks without internal links omit empty intLanes in both writers
+Readers accept networks written without internal links

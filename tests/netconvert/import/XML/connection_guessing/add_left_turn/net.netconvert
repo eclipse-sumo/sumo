@@ -56,15 +56,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="middle_2" index="2" speed="13.89" length="100.00" shape="104.00,-1.60 196.00,-1.60"/>
     </edge>
 
-    <junction id="C" type="priority" x="200.00" y="0.00" incLanes="middle_0 middle_1 middle_2" intLanes="" shape="200.00,4.00 203.20,4.00 203.64,1.78 204.20,1.00 204.98,0.44 205.98,0.11 207.20,0.00 207.20,-6.40 204.75,-6.64 203.00,-7.23 200.20,-8.77 198.45,-9.36 196.00,-9.60 196.00,0.00 198.22,0.44 199.00,1.00 199.56,1.78 199.89,2.78">
+    <junction id="C" type="priority" x="200.00" y="0.00" incLanes="middle_0 middle_1 middle_2" shape="200.00,4.00 203.20,4.00 203.64,1.78 204.20,1.00 204.98,0.44 205.98,0.11 207.20,0.00 207.20,-6.40 204.75,-6.64 203.00,-7.23 200.20,-8.77 198.45,-9.36 196.00,-9.60 196.00,0.00 198.22,0.44 199.00,1.00 199.56,1.78 199.89,2.78">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="E" type="dead_end" x="300.00" y="0.00" incLanes="end_0 end_1" intLanes="" shape="300.00,-6.40 300.00,0.00"/>
-    <junction id="W" type="unregulated" x="100.00" y="0.00" incLanes="beg_0 beg_1" intLanes="" shape="104.00,0.00 104.00,-9.60 100.97,-8.77 99.03,-7.23 97.79,-6.64 96.00,-6.40 96.00,0.00"/>
-    <junction id="gneJ0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
-    <junction id="gneJ2" type="dead_end" x="200.00" y="100.00" incLanes="gneE0_0" intLanes="" shape="203.20,100.00 200.00,100.00"/>
+    <junction id="E" type="dead_end" x="300.00" y="0.00" incLanes="end_0 end_1" shape="300.00,-6.40 300.00,0.00"/>
+    <junction id="W" type="unregulated" x="100.00" y="0.00" incLanes="beg_0 beg_1" shape="104.00,0.00 104.00,-9.60 100.97,-8.77 99.03,-7.23 97.79,-6.64 96.00,-6.40 96.00,0.00"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="0.00" incLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="gneJ2" type="dead_end" x="200.00" y="100.00" incLanes="gneE0_0" shape="203.20,100.00 200.00,100.00"/>
 
     <connection from="beg" to="middle" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="beg" to="middle" fromLane="1" toLane="1" dir="s" state="M"/>

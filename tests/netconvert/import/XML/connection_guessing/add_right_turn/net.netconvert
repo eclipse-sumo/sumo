@@ -56,15 +56,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="middle_2" index="2" speed="13.89" length="100.00" shape="104.00,98.40 192.80,98.40"/>
     </edge>
 
-    <junction id="C" type="priority" x="200.00" y="100.00" incLanes="middle_0 middle_1 middle_2" intLanes="" shape="204.00,100.00 204.00,93.60 201.78,92.80 201.00,91.80 200.44,90.40 200.11,88.60 200.00,86.40 196.80,86.40 196.36,88.62 195.80,89.40 195.02,89.96 194.02,90.29 192.80,90.40 192.80,100.00">
+    <junction id="C" type="priority" x="200.00" y="100.00" incLanes="middle_0 middle_1 middle_2" shape="204.00,100.00 204.00,93.60 201.78,92.80 201.00,91.80 200.44,90.40 200.11,88.60 200.00,86.40 196.80,86.40 196.36,88.62 195.80,89.40 195.02,89.96 194.02,90.29 192.80,90.40 192.80,100.00">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="E" type="dead_end" x="300.00" y="100.00" incLanes="end_0 end_1" intLanes="" shape="300.00,93.60 300.00,100.00"/>
-    <junction id="W" type="unregulated" x="100.00" y="100.00" incLanes="beg_0 beg_1" intLanes="" shape="104.00,100.00 104.00,90.40 100.97,91.23 99.03,92.77 97.79,93.36 96.00,93.60 96.00,100.00"/>
-    <junction id="gneJ0" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,93.60"/>
-    <junction id="gneJ2" type="dead_end" x="200.00" y="0.00" incLanes="gneE0_0" intLanes="" shape="196.80,0.00 200.00,0.00"/>
+    <junction id="E" type="dead_end" x="300.00" y="100.00" incLanes="end_0 end_1" shape="300.00,93.60 300.00,100.00"/>
+    <junction id="W" type="unregulated" x="100.00" y="100.00" incLanes="beg_0 beg_1" shape="104.00,100.00 104.00,90.40 100.97,91.23 99.03,92.77 97.79,93.36 96.00,93.60 96.00,100.00"/>
+    <junction id="gneJ0" type="dead_end" x="0.00" y="100.00" incLanes="" shape="0.00,100.00 0.00,93.60"/>
+    <junction id="gneJ2" type="dead_end" x="200.00" y="0.00" incLanes="gneE0_0" shape="196.80,0.00 200.00,0.00"/>
 
     <connection from="beg" to="middle" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="beg" to="middle" fromLane="0" toLane="1" dir="s" state="M"/>
