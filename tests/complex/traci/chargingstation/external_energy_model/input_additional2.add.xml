@@ -1,0 +1,5 @@
+<additional>
+    <parkingArea id="parking" lane="WC_0" startPos="25" endPos="45" roadsideCapacity="1"/>
+    <chargingStation id="charger" lane="WC_0" startPos="25" endPos="45" parkingArea="parking"
+                     power="36000" efficiency="1"/>
+</additional>
