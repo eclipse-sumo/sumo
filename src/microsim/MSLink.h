@@ -254,7 +254,8 @@ public:
            MSTrafficLightLogic* logic,
            int tlLinkIdx,
            bool indirect,
-           SVCPermissions connectionPermissions);
+           SVCPermissions permissions,
+           bool hasCustomConnectionPermissions);
 
 
     /// @brief Destructor
@@ -715,6 +716,11 @@ public:
         return includeLanes ? myOriginalPermissions & myLaneBefore->getOriginalPermissions() & myLane->getOriginalPermissions() : myOriginalPermissions;
     }
 
+    /// @brief Explicit restrictions on the connection, apart from the incident lane permissions.
+    SVCPermissions getConnectionPermissions() const {
+        return myHasCustomConnectionPermissions ? myOriginalPermissions : SVCAll;
+    }
+
     void updatePermissions();
 
     /// @brief initialize parallel links (to be called after all links are loaded)
@@ -922,6 +928,9 @@ private:
 
     /// @brief whether this connection is an indirect turning movement
     const bool myAmIndirect;
+
+    /// @brief Whether the original permission mask came from the connection rather than its lanes.
+    const bool myHasCustomConnectionPermissions;
 
     /// @brief the turning radius for this link or doublemax for straight links
     double myRadius;
