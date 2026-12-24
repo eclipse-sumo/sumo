@@ -56,7 +56,8 @@ GNELane2laneConnection::updateLane2laneConnection() {
                             NBEdgeTo->getLaneShape(outgoingLane->getIndex()),
                             numPoints, NBEdgeFrom->getTurnDestination() == NBEdgeTo,
                             (double) numPoints * (double) NBEdgeFrom->getNumLanes(),
-                            (double) numPoints * (double) NBEdgeTo->getNumLanes());
+                            (double) numPoints * (double) NBEdgeTo->getNumLanes(),
+                            nullptr, NBNode::HOBBY_CURVE);
             } else {
                 // create a shape using lane shape extremes
                 shape = {myFromLane->getLaneShape().back(), outgoingLane->getLaneShape().front()};

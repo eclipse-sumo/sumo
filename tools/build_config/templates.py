@@ -336,6 +336,8 @@ def generateTemplate(app, appBin):
     """
     print("Obtaining " + app + " template")
     env = dict(os.environ)
+    # reproducible english output independent of the (possibly invalid) build environment
+    env["LC_ALL"] = env["LANG"] = "C"
     # the *SAN_OPTIONS are only relevant for the clang build but should not hurt others
     env["LSAN_OPTIONS"] = "suppressions=%s/../../build_config/clang_memleak_suppressions.txt" % dirname(__file__)
     env["UBSAN_OPTIONS"] = "suppressions=%s/../../build_config/clang_ubsan_suppressions.txt" % dirname(__file__)
@@ -380,6 +382,7 @@ def generateToolTemplates(toolDir, toolPaths, verbose, testFailure=False):
     failed = []
     paths = []
     env = dict(os.environ)
+    env["LC_ALL"] = env["LANG"] = "C"
     if "SUMO_HOME" not in env:
         env["SUMO_HOME"] = join(dirname(__file__), '..', '..')
     for toolPath in toolPaths:

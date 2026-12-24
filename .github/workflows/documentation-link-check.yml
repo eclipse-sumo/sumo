@@ -14,41 +14,8 @@ jobs:
     - name: Cloning repository
       uses: actions/checkout@v7
 
-    - name: Restore link history
-      # save and restore are separated to reliably save the cache even when the action fails
-      uses: actions/cache/restore@v6
+    - name: Check links
+      uses: eclipse-sumo/sumo.website/.github/actions/link-check@main
       with:
-        path: link-history.json
-        key: link-history-${{ github.run_id }}
-        restore-keys: link-history-
-
-    - name: Lychee Link Checker
-      uses: lycheeverse/lychee-action@v2
-      with:
-        fail: false
-        format: json
-        output: lychee/out.json
         args: --accept 200,202,401,403,415,418,429 -c docs/web/lychee.toml -n docs/web/docs/
-
-    - name: Check link history
-      shell: python3 {0}
-      run: |
-        import json, os, sys
-        old = {}
-        if os.path.exists("link-history.json"):
-            old = json.load(open("link-history.json"))
-        report = json.load(open("lychee/out.json"))
-        errors = [*report["error_map"].values(), *report["timeout_map"].values()]
-        days = {e["url"]: old.get(e["url"], 0) + 1 for errs in errors for e in errs}
-        with open("link-history.json", "w") as f:
-            json.dump(days, f)
-        print("days broken:", json.dumps(days, indent=2))
-        # broken local links fail immediately
-        sys.exit("\n".join(u for u, d in days.items() if d >= 5 or not u.startswith("http")) or 0)
-
-    - name: Save link history
-      if: always() && github.event_name == 'schedule'
-      uses: actions/cache/save@v6
-      with:
-        path: link-history.json
-        key: link-history-${{ github.run_id }}
+        save-history: ${{ github.event_name == 'schedule' }}

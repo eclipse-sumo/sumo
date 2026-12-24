@@ -140,8 +140,12 @@ def readPeriods(options):
     periods = dict()  # id -> period
     minDate = None
     maxDate = None
-    for op in railml_common.parseOperatingPeriods(options.infile):
+    for op in railml_common.parseOperatingPeriods(options.infile, includeUndated=True):
         periods[op.id] = op
+        if op.startDate is None:
+            print("Warning: operatingPeriod '%s' has neither startDate nor a valid timetablePeriodRef." %
+                  op.id, file=sys.stderr)
+            continue
         if minDate is None or minDate > op.startDate:
             minDate = op.startDate
         if maxDate is None or maxDate < op.endDate:
@@ -196,9 +200,13 @@ def dayTime(time, day):
 
 
 def dateMatch(op, date):
+    if op.startDate is None:
+        return True
     if date >= op.startDate and date <= op.endDate:
-        days = (date - op.startDate).days
-        return op.bitMask[days] == '1'
+        if op.bitMask is None:
+            return True
+        days = (date - op.origin).days
+        return 0 <= days < len(op.bitMask) and op.bitMask[days] == '1'
     else:
         return False
 
@@ -208,9 +216,9 @@ def readTrainParts(options, periods):
     nDateOK = 0
     for infile in options.infile:
         for tp in parse(infile, 'trainPart', ignoreXmlns=True):
-            period = periods[tp.operatingPeriodRef[0].ref]
+            period = periods.get(tp.operatingPeriodRef[0].ref) if tp.operatingPeriodRef else None
             tp.skip = True
-            tp.dateOK = dateMatch(period, options.date)
+            tp.dateOK = period is None or dateMatch(period, options.date)
             tp.runsToday = tp.dateOK
             tp.canceled = tp.dateOK and tp.cancellation in ("true", "1")
             if tp.canceled and not options.includeCanceled:
@@ -659,6 +667,11 @@ def writeDay(options, fout, day, trainList, trainParts, stops, ocpInfos, categor
                 stopParams.append(("commercial", "false"))
                 if stopDescription.operationalStopOrdered in ("true", "1"):
                     stopParams.append(("operationalStopOrdered", "true"))
+            elif stopDescription is not None:
+                if stopDescription.onOff == "on":
+                    passengerAccess = ' unboardingClasses=""'
+                elif stopDescription.onOff == "off":
+                    passengerAccess = ' boardingClasses=""'
 
             extra = '  <!-- %s -->' % railml_common.comment(ocpInfos[ocp.ocpRef].attr_name)
             stopAttrs = arrival + until + actual + speed + lineAttr + jumpAttr + onDemand + passengerAccess
