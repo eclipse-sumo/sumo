@@ -107,7 +107,7 @@ XMLSubSys::setValidation(const std::string& validationScheme, const std::string&
         parser->setFeature(XERCES_CPP_NAMESPACE::XMLUni::fgXercesHandleMultipleImports, true);
 #endif
         for (const char* const& filetype : {
-                    "additional", "routes", "net"
+                    "additional", "routes", "net", "state"
                 }) {
             const std::string file = sumoPath + std::string("/data/xsd/") + filetype + "_file.xsd";
             if (!parser->loadGrammar(file.c_str(), XERCES_CPP_NAMESPACE::Grammar::SchemaGrammarType, true)) {

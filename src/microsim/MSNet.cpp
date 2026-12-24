@@ -1121,6 +1121,10 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
     myDetectorControl->writeOutput(myStep, true);
     myDetectorControl->clearState(step);
 
+    if (MSStopOut::active()) {
+        MSStopOut::getInstance()->clearState();
+    }
+
     if (myPersonControl != nullptr) {
         myPersonControl->clearState();
     }
