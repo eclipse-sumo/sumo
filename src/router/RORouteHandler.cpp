@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <string>
+#include <cmath>
 #include <map>
 #include <vector>
 #include <iostream>
@@ -381,11 +382,12 @@ RORouteHandler::openRoute(const SUMOSAXAttributes& attrs) {
     if (myActiveRouteRefID != "" && myNet.getRouteDef(myActiveRouteRefID) == nullptr) {
         myErrorOutput->inform("Invalid reference to route '" + myActiveRouteRefID + "' in route " + rid + ".");
     }
-    if (myCurrentAlternatives != nullptr && !attrs.hasAttribute(SUMO_ATTR_PROB)) {
+    myActiveRouteHasProbability = attrs.hasAttribute(SUMO_ATTR_PROB);
+    if (myCurrentAlternatives != nullptr && !myActiveRouteHasProbability) {
         WRITE_WARNINGF(TL("No probability for route %, using default."), rid);
     }
     myActiveRouteProbability = attrs.getOpt<double>(SUMO_ATTR_PROB, myActiveRouteID.c_str(), ok, DEFAULT_VEH_PROB);
-    if (ok && myActiveRouteProbability < 0) {
+    if (ok && (!std::isfinite(myActiveRouteProbability) || myActiveRouteProbability < 0)) {
         myErrorOutput->inform("Invalid probability for route '" + myActiveRouteID + "'.");
     }
     myActiveRouteColor = attrs.hasAttribute(SUMO_ATTR_COLOR) ? new RGBColor(attrs.get<RGBColor>(SUMO_ATTR_COLOR, myActiveRouteID.c_str(), ok)) : nullptr;
@@ -441,7 +443,11 @@ RORouteHandler::closeRoute(const bool mayBeDisconnected) {
     }
     if (myActiveRoute.size() == 0) {
         if (myActiveRouteRefID != "" && myCurrentAlternatives != nullptr) {
-            myCurrentAlternatives->addAlternativeDef(myNet.getRouteDef(myActiveRouteRefID));
+            const RORouteDef* route = myNet.getRouteDef(myActiveRouteRefID);
+            if (route != nullptr && std::isfinite(myActiveRouteProbability) && myActiveRouteProbability >= 0) {
+                const double weight = myActiveRouteHasProbability ? myActiveRouteProbability : -1.;
+                myHaveWeightedRouteReference |= myCurrentAlternatives->addAlternativeDef(route, weight);
+            }
             myActiveRouteID = "";
             myActiveRouteRefID = "";
             return;
@@ -551,18 +557,37 @@ RORouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
         return;
     }
     // build the alternative cont
-    myCurrentAlternatives = new RORouteDef(id, index, myTryRepair, false);
+    myCurrentAlternatives = new RORouteDef(id, index, myTryRepair, false, true);
+    myHaveWeightedRouteReference = false;
     if (attrs.hasAttribute(SUMO_ATTR_ROUTES)) {
         ok = true;
+        std::vector<double> probabilities;
+        if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
+            StringTokenizer weights(attrs.get<std::string>(SUMO_ATTR_PROBS, id.c_str(), ok));
+            while (weights.hasNext()) {
+                double weight = StringUtils::toDoubleSecure(weights.next(), -1.);
+                if (!std::isfinite(weight) || weight < 0) {
+                    myErrorOutput->informf(TL("Invalid reference weight in route distribution '%'."), id);
+                    weight = 0.;
+                }
+                probabilities.push_back(weight);
+            }
+        }
         StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_ROUTES, id.c_str(), ok));
+        size_t probIndex = 0;
         while (st.hasNext()) {
             const std::string routeID = st.next();
             const RORouteDef* route = myNet.getRouteDef(routeID);
             if (route == nullptr) {
                 myErrorOutput->inform("Unknown route '" + routeID + "' in distribution '" + id + "'.");
             } else {
-                myCurrentAlternatives->addAlternativeDef(route);
+                const double weight = probIndex < probabilities.size() ? probabilities[probIndex] : -1.;
+                myHaveWeightedRouteReference |= myCurrentAlternatives->addAlternativeDef(route, weight);
             }
+            ++probIndex;
+        }
+        if (!probabilities.empty() && probIndex != probabilities.size()) {
+            WRITE_WARNINGF(TL("Got % probabilities for % routes in routeDistribution '%'."), probabilities.size(), probIndex, id);
         }
     }
 }
@@ -571,13 +596,20 @@ RORouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
 void
 RORouteHandler::closeRouteDistribution() {
     if (myCurrentAlternatives != nullptr) {
-        if (myCurrentAlternatives->getOverallProb() == 0) {
+        const double totalWeight = myCurrentAlternatives->getOverallProb();
+        if (totalWeight == 0) {
             myErrorOutput->inform("Route distribution '" + myCurrentAlternatives->getID() + "' is empty.");
+            delete myCurrentAlternatives;
+        } else if (myHaveWeightedRouteReference && !std::isfinite(totalWeight)) {
+            myErrorOutput->informf(TL("Invalid total weight in route distribution '%'."), myCurrentAlternatives->getID());
             delete myCurrentAlternatives;
         } else if (!myNet.addRouteDef(myCurrentAlternatives)) {
             myErrorOutput->inform("Another route (or distribution) with the id '" + myCurrentAlternatives->getID() + "' exists.");
             delete myCurrentAlternatives;
         } else {
+            if (myHaveWeightedRouteReference) {
+                myCurrentAlternatives->normalizeLoadedProbabilities(totalWeight);
+            }
             if (myVehicleParameter != nullptr
                     && (myUseTaz || OptionsCont::getOptions().getBool("junction-taz"))
                     && (myVehicleParameter->wasSet(VEHPARS_FROM_TAZ_SET) ||
