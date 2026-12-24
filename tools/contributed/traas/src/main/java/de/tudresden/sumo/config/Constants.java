@@ -919,6 +919,9 @@ public class Constants {
     // list of not allowed vehicle classes (get&set: lanes)
     public static final int LANE_DISALLOWED = 0x35;
 
+    // speed limit for one vehicle class (get/set: lane)
+    public static final int LANE_MAXSPEED_FOR_CLASS = 0x38;
+
     // list of allowed vehicle classes for lane changes (get&set: lanes)
     public static final int LANE_CHANGES = 0x3c;
 

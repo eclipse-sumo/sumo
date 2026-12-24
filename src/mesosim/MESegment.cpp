@@ -933,13 +933,42 @@ MESegment::vaporizeAnyCar(SUMOTime currentTime, const MSDetectorFileOutput* filt
 
 
 void
-MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const std::vector<MEVehicle*>& vehs) {
+MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime blockTime, const std::vector<MEVehicle*>& vehs,
+                           const MSLane* lane, SUMOVehicleClass vClass, const double* previousRestriction) {
+    const auto arrival = [&](MEVehicle* veh, SUMOTime queueConstraint) {
+        if (lane == nullptr) {
+            return newArrival(veh, newSpeed, currentTime);
+        }
+        if (veh->getVClass() != vClass || veh->isStopped()) {
+            return MAX2(currentTime + 1, veh->getEventTime());
+        }
+        const double previousSpeed = MAX2(MESO_MIN_SPEED,
+                                          lane->getVehicleMaxSpeed(veh, veh->getMaxSpeed(), previousRestriction));
+        const double speed = MAX2(MESO_MIN_SPEED, lane->getVehicleMaxSpeed(veh));
+        if (previousSpeed == speed) {
+            return MAX2(currentTime + 1, veh->getEventTime());
+        }
+        // Keep the old motion estimate and any remaining junction delay when rescheduling.
+        const SUMOTime remaining = MAX2(currentTime, veh->getUnqueuedEventTime()) - currentTime;
+        const SUMOTime penalty = MIN2(remaining, getLinkPenalty(veh));
+        double distance = MIN2(myLength, STEPS2TIME(remaining - penalty) * previousSpeed);
+        if (veh->getEventTime() <= queueConstraint) {
+            // A vehicle admitted behind a queue can have headway delay in its unqueued time.
+            const SUMOTime entry = veh->getLastEntryTime();
+            const SUMOTime duration = MAX2(SUMOTime(1), veh->getEventTime() - entry);
+            const double oldSpeed = MIN2(previousSpeed, myLength / STEPS2TIME(duration));
+            distance = MAX2(0.0, myLength - STEPS2TIME(MAX2(currentTime, entry) - entry) * oldSpeed);
+        }
+        const SUMOTime event = currentTime + MAX2(SUMOTime(1), TIME2STEPS(distance / speed) + penalty);
+        veh->setUnqueuedEventTime(event);
+        return event;
+    };
     MEVehicle* v = vehs.back();
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
     v->updateDetectors(currentTime, oldExit, false);
     oldEarliestExitTime = oldExit + tauWithVehLength(myTau_ff, v->getVehicleType().getLengthWithGap(), v->getVehicleType().getCarFollowModel().getHeadwayTime());
-    SUMOTime newEvent = MAX2(newArrival(v, newSpeed, currentTime), blockTime);
+    SUMOTime newEvent = MAX2(arrival(v, blockTime), blockTime);
     if (v->getEventTime() != newEvent) {
         MSGlobals::gMesoNet->removeLeaderCar(v);
         v->setEventTime(newEvent);
@@ -949,8 +978,8 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
         const SUMOTime oldExitTime = MAX2(oldEarliestExitTime, (*i)->getEventTime());
         (*i)->updateDetectors(currentTime, oldExitTime, false);
         const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
+        newEvent = MAX2(arrival(*i, oldEarliestExitTime), newEvent + minTau);
         oldEarliestExitTime = oldExitTime + minTau;
-        newEvent = MAX2(newArrival(*i, newSpeed, currentTime), newEvent + minTau);
         (*i)->setEventTime(newEvent);
     }
 }
@@ -963,6 +992,20 @@ MESegment::newArrival(const MEVehicle* const v, double newSpeed, SUMOTime curren
     // traveltime may not be 0
     double tt = (myLength - pos) / MAX2(newSpeed, MESO_MIN_SPEED);
     return currentTime + MAX2(TIME2STEPS(tt), SUMOTime(1));
+}
+
+
+void
+MESegment::updateClassSpeed(const MSLane& lane, SUMOVehicleClass vClass, SUMOTime currentTime, const double* previousRestriction) {
+    const int index = lane.getIndex();
+    if (index >= (int)myQueues.size()) {
+        return;
+    }
+    const Queue& queue = myQueues[index];
+    const auto& vehicles = queue.getVehicles();
+    if (std::any_of(vehicles.begin(), vehicles.end(), [vClass](const MEVehicle* veh) { return veh->getVClass() == vClass; })) {
+        setSpeedForQueue(0, currentTime, queue.getBlockTime(), vehicles, &lane, vClass, previousRestriction);
+    }
 }
 
 

@@ -48,7 +48,7 @@ TraCIServerAPI_Lane::processSet(TraCIServer& server, tcpip::Storage& inputStorag
     // variable
     int variable = inputStorage.readUnsignedByte();
     if (variable != libsumo::VAR_MAXSPEED && variable != libsumo::VAR_LENGTH && variable != libsumo::LANE_ALLOWED && variable != libsumo::LANE_DISALLOWED
-            && variable != libsumo::VAR_PARAMETER && variable != libsumo::LANE_CHANGES) {
+            && variable != libsumo::VAR_PARAMETER && variable != libsumo::LANE_CHANGES && variable != libsumo::LANE_MAXSPEED_FOR_CLASS) {
         return server.writeErrorStatusCmd(libsumo::CMD_SET_LANE_VARIABLE, "Change Lane State: unsupported variable " + toHex(variable, 2) + " specified", outputStorage);
     }
     // id
@@ -60,6 +60,13 @@ TraCIServerAPI_Lane::processSet(TraCIServer& server, tcpip::Storage& inputStorag
     try {
         // process
         switch (variable) {
+            case libsumo::LANE_MAXSPEED_FOR_CLASS: {
+                StoHelp::readCompound(inputStorage, 2, "Expected a vehicle class and a speed limit.");
+                const std::string vClass = StoHelp::readTypedString(inputStorage, "A vehicle class string is required.");
+                const double speed = StoHelp::readTypedDouble(inputStorage, "The speed must be a double.");
+                libsumo::Lane::setMaxSpeedForClass(id, vClass, speed);
+                break;
+            }
             case libsumo::VAR_MAXSPEED: {
                 const double value = StoHelp::readTypedDouble(inputStorage, "The speed must be given as a double.");
                 libsumo::Lane::setMaxSpeed(id, value);

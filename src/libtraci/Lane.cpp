@@ -71,6 +71,14 @@ Lane::getMaxSpeed(const std::string& laneID) {
 
 
 double
+Lane::getMaxSpeedForClass(const std::string& laneID, const std::string& vClass) {
+    tcpip::Storage content;
+    StoHelp::writeTypedString(content, vClass);
+    return Dom::getDouble(libsumo::LANE_MAXSPEED_FOR_CLASS, laneID, &content);
+}
+
+
+double
 Lane::getFriction(const std::string& laneID) {
     return Dom::getDouble(libsumo::VAR_FRICTION, laneID);
 }
@@ -299,6 +307,16 @@ Lane::setChangePermissions(const std::string& laneID, std::vector<std::string> a
 void
 Lane::setMaxSpeed(const std::string& laneID, double speed) {
     Dom::setDouble(libsumo::VAR_MAXSPEED, laneID, speed);
+}
+
+
+void
+Lane::setMaxSpeedForClass(const std::string& laneID, const std::string& vClass, double speed) {
+    tcpip::Storage content;
+    StoHelp::writeCompound(content, 2);
+    StoHelp::writeTypedString(content, vClass);
+    StoHelp::writeTypedDouble(content, speed);
+    Dom::set(libsumo::LANE_MAXSPEED_FOR_CLASS, laneID, &content);
 }
 
 

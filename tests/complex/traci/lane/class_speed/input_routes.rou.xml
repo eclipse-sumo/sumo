@@ -1,0 +1,8 @@
+<routes>
+    <vType id="truckType" vClass="truck" speedFactor="1" speedDev="0" sigma="0"/>
+    <vType id="carType" vClass="passenger" speedFactor="1" speedDev="0" sigma="0"/>
+    <route id="east" edges="EC"/>
+    <route id="west" edges="WC"/>
+    <vehicle id="truck" type="truckType" route="east" depart="0" departLane="0" departSpeed="4"/>
+    <vehicle id="car" type="carType" route="west" depart="0" departLane="0" departSpeed="4"/>
+</routes>

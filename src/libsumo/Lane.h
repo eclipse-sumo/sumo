@@ -49,6 +49,7 @@ public:
     static std::string getEdgeID(const std::string& laneID);
     static double getLength(const std::string& laneID);
     static double getMaxSpeed(const std::string& laneID);
+    static double getMaxSpeedForClass(const std::string& laneID, const std::string& vClass);
     static double getFriction(const std::string& laneID);
     static std::vector<std::string> getAllowed(const std::string& laneID);
     static std::vector<std::string> getDisallowed(const std::string& laneID);
@@ -88,6 +89,7 @@ public:
     static void setDisallowed(const std::string& laneID, std::vector<std::string> disallowedClasses);
     static void setChangePermissions(const std::string& laneID, std::vector<std::string> allowedClasses, const int direction);
     static void setMaxSpeed(const std::string& laneID, double speed);
+    static void setMaxSpeedForClass(const std::string& laneID, const std::string& vClass, double speed);
     static void setLength(const std::string& laneID, double length);
     static void setFriction(const std::string& laneID, double friction);
 

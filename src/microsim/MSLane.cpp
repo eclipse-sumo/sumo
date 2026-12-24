@@ -38,6 +38,7 @@
 #include <exception>
 #include <climits>
 #include <set>
+#include <optional>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
@@ -2860,6 +2861,45 @@ MSLane::setMaxSpeed(const double val, const bool modified, const double jamThres
         while (first != nullptr) {
             first->setSpeed(val, SIMSTEP, jamThreshold, myIndex);
             first = first->getNextSegment();
+        }
+    }
+}
+
+
+void
+MSLane::setClassSpeedLimit(SUMOVehicleClass vClass, double speed) {
+    const auto* original = MSNet::getInstance()->getRestrictions(myEdge->getEdgeType());
+    const auto findLimit = [vClass](const std::map<SUMOVehicleClass, double>* restrictions) -> std::optional<double> {
+        if (restrictions != nullptr) {
+            const auto it = restrictions->find(vClass);
+            if (it != restrictions->end()) {
+                return it->second;
+            }
+        }
+        return std::nullopt;
+    };
+    const std::optional<double> oldLimit = findLimit(myRestrictions);
+    const std::optional<double> newLimit = speed == -1 ? findLimit(original) : std::optional<double>(speed);
+    if (oldLimit == newLimit) {
+        return;
+    }
+    if (myLocalRestrictions == nullptr) {
+        myLocalRestrictions = std::make_unique<std::map<SUMOVehicleClass, double> >();
+        if (myRestrictions != nullptr) {
+            *myLocalRestrictions = *myRestrictions;
+        }
+        myRestrictions = myLocalRestrictions.get();
+    }
+    if (newLimit) {
+        (*myLocalRestrictions)[vClass] = *newLimit;
+    } else {
+        myLocalRestrictions->erase(vClass);
+    }
+    myEdge->recalcCache();
+    if (MSGlobals::gUseMesoSim) {
+        const double* previousRestriction = oldLimit ? &*oldLimit : nullptr;
+        for (MESegment* seg = MSGlobals::gMesoNet->getSegmentForEdge(*myEdge); seg != nullptr; seg = seg->getNextSegment()) {
+            seg->updateClassSpeed(*this, vClass, SIMSTEP, previousRestriction);
         }
     }
 }
