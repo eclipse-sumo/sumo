@@ -434,6 +434,12 @@ RONet::getVehicleTypeSecure(const std::string& id) {
         myDefaultVTypeMayBeDeleted = false;
         return myVehicleTypes.get(DEFAULT_VTYPE_ID);
     }
+    if (const auto vc = SUMOVTypeParameter::getVClassForDefaultID(id)) {
+        type = new SUMOVTypeParameter(id, *vc);
+        type->parametersSet |= VTYPEPARS_VEHICLECLASS_SET;
+        type->onlyReferenced = true;
+        myVehicleTypes.add(id, type);
+    }
     return type;
 }
 
@@ -538,7 +544,8 @@ RONet::knowsVehicle(const std::string& id) const {
 
 bool
 RONet::knowsVType(const std::string& id) const {
-    return myVehicleTypes.get(id) != nullptr || myVTypeDistDict.find(id) != myVTypeDistDict.end();
+    return myVehicleTypes.get(id) != nullptr || myVTypeDistDict.find(id) != myVTypeDistDict.end()
+           || SUMOVTypeParameter::getVClassForDefaultID(id).has_value();
 }
 
 

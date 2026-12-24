@@ -438,7 +438,8 @@ MSVehicleControl::addVTypeDistribution(const std::string& id, RandomDistributor<
 
 bool
 MSVehicleControl::hasVType(const std::string& id) const {
-    return myVTypeDict.count(id) > 0 || myVTypeDistDict.count(id) > 0;
+    return myVTypeDict.count(id) > 0 || myVTypeDistDict.count(id) > 0
+           || SUMOVTypeParameter::getVClassForDefaultID(id).has_value();
 }
 
 
@@ -453,10 +454,17 @@ MSVehicleControl::getVType(const std::string& id, SumoRNG* rng, bool readOnly) {
     VTypeDictType::iterator it = myVTypeDict.find(id);
     if (it == myVTypeDict.end()) {
         VTypeDistDictType::iterator it2 = myVTypeDistDict.find(id);
-        if (it2 == myVTypeDistDict.end()) {
+        if (it2 != myVTypeDistDict.end()) {
+            return it2->second->get(rng);
+        }
+        const auto vc = SUMOVTypeParameter::getVClassForDefaultID(id);
+        if (!vc) {
             return nullptr;
         }
-        return it2->second->get(rng);
+        SUMOVTypeParameter type(id, *vc);
+        type.parametersSet |= VTYPEPARS_VEHICLECLASS_SET;
+        it = myVTypeDict.emplace(id, MSVehicleType::build(type)).first;
+        myReplaceableDefaultVTypes.insert(id);
     }
     if (!readOnly && myReplaceableDefaultVTypes.erase(id) > 0) {
         it->second->check();

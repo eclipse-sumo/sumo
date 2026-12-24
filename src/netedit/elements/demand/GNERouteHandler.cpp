@@ -136,11 +136,10 @@ bool
 GNERouteHandler::buildVTypeRef(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& vTypeID, const double probability) {
     const auto distribution = getVTypeDistributionParent(sumoBaseObject);
     // the referenced element can be either a vType or a vTypeDistribution
-    const auto refElement = myNet->getAttributeCarriers()->retrieveDemandElements({SUMO_TAG_VTYPE, SUMO_TAG_VTYPE_DISTRIBUTION}, vTypeID, false);
     // check distributions
     if (distribution == nullptr) {
         return writeErrorInvalidParent(GNE_TAG_VTYPEREF, {SUMO_TAG_VTYPE_DISTRIBUTION});
-    } else if (refElement) {
+    } else if (const auto refElement = getType(vTypeID)) {
         // create distributions
         GNEDemandElement* vTypeRef = new GNEVTypeRef(distribution, refElement, probability);
         if (myAllowUndoRedo) {
@@ -2580,14 +2579,26 @@ GNERouteHandler::parseEdges(const SumoXMLTag tag, const std::string& id, const s
 }
 
 
+const SUMOVTypeParameter*
+GNERouteHandler::getVTypeParameter(const std::string& id) {
+    return dynamic_cast<const GNEVType*>(getType(id));
+}
+
+
 GNEDemandElement*
-GNERouteHandler::getType(const std::string& id) const {
-    GNEDemandElement* type = myNet->getAttributeCarriers()->retrieveDemandElement(SUMO_TAG_VTYPE, id, false);
-    if (type == nullptr) {
-        return myNet->getAttributeCarriers()->retrieveDemandElement(SUMO_TAG_VTYPE_DISTRIBUTION, id, false);
-    } else {
+GNERouteHandler::getType(const std::string& id) {
+    auto* carriers = myNet->getAttributeCarriers();
+    if (auto* type = carriers->retrieveDemandElements({SUMO_TAG_VTYPE, SUMO_TAG_VTYPE_DISTRIBUTION}, id, false)) {
         return type;
     }
+    if (const auto vc = SUMOVTypeParameter::getVClassForDefaultID(id)) {
+        SUMOVTypeParameter type(id, *vc);
+        type.parametersSet |= VTYPEPARS_VEHICLECLASS_SET;
+        if (buildVType(nullptr, type)) {
+            return carriers->retrieveDemandElement(SUMO_TAG_VTYPE, id);
+        }
+    }
+    return nullptr;
 }
 
 
