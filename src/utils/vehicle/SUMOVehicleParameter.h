@@ -362,7 +362,8 @@ public:
          * @param[in, out] dev The device to write into
          * @exception IOError not yet implemented
          */
-        void write(OutputDevice& dev, const bool close = true, const bool writeTagAndParents = true) const;
+        void write(OutputDevice& dev, const bool close = true, const bool writeTagAndParents = true,
+                   const bool saveState = false) const;
 
         /// @brief Return the stop attributes as display values
         std::vector<std::pair<SumoXMLAttr, std::string>> getAttributes() const;
@@ -506,7 +507,7 @@ public:
 
     private:
         template<class WriteAttribute>
-        void writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents) const;
+        void writeAttributes(WriteAttribute writeAttr, const bool writeTagAndParents, const bool saveState) const;
     };
 
     /** @brief Returns whether the given parameter was set
