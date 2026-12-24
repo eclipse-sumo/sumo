@@ -10,6 +10,9 @@ nets
 # Testing edge childs of multiple types
 ticket3917
 
+# Testing person trip information
+person_tripinfo
+
 # Testing route files
 routes
 
