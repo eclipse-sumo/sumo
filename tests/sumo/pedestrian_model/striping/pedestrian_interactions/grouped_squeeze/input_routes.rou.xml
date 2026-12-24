@@ -1,0 +1,11 @@
+<routes>
+    <vType id="walking" vClass="pedestrian" minGap="0.25" length="0.35" width="0.65" maxSpeed="1.4" speedFactor="1"/>
+    <person id="f0" type="walking" depart="0" departPos="42"><walk edges="EC" arrivalPos="-1"/></person>
+    <person id="b0" type="walking" depart="0" departPos="46"><walk edges="EC" arrivalPos="0"/></person>
+    <person id="f1" type="walking" depart="0" departPos="40.9"><walk edges="EC" arrivalPos="-1"/></person>
+    <person id="b1" type="walking" depart="0" departPos="47.1"><walk edges="EC" arrivalPos="0"/></person>
+    <person id="f2" type="walking" depart="0" departPos="39.8"><walk edges="EC" arrivalPos="-1"/></person>
+    <person id="b2" type="walking" depart="0" departPos="48.2"><walk edges="EC" arrivalPos="0"/></person>
+    <person id="f3" type="walking" depart="0" departPos="38.7"><walk edges="EC" arrivalPos="-1"/></person>
+    <person id="b3" type="walking" depart="0" departPos="49.3"><walk edges="EC" arrivalPos="0"/></person>
+</routes>

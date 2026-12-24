@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T05:27:44.546097+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net3.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+    </output>
+
+    <time>
+        <end value="95"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="striping"/>
+        <pedestrian.striping.stripe-width value="1"/>
+        <pedestrian.striping.dawdling value="0"/>
+        <pedestrian.striping.jamtime value="30"/>
+        <pedestrian.striping.jamtime.narrow value="30"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="f0" depart="0.00" type="walking" speedFactor="1.00" duration="63.00" waitingTime="31.00" timeLoss="32.18" traveltime="63.00">
+        <walk depart="0.00" departPos="42.00" arrival="63.00" arrivalPos="85.15" duration="63.00" routeLength="43.15" timeLoss="32.18" maxSpeed="1.40" waitingTime="31.00"/>
+    </personinfo>
+    <personinfo id="f1" depart="0.00" type="walking" speedFactor="1.00" duration="63.00" waitingTime="31.00" timeLoss="31.39" traveltime="63.00">
+        <walk depart="0.00" departPos="40.90" arrival="63.00" arrivalPos="85.15" duration="63.00" routeLength="44.25" timeLoss="31.39" maxSpeed="1.40" waitingTime="31.00"/>
+    </personinfo>
+    <personinfo id="f2" depart="0.00" type="walking" speedFactor="1.00" duration="64.00" waitingTime="30.00" timeLoss="31.61" traveltime="64.00">
+        <walk depart="0.00" departPos="39.80" arrival="64.00" arrivalPos="85.15" duration="64.00" routeLength="45.35" timeLoss="31.61" maxSpeed="1.40" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="f3" depart="0.00" type="walking" speedFactor="1.00" duration="64.00" waitingTime="30.00" timeLoss="30.82" traveltime="64.00">
+        <walk depart="0.00" departPos="38.70" arrival="64.00" arrivalPos="85.15" duration="64.00" routeLength="46.45" timeLoss="30.82" maxSpeed="1.40" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="b0" depart="0.00" type="walking" speedFactor="1.00" duration="66.00" waitingTime="31.00" timeLoss="33.14" traveltime="66.00">
+        <walk depart="0.00" departPos="46.00" arrival="66.00" arrivalPos="0.00" duration="66.00" routeLength="46.00" timeLoss="33.14" maxSpeed="1.40" waitingTime="31.00"/>
+    </personinfo>
+    <personinfo id="b1" depart="0.00" type="walking" speedFactor="1.00" duration="66.00" waitingTime="30.00" timeLoss="32.36" traveltime="66.00">
+        <walk depart="0.00" departPos="47.10" arrival="66.00" arrivalPos="0.00" duration="66.00" routeLength="47.10" timeLoss="32.36" maxSpeed="1.40" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="b2" depart="0.00" type="walking" speedFactor="1.00" duration="67.00" waitingTime="30.00" timeLoss="32.57" traveltime="67.00">
+        <walk depart="0.00" departPos="48.20" arrival="67.00" arrivalPos="0.00" duration="67.00" routeLength="48.20" timeLoss="32.57" maxSpeed="1.40" waitingTime="30.00"/>
+    </personinfo>
+    <personinfo id="b3" depart="0.00" type="walking" speedFactor="1.00" duration="67.00" waitingTime="30.00" timeLoss="31.79" traveltime="67.00">
+        <walk depart="0.00" departPos="49.30" arrival="67.00" arrivalPos="0.00" duration="67.00" routeLength="49.30" timeLoss="31.79" maxSpeed="1.40" waitingTime="30.00"/>
+    </personinfo>
+</tripinfos>
