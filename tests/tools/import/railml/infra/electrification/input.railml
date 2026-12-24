@@ -17,6 +17,7 @@
                         <electrificationChange id="none" pos="1100" type="none"/>
                         <electrificationChange id="thirdRail" pos="1500" type="3rdRail" voltage="750"/>
                     </electrificationChanges>
+                    <tunnels><tunnel id="tunnel" pos="900" length="100"/></tunnels>
                 </trackElements>
             </track>
         </tracks>
