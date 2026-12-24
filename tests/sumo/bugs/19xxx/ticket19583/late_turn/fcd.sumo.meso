@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T17:22:11.716278+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<!-- generated on 2026-12-24T00:27:18.192578+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -37,7 +37,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </report>
 
     <fcd_device>
-        <device.fcd.period value="5"/>
+        <device.fcd.period value="3"/>
     </fcd_device>
 
     <mesoscopic>
@@ -54,7 +54,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="B" speed="13.89" pos="0.00"/>
         <vehicle id="C" speed="13.89" pos="0.00"/>
     </timestep>
-    <timestep time="5.00">
+    <timestep time="3.00">
+        <vehicle id="A" speed="9.81" pos="0.00"/>
+        <vehicle id="B" speed="13.89" pos="0.00"/>
+        <vehicle id="C" speed="13.89" pos="0.00"/>
+    </timestep>
+    <timestep time="6.00">
         <vehicle id="B" speed="13.89" pos="0.00"/>
     </timestep>
 </fcd-export>
