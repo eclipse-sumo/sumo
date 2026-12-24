@@ -478,6 +478,9 @@ SUMORouteHandler::parseStop(SUMOVehicleParameter::Stop& stop, const SUMOSAXAttri
     if (attrs.hasAttribute(SUMO_ATTR_JUMP_UNTIL)) {
         stop.parametersSet |= STOP_JUMP_UNTIL_SET;
     }
+    if (attrs.hasAttribute(SUMO_ATTR_TRAIN_STOP)) {
+        stop.parametersSet |= STOP_TRAIN_STOP_SET;
+    }
     bool ok = true;
     stop.busstop = attrs.getOpt<std::string>(SUMO_ATTR_BUS_STOP, nullptr, ok, "");
     stop.busstop = attrs.getOpt<std::string>(SUMO_ATTR_TRAIN_STOP, nullptr, ok, stop.busstop);
@@ -558,6 +561,12 @@ SUMORouteHandler::parseStop(SUMOVehicleParameter::Stop& stop, const SUMOSAXAttri
     // permitted transportables
     const std::vector<std::string>& permitted = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_PERMITTED, nullptr, ok);
     stop.permitted.insert(permitted.begin(), permitted.end());
+    if (attrs.hasAttribute(SUMO_ATTR_BOARDING_CLASSES)) {
+        stop.boardingClasses = parseVehicleClasses(attrs.getStringSecure(SUMO_ATTR_BOARDING_CLASSES, ""));
+    }
+    if (attrs.hasAttribute(SUMO_ATTR_UNBOARDING_CLASSES)) {
+        stop.unboardingClasses = parseVehicleClasses(attrs.getStringSecure(SUMO_ATTR_UNBOARDING_CLASSES, ""));
+    }
 
     // expected containers
     const std::vector<std::string>& expectedContainers = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_EXPECTED_CONTAINERS, nullptr, ok);
