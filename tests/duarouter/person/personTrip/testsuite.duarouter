@@ -236,3 +236,6 @@ errors
 
 # Only use services with an allowed origin and destination, including a through-only stop.
 passenger_classes
+
+# inherit person modes and vTypes defaults for personTrip
+person_modes

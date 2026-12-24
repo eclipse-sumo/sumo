@@ -708,14 +708,6 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
                 to = edges.back();
             }
             SVCPermissions modeSet = 0;
-            MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
-            for (std::string vtypeid : StringTokenizer(stage.vType).getVector()) {
-                const MSVehicleType* const vType = vehControl.getVType(vtypeid);
-                if (vType == nullptr) {
-                    throw TraCIException("The vehicle type '" + vtypeid + "' in a trip for person '" + personID + "' is not known.");
-                }
-                modeSet |= (vType->getVehicleClass() == SVC_BICYCLE) ? SVC_BICYCLE : SVC_PASSENGER;
-            }
             if (stage.line.empty()) {
                 modeSet = p->getParameter().modes;
             } else {
@@ -723,6 +715,15 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
                 if (!SUMOVehicleParameter::parsePersonModes(stage.line, "person", personID, modeSet, errorMsg)) {
                     throw TraCIException(errorMsg);
                 }
+            }
+            const std::string types = stage.vType.empty() ? p->getParameter().vTypes : stage.vType;
+            MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
+            for (std::string vtypeid : StringTokenizer(types).getVector()) {
+                const MSVehicleType* const vType = vehControl.getVType(vtypeid);
+                if (vType == nullptr) {
+                    throw TraCIException("The vehicle type '" + vtypeid + "' in a trip for person '" + personID + "' is not known.");
+                }
+                modeSet |= (vType->getVehicleClass() == SVC_BICYCLE) ? SVC_BICYCLE : SVC_PASSENGER;
             }
             bool hasArrivalPos = stage.arrivalPos != INVALID_DOUBLE_VALUE;
             double arrivalPos = stage.arrivalPos;
@@ -740,7 +741,7 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
             const SUMOTime duration = -1;
             const double speed = -1;
             return new MSStageTrip(cur->getDestination(), cur->getDestinationStop(), to, bs,
-                                   duration, modeSet, stage.vType, speed, walkfactor, group,
+                                   duration, modeSet, types, speed, walkfactor, group,
                                    MSPModel::UNSPECIFIED_POS_LAT, hasArrivalPos, arrivalPos);
         }
         default:

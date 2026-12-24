@@ -79,12 +79,30 @@ public:
         return "trip";
     }
 
+    static std::string getEdgeDescription(const MSEdge* edge, const MSStoppingPlace* stop);
     std::string getOriginDescription() const;
     std::string getDestinationDescription() const;
 
     std::string getStageSummary(const bool isPerson) const;
 
+    static std::vector<SUMOVehicle*> getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin,
+                                                 const double departPos, const SVCPermissions modeSet, const std::string& vTypes);
+
     std::vector<SUMOVehicle*> getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin);
+
+    static const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
+                                     MSStage* previous, const MSEdge* origin, const MSEdge* destination,
+                                     MSStoppingPlace* const originStop, MSStoppingPlace* const destinationStop,
+                                     const double arrivalPos, const bool haveArrivalPos, const bool arrivalPosSet,
+                                     const SVCPermissions modeSet, const std::string& vTypes,
+                                     const SUMOTime duration, const double speed, const double walkFactor,
+                                     const std::string& group, const double departPosLat,
+                                     std::vector<MSStage*>& stages, SUMOVehicle*& vehicleToAdd,
+                                     MSStageTrip* const trip = nullptr);
+
+    const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
+                              MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages,
+                              SUMOVehicle*& vehicleToAdd);
 
     const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
                               MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages);

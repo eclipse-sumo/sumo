@@ -122,8 +122,15 @@ MSStageTrip::getEdgePos(SUMOTime /* now */) const {
 
 std::vector<SUMOVehicle*>
 MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin) {
+    return getVehicles(vehControl, transportable, origin, myDepartPos, myModeSet, myVTypes);
+}
+
+
+std::vector<SUMOVehicle*>
+MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin,
+                         const double departPos, const SVCPermissions modeSet, const std::string& vTypes) {
     std::vector<SUMOVehicleParameter*> pars;
-    for (StringTokenizer st(myVTypes); st.hasNext();) {
+    for (StringTokenizer st(vTypes); st.hasNext();) {
         pars.push_back(new SUMOVehicleParameter());
         pars.back()->vtypeid = st.next();
         pars.back()->parametersSet |= VEHPARS_VTYPE_SET;
@@ -131,12 +138,12 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
         pars.back()->id = transportable->getID() + "_" + toString(pars.size() - 1);
     }
     if (pars.empty()) {
-        if ((myModeSet & SVC_PASSENGER) != 0) {
+        if ((modeSet & SVC_PASSENGER) != 0) {
             pars.push_back(new SUMOVehicleParameter());
             pars.back()->id = transportable->getID() + "_0";
             pars.back()->departProcedure = DepartDefinition::TRIGGERED;
         }
-        if ((myModeSet & SVC_TAXI) != 0) {
+        if ((modeSet & SVC_TAXI) != 0) {
             for (const auto& item : MSDevice_Taxi::getTaxiTypes()) {
                 pars.push_back(new SUMOVehicleParameter());
                 pars.back()->vtypeid = item.second;
@@ -144,7 +151,7 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
                 pars.back()->line = "taxi";
             }
         }
-        if ((myModeSet & SVC_BICYCLE) != 0) {
+        if ((modeSet & SVC_BICYCLE) != 0) {
             pars.push_back(new SUMOVehicleParameter());
             pars.back()->vtypeid = DEFAULT_BIKETYPE_ID;
             pars.back()->id = transportable->getID() + "_b0";
@@ -154,10 +161,10 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
     ConstMSRoutePtr const routeDummy = std::make_shared<MSRoute>(transportable->getID() + "_0", ConstMSEdgeVector({ origin }), false, nullptr, StopParVector());
     std::vector<SUMOVehicle*> result;
     for (SUMOVehicleParameter* vehPar : pars) {
-        const bool isTaxi = vehPar->line == "taxi" && (myModeSet & SVC_TAXI) != 0;
-        if (myDepartPos != 0) {
+        const bool isTaxi = vehPar->line == "taxi" && (modeSet & SVC_TAXI) != 0;
+        if (departPos != 0) {
             vehPar->departPosProcedure = DepartPosDefinition::GIVEN;
-            vehPar->departPos = myDepartPos;
+            vehPar->departPos = departPos;
             vehPar->parametersSet |= VEHPARS_DEPARTPOS_SET;
         }
         vehPar->parametersSet |= VEHPARS_ARRIVALPOS_SET;
@@ -166,7 +173,10 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
         vehPar->arrivalSpeedProcedure = ArrivalSpeedDefinition::GIVEN;
         vehPar->arrivalSpeed = 0;
         MSVehicleType* type = vehControl.getVType(vehPar->vtypeid);
-        if (type->getVehicleClass() != SVC_IGNORING && (origin->getPermissions() & type->getVehicleClass()) == 0 && !isTaxi) {
+        if (type == nullptr) {
+            WRITE_WARNINGF(TL("Ignoring unknown vehicle type '%' when routing person '%'."), vehPar->vtypeid, transportable->getID());
+            delete vehPar;
+        } else if (type->getVehicleClass() != SVC_IGNORING && (origin->getPermissions() & type->getVehicleClass()) == 0 && !isTaxi) {
             WRITE_WARNINGF(TL("Ignoring vehicle type '%' when routing person '%' because it is not allowed on the start edge."), type->getID(), transportable->getID());
             delete vehPar;
         } else {
@@ -184,6 +194,31 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
 const std::string
 MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
                      MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages) {
+    return reroute(time, router, transportable, previous, origin, destination, stages, myVehicleToAdd);
+}
+
+
+const std::string
+MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
+                     MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages,
+                     SUMOVehicle*& vehicleToAdd) {
+    return reroute(time, router, transportable, previous, origin, destination, myOriginStop, myDestinationStop,
+                   myArrivalPos, myHaveArrivalPos, wasSet(VEHPARS_ARRIVALPOS_SET), myModeSet, myVTypes,
+                   myDuration, mySpeed, myWalkFactor, myGroup, myDepartPosLat, stages, vehicleToAdd, this);
+}
+
+
+const std::string
+MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
+                     MSStage* previous, const MSEdge* origin, const MSEdge* destination,
+                     MSStoppingPlace* const originStop, MSStoppingPlace* const destinationStop,
+                     const double arrivalPos, const bool haveArrivalPos, const bool arrivalPosSet,
+                     const SVCPermissions modeSet, const std::string& vTypes,
+                     const SUMOTime duration, const double speed, const double walkFactor,
+                     const std::string& group, const double departPosLat,
+                     std::vector<MSStage*>& stages, SUMOVehicle*& vehicleToAdd,
+                     MSStageTrip* const trip) {
+    vehicleToAdd = nullptr;
     if (origin->isTazConnector() && origin->getSuccessors().size() == 0) {
         // previous stage ended at a taz sink-edge
         origin = transportable->getNextStage(-1)->getDestination();
@@ -198,7 +233,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
     myVehCtrlMutex.lock();
 #endif
 #endif
-    std::vector<SUMOVehicle*> vehicles = getVehicles(vehControl, transportable, origin);
+    std::vector<SUMOVehicle*> vehicles = getVehicles(vehControl, transportable, origin, previous->getArrivalPos(), modeSet, vTypes);
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
     myVehCtrlMutex.unlock();
@@ -212,8 +247,8 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
             departPos = (prevStop->getBeginLanePosition() + prevStop->getEndLanePosition()) / 2.;
         }
         if (router.compute(origin, destination, departPos, prevStop == nullptr ? "" : prevStop->getID(),
-                           myArrivalPos, myDestinationStop == nullptr ? "" : myDestinationStop->getID(),
-                           transportable->getMaxSpeed() * myWalkFactor, vehicle, transportable->getVTypeParameter(), myModeSet, time, result)) {
+                           arrivalPos, destinationStop == nullptr ? "" : destinationStop->getID(),
+                           transportable->getMaxSpeed() * walkFactor, vehicle, transportable->getVTypeParameter(), modeSet, time, result)) {
             double totalCost = 0;
             for (const MSTransportableRouter::TripItem& item : result) {
                 totalCost += item.cost;
@@ -240,7 +275,7 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         }
     }
     if (minCost != std::numeric_limits<double>::max()) {
-        const bool isTaxi = minVehicle != nullptr && (myModeSet & SVC_TAXI) != 0 && minVehicle->getParameter().line == "taxi";
+        const bool isTaxi = minVehicle != nullptr && (modeSet & SVC_TAXI) != 0 && minVehicle->getParameter().line == "taxi";
         bool carUsed = false;
         for (std::vector<MSTransportableRouter::TripItem>::iterator it = minResult.begin(); it != minResult.end(); ++it) {
             if (!it->edges.empty()) {
@@ -248,8 +283,8 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
                 double localArrivalPos = bs != nullptr ? bs->getAccessPos(it->edges.back()) : it->arrivalPos;
                 const MSEdge* const first = it->edges.front();
                 const MSEdge* const rideOrigin = origin->isTazConnector() && stages.empty() ? first : nullptr;
-                if (it + 1 == minResult.end() && myHaveArrivalPos) {
-                    localArrivalPos = myArrivalPos;
+                if (it + 1 == minResult.end() && haveArrivalPos) {
+                    localArrivalPos = arrivalPos;
                 }
                 if (it->line == "") {
                     // determine walk departPos
@@ -280,10 +315,12 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
                             localArrivalPos = 0;
                         }
                     }
-                    previous = new MSStageWalking(transportable->getID(), it->edges, bs, myDuration, mySpeed, depPos, localArrivalPos, myDepartPosLat);
-                    previous->setParameters(*this);
+                    previous = new MSStageWalking(transportable->getID(), it->edges, bs, duration, speed, depPos, localArrivalPos, departPosLat);
+                    if (trip != nullptr) {
+                        previous->setParameters(*trip);
+                        previous->setTrip(trip);
+                    }
                     previous->setCosts(it->cost);
-                    previous->setTrip(this);
                     stages.push_back(previous);
                 } else if (isTaxi && it->line == minVehicle->getID()) {
                     const ConstMSEdgeVector& prevEdges = previous->getEdges();
@@ -298,38 +335,46 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
                             previous->setArrivalPos(MAX2(0.0, last->getLength() - 10));
                         }
                     }
-                    previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ "taxi" }), myGroup);
-                    previous->setParameters(*this);
+                    previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ "taxi" }), group);
+                    if (trip != nullptr) {
+                        previous->setParameters(*trip);
+                        previous->setTrip(trip);
+                    }
                     previous->setCosts(it->cost);
-                    previous->setTrip(this);
                     stages.push_back(previous);
                 } else if (minVehicle != nullptr && it->line == minVehicle->getID()) {
                     previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ it->line }));
-                    previous->setParameters(*this);
+                    if (trip != nullptr) {
+                        previous->setParameters(*trip);
+                        previous->setTrip(trip);
+                    }
                     previous->setCosts(it->cost);
-                    previous->setTrip(this);
                     stages.push_back(previous);
                     minVehicle->replaceRouteEdges(it->edges, -1, 0, "person:" + transportable->getID(), true);
                     minVehicle->setArrivalPos(localArrivalPos);
                     const_cast<SUMOVehicleParameter&>(minVehicle->getParameter()).arrivalPos = localArrivalPos;
                     // defer addVehicle to main thread (called from setArrived after parallel routing completes)
-                    myVehicleToAdd = minVehicle;
+                    vehicleToAdd = minVehicle;
                     carUsed = true;
                 } else {
                     const std::string line = OptionsCont::getOptions().getBool("persontrip.ride-public-line") ? it->line : LINE_ANY;
-                    previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ line }), myGroup, it->intended, TIME2STEPS(it->depart));
-                    previous->setParameters(*this);
+                    previous = new MSStageDriving(rideOrigin, it->edges.back(), bs, localArrivalPos, 0.0, std::vector<std::string>({ line }), group, it->intended, TIME2STEPS(it->depart));
+                    if (trip != nullptr) {
+                        previous->setParameters(*trip);
+                        previous->setTrip(trip);
+                    }
                     previous->setCosts(it->cost);
-                    previous->setTrip(this);
                     stages.push_back(previous);
                 }
             }
         }
-        if (wasSet(VEHPARS_ARRIVALPOS_SET) && !stages.empty()) {
+        if (arrivalPosSet && !stages.empty()) {
             // mark the last stage
             stages.back()->markSet(VEHPARS_ARRIVALPOS_SET);
         }
-        setCosts(minCost);
+        if (trip != nullptr) {
+            trip->setCosts(minCost);
+        }
         if (minVehicle != nullptr && (isTaxi || !carUsed)) {
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
@@ -346,21 +391,23 @@ MSStageTrip::reroute(const SUMOTime time, MSTransportableRouter& router, MSTrans
         }
     } else {
         // append stage so the GUI won't crash due to inconsistent state
-        previous = new MSStageWalking(transportable->getID(), ConstMSEdgeVector({ origin, destination }), myDestinationStop, myDuration, mySpeed, previous->getArrivalPos(), myArrivalPos, myDepartPosLat);
-        previous->setParameters(*this);
+        previous = new MSStageWalking(transportable->getID(), ConstMSEdgeVector({ origin, destination }), destinationStop, duration, speed, previous->getArrivalPos(), arrivalPos, departPosLat);
+        if (trip != nullptr) {
+            previous->setParameters(*trip);
+        }
         stages.push_back(previous);
         if (MSGlobals::gCheckRoutes) {  // if not pedestrians will teleport
-            return "No connection found between " + getOriginDescription() + " and " + getDestinationDescription() + " for person '" + transportable->getID() + "'.";
+            return "No connection found between " + getEdgeDescription(origin, originStop) + " and " + getEdgeDescription(destination, destinationStop) + " for person '" + transportable->getID() + "'.";
         }
     }
     if (stages.empty()) {
         // append stage so the GUI won't crash due to inconsistent state
-        if (myOriginStop != nullptr && myOriginStop == myDestinationStop) {
-            stages.push_back(new MSStageWaiting(destination, myDestinationStop, 0, -1, previous->getArrivalPos(), "sameStop", false));
+        if (originStop != nullptr && originStop == destinationStop) {
+            stages.push_back(new MSStageWaiting(destination, destinationStop, 0, -1, previous->getArrivalPos(), "sameStop", false));
         } else {
-            stages.push_back(new MSStageWalking(transportable->getID(), ConstMSEdgeVector({ origin, destination }), myDestinationStop, myDuration, mySpeed, previous->getArrivalPos(), myArrivalPos, myDepartPosLat));
+            stages.push_back(new MSStageWalking(transportable->getID(), ConstMSEdgeVector({ origin, destination }), destinationStop, duration, speed, previous->getArrivalPos(), arrivalPos, departPosLat));
             if (MSGlobals::gCheckRoutes) {  // if not pedestrians will teleport
-                return "Empty route between " + getOriginDescription() + " and " + getDestinationDescription() + " for person '" + transportable->getID() + "'.";
+                return "Empty route between " + getEdgeDescription(origin, originStop) + " and " + getEdgeDescription(destination, destinationStop) + " for person '" + transportable->getID() + "'.";
             }
         }
     }
@@ -420,17 +467,20 @@ MSStageTrip::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now, M
 
 
 std::string
+MSStageTrip::getEdgeDescription(const MSEdge* edge, const MSStoppingPlace* stop) {
+    return (stop != nullptr
+            ? toString(stop->getElement()) + " '" + stop->getID()
+            : "edge '" + edge->getID()) + "'";
+}
+
+std::string
 MSStageTrip::getOriginDescription() const {
-    return (myOriginStop != nullptr
-            ? toString(myOriginStop->getElement()) + " '" + myOriginStop->getID()
-            : "edge '" + myOrigin->getID()) + "'";
+    return getEdgeDescription(myOrigin, myOriginStop);
 }
 
 std::string
 MSStageTrip::getDestinationDescription() const {
-    return (myDestinationStop != nullptr
-            ? toString(myDestinationStop->getElement()) + " '" + myDestinationStop->getID()
-            : "edge '" + myDestination->getID()) + "'";
+    return getEdgeDescription(myDestination, myDestinationStop);
 }
 
 std::string
