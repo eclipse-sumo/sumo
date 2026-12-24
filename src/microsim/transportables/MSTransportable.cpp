@@ -26,6 +26,7 @@
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <utils/router/PedestrianRouter.h>
 #include <utils/router/IntermodalRouter.h>
+#include <utils/sysframe/XMLHelpers.h>
 #include <libsumo/TraCIConstants.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
@@ -292,7 +293,7 @@ MSTransportable::routeOutput(OutputDevice& os, const bool withRouteLength) const
         stage->routeOutput(myAmPerson, os, withRouteLength, previous, withTiming);
         previous = stage;
     }
-    myParameter->writeParams(os);
+    XMLHelpers::writeParams(os, *myParameter);
     os.closeTag();
     os.lf();
 }
@@ -453,7 +454,7 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
 void
 MSTransportable::replaceVehicleType(const MSVehicleType* type) {
     const SUMOVehicleClass oldVClass = myVType->getVehicleClass();
-    if (myVType->isVehicleSpecific()) {
+    if (myVType->isVehicleSpecific() && type != myVType) {
         MSNet::getInstance()->getVehicleControl().removeVType(myVType);
     }
     if (isPerson()
@@ -639,9 +640,7 @@ MSTransportable::setJunctionModelParameter(const std::string& key, const std::st
 double
 MSTransportable::getSlope() const {
     const MSEdge* edge = getEdge();
-    const double ep = getEdgePos();
-    const double gp = edge->getLanes()[0]->interpolateLanePosToGeometryPos(ep);
-    return edge->getLanes()[0]->getShape().slopeDegreeAtOffset(gp);
+    return edge->getLanes()[0]->getSlopeAtPosition(getEdgePos());
 }
 
 

@@ -18,6 +18,8 @@
 // Representation of containers in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <microsim/devices/MSDevice_BTreceiver.h>
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementPlanParent.h>
@@ -203,7 +205,7 @@ GNEContainer::writeDemandElement(OutputDevice& device) const {
         write(device, OptionsCont::getOptions(), myTagProperty->getXMLTag(), getTypeParent()->getID());
     }
     // write parameters
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     // write child demand elements associated to this container (Rides, Walks...)
     for (const auto& containerPlan : getChildDemandElements()) {
         containerPlan->writeDemandElement(device);

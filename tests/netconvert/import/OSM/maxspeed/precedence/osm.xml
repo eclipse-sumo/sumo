@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.5000" lon="13.4000"/>
+  <node id="2" lat="52.5000" lon="13.4010"/>
+  <node id="3" lat="52.5010" lon="13.4000"/>
+  <node id="4" lat="52.5010" lon="13.4010"/>
+  <!-- maxspeed:forward overrides maxspeed for forward while backward keeps maxspeed -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed" v="50"/>
+    <tag k="maxspeed:forward" v="70"/>
+  </way>
+  <!-- explicit maxspeed overrides maxspeed:type regardless of XML tag order -->
+  <way id="2">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="maxspeed:type" v="DE:urban"/>
+    <tag k="maxspeed" v="70"/>
+  </way>
+</osm>

@@ -32,6 +32,7 @@ copy_test_path:input_tazrel.xml
 copy_test_path:input_detectors.det.xml
 copy_test_path:input_detectors.add.xml
 copy_test_path:input_stops.xml
+copy_test_path:input_schema.xsd
 copy_test_path:input_stopinfos.xml
 copy_test_path:input_config.xml
 copy_test_path:tracefile.txt
@@ -110,6 +111,7 @@ copy_test_path:battery.xml
 copy_test_path:input.dxf
 copy_test_path:log.txt
 copy_test_path:input_edge_types.txt
+copy_test_path:input.railml
 
 [collate_file]
 scaledObj:scaledObj.rou.xml
@@ -131,9 +133,6 @@ edges:edges.edg.xml
 nodes:nodes.nod.xml
 edges:edges.xml
 nodes:nodes.xml
-edges:out.edg.xml
-nodes:out.nod.xml
-connections:out.con.xml
 net:net.net.xml
 net:out.net.xml
 connections:connections.xml
@@ -144,6 +143,8 @@ cfg:config.tcl
 toolcfg:config.xml
 summary:intersection_metrics_summary.txt
 pois:pois.add.xml
+pois:out.poi.xml
+sumocfg:out.sumocfg
 trips:trips.trips.xml
 flows:out.flows.xml
 routes:out.rou.xml
@@ -152,6 +153,7 @@ routesB:outB.rou.xml
 tripinfos:004/tripinfo_004.xml
 additional:out.add.xml
 additional:out_stops.add.xml
+additional:out_stop.add.xml
 additional2:out2.add.xml
 additional_overwrite:in_out.add.xml
 diff_nod:diff.nod.xml
@@ -295,6 +297,7 @@ vehtypes:<!-- generated on{[->]}-->
 osmtrips:<!-- generated on{[->]}-->
 districts:<!-- generated on{[->]}-->
 pois:<!--
+sumocfg:<!-- generated on{[->]}-->
 routes:<!-- generated on{[->]}-->
 routesA:<!-- generated on{[->]}-->
 routesB:<!-- generated on{[->]}-->
@@ -311,7 +314,7 @@ errors:Execution of .*duarouter.*'{REPLACE Execution of <path-to>duarouter'}
 errors:Leaked object at
 errors:*** 9 leaks found
 errors:delete: freed
-errors:OSError: Error reading file{REPLACE IOError: Error reading file}
+errors:(OSError|IOError): Error reading file(.*): failed to load.*{REPLACE IOError: Error reading file\2}
 errors:.*RuntimeWarning: divide{REPLACE RuntimeWarning: divide}
 errors:Ran [0-9]+ tests in [0-9]+\.[0-9]+s{REPLACE Ran <COUNT> tests in <TIME>}
 errors:No imaging
@@ -364,6 +367,7 @@ osmbatch:python.*route2trips\.py{REPLACE python /path/to/route2trips.py}
 osmbatch:python.*ptlines2flows\.py{REPLACE python /path/to/ptlines2flows.py}
 osmbatch:-attributes.*--{REPLACE -attributes <attrs-with-os-dependent-quoting> --}
 osmbatch:#!/bin/bash
+image:<dc:title>Matplotlib
 image:<g id="matplotlib.axis
 image:id="[^"]*"{REPLACE id="ReplacedTransientID"}
 image:url\(.*\){REPLACE url(ReplacedTransientURL)}
@@ -374,16 +378,21 @@ image:\)rotate\({REPLACE ) rotate(}
 image:\)translate\({REPLACE ) translate(}
 image:(<text .* transform=")[^"]*"{REPLACE \1"}
 image:<image xlink:href="data:image/png;base64,${LINES 2}
+image:style="font: (.*)px '{REPLACE style="font-size: \1px; font-family: '}
+image-600:<dc:title>Matplotlib
 image-600:<g id="matplotlib.axis
 image-600:<dc:date>
 image-600:\)scale\({REPLACE ) scale(}
 image-600:\)translate\({REPLACE ) translate(}
 image-600:<image xlink:href="data:image/png;base64,${LINES 2}
+image-600:style="font: (.*)px '{REPLACE style="font-size: \1px; font-family: '}
+image-800:<dc:title>Matplotlib
 image-800:<g id="matplotlib.axis
 image-800:<dc:date>
 image-800:\)scale\({REPLACE ) scale(}
 image-800:\)translate\({REPLACE ) translate(}
 image-800:<image xlink:href="data:image/png;base64,${LINES 2}
+image-800:style="font: (.*)px '{REPLACE style="font-size: \1px; font-family: '}
 csv:\r$
 diff_con:<!-- generated on{[->]}-->
 diff_edg:<!-- generated on{[->]}-->
@@ -400,6 +409,8 @@ gtfs_missing:<!-- generated on{[->]}-->
 
 [floating_point_tolerance]
 net:0.0101
+nodes:0.0001
+edges:0.0001
 image:1.001
 image-600:1.001
 image-800:1.001

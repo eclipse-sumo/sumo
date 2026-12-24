@@ -18,6 +18,8 @@
 // A class for visualizing routes in Netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_DemandElement.h>
 #include <netedit/frames/demand/GNEVehicleFrame.h>
@@ -229,7 +231,7 @@ GNERoute::writeDemandElement(OutputDevice& device) const {
         }
     }
     // write parameters
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     // close tag
     device.closeTag();
 }
@@ -751,7 +753,7 @@ GNERoute::drawRoutePartialLane(const GUIVisualizationSettings& s, const GUIVisua
     // push layer matrix
     GLHelper::pushMatrix();
     // Start with the drawing of the area translating matrix to origin
-    glTranslated(0, 0, getType() + offsetFront);
+    glTranslated(0, 0, (double)getType() + offsetFront);
     // Set color
     if (drawUsingSelectColor()) {
         GLHelper::setColor(s.colorSettings.selectedRouteColor);
@@ -791,7 +793,7 @@ GNERoute::drawRoutePartialJunction(const GUIVisualizationSettings& s, const GUIV
     // Add a draw matrix
     GLHelper::pushMatrix();
     // Start with the drawing of the area translating matrix to origin
-    glTranslated(0, 0, getType() + offsetFront);
+    glTranslated(0, 0, (double)getType() + offsetFront);
     // Set color of the base
     if (drawUsingSelectColor()) {
         GLHelper::setColor(s.colorSettings.selectedAdditionalColor);
