@@ -1,0 +1,12 @@
+<nodes>
+    <node id="a" x="0" y="0"/>
+    <node id="b" x="60" y="0"/>
+    <node id="c" x="120" y="0"/>
+    <node id="d" x="240" y="0"/>
+    <node id="e" x="300" y="0"/>
+    <node id="f" x="360" y="0"/>
+    <node id="p" x="150" y="60"/>
+    <node id="q" x="210" y="60"/>
+    <node id="u" x="150" y="-60"/>
+    <node id="v" x="210" y="-60"/>
+</nodes>

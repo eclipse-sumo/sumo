@@ -20,7 +20,11 @@
 
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNENet.h>
+#include <netedit/GNEPathManager.h>
+#include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewParent.h>
+#include <netedit/changes/GNEChange_Attribute.h>
+#include <netedit/changes/GNEChange_Children.h>
 #include <netedit/elements/demand/GNERouteHandler.h>
 #include <netedit/frames/GNEAttributesEditor.h>
 #include <netedit/frames/GNEDemandSelector.h>
@@ -29,6 +33,203 @@
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEStopFrame.h"
+
+namespace {
+
+struct RouteIndex {
+    GNEDemandElement* vehicle;
+    SumoXMLAttr attribute;
+    GNEEdge* edge;
+};
+
+
+struct RouteDetour {
+    std::vector<GNEEdge*> edges;
+    GNEDemandElement* followingStop = nullptr;
+    std::vector<RouteIndex> routeIndices;
+};
+
+
+GNEDemandElement*
+getExplicitStopRoute(GNEDemandElement* stopParent) {
+    if (stopParent->isRoute()) {
+        return stopParent;
+    }
+    if (stopParent->getTagProperty()->vehicleRouteEmbedded() &&
+            !stopParent->getChildDemandElements().empty() &&
+            stopParent->getChildDemandElements().front()->isRoute()) {
+        return stopParent->getChildDemandElements().front();
+    }
+    return nullptr;
+}
+
+
+GNELane*
+getStopLane(const GNEDemandElement* stop) {
+    if (!stop->getParentLanes().empty()) {
+        return stop->getParentLanes().front();
+    }
+    if (!stop->getParentAdditionals().empty() &&
+            !stop->getParentAdditionals().front()->getParentLanes().empty()) {
+        return stop->getParentAdditionals().front()->getParentLanes().front();
+    }
+    return nullptr;
+}
+
+
+bool
+isVehicleStopOrWaypoint(const GNEDemandElement* child) {
+    return child->getTagProperty()->isVehicleStop() || child->getTagProperty()->isVehicleWaypoint();
+}
+
+
+RouteDetour
+findRouteDetour(GNEDemandElement* route, GNEDemandElement* stopParent, const GNELane* stopLane, const int stopIndex) {
+    const auto& routeEdges = route->getParentEdges();
+    if (routeEdges.size() < 2) {
+        return {};
+    }
+    std::map<const GNEEdge*, size_t> edgePositions;
+    for (size_t i = 0; i < routeEdges.size(); ++i) {
+        if (!edgePositions.emplace(routeEdges[i], i).second) {
+            return {};
+        }
+    }
+    GNENet* net = route->getNet();
+    auto* calculator = net->getDemandPathManager()->getPathCalculator();
+    if (!calculator->isPathCalculatorUpdated()) {
+        calculator->updatePathCalculator();
+    }
+    std::vector<GNEDemandElement*> consumers;
+    if (stopParent != route) {
+        consumers.push_back(stopParent);
+    } else {
+        for (auto* child : route->getChildDemandElements()) {
+            if (child->getTagProperty()->isDistributionReference()) {
+                return {};
+            }
+            if (child->getTagProperty()->vehicleRoute()) {
+                consumers.push_back(child);
+            }
+        }
+    }
+    std::set<SUMOVehicleClass> vehicleClasses;
+    for (auto* consumer : consumers) {
+        vehicleClasses.insert(consumer->getVClass());
+    }
+    if (vehicleClasses.empty()) {
+        vehicleClasses.insert(route->getVClass());
+    }
+    std::set<size_t> anchors = {0, routeEdges.size() - 1};
+    std::vector<std::pair<GNEDemandElement*, size_t> > stops;
+    const auto registerStops = [&](const GNEDemandElement* parent) {
+        size_t previous = 0;
+        for (auto* child : parent->getChildDemandElements()) {
+            if (isVehicleStopOrWaypoint(child)) {
+                const auto* lane = getStopLane(child);
+                const auto position = lane == nullptr ? edgePositions.end() : edgePositions.find(lane->getParentEdge());
+                if (position == edgePositions.end() || position->second < previous) {
+                    return false;
+                }
+                previous = position->second;
+                anchors.insert(previous);
+                if (parent == stopParent) {
+                    stops.emplace_back(child, previous);
+                }
+            }
+        }
+        return true;
+    };
+    if (!registerStops(route)) {
+        return {};
+    }
+    RouteDetour detour;
+    for (auto* consumer : consumers) {
+        if (!registerStops(consumer)) {
+            return {};
+        }
+        for (const auto attribute : {SUMO_ATTR_DEPARTEDGE, SUMO_ATTR_ARRIVALEDGE}) {
+            if (consumer->getTagProperty()->hasAttribute(attribute)) {
+                const auto value = consumer->getAttribute(attribute);
+                if (StringUtils::isInt(value)) {
+                    const int index = GNEAttributeCarrier::parse<int>(value);
+                    if (index < 0 || (size_t)index >= routeEdges.size()) {
+                        return {};
+                    }
+                    anchors.insert(index);
+                    detour.routeIndices.push_back({consumer, attribute, routeEdges[index]});
+                }
+            }
+        }
+    }
+    const auto* target = stopLane->getParentEdge();
+    const SVCPermissions permissions = target->getNBEdge()->getLaneStruct(stopLane->getIndex()).permissions;
+    for (const auto vClass : vehicleClasses) {
+        if ((permissions & vClass) != vClass) {
+            return {};
+        }
+    }
+    const auto travelTime = [](const auto& edges, const size_t from, const size_t to) {
+        double value = 0;
+        for (size_t i = from; i < to; ++i) {
+            const auto* edge = edges[i]->getNBEdge();
+            value += edge->getFinalLength() / edge->getSpeed();
+        }
+        return value;
+    };
+    // Keep every existing stop and explicit departure or arrival edge as an anchor.
+    double bestExtraTime = std::numeric_limits<double>::infinity();
+    for (auto previous = anchors.begin(), next = std::next(previous); next != anchors.end(); ++previous, ++next) {
+        const auto following = std::find_if(stops.begin(), stops.end(), [&](const auto& stop) {
+            return stop.second >= *next;
+        });
+        const int insertionIndex = (int)std::distance(stops.begin(), following);
+        if (stopIndex != STOP_INDEX_FIT) {
+            const int requested = stopIndex == STOP_INDEX_END ? (int)stops.size() : MIN2(stopIndex, (int)stops.size());
+            if (insertionIndex != requested) {
+                continue;
+            }
+        }
+        auto segment = calculator->calculateDijkstraPath(*vehicleClasses.begin(), {
+            routeEdges[*previous], stopLane->getParentEdge(), routeEdges[*next]});
+        if (segment.size() < 3) {
+            continue;
+        }
+        std::set<const GNEEdge*> uniqueSegment;
+        bool connected = true;
+        for (size_t i = 0; i < segment.size() && connected; ++i) {
+            const auto position = edgePositions.find(segment[i]);
+            if (!uniqueSegment.insert(segment[i]).second ||
+                    (position != edgePositions.end() && (position->second < *previous || position->second > *next))) {
+                connected = false;
+            }
+            if (i > 0) {
+                for (const auto vClass : vehicleClasses) {
+                    if (!calculator->consecutiveEdgesConnected(vClass, segment[i - 1], segment[i])) {
+                        connected = false;
+                        break;
+                    }
+                }
+            }
+        }
+        if (!connected) {
+            continue;
+        }
+        const double extraTime = travelTime(segment, 1, segment.size() - 1) -
+                                 travelTime(routeEdges, *previous + 1, *next);
+        if (extraTime < bestExtraTime) {
+            bestExtraTime = extraTime;
+            detour.edges.assign(routeEdges.begin(), routeEdges.begin() + *previous);
+            detour.edges.insert(detour.edges.end(), segment.begin(), segment.end());
+            detour.edges.insert(detour.edges.end(), routeEdges.begin() + *next + 1, routeEdges.end());
+            detour.followingStop = following == stops.end() ? nullptr : following->first;
+        }
+    }
+    return detour;
+}
+
+} // namespace
+
 
 // ===========================================================================
 // method definitions
@@ -212,15 +413,80 @@ GNEStopFrame::addStop(const GNEViewNetHelper::ViewObjectsSelector& viewObjects, 
             return false;
         }
         // create stop base object
-        getStopParameter(myStopTagSelector->getCurrentTemplateAC()->getTagProperty()->getTag(),
-                         viewObjects.getLaneFront(), viewObjects.getAdditionalFront());
+        if (!getStopParameter(myStopTagSelector->getCurrentTemplateAC()->getTagProperty()->getTag(),
+                              viewObjects.getLaneFront(), viewObjects.getAdditionalFront())) {
+            return false;
+        }
         if (myStopParentBaseObject->getTag() != SUMO_TAG_NOTHING) {
-            // declare route handler
-            GNERouteHandler routeHandler(myViewNet->getNet(), myStopTagSelector->getCurrentTemplateAC()->getFileBucket(),
-                                         myViewNet->getViewParent()->getGNEAppWindows()->isUndoRedoAllowed(), true);
-            // build stop
-            routeHandler.buildStop(myStopParentBaseObject->getSumoBaseObjectChildren().front(), myPlanParameters,
-                                   myStopParentBaseObject->getSumoBaseObjectChildren().front()->getStopParameter());
+            const auto* lane = viewObjects.getLaneFront();
+            const auto* stoppingPlace = viewObjects.getAdditionalFront();
+            auto* stopParent = myStopParentSelector->getCurrentDemandElement();
+            auto* route = getExplicitStopRoute(stopParent);
+            const auto* stopObject = myStopParentBaseObject->getSumoBaseObjectChildren().front();
+            const auto& stopParameters = stopObject->getStopParameter();
+            const GNELane* stopLane = lane;
+            if (stoppingPlace != nullptr && stopParameters.lane.empty() && !stoppingPlace->getParentLanes().empty()) {
+                stopLane = stoppingPlace->getParentLanes().front();
+            }
+            RouteDetour detour;
+            if (route != nullptr && stopLane != nullptr) {
+                const auto& edges = route->getParentEdges();
+                if (std::find(edges.begin(), edges.end(), stopLane->getParentEdge()) == edges.end()) {
+                    const bool indexSpecified = stopObject->hasStringAttribute(SUMO_ATTR_INDEX) &&
+                                                !stopObject->getStringAttribute(SUMO_ATTR_INDEX).empty();
+                    const int stopIndex = indexSpecified ? stopParameters.index : STOP_INDEX_FIT;
+                    detour = findRouteDetour(route, stopParent, stopLane, stopIndex);
+                    if (detour.edges.empty()) {
+                        WRITE_WARNING(TL("No route detour can serve this stop in the selected order."));
+                        return false;
+                    }
+                }
+            }
+            const bool extendRoute = !detour.edges.empty();
+            GNENet* net = myViewNet->getNet();
+            const bool allowUndo = myViewNet->getViewParent()->getGNEAppWindows()->isUndoRedoAllowed();
+            auto* undoList = net->getUndoList();
+            const auto originalChildren = extendRoute ? stopParent->getChildDemandElements() : std::vector<GNEDemandElement*>();
+            if (extendRoute && allowUndo) {
+                undoList->begin(route, TL("add stop and update route"));
+            }
+            GNERouteHandler routeHandler(net, myStopTagSelector->getCurrentTemplateAC()->getFileBucket(), allowUndo, true);
+            if (!routeHandler.buildStop(stopObject, myPlanParameters, stopParameters)) {
+                if (extendRoute && allowUndo) {
+                    undoList->abortLastChangeGroup();
+                }
+                return false;
+            }
+            if (extendRoute) {
+                GNEChange_Attribute::changeAttribute(route, SUMO_ATTR_EDGES, GNEAttributeCarrier::parseIDs(detour.edges), undoList);
+                for (const auto& entry : detour.routeIndices) {
+                    const auto position = std::find(detour.edges.begin(), detour.edges.end(), entry.edge);
+                    const auto index = std::distance(detour.edges.begin(), position);
+                    GNEChange_Attribute::changeAttribute(entry.vehicle, entry.attribute, toString(index), undoList);
+                }
+                if (detour.followingStop != nullptr) {
+                    auto children = stopParent->getChildDemandElements();
+                    const auto newStop = std::find_if(children.begin(), children.end(), [&](const auto* child) {
+                        return std::find(originalChildren.begin(), originalChildren.end(), child) == originalChildren.end();
+                    });
+                    if (newStop != children.end()) {
+                        const auto following = std::find(children.begin(), children.end(), detour.followingStop);
+                        if (std::next(newStop) != following) {
+                            auto* stop = *newStop;
+                            children.erase(newStop);
+                            children.insert(std::find(children.begin(), children.end(), detour.followingStop), stop);
+                            if (allowUndo) {
+                                undoList->add(new GNEChange_Children(stopParent, children), true);
+                            } else {
+                                stopParent->sortChildren(children);
+                            }
+                        }
+                    }
+                }
+                if (allowUndo) {
+                    undoList->end();
+                }
+            }
             // show all trips
             if (myStopTagSelector->getCurrentTemplateAC()->getTagProperty()->isVehicleStop()) {
                 myViewNet->getDemandViewOptions().menuCheckShowAllTrips->setChecked(TRUE);
@@ -364,32 +630,6 @@ GNEStopFrame::getStopParameter(const SumoXMLTag stopTag, const GNELane* lane, co
     }
     // get stop parent
     const GNEDemandElement* stopParent = myStopParentSelector->getCurrentDemandElement();
-    // if stopParent is a route, check that stop is placed over a route's edge
-    if (stopParent->isRoute() && lane) {
-        bool found = false;
-        for (const auto& edge : stopParent->getParentEdges()) {
-            if (edge == lane->getParentEdge()) {
-                found = true;
-            }
-        }
-        if (!found) {
-            WRITE_WARNING(TL("Stop must be placed over a route's edge"));
-            return false;
-        }
-    }
-    // same if stoParent is a vehicle/flow with embedded route
-    if (stopParent->getChildDemandElements().size() > 0 && stopParent->getChildDemandElements().front()->getTagProperty()->isRoute() && lane) {
-        bool found = false;
-        for (const auto& edge : stopParent->getChildDemandElements().front()->getParentEdges()) {
-            if (edge == lane->getParentEdge()) {
-                found = true;
-            }
-        }
-        if (!found) {
-            WRITE_WARNING(TL("Stop must be placed over an embedded route's edge"));
-            return false;
-        }
-    }
     // set parent tag and id
     myStopParentBaseObject->setTag(stopParent->getTagProperty()->getTag());
     myStopParentBaseObject->addStringAttribute(SUMO_ATTR_ID, stopParent->getID());
