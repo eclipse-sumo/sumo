@@ -188,6 +188,27 @@ def _cutEdgeList(areaEdges, oldDepart, exitTimes, edges, orig_net, options, stat
     return result
 
 
+def _firstRide(person):
+    stage = next((item for item in person.getChildList() if item.name != "param"), None)
+    return stage if stage is not None and stage.name == "ride" else None
+
+
+def _routesWithRiders(routeFile, triggeredRiders):
+    # The definition pass registered triggered persons with their starting vehicles.
+    for moving in parse(routeFile, ("vehicle", "person", "flow"),
+                        {"walk": ("edges", "busStop", "trainStop")},
+                        element_filter=lambda elem: elem.tag != "person" or elem.get("depart") != "triggered"):
+        yield moving
+        if moving.name != "person":
+            yield from triggeredRiders.pop(moving.id, ())
+
+
+def _vehicleGroup(vehicles, riders):
+    for depart, vehicle, _ in vehicles:
+        yield depart, vehicle
+        yield from riders.get(vehicle.id, ())
+
+
 def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldPTRoutes=None, collectPT=False):
     areaEdges = set(aEdges)
     stats = Statistics()
@@ -197,22 +218,55 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
     if options.additional_input:
         for addFile in options.additional_input.split(","):
             parse_standalone_routes(addFile, standaloneRoutes, vehicleTypes)
+    triggeredRiders = defaultdict(list)
+    triggeredPersonCount = 0
     for routeFile in options.routeFiles:
-        parse_standalone_routes(routeFile, standaloneRoutes, vehicleTypes)
+        triggeredPersonCount += parse_standalone_routes(routeFile, standaloneRoutes, vehicleTypes, triggeredRiders)
     for _, t in sorted(vehicleTypes.items()):
         yield -1, t
 
     for routeFile in options.routeFiles:
         print("Parsing routes from %s" % routeFile)
-        for moving in parse(routeFile, (u'vehicle', u'person', u'flow'),
-                            {u"walk": (u"edges", u"busStop", u"trainStop")}):
+        vehicleID = None
+        vehicleParts = []
+        riders = defaultdict(list)
+        for moving in _routesWithRiders(routeFile, triggeredRiders):
             if options.verbose and stats.total() > 0 and stats.total() % 100000 == 0:
                 print("%s items read" % stats.total())
             old_route = None
+            triggered = moving.name == "person" and moving.depart == "triggered"
+            if not triggered:
+                yield from _vehicleGroup(vehicleParts, riders)
+                vehicleID = moving.id if moving.name != "person" else None
+                vehicleParts = []
+                riders.clear()
             if moving.name == 'person':
                 stats.num_persons += 1
+                if triggered:
+                    triggeredPersonCount -= 1
                 oldDepart = moving.depart
                 newDepart = None
+                initialRide = None
+                if triggered:
+                    initialRide = _firstRide(moving)
+                    stopID = initialRide.trainStop or initialRide.busStop
+                    stopEdge = (busStopEdges or {}).get(stopID) if stopID else None
+                    destination = initialRide.to if initialRide.to is not None else stopEdge
+                    part = next((part for part in vehicleParts if destination in part[2]), None)
+                    if part is None:
+                        continue
+                    newDepart, vehicle, partEdges = part
+                    oldDepart = newDepart
+                    initialRide.lines = vehicle.id
+                    if initialRide.intended == vehicleID:
+                        initialRide.intended = vehicle.id
+                    if initialRide.attr_from is not None:
+                        initialRide.attr_from = partEdges[0]
+                    if stopEdge is not None and stopEdge not in areaEdges:
+                        initialRide.busStop = None
+                        initialRide.trainStop = None
+                    # The --big sorter uses the recorded departure of the first ride.
+                    initialRide.setAttribute("depart", vehicle.depart if vehicle.name == "vehicle" else vehicle.begin)
                 remaining = set()
                 newPlan = []
                 isDiscoBefore = True
@@ -252,7 +306,7 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                                 isDiscoAfter = True
                         else:
                             planItem = None
-                    elif planItem.name == "ride":
+                    elif planItem.name == "ride" and planItem is not initialRide:
                         # "busStop" / "trainStop" overrides "to"
                         toEdge = busStopEdges.get(planItem.busStop) if planItem.busStop else planItem.to
                         if planItem.trainStop:
@@ -312,11 +366,14 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                 cut_stops(moving, busStopEdges, remaining)
                 if newDepart is None:
                     newDepart = parseTime(moving.depart)
-                if newPlan[0].name == "ride" and newPlan[0].lines == newPlan[0].intended:
-                    moving.depart = "triggered"
+                if triggered:
+                    riders[vehicle.id].append((newDepart, moving))
                 else:
-                    moving.depart = "%.2f" % newDepart
-                yield newDepart, moving
+                    if newPlan[0].name == "ride" and newPlan[0].lines == newPlan[0].intended:
+                        moving.depart = "triggered"
+                    else:
+                        moving.depart = "%.2f" % newDepart
+                    yield newDepart, moving
             else:
                 if moving.name == 'vehicle':
                     stats.num_vehicles += 1
@@ -348,10 +405,11 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                             moving.begin = "%.2f" % newDepart
                         if collectPT and moving.line and moving.line not in oldPTRoutes:
                             oldPTRoutes[moving.line] = standaloneRoutes[moving.route].edges.split()
-                        cut_stops(moving, busStopEdges, set(standaloneRoutes[moving.route].edges.split()))
+                        remaining = standaloneRoutes[moving.route].edges.split()
+                        cut_stops(moving, busStopEdges, set(remaining))
                         moving.departEdge = None  # the cut already removed the unused edges
                         moving.arrivalEdge = None  # the cut already removed the unused edges
-                        yield newDepart, moving
+                        vehicleParts.append((newDepart, moving, remaining))
                         continue
                     else:
                         old_route = routeRef = standaloneRoutes[moving.route]
@@ -395,10 +453,12 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                         # return copies of the vehicle for each route part
                         yield_mov = copy.deepcopy(moving)
                         yield_mov.id = moving.id + "_part" + str(ix_part)
-                        yield newDepart, yield_mov
+                        vehicleParts.append((newDepart, yield_mov, remaining))
                     else:
-                        yield newDepart, moving
+                        vehicleParts.append((newDepart, moving, remaining))
+        yield from _vehicleGroup(vehicleParts, riders)
 
+    stats.num_persons += triggeredPersonCount
     if stats.teleportFactorSum > 0:
         teleports = " (avg teleportFactor %s)" % (
             1 - stats.teleportFactorSum / stats.num_returned)
@@ -505,13 +565,24 @@ def write_route(file, vehicle):
     file.write(vehicle.toXML(u'    '))
 
 
-def parse_standalone_routes(file, into, typesMap):
-    for element in parse(file, ('vType', 'route')):
-        if element.id is not None:
+def parse_standalone_routes(file, into, typesMap, triggeredRiders=None):
+    names = ("vType", "route") if triggeredRiders is None else ("vType", "route", "person")
+    personCount = 0
+    for element in parse(file, names,
+                         element_filter=lambda elem: elem.tag != "person" or elem.get("depart") == "triggered"):
+        if element.name == "person":
+            personCount += 1
+            ride = _firstRide(element)
+            if ride is not None:
+                lines = (ride.lines or "").split()
+                if len(lines) == 1:
+                    triggeredRiders[lines[0]].append(element)
+        elif element.id is not None:
             if element.name == 'vType':
                 typesMap[element.id] = element
             else:
                 into[element.id] = element
+    return personCount
 
 
 def main(options):
