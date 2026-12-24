@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T02:50:49.803711+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net4.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="tripinfos.xml"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <stop-output value="stops.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <taxi_device>
+        <device.taxi.dispatch-algorithm value="traci"/>
+    </taxi_device>
+
+    <traci_server>
+        <remote-port value="34081"/>
+    </traci_server>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="a" depart="0.00" arrival="123.00">
+        <ride from="A1B1" to="D2D3" arrivalPos="92.10" lines="taxi"/>
+    </person>
+
+    <person id="c" depart="80.00" arrival="246.00">
+        <ride from="B1C1" to="C1D1" arrivalPos="90.60" lines="taxi"/>
+    </person>
+
+    <person id="b" depart="80.00" arrival="381.00">
+        <ride from="D2D3" to="A1B1" arrivalPos="90.60" lines="taxi"/>
+    </person>
+
+</routes>

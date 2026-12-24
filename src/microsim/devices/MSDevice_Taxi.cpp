@@ -534,8 +534,43 @@ MSDevice_Taxi::dispatchShared(std::vector<const Reservation*> reservations) {
                     }
                 }
             }
-            while (myHolder.hasStops()) {
-                myHolder.abortNextStop();
+            bool keepCurrentStop = false;
+            if (myHolder.isStopped()) {
+                MSStop& curStop = myHolder.getNextStopMutable();
+                while (!reservations.empty() && isOngoingDropOff(curStop, reservations.front())) {
+                    keepCurrentStop = true;
+                    reservations.erase(reservations.begin());
+                }
+                if (keepCurrentStop) {
+                    lastPos = curStop.pars.endPos;
+                    SUMOVehicleParameter::Stop& curPars = const_cast<SUMOVehicleParameter::Stop&>(curStop.pars);
+                    if (myHolder.isStoppedTriggered()) {
+                        curStop.triggered = false;
+                        curStop.containerTriggered = false;
+                        curStop.joinTriggered = false;
+                        curStop.endBoarding = SUMOTime_MAX;
+                        curPars.triggered = false;
+                        curPars.containerTriggered = false;
+                        curPars.joinTriggered = false;
+                        curPars.awaitedPersons.clear();
+                        curPars.awaitedContainers.clear();
+                        curStop.numExpectedPerson = 0;
+                        curStop.numExpectedContainer = 0;
+                        myHolder.unregisterWaiting();
+                    }
+                    // prevent unauthorized/premature entry
+                    curPars.parametersSet &= ~STOP_PERMITTED_SET;
+                    curPars.permitted.clear();
+                    curPars.permitted.insert("");
+                    while (myHolder.getStops().size() > 1) {
+                        myHolder.abortNextStop(1);
+                    }
+                }
+            }
+            if (!keepCurrentStop) {
+                while (myHolder.hasStops()) {
+                    myHolder.abortNextStop();
+                }
             }
             tmpEdges.push_back(myHolder.getEdge());
             if (myHolder.getEdge() != rerouteOrigin) {
@@ -842,6 +877,24 @@ MSDevice_Taxi::getStopLane(const MSEdge* edge, const std::string& action) {
     }
     return allowedLanes->front();
 }
+
+bool
+MSDevice_Taxi::isOngoingDropOff(const MSStop& stop, const Reservation* res) const {
+    for (const MSTransportable* person : res->persons) {
+        if (myCustomers.count(person) == 0) {
+            return false;
+        }
+    }
+    if (stop.getEdge() != res->to) {
+        return false;
+    }
+    if (res->toStop != nullptr && &res->toStop->getLane().getEdge() == res->to) {
+        const std::vector<MSStoppingPlace*> places = stop.getPlaces();
+        return std::find(places.begin(), places.end(), res->toStop) != places.end();
+    }
+    return stop.isInRange(res->toPos, POSITION_EPS);
+}
+
 
 bool
 MSDevice_Taxi::isEmpty() {
