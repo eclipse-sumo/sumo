@@ -115,7 +115,7 @@ MSLink::ConflictInfo::getLengthBehindCrossing(const MSLink* exitLink) const {
 // member method definitions
 // ===========================================================================
 MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection dir, LinkState state,
-               double length, double foeVisibilityDistance, bool keepClear,
+               double length, double customSpeed, double foeVisibilityDistance, bool keepClear,
                MSTrafficLightLogic* logic, int tlIndex,
                bool indirect, SVCPermissions permissions) :
     myLane(succLane),
@@ -130,6 +130,7 @@ MSLink::MSLink(MSLane* predLane, MSLane* succLane, MSLane* via, LinkDirection di
     myLastStateChange(SUMOTime_MIN / 2), // a large negative value, but avoid overflows when subtracting
     myDirection(dir),
     myLength(length),
+    myCustomSpeed(customSpeed),
     myFoeVisibilityDistance(foeVisibilityDistance),
     myDistToFoePedCrossing(std::numeric_limits<double>::max()),
     myHasFoes(false),
@@ -754,16 +755,15 @@ MSLink::setApproaching(const SUMOVehicle* approaching, const SUMOTime arrivalTim
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myApproachingVehiclesMutex, MSGlobals::gNumSimThreads > 1);
 #endif
+    const ApproachingVehicleInformation info(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, setRequest,
+            arrivalSpeedBraking, waitingTime, dist, approaching->getSpeed(), latOffset);
     if (MSGlobals::gUseMesoSim) {
-        // - in meso, setApproaching may be called multiple times without intermediate removeApproaching (whenever a vehicle is blocked in MELoop::checkCar)
-        // explicit erasure is necessary because emplace does nothing if the key already exists
-        // - in micro, double registration only happens on looped routes. Here, we only wish to keep the first arrival and thus emplace has the correct behavior
-        //   (on meso, only the next upcoming link is registered so nothing gets overwritten on looped routes)
-        myApproachingVehicles.erase(approaching);
+        // A blocked vehicle can register the same link again without removing its previous approach.
+        myApproachingVehicles.insert_or_assign(approaching, info);
+    } else {
+        // Keep the first arrival when a microscopic route approaches the same link twice.
+        myApproachingVehicles.emplace(approaching, info);
     }
-    myApproachingVehicles.emplace(approaching,
-                                  ApproachingVehicleInformation(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, setRequest,
-                                          arrivalSpeedBraking, waitingTime, dist, approaching->getSpeed(), latOffset));
 }
 
 
@@ -1038,6 +1038,10 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
                 double maxOncomingWidth = 0;
                 if (ili.viaLink->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, false, 0, decel, 0,
                             MSGlobals::gLateralResolution ? &bidiApproachFoes : nullptr, ego) || bidiApproachFoes.size() > 0) {
+                    if (ego == nullptr) {
+                        // like oncoming vehicles on the bidi lane, see above
+                        return false;
+                    }
                     if (MSGlobals::gLateralResolution > 0) {
                         for (const SUMOTrafficObject* foe : bidiApproachFoes) {
                             maxOncomingWidth = MAX2(maxOncomingWidth, foe->getVehicleType().getWidth());

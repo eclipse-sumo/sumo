@@ -131,7 +131,7 @@ Please note that according to the HBEFA city buses with three axes are more freq
 - (17): Fußgeher- und Fahrradverkehr: Planungsprinzipien; Hermann Knoflacher; Böhlau Verlag Wien, 1995
 - (18): RiLSA 2010
 - (19): <https://www.colliseum.eu/wiki/images/b/bf/Geschwindigkeiten%2C_Verz%C3%B6gerungen_und_Beschleunigungen_nicht_motorisierter%2C_ungesch%C3%BCtzter_Verkehrsteilnehmer_am_Beispiel_Fahrrad_und_Inlineskates.pdf>
-- (20): <https://tuprints.ulb.tu-darmstadt.de/905/1/Schroeder_Frank_FZD_Diss.pdf>
+- (20): <https://tuprints.ulb.tu-darmstadt.de/entities/publication/adf9b72f-1285-48a7-bb4c-90d3b2f6dc1e>
 - (21): <https://www.unfallrekonstruktion.de/pdf/nickel.pdf>
 - (22): <https://web.archive.org/web/20250226125258/https://www.trb.org/publications/nchrp/nchrp_rpt_505.pdf> (p48)
 - (23): `https://jml2012.indexcopernicus.com/fulltxt.php?ICID=1022800` (dead link) (pdf p.229-230)

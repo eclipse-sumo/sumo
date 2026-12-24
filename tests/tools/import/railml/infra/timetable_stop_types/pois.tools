@@ -10,4 +10,10 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="fromTrack" type="crossSection" x="200.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="junctionTrack" type="crossSection" x="800.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="throughTrack" type="crossSection" x="1300.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="sidingTrack" type="crossSection" x="1700.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="postTrack" type="crossSection" x="2300.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="destinationTrack" type="crossSection" x="2900.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
 </additional>

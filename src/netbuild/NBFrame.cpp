@@ -408,6 +408,9 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("junctions.scurve-stretch", new Option_Float(0));
     oc.addDescription("junctions.scurve-stretch", "Junctions", TL("Generate longer intersections to allow for smooth s-curves when the number of lanes changes"));
 
+    oc.doRegister("junctions.curve-scale", new Option_Float(1.25));
+    oc.addDescription("junctions.curve-scale", "Junctions", TL("Scales the control point distance of internal lane curves (larger values let vehicles drive further into the junction before turning). 0 restores the legacy internal lane shapes"));
+
     oc.doRegister("junctions.join-turns", new Option_Bool(false));
     oc.addDescription("junctions.join-turns", "Junctions",
                       TL("Builds common edges for turning connections with common from- and to-edge. This causes discrepancies between geometrical length and assigned length due to averaging but enables lane-changing while turning"));

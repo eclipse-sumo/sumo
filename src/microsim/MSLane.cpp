@@ -1198,8 +1198,13 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
             if (!nextLane->checkForPedestrians(aVehicle, speed, dist, -seen, patchSpeed)) {
                 return false;
             }
-            // check next lane's maximum velocity
-            const double freeSpeed = cfModel.freeSpeed(aVehicle, speed, seen, nextLane->getVehicleMaxSpeed(aVehicle), true, MSCFModel::CalcReason::FUTURE);
+            // Check the speed limit at the end of the current lane.
+            double nextMaxSpeed = nextLane->getVehicleMaxSpeed(aVehicle);
+            const double customSpeed = (*link)->getCustomSpeed();
+            if (customSpeed >= 0.) {
+                nextMaxSpeed = MIN2(nextMaxSpeed, customSpeed * aVehicle->getChosenSpeedFactor());
+            }
+            const double freeSpeed = cfModel.freeSpeed(aVehicle, speed, seen, nextMaxSpeed, true, MSCFModel::CalcReason::FUTURE);
             if (freeSpeed < speed) {
                 if (patchSpeedSpecial) {
                     speed = freeSpeed;

@@ -248,6 +248,7 @@ public:
            LinkDirection dir,
            LinkState state,
            double length,
+           double customSpeed,
            double foeVisibilityDistance,
            bool keepClear,
            MSTrafficLightLogic* logic,
@@ -518,6 +519,11 @@ public:
      */
     double getLength() const {
         return myLength;
+    }
+
+    /// @brief Speed limit of a direct connection, or -1 if unspecified.
+    double getCustomSpeed() const {
+        return myCustomSpeed;
     }
 
 
@@ -833,6 +839,9 @@ private:
     /// @brief The length of the link
     /// @note This is not equal to the result of getInternalLengthsAfter for links with more than one internal lane.
     double myLength;
+
+    /// @brief Explicit connection speed when no internal lane is used
+    const double myCustomSpeed;
 
     /// @brief distance from which an approaching vehicle is able to
     ///        see all relevant foes and may accelerate if the link is minor
