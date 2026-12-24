@@ -27,6 +27,32 @@ import sumolib  # noqa
 import route2poly  # noqa
 
 
+def mapRoute(trace, net, mapOpts, options):
+    def mapEdges(parameters, indices):
+        edges = [e for e in sumolib.route.mapTrace(trace, net, *parameters, resultIndices=indices)
+                 if e.getFunction() != "internal"]
+        return [edge for i, edge in enumerate(edges) if i == 0 or edge != edges[i - 1]]
+
+    def connected(edges):
+        return bool(edges) and all(b in a.getAllowedOutgoing(options.vehicle_class) for a, b in zip(edges, edges[1:]))
+
+    indices = [] if options.retry_delta is not None else None
+    edges = mapEdges(mapOpts, indices)
+    if not indices:
+        return edges
+    originalConnected = connected(edges)
+    if originalConnected and None not in indices:
+        return edges
+
+    retryIndices = []
+    retryEdges = mapEdges((options.retry_delta,) + mapOpts[1:], retryIndices)
+    if (connected(retryEdges) and len(indices) == len(retryIndices)
+            and all(old is None or new is not None for old, new in zip(indices, retryIndices))
+            and (not originalConnected or retryIndices.count(None) < indices.count(None))):
+        return retryEdges
+    return edges
+
+
 def readPOI(traceFile, net):
     trace = []
     for poi in sumolib.xml.parse(traceFile, "poi"):
@@ -77,6 +103,8 @@ if __name__ == "__main__":
                     help="trace files to use, separated by comma", metavar="FILE", required=True)
     ap.add_argument("-d", "--delta", default=1., type=float,
                     help="maximum distance between edge and trace points")
+    ap.add_argument("--retry-delta", type=float,
+                    help="larger matching radius to retry disconnected or incomplete routes")
     ap.add_argument("-a", "--air-dist-factor", default=2., type=float,
                     help="maximum factor between airline and route distance between successive trace points")
     ap.add_argument("-o", "--output", help="route output", metavar="FILE", required=True)
@@ -104,6 +132,8 @@ if __name__ == "__main__":
     ap.add_argument("-b", "--debug", action="store_true",
                     default=False, help="print out the debugging messages")
     options = ap.parse_args()
+    if options.retry_delta is not None and not options.delta < options.retry_delta < float('inf'):
+        ap.error("--retry-delta must be finite and greater than --delta")
 
     if options.verbose:
         print("Reading net ...")
@@ -152,9 +182,7 @@ if __name__ == "__main__":
                 if poiOut is not None:
                     for idx, pos in enumerate(trace):
                         poiOut.write('    <poi id="%s:%s" x="%s" y="%s"/>\n' % (tid, idx, pos[0], pos[1]))
-                edges = [e.getID() for e in sumolib.route.mapTrace(
-                    trace, net, *mapOpts) if e.getFunction() != "internal"]
-                edges = [edge for i, edge in enumerate(edges) if i == 0 or edge != edges[i-1]]
+                edges = [edge.getID() for edge in mapRoute(trace, net, mapOpts, options)]
                 if polyOut is not None and edges:
                     route2poly.generate_poly(options, net, tid, colorgen(), edges, polyOut)
                 if edges:
