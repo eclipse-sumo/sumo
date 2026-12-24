@@ -1,0 +1,2 @@
+Warning: Vehicle 'veh0' ignores triggered stop on lane '1to2_0' due to capacity constraints.
+Warning: Vehicle 'veh1' aborted waiting for a person that will never come.
