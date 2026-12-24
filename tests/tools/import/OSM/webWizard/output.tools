@@ -1,9 +1,9 @@
 Success.
 Written configuration to 'osm.polycfg'
-Parsing network projection from 'osm.net.xml.gz' ... done (22ms).
-Parsing nodes from osm-file '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (643ms).
-Parsing relations from osm-file '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (651ms).
-Parsing edges from osm-file '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (488ms).
+Parsing network projection from 'osm.net.xml.gz' ... done (18ms).
+Parsing nodes from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (718ms).
+Parsing relations from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (810ms).
+Parsing edges from osm-file '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/osm_bbox.osm.xml' ... done (651ms).
 Assembled polygon from relation '3619' (name:Altes Museum)
 Assembled polygon from relation '6647' (name:Humboldt-Universität zu Berlin)
 Assembled polygon from relation '23745' (name:Altes Stadthaus)
@@ -141,7 +141,7 @@ Assembled polygon from relation '8249214' (name:Hof V)
 Assembled polygon from relation '8249215' (name:)
 Assembled polygon from relation '8249216' (name:)
 Success.
-Building scenario in '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test'.
+Building scenario in '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test'.
 generating trips...
 Skipping line '2194813' because it only drives at night
 Skipping line '2194814' because it only drives at night
@@ -167,24 +167,24 @@ done.
 creating routes...
 done.
 Written configuration to 'osm.sumocfg'
-Loading net-file from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.net.xml.gz' ... done (1368ms).
-Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.poly.xml.gz' ... done (662ms).
-Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm_stops.add.xml' ... done (83ms).
-Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/output.add.xml' ... done (129ms).
-Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.bicycle.trips.xml'
-Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.passenger.trips.xml'
-Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.pedestrian.rou.xml'
-Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.ship.trips.xml'
-Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm_pt.rou.xml'
+Loading net-file from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.net.xml.gz' ... done (1403ms).
+Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.poly.xml.gz' ... done (788ms).
+Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm_stops.add.xml' ... done (55ms).
+Loading additional-files from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/output.add.xml' ... done (66ms).
+Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.bicycle.trips.xml'
+Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.passenger.trips.xml'
+Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.pedestrian.rou.xml'
+Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm.ship.trips.xml'
+Loading route-files incrementally from '/home/micha/.texttest/tmp/dynamic_gui.23Dec074551.2334153/tools/import/OSM/webWizard/test/osm_pt.rou.xml'
 Loading done.
-Simulation version v1_29_0+0813-545470ef46c5 started with time: 0.00.
-Simulation ended at time: 3696.00.
+Simulation version v1_29_0+0819-a43b644d62ef started with time: 0.00.
+Simulation ended at time: 3651.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 13.87s
- Real time factor: 266.532
- UPS: 11818.057258
- UPS-Persons: 11602.942237
+ Duration: 13.98s
+ Real time factor: 261.121
+ UPS: 11767.415248
+ UPS-Persons: 11352.953798
 Vehicles:
  Inserted: 457
  Running: 0
@@ -194,31 +194,31 @@ Persons:
  Inserted: 190
  Running: 0
 Statistics (avg of 370):
- RouteLength: 1921.39
- Speed: 7.61
- Duration: 351.91
- WaitingTime: 72.49
- TimeLoss: 115.81
+ RouteLength: 1921.41
+ Speed: 7.60
+ Duration: 353.60
+ WaitingTime: 73.71
+ TimeLoss: 117.31
  DepartDelay: 9.89
 Bike Statistics (avg of 87):
- RouteLength: 1608.05
- Speed: 4.26
- Duration: 387.07
- WaitingTime: 45.07
- TimeLoss: 82.06
+ RouteLength: 1608.06
+ Speed: 4.25
+ Duration: 387.37
+ WaitingTime: 45.11
+ TimeLoss: 82.37
  DepartDelay: 0.48
 Pedestrian Statistics (avg of 462 walks):
- RouteLength: 255.75
- Duration: 214.51
- TimeLoss: 28.98
+ RouteLength: 255.78
+ Duration: 214.33
+ TimeLoss: 28.71
 Ride Statistics (avg of 183 rides):
- WaitingTime: 120.61
- RouteLength: 877.91
- Duration: 120.31
- Bus: 71
+ WaitingTime: 121.26
+ RouteLength: 879.81
+ Duration: 121.43
+ Bus: 72
  Train: 104
- Aborted: 8
-DijkstraRouter answered 7181 queries and explored 11.32 edges on average.
-DijkstraRouter spent 0.14s answering queries (0.02ms on average).
+ Aborted: 7
+DijkstraRouter answered 7098 queries and explored 11.17 edges on average.
+DijkstraRouter spent 0.15s answering queries (0.02ms on average).
 DijkstraRouter answered 296 queries and explored 639.77 edges on average.
-DijkstraRouter spent 0.55s answering queries (1.85ms on average).
+DijkstraRouter spent 0.69s answering queries (2.34ms on average).
