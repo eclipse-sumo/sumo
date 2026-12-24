@@ -19,7 +19,7 @@
 /****************************************************************************/
 
 #include <netedit/GNEApplicationWindow.h>
-#include <utils/foxtools/MFXTextFieldIcon.h>
+#include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEFilePathDialog.h"

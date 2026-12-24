@@ -1,0 +1,15 @@
+<edges>
+    <edge id="a_ungraded" from="before" to="a" length="80"/>
+    <edge id="profile" from="a" to="b" length="120" shape="0,0 30,0 80,0 120,0" grade="+10.25">
+        <lane index="0" shape="0,0 120,0"/>
+    </edge>
+    <edge id="scalar" from="b" to="c" length="80" grade="12"/>
+    <edge id="trimmed" from="trimStart" to="trimEnd" length="90" shape="0,20 20,20 100,20" grade="-3">
+        <lane index="0" shape="10,20 100,20"/>
+    </edge>
+    <edge id="zero" from="zeroStart" to="zeroEnd" length="100" grade="0"/>
+    <edge id="elevated" from="elevatedStart" to="elevatedEnd" length="100"/>
+    <edge id="curved" from="curveStart" to="curveEnd" length="140" shape="0,80 40,80 40,180" grade="-5">
+        <lane index="0" shape="0,80 40,80 50,90 50,160 40,170 40,180"/>
+    </edge>
+</edges>

@@ -1,4 +1,4 @@
-Eclipse SUMO netconvert v1_28_0+0490-0028982655c
+Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
  Copyright (C) 2001-2026 German Aerospace Center (DLR) and others; https://sumo.dlr.de
 Network importer / builder for the microscopic, multi-modal traffic simulation
  SUMO.
@@ -40,6 +40,10 @@ Input Options:
   --itsumo-files FILE                  Read ITSUMO-net from FILE
   --heightmap.shapefiles FILE          Read heightmap from ArcGIS shapefile
   --heightmap.geotiff FILE             Read heightmap from GeoTIFF
+  -q, --plain-input-prefix STR         Read plain XML input files
+                                        PREFIX.nod.xml, PREFIX.edg.xml,
+                                        PREFIX.con.xml, PREFIX.tll.xml and
+                                        PREFIX.typ.xml
 
 Output Options:
   --write-license                      Include license info into every output
@@ -494,6 +498,11 @@ Junctions Options:
   --junctions.scurve-stretch FLOAT     Generate longer intersections to allow
                                         for smooth s-curves when the number of
                                         lanes changes
+  --junctions.curve-scale FLOAT        Scales the control point distance of
+                                        internal lane curves (larger values let
+                                        vehicles drive further into the junction
+                                        before turning). 0 restores the legacy
+                                        internal lane shapes
   --junctions.join-turns               Builds common edges for turning
                                         connections with common from- and
                                         to-edge. This causes discrepancies

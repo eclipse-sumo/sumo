@@ -181,7 +181,7 @@ public:
     void setEnded(SUMOTime t);
 
     /// Whether the transportable waits for the given vehicle
-    virtual bool isWaitingFor(const SUMOVehicle* vehicle) const;
+    virtual bool isWaitingFor(const SUMOVehicle* vehicle, SUMOVehicleClass personClass = SVC_IGNORING) const;
 
     /// @brief Whether the transportable waits for a vehicle
     virtual bool isWaiting4Vehicle() const {

@@ -410,16 +410,9 @@ MELoop::buildSegmentsFor(const MSEdge& e, const OptionsCont& oc) {
         newSegment = lift
                      ? new MELSegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType)
                      : new MESegment(id, e, nextSegment, slength, e.getLanes()[0]->getSpeedLimit(), s, multiQueue, edgeType);
+        newSegment->setStartOffset(slength * s);
         multiQueue = laneQueue;
         nextSegment = newSegment;
-    }
-    if (MSGlobals::gMesoInterpolatePos) {
-        // Accumulate in edge order to preserve the interpolated positions.
-        double offset = 0;
-        for (MESegment* segment = newSegment; segment != nullptr; segment = segment->getNextSegment()) {
-            segment->setStartOffset(offset);
-            offset += segment->getLength();
-        }
     }
     while (e.getNumericalID() >= static_cast<int>(myEdges2FirstSegments.size())) {
         myEdges2FirstSegments.push_back(0);

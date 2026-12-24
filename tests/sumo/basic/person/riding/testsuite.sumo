@@ -108,3 +108,6 @@ ride_noDestStop
 
 # If a vehicle leaves the simulation on the passenger destination edge without stopping, no warning should be triggered
 ride_train_noDestStop
+
+# Vehicle visits control which person classes board and leave.
+boarding_classes

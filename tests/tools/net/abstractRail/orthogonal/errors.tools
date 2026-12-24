@@ -17,10 +17,8 @@ Warning: Lane '-56693786#0_0' is not connected from any incoming edge at junctio
 Warning: Lane '-56693787#0_0' is not connected from any incoming edge at junction '5055609931'.
 Warning: Lane '-56693812_0' is not connected from any incoming edge at junction '709048112'.
 Warning: Lane '-56693819_0' is not connected from any incoming edge at junction '709048055'.
-Warning: Speed of turning connection '56693802_0->56693810#3_0' reduced by 40.49 due to turning radius of 2.84 (length=4.82, angle=170.53).
+Warning: Speed of turning connection '56693802_0->56693810#3_0' reduced by 40.46 due to turning radius of 2.87 (length=4.91, angle=170.53).
 Warning: Connection '56693786#1_0->56693779#3_0' is only 0.00m short.
 Warning: Connection '56693806#6_0->56693792#2_0' is only 0.10m short.
-Warning: Speed of turning connection '56693783_0->56693806#3_0' reduced by 41.66 due to turning radius of 1.41 (length=1.47, angle=174.00).
-Warning: Speed of turning connection '56693787#2_0->56693779#4_0' reduced by 41.57 due to turning radius of 1.50 (length=1.69, angle=172.83).
 Warning: Connection '852701224_0->636850731#1_0' is only 0.09m short.
 Warning: 8 total messages of type: Lane '%' is not connected from any incoming edge at junction '%'.

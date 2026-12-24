@@ -443,15 +443,15 @@ MSStageDriving::routeOutput(const bool isPerson, OutputDevice& os, const bool wi
 
 
 bool
-MSStageDriving::isWaitingFor(const SUMOVehicle* vehicle) const {
+MSStageDriving::isWaitingFor(const SUMOVehicle* vehicle, SUMOVehicleClass personClass) const {
     assert(myLines.size() > 0);
     return (myLines.count(vehicle->getID()) > 0
             || ((myLines.count(vehicle->getParameter().line) > 0
                  || myLines.count(LINE_ANY) > 0) &&
                 // even if the line matches we still have to check for stops (#14526)
                 (myDestinationStop == nullptr
-                 ? vehicle->stopsAtEdge(myDestination)
-                 : vehicle->stopsAt(myDestinationStop)))
+                 ? vehicle->stopsAtEdge(myDestination, personClass)
+                 : vehicle->stopsAt(myDestinationStop, personClass)))
             || MSDevice_Taxi::compatibleLine(vehicle->getParameter().line, *myLines.begin()));
 }
 
@@ -610,7 +610,10 @@ MSStageDriving::getWaitingDescription() const {
 
 
 bool
-MSStageDriving::canLeaveVehicle(const MSTransportable* t, const SUMOVehicle& veh, const MSStop& stop) {
+MSStageDriving::canLeaveVehicle(const MSTransportable* t, const SUMOVehicle& veh, const MSStop& stop, bool transferring) {
+    if (!transferring && t->isPerson() && (stop.pars.unboardingClasses & t->getVClass()) == 0) {
+        return false;
+    }
     const MSEdge* stopEdge = stop.getEdge();
     bool canLeave = false;
     if (t->getDestination() == stopEdge) {
