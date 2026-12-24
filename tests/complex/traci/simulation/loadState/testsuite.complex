@@ -7,6 +7,9 @@ railSignal
 # load a bigger state and deal with rerouting events
 rerouting
 
+# restore frozen routing costs initialized from interval weights
+routing_weights_frozen
+
 # test that busStop state is reset when loading a simulation state
 busStop
 
