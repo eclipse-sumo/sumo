@@ -62,7 +62,7 @@ jobs:
       run: |
         touch jupedsim.marker
         # libunwind-dev is needed to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
-        sudo SKIP_JUPEDSIM="$SKIP_JUPEDSIM" sumo/build_config/install_dependencies.sh libunwind-dev
+        sudo SKIP_JUPEDSIM="$SKIP_JUPEDSIM" CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)" sumo/build_config/install_dependencies.sh libunwind-dev
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build

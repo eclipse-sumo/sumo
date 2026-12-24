@@ -130,7 +130,7 @@ if [[ -z "$SKIP_JUPEDSIM" ]]; then
         fi
         tar xf "v$JUPEDSIM_VERSION.tar.gz" &&
             cmake -B jupedsim-build -DCMAKE_BUILD_TYPE=Release "jupedsim-$JUPEDSIM_VERSION" &&
-            cmake --build jupedsim-build -j2 &&
+            CMAKE_BUILD_PARALLEL_LEVEL="${CMAKE_BUILD_PARALLEL_LEVEL-2}" cmake --build jupedsim-build --target jupedsim &&
             $SUDO cmake --install jupedsim-build
     ) || jupedsim_status=$?
     rm -rf "v$JUPEDSIM_VERSION.tar.gz" "jupedsim-$JUPEDSIM_VERSION" jupedsim-build
