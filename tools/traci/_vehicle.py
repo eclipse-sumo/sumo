@@ -1024,7 +1024,8 @@ class VehicleDomain(VTypeDomain):
         """setStop(string, string, double, integer, double, integer, double, double) -> None
 
         Adds or modifies a stop with the given parameters. The duration and the until attribute are
-        in seconds.
+        in seconds. In microscopic simulation, the lane index may extend beyond the leftmost lane
+        on the route edge to select a lane in the opposite direction.
         """
         if type(duration) is int and duration >= 1000 and duration % 1000 == 0:
             warnings.warn("API change now handles duration as floating point seconds", stacklevel=2)

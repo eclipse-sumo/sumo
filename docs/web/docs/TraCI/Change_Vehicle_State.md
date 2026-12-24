@@ -101,6 +101,8 @@ The message contents are as following:
 | :-------------------: | :------------------: | :-----------------: | :-----: | :-----------------: | :----------: | :---------------: | :--------: | :-----------------: | :-----------------: | :--------------------------: | :---------------------: | :----------------------------: | :------------: | :----------------------------: | :--------------: |
 | value type *compound* | item number (4 to 7) | value type *string* | Edge ID | value type *double* | end position | value type *byte* | Lane Index | value type *double* | Duration in seconds | value type *int* (optional) | stop flags: (see below) | value type *double* (optional) | start position | value type *double* (optional) | Until in seconds |
 
+In microscopic simulation, an edge that supports [opposite-direction driving](../Simulation/OppositeDirectionDriving.md) can use a lane index beyond its leftmost forward lane. Use the route edge ID and measure the stop position along that edge, as for a stop in a route file.
+
 The stop flags are a bitset with the following additive components
 
 - 1 : parking

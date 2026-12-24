@@ -720,7 +720,11 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
     } else {
         // recheck old stops
         MSRouteIterator searchStart = myCurrEdge;
-        double lastPos = getPositionOnLane() + getBrakeGap();
+        double lastPos = getPositionOnLane();
+        if (getLane() != nullptr && (*myCurrEdge)->getOppositeEdge() == &getLane()->getEdge()) {
+            lastPos = getLane()->getOppositePos(lastPos);
+        }
+        lastPos += getBrakeGap();
         if (getLane() != nullptr && getLane()->isInternal()
                 && myStops.size() > 0 && !myStops.front().lane->isInternal()) {
             // searchStart is still incoming to the intersection so lastPos
@@ -736,7 +740,8 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
                 std::cout << "     stopEdge=" << iter->lane->getEdge().getID() << " start=" << (searchStart - myCurrEdge) << " endPos=" << endPos << " lastPos=" << lastPos << "\n";
             }
 #endif
-            if (*searchStart != &iter->lane->getEdge()
+            const MSEdge* stopEdge = iter->getRouteEdge();
+            if (*searchStart != stopEdge
                     // loop required to reach upstream position
                     || endPos + NUMERICAL_EPS < lastPos
                     // loop requested at duplicate pos
@@ -758,7 +763,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             }
             lastPos = endPos;
 
-            iter->edge = std::find(searchStart, edges.end(), &iter->lane->getEdge());
+            iter->edge = std::find(searchStart, edges.end(), stopEdge);
 #ifdef DEBUG_REPLACE_ROUTE
             if (DEBUG_COND) {
                 std::cout << "        foundIndex=" << (iter->edge - myCurrEdge) << " end=" << (edges.end() - myCurrEdge) << "\n";
@@ -1566,17 +1571,22 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     MSRouteIterator prevStopEdge = myCurrEdge;
     const MSEdge* prevEdge = (getLane() == nullptr ? getEdge() : &getLane()->getEdge());
     double prevStopPos = getPositionOnLane();
+    if (getLane() != nullptr && getEdge()->getOppositeEdge() == prevEdge) {
+        prevEdge = getEdge();
+        prevStopPos = getLane()->getOppositePos(prevStopPos);
+    }
+    const MSEdge* positionEdge = stop.getRouteEdge();
     // where to insert the stop
     std::list<MSStop>::iterator iter = myStops.begin();
     if (stopPar.index == STOP_INDEX_END || stopPar.index >= static_cast<int>(myStops.size()) || stopPar.index == STOP_INDEX_REPEAT) {
         iter = myStops.end();
         if (myStops.size() > 0 && myStops.back().edge >= *searchStart) {
             prevStopEdge = myStops.back().edge;
-            prevEdge = &myStops.back().lane->getEdge();
+            prevEdge = myStops.back().getRouteEdge();
             prevStopPos = myStops.back().pars.endPos;
             stop.edge = std::find(prevStopEdge, myRoute->end(), stopEdge);
             if (prevStopEdge == stop.edge                // laneEdge check is insufficient for looped routes
-                    && prevEdge == &stop.lane->getEdge() // route iterator check insufficient for internal lane stops
+                    && prevEdge == positionEdge // route iterator check insufficient for internal lane stops
                     && (prevStopPos > stop.pars.endPos ||
                         (prevStopPos == stop.pars.endPos && stopPar.index == STOP_INDEX_REPEAT))) {
                 stop.edge = std::find(prevStopEdge + 1, myRoute->end(), stopEdge);
@@ -1608,6 +1618,9 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
                                              (iter->pars.endPos < stop.pars.endPos && iter->edge == stop.edge) ||
                                              (stop.lane->getEdge().isInternal() && iter->edge == stop.edge))) {
                 prevStopEdge = iter->edge;
+                if (stop.isOpposite || iter->isOpposite) {
+                    prevEdge = iter->getRouteEdge();
+                }
                 prevStopPos = iter->pars.endPos;
                 ++iter;
             }
@@ -1615,6 +1628,9 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
             int index = stopPar.index;
             while (index > 0) {
                 prevStopEdge = iter->edge;
+                if (stop.isOpposite || iter->isOpposite) {
+                    prevEdge = iter->getRouteEdge();
+                }
                 prevStopPos = iter->pars.endPos;
                 ++iter;
                 --index;
@@ -1635,7 +1651,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
         return false;
     }
 
-    const bool tooClose = (prevStopEdge == stop.edge && prevEdge == &stop.lane->getEdge() &&
+    const bool tooClose = (prevStopEdge == stop.edge && prevEdge == positionEdge &&
                            prevStopPos + (iter == myStops.begin() && !instantStopping() ? getBrakeGap() : 0) > stop.pars.endPos + POSITION_EPS);
 
     if (prevStopEdge > stop.edge ||
@@ -1847,7 +1863,7 @@ MSBaseVehicle::haveValidStopEdges(bool silent) const {
                 it = myRoute->end(); // signal failure
             }
         } else {
-            it = std::find(start, myRoute->end(), &stop.lane->getEdge());
+            it = std::find(start, myRoute->end(), stop.getRouteEdge());
         }
         if (it == myRoute->end()) {
             if (!silent) {
@@ -2004,7 +2020,8 @@ bool
 MSBaseVehicle::addTraciStop(SUMOVehicleParameter::Stop stop, std::string& errorMsg) {
     //if the stop exists update the duration
     for (std::list<MSStop>::iterator iter = myStops.begin(); iter != myStops.end(); iter++) {
-        if (iter->lane->getID() == stop.lane && fabs(iter->pars.endPos - stop.endPos) < POSITION_EPS) {
+        const std::string& laneID = iter->isOpposite ? iter->pars.lane : iter->lane->getID();
+        if (laneID == stop.lane && fabs(iter->pars.endPos - stop.endPos) < POSITION_EPS) {
             // update existing stop
             if (stop.duration == 0 && stop.until < 0 && !iter->reached) {
                 myStops.erase(iter);
