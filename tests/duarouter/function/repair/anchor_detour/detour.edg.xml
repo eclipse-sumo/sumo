@@ -1,0 +1,12 @@
+<edges>
+    <edge id="start" from="n0" to="n1" length="10" speed="10"/>
+    <edge id="left2" from="n1" to="n2" length="10" speed="10"/>
+    <edge id="left" from="n2" to="n3" length="10" speed="10"/>
+    <edge id="long" from="n3" to="n4" length="300" speed="10"/>
+    <edge id="right" from="n4" to="n5" length="10" speed="10"/>
+    <edge id="right2" from="n5" to="n6" length="10" speed="10"/>
+    <edge id="finish" from="n6" to="n7" length="10" speed="10"/>
+    <edge id="medium" from="n2" to="n5" length="30" speed="10"/>
+    <edge id="short" from="n1" to="n6" length="10" speed="10"/>
+    <edge id="stranded" from="n8" to="n9" length="10" speed="10"/>
+</edges>
