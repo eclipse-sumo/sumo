@@ -18,7 +18,7 @@
 // External runner for python and external tools
 /****************************************************************************/
 #include <config.h>
-#include <utils/common/StringUtils.h>
+#include <utils/common/SysUtils.h>
 
 #ifdef HAVE_BOOST
 #ifdef _MSC_VER
@@ -168,12 +168,7 @@ GNEExternalRunner::run() {
     for (int i = 0; i < 128; i++) {
         buffer[i] = '\0';
     }
-    // open process showing std::err in console
-#ifdef WIN32
-    myPipe = _popen(StringUtils::transcodeLocal(runCommand + " 2>&1", true).c_str(), "r");
-#else
-    myPipe = popen((runCommand + " 2>&1").c_str(), "r");
-#endif
+    myPipe = SysUtils::openCommandOutput(runCommand);
     if (!myPipe) {
         // set error ocurred flag
         myErrorOccurred = true;
