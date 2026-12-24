@@ -61,6 +61,9 @@ case "$ID" in
         if [[ "${SKIP_JAVA:-}" == "1" ]]; then
             build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
         fi
+        if [[ "${SKIP_DOCS_PACKAGING:-}" == "1" ]]; then
+            build_requirements=$(grep -vxE 'debhelper|devscripts|doxygen|graphviz|help2man|hugo|mkdocs|plantuml' <<< "$build_requirements")
+        fi
         retry apt-get -y install curl $build_requirements "$@"
         apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
