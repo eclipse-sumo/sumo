@@ -165,6 +165,9 @@ def reprojectTiles(options, tile_list, zoom, net, decals):
         for Enhancer in (ImageEnhance.Color, ImageEnhance.Brightness, ImageEnhance.Contrast):
             img = Enhancer(img).enhance(options.background_factor)
         img.save(out_path)
+    elif options.background_factor != 1.0:
+        print("Warning: --background-factor requires Pillow. Keeping the reprojected image unchanged.",
+              file=sys.stderr)
     center_x = gt[0] + w / 2 + net.getLocationOffset()[0]
     center_y = gt[3] - h / 2 + net.getLocationOffset()[1]
     print('    <decal file="%s" centerX="%s" centerY="%s" width="%s" height="%s" layer="%d"/>' %
