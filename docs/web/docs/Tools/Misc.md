@@ -400,6 +400,15 @@ There are several ways to deal with the incompatibility:
 - build your network in web-mercator projection (not recommended because this is a lousy projection and roads will have the wrong lengths!)
 - accept some gaps in your tiles
 
+## Berlin Aerial Imagery
+
+The `--url berlin` shortcut downloads the 2025 orthophotos from the Berlin tile mirror in Web Mercator. For a network built in UTM, supply the network with `-n` and use `--reproject` to stitch the tiles into one image in the network's projection. This requires the GDAL command-line tools on your PATH. [Geoportal Berlin dataset](https://gdi.berlin.de/geonetwork/geonetwork/api/records/73a3de47-ab2a-4be2-ae5d-8d6f8fe5cc1c).
+
+```sh
+python tools/tileGet.py -n berlin.net.xml --url berlin --tiles 4 --reproject
+sumo-gui -n berlin.net.xml -g settings.xml
+```
+
 # stateReplay.py
 
 Synchronizes saved state files from a (remote) simulation and replays them in a
