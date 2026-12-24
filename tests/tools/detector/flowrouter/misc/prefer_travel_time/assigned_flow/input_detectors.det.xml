@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<detectors>
+    <detectorDefinition id="s1" lane="s1_0" pos="5" type="source" />
+    <detectorDefinition id="m1" lane="m1_0" pos="5" />
+    <detectorDefinition id="t1" lane="t1_0" pos="5" type="sink" />
+    <detectorDefinition id="s2" lane="s2_0" pos="5" type="source" />
+    <detectorDefinition id="m2" lane="m2_0" pos="5" />
+    <detectorDefinition id="t2" lane="t2_0" pos="5" type="sink" />
+    <detectorDefinition id="t3" lane="t3_0" pos="5" type="sink" />
+</detectors>
