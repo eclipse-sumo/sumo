@@ -603,6 +603,7 @@ TraCIServer::openSocket(const std::map<int, CmdExecutor>& execs) {
     if (myInstance != nullptr) {
         // maybe net was deleted and built again
         MSNet::getInstance()->addVehicleStateListener(myInstance);
+        MSNet::getInstance()->enableWarningLog();
         MSNet::getInstance()->addTransportableStateListener(myInstance);
         myInstance->mySubscriptionCache.writeInt(0);
     }
