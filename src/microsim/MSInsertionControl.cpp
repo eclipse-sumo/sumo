@@ -29,6 +29,7 @@
 #include <cassert>
 #include <iterator>
 #include <utils/router/IntermodalRouter.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <microsim/devices/MSDevice_Routing.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include "MSGlobals.h"
@@ -56,7 +57,7 @@ MSInsertionControl::MSInsertionControl(MSVehicleControl& vc,
     myPendingEmitsUpdateTime(SUMOTime_MIN),
     myFlowRNG("flow") {
     myMaxRandomDepartOffset = randomDepartOffset;
-    RandHelper::initRandGlobal(&myFlowRNG);
+    SystemFrame::initRandGlobal(&myFlowRNG);
 }
 
 
@@ -442,6 +443,17 @@ MSInsertionControl::computeRandomDepartOffset() const {
     }
     return 0;
 }
+
+std::string
+MSInsertionControl::getFlowUsingRoute(const std::string& routeID) const {
+    for (const Flow& flow : myFlows) {
+        if (flow.pars->routeid == routeID) {
+            return flow.pars->id;
+        }
+    }
+    return "";
+}
+
 
 const SUMOVehicleParameter*
 MSInsertionControl::getFlowPars(const std::string& id) const {

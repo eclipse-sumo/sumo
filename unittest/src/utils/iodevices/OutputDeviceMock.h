@@ -29,7 +29,7 @@
 #include <config.h>
 
 #include <fstream>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 // ===========================================================================

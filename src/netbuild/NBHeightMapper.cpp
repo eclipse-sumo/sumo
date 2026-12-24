@@ -28,7 +28,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/geom/GeomHelper.h>
 #include "NBHeightMapper.h"
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/RGBColor.h>
 
 #ifdef HAVE_GDAL
