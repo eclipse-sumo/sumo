@@ -400,7 +400,9 @@ Vehicle::getJunctionFoes(const std::string& vehID, double dist) {
                 const MSLink* exitLink = lane->getLinkCont().front();
                 int foeIndex = 0;
                 const std::vector<MSLink::ConflictInfo>& conflicts = exitLink->getConflicts();
-                const MSJunctionLogic* logic = exitLink->getJunction()->getLogic();
+                // the internal links of an unregulated junction are not assigned to a junction
+                const MSJunction* const junction = exitLink->getJunction();
+                const MSJunctionLogic* const logic = junction != nullptr ? junction->getLogic() : nullptr;
                 for (const MSLane* foeLane : exitLink->getFoeLanes()) {
                     const MSLink::ConflictInfo& ci = conflicts[foeIndex];
                     if (ci.flag == MSLink::CONFLICT_NO_INTERSECTION) {
@@ -425,8 +427,8 @@ Vehicle::getJunctionFoes(const std::string& vehID, double dist) {
                         jf.foeExitDist = jf.foeDist + ci.getFoeConflictSize(foeExitLink);
                         jf.egoLane = lane->getID();
                         jf.foeLane = foeLane->getID();
-                        jf.egoResponse = logic->getResponseFor(exitLink->getIndex()).test(foeExitLink->getIndex());
-                        jf.foeResponse = logic->getResponseFor(foeExitLink->getIndex()).test(exitLink->getIndex());
+                        jf.egoResponse = logic != nullptr && logic->getResponseFor(exitLink->getIndex()).test(foeExitLink->getIndex());
+                        jf.foeResponse = logic != nullptr && logic->getResponseFor(foeExitLink->getIndex()).test(exitLink->getIndex());
                         result.push_back(jf);
                     }
                     foeIndex++;
@@ -743,6 +745,9 @@ Vehicle::getDrivingDistance2D(const std::string& vehID, double x, double y) {
         MSVehicle* microVeh = dynamic_cast<MSVehicle*>(veh);
         const MSLane* lane = microVeh != nullptr ? veh->getLane() : veh->getEdge()->getLanes()[0];
         std::pair<MSLane*, double> roadPos = Helper::convertCartesianToRoadMap(Position(x, y), veh->getVehicleType().getVehicleClass());
+        if (roadPos.first == nullptr) {
+            return INVALID_DOUBLE_VALUE;
+        }
         double distance = veh->getRoute().getDistanceBetween(veh->getPositionOnLane(), roadPos.second,
                           lane, roadPos.first, veh->getRoutePosition());
         if (distance == std::numeric_limits<double>::max()) {
@@ -1852,7 +1857,7 @@ Vehicle::moveToXY(const std::string& vehID, const std::string& edgeID, const int
         found = Helper::moveToXYMap(pos, maxRouteDistance, mayLeaveNetwork, origID, angle,
                                     speed, veh->getRoute().getEdges(), veh->getRoutePosition(), veh->getLane(), veh->getPositionOnLane(), veh->isOnRoad(),
                                     vClass, GeomHelper::naviDegree(veh->getAngle()), setLateralPos,
-                                    bestDistance, &lane, lanePos, routeOffset, edges);
+                                    bestDistance, &lane, lanePos, routeOffset, edges, veh->getVehicleType().getWidth());
     }
     if ((found && bestDistance <= maxRouteDistance) || mayLeaveNetwork) {
         // optionally compute lateral offset

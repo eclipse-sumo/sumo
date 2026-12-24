@@ -1231,9 +1231,9 @@ GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void*) {
 }
 
 long
-GUIDialog_ViewSettings::onCmdImportRecentSetting(FXObject*, FXSelector, void* data) {
-    if (data != nullptr) {
-        const std::string file = (const char*)data;
+GUIDialog_ViewSettings::onCmdImportRecentSetting(FXObject*, FXSelector, void* fileData) {
+    if (fileData != nullptr) {
+        const std::string file = (const char*)fileData;
         myRecentSettings.appendFile(file.c_str());
         updateRecentSettingsMenu();
         loadSettings(file);

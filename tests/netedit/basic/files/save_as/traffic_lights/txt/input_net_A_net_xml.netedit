@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-26T11:48:40.202628+01:00 by Eclipse SUMO netedit v1_24_0+1031-f311d84dc69
+<!-- generated on 2026-12-22T20:50:27.478976+01:00 by Eclipse SUMO netedit v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,11 +14,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
+        <sumocfg-file value="sumo.sumocfg"/>
         <sumo-net-file value="input_net_A.net.xml"/>
     </input>
 
     <output>
-        <tls-file value="/home/palcraft/.texttest/tmp/netedit.internal.26Sep114830.37580/netedit.internal/basic/files/save/traffic_lights/txt/trafficlights2.txt"/>
+        <tls-file value="/home/micha/.texttest/tmp/netedit.internal.22Dec205018.1240735/netedit.internal/basic/files/save_as/traffic_lights/txt/trafficlights_B.txt"/>
         <write-license value="true"/>
         <output-file value="input_net_A.net.xml"/>
     </output>
@@ -28,34 +29,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <netedit>
         <ignore-supermode-question value="true"/>
-        <ignore.additionalelements value="0"/>
-        <ignore.routeelements value="0"/>
         <force-saving value="true"/>
     </netedit>
 
-    <visualisation>
-        <gui-settings-file value="gui-settings.xml"/>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
         <window-size value="1280, 720"/>
         <window-pos value="50,50"/>
         <gui-testing value="true"/>
-        <gui-testing.setting-output value="guisettingsoutput.xml"/>
-    </visualisation>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
 
     <report>
         <no-warnings value="true"/>
@@ -70,56 +61,56 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-60.00,-30.00,60.00,30.00" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"/>
 
     <edge id=":J0_0" function="internal">
-        <lane id=":J0_0_0" index="0" speed="6.51" length="9.03" shape="-4.80,10.40 -5.15,7.95 -6.20,6.20 -7.95,5.15 -10.40,4.80"/>
+        <lane id=":J0_0_0" index="0" speed="6.53" length="9.09" shape="-4.80,10.40 -5.13,7.89 -6.15,6.15 -7.89,5.13 -10.40,4.80"/>
     </edge>
     <edge id=":J0_1" function="internal">
         <lane id=":J0_1_0" index="0" speed="13.89" length="20.80" shape="-4.80,10.40 -4.80,-10.40"/>
         <lane id=":J0_1_1" index="1" speed="13.89" length="20.80" shape="-1.60,10.40 -1.60,-10.40"/>
     </edge>
     <edge id=":J0_3" function="internal">
-        <lane id=":J0_3_0" index="0" speed="9.26" length="5.01" shape="-1.60,10.40 -0.89,5.44"/>
+        <lane id=":J0_3_0" index="0" speed="9.29" length="5.28" shape="-1.60,10.40 -0.91,5.17"/>
     </edge>
     <edge id=":J0_16" function="internal">
-        <lane id=":J0_16_0" index="0" speed="9.26" length="14.34" shape="-0.89,5.44 -0.85,5.15 1.40,1.40 5.15,-0.85 10.40,-1.60"/>
+        <lane id=":J0_16_0" index="0" speed="9.29" length="14.21" shape="-0.91,5.17 -0.89,5.03 1.29,1.29 5.03,-0.89 10.40,-1.60"/>
     </edge>
     <edge id=":J0_4" function="internal">
-        <lane id=":J0_4_0" index="0" speed="6.51" length="9.03" shape="10.40,4.80 7.95,5.15 6.20,6.20 5.15,7.95 4.80,10.40"/>
+        <lane id=":J0_4_0" index="0" speed="6.53" length="9.09" shape="10.40,4.80 7.89,5.13 6.15,6.15 5.13,7.89 4.80,10.40"/>
     </edge>
     <edge id=":J0_5" function="internal">
         <lane id=":J0_5_0" index="0" speed="13.89" length="20.80" shape="10.40,4.80 -10.40,4.80"/>
         <lane id=":J0_5_1" index="1" speed="13.89" length="20.80" shape="10.40,1.60 -10.40,1.60"/>
     </edge>
     <edge id=":J0_7" function="internal">
-        <lane id=":J0_7_0" index="0" speed="9.26" length="5.01" shape="10.40,1.60 5.44,0.89"/>
+        <lane id=":J0_7_0" index="0" speed="9.29" length="5.28" shape="10.40,1.60 5.17,0.91"/>
     </edge>
     <edge id=":J0_17" function="internal">
-        <lane id=":J0_17_0" index="0" speed="9.26" length="14.34" shape="5.44,0.89 5.15,0.85 1.40,-1.40 -0.85,-5.15 -1.60,-10.40"/>
+        <lane id=":J0_17_0" index="0" speed="9.29" length="14.21" shape="5.17,0.91 5.03,0.89 1.29,-1.29 -0.89,-5.03 -1.60,-10.40"/>
     </edge>
     <edge id=":J0_8" function="internal">
-        <lane id=":J0_8_0" index="0" speed="6.51" length="9.03" shape="4.80,-10.40 5.15,-7.95 6.20,-6.20 7.95,-5.15 10.40,-4.80"/>
+        <lane id=":J0_8_0" index="0" speed="6.53" length="9.09" shape="4.80,-10.40 5.13,-7.89 6.15,-6.15 7.89,-5.13 10.40,-4.80"/>
     </edge>
     <edge id=":J0_9" function="internal">
         <lane id=":J0_9_0" index="0" speed="13.89" length="20.80" shape="4.80,-10.40 4.80,10.40"/>
         <lane id=":J0_9_1" index="1" speed="13.89" length="20.80" shape="1.60,-10.40 1.60,10.40"/>
     </edge>
     <edge id=":J0_11" function="internal">
-        <lane id=":J0_11_0" index="0" speed="9.26" length="5.01" shape="1.60,-10.40 0.89,-5.44"/>
+        <lane id=":J0_11_0" index="0" speed="9.29" length="5.28" shape="1.60,-10.40 0.91,-5.17"/>
     </edge>
     <edge id=":J0_18" function="internal">
-        <lane id=":J0_18_0" index="0" speed="9.26" length="14.34" shape="0.89,-5.44 0.85,-5.15 -1.40,-1.40 -5.15,0.85 -10.40,1.60"/>
+        <lane id=":J0_18_0" index="0" speed="9.29" length="14.21" shape="0.91,-5.17 0.89,-5.03 -1.29,-1.29 -5.03,0.89 -10.40,1.60"/>
     </edge>
     <edge id=":J0_12" function="internal">
-        <lane id=":J0_12_0" index="0" speed="6.51" length="9.03" shape="-10.40,-4.80 -7.95,-5.15 -6.20,-6.20 -5.15,-7.95 -4.80,-10.40"/>
+        <lane id=":J0_12_0" index="0" speed="6.53" length="9.09" shape="-10.40,-4.80 -7.89,-5.13 -6.15,-6.15 -5.13,-7.89 -4.80,-10.40"/>
     </edge>
     <edge id=":J0_13" function="internal">
         <lane id=":J0_13_0" index="0" speed="13.89" length="20.80" shape="-10.40,-4.80 10.40,-4.80"/>
         <lane id=":J0_13_1" index="1" speed="13.89" length="20.80" shape="-10.40,-1.60 10.40,-1.60"/>
     </edge>
     <edge id=":J0_15" function="internal">
-        <lane id=":J0_15_0" index="0" speed="9.26" length="5.01" shape="-10.40,-1.60 -5.44,-0.89"/>
+        <lane id=":J0_15_0" index="0" speed="9.29" length="5.28" shape="-10.40,-1.60 -5.17,-0.91"/>
     </edge>
     <edge id=":J0_19" function="internal">
-        <lane id=":J0_19_0" index="0" speed="9.26" length="14.34" shape="-5.44,-0.89 -5.15,-0.85 -1.40,1.40 0.85,5.15 1.60,10.40"/>
+        <lane id=":J0_19_0" index="0" speed="9.29" length="14.21" shape="-5.17,-0.91 -5.03,-0.89 -1.29,1.29 0.89,5.03 1.60,10.40"/>
     </edge>
     <edge id=":JunctionExtern0_0" function="internal">
         <lane id=":JunctionExtern0_0_0" index="0" disallow="pedestrian" speed="3.53" length="4.38" width="3.00" shape="-60.00,1.50 -61.12,0.75 -61.50,0.00 -61.12,-0.75 -60.00,-1.50"/>
@@ -203,10 +194,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":J0_16_0" type="internal" x="-0.89" y="5.44" incLanes=":J0_3_0 -E3_0 -E3_1" intLanes=":J0_5_0 :J0_5_1 :J0_7_0 :J0_8_0 :J0_9_0 :J0_9_1 :J0_13_0 :J0_13_1 :J0_15_0"/>
-    <junction id=":J0_17_0" type="internal" x="5.44" y="0.89" incLanes=":J0_7_0 -E1_0 -E1_1" intLanes=":J0_1_0 :J0_1_1 :J0_3_0 :J0_9_0 :J0_9_1 :J0_11_0 :J0_12_0 :J0_13_0 :J0_13_1"/>
-    <junction id=":J0_18_0" type="internal" x="0.89" y="-5.44" incLanes=":J0_11_0 -E2_0 -E2_1" intLanes=":J0_0_0 :J0_1_0 :J0_1_1 :J0_5_0 :J0_5_1 :J0_7_0 :J0_13_0 :J0_13_1 :J0_15_0"/>
-    <junction id=":J0_19_0" type="internal" x="-5.44" y="-0.89" incLanes=":J0_15_0 -E0_0 -E0_1" intLanes=":J0_1_0 :J0_1_1 :J0_3_0 :J0_4_0 :J0_5_0 :J0_5_1 :J0_9_0 :J0_9_1 :J0_11_0"/>
+    <junction id=":J0_16_0" type="internal" x="-0.91" y="5.17" incLanes=":J0_3_0 -E3_0 -E3_1" intLanes=":J0_5_0 :J0_5_1 :J0_7_0 :J0_8_0 :J0_9_0 :J0_9_1 :J0_13_0 :J0_13_1 :J0_15_0"/>
+    <junction id=":J0_17_0" type="internal" x="5.17" y="0.91" incLanes=":J0_7_0 -E1_0 -E1_1" intLanes=":J0_1_0 :J0_1_1 :J0_3_0 :J0_9_0 :J0_9_1 :J0_11_0 :J0_12_0 :J0_13_0 :J0_13_1"/>
+    <junction id=":J0_18_0" type="internal" x="0.91" y="-5.17" incLanes=":J0_11_0 -E2_0 -E2_1" intLanes=":J0_0_0 :J0_1_0 :J0_1_1 :J0_5_0 :J0_5_1 :J0_7_0 :J0_13_0 :J0_13_1 :J0_15_0"/>
+    <junction id=":J0_19_0" type="internal" x="-5.17" y="-0.91" incLanes=":J0_15_0 -E0_0 -E0_1" intLanes=":J0_1_0 :J0_1_1 :J0_3_0 :J0_4_0 :J0_5_0 :J0_5_1 :J0_9_0 :J0_9_1 :J0_11_0"/>
 
     <connection from="-E0" to="E2" fromLane="0" toLane="0" via=":J0_4_0" tl="J0" linkIndex="4" dir="r" state="o"/>
     <connection from="-E0" to="E1" fromLane="0" toLane="0" via=":J0_5_0" tl="J0" linkIndex="5" dir="s" state="o"/>

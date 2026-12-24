@@ -71,7 +71,7 @@ Warning: The rail crossing 'cluster_4547201157_4547201159' does not have any roa
 Warning: The rail crossing 'cluster_4673135641_4673135642' does not have any roads.
 Warning: The traffic light '4363312288' does not control any links; it will not be build.
 Warning: Could not build program '0' for traffic light '4363312288'
-Warning: Speed of turning connection '27080261_0->177195505#1_0' reduced by 24.89 due to turning radius of 1.51 (length=1.66, angle=168.26).
+Warning: Intersecting left turns at junction 'cluster_196741367_29221514_3837048403_3837048405_#4more' from lane '523630412_0' and lane '4613292#0_0' (increase junction radius to avoid this).
 Warning: 17 total messages of type: Ambiguous railway kilometrage direction for way '%' (assuming forward)
 Warning: 19 total messages of type: Discarding unknown compound '%' in type '%' (first occurrence for edge '%').
 Warning: 14 total messages of type: Discarding unusable type '%' (first occurrence for edge '%').

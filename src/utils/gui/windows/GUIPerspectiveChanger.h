@@ -147,7 +147,7 @@ public:
     virtual void changeCanvasSizeLeft(int change) = 0;
 
     /// @brief get viewport
-    Boundary getViewport(bool fixRatio = true);
+    Boundary getViewport(bool fixRatio = true) const;
 
     /// @brief set viewport
     virtual void setViewport(const Boundary& viewPort);
@@ -163,10 +163,12 @@ protected:
     /// @brief the intended viewport
     Boundary myViewPort;
 
+    /// @brief patched viewPort with the same aspect ratio as the canvas
+    Boundary patchedViewPort(const Boundary& viewPort) const;
 
 private:
-    /// @brief patched viewPort with the same aspect ratio as the canvas
-    Boundary patchedViewPort();
+    /// @brief last valid canvas aspect ratio
+    mutable double myCanvasRatio = 0;
 
 
 private:
