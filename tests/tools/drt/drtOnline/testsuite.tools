@@ -15,3 +15,6 @@ customized_times
 
 # test time out to process a reservation
 max_processing
+
+# one request with a unique choice of taxi in the CBC model
+cbc_dispatch
