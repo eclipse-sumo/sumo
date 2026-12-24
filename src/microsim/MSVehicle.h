@@ -250,7 +250,8 @@ public:
      * @param[in] removeStops Whether stops should be removed if they do not fit onto the new route
      * @return Whether the new route was accepted
      */
-    bool replaceRoute(ConstMSRoutePtr route, const std::string& info, bool onInit = false, int offset = 0, bool addStops = true, bool removeStops = true, std::string* msgReturn = nullptr);
+    bool replaceRouteWithArrival(ConstMSRoutePtr route, const std::string& info, bool onInit, int offset,
+                                 bool addRouteStops, bool removeStops, std::string* msgReturn, const ArrivalUpdate* update) override;
 
     //@}
 
