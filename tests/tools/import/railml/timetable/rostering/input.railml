@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infrastructure">
+        <operationControlPoints>
+            <ocp id="a" name="Station A"/>
+            <ocp id="b" name="Station B"/>
+            <ocp id="c" name="Station C"/>
+            <ocp id="d" name="Station D"/>
+        </operationControlPoints>
+    </infrastructure>
+    <timetable id="timetable">
+        <operatingPeriods>
+            <operatingPeriod id="op_first" startDate="2026-12-10" endDate="2026-12-10" bitMask="1"/>
+            <operatingPeriod id="op_next" startDate="2026-12-11" endDate="2026-12-11" bitMask="1"/>
+        </operatingPeriods>
+        <trainParts>
+            <trainPart id="tp1" line="Line1">
+                <operatingPeriodRef ref="op_first"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="a" ocpType="stop">
+                        <times scope="scheduled" departure="08:00:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" arrival="08:05:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="tp2" line="Line2">
+                <operatingPeriodRef ref="op_first"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="b" ocpType="stop">
+                        <times scope="scheduled" departure="08:12:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="c" ocpType="stop">
+                        <times scope="scheduled" arrival="08:19:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+            <trainPart id="tp3" line="Line3">
+                <operatingPeriodRef ref="op_next"/>
+                <ocpsTT>
+                    <ocpTT sequence="1" ocpRef="c" ocpType="stop">
+                        <times scope="scheduled" departure="08:05:00"/>
+                    </ocpTT>
+                    <ocpTT sequence="2" ocpRef="d" ocpType="stop">
+                        <times scope="scheduled" arrival="08:10:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+        <trains>
+            <train id="tr1" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="tp1" position="1"/></trainPartSequence>
+            </train>
+            <train id="tr2" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="tp2" position="1"/></trainPartSequence>
+            </train>
+            <train id="tr3" type="operational">
+                <trainPartSequence sequence="1"><trainPartRef ref="tp3" position="1"/></trainPartSequence>
+            </train>
+        </trains>
+        <rosterings>
+            <rostering id="roster" defaultPreProcessingTime="PT20S">
+                <blockParts>
+                    <blockPart id="part1" trainPartRef="tp1"/>
+                    <blockPart id="standby" mission="standBy" startOcpRef="b" endOcpRef="b"
+                               begin="08:06:00" end="08:09:00"/>
+                    <blockPart id="part2" trainPartRef="tp2"/>
+                    <blockPart id="part3" trainPartRef="tp3"/>
+                </blockParts>
+                <blocks>
+                    <block id="b1">
+                        <blockPartSequence sequence="3" preProcessingTime="PT30S">
+                            <blockPartRef ref="part2"/>
+                        </blockPartSequence>
+                        <blockPartSequence sequence="1" postProcessingTime="PT15S">
+                            <blockPartRef ref="part1"/>
+                        </blockPartSequence>
+                        <blockPartSequence sequence="2">
+                            <blockPartRef ref="standby"/>
+                        </blockPartSequence>
+                    </block>
+                    <block id="b2">
+                        <blockPartSequence sequence="1"><blockPartRef ref="part3"/></blockPartSequence>
+                    </block>
+                </blocks>
+                <circulations>
+                    <circulation blockRef="b1" operatingPeriodRef="op_first"
+                                 nextBlockRef="b2" nextOperatingPeriodRef="op_next"/>
+                    <circulation blockRef="b2" operatingPeriodRef="op_next"/>
+                </circulations>
+            </rostering>
+        </rosterings>
+    </timetable>
+</railml>

@@ -42,3 +42,6 @@ bitmask_origin
 
 # rolling-stock formation attributes become SUMO vehicle types
 rolling_stock
+
+# Keep scheduled rolling-stock handoffs in one vehicle
+rostering
