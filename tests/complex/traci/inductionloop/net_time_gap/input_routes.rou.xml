@@ -1,6 +1,10 @@
 <routes>
     <vType id="test" length="4.2" maxSpeed="10" speedFactor="1" sigma="0"/>
+    <vType id="close" length="4.2" minGap="0" tau="0.1" maxSpeed="10" speedFactor="1" sigma="0"/>
     <route id="r" edges="2fi 2si"/>
+    <route id="s" edges="1fi 1si"/>
     <vehicle id="leader" type="test" route="r" depart="0" departPos="4.2" departSpeed="10"/>
     <vehicle id="follower" type="test" route="r" depart="5" departPos="4.2" departSpeed="10"/>
+    <vehicle id="closeLeader" type="close" route="s" depart="5" departPos="229.2" departSpeed="10"/>
+    <vehicle id="closeFollower" type="close" route="s" depart="5" departPos="219" departSpeed="10"/>
 </routes>

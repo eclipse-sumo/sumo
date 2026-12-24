@@ -27,13 +27,14 @@ import traci  # noqa
 from traci import constants as tc  # noqa
 
 
-def check_gap(expected):
-    actual = traci.inductionloop.getLastNetTimeGap("point")
+def check_gap(expected, loop="point"):
+    actual = traci.inductionloop.getLastNetTimeGap(loop)
     assert math.isclose(expected, actual, abs_tol=1e-9), (expected, actual)
 
 
 args = ["-n", "input_net.net.xml", "-r", "input_routes.rou.xml", "-a", "input_additional.add.xml",
-        "--save-state.precision", "12", "--no-step-log", "--no-duration-log"] + sys.argv[1:]
+        "--save-state.precision", "12", "--no-step-log", "--no-duration-log",
+        "--no-warnings"] + sys.argv[1:]
 traci.start([sumolib.checkBinary("sumo")] + args)
 try:
     check_gap(-1)
@@ -53,6 +54,13 @@ try:
     check_gap(gap)
     assert traci.inductionloop.getSubscriptionResults("point")[tc.LAST_NET_TIME_GAP] == gap
     assert traci.inductionloop.getLastNetTimeGap("overlap") == 0
+
+    # the leader is on the next lane when it clears the detector in the same step in which the follower enters
+    data = {v[0]: v for v in traci.inductionloop.getVehicleData("laneEnd")}
+    laneEndGap = data["closeFollower"][2] - data["closeLeader"][3]
+    assert 0 < laneEndGap < 1, laneEndGap
+    check_gap(laneEndGap, "laneEnd")
+
     traci.inductionloop.overrideTimeSinceDetection("point", 0)
     assert traci.inductionloop.getTimeSinceDetection("point") == 0
     check_gap(gap)
@@ -67,7 +75,7 @@ try:
 
     legacy = ET.parse("empty.xml")
     for loop in legacy.findall("inductionLoop"):
-        loop.attrib.pop("lastLeaveComplete", None)
+        loop.attrib.pop("lastRearExit", None)
         loop.attrib.pop("netTimeGap", None)
     legacy.write("legacy.xml")
     traci.load(args + ["--load-state", "legacy.xml"])
@@ -83,5 +91,6 @@ try:
     traci.simulationStep(9)
     check_gap(-1)
     print("Net time gap: %.2f s" % gap)
+    print("Net time gap at the lane end: %.2f s" % laneEndGap)
 finally:
     traci.close()
