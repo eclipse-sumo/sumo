@@ -27,3 +27,9 @@ gtfs2pt_osm_missingShapes
 
 # combine feeds with overlapping IDs and different calendars
 multiple_feeds
+
+# converts GTFS data into fcd traces and sorted vehicle routes
+gtfs2fcd_sort
+
+# import public transport using routes from osm with sorted vehicle output
+gtfs2pt_osm_sort
