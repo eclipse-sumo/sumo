@@ -22,6 +22,8 @@
 #pragma once
 #include <config.h>
 
+#include <map>
+#include <memory>
 #include <string>
 #include <vector>
 #include <utils/common/Command.h>
@@ -44,7 +46,7 @@ class MSRouteProbe;
  * @class MSCalibrator
  * @brief Calibrates the flow on a segment to a specified one
  */
-class MSCalibrator : public MSRouteHandler, public Command, public MSDetectorFileOutput {
+class MSCalibrator : public Command, public MSDetectorFileOutput {
 public:
     /** constructor */
     MSCalibrator(const std::string& id,
@@ -106,6 +108,9 @@ public:
 
     AspiredState getCurrentStateInterval() const;
 
+    /// @brief Create a handler for the intervals embedded in an additional file.
+    std::unique_ptr<MSRouteHandler> makeLoader();
+
     const MSEdge* getEdge() const {
         return myEdge;
     }
@@ -163,30 +168,6 @@ protected:
     private:
         MSCalibrator* myCalibrator;
     };
-
-
-    /// @name inherited from GenericSAXHandler
-    //@{
-
-    /** @brief Called on the opening of a tag;
-     *
-     * @param[in] element ID of the currently opened element
-     * @param[in] attrs Attributes within the currently opened element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myStartElement
-     */
-    virtual void myStartElement(int element,
-                                const SUMOSAXAttributes& attrs);
-
-    /** @brief Called on the closing of a tag;
-     *
-     * @param[in] element ID of the currently closed element
-     * @exception ProcessError If something fails
-     * @see GenericSAXHandler::myEndElement
-     */
-    virtual void myEndElement(int element);
-    //@}
-
 
 
     class VehicleRemover : public MSMoveReminder {
@@ -365,5 +346,10 @@ protected:
     static std::vector<MSMoveReminder*> myLeftoverReminders;
     static std::vector<SUMOVehicleParameter*> myLeftoverVehicleParameters;
     static std::map<std::string, MSCalibrator*> myInstances;
+
+private:
+    class Loader;
+
+    void parseFlow(const SUMOSAXAttributes& attrs);
 
 };

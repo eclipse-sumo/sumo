@@ -24,6 +24,7 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
 #include <string>
 #include <vector>
 #include <utils/common/RGBColor.h>
@@ -41,6 +42,7 @@ class MSLane;
 class MSEdge;
 class MSStoppingPlace;
 class MSCalibrator;
+class MSRouteHandler;
 class MSRouteProbe;
 
 class METriggeredCalibrator;
@@ -526,4 +528,7 @@ protected:
 
     bool myHaveWarnedAboutEigen = false;
     bool myParkingAreaCapacitySet = false;
+
+private:
+    std::unique_ptr<MSRouteHandler> myCalibratorLoader;
 };
