@@ -1,0 +1,2 @@
+# generate metadata without importing the optional DXF library
+save_template
