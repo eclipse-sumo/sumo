@@ -42,23 +42,23 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":j1_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="23.00" width="3.50" shape="63.00,41.75 61.00,41.75 40.00,41.75"/>
     </edge>
     <edge id=":j1_1" function="internal">
-        <lane id=":j1_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.98" length="7.50" width="3.50" shape="63.00,41.75 61.00,41.75 55.56,40.97"/>
+        <lane id=":j1_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.01" length="7.76" width="3.50" shape="63.00,41.75 61.00,41.75 55.29,41.00"/>
     </edge>
     <edge id=":j1_6" function="internal">
-        <lane id=":j1_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.98" length="15.07" width="3.50" shape="55.56,40.97 55.42,40.95 51.44,38.56 49.05,34.58 48.25,29.00"/>
+        <lane id=":j1_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.01" length="14.95" width="3.50" shape="55.29,41.00 51.32,38.68 49.00,34.71 48.25,29.00"/>
     </edge>
     <edge id=":j1_2" function="internal">
-        <lane id=":j1_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.50" length="12.23" width="3.50" shape="55.25,29.00 55.61,33.05 56.69,35.94 58.48,37.67 61.00,38.25">
+        <lane id=":j1_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.57" length="12.50" width="3.50" shape="55.25,29.00 55.44,32.86 56.24,35.77 57.99,37.61 61.00,38.25">
             <param key="signalID" value="s_tl"/>
         </lane>
     </edge>
     <edge id=":j1_3" function="internal">
-        <lane id=":j1_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.59" length="20.76" width="3.50" shape="51.75,28.00 51.75,29.00 51.02,34.58 48.81,38.56 45.14,40.95 40.00,41.75">
+        <lane id=":j1_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.63" length="20.91" width="3.50" shape="51.75,28.00 51.75,29.00 51.09,34.61 49.01,38.59 45.36,40.96 40.00,41.75">
             <param key="signalID" value="s_tl"/>
         </lane>
     </edge>
     <edge id=":j1_4" function="internal">
-        <lane id=":j1_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.25" length="11.36" width="3.50" shape="40.00,34.75 43.61,34.39 46.19,33.31 47.73,31.52 48.25,29.00"/>
+        <lane id=":j1_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.30" length="11.54" width="3.50" shape="40.00,34.75 43.49,34.51 46.08,33.63 47.69,31.87 48.25,29.00"/>
     </edge>
     <edge id=":j1_5" function="internal">
         <lane id=":j1_5_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="24.00" width="3.50" shape="37.00,38.25 40.00,38.25 61.00,38.25"/>
@@ -140,7 +140,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":j1_6_0" type="internal" x="55.56" y="40.97" incLanes=":j1_1_0 -r1#1_0 -r1#1_1" intLanes=":j1_3_0 :j1_4_0 :j1_5_0"/>
+    <junction id=":j1_6_0" type="internal" x="55.29" y="41.00" incLanes=":j1_1_0 -r1#1_0 -r1#1_1" intLanes=":j1_3_0 :j1_4_0 :j1_5_0"/>
 
     <connection from="-r1#0" to="-r1#1" fromLane="0" toLane="0" via=":r1#1_1_0" dir="s" state="M"/>
     <connection from="-r1#0" to="-r1#1" fromLane="1" toLane="1" via=":r1#1_1_1" dir="s" state="M"/>
