@@ -1,0 +1,8 @@
+<connections>
+    <connection from="-e1" to="ac" fromLane="0" toLane="0"/>
+    <connection from="-e1" to="e1" fromLane="0" toLane="0"/>
+    <connection from="-e2" to="-e1" fromLane="0" toLane="0"/>
+    <connection from="ac" to="-e2" fromLane="0" toLane="0"/>
+    <connection from="e1" to="e2" fromLane="0" toLane="0"/>
+    <connection from="e2" to="-e2" fromLane="0" toLane="0"/>
+</connections>
