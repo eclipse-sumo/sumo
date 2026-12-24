@@ -27,7 +27,7 @@ from __future__ import absolute_import
 import warnings
 from ._vehicletype import VTypeDomain
 from . import constants as tc
-from .exceptions import TraCIException, deprecated, alias_param
+from .exceptions import deprecated, alias_param
 from ._lane import _readLinks
 
 
@@ -1404,22 +1404,10 @@ class VehicleDomain(VTypeDomain):
             Adds a circle of the given color tracking the vehicle.
             If a positive size [in m] is given the size of the highlight is chosen accordingly,
             otherwise the length of the vehicle is used as reference.
-            If alphaMax and duration are positive, the circle fades in and out within the given duration,
-            otherwise it permanently follows the vehicle.
+            For a timed highlight, set alphaMax from 1 to 255 and duration to a finite positive number of seconds.
+            The default alphaMax and duration create a permanent highlight.
         """
-        if type > 255:
-            raise TraCIException("vehicle.highlight(): maximal value for type is 255")
-        if alphaMax > 255:
-            raise TraCIException("vehicle.highlight(): maximal value for alphaMax is 255")
-        if alphaMax <= 0 and duration > 0:
-            raise TraCIException("vehicle.highlight(): duration>0 requires alphaMax>0")
-        if alphaMax > 0 and duration <= 0:
-            raise TraCIException("vehicle.highlight(): alphaMax>0 requires duration>0")
-
-        if alphaMax > 0:
-            self._setCmd(tc.VAR_HIGHLIGHT, vehID, "tcdBdB", 5, color, size, alphaMax, duration, type)
-        else:
-            self._setCmd(tc.VAR_HIGHLIGHT, vehID, "tcd", 2, color, size)
+        self._highlight(vehID, color, size, alphaMax, duration, type)
 
     @alias_param("laneChangeMode", "lcm")
     def setLaneChangeMode(self, vehID, laneChangeMode):

@@ -173,22 +173,7 @@ POI::remove(const std::string& poiID, int layer) {
 
 void
 POI::highlight(const std::string& poiID, const libsumo::TraCIColor& col, double size, const int alphaMax, const double duration, const int type) {
-    tcpip::Storage content;
-    StoHelp::writeCompound(content, alphaMax > 0 ? 5 : 2);
-    content.writeUnsignedByte(libsumo::TYPE_COLOR);
-    content.writeUnsignedByte(col.r);
-    content.writeUnsignedByte(col.g);
-    content.writeUnsignedByte(col.b);
-    content.writeUnsignedByte(col.a);
-    StoHelp::writeTypedDouble(content, size);
-    if (alphaMax > 0) {
-        content.writeUnsignedByte(libsumo::TYPE_UBYTE);
-        content.writeUnsignedByte(alphaMax);
-        StoHelp::writeTypedDouble(content, duration);
-        content.writeUnsignedByte(libsumo::TYPE_UBYTE);
-        content.writeUnsignedByte(type);
-    }
-    Dom::set(libsumo::VAR_HIGHLIGHT, poiID, &content);
+    Dom::highlight(poiID, col, size, alphaMax, duration, type);
 }
 
 

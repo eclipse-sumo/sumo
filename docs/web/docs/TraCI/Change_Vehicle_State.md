@@ -533,10 +533,7 @@ The following reasons may be given:
 | :-------------------: | :------------------------------: | :----------------: | :---: | :-----------------: | :-----------------: | :----------------: | :-----------------: | :-----------------: | :-----------------: | :----------------: | :---------------------------------------------: |
 | value type *compound* | number of items in {0,1,2,3,4,5} | value type *color* | color | value type *double* | size (radius in m.) | value type *ubyte* | maximal alpha value | value type *double* | duration (in secs.) | value type *ubyte* | type ID (allows different highlight categories) |
 
-The highlight method adds a circle of the specified size and color
-centered at the vehicle. The circles alpha value is animated over the
-specified duration (fade in and out) if a positive value is given,
-maxAlpha <= 0 implies persistent highlighting without animation.
+The highlight method adds a circle of the specified size and color at the vehicle. A timed highlight fades in and out. Supply a maximum alpha from 1 to 255 and a finite positive duration in seconds. Use the defaults for both values to create a permanent highlight. The type ID ranges from 0 to 255.
 
 # Setting Device and LaneChangeModel Parameters (0x7e)
 

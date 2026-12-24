@@ -17,6 +17,7 @@
 ///
 // C++ TraCI client API implementation
 /****************************************************************************/
+#include <cmath>
 #include <microsim/MSNet.h>
 #include <microsim/MSEventControl.h>
 #include <microsim/MSVehicleControl.h>
@@ -145,6 +146,20 @@ Polygon::add(const std::string& polygonID, const TraCIPositionVector& shape, con
 
 
 void
+Polygon::checkHighlightParameters(int alphaMax, double duration, int type) {
+    if (type < 0 || type > 255) {
+        throw TraCIException("Highlight type must be between 0 and 255.");
+    }
+    if (alphaMax > 255) {
+        throw TraCIException("Maximum highlight alpha must not exceed 255.");
+    }
+    if (!std::isfinite(duration) || ((alphaMax > 0) != (duration > 0))) {
+        throw TraCIException("Timed highlights require positive alpha and a finite positive duration.");
+    }
+}
+
+
+void
 Polygon::addHighlightPolygon(const std::string& objectID, const int type, const std::string& polygonID, const TraCIPositionVector& shape, const TraCIColor& color, bool fill, const std::string& polygonType, int layer, double lineWidth) {
     add(polygonID, shape, color, fill, polygonType, layer, lineWidth);
     MSNet::getInstance()->getShapeContainer().registerHighlight(objectID, type, polygonID);
@@ -169,8 +184,16 @@ Polygon::addDynamics(const std::string& polygonID, const std::string& trackedObj
     if (timeSpan.size() != alphaSpan.size() && alphaSpan.size() != 0) {
         throw TraCIException("Could not add polygon dynamics for polygon '" + polygonID + "': alpha span must have length zero or equal to time span length.");
     }
+    for (double alpha : alphaSpan) {
+        if (!(alpha >= 0 && alpha <= 255)) {
+            throw TraCIException("Could not add polygon dynamics for polygon '" + polygonID + "': alpha values must be between 0 and 255.");
+        }
+    }
     if (timeSpan.size() >= 2) {
         for (unsigned int i = 1; i < timeSpan.size(); ++i) {
+            if (!std::isfinite(timeSpan[i])) {
+                throw TraCIException("Could not add polygon dynamics for polygon '" + polygonID + "': time values must be finite.");
+            }
             if (timeSpan[i - 1] > timeSpan[i]) {
                 throw TraCIException("Could not add polygon dynamics for polygon '" + polygonID + "': entries of time span must be ordered ascendingly.");
             }

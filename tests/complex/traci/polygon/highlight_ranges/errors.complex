@@ -1,0 +1,9 @@
+Error: Answered with error to command 0xc8: Could not add polygon dynamics for polygon 'area': alpha values must be between 0 and 255.
+Error: Answered with error to command 0xc8: Could not add polygon dynamics for polygon 'area': alpha values must be between 0 and 255.
+Error: Answered with error to command 0xc8: Could not add polygon dynamics for polygon 'area': time values must be finite.
+Error: Answered with error to command 0xc7: Timed highlights require positive alpha and a finite positive duration.
+Error: Answered with error to command 0xc7: Timed highlights require positive alpha and a finite positive duration.
+Error: Answered with error to command 0xc7: Timed highlights require positive alpha and a finite positive duration.
+Error: Answered with error to command 0xc4: Timed highlights require positive alpha and a finite positive duration.
+Error: Answered with error to command 0xc4: Timed highlights require positive alpha and a finite positive duration.
+Error: Answered with error to command 0xc4: Timed highlights require positive alpha and a finite positive duration.

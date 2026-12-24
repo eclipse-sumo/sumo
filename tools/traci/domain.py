@@ -26,7 +26,7 @@ import warnings
 from functools import wraps
 
 from . import constants as tc
-from .exceptions import FatalTraCIError, alias_param
+from .exceptions import FatalTraCIError, TraCIException, alias_param
 
 DOMAINS = []
 DOMAIN_BY_ID = {}
@@ -180,6 +180,13 @@ class Domain:
             raise FatalTraCIError("Received answer %s,%s,%s for command %s,%s,%s."
                                   % (response, retVarID, objectID, self._cmdGetID, varID, objID))
         return r
+
+    def _highlight(self, objectID, color, size, alphaMax, duration, highlightType):
+        if not 0 <= highlightType <= 255:
+            raise TraCIException("%s.highlight(): type must be between 0 and 255" % self._name)
+        if alphaMax > 255:
+            raise TraCIException("%s.highlight(): maximal value for alphaMax is 255" % self._name)
+        self._setCmd(tc.VAR_HIGHLIGHT, objectID, "tcdBdB", 5, color, size, max(0, alphaMax), duration, highlightType)
 
     def _setCmd(self, varID, objectID, format="", *values):
         if self._connection is None:

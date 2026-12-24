@@ -19,7 +19,6 @@
 from __future__ import absolute_import
 from .domain import Domain
 from . import constants as tc
-from .exceptions import TraCIException
 
 
 class PoiDomain(Domain):
@@ -148,18 +147,7 @@ class PoiDomain(Domain):
             Adds a circle of the given color highlighting the poi.
             If a positive size [in m] is given the size of the highlight is chosen accordingly,
             otherwise the image size of the poi is used as reference.
-            If alphaMax and duration are positive, the circle fades in and out within the given duration,
-            otherwise it is permanently added on top of the poi.
+            For a timed highlight, set alphaMax from 1 to 255 and duration to a finite positive number of seconds.
+            The default alphaMax and duration create a permanent highlight.
         """
-        if type > 255:
-            raise TraCIException("poi.highlight(): maximal value for type is 255")
-        if alphaMax > 255:
-            raise TraCIException("poi.highlight(): maximal value for alphaMax is 255")
-        if alphaMax <= 0 and duration > 0:
-            raise TraCIException("poi.highlight(): duration>0 requires alphaMax>0")
-        if alphaMax > 0 and duration <= 0:
-            raise TraCIException("poi.highlight(): alphaMax>0 requires duration>0")
-        if alphaMax > 0:
-            self._setCmd(tc.VAR_HIGHLIGHT, poiID, "tcdBdB", 5, color, size, alphaMax, duration, type)
-        else:
-            self._setCmd(tc.VAR_HIGHLIGHT, poiID, "tcd", 2, color, size)
+        self._highlight(poiID, color, size, alphaMax, duration, type)
