@@ -1,0 +1,12 @@
+<routes>
+    <route id="r" edges="SC CN NC CS" repeat="1" cycleTime="300">
+        <stop busStop="A_up" until="20"/>
+        <stop busStop="B_up" until="65"/>
+        <stop busStop="C_up" until="100"/>
+        <stop busStop="C_down" until="135"/>
+        <stop busStop="B_down" until="170"/>
+        <stop busStop="A_down" until="205"/>
+    </route>
+    <vehicle id="partial" route="r" depart="0" departEdge="1" arrivalEdge="6" line="L"/>
+    <vehicle id="full" route="r" depart="300" line="L"/>
+</routes>

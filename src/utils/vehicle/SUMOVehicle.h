@@ -425,7 +425,7 @@ public:
     //@{
 
     /// Saves the states of a vehicle
-    virtual void saveState(OutputDevice& out) = 0;
+    virtual void saveState(OutputDevice& out, bool saveSchedule = false) = 0;
 
     /** @brief Loads the state of this vehicle from the given description
      */

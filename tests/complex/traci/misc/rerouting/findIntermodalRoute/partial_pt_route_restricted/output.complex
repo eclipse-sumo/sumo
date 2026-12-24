@@ -1,0 +1,14 @@
+microscopic
+DEFAULT_PEDTYPE SC C [('full', 325.0, 'C')]
+DEFAULT_PEDTYPE SC B [('full', 325.0, 'C')]
+DEFAULT_PEDTYPE CN C []
+busRider SC C [('partial', 25.0, 'B'), ('connection', 90.0, 'C')]
+busRider SC B [('partial', 25.0, 'B')]
+busRider CN C [('connection', 90.0, 'C')]
+mesoscopic
+DEFAULT_PEDTYPE SC C [('full', 325.0, 'C')]
+DEFAULT_PEDTYPE SC B [('full', 325.0, 'C')]
+DEFAULT_PEDTYPE CN C []
+busRider SC C [('partial', 25.0, 'B'), ('connection', 90.0, 'C')]
+busRider SC B [('partial', 25.0, 'B')]
+busRider CN C [('connection', 90.0, 'C')]
