@@ -1,0 +1,7 @@
+Warning: Routing cost limit exceeded between edge 'beg' and edge 'end'.
+Warning: Mandatory edge 'end' not reachable by vehicle 'a-tight'.
+Warning: The vehicle 'a-tight' has no valid route.
+Warning: Routing cost limit exceeded between edge 'beg' and edge 'end'.
+Warning: Mandatory edge 'end' not reachable by vehicle 'c-tight-after'.
+Warning: The vehicle 'c-tight-after' has no valid route.
+Warning: The vehicle 'e-invalid' has an invalid routing.maxCost parameter.

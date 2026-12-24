@@ -26,6 +26,7 @@ from __future__ import absolute_import
 from __future__ import division
 import os
 import sys
+import math
 import random
 import subprocess
 import collections
@@ -128,6 +129,8 @@ def get_options(args=None):
                     help="If set, trips with consecutive stops in the same spot for more than FLOAT seconds are parked")
     ap.add_argument("--parking-length", type=float, dest="parkingLength", default=1000,
                     help="If parking-threshold is set, stopping locations where vehicles park are artificially enlarged to accept more vehicles")  # noqa
+    ap.add_argument("--max-travel-time-factor", type=float, dest="maxTravelTimeFactor", category="processing",
+                    help="Limit the route search to this multiple of the scheduled travel time between stops")
     ap.add_argument("--fill-gaps", default=5000, type=float, category="input",
                     help="maximum distance between stops")
     ap.add_argument("--reversal-penalty", default=1000, type=float, category="input", dest="reversalPenalty",
@@ -152,6 +155,12 @@ def get_options(args=None):
                     help="random seed for coloring of pois and polygons")
 
     options = ap.parse_args(args)
+
+    if options.maxTravelTimeFactor is not None:
+        if not math.isfinite(options.maxTravelTimeFactor) or options.maxTravelTimeFactor < 1:
+            ap.error("--max-travel-time-factor must be finite and at least 1")
+        if options.osm_routes and not options.stops:
+            ap.error("--max-travel-time-factor requires fastest-path mapping")
 
     options = gtfs2fcd.check_options(options)
 
@@ -196,6 +205,13 @@ def ensureNoInternal(options):
     return noIntNet
 
 
+def getLegCostLimits(stops, factor):
+    if factor is None:
+        return None
+    travelTimes = (stop.arrival - prev.until for prev, stop in zip(stops, stops[1:]))
+    return tuple(t * factor if t > 0 else PRACTICAL_INFINITY for t in travelTimes)
+
+
 def getFixedStop(options, fixedStops, tid, idx, stop, tripOrigins, stopOrigins):
     if options.use_gtfs_stopids:
         stopID = "gtfs_%s" % stop.gtfsid
@@ -217,8 +233,23 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
     sumolib.writeXMLHeader(outf, "$Id$", "routes", options=options)
     nTripSources = 0
     disconnected = set()
+
+    def writeTrip(idx, time, src, dest, mode, limit=PRACTICAL_INFINITY):
+        attrs = 'id="%s" depart="%s" from="%s" to="%s" type="%s"' % (
+            idx, 3600 * time, src.getID(), dest.getID(), mode)
+        if limit < PRACTICAL_INFINITY:
+            # The router includes full origin and destination edges, while the schedule uses stop positions.
+            prefs = modePreferences[mode]
+            margin = sum(edge.getLength() / (prefs.get(edge.getRoutingType(), 1.) * edge.getSpeed())
+                         for edge in (src, dest))
+            outf.write('    <trip %s><param key="routing.maxCost" value="%.17g"/></trip>\n' % (attrs, limit + margin))
+        else:
+            disconnected.add((src, dest, mode))
+            outf.write('    <trip %s/>\n' % attrs)
+
     for time, mode in enumerate(sorted(geoRoutes.keys())):
         seen = set()
+        boundedPairs = {} if options.maxTravelTimeFactor is not None else None
         seenSources = set()
         outf.write('    <vType id="%s" vClass="%s"/>\n' % (mode, OSM2SUMO_MODES[mode]))
         traceCache = set()
@@ -228,9 +259,17 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
 
         for tid, stops in geoRoutes[mode].items():
             trace = tuple(net.convertLonLat2XY(s.lon, s.lat) for s in stops)
-            if trace in traceCache:
+            limits = getLegCostLimits(stops, options.maxTravelTimeFactor)
+            if limits is None:
+                traceKey = trace
+            else:
+                fixedLanes = tuple(getattr(getFixedStop(options, fixedStops, tid, idx, stop,
+                                                       tripOrigins, stopOrigins), "lane", None)
+                                   for idx, stop in enumerate(stops))
+                traceKey = (trace, limits, fixedLanes)
+            if traceKey in traceCache:
                 continue
-            traceCache.add(trace)
+            traceCache.add(traceKey)
             minX, minY, maxX, maxY = sumolib.geomhelper.addToBoundingBox(trace)
             if (minX < netBox[1][0] + radius and minY < netBox[1][1] + radius and
                     maxX > netBox[0][0] - radius and maxY > netBox[0][1] - radius):
@@ -255,13 +294,17 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
                         for dest in vias[idx]:
                             if src == dest:
                                 continue
-                            if (src, dest) in seen:
-                                continue
-                            seen.add((src, dest))
-                            disconnected.add((src, dest, mode))
-                            outf.write('    <trip id="%s" depart="%s" from="%s" to="%s" type="%s"/>\n' % (
-                                tripIndex, 3600 * time, src.getID(), dest.getID(), mode))
-                            tripIndex += 1
+                            pair = (src, dest)
+                            if boundedPairs is not None:
+                                boundedPairs[pair] = max(boundedPairs.get(pair, 0.), limits[idx - 1])
+                            elif pair not in seen:
+                                seen.add(pair)
+                                writeTrip(tripIndex, time, src, dest, mode)
+                                tripIndex += 1
+        if boundedPairs is not None:
+            for (src, dest), limit in boundedPairs.items():
+                writeTrip(tripIndex, time, src, dest, mode, limit)
+                tripIndex += 1
         nTripSources += len(seenSources)
     outf.write('</routes>\n')
     outf.close()
@@ -308,7 +351,7 @@ def precomputeRoutes(options, net, modePreferences, noIntNet, veh2mode, fixedSto
         assert len(edges) >= 2
         fromEdge = edges[0]
         toEdge = edges[-1]
-        disconnected.remove((fromEdge, toEdge, vehicle.type))
+        disconnected.discard((fromEdge, toEdge, vehicle.type))
         # getOptimalPath computes raw costs from end of origin edge
         # to end of destination edge (see finalizeCosts)
         cost = -edges[0]._costCache
@@ -370,8 +413,13 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                     fixed = getFixedStop(options, fixedStops, tid, idx, stops[idx], tripOrigins, stopOrigins)
                     if fixed:
                         vias[idx] = [sumolib._laneID2edgeID(fixed.lane)]
-                if trace in traceCache:
-                    mappedRoute, indices = traceCache[trace]
+                maxLegCosts = getLegCostLimits(stops, options.maxTravelTimeFactor)
+                traceKey = trace
+                if maxLegCosts is not None:
+                    viaEdges = tuple((idx, tuple(edges)) for idx, edges in sorted(vias.items()))
+                    traceKey = (trace, maxLegCosts, viaEdges)
+                if traceKey in traceCache:
+                    mappedRoute, indices = traceCache[traceKey]
                     # use an indepedent copy in case the route gets repaired and indices updated later in map_stops
                     indices = indices[:]
                     cacheHits += 1
@@ -386,7 +434,8 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                                                          resultDetours=detours,
                                                          preferences=preferences,
                                                          distPenalty=options.distPenalty,
-                                                         resultIndices=indices)
+                                                         resultIndices=indices,
+                                                         maxLegCosts=maxLegCosts)
                     assert len(detours) == len(trace)
                     assert len(indices) == len(trace)
                     for i in range(1, len(trace)):
@@ -402,7 +451,7 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
                             print("%s %s (%s): detour (factor %.2f) to stop index %s, fromPos=%.2f,%.2f toPos=%.2f,%.2f (airLine=%.2f path=%.2f)" %  # noqa
                                   (msgStart, tid, mode, detour, i, fx, fy, tx, ty, airLine, detour * airLine), file=sys.stderr)  # noqa
 
-                    traceCache[trace] = mappedRoute, indices
+                    traceCache[traceKey] = mappedRoute, indices
 
                 if mappedRoute:
                     numRoutes += 1

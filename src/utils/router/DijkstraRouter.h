@@ -79,12 +79,14 @@ public:
     };
 
 
+    using EffortLimit = double (*)(const V*);
+
     /// Constructor
     DijkstraRouter(const std::vector<E*>& edges, bool unbuildIsWarning, typename SUMOAbstractRouter<E, V>::Operation effortOperation,
                    typename SUMOAbstractRouter<E, V>::Operation ttOperation = nullptr, bool silent = false, EffortCalculator* calc = nullptr,
-                   const bool havePermissions = false, const bool haveRestrictions = false) :
+                   const bool havePermissions = false, const bool haveRestrictions = false, EffortLimit effortLimit = nullptr) :
         SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
-        mySilent(silent), myExternalEffort(calc) {
+        mySilent(silent), myExternalEffort(calc), myEffortLimit(effortLimit) {
         this->myEdgeInfos.reserve(edges.size());
         for (typename std::vector<E*>::const_iterator i = edges.begin(); i != edges.end(); ++i) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(*i));
@@ -97,7 +99,7 @@ public:
     virtual SUMOAbstractRouter<E, V>* clone() {
         auto clone = new DijkstraRouter<E, V>(this->myEdgeInfos, this->myErrorMsgHandler == MsgHandler::getWarningInstance(),
                                               this->myOperation, this->myTTOperation, mySilent, myExternalEffort,
-                                              this->myHavePermissions, this->myHaveRestrictions);
+                                              this->myHavePermissions, this->myHaveRestrictions, myEffortLimit);
         clone->setAutoBulkMode(this->myAutoBulkMode);
         return clone;
     }
@@ -106,6 +108,14 @@ public:
         The definition of the effort depends on the wished routing scheme */
     bool compute(const E* from, const E* to, const V* const vehicle,
                  SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+        const double limit = myEffortLimit == nullptr || vehicle == nullptr
+                             ? std::numeric_limits<double>::infinity() : myEffortLimit(vehicle);
+        return computeWithEffortLimit(from, to, vehicle, msTime, into, limit, silent);
+    }
+
+    /// @brief Bound the accumulated effort without discarding a reusable bulk frontier.
+    bool computeWithEffortLimit(const E* from, const E* to, const V* const vehicle,
+                                SUMOTime msTime, std::vector<const E*>& into, double limit, bool silent = false) {
         assert(from != nullptr && (vehicle == nullptr || to != nullptr));
         // check whether from and to can be used
         if (this->isProhibited(from, vehicle, STEPS2TIME(msTime))) {
@@ -147,6 +157,11 @@ public:
 #endif
             const auto& toInfo = this->myEdgeInfos[to->getNumericalID()];
             if (toInfo.visited) {
+                if (toInfo.effort > limit) {
+                    this->endQuery(1);
+                    informFailure(from, to, silent, true);
+                    return false;
+                }
                 this->buildPathFrom(&toInfo, into);
                 this->endQuery(1);
 #ifdef DijkstraRouter_DEBUG_QUERY_PERF
@@ -167,7 +182,7 @@ public:
 #ifdef DijkstraRouter_DEBUG_QUERY_VISITED
         DijkstraRouter_DEBUG_QUERY_VISITED_OUT << "<edgeData>\n <interval begin=\"" << time2string(msTime) << "\" end=\"" << toString(msTime + 1000) << "\" id=\"" << Named::getIDSecure(vehicle) << "\">\n";
 #endif
-        while (!this->myFrontierList.empty()) {
+        while (!this->myFrontierList.empty() && this->myFrontierList.front()->effort <= limit) {
             num_visited += 1;
             // use the node with the minimal length
             auto* const minimumInfo = this->myFrontierList.front();
@@ -246,9 +261,7 @@ public:
 #ifdef DijkstraRouter_DEBUG_QUERY_PERF
         std::cout << "visited " + toString(num_visited) + " edges (unsuccessful path length: " + toString(into.size()) + ")\n";
 #endif
-        if (to != nullptr && !mySilent && !silent) {
-            this->myErrorMsgHandler->informf(TL("No connection between edge '%' and edge '%' found."), from->getID(), to->getID());
-        }
+        informFailure(from, to, silent, !this->myFrontierList.empty());
 #ifdef DijkstraRouter_DEBUG_QUERY_VISITED
         DijkstraRouter_DEBUG_QUERY_VISITED_OUT << " </interval>\n</edgeData>\n";
 #endif
@@ -256,12 +269,24 @@ public:
     }
 
 private:
+    void informFailure(const E* from, const E* to, bool silent, bool limitExceeded) {
+        if (to == nullptr || mySilent || silent) {
+            return;
+        }
+        if (limitExceeded) {
+            this->myErrorMsgHandler->informf(TL("Routing cost limit exceeded between edge '%' and edge '%'."), from->getID(), to->getID());
+        } else {
+            this->myErrorMsgHandler->informf(TL("No connection between edge '%' and edge '%' found."), from->getID(), to->getID());
+        }
+    }
+
     DijkstraRouter(const std::vector<typename SUMOAbstractRouter<E, V>::EdgeInfo>& edgeInfos, bool unbuildIsWarning,
                    typename SUMOAbstractRouter<E, V>::Operation effortOperation, typename SUMOAbstractRouter<E, V>::Operation ttOperation, bool silent, EffortCalculator* calc,
-                   const bool havePermissions, const bool haveRestrictions) :
+                   const bool havePermissions, const bool haveRestrictions, EffortLimit effortLimit) :
         SUMOAbstractRouter<E, V>("DijkstraRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         mySilent(silent),
-        myExternalEffort(calc) {
+        myExternalEffort(calc),
+        myEffortLimit(effortLimit) {
         this->myEdgeInfos.reserve(edgeInfos.size());
         for (const auto& edgeInfo : edgeInfos) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edgeInfo.edge));
@@ -276,6 +301,8 @@ private:
     std::tuple<const E*, const V*, SUMOTime> myLastQuery;
 
     EffortCalculator* const myExternalEffort;
+
+    const EffortLimit myEffortLimit;
 
     EdgeInfoByEffortComparator myComparator;
 };

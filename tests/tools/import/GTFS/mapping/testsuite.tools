@@ -32,6 +32,9 @@ invalid_timing
 # run the same route twice with different timing
 different_timing
 
+# Limit the bulk search using each trip's schedule
+route_time_limit
+
 # test routes if the vehicle class is disallowed on some lanes
 vclass_disallowed
 
