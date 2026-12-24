@@ -101,7 +101,7 @@ CommonHandler::parseParameters(const SUMOSAXAttributes& attrs) {
         // show warnings if values are invalid
         if (key.empty()) {
             writeError(TLF("Error parsing key from % generic parameter. Key cannot be empty", parentTagStr));
-        } else if (!SUMOXMLDefinitions::isValidParameterKey(key)) {
+        } else if (!StringUtils::isValidParameterKey(key)) {
             writeError(TLF("Error parsing key from % generic parameter. Key contains invalid characters", parentTagStr));
         } else {
             // insert parameter in SumoBaseObjectParent
@@ -157,7 +157,7 @@ CommonHandler::checkParsedParent(const SumoXMLTag currentTag, const std::vector<
 bool
 CommonHandler::checkListOfVehicleTypes(const SumoXMLTag tag, const std::string& id, const std::vector<std::string>& vTypeIDs) {
     for (const auto& vTypeID : vTypeIDs) {
-        if (!SUMOXMLDefinitions::isValidTypeID(vTypeID)) {
+        if (!StringUtils::isValidTypeID(vTypeID)) {
             return writeError(TLF("Could not build % with ID '%' in netedit; '%' ist not a valid vType ID.", toString(tag), id, vTypeID));
         }
     }
@@ -314,7 +314,7 @@ CommonHandler::checkNegative(const SumoXMLTag tag, const std::string& id, const 
 
 bool
 CommonHandler::checkFileName(const SumoXMLTag tag, const std::string& id, const SumoXMLAttr attribute, const std::string& value) {
-    if (SUMOXMLDefinitions::isValidFilename(value)) {
+    if (StringUtils::isValidFilename(value)) {
         return true;
     } else {
         return writeError(TLF("Could not build % with ID '%' in netedit; % is invalid % ()", toString(tag), id, toString(attribute), value));
@@ -326,7 +326,7 @@ bool
 CommonHandler::checkValidAdditionalID(const SumoXMLTag tag, const std::string& value) {
     if (value.empty()) {
         return writeError(TLF("Could not build %; ID cannot be empty", toString(tag)));
-    } else if (!SUMOXMLDefinitions::isValidVehicleID(value)) {
+    } else if (!StringUtils::isValidVehicleID(value)) {
         return writeError(TLF("Could not build % with ID '%' in netedit; ID contains invalid characters.", toString(tag), value));
     } else {
         return true;
@@ -338,7 +338,7 @@ bool
 CommonHandler::checkValidDetectorID(const SumoXMLTag tag, const std::string& value) {
     if (value.empty()) {
         return writeError(TLF("Could not build %; ID cannot be empty", toString(tag)));
-    } else if (!SUMOXMLDefinitions::isValidDetectorID(value)) {
+    } else if (!StringUtils::isValidDetectorID(value)) {
         return writeError(TLF("Could not build % with ID '%' in netedit; detector ID contains invalid characters.", toString(tag), value));
     } else {
         return true;
@@ -350,7 +350,7 @@ bool
 CommonHandler::checkValidDemandElementID(const SumoXMLTag tag, const std::string& value) {
     if (value.empty()) {
         return writeError(TLF("Could not build %; ID cannot be empty", toString(tag)));
-    } else if (!SUMOXMLDefinitions::isValidVehicleID(value)) {
+    } else if (!StringUtils::isValidVehicleID(value)) {
         return writeError(TLF("Could not build % with ID '%' in netedit; ID contains invalid characters.", toString(tag), value));
     } else {
         return true;

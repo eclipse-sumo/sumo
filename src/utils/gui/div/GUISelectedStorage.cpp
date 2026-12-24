@@ -24,7 +24,7 @@
 #include <algorithm>
 #include <utils/gui/globjects/GUIGlObject.h>
 #include <utils/gui/globjects/GUIGlObjectStorage.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/ToString.h>
 
 #include "GUISelectedStorage.h"

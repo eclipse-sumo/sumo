@@ -1,0 +1,1 @@
+-o out.rou.xml --date 20261203 --schema input_schema.xsd --no-validate
