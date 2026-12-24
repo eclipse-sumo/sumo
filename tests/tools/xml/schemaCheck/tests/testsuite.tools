@@ -24,6 +24,7 @@ jtrrouter
 
 # Testing simulation outputs
 sim_outputs
+meso_actuated_detector
 
 # Testing data files (i.e. tazRelations)
 data
