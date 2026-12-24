@@ -32,6 +32,9 @@ emissions
 # emission tools, especially emissionDrivingCycleemissions
 emissionsMap
 
+# Check the runner budget before updating a pull request branch
+workflow_approval_rebase_capacity
+
 # scenario generation
 scenario_generation
 unit_tests

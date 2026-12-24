@@ -177,6 +177,21 @@ def rebase(options, pr, runs):
     return []
 
 
+def estimate_jobs(runs):
+    mac_jobs = sum(MACOS_JOBS.get(run["name"], 0) for run in runs)
+    mac_runs = sum(1 for run in runs if run["name"] in MACOS_JOBS)
+    return {"macos": mac_jobs, "other": 2 * (len(runs) - mac_runs)}
+
+
+def exceeds_budget(options, pr, active, limits, estimate):
+    if not any(active[pool] + estimate[pool] > limits[pool] for pool in active):
+        return False
+    if options.verbose:
+        print("Stopping: PR #%s would add about %s jobs (%s on macOS) to the %s active ones (%s on macOS)." %
+              (pr["number"], sum(estimate.values()), estimate["macos"], sum(active.values()), active["macos"]))
+    return True
+
+
 def main():
     options = parse_args()
     counts = count_active_jobs(options)
@@ -214,6 +229,11 @@ def main():
         waiting_allowed += 1
         if stopped:
             continue
+        # Allow the first pull request even if it would exceed the budget.
+        estimate = estimate_jobs(runs)
+        if approved and exceeds_budget(options, pr, active, limits, estimate):
+            stopped = True
+            continue
         if not options.no_rebase:
             if options.dry_run:
                 print("PR #%s: would rebase if behind before approving runs." % pr["number"])
@@ -221,16 +241,10 @@ def main():
                 runs = rebase(options, pr, runs)
                 if not runs:
                     continue
-        # always allow the first pull request, otherwise a large one could be starved
-        mac_jobs = sum(MACOS_JOBS.get(run["name"], 0) for run in runs)
-        mac_runs = sum(1 for run in runs if run["name"] in MACOS_JOBS)
-        estimate = {"macos": mac_jobs, "other": 2 * (len(runs) - mac_runs)}
-        if approved and any(active[pool] + estimate[pool] > limits[pool] for pool in active):
-            if options.verbose:
-                print("Stopping: PR #%s would add about %s jobs (%s on macOS) to the %s active ones (%s on macOS)." %
-                      (pr["number"], sum(estimate.values()), estimate["macos"], sum(active.values()), active["macos"]))
-            stopped = True
-            continue
+                estimate = estimate_jobs(runs)
+                if approved and exceeds_budget(options, pr, active, limits, estimate):
+                    stopped = True
+                    continue
         if options.verbose:
             print("Approving runs for PR #%s by %s (%s workflow runs, about %s jobs, opened %s)." %
                   (pr["number"], author, len(runs), sum(estimate.values()), pr["created_at"]))
