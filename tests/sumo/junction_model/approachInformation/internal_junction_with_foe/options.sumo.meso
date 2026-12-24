@@ -1,1 +1,1 @@
---meso-junction-control
+--meso-junction-control --fcd-output fcd.xml --fcd-output.attributes id,lane,pos,speed
