@@ -653,7 +653,69 @@ Simulation::findRoute(const std::string& from, const std::string& to, const std:
     ConstMSEdgeVector edges;
     const SUMOTime dep = depart < 0 ? MSNet::getInstance()->getCurrentTimeStep() : TIME2STEPS(depart);
     SUMOAbstractRouter<MSEdge, SUMOVehicle>& router = routingMode == ROUTING_MODE_AGGREGATED ? MSRoutingEngine::getRouterTT(0, vehicle->getVClass()) : MSNet::getInstance()->getRouterTT(0);
-    router.compute(fromEdge, departPos, toEdge, arrivalPos, vehicle, dep, edges);
+    if (toEdge->isInternal() && (fromEdge != toEdge || departPos > arrivalPos)) {
+        const double depSec = STEPS2TIME(dep);
+        if (router.isProhibited(fromEdge, vehicle, depSec)) {
+            WRITE_WARNINGF(TL("Vehicle '%' is not allowed on source edge '%'."), vehicle->getID(), fromEdge->getID());
+        } else if (router.isProhibited(toEdge, vehicle, depSec)) {
+            WRITE_WARNINGF(TL("Vehicle '%' is not allowed on destination edge '%'."), vehicle->getID(), toEdge->getID());
+        } else {
+            ConstMSEdgeVector appendix;
+            const MSEdge* target = toEdge;
+            std::vector<const MSLane*> allowedLanes;
+            for (const MSLane* const lane : toEdge->getLanes()) {
+                if (lane->allowsVehicleClass(vehicle->getVClass(), routingMode)) {
+                    allowedLanes.push_back(lane);
+                }
+            }
+            bool allowed = !allowedLanes.empty();
+            while (allowed && target->isInternal() && (target != fromEdge || (target == toEdge && departPos > arrivalPos))) {
+                if (target != toEdge && router.isProhibited(target, vehicle, depSec)) {
+                    allowed = false;
+                    break;
+                }
+                appendix.push_back(target);
+                const MSEdgeVector& preds = target->getPredecessors();
+                if (preds.empty()) {
+                    allowed = false;
+                    break;
+                }
+                const MSEdge* const prev = preds.front();
+                std::vector<const MSLane*> prevAllowedLanes;
+                for (const MSLane* const lane : allowedLanes) {
+                    for (const MSLane::IncomingLaneInfo& ili : lane->getIncomingLanes()) {
+                        if (&ili.lane->getEdge() == prev
+                                && ili.lane->allowsVehicleClass(vehicle->getVClass(), routingMode)
+                                && std::find(prevAllowedLanes.begin(), prevAllowedLanes.end(), ili.lane) == prevAllowedLanes.end()) {
+                            prevAllowedLanes.push_back(ili.lane);
+                        }
+                    }
+                }
+                if (prevAllowedLanes.empty()) {
+                    allowed = false;
+                    break;
+                }
+                allowedLanes.swap(prevAllowedLanes);
+                target = prev;
+            }
+            if (allowed) {
+                if (target == fromEdge && target->isInternal()) {
+                    edges.push_back(fromEdge);
+                } else {
+                    router.compute(fromEdge, departPos, target, target->getLength(), vehicle, dep, edges, true);
+                }
+                if (!edges.empty()) {
+                    edges.insert(edges.end(), appendix.rbegin(), appendix.rend());
+                } else {
+                    WRITE_WARNINGF(TL("No connection between edge '%' and edge '%' found."), fromEdge->getID(), toEdge->getID());
+                }
+            } else {
+                WRITE_WARNINGF(TL("No connection between edge '%' and edge '%' found."), fromEdge->getID(), toEdge->getID());
+            }
+        }
+    } else {
+        router.compute(fromEdge, departPos, toEdge, arrivalPos, vehicle, dep, edges);
+    }
     for (const MSEdge* e : edges) {
         result.edges.push_back(e->getID());
     }
