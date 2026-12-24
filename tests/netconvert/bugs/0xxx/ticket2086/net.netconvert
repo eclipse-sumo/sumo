@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-03-05 16:12:15 by Eclipse SUMO netconvert Version v1_22_0+0665-ba2a511bcfc
+<!-- generated on 2026-12-22T20:27:32.179985+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -38,13 +38,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="-603464.43,-5793051.54" convBoundary="0.00,0.00,677.72,242.91" origBoundary="1036887.000000,5215434.000000,1076426.000000,5239923.000000" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":54534761_0" function="internal">
-        <lane id=":54534761_0_0" index="0" speed="6.54" length="9.10" shape="213.12,96.54 210.65,96.07 208.63,96.48 207.05,97.79 205.91,99.99"/>
+        <lane id=":54534761_0_0" index="0" speed="6.57" length="9.17" shape="213.12,96.54 210.61,96.03 208.60,96.41 207.05,97.72 205.91,99.99"/>
     </edge>
     <edge id=":54534761_1" function="internal">
-        <lane id=":54534761_1_0" index="0" speed="8.64" length="16.97" shape="213.12,96.54 208.29,94.30 205.29,91.51 204.10,88.14 204.72,84.21"/>
+        <lane id=":54534761_1_0" index="0" speed="8.69" length="17.17" shape="213.12,96.54 208.39,94.48 205.29,91.90 204.00,88.55 204.72,84.21"/>
     </edge>
     <edge id=":54534761_2" function="internal">
-        <lane id=":54534761_2_0" index="0" speed="6.46" length="9.03" shape="210.74,86.40 210.23,88.83 210.63,90.82 211.93,92.38 214.15,93.51"/>
+        <lane id=":54534761_2_0" index="0" speed="6.48" length="9.09" shape="210.74,86.40 210.20,88.87 210.57,90.85 211.88,92.38 214.15,93.51"/>
     </edge>
     <edge id=":54534761_3" function="internal">
         <lane id=":54534761_3_0" index="0" speed="13.89" length="14.45" shape="210.74,86.40 205.91,99.99"/>
@@ -55,29 +55,29 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":54534761_5_1" index="1" speed="13.89" length="14.54" shape="199.86,97.89 204.72,84.21"/>
     </edge>
     <edge id=":54534761_7" function="internal">
-        <lane id=":54534761_7_0" index="0" speed="8.70" length="3.73" shape="199.86,97.89 201.74,94.67"/>
+        <lane id=":54534761_7_0" index="0" speed="8.76" length="4.05" shape="199.86,97.89 201.87,94.37"/>
     </edge>
     <edge id=":54534761_8" function="internal">
-        <lane id=":54534761_8_0" index="0" speed="8.70" length="13.16" shape="201.74,94.67 201.83,94.52 204.87,92.66 208.97,92.32 214.15,93.51"/>
+        <lane id=":54534761_8_0" index="0" speed="8.76" length="13.08" shape="201.87,94.37 202.03,94.08 205.13,92.31 209.17,92.22 214.15,93.51"/>
     </edge>
     <edge id=":54534779_0" function="internal">
         <lane id=":54534779_0_0" index="0" speed="13.89" length="15.35" shape="196.15,128.11 190.62,142.51"/>
         <lane id=":54534779_0_1" index="1" speed="13.89" length="15.35" shape="193.13,127.06 187.65,141.32"/>
     </edge>
     <edge id=":54534779_2" function="internal">
-        <lane id=":54534779_2_0" index="0" speed="10.14" length="3.13" shape="193.13,127.06 191.39,129.67"/>
+        <lane id=":54534779_2_0" index="0" speed="10.23" length="3.70" shape="193.13,127.06 191.16,130.19"/>
     </edge>
     <edge id=":54534779_8" function="internal">
-        <lane id=":54534779_8_0" index="0" speed="10.14" length="14.31" shape="191.39,129.67 188.24,131.53 183.69,132.64 177.73,133.01"/>
+        <lane id=":54534779_8_0" index="0" speed="10.23" length="14.09" shape="191.16,130.19 190.96,130.50 187.62,132.27 183.18,132.92 177.73,133.01"/>
     </edge>
     <edge id=":54534779_3" function="internal">
-        <lane id=":54534779_3_0" index="0" speed="8.24" length="11.26" shape="177.73,129.81 181.19,129.51 183.90,128.60 185.86,127.08 187.08,124.96"/>
+        <lane id=":54534779_3_0" index="0" speed="8.32" length="11.49" shape="177.73,129.81 181.07,129.68 183.68,129.07 185.66,127.61 187.08,124.96"/>
     </edge>
     <edge id=":54534779_4" function="internal">
-        <lane id=":54534779_4_0" index="0" speed="8.21" length="19.36" shape="177.73,129.81 183.81,130.53 187.49,132.69 188.77,136.29 187.65,141.32"/>
+        <lane id=":54534779_4_0" index="0" speed="8.02" length="18.44" shape="177.73,129.81 183.09,130.68 186.75,133.09 188.37,136.73 187.65,141.32"/>
     </edge>
     <edge id=":54534779_5" function="internal">
-        <lane id=":54534779_5_0" index="0" speed="5.84" length="9.13" shape="181.72,138.92 182.36,136.34 181.91,134.49 180.37,133.38 177.73,133.01"/>
+        <lane id=":54534779_5_0" index="0" speed="5.71" length="8.67" shape="181.72,138.92 182.16,136.60 181.57,134.72 180.05,133.47 177.73,133.01"/>
     </edge>
     <edge id=":54534779_6" function="internal">
         <lane id=":54534779_6_0" index="0" speed="13.89" length="15.04" shape="181.72,138.92 187.08,124.96"/>
@@ -155,8 +155,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="806373935" type="dead_end" x="237.04" y="0.00" incLanes="-717744589_0 -717744589_1" intLanes="" shape="237.04,0.00 231.03,-2.19 237.04,0.00"/>
     <junction id="838257708" type="dead_end" x="147.32" y="242.91" incLanes="763770254_0 763770254_1" intLanes="" shape="147.32,242.91 153.33,245.11 147.32,242.91"/>
 
-    <junction id=":54534761_8_0" type="internal" x="201.74" y="94.67" incLanes=":54534761_7_0 717744589_0 717744589_1" intLanes=":54534761_1_0 :54534761_2_0 :54534761_3_0 :54534761_3_1"/>
-    <junction id=":54534779_8_0" type="internal" x="191.39" y="129.67" incLanes=":54534779_2_0 -763770254_0 -763770254_1" intLanes=":54534779_4_0 :54534779_5_0 :54534779_6_0 :54534779_6_1"/>
+    <junction id=":54534761_8_0" type="internal" x="201.87" y="94.37" incLanes=":54534761_7_0 717744589_0 717744589_1" intLanes=":54534761_1_0 :54534761_2_0 :54534761_3_0 :54534761_3_1"/>
+    <junction id=":54534779_8_0" type="internal" x="191.16" y="130.19" incLanes=":54534779_2_0 -763770254_0 -763770254_1" intLanes=":54534779_4_0 :54534779_5_0 :54534779_6_0 :54534779_6_1"/>
 
     <connection from="-51809012" to="-51811859" fromLane="0" toLane="0" via=":54534779_3_0" tl="c2a" linkIndex="11" dir="r" state="o"/>
     <connection from="-51809012" to="763770254" fromLane="0" toLane="1" via=":54534779_4_0" tl="c2a" linkIndex="12" dir="l" state="o"/>
