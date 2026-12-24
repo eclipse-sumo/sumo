@@ -4,3 +4,4 @@ VAR_TIME_STEP
 POSITION_CONVERSION
 DISTANCE_REQUEST
 vehicle_state_changes
+compound_item_counts

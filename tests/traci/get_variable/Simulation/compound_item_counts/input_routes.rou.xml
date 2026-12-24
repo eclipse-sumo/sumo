@@ -1,0 +1,9 @@
+<routes>
+    <vType id="slow" maxSpeed="1" sigma="0" speedDev="0"/>
+    <vType id="fast" sigma="0" speedDev="0"/>
+    <route id="route" edges="4/1to3/1"/>
+    <vehicle id="leader" type="slow" route="route" depart="0" departPos="25">
+        <stop lane="4/1to3/1_0" endPos="30" duration="5"/>
+    </vehicle>
+    <vehicle id="follower" type="fast" route="route" depart="0" departPos="5"/>
+</routes>
