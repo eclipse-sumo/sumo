@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:32.625514+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:42:30.430260+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -63,7 +63,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":276184048_w0_0" index="0" allow="pedestrian" speed="2.78" length="15.10" width="2.00" shape="5807.58,5619.92 5793.62,5610.02 5794.78,5608.39 5808.73,5618.29"/>
     </edge>
     <edge id=":gneJ21_0" function="internal">
-        <lane id=":gneJ21_0_0" index="0" allow="bicycle" speed="6.62" length="3.86" width="1.50" shape="5750.34,5673.25 5748.28,5669.98"/>
+        <lane id=":gneJ21_0_0" index="0" allow="bicycle" speed="6.62" length="3.86" width="1.50" shape="5750.34,5673.25 5750.03,5672.78 5749.30,5671.65 5748.57,5670.49 5748.28,5669.98"/>
     </edge>
     <edge id=":gneJ21_1" function="internal">
         <lane id=":gneJ21_1_0" index="0" allow="bicycle" speed="11.11" length="1.32" width="1.50" shape="5750.34,5673.25 5750.85,5672.03"/>

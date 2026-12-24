@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:25.647181+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T07:42:22.227937+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -166,7 +166,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":1456583710_1" function="internal">
         <lane id=":1456583710_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="18.33" length="3.01" shape="116.80,336.46 115.60,335.88 114.65,335.35 113.76,334.72 112.79,333.83"/>
         <lane id=":1456583710_1_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="14.50" length="3.01" shape="118.17,333.57 117.41,333.23 116.78,332.96 116.20,332.62 115.58,332.09"/>
-        <lane id=":1456583710_1_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.33" length="3.01" shape="119.53,330.67 118.37,330.36"/>
+        <lane id=":1456583710_1_2" index="2" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.33" length="3.01" shape="119.53,330.67 119.35,330.62 118.95,330.51 118.55,330.41 118.37,330.36"/>
     </edge>
     <edge id=":1456583745_0" function="internal">
         <lane id=":1456583745_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="15.27" length="17.81" shape="152.02,392.87 148.71,389.25 144.96,387.44 141.00,385.81 137.11,382.71"/>

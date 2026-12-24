@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:31.226501+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-23T10:14:57.999742+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -3384,7 +3384,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":2177702825_w1_0" index="0" allow="pedestrian" speed="2.78" length="9.89" width="2.00" shape="4134.47,910.65 4134.36,908.65 4124.49,909.15 4124.59,911.15"/>
     </edge>
     <edge id=":2177702831_0" function="internal">
-        <lane id=":2177702831_0_0" index="0" allow="pedestrian delivery" speed="5.56" length="2.85" shape="4158.49,950.17 4155.64,949.96"/>
+        <lane id=":2177702831_0_0" index="0" allow="pedestrian delivery" speed="5.56" length="2.85" shape="4158.49,950.17 4158.04,950.13 4157.07,950.07 4156.10,950.00 4155.64,949.96"/>
     </edge>
     <edge id=":2177702831_1" function="internal">
         <lane id=":2177702831_1_0" index="0" allow="pedestrian delivery" speed="3.65" length="4.67" shape="4157.60,947.43 4158.06,948.79 4157.89,949.67 4157.08,950.06 4155.64,949.96"/>
@@ -5266,10 +5266,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":588394574_2_0" index="0" disallow="pedestrian" speed="10.06" length="4.00" shape="3516.09,732.97 3516.21,734.31 3516.52,736.94"/>
     </edge>
     <edge id=":588394574_c0" function="crossing" crossingEdges="141873658">
-        <lane id=":588394574_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="3517.94,734.81 3514.75,735.09" outlineShape="3518.12,736.80 3514.93,737.09 3514.74,736.03 3514.39,735.18 3513.88,734.53 3513.19,734.09 3512.42,733.87 3514.57,733.10 3517.76,732.82 3517.25,732.86 3517.49,733.80 3517.85,735.13"/>
+        <lane id=":588394574_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="3517.94,734.81 3514.75,735.09" outlineShape="3518.12,736.80 3514.93,737.09 3514.74,736.03 3514.39,735.18 3513.88,734.53 3513.19,734.09 3512.42,733.87 3514.57,733.10 3517.76,732.82 3517.49,732.84 3517.61,733.56 3517.88,735.01"/>
     </edge>
     <edge id=":588394574_w0" function="walkingarea">
-        <lane id=":588394574_w0_0" index="0" allow="pedestrian" speed="2.78" length="4.58" width="4.00" shape="3518.12,736.80 3520.11,736.62 3520.67,731.10 3518.34,729.20 3517.47,730.52 3517.14,731.64 3517.20,732.68 3517.49,733.80 3517.85,735.13"/>
+        <lane id=":588394574_w0_0" index="0" allow="pedestrian" speed="2.78" length="4.58" width="4.00" shape="3518.12,736.80 3520.11,736.62 3520.67,731.10 3518.34,729.20 3517.67,730.27 3517.39,731.28 3517.41,732.35 3517.61,733.56 3517.88,735.01"/>
     </edge>
     <edge id=":588394574_w1" function="walkingarea">
         <lane id=":588394574_w1_0" index="0" allow="pedestrian" speed="2.78" length="1.99" width="4.00" shape="3512.03,733.71 3513.50,736.32 3514.93,737.09 3514.74,736.03 3514.39,735.18 3513.88,734.53 3513.19,734.09 3512.35,733.85"/>
@@ -11191,7 +11191,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="100" foes="100" cont="0"/>
         <request index="2" response="000" foes="011" cont="0"/>
     </junction>
-    <junction id="588394574" type="priority" x="3515.87" y="729.70" incLanes="141968844#3_0 141968844#3_1 :588394574_w0_0" intLanes=":588394574_2_0 :588394574_1_0 :588394574_c0_0" shape="3514.93,737.09 3520.11,736.62 3519.75,734.44 3519.64,733.63 3519.69,732.87 3520.00,732.06 3520.67,731.10 3515.86,727.18 3514.05,729.04 3513.14,729.71 3512.22,730.21 3511.30,730.53 3510.37,730.68 3513.49,736.33 3514.23,736.09 3514.50,736.15 3514.71,736.34 3514.85,736.65">
+    <junction id="588394574" type="priority" x="3515.87" y="729.70" incLanes="141968844#3_0 141968844#3_1 :588394574_w0_0" intLanes=":588394574_2_0 :588394574_1_0 :588394574_c0_0" shape="3514.93,737.09 3520.11,736.62 3519.83,734.32 3519.77,733.45 3519.84,732.67 3520.12,731.91 3520.67,731.10 3515.86,727.18 3514.05,729.04 3513.14,729.71 3512.22,730.21 3511.30,730.53 3510.37,730.68 3513.49,736.33 3514.23,736.09 3514.50,736.15 3514.71,736.34 3514.85,736.65">
         <request index="0" response="100" foes="100" cont="1"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="001" cont="0"/>

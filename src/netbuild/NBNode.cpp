@@ -602,6 +602,7 @@ smoothstepHobby(double lo, double hi, double x) {
 
 /** @brief Add the two control points of a cubic bezier curve whose handles follow Hobby's formula
  * @param[in] scale scale of the handles (1: tangent arc)
+ * @param[in] fade factor (0..1) shrinking the handles towards a straight line
  * @param[in] maxBeg, maxEnd upper limits for the handle lengths (left turn rules), applied with weight maxWeight
  * Straight lines (almost straight, no tangent intersection ...) are decided by the caller (legacy rules).
  * This function only has to approach them continuously:
@@ -614,7 +615,7 @@ smoothstepHobby(double lo, double hi, double x) {
 static void
 addHobbyControlPoints(PositionVector& init, const PositionVector& begShape, const PositionVector& endShape, double scale,
                       double maxBeg = std::numeric_limits<double>::max(), double maxEnd = std::numeric_limits<double>::max(),
-                      double maxWeight = 1) {
+                      double maxWeight = 1, double fade = 1) {
     const auto rho = [](double a, double b) {
         return (2 + sqrt(2.) * (sin(a) - sin(b) / 16) * (sin(b) - sin(a) / 16) * (cos(a) - cos(b)))
                / (1 + 0.5 * (sqrt(5.) - 1) * cos(a) + 0.5 * (3 - sqrt(5.)) * cos(b));
@@ -637,7 +638,7 @@ addHobbyControlPoints(PositionVector& init, const PositionVector& begShape, cons
     // law of sines for the triangle beg - tangent intersection - end (relative to the chord)
     const bool intersects = theta * phi > 0 && fabs(theta + phi) < M_PI && fabs(sinSum) > NUMERICAL_EPS;
     const double inside = smoothstepHobby(DEG2RAD(30), DEG2RAD(60), turn);
-    double weight = 1;
+    double weight = fade;
     if (intersects) {
         const double capBeg = fabs(sin(phi) / sinSum);
         const double capEnd = fabs(sin(theta) / sinSum);
@@ -745,13 +746,15 @@ NBNode::bezierControlPoints(
                 const double displacementAngle = GeomHelper::angleDiff(begShape.angleAt2D(-2), beg.angleTo2D(end));
                 const double bendDeg = RAD2DEG(fabs(displacementAngle - angle));
                 const double halfDistance = dist / 2;
+                // the Hobby curve fades out continuously (instead of jumping to a straight line) when the bend becomes extreme
+                const double extremeness = smoothstepHobby(22.5, 30, bendDeg) * smoothstepHobby(0.13, 0.2, pow(bendDeg / 45, 2) / dist);
                 if (fabs(displacementAngle) <= straightThresh && fabs(angle) <= straightThresh) {
 #ifdef DEBUG_SMOOTH_GEOM
                     if (DEBUGCOND2(recordError)) std::cout << "   bezierControlPoints identified straight line beg=" << beg << " end=" << end
                                                                << " angle=" << RAD2DEG(angle) << " displacementAngle=" << RAD2DEG(displacementAngle) << "\n";
 #endif
                     return PositionVector();
-                } else if (bendDeg > 22.5 && pow(bendDeg / 45, 2) / dist > 0.13) {
+                } else if (bendDeg > 22.5 && pow(bendDeg / 45, 2) / dist > 0.13 && (hobbyScale <= 0 || extremeness >= 1)) {
                     // do not allow s-curves with extreme bends
                     // (a linear dependency is to restrictive at low displacementAngles and too permisive at high angles)
 #ifdef DEBUG_SMOOTH_GEOM
@@ -767,13 +770,21 @@ NBNode::bezierControlPoints(
                     }
                     return PositionVector();
                 } else if (hobbyScale > 0) {
-                    addHobbyControlPoints(init, begShape, endShape, hobbyScale);
+                    addHobbyControlPoints(init, begShape, endShape, hobbyScale, std::numeric_limits<double>::max(), std::numeric_limits<double>::max(), 1, 1 - extremeness);
                 } else {
                     const double endLength = begShape[-2].distanceTo2D(begShape[-1]);
-                    const double off1 = endLength + MIN2(extrapolateBeg, halfDistance);
-                    init.push_back(PositionVector::positionAtOffset2D(begShapeEndLineRev[1], begShapeEndLineRev[0], off1));
-                    const double off2 = EXT - MIN2(extrapolateEnd, halfDistance);
-                    init.push_back(PositionVector::positionAtOffset2D(endShapeBegLine[0], endShapeBegLine[1], off2));
+                    double lenBeg = MIN2(extrapolateBeg, halfDistance);
+                    double lenEnd = MIN2(extrapolateEnd, halfDistance);
+                    // towards the turning branch (45 degrees) the handles approach the cubic equivalent of the
+                    // quadratic curve through the tangent intersection to avoid a jump of the shape
+                    const Position intersect = endShapeBegLine.intersectionPosition2D(begShapeEndLineRev);
+                    if (intersect != Position::INVALID && (shapeFlag & FOUR_CONTROL_POINTS) == 0) {
+                        const double w = smoothstepHobby(DEG2RAD(44), M_PI / 4., fabs(angle));
+                        lenBeg += w * (2. / 3. * intersect.distanceTo2D(beg) - lenBeg);
+                        lenEnd += w * (2. / 3. * intersect.distanceTo2D(end) - lenEnd);
+                    }
+                    init.push_back(PositionVector::positionAtOffset2D(begShapeEndLineRev[1], begShapeEndLineRev[0], endLength + lenBeg));
+                    init.push_back(PositionVector::positionAtOffset2D(endShapeBegLine[0], endShapeBegLine[1], EXT - lenEnd));
 #ifdef DEBUG_SMOOTH_GEOM
                     if (DEBUGCOND2(recordError)) std::cout << "   bezierControlPoints found s-curve beg=" << beg << " end=" << end
                                                                << " angle=" << RAD2DEG(angle) << " displacementAngle=" << RAD2DEG(displacementAngle)
