@@ -436,6 +436,8 @@ and simply type `git pull`.
   on [launchpad](https://launchpad.net/~sumo/+archive/ubuntu/stable) for other Linux distributions
   and platforms but they usually do not run our test suites, so we cannot say anything about their real status.
 
+  On macOS, use the [package installer](Installing/index.md#macos) or [build SUMO from source](Installing/MacOS_Build.md).
+
 #### Which python version and package manager should I use?
 
   Any [Python version which still receives updates](https://devguide.python.org/versions/)
