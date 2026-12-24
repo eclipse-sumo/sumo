@@ -57,10 +57,17 @@ def runTests(options, env, gitrev, debugSuffix=""):
     # taskID = os.path.basename(tasks[today.toordinal() % len(tasks)])[10:]
     taskID = "netedit.internal"
     cmd = [ttBin, "-b", prefix, "-a", taskID, "-name", "%sr%s" % (today.strftime("%d%b%y"), gitrev)]
-    for call in (cmd, [ttBin, "-b", env["FILEPREFIX"], "-coll"]):
-        status.log_subprocess(call, env)
-    shutil.copytree(env["SUMO_REPORT"], os.path.join(options.remoteDir, prefix + "report"), dirs_exist_ok=True)
-    status.killall((debugSuffix,), BINARIES)
+    try:
+        # Test failures can still produce a report for TextTest to collect.
+        status.log_subprocess(cmd, env)
+        result = status.log_subprocess([ttBin, "-b", env["FILEPREFIX"], "-coll"], env)
+        if result != 0:
+            status.printLog("Error: TextTest report collection failed with exit code %s." % result)
+            return result
+        shutil.copytree(env["SUMO_REPORT"], os.path.join(options.remoteDir, prefix + "report"), dirs_exist_ok=True)
+        return 0
+    finally:
+        status.killall((debugSuffix,), BINARIES)
 
 
 if __name__ == "__main__":
@@ -87,4 +94,4 @@ if __name__ == "__main__":
     gitrev = sumolib.version.gitDescribe()
     status.set_rotating_log(prefix + "NeteditTest.log")
     status.printLog("Running tests.")
-    runTests(options, env, gitrev)
+    sys.exit(runTests(options, env, gitrev))
