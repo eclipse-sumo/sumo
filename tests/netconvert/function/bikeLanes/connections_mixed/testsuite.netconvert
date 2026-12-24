@@ -12,3 +12,5 @@ merge_straight
 
 # bike lane does not continue after right turn onto mixed road
 merge_right
+
+parallel_approach_length
