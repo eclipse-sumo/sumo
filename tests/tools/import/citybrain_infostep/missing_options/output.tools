@@ -1,0 +1,20 @@
+usage: citybrain_infostep.py [-h] [-c FILE] [-C FILE] [--save-template FILE]
+                             [-i INFOFILE] [-o OUTPUT] [-l] [--length LENGTH]
+                             [--mingap MINGAP]
+
+Import citybrains step info
+
+options:
+  -h, --help            show this help message and exit
+  -c FILE, --configuration-file FILE
+                        read configuration from FILE
+  -C FILE, --save-configuration FILE
+                        save configuration to FILE and exit
+  --save-template FILE  save configuration template to FILE and exit
+  -i INFOFILE, --info-file INFOFILE
+                        citybrains step info file to import
+  -o OUTPUT, --output OUTPUT
+                        define the output sumo route filename
+  -l, --lastpos         use departPos 'last' to include more vehicles
+  --length LENGTH       default vehicle length
+  --mingap MINGAP       default vehicle mingap

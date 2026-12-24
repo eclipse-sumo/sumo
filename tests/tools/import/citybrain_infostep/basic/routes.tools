@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06 21:01:11.003573 by Eclipse SUMO citybrain_infostep.py v1_29_0+0074-6ecfa7b9691c
+  options: -i data.txt -o out.rou.xml
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="DEFAULT_VEHTYPE" length="4" minGap="1"/>
+
+    <vehicle id="v0" depart="0" departPos="24.5" departSpeed="11.5" departLane="2">
+        <route edges="10 11 12"/>
+        <param key="ttFF" value="42.0"/>
+    </vehicle>
+    <vehicle id="v1" depart="0" departPos="last" departSpeed="0.0" departLane="0">
+        <route edges="11 12"/>
+        <param key="ttFF" value="18.5"/>
+    </vehicle>
+</routes>

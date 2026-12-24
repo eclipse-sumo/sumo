@@ -3,6 +3,9 @@ visum
 # vissim_parseRoutes.py
 vissim_parseRoutes
 
+# citybrain_infostep.py
+citybrain_infostep
+
 # tools for downloading and importing OSM networks
 OSM
 MATSim

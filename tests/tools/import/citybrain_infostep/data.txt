@@ -1,0 +1,31 @@
+3
+id: v0
+distance: 24.5
+drivable: 1000.0
+road: 10.0
+route: 10.0 11.0 12.0
+speed: 11.5
+start_time: 5
+t_ff: 42.0
+step: 10
+extra: 0
+id: v1
+distance: 0.0
+drivable: 1102.0
+road: 11.0
+route: 11.0 12.0
+speed: 0.0
+start_time: 8
+t_ff: 18.5
+step: 10
+extra: 0
+id: v2
+distance: 15.0
+drivable: 1201.0
+road: 12.0
+route: 12.0
+speed: 8.2
+start_time: 12
+t_ff: 9.0
+step: 10
+extra: 0
