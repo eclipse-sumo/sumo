@@ -1,0 +1,14 @@
+<additional>
+    <tlLogic id="C" type="static" programID="positive" offset="6.25">
+        <phase duration="8" state="GGGggrrrrrGGGggrrrrr"/>
+        <phase duration="2" state="yyyyyrrrrryyyyyrrrrr"/>
+        <phase duration="8" state="rrrrrGGGggrrrrrGGGgg"/>
+        <phase duration="2" state="rrrrryyyyyrrrrryyyyy"/>
+    </tlLogic>
+    <tlLogic id="C" type="static" programID="negative" offset="-6.25">
+        <phase duration="8" state="GGGggrrrrrGGGggrrrrr"/>
+        <phase duration="2" state="yyyyyrrrrryyyyyrrrrr"/>
+        <phase duration="8" state="rrrrrGGGggrrrrrGGGgg"/>
+        <phase duration="2" state="rrrrryyyyyrrrrryyyyy"/>
+    </tlLogic>
+</additional>
