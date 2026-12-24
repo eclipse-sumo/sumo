@@ -19,6 +19,7 @@ import_begin72000_end259200
 mapping
 rail_platform_conflicts
 block_id
+projected_boundary
 
 # handling of coupled trains
 coupling

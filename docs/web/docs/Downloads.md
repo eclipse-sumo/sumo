@@ -251,6 +251,7 @@ listed in the table below.
 
 For the Windows platform you can download the [dependent libraries](https://github.com/DLR-TS/SUMOLibraries/releases).
 Use the latest release if you are developing, if not use the release matching your SUMO version.
+You can also use the script `tools/devel/download_sumolibraries.py` for that.
 If you just want to run SUMO, use the
 binary downloads above which already contain the runtime dependencies.
 
