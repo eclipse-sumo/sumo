@@ -1,0 +1,7 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <variableSpeedSign id="test" lanes="gneE0_0">
+        <step time="6" speed="7.5"/>
+        <step time="8" speed="5"/>
+        <step time="11" speed="8"/>
+    </variableSpeedSign>
+</additional>
