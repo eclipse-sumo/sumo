@@ -57,6 +57,8 @@ Such a *routeDistribution* is used during [dynamic user assignment
 (DUA)](Demand/Dynamic_User_Assignment.md) but can also be loaded
 directly into [sumo](sumo.md).
 
+With **--named-routes**, stops declared on a named input route stay on the corresponding named output route, including after repair. Their arrival and until times remain relative to each departure. Stops declared on a vehicle or flow stay with that demand item.
+
 ## Options
 
 You may use a XML schema definition file for setting up a duarouter
