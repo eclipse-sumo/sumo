@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-04-29 10:36:46 by Eclipse SUMO netconvert Version v1_22_0+1806-33294317c71
+<!-- generated on 2026-12-22T20:27:22.694259+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -27,19 +27,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
         <junctions.limit-turn-speed value="-1.00"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
@@ -53,19 +47,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,-207.06" convBoundary="1386.00,80.38,1691.94,825.41" origBoundary="0.00,207.06,1817.58,1557.25" projParameter="!"/>
 
     <edge id=":27_0" function="internal">
-        <lane id=":27_0_0" index="0" speed="13.89" length="19.02" shape="1580.01,583.90 1575.43,585.50 1571.76,588.13 1569.00,591.80 1567.15,596.51"/>
+        <lane id=":27_0_0" index="0" speed="13.89" length="19.29" shape="1580.01,583.90 1574.96,585.48 1571.40,587.90 1568.93,591.47 1567.15,596.51"/>
     </edge>
     <edge id=":27_1" function="internal">
-        <lane id=":27_1_0" index="0" allow="bus" speed="13.89" length="37.24" shape="1579.38,580.77 1568.16,581.20 1557.41,579.15 1548.48,576.68 1542.74,575.82"/>
+        <lane id=":27_1_0" index="0" allow="bus" speed="13.89" length="37.40" shape="1579.38,580.77 1569.31,581.02 1561.09,578.55 1552.85,575.95 1542.74,575.82"/>
     </edge>
     <edge id=":27_2" function="internal">
-        <lane id=":27_2_0" index="0" speed="13.89" length="14.79" shape="1578.75,577.63 1571.74,577.00 1564.90,573.33"/>
+        <lane id=":27_2_0" index="0" speed="13.89" length="12.03" shape="1578.75,577.63 1569.44,577.94 1566.95,576.86"/>
     </edge>
     <edge id=":27_14" function="internal">
-        <lane id=":27_14_0" index="0" speed="13.89" length="14.24" shape="1564.90,573.33 1564.74,573.24 1559.71,567.56 1558.63,561.19"/>
+        <lane id=":27_14_0" index="0" speed="13.89" length="19.76" shape="1566.95,576.86 1562.48,574.91 1558.63,569.13 1558.63,561.19"/>
     </edge>
     <edge id=":27_3" function="internal">
-        <lane id=":27_3_0" index="0" speed="13.89" length="12.54" shape="1574.24,565.05 1573.53,569.61 1573.94,572.68 1575.46,574.26 1578.09,574.36"/>
+        <lane id=":27_3_0" index="0" speed="13.89" length="12.18" shape="1574.24,565.05 1573.66,569.09 1574.07,572.21 1575.53,574.09 1578.09,574.36"/>
     </edge>
     <edge id=":27_4" function="internal">
         <lane id=":27_4_0" index="0" speed="13.89" length="32.19" shape="1574.24,565.05 1567.15,596.51"/>
@@ -73,26 +67,26 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":27_4_2" index="2" speed="13.89" length="32.19" shape="1568.02,563.51 1560.97,594.87"/>
     </edge>
     <edge id=":27_7" function="internal">
-        <lane id=":27_7_0" index="0" allow="bus" speed="13.89" length="29.27" shape="1568.02,563.51 1565.70,567.43 1560.71,570.79 1553.05,573.58 1542.74,575.82"/>
+        <lane id=":27_7_0" index="0" allow="bus" speed="13.89" length="29.64" shape="1568.02,563.51 1565.07,568.67 1559.55,571.99 1551.94,574.15 1542.74,575.82"/>
     </edge>
     <edge id=":27_8" function="internal">
-        <lane id=":27_8_0" index="0" speed="13.89" length="13.72" shape="1541.13,566.21 1545.61,565.18 1548.99,563.75 1551.26,561.90 1552.42,559.65"/>
+        <lane id=":27_8_0" index="0" speed="13.89" length="13.97" shape="1541.13,566.21 1545.27,565.46 1548.58,564.40 1550.99,562.61 1552.42,559.65"/>
     </edge>
     <edge id=":27_9" function="internal">
-        <lane id=":27_9_0" index="0" speed="13.89" length="36.97" shape="1541.66,569.36 1552.91,569.26 1563.59,571.33 1572.41,573.66 1578.09,574.36"/>
+        <lane id=":27_9_0" index="0" speed="13.89" length="37.19" shape="1541.66,569.36 1551.71,569.52 1559.89,572.08 1568.07,574.54 1578.09,574.36"/>
     </edge>
     <edge id=":27_10" function="internal">
-        <lane id=":27_10_0" index="0" speed="13.89" length="10.96" shape="1542.19,572.52 1550.11,574.46 1552.39,576.10"/>
+        <lane id=":27_10_0" index="0" speed="13.89" length="16.97" shape="1542.19,572.52 1554.23,572.78 1558.59,575.08"/>
     </edge>
     <edge id=":27_15" function="internal">
-        <lane id=":27_15_0" index="0" speed="13.89" length="26.24" shape="1552.39,576.10 1558.82,580.76 1565.45,588.94 1567.15,596.51"/>
+        <lane id=":27_15_0" index="0" speed="13.89" length="25.30" shape="1558.59,575.08 1562.97,577.39 1567.57,585.57 1567.15,596.51"/>
     </edge>
     <edge id=":27_11" function="internal">
         <lane id=":27_11_0" index="0" speed="13.89" length="31.86" shape="1545.01,590.62 1552.42,559.65"/>
         <lane id=":27_11_1" index="1" speed="13.89" length="31.86" shape="1548.11,591.44 1555.53,560.42"/>
     </edge>
     <edge id=":27_13" function="internal">
-        <lane id=":27_13_0" index="0" speed="13.89" length="33.93" shape="1551.20,592.26 1554.16,586.21 1559.62,581.21 1567.60,577.26 1578.09,574.36"/>
+        <lane id=":27_13_0" index="0" speed="13.89" length="34.58" shape="1551.20,592.26 1554.78,584.33 1560.44,579.48 1568.20,576.55 1578.09,574.36"/>
     </edge>
     <edge id=":33_0" function="internal">
         <lane id=":33_0_0" index="0" speed="13.89" length="10.23" shape="1605.23,438.73 1602.47,448.58"/>
@@ -104,13 +98,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":34_0_1" index="1" speed="13.89" length="18.35" shape="1594.19,468.13 1589.77,485.95"/>
     </edge>
     <edge id=":34_2" function="internal">
-        <lane id=":34_2_0" index="0" speed="13.89" length="25.70" shape="1591.09,467.35 1588.70,471.43 1584.12,473.51 1577.34,473.58 1568.38,471.65"/>
+        <lane id=":34_2_0" index="0" speed="13.89" length="26.59" shape="1591.09,467.35 1588.15,472.76 1583.29,474.59 1576.65,473.87 1568.38,471.65"/>
     </edge>
     <edge id=":34_3" function="internal">
-        <lane id=":34_3_0" index="0" speed="13.89" length="9.88" shape="1569.27,468.58 1571.75,468.87 1573.76,468.14 1575.29,466.41 1576.34,463.66"/>
+        <lane id=":34_3_0" index="0" speed="13.89" length="9.94" shape="1569.27,468.58 1571.89,468.89 1573.89,468.14 1575.34,466.38 1576.34,463.66"/>
     </edge>
     <edge id=":34_4" function="internal">
-        <lane id=":34_4_0" index="0" speed="13.89" length="11.77" shape="1571.71,481.65 1572.28,477.87 1571.92,474.94 1570.62,472.87 1568.38,471.65"/>
+        <lane id=":34_4_0" index="0" speed="13.89" length="12.01" shape="1571.71,481.65 1572.40,478.06 1572.28,475.19 1571.05,473.05 1568.38,471.65"/>
     </edge>
     <edge id=":34_5" function="internal">
         <lane id=":34_5_0" index="0" speed="13.89" length="18.54" shape="1571.71,481.65 1576.34,463.66"/>
@@ -198,7 +192,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="27" type="traffic_light" x="1573.69" y="569.00" incLanes="31_0 31_1 31_2 43[1]_0 43[1]_1 43[1]_2 46_0 46_1 46_2 34_0 34_1 34_2" intLanes=":27_0_0 :27_1_0 :27_14_0 :27_3_0 :27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_8_0 :27_9_0 :27_15_0 :27_11_0 :27_11_1 :27_13_0" shape="1580.33,585.47 1577.77,572.79 1575.79,565.43 1550.87,559.27 1540.86,564.63 1543.01,577.39 1543.47,590.21 1568.70,596.93">
         <request index="0"  response="00000001110000" foes="00010001110000" cont="0"/>
         <request index="1"  response="11100011110000" foes="11110011110000" cont="0"/>
-        <request index="2"  response="10001011110000" foes="10001011110000" cont="1"/>
+        <request index="2"  response="10011011110000" foes="10011011110000" cont="1"/>
         <request index="3"  response="00000000000000" foes="10001000000000" cont="0"/>
         <request index="4"  response="00010000000100" foes="10011000000111" cont="0"/>
         <request index="5"  response="00010000000100" foes="10011000000111" cont="0"/>
@@ -206,7 +200,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="7"  response="01110000000100" foes="01111000000110" cont="0"/>
         <request index="8"  response="01100000000000" foes="01100000000000" cont="0"/>
         <request index="9"  response="11100011111000" foes="11100011111100" cont="0"/>
-        <request index="10" response="11100011110011" foes="11100011110011" cont="1"/>
+        <request index="10" response="11100011110011" foes="11100011110111" cont="1"/>
         <request index="11" response="00010000000000" foes="00011110000010" cont="0"/>
         <request index="12" response="00010000000000" foes="00011110000010" cont="0"/>
         <request index="13" response="00010001111100" foes="00011001111110" cont="0"/>
@@ -231,8 +225,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="51" type="dead_end" x="1438.56" y="432.19" incLanes="118_0" intLanes="" shape="1438.56,432.19 1437.67,435.26 1438.56,432.19"/>
     <junction id="73" type="dead_end" x="1386.00" y="600.50" incLanes="115_0" intLanes="" shape="1386.53,603.66 1386.00,600.50"/>
 
-    <junction id=":27_14_0" type="internal" x="1564.90" y="573.33" incLanes=":27_2_0 46_0 46_1" intLanes=":27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_8_0 :27_9_0 :27_11_0 :27_11_1 :27_13_0"/>
-    <junction id=":27_15_0" type="internal" x="1552.39" y="576.10" incLanes=":27_10_0 31_0 31_1" intLanes=":27_0_0 :27_1_0 :27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_11_0 :27_11_1 :27_13_0"/>
+    <junction id=":27_14_0" type="internal" x="1566.95" y="576.86" incLanes=":27_2_0 46_0 46_1" intLanes=":27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_8_0 :27_9_0 :27_11_0 :27_11_1 :27_13_0"/>
+    <junction id=":27_15_0" type="internal" x="1558.59" y="575.08" incLanes=":27_10_0 31_0 31_1" intLanes=":27_0_0 :27_1_0 :27_4_0 :27_4_1 :27_4_2 :27_7_0 :27_11_0 :27_11_1 :27_13_0"/>
 
     <connection from="113" to="118" fromLane="0" toLane="0" via=":34_4_0" tl="210" linkIndex="16" dir="r" state="O"/>
     <connection from="113" to="209" fromLane="0" toLane="0" via=":34_5_0" tl="210" linkIndex="17" dir="s" state="O"/>

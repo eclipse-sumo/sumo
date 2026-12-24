@@ -1,0 +1,12 @@
+<edges>
+    <edge id="1" from="0" to="1" distance="500" curvature="0.5" grade="4">
+        <split pos="20" distance="0" curvature="0" grade="0"/>
+        <split pos="40"/>
+        <split pos="60" distance="-100" curvature="-0.25" grade="-1.5"/>
+        <split pos="80"/>
+    </edge>
+    <edge id="2" from="1" to="0" distance="500" curvature="0.5" grade="4">
+        <split pos="0" distance="1000" curvature="0.125" grade="-2.5"/>
+        <split pos="50"/>
+    </edge>
+</edges>

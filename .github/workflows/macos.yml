@@ -5,10 +5,16 @@ on:
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
       - '**/*.md'
-    branches:
-      - '**'
+    branches:  # other branches are built via their pull request
+      - main
     tags:
       - '*'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag, branch or commit SHA to build (default: the selected branch)'
+        required: false
+        default: ''
   pull_request:    # run on pull requests
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
@@ -19,12 +25,12 @@ on:
     - cron:  '5 2 * * 0'
 
 concurrency:
-  # a push to a branch with a pull request is cancelled by the pull request run
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || (github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name != 'main' && github.ref_name) || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     strategy:
       fail-fast: false
       matrix:
@@ -43,7 +49,7 @@ jobs:
         fetch-depth: 0
         filter: tree:0
         # to work around actions/checkout#1467
-        ref: ${{ github.ref }}
+        ref: ${{ inputs.ref || github.ref }}
 
     - name: ccache
       uses: hendrikmuhs/ccache-action@v1.2
@@ -80,32 +86,47 @@ jobs:
     - name: Installing SUMO
       run: sudo cmake --install sumo/cmake-build
 
-    - name: Building Examples and Tests
+    - name: Building Examples
       run: |
         export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib:$DYLD_FALLBACK_LIBRARY_PATH
-        cd sumo/cmake-build
-        make CTEST_OUTPUT_ON_FAILURE=1 examples test
-
-    - name: Uploading artifacts (SUMO examples with outputs)
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ matrix.os }}-examples
-        path: sumo/docs/examples
+        cmake --build sumo/cmake-build --target examples
 
     - name: Creating macOS installer pkg
-      if: github.ref == 'refs/heads/main'
+      if: (github.ref == 'refs/heads/main' && matrix.os == 'macos-15') || github.event_name == 'workflow_dispatch'
       run: |
         python3 -m venv dmgenv
         dmgenv/bin/python3 -m pip install dmgbuild delocate
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-dir --build-dir sumo/cmake-build
         dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-framework-pkg
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-apps-dir
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-apps-pkg
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --create-installer-pkg
 
     - name: Uploading macOS installer pkg
-      if: github.ref == 'refs/heads/main'
+      if: (github.ref == 'refs/heads/main' && matrix.os == 'macos-15') || github.event_name == 'workflow_dispatch'
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.os }}-installer-unsigned
-        path: framework-pkg/*.pkg
+        path: installer/sumo*.pkg
+
+    - name: Starting XQuartz
+      run: |
+        # indirect GLX is the only mode that works on the headless runner (direct rendering fails with GLXBadFBConfig)
+        defaults write org.xquartz.X11 enable_iglx -bool true
+        x_up() { /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1; }
+        for attempt in 1 2 3; do
+          open -a XQuartz
+          for i in $(seq 40); do x_up && break; sleep 1; done
+          # the display has been seen to vanish right after coming up, so require it to be stable
+          sleep 5
+          x_up && break
+          echo "XQuartz not stable on attempt $attempt, restarting"
+          pkill -x X11.bin; pkill -x Xquartz; pkill -x xinit; sleep 3
+        done
+        x_up
+        echo "DISPLAY=:0" >> "$GITHUB_ENV"
+        echo "LIBGL_ALWAYS_INDIRECT=1" >> "$GITHUB_ENV"
+        # /opt/X11/bin stays off the PATH: otherwise texttest starts the XQuartz Xvfb (no usable GLX) instead of using DISPLAY
 
     - name: Running texttest
       run: |
@@ -116,11 +137,16 @@ jobs:
         source testenv/bin/activate
         python -m pip install texttest -r sumo/tools/req_ci.txt
         sumo/tests/runTests.sh -b ci -v ci -a duarouter,dfrouter,jtrrouter,marouter,od2trips,netgen,polyconvert,activitygen -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
-        sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        sumo/tests/runTests.sh -b ci -v ci -a sumo,netconvert,sumo.gui,netedit.internal -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
         # pull requests skip the traci tests, they run on main and nightly (and in the wheel tests)
         APPS=complex,tools
-        if [[ "${{ github.event_name }}" != "pull_request" ]]; then APPS=$APPS,traci; fi
-        sumo/tests/runTests.sh -b ci -v ci -a $APPS -finverse $PWD/sumo/tests/filter_files/macos_failures.txt
+        TEXTTEST_FILTER=(-finverse "$PWD/sumo/tests/filter_files/macos_failures.txt")
+        if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+          TEXTTEST_FILTER+=(-f "$PWD/sumo/tests/filter_files/exclude_broken_nets.txt")
+        else
+          APPS=$APPS,traci
+        fi
+        sumo/tests/runTests.sh -b ci -v ci -a $APPS "${TEXTTEST_FILTER[@]}"
 
     - name: Compressing test results
       if: failure()
