@@ -27,11 +27,6 @@
 #include <vector>
 
 // ===========================================================================
-// class declarations
-// ===========================================================================
-class OutputDevice;
-
-// ===========================================================================
 // class definitions
 // ===========================================================================
 /**
@@ -117,9 +112,6 @@ public:
      * @param[in] sep The separater between map entries
      */
     void setParametersStr(const std::string& paramsString, const std::string kvsep = "=", const std::string sep = "|");
-
-    /// @brief write Params in the given outputdevice
-    void writeParams(OutputDevice& device) const;
 
     /// @brief check if given string can be parsed to a parameters map "key1=value1|key2=value2|...|keyN=valueN"
     static bool areParametersValid(const std::string& value, bool report = false, const std::string kvsep = "=", const std::string sep = "|");

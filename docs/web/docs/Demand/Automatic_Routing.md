@@ -85,6 +85,10 @@ with the period set by **--device.rerouting.adaptation-interval**.
 !!! note
     speed values in a time interval going back as far as the multiple of **adaptation-interval** and **adaptation-steps** take part in the averaging.
 
+## Turn-specific weights
+
+Set **--weights.separate-turns** to distinguish travel times for different turns from the same approach edge. With internal edges enabled, microscopic and mesoscopic simulations use the measured approach time for each turn and shift a fraction of the estimated delay onto the corresponding internal edge.
+
 ## Investigating edge weights
 
 To understand the evolution of edge weights during the simulation it can

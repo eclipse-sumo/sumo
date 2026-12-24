@@ -64,3 +64,5 @@ set(netbuild_STAT_SRCS
 
 add_library(netbuild STATIC ${netbuild_STAT_SRCS})
 set_property(TARGET netbuild PROPERTY PROJECT_LABEL "z_netbuild")
+target_link_libraries(netbuild PUBLIC utils_sysframe utils_common utils_geom utils_options utils_xml
+                      utils_shapes ${GDAL_LIBRARY})

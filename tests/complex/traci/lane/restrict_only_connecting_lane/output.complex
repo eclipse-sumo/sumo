@@ -1,0 +1,12 @@
+Before restriction car 0 start short end
+Before restriction car 1 start short end
+Before restriction bus 0 start short end
+Before restriction bus 1 start short end
+After restriction car 0 start slow1 slow2 end
+After restriction car 1 start slow1 slow2 end
+After restriction bus 0 start short end
+After restriction bus 1 start short end
+After reopening car 0 start short end
+After reopening car 1 start short end
+After reopening bus 0 start short end
+After reopening bus 1 start short end
