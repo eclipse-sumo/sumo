@@ -10,6 +10,7 @@ DijkstraRouter answered 189 queries and explored 0.01 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 189 queries and explored 1.42 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+Vehicles loaded: 1, written: 1.
 AStarRouter answered 1 queries and explored 102.00 edges on average.
 AStarRouter spent 0.00s answering queries (0.00ms on average).
 Success.
