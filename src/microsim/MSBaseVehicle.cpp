@@ -43,6 +43,7 @@
 #include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/devices/MSDevice_Routing.h>
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
+#include <microsim/output/MSStopOut.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
 #include <microsim/trigger/MSChargingStation.h>
@@ -775,6 +776,9 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
             if (iter->edge == edges.end()) {
                 if (!removeStops) {
                     WRITE_ERRORF(TL("Vehicle '%' could not assign stop '%' after rerouting (%) at time=%."), getID(), iter->getDescription(), info, time2string(SIMSTEP));
+                }
+                if (MSStopOut::active() && !iter->reached) {
+                    MSStopOut::getInstance()->stopSkippedByRerouting(this, *iter);
                 }
                 iter = myStops.erase(iter);
                 continue;
