@@ -79,7 +79,7 @@ void
 GNEChange_Lane::undo() {
     if (myForward) {
         // remove lane from edge (note: myLane can be nullptr)
-        myEdge->removeLane(myLane, false);
+        myEdge->removeLane(myLane, false, !myRecomputeConnections);
         // special case if lane exist
         if (myLane && mySelectedElement) {
             myLane->unselectAttributeCarrier();
