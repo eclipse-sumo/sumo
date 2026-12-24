@@ -44,3 +44,6 @@ fmi
 
 # tests involving sumo-gui
 sumo-gui
+
+# Determine the version for source package builds
+build_version
