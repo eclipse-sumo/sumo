@@ -407,6 +407,7 @@ protected:
     FXCheckButton* myScaleLength = nullptr;
     FXCheckButton* myDrawReversed = nullptr;
     FXCheckButton* myShowParkingInfo = nullptr;
+    FXCheckButton* myHideParkedVehicles = nullptr;
     FXCheckButton* myShowChargingInfo = nullptr;
     /*FXCheckButton* myShowLaneChangePreference = nullptr;*/
 
