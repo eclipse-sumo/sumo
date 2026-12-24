@@ -335,6 +335,10 @@ Processing Options:
                                         which requires emergency braking
   --insertion-checks STR               Override default value for vehicle
                                         attribute insertionChecks
+  --lower-departspeed                  Allow lowering numerical departSpeed
+                                        when it clashes with unavoidable
+                                        conditions (upcoming stops, speed
+                                        limits, minor links)
   --random-depart-offset TIME          Each vehicle receives a random offset to
                                         its depart value drawn uniformly from
                                         [0, TIME]

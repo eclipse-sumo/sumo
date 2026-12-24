@@ -1,1 +1,1 @@
-input_data.xml -o out.rou.xml tools/import/railml/railml_importTimetable.py
+-o out.rou.xml

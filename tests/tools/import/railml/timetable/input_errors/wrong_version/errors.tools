@@ -1,1 +1,1 @@
-Error: 'input_data.xml' uses railML version 3.2. Only railML 2.x is supported.
+Error: 'input.railml' uses railML version 3.2. Only railML 2.x is supported.

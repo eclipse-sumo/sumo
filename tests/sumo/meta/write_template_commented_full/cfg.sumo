@@ -501,6 +501,9 @@
         <!-- Override default value for vehicle attribute insertionChecks -->
         <insertion-checks value="all" type="STR"/>
 
+        <!-- Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links) -->
+        <lower-departspeed value="false" type="BOOL"/>
+
         <!-- Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME] -->
         <random-depart-offset value="0" type="TIME"/>
 

@@ -1466,7 +1466,16 @@ public:
         myRoutingType = routingType;
     }
 
-    /// @brief return whether this edge should be a bidi edge
+    /// @brief Sets explicit curvature in inverse metres.
+    void setCurvature(double curvature) {
+        myCurvature = curvature;
+    }
+
+    double getCurvature() const {
+        return myCurvature;
+    }
+
+    /// @brief Returns the routing type of the edge.
     const std::string& getRoutingType() const {
         return myRoutingType;
     }
@@ -1898,6 +1907,9 @@ private:
 
     /// @brief The routing type of the edge
     std::string myRoutingType;
+
+    /// @brief Explicit curvature (1/m), or zero for geometry-based curvature.
+    double myCurvature = 0;
 
     /// @brief the index of the edge in the list of all edges. Set by NBEdgeCont and requires re-set whenever the list of edges changes
     int myIndex;

@@ -1,2 +1,1 @@
--o trips.trips.xml --date 20261210 input_data.xml
-tools/import/railml/railml_importTimetable.py
+-o trips.trips.xml --date 20261210

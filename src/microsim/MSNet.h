@@ -31,6 +31,7 @@
 #include <vector>
 #include <map>
 #include <mutex>
+#include <atomic>
 #include <string>
 #include <fstream>
 #include <iostream>
@@ -212,13 +213,13 @@ public:
      * @return whether permissions are present
      */
     bool hasPermissions() const {
-        return myHavePermissions;
+        return myHavePermissions.load(std::memory_order_relaxed);
     }
 
 
     /// @brief Labels the network to contain vehicle class permissions
     void setPermissionsFound() {
-        myHavePermissions = true;
+        myHavePermissions.store(true, std::memory_order_relaxed);
     }
 
 
@@ -813,6 +814,15 @@ public:
         return myHasInternalLinks;
     }
 
+    /// @brief Whether any direct connection has an explicit speed limit
+    bool hasCustomLinkSpeeds() const {
+        return myHasCustomLinkSpeeds;
+    }
+
+    void setCustomLinkSpeedsFound() {
+        myHasCustomLinkSpeeds = true;
+    }
+
     /// @brief return whether the network was built with higher junction speeds
     bool hasJunctionHigherSpeeds() const {
         return myJunctionHigherSpeeds;
@@ -1002,7 +1012,7 @@ protected:
 
 
     /// @brief Whether the network contains edges which not all vehicles may pass
-    bool myHavePermissions;
+    std::atomic<bool> myHavePermissions;
 
     /// @brief The vehicle class specific speed restrictions
     std::map<std::string, std::map<SUMOVehicleClass, double> > myRestrictions;
@@ -1016,6 +1026,9 @@ protected:
 
     /// @brief Whether the network contains internal links/lanes/edges
     bool myHasInternalLinks;
+
+    /// @brief Avoid checking occupied connections when none have custom speeds
+    bool myHasCustomLinkSpeeds = false;
 
     /// @brief Whether the network was built with higher speed on junctions
     bool myJunctionHigherSpeeds;
