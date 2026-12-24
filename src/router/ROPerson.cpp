@@ -554,7 +554,7 @@ ROPerson::computeRoute(const RORouterProvider& provider,
 void
 ROPerson::saveAsXML(OutputDevice& os, OutputDevice* const typeos, bool asAlternatives, OptionsCont& options, int cloneIndex) const {
     // write the person's vehicles
-    const bool writeTrip = options.exists("write-trips") && options.getBool("write-trips");
+    const bool writeTrip = options.exists("write-persontrips") && options.getBool("write-persontrips");
     const bool writeFlow = options.exists("keep-flows") && options.getBool("keep-flows") && isPartOfFlow();
     if (!writeTrip) {
         for (const PlanItem* const it : myPlan) {

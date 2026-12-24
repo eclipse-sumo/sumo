@@ -50,6 +50,7 @@
         <write-trips value="false" type="BOOL" help="Write trips instead of vehicles (for validating trip input)"/>
         <write-trips.geo value="false" type="BOOL" help="Write trips with geo-coordinates"/>
         <write-trips.junctions value="false" type="BOOL" help="Write trips with fromJunction and toJunction"/>
+        <write-persontrips value="false" type="BOOL" help="Write personTrip stages instead of walks and rides (defaults to write-trips)"/>
         <write-costs value="false" type="BOOL" help="Include the cost attribute in route output"/>
         <exit-times value="false" type="BOOL" help="Write exit times (weights) for each edge"/>
         <route-length value="false" type="BOOL" help="Include total route length in the output"/>
