@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+
+
+<netstats>
+   <interval begin="0.25" end="30.50">
+      <edge id="A" entered="13.0" speed="25.0" density="5.0"/>
+   </interval>
+   <interval begin="30.50" end="60.75">
+      <edge id="A" entered="15.0" speed="35.0" density="7.0"/>
+   </interval>
+</netstats>

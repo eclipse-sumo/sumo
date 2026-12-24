@@ -49,6 +49,7 @@ aggregateBatteryOutput
 vehrouteCountValidation
 fcdDiff
 edgeDataDiff
+netdumpmean
 
 # tools for comparing instant detector data files
 instantOutDiff
