@@ -604,6 +604,8 @@ TraCIServer::openSocket(const std::map<int, CmdExecutor>& execs) {
         // maybe net was deleted and built again
         MSNet::getInstance()->addVehicleStateListener(myInstance);
         MSNet::getInstance()->addTransportableStateListener(myInstance);
+        myInstance->resetTargetTimes(string2time(OptionsCont::getOptions().getString("begin")));
+        myInstance->mySubscriptionCache.reset();
         myInstance->mySubscriptionCache.writeInt(0);
     }
 }
@@ -780,7 +782,7 @@ TraCIServer::nextTargetTime() const {
 
 // send out subscription results to clients which will act in this step (i.e. with client target time <= myTargetTime)
 void
-TraCIServer::sendOutputToAll() const {
+TraCIServer::sendOutputToAll() {
 #ifdef DEBUG_MULTI_CLIENTS
     std::cout << "\n    Sending subscription results to clients:\n";
 #endif
@@ -789,6 +791,7 @@ TraCIServer::sendOutputToAll() const {
         if (i->second->targetTime <= MSNet::getInstance()->getCurrentTimeStep()) {
             // this client will become active before the next SUMO step. Provide subscription results.
             i->second->socket->sendExact(myOutputStorage);
+            i->second->waitingForStep = false;
 #ifdef DEBUG_MULTI_CLIENTS
             std::cout << i->second->socket << "\n";
 #endif
@@ -1067,14 +1070,20 @@ TraCIServer::processGet(const int commandID, tcpip::Storage& inputStorage, tcpip
 
 
 void
+TraCIServer::resetTargetTimes(SUMOTime targetTime) {
+    for (auto& s : mySockets) {
+        s.second->targetTime = s.second->waitingForStep ? targetTime + DELTA_T : targetTime;
+        s.second->executeMove = false;
+    }
+    myTargetTime = mySockets.empty() ? targetTime : nextTargetTime();
+}
+
+
+void
 TraCIServer::cleanup() {
     mySubscriptions.clear();
     myLastContextSubscription = nullptr;
-    myTargetTime = string2time(OptionsCont::getOptions().getString("begin"));
-    for (myCurrentSocket = mySockets.begin(); myCurrentSocket != mySockets.end(); ++myCurrentSocket) {
-        myCurrentSocket->second->targetTime = myTargetTime;
-        myCurrentSocket->second->executeMove = false;
-    }
+    resetTargetTimes(string2time(OptionsCont::getOptions().getString("begin")));
     myOutputStorage.reset();
     myInputStorage.reset();
     mySubscriptionCache.reset();
@@ -1083,6 +1092,14 @@ TraCIServer::cleanup() {
     }
     for (auto& i : myTransportableStateChanges) {
         i.second.clear();
+    }
+    for (auto& s : mySockets) {
+        for (auto& stateChange : s.second->vehicleStateChanges) {
+            stateChange.second.clear();
+        }
+        for (auto& stateChange : s.second->transportableStateChanges) {
+            stateChange.second.clear();
+        }
     }
     myCurrentSocket = mySockets.begin();
 }
@@ -1152,8 +1169,7 @@ TraCIServer::dispatchCommand() {
                     myLoadArgs = args;
                     success = true;
                     writeStatusCmd(libsumo::CMD_LOAD, libsumo::RTYPE_OK, "");
-                    // XXX: This only cares for the client that issued the load command.
-                    // Multiclient-load functionality is still to be implemented. Refs #3146.
+                    // Clients already waiting for CMD_SIMSTEP keep waitingForStep set and receive their response after the first reloaded step.
                     myCurrentSocket->second->socket->sendExact(myOutputStorage);
                     myCurrentSocket = mySockets.end();
                     myOutputStorage.reset();
@@ -1184,6 +1200,8 @@ TraCIServer::dispatchCommand() {
                     // This is not the last TraCI simstep in the current SUMO simstep -> send single simstep response.
                     // @note: In the other case the simstep results are sent to all after the SUMO step was performed, see entry point for processCommands()
                     sendSingleSimStepResponse();
+                } else {
+                    myCurrentSocket->second->waitingForStep = true;
                 }
                 // Clear vehicleStateChanges and transportableStateChanges for this client
                 // -> For subsequent TraCI stepping
@@ -1932,10 +1950,8 @@ TraCIServer::writeResponseWithLength(tcpip::Storage& outputStorage, tcpip::Stora
 
 void
 TraCIServer::stateLoaded(SUMOTime targetTime) {
-    myTargetTime = targetTime;
+    resetTargetTimes(targetTime);
     for (auto& s : mySockets) {
-        s.second->targetTime = targetTime;
-        s.second->executeMove = false;
         for (auto& stateChange : s.second->vehicleStateChanges) {
             stateChange.second.clear();
         }
@@ -1946,6 +1962,7 @@ TraCIServer::stateLoaded(SUMOTime targetTime) {
     mySubscriptions.clear();
     myLastContextSubscription = nullptr;
     mySubscriptionCache.reset();
+    mySubscriptionCache.writeInt(0);
 }
 
 

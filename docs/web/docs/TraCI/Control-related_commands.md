@@ -100,8 +100,8 @@ shut down sumo.
 
 Tells TraCI to reload the simulation with the given options.
 
-!!! caution
-    Loading does not work when using multiple clients, currently.
+!!! note
+    In multi-client scenarios, all subscriptions are cleared on reload. Clients that have already called `simulationStep` receive their step response after the first step of the reloaded simulation.
 
 ## Command 0x03: SetOrder
 
