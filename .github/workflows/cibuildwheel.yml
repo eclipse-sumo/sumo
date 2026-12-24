@@ -177,6 +177,8 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: cibw-wheels-${{ matrix.os }}-${{ matrix.manylinux }}
+          # Wheel files are already compressed ZIP archives.
+          compression-level: 0
           path: ./wheelhouse/*.whl
           # to download the unrepaired wheels, use the "dist" path
 
