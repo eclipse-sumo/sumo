@@ -579,7 +579,7 @@ MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector
             }
         }
     }
-    for (const std::set<const MSDriveWay*>& dlFoes : myDeadlocks) {
+    for (const std::set<const MSDriveWay*, ComparatorNumericalIdLess>& dlFoes : myDeadlocks) {
         bool allOccupied = true;
         for (const MSDriveWay* dlFoe : dlFoes) {
             if (dlFoe->myTrains.empty()) {
@@ -620,12 +620,9 @@ MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector
                 }
                 start += 1;
             }
-            if (!foundFoe) {
-                for (const MSDriveWay* dlFoe : dlFoes) {
-                    const MSRailSignal* rs2 = myOrigin != nullptr ? dynamic_cast<const MSRailSignal*>(myOrigin->getTLLogic()) : nullptr;
-                    MSRailSignalControl::getInstance().addWaitRelation(ego, rs2, *dlFoe->myTrains.begin(), nullptr);
-                    break;
-                }
+            if (!foundFoe && !dlFoes.empty()) {
+                const MSRailSignal* rs2 = myOrigin != nullptr ? dynamic_cast<const MSRailSignal*>(myOrigin->getTLLogic()) : nullptr;
+                MSRailSignalControl::getInstance().addWaitRelation(ego, rs2, *(*dlFoes.begin())->myTrains.begin(), nullptr);
             }
             return true;
         }
@@ -2453,7 +2450,7 @@ MSDriveWay::addConflictLink(const MSLink* link) {
 
 void
 MSDriveWay::addDWDeadlock(const std::vector<const MSDriveWay*>& deadlockFoes) {
-    std::set<const MSDriveWay*> filtered;
+    std::set<const MSDriveWay*, ComparatorNumericalIdLess> filtered;
     // we do not need to keep any of our own foes. If any of them were occupied then
     // foeDriveWayOccupied would return True without considering myDeadlocks
     for (const MSDriveWay* foe : deadlockFoes) {

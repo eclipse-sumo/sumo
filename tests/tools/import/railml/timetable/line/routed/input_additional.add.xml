@@ -1,0 +1,6 @@
+<additional>
+    <trainStop id="a" lane="beg_0" startPos="0" endPos="200"/>
+    <trainStop id="b" lane="beg_0" startPos="70" endPos="270"/>
+    <trainStop id="c" lane="beg_0" startPos="150" endPos="350"/>
+    <trainStop id="d" lane="beg_0" startPos="250" endPos="450"/>
+</additional>
