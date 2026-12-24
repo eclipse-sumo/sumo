@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-25T13:47:53.145596+01:00 by Eclipse SUMO sumo v1_27_1+0781-c8a0d7d4fb6
+<!-- generated on 2026-12-24T21:08:25.855392+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -1938,27 +1938,23 @@
         <route edges="gneE0 gneE4 gneE5 gneE3"/>
     </vehicle>
 
-    <vehicle id="veh601" type="default" depart="2193.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2297.00">
+    <vehicle id="veh601" type="default" depart="2193.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2299.00">
         <route edges="gneE0 gneE4 gneE5 gneE3"/>
     </vehicle>
 
-    <vehicle id="veh602" type="default" depart="2196.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2301.00">
+    <vehicle id="veh602" type="default" depart="2196.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2305.00">
         <route edges="gneE0 gneE4 gneE5 gneE3"/>
     </vehicle>
 
-    <vehicle id="veh603" type="default" depart="2200.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2305.00">
+    <vehicle id="veh603" type="default" depart="2200.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2309.00">
         <route edges="gneE0 gneE4 gneE5 gneE3"/>
     </vehicle>
 
-    <vehicle id="veh604" type="default" depart="2203.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2310.00">
-        <route edges="gneE0 gneE4 gneE5 gneE3"/>
-    </vehicle>
-
-    <vehicle id="veh74" type="default" depart="222.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2315.00">
+    <vehicle id="veh74" type="default" depart="222.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2312.00">
         <route edges="gneE0 gneE1 gneE2 gneE3"/>
     </vehicle>
 
-    <vehicle id="veh75" type="default" depart="225.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2320.00">
+    <vehicle id="veh75" type="default" depart="225.00" departPos="1.00" arrivalPos="80.00" arrivalSpeed="0.00" arrival="2315.00">
         <route edges="gneE0 gneE1 gneE2 gneE3"/>
     </vehicle>
 
