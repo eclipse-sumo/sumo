@@ -91,16 +91,20 @@ if (SWIG_FOUND)
                 target_link_libraries(libtracijni libtracistatic ${libtcpip})
             endif()
             if (MVN_EXECUTABLE)
-                ADD_CUSTOM_COMMAND(TARGET libtracijni POST_BUILD
+                add_custom_target(libtraci-jar
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/traci/rebuildConstants.py -o java/Constants.java -j org.eclipse.sumo.libtraci.Constants
                     COMMAND ${CMAKE_COMMAND} -E ${remove_command} src/main/java/org/eclipse/sumo/libtraci
                     COMMAND ${CMAKE_COMMAND} -E make_directory src/main/java/org/eclipse/sumo/libtraci
                     COMMAND ${CMAKE_COMMAND} -E copy_directory java src/main/java/org/eclipse/sumo/libtraci
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/build_config/pom.py libtraci $<TARGET_FILE_DIR:libtracijni>
-                    COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
+                    COMMAND ${CMAKE_COMMAND} "-DMAVEN_LOCK_FILE=${CMAKE_BINARY_DIR}/maven-packaging.lock" "-DMAVEN_JAVA_HOME=${JAVA_HOME}"
+                        -P "${CMAKE_SOURCE_DIR}/build_config/cmake_modules/RunMaven.cmake" --
+                        ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
+                    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+                    VERBATIM
                 )
-                # this dependency avoids concurrent maven access to the repo
-                add_dependencies(libtracijni libsumojni)
+                add_dependencies(libtraci-jar libtracijni)
+                set_target_properties(libtraci-jar PROPERTIES EXCLUDE_FROM_DEFAULT_BUILD TRUE FOLDER "java")
             else()
                 message(WARNING "Could not build libtraci jar, maven was not found.")
             endif()

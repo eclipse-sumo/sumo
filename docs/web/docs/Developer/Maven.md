@@ -6,6 +6,16 @@ The Eclipse SUMO project provides the jar files for `libsumo` and `libtraci` in 
 The Nexus instance is available [here](https://repo.eclipse.org). They can be used in `maven` builds.
 More information on the repository hosted by the Eclipse Foundation can be found [here](https://wiki.eclipse.org/Services/Nexus).
 
+## Building Java Bindings
+
+The default CMake build compiles the native JNI libraries when CMake finds SWIG and the Java development tools. Packaging the Java archives requires Maven and an explicit target build:
+
+```sh
+cmake --build build --target libsumo-jar libtraci-jar
+```
+
+The explicit targets run Maven even when the JNI libraries are up to date. This recreates missing archives and incorporates changes to the packaging scripts.
+
 ## Pulling Artifacts
 
 You can decide, if you want to use *release* or *snapshot* builds of `libsumo` or `libtraci`.
