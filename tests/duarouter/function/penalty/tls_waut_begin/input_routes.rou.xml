@@ -1,0 +1,4 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="t_0" depart="100.00" from="left0A0" to="B0right0"/>
+    <trip id="t_1" depart="100.00" from="left0A0" to="A0left0"/>
+</routes>

@@ -26,6 +26,7 @@
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/router/SUMOAbstractRouter.h>
 #include <utils/common/SUMOVehicleClass.h>
+#include <utils/common/TLSPenalty.h>
 #include <utils/common/UtilExceptions.h>
 
 
@@ -54,7 +55,7 @@ public:
      * @param[in] net The network instance to fill
      * @param[in] eb The abstract edge builder to use
      */
-    RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ignoreInternal, const double minorPenalty, double tlsPenalty, double turnaroundPenalty);
+    RONetHandler(RONet& net, ROAbstractEdgeBuilder& eb, const bool ignoreInternal, const double minorPenalty, double tlsPenalty, double turnaroundPenalty, double tlsFixedPenalty = 0, SUMOTime begin = 0);
 
 
     /// @brief Destructor
@@ -64,6 +65,9 @@ public:
     const std::map<ROEdge*, std::string>& getBidiMap() const {
         return myBidiEdges;
     }
+
+    /// @brief compute and assign green-split penalties for TLS-controlled edges after loading network and additionals
+    void applyTLSPenalties();
 
 protected:
     /// @name inherited from GenericSAXHandler
@@ -135,6 +139,21 @@ protected:
      * @param[in] attrs The attributes (of the "connection"-element) to parse
      */
     void parseConnection(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parses a traffic light program header
+    void parseTLLogic(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parses a traffic light phase definition
+    void parsePhase(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parses a WAUT header
+    void parseWAUT(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parses a WAUT switch entry
+    void parseWAUTSwitch(const SUMOSAXAttributes& attrs);
+
+    /// @brief Parses a WAUT junction binding
+    void parseWAUTJunction(const SUMOSAXAttributes& attrs);
 
 
     /** @begin Parses a stopping place
@@ -210,13 +229,48 @@ protected:
     /// @brief temporary data for checking node initialisation after network parsing is finished
     std::set<std::string> myUnseenNodeIDs;
 
+    struct TLProgram {
+        TrafficLightType type = TrafficLightType::STATIC;
+        std::vector<TLSPenaltyPhase> phases;
+    };
+
+    struct WAUTDef {
+        SUMOTime refTime = 0;
+        SUMOTime period = 0;
+        std::string startProg;
+        std::vector<std::pair<SUMOTime, std::string> > switches;
+    };
+
+    struct CrossingLinkInfo {
+        ROEdge* edge;
+        std::string tlID;
+        int linkIndex;
+        bool haveOffPriority;
+    };
+
     /// @brief time penalty for passing a minor link
     const double myMinorPenalty;
     const double myTLSPenalty;
+    const double myTLSFixedPenalty;
     const double myTurnaroundPenalty;
+    const SUMOTime myBegin;
 
     /// @brief temporary storage for bidi attributes (to be resolved after loading all edges)
     std::map<ROEdge*, std::string> myBidiEdges;
+
+    /// @brief traffic light program and WAUT state for green-split TLS penalties
+    bool myParsingTLLogic;
+    std::string myCurrentTLID;
+    std::string myCurrentProgramID;
+    TrafficLightType myCurrentTLType;
+    std::vector<TLSPenaltyPhase> myCurrentPhases;
+    std::map<std::string, std::map<std::string, TLProgram> > myTLPrograms;
+    std::map<std::string, std::string> myActiveTLProgram;
+    std::string myCurrentWAUTID;
+    std::map<std::string, WAUTDef> myWAUTs;
+    std::vector<std::pair<std::string, std::string> > myWAUTJunctions;
+    std::map<ROEdge*, std::vector<std::pair<std::string, int> > > myTLViaLinks;
+    std::vector<CrossingLinkInfo> myCrossingLinks;
 
     std::string myRerouterID;
     SUMOTime myIntervalBegin;

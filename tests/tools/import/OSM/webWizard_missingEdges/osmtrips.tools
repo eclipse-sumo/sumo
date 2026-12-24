@@ -15,7 +15,7 @@
     <seed value="44"/>
     <end value="900.0"/>
     <insertion-density value="4.0"/>
-    <duarouter-weights.tls-penalty value="20"/>
+    <duarouter-weights.tls-penalty.fixed value="20"/>
 </configuration>
 -->
 

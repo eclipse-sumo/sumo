@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-25T07:05:17.172039+01:00 by Eclipse SUMO marouter v1_28_0+0202-00ab3302464d
+<!-- generated on 2026-12-14T22:09:18.914178+00:00 by Eclipse SUMO marouter v1_29_0+0375-7ac04d8c1429
 -->
 
 <marouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/marouterConfiguration.xsd">
@@ -168,8 +168,11 @@
         <!-- Apply the given time penalty when computing routing costs for minor-link internal lanes -->
         <weights.minor-penalty value="1.5" type="FLOAT"/>
 
-        <!-- Apply the given time penalty when computing routing costs across a traffic light -->
+        <!-- Apply scaled travel time penalties based on green split when computing minimum routing costs for internal lanes at traffic lights -->
         <weights.tls-penalty value="0" type="FLOAT"/>
+
+        <!-- Apply the given fixed time penalty when computing routing costs across a traffic light -->
+        <weights.tls-penalty.fixed value="0" type="FLOAT"/>
 
         <!-- Apply the given time penalty when computing routing costs for turnaround internal lanes -->
         <weights.turnaround-penalty value="5" type="FLOAT"/>

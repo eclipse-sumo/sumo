@@ -203,7 +203,10 @@ ROFrame::fillOptions(OptionsCont& oc, const bool isDUA, const bool isMA) {
     oc.addDescription("weights.minor-penalty", "Processing", TL("Apply the given time penalty when computing routing costs for minor-link internal lanes"));
 
     oc.doRegister("weights.tls-penalty", new Option_Float(0));
-    oc.addDescription("weights.tls-penalty", "Processing", TL("Apply the given time penalty when computing routing costs across a traffic light"));
+    oc.addDescription("weights.tls-penalty", "Processing", TL("Apply scaled travel time penalties based on green split when computing minimum routing costs for internal lanes at traffic lights"));
+
+    oc.doRegister("weights.tls-penalty.fixed", new Option_Float(0));
+    oc.addDescription("weights.tls-penalty.fixed", "Processing", TL("Apply the given fixed time penalty when computing routing costs across a traffic light"));
 
     oc.doRegister("weights.turnaround-penalty", new Option_Float(5.0));
     oc.addDescription("weights.turnaround-penalty", "Processing", TL("Apply the given time penalty when computing routing costs for turnaround internal lanes"));

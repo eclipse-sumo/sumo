@@ -384,7 +384,7 @@ class Builder(object):
                         addFiles.append(self.files["ptroutes"])
                     options += ["--additional-files", ",".join(addFiles)]
                     options += ["--persontrip.walk-opposite-factor", "0.8"]
-                    options += ["--duarouter-weights.tls-penalty", "20"]
+                    options += ["--duarouter-weights.tls-penalty.fixed", "20"]
 
                 options += ["--seed", str(seed)]
                 seed += 1
