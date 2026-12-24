@@ -169,6 +169,9 @@ public:
         /// @brief This lane's offset to the intersection begin
         double endOffset;
 
+        /// @brief Optional stop line position (e.g. from OpenDRIVE) used to compute endOffset after intersection cutting
+        Position stopLinePos = Position::INVALID;
+
         /// @brief stopOffsets.second - The stop offset for vehicles stopping at the lane's end.
         ///        Applies if vClass is in in stopOffset.first bitset
         StopOffset laneStopOffset;
@@ -1400,6 +1403,9 @@ public:
 
     /// @brief set lane specific end-offset (negative lane implies set for all lanes)
     void setEndOffset(int lane, double offset);
+
+    /// @brief set lane specific stop line position (negative lane implies set for all lanes)
+    void setStopLinePosition(int lane, const Position& pos);
 
     /// @brief set lane specific speed (negative lane implies set for all lanes)
     void setSpeed(int lane, double speed);

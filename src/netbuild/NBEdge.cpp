@@ -352,6 +352,7 @@ NBEdge::NBEdge(const std::string& id, NBNode* from, NBNode* to, const NBEdge* tp
         myLanes[i].updateParameters(tpl->myLanes[tplIndex].getParametersMap());
         if (to == tpl->myTo) {
             setEndOffset(i, tpl->myLanes[tplIndex].endOffset);
+            myLanes[i].stopLinePos = tpl->myLanes[tplIndex].stopLinePos;
             setEdgeStopOffset(i, tpl->myLanes[tplIndex].laneStopOffset);
         }
     }
@@ -562,6 +563,9 @@ NBEdge::reshiftPosition(double xoff, double yoff) {
     myGeom.add(xoff, yoff, 0);
     for (Lane& lane : myLanes) {
         lane.customShape.add(xoff, yoff, 0);
+        if (lane.stopLinePos != Position::INVALID) {
+            lane.stopLinePos.add(xoff, yoff);
+        }
     }
     computeLaneShapes(); // old shapes are dubious if computed with large coordinates
     for (std::vector<Connection>::iterator i = myConnections.begin(); i != myConnections.end(); ++i) {
@@ -604,6 +608,9 @@ NBEdge::mirrorX() {
     for (int i = 0; i < (int)myLanes.size(); i++) {
         myLanes[i].shape.mirrorX();
         myLanes[i].customShape.mirrorX();
+        if (myLanes[i].stopLinePos != Position::INVALID) {
+            myLanes[i].stopLinePos.sety(-myLanes[i].stopLinePos.y());
+        }
     }
     for (Connection& c : myConnections) {
         c.shape.mirrorX();
@@ -962,8 +969,23 @@ NBEdge::computeEdgeShape(double smoothElevationThreshold) {
             computeLaneShapes();
         }
     }
+    bool updatedEndOffset = false;
     for (int i = 0; i < (int)myLanes.size(); i++) {
         myLanes[i].shape = cutAtIntersection(myLanes[i].shape);
+        if (myLanes[i].stopLinePos != Position::INVALID) {
+            const double len2D = myLanes[i].shape.length2D();
+            const double offset2D = myLanes[i].shape.nearest_offset_to_point2D(myLanes[i].stopLinePos, false);
+            if (offset2D > POSITION_EPS && offset2D < len2D - NUMERICAL_EPS) {
+                const double remaining = myLanes[i].shape.getSubpart2D(offset2D, len2D).length();
+                myLanes[i].endOffset = remaining > NUMERICAL_EPS ? remaining : UNSPECIFIED_OFFSET;
+            } else {
+                myLanes[i].endOffset = UNSPECIFIED_OFFSET;
+            }
+            updatedEndOffset = true;
+        }
+    }
+    if (updatedEndOffset) {
+        myEndOffset = !hasLaneSpecificEndOffset() ? myLanes[0].endOffset : UNSPECIFIED_OFFSET;
     }
     // recompute edge's length as the average of lane lengths
     double avgLength = 0;
@@ -4148,6 +4170,7 @@ NBEdge::append(NBEdge* e) {
         }
         myLanes[i].connectionsDone = e->myLanes[i].connectionsDone;
         myLanes[i].turnSigns = e->myLanes[i].turnSigns;
+        myLanes[i].stopLinePos = e->myLanes[i].stopLinePos;
     }
     if (e->getLength() > myLength) {
         // possibly some lane attributes differ (when using option geometry.remove.min-length)
@@ -4243,6 +4266,7 @@ NBEdge::addLane(int index, bool recomputeShape, bool recomputeConnections, bool 
         myLanes[index].permissions = myLanes[templateIndex].permissions;
         myLanes[index].preferred = myLanes[templateIndex].preferred;
         myLanes[index].endOffset = myLanes[templateIndex].endOffset;
+        myLanes[index].stopLinePos = myLanes[templateIndex].stopLinePos;
         myLanes[index].width = myLanes[templateIndex].width;
         myLanes[index].updateParameters(myLanes[templateIndex].getParametersMap());
     }
@@ -4461,6 +4485,19 @@ NBEdge::setEndOffset(int lane, double offset) {
     }
     assert(lane < (int)myLanes.size());
     myLanes[lane].endOffset = offset;
+}
+
+
+void
+NBEdge::setStopLinePosition(int lane, const Position& pos) {
+    if (lane < 0) {
+        for (int i = 0; i < (int)myLanes.size(); i++) {
+            myLanes[i].stopLinePos = pos;
+        }
+        return;
+    }
+    assert(lane < (int)myLanes.size());
+    myLanes[lane].stopLinePos = pos;
 }
 
 
