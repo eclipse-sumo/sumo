@@ -1,0 +1,18 @@
+add None
+getSpeed FatalTraCIError Received answer 180,64,0 for command 164,64,0.
+setSpeed int value None
+setSpeed str value None
+setParameter None
+getParameter FatalTraCIError Received answer 180,126,0 for command 164,126,0.
+getParameterWithKey FatalTraCIError Received answer 180,62,0 for command 164,62,0.
+subscribe FatalTraCIError Received answer e4,0 for subscription command d4,0.
+subscribeContext FatalTraCIError Received answer 94,0 for context subscription command 84,0.
+simulationStep str value None
+getSubscriptionResults {}
+getContextSubscriptionResults {}
+unsubscribe None
+unsubscribeContext None
+after unsubscribe {}
+after unsubscribeContext {}
+subscribeParameterWithKey FatalTraCIError Received answer e4,0 for subscription command d4,0.
+parameter subscription {62: ('foo', '42')}
