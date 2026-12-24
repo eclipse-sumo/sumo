@@ -11,6 +11,7 @@ changeLane
 
 # same tests as in changeLane suite but with sublane model
 changeLane_subLane
+changeLane_subLane_withoutInternal
 
 # various tests for changeSublane (using sublane model)
 changeSublane
