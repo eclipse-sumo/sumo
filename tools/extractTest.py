@@ -134,6 +134,8 @@ from os.path import abspath, dirname, join
 THIS_DIR = abspath(dirname(__file__))
 SUMO_HOME = os.environ.get("SUMO_HOME", dirname(dirname(THIS_DIR)))
 os.environ["SUMO_HOME"] = SUMO_HOME
+sys.path.append(join(SUMO_HOME, "tools"))
+from sumolib import checkBinary
 
 if sys.platform == "win32":
     # this prevents popup windows which let the tests hang instead of failing
@@ -272,7 +274,7 @@ calls = [
                                     shutil.copy2(toCopy, testPath)
             if options.python_script:
                 if app == "netgen":
-                    call = ['join(SUMO_HOME, "bin", "netgenerate")'] + ['"%s"' % a for a in appOptions]
+                    call = ['checkBinary("netgenerate")'] + ['"%s"' % a for a in appOptions]
                 elif app == "tools":
                     call = ['sys.executable'] + ['"%s"' % a for a in appOptions]
                     call[1] = 'join(SUMO_HOME, "%s")' % appOptions[0]
@@ -287,7 +289,7 @@ calls = [
                         else:
                             call.append('"%s"' % a)
                 else:
-                    call = ['join(SUMO_HOME, "bin", "%s")' % app] + ['"%s"' % a for a in appOptions]
+                    call = ['checkBinary("%s")' % app] + ['"%s"' % a for a in appOptions]
                 prefix = os.path.commonprefix((testPath, os.path.abspath(pyBatch.name)))
                 up = os.path.abspath(pyBatch.name)[len(prefix):].count(os.sep) * "../"
                 pyBatch.write('    (r"%s", [%s], r"%s%s"),\n' %
