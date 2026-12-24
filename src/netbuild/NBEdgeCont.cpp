@@ -646,7 +646,8 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
                     const std::string& secondEdgeName,
                     int noLanesFirstEdge, int noLanesSecondEdge,
                     const double speed, const double friction,
-                    const int changedLeft) {
+                    const int changedLeft,
+                    const double geometryOffset) {
     if (firstEdgeName != edge->getID() && myEdges.count(firstEdgeName) != 0) {
         WRITE_ERRORF(TL("Could not insert edge '%' before split of edge '%'."), firstEdgeName, edge->getID());
         return false;
@@ -661,7 +662,9 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
 
     // build the new edges' geometries
     double geomPos = pos;
-    if (edge->hasLoadedLength()) {
+    if (geometryOffset >= 0) {
+        geomPos = geometryOffset;
+    } else if (edge->hasLoadedLength()) {
         geomPos = edge->getGeometry().nearest_offset_to_point2D(node->getPosition());
         if (geomPos <= 0) {
             geomPos = pos * edge->getGeometry().length() / edge->getLoadedLength();
@@ -678,6 +681,19 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     NBEdge* two = new NBEdge(secondEdgeName, node, edge->myTo, edge, geoms.second, noLanesSecondEdge);
     one->setRoutingType(edge->getRoutingType());
     two->setRoutingType(edge->getRoutingType());
+    if (geometryOffset >= 0) {
+        const double fraction = geometryOffset / edge->getGeometry().length();
+        const int sharedLanes = std::min({edge->getNumLanes(), noLanesFirstEdge, noLanesSecondEdge});
+        for (int i = 0; i < sharedLanes; ++i) {
+            const PositionVector& shape = edge->getLaneStruct(i).customShape;
+            const double length = shape.length();
+            if (shape.size() > 1 && length > 0) {
+                const auto laneParts = shape.splitAt(fraction * length);
+                one->setLaneShape(i, laneParts.first);
+                two->setLaneShape(i, laneParts.second);
+            }
+        }
+    }
     if (OptionsCont::getOptions().getBool("output.original-names")) {
         const std::string origID = edge->getLaneStruct(0).getParameter(SUMO_PARAM_ORIGID, edge->getID());
         if (firstEdgeName != origID) {
@@ -2249,10 +2265,57 @@ NBEdgeCont::checkConsistency(const NBNodeCont& nc) {
 
 
 void
-NBEdgeCont::fixSplitCustomLength() {
+NBEdgeCont::fixSplitCustomLength(const std::vector<EdgeVector>& automaticSplits) {
+    struct SplitBoundary {
+        std::vector<std::pair<NBEdge*, NBEdge*> > continuations;
+        std::vector<NBEdge::Connection*> internalLanes;
+        double lengthSum = 0;
+    };
+    std::set<const NBEdge*> automaticParts;
+    std::map<const NBNode*, SplitBoundary> boundaries;
+    for (const EdgeVector& parts : automaticSplits) {
+        automaticParts.insert(parts.begin(), parts.end());
+        for (size_t i = 1; i < parts.size(); ++i) {
+            NBEdge* from = parts[i - 1];
+            NBEdge* to = parts[i];
+            double maxLength = 0;
+            SplitBoundary& boundary = boundaries[from->getToNode()];
+            for (NBEdge::Connection& c : from->getConnections()) {
+                if (c.toEdge == to) {
+                    assert(!c.haveVia);
+                    boundary.internalLanes.push_back(&c);
+                    maxLength = MAX2(maxLength, c.length);
+                }
+            }
+            if (maxLength > 0) {
+                boundary.continuations.emplace_back(from, to);
+                boundary.lengthSum += maxLength;
+            }
+        }
+    }
+    std::map<NBEdge*, double> deductions;
+    for (const auto& item : boundaries) {
+        const SplitBoundary& boundary = item.second;
+        if (boundary.continuations.empty()) {
+            continue;
+        }
+        // Opposite continuations must share the same distance at the new junction.
+        // Account for that distance only at this boundary, half on either side.
+        const double length = boundary.lengthSum / static_cast<double>(boundary.continuations.size());
+        for (NBEdge::Connection* c : boundary.internalLanes) {
+            c->length = length;
+        }
+        for (const auto& [from, to] : boundary.continuations) {
+            deductions[from] += length / 2;
+            deductions[to] += length / 2;
+        }
+    }
+    for (const auto& [edge, deduction] : deductions) {
+        edge->setLoadedLength(MAX2(POSITION_EPS, edge->getLoadedLength() - deduction));
+    }
     for (auto item : myEdges) {
         NBEdge* e = item.second;
-        if (e->hasLoadedLength() && myWasSplit.count(e) != 0) {
+        if (e->hasLoadedLength() && myWasSplit.count(e) != 0 && automaticParts.count(e) == 0) {
             // subtract half the length of the longest incoming / outgoing connection
             double maxLengthOut = 0;
             for (const NBEdge::Connection& c : e->getConnections()) {

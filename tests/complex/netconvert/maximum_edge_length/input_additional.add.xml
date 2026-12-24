@@ -1,0 +1,7 @@
+<additional>
+    <busStop id="later" lane="road_0" startPos="2300" endPos="2315"/>
+    <busStop id="spanning" lane="road_0" startPos="1496" endPos="1510"/>
+    <trainStop id="railMiddle" lane="eastbound_0" startPos="2300" endPos="2315">
+        <access lane="road_0" pos="-600" length="42"/>
+    </trainStop>
+</additional>

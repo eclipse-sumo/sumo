@@ -20,7 +20,9 @@
 #pragma once
 #include <config.h>
 
+#include <set>
 #include <string>
+#include <vector>
 #include "utils/common/Named.h"
 
 
@@ -28,6 +30,7 @@
 // class declarations
 // ===========================================================================
 class OutputDevice;
+class NBEdge;
 class NBEdgeCont;
 class OptionsCont;
 
@@ -51,13 +54,22 @@ public:
 
     void write(OutputDevice& device, NBEdgeCont& ec) const;
 
+    /// @brief Move this parking area to one part of its edge.
+    NBParking forEdgePart(const std::string& id, const NBEdge& edge, bool first, bool last) const;
+
     const std::string getEdgeID() const {
         return myEdgeID;
+    }
+
+    void setEdgeID(const std::string& id) {
+        myEdgeID = id;
     }
 
 private:
     std::string myEdgeID;
     std::string myName;
+    int myStartClearance = 5;
+    int myEndClearance = 5;
 
 };
 
@@ -66,4 +78,7 @@ class NBParkingCont : public std::vector<NBParking> {
 public:
     /// @brief add edges that must be kept
     void addEdges2Keep(const OptionsCont& oc, std::set<std::string>& into);
+
+    /// @brief Continue parking along the parts of the split edge.
+    void splitEdge(const std::string& edgeID, const std::vector<NBEdge*>& parts);
 };

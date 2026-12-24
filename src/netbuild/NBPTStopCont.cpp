@@ -380,7 +380,12 @@ NBPTStopCont::addEdges2Keep(const OptionsCont& /* oc */, std::set<std::string>& 
 
 
 void
-NBPTStopCont::replaceEdge(const std::string& edgeID, const EdgeVector& replacement) {
+NBPTStopCont::replaceEdge(const std::string& edgeID, const EdgeVector& replacement, bool isSplit) {
+    if (isSplit) {
+        for (const auto& stop : myPTStops) {
+            stop.second->replaceSplitAccesses(edgeID, replacement);
+        }
+    }
     if (myPTStops.size() > 0 && myPTStopLookup.size() == 0) {
         // init lookup once
         for (auto& item : myPTStops) {
@@ -390,7 +395,7 @@ NBPTStopCont::replaceEdge(const std::string& edgeID, const EdgeVector& replaceme
     // make a copy because the vector gets modified
     const std::vector<std::shared_ptr<NBPTStop> > stops = myPTStopLookup[edgeID];
     for (std::shared_ptr<NBPTStop> stop : stops) {
-        if (!stop->replaceEdge(edgeID, replacement)) {
+        if (!stop->replaceEdge(edgeID, replacement, isSplit)) {
             WRITE_WARNINGF(TL("Could not re-assign pt stop '%' after replacing edge '%'."), stop->getID(), edgeID);
         } else {
             myPTStopLookup[stop->getEdgeId()].push_back(stop);

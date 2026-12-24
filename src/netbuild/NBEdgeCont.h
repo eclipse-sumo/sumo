@@ -282,7 +282,8 @@ public:
     bool splitAt(NBDistrictCont& dc, NBEdge* edge, double edgepos, NBNode* node,
                  const std::string& firstEdgeName, const std::string& secondEdgeName,
                  int noLanesFirstEdge, int noLanesSecondEdge,
-                 const double speed = -1., const double friction = 1., const int changedLeft = 0);
+                 const double speed = -1., const double friction = 1., const int changedLeft = 0,
+                 const double geometryOffset = -1.);
     /// @}
     
     /// @brief if base is an existing edge id, find a unused id of the form base + sep + INT
@@ -616,7 +617,7 @@ public:
     void addPrefix(const std::string& prefix);
 
     /// @brief adapt custom lengths of split edges to account for intersection size
-    void fixSplitCustomLength();
+    void fixSplitCustomLength(const std::vector<EdgeVector>& automaticSplits = {});
 
     /// @brief compute all edge angles
     void computeAngles();

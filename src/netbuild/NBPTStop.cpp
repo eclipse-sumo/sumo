@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/StringUtils.h>
 #include <utils/sysframe/XMLHelpers.h>
@@ -258,9 +259,61 @@ NBPTStop::addAccess(std::string laneID, double offset, double length) {
 }
 
 
+void
+NBPTStop::replaceSplitAccesses(const std::string& edgeID, const EdgeVector& parts) {
+    for (auto& access : myAccesses) {
+        std::string& lane = std::get<0>(access);
+        if (SUMOXMLDefinitions::getEdgeIDFromLane(lane) != edgeID) {
+            continue;
+        }
+        double position = std::get<1>(access);
+        if (position < 0) {
+            for (const NBEdge* part : parts) {
+                position += part->getLoadedLength();
+            }
+        }
+        for (const NBEdge* part : parts) {
+            const double length = part->getLoadedLength();
+            if (position < length || part == parts.back()) {
+                lane.replace(0, edgeID.size(), part->getID());
+                std::get<1>(access) = std::clamp(position, 0., length);
+                break;
+            }
+            position -= length;
+        }
+    }
+}
+
+
+void
+NBPTStop::remapAccessEdges(const std::map<std::string, const NBEdge*>& oldEdges) {
+    for (auto& access : myAccesses) {
+        std::string& lane = std::get<0>(access);
+        const auto edge = oldEdges.find(SUMOXMLDefinitions::getEdgeIDFromLane(lane));
+        if (edge != oldEdges.end() && edge->first != edge->second->getID()) {
+            lane.replace(0, edge->first.size(), edge->second->getID());
+        }
+    }
+}
+
+
 bool
-NBPTStop::replaceEdge(const std::string& edgeID, const EdgeVector& replacement) {
+NBPTStop::replaceEdge(const std::string& edgeID, const EdgeVector& replacement, bool isSplit) {
     if (myEdgeId == edgeID) {
+        if (isSplit && wasLoaded() && !replacement.empty()) {
+            const double middle = myGivenStartPos + myPTStopLength / 2;
+            double offset = 0;
+            for (NBEdge* part : replacement) {
+                const double length = part->getLoadedLength();
+                if (middle < offset + length || part == replacement.back()) {
+                    const double end = std::clamp(myGivenStartPos + myPTStopLength - offset, 0., length);
+                    myGivenStartPos = std::clamp(myGivenStartPos - offset, 0., length);
+                    myPTStopLength = end - myGivenStartPos;
+                    return findLaneAndComputeBusStopExtent(part);
+                }
+                offset += length;
+            }
+        }
         // find best edge among replacement edges
         double bestDist = std::numeric_limits<double>::max();
         NBEdge* bestEdge = nullptr;

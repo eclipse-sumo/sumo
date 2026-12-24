@@ -135,6 +135,7 @@
             <xsd:element name="geometry.remove.width-tolerance" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.remove.max-junction-size" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.max-segment-length" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="max-edge-length" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.max-grade" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.max-grade.fix" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="offset.disable-normalization" type="boolOptionType" minOccurs="0"/>
