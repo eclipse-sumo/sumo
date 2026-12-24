@@ -494,7 +494,7 @@ MSDriveWay::foeDriveWayApproached() const {
 
 
 bool
-MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector& occupied) const {
+MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector& occupied, bool insertion) const {
     for (const MSDriveWay* foeDW : myFoes) {
         if (!foeDW->myTrains.empty()) {
 #ifdef DEBUG_SIGNALSTATE
@@ -579,7 +579,11 @@ MSDriveWay::foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector
             }
         }
     }
-    for (const std::set<const MSDriveWay*, ComparatorNumericalIdLess>& dlFoes : myDeadlocks) {
+    for (const DeadlockCheck& check : myDeadlocks) {
+        if (check.insertionOnly && !insertion) {
+            continue;
+        }
+        const auto& dlFoes = check.foes;
         bool allOccupied = true;
         for (const MSDriveWay* dlFoe : dlFoes) {
             if (dlFoe->myTrains.empty()) {
@@ -1055,9 +1059,12 @@ MSDriveWay::writeBlocks(OutputDevice& od) const {
             }
             od.closeTag();
         }
-        for (auto item : myDeadlocks) {
+        for (const DeadlockCheck& check : myDeadlocks) {
+            if (check.insertionOnly) {
+                continue;
+            }
             od.openTag("deadlock");
-            od.writeAttr("foes", joinNamedToStringSorting(item, " "));
+            od.writeAttr("foes", joinNamedToStringSorting(check.foes, " "));
             od.closeTag();
         }
     }
@@ -2449,7 +2456,7 @@ MSDriveWay::addConflictLink(const MSLink* link) {
 }
 
 void
-MSDriveWay::addDWDeadlock(const std::vector<const MSDriveWay*>& deadlockFoes) {
+MSDriveWay::addDWDeadlock(const std::vector<const MSDriveWay*>& deadlockFoes, bool insertionOnly) {
     std::set<const MSDriveWay*, ComparatorNumericalIdLess> filtered;
     // we do not need to keep any of our own foes. If any of them were occupied then
     // foeDriveWayOccupied would return True without considering myDeadlocks
@@ -2458,10 +2465,13 @@ MSDriveWay::addDWDeadlock(const std::vector<const MSDriveWay*>& deadlockFoes) {
             filtered.insert(foe);
         }
     }
-    if (std::find(myDeadlocks.begin(), myDeadlocks.end(), filtered) == myDeadlocks.end()) {
-        myDeadlocks.push_back(filtered);
-        //std::cout << getID() << " deadlockFoes=" << toString(filtered) << "\n";
+    for (DeadlockCheck& check : myDeadlocks) {
+        if (check.foes == filtered) {
+            check.insertionOnly = check.insertionOnly && insertionOnly;
+            return;
+        }
     }
+    myDeadlocks.push_back({std::move(filtered), insertionOnly});
 }
 
 const MSDriveWay*

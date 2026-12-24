@@ -1,0 +1,30 @@
+<routes>
+    <vType id="train" vClass="rail" length="28" />
+    <vehicle departSpeed="avg" id="t00" type="train" depart="0">
+        <route edges="e0 e1 e2 e3 e4 e5 e6 e7 e8 e0 e1" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t01" type="train" depart="3">
+        <route edges="e1 e2 e3 e4 e5 e6 e7 e8 e0 e1 e2" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t02" type="train" depart="6">
+        <route edges="e2 e3 e4 e5 e6 e7 e8 e0 e1 e2 e3" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t03" type="train" depart="9">
+        <route edges="e3 e4 e5 e6 e7 e8 e0 e1 e2 e3 e4" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t04" type="train" depart="12">
+        <route edges="e4 e5 e6 e7 e8 e0 e1 e2 e3 e4 e5" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t05" type="train" depart="15">
+        <route edges="e5 e6 e7 e8 e0 e1 e2 e3 e4 e5 e6" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t06" type="train" depart="18">
+        <route edges="e6 e7 e8 e0 e1 e2 e3 e4 e5 e6 e7" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t07" type="train" depart="21">
+        <route edges="e7 e8 e0 e1 e2 e3 e4 e5 e6 e7 e8" />
+    </vehicle>
+    <vehicle departSpeed="avg" id="t08" type="train" depart="24">
+        <route edges="e8 e0 e1 e2 e3 e4 e5 e6 e7 e8 e0" />
+    </vehicle>
+</routes>

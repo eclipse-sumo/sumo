@@ -1,0 +1,13 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <deadlock time="151.00" signals="J4 J5 J6 J7 J8 J0 J1 J2 J3" vehicles="t03 t02 t05 t04 t07 t06 t08 t01 t00">
+        <routePart edges="e3 e4 e5 e6 e7 e8 e0 e1 e2 e3 e4" />
+        <routePart edges="e4 e5 e6 e7 e8 e0 e1 e2 e3" />
+        <routePart edges="e5 e6 e7 e8 e0 e1 e2 e3 e4 e5 e6" />
+        <routePart edges="e6 e7 e8 e0 e1 e2 e3 e4 e5" />
+        <routePart edges="e7 e8 e0 e1 e2 e3 e4 e5 e6 e7 e8" />
+        <routePart edges="e8 e0 e1 e2 e3 e4 e5 e6 e7" />
+        <routePart edges="e0 e1 e2 e3 e4 e5 e6 e7 e8 e0" />
+        <routePart edges="e1 e2 e3 e4 e5 e6 e7 e8 e0 e1 e2" />
+        <routePart edges="e2 e3 e4 e5 e6 e7 e8 e0 e1" />
+    </deadlock>
+</additional>

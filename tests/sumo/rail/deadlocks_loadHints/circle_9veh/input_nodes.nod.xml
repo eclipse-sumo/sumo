@@ -1,0 +1,11 @@
+<nodes>
+    <node id="J0" type="rail_signal" x="120.0" y="0.0" />
+    <node id="J1" type="rail_signal" x="91.92533317427736" y="77.1345131623847" />
+    <node id="J2" type="rail_signal" x="20.83778132003165" y="118.17693036146497" />
+    <node id="J3" type="rail_signal" x="-59.99999999999997" y="103.92304845413264" />
+    <node id="J4" type="rail_signal" x="-112.763114494309" y="41.04241719908026" />
+    <node id="J5" type="rail_signal" x="-112.76311449430901" y="-41.04241719908024" />
+    <node id="J6" type="rail_signal" x="-60.00000000000006" y="-103.92304845413261" />
+    <node id="J7" type="rail_signal" x="20.837781320031596" y="-118.17693036146497" />
+    <node id="J8" type="rail_signal" x="91.92533317427734" y="-77.13451316238475" />
+</nodes>
