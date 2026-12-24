@@ -4,6 +4,9 @@ ticket15111
 # custom node shape projected twice
 ticket15137
 
+# asymmetric default junction radius for equal turn angles
+ticket15332
+
 # net has superfluous edge, bidi connections not found 
 ticket15514
 

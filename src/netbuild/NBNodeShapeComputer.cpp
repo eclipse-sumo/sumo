@@ -1021,25 +1021,34 @@ NBNodeShapeComputer::getDefaultRadius(const OptionsCont& oc) {
                                          in->getGeometry().angleAt2D(-2),
                                          out->getGeometry().angleAt2D(0));
                 if (angle < 0) {
-                    if (maxRightAngle < -angle) {
+                    if (maxRightAngle < -angle - NUMERICAL_EPS) {
                         maxRightAngle = -angle;
                         extraWidthRight = MAX2(getExtraWidth(in, SVC_LARGE_TURN), getExtraWidth(out, SVC_LARGE_TURN));
+                    } else if (maxRightAngle > 0 && fabs(maxRightAngle - (-angle)) <= NUMERICAL_EPS) {
+                        maxRightAngle = MAX2(maxRightAngle, -angle);
+                        extraWidthRight = MIN2(extraWidthRight, MAX2(getExtraWidth(in, SVC_LARGE_TURN), getExtraWidth(out, SVC_LARGE_TURN)));
                     }
-                } else {
-                    if (maxLeftAngle < angle) {
-                        maxLeftAngle = angle;
+                } else if (angle > 0) {
+                    if (maxLeftAngle < angle - NUMERICAL_EPS || (maxLeftAngle > 0 && fabs(maxLeftAngle - angle) <= NUMERICAL_EPS)) {
                         // all edges clockwise between in and out count as extra width
-                        extraWidthLeft = 0;
+                        double extraWidth = 0;
                         EdgeVector::const_iterator pIn = std::find(myNode.getEdges().begin(), myNode.getEdges().end(), in);
                         NBContHelper::nextCW(myNode.getEdges(), pIn);
                         while (*pIn != out) {
-                            extraWidthLeft += (*pIn)->getTotalWidth();
+                            extraWidth += (*pIn)->getTotalWidth();
 #ifdef DEBUG_RADIUS
                             if (DEBUGCOND) {
-                                std::cout << "   in=" << in->getID() << " out=" << out->getID() << " extra=" << (*pIn)->getID() << " extraWidthLeft=" << extraWidthLeft << "\n";
+                                std::cout << "   in=" << in->getID() << " out=" << out->getID() << " extra=" << (*pIn)->getID() << " extraWidthLeft=" << extraWidth << "\n";
                             }
 #endif
                             NBContHelper::nextCW(myNode.getEdges(), pIn);
+                        }
+                        if (maxLeftAngle < angle - NUMERICAL_EPS) {
+                            maxLeftAngle = angle;
+                            extraWidthLeft = extraWidth;
+                        } else {
+                            maxLeftAngle = MAX2(maxLeftAngle, angle);
+                            extraWidthLeft = MIN2(extraWidthLeft, extraWidth);
                         }
                     }
                 }
