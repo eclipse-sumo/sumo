@@ -92,6 +92,8 @@ options to set the correct one.
 
 # ArcView Import Options
 
+A self-loop with an interior geometry vertex away from its endpoint is split at that vertex. The first part of the source geometry keeps the original edge ID, and the second part uses the suffix `[1]`. If you supply a road length, netconvert divides it between the parts in proportion to their geometry lengths. A loop without a usable interior vertex is skipped with a warning.
+
 The complete list of options used for reading shapefiles is given in the
 table below. You may find further options which control the import
 behavior on [netconvert](../../netconvert.md).
