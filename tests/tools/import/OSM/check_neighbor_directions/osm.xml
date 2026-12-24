@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="52.000000" lon="13.000100"/>
+    <node id="2" lat="52.000000" lon="13.000200"/>
+    <node id="3" lat="52.000000" lon="13.000300"/>
+    <node id="4" lat="52.000000" lon="13.000400"/>
+    <node id="10" lat="52.000001" lon="13.001000"/>
+    <node id="11" lat="52.000001" lon="13.001100"/>
+    <node id="12" lat="52.000001" lon="13.001200"/>
+    <node id="13" lat="52.000001" lon="13.001300"/>
+    <node id="20" lat="52.000002" lon="13.002000"/>
+    <node id="21" lat="52.000002" lon="13.002100"/>
+    <node id="22" lat="52.000002" lon="13.002200"/>
+    <node id="23" lat="52.000002" lon="13.002300"/>
+    <node id="30" lat="52.000003" lon="13.003000"/>
+    <node id="31" lat="52.000003" lon="13.003100"/>
+    <node id="32" lat="52.000003" lon="13.003200"/>
+    <node id="33" lat="52.000003" lon="13.003300"/>
+    <node id="40" lat="52.000004" lon="13.004000"/>
+    <node id="41" lat="52.000004" lon="13.004100"/>
+    <node id="42" lat="52.000004" lon="13.004200"/>
+    <node id="43" lat="52.000004" lon="13.004300"/>
+    <node id="50" lat="52.000005" lon="13.005000"/>
+    <node id="51" lat="52.000005" lon="13.005100"/>
+    <node id="52" lat="52.000005" lon="13.005200"/>
+    <node id="53" lat="52.000005" lon="13.005300"/>
+    <way id="30">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Facing ends"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="31">
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Facing ends"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="32">
+        <nd ref="4"/>
+        <nd ref="3"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Facing ends"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="40">
+        <nd ref="11"/>
+        <nd ref="10"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Facing starts"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="41">
+        <nd ref="11"/>
+        <nd ref="12"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Facing starts"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="42">
+        <nd ref="12"/>
+        <nd ref="13"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Facing starts"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="50">
+        <nd ref="20"/>
+        <nd ref="21"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Forward continuation"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="51">
+        <nd ref="21"/>
+        <nd ref="22"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Forward continuation"/>
+        <tag k="oneway" v="yes"/>
+    </way>
+    <way id="52">
+        <nd ref="22"/>
+        <nd ref="23"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Forward continuation"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="60">
+        <nd ref="31"/>
+        <nd ref="30"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Reverse continuation"/>
+        <tag k="oneway" v="-1"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="61">
+        <nd ref="32"/>
+        <nd ref="31"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Reverse continuation"/>
+        <tag k="oneway" v="reverse"/>
+    </way>
+    <way id="62">
+        <nd ref="32"/>
+        <nd ref="33"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Reverse continuation"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="70">
+        <nd ref="40"/>
+        <nd ref="41"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Two-way continuation"/>
+        <tag k="oneway" v="no"/>
+        <tag k="lanes" v="6"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="71">
+        <nd ref="41"/>
+        <nd ref="42"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Two-way continuation"/>
+        <tag k="oneway" v="no"/>
+    </way>
+    <way id="72">
+        <nd ref="43"/>
+        <nd ref="42"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Two-way continuation"/>
+        <tag k="oneway" v="no"/>
+        <tag k="lanes" v="6"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="80">
+        <nd ref="51"/>
+        <nd ref="50"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Reverse tagged speed"/>
+        <tag k="oneway" v="-1"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+    <way id="81">
+        <nd ref="52"/>
+        <nd ref="51"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Reverse tagged speed"/>
+        <tag k="oneway" v="-1"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed:backward" v="50"/>
+    </way>
+    <way id="82">
+        <nd ref="53"/>
+        <nd ref="52"/>
+        <tag k="highway" v="primary"/>
+        <tag k="name" v="Reverse tagged speed"/>
+        <tag k="oneway" v="-1"/>
+        <tag k="lanes" v="3"/>
+        <tag k="maxspeed" v="70"/>
+    </way>
+</osm>

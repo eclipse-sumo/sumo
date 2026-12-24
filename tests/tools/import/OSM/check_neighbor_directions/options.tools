@@ -1,0 +1,1 @@
+--osm-files osm.xml --checks neighbors --selection-output selection.txt tools/osmCheck.py

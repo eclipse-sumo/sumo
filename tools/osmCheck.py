@@ -515,18 +515,22 @@ def check_neighbors(ways, findings):
         hw = tags.get("highway", "")
         name = tags.get("name", "").strip()
         exp_ow, rev_ow = classify_oneway(tags, hw)
-        way_meta.append((hw, name, exp_ow or rev_ow))
-        endpoint_index[first_nd].append(idx)
-        if last_nd != first_nd:
+        travel_start = None
+        if exp_ow or rev_ow:
+            travel_start = last_nd if rev_ow else first_nd
+        way_meta.append((hw, name, travel_start))
+        if first_nd != last_nd:
+            endpoint_index[first_nd].append(idx)
             endpoint_index[last_nd].append(idx)
 
     for idx, (wid, first_nd, last_nd, tags) in enumerate(ways):
-        hw, name, is_oneway = way_meta[idx]
+        hw, name, travel_start = way_meta[idx]
+        is_oneway = travel_start is not None
         if not name or hw in CAR_EXCLUDED_HIGHWAYS or first_nd == last_nd:
             continue
         has_lanes = bool(tags.get("lanes") or tags.get("lanes:forward") or tags.get("lanes:backward"))
         unmarked = tags.get("lane_markings", "").strip().lower() == "no"
-        has_speed = bool(tags.get("maxspeed") or tags.get("maxspeed:forward"))
+        has_speed = bool(tags.get("maxspeed") or tags.get("maxspeed:forward") or tags.get("maxspeed:backward"))
         if (has_lanes or unmarked) and has_speed:
             continue
 
@@ -536,15 +540,19 @@ def check_neighbors(ways, findings):
             for nidx in endpoint_index[nd]:
                 if nidx == idx:
                     continue
-                nhw, nname, nis_oneway = way_meta[nidx]
-                if nhw == hw and nname == name and nis_oneway == is_oneway:
-                    ntags = ways[nidx][3]
-                    nl = parse_int(ntags.get("lanes"))
-                    if nl is not None and nl > 0:
-                        end_lanes[slot].append(nl)
-                    ns = ntags.get("maxspeed", "").strip()
-                    if ns:
-                        end_speeds[slot].append(ns)
+                neighbor_hw, neighbor_name, neighbor_start = way_meta[nidx]
+                if neighbor_hw != hw or neighbor_name != name or (neighbor_start is None) != (travel_start is None):
+                    continue
+                # A one-way continuation must arrive at the shared node on one way and depart on the other.
+                if is_oneway and (nd == travel_start) == (nd == neighbor_start):
+                    continue
+                ntags = ways[nidx][3]
+                nl = parse_int(ntags.get("lanes"))
+                if nl is not None and nl > 0:
+                    end_lanes[slot].append(nl)
+                ns = ntags.get("maxspeed", "").strip()
+                if ns:
+                    end_speeds[slot].append(ns)
 
         if not has_lanes and not unmarked and end_lanes[0] and end_lanes[1]:
             all_lanes = end_lanes[0] + end_lanes[1]

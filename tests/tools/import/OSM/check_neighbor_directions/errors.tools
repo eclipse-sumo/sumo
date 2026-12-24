@@ -1,0 +1,6 @@
+Warning: Edge '51' (Forward continuation) omits lanes while 2 connected neighbors have lanes=3.
+Warning: Edge '51' (Forward continuation) omits maxspeed while 2 connected neighbors have maxspeed=70.
+Warning: Edge '61' (Reverse continuation) omits lanes while 2 connected neighbors have lanes=3.
+Warning: Edge '61' (Reverse continuation) omits maxspeed while 2 connected neighbors have maxspeed=70.
+Warning: Edge '71' (Two-way continuation) omits lanes while 2 connected neighbors have lanes=6.
+Warning: Edge '71' (Two-way continuation) omits maxspeed while 2 connected neighbors have maxspeed=70.
