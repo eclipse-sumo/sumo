@@ -1,0 +1,15 @@
+<routes>
+    <vType id="bus" sigma="0" vClass="bus"/>
+    <flow id="service.line" type="bus" line="service" begin="0" period="90" number="3">
+        <route edges="beg middle end"/>
+    </flow>
+    <person id="p0" depart="triggered">
+        <ride to="end" lines="service.line.0"/>
+    </person>
+    <person id="p1" depart="triggered">
+        <ride from="beg" to="end" lines="service.line.1"/>
+    </person>
+    <person id="p2" depart="triggered">
+        <ride to="end" lines="service.line.2"/>
+    </person>
+</routes>

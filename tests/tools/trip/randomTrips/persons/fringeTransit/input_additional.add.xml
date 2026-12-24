@@ -1,0 +1,10 @@
+<additional>
+    <busStop id="first" lane="near_1" startPos="100" endPos="120"/>
+    <busStop id="last" lane="exit_1" startPos="140" endPos="160"/>
+    <vType id="busType" vClass="bus"/>
+    <route id="serviceRoute" edges="entry near main exit">
+        <stop busStop="first" until="280"/>
+        <stop busStop="last" until="500"/>
+    </route>
+    <flow id="service.line" type="busType" line="transit" begin="0" period="90" number="4" route="serviceRoute"/>
+</additional>
