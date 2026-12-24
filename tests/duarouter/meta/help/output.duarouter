@@ -118,6 +118,8 @@ Processing Options:
   --mapmatch.junctions                Match positions to junctions instead of
                                        edges
   --mapmatch.taz                      Match positions to taz instead of edges
+  --mapmatch.exclude-edges STR[]      Comma separated list of edge IDs to
+                                       exclude when matching input coordinates
   --bulk-routing                      Aggregate routing queries with the same
                                        origin
   --routing-threads INT               The number of parallel execution threads
