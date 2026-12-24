@@ -50,6 +50,9 @@ monorail_all
 # medellin aerialway
 aerialway
 
+# keep grade-separated transport away from ground junctions
+elevated_ways
+
 # importing waterways and a ferry line
 ferry
 
