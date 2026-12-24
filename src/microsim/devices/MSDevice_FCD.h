@@ -99,7 +99,13 @@ public:
         return myMaxLeaderDistance;
     }
 
-    static inline const std::vector<std::string>& getParamsToWrite() {
+    /// @brief The configured lookup key and its escaped output name.
+    struct OutputParameter {
+        std::string key;
+        std::string escapedName;
+    };
+
+    static inline const std::vector<OutputParameter>& getParamsToWrite() {
         return myParamsToWrite;
     }
 
@@ -147,7 +153,7 @@ private:
     static bool myUseGeo;
     static bool myUseUTM;
     static double myMaxLeaderDistance;
-    static std::vector<std::string> myParamsToWrite;
+    static std::vector<OutputParameter> myParamsToWrite;
     static double myRadius;
 
     /// @brief edge filter for FCD output
