@@ -24,6 +24,7 @@
                 <xsd:element name="railSignalConstraints" type="railSignalConstraintsType" minOccurs="0"/>
                 <xsd:element name="tlLogic" type="tlStateType" minOccurs="0"/>
                 <xsd:element name="wautSwitch" type="wautSwitchStateType" minOccurs="0"/>
+                <xsd:element name="laneAreaDetector" type="laneAreaDetectorStateType" minOccurs="0"/>
                 <xsd:element name="inductionLoop" type="inductionLoopStateType" minOccurs="0"/>
                 <xsd:element name="driveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="subDriveWay" type="driveWayStateType" minOccurs="0"/>
@@ -276,6 +277,13 @@
         <xsd:attribute name="wautID" type="idType" use="required"/>
         <xsd:attribute name="junctionID" type="idType" use="required"/>
         <xsd:attribute name="to" type="xsd:string" use="required"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="laneAreaDetectorStateType">
+        <xsd:attribute name="id" type="detectorIdType" use="required"/>
+        <xsd:attribute name="vehicle" type="idType"/>
+        <xsd:attribute name="lane" type="idType"/>
+        <xsd:attribute name="state" type="xsd:string" use="required"/>
     </xsd:complexType>
 
     <xsd:complexType name="inductionLoopStateType">

@@ -573,6 +573,10 @@ public:
     /** @brief Remove all vehicles before quick-loading state */
     virtual void clearState(SUMOTime step);
 
+    void saveState(OutputDevice& out) const override;
+
+    void loadState(const SUMOSAXAttributes& attrs, SUMOTime offset) override;
+
     /** @brief Persistently overrides the number of vehicles on top of the detector
      * Setting a negative value removes the override
     */
@@ -855,6 +859,8 @@ private:
     int myOverrideVehNumber = -1;
 
 private:
+    void clearLastStepObservation();
+
     /// @brief Invalidated copy constructor.
     MSE2Collector(const MSE2Collector&);
 

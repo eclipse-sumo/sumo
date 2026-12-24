@@ -38,6 +38,11 @@
 
 #include <cassert>
 #include <algorithm>
+#include <cmath>
+#include <iomanip>
+#include <limits>
+#include <memory>
+#include <sstream>
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
 #endif
@@ -51,6 +56,7 @@
 #include <microsim/transportables/MSTransportable.h>
 #include <microsim/transportables/MSPModel.h>
 #include <utils/common/StringUtils.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include "MSE2Collector.h"
 
@@ -1588,6 +1594,23 @@ MSE2Collector::getArrivalDelay() const {
 
 
 void
+MSE2Collector::clearLastStepObservation() {
+    myCurrentVehicleSamples = 0;
+    myCurrentOccupancy = 0;
+    myCurrentMeanSpeed = -1;
+    myCurrentMeanLength = -1;
+    myCurrentJamNo = 0;
+    myCurrentMaxJamLengthInMeters = 0;
+    myCurrentMaxJamLengthInVehicles = 0;
+    myCurrentJamLengthInMeters = 0;
+    myCurrentJamLengthInVehicles = 0;
+    myCurrentJamDuration = 0;
+    myCurrentStartedHalts = 0;
+    myCurrentHaltingsNumber = 0;
+}
+
+
+void
 MSE2Collector::clearState(SUMOTime /* step */) {
     for (std::vector<MoveNotificationInfo*>::iterator j = myMoveNotifications.begin(); j != myMoveNotifications.end(); ++j) {
         delete *j;
@@ -1599,6 +1622,121 @@ MSE2Collector::clearState(SUMOTime /* step */) {
         delete j->second;
     }
     myVehicleInfos.clear();
+    myLeftVehicles.clear();
+    myHaltingVehicleDurations.clear();
+    myIntervalHaltingVehicleDurations.clear();
+    reset();
+    myNumberOfSeenVehicles = 0;
+    clearLastStepObservation();
+}
+
+
+void
+MSE2Collector::saveState(OutputDevice& out) const {
+    if (MSGlobals::gUseMesoSim || detectsPersons()
+            || (myVehicleInfos.empty() && myCurrentVehicleSamples == 0)) {
+        return;
+    }
+    std::ostringstream lastStep;
+    lastStep << std::setprecision(std::numeric_limits<double>::max_digits10)
+             << myCurrentVehicleSamples << ' ' << myCurrentOccupancy << ' '
+             << (std::isfinite(myCurrentMeanSpeed) ? myCurrentMeanSpeed : -1) << ' ' << myCurrentMeanLength << ' '
+             << myCurrentJamNo << ' ' << myCurrentMaxJamLengthInMeters << ' ' << myCurrentMaxJamLengthInVehicles << ' '
+             << myCurrentJamLengthInMeters << ' ' << myCurrentJamLengthInVehicles << ' ' << myCurrentJamDuration << ' '
+             << myCurrentStartedHalts << ' ' << myCurrentHaltingsNumber;
+    out.openTag(SUMO_TAG_LANE_AREA_DETECTOR);
+    out.writeAttr(SUMO_ATTR_ID, getID(), false, true);
+    out.writeAttr(SUMO_ATTR_STATE, lastStep.str());
+    out.closeTag();
+
+    const MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+    for (const auto& item : myVehicleInfos) {
+        const auto* veh = dynamic_cast<const MSVehicle*>(vc.getVehicle(item.first));
+        if (veh == nullptr) {
+            continue;
+        }
+        const auto& reminders = veh->getMoveReminders();
+        const auto reminder = std::find_if(reminders.begin(), reminders.end(), [this](const auto& attached) {
+            return attached.first == this;
+        });
+        if (reminder == reminders.end()) {
+            continue;
+        }
+        const VehicleInfo& info = *item.second;
+        const auto halt = myHaltingVehicleDurations.find(item.first);
+        const SUMOTime haltingDuration = halt == myHaltingVehicleDurations.end() ? 0 : halt->second;
+        std::ostringstream state;
+        state << std::setprecision(std::numeric_limits<double>::max_digits10)
+              << info.currentOffsetIndex << ' ' << info.exitOffset << ' ' << info.distToDetectorEnd << ' '
+              << info.onDetector << ' ' << info.hasEntered << ' ' << info.totalTimeOnDetector << ' '
+              << info.accumulatedTimeLoss << ' ' << info.lastAccel << ' ' << info.lastSpeed << ' ' << info.lastPos << ' '
+              << haltingDuration << ' ' << reminder->second;
+        out.openTag(SUMO_TAG_LANE_AREA_DETECTOR);
+        out.writeAttr(SUMO_ATTR_ID, getID(), false, true);
+        out.writeAttr(SUMO_ATTR_VEHICLE, info.id, false, true);
+        out.writeAttr(SUMO_ATTR_LANE, info.entryLaneID, false, true);
+        out.writeAttr(SUMO_ATTR_STATE, state.str());
+        out.closeTag();
+    }
+}
+
+
+void
+MSE2Collector::loadState(const SUMOSAXAttributes& attrs, SUMOTime /* offset */) {
+    if (MSGlobals::gUseMesoSim || detectsPersons()) {
+        return;
+    }
+    std::istringstream state(attrs.getString(SUMO_ATTR_STATE));
+    if (!attrs.hasAttribute(SUMO_ATTR_VEHICLE)) {
+        if (!(state >> myCurrentVehicleSamples >> myCurrentOccupancy >> myCurrentMeanSpeed >> myCurrentMeanLength
+                >> myCurrentJamNo >> myCurrentMaxJamLengthInMeters >> myCurrentMaxJamLengthInVehicles
+                >> myCurrentJamLengthInMeters >> myCurrentJamLengthInVehicles >> myCurrentJamDuration
+                >> myCurrentStartedHalts >> myCurrentHaltingsNumber)) {
+            throw ProcessError(TLF("Invalid last step in saved state for detector '%'.", getID()));
+        }
+        return;
+    }
+    const std::string vehID = attrs.getString(SUMO_ATTR_VEHICLE);
+    auto* veh = dynamic_cast<MSVehicle*>(MSNet::getInstance()->getVehicleControl().getVehicle(vehID));
+    if (veh == nullptr) {
+        // The last step may include a vehicle deliberately excluded from loading.
+        clearLastStepObservation();
+        return;
+    }
+    const std::string entryLaneID = attrs.getString(SUMO_ATTR_LANE);
+    const auto lane = std::find(myLanes.begin(), myLanes.end(), entryLaneID);
+    int currentIndex;
+    double exitOffset;
+    double distToDetectorEnd;
+    bool onDetector;
+    if (!(state >> currentIndex >> exitOffset >> distToDetectorEnd >> onDetector)
+            || currentIndex < 0 || currentIndex >= (int)myLanes.size() || exitOffset >= 0 || lane == myLanes.end()) {
+        throw ProcessError(TLF("Invalid vehicle position in saved state for detector '%'.", getID()));
+    }
+    const MSVehicleType& type = veh->getVehicleType();
+    const size_t entryIndex = lane - myLanes.begin();
+    auto info = std::make_unique<VehicleInfo>(vehID, type.getID(), type.getLength(), type.getMinGap(),
+                MSLane::dictionary(entryLaneID), myOffsets[entryIndex], entryIndex, exitOffset, distToDetectorEnd, onDetector);
+    info->currentLane = MSLane::dictionary(myLanes[currentIndex]);
+    info->currentOffsetIndex = currentIndex;
+    SUMOTime haltingDuration;
+    double reminderOffset;
+    if (!(state >> info->hasEntered >> info->totalTimeOnDetector >> info->accumulatedTimeLoss >> info->lastAccel
+            >> info->lastSpeed >> info->lastPos >> haltingDuration >> reminderOffset)) {
+        throw ProcessError(TLF("Invalid vehicle observation in saved state for detector '%'.", getID()));
+    }
+    // Replace any reminder registered while inserting the vehicle on its current lane.
+    veh->removeReminder(this);
+    veh->addReminder(this, reminderOffset);
+    auto& saved = myVehicleInfos[vehID];
+    delete saved;
+    saved = info.release();
+    if (saved->hasEntered) {
+        myNumberOfSeenVehicles++;
+    }
+    if (haltingDuration > 0) {
+        myHaltingVehicleDurations[vehID] = haltingDuration;
+    }
 }
 
 /****************************************************************************/

@@ -1,0 +1,5 @@
+<additional>
+    <laneAreaDetector id="single" lane="middle_0" pos="60" endPos="198" period="100" file="e2.xml"/>
+    <laneAreaDetector id="multiple" lanes="middle_0 end_0" pos="60" endPos="50" period="100" file="e2.xml"/>
+    <laneAreaDetector id="stop" lane="end_0" pos="20" endPos="90" timeThreshold="2" period="100" file="e2.xml"/>
+</additional>

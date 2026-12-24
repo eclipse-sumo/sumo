@@ -516,6 +516,13 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             MSDevice_Taxi::getDispatchAlgorithm()->loadState(attrs);
             break;
         }
+        case SUMO_TAG_LANE_AREA_DETECTOR: {
+            MSDetectorFileOutput* const det = MSNet::getInstance()->getDetectorControl().getTypedDetectors(SUMO_TAG_LANE_AREA_DETECTOR).get(attrs.getString(SUMO_ATTR_ID));
+            if (det != nullptr) {
+                det->loadState(attrs, myOffset);
+            }
+            break;
+        }
         default:
             break;
     }
