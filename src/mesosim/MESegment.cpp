@@ -252,7 +252,6 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
         myTau_jj = edgeType.taujj;
     }
 
-    myJunctionControl = myNextSegment == nullptr && (edgeType.junctionControl || MELoop::isEnteringRoundabout(parent));
     updateTLSPenalty(edgeType);
 
     // only apply to the last segment of an uncontrolled edge that has at least 1 minor link
@@ -274,6 +273,8 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
 
 void
 MESegment::updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty) {
+    myJunctionControl = myNextSegment == nullptr
+                        && (edgeType.junctionControl || overridePenalty || MELoop::isEnteringRoundabout(myEdge));
     const SumoXMLNodeType junctionType = myEdge.getToJunction()->getType();
     myTLSPenalty = !overridePenalty && (edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0)
                    && myNextSegment == nullptr && (junctionType == SumoXMLNodeType::TRAFFIC_LIGHT
