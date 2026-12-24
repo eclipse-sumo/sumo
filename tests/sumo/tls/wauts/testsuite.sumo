@@ -28,3 +28,6 @@ week_norepeat
 
 # test starting phase when switching between differnt multi-phase programs
 offset_default
+
+# an inactive program with phase durations between the simulation steps keeps its schedule
+inactive_fractional_phases
