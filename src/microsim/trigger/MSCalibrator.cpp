@@ -65,6 +65,9 @@ MSCalibrator::CalibratorCommand::shiftTime(SUMOTime currentTime, SUMOTime execTi
     UNUSED_PARAMETER(currentTime);
     UNUSED_PARAMETER(execTime);
     UNUSED_PARAMETER(newTime);
+    if (myCalibrator->myCommand != this) {
+        return -1;
+    }
     myCalibrator->myCurrentStateInterval = myCalibrator->myIntervals.begin();
     return 0;
 }
@@ -159,12 +162,18 @@ MSCalibrator::init() {
         if (myIntervals.back().end == -1) {
             myIntervals.back().end = SUMOTime_MAX;
         }
-        // calibration should happen after regular insertions have taken place
-        MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(new CalibratorCommand(this));
+        scheduleCalibration();
     } else {
         WRITE_WARNINGF(TL("No flow intervals in calibrator '%'."), getID());
     }
     myDidInit = true;
+}
+
+
+void
+MSCalibrator::scheduleCalibration() {
+    myCommand = new CalibratorCommand(this);
+    MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(myCommand);
 }
 
 
@@ -352,6 +361,9 @@ MSCalibrator::removePending() {
 
 SUMOTime
 MSCalibrator::execute(SUMOTime currentTime) {
+    if (myCurrentStateInterval == myIntervals.end()) {
+        return SUMOTime_MAX - currentTime;
+    }
     const bool calibrateFlow = myCurrentStateInterval->q >= 0;
     const bool calibrateSpeed = myCurrentStateInterval->v >= 0;
     // get current simulation values (valid for the last simulation second)
@@ -714,6 +726,9 @@ MSCalibrator::getNewVehicleID() {
 
 void
 MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double speed, SUMOVehicleParameter vehicleParameter) {
+    if (begin >= end) {
+        throw ProcessError(TLF("Cannot set flow for calibrator '%' with negative interval.", getID()));
+    }
     auto it = myCurrentStateInterval;
     while (it != myIntervals.end()) {
         if (it->begin > begin) {
@@ -732,12 +747,14 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
             return;
         } else if (begin < it->end) {
             throw ProcessError(TLF("Cannot set flow for calibrator '%' with overlapping interval.", getID()));
-        } else if (begin >= end) {
-            throw ProcessError(TLF("Cannot set flow for calibrator '%' with negative interval.", getID()));
         }
         it++;
     }
     // add interval at the end of the known intervals
+    if (!myIntervals.empty() && begin < myIntervals.back().end) {
+        throw ProcessError(TLF("Cannot set flow for calibrator '%' with overlapping interval.", getID()));
+    }
+    const bool needsScheduling = myCurrentStateInterval == myIntervals.end();
     const int intervalIndex = (int)(myCurrentStateInterval - myIntervals.begin());
     AspiredState state;
     state.begin = begin;
@@ -748,6 +765,9 @@ MSCalibrator::setFlow(SUMOTime begin, SUMOTime end, double vehsPerHour, double s
     myIntervals.push_back(state);
     // fix iterator
     myCurrentStateInterval = myIntervals.begin() + intervalIndex;
+    if (needsScheduling) {
+        scheduleCalibration();
+    }
 }
 
 /****************************************************************************/

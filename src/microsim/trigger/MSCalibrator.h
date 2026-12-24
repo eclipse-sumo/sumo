@@ -144,7 +144,7 @@ protected:
             myCalibrator(cali) {}
 
         SUMOTime execute(SUMOTime currentTime) {
-            return myCalibrator->execute(currentTime);
+            return myCalibrator->myCommand == this ? myCalibrator->execute(currentTime) : 0;
         }
 
         /** @brief Reschedule or deschedule the command when quick-loading state
@@ -245,6 +245,9 @@ protected:
 
     void init();
 
+    /// @brief Schedule calibration after regular vehicle insertion.
+    void scheduleCalibration();
+
     /// @brief number of vehicles expected to pass this interval
     int totalWished() const;
 
@@ -317,6 +320,9 @@ protected:
     std::vector<AspiredState> myIntervals;
     /// @brief Iterator pointing to the current interval
     std::vector<AspiredState>::const_iterator myCurrentStateInterval;
+
+    /// @brief The current end-of-step command, owned by the event control.
+    CalibratorCommand* myCommand = nullptr;
 
     std::vector<VehicleRemover*> myVehicleRemovers;
 
