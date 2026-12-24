@@ -101,12 +101,7 @@ as possible sinks.
 
 ## Flow Definitions
 
-The [definitions of the
-flow](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#repeated_vehicles_flows)
-is the same as for the [duarouter](../duarouter.md) with just a
-single difference: as it is not known where the vehicle will leave the
-network as the route it uses is randomly computed, the route must be
-specified using attribute *from* and attribute *to* must be omitted:
+JTRRouter uses the same [flow definitions](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#repeated_vehicles_flows) as [duarouter](../duarouter.md). To route a flow to a sink using turn probabilities, specify `from` and leave `to` unset. JTRRouter warns and ignores via waypoints in flows and trips.
 
 ```xml
 <routes>
