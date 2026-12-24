@@ -257,6 +257,7 @@ NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tl
     validateRailCrossings(nc, tlc);
     const OptionsCont& oc = OptionsCont::getOptions();
     const double rightBeforeLeftSpeed = oc.getFloat("junctions.right-before-left.speed-threshold");
+    const double zipperSpeed = oc.getFloat("zipper-guess.speed-threshold");
     for (const auto& nodeIt : nc) {
         NBNode* const n = nodeIt.second;
         // the type may already be set from the data
@@ -283,6 +284,11 @@ NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tl
             continue;
         }
 
+        if (zipperSpeed > 0 && !isRailwayNode(n) && isZipperCandidate(n, zipperSpeed)) {
+            n->myType = SumoXMLNodeType::ZIPPER;
+            n->myTypeWasGuessed = true;
+            continue;
+        }
         // check whether the junction is not a real junction
         if (n->myIncomingEdges.size() == 1) {
             n->myType = SumoXMLNodeType::PRIORITY;
@@ -394,6 +400,24 @@ NBNodeTypeComputer::isRailwayNode(const NBNode* n) {
         }
     }
     return hasRailway;
+}
+
+
+bool
+NBNodeTypeComputer::isZipperCandidate(const NBNode* n, double speedThreshold) {
+    if (n->myIncomingEdges.size() == 1 && n->myOutgoingEdges.size() == 1) {
+        return n->isZipperLaneReduction(n->myIncomingEdges.front(), n->myOutgoingEdges.front(), speedThreshold);
+    }
+    if (n->myIncomingEdges.size() == 2 && n->myOutgoingEdges.size() == 2 && n->isSimpleContinuation(false)) {
+        for (NBEdge* const in : n->myIncomingEdges) {
+            EdgeVector::const_iterator opposite = std::find_if(n->myOutgoingEdges.begin(), n->myOutgoingEdges.end(), NBContHelper::opposite_finder(in));
+            NBContHelper::nextCW(n->myOutgoingEdges, opposite);
+            if (n->isZipperLaneReduction(in, *opposite, speedThreshold)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 // ---------------------------------------------------------------------------

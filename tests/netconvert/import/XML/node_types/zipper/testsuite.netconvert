@@ -16,3 +16,7 @@ merge_intersection_difficult_angles
 
 # two edges merging into one
 merge_intersection_difficult_angles_pass
+
+# guess zipper nodes at lane reductions below speed threshold
+guess_speed_threshold
+guess_speed_threshold_two_way

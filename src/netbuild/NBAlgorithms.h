@@ -205,6 +205,9 @@ public:
 
     /// @brief whether the given node only has rail edges
     static bool isRailwayNode(const NBNode* n);
+
+    /// @brief whether the given node is a lane reduction below speedThreshold suitable for zipper merging
+    static bool isZipperCandidate(const NBNode* n, double speedThreshold);
 };
 
 

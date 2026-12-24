@@ -34,6 +34,7 @@ vehicles to change-lanes. In some situations it may be
 appropriate to declare the node where the lane number changes as a
 [zipper node](../Networks/PlainXML.md#node_types)
 instead.
+Passing option **--zipper-guess.speed-threshold** {{DT_FLOAT}} to [netconvert](../netconvert.md) automatically sets lane reductions with incoming speeds below that threshold to zipper junctions.
 
 ### Combined On-Off-Ramps
 

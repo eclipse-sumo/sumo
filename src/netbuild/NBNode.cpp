@@ -1466,7 +1466,7 @@ NBNode::computeLanes2Lanes() {
         }
     }
     // special case d):
-    //  one in, one out, the outgoing has one lane less and node has type 'zipper'
+    //  one in, one out, the outgoing has fewer lanes and node has type 'zipper'
     if (myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1 && myType == SumoXMLNodeType::ZIPPER) {
         NBEdge* in = myIncomingEdges[0];
         NBEdge* out = myOutgoingEdges[0];
@@ -1480,15 +1480,8 @@ NBNode::computeLanes2Lanes() {
             std::cout << "l2l node=" << getID() << " specialCase d\n";
         }
 #endif
-        const int inOffset = MAX2(0, in->getFirstNonPedestrianLaneIndex(FORWARD, true));
-        const int outOffset = MAX2(0, out->getFirstNonPedestrianLaneIndex(FORWARD, true));
-        if (in->getStep() <= NBEdge::EdgeBuildingStep::LANES2EDGES
-                && in->getNumLanes() - inOffset == out->getNumLanes() - outOffset + 1
-                && in != out
-                && in->isConnectedTo(out)) {
-            for (int i = inOffset; i < in->getNumLanes(); ++i) {
-                in->setConnection(i, out, MIN2(outOffset + i, out->getNumLanes() - 1), NBEdge::Lane2LaneInfoType::COMPUTED, true);
-            }
+        if (setZipperConnections(in, out)) {
+            recheckVClassConnections(out);
             return;
         }
     }
@@ -1533,7 +1526,10 @@ NBNode::computeLanes2Lanes() {
         // get the information about edges that do approach this edge
         getEdgesThatApproach(currentOutgoing, approaching);
         const int numApproaching = (int)approaching.size();
-        if (numApproaching != 0) {
+        if (numApproaching == 1 && myType == SumoXMLNodeType::ZIPPER
+                && setZipperConnections(approaching[0], currentOutgoing)) {
+            // connections set by zipper reduction helper
+        } else if (numApproaching != 0) {
             ApproachingDivider divider(approaching, currentOutgoing);
             Bresenham::compute(&divider, numApproaching, divider.numAvailableLanes());
         }
@@ -1820,6 +1816,99 @@ NBNode::getReduction(const NBEdge* in, const NBEdge* out, int& inOffset, int& in
     inEnd = in->getFirstNonPedestrianLaneIndex(BACKWARD, true) + 1;
     outEnd = out->getFirstNonPedestrianLaneIndex(BACKWARD, true) + 1;
     reduction = (inEnd - inOffset) - (outEnd - outOffset);
+}
+
+
+bool
+NBNode::getZipperLaneRange(const NBEdge* in, const NBEdge* out, int& inOffset, int& inEnd, int& outOffset, int& outEnd, int& reduction) const {
+    if (in == out || in->isTurningDirectionAt(out) || in->getTurnDestination() == out) {
+        return false;
+    }
+    const int inMotorOffset = in->getFirstNonPedestrianNonBicycleLaneIndex(FORWARD, true);
+    const int outMotorOffset = out->getFirstNonPedestrianNonBicycleLaneIndex(FORWARD, true);
+    if ((inMotorOffset < 0) != (outMotorOffset < 0)) {
+        return false;
+    }
+    getReduction(in, out, inOffset, inEnd, outOffset, outEnd, reduction);
+    if (inMotorOffset < 0) {
+        inOffset = MAX2(0, in->getFirstNonPedestrianLaneIndex(FORWARD, true));
+        outOffset = MAX2(0, out->getFirstNonPedestrianLaneIndex(FORWARD, true));
+        reduction = (inEnd - inOffset) - (outEnd - outOffset);
+    }
+    return reduction > 0 && outEnd > outOffset;
+}
+
+
+bool
+NBNode::isZipperLaneReduction(const NBEdge* in, const NBEdge* out, double speedThreshold) const {
+    int inOffset, inEnd, outOffset, outEnd, reduction;
+    if (!getZipperLaneRange(in, out, inOffset, inEnd, outOffset, outEnd, reduction)) {
+        return false;
+    }
+    double maxSpeed = 0.;
+    for (int i = inOffset; i < inEnd; ++i) {
+        maxSpeed = MAX2(maxSpeed, in->getLaneSpeed(i));
+    }
+    if (maxSpeed >= speedThreshold) {
+        return false;
+    }
+    if (in->getStep() > NBEdge::EdgeBuildingStep::LANES2EDGES) {
+        std::map<int, int> targetCounts;
+        for (const NBEdge::Connection& c : in->getConnections()) {
+            if (c.toEdge == out && c.toLane >= 0 && ++targetCounts[c.toLane] >= 2) {
+                return true;
+            }
+        }
+        return false;
+    }
+    const int inLanes = inEnd - inOffset;
+    const int outLanes = outEnd - outOffset;
+    std::map<int, int> targetCounts;
+    bool hasMerge = false;
+    for (int i = inOffset; i < inEnd; ++i) {
+        const int toLane = (reduction == 1
+                            ? MIN2(outOffset + i - inOffset, outEnd - 1)
+                            : outOffset + (i - inOffset) * outLanes / inLanes);
+        if ((in->getPermissions(i) & out->getPermissions(toLane) & ~SVC_PEDESTRIAN) != 0) {
+            if (++targetCounts[toLane] >= 2) {
+                hasMerge = true;
+            }
+        }
+    }
+    return hasMerge && (int)targetCounts.size() == outLanes;
+}
+
+
+bool
+NBNode::setZipperConnections(NBEdge* in, NBEdge* out) {
+    int inOffset, inEnd, outOffset, outEnd, reduction;
+    if (in->getStep() <= NBEdge::EdgeBuildingStep::LANES2EDGES
+            && in->isConnectedTo(out)
+            && getZipperLaneRange(in, out, inOffset, inEnd, outOffset, outEnd, reduction)) {
+        const int inLanes = inEnd - inOffset;
+        const int outLanes = outEnd - outOffset;
+        std::map<int, int> targetCounts;
+        std::vector<std::pair<int, int> > lanePairs;
+        bool hasMerge = false;
+        for (int i = inOffset; i < inEnd; ++i) {
+            const int toLane = (reduction == 1
+                                ? MIN2(outOffset + i - inOffset, outEnd - 1)
+                                : outOffset + (i - inOffset) * outLanes / inLanes);
+            if ((in->getPermissions(i) & out->getPermissions(toLane) & ~SVC_PEDESTRIAN) != 0) {
+                lanePairs.push_back(std::make_pair(i, toLane));
+                if (++targetCounts[toLane] >= 2) {
+                    hasMerge = true;
+                }
+            }
+        }
+        if (hasMerge && (int)targetCounts.size() == outLanes) {
+            for (const auto& pair : lanePairs) {
+                in->setConnection(pair.first, out, pair.second, NBEdge::Lane2LaneInfoType::COMPUTED, true);
+            }
+            return true;
+        }
+    }
+    return false;
 }
 
 

@@ -252,6 +252,7 @@
         <xsd:all>
             <xsd:element name="junctions.right-before-left.speed-threshold" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="junctions.left-before-right" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="zipper-guess.speed-threshold" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="no-internal-links" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="no-turnarounds" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="no-turnarounds.tls" type="boolOptionType" minOccurs="0"/>
