@@ -1,0 +1,1 @@
+-n net3.net.xml -e 4 --seed 42 --no-validate --edge-type-probability-file data.txt

@@ -1,0 +1,3 @@
+--osm-files osm.xml
+--construction-date 2027-06-01
+--ptstop-output additional.xml

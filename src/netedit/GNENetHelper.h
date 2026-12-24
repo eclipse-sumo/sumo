@@ -37,7 +37,7 @@
 #include <utils/gui/globjects/GUIShapeContainer.h>
 #include <utils/gui/settings/GUIVisualizationSettings.h>
 #include <utils/router/SUMOAbstractRouter.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 // ===========================================================================
 // class declarations

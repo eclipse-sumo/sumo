@@ -1,0 +1,15 @@
+<additional>
+    <tlLogic id="J2" type="static" programID="detour_green" offset="0">
+        <phase duration="3" state="Grrr"/>
+        <phase duration="3" state="yrrr"/>
+        <phase duration="4" state="rrGG"/>
+        <phase duration="3" state="rryy"/>
+        <phase duration="64" state="rGrr"/>
+        <phase duration="3" state="ryrr"/>
+    </tlLogic>
+    <WAUT id="change" refTime="0" startProg="0">
+        <wautSwitch time="100" to="detour_green"/>
+        <wautSwitch time="200" to="0"/>
+    </WAUT>
+    <wautJunction junctionID="J2" wautID="change"/>
+</additional>
