@@ -74,7 +74,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <trainStop id="271135799" name="Loher Brücke" lane="37195413_0" startPos="1592.78" endPos="1792.78" friendlyPos="true" lines="60"/>
     <trainStop id="271135812" name="Adlerbrücke" lane="37195413_0" startPos="2148.43" endPos="2348.43" friendlyPos="true" lines="60"/>
     <trainStop id="271135862" name="Werther Brücke" lane="37195413_0" startPos="3637.81" endPos="3837.81" friendlyPos="true" lines="60"/>
-    <busStop id="271135876" name="Wupperfeld" lane="37195413_0" startPos="4288.96" endPos="4313.96" friendlyPos="true"/>
+    <busStop id="271135876" name="Wupperfeld" lane="37195413_0" startPos="4288.96" endPos="4313.96" friendlyPos="true">
+        <param key="ref:IFOPT" value="de:05124:11600:22:2"/>
+    </busStop>
     <trainStop id="272692299" name="Landgericht" lane="305115093_0" startPos="1089.09" endPos="1289.09" friendlyPos="true" lines="60"/>
     <trainStop id="272692551" name="Völklinger Straße" lane="37195413_0" startPos="825.04" endPos="1025.04" friendlyPos="true" lines="60"/>
     <trainStop id="272694179" name="Alter Markt" lane="37195413_0" startPos="2883.34" endPos="3083.34" friendlyPos="true" lines="60"/>
@@ -86,5 +88,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <trainStop id="432883106" name="Sonnborner Straße" lane="36388592_0" startPos="2138.64" endPos="2338.64" friendlyPos="true" lines="60"/>
     <busStop id="432883109" name="Zoo/Stadion" lane="326203721_0" startPos="36.29" endPos="61.29" friendlyPos="true" lines="60"/>
     <trainStop id="454042501" name="Bruch" lane="36388592_0" startPos="644.92" endPos="844.92" friendlyPos="true" lines="60"/>
-    <busStop id="4919325944" name="Wupperfeld" lane="37195413_0" startPos="4306.97" endPos="4331.97" friendlyPos="true" lines="60"/>
+    <busStop id="4919325944" name="Wupperfeld" lane="37195413_0" startPos="4306.97" endPos="4331.97" friendlyPos="true" lines="60">
+        <param key="ref:IFOPT" value="de:05124:11600:21:1"/>
+    </busStop>
 </additional>
