@@ -19,6 +19,7 @@ TWLT_diagonal
 # the outer lanes are not connected
 TWLT_disconnected_outer
 TWLT_sidewalks
+TWLT_sidewalks_tls
 
 # test right of way ruleswhen TLWT ends
 TWLT_end
