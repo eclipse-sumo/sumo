@@ -25,6 +25,7 @@
 #pragma once
 #include <config.h>
 
+#include <functional>
 #include <vector>
 #include <stdexcept>
 #include "AGPerson.h"
@@ -75,7 +76,8 @@ public:
      * @param[in]: employmentRate (1 - unemploymentRate)
      * @param[in]: wps the list of work positions (open or not) in the city
      */
-    void tryToWork(double employmentRate, std::vector<AGWorkPosition>* wps);
+    void tryToWork(double employmentRate, std::vector<AGWorkPosition>* wps,
+                   const std::function<bool(const AGWorkPosition&)>& filter = nullptr);
 
     /** @brief Called when the adult has lost her job.
      *
@@ -114,5 +116,6 @@ private:
      * @param[in] the list of work positions (free or not)
      * @return the chosen free work position
      */
-    static AGWorkPosition* randomFreeWorkPosition(std::vector<AGWorkPosition>* wps);
+    static AGWorkPosition* randomFreeWorkPosition(std::vector<AGWorkPosition>* wps,
+            const std::function<bool(const AGWorkPosition&)>& filter = nullptr);
 };

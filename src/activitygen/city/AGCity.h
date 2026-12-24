@@ -29,6 +29,9 @@
 #include <iostream>
 #include <vector>
 #include <list>
+#include <map>
+#include <utility>
+#include <utils/common/SUMOVehicleClass.h>
 #include "AGPosition.h"
 #include "AGDataAndStatistics.h"
 #include "AGSchool.h"
@@ -52,7 +55,9 @@ public:
     AGCity(RONet* net) :
         statData(AGDataAndStatistics::getDataAndStatistics()),
         net(net),
-        streetsCompleted(false) {};
+        streetsCompleted(false),
+        myValidBusLinesChecked(false),
+        myHasValidBusLines(false) {};
 
     /**
      * generates streets: complete the "streets" vector using the DataAndStat's map edges.
@@ -73,7 +78,47 @@ public:
     /**
      * returns a random street
      */
-    const AGStreet& getRandomStreet();
+    const AGStreet& getRandomStreet() const;
+
+    /// @brief Returns whether a directed path exists from 'from' to 'to' for the given vehicle class
+    bool isConnected(const AGStreet& from, const AGStreet& to, SUMOVehicleClass vClass = SVC_PASSENGER) const;
+
+    /// @brief Returns whether a trip from 'from' to 'to' (including same-edge position order) is valid
+    bool isConnected(const AGPosition& from, const AGPosition& to, SUMOVehicleClass vClass = SVC_PASSENGER) const;
+
+    /// @brief Returns whether both directions between 'from' and 'to' are routable
+    bool isRoundTripValid(const AGPosition& from, const AGPosition& to, SUMOVehicleClass vClass = SVC_PASSENGER) const;
+
+    /// @brief Returns whether a non-empty directed cycle from 'street' back to itself exists
+    bool canLoop(const AGStreet& street, SUMOVehicleClass vClass = SVC_PASSENGER) const;
+
+    /// @brief Returns whether a trip sequence dep -> via... -> arr is valid for the given vehicle class
+    bool isEdgeSequenceValid(const AGPosition& dep, const std::list<AGPosition>& via,
+                             const AGPosition& arr, SUMOVehicleClass vClass) const;
+
+    /// @brief Returns whether all passenger streets form one strongly connected loopable component
+    bool isPassengerNetworkStronglyConnected() const;
+
+    /// @brief Returns whether the position matches one of the configured city gates
+    bool isCityGate(const AGPosition& pos) const;
+
+    /// @brief Returns whether a car trip from home to dest is routable (round trip, or one-way to a city gate)
+    bool isCarReachable(const AGPosition& home, const AGPosition& dest) const;
+
+    /// @brief Returns whether at least one configured bus line has a valid connected route for buses
+    bool hasValidBusLines() const;
+
+    /// @brief Returns a random passenger street mutually reachable with origin, or nullptr if none exists
+    const AGStreet* getRandomReachableStreet(const AGStreet& origin) const;
+
+    /// @brief Returns a random pair of passenger positions with a valid directed path from dep to arr
+    std::pair<AGPosition, AGPosition> getRandomConnectedPair() const;
+
+    /// @brief Returns the index of a reachable city gate (incoming: gate -> target, outgoing: target -> gate), or -1
+    int getReachableCityGate(const AGPosition& target, bool incoming) const;
+
+    /// @brief Returns whether at least one city gate can reach (incoming=true) or be reached from (incoming=false) target
+    bool hasReachableCityGate(const AGPosition& target, bool incoming) const;
 
     AGDataAndStatistics& statData;
     std::vector<AGStreet*> streets;
@@ -96,6 +141,20 @@ private:
      */
     void generateIncomingPopulation();
 
+    struct Connectivity {
+        std::vector<int> scc;
+        std::vector<int> sccSize;
+        std::vector<bool> selfLoop;
+        std::vector<int> wcc;
+        std::vector<std::vector<int> > dagAdj;
+        mutable std::map<std::pair<int, int>, bool> dagReachCache;
+        std::vector<std::vector<const AGStreet*> > sccPassengerStreets;
+        bool allPassengerStronglyConnected = false;
+        bool built = false;
+    };
+
+    const Connectivity& getConnectivity(SUMOVehicleClass vClass) const;
+
     // @brief network of the city
     RONet* net;
     /**
@@ -105,6 +164,10 @@ private:
     bool streetsCompleted;
 
     int nbrCars;
+
+    mutable std::map<SUMOVehicleClass, Connectivity> myConnectivity;
+    mutable bool myValidBusLinesChecked;
+    mutable bool myHasValidBusLines;
 
 private:
     /// @brief invalidated assignment operator

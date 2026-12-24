@@ -79,7 +79,7 @@ AGSchool::getEndAge() {
 }
 
 AGPosition
-AGSchool::getPosition() {
+AGSchool::getPosition() const {
     return location;
 }
 

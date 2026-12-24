@@ -33,6 +33,12 @@
 
 
 // ===========================================================================
+// class declarations
+// ===========================================================================
+class AGCity;
+
+
+// ===========================================================================
 // class definitions
 // ===========================================================================
 class AGTrip {
@@ -118,6 +124,8 @@ public:
      * returns whether this is a daily trip or a one day trip
      */
     bool isDaily() const;
+    /// @brief Returns whether this trip is routable in the given city network
+    bool isValid(const AGCity& city) const;
 
 private:
     AGPosition myFrom;

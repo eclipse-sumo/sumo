@@ -128,7 +128,11 @@ AGFreeTime::typeFromHomeDay(int day) {
     if (myHousehold->getCars().empty()) {
         return true;
     }
-    AGPosition destination(myHousehold->getTheCity()->getRandomStreet());
+    const AGStreet* const destStreet = myHousehold->getTheCity()->getRandomReachableStreet(myHousehold->getPosition().getStreet());
+    if (destStreet == nullptr) {
+        return true;
+    }
+    AGPosition destination(*destStreet);
     int depTime = randomTimeBetween(MAX2(backHome, TB_DAY), (TB_DAY + TE_DAY) / 2);
     int arrTime = this->arrHour(myHousehold->getPosition(), destination, depTime);
     int retTime = randomTimeBetween(arrTime, TE_DAY);
@@ -149,7 +153,11 @@ AGFreeTime::typeFromHomeEvening(int day) {
     if (myHousehold->getCars().empty()) {
         return true;
     }
-    AGPosition destination(myHousehold->getTheCity()->getRandomStreet());
+    const AGStreet* const destStreet = myHousehold->getTheCity()->getRandomReachableStreet(myHousehold->getPosition().getStreet());
+    if (destStreet == nullptr) {
+        return true;
+    }
+    AGPosition destination(*destStreet);
     int depTime = randomTimeBetween(MAX2(backHome, TB_EVENING), TE_EVENING);
     int arrTime = this->arrHour(myHousehold->getPosition(), destination, depTime);
     int retTime = randomTimeBetween(arrTime, TE_EVENING);
@@ -172,7 +180,11 @@ AGFreeTime::typeFromHomeNight(int day) {
     if (myHousehold->getCars().empty()) {
         return true;
     }
-    AGPosition destination(myHousehold->getTheCity()->getRandomStreet());
+    const AGStreet* const destStreet = myHousehold->getTheCity()->getRandomReachableStreet(myHousehold->getPosition().getStreet());
+    if (destStreet == nullptr) {
+        return true;
+    }
+    AGPosition destination(*destStreet);
 
     int depTime = randomTimeBetween(MAX2(backHome, TB_NIGHT), TE_NIGHT);
     int arrTime = this->arrHour(myHousehold->getPosition(), destination, depTime);

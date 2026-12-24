@@ -35,10 +35,11 @@
 // method definitions
 // ===========================================================================
 AGWorkPosition*
-AGAdult::randomFreeWorkPosition(std::vector<AGWorkPosition>* wps) {
+AGAdult::randomFreeWorkPosition(std::vector<AGWorkPosition>* wps,
+                                const std::function<bool(const AGWorkPosition&)>& filter) {
     std::vector<AGWorkPosition*> freePos;
     for (std::vector<AGWorkPosition>::iterator i = wps->begin(); i != wps->end(); ++i) {
-        if (!i->isTaken()) {
+        if (!i->isTaken() && (!filter || filter(*i))) {
             freePos.push_back(&*i);
         }
     }
@@ -60,11 +61,12 @@ AGAdult::print() const {
 
 
 void
-AGAdult::tryToWork(double rate, std::vector<AGWorkPosition>* wps) {
+AGAdult::tryToWork(double rate, std::vector<AGWorkPosition>* wps,
+                   const std::function<bool(const AGWorkPosition&)>& filter) {
     if (decide(rate)) {
         // Select the new work position before giving up the current one.
         // This avoids that the current one is the same as the new one.
-        AGWorkPosition* newWork = randomFreeWorkPosition(wps);
+        AGWorkPosition* newWork = randomFreeWorkPosition(wps, filter);
 
         if (work != nullptr) {
             work->let();
