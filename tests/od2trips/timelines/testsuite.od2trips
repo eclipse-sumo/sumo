@@ -30,3 +30,9 @@ timeline_flows
 
 # 24h timeline with demand gaps
 hours_demand_gaps
+
+# Fractional demand crosses a zero-weight interval.
+zero_demand_gap
+
+# An all-zero timeline yields empty trip and flow outputs.
+zero_demand_day

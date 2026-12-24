@@ -1,0 +1,4 @@
+<tazs>
+    <taz id="1" edges="source"/>
+    <taz id="2" edges="sink"/>
+</tazs>
