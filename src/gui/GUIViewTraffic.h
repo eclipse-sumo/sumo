@@ -40,6 +40,7 @@ class GUISUMOViewParent;
 class GUIVehicle;
 class GUIVideoEncoder;
 class MSRoute;
+class MFXCheckableButton;
 
 
 // ===========================================================================
@@ -50,6 +51,8 @@ class MSRoute;
  * Microsocopic view at the simulation
  */
 class GUIViewTraffic : public GUISUMOAbstractView {
+    FXDECLARE(GUIViewTraffic)
+
 public:
     /// @brief constructor
     GUIViewTraffic(FXComposite* p, GUIMainWindow& app,
@@ -117,6 +120,12 @@ public:
 
     long onDoubleClicked(FXObject*, FXSelector, void*) override;
 
+    long onCmdToggleMeasureDistance(FXObject*, FXSelector, void*);
+    long onLeftBtnPress(FXObject*, FXSelector, void*) override;
+    long onLeftBtnRelease(FXObject*, FXSelector, void*) override;
+    long onMouseMove(FXObject*, FXSelector, void*) override;
+    long onKeyPress(FXObject*, FXSelector, void*) override;
+
     /** @brief Adds a frame to a video snapshot which will be initialized if necessary
      */
     void saveFrame(const std::string& destFile, FXColor* buf) override;
@@ -154,6 +163,15 @@ protected:
     GUILane* getLaneUnderCursor() override;
 
 private:
+    void updateMeasurement(const Position& end);
+    void drawMeasurement() const;
+
+    /// @brief The measurement tool and two endpoints for this view.
+    MFXCheckableButton* myMeasureButton = nullptr;
+    Position myMeasureStart = Position::INVALID;
+    Position myMeasureEnd = Position::INVALID;
+    bool myMeasureClick = false;
+
     GUIGlID myTrackedID;
 
     /// @brief whether game mode was set to 'tls'

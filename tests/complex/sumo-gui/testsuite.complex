@@ -3,3 +3,6 @@ stateReplay
 
 # testing replay of fcd data
 fcdReplay
+
+# testing the 2D distance measurement tool
+measure_distance
