@@ -70,8 +70,9 @@ Loading additional-files from '002/../input_additional.add.xml' ... done (23ms).
 Loading route-files incrementally from '002/input_trips_002.rou.xml.gz'
 Loading done.
 Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
+Warning: Teleporting vehicle 'p1_0'; waited too long (blocked), lane='e2_4', time=318.00.
+Warning: Vehicle 'p1_0' ends teleporting on edge 'e3', time=318.00.
 Warning: Vehicle 'p0_0' aborted waiting at insertion for a person that will never come.
-Warning: Vehicle 'p1_0' aborted waiting at insertion for a person that will never come.
 Simulation ended at time: 3466.00.
 Reason: All vehicles have left the simulation.
 Performance:
@@ -80,13 +81,14 @@ Performance:
  UPS: 33923.913043
  UPS-Persons: 24271.739130
 Vehicles:
- Inserted: 14 (Loaded: 16)
+ Inserted: 15 (Loaded: 16)
  Running: 0
  Waiting: 0
+ Teleports: 1 (Jam: 1)
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 14 queries and explored 12.00 edges on average.
+DijkstraRouter answered 9 queries and explored 10.89 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '003/iteration_003_input_trips_002.duarcfg']
@@ -130,8 +132,9 @@ Loading additional-files from '004/../input_additional.add.xml' ... done (107ms)
 Loading route-files incrementally from '004/input_trips_004.rou.xml.gz'
 Loading done.
 Simulation version v1_26_0+1074-0d0ca2f0495 started with time: 0.00.
+Warning: Teleporting vehicle 'p1_0'; waited too long (blocked), lane='e2_4', time=318.00.
+Warning: Vehicle 'p1_0' ends teleporting on edge 'e3', time=318.00.
 Warning: Vehicle 'p0_0' aborted waiting at insertion for a person that will never come.
-Warning: Vehicle 'p1_0' aborted waiting at insertion for a person that will never come.
 Simulation ended at time: 3466.00.
 Reason: All vehicles have left the simulation.
 Performance:
@@ -140,11 +143,12 @@ Performance:
  UPS: 7575.242718
  UPS-Persons: 5419.902913
 Vehicles:
- Inserted: 14 (Loaded: 16)
+ Inserted: 15 (Loaded: 16)
  Running: 0
  Waiting: 0
+ Teleports: 1 (Jam: 1)
 Persons:
  Inserted: 4
  Running: 0
-DijkstraRouter answered 14 queries and explored 12.00 edges on average.
+DijkstraRouter answered 9 queries and explored 10.89 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

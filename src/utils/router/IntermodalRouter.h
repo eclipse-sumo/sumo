@@ -244,13 +244,13 @@ public:
         createNet();
         typename _InternalRouter::Prohibitions toProhibitPE;
         for (auto item : toProhibit) {
-            // an edge without pedestrian edges in the network (e.g. closed for pedestrians when the network was built)
-            // cannot be walked on anyway (#18601)
-            if (myIntermodalNet->hasBothDirections(item.first)) {
-                toProhibitPE[myIntermodalNet->getBothDirections(item.first).first] = item.second;
-                toProhibitPE[myIntermodalNet->getBothDirections(item.first).second] = item.second;
+            for (const auto* edge : myIntermodalNet->getPedestrianEdges(item.first)) {
+                toProhibitPE[edge] = item.second;
             }
-            toProhibitPE[myIntermodalNet->getCarEdge(item.first)] = item.second;
+            const auto* carEdge = myIntermodalNet->getCarEdge(item.first);
+            if (carEdge != nullptr) {
+                toProhibitPE[carEdge] = item.second;
+            }
         }
         myInternalRouter->prohibit(toProhibitPE);
     }
@@ -309,6 +309,7 @@ private:
             myIntermodalNet = new Network(E::getAllEdges(), false, myCarWalkTransfer);
             myIntermodalNet->addCarEdges(E::getAllEdges(), myTaxiWait);
             myCallback(*this);
+            myIntermodalNet->addWalkingAreaTransitions();
         }
         if (myInternalRouter == nullptr) {
             switch (myRoutingMode) {

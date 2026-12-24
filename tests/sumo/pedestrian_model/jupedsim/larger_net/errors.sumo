@@ -66,3 +66,4 @@ Warning: Polygon ':875_w1' at junction '875' has been replaced by its convex hul
 Warning: Polygon ':879_c1' at junction '879' has been replaced by its convex hull as it is not simple.
 Warning: Polygon ':881_c0' at junction '881' has been replaced by its convex hull as it is not simple.
 Warning: Waiting point 886.05,1159.70 is not in the geometry for exit on ':37_c1_0'.
+Warning: Waiting point 648.39,821.74 is not in the geometry for entry on ':733_c0_0'.
