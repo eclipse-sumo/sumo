@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="tr" mainDir="up">
+        <trackTopology>
+          <trackBegin id="begin" pos="100" absPos="100"><bufferStop id="bs1"/></trackBegin>
+          <trackEnd id="end" pos="2100" absPos="2100"><bufferStop id="bs2"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <speedChanges>
+            <speedChange id="speed" pos="700" dir="up" vMax="80"/>
+          </speedChanges>
+          <electrificationChanges>
+            <electrificationChange id="overhead" pos="500" type="overhead" voltage="15000" frequency="16.7"/>
+            <electrificationChange id="repeat" pos="550" type="overhead" voltage="15000" frequency="16.70"/>
+            <electrificationChange id="voltage" pos="800" type="overhead" voltage="25000"/>
+            <electrificationChange id="neutral" pos="1100" type="none" voltage="0"/>
+            <electrificationChange id="thirdRail" pos="1500" type="3rdRail" voltage="750" frequency="0"/>
+            <electrificationChange id="inactive" pos="1700" type="none">
+              <states><state id="inactiveState" disabled="true"/></states>
+            </electrificationChange>
+            <electrificationChange id="otherType" pos="1850" type="other:contact" voltage="1000"/>
+            <electrificationChange id="terminal" pos="2100" type="sideRail" voltage="750"/>
+          </electrificationChanges>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
