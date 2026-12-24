@@ -1,0 +1,6 @@
+<connections>
+    <connection from="beforeChoice" to="beforeSlow" fromLane="0" toLane="1"/>
+    <connection from="beforeChoice" to="beforeFast" fromLane="0" toLane="0"/>
+    <connection from="beforeSlow" to="afterSafe" fromLane="0" toLane="0"/>
+    <connection from="beforeSlow" to="afterSafe" fromLane="1" toLane="0" uncontrolled="true"/>
+</connections>
