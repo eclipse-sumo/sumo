@@ -1,0 +1,6 @@
+<add>
+    <tlLogic id="C" type="actuated" programID="0" offset="0">
+        <phase duration="10" state="Gr" name="NS" next="EW"/>
+        <phase duration="10" state="rG" name="EW" next="NS"/>
+    </tlLogic>
+</add>
