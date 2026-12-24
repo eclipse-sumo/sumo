@@ -1,0 +1,10 @@
+<edges>
+    <edge id="start" from="a" to="b" speed="10" allow="bus" />
+    <edge id="direct" from="b" to="c" speed="10" allow="bus" />
+    <edge id="middle" from="c" to="d" speed="10" allow="bus" />
+    <edge id="end" from="d" to="f" speed="10" allow="bus" />
+    <edge id="away" from="b" to="p" speed="10" allow="bus" />
+    <edge id="around" from="p" to="r" speed="10" allow="bus" />
+    <edge id="back" from="r" to="s" speed="10" allow="bus" />
+    <edge id="known" from="s" to="d" speed="10" allow="bus" />
+</edges>

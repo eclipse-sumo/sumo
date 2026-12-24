@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 19:52:03.174366 by Eclipse SUMO gtfs2pt.py v1.28.0
+<configuration>
+    <merged-csv value="data.csv"/>
+    <modes value="bus"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml"/>
+    <stops value="input_stops.xml"/>
+    <patched-stops value="input_stopinfos.xml"/>
+    <radius value="32.0"/>
+    <retry-detour-factor value="2.0"/>
+    <warn-detour-factor value="2.0"/>
+    <bulk-prefix value=""/>
+    <bulk-threads value="1"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="t" edges="start away around back known end">
+        <stop busStop="t.0" duration="10" until="0"/> <!-- Stop 1 -->
+        <stop busStop="t.1" duration="10" until="120"/> <!-- Stop 2 -->
+        <stop busStop="t.2" duration="10" until="240"/> <!-- Stop 3 -->
+    </route>
+    <route id="u" edges="start direct middle end">
+        <stop busStop="t.0" duration="10" until="0"/> <!-- Stop 1 -->
+        <stop busStop="u.1" duration="10" until="120"/> <!-- Stop 2 -->
+        <stop busStop="t.2" duration="10" until="240"/> <!-- Stop 3 -->
+    </route>
+    <vehicle id="t.0" route="t" type="bus" depart="120" line="t">
+        <param key="gtfs.route_name" value="t"/>
+    </vehicle>
+    <vehicle id="u.0" route="u" type="bus" depart="120" line="u">
+        <param key="gtfs.route_name" value="u"/>
+    </vehicle>
+</routes>
