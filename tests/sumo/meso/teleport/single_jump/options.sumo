@@ -1,1 +1,2 @@
 --meso-junction-control --no-step-log --verbose --net-file=net.net.xml --routes=input_routes.rou.xml -a input_additional.add.xml 
+--teleport-output teleports.xml
