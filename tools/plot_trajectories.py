@@ -29,12 +29,11 @@ from __future__ import print_function
 import sys
 from collections import defaultdict
 import math
-import matplotlib.pyplot as plt
 
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 from sumolib.xml import parse_fast_nested  # noqa
 from sumolib.miscutils import commonprefix, uMin, uMax, parseTime  # noqa
 from sumolib.options import ArgumentParser  # noqa
-from sumolib.visualization import helpers  # noqa
 
 KEYS = {
     't': 'Time',
@@ -51,8 +50,8 @@ KEYS = {
 
 def getOptions(args=None):
     optParser = ArgumentParser(conflict_handler="resolve")
-    helpers.addInteractionOptions(optParser)
-    helpers.addPlotOptions(optParser)
+    addInteractionOptions(optParser)
+    addPlotOptions(optParser)
     optParser.add_option("-t", "--trajectory-type", category="processing", dest="ttype", default="ds",
                          help="select two letters from [t, s, d, a, i, x, y, k, g] to plot"
                          + " Time, Speed, Distance, Acceleration, Angle,"
@@ -126,6 +125,9 @@ def onpick(event):
 
 
 def main(options):
+    import matplotlib.pyplot as plt
+    from sumolib.visualization import helpers
+
     fig = plt.figure(figsize=(14, 9), dpi=100)
     fig.canvas.mpl_connect('pick_event', onpick)
 

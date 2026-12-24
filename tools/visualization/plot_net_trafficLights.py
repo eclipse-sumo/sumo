@@ -22,11 +22,10 @@ from __future__ import print_function
 import os
 import sys
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 import sumolib  # noqa
-from sumolib.visualization import helpers  # noqa
+from sumolib._plot_options import addInteractionOptions, addPlotOptions  # noqa
 from sumolib.options import ArgumentParser  # noqa
-import matplotlib.pyplot as plt  # noqa
 
 
 def main(args=None):
@@ -46,10 +45,13 @@ def main(args=None):
     ap.add_argument("--edge-color", dest="defaultColor", category="visualization",
                     default='k', help="Defines the edge color")
     # standard plot options
-    helpers.addInteractionOptions(ap)
-    helpers.addPlotOptions(ap)
+    addInteractionOptions(ap)
+    addPlotOptions(ap)
     # parse
     options = ap.parse_args(args=args)
+
+    from sumolib.visualization import helpers
+    import matplotlib.pyplot as plt
 
     if options.verbose:
         print("Reading network from '%s'" % options.net)
