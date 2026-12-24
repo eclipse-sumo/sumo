@@ -31,6 +31,9 @@ pos_random_3veh
 # checks using a free position (3 vehicles, vmax)
 pos_free_3veh_vmax
 
+# Check that free insertion follows the closest leader.
+pos_free_queue_tail
+
 # departPos="last" departSpeed="15"
 pos_last_speed_given
 

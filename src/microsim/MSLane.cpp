@@ -547,6 +547,13 @@ MSLane::freeInsertion(MSVehicle& veh, double mspeed, double posLat,
         // check whether the vehicle can be put behind the last one if there is such
         const MSVehicle* const leader = myVehicles.back(); // @todo reproduction of bogus old behavior. see #1961
         const double leaderPos = leader->getBackPositionOnLane(this);
+        if (notification == MSMoveReminder::NOTIFICATION_DEPARTED && leader->isStopped()
+                && myVehicles.front()->getSpeed() > leader->getSpeed()
+                && leaderPos - minPos > veh.getCarFollowModel().brakeGap(mspeed) + veh.getVehicleType().getMinGap()
+                && isInsertionSuccess(&veh, mspeed, minPos, posLat, true, notification)) {
+            // The distant stop cannot constrain this departure behind the moving vehicle.
+            return true;
+        }
         const double speed = leader->getSpeed();
         const double frontGapNeeded = veh.getCarFollowModel().getSecureGap(&veh, leader, speed, leader->getSpeed(), leader->getCarFollowModel().getMaxDecel()) + veh.getVehicleType().getMinGap();
         if (leaderPos >= frontGapNeeded) {
