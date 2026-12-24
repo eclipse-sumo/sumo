@@ -1,0 +1,8 @@
+<routes>
+    <vType id="train" vClass="rail" carFollowModel="Rail" trainType="RB425" speedFactor="1"
+           speedFactorPremature="0.5" tau="5"/>
+    <vehicle id="train" type="train" depart="0" departSpeed="max">
+        <route edges="E0"/>
+        <stop lane="E0_0" endPos="9000" arrival="570" duration="1"/>
+    </vehicle>
+</routes>
