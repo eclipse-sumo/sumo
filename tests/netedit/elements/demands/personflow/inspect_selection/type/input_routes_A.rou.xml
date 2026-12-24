@@ -9,7 +9,7 @@
     <vType id="typeC" length="20.00" width="5.00" height="12.00" color="cyan"/>
 
     <!-- Vehicles, persons and containers (sorted by depart) -->
-    <personFlow id="pf_0" type="typeA" color="red" departPos="0.00" begin="10.00" end="3600.00" personsPerHour="1200.00">
+    <personFlow id="pf_0" type="typeA" color="red" departPos="0.00" begin="10.00" end="11.00" number="1">
         <personTrip from="Edge0" to="Edge2"/>
     </personFlow>
 </routes>
