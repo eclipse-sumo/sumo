@@ -1,0 +1,5 @@
+[collate_file]
+measurements:detector.add.xml
+
+[run_dependent_text]
+output:Namespace

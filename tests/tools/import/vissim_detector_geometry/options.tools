@@ -1,0 +1,1 @@
+-S $SUMO_HOME/tests/netconvert/import/vissim/leftist_conflictarea-prio/net.netconvert -o detector tools/import/vissim/convert_detectors2SUMO.py

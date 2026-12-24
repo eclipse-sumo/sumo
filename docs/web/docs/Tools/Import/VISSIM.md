@@ -289,6 +289,8 @@ The two signal programs shown here are compared using the graphical interfaces o
 
 # Converting induction loops and travel-time measurements
 
+The detector converter accepts both the legacy `point3D` and VISSIM 11 `linkPolyPoint` geometry tags.
+
 The Python script `convert_detectors2SUMO.py` reads induction loops and travel-time measurements from a VISSIM network and imports them into the SUMO network previously converted by `netconvert`. Conversion creates an additional `.add.xml` file, which must then be added to the SUMO configuration file for the simulation. Run the script as follows:
 
 ```
