@@ -131,6 +131,12 @@ protected:
         bool ptStopPosition;
         /// @brief Whether this node was excluded as a PT stop by --construction-date
         bool ptStopExcluded;
+        /// @brief Whether the node represents a bollard
+        bool bollardBarrier = false;
+        /// @brief Whether the bollard is fixed or unspecified
+        bool bollardFixed = true;
+        /// @brief Whether access is explicitly tagged at this node
+        bool bollardHasAccess = false;
         /// @brief The length of the pt stop
         double ptStopLength;
         /// @brief The name of the node
@@ -571,6 +577,9 @@ protected:
 
         /// @brief whether elevation data should be imported
         const bool myImportElevation;
+
+        /// @brief whether fixed bollards with default access restrictions should be imported
+        const bool myImportBollards;
 
         /// @brief custom requirements for rail signal tagging
         StringVector myRailSignalRules;
