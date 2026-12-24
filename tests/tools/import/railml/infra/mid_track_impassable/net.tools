@@ -79,7 +79,7 @@
         <lane id=":x3_0_0" index="0" allow="rail" speed="13.89" length="60.30" shape="994.59,0.00 934.29,0.00"/>
     </edge>
     <edge id=":x3_1" function="internal">
-        <lane id=":x3_1_0" index="0" allow="rail" speed="13.89" length="5.05" shape="994.64,-20.00 995.92,-19.98 997.71,-19.98 999.19,-20.12 999.51,-20.49"/>
+        <lane id=":x3_1_0" index="0" allow="rail" speed="13.89" length="4.93" shape="994.64,-20.00 996.09,-20.04 997.76,-20.14 999.09,-20.29 999.51,-20.49"/>
     </edge>
     <edge id=":x3_2" function="internal">
         <lane id=":x3_2_0" index="0" allow="rail" speed="13.89" length="43.97" shape="518.74,-20.00 562.71,-20.00"/>
@@ -136,11 +136,11 @@
     <edge id="X.500" from="x1" to="teX" priority="-1" type="None" routingType="2" length="498.45" shape="500.00,20.00 1000.00,20.00" bidi="-X">
         <lane id="X.500_0" index="0" allow="rail" speed="13.89" length="498.45" shape="501.50,20.00 1000.00,20.00"/>
     </edge>
-    <edge id="Y" from="tbY" to="x3" priority="-1" type="None" routingType="2" length="497.47" shape="0.00,-20.00 500.00,-20.00 1000.00,-20.00">
-        <lane id="Y_0" index="0" allow="rail" speed="13.89" length="497.47" shape="0.00,-20.00 500.00,-20.00 994.64,-20.00"/>
+    <edge id="Y" from="tbY" to="x3" priority="-1" type="None" routingType="2" length="497.53" shape="0.00,-20.00 500.00,-20.00 1000.00,-20.00">
+        <lane id="Y_0" index="0" allow="rail" speed="13.89" length="497.53" shape="0.00,-20.00 500.00,-20.00 994.64,-20.00"/>
     </edge>
-    <edge id="Y.500" from="x3" to="teY" priority="-1" type="None" routingType="2" length="497.16" shape="1000.10,-19.90 1000.00,-20.00">
-        <lane id="Y.500_0" index="0" allow="rail" speed="13.89" length="497.16" shape="999.51,-20.49 999.37,-20.63"/>
+    <edge id="Y.500" from="x3" to="teY" priority="-1" type="None" routingType="2" length="497.22" shape="1000.10,-19.90 1000.00,-20.00">
+        <lane id="Y.500_0" index="0" allow="rail" speed="13.89" length="497.22" shape="999.51,-20.49 999.37,-20.63"/>
     </edge>
 
     <junction id="sw1" type="priority" x="1500.00" y="0.00" incLanes="-B_0 -A_0 A.1000_0" intLanes=":sw1_0_0 :sw1_1_0" shape="1581.40,4.86 1581.53,1.66 1581.53,-1.60 1498.47,-1.60 1498.47,1.60" name="Switch &quot;A&quot;">
