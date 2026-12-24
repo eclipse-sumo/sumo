@@ -1809,12 +1809,7 @@ protected:
     double processTraCISpeedControl(double vSafe, double vNext);
 
 
-    /** @brief Erase passed drive items from myLFLinkLanes (and unregister approaching information for
-     *         corresponding links). Further, myNextDriveItem is reset.
-     *  @note  This is called in planMove() if the vehicle has no actionstep. All items until the position
-     *         myNextDriveItem are deleted. This can happen if myNextDriveItem was increased in processLaneAdvances()
-     *         of the previous step.
-     */
+    /// @brief Unregister links passed in the preceding step and advance the drive plan's start.
     void removePassedDriveItems();
 
     /** @brief Updates the vehicle's waiting time counters (accumulated and consecutive)
@@ -2040,9 +2035,61 @@ protected:
         }
     };
 
-    /// Container for used Links/visited Lanes during planMove() and executeMove.
-    // TODO: Consider making LFLinkLanes a std::deque for efficient front removal (needs refactoring in checkRewindLinkLanes()...)
-    typedef std::vector< DriveProcessItem > DriveItemVector;
+    /// @brief Planned links with a reusable prefix of items already passed.
+    class DriveItemVector : private std::vector<DriveProcessItem> {
+        using Items = std::vector<DriveProcessItem>;
+
+    public:
+        DriveItemVector() = default;
+        DriveItemVector(const DriveItemVector&) = delete;
+        DriveItemVector& operator=(const DriveItemVector&) = delete;
+
+        using Items::back;
+        using Items::const_iterator;
+        using Items::emplace_back;
+        using Items::end;
+        using Items::erase;
+        using Items::iterator;
+        using Items::push_back;
+
+        iterator begin() {
+            return Items::begin() + myFirst;
+        }
+
+        const_iterator begin() const {
+            return Items::begin() + myFirst;
+        }
+
+        const DriveProcessItem& front() const {
+            return *begin();
+        }
+
+        DriveProcessItem& operator[](std::size_t index) {
+            return *(begin() + index);
+        }
+
+        std::size_t size() const {
+            return Items::size() - myFirst;
+        }
+
+        void discardFront(std::size_t count) {
+            assert(count <= size());
+            myFirst += count;
+        }
+
+        void clear() {
+            Items::clear();
+            myFirst = 0;
+        }
+
+        void swap(DriveItemVector& other) {
+            Items::swap(other);
+            std::swap(myFirst, other.myFirst);
+        }
+
+    private:
+        std::size_t myFirst = 0;
+    };
 
     /// @brief container for the planned speeds in the current step
     DriveItemVector myLFLinkLanes;
@@ -2050,12 +2097,8 @@ protected:
     /// @brief planned speeds from the previous step for un-registering from junctions after the new container is filled
     DriveItemVector myLFLinkLanesPrev;
 
-    /** @brief iterator pointing to the next item in myLFLinkLanes
-    *   @note  This is updated whenever the vehicle advances to a subsequent lane (see processLaneAdvances())
-    *          and used for inter-actionpoint actualization of myLFLinkLanes (i.e. deletion of passed items)
-    *          in planMove().
-    */
-    DriveItemVector::iterator myNextDriveItem;
+    /// @brief Items passed since the last plan update, counted from the current start.
+    std::size_t myNextDriveItem = 0;
 
     /// @todo: documentation
     void planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVector& lfLinks, double& myStopDist, double& newStopSpeed, std::pair<double, const MSLink*>& myNextTurn) const;
