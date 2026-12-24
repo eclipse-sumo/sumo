@@ -960,6 +960,16 @@ GUIVisualizationSettings::copy(const GUIVisualizationSettings& s) {
 }
 
 
+GUIColorScheme
+GUIVisualizationSettings::getVehicleAngleScheme() {
+    GUIColorScheme scheme("by angle", TL("by angle"), RGBColor::RED);
+    for (int angle = 60; angle <= 360; angle += 60) {
+        scheme.addColor(RGBColor::fromHSV(angle, 1., 1.), angle);
+    }
+    return scheme;
+}
+
+
 void
 GUIVisualizationSettings::initSumoGuiDefaults() {
     /// add lane coloring schemes
@@ -1415,7 +1425,7 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme.setAllowsNegativeValues(true);
     vehicleColorer.addScheme(scheme);
     vehicleColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
-    vehicleColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
+    vehicleColorer.addScheme(getVehicleAngleScheme());
     scheme = GUIColorScheme("by time since departure", TL("by time since departure"), RGBColor::BLUE, "", false, 0, COL_SCHEME_DYNAMIC);
     scheme.addColor(RGBColor::CYAN, 60.);
     scheme.addColor(RGBColor::GREEN, 300.);

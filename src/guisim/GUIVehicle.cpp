@@ -643,6 +643,8 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
                 }
             }
         }
+        case 36:
+            return getNaviDegree();
         case 37: // time since departure
             return hasDeparted() ? STEPS2TIME(SIMSTEP - getDeparture()) : 0;
         case 38: // distance travelled

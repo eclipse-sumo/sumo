@@ -1,0 +1,10 @@
+<viewsettings>
+    <scheme name="heading">
+        <vehicles vehicleMode="36" vehicleQuality="0">
+            <colorScheme name="by angle" interpolated="0">
+                <entry color="0,255,255" threshold="0"/>
+                <entry color="255,0,255" threshold="180"/>
+            </colorScheme>
+        </vehicles>
+    </scheme>
+</viewsettings>
