@@ -30,7 +30,7 @@ Pedestrian Statistics (avg of 40 walks):
  TimeLoss: 0.95
 DijkstraRouter answered 40 queries and explored 5.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-DijkstraRouter answered 40 queries and explored 9.00 edges on average.
+DijkstraRouter answered 40 queries and explored 8.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.03ms on average).
 DijkstraRouter answered 34 queries and explored 2.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

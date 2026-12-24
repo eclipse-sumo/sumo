@@ -34,5 +34,5 @@ Ride Statistics (avg of 40 rides):
  RouteLength: 150.04
  Duration: 34.70
  Bus: 40
-DijkstraRouter answered 40 queries and explored 15.50 edges on average.
+DijkstraRouter answered 40 queries and explored 13.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

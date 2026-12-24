@@ -88,9 +88,9 @@ Vehicles:
 Persons:
  Inserted: 94
  Running: 0
-DijkstraRouter answered 1005 queries and explored 6.63 edges on average.
+DijkstraRouter answered 1005 queries and explored 5.72 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-DijkstraRouter answered 94 queries and explored 11.00 edges on average.
+DijkstraRouter answered 94 queries and explored 9.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 742 queries and explored 2.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

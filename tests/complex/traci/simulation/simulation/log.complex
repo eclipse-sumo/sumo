@@ -41,7 +41,7 @@ Simulation ended at time: 19.00.
 Reason: TraCI requested termination.
 DijkstraRouter answered 2 queries and explored 2.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-DijkstraRouter answered 8 queries and explored 34.62 edges on average.
+DijkstraRouter answered 8 queries and explored 30.62 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.12ms on average).
 DijkstraRouter answered 1 queries and explored 2.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
