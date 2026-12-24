@@ -1,0 +1,7 @@
+<routes>
+    <vType id="short" length="2" minGap="0" tau="0.1" maxSpeed="30" speedFactor="1" sigma="0"/>
+    <route id="t" edges="ab bc cd de"/>
+    <vehicle id="first" type="short" route="t" depart="0" departPos="84" departSpeed="30"/>
+    <vehicle id="second" type="short" route="t" depart="0" departPos="72" departSpeed="30"/>
+    <vehicle id="third" type="short" route="t" depart="0" departPos="60" departSpeed="30"/>
+</routes>

@@ -90,7 +90,20 @@ try:
     traci.vehicle.remove("leader")
     traci.simulationStep(9)
     check_gap(-1)
+    traci.close()
+
+    # three vehicles on three lanes cross the detector in the same step and the last one is processed first
+    traci.start([sumolib.checkBinary("sumo"), "-n", "input_net2.net.xml", "-r", "input_routes2.rou.xml",
+                 "-a", "input_additional2.add.xml", "--no-step-log", "--no-warnings"] + sys.argv[1:])
+    traci.simulationStep(3)
+    data = {v[0]: v for v in traci.inductionloop.getVehicleData("sameStep")}
+    assert sorted(data) == ["first", "second", "third"], data
+    sameStepGap = data["third"][2] - data["second"][3]
+    assert 0 < sameStepGap < data["third"][2] - data["first"][3], data
+    check_gap(sameStepGap, "sameStep")
+
     print("Net time gap: %.2f s" % gap)
     print("Net time gap at the lane end: %.2f s" % laneEndGap)
+    print("Net time gap within one step: %.2f s" % sameStepGap)
 finally:
     traci.close()
