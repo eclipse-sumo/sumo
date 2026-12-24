@@ -12647,16 +12647,16 @@ msgid "Green verge (back)"
 msgstr "Yeşil eşik (arka)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "Kısıtlı % ekleyin"
+msgid "Add restricted lane"
+msgstr "Kısıtlı şerit ekleyin"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "Kısıtlı %'yi kaldırın"
+msgid "Remove restricted lane"
+msgstr "Kısıtlı şeridi kaldırın"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "Kısıtlı %'ye dönüştürün"
+msgid "Transform to restricted lane"
+msgstr "Kısıtlı şeride dönüştürün"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"

@@ -12870,16 +12870,16 @@ msgid "Green verge (back)"
 msgstr "Bordo verde (a destra)"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "Aggiungi % limitato/a"
+msgid "Add restricted lane"
+msgstr "Aggiungi corsia limitata"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "Rimuovi % limitato/a"
+msgid "Remove restricted lane"
+msgstr "Rimuovi corsia limitata"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "Trasforma in % limitato/a"
+msgid "Transform to restricted lane"
+msgstr "Trasforma in corsia limitata"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"

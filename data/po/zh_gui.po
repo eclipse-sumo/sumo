@@ -12444,16 +12444,16 @@ msgid "Green verge (back)"
 msgstr "绿化带（后）"
 
 #: src/netedit/elements/network/GNELane.cpp:2153
-msgid "Add restricted %"
-msgstr "添加受限制的 %"
+msgid "Add restricted lane"
+msgstr "添加受限制的车道"
 
 #: src/netedit/elements/network/GNELane.cpp:2154
-msgid "Remove restricted %"
-msgstr "移除受限制的 %"
+msgid "Remove restricted lane"
+msgstr "移除受限制的车道"
 
 #: src/netedit/elements/network/GNELane.cpp:2155
-msgid "Transform to restricted %"
-msgstr "转换为受限制的 %"
+msgid "Transform to restricted lane"
+msgstr "转换为受限制的车道"
 
 #: src/netedit/elements/network/GNELane.cpp:2196
 msgid "Template operations (% selected)"
