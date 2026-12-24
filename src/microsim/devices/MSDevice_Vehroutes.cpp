@@ -56,6 +56,19 @@ bool MSDevice_Vehroutes::myWriteInternal = false;
 MSDevice_Vehroutes::StateListener MSDevice_Vehroutes::myStateListener;
 MSDevice_Vehroutes::SortedRouteInfo MSDevice_Vehroutes::myRouteInfos;
 
+void
+MSDevice_Vehroutes::SortedRouteInfo::reset(bool writePending) {
+    if (writePending) {
+        for (const auto& routeInfo : routeXML) {
+            for (const auto& route : routeInfo.second) {
+                (*routeOut) << route.second;
+            }
+        }
+    }
+    routeXML.clear();
+    departureCounts.clear();
+}
+
 
 // ===========================================================================
 // method definitions
@@ -65,6 +78,8 @@ MSDevice_Vehroutes::SortedRouteInfo MSDevice_Vehroutes::myRouteInfos;
 // ---------------------------------------------------------------------------
 void
 MSDevice_Vehroutes::init() {
+    mySorted = false;
+    myRouteInfos = SortedRouteInfo();
     const OptionsCont& oc = OptionsCont::getOptions();
     if (oc.isSet("vehroute-output")) {
         OptionsCont::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
@@ -163,11 +178,7 @@ MSDevice_Vehroutes::~MSDevice_Vehroutes() {
 bool
 MSDevice_Vehroutes::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
     if (reason == MSMoveReminder::NOTIFICATION_DEPARTED) {
-        if (mySorted && myStateListener.myDevices.count(static_cast<SUMOVehicle*>(&veh)) != 0
-                && myStateListener.myDevices[static_cast<SUMOVehicle*>(&veh)] == this) {
-            const SUMOTime departure = myIntendedDepart ? myHolder.getParameter().depart : MSNet::getInstance()->getCurrentTimeStep();
-            myRouteInfos.departureCounts[departure]++;
-        }
+        registerDeparture(MSNet::getInstance()->getCurrentTimeStep());
         if (!MSGlobals::gUseMesoSim) {
             const MSVehicle& vehicle = static_cast<MSVehicle&>(veh);
             myDepartLane = vehicle.getLane()->getIndex();
@@ -487,65 +498,54 @@ void
 MSDevice_Vehroutes::writePendingOutput(const bool includeUnfinished) {
     MSNet* const net = MSNet::getInstance();
 
-    if (!includeUnfinished) {
-        if (mySorted) {
-            for (const auto& routeInfo : myRouteInfos.routeXML) {
-                for (const auto& rouXML : routeInfo.second) {
-                    (*myRouteInfos.routeOut) << rouXML.second;
+    if (includeUnfinished) {
+        for (const auto& it : myStateListener.myDevices) {
+            if (it.first->hasDeparted() && !it.first->hasArrived()) {
+                if (it.first->isStopped()) {
+                    it.second->notifyStopEnded();
                 }
-            }
-            if (net->hasPersons()) {
-                const SortedRouteInfo& personRouteInfos = net->getPersonControl().getRouteInfo();
-                if (personRouteInfos.routeOut != myRouteInfos.routeOut) {
-                    for (const auto& routeInfo : personRouteInfos.routeXML) {
-                        for (const auto& rouXML : routeInfo.second) {
-                            (*personRouteInfos.routeOut) << rouXML.second;
-                        }
-                    }
-                }
-            }
-        }
-        return;
-    }
-    for (const auto& it : myStateListener.myDevices) {
-        if (it.first->hasDeparted()) {
-            if (it.first->isStopped()) {
-                it.second->notifyStopEnded();
-            }
-            it.second->writeOutput(false);
-        }
-    }
-    // unfinished persons
-    if (net->hasPersons()) {
-        MSTransportableControl& pc = net->getPersonControl();
-        while (pc.loadedBegin() != pc.loadedEnd()) {
-            pc.erase(pc.loadedBegin()->second);
-        }
-    }
-    // Flush any remaining sorted outputs that may still be buffered
-    if (mySorted) {
-        for (const auto& routeInfo : myRouteInfos.routeXML) {
-            for (const auto& rouXML : routeInfo.second) {
-                (*myRouteInfos.routeOut) << rouXML.second;
+                it.second->writeOutput(false);
             }
         }
         if (net->hasPersons()) {
-            const SortedRouteInfo& personRouteInfos = net->getPersonControl().getRouteInfo();
-            if (personRouteInfos.routeOut != myRouteInfos.routeOut) {
-                for (const auto& routeInfo : personRouteInfos.routeXML) {
-                    for (const auto& rouXML : routeInfo.second) {
-                        (*personRouteInfos.routeOut) << rouXML.second;
-                    }
-                }
+            MSTransportableControl& pc = net->getPersonControl();
+            while (pc.loadedBegin() != pc.loadedEnd()) {
+                pc.erase(pc.loadedBegin()->second);
             }
         }
     }
+    resetSortedOutput(mySorted);
+    if (net->hasPersons()) {
+        net->getPersonControl().resetSortedOutput(true);
+    }
+    if (net->hasContainers()) {
+        net->getContainerControl().resetSortedOutput(true);
+    }
+    myRouteInfos.routeOut = nullptr;
 }
 
 
 void
 MSDevice_Vehroutes::registerTransportableDepart(SUMOTime depart) {
     myRouteInfos.departureCounts[depart]++;
+}
+
+
+void
+MSDevice_Vehroutes::registerDeparture(SUMOTime depart) const {
+    if (mySorted) {
+        const auto device = myStateListener.myDevices.find(&myHolder);
+        if (device != myStateListener.myDevices.end() && device->second == this) {
+            const SUMOTime departure = myIntendedDepart ? myHolder.getParameter().depart : depart;
+            myRouteInfos.departureCounts[departure]++;
+        }
+    }
+}
+
+
+void
+MSDevice_Vehroutes::resetSortedOutput(bool writePending) {
+    myRouteInfos.reset(writePending);
 }
 
 
