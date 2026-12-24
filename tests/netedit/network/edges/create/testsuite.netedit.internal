@@ -2,6 +2,8 @@ allow
 
 allow_dialog
 
+custom_id
+
 default
 
 disallow
