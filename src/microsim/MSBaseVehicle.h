@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <iostream>
+#include <memory>
 #include <vector>
 #include <set>
 #include <utils/common/StdDefs.h>
@@ -747,7 +748,7 @@ public:
     }
 
     inline const StopParVector& getPastStops() const {
-        return myPastStops;
+        return myPastStops ? *myPastStops : myEmptyPastStops;
     }
 
     /**
@@ -1131,9 +1132,15 @@ protected:
     /// @brief The vehicle's list of stops
     std::list<MSStop> myStops;
 
-    /// @brief The list of stops that the vehicle has already reached
-    StopParVector myPastStops;
+    /// @brief Adds a completed stop to the history used by TraCI and state files.
+    void recordPastStop(const MSStop& stop);
 
+private:
+    /// @brief Allocated when the vehicle first completes a stop.
+    std::unique_ptr<StopParVector> myPastStops;
+    static const StopParVector myEmptyPastStops;
+
+protected:
     /// @name Move reminder structures
     /// @{
 

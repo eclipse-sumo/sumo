@@ -323,8 +323,7 @@ MEVehicle::resumeFromStopping() {
         if (MSStopOut::active()) {
             MSStopOut::getInstance()->stopEnded(this, stop);
         }
-        myPastStops.push_back(stop.pars);
-        myPastStops.back().routeIndex = (int)(stop.edge - myRoute->begin());
+        recordPastStop(stop);
         if (myAmRegisteredAsWaiting && (stop.triggered || stop.containerTriggered || stop.joinTriggered)) {
             MSNet::getInstance()->getVehicleControl().unregisterOneWaiting();
             myAmRegisteredAsWaiting = false;
@@ -610,13 +609,13 @@ MEVehicle::saveState(OutputDevice& out) {
     internals.push_back(myLastEntryTime);
     internals.push_back(myBlockTime);
     internals.push_back(isStopped());
-    internals.push_back(myPastStops.size());
+    internals.push_back(getPastStops().size());
     internals.push_back(myWasJammed);
     internals.push_back(myEventIndex);
     internals.push_back(myUnqueuedEventTime);
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     // save past stops
-    for (SUMOVehicleParameter::Stop stop : myPastStops) {
+    for (SUMOVehicleParameter::Stop stop : getPastStops()) {
         stop.write(out, false);
         // do not write started and ended twice
         if ((stop.parametersSet & STOP_STARTED_SET) == 0) {
@@ -689,8 +688,7 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
             for (const auto& rem : myMoveReminders) {
                 rem.first->notifyStopEnded();
             }
-            myPastStops.push_back(myStops.front().pars);
-            myPastStops.back().routeIndex = (int)(myStops.front().edge - myRoute->begin());
+            recordPastStop(myStops.front());
             myStops.pop_front();
             pastStops--;
         }
