@@ -1,0 +1,5 @@
+<additional>
+    <route id="main" edges="beg middle end"/>
+    <route id="short" edges="beg middle"/>
+    <routeDistribution id="choice" routes="main short" probabilities="1 3"/>
+</additional>
