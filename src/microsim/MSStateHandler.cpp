@@ -501,8 +501,9 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
         case SUMO_TAG_WAUT_SWITCH:
             MSNet::getInstance()->getTLSControl().loadWAUTSwitch(attrs.getString(SUMO_ATTR_WAUT_ID), attrs.getString(SUMO_ATTR_JUNCTION_ID), attrs.getString(SUMO_ATTR_TO));
             break;
-        case SUMO_TAG_INDUCTION_LOOP: {
-            MSDetectorFileOutput* const det = MSNet::getInstance()->getDetectorControl().getTypedDetectors(SUMO_TAG_INDUCTION_LOOP).get(attrs.getString(SUMO_ATTR_ID));
+        case SUMO_TAG_INDUCTION_LOOP:
+        case SUMO_TAG_ENTRY_EXIT_DETECTOR: {
+            MSDetectorFileOutput* const det = MSNet::getInstance()->getDetectorControl().getTypedDetectors((SumoXMLTag)element).get(attrs.getString(SUMO_ATTR_ID));
             // the detector may belong to an output which is not loaded
             if (det != nullptr) {
                 det->loadState(attrs, myOffset);

@@ -24,6 +24,10 @@
 #include <config.h>
 
 #include <algorithm>
+#include <iomanip>
+#include <iterator>
+#include <limits>
+#include <sstream>
 #ifdef HAVE_FOX
 #include <utils/common/ScopedLocker.h>
 #endif
@@ -31,10 +35,12 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicle.h>
+#include <microsim/MSVehicleControl.h>
 #include <microsim/transportables/MSTransportable.h>
 #include <microsim/transportables/MSPModel.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/iodevices/OutputDevice.h>
+#include <utils/xml/SUMOSAXAttributes.h>
 #include "MSE3Collector.h"
 
 //#define DEBUG_E3_NOTIFY_MOVE
@@ -382,7 +388,6 @@ MSE3Collector::enter(const SUMOTrafficObject& veh, const double entryTimestep, c
     const double speedFraction = veh.getSpeed() * fractionTimeOnDet;
     E3Values v;
     v.entryTime = entryTimestep;
-    v.frontLeaveTime = 0;
     v.backLeaveTime = 0;
     v.speedSum = speedFraction;
     v.haltingBegin = veh.getSpeed() < myHaltingSpeedThreshold ? TIME2STEPS(entryTimestep) : -1;
@@ -489,7 +494,7 @@ MSE3Collector::writeXMLOutput(OutputDevice& dev,
     myLastMeanTimeLoss = 0.;
     for (const E3Values& values : myLeftContainer) {
         myLastMeanHaltsPerVehicle += (double)values.haltings;
-        myLastMeanTravelTime += values.frontLeaveTime - values.entryTime;
+        myLastMeanTravelTime += values.frontLeaveTime.value_or(0) - values.entryTime;
         const double steps = values.backLeaveTime - values.entryTime;
         meanOverlapTravelTime += steps;
         meanSpeed += (values.speedSum / steps);
@@ -692,9 +697,116 @@ MSE3Collector::getCurrentVehicleIDs() const {
 }
 
 void
-MSE3Collector::clearState(SUMOTime /* step */) {
+MSE3Collector::clearState(SUMOTime step) {
     myEnteredContainer.clear();
     myLeftContainer.clear();
+    myCurrentMeanSpeed = -1;
+    myCurrentHaltingsNumber = 0;
+    myLastResetTime = step;
+}
+
+
+void
+MSE3Collector::saveState(OutputDevice& out) const {
+    std::map<std::string, const MSVehicle*> active;
+    for (const auto& item : myEnteredContainer) {
+        if (const MSVehicle* veh = dynamic_cast<const MSVehicle*>(item.first)) {
+            active.emplace(veh->getID(), veh);
+        }
+    }
+    if (active.empty()) {
+        return;
+    }
+    std::vector<MSMoveReminder*> reminders(myEntryReminders.begin(), myEntryReminders.end());
+    reminders.insert(reminders.end(), myLeaveReminders.begin(), myLeaveReminders.end());
+    for (const auto& item : active) {
+        const MSVehicle& veh = *item.second;
+        const E3Values& values = myEnteredContainer.at(&veh);
+        const auto entry = std::find(myEntryReminders.begin(), myEntryReminders.end(), values.entryReminder);
+        const int entryIndex = entry == myEntryReminders.end() ? -1 : (int)std::distance(myEntryReminders.begin(), entry);
+        std::ostringstream state;
+        state << std::setprecision(std::numeric_limits<double>::max_digits10)
+              << values.entryTime << ' ' << values.frontLeaveTime.has_value() << ' '
+              << values.frontLeaveTime.value_or(0) << ' ' << values.speedSum << ' '
+              << values.haltings << ' ' << values.haltingBegin << ' ' << values.timeLoss << ' ' << entryIndex;
+        for (const auto& reminder : veh.getMoveReminders()) {
+            const auto found = std::find(reminders.begin(), reminders.end(), reminder.first);
+            if (found != reminders.end()) {
+                state << ' ' << std::distance(reminders.begin(), found) << ' ' << reminder.second;
+            }
+        }
+        out.openTag(SUMO_TAG_ENTRY_EXIT_DETECTOR);
+        out.writeAttr(SUMO_ATTR_ID, getID(), false, true);
+        out.writeAttr(SUMO_ATTR_VEHICLE, veh.getID(), false, true);
+        out.writeAttr(SUMO_ATTR_STATE, state.str());
+        out.closeTag();
+    }
+}
+
+
+void
+MSE3Collector::loadState(const SUMOSAXAttributes& attrs, SUMOTime offset) {
+    auto* veh = dynamic_cast<MSVehicle*>(MSNet::getInstance()->getVehicleControl().getVehicle(attrs.getString(SUMO_ATTR_VEHICLE)));
+    if (veh == nullptr) {
+        // The vehicle may have been excluded from loading.
+        return;
+    }
+    if (detectsPersons()) {
+        return;
+    }
+    E3Values values{};
+    bool frontLeft;
+    double frontLeaveTime;
+    int entryIndex;
+    std::istringstream state(attrs.getString(SUMO_ATTR_STATE));
+    if (!(state >> values.entryTime >> frontLeft >> frontLeaveTime >> values.speedSum
+            >> values.haltings >> values.haltingBegin >> values.timeLoss >> entryIndex)
+            || entryIndex < -1 || entryIndex >= (int)myEntryReminders.size()) {
+        throw ProcessError(TLF("Invalid passage in saved state for detector '%'.", getID()));
+    }
+    std::vector<MSMoveReminder*> reminders(myEntryReminders.begin(), myEntryReminders.end());
+    reminders.insert(reminders.end(), myLeaveReminders.begin(), myLeaveReminders.end());
+    MSBaseVehicle::MoveReminderCont restored;
+    int index;
+    double positionOffset;
+    while (state >> index) {
+        if (!(state >> positionOffset) || index < 0 || index >= (int)reminders.size()) {
+            throw ProcessError(TLF("Invalid move reminder in saved state for detector '%'.", getID()));
+        }
+        restored.emplace_back(reminders[index], positionOffset);
+    }
+    if (!state.eof()) {
+        throw ProcessError(TLF("Invalid move reminder in saved state for detector '%'.", getID()));
+    }
+    values.entryReminder = entryIndex < 0 ? nullptr : myEntryReminders[entryIndex];
+    values.entryTime -= STEPS2TIME(offset);
+    if (frontLeft) {
+        values.frontLeaveTime = frontLeaveTime - STEPS2TIME(offset);
+    }
+    const SUMOTime lastStep = SIMSTEP - DELTA_T;
+    if (values.haltingBegin != -1) {
+        values.haltingBegin -= offset;
+        const SUMOTime haltingDuration = lastStep - values.haltingBegin;
+        if (haltingDuration >= myHaltingTimeThreshold && haltingDuration < myHaltingTimeThreshold + DELTA_T) {
+            myCurrentHaltingsNumber++;
+        }
+    }
+    // The loaded simulation starts a new detector output window.
+    values.intervalTimeLoss = veh->getTimeLoss();
+    myLastResetTime = SIMSTEP;
+    const double count = (double)myEnteredContainer.size();
+    myCurrentMeanSpeed = (myCurrentMeanSpeed * count + veh->getSpeed()) / (count + 1);
+    myEnteredContainer[veh] = values;
+    // Lane insertion recreates reminders for the current lane. Restore the saved
+    // offsets also for reminders that are still attached from earlier lanes.
+    for (const auto& reminder : restored) {
+        while (veh->hasReminder(reminder.first)) {
+            veh->removeReminder(reminder.first);
+        }
+    }
+    for (const auto& reminder : restored) {
+        veh->addReminder(reminder.first, reminder.second);
+    }
 }
 
 /****************************************************************************/
