@@ -1,0 +1,4 @@
+<routes>
+    <trip id="toA" depart="0" from="P" to="A"/>
+    <trip id="toB" depart="0" from="P" to="B"/>
+</routes>
