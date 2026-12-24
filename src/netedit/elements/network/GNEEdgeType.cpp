@@ -17,6 +17,7 @@
 ///
 /// A SUMO edge type file assigns default values for certain attributes to types of roads.
 /****************************************************************************/
+#include <config.h>
 
 #include <netedit/GNENet.h>
 #include <netedit/GNEViewParent.h>

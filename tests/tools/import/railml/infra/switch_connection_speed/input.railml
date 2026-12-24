@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="main" mainDir="none" type="mainTrack">
+        <trackTopology>
+          <trackBegin id="mainBegin" pos="0" absPos="0"><bufferStop id="mainBuffer"/></trackBegin>
+          <trackEnd id="mainEnd" pos="1200" absPos="1200"><openEnd id="mainOpen"/></trackEnd>
+          <connections>
+            <switch id="facing" pos="600" absPos="600" trackContinueCourse="straight">
+              <connection id="facingRef" ref="branchOutRef" orientation="outgoing" course="left" maxSpeed="36"/>
+            </switch>
+            <switch id="trailing" pos="900" absPos="900" trackContinueCourse="straight">
+              <connection id="trailingRef" ref="branchInRef" orientation="incoming" course="right" maxSpeed="27"/>
+            </switch>
+            <switch id="through" pos="1200" absPos="1200" trackContinueCourse="right">
+              <connection id="throughRef" ref="continuationRef" orientation="outgoing" course="straight" maxSpeed="45"/>
+            </switch>
+          </connections>
+        </trackTopology>
+        <ocsElements>
+          <signals>
+            <signal id="endDownSignal" pos="1200" absPos="1200" type="main" dir="down" switchable="true"/>
+          </signals>
+        </ocsElements>
+      </track>
+      <track id="branchOut" mainDir="none">
+        <trackTopology>
+          <trackBegin id="branchOutBegin" pos="0" absPos="600"><openEnd id="branchOutOpen"/></trackBegin>
+          <trackEnd id="branchOutEnd" pos="400" absPos="1000"><bufferStop id="branchOutBuffer"/></trackEnd>
+          <connections>
+            <switch id="reverseFacing" pos="0" absPos="600" trackContinueCourse="straight">
+              <connection id="branchOutRef" ref="facingRef" orientation="incoming" course="straight" maxSpeed="54"/>
+            </switch>
+          </connections>
+        </trackTopology>
+      </track>
+      <track id="branchIn" mainDir="none">
+        <trackTopology>
+          <trackBegin id="branchInBegin" pos="0" absPos="500"><bufferStop id="branchInBuffer"/></trackBegin>
+          <trackEnd id="branchInEnd" pos="400" absPos="900"><connection id="branchInRef" ref="trailingRef"/></trackEnd>
+        </trackTopology>
+      </track>
+      <track id="continuation" mainDir="none">
+        <trackTopology>
+          <trackBegin id="continuationBegin" pos="0" absPos="1200"><openEnd id="continuationOpen"/></trackBegin>
+          <trackEnd id="continuationEnd" pos="400" absPos="1600"><bufferStop id="continuationBuffer"/></trackEnd>
+          <connections>
+            <switch id="reverseThrough" pos="0" absPos="1200" trackContinueCourse="straight">
+              <connection id="continuationRef" ref="throughRef" orientation="incoming" course="straight" maxSpeed="63"/>
+            </switch>
+          </connections>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

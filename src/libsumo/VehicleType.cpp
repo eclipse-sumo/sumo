@@ -276,13 +276,28 @@ VehicleType::setVehicleClass(const std::string& typeID, const std::string& clazz
 
 void
 VehicleType::setSpeedFactor(const std::string& typeID, double factor)  {
-    getVType(typeID)->setSpeedFactor(factor);
+    MSVehicleType* const type = getVType(typeID);
+    const double previous = type->getSpeedFactor().getParameter(0);
+    type->setSpeedFactor(factor);
+    // vehicles of the type could never be inserted if the distribution cannot be sampled
+    const std::string error = type->getSpeedFactor().isValid();
+    if (error != "") {
+        type->setSpeedFactor(previous);
+        throw TraCIException("Invalid speed factor for vehicle type '" + typeID + "': " + error);
+    }
 }
 
 
 void
 VehicleType::setSpeedDeviation(const std::string& typeID, double deviation)  {
-    getVType(typeID)->setSpeedDeviation(deviation);
+    MSVehicleType* const type = getVType(typeID);
+    const double previous = type->getSpeedFactor().getParameter(1);
+    type->setSpeedDeviation(deviation);
+    const std::string error = type->getSpeedFactor().isValid();
+    if (error != "") {
+        type->setSpeedDeviation(previous);
+        throw TraCIException("Invalid speed deviation for vehicle type '" + typeID + "': " + error);
+    }
 }
 
 

@@ -47,6 +47,7 @@ bool MSGlobals::gCheck4Accidents;
 bool MSGlobals::gCheckRoutes;
 std::vector<std::string> MSGlobals::gRestrictionParams;
 bool MSGlobals::gEmergencyInsert;
+bool MSGlobals::gLowerDepartSpeed(false);
 
 SUMOTime MSGlobals::gLaneChangeDuration;
 
