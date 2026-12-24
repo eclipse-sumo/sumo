@@ -499,6 +499,10 @@ public:
         return myRoutesOutput;
     }
 
+    OutputDevice* getTypesOutput() {
+        return myTypesOutput;
+    }
+
 #ifdef HAVE_FOX
     MFXWorkerThread::Pool& getThreadPool() {
         return myThreadPool;

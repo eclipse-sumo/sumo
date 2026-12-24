@@ -67,6 +67,8 @@ To this end it generates `<flow>` definitions with fully specified routes that
 can be loaded into [sumo](sumo.md) and
 [sumo-gui](sumo-gui.md).
 
+Loaded `<vType>` definitions that are used in the assignment output are written to **--output-file** ahead of the first referencing vehicle or flow. Consequently, setting **--vtype-output** writes those `<vType>` definitions to a separate file, and setting **--ignore-vehicle-type** omits `type` attributes and `<vType>` definitions from all outputs.
+
 ## Macroscopic Outputs
 
 marouter can create macroscopic traffic data for all network edges by
