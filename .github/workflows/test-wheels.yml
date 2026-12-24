@@ -50,6 +50,9 @@ jobs:
       uses: actions/download-artifact@v8
       with:
         path: python-wheels
+        pattern: >-
+          ${{ startsWith(matrix.os, 'macos') && inputs.wheel_source == 'python-wheels' &&
+              'cibw-{pure-wheels,wheels-macos-*-default}' || '' }}
         merge-multiple: true
 
     - name: Configuring Python
