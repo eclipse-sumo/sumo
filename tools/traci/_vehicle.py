@@ -1227,7 +1227,7 @@ class VehicleDomain(VTypeDomain):
         setRoute(string, list) ->  None
 
         changes the vehicle route to given edges list.
-        The first edge in the list has to be the one that the vehicle is at the moment.
+        The list can include edges before the current edge. These edges are ignored.
 
         example usage:
         setRoute('1', ['1', '2', '4', '6', '7'])
