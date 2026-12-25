@@ -1,0 +1,16 @@
+<additional>
+    <parkingArea id="dest" lane="end_0" startPos="200" endPos="250" roadsideCapacity="1"/>
+    <!-- vehicles must follow slow_middle to get here -->
+    <parkingArea id="congested" lane="middle_0" startPos="800" endPos="850" roadsideCapacity="3"/>
+    <!-- slow_right is already downstream of this area -->
+    <parkingArea id="beforeCongestion" lane="right_0" startPos="50" endPos="100" roadsideCapacity="3"/>
+    <parkingArea id="free" lane="left_0" startPos="400" endPos="450" roadsideCapacity="3"/>
+    <rerouter id="rerouter" edges="beg middle right left end">
+        <interval begin="0" end="200">
+            <parkingAreaReroute id="dest" visible="true"/>
+            <parkingAreaReroute id="congested" visible="true"/>
+            <parkingAreaReroute id="beforeCongestion" visible="true"/>
+            <parkingAreaReroute id="free" visible="true"/>
+        </interval>
+    </rerouter>
+</additional>

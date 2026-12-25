@@ -1,0 +1,19 @@
+<routes>
+    <vType id="slow" maxSpeed="10" sigma="0"/>
+    <vType id="electric" emissionClass="Energy" sigma="0">
+        <param key="has.battery.device" value="true"/>
+        <param key="device.battery.chargeLevel" value="10000"/>
+        <param key="has.stationfinder.device" value="true"/>
+        <param key="device.stationfinder.checkEnergyForRoute" value="false"/>
+    </vType>
+    <route id="route" edges="beg middle end rend"/>
+
+    <vehicle id="slow" type="slow" depart="0" departSpeed="max">
+        <route edges="middle end rend"/>
+    </vehicle>
+    <!-- the station on 'middle' is faster to reach (and to leave) with the current speeds -->
+    <vehicle id="device" type="electric" depart="10" departSpeed="max" route="route">
+        <param key="has.rerouting.device" value="true"/>
+    </vehicle>
+    <vehicle id="no_device" type="electric" depart="15" departSpeed="max" route="route"/>
+</routes>

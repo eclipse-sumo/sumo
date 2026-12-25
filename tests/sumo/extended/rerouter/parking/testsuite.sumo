@@ -76,3 +76,9 @@ brakeGap_beyond_firstSpace
 
 # 3 parkingareas on one edge
 3same_edge
+
+# vehicles with a rerouting device score parkingAreas with the travel times of the device, also on partially used edges (#9651)
+rerouting_device
+
+# edges that are closed while a vehicle with a rerouting device searches do not affect the routes of other vehicles (#9651)
+rerouting_device_closing

@@ -1,0 +1,8 @@
+{CLEAR}
+--xml-validation never --write-license
+--default.speeddev 0 --default.departspeed 0 --default.departlane first
+--no-step-log --no-duration-log -n net.net.xml
+--route-files=input_routes.rou.xml
+--additional-files=input_additional.add.xml,input_additional2.add.xml
+--device.rerouting.threads 2 --device.rerouting.period 1 --weights.separate-turns 1
+--statistic-output statistic.xml --tripinfo-output dummy.xml
