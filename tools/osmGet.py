@@ -26,6 +26,10 @@ import ssl
 import json
 import collections
 import time
+import shutil
+import tempfile
+from contextlib import ExitStack
+from http.client import IncompleteRead
 
 try:
     from urllib2 import urlopen, Request
@@ -83,6 +87,48 @@ NORTH_AMERICA = [
     (-60.0, 62.0),
     (-85.0, 74.0),
     (-140.0, 71.0)]
+
+
+def readResponseChunk(source, size, url):
+    try:
+        return source.read(size)
+    except (EOFError, gzip.BadGzipFile, IncompleteRead) as error:
+        raise URLError("Invalid or incomplete response from %s: %s" % (url, error)) from error
+
+
+def saveResponse(response, options, filename, url):
+    compressed = filename.endswith(".gz")
+    target = os.path.realpath(filename)
+    with ExitStack() as inputStack:
+        source = response
+        if response.getheader("Content-Encoding") == "gzip":
+            source = inputStack.enter_context(gzip.GzipFile(fileobj=response))
+        chunk = readResponseChunk(source, 1000, url)
+        if b"<osm" not in chunk:
+            raise ValueError("Server %s returned non-OSM content" % url)
+        xmlHeader = b"\n" + sumolib.xml.buildHeader(options=options).encode()
+        with tempfile.TemporaryDirectory(dir=os.path.dirname(target)) as tmpDir:
+            temporary = os.path.join(tmpDir, "osm")
+            with ExitStack() as outputStack:
+                output = outputStack.enter_context(open(temporary, "wb"))
+                if compressed:
+                    output = outputStack.enter_context(gzip.GzipFile(filename="", mode="wb", fileobj=output))
+                while chunk and b">" not in chunk:
+                    output.write(chunk)
+                    chunk = readResponseChunk(source, shutil.COPY_BUFSIZE, url)
+                if not chunk:
+                    raise ValueError("Server %s returned an incomplete OSM declaration" % url)
+                declClose = chunk.index(b">") + 1
+                output.write(chunk[:declClose] + xmlHeader + chunk[declClose:])
+                for chunk in iter(lambda: readResponseChunk(source, shutil.COPY_BUFSIZE, url), b""):
+                    output.write(chunk)
+                # Bounded HTTP reads can return EOF without enforcing Content-Length.
+                remaining = getattr(response, "length", None)
+                if remaining:
+                    raise URLError("Incomplete response from %s (%s bytes missing)" % (url, remaining))
+            if os.path.isfile(target):
+                shutil.copymode(target, temporary)
+            os.replace(temporary, target)
 
 
 def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, filename):
@@ -210,23 +256,7 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
             with urlopen(req, context=context, timeout=options.timeout) as response:
                 if options.verbose:
                     print(response.status, response.reason)
-                if response.getheader('Content-Encoding') == 'gzip':
-                    lines = gzip.decompress(response.read())
-                else:
-                    lines = response.read()
-                # validate before injecting SUMO header
-                if b"<osm" not in lines[:1000]:
-                    raise ValueError("Server %s returned non-OSM content" % url)
-                declClose = lines.find(b'>') + 1
-                lines = (lines[:declClose]
-                         + b"\n"
-                         + sumolib.xml.buildHeader(options=options).encode()
-                         + lines[declClose:])
-                with open(filename, "wb") as out:
-                    if filename.endswith(".gz"):
-                        out.write(gzip.compress(lines))
-                    else:
-                        out.write(lines)
+                saveResponse(response, options, filename, url)
                 break
         except HTTPError as e:
             if idx < options.retries:
@@ -243,7 +273,7 @@ def readCompressed(options, urls, context, query, roadTypesJSON, getShapes, file
             raise
         except (ValueError, URLError):
             urls = [u for u in urls if u != url]
-            if urls:
+            if urls and idx < options.retries:
                 print("Removing %s from list of valid servers." % url)
                 continue
             raise
