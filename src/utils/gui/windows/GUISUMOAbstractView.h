@@ -193,6 +193,14 @@ public:
     /// @brief open object dialog for the given object
     void openObjectDialog(const std::vector<GUIGlObject*>& objects, const bool filter = true);
 
+    /// @brief whether the given objects can be deleted at once in the current mode (only netedit can delete objects)
+    virtual bool canDeleteGLObjects(const std::vector<GUIGlObject*>& /*objects*/) const {
+        return false;
+    }
+
+    /// @brief delete all the given objects (only netedit can delete objects)
+    virtual void deleteGLObjects(const std::vector<GUIGlObject*>& /*objects*/) {}
+
     /// @brief A method that updates the tooltip
     void updateToolTip();
 
