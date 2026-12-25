@@ -46,9 +46,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <lanechanges>
-    <change id="ego0" type="ego" time="12.00" from="beg_0" to="beg_1" dir="1" speed="12.70" pos="170.59" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="18.91" origLeaderSecureGap="21.11" origLeaderSpeed="8.00" latGap="None"/>
-    <change id="ego0" type="ego@ego0" time="24.00" from="beg_1" to="beg_0" dir="-1" speed="13.89" pos="329.52" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="32.52" followerSecureGap="0.00" followerSpeed="8.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
-    <change id="ego1" type="egoNoKeepRight" time="117.00" from="beg_1" to="beg_0" dir="-1" speed="8.45" pos="218.55" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="10.95" origLeaderSecureGap="8.89" origLeaderSpeed="8.00" latGap="None"/>
+    <change id="ego0" type="ego" time="64.00" from="beg_0" to="beg_1" dir="1" speed="10.60" pos="597.60" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
     <change id="ego2" type="ego" time="212.00" from="beg_0" to="beg_1" dir="1" speed="13.20" pos="171.09" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="19.91" origLeaderSecureGap="22.61" origLeaderSpeed="8.00" latGap="None"/>
     <change id="ego2" type="ego" time="222.00" from="beg_1" to="beg_0" dir="-1" speed="13.89" pos="307.57" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="26.57" followerSecureGap="0.00" followerSpeed="8.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
 </lanechanges>
