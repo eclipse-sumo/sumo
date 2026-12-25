@@ -825,11 +825,17 @@ MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
 
 SUMOTime
 MESegment::tauWithVehLength(SUMOTime tau, const MEVehicle& veh, int qIdx) const {
-    const double speed = MAX2(MESO_MIN_SPEED, getVehicleMaxSpeed(veh, qIdx));
+    const MSVehicleType& type = veh.getVehicleType();
+    const double vehTau = type.getCarFollowModel().getHeadwayTime();
+    // on junctions the speed limit of the internal lane applies (getVehicleMaxSpeed uses the incoming edge)
+    const double speed = myEdge.getLanes()[qIdx]->getVehicleMaxSpeed(&veh);
+    if (speed < MESO_MIN_SPEED) {
+        // a closed lane has no free-flow speed and must not cause a gap that outlasts the closing
+        return tauWithVehLength(tau, type.getLengthWithGap(), vehTau);
+    }
     const double laneScale = myQueueCapacity / myLength;
     const double tauLength = (double)TIME2STEPS(1) / speed / laneScale;
-    const MSVehicleType& type = veh.getVehicleType();
-    return (SUMOTime)((double)tau * type.getCarFollowModel().getHeadwayTime() + type.getLengthWithGap() * tauLength);
+    return (SUMOTime)((double)tau * vehTau + type.getLengthWithGap() * tauLength);
 }
 
 
@@ -948,7 +954,8 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
     v->updateDetectors(currentTime, oldExit, false);
-    oldEarliestExitTime = oldExit + getMinTauWithVehLength(v->getQueIndex(), *v);
+    // the lane already has the new speed. The old event times include the gaps at the old speed so the nominal gap suffices here
+    oldEarliestExitTime = oldExit + tauWithVehLength(myTau_ff, v->getVehicleType().getLengthWithGap(), v->getVehicleType().getCarFollowModel().getHeadwayTime());
     SUMOTime newEvent = MAX2(newArrival(v, newSpeed, currentTime), blockTime);
     if (v->getEventTime() != newEvent) {
         MSGlobals::gMesoNet->removeLeaderCar(v);
@@ -959,7 +966,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
         const SUMOTime oldExitTime = MAX2(oldEarliestExitTime, (*i)->getEventTime());
         (*i)->updateDetectors(currentTime, oldExitTime, false);
         const SUMOTime minTau = getMinTauWithVehLength((*i)->getQueIndex(), **i);
-        oldEarliestExitTime = oldExitTime + minTau;
+        oldEarliestExitTime = oldExitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
         newEvent = MAX2(newArrival(*i, newSpeed, currentTime), newEvent + minTau);
         (*i)->setEventTime(newEvent);
     }
