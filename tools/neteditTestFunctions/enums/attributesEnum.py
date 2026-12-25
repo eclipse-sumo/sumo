@@ -542,11 +542,13 @@ class attrs:
             priority = 3
             width = 4
             button = 10
+            disablePedestrianDialog = 11
 
         class createTLS:
             edges = 2
             width = 3
             button = 9
+            disablePedestrianDialog = 10
 
         class inspect:
             edges = 2

@@ -202,6 +202,8 @@ InternalTestStep::InternalTestStep(InternalTest* testSystem, const std::string& 
         createConnection("");
     } else if (function == "createCrossing") {
         createCrossing();
+    } else if (function == "crossingPedestrianDialog") {
+        crossingPedestrianDialog();
     } else if (function == "modifyCrossingDefaultValue") {
         modifyCrossingDefaultValue();
     } else if (function == "modifyCrossingDefaultBoolValue") {
@@ -949,6 +951,26 @@ InternalTestStep::createCrossing() const {
             modifyBoolAttribute(Category::APP, myTestSystem->getAttributesEnum().at("netedit.attrs.crossing.createTLS.button"), 0);
         } else {
             modifyBoolAttribute(Category::APP, myTestSystem->getAttributesEnum().at("netedit.attrs.crossing.create.button"), 0);
+        }
+    }
+}
+
+
+void
+InternalTestStep::crossingPedestrianDialog() {
+    if ((myArguments.size() != 1) || !checkStringArgument(myArguments[0])) {
+        writeError("crossingPedestrianDialog", 0, "<str>");
+    } else {
+        // the dialog opens while the previous step is processed, therefore this step must be a dialog step
+        const auto solution = getStringArgument(myArguments[0]);
+        myCategory = Category::DIALOG;
+        if (solution == "cancel") {
+            myDialogArgument = new DialogArgument(DialogType::CROSSING_PEDESTRIANS, DialogArgument::Action::CANCEL);
+            myDescription = "cancel crossing";
+        } else {
+            myDialogArgument = new DialogArgument(DialogType::CROSSING_PEDESTRIANS, solution);
+            myDescription = "select solution";
+            new InternalTestStep(myTestSystem, new DialogArgument(DialogType::CROSSING_PEDESTRIANS, DialogArgument::Action::ACCEPT), "accept solution");
         }
     }
 }

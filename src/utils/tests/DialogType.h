@@ -36,6 +36,7 @@ enum class DialogType {
     BASIC_WARNING,
     CALIBRATOR,
     COLOR,
+    CROSSING_PEDESTRIANS,
     DISTRIBUTION_REF,
     FILE,
     FILEPATH,

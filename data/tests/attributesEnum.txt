@@ -812,10 +812,12 @@ netedit.attrs.containerStop.inspectSelection.reset 22
 netedit.attrs.containerStop.inspectSelection.size 15
 netedit.attrs.crossing.clearEdges 3
 netedit.attrs.crossing.create.button 10
+netedit.attrs.crossing.create.disablePedestrianDialog 11
 netedit.attrs.crossing.create.edges 2
 netedit.attrs.crossing.create.priority 3
 netedit.attrs.crossing.create.width 4
 netedit.attrs.crossing.createTLS.button 9
+netedit.attrs.crossing.createTLS.disablePedestrianDialog 10
 netedit.attrs.crossing.createTLS.edges 2
 netedit.attrs.crossing.createTLS.width 3
 netedit.attrs.crossing.firstField 3
