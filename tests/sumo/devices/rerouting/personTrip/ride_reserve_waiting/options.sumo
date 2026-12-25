@@ -1,0 +1,1 @@
+--net-file=net.net.xml --additional input_additional.add.xml --route-files=input_routes.rou.xml --vehroute-output vehroutes.xml --person-device.rerouting.period 85 --persontrip.ride-public-line

@@ -1,0 +1,6 @@
+Error: On processing option '--persontrip.rideReserve':
+ No option with the name 'persontrip.rideReserve' exists.
+Error: The parameter '30' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).

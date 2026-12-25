@@ -1,0 +1,14 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="early" depart="95" from="beg" to="end" line="early">
+        <stop busStop="beg_0" until="100"/>
+        <stop busStop="end_0" until="160"/>
+    </trip>
+    <trip id="later" depart="190" from="beg" to="end" line="later">
+        <stop busStop="beg_0" until="200"/>
+        <stop busStop="end_1" until="260"/>
+    </trip>
+    <!-- waits at beg_0 since time 1 and is rerouted at time 85 -->
+    <person id="waiting" depart="0" departPos="250">
+        <personTrip from="beg" to="end" modes="public" rideReserve="30"/>
+    </person>
+</routes>
