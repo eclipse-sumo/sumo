@@ -71,6 +71,8 @@ public:
     bool containerTriggered = false;
     /// @brief whether coupling another vehicle (train) the vehicle continue
     bool joinTriggered = false;
+    /// @brief whether a full battery lets the vehicle continue
+    bool chargedTriggered = false;
     /// @brief Information whether the stop has been reached
     bool reached = false;
     /// @brief The number of still expected persons

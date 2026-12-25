@@ -114,6 +114,9 @@ save_stopped_until
 # like save_stopped but the input already containts started/ended information
 save_stopped_started_ended
 
+# stops with triggered="charged"
+save_stopped_charged
+
 # save stops in named routes
 named_route_stops
 

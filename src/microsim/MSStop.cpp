@@ -138,6 +138,12 @@ MSStop::write(OutputDevice& dev) const {
         tmp.triggered = false;
         tmp.containerTriggered = false;
     }
+    if (pars.chargedTriggered && !chargedTriggered) {
+        // only the remaining duration matters once the trigger is resolved
+        tmp.chargedTriggered = false;
+        tmp.duration = MAX2(duration, (SUMOTime)0);
+        tmp.parametersSet |= STOP_DURATION_SET;
+    }
     tmp.write(dev, false);
     // if the stop has already started but hasn't ended yet we are writing it in
     // the context of saveState (but we do not want to write the attribute twice
@@ -159,6 +165,8 @@ MSStop::initPars(const SUMOVehicleParameter::Stop& stopPar) {
     triggered = stopPar.triggered;
     containerTriggered = stopPar.containerTriggered;
     joinTriggered = stopPar.joinTriggered || stopPar.join != "";
+    // meso drops the trigger when reaching the stop and must not renew it when TraCI modifies the stop
+    chargedTriggered = stopPar.chargedTriggered && !(MSGlobals::gUseMesoSim && reached);
     numExpectedPerson = (int)stopPar.awaitedPersons.size();
     numExpectedContainer = (int)stopPar.awaitedContainers.size();
 }

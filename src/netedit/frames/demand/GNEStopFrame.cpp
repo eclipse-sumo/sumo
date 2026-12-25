@@ -453,6 +453,9 @@ GNEStopFrame::getStopParameter(const SumoXMLTag stopTag, const GNELane* lane, co
         } else if (stopBaseObject->getStringAttribute(SUMO_ATTR_TRIGGERED) == "join") {
             stop.parametersSet |= STOP_JOIN_SET;
             stop.joinTriggered = true;
+        } else if (stopBaseObject->getStringAttribute(SUMO_ATTR_TRIGGERED) == "charged") {
+            stop.parametersSet |= STOP_TRIGGER_SET;
+            stop.chargedTriggered = true;
         }
     }
     if (stopBaseObject->hasStringListAttribute(SUMO_ATTR_EXPECTED)) {
