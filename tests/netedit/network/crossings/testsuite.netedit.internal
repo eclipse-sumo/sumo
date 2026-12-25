@@ -3,3 +3,6 @@ bugs
 with_tls
 
 without_tls
+
+# dialog about pedestrian permissions of crossed edges
+pedestrian_dialog
