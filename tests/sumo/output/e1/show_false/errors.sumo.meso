@@ -1,9 +1,2 @@
-Error: attribute 'show' is not declared for element 'busStop'
- In file 'input_additional.add.xml'
- At line/column 3/85.
-
-Error: attribute 'show' is not declared for element 'busStop'
- In file 'input_additional.add.xml'
- At line/column 3/85.
-
-Quitting (on error).
+Warning: No flow intervals in calibrator 'calibrator'.
+Warning: Ignoring overhead wire clamps, they make no sense when overhead wire circuit solver is off.
