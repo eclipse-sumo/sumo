@@ -1,3 +1,9 @@
+Warning: Ignoring forbidden connection from lane '1#1_2' to lane '1#0_2'.
+Warning: Ignoring forbidden connection from lane '1#3_2' to lane '1#2_2'.
+Warning: Ignoring forbidden connection from lane '2#1_2' to lane '2#0_2'.
+Warning: Ignoring forbidden connection from lane '2#3_2' to lane '2#2_2'.
+Warning: Ignoring forbidden connection from lane '3#1_2' to lane '3#0_2'.
 Warning: Lane '-1#2_1' is not connected from any incoming edge at junction '1#2'.
 Warning: Lane '-2#2_1' is not connected from any incoming edge at junction '2#2'.
 Warning: Lane '-3#2_1' is not connected from any incoming edge at junction '3#2'.
+Warning: 7 total messages of type: Ignoring forbidden connection from lane '%' to lane '%'.
