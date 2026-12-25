@@ -17,6 +17,8 @@ traffic objects and traffic data.
 
 For an overview of features see [netedit usage documentation](Netedit/index.md).
 
+The **Help** menu provides [offline and online documentation](sumo-gui.md#documentation).
+
 ## Options
 
 You may use a XML schema definition file for setting up a netedit
