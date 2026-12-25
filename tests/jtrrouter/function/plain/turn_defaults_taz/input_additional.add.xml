@@ -1,0 +1,12 @@
+<additional>
+
+    <taz id="orig">
+        <tazSource id="beg" weight="1"/>
+        <tazSource id="-end" weight="1"/>
+    </taz>
+    <taz id="dest">
+        <tazSink id="beg" weight="1"/>
+        <tazSink id="-end" weight="1"/>
+    </taz>
+
+</additional>
