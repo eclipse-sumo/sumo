@@ -997,7 +997,8 @@ MSLaneChanger::checkChange(
                 targetZipperDist = (myCandi - 1)->zipperDist;
             }
         }
-        if (vehicle->unsafeLinkAhead(targetLane, targetZipperDist)) {
+        const bool stoppedLeader = leader.first != nullptr && leader.first->isStopped();
+        if (vehicle->unsafeLinkAhead(targetLane, targetZipperDist) || vehicle->unsafeZipperChange(targetLane, state, stoppedLeader)) {
             state |= blockedByLeader;
         }
     }

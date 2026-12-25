@@ -748,6 +748,13 @@ MSLaneChangerSublane::checkChangeSublane(
         }
     }
 
+    // maneuvers that stay within the current lane do not give up the major link
+    if ((blocked & LCA_BLOCKED) == 0 && (wish & LCA_WANTS_LANECHANGE) != 0
+            && vehicle->getLaneChangeModel().getShadowLane(vehicle->getLane(), vehicle->getLateralPositionOnLane() + maneuverDist) == &neighLane
+            && vehicle->unsafeZipperChange(&neighLane, wish, leaders.hasStoppedVehicle())) {
+        blocked |= laneOffset == -1 ? LCA_BLOCKED_BY_RIGHT_LEADER : LCA_BLOCKED_BY_LEFT_LEADER;
+    }
+
     int state = blocked | wish;
 
     // XXX
