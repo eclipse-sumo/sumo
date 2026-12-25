@@ -155,7 +155,7 @@ public:
      * @param b time 2
      * @return SUMOTime
      */
-    SUMOTime ModeCycle(SUMOTime a, SUMOTime b);
+    SUMOTime ModeCycle(SUMOTime a, SUMOTime b) const;
 
 
     /**
@@ -223,6 +223,11 @@ public:
         return (simTime - cycleRefPoint - offset) % myCycleLength;
     }
 
+    /// @brief map the given time into the current cycle (used for the time in cycle outside the controller)
+    SUMOTime mapTimeInCycle(SUMOTime t) const override;
+
+    /// @brief restores the tls state, including the last switch time of the composite phase
+    void loadState(MSTLLogicControl& tlcontrol, SUMOTime t, int step, SUMOTime spentDuration, SUMOTime nextSwitch, SUMOTime timeInCycle, bool active) override;
 
     /// @brief set the active phase
     void setActivePhase(PhasePtr phase);
