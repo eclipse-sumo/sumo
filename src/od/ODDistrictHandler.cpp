@@ -28,7 +28,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
 #include <utils/xml/SUMOSAXHandler.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include "ODDistrict.h"
 #include "ODDistrictCont.h"
 #include "ODDistrictHandler.h"

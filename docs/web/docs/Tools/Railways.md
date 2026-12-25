@@ -270,7 +270,7 @@ Example call
 
 The algorithm for finding and filtering sidings uses the same options as [createOvertakingReroutes.py](#createovertakingreroutespy). If option **--add-stop-signals** is set, sidings are also accepted if they do not have a signal yet.
 
-`gtfs2pt.py` applies the patched `routingType` values when you set `--rail-priority-factor`. The tutorial uses a factor of `5` with the patched network and generated stops. [Importing GTFS in the railway scenario tutorial](../Tutorials/RailwayScenario.md#importing-gtfs)
+`gtfs2pt.py` applies the patched `routingType` values when you set `--rail-priority-factor`. The tutorial uses a factor of `5` with the patched network and generated stops. [Importing GTFS in the railway scenario tutorial](../Tutorials/RailwayScenario.md#importing_gtfs)
 
 # abstractRail.py
 

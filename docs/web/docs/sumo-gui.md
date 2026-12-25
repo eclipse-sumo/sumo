@@ -390,6 +390,10 @@ This slider allows setting the speedFactor to values between 0 and 2.
 
 When loading [Rerouters with routeProbReroute definitions](Simulation/Rerouter.md#assigning_a_new_route), directional arrows will be shown where the available routes diverge. Shift-Clicking on the rerouter icon or the directional arrows will set 100% probability to one of the available routes. Clicking repeatedly will cycle through the routes and again set 100% to a route.
 
+## Inspecting Vehicle Stops
+
+Choose **Show Stops** from the vehicle context menu to inspect its recorded and planned stops. The table lists one stop per row and shows the stop status, attributes, and custom parameters as they were when you opened the table.
+
 ## Starting and Stopping Vehicles
 From the vehicle context menu, the current vehicle can be made to stop (at the earliest possible location with maximum deceleration). If the vehicle is currently stopped it can also be made to abort the current stop.
 
@@ -665,6 +669,8 @@ value/range
 | by param (numerical)           | value   | The numerical value of the given vehicle, [device or model](TraCI/Vehicle_Value_Retrieval.md#device_and_lanechangemodel_parameter_retrieval_0x7e) parameter                                                                                                                                       |
 | random                         | \-      | Random vehicle color                                                                                                                                       |
 | by angle                       | \-      | Color by heading angle of the vehicle                                                                                                                                       |
+| by time since departure | s | Elapsed simulation time since the vehicle departed |
+| by distance travelled | m | Distance travelled since departure, as reported by the vehicle odometer |
 
 ### Toggles
 
@@ -1153,7 +1159,7 @@ When defining a color scheme, a dedicated color for missing data ('No Data') can
     edgeData is time based so it will only be shown when the simulation time has advance to the begin time of the respective data interval. Make sure to advance the simulation to time 0 (step once) or to whatever begin time was used for edgeData generation before using *Recalibrate Rainbow*. To see further data frames, advance the simulation by using delay or breakpoints.
 
 !!! note
-    In order to efficiently step through a range of data intervals, it is helpful to set a custom simulaton **--step-length**. (i.e. 3600 for hourly data). In this way, pressing the simulation step button once, will advance to the next interval.
+    In order to efficiently step through a range of data intervals, it is helpful to set a custom simulation **--step-length**. (i.e. 3600 for hourly data). In this way, pressing the simulation step button once, will advance to the next interval.
 
 ## Coloring by lane data
 
