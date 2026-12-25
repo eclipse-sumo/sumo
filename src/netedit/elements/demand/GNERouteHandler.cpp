@@ -1205,6 +1205,8 @@ GNERouteHandler::buildStop(const CommonXMLStructure::SumoBaseObject* sumoBaseObj
         GNEDemandElement* stopParent = myNet->getAttributeCarriers()->retrieveDemandElement(vehicleTag, objParent->getStringAttribute(SUMO_ATTR_ID), false);
         // check if stopParent exist
         if (stopParent) {
+            // only vehicles have a via attribute (stopParent can also be a route, person or container)
+            const auto vehicle = dynamic_cast<const GNEVehicle*>(stopParent);
             // flag for waypoint (is like a stop, but with extra attribute speed)
             bool waypoint = false;
             // abool waypoints for person and containers
@@ -1300,6 +1302,9 @@ GNERouteHandler::buildStop(const CommonXMLStructure::SumoBaseObject* sumoBaseObj
                     stopParent->addChildElement(stop);
                     stop->incRef("buildStoppingPlaceStop");
                 }
+                if (vehicle) {
+                    vehicle->checkViaStop(stop);
+                }
                 return true;
             } else if (lane) {
                 // create stop using stopParameters and lane (only for vehicles)
@@ -1314,6 +1319,9 @@ GNERouteHandler::buildStop(const CommonXMLStructure::SumoBaseObject* sumoBaseObj
                     lane->addChildElement(stop);
                     stopParent->addChildElement(stop);
                     stop->incRef("buildLaneStop");
+                }
+                if (vehicle) {
+                    vehicle->checkViaStop(stop);
                 }
                 return true;
             } else {

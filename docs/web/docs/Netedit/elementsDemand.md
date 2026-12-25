@@ -16,7 +16,7 @@ Vehicles are the representation in NETEDIT of any mobile element that runs throu
 
 ### Trip
 
-A trip is defined clicking over a start and a end edge. NETEDIT automatically calculates the shortest minimum path between clicked edges. If user defines a list of "via" edges, then the path is calculated using also the via edges. The path is drawn while trip is inspected.
+A trip is defined clicking over a start and a end edge. NETEDIT automatically calculates the shortest minimum path between clicked edges. If user defines a list of "via" edges, then the path is calculated using also the via edges. The path is drawn while trip is inspected. When the trip is loaded, when a stop or waypoint is added to it and when "via" is changed, netedit writes a warning if "via" is not empty and does not contain the edges of the stops and waypoints.
 
 ![](../images/GNETrip.png)
 
@@ -34,7 +34,7 @@ A vehicle with embedded route is defined clicking over a list of edges in the ne
 
 ### Flow
 
-A flow is defined clicking over a start and a end edge. NETEDIT automatically calculates the shortest minimum path between clicked edges. If user defines a list of "via" edges, then the path is calculated using the via edges. The path is drawn while flow is inspected.
+A flow is defined clicking over a start and a end edge. NETEDIT automatically calculates the shortest minimum path between clicked edges. If user defines a list of "via" edges, then the path is calculated using the via edges. The path is drawn while flow is inspected. When the flow is loaded, when a stop or waypoint is added to it and when "via" is changed, netedit writes a warning if "via" is not empty and does not contain the edges of the stops and waypoints.
 
 ![](../images/GNEFlow.png)
 

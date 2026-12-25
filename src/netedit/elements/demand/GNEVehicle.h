@@ -320,6 +320,11 @@ public:
     /// @brief create a copy of the given vehicle
     static GNEDemandElement* copyVehicle(const GNEVehicle* originalVehicle);
 
+    /**@brief write a warning if the edge of the given stop isn't part of a non-empty via attribute
+     * @param[in] stop vehicle stop or waypoint of this vehicle
+     */
+    void checkViaStop(const GNEDemandElement* stop) const;
+
 protected:
     /// @brief move element vehicle over lanes
     GNEMoveElementVehicle* myMoveElementVehicle = nullptr;
