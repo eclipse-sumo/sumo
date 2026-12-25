@@ -1,0 +1,11 @@
+<routes>
+    <route id="r0" edges="Edge4"/>
+    <vehicle id="vehicle0" depart="0.00" route="r0"/>
+    <person id="p0" depart="0.00">
+        <walk edges="Edge0"/>
+    </person>
+    <person id="p1" depart="0.00">
+        <walk edges="Edge2"/>
+        <ride from="Edge2" to="Edge4" lines="ANY"/>
+    </person>
+</routes>

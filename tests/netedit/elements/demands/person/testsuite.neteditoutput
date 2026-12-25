@@ -4,6 +4,8 @@ create
 
 delete
 
+delete_selected_by_type
+
 fix
 
 inspect
