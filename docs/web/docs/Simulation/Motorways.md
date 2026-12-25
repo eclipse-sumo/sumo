@@ -23,6 +23,8 @@ off-ramps by increasing the lane count of one or more edges.
 
 Ramps usually merge into the main road via an acceleration lane. This acceleration lane opens up where the ramp enters the motorway and is modeled as a dead-end lane (no outgoing connection). This forces on-ramp vehicles to change lanes in order to continue their route.
 
+Vehicles on an acceleration lane (lane attribute `acceleration="1"`) may overtake on the right even if option **--lanechange.overtake-right** is not set.
+
 It may be useful to make acceleration lanes in SUMO somewhat longer than in reality.
 This compensates for the cautious default behavior of SUMO drivers: Vehicles on the acceleration lane will decelerate when approaching the end of that lane since they cannot anticipate with certainty whether their lanechange will be successful. In contrast, human drivers are better at predicting the future and may accelerate up to the end of the acceleration lane (and then change into the anticipated gap at the last moment)
 
