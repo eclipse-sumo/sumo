@@ -35,9 +35,9 @@ SPDX-License-Identifier: EPL-2.0
         <route edges="2/1to2/2 2/2to3/2"/>
     </vehicle>
     <vehicle id="type2.0" depart="0.00" color="yellow">
-        <route edges="2/1to2/2 2/2to3/2 3/2to3/3 3/3to2/3 2/3to1/3"/>
+        <route edges="2/1to2/2 2/2to3/2 3/2to3/1 3/1to2/1 2/1to1/1 1/1to1/2 1/2to0/2 0/2to1/2 1/2to1/3 1/3to2/3 2/3to3/3 3/3to3/2 3/2to2/2 2/2to1/2 1/2to1/1 1/1to2/1 2/1to3/1 3/1to3/2 3/2to3/3 3/3to2/3 2/3to2/4 2/4to2/3 2/3to2/2 2/2to2/1 2/1to2/0 2/0to2/1"/>
     </vehicle>
     <vehicle id="type3.0" depart="0.00" color="yellow">
-        <route edges="2/1to2/2 2/2to3/2 3/2to3/1 3/1to3/2 3/2to4/2 4/2to3/2 3/2to2/2 2/2to2/3 2/3to1/3"/>
+        <route edges="2/1to2/2 2/2to3/2 3/2to4/2 4/2to3/2 3/2to3/1 3/1to2/1 2/1to1/1 1/1to1/2 1/2to1/3 1/3to2/3 2/3to2/4 2/4to2/3 2/3to2/2 2/2to2/1 2/1to2/0 2/0to2/1 2/1to3/1 3/1to3/2 3/2to3/3 3/3to2/3 2/3to1/3"/>
     </vehicle>
 </routes>

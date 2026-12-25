@@ -39,33 +39,33 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="0.0" depart="0.00">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.1" depart="0.10">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.2" depart="0.20">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.3" depart="0.30">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.4" depart="0.40">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.5" depart="0.50">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.6" depart="0.60">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.7" depart="0.70">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.8" depart="0.80">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
     <vehicle id="0.9" depart="0.90">
-        <route edges="AB"/>
+        <route edges="AB BD"/>
     </vehicle>
 </routes>
