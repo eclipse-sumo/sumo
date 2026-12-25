@@ -35,6 +35,7 @@
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/devices/MSTransportableDevice.h>
+#include <microsim/devices/MSTransportableDevice_Vehroutes.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/transportables/MSStageDriving.h>
@@ -280,6 +281,11 @@ MSTransportable::tripInfoOutput(OutputDevice& os) const {
 
 void
 MSTransportable::routeOutput(OutputDevice& os, const bool withRouteLength) const {
+    MSTransportableDevice_Vehroutes* const vehrouteDev = static_cast<MSTransportableDevice_Vehroutes*>(getDevice(typeid(MSTransportableDevice_Vehroutes)));
+    if (vehrouteDev != nullptr) {
+        vehrouteDev->writeOutput(os, withRouteLength);
+        return;
+    }
     const std::string typeID = (
                                    (isPerson() && getVehicleType().getID() == DEFAULT_PEDTYPE_ID)
                                    || (isContainer() && getVehicleType().getID() == DEFAULT_CONTAINERTYPE_ID)) ? "" : getVehicleType().getID();
@@ -317,6 +323,10 @@ MSTransportable::abortStage(SUMOTime step) {
                    isPerson() ? "person" : "container", getID(), (*myStep)->getEdge()->getID(), time2string(step));
     MSTransportableControl& tc = isPerson() ? MSNet::getInstance()->getPersonControl() : MSNet::getInstance()->getContainerControl();
     tc.registerTeleportAbortWait();
+    MSTransportableDevice_Vehroutes* const vehrouteDev = static_cast<MSTransportableDevice_Vehroutes*>(getDevice(typeid(MSTransportableDevice_Vehroutes)));
+    if (vehrouteDev != nullptr) {
+        vehrouteDev->addAbortedStage(*myStep, hasDeparted() ? getEdge() : nullptr, step, "teleport");
+    }
     (*myStep)->abort(this);
     if (!proceed(MSNet::getInstance(), step)) {
         tc.erase(this);
@@ -342,21 +352,29 @@ MSTransportable::appendStage(MSStage* stage, int next) {
 
 
 void
-MSTransportable::removeStage(int next, bool stayInSim) {
+MSTransportable::removeStage(int next, bool stayInSim, const std::string& reason) {
     assert(myStep + next < myPlan->end());
     assert(next >= 0);
+    MSTransportableDevice_Vehroutes* const vehrouteDev = static_cast<MSTransportableDevice_Vehroutes*>(getDevice(typeid(MSTransportableDevice_Vehroutes)));
     if (next > 0) {
         // myStep is invalidated upon modifying myPlan
         int stepIndex = (int)(myStep - myPlan->begin());
-        delete *(myStep + next);
+        MSStage* const removed = *(myStep + next);
+        const MSStage* const prevStage = *(myStep + next - 1);
         myPlan->erase(myStep + next);
         myStep = myPlan->begin() + stepIndex;
+        if (vehrouteDev == nullptr || !vehrouteDev->addRemovedStage(prevStage, removed, hasDeparted() ? getEdge() : nullptr, SIMSTEP, reason)) {
+            delete removed;
+        }
     } else {
         if (myStep + 1 == myPlan->end() && stayInSim) {
             // stay in the simulation until the start of simStep to allow appending new stages (at the correct position)
             appendStage(new MSStageWaiting(getEdge(), nullptr, 0, 0, getEdgePos(), "last stage removed", false));
         } else if (myStep + 1 != myPlan->end()) {
             (*(myStep + 1))->setOrigin(getEdge(), getEdge() == getFromEdge() ? (*myStep)->getOriginStop() : nullptr, getEdgePos());
+        }
+        if (vehrouteDev != nullptr) {
+            vehrouteDev->addAbortedStage(*myStep, hasDeparted() ? getEdge() : nullptr, SIMSTEP, reason);
         }
         (*myStep)->abort(this);
         if (!proceed(MSNet::getInstance(), SIMSTEP)) {
@@ -378,9 +396,9 @@ MSTransportable::setSpeed(double speed) {
 
 
 bool
-MSTransportable::replaceRoute(ConstMSRoutePtr newRoute, const std::string& /* info */, bool /* onInit */, int /* offset */, bool /* addRouteStops */, bool /* removeStops */, std::string* /* msgReturn */) {
+MSTransportable::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, bool /* onInit */, int /* offset */, bool /* addRouteStops */, bool /* removeStops */, std::string* /* msgReturn */) {
     if (isPerson()) {
-        static_cast<MSPerson*>(this)->replaceWalk(newRoute->getEdges(), getPositionOnLane(), 0, 1);
+        static_cast<MSPerson*>(this)->replaceWalk(newRoute->getEdges(), getPositionOnLane(), 0, 1, info);
         return true;
     }
     return false;
@@ -388,7 +406,7 @@ MSTransportable::replaceRoute(ConstMSRoutePtr newRoute, const std::string& /* in
 
 
 bool
-MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransportableRouter& router, const bool /* onInit */, const bool /* withTaz */, const bool /* silent */, const MSEdge* /* sink */) {
+MSTransportable::reroute(SUMOTime t, const std::string& info, MSTransportableRouter& router, const bool /* onInit */, const bool /* withTaz */, const bool /* silent */, const MSEdge* /* sink */) {
     MSStageTrip* trip = getCurrentStage()->getTrip();
     if (trip == nullptr) {
         // TODO this should be possible after factoring out MSStageTrip::reroute
@@ -435,7 +453,7 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
         }
         // remove future stages of the trip
         for (int i = tripEndOffset; i >= 1; i--) {
-            removeStage(i);
+            removeStage(i, true, info);
         }
         // insert new stages of the rerouting
         int idx = 1;
@@ -443,7 +461,7 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
             appendStage(stage, idx++);
         }
         if (abortCurrent) {
-            removeStage(0);
+            removeStage(0, true, info);
         }
         return true;
     }
@@ -569,7 +587,7 @@ MSTransportable::rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* repl
 #endif
             MSStageTrip* newStage = new MSStageTrip(stage->getDestination(), nullptr, nextStage->getDestination(),
                                                     nextStage->getDestinationStop(), -1, 0, "", -1, 1, getID(), 0, true, nextStage->getArrivalPos());
-            removeStage(1);
+            removeStage(1, true, toString(SUMO_TAG_PARKING_AREA_REROUTE));
             appendStage(newStage, 1);
         } else if (nextStage->getStageType() == MSStageType::WAITING) {
 #ifdef DEBUG_PARKING
@@ -603,7 +621,7 @@ MSTransportable::rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* repl
                         MSStageTrip* newStage = new MSStageTrip(prevStage->getFromEdge(), nullptr, stage->getDestination(),
                                                                 replacement, -1, 0, "", -1, 1, getID(), 0, true, stage->getArrivalPos());
                         int prevStageRelIndex = (int)(it - 1 - myStep);
-                        removeStage(prevStageRelIndex);
+                        removeStage(prevStageRelIndex, true, toString(SUMO_TAG_PARKING_AREA_REROUTE));
                         appendStage(newStage, prevStageRelIndex);
                     }
                     break;

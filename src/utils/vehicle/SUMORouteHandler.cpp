@@ -391,7 +391,7 @@ SUMORouteHandler::addParam(const SUMOSAXAttributes& attrs) {
             val = FileHelpers::checkForRelativity(val, getFileName());
         }
         // add parameter in current created element
-        if (!myParamStack.empty()) {
+        if (!myParamStack.empty() && myParamStack.back() != nullptr) {
             if (!myCurrentVTypeRef.empty() && myParamStack.back() == myCurrentVType) {
                 WRITE_WARNINGF(TL("Ignoring param for referenced vType %"), myCurrentVType->id);
             } else {

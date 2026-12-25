@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/vehicle/SUMOVehicleParameter.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
@@ -203,6 +204,21 @@ MSStage::setDestination(const MSEdge* newDestination, MSStoppingPlace* newDestSt
 bool
 MSStage::unspecifiedArrivalPos() const {
     return myArrivalPos == ARRIVALPOS_UNSPECIFIED;
+}
+
+
+void
+MSStage::writeReplacedAttrs(OutputDevice& os, const StageReplaceInfo* replaced) {
+    if (replaced != nullptr) {
+        os.writeAttr("replacedOnEdge", replaced->edge != nullptr ? replaced->edge->getID() : "");
+        if (replaced->lastRouteIndex > 0) {
+            os.writeAttr(SUMO_ATTR_REPLACED_ON_INDEX, replaced->lastRouteIndex);
+        }
+        if (!replaced->reason.empty()) {
+            os.writeAttr("reason", replaced->reason);
+        }
+        os.writeAttr(SUMO_ATTR_REPLACED_AT_TIME, time2string(replaced->time));
+    }
 }
 
 

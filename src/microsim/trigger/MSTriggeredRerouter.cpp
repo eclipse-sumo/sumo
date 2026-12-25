@@ -798,12 +798,12 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
                         }
                         edges.insert(edges.end(), std::make_move_iterator(it.edges.begin()), std::make_move_iterator(it.edges.end()));
                         if (!edges.empty()) {
-                            person.replaceWalk(edges, tObject.getPositionOnLane(), 0, numStages);
+                            person.replaceWalk(edges, tObject.getPositionOnLane(), 0, numStages, getID());
                         }
                     }
                 } else {
                     // maybe the pedestrian model still finds a way (JuPedSim)
-                    person.replaceWalk({tObject.getEdge(), newEdge}, tObject.getPositionOnLane(), 0, numStages);
+                    person.replaceWalk({tObject.getEdge(), newEdge}, tObject.getPositionOnLane(), 0, numStages, getID());
                 }
             }
         }
@@ -856,11 +856,11 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
                     edges.insert(edges.end(), std::make_move_iterator(it.edges.begin()), std::make_move_iterator(it.edges.end()));
                 }
                 if (!edges.empty()) {
-                    static_cast<MSPerson&>(tObject).replaceWalk(edges, tObject.getPositionOnLane(), 0, 1);
+                    static_cast<MSPerson&>(tObject).replaceWalk(edges, tObject.getPositionOnLane(), 0, 1, getID());
                 }
             } else {
                 // maybe the pedestrian model still finds a way (JuPedSim)
-                static_cast<MSPerson&>(tObject).replaceWalk({tObject.getEdge(), newEdge, lastEdge}, tObject.getPositionOnLane(), 0, 1);
+                static_cast<MSPerson&>(tObject).replaceWalk({tObject.getEdge(), newEdge, lastEdge}, tObject.getPositionOnLane(), 0, 1, getID());
             }
         }
         if (!prohibited.empty()) {

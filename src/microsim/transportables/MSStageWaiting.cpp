@@ -132,7 +132,7 @@ MSStageWaiting::tripInfoOutput(OutputDevice& os, const MSTransportable* const) c
 
 
 void
-MSStageWaiting::routeOutput(const bool /* isPerson */, OutputDevice& os, const bool, const MSStage* const /* previous */, const bool withTiming, const bool /*saveState*/) const {
+MSStageWaiting::routeOutput(const bool /* isPerson */, OutputDevice& os, const bool, const MSStage* const /* previous */, const bool withTiming, const bool /*saveState*/, const StageReplaceInfo* replaced) const {
     if (myType != MSStageType::WAITING_FOR_DEPART) {
         os.openTag(SUMO_TAG_STOP);
         std::string comment = "";
@@ -162,6 +162,7 @@ MSStageWaiting::routeOutput(const bool /* isPerson */, OutputDevice& os, const b
         if (myActType != "") {
             os.writeAttr(SUMO_ATTR_ACTTYPE, myActType);
         }
+        writeReplacedAttrs(os, replaced);
         // Write rest of parameters
         XMLHelpers::writeParams(os, *this);
         os.closeTag(comment);

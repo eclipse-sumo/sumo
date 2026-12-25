@@ -324,7 +324,12 @@ public:
     void appendStage(MSStage* stage, int next = -1);
 
     /// @brief removes the nth next stage
-    void removeStage(int next, bool stayInSim = true);
+    void removeStage(int next, bool stayInSim = true, const std::string& reason = "");
+
+    /// @brief returns the plan of this transportable
+    inline const MSTransportablePlan& getPlan() const {
+        return *myPlan;
+    }
 
     /// @brief set the speed for all present and future (walking) stages and modify the vType so that stages added later are also affected
     void setSpeed(double speed);
