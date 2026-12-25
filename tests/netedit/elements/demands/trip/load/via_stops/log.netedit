@@ -1,0 +1,2 @@
+Warning: Attribute via of trip 'trip_stoppingPlace' doesn't contain edge 'Edge2' of one of its stops.
+Warning: Attribute via of trip 'trip_waypoint' doesn't contain edge 'Edge1' of one of its stops.

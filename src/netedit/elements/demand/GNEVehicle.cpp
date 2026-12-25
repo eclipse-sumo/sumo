@@ -1603,7 +1603,6 @@ GNEVehicle::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList*
         // Specific of from-to edges
         case SUMO_ATTR_FROM:
         case SUMO_ATTR_TO:
-        case SUMO_ATTR_VIA:
         case SUMO_ATTR_DEPARTEDGE:
         case SUMO_ATTR_ARRIVALEDGE:
         // Specific of from-to junctions
@@ -1614,9 +1613,29 @@ GNEVehicle::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoList*
         case SUMO_ATTR_TO_TAZ:
             GNEChange_Attribute::changeAttribute(this, key, value, undoList);
             break;
+        case SUMO_ATTR_VIA:
+            GNEChange_Attribute::changeAttribute(this, key, value, undoList);
+            for (const auto& child : getChildDemandElements()) {
+                if (child->getTagProperty()->isVehicleStop()) {
+                    checkViaStop(child);
+                }
+            }
+            break;
         default:
             setFlowAttribute(this, key, value, undoList);
             break;
+    }
+}
+
+
+void
+GNEVehicle::checkViaStop(const GNEDemandElement* stop) const {
+    // only trips and flows between edges have a via attribute in netedit
+    if (myTagProperty->vehicleEdges() && !via.empty()) {
+        const std::string edgeID = stop->getFirstPathLane()->getParentEdge()->getID();
+        if (std::find(via.begin(), via.end(), edgeID) == via.end()) {
+            WRITE_WARNING(TLF("Attribute via of % '%' doesn't contain edge '%' of one of its stops.", getTagStr(), getID(), edgeID));
+        }
     }
 }
 
