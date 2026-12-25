@@ -432,7 +432,7 @@ python tools/route/vehicles2flow.py <route-file> -o <output-route-file> -e <end-
 
 # tracegenerator.py
 
-This creates a list of (geo) coordinates from an input route file and and a network.
+This creates a list of (geo) coordinates from an input route file and a network.
 
 ```
 python tools/route/tracegenerator.py -n <net-file> -r <route-file> -o <output-trace-file>
