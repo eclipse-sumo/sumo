@@ -8,6 +8,9 @@ after_creation_add_walk
 # move person within the current route
 within_route
 
+# move person across a crossing in both directions
+crossing_direction
+
 # move person within the current route but on the road (off the sidewalk)
 within_route_onRoad
 
