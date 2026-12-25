@@ -21,7 +21,7 @@
 
 #include <atomic>
 
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 #include "GNESpeedRestrictions.h"
 
