@@ -36,4 +36,6 @@ for _ in range(10):
     traci.simulationStep()
     time.sleep(1)
 traci.close()
-replay.wait()
+returncode = replay.wait()
+if returncode:
+    raise subprocess.CalledProcessError(returncode, replay.args)
