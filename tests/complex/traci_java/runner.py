@@ -55,11 +55,13 @@ for f in sys.argv[1:]:
 
 os.environ["PATH"] += os.pathsep + os.path.join(os.environ['SUMO_HOME'], "bin")
 procs = [subprocess.Popen([java, "-Djava.library.path=" + os.path.join(os.environ['SUMO_HOME'], "bin"),
+                           "--enable-native-access=ALL-UNNAMED",
                            "-cp", os.pathsep.join([traciJar, "data"]), sys.argv[1],
                            checkBinary('sumo'), "data/config.sumocfg"])]
 if len(sys.argv) > 2:
     time.sleep(5)  # give sumo some time to start
     procs += [subprocess.Popen([java, "-Djava.library.path=" + os.path.join(os.environ['SUMO_HOME'], "bin"),
+                                "--enable-native-access=ALL-UNNAMED",
                                 "-cp", os.pathsep.join([traciJar, "data"]), f]) for f in sys.argv[2:]]
 for p in procs:
     p.wait()

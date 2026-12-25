@@ -60,6 +60,6 @@ title: Sumo Modules
 | <font color="green">*od2trips*</font>         | yes         | yes       | yes       |                                            |
 | <font color="green">*utils/gui/div*</font>    | yes         | yes       | yes       |                                            |
 | <font color="green">*utils/importio*</font>   | yes         | yes       | yes       |                                            |
-| <font color="green">*utils/iodevices*</font>  | yes         | yes       | yes       |                                            |
+| <font color="green">*utils/common/iodevices*</font>  | yes         | yes       | yes       |                                            |
 | <font color="orange">*utils/options*</font>   | yes         | yes       | no        |                                            |
 | <font color="orange">*utils/xml*</font>       | yes         | yes       | no        |                                            |

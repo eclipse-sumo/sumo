@@ -252,7 +252,7 @@ def add_dropoff_constraint(data: orToolsDataModel.ORToolsDataModel,
             print(f'reservation {res.get_id()} in veh {res.vehicle.id_vehicle}({res.vehicle.vehicle_index}), '
                   f'droppoff node: {res.to_node}')
         index = manager.NodeToIndex(res.to_node)
-        routing.SetAllowedVehiclesForIndex([res.vehicle.vehicle_index], index)
+        routing.VehicleVar(index).SetValues([-1, res.vehicle.vehicle_index])
 
 
 def add_allocation_constraint(data: orToolsDataModel.ORToolsDataModel,
@@ -265,7 +265,7 @@ def add_allocation_constraint(data: orToolsDataModel.ORToolsDataModel,
             if verbose:
                 print(f'reservation {res.get_id()} in veh id={res.vehicle.vehicle_index}')
             index = manager.NodeToIndex(res.to_node)
-            routing.SetAllowedVehiclesForIndex([res.vehicle.vehicle_index], index)
+            routing.VehicleVar(index).SetValues([-1, res.vehicle.vehicle_index])
 
 
 def add_capacity_constraint(data: orToolsDataModel.ORToolsDataModel,
