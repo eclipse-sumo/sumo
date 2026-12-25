@@ -1134,6 +1134,24 @@ NBNode::needsCont(const NBEdge* fromE, const NBEdge* otherFromE,
 }
 
 bool
+NBNode::leavesRightTurningPriorityRoad(const NBEdge* from, const NBEdge* to) const {
+    if ((myType != SumoXMLNodeType::PRIORITY && myType != SumoXMLNodeType::PRIORITY_STOP)
+            || from->getJunctionPriority(this) <= 0 || to->getJunctionPriority(this) > 0) {
+        return false;
+    }
+    for (const NBEdge::Connection& c : from->getConnections()) {
+        if (c.toEdge != nullptr && c.toEdge->getJunctionPriority(this) > 0) {
+            const LinkDirection dir = getDirection(from, c.toEdge);
+            if (dir == LinkDirection::RIGHT || dir == LinkDirection::PARTRIGHT) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+bool
 NBNode::tlsStrandedConflict(const NBEdge* from, const NBEdge::Connection& c,
                             const NBEdge* foeFrom, const NBEdge::Connection& foe) const {
     return (foe.haveVia && isTLControlled() && c.tlLinkIndex >= 0 && foe.tlLinkIndex >= 0

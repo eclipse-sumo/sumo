@@ -38,3 +38,6 @@ bidi_unequal
 
 # networks that have dedicated bicycle lanes
 bicycle_lanes
+
+# straight connections leaving a right-turning priority road get an internal junction (#1669)
+right_turning_priority_road
