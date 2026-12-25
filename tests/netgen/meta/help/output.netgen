@@ -119,6 +119,8 @@ Output Options:
                                         nodes, edges and connections to
   --plain-output.lanes                 Write all lanes and their attributes
                                         even when they are not customized
+  --plain-output.omit-defaults         Omit edge attributes which equal the
+                                        value defined by the edge type
   --junctions.join-output FILE         Writes information about joined
                                         junctions to FILE (can be loaded as
                                         additional node-file to reproduce joins

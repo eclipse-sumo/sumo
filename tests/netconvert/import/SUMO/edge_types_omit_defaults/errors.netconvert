@@ -1,4 +1,0 @@
-Error: On processing option '--plain-output.omit-defaults':
- No option with the name 'plain-output.omit-defaults' exists.
-Error: Could not parse commandline options.
-Quitting (on error).
