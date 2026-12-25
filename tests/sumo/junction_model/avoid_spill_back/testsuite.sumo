@@ -33,3 +33,6 @@ small_junction_before_tls
 
 # internal lanes inside a roundabout should count as available space (there is no cross traffic)
 roundabout
+
+# the blockage behind the junction ends before the priority vehicle has been standing for 3s
+short_hesitation
