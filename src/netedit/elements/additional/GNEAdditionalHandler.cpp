@@ -55,6 +55,7 @@
 #include "GNERerouterSymbol.h"
 #include "GNERouteProbReroute.h"
 #include "GNERouteProbe.h"
+#include "GNESpeedRestrictions.h"
 #include "GNETAZ.h"
 #include "GNETractionSubstation.h"
 #include "GNEVaporizer.h"
@@ -1300,6 +1301,32 @@ GNEAdditionalHandler::buildVaporizer(const CommonXMLStructure::SumoBaseObject* s
             return true;
         }
     }
+}
+
+
+bool
+GNEAdditionalHandler::buildSpeedRestrictions(const CommonXMLStructure::SumoBaseObject* object) {
+    std::vector<GNESpeedRestrictions::Restriction> restrictions;
+    for (const auto* child : object->getSumoBaseObjectChildren()) {
+        if (child->getTag() == SUMO_TAG_RESTRICTION) {
+            restrictions.push_back({child->getStringAttribute(SUMO_ATTR_VCLASS),
+                                    child->getStringAttribute(SUMO_ATTR_SPEED)});
+        }
+    }
+    if (restrictions.empty()) {
+        return false;
+    }
+    auto* element = new GNESpeedRestrictions(myNet, myFileBucket, object->getStringAttribute(SUMO_ATTR_ID),
+                                            std::move(restrictions));
+    if (myAllowUndoRedo) {
+        myNet->getUndoList()->begin(element, TL("add speed restrictions"));
+        myNet->getUndoList()->add(new GNEChange_Additional(element, true), true);
+        myNet->getUndoList()->end();
+    } else {
+        myNet->getAttributeCarriers()->insertAdditional(element);
+        element->incRef("buildSpeedRestrictions");
+    }
+    return true;
 }
 
 
