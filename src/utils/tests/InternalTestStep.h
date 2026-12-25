@@ -382,6 +382,9 @@ private:
     /// @brief process selectionRectangle function
     void selectionRectangle() const;
 
+    /// @brief process removeRectangle function (ALT+SHIFT rectangle)
+    void removeRectangle() const;
+
     /// @brief process createDataSet function
     void createDataSet() const;
 
