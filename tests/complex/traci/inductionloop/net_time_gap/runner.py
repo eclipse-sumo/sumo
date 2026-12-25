@@ -102,6 +102,13 @@ try:
     assert 0 < sameStepGap < data["third"][2] - data["first"][3], data
     check_gap(sameStepGap, "sameStep")
 
+    # both vehicles enter the long detector in the same step and the leader still covers it at the end of the step
+    traci.simulationStep(8)
+    data = {v[0]: v for v in traci.inductionloop.getVehicleData("long")}
+    assert sorted(data) == ["longFollower", "longLeader"], data
+    assert 7 < data["longLeader"][2] < data["longFollower"][2] and data["longLeader"][3] == -1, data
+    check_gap(0, "long")
+
     print("Net time gap: %.2f s" % gap)
     print("Net time gap at the lane end: %.2f s" % laneEndGap)
     print("Net time gap within one step: %.2f s" % sameStepGap)

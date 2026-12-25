@@ -1,3 +1,4 @@
 <additional>
     <inductionLoop id="sameStep" lane="de_0" pos="1" period="1" file="NUL"/>
+    <inductionLoop id="long" lane="de_0" pos="1" length="15" period="1" file="NUL"/>
 </additional>
