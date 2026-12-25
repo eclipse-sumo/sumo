@@ -52,6 +52,24 @@ sumonet_custom_washape
 # reimport .net.xml and keep the crossings and walkingareas with custom shape
 sumonet_customshapes_shifted
 
+# keep params of walkingareas (#14532)
+walkingarea_params
+
+# keep params at the same walkingareas if --numerical-ids changes the order of the edges (#14532)
+walkingarea_params_numerical_ids
+
+# reimport .net.xml with walkingarea params and write them to net and plain xml (#14532)
+sumonet_walkingarea_params
+
+# keep params of a walkingarea if --geometry.remove merges its edge, drop them if the edge is removed after loading (#14532)
+sumonet_walkingarea_params_edited
+
+# when an edge is removed or deleted, params and custom shapes must not move to another walkingarea
+sumonet_walkingarea_params_removed
+
+# an edge of a walkingarea is moved to another junction and then removed, another one is merged (#14532)
+sumonet_walkingarea_params_moved
+
 # a walkingarea should not try to follow the connection shape if there can be no adjacent road connection
 sharp_angle_incompatible_vclass
 

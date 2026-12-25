@@ -111,6 +111,7 @@ NIXMLConnectionsHandler::myEndElement(int element) {
     switch (element) {
         case SUMO_TAG_CONNECTION:
         case SUMO_TAG_CROSSING:
+        case SUMO_TAG_WALKINGAREA:
             myLastParameterised = nullptr;
             break;
         default:
@@ -514,7 +515,7 @@ NIXMLConnectionsHandler::addWalkingArea(const SUMOSAXAttributes& attrs) {
     if (!NBNetBuilder::transformCoordinates(customShape, true, myLocation)) {
         WRITE_ERRORF(TL("Unable to project shape for walkingArea at node '%'."), node->getID());
     }
-    node->addWalkingAreaShape(edges, customShape, customWidth);
+    myLastParameterised = node->addWalkingAreaShape(edges, customShape, customWidth);
 }
 
 void

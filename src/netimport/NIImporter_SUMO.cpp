@@ -21,6 +21,7 @@
 // Importer for networks stored in SUMO format
 /****************************************************************************/
 #include <config.h>
+#include <algorithm>
 #include <cmath>
 #include <string>
 #include <utils/common/UtilExceptions.h>
@@ -383,15 +384,21 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
             }
         }
         myNetBuilder.setHaveNetworkCrossings(myPedestrianCrossings.size() > 0);
-        // add walking area custom shapes
+        // add walking area custom shapes and params
         for (const auto& item : myWACustomShapes) {
             std::string nodeID = SUMOXMLDefinitions::getJunctionIDFromInternalEdge(item.first);
             NBNode* node = myNodeCont.retrieve(nodeID);
             std::vector<std::string> edgeIDs;
             if (item.second.fromEdges.size() + item.second.toEdges.size() == 0) {
                 // must be a split crossing
-                assert(item.second.fromCrossed.size() > 0);
-                assert(item.second.toCrossed.size() > 0);
+                auto isKnown = [this](const std::string & edgeID) {
+                    return myNetBuilder.getEdgeCont().retrieve(edgeID) != nullptr;
+                };
+                if (std::none_of(item.second.fromCrossed.begin(), item.second.fromCrossed.end(), isKnown)
+                        || std::none_of(item.second.toCrossed.begin(), item.second.toCrossed.end(), isKnown)) {
+                    // without one of the crossings, the remaining edges would identify another walking area
+                    continue;
+                }
                 edgeIDs = item.second.fromCrossed;
                 edgeIDs.insert(edgeIDs.end(), item.second.toCrossed.begin(), item.second.toCrossed.end());
             } else if (item.second.fromEdges.size() > 0) {
@@ -408,7 +415,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                 }
             }
             if (edges.size() > 0) {
-                node->addWalkingAreaShape(edges, item.second.shape, item.second.width);
+                node->addWalkingAreaShape(edges, item.second.shape, item.second.width)->updateParameters(item.second.getParametersMap());
             }
         }
     }
@@ -554,6 +561,15 @@ NIImporter_SUMO::myEndElement(int element) {
             if (myCurrentEdge != nullptr && myCurrentLane != nullptr) {
                 myCurrentEdge->maxSpeed = MAX2(myCurrentEdge->maxSpeed, myCurrentLane->maxSpeed);
                 myCurrentEdge->lanes.push_back(myCurrentLane);
+                if (myCurrentEdge->func == SumoXMLEdgeFunc::WALKINGAREA && !myCurrentLane->getParametersMap().empty()) {
+                    // the entry exists already if the walkingarea has a custom shape
+                    auto it = myWACustomShapes.find(myCurrentEdge->id);
+                    if (it == myWACustomShapes.end()) {
+                        it = myWACustomShapes.emplace(myCurrentEdge->id, WalkingAreaParsedCustomShape()).first;
+                        it->second.width = NBEdge::UNSPECIFIED_WIDTH;
+                    }
+                    it->second.updateParameters(myCurrentLane->getParametersMap());
+                }
                 myLastParameterised.pop_back();
             }
             myCurrentLane = nullptr;

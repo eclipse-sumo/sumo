@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections>
+    <crossing node="C" edges="EC" priority="1"/>
+    <crossing node="C" edges="CE" priority="1"/>
+    <!-- between the two parts of a split crossing -->
+    <walkingArea node="C" edges="CE EC">
+        <param key="name" value="median"/>
+    </walkingArea>
+    <!-- connected to a crossing and to sidewalks -->
+    <walkingArea node="C" edges="CS EC">
+        <param key="name" value="corner"/>
+        <param key="empty" value=""/>
+    </walkingArea>
+    <!-- split crossing at a dead end: both sidewalks share the outer walkingarea -->
+    <crossing node="E" edges="CE" priority="1"/>
+    <crossing node="E" edges="EC" priority="1"/>
+    <walkingArea node="E" edges="CE EC">
+        <param key="name" value="end_median"/>
+        <param key="median" value="true"/>
+    </walkingArea>
+    <walkingArea node="E" edges="CE">
+        <param key="name" value="end"/>
+    </walkingArea>
+    <!-- no crossing, custom shape -->
+    <walkingArea node="S" edges="CS SC" shape="94.00,0.00 106.00,0.00 106.00,-4.00 94.00,-4.00">
+        <param key="name" value="shaped"/>
+    </walkingArea>
+</connections>
