@@ -146,7 +146,7 @@ GNENetDiffTool::getCommand() const {
 
 void
 GNENetDiffTool::saveConfiguration(const std::string& file) const {
-    std::ofstream out(XMLSubSys::transcodeToLocal(file));
+    std::ofstream out(StringUtils::transcodeLocal(file, true));
     if (out) {
         PlainXMLFormatter formatter;
         formatter.openTag(out, "configuration");
