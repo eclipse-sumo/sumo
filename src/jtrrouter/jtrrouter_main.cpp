@@ -90,8 +90,8 @@ std::vector<double>
 getTurningDefaults(OptionsCont& oc) {
     std::vector<double> ret;
     std::vector<std::string> defs = oc.getStringVector("turn-defaults");
-    if (defs.size() < 2) {
-        throw ProcessError(TL("The defaults for turnings must be a tuple of at least two numbers divided by ','."));
+    if (defs.size() != 3 && defs.size() != 4) {
+        throw ProcessError(TL("The defaults for turnings must be a tuple of three or four numbers divided by ','."));
     }
     for (std::vector<std::string>::const_iterator i = defs.begin(); i != defs.end(); ++i) {
         try {
