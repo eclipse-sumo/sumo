@@ -12,3 +12,8 @@ tau_jj
 
 # changing tau by using a different cf model parameter
 vehicle_tau
+
+# tau values given by the vehicle type (tauFF etc.)
+vtype_tau_ff
+vtype_tau_ff_lanes
+vtype_tau_jam

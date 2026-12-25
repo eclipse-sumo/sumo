@@ -1,0 +1,1 @@
+--meso-lane-queue --meso-interpolate-pos --queue-output queue.xml --queue-output.period 60 --queue-output.speed-threshold 1 --device.rerouting.probability 1 --device.rerouting.period 50 --device.rerouting.adaptation-interval 100 --device.rerouting.output weights.xml --no-step-log --no-duration-log --net-file=net.net.xml --routes=input_routes.rou.xml -a input_additional.add.xml
