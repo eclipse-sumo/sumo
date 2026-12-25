@@ -78,804 +78,857 @@ Warning: Teleporting vehicle '41_0_0'; waited too long (jam), lane=':C1_7_0', ti
 Warning: Vehicle '41_0_0' ends teleporting on edge 'C1D1', time=5486.00.
 Warning: Teleporting vehicle '7_0_0'; waited too long (jam), lane=':C1_14_0', time=5544.00.
 Warning: Vehicle '7_0_0' ends teleporting on edge 'C1C2', time=5544.00.
-Warning: Teleporting vehicle '30_0_0'; waited too long (jam), lane=':C2_13_0', time=5727.00.
-Warning: Vehicle '30_0_0' ends teleporting on edge 'C2D2', time=5727.00.
-Warning: Teleporting vehicle '95_0_0'; waited too long (jam), lane=':D3_18_0', time=5779.00.
-Warning: Vehicle '95_0_0' ends teleporting on edge 'D3C3', time=5779.00.
-Warning: Teleporting vehicle '59_0_0'; waited too long (jam), lane=':E2_6_0', time=5783.00.
-Warning: Vehicle '59_0_0' ends teleporting on edge 'E2E1', time=5783.00.
+Warning: Teleporting vehicle '30_0_0'; waited too long (jam), lane=':C2_13_0', time=5723.00.
+Warning: Vehicle '30_0_0' ends teleporting on edge 'C2D2', time=5723.00.
+Warning: Teleporting vehicle '43_0_0'; waited too long (jam), lane=':D3_5_0', time=5767.00.
+Warning: Vehicle '43_0_0' ends teleporting on edge 'D3C3', time=5767.00.
+Warning: Teleporting vehicle '95_0_0'; waited too long (jam), lane=':D3_18_0', time=5780.00.
+Warning: Vehicle '95_0_0' ends teleporting on edge 'D3C3', time=5780.00.
+Warning: Teleporting vehicle '59_0_0'; waited too long (jam), lane=':E2_6_0', time=5782.00.
+Warning: Vehicle '59_0_0' ends teleporting on edge 'E2E1', time=5782.00.
 Warning: Teleporting vehicle '62_0_0'; waited too long (jam), lane=':C1_16_0', time=5788.00.
 Warning: Vehicle '62_0_0' ends teleporting on edge 'C1D1', time=5788.00.
-Warning: Teleporting vehicle '71_0_0'; waited too long (yield), lane='D1C1_0', time=5790.00.
-Warning: Vehicle '71_0_0' ends teleporting on edge 'C1C0', time=5790.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':C1_8_0', time=5792.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'C1D1', time=5792.00.
-Warning: Teleporting vehicle '1_0_0'; waited too long (jam), lane='C0C1_0', time=5793.00.
-Warning: Vehicle '1_0_0' ends teleporting on edge 'C1C2', time=5793.00.
+Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':C1_8_0', time=5791.00.
+Warning: Vehicle '9_0_0' ends teleporting on edge 'C1D1', time=5791.00.
+Warning: Teleporting vehicle '1_0_0'; waited too long (jam), lane='C0C1_0', time=5795.00.
+Warning: Vehicle '1_0_0' ends teleporting on edge 'C1C2', time=5795.00.
 Warning: Teleporting vehicle '63_0_0'; waited too long (jam), lane=':D3_1_0', time=5803.00.
 Warning: Vehicle '63_0_0' ends teleporting on edge 'D3D2', time=5803.00.
-Warning: Teleporting vehicle '22_0_0'; waited too long (jam), lane=':C4_6_0', time=5843.00.
-Warning: Vehicle '22_0_0' ends teleporting on edge 'C4C3', time=5843.00.
-Warning: Teleporting vehicle '7_0_0'; waited too long (jam), lane=':C2_8_0', time=6035.00.
-Warning: Vehicle '7_0_0' ends teleporting on edge 'C2D2', time=6035.00.
-Warning: Teleporting vehicle '34_0_0'; waited too long (jam), lane=':B2_4_0', time=6051.00.
-Warning: Vehicle '34_0_0' ends teleporting on edge 'B2B3', time=6051.00.
-Warning: Teleporting vehicle '38_0_0'; waited too long (yield), lane='A1B1_0', time=6132.00.
-Warning: Teleporting vehicle '70_0_0'; waited too long (jam), lane=':C4_6_0', time=6148.00.
-Warning: Vehicle '70_0_0' ends teleporting on edge 'C4C3', time=6148.00.
-Warning: Vehicle '38_0_0' ends teleporting on edge 'B1C1', time=6171.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':A2_5_0', time=6190.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'A2B2', time=6190.00.
-Warning: Teleporting vehicle '27_0_0'; waited too long (jam), lane=':D4_6_0', time=6464.00.
-Warning: Vehicle '27_0_0' ends teleporting on edge 'D4D3', time=6464.00.
-Warning: Teleporting vehicle '54_0_0'; waited too long (jam), lane=':C2_8_0', time=6486.00.
-Warning: Vehicle '54_0_0' ends teleporting on edge 'C2D2', time=6486.00.
-Warning: Teleporting vehicle '19_0_0'; waited too long (yield), lane='C3B3_0', time=6823.00.
-Warning: Vehicle '19_0_0' ends teleporting on edge 'B3C3', time=6830.00.
-Warning: Teleporting vehicle '124_0_0'; waited too long (jam), lane=':C2_16_0', time=6859.00.
-Warning: Vehicle '124_0_0' ends teleporting on edge 'C2D2', time=6859.00.
-Warning: Teleporting vehicle '108_0_0'; waited too long (jam), lane=':C2_5_0', time=6868.00.
-Warning: Vehicle '108_0_0' ends teleporting on edge 'C2B2', time=6868.00.
-Warning: Teleporting vehicle '181_0_0'; waited too long (yield), lane='A2B2_0', time=7117.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B3_13_0', time=7132.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'B3C3', time=7132.00.
-Warning: Teleporting vehicle '129_0_0'; waited too long (jam), lane=':B3_6_0', time=7135.00.
-Warning: Vehicle '129_0_0' ends teleporting on edge 'B3B2', time=7135.00.
-Warning: Teleporting vehicle '74_0_0'; waited too long (jam), lane=':C2_8_0', time=7188.00.
-Warning: Vehicle '74_0_0' ends teleporting on edge 'C2D2', time=7188.00.
-Warning: Vehicle '181_0_0' ends teleporting on edge 'C2D2', time=7204.00.
-Warning: Teleporting vehicle '13_0_0'; waited too long (jam), lane=':D4_5_0', time=7418.00.
-Warning: Vehicle '13_0_0' ends teleporting on edge 'D4D3', time=7418.00.
-Warning: Teleporting vehicle '74_0_0'; waited too long (yield), lane='B2A2_0', time=9257.00.
-Warning: Teleporting vehicle '155_0_0'; waited too long (yield), lane='A2B2_0', time=9279.00.
-Warning: Vehicle '74_0_0' ends teleporting on edge 'A2B2', time=9279.00.
-Warning: Teleporting vehicle '165_0_0'; waited too long (yield), lane='A2B2_0', time=9290.00.
-Warning: Vehicle '165_0_0' ends teleporting on edge 'B2C2', time=9290.00.
-Warning: Vehicle '155_0_0' ends teleporting on edge 'B2A2', time=9318.00.
-Warning: Teleporting vehicle '105_0_0'; waited too long (jam), lane=':D4_4_0', time=10139.00.
-Warning: Vehicle '105_0_0' ends teleporting on edge 'D4C4', time=10139.00.
-Warning: Teleporting vehicle '166_0_0'; waited too long (jam), lane=':A3_10_0', time=10233.00.
-Warning: Vehicle '166_0_0' ends teleporting on edge 'A3A4', time=10233.00.
-Warning: Teleporting vehicle '41_0_0'; waited too long (jam), lane=':C0_3_0', time=10234.00.
-Warning: Vehicle '41_0_0' ends teleporting on edge 'C0C1', time=10234.00.
-Warning: Teleporting vehicle '143_0_0'; waited too long (jam), lane=':E2_0_0', time=10313.00.
-Warning: Vehicle '143_0_0' ends teleporting on edge 'E2D2', time=10313.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':A0_0_0', time=10417.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'A0B0', time=10417.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':B0_11_0', time=10422.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'B0A0', time=10422.00.
-Warning: Teleporting vehicle '177_0_0'; waited too long (yield), lane=':D4_8_0', time=10448.00.
-Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=10448.00.
-Warning: Teleporting vehicle '214_0_0'; waited too long (jam), lane=':D4_0_0', time=10466.00.
-Warning: Vehicle '214_0_0' ends teleporting on edge 'D4C4', time=10466.00.
-Warning: Teleporting vehicle '238_0_0'; waited too long (jam), lane=':E0_1_0', time=10477.00.
-Warning: Vehicle '238_0_0' ends teleporting on edge 'E0E1', time=10477.00.
-Warning: Teleporting vehicle '72_0_0'; waited too long (jam), lane=':D3_19_0', time=10528.00.
-Warning: Vehicle '72_0_0' ends teleporting on edge 'D3D2', time=10528.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_10_0', time=10539.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=10539.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A3_10_0', time=10552.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=10552.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=10566.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=10566.00.
-Warning: Teleporting vehicle '36_0_0'; waited too long (jam), lane=':B4_6_0', time=10579.00.
-Warning: Vehicle '36_0_0' ends teleporting on edge 'B4B3', time=10579.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=10629.00.
-Warning: Teleporting vehicle '179_0_0'; waited too long (jam), lane=':B3_14_0', time=10629.00.
-Warning: Vehicle '179_0_0' ends teleporting on edge 'B3B4', time=10629.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=10629.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':A0_0_0', time=10722.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'A0B0', time=10722.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_4_0', time=10727.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=10727.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':D4_7_0', time=10753.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'D4E4', time=10753.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (jam), lane=':D4_4_0', time=10772.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'D4C4', time=10772.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_12_0', time=10833.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=10833.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=10848.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=10848.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=10851.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=10851.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_3_0', time=10859.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=10859.00.
-Warning: Teleporting vehicle '153_0_0'; waited too long (jam), lane=':B3_5_0', time=10867.00.
-Warning: Vehicle '153_0_0' ends teleporting on edge 'B3A3', time=10867.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=10876.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=10876.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=10877.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=10877.00.
-Warning: Teleporting vehicle '131_0_0'; waited too long (jam), lane=':E1_3_0', time=10881.00.
-Warning: Vehicle '131_0_0' ends teleporting on edge 'E1E2', time=10881.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A4_0_0', time=10936.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A4A3', time=10936.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=11029.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=11029.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_11_0', time=11034.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=11034.00.
-Warning: Teleporting vehicle '183_0_0'; waited too long (jam), lane=':D4_7_0', time=11066.00.
-Warning: Vehicle '183_0_0' ends teleporting on edge 'D4E4', time=11066.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_4_0', time=11077.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=11077.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (yield), lane='D4C4_0', time=11084.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'C4D4', time=11084.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=11143.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=11143.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=11144.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=11144.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=11158.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=11158.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A3_10_0', time=11162.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=11162.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=11162.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=11162.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_1_0', time=11178.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=11178.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E3_11_0', time=11179.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E3E2', time=11179.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=11181.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=11181.00.
-Warning: Teleporting vehicle '87_0_0'; waited too long (jam), lane=':B3_18_0', time=11182.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':B3_6_0', time=11182.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'B3B2', time=11182.00.
-Warning: Vehicle '87_0_0' ends teleporting on edge 'B3A3', time=11182.00.
-Warning: Teleporting vehicle '163_0_0'; waited too long (jam), lane=':B1_17_0', time=11187.00.
-Warning: Vehicle '163_0_0' ends teleporting on edge 'B1B2', time=11187.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=11189.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=11189.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A4_0_0', time=11241.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A4A3', time=11241.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':A0_0_0', time=11334.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'A0B0', time=11334.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':B0_11_0', time=11341.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'B0A0', time=11341.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=11379.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=11379.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (yield), lane='D4C4_0', time=11389.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=11389.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=11452.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=11452.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_1_0', time=11453.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=11453.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=11454.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=11454.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_3_0', time=11462.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=11462.00.
-Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_3_0', time=11467.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=11467.00.
-Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=11467.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=11467.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=11485.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=11485.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_0_0', time=11488.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=11488.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=11493.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E2_9_0', time=11493.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E2E3', time=11493.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=11493.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=11545.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=11545.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=11640.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=11640.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_11_0', time=11649.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=11649.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=11694.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=11694.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=11697.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=11697.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_0_0', time=11704.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=11704.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=11764.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=11764.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=11764.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=11764.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=11765.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=11765.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=11769.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A3_10_0', time=11769.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A3A4', time=11769.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=11769.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=11772.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=11772.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=11803.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E3_11_0', time=11803.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E3E2', time=11803.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=11803.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=11830.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=11830.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=11851.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=11851.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=11945.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=11945.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_11_0', time=11957.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=11957.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (jam), lane=':D4_11_0', time=12002.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'D4C4', time=12002.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=12007.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=12007.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12007.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=12007.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=12014.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=12014.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=12069.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=12069.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=12070.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=12070.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (yield), lane=':A3_2_0', time=12073.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=12073.00.
-Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_3_0', time=12074.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=12074.00.
-Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=12074.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=12074.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=12075.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=12075.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=12077.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=12077.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_7_0', time=12108.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=12108.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=12109.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=12109.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=12142.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=12142.00.
-Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A4_0_0', time=12156.00.
-Warning: Vehicle '221_0_0' ends teleporting on edge 'A4A3', time=12156.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':A0_0_0', time=12251.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'A0B0', time=12251.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':B0_4_0', time=12262.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'B0A0', time=12262.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (jam), lane=':C4_10_0', time=12314.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'C4D4', time=12314.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=12317.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=12317.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=12318.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=12318.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12323.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12323.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_10_0', time=12379.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=12379.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12380.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12380.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=12381.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=12381.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=12384.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=12384.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=12385.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=12385.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=12388.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=12388.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E2_9_0', time=12411.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=12411.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E2E3', time=12411.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=12411.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_15_0', time=12414.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=12414.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A4_0_0', time=12461.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'A4A3', time=12461.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=12477.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=12477.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':A0_0_0', time=12557.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'A0B0', time=12557.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_11_0', time=12565.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=12565.00.
-Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_4_0', time=12622.00.
-Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=12622.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (yield), lane=':D4_8_0', time=12626.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'D4C4', time=12626.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=12628.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12628.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=12629.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=12629.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=12634.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=12634.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A3_10_0', time=12683.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=12683.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=12690.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=12690.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_3_0', time=12692.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=12692.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=12694.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=12694.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=12694.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=12694.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=12699.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=12699.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=12716.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=12716.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=12716.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=12716.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':A3_5_0', time=12724.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'A3B3', time=12724.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A4_0_0', time=12766.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A4A3', time=12766.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=12788.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=12788.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=12862.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=12862.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_11_0', time=12870.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=12870.00.
-Warning: Teleporting vehicle '214_0_0'; waited too long (jam), lane=':D4_4_0', time=12927.00.
-Warning: Vehicle '214_0_0' ends teleporting on edge 'D4C4', time=12927.00.
-Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':C4_10_0', time=12932.00.
-Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=12932.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=12939.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=12939.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12945.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12945.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=12996.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=12996.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=13001.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=13001.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=13003.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=13003.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13004.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=13004.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13004.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=13004.00.
-Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_7_0', time=13007.00.
-Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=13007.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=13027.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=13027.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_11_0', time=13028.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=13028.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_15_0', time=13034.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=13034.00.
-Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A4_0_0', time=13071.00.
-Warning: Vehicle '6_0_0' ends teleporting on edge 'A4A3', time=13071.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (yield), lane=':A3_2_0', time=13076.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A3A4', time=13076.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=13123.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=13123.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=13166.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=13166.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':B0_11_0', time=13176.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'B0A0', time=13176.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_0_0', time=13229.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=13229.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=13230.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=13230.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (jam), lane=':C4_10_0', time=13237.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'C4D4', time=13237.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=13251.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=13251.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13256.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13256.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=13301.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=13301.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=13309.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=13309.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=13311.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=13311.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=13313.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=13313.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=13313.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=13313.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=13315.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=13315.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_7_0', time=13333.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E3_6_0', time=13333.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E3E2', time=13333.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=13333.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':A3_5_0', time=13344.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'A3B3', time=13344.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A4_0_0', time=13375.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A4A3', time=13375.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=13435.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=13435.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':A0_0_0', time=13471.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'A0B0', time=13471.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_11_0', time=13480.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=13480.00.
-Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_11_0', time=13535.00.
-Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=13535.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=13545.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=13545.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=13563.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=13563.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13566.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13566.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=13614.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=13614.00.
-Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_10_0', time=13616.00.
-Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=13616.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=13619.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=13619.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=13622.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=13622.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=13623.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=13623.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=13626.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=13626.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=13635.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=13635.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=13635.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=13635.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_15_0', time=13655.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=13655.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=13680.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=13680.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=13769.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=13769.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=13776.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=13776.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':B0_11_0', time=13789.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'B0A0', time=13789.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (jam), lane=':D4_11_0', time=13841.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'D4C4', time=13841.00.
-Warning: Teleporting vehicle '214_0_0'; waited too long (jam), lane=':C4_7_0', time=13850.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (yield), lane=':C4_2_0', time=13850.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=13850.00.
-Warning: Vehicle '214_0_0' ends teleporting on edge 'C4D4', time=13850.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=13874.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=13874.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13877.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13877.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (yield), lane='C1C0_0', time=13923.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=13923.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_3_0', time=13924.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=13924.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=13929.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=13929.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=13933.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=13933.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=13937.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=13937.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E2_9_0', time=13940.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=13940.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E2E3', time=13940.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=13940.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':A3_5_0', time=13965.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'A3B3', time=13965.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=13985.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=13985.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=14079.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=14079.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=14184.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=14184.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_12_0', time=10833.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=10833.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=10848.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=10848.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=10851.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=10851.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_3_0', time=10859.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=10859.00.
-Warning: Teleporting vehicle '153_0_0'; waited too long (jam), lane=':B3_5_0', time=10867.00.
-Warning: Vehicle '153_0_0' ends teleporting on edge 'B3A3', time=10867.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=10876.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=10876.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=10877.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=10877.00.
-Warning: Teleporting vehicle '131_0_0'; waited too long (jam), lane=':E1_3_0', time=10881.00.
-Warning: Vehicle '131_0_0' ends teleporting on edge 'E1E2', time=10881.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A4_0_0', time=10936.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A4A3', time=10936.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=11029.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=11029.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_11_0', time=11034.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=11034.00.
-Warning: Teleporting vehicle '183_0_0'; waited too long (jam), lane=':D4_7_0', time=11066.00.
-Warning: Vehicle '183_0_0' ends teleporting on edge 'D4E4', time=11066.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_4_0', time=11077.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=11077.00.
-Warning: Teleporting vehicle '144_0_0'; waited too long (jam), lane=':C4_10_0', time=11104.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=11142.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=11142.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=11142.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=11142.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=11159.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=11159.00.
-Warning: Teleporting vehicle '123_0_0'; waited too long (jam), lane='A4A3_0', time=11163.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A3_10_0', time=11163.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=11163.00.
-Warning: Vehicle '123_0_0' ends teleporting on edge 'A3A2', time=11163.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=11163.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=11163.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_1_0', time=11178.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E3_11_0', time=11178.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E3E2', time=11178.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=11178.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=11181.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=11181.00.
-Warning: Teleporting vehicle '14_0_0'; waited too long (jam), lane=':B3_13_0', time=11185.00.
-Warning: Teleporting vehicle '87_0_0'; waited too long (jam), lane=':B3_18_0', time=11185.00.
-Warning: Vehicle '14_0_0' ends teleporting on edge 'B3C3', time=11185.00.
-Warning: Vehicle '87_0_0' ends teleporting on edge 'B3A3', time=11185.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=11188.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=11188.00.
-Warning: Vehicle '144_0_0' skips stop on lane 'C4D4_0' time=11190.00.
-Warning: Vehicle '144_0_0' ends teleporting on edge 'D4D3', time=11191.00.
-Warning: Teleporting vehicle '163_0_0'; waited too long (jam), lane=':B1_17_0', time=11204.00.
-Warning: Vehicle '163_0_0' ends teleporting on edge 'B1B2', time=11204.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A4_0_0', time=11241.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A4A3', time=11241.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':A0_0_0', time=11333.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'A0B0', time=11333.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':B0_11_0', time=11341.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'B0A0', time=11341.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=11380.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=11380.00.
-Warning: Teleporting vehicle '243_0_0'; waited too long (jam), lane='C4D4_0', time=11382.00.
-Warning: Vehicle '243_0_0' teleports beyond arrival edge 'C4D4', time=11382.00.
-Warning: Vehicle '243_0_0' skips stop on lane 'C4D4_0' time=11382.00.
-Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane='C4D4_0', time=11388.00.
-Warning: Vehicle '177_0_0' teleports beyond arrival edge 'C4D4', time=11388.00.
-Warning: Vehicle '177_0_0' skips stop on lane 'C4D4_0' time=11388.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=11451.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=11451.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_1_0', time=11452.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=11452.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_3_0', time=11463.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=11463.00.
-Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_3_0', time=11467.00.
-Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=11467.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=11469.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=11469.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=11484.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=11484.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_0_0', time=11489.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=11489.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=11493.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=11493.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=11495.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=11495.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=11545.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=11545.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=11638.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=11638.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_11_0', time=11650.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=11650.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=11709.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=11709.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=11760.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=11760.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_0_0', time=11761.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=11761.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=11763.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=11763.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=11766.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=11766.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=11769.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=11769.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A3_10_0', time=11770.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A3A4', time=11770.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=11774.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=11774.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=11804.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=11804.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=11805.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=11805.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=11828.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=11828.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=11849.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=11849.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=11943.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=11943.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_11_0', time=11957.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=11957.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=12013.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=12013.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=12018.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12018.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=12067.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=12067.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=12069.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=12069.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=12071.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=12071.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=12072.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=12072.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=12073.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=12073.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (yield), lane=':A3_2_0', time=12074.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=12074.00.
-Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_3_0', time=12075.00.
-Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=12075.00.
-Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C2_5_0', time=12076.00.
-Warning: Vehicle '100_0_0' ends teleporting on edge 'C2B2', time=12076.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=12080.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=12080.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E2_7_0', time=12109.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E2E3', time=12109.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=12110.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=12110.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=12138.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=12138.00.
-Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A4_0_0', time=12153.00.
-Warning: Vehicle '221_0_0' ends teleporting on edge 'A4A3', time=12153.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':A0_0_0', time=12248.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'A0B0', time=12248.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':B0_4_0', time=12262.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (yield), lane=':B0_8_0', time=12262.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=12262.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'B0A0', time=12262.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=12323.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=12323.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=12328.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=12328.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12378.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=12378.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12378.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=12378.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_10_0', time=12380.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=12380.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12382.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12382.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=12383.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=12383.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=12385.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=12385.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=12391.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=12391.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=12411.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=12411.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_15_0', time=12413.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=12413.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=12413.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=12413.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A4_0_0', time=12459.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A4A3', time=12459.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=12474.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=12474.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':A0_0_0', time=12553.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'A0B0', time=12553.00.
-Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_11_0', time=12567.00.
-Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=12567.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=12633.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=12633.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=12638.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12638.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A3_10_0', time=12684.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=12684.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=12688.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=12688.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=12688.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=12688.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=12693.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=12693.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=12693.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=12693.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (yield), lane='C1C0_0', time=12695.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=12695.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_3_0', time=12696.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=12696.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=12701.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=12701.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=12715.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=12715.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E3_11_0', time=12717.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E3E2', time=12717.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':A3_5_0', time=12724.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'A3B3', time=12724.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A4_0_0', time=12765.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'A4A3', time=12765.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=12786.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=12786.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=12858.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=12858.00.
-Warning: Teleporting vehicle '134_0_0'; waited too long (jam), lane=':B0_11_0', time=12873.00.
-Warning: Vehicle '134_0_0' ends teleporting on edge 'B0A0', time=12873.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=12943.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=12943.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=12949.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=12949.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=12997.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=12997.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12999.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12999.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13003.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13003.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=13004.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=13004.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13006.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13006.00.
-Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_7_0', time=13011.00.
-Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=13011.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=13012.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=13012.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_11_0', time=13026.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=13026.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E2_9_0', time=13027.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E2E3', time=13027.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_15_0', time=13033.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=13033.00.
-Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A4_0_0', time=13071.00.
-Warning: Vehicle '6_0_0' ends teleporting on edge 'A4A3', time=13071.00.
-Warning: Teleporting vehicle '33_0_0'; waited too long (yield), lane=':A3_2_0', time=13076.00.
-Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=13076.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=13123.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=13123.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=13164.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=13164.00.
-Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_11_0', time=13179.00.
-Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=13179.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=13253.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=13253.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=13259.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=13259.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=13306.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=13306.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=13308.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=13308.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=13312.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=13312.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13313.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13313.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=13314.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=13314.00.
-Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A3_7_0', time=13316.00.
-Warning: Vehicle '9_0_0' ends teleporting on edge 'A3A4', time=13316.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=13317.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=13317.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_6_0', time=13330.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=13330.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_7_0', time=13332.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=13332.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':A3_5_0', time=13343.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'A3B3', time=13343.00.
-Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A4_0_0', time=13376.00.
-Warning: Vehicle '109_0_0' ends teleporting on edge 'A4A3', time=13376.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=13433.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=13433.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':A0_0_0', time=13468.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'A0B0', time=13468.00.
-Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_11_0', time=13485.00.
-Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=13485.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=13563.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=13563.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=13569.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=13569.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D2_17_0', time=13615.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D2D3', time=13615.00.
-Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=13618.00.
-Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=13618.00.
-Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_10_0', time=13619.00.
-Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=13619.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13623.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13623.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=13624.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D1_17_0', time=13624.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D1D2', time=13624.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=13624.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13628.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13628.00.
-Warning: Teleporting vehicle '3_0_0'; waited too long (jam), lane=':E3_11_0', time=13633.00.
-Warning: Vehicle '3_0_0' ends teleporting on edge 'E3E2', time=13633.00.
-Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=13635.00.
-Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=13635.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_15_0', time=13653.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=13653.00.
-Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=13680.00.
-Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=13680.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=13768.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=13768.00.
-Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=13774.00.
-Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=13774.00.
-Warning: Teleporting vehicle '112_0_0'; waited too long (jam), lane=':B0_11_0', time=13791.00.
-Warning: Vehicle '112_0_0' ends teleporting on edge 'B0A0', time=13791.00.
-Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=13874.00.
-Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=13874.00.
-Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_10_0', time=13879.00.
-Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=13879.00.
-Warning: Teleporting vehicle '203_0_0'; waited too long (jam), lane=':D3_19_0', time=13925.00.
-Warning: Vehicle '203_0_0' ends teleporting on edge 'D3D2', time=13925.00.
-Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_6_0', time=13933.00.
-Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=13933.00.
-Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13934.00.
-Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=13934.00.
-Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':D2_19_0', time=13934.00.
-Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13934.00.
-Warning: Vehicle '205_0_0' ends teleporting on edge 'D2D1', time=13934.00.
-Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=13934.00.
-Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=13938.00.
-Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=13938.00.
-Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=13939.00.
-Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=13939.00.
-Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=13939.00.
-Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=13939.00.
-Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':A3_5_0', time=13963.00.
-Warning: Vehicle '232_0_0' ends teleporting on edge 'A3B3', time=13963.00.
-Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=13984.00.
-Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=13984.00.
-Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E1_11_0', time=14080.00.
-Warning: Vehicle '26_0_0' ends teleporting on edge 'E1E0', time=14080.00.
+Warning: Teleporting vehicle '22_0_0'; waited too long (jam), lane=':C4_6_0', time=5842.00.
+Warning: Vehicle '22_0_0' ends teleporting on edge 'C4C3', time=5842.00.
+Warning: Teleporting vehicle '7_0_0'; waited too long (jam), lane=':C2_8_0', time=6030.00.
+Warning: Vehicle '7_0_0' ends teleporting on edge 'C2D2', time=6030.00.
+Warning: Teleporting vehicle '34_0_0'; waited too long (jam), lane=':B2_4_0', time=6047.00.
+Warning: Vehicle '34_0_0' ends teleporting on edge 'B2B3', time=6047.00.
+Warning: Teleporting vehicle '70_0_0'; waited too long (jam), lane=':C4_6_0', time=6146.00.
+Warning: Vehicle '70_0_0' ends teleporting on edge 'C4C3', time=6146.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':A2_5_0', time=6191.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'A2B2', time=6191.00.
+Warning: Teleporting vehicle '54_0_0'; waited too long (jam), lane=':C2_8_0', time=6511.00.
+Warning: Vehicle '54_0_0' ends teleporting on edge 'C2D2', time=6511.00.
+Warning: Teleporting vehicle '77_0_0'; waited too long (jam), lane=':E2_7_0', time=6850.00.
+Warning: Vehicle '77_0_0' ends teleporting on edge 'E2E3', time=6850.00.
+Warning: Teleporting vehicle '124_0_0'; waited too long (jam), lane=':C2_16_0', time=6863.00.
+Warning: Vehicle '124_0_0' ends teleporting on edge 'C2D2', time=6863.00.
+Warning: Teleporting vehicle '115_0_0'; waited too long (jam), lane=':C2_5_0', time=6891.00.
+Warning: Vehicle '115_0_0' ends teleporting on edge 'C2B2', time=6891.00.
+Warning: Teleporting vehicle '111_0_0'; waited too long (yield), lane='E2D2_0', time=7039.00.
+Warning: Teleporting vehicle '123_0_0'; waited too long (jam), lane='D3D2_0', time=7048.00.
+Warning: Teleporting vehicle '55_0_0'; waited too long (yield), lane='D1D2_0', time=7058.00.
+Warning: Vehicle '111_0_0' skips stop on lane 'D2C2_0' time=7125.00.
+Warning: Vehicle '111_0_0' ends teleporting on edge 'C2D2', time=7126.00.
+Warning: Vehicle '123_0_0' skips stop on lane 'D2C2_0' time=7134.00.
+Warning: Vehicle '123_0_0' ends teleporting on edge 'C2C3', time=7135.00.
+Warning: Vehicle '55_0_0' ends teleporting on edge 'C2C1', time=7145.00.
+Warning: Teleporting vehicle '124_0_0'; waited too long (yield), lane='C2D2_0', time=7171.00.
+Warning: Teleporting vehicle '74_0_0'; waited too long (yield), lane='D2C2_0', time=7195.00.
+Warning: Vehicle '74_0_0' ends teleporting on edge 'C2D2', time=7195.00.
+Warning: Vehicle '124_0_0' ends teleporting on edge 'D2C2', time=7195.00.
+Warning: Teleporting vehicle '136_0_0'; waited too long (jam), lane=':C1_7_0', time=7206.00.
+Warning: Vehicle '136_0_0' ends teleporting on edge 'C1D1', time=7206.00.
+Warning: Teleporting vehicle '152_0_0'; waited too long (jam), lane=':C2_8_0', time=7214.00.
+Warning: Vehicle '152_0_0' ends teleporting on edge 'C2D2', time=7214.00.
+Warning: Teleporting vehicle '192_0_0'; waited too long (jam), lane=':D3_13_0', time=7830.00.
+Warning: Vehicle '192_0_0' ends teleporting on edge 'D3E3', time=7830.00.
+Warning: Teleporting vehicle '192_0_0'; waited too long (yield), lane='C1D1_0', time=8333.00.
+Warning: Teleporting vehicle '155_0_0'; waited too long (yield), lane='E1D1_0', time=8335.00.
+Warning: Vehicle '155_0_0' ends teleporting on edge 'D1C1', time=8355.00.
+Warning: Vehicle '192_0_0' ends teleporting on edge 'D1C1', time=8357.00.
+Warning: Teleporting vehicle '54_0_0'; waited too long (yield), lane=':D3_11_0', time=8961.00.
+Warning: Vehicle '54_0_0' ends teleporting on edge 'D3D2', time=8961.00.
+Warning: Teleporting vehicle '49_0_0'; waited too long (yield), lane='C2B2_0', time=8990.00.
+Warning: Vehicle '49_0_0' ends teleporting on edge 'B2C2', time=9012.00.
+Warning: Teleporting vehicle '119_0_0'; waited too long (jam), lane=':C1_14_0', time=10139.00.
+Warning: Vehicle '119_0_0' ends teleporting on edge 'C1C2', time=10139.00.
+Warning: Teleporting vehicle '114_0_0'; waited too long (jam), lane=':D2_15_0', time=10177.00.
+Warning: Vehicle '114_0_0' ends teleporting on edge 'D2C2', time=10177.00.
+Warning: Teleporting vehicle '37_0_0'; waited too long (jam), lane=':C0_2_0', time=10187.00.
+Warning: Vehicle '37_0_0' ends teleporting on edge 'C0C1', time=10187.00.
+Warning: Teleporting vehicle '227_0_0'; waited too long (yield), lane='C1D1_0', time=10254.00.
+Warning: Teleporting vehicle '194_0_0'; waited too long (jam), lane=':A3_3_0', time=10254.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (yield), lane=':A3_2_0', time=10254.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=10254.00.
+Warning: Vehicle '194_0_0' ends teleporting on edge 'A3A4', time=10254.00.
+Warning: Vehicle '227_0_0' ends teleporting on edge 'D1E1', time=10254.00.
+Warning: Teleporting vehicle '81_0_0'; waited too long (yield), lane=':D1_2_0', time=10302.00.
+Warning: Vehicle '81_0_0' ends teleporting on edge 'D1E1', time=10302.00.
+Warning: Teleporting vehicle '247_0_0'; waited too long (jam), lane=':D1_9_0', time=10308.00.
+Warning: Vehicle '247_0_0' ends teleporting on edge 'D1D2', time=10308.00.
+Warning: Teleporting vehicle '87_0_0'; waited too long (jam), lane=':B3_5_0', time=10337.00.
+Warning: Vehicle '87_0_0' ends teleporting on edge 'B3A3', time=10337.00.
+Warning: Teleporting vehicle '143_0_0'; waited too long (jam), lane=':E2_0_0', time=10388.00.
+Warning: Vehicle '143_0_0' ends teleporting on edge 'E2D2', time=10388.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':A0_0_0', time=10410.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'A0B0', time=10410.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_11_0', time=10422.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=10422.00.
+Warning: Teleporting vehicle '214_0_0'; waited too long (jam), lane=':C4_10_0', time=10492.00.
+Warning: Vehicle '214_0_0' ends teleporting on edge 'C4D4', time=10492.00.
+Warning: Teleporting vehicle '41_0_0'; waited too long (jam), lane=':C0_3_0', time=10502.00.
+Warning: Vehicle '41_0_0' ends teleporting on edge 'C0C1', time=10502.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_7_0', time=10513.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=10513.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E3_11_0', time=10515.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=10515.00.
+Warning: Teleporting vehicle '36_0_0'; waited too long (yield), lane='B3A3_0', time=10563.00.
+Warning: Vehicle '36_0_0' ends teleporting on edge 'A3A2', time=10563.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (yield), lane=':A3_1_0', time=10567.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'A3B3', time=10567.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_7_0', time=10569.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=10569.00.
+Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':D1_7_0', time=10620.00.
+Warning: Vehicle '9_0_0' ends teleporting on edge 'D1E1', time=10620.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=10662.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=10662.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=10683.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=10683.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_4_0', time=10730.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=10730.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':B0_11_0', time=10732.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'B0A0', time=10732.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=10753.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=10753.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_3_0', time=10796.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=10796.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane='D0C0_0', time=10813.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'C0B0', time=10813.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=10814.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=10814.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=10822.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=10822.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=10823.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=10823.00.
+Warning: Teleporting vehicle '71_0_0'; waited too long (yield), lane='B3A3_0', time=10864.00.
+Warning: Vehicle '71_0_0' ends teleporting on edge 'A3A4', time=10864.00.
+Warning: Teleporting vehicle '56_0_0'; waited too long (yield), lane=':A3_1_0', time=10872.00.
+Warning: Vehicle '56_0_0' ends teleporting on edge 'A3B3', time=10872.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_7_0', time=10875.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=10875.00.
+Warning: Teleporting vehicle '232_0_0'; waited too long (yield), lane='C3B3_0', time=10888.00.
+Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=10888.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=10892.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=10892.00.
+Warning: Teleporting vehicle '36_0_0'; waited too long (jam), lane=':B4_5_0', time=10923.00.
+Warning: Vehicle '36_0_0' ends teleporting on edge 'B4B3', time=10923.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=10967.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=10967.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=10993.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=10993.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_4_0', time=11000.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=11000.00.
+Warning: Teleporting vehicle '131_0_0'; waited too long (jam), lane=':B0_1_0', time=11036.00.
+Warning: Vehicle '131_0_0' ends teleporting on edge 'B0C0', time=11036.00.
+Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_4_0', time=11037.00.
+Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=11037.00.
+Warning: Teleporting vehicle '97_0_0'; waited too long (jam), lane=':B1_9_0', time=11045.00.
+Warning: Vehicle '97_0_0' ends teleporting on edge 'B1B2', time=11045.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':A0_0_0', time=11058.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'A0B0', time=11058.00.
+Warning: Teleporting vehicle '238_0_0'; waited too long (jam), lane=':E0_1_0', time=11063.00.
+Warning: Vehicle '238_0_0' ends teleporting on edge 'E0E1', time=11063.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':C4_10_0', time=11099.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=11099.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (yield), lane=':D4_8_0', time=11105.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'D4C4', time=11105.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_10_0', time=11119.00.
+Warning: Teleporting vehicle '233_0_0'; waited too long (jam), lane=':C0_4_0', time=11119.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=11119.00.
+Warning: Vehicle '233_0_0' ends teleporting on edge 'C0B0', time=11119.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=11124.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=11124.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=11128.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=11128.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=11134.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=11134.00.
+Warning: Teleporting vehicle '91_0_0'; waited too long (yield), lane='B3A3_0', time=11179.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=11179.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=11179.00.
+Warning: Vehicle '91_0_0' ends teleporting on edge 'A3A2', time=11180.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=11202.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=11202.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=11203.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=11203.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A4_0_0', time=11272.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A4A3', time=11272.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=11304.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=11304.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_4_0', time=11306.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=11306.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_11_0', time=11339.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=11339.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=11363.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=11363.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=11408.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=11408.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=11429.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=11429.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=11434.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=11434.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=11436.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=11436.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=11438.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=11438.00.
+Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=11447.00.
+Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=11447.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A3_10_0', time=11482.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=11482.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=11512.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=11512.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=11512.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=11512.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=11521.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=11521.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A4_0_0', time=11577.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A4A3', time=11577.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_11_0', time=11608.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=11608.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=11614.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=11614.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':B0_11_0', time=11646.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'B0A0', time=11646.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=11667.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=11667.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_7_0', time=11733.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=11733.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=11739.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=11739.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E3_11_0', time=11740.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=11740.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=11744.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=11744.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=11750.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=11750.00.
+Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_7_0', time=11787.00.
+Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=11787.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=11822.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=11822.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=11825.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=11825.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=11827.00.
+Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':C4_4_0', time=11827.00.
+Warning: Vehicle '9_0_0' ends teleporting on edge 'C4B4', time=11827.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=11827.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=11832.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=11832.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A4_0_0', time=11881.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A4A3', time=11881.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=11916.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=11916.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (yield), lane=':C4_2_0', time=11918.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=11918.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=11925.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=11925.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=11929.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=11929.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':A0_0_0', time=11971.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'A0B0', time=11971.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_4_0', time=11975.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=11975.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_7_0', time=12038.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12038.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=12045.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=12045.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=12045.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=12045.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=12048.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=12048.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_7_0', time=12054.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=12054.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=12054.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=12054.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A3_10_0', time=12089.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=12089.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=12133.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=12133.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12137.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12137.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':A3_5_0', time=12138.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'A3B3', time=12138.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=12144.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=12144.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_1_0', time=12186.00.
+Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A4_0_0', time=12186.00.
+Warning: Vehicle '6_0_0' ends teleporting on edge 'A4A3', time=12186.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=12186.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':D4_11_0', time=12221.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'D4C4', time=12221.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=12235.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=12235.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12239.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12239.00.
+Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':A0_0_0', time=12275.00.
+Warning: Vehicle '151_0_0' ends teleporting on edge 'A0B0', time=12275.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_11_0', time=12278.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=12278.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=12340.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=12340.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=12356.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=12356.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=12358.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=12358.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=12359.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=12359.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=12362.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=12362.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_10_0', time=12394.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=12394.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=12442.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=12442.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=12448.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=12448.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=12449.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=12449.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=12456.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=12456.00.
+Warning: Teleporting vehicle '78_0_0'; waited too long (jam), lane=':E1_7_0', time=12492.00.
+Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A4_0_0', time=12492.00.
+Warning: Vehicle '9_0_0' ends teleporting on edge 'A4A3', time=12492.00.
+Warning: Vehicle '78_0_0' ends teleporting on edge 'E1E2', time=12492.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E0_1_0', time=12522.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E0E1', time=12522.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=12529.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=12529.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=12546.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=12546.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=12549.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=12549.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=12580.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=12580.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':B0_11_0', time=12584.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'B0A0', time=12584.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_10_0', time=12645.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=12645.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=12662.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=12662.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=12666.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=12666.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=12667.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=12667.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=12673.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=12673.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_10_0', time=12700.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=12700.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=12752.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=12752.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12757.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12757.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':A3_5_0', time=12761.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'A3B3', time=12761.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=12767.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=12767.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=12796.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=12796.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_4_0', time=12833.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_11_0', time=12833.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=12833.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=12833.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=12856.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=12856.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12861.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12861.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':A0_0_0', time=12886.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'A0B0', time=12886.00.
+Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_11_0', time=12889.00.
+Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=12889.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=12964.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=12964.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E3_11_0', time=12968.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=12968.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_7_0', time=12970.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12970.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=12973.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=12973.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=12978.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=12978.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=13027.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=13027.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=13062.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=13062.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13067.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13067.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=13072.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=13072.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=13079.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=13079.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=13100.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=13100.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (yield), lane=':A3_2_0', time=13105.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=13105.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=13136.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=13136.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=13167.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E0_1_0', time=13167.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=13167.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E0E1', time=13167.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=13171.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=13171.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=13192.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=13192.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':B0_11_0', time=13197.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'B0A0', time=13197.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=13269.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=13269.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=13272.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=13272.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':C4_10_0', time=13273.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=13273.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13278.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13278.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=13283.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=13283.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A3_7_0', time=13332.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=13332.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=13372.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=13372.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13377.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13377.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':A3_5_0', time=13382.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'A3B3', time=13382.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=13390.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=13390.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A4_0_0', time=13406.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A4A3', time=13406.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (yield), lane=':A3_2_0', time=13410.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=13410.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':D4_11_0', time=13441.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'D4C4', time=13441.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=13478.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_11_0', time=13478.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=13478.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=13478.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=13481.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=13481.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=13496.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=13496.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_4_0', time=13503.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=13503.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=13578.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=13578.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=13583.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=13583.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=13587.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=13587.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=13589.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=13589.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E3_11_0', time=13593.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=13593.00.
+Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_7_0', time=13637.00.
+Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=13637.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=13683.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=13683.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13687.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13687.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=13696.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=13696.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=13702.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=13702.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A4_0_0', time=13711.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A4A3', time=13711.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_11_0', time=13750.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=13750.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=13789.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=13789.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=13791.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=13791.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':A0_0_0', time=13801.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'A0B0', time=13801.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_4_0', time=13807.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_11_0', time=13807.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=13807.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=13807.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E0_1_0', time=13814.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E0E1', time=13814.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_10_0', time=13883.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=13883.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=13893.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=13893.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (yield), lane=':E3_5_0', time=13897.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=13897.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_6_0', time=13899.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=13899.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13900.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13900.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=13904.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=13904.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=13993.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=13993.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13998.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13998.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=14014.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=14014.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=14016.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=14016.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=14102.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=14102.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_11_0', time=14125.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=14125.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane='D0C0_0', time=10813.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'C0B0', time=10813.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=10814.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=10814.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=10822.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=10822.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=10823.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=10823.00.
+Warning: Teleporting vehicle '71_0_0'; waited too long (yield), lane='B3A3_0', time=10864.00.
+Warning: Vehicle '71_0_0' ends teleporting on edge 'A3A4', time=10864.00.
+Warning: Teleporting vehicle '56_0_0'; waited too long (yield), lane=':A3_1_0', time=10872.00.
+Warning: Vehicle '56_0_0' ends teleporting on edge 'A3B3', time=10872.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_7_0', time=10875.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=10875.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=10892.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=10892.00.
+Warning: Teleporting vehicle '36_0_0'; waited too long (jam), lane=':B4_5_0', time=10923.00.
+Warning: Vehicle '36_0_0' ends teleporting on edge 'B4B3', time=10923.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=10967.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=10967.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=10993.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=10993.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_4_0', time=11000.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=11000.00.
+Warning: Teleporting vehicle '131_0_0'; waited too long (jam), lane=':B0_1_0', time=11036.00.
+Warning: Vehicle '131_0_0' ends teleporting on edge 'B0C0', time=11036.00.
+Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_4_0', time=11037.00.
+Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=11037.00.
+Warning: Teleporting vehicle '97_0_0'; waited too long (jam), lane=':B1_9_0', time=11045.00.
+Warning: Vehicle '97_0_0' ends teleporting on edge 'B1B2', time=11045.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':A0_0_0', time=11058.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'A0B0', time=11058.00.
+Warning: Teleporting vehicle '238_0_0'; waited too long (jam), lane=':E0_1_0', time=11063.00.
+Warning: Vehicle '238_0_0' ends teleporting on edge 'E0E1', time=11063.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':C4_10_0', time=11099.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=11099.00.
+Warning: Teleporting vehicle '232_0_0'; waited too long (jam), lane=':B3_5_0', time=11105.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (yield), lane=':D4_8_0', time=11105.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'D4C4', time=11105.00.
+Warning: Vehicle '232_0_0' ends teleporting on edge 'B3A3', time=11105.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_10_0', time=11119.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=11119.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=11125.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=11125.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=11126.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=11126.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=11134.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=11134.00.
+Warning: Teleporting vehicle '91_0_0'; waited too long (jam), lane=':A3_4_0', time=11179.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=11181.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=11181.00.
+Warning: Vehicle '91_0_0' ends teleporting on edge 'A3A2', time=11182.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=11198.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=11198.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=11202.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=11202.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A4_0_0', time=11271.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A4A3', time=11271.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=11304.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=11304.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_4_0', time=11305.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=11305.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_11_0', time=11339.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=11339.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=11363.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=11363.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=11406.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=11406.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=11429.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=11429.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=11433.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=11433.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_2_0', time=11436.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=11436.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=11439.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=11439.00.
+Warning: Teleporting vehicle '26_0_0'; waited too long (jam), lane=':E0_1_0', time=11449.00.
+Warning: Vehicle '26_0_0' ends teleporting on edge 'E0E1', time=11449.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A3_10_0', time=11484.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=11484.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=11509.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=11509.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=11513.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=11513.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=11522.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=11522.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A4_0_0', time=11576.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A4A3', time=11576.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_11_0', time=11608.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=11608.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=11614.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=11614.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':B0_11_0', time=11646.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'B0A0', time=11646.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=11668.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=11668.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_7_0', time=11731.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=11731.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=11741.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=11741.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E3_11_0', time=11742.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=11742.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=11747.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=11747.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=11748.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=11748.00.
+Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_7_0', time=11789.00.
+Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=11789.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=11819.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=11819.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=11824.00.
+Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':C4_4_0', time=11824.00.
+Warning: Vehicle '9_0_0' ends teleporting on edge 'C4B4', time=11824.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=11824.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=11828.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=11828.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=11833.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=11833.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A4_0_0', time=11881.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A4A3', time=11881.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=11917.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=11917.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (yield), lane=':C4_2_0', time=11919.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=11919.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=11925.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=11925.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=11929.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=11929.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_4_0', time=11973.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=11973.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':A0_0_0', time=11974.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'A0B0', time=11974.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_7_0', time=12036.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12036.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=12046.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=12046.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=12047.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=12047.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=12052.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=12052.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=12052.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=12052.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_7_0', time=12053.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=12053.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A3_10_0', time=12092.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=12092.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=12130.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=12130.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12134.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12134.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':A3_5_0', time=12138.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'A3B3', time=12138.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=12144.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=12144.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_1_0', time=12186.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=12186.00.
+Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A4_0_0', time=12187.00.
+Warning: Vehicle '6_0_0' ends teleporting on edge 'A4A3', time=12187.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':D4_11_0', time=12222.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'D4C4', time=12222.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=12235.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=12235.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12239.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12239.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_11_0', time=12276.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=12276.00.
+Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':A0_0_0', time=12278.00.
+Warning: Vehicle '151_0_0' ends teleporting on edge 'A0B0', time=12278.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=12338.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=12338.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_9_0', time=12356.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=12356.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=12357.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=12357.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=12360.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=12360.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=12361.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=12361.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A3_10_0', time=12398.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=12398.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=12440.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=12440.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=12445.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=12445.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=12450.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=12450.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=12456.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=12456.00.
+Warning: Teleporting vehicle '9_0_0'; waited too long (jam), lane=':A4_0_0', time=12491.00.
+Warning: Vehicle '9_0_0' ends teleporting on edge 'A4A3', time=12491.00.
+Warning: Teleporting vehicle '78_0_0'; waited too long (jam), lane=':E1_7_0', time=12492.00.
+Warning: Vehicle '78_0_0' ends teleporting on edge 'E1E2', time=12492.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E0_1_0', time=12523.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E0E1', time=12523.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':D4_11_0', time=12530.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'D4C4', time=12530.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=12545.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=12545.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=12550.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=12550.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':B0_11_0', time=12581.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'B0A0', time=12581.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':A0_0_0', time=12584.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'A0B0', time=12584.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_10_0', time=12643.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=12643.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_6_0', time=12665.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=12665.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (yield), lane=':E3_5_0', time=12665.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=12665.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=12665.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=12665.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=12670.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=12670.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=12671.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=12671.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A3_10_0', time=12704.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A3A4', time=12704.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=12751.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=12751.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=12755.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=12755.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':A3_5_0', time=12761.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'A3B3', time=12761.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=12767.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=12767.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=12796.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=12796.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_4_0', time=12834.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=12834.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_11_0', time=12835.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=12835.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=12855.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=12855.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=12860.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=12860.00.
+Warning: Teleporting vehicle '151_0_0'; waited too long (jam), lane=':B0_11_0', time=12886.00.
+Warning: Vehicle '151_0_0' ends teleporting on edge 'B0A0', time=12886.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':A0_0_0', time=12890.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'A0B0', time=12890.00.
+Warning: Teleporting vehicle '11_0_0'; waited too long (jam), lane=':C4_7_0', time=12968.00.
+Warning: Vehicle '11_0_0' ends teleporting on edge 'C4D4', time=12968.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=12969.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E3_11_0', time=12969.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E3E2', time=12969.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=12969.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E2_9_0', time=12975.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E2E3', time=12975.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C1_19_0', time=12977.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C1C0', time=12977.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A3_7_0', time=13031.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A3A4', time=13031.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=13061.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=13061.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13065.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13065.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=13072.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=13072.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=13079.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=13079.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (jam), lane=':A4_0_0', time=13101.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A4A3', time=13101.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (yield), lane=':A3_2_0', time=13106.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A3A4', time=13106.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':D4_11_0', time=13137.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'D4C4', time=13137.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=13166.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=13166.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E0_1_0', time=13170.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E0E1', time=13170.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=13171.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=13171.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':A0_0_0', time=13194.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'A0B0', time=13194.00.
+Warning: Teleporting vehicle '248_0_0'; waited too long (jam), lane=':B0_11_0', time=13200.00.
+Warning: Vehicle '248_0_0' ends teleporting on edge 'B0A0', time=13200.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':C4_10_0', time=13271.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'C4D4', time=13271.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E3_11_0', time=13274.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E3E2', time=13274.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C0_2_0', time=13275.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C0C1', time=13275.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E2_9_0', time=13281.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E2E3', time=13281.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13282.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13282.00.
+Warning: Teleporting vehicle '109_0_0'; waited too long (jam), lane=':A3_7_0', time=13336.00.
+Warning: Vehicle '109_0_0' ends teleporting on edge 'A3A4', time=13336.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=13370.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=13370.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13375.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13375.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':A3_5_0', time=13383.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'A3B3', time=13383.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=13390.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=13390.00.
+Warning: Teleporting vehicle '221_0_0'; waited too long (jam), lane=':A4_0_0', time=13406.00.
+Warning: Vehicle '221_0_0' ends teleporting on edge 'A4A3', time=13406.00.
+Warning: Teleporting vehicle '139_0_0'; waited too long (yield), lane=':A3_2_0', time=13412.00.
+Warning: Vehicle '139_0_0' ends teleporting on edge 'A3A4', time=13412.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':D4_11_0', time=13441.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'D4C4', time=13441.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D2_17_0', time=13475.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D2D3', time=13475.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_11_0', time=13481.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=13481.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=13482.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=13482.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':A0_0_0', time=13499.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'A0B0', time=13499.00.
+Warning: Teleporting vehicle '122_0_0'; waited too long (jam), lane=':B0_4_0', time=13505.00.
+Warning: Vehicle '122_0_0' ends teleporting on edge 'B0A0', time=13505.00.
+Warning: Teleporting vehicle '209_0_0'; waited too long (jam), lane=':C4_10_0', time=13576.00.
+Warning: Vehicle '209_0_0' ends teleporting on edge 'C4D4', time=13576.00.
+Warning: Teleporting vehicle '229_0_0'; waited too long (jam), lane=':C1_19_0', time=13586.00.
+Warning: Vehicle '229_0_0' ends teleporting on edge 'C1C0', time=13586.00.
+Warning: Teleporting vehicle '190_0_0'; waited too long (jam), lane=':E2_9_0', time=13589.00.
+Warning: Teleporting vehicle '116_0_0'; waited too long (jam), lane=':E3_11_0', time=13589.00.
+Warning: Vehicle '116_0_0' ends teleporting on edge 'E3E2', time=13589.00.
+Warning: Vehicle '190_0_0' ends teleporting on edge 'E2E3', time=13589.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C0_2_0', time=13592.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C0C1', time=13592.00.
+Warning: Teleporting vehicle '6_0_0'; waited too long (jam), lane=':A3_7_0', time=13641.00.
+Warning: Vehicle '6_0_0' ends teleporting on edge 'A3A4', time=13641.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':D3_15_0', time=13680.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'D3C3', time=13680.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':C3_7_0', time=13686.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'C3D3', time=13686.00.
+Warning: Teleporting vehicle '205_0_0'; waited too long (jam), lane=':B3_15_0', time=13693.00.
+Warning: Vehicle '205_0_0' ends teleporting on edge 'B3A3', time=13693.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':A3_5_0', time=13702.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'A3B3', time=13702.00.
+Warning: Teleporting vehicle '33_0_0'; waited too long (jam), lane=':A4_0_0', time=13711.00.
+Warning: Vehicle '33_0_0' ends teleporting on edge 'A4A3', time=13711.00.
+Warning: Teleporting vehicle '177_0_0'; waited too long (jam), lane=':D4_11_0', time=13749.00.
+Warning: Vehicle '177_0_0' ends teleporting on edge 'D4C4', time=13749.00.
+Warning: Teleporting vehicle '133_0_0'; waited too long (jam), lane=':D3_19_0', time=13785.00.
+Warning: Vehicle '133_0_0' ends teleporting on edge 'D3D2', time=13785.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D1_17_0', time=13792.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D1D2', time=13792.00.
+Warning: Teleporting vehicle '103_0_0'; waited too long (jam), lane=':A0_0_0', time=13805.00.
+Warning: Vehicle '103_0_0' ends teleporting on edge 'A0B0', time=13805.00.
+Warning: Teleporting vehicle '25_0_0'; waited too long (jam), lane=':B0_4_0', time=13810.00.
+Warning: Teleporting vehicle '93_0_0'; waited too long (jam), lane=':B0_11_0', time=13810.00.
+Warning: Vehicle '25_0_0' ends teleporting on edge 'B0A0', time=13810.00.
+Warning: Vehicle '93_0_0' ends teleporting on edge 'B0A0', time=13810.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E0_1_0', time=13818.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E0E1', time=13818.00.
+Warning: Teleporting vehicle '60_0_0'; waited too long (jam), lane=':C4_10_0', time=13881.00.
+Warning: Vehicle '60_0_0' ends teleporting on edge 'C4D4', time=13881.00.
+Warning: Teleporting vehicle '168_0_0'; waited too long (jam), lane=':E3_6_0', time=13894.00.
+Warning: Vehicle '168_0_0' ends teleporting on edge 'E3E2', time=13894.00.
+Warning: Teleporting vehicle '161_0_0'; waited too long (jam), lane=':E2_7_0', time=13895.00.
+Warning: Vehicle '161_0_0' ends teleporting on edge 'E2E3', time=13895.00.
+Warning: Teleporting vehicle '252_0_0'; waited too long (jam), lane=':C0_3_0', time=13896.00.
+Warning: Vehicle '252_0_0' ends teleporting on edge 'C0C1', time=13896.00.
+Warning: Teleporting vehicle '167_0_0'; waited too long (jam), lane=':C1_19_0', time=13902.00.
+Warning: Vehicle '167_0_0' ends teleporting on edge 'C1C0', time=13902.00.
+Warning: Teleporting vehicle '100_0_0'; waited too long (jam), lane=':C3_7_0', time=13991.00.
+Warning: Vehicle '100_0_0' ends teleporting on edge 'C3D3', time=13991.00.
+Warning: Teleporting vehicle '12_0_0'; waited too long (jam), lane=':D3_15_0', time=13997.00.
+Warning: Vehicle '12_0_0' ends teleporting on edge 'D3C3', time=13997.00.
+Warning: Teleporting vehicle '235_0_0'; waited too long (jam), lane=':B3_15_0', time=14014.00.
+Warning: Vehicle '235_0_0' ends teleporting on edge 'B3A3', time=14014.00.
+Warning: Teleporting vehicle '188_0_0'; waited too long (jam), lane=':A4_0_0', time=14017.00.
+Warning: Vehicle '188_0_0' ends teleporting on edge 'A4A3', time=14017.00.
+Warning: Teleporting vehicle '200_0_0'; waited too long (jam), lane=':D2_19_0', time=14102.00.
+Warning: Vehicle '200_0_0' ends teleporting on edge 'D2D1', time=14102.00.
+Warning: Teleporting vehicle '201_0_0'; waited too long (jam), lane=':E1_11_0', time=14130.00.
+Warning: Vehicle '201_0_0' ends teleporting on edge 'E1E0', time=14130.00.
