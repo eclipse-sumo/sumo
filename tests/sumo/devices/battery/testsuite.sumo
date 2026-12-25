@@ -73,3 +73,6 @@ chargeLevelDist_error
 
 # test effect of person mass on consumption
 load_unload_persons
+
+# stop at chargingStation until the battery is full
+triggered_charged
