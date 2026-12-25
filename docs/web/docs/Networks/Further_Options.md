@@ -92,7 +92,10 @@ lanes. You can constrain the classification of highways by setting a
 minimum speed of this edge using **--ramps.min-highway-speed** {{DT_FLOAT}} and the classification of the minor
 edge is by setting its maximum speed using **--ramps.max-ramp-speed** {{DT_FLOAT}} (both options assume a speed
 in m/s). Furthermore, **--ramps.ramp-length** tells [netconvert](../netconvert.md) how
-long the added ramp shall be in meters.
+long the added ramp shall be in meters. Edges listed in **--ramps.unset** {{DT_IDList}} receive no
+additional lane. An acceleration or deceleration lane which would reach such an edge ends before it.
+If **--geometry.remove** is set, list these edges in **--geometry.remove.keep-edges.explicit** as
+well. Otherwise they can be merged into a neighboring edge before the ramps are computed.
 
 !!! note
     Normally, we keep **--ramps.ramp-length** unset and let the geometry computation do the rest.
