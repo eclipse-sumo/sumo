@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T21:53:58.307483+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T21:54:11.023655+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -59,7 +59,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":H_0_0" index="0" speed="3.65" length="4.67" shape="400.00,-1.60 401.20,-0.80 401.60,0.00 401.20,0.80 400.00,1.60"/>
     </edge>
     <edge id=":U_0" function="internal">
-        <lane id=":U_0_0" index="0" speed="13.89" length="0.10" shape="100.00,1.60 100.00,1.60"/>
+        <lane id=":U_0_0" index="0" speed="13.89" length="0.10" shape="100.00,1.60 100.00,1.60">
+            <neigh lane=":U_1_0"/>
+        </lane>
     </edge>
     <edge id=":U_1" function="internal">
         <lane id=":U_1_0" index="0" speed="13.89" length="0.10" shape="100.00,-1.60 100.00,-1.60"/>
@@ -72,67 +74,107 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":V_2_0" index="0" speed="13.89" length="8.00" shape="96.00,95.20 104.00,95.20"/>
     </edge>
     <edge id=":X_0" function="internal">
-        <lane id=":X_0_0" index="0" speed="13.89" length="0.10" shape="100.00,301.60 100.00,301.60"/>
+        <lane id=":X_0_0" index="0" speed="13.89" length="0.10" shape="100.00,301.60 100.00,301.60">
+            <neigh lane=":X_1_0"/>
+        </lane>
     </edge>
     <edge id=":X_1" function="internal">
-        <lane id=":X_1_0" index="0" speed="13.89" length="0.10" shape="100.00,298.40 100.00,298.40"/>
+        <lane id=":X_1_0" index="0" speed="13.89" length="0.10" shape="100.00,298.40 100.00,298.40">
+            <neigh lane=":X_0_0"/>
+        </lane>
     </edge>
     <edge id=":Y_0" function="internal">
-        <lane id=":Y_0_0" index="0" speed="13.89" length="0.10" shape="200.00,201.60 200.00,201.60"/>
+        <lane id=":Y_0_0" index="0" speed="13.89" length="0.10" shape="200.00,201.60 200.00,201.60">
+            <neigh lane=":Y_1_0"/>
+        </lane>
     </edge>
     <edge id=":Y_1" function="internal">
-        <lane id=":Y_1_0" index="0" speed="13.89" length="0.10" shape="200.00,198.40 200.00,198.40"/>
+        <lane id=":Y_1_0" index="0" speed="13.89" length="0.10" shape="200.00,198.40 200.00,198.40">
+            <neigh lane=":Y_0_0"/>
+        </lane>
     </edge>
     <edge id=":Z_0" function="internal">
-        <lane id=":Z_0_0" index="0" speed="13.89" length="0.10" shape="400.00,201.60 400.00,201.60"/>
+        <lane id=":Z_0_0" index="0" speed="13.89" length="0.10" shape="400.00,201.60 400.00,201.60">
+            <neigh lane=":Z_1_0"/>
+        </lane>
     </edge>
     <edge id=":Z_1" function="internal">
-        <lane id=":Z_1_0" index="0" speed="13.89" length="0.10" shape="400.00,198.40 400.00,198.40"/>
+        <lane id=":Z_1_0" index="0" speed="13.89" length="0.10" shape="400.00,198.40 400.00,198.40">
+            <neigh lane=":Z_0_0"/>
+        </lane>
     </edge>
 
     <edge id="AB" from="A" to="X" priority="-1">
-        <lane id="AB_0" index="0" speed="13.89" length="100.00" shape="0.00,298.40 100.00,298.40"/>
+        <lane id="AB_0" index="0" speed="13.89" length="100.00" shape="0.00,298.40 100.00,298.40">
+            <neigh lane="BA.300_0"/>
+        </lane>
     </edge>
     <edge id="AB.100" from="X" to="B" priority="-1">
-        <lane id="AB.100_0" index="0" speed="13.89" length="300.00" shape="100.00,298.40 400.00,298.40"/>
+        <lane id="AB.100_0" index="0" speed="13.89" length="300.00" shape="100.00,298.40 400.00,298.40">
+            <neigh lane="BA_0"/>
+        </lane>
     </edge>
     <edge id="BA" from="B" to="X" priority="-1">
-        <lane id="BA_0" index="0" speed="13.89" length="300.00" shape="400.00,301.60 100.00,301.60"/>
+        <lane id="BA_0" index="0" speed="13.89" length="300.00" shape="400.00,301.60 100.00,301.60">
+            <neigh lane="AB.100_0"/>
+        </lane>
     </edge>
     <edge id="BA.300" from="X" to="A" priority="-1">
-        <lane id="BA.300_0" index="0" speed="13.89" length="100.00" shape="100.00,301.60 0.00,301.60"/>
+        <lane id="BA.300_0" index="0" speed="13.89" length="100.00" shape="100.00,301.60 0.00,301.60">
+            <neigh lane="AB_0"/>
+        </lane>
     </edge>
     <edge id="CD" from="C" to="Y" priority="-1">
-        <lane id="CD_0" index="0" speed="13.89" length="200.00" shape="0.00,198.40 200.00,198.40"/>
+        <lane id="CD_0" index="0" speed="13.89" length="200.00" shape="0.00,198.40 200.00,198.40">
+            <neigh lane="DC.400_0"/>
+        </lane>
     </edge>
     <edge id="CD.200" from="Y" to="Z" priority="-1">
-        <lane id="CD.200_0" index="0" speed="13.89" length="200.00" shape="200.00,198.40 400.00,198.40"/>
+        <lane id="CD.200_0" index="0" speed="13.89" length="200.00" shape="200.00,198.40 400.00,198.40">
+            <neigh lane="DC.200_0"/>
+        </lane>
     </edge>
     <edge id="CD.400" from="Z" to="D" priority="-1">
-        <lane id="CD.400_0" index="0" speed="13.89" length="200.00" shape="400.00,198.40 600.00,198.40"/>
+        <lane id="CD.400_0" index="0" speed="13.89" length="200.00" shape="400.00,198.40 600.00,198.40">
+            <neigh lane="DC_0"/>
+        </lane>
     </edge>
     <edge id="DC" from="D" to="Z" priority="-1">
-        <lane id="DC_0" index="0" speed="13.89" length="200.00" shape="600.00,201.60 400.00,201.60"/>
+        <lane id="DC_0" index="0" speed="13.89" length="200.00" shape="600.00,201.60 400.00,201.60">
+            <neigh lane="CD.400_0"/>
+        </lane>
     </edge>
     <edge id="DC.200" from="Z" to="Y" priority="-1">
-        <lane id="DC.200_0" index="0" speed="13.89" length="200.00" shape="400.00,201.60 200.00,201.60"/>
+        <lane id="DC.200_0" index="0" speed="13.89" length="200.00" shape="400.00,201.60 200.00,201.60">
+            <neigh lane="CD.200_0"/>
+        </lane>
     </edge>
     <edge id="DC.400" from="Y" to="C" priority="-1">
-        <lane id="DC.400_0" index="0" speed="13.89" length="200.00" shape="200.00,201.60 0.00,201.60"/>
+        <lane id="DC.400_0" index="0" speed="13.89" length="200.00" shape="200.00,201.60 0.00,201.60">
+            <neigh lane="CD_0"/>
+        </lane>
     </edge>
     <edge id="EF" from="E" to="V" priority="-1">
         <lane id="EF_0" index="0" speed="13.89" length="96.00" shape="0.00,95.20 96.00,95.20"/>
-        <lane id="EF_1" index="1" speed="13.89" length="96.00" shape="0.00,98.40 96.00,98.40"/>
+        <lane id="EF_1" index="1" speed="13.89" length="96.00" shape="0.00,98.40 96.00,98.40">
+            <neigh lane="FE.300_1"/>
+        </lane>
     </edge>
     <edge id="EF.100" from="V" to="F" priority="-1" shape="100.00,96.80 400.00,96.80">
-        <lane id="EF.100_0" index="0" speed="13.89" length="296.00" shape="104.00,95.20 400.00,95.20"/>
+        <lane id="EF.100_0" index="0" speed="13.89" length="296.00" shape="104.00,95.20 400.00,95.20">
+            <neigh lane="FE_0"/>
+        </lane>
     </edge>
     <edge id="FE" from="F" to="V" priority="-1" shape="400.00,103.20 100.00,103.20">
-        <lane id="FE_0" index="0" speed="13.89" length="296.00" shape="400.00,104.80 104.00,104.80"/>
+        <lane id="FE_0" index="0" speed="13.89" length="296.00" shape="400.00,104.80 104.00,104.80">
+            <neigh lane="EF.100_0"/>
+        </lane>
     </edge>
     <edge id="FE.300" from="V" to="E" priority="-1">
         <lane id="FE.300_0" index="0" speed="13.89" length="96.00" shape="96.00,104.80 0.00,104.80"/>
-        <lane id="FE.300_1" index="1" speed="13.89" length="96.00" shape="96.00,101.60 0.00,101.60"/>
+        <lane id="FE.300_1" index="1" speed="13.89" length="96.00" shape="96.00,101.60 0.00,101.60">
+            <neigh lane="EF_1"/>
+        </lane>
     </edge>
     <edge id="GH" from="G" to="U" priority="-1">
         <lane id="GH_0" index="0" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
@@ -141,10 +183,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="GH.100_0" index="0" speed="13.89" length="300.00" shape="100.00,-1.60 400.00,-1.60"/>
     </edge>
     <edge id="HG" from="H" to="U" priority="-1">
-        <lane id="HG_0" index="0" speed="13.89" length="300.00" shape="400.00,1.60 100.00,1.60"/>
+        <lane id="HG_0" index="0" speed="13.89" length="300.00" shape="400.00,1.60 100.00,1.60">
+            <neigh lane="GH.100_0"/>
+        </lane>
     </edge>
     <edge id="HG.300" from="U" to="G" priority="-1">
-        <lane id="HG.300_0" index="0" speed="13.89" length="100.00" shape="100.00,1.60 0.00,1.60"/>
+        <lane id="HG.300_0" index="0" speed="13.89" length="100.00" shape="100.00,1.60 0.00,1.60">
+            <neigh lane="GH_0"/>
+        </lane>
     </edge>
 
     <junction id="A" type="priority" x="0.00" y="300.00" incLanes="BA.300_0" intLanes=":A_0_0" shape="0.00,300.00 0.00,303.20 0.00,300.00">
