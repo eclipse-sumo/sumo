@@ -1,1 +1,16 @@
 Warning: No connection between edge 'E3' and edge 'E0' found.
+Warning: Mandatory edge 'E0' not reachable by vehicle 'unreachable'.
+Warning: The vehicle 'unreachable' has no valid route.
+Warning: No connection between edge 'E3' and edge 'E0' found.
+Warning: Mandatory edge 'E0' not reachable by vehicle 'unreachableStop'.
+Warning: The vehicle 'unreachableStop' has no valid route.
+Warning: Repaired route of vehicle 'loopBeforeDeadEnd'.
+Warning: Repaired route of vehicle 'loopWithGap'.
+Warning: Repaired route of vehicle 'repeatedEdge'.
+Warning: No connection between edge 'E1' and edge 'E3' found.
+Warning: Mandatory edge 'E3' not reachable by vehicle 'missingLoop'.
+Warning: The vehicle 'missingLoop' has no valid route.
+Warning: Repaired route of vehicle 'missingLoopDetour'.
+Warning: No connection between edge 'E2' and edge 'E0' found.
+Warning: Mandatory edge 'E0' not reachable by vehicle 'unreachableAfterJump'.
+Warning: The vehicle 'unreachableAfterJump' has no valid route.
