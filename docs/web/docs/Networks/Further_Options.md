@@ -91,7 +91,8 @@ added if the sum of incoming lanes differs from the sum of outgoing
 lanes. You can constrain the classification of highways by setting a
 minimum speed of this edge using **--ramps.min-highway-speed** {{DT_FLOAT}} and the classification of the minor
 edge is by setting its maximum speed using **--ramps.max-ramp-speed** {{DT_FLOAT}} (both options assume a speed
-in m/s). Furthermore, **--ramps.ramp-length** tells [netconvert](../netconvert.md) how
+in m/s). Edges which forbid all vehicle classes (for example fully closed reverse edges in OpenDRIVE networks)
+are not counted as incoming or outgoing edges. Furthermore, **--ramps.ramp-length** tells [netconvert](../netconvert.md) how
 long the added ramp shall be in meters.
 
 !!! note
