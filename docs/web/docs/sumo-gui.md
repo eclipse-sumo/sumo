@@ -943,6 +943,28 @@ decals if the corresponding check-boxes are activated before saving.
 ```
 
 
+## Color and scale modes
+
+The attributes which select the active color and scale schemes hold the name of the scheme as shown in the English user interface:
+
+```xml
+<scheme name="example">
+    <edges laneEdgeMode="by allowed speed (lanewise)" scaleMode="default"/>
+    <vehicles vehicleMode="by speed" vehicleScaleMode="uniform"/>
+    <persons personMode="by speed"/>
+    <containers containerMode="uniform"/>
+    <junctions junctionMode="by type"/>
+    <pois poiMode="uniform"/>
+    <polys polyMode="random"/>
+</scheme>
+```
+
+netedit additionally reads *dataMode* and *dataScaleMode*. An unknown name causes a warning and selects the first scheme. There is no warning if the application offers only one scheme for the attribute.
+netedit does not write *vehicleMode*, *personMode* and *containerMode* because it offers no choice for them.
+*laneEdgeMode* and *scaleMode* apply to lanes in the microscopic model and to edges in the mesoscopic model. A name which only the other model knows selects the first scheme without a warning.
+Older versions stored the number of the scheme instead of its name. Such files can still be loaded.
+Files which use names cannot be loaded by SUMO 1.29.0 or earlier.
+
 ## Minimal settings file
 
 It possible to reference a predefined scheme by its name alone:
