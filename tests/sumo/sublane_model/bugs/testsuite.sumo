@@ -120,3 +120,6 @@ ticket18030
 
 # deadlock after stopping
 ticket18289
+
+# compact alignment with an occupied rightmost sublane
+ticket8744

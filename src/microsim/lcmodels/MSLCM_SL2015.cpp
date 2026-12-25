@@ -1922,6 +1922,10 @@ MSLCM_SL2015::_wantsChangeSublane(
                 break;
             case LatAlignmentDefinition::COMPACT:
                 latDistSublane = sublaneSides[sublaneCompact] - rightVehSide;
+                if (sublaneCompact < rightmostOnEdge && computeSpeedGain(latDistSublane, defaultNextSpeed) < -mySublaneParam) {
+                    // moving that far would lose speed. Align with the rightmost sublane that is already covered instead
+                    latDistSublane = sublaneSides[rightmostOnEdge] - rightVehSide;
+                }
                 break;
             case LatAlignmentDefinition::ARBITRARY: {
                 latDistSublane = myVehicle.getLateralPositionOnLane() - getPosLat();
