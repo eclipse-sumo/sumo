@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-19T09:21:34.147809+01:00 by Eclipse SUMO netconvert v1_26_0+0715-f2b5b981f45
+<!-- generated on 2026-12-22T20:33:30.894682+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -36,7 +36,7 @@
         <lane id=":C_0_0" index="0" allow="bus" speed="13.89" length="15.47" shape="10.83,-3.47 -0.11,7.47"/>
     </edge>
     <edge id=":C_1" function="internal">
-        <lane id=":C_1_0" index="0" allow="tram" speed="13.89" length="14.73" shape="-5.36,0.00 -2.57,-0.45 0.45,-1.79 3.68,-4.02 7.15,-7.15"/>
+        <lane id=":C_1_0" index="0" allow="tram" speed="13.89" length="14.90" shape="-5.36,0.00 -1.58,-0.49 1.41,-1.91 4.14,-4.16 7.15,-7.15"/>
     </edge>
     <edge id=":C_2" function="internal">
         <lane id=":C_2_0" index="0" allow="tram" speed="13.89" length="17.72" shape="-5.36,0.00 12.35,0.37"/>
@@ -45,7 +45,7 @@
         <lane id=":C_3_0" index="0" allow="tram" speed="13.89" length="15.47" shape="-3.79,3.79 7.15,-7.15"/>
     </edge>
     <edge id=":C_4" function="internal">
-        <lane id=":C_4_0" index="0" allow="tram" speed="13.89" length="16.85" shape="-3.79,3.79 -1.36,2.16 2.14,1.04 6.71,0.44 12.35,0.37"/>
+        <lane id=":C_4_0" index="0" allow="tram" speed="13.89" length="17.06" shape="-3.79,3.79 -0.46,1.40 3.19,0.38 7.39,0.20 12.35,0.37"/>
     </edge>
     <edge id=":E0.-10_0" function="internal">
         <lane id=":E0.-10_0_0" index="0" allow="tram" speed="13.89" length="0.10" shape="-10.00,0.00 -10.00,0.00"/>

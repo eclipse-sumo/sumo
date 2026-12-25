@@ -376,6 +376,11 @@ protected:
     GUIOSGView() {}
 
     osg::ref_ptr<FXOSGAdapter> myAdapter;
+
+    /// @brief whether the OpenGL context was checked and whether it is usable
+    bool myGLChecked = false;
+    bool myGLUsable = false;
+
     osg::ref_ptr<osgViewer::Viewer> myViewer;
     osg::ref_ptr<osg::Group> myRoot;
     osg::ref_ptr<osg::MatrixTransform> myPlane;

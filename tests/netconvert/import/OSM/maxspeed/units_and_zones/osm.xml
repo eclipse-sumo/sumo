@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.3700" lon="13.6000"/>
+  <node id="2" lat="52.3710" lon="13.6000"/>
+  <node id="3" lat="52.3720" lon="13.6000"/>
+  <node id="4" lat="52.3730" lon="13.6000"/>
+  <node id="5" lat="52.3740" lon="13.6000"/>
+  <node id="6" lat="52.3750" lon="13.6000"/>
+
+  <way id="101">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="residential"/>
+    <tag k="zone:maxspeed" v="DE:zone:30"/>
+  </way>
+  <way id="102">
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <tag k="highway" v="residential"/>
+    <tag k="maxspeed" v="DE:zone_20"/>
+  </way>
+  <way id="103">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="primary"/>
+    <tag k="maxspeed" v="50 MPH"/>
+  </way>
+  <way id="104">
+    <nd ref="4"/>
+    <nd ref="5"/>
+    <tag k="highway" v="primary"/>
+    <tag k="maxspeed" v="80 KMH"/>
+  </way>
+  <way id="105">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <tag k="highway" v="primary"/>
+    <tag k="maxspeed" v="20 kts"/>
+  </way>
+</osm>

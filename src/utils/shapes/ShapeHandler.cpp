@@ -20,7 +20,7 @@
 #include <config.h>
 
 #include <string>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/MsgHandler.h>
@@ -28,9 +28,9 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/RGBColor.h>
 #include <utils/geom/GeomConvHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/common/UtilExceptions.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/gui/globjects/GUIGlObjectTypes.h>
 
 #include "Shape.h"
@@ -83,7 +83,7 @@ ShapeHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
                         // show warnings if values are invalid
                         if (key.empty()) {
                             WRITE_WARNING(TL("Error parsing key from shape generic parameter. Key cannot be empty"));
-                        } else if (!SUMOXMLDefinitions::isValidParameterKey(key)) {
+                        } else if (!StringUtils::isValidParameterKey(key)) {
                             WRITE_WARNING(TL("Error parsing key from shape generic parameter. Key contains invalid characters"));
                         } else {
                             myLastParameterised->setParameter(key, val);
@@ -129,6 +129,7 @@ ShapeHandler::addPOI(const SUMOSAXAttributes& attrs, const bool ignorePruning, c
     }
     const double layer = attrs.getOpt<double>(SUMO_ATTR_LAYER, id.c_str(), ok, myDefaultLayer);
     const std::string type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, "");
+    const std::string name = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, "");
     const std::string laneID = attrs.getOpt<std::string>(SUMO_ATTR_LANE, id.c_str(), ok, "");
     const double angle = attrs.getOpt<double>(SUMO_ATTR_ANGLE, id.c_str(), ok, Shape::DEFAULT_ANGLE);
     std::string imgFile = attrs.getOpt<std::string>(SUMO_ATTR_IMGFILE, id.c_str(), ok, Shape::DEFAULT_IMG_FILE);
@@ -140,7 +141,7 @@ ShapeHandler::addPOI(const SUMOSAXAttributes& attrs, const bool ignorePruning, c
     const double width = attrs.getOpt<double>(SUMO_ATTR_WIDTH, id.c_str(), ok, Shape::DEFAULT_IMG_WIDTH);
     const double height = attrs.getOpt<double>(SUMO_ATTR_HEIGHT, id.c_str(), ok, Shape::DEFAULT_IMG_HEIGHT);
     // check if ID is valid
-    if (!SUMOXMLDefinitions::isValidTypeID(id)) {
+    if (!StringUtils::isValidTypeID(id)) {
         WRITE_WARNINGF(TL("Invalid characters for PoI ID '%'"), id);
         ok = false;
     }
@@ -199,7 +200,9 @@ ShapeHandler::addPOI(const SUMOSAXAttributes& attrs, const bool ignorePruning, c
                                      layer, angle, imgFile, width, height, ignorePruning)) {
             WRITE_ERRORF(TL("PoI '%' already exists."), id);
         }
-        myLastParameterised = myShapeContainer.getPOIs().get(id);
+        PointOfInterest* poi = myShapeContainer.getPOIs().get(id);
+        poi->setShapeName(name);
+        myLastParameterised = poi;
         if ((laneID != "") && addLanePosParams()) {
             myLastParameterised->setParameter(toString(SUMO_ATTR_LANE), laneID);
             myLastParameterised->setParameter(toString(SUMO_ATTR_POSITION), toString(lanePos));
@@ -214,7 +217,7 @@ ShapeHandler::addPoly(const SUMOSAXAttributes& attrs, const bool ignorePruning, 
     bool ok = true;
     const std::string id = myPrefix + attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
     // check if ID is valid
-    if (!SUMOXMLDefinitions::isValidTypeID(id)) {
+    if (!StringUtils::isValidTypeID(id)) {
         WRITE_WARNINGF(TL("Invalid characters for Poly ID '%'"), id);
         ok = false;
     }
@@ -225,6 +228,7 @@ ShapeHandler::addPoly(const SUMOSAXAttributes& attrs, const bool ignorePruning, 
         const bool fill = attrs.getOpt<bool>(SUMO_ATTR_FILL, id.c_str(), ok, myDefaultFill);
         const double lineWidth = attrs.getOpt<double>(SUMO_ATTR_LINEWIDTH, id.c_str(), ok, Shape::DEFAULT_LINEWIDTH);
         const std::string type = attrs.getOpt<std::string>(SUMO_ATTR_TYPE, id.c_str(), ok, Shape::DEFAULT_TYPE);
+        const std::string name = attrs.getOpt<std::string>(SUMO_ATTR_NAME, id.c_str(), ok, Shape::DEFAULT_TYPE);
         const RGBColor color = attrs.hasAttribute(SUMO_ATTR_COLOR) ? attrs.get<RGBColor>(SUMO_ATTR_COLOR, id.c_str(), ok) : myDefaultColor;
         PositionVector shape = attrs.get<PositionVector>(SUMO_ATTR_SHAPE, id.c_str(), ok);
         const bool geo = attrs.getOpt<bool>(SUMO_ATTR_GEO, id.c_str(), ok, false);
@@ -269,7 +273,9 @@ ShapeHandler::addPoly(const SUMOSAXAttributes& attrs, const bool ignorePruning, 
         if (!myShapeContainer.addPolygon(id, type, color, layer, angle, imgFile, shape, geo, fill, lineWidth, ignorePruning)) {
             WRITE_ERRORF(TL("Polygon '%' already exists."), id);
         }
-        myLastParameterised = myShapeContainer.getPolygons().get(id);
+        SUMOPolygon* poly = myShapeContainer.getPolygons().get(id);
+        poly->setShapeName(name);
+        myLastParameterised = poly;
     }
 }
 

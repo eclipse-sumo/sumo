@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-19T08:38:59.336652+01:00 by Eclipse SUMO sumo v1_28_0+1717-571b908e759
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <save-state.times value="120"/>
+        <save-state.files value="state.xml"/>
+        <save-state.rng value="true"/>
+        <save-state.precision value="9"/>
+    </output>
+
+    <time>
+        <end value="240"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="20"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="60.00" id="ed">
+        <edge id="0/1to1/1" sampledSeconds="39.59" traveltime="39.59" overlapTraveltime="40.08" density="1.65" overlapDensity="1.65" laneDensity="1.65" occupancy="0.82" waitingTime="0.00" timeLoss="0.00" speed="10.10" speedRelative="1.01" departed="1" arrived="0" entered="0" left="1" laneChangedFrom="0" laneChangedTo="0" flow="60.00" distance="400.00"/>
+        <edge id="1/1to2/1" sampledSeconds="127.41" traveltime="68.31" overlapTraveltime="95.94" density="5.31" overlapDensity="5.31" laneDensity="5.31" occupancy="85.90" waitingTime="20.00" timeLoss="22.58" speed="5.86" speedRelative="0.59" departed="2" arrived="0" entered="1" left="0" laneChangedFrom="0" laneChangedTo="0" flow="111.91" distance="746.10"/>
+    </interval>
+    <interval begin="60.00" end="120.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="114.16" traveltime="280.34" overlapTraveltime="365.77" density="4.76" overlapDensity="4.76" laneDensity="4.76" occupancy="57.98" waitingTime="50.28" timeLoss="38.33" speed="1.43" speedRelative="0.14" departed="0" arrived="0" entered="0" left="2" laneChangedFrom="0" laneChangedTo="0" teleported="2" flow="24.43" distance="162.89"/>
+        <edge id="2/1to3/1" sampledSeconds="0.00" departed="0" arrived="0" entered="1" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
+    </interval>
+    <interval begin="120.00" end="180.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="60.00" traveltime="4037.74" overlapTraveltime="5955.66" density="2.50" overlapDensity="2.50" laneDensity="2.50" occupancy="47.50" waitingTime="0.00" timeLoss="0.00" speed="0.10" speedRelative="0.01" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" flow="0.89" distance="5.94"/>
+        <edge id="2/1to3/1" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="1" laneChangedFrom="0" laneChangedTo="0" teleported="1" distance="0.00"/>
+        <edge id="3/1to4/1" sampledSeconds="37.97" traveltime="39.59" overlapTraveltime="40.08" density="1.58" overlapDensity="1.58" laneDensity="1.58" occupancy="0.79" waitingTime="0.00" timeLoss="0.00" speed="10.10" speedRelative="1.01" departed="0" arrived="0" entered="1" left="0" laneChangedFrom="0" laneChangedTo="0" flow="57.55" distance="383.65"/>
+    </interval>
+    <interval begin="180.00" end="240.00" id="ed">
+        <edge id="1/1to2/1" sampledSeconds="60.00" traveltime="4037.74" overlapTraveltime="5955.66" density="2.50" overlapDensity="2.50" laneDensity="2.50" occupancy="47.50" waitingTime="0.00" timeLoss="0.00" speed="0.10" speedRelative="0.01" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" flow="0.89" distance="5.94"/>
+        <edge id="3/1to4/1" sampledSeconds="1.62" traveltime="39.59" overlapTraveltime="40.08" density="0.07" overlapDensity="0.07" laneDensity="0.07" occupancy="0.03" waitingTime="0.00" timeLoss="0.00" speed="10.10" speedRelative="1.01" departed="0" arrived="1" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" flow="2.45" distance="16.35"/>
+    </interval>
+</meandata>
