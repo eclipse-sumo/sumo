@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T22:11:27.287496+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T22:12:07.943299+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -37,17 +37,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
     <edge id="1i" from="1" to="0" priority="-1" numLanes="1" speed="13.89" endOffset="-3.00"/>
-    <edge id="1o" from="0" to="1" priority="-1" numLanes="1" speed="13.89" endOffset="-4.00"/>
+    <edge id="1o" from="0" to="1" priority="-1" numLanes="1" speed="13.89"/>
     <edge id="2i" from="2" to="0" priority="-1" numLanes="2" speed="13.89">
-        <lane index="0" endOffset="-10.00"/>
-        <lane index="1" endOffset="-50.00"/>
+        <lane index="0" endOffset="-8.78"/>
+        <lane index="1" endOffset="-5.29"/>
     </edge>
     <edge id="2o" from="0" to="2" priority="-1" numLanes="1" speed="13.89"/>
     <edge id="3i" from="3" to="0" priority="-1" numLanes="1" speed="13.89"/>
     <edge id="3o" from="0" to="3" priority="-1" numLanes="1" speed="13.89"/>
-    <edge id="4i" from="4" to="0" priority="-1" numLanes="2" speed="13.89" endOffset="-2.00">
+    <edge id="4i" from="4" to="0" priority="-1" numLanes="2" speed="13.89">
         <lane index="0" allow="pedestrian" width="2.00"/>
-        <lane index="1" disallow="pedestrian"/>
+        <lane index="1" disallow="pedestrian" endOffset="-1.62"/>
     </edge>
     <edge id="4o" from="0" to="4" priority="-1" numLanes="1" speed="13.89"/>
 </edges>
