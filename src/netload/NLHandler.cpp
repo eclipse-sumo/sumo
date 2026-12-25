@@ -170,6 +170,9 @@ NLHandler::myStartElement(int element,
             case SUMO_TAG_VSS:
                 myTriggerBuilder.parseAndBuildLaneSpeedTrigger(myNet, attrs, getFileName());
                 break;
+            case SUMO_TAG_VARIABLE_PARAMETER:
+                myTriggerBuilder.parseAndBuildLaneParameterTrigger(attrs);
+                break;
             case SUMO_TAG_CALIBRATOR:
                 myTriggerBuilder.parseAndBuildCalibrator(myNet, attrs, getFileName());
                 break;
