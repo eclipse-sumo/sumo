@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T22:42:15.032969+01:00 by Eclipse SUMO sumo v1_29_0+0257-de3e1f663dc
+<!-- generated on 2026-12-25T00:32:58.900725+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -26,14 +26,6 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="bike_b.0" type="shared_bike" depart="0.00" arrival="18.00">
-        <route edges="E0F0"/>
-    </vehicle>
-
-    <vehicle id="bike_b.1" type="shared_bike" depart="1.00" arrival="20.00">
-        <route edges="E0F0"/>
-    </vehicle>
-
     <vehicle id="train" type="train_short" depart="0.00" line="trainline" arrival="2902.00">
         <route edges="C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0"/>
         <stop trainStop="ts_0" duration="10.00" until="90.00"/>
