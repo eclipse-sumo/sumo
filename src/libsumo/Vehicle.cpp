@@ -2716,12 +2716,6 @@ Vehicle::highlight(const std::string& vehID, const TraCIColor& col, double size,
 }
 
 void
-Vehicle::dispatchTaxi(const std::string& vehID,  const std::vector<std::string>& reservations) {
-    dispatchTaxi(vehID, reservations, false);
-}
-
-
-void
 Vehicle::dispatchTaxi(const std::string& vehID, const std::vector<std::string>& reservations, const bool replace) {
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     MSDevice_Taxi* taxi = static_cast<MSDevice_Taxi*>(veh->getDevice(typeid(MSDevice_Taxi)));

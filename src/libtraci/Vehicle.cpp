@@ -1288,12 +1288,6 @@ Vehicle::highlight(const std::string& vehID, const libsumo::TraCIColor& col, dou
 }
 
 void
-Vehicle::dispatchTaxi(const std::string& vehID,  const std::vector<std::string>& reservations) {
-    dispatchTaxi(vehID, reservations, false);
-}
-
-
-void
 Vehicle::dispatchTaxi(const std::string& vehID, const std::vector<std::string>& reservations, const bool replace) {
     if (!replace) {
         Dom::setStringVector(libsumo::CMD_TAXI_DISPATCH, vehID, reservations);
