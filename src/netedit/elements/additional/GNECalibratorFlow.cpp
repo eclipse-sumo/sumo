@@ -931,7 +931,7 @@ GNECalibratorTypeFlow::writeAdditional(OutputDevice& device) const {
             device.writeAttr(SUMO_ATTR_ROUTEPROBE, getParentAdditionals().at(1)->getID());
         }
         // write parameters
-        SUMOVehicleParameter::writeParams(device);
+        XMLHelpers::writeParams(device, *this);
         // close vehicle tag
         device.closeTag();
     } else {
