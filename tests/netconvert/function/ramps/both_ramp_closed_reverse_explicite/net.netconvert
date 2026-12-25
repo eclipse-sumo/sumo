@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T00:38:34.089664+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T00:57:30.531284+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -43,82 +43,112 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="1000.00,0.00" convBoundary="0.00,0.00,2000.00,100.00" origBoundary="-1000.00,0.00,1000.00,100.00" projParameter="!"/>
 
     <edge id="-off" from="2a" to="2" priority="-1">
-        <lane id="-off_0" index="0" disallow="all" speed="30.00" length="285.66" shape="199.49,98.48 460.16,11.59"/>
+        <lane id="-off_0" index="0" disallow="all" speed="30.00" length="316.23" shape="199.49,98.48 460.12,11.61"/>
     </edge>
     <edge id="-on" from="4" to="4a" priority="-1">
-        <lane id="-on_0" index="0" disallow="all" speed="30.00" length="284.22" shape="1542.21,12.38 1800.51,98.48"/>
+        <lane id="-on_0" index="0" disallow="all" speed="30.00" length="316.23" shape="1542.21,12.38 1800.51,98.48"/>
     </edge>
     <edge id="-s1" from="4" to="5" priority="-1">
-        <lane id="-s1_0" index="0" disallow="all" speed="30.00" length="472.32" shape="1542.92,-1.60 2000.00,-1.60"/>
+        <lane id="-s1_0" index="0" disallow="all" speed="30.00" length="500.00" shape="1542.92,-1.60 2000.00,-1.60"/>
     </edge>
     <edge id="-s2" from="3" to="4" priority="-1">
-        <lane id="-s2_0" index="0" disallow="all" speed="30.00" length="533.16" shape="1000.00,-1.60 1514.68,-1.60"/>
+        <lane id="-s2_0" index="0" disallow="all" speed="30.00" length="500.00" shape="1001.50,-1.60 1495.53,-1.60"/>
     </edge>
     <edge id="-s3" from="2" to="3" priority="-1">
-        <lane id="-s3_0" index="0" disallow="all" speed="30.00" length="531.79" shape="485.32,-1.60 1000.00,-1.60"/>
+        <lane id="-s3_0" index="0" disallow="all" speed="30.00" length="500.00" shape="504.47,-1.60 998.50,-1.60"/>
     </edge>
     <edge id="-s4" from="1" to="2" priority="-1">
-        <lane id="-s4_0" index="0" disallow="all" speed="30.00" length="473.82" shape="0.00,-1.60 459.58,-1.60"/>
+        <lane id="-s4_0" index="0" disallow="all" speed="30.00" length="500.00" shape="0.00,-1.60 459.58,-1.60"/>
     </edge>
-    <edge id="off" from="2" to="2a" priority="-1">
-        <lane id="off_0" index="0" speed="30.00" length="285.66" shape="461.18,14.63 200.51,101.52"/>
+    <edge id="off" from="2" to="2a" priority="-1" shape="500.00,9.60 200.00,100.00">
+        <lane id="off_0" index="0" speed="30.00" length="317.10" shape="463.33,22.32 200.46,101.53"/>
     </edge>
-    <edge id="on" from="4a" to="4" priority="-1">
-        <lane id="on_0" index="0" speed="30.00" length="284.22" shape="1799.49,101.52 1541.20,15.42"/>
+    <edge id="on" from="4a" to="4" priority="-1" shape="1800.00,100.00 1500.00,9.60">
+        <lane id="on_0" index="0" speed="30.00" length="317.05" shape="1799.54,101.53 1538.68,22.93"/>
     </edge>
     <edge id="s1" from="5" to="4" priority="-1">
-        <lane id="s1_0" index="0" speed="30.00" length="472.32" shape="2000.00,8.00 1542.92,8.00"/>
-        <lane id="s1_1" index="1" speed="30.00" length="472.32" shape="2000.00,4.80 1542.92,4.80"/>
-        <lane id="s1_2" index="2" speed="30.00" length="472.32" shape="2000.00,1.60 1542.92,1.60"/>
+        <lane id="s1_0" index="0" speed="30.00" length="500.00" shape="2000.00,8.00 1542.92,8.00"/>
+        <lane id="s1_1" index="1" speed="30.00" length="500.00" shape="2000.00,4.80 1542.92,4.80"/>
+        <lane id="s1_2" index="2" speed="30.00" length="500.00" shape="2000.00,1.60 1542.92,1.60"/>
     </edge>
-    <edge id="s2" from="4" to="3" priority="-1">
-        <lane id="s2_0" index="0" speed="30.00" length="533.16" shape="1514.68,8.00 1000.00,8.00"/>
-        <lane id="s2_1" index="1" speed="30.00" length="533.16" shape="1514.68,4.80 1000.00,4.80"/>
-        <lane id="s2_2" index="2" speed="30.00" length="533.16" shape="1514.68,1.60 1000.00,1.60"/>
+    <edge id="s2" from="s2-AddedOnRampNode" to="3" priority="-1">
+        <lane id="s2_0" index="0" speed="30.00" length="400.00" shape="1396.00,8.00 1001.50,8.00"/>
+        <lane id="s2_1" index="1" speed="30.00" length="400.00" shape="1396.00,4.80 1001.50,4.80"/>
+        <lane id="s2_2" index="2" speed="30.00" length="400.00" shape="1396.00,1.60 1001.50,1.60"/>
     </edge>
-    <edge id="s3" from="3" to="2" priority="-1">
-        <lane id="s3_0" index="0" speed="30.00" length="531.79" shape="1000.00,8.00 485.32,8.00"/>
-        <lane id="s3_1" index="1" speed="30.00" length="531.79" shape="1000.00,4.80 485.32,4.80"/>
-        <lane id="s3_2" index="2" speed="30.00" length="531.79" shape="1000.00,1.60 485.32,1.60"/>
+    <edge id="s2-AddedOnRampEdge" from="4" to="s2-AddedOnRampNode" priority="-1">
+        <lane id="s2-AddedOnRampEdge_0" index="0" speed="30.00" length="100.00" acceleration="1" shape="1495.53,11.20 1404.00,11.20"/>
+        <lane id="s2-AddedOnRampEdge_1" index="1" speed="30.00" length="100.00" shape="1495.53,8.00 1404.00,8.00"/>
+        <lane id="s2-AddedOnRampEdge_2" index="2" speed="30.00" length="100.00" shape="1495.53,4.80 1404.00,4.80"/>
+        <lane id="s2-AddedOnRampEdge_3" index="3" speed="30.00" length="100.00" shape="1495.53,1.60 1404.00,1.60"/>
+    </edge>
+    <edge id="s3" from="3" to="s3-AddedOffRampNode" priority="-1">
+        <lane id="s3_0" index="0" speed="30.00" length="400.00" shape="998.50,8.00 604.00,8.00"/>
+        <lane id="s3_1" index="1" speed="30.00" length="400.00" shape="998.50,4.80 604.00,4.80"/>
+        <lane id="s3_2" index="2" speed="30.00" length="400.00" shape="998.50,1.60 604.00,1.60"/>
+    </edge>
+    <edge id="s3-AddedOffRampEdge" from="s3-AddedOffRampNode" to="2" priority="-1">
+        <lane id="s3-AddedOffRampEdge_0" index="0" speed="30.00" length="100.00" shape="596.00,11.20 504.47,11.20"/>
+        <lane id="s3-AddedOffRampEdge_1" index="1" speed="30.00" length="100.00" shape="596.00,8.00 504.47,8.00"/>
+        <lane id="s3-AddedOffRampEdge_2" index="2" speed="30.00" length="100.00" shape="596.00,4.80 504.47,4.80"/>
+        <lane id="s3-AddedOffRampEdge_3" index="3" speed="30.00" length="100.00" shape="596.00,1.60 504.47,1.60"/>
     </edge>
     <edge id="s4" from="2" to="1" priority="-1">
-        <lane id="s4_0" index="0" speed="30.00" length="473.82" shape="459.58,8.00 0.00,8.00"/>
-        <lane id="s4_1" index="1" speed="30.00" length="473.82" shape="459.58,4.80 0.00,4.80"/>
-        <lane id="s4_2" index="2" speed="30.00" length="473.82" shape="459.58,1.60 0.00,1.60"/>
+        <lane id="s4_0" index="0" speed="30.00" length="500.00" shape="459.58,8.00 0.00,8.00"/>
+        <lane id="s4_1" index="1" speed="30.00" length="500.00" shape="459.58,4.80 0.00,4.80"/>
+        <lane id="s4_2" index="2" speed="30.00" length="500.00" shape="459.58,1.60 0.00,1.60"/>
     </edge>
 
     <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0 s4_1 s4_2" intLanes="" shape="0.00,0.00 0.00,9.60 0.00,0.00"/>
-    <junction id="2" type="priority" x="500.00" y="0.00" incLanes="s3_0 s3_1 s3_2 -s4_0 -off_0" intLanes="" shape="485.32,9.60 485.32,-3.20 459.58,-3.20 459.58,9.60 459.66,10.07 461.68,16.15 466.62,14.31 470.26,12.73 473.26,11.42 476.33,10.44 480.12,9.82">
+    <junction id="2" type="priority" x="500.00" y="0.00" incLanes="s3-AddedOffRampEdge_0 s3-AddedOffRampEdge_1 s3-AddedOffRampEdge_2 s3-AddedOffRampEdge_3 -s4_0 -off_0" intLanes="" shape="504.47,12.80 504.47,-3.20 459.58,-3.20 459.58,9.60 459.66,10.07 463.79,23.85 472.35,20.92 478.62,18.28 483.80,16.05 489.04,14.31 495.54,13.20">
         <request index="0" response="0000" foes="0000"/>
         <request index="1" response="0000" foes="0000"/>
         <request index="2" response="0000" foes="0000"/>
         <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="2a" type="dead_end" x="200.00" y="100.00" incLanes="off_0" intLanes="" shape="200.00,100.00 201.01,103.04 200.00,100.00"/>
-    <junction id="3" type="priority" x="1000.00" y="0.00" incLanes="s2_0 s2_1 s2_2 -s3_0" intLanes="" shape="1000.00,9.60 1000.00,-3.20 1000.00,9.60">
+    <junction id="2a" type="dead_end" x="200.00" y="100.00" incLanes="off_0" intLanes="" shape="200.00,100.00 198.99,96.96 200.92,103.06"/>
+    <junction id="3" type="priority" x="1000.00" y="0.00" incLanes="s2_0 s2_1 s2_2 -s3_0" intLanes="" shape="1001.50,9.60 1001.50,-3.20 998.50,-3.20 998.50,9.60">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="4" type="priority" x="1500.00" y="0.00" incLanes="on_0 s1_0 s1_1 s1_2 -s2_0" intLanes="" shape="1540.69,16.94 1542.71,10.86 1542.92,9.60 1542.92,-3.20 1514.68,-3.20 1514.68,9.60 1520.41,9.85 1524.58,10.55 1527.95,11.67 1531.25,13.14 1535.25,14.91">
-        <request index="0" response="1110" foes="1110"/>
-        <request index="1" response="0000" foes="0001"/>
-        <request index="2" response="0000" foes="0001"/>
-        <request index="3" response="0000" foes="0001"/>
+    <junction id="4" type="priority" x="1500.00" y="0.00" incLanes="on_0 s1_0 s1_1 s1_2 -s2_0" intLanes="" shape="1538.17,24.44 1542.71,10.86 1542.92,9.60 1542.92,-3.20 1495.53,-3.20 1495.53,12.80 1504.89,13.22 1511.70,14.40 1517.20,16.23 1522.62,18.59 1529.20,21.37">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
     </junction>
-    <junction id="4a" type="dead_end" x="1800.00" y="100.00" incLanes="-on_0" intLanes="" shape="1800.00,100.00 1801.01,96.96 1800.00,100.00"/>
+    <junction id="4a" type="dead_end" x="1800.00" y="100.00" incLanes="-on_0" intLanes="" shape="1800.00,100.00 1799.08,103.06 1801.01,96.96"/>
     <junction id="5" type="dead_end" x="2000.00" y="0.00" incLanes="-s1_0" intLanes="" shape="2000.00,0.00 2000.00,-3.20 2000.00,0.00"/>
+    <junction id="s2-AddedOnRampNode" type="priority" x="1400.00" y="0.00" incLanes="s2-AddedOnRampEdge_0 s2-AddedOnRampEdge_1 s2-AddedOnRampEdge_2 s2-AddedOnRampEdge_3" intLanes="" shape="1404.00,12.80 1404.00,0.00 1396.00,0.00 1396.00,9.60 1399.03,10.43 1400.97,11.97 1402.21,12.56">
+        <request index="0" response="000" foes="000"/>
+        <request index="1" response="000" foes="000"/>
+        <request index="2" response="000" foes="000"/>
+    </junction>
+    <junction id="s3-AddedOffRampNode" type="priority" x="600.00" y="0.00" incLanes="s3_0 s3_1 s3_2" intLanes="" shape="604.00,9.60 604.00,0.00 596.00,0.00 596.00,12.80 599.03,11.97 600.97,10.43 602.21,9.84">
+        <request index="0" response="0000" foes="0000"/>
+        <request index="1" response="0000" foes="0000"/>
+        <request index="2" response="0000" foes="0000"/>
+        <request index="3" response="0000" foes="0000"/>
+    </junction>
 
-    <connection from="on" to="s2" fromLane="0" toLane="0" dir="s" state="m"/>
-    <connection from="s1" to="s2" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="s1" to="s2" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="s1" to="s2" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from="on" to="s2-AddedOnRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="s1" to="s2-AddedOnRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="s1" to="s2-AddedOnRampEdge" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="s1" to="s2-AddedOnRampEdge" fromLane="2" toLane="3" dir="s" state="M"/>
     <connection from="s2" to="s3" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="s2" to="s3" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="s2" to="s3" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from="s3" to="off" fromLane="0" toLane="0" dir="R" state="M"/>
-    <connection from="s3" to="s4" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="s3" to="s4" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="s3" to="s4" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from="s2-AddedOnRampEdge" to="s2" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="s2-AddedOnRampEdge" to="s2" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from="s2-AddedOnRampEdge" to="s2" fromLane="3" toLane="2" dir="s" state="M"/>
+    <connection from="s3" to="s3-AddedOffRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="s3" to="s3-AddedOffRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="s3" to="s3-AddedOffRampEdge" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="s3" to="s3-AddedOffRampEdge" fromLane="2" toLane="3" dir="s" state="M"/>
+    <connection from="s3-AddedOffRampEdge" to="off" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="s3-AddedOffRampEdge" to="s4" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="s3-AddedOffRampEdge" to="s4" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from="s3-AddedOffRampEdge" to="s4" fromLane="3" toLane="2" dir="s" state="M"/>
 
 </net>
