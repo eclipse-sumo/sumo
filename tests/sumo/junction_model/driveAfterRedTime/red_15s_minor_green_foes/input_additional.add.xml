@@ -1,0 +1,6 @@
+<add>
+    <tlLogic id="C" type="static" programID="minorGreen" offset="0">
+        <phase duration="100" state="rrrrrgggggrrrrrggggg"/>
+        <phase duration="31"  state="GGGggrrrrrGGGggrrrrr"/>
+    </tlLogic>
+</add>
