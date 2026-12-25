@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T20:01:12.516807+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T20:32:46.337762+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -50,20 +50,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="WC CE" exitTimes="8.00 16.00"/>
     </vehicle>
 
-    <vehicle id="minor.1" type="car" depart="1.00" arrival="17.00">
-        <route edges="WC CE" exitTimes="10.00 17.00"/>
+    <vehicle id="minor.1" type="car" depart="1.00" arrival="20.00">
+        <route edges="WC CE" exitTimes="12.00 20.00"/>
     </vehicle>
 
-    <vehicle id="minor.2" type="car" depart="2.00" arrival="19.00">
-        <route edges="WC CE" exitTimes="11.00 19.00"/>
+    <vehicle id="minor.2" type="car" depart="2.00" arrival="25.00">
+        <route edges="WC CE" exitTimes="17.00 25.00"/>
     </vehicle>
 
-    <vehicle id="minor.3" type="car" depart="3.00" arrival="20.00">
-        <route edges="WC CE" exitTimes="13.00 20.00"/>
+    <vehicle id="minor.3" type="car" depart="3.00" arrival="29.00">
+        <route edges="WC CE" exitTimes="21.00 29.00"/>
     </vehicle>
 
-    <vehicle id="minor.4" type="car" depart="4.00" arrival="22.00">
-        <route edges="WC CE" exitTimes="14.00 22.00"/>
+    <vehicle id="minor.4" type="car" depart="4.00" arrival="33.00">
+        <route edges="WC CE" exitTimes="26.00 33.00"/>
     </vehicle>
 
     <vehicle id="priority.0" type="car" depart="100.00" arrival="114.00">
