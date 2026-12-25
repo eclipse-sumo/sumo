@@ -44,3 +44,6 @@ ticket16858b
 
 # invalid blockage
 ticket16861
+
+# invalid blockage, the waiting vehicle ignores keepClear and remains a foe
+ticket16861_ignore_keepClear
