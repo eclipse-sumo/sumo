@@ -67,6 +67,9 @@ void
 NIXMLNodesHandler::myStartElement(int element,
                                   const SUMOSAXAttributes& attrs) {
     switch (element) {
+        case SUMO_TAG_NODES:
+            loadGlobalAttributes(attrs);
+            break;
         case SUMO_TAG_LOCATION:
             delete myLocation;
             myLocation = NIImporter_SUMO::loadLocation(attrs);
@@ -112,6 +115,24 @@ NIXMLNodesHandler::myEndElement(int element) {
     }
 }
 
+
+void
+NIXMLNodesHandler::loadGlobalAttributes(const SUMOSAXAttributes& attrs) {
+    // apply the global network attributes unless the corresponding option was set by the user
+    bool ok = true;
+    const std::vector<std::pair<SumoXMLAttr, std::string> > attrOptions = {
+        {SUMO_ATTR_CORNERDETAIL, "junctions.corner-detail"},
+        {SUMO_ATTR_LINKDETAIL, "junctions.internal-link-detail"},
+        {SUMO_ATTR_LEFTHAND, "lefthand"},
+        {SUMO_ATTR_RECTANGULAR_LANE_CUT, "rectangular-lane-cut"},
+        {SUMO_ATTR_WALKINGAREAS, "walkingareas"},
+    };
+    for (const auto& item : attrOptions) {
+        if (attrs.hasAttribute(item.first) && myOptions.isWriteable(item.second) && myOptions.isDefault(item.second)) {
+            myOptions.set(item.second, attrs.get<std::string>(item.first, nullptr, ok));
+        }
+    }
+}
 
 void
 NIXMLNodesHandler::addNode(const SUMOSAXAttributes& attrs) {

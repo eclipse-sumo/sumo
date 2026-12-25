@@ -27,6 +27,11 @@
                 </xsd:restriction>
             </xsd:simpleType>
         </xsd:attribute>
+        <xsd:attribute name="junctionCornerDetail" type="xsd:int" use="optional"/>
+        <xsd:attribute name="junctionLinkDetail" type="xsd:int" use="optional"/>
+        <xsd:attribute name="lefthand" type="boolType" use="optional"/>
+        <xsd:attribute name="rectangularLaneCut" type="boolType" use="optional"/>
+        <xsd:attribute name="walkingareas" type="boolType" use="optional"/>
     </xsd:complexType>
 
     <xsd:complexType name="nodeTypeWithoutID">

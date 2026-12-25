@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02T20:25:27.419711+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <lefthand value="true"/>
+    </processing>
+
+    <junctions>
+        <junctions.corner-detail value="7"/>
+        <junctions.internal-link-detail value="3"/>
+        <rectangular-lane-cut value="true"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="true"/>
+    </pedestrian>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="7" junctionLinkDetail="3" rectangularLaneCut="true" walkingareas="true" lefthand="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-0.00,200.00,100.00" origBoundary="0.00,0.00,200.00,100.00" projParameter="!"/>
+
+    <edge id=":b_0" function="internal">
+        <lane id=":b_0_0" index="0" disallow="pedestrian" speed="5.94" length="7.34" shape="101.60,10.40 102.50,6.20 105.20,4.80"/>
+    </edge>
+    <edge id=":b_1" function="internal">
+        <lane id=":b_1_0" index="0" disallow="pedestrian" speed="13.89" length="7.20" shape="98.00,4.80 105.20,4.80"/>
+        <lane id=":b_1_1" index="1" disallow="pedestrian" speed="13.89" length="7.20" shape="98.00,1.60 105.20,1.60"/>
+    </edge>
+    <edge id=":b_w0" function="walkingarea">
+        <lane id=":b_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.52" width="3.20" shape="105.20,6.40 105.20,8.40 103.20,10.40 100.00,10.40 98.00,8.40 98.00,6.40"/>
+    </edge>
+
+    <edge id="ab" from="a" to="b" priority="-1">
+        <lane id="ab_0" index="0" allow="pedestrian" speed="13.89" length="98.00" width="2.00" shape="0.00,7.40 98.00,7.40"/>
+        <lane id="ab_1" index="1" disallow="pedestrian" speed="13.89" length="98.00" shape="0.00,4.80 98.00,4.80"/>
+        <lane id="ab_2" index="2" disallow="pedestrian" speed="13.89" length="98.00" shape="0.00,1.60 98.00,1.60"/>
+    </edge>
+    <edge id="bc" from="b" to="c" priority="-1">
+        <lane id="bc_0" index="0" allow="pedestrian" speed="13.89" length="94.80" width="2.00" shape="105.20,7.40 200.00,7.40"/>
+        <lane id="bc_1" index="1" disallow="pedestrian" speed="13.89" length="94.80" shape="105.20,4.80 200.00,4.80"/>
+        <lane id="bc_2" index="2" disallow="pedestrian" speed="13.89" length="94.80" shape="105.20,1.60 200.00,1.60"/>
+    </edge>
+    <edge id="db" from="d" to="b" priority="-1">
+        <lane id="db_0" index="0" speed="13.89" length="89.60" shape="101.60,100.00 101.60,10.40"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="-0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,8.40"/>
+    <junction id="b" type="priority" x="100.00" y="-0.00" incLanes="db_0 ab_0 ab_1 ab_2" intLanes=":b_0_0 :b_1_0 :b_1_1" shape="105.20,0.00 105.20,8.40 104.32,8.53 103.98,8.68 103.70,8.90 103.48,9.18 103.32,9.53 103.23,9.93 103.20,10.40 100.00,10.40 99.88,9.53 99.72,9.18 99.50,8.90 99.22,8.68 98.88,8.53 98.47,8.43 98.00,8.40 98.00,0.00">
+        <request index="0" response="110" foes="110" cont="0"/>
+        <request index="1" response="000" foes="001" cont="0"/>
+        <request index="2" response="000" foes="001" cont="0"/>
+    </junction>
+    <junction id="c" type="dead_end" x="200.00" y="-0.00" incLanes="bc_0 bc_1 bc_2" intLanes="" shape="200.00,8.40 200.00,0.00"/>
+    <junction id="d" type="dead_end" x="100.00" y="100.00" incLanes="" intLanes="" shape="100.00,100.00 103.20,100.00"/>
+
+    <connection from="ab" to="bc" fromLane="1" toLane="1" via=":b_1_0" dir="s" state="M"/>
+    <connection from="ab" to="bc" fromLane="2" toLane="2" via=":b_1_1" dir="s" state="M"/>
+    <connection from="db" to="bc" fromLane="0" toLane="1" via=":b_0_0" dir="l" state="m"/>
+
+    <connection from=":b_0" to="bc" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":b_1" to="bc" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":b_1" to="bc" fromLane="1" toLane="2" dir="s" state="M"/>
+
+    <connection from=":b_w0" to="bc" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="db" to=":b_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="ab" to=":b_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+</net>
