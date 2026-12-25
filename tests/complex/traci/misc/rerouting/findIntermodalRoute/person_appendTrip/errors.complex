@@ -1,12 +1,7 @@
-Traceback (most recent call last):
-  File "tests/complex/traci/misc/rerouting/findIntermodalRoute/person_appendTrip/runner.py", line 56, in <module>
-    traci.person.appendTrip("public", "B0B1", "public")
-    ^^^^^^^^^^^^^^^^^^^^^^^
-  File "tools/traci/domain.py", line 140, in __getattribute__
-    attribute = object.__getattribute__(self, name)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'PersonDomain' object has no attribute 'appendTrip'
-sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=1, proto=0, laddr=('127.0.0.1', 33642), raddr=('127.0.0.1', 45189)>
-/usr/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 3881228 is still running
-Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
-Quitting (on error).
+Error: Answered with error to command 0xce: Invalid edge 'unknown' for person: 'error'
+Error: Answered with error to command 0xce: Unknown person mode 'plane' for person 'error';
+ must be a combination of ("car", "taxi", "bicycle" or "public")
+Error: Answered with error to command 0xce: The vehicle type 'unknown' in a trip for person 'error' is not known.
+Error: Answered with error to command 0xce: Invalid arrivalPos for trip of person 'error'.
+Warning: No connection between edge 'A0B0' and edge 'railWE' found.
+Error: Answered with error to command 0xce: No connection found between edge 'A0B0' and edge 'railWE' for person 'error'.
