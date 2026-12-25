@@ -61,6 +61,9 @@ NWFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("plain-output.lanes", new Option_Bool(false));
     oc.addDescription("plain-output.lanes", "Output", TL("Write all lanes and their attributes even when they are not customized"));
 
+    oc.doRegister("plain-output.omit-defaults", new Option_Bool(false));
+    oc.addDescription("plain-output.omit-defaults", "Output", TL("Omit edge attributes which equal the value defined by the edge type"));
+
     oc.doRegister("junctions.join-output", new Option_FileName());
     oc.addDescription("junctions.join-output", "Output",
                       "Writes information about joined junctions to FILE (can be loaded as additional node-file to reproduce joins");
