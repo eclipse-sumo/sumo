@@ -1,1 +1,2 @@
 Warning: 1 total messages of type: Defining car-following parameters in a nested element is deprecated in vType '%', use attributes instead!
+Warning: 1 total messages of type: The vType '%' uses an IDM car-following model without ballistic update, consider setting option --step-method.ballistic (This warning is only issued once).

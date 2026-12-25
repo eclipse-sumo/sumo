@@ -1,1 +1,2 @@
+Warning: The vType 'DEFAULT_VEHTYPE' uses an IDM car-following model without ballistic update, consider setting option --step-method.ballistic (This warning is only issued once).
 Warning: Vehicle 'second'; collision with vehicle 'first', lane='0_0', gap=-2.86, time=21.00, stage=move.
