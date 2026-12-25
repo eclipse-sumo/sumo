@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-23T23:58:49.565534+01:00 by Eclipse SUMO netconvert v1_26_0+0787-0b61d4c978b
+<!-- generated on 2026-12-22T20:27:25.087979+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -53,8 +53,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":13184388636_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="0.30" width="3.50" shape="265.99,44.32 266.31,44.25"/>
     </edge>
     <edge id=":158710676_0" function="internal">
-        <lane id=":158710676_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="9.23" length="5.87" shape="153.37,70.07 154.84,69.26 155.66,68.40 156.23,67.29 157.00,65.71"/>
-        <lane id=":158710676_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.79" length="8.15" shape="154.78,73.28 156.83,72.15 157.96,70.96 158.76,69.41 159.82,67.23"/>
+        <lane id=":158710676_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="9.19" length="5.82" shape="153.37,70.07 154.68,69.30 155.56,68.35 156.25,67.17 157.00,65.71"/>
+        <lane id=":158710676_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="10.74" length="8.08" shape="154.78,73.28 156.60,72.20 157.82,70.88 158.78,69.25 159.82,67.23"/>
     </edge>
     <edge id=":158710676_2" function="internal">
         <lane id=":158710676_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="6.99" width="3.50" shape="154.78,73.28 162.20,70.52"/>
@@ -62,12 +62,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":158710676_2_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="6.99" width="3.50" shape="157.61,79.68 163.31,77.61"/>
     </edge>
     <edge id=":27555350_0" function="internal">
-        <lane id=":27555350_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="19.45" length="10.84" width="2.62" shape="191.28,85.97 188.24,86.19 185.95,85.76 183.65,85.52 180.61,86.33"/>
+        <lane id=":27555350_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="19.45" length="10.80" width="2.62" shape="191.28,85.97 188.34,86.19 185.86,85.84 183.43,85.64 180.61,86.33"/>
     </edge>
     <edge id=":27555350_1" function="internal">
-        <lane id=":27555350_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="11.57" width="2.62" shape="190.92,82.44 187.60,83.17 185.18,83.04 182.78,82.99 179.55,83.93"/>
-        <lane id=":27555350_1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="11.57" width="2.62" shape="189.74,79.15 186.44,80.01 184.06,80.20 181.71,80.45 178.49,81.53"/>
-        <lane id=":27555350_1_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="11.57" width="2.62" shape="188.56,75.85 177.43,79.12"/>
+        <lane id=":27555350_1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="11.56" width="2.62" shape="190.92,82.44 187.84,83.09 185.19,83.06 182.56,83.10 179.55,83.93"/>
+        <lane id=":27555350_1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="11.56" width="2.62" shape="189.74,79.15 186.69,79.93 184.07,80.22 181.48,80.56 178.49,81.53"/>
+        <lane id=":27555350_1_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.22" length="11.56" width="2.62" shape="188.56,75.85 177.43,79.12"/>
     </edge>
 
     <edge id="145586635" from="158710676" to="2165987552" priority="9" type="highway.motorway_link" spreadType="center" shape="153.42,75.79 158.98,65.41 214.71,41.65 277.42,19.38 353.99,0.00">

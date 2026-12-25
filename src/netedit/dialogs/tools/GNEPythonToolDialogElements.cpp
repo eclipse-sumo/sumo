@@ -21,7 +21,7 @@
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNENet.h>
 #include <netedit/tools/GNEPythonTool.h>
-#include <utils/foxtools/MFXLabelTooltip.h>
+#include <utils/gui/foxwidgets/MFXLabelTooltip.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEPythonToolDialogElements.h"

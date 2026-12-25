@@ -2,7 +2,7 @@
 
 Eclipse SUMO - Simulation of Urban MObility
 ===========================================
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23219601.svg)](https://doi.org/10.5281/zenodo.23219601)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760539.svg)](https://doi.org/10.5281/zenodo.24760539)
 [![Windows](https://github.com/eclipse-sumo/sumo/actions/workflows/windows.yml/badge.svg)](https://github.com/eclipse-sumo/sumo/actions/workflows/windows.yml)
 [![Linux](https://github.com/eclipse-sumo/sumo/actions/workflows/linux.yml/badge.svg)](https://github.com/eclipse-sumo/sumo/actions/workflows/linux.yml)
 [![macOS](https://github.com/eclipse-sumo/sumo/actions/workflows/macos.yml/badge.svg)](https://github.com/eclipse-sumo/sumo/actions/workflows/macos.yml)
@@ -27,8 +27,13 @@ Where to get it
 ---------------
 
 You can download SUMO via our [downloads site](https://sumo.dlr.de/docs/Downloads.html).
+Alternatively, you can install a published release from [PyPI](https://pypi.org/project/eclipse-sumo/):
 
-As the program is still under development (and is being extended continuously), we advice you to
+```
+python -m pip install eclipse-sumo
+```
+
+As the program is under continuous development, we advice you to
 use the latest sources from our GitHub repository. Using a command line client,
 execute the following command:
 
@@ -57,7 +62,19 @@ Use the latest release if you are developing, if not use the release matching yo
 If you're using Linux, you should have a look whether your distribution already contains sumo.
 There is also a [ppa for ubuntu users](https://launchpad.net/~sumo) and an
 [open build service instance](https://build.opensuse.org/project/show/science:dlr).
-If you want to build SUMO yourself, the steps for ubuntu are:
+For a minimal command-line build on Ubuntu, run the following commands:
+
+```
+cd <SUMO_DIR> # please insert the correct directory name here
+export SUMO_HOME="$PWD"
+sudo apt-get install cmake g++ make libxerces-c-dev python3
+cmake -S . -B build-minimal -DCMAKE_BUILD_TYPE=Release \
+    -DCHECK_OPTIONAL_LIBS=OFF -DENABLE_FOX=OFF \
+    -DENABLE_PYTHON_BINDINGS=OFF -DENABLE_JAVA_BINDINGS=OFF -DENABLE_CS_BINDINGS=OFF
+cmake --build build-minimal --target sumo -j"$(nproc)"
+```
+
+For a full Ubuntu build with the GUI and optional dependencies, follow these steps:
 
 ```
 cd <SUMO_DIR> # please insert the correct directory name here
@@ -73,10 +90,11 @@ For [detailed build instructions, have a look at our documentation](https://sumo
 Getting started
 ---------------
 
-To get started with SUMO, take a look at the docs/tutorial and examples directories,
-which contain some example networks with routing data and configuration files.
-There is also user documentation provided in the docs/ directory and on the
-homepage.
+To get started with SUMO, take a look at the [tutorials](https://sumo.dlr.de/docs/Tutorials/index.html).
+
+The release download contains example scenarios in docs/examples. If you build SUMO yourself, 
+run `make examples` in the build directory to get them. Many further examples can be found in the tests folder. 
+To extract them, see [test extraction](https://sumo.dlr.de/docs/Tutorials/index.html#using_examples_from_the_test_suite).
 
 Documentation
 ---------------
