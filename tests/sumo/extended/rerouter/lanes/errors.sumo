@@ -1,0 +1,7 @@
+Error: Attribute 'edges' is missing in definition of rerouter 'atEntry'.
+Error: The edge to use within rerouter 'atEntry' is not known.
+Error: Attribute 'edges' is missing in definition of rerouter 'inRadius'.
+Error: The edge to use within rerouter 'inRadius' is not known.
+Error: Attribute 'edges' is missing in definition of rerouter 'onSidewalk'.
+Error: The edge to use within rerouter 'onSidewalk' is not known.
+Quitting (on error).

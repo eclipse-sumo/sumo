@@ -1,0 +1,3 @@
+Error: Attribute 'edges' is missing in definition of rerouter 'rerouter'.
+Error: The edge to use within rerouter 'rerouter' is not known.
+Quitting (on error).

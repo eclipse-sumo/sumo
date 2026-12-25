@@ -1,0 +1,31 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- stays on the lane without rerouter -->
+    <vehicle id="otherLane" depart="0" departLane="0">
+        <route edges="WC CE"/>
+    </vehicle>
+    <!-- departs on the rerouter lane -->
+    <vehicle id="depart" depart="10" departLane="1">
+        <route edges="WC CE"/>
+    </vehicle>
+    <!-- changes to the rerouter lane -->
+    <vehicle id="change" depart="20" departLane="0">
+        <route edges="WC CE"/>
+        <stop lane="WC_1" endPos="50" duration="1"/>
+    </vehicle>
+    <!-- is on the rerouter lane within the radius -->
+    <vehicle id="inRadius" depart="30" departLane="1">
+        <route edges="EC CW"/>
+    </vehicle>
+    <!-- leaves the rerouter lane before reaching the radius -->
+    <vehicle id="leave" depart="40" departLane="1">
+        <route edges="EC CW"/>
+        <stop lane="EC_0" endPos="80" duration="1"/>
+    </vehicle>
+    <!-- persons walk on lane 0 of these edges -->
+    <person id="walkOtherLane" depart="50">
+        <walk from="WC" to="CE"/>
+    </person>
+    <person id="walkListedLane" depart="50">
+        <walk from="SC" to="CN"/>
+    </person>
+</routes>
