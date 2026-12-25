@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T21:11:21.916961+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T21:13:23.882875+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -57,79 +57,79 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="ego" speed="8.05" pos="39.60" lane="gneE3_0" posLat="0.70" speedLat="0.00"/>
     </timestep>
     <timestep time="4.00">
-        <vehicle id="ego" speed="5.16" pos="5.16" lane=":gneJ2_5_0" posLat="0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="5.16" pos="5.16" lane=":gneJ2_5_0" posLat="0.00" speedLat="-0.70"/>
     </timestep>
     <timestep time="5.00">
-        <vehicle id="ego" speed="0.66" pos="5.83" lane=":gneJ2_5_0" posLat="0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.66" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="6.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.30" speedLat="-1.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="7.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.30" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="8.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="-0.40"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="9.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="10.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="13.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="15.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="16.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="17.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="20.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="21.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="22.00">
-        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="0.00" pos="5.83" lane=":gneJ2_5_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="23.00">
-        <vehicle id="ego" speed="2.60" pos="2.50" lane=":gneJ2_6_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="2.60" pos="2.50" lane=":gneJ2_6_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="24.00">
-        <vehicle id="ego" speed="5.20" pos="7.70" lane=":gneJ2_6_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="5.20" pos="7.70" lane=":gneJ2_6_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="25.00">
-        <vehicle id="ego" speed="7.80" pos="7.24" lane="gneE4_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="7.80" pos="7.24" lane="gneE4_0" posLat="-0.70" speedLat="-0.70"/>
     </timestep>
     <timestep time="26.00">
         <vehicle id="ego" speed="6.38" pos="13.62" lane="gneE4_0" posLat="-0.70" speedLat="0.00"/>
     </timestep>
     <timestep time="27.00">
-        <vehicle id="ego" speed="6.51" pos="4.53" lane=":gneJ1_2_0" posLat="-0.70" speedLat="0.00"/>
+        <vehicle id="ego" speed="6.51" pos="4.53" lane=":gneJ1_2_0" posLat="0.00" speedLat="0.70"/>
     </timestep>
     <timestep time="28.00">
-        <vehicle id="ego" speed="6.51" pos="2.01" lane="gneE6_0" posLat="0.00" speedLat="0.70"/>
+        <vehicle id="ego" speed="6.51" pos="2.01" lane="gneE6_0" posLat="0.00" speedLat="0.00"/>
     </timestep>
     <timestep time="29.00">
         <vehicle id="ego" speed="9.11" pos="11.12" lane="gneE6_0" posLat="0.00" speedLat="0.00"/>
