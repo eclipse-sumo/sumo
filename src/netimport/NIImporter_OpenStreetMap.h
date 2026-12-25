@@ -207,6 +207,7 @@ protected:
             myExtraDisallowed(0),
             myOnewayContraPermissions(0),
             myCyclewayType(WAY_UNKNOWN), // building of extra lane depends on bikelaneWidth of loaded typemap
+            mySharedBuswayBikeType(WAY_NONE), // directions with explicit cycleway*=share_busway
             myBuswayType(WAY_NONE), // buslanes are always built when declared
             mySidewalkType(WAY_UNKNOWN), // building of extra lanes depends on sidewalkWidth of loaded typemap
             myRailDirection(WAY_UNKNOWN), // store direction(s) of railway usage
@@ -254,6 +255,8 @@ protected:
         std::string myIsOneWay;
         /// @brief Information about the kind of cycleway along this road
         WayType myCyclewayType;
+        /// @brief Directions where OSM explicitly allows bicycles to share a bus lane (share_busway)
+        WayType mySharedBuswayBikeType;
         /// @brief Information about the kind of busway along this road
         WayType myBuswayType;
         /// @brief Information about the kind of sidwalk along this road
@@ -493,6 +496,8 @@ protected:
     /// @param e The NBEdge that the new information will be written to.
     /// @param nie Ths Edge that the information comes from.
     void applyLaneUse(NBEdge* e, NIImporter_OpenStreetMap::Edge* nie, const bool forward);
+    void applyBusLaneBicycleAccess(NBEdge* nbe, const Edge* e, const bool forward,
+                                   const SVCPermissions streetPermissions, const bool isContraflowBusway) const;
 
     static void mergeTurnSigns(std::vector<int>& signs, std::vector<int> signs2);
     void applyTurnSigns(NBEdge* e, const std::vector<int>& turnSigns);
@@ -688,6 +693,8 @@ protected:
         std::vector<StagedLaneUse> myUnsuffixedLaneUse;
         int myUnsuffixedBusLanesCount = 0;
         SVCPermissions myUnsuffixedBusLanesClasses = 0;
+        bool myUnsuffixedSharedBusway = false;
+        bool myUnsuffixedOppositeSharedBusway = false;
         double myMaxSpeedExplicit = MAXSPEED_UNGIVEN;
         double myMaxSpeedForward = MAXSPEED_UNGIVEN;
         std::string myMaxSpeedFallbackKey;
