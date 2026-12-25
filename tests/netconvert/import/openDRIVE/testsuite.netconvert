@@ -4,6 +4,9 @@ connections
 # restrict lane section to bus
 access
 
+# no connections between lanes without a common vehicle class
+forbidden_connections
+
 # own examples (roundtrip)
 simple1
 simple1_remove

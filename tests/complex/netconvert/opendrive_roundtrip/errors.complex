@@ -2,5 +2,11 @@ Warning: Minor green from edge '7216737#3' to edge '24214694' exceeds 19.44m/s. 
 Warning: Minor green from edge '-24214693#0' to edge '-7727483#3' exceeds 19.44m/s. Maybe a left-turn lane is missing.
 Warning: Minor green from edge '7727483#1' to edge '-7216737#3' exceeds 19.44m/s. Maybe a left-turn lane is missing.
 Warning: Minor green from edge '-24214694' to edge '24214693#0' exceeds 19.44m/s. Maybe a left-turn lane is missing.
+Warning: Ignoring forbidden connection from lane '-754_0' to lane '-920_0'.
+Warning: Ignoring forbidden connection from lane '-758_0' to lane '-930_0'.
+Warning: Ignoring forbidden connection from lane '-758_0' to lane '-823_0'.
+Warning: Ignoring forbidden connection from lane '-760_0' to lane '-821_0'.
+Warning: Ignoring forbidden connection from lane '-760_0' to lane '-928_0'.
 Warning: Found sharp turn with radius 2.26 at the end of edge '-823'.
 Warning: Found sharp turn with radius 2.26 at the start of edge '-929'.
+Warning: 56 total messages of type: Ignoring forbidden connection from lane '%' to lane '%'.
