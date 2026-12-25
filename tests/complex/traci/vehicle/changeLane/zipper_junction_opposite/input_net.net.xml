@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T07:39:14.526618+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <opposites.guess value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,60.00" convBoundary="0.00,0.00,400.00,60.00" origBoundary="0.00,-60.00,400.00,0.00" projParameter="!"/>
+
+    <edge id=":z_0" function="internal">
+        <lane id=":z_0_0" index="0" speed="13.89" length="19.14" shape="193.80,64.80 174.67,64.80"/>
+        <lane id=":z_0_1" index="1" speed="13.89" length="19.14" shape="193.80,61.60 174.67,61.60">
+            <neigh lane=":z_4_1"/>
+        </lane>
+    </edge>
+    <edge id=":z_2" function="internal">
+        <lane id=":z_2_0" index="0" speed="13.89" length="19.10" shape="175.30,50.92 180.28,52.55 184.42,53.92 188.62,54.85 193.80,55.20"/>
+    </edge>
+    <edge id=":z_3" function="internal">
+        <lane id=":z_3_0" index="0" speed="5.97" length="14.72" shape="175.30,50.92 178.40,53.31 179.25,56.90 177.96,60.17 174.67,61.60"/>
+    </edge>
+    <edge id=":z_4" function="internal">
+        <lane id=":z_4_0" index="0" speed="13.89" length="19.14" shape="174.67,55.20 193.80,55.20"/>
+        <lane id=":z_4_1" index="1" speed="13.89" length="19.14" shape="174.67,58.40 193.80,58.40">
+            <neigh lane=":z_0_1"/>
+        </lane>
+    </edge>
+
+    <edge id="ab" from="a" to="z" priority="2">
+        <lane id="ab_0" index="0" speed="13.89" length="174.67" shape="0.00,55.20 174.67,55.20"/>
+        <lane id="ab_1" index="1" speed="13.89" length="174.67" shape="0.00,58.40 174.67,58.40">
+            <neigh lane="za_1"/>
+        </lane>
+    </edge>
+    <edge id="bz" from="b" to="z" priority="2">
+        <lane id="bz_0" index="0" speed="13.89" length="206.20" shape="400.00,64.80 193.80,64.80"/>
+        <lane id="bz_1" index="1" speed="13.89" length="206.20" shape="400.00,61.60 193.80,61.60">
+            <neigh lane="zb_1"/>
+        </lane>
+    </edge>
+    <edge id="cz" from="c" to="z" priority="-1">
+        <lane id="cz_0" index="0" speed="13.89" length="182.53" shape="0.46,-1.53 175.30,50.92"/>
+    </edge>
+    <edge id="za" from="z" to="a" priority="2">
+        <lane id="za_0" index="0" speed="13.89" length="174.67" shape="174.67,64.80 0.00,64.80"/>
+        <lane id="za_1" index="1" speed="13.89" length="174.67" shape="174.67,61.60 0.00,61.60">
+            <neigh lane="ab_1"/>
+        </lane>
+    </edge>
+    <edge id="zb" from="z" to="b" priority="2">
+        <lane id="zb_0" index="0" speed="13.89" length="206.20" shape="193.80,55.20 400.00,55.20"/>
+        <lane id="zb_1" index="1" speed="13.89" length="206.20" shape="193.80,58.40 400.00,58.40">
+            <neigh lane="bz_1"/>
+        </lane>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="60.00" incLanes="za_0 za_1" intLanes="" shape="0.00,60.00 0.00,66.40 0.00,60.00"/>
+    <junction id="b" type="dead_end" x="400.00" y="60.00" incLanes="zb_0 zb_1" intLanes="" shape="400.00,60.00 400.00,53.60 400.00,60.00"/>
+    <junction id="c" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.92,-3.07"/>
+    <junction id="z" type="zipper" x="200.00" y="60.00" incLanes="bz_0 bz_1 cz_0 ab_0 ab_1" intLanes=":z_0_0 :z_0_1 :z_2_0 :z_3_0 :z_4_0 :z_4_1" shape="193.80,66.40 193.80,53.60 189.86,53.47 186.98,53.10 184.63,52.49 182.32,51.66 179.53,50.62 175.75,49.39 174.84,52.45 174.67,53.60 174.67,66.40">
+        <request index="0" response="000000" foes="000000" cont="0"/>
+        <request index="1" response="001000" foes="001000" cont="0"/>
+        <request index="2" response="010000" foes="010000" cont="0"/>
+        <request index="3" response="110010" foes="110010" cont="0"/>
+        <request index="4" response="001100" foes="001100" cont="0"/>
+        <request index="5" response="001000" foes="001000" cont="0"/>
+    </junction>
+
+    <connection from="ab" to="zb" fromLane="0" toLane="0" via=":z_4_0" dir="s" state="Z"/>
+    <connection from="ab" to="zb" fromLane="1" toLane="1" via=":z_4_1" dir="s" state="m"/>
+    <connection from="bz" to="za" fromLane="0" toLane="0" via=":z_0_0" dir="s" state="M"/>
+    <connection from="bz" to="za" fromLane="1" toLane="1" via=":z_0_1" dir="s" state="Z"/>
+    <connection from="cz" to="zb" fromLane="0" toLane="0" via=":z_2_0" dir="s" state="Z"/>
+    <connection from="cz" to="za" fromLane="0" toLane="1" via=":z_3_0" dir="l" state="Z"/>
+
+    <connection from=":z_0" to="za" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":z_0" to="za" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":z_2" to="zb" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":z_3" to="za" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":z_4" to="zb" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":z_4" to="zb" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>

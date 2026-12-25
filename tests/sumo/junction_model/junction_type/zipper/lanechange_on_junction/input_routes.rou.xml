@@ -1,0 +1,7 @@
+<routes>
+    <!-- departs just before the junction and wants to keep right while on the internal lane -->
+    <vType id="keepRight" sigma="0" lcKeepRight="100"/>
+    <vehicle id="v0" type="keepRight" depart="0" departLane="1" departPos="-8" departSpeed="6">
+        <route edges="E2 E1"/>
+    </vehicle>
+</routes>

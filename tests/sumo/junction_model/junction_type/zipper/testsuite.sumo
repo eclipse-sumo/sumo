@@ -48,3 +48,6 @@ highspeed2
 
 # see #17624 (only a single edge and the speed difference comes from starting conditions instead of turning speed limit)
 highspeed_laneDrop
+
+# no lane changing on the internal lanes of a zipper junction (#6929)
+lanechange_on_junction
