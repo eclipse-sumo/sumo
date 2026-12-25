@@ -1,0 +1,45 @@
+--lanechange.duration 3
+ Retrying in 1 seconds
+step=0 shadowLane=SC_1 follower: lane=SC_1 pos=6.32 speed=1.32
+step=1 shadowLane=SC_1 follower: lane=SC_1 pos=9.52 speed=3.20
+step=2 shadowLane=SC_1 follower: lane=SC_1 pos=14.74 speed=5.22
+step=3 shadowLane=SC_1 follower: lane=SC_1 pos=21.64 speed=6.90
+step=4 shadowLane=SC_1 follower: lane=SC_1 pos=30.83 speed=9.19
+step=5 shadowLane=SC_1 follower: lane=SC_1 pos=42.12 speed=11.29
+step=6 shadowLane=SC_1 follower: lane=SC_1 pos=49.44 speed=7.32
+step=7 shadowLane=SC_1 follower: lane=SC_1 pos=52.27 speed=2.82
+step=8 shadowLane=SC_1 follower: lane=SC_1 pos=52.46 speed=0.20
+step=9 shadowLane=SC_1 follower: lane=SC_1 pos=52.49 speed=0.03
+step=10 shadowLane=SC_1 follower: lane=SC_1 pos=52.50 speed=0.00
+step=11 shadowLane=SC_1 follower: lane=SC_1 pos=52.50 speed=0.00
+step=12 shadowLane=SC_1 follower: lane=SC_1 pos=52.50 speed=0.00
+step=13 shadowLane= follower: lane=SC_1 pos=52.50 speed=0.00
+step=14 shadowLane= follower: lane=SC_1 pos=53.97 speed=1.47
+step=15 shadowLane= follower: lane=SC_1 pos=57.16 speed=3.19
+step=16 shadowLane= follower: lane=SC_1 pos=62.01 speed=4.86
+step=17 shadowLane= follower: lane=SC_1 pos=68.42 speed=6.41
+--lateral-resolution 0.8
+ Retrying in 1 seconds
+step=0 shadowLane=SC_1 follower: lane=SC_1 pos=6.32 speed=1.32
+step=1 shadowLane=SC_1 follower: lane=SC_1 pos=9.52 speed=3.20
+step=2 shadowLane=SC_1 follower: lane=SC_1 pos=14.74 speed=5.22
+step=3 shadowLane=SC_1 follower: lane=SC_1 pos=21.64 speed=6.90
+step=4 shadowLane=SC_1 follower: lane=SC_1 pos=30.83 speed=9.19
+step=5 shadowLane=SC_1 follower: lane=SC_1 pos=42.12 speed=11.29
+step=6 shadowLane=SC_1 follower: lane=SC_1 pos=49.44 speed=7.32
+step=7 shadowLane=SC_1 follower: lane=SC_1 pos=52.27 speed=2.82
+step=8 shadowLane=SC_1 follower: lane=SC_1 pos=52.46 speed=0.20
+step=9 shadowLane=SC_1 follower: lane=SC_1 pos=52.49 speed=0.03
+step=10 shadowLane=SC_1 follower: lane=SC_1 pos=52.50 speed=0.00
+step=11 shadowLane=SC_1 follower: lane=SC_1 pos=52.50 speed=0.00
+step=12 shadowLane=SC_1 follower: lane=SC_1 pos=52.50 speed=0.00
+step=13 shadowLane= follower: lane=SC_1 pos=52.50 speed=0.00
+step=14 shadowLane= follower: lane=SC_1 pos=53.97 speed=1.47
+step=15 shadowLane= follower: lane=SC_1 pos=57.16 speed=3.19
+step=16 shadowLane= follower: lane=SC_1 pos=62.01 speed=4.86
+step=17 shadowLane= follower: lane=SC_1 pos=68.42 speed=6.41
+lane change
+ Retrying in 1 seconds
+step=0 lane=SC_1 posLat=1.55 shadowLane=
+step=1 lane=SC_1 posLat=1.55 shadowLane=
+step=2 lane=SC_1 posLat=1.55 shadowLane=
