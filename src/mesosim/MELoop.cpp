@@ -156,7 +156,8 @@ MELoop::changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSeg
         const SUMOTime ttt = veh->getVehicleType().getParameter().getTimeToTeleport(MSGlobals::gTimeToGridlock);
         if (ttt > 0) {
             // if teleporting is enabled, make sure we look at the vehicle when the gridlock-time is up
-            const SUMOTime recheck = MSGlobals::gTimeToTeleportDisconnected >= 0 ? MIN2(ttt, MSGlobals::gTimeToTeleportDisconnected) : ttt;
+            const SUMOTime tttd = veh->getVehicleType().getParameter().getTimeToTeleportDisconnected(MSGlobals::gTimeToTeleportDisconnected);
+            const SUMOTime recheck = tttd >= 0 ? MIN2(ttt, tttd) : ttt;
             return MAX2(MIN2(leaveTime + myLinkRecheckInterval, MIN2(veh->getBlockTime(), leaveTime) + recheck + 1), leaveTime + 1);
         }
         return leaveTime + myLinkRecheckInterval;
@@ -225,9 +226,10 @@ MELoop::checkCar(MEVehicle* veh) {
     }
     const SUMOTime ttt = veh->getVehicleType().getParameter().getTimeToTeleport(MSGlobals::gTimeToGridlock);
     const bool r1 = ttt > 0 && veh->getWaitingTime() > ttt;
-    const bool r3 = MSGlobals::gTimeToTeleportDisconnected >= 0 && veh->getWaitingTime() > MSGlobals::gTimeToTeleportDisconnected;
+    const SUMOTime tttd = veh->getVehicleType().getParameter().getTimeToTeleportDisconnected(MSGlobals::gTimeToTeleportDisconnected);
+    const bool r3 = tttd >= 0 && veh->getWaitingTime() > tttd;
     if (!veh->isStopped() && (r1 || r3)) {
-        const bool disconnected = (MSGlobals::gTimeToTeleportDisconnected >= 0
+        const bool disconnected = (tttd >= 0
                                    && veh->succEdge(1) != nullptr
                                    && veh->getEdge()->allowedLanes(*veh->succEdge(1), veh->getVClass()) == nullptr);
         if ((r1 && !disconnected) || (r3 && disconnected)) {
@@ -249,8 +251,8 @@ MELoop::checkCar(MEVehicle* veh) {
                 newEventTime = MIN2(newEventTime, recheck);
             }
         }
-        if (MSGlobals::gTimeToTeleportDisconnected >= 0) {
-            const SUMOTime recheck = veh->getBlockTime() + 1 + MSGlobals::gTimeToTeleportDisconnected;
+        if (tttd >= 0) {
+            const SUMOTime recheck = veh->getBlockTime() + 1 + tttd;
             if (recheck > leaveTime && veh->getEdge()->allowedLanes(*veh->succEdge(1), veh->getVClass()) == nullptr) {
                 newEventTime = MIN2(newEventTime, recheck);
             }

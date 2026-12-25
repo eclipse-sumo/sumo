@@ -81,6 +81,7 @@ const long long int VTYPEPARS_SEATING_WIDTH_SET = (long long int)1 << 35;
 const long long int VTYPEPARS_SPEEDFACTOR_PREMATURE_SET = (long long int)1 << 36;
 const long long int VTYPEPARS_PARKING_BADGES_SET = (long long int)1 << 37;
 const long long int VTYPEPARS_BOARDING_FACTOR_SET = (long long int)1 << 38;
+const long long int VTYPEPARS_TTT_DISCONNECTED_SET = (long long int)1 << 39;
 
 
 const int VTYPEPARS_DEFAULT_EMERGENCYDECEL_DEFAULT = -1;
@@ -409,6 +410,9 @@ public:
     /// @brief the custom time-to-teleport.bidi for this type
     SUMOTime timeToTeleportBidi;
 
+    /// @brief the custom time-to-teleport.disconnected for this type
+    SUMOTime timeToTeleportDisconnected;
+
     /// @brief the possible speed reduction when a train is ahead of schedule
     double speedFactorPremature;
 
@@ -539,6 +543,9 @@ public:
 
     /// @brief return time-to-teleport.bidi (either custom or default)
     SUMOTime getTimeToTeleportBidi(SUMOTime defaultValue) const;
+
+    /// @brief return time-to-teleport.disconnected (either custom or default)
+    SUMOTime getTimeToTeleportDisconnected(SUMOTime defaultValue) const;
 
     /** @brief Returns the default maximum acceleration profile for the given vehicle class
      * This needs to be a function because the actual profile is stored in the car following model
