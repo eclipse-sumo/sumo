@@ -254,7 +254,7 @@ This set of API calls can be used to simplify writing custom dispatch algorithms
 
 ## getTaxiReservations
 
-Returns a list of of Reservation objects that have the following attributes
+Returns a list of Reservation objects that have the following attributes
 
 - id
 - persons
