@@ -3195,7 +3195,8 @@ MSLCM_SL2015::mustOvertakeStopped(bool checkCurrent, const MSLane& neighLane, co
                         }
                     }
                 }
-                if (minDistToStopped > overtakeDist && hasCloseUnstoppedNeigh) {
+                // positions and continuations refer to the forward direction and do not fit a lane on the opposite side
+                if (minDistToStopped > overtakeDist && hasCloseUnstoppedNeigh && !isOpposite()) {
                     const std::pair<const MSVehicle*, double> hiddenStopped = findStoppedAhead(targetLane, posOnLane, overtakeDist);
                     if (hiddenStopped.first != nullptr) {
                         minDistToStopped = MIN2(minDistToStopped, hiddenStopped.second);
@@ -3262,8 +3263,8 @@ MSLCM_SL2015::findStoppedAhead(const MSLane* lane, double posOnLane, double maxD
     const std::vector<MSLane*>& conts = myVehicle.getBestLanesContinuation(lane);
     double seen = -posOnLane;
     const MSLane* curLane = lane;
-    int contIdx = 1;
-    while (curLane != nullptr) {
+    int view = 1;
+    while (true) {
         for (MSLane::AnyVehicleIterator it = curLane->anyVehiclesBegin(); it != curLane->anyVehiclesEnd(); ++it) {
             const MSVehicle* v = *it;
             if (v == nullptr || v == &myVehicle) {
@@ -3275,8 +3276,9 @@ MSLCM_SL2015::findStoppedAhead(const MSLane* lane, double posOnLane, double maxD
             }
             if (v->isStopped() && gap >= minBackGap && gap < bestGap) {
                 if (v->getLane() != curLane) {
-                    const double clearRight = v->getRightSideOnLane(curLane);
-                    const double clearLeft = curLane->getWidth() - v->getLeftSideOnLane(curLane);
+                    const double latOffset = v->getLatOffset(curLane);
+                    const double clearRight = v->getRightSideOnLane(curLane) + latOffset;
+                    const double clearLeft = curLane->getWidth() - v->getLeftSideOnLane(curLane) - latOffset;
                     if (MAX2(clearRight, clearLeft) > getWidth()) {
                         continue;
                     }
@@ -3287,10 +3289,17 @@ MSLCM_SL2015::findStoppedAhead(const MSLane* lane, double posOnLane, double maxD
             }
         }
         seen += curLane->getLength();
-        if (bestVeh != nullptr || seen > maxDist || contIdx >= (int)conts.size()) {
+        if (bestVeh != nullptr || seen - minGap > maxDist) {
             break;
         }
-        curLane = conts[contIdx++];
+        std::vector<MSLink*>::const_iterator link = MSLane::succLinkSec(myVehicle, view, *curLane, conts);
+        if (curLane->isLinkEnd(link)) {
+            break;
+        }
+        curLane = (*link)->getViaLaneOrLane();
+        if (!curLane->isInternal()) {
+            view++;
+        }
     }
     return std::make_pair(bestVeh, bestGap);
 }
