@@ -33,6 +33,9 @@ elevation_flatten
 # roadMark with type information
 roadMark
 
+# lane changing permissions from road marks and laneChange attributes
+roadMark_lane_change
+
 # import paramPoly3 with specified pRange attribute
 pRange
 
