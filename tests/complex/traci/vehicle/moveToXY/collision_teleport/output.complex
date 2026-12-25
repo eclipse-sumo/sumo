@@ -1,7 +1,9 @@
  Retrying in 1 seconds
+time 2.0 colliding ['collider', 'victim'] teleporting ()
 time 13.0 colliding ['collider', 'victim'] teleporting ('collider',)
-stats.safety.collisions 1
+stats.safety.collisions 2
 stats.teleports.total 1
-time 3.0 colliding ['follower', 'leader'] teleporting ('follower',)
-stats.safety.collisions 1
+time 2.0 colliding ['follower', 'remote'] teleporting ()
+time 3.0 colliding ['follower', 'leader', 'leader', 'remote'] teleporting ('follower',)
+stats.safety.collisions 3
 stats.teleports.total 1
