@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "tests/complex/traci/junction/getApproaching/runner.py", line 45, in <module>
+    printApproaching(traci.junction.getApproaching("E0_0", "E1_0"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/traci/domain.py", line 140, in __getattribute__
+    attribute = object.__getattribute__(self, name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'JunctionDomain' object has no attribute 'getApproaching'
+Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
+Quitting (on error).
