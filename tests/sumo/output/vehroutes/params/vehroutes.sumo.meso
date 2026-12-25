@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="net.net.xml"/>
@@ -24,13 +24,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
 
     <report>
         <xml-validation value="never"/>
-        <xml-validation.routes value="never"/>
         <duration-log.disable value="true"/>
         <no-step-log value="true"/>
     </report>
@@ -40,7 +40,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <meso-junction-control value="true"/>
     </mesoscopic>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
@@ -49,12 +49,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="tripKey" value="tripValue"/>
     </vehicle>
 
-    <vehicle id="1.0" depart="10.00" departSpeed="10.00" speedFactor="1.0000" arrival="128.00">
+    <vehicle id="1.0" depart="10.00" departSpeed="10.00" speedFactor="1.0000" arrival="129.00">
         <route edges="2/1to1/1 1/1to0/1"/>
         <param key="flowKey" value="flowValue"/>
     </vehicle>
 
-    <vehicle id="1.1" depart="15.00" departSpeed="10.00" speedFactor="1.0000" arrival="130.00">
+    <vehicle id="1.1" depart="15.00" departSpeed="10.00" speedFactor="1.0000" arrival="131.00">
         <route edges="2/1to1/1 1/1to0/1"/>
         <param key="flowKey" value="flowValue"/>
     </vehicle>

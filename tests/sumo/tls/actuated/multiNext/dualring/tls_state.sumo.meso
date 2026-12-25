@@ -59,10 +59,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="4.00"  state="rrrrryrrrrry" name="1+5-4+8"/>
         <phase duration="5.00"  state="GGrrrrGGrrrr" name="4+8"/>
         <phase duration="4.00"  state="yyrrrryyrrrr" name="4+8-2+5"/>
-        <phase duration="43.00" state="rrrrrrrrrGGG" name="2+5"/>
+        <phase duration="47.00" state="rrrrrrrrrGGG" name="2+5"/>
         <phase duration="4.00"  state="rrrrrrrrryyG" name="2+5-1+5"/>
         <phase duration="5.00"  state="rrrrrGrrrrrG" name="1+5"/>
         <phase duration="4.00"  state="rrrrryrrrrry" name="1+5-4+8"/>
-        <phase duration="2.00"  state="GGrrrrGGrrrr" name="4+8"/>
+        <phase duration="1.00"  state="GGrrrrGGrrrr" name="4+8"/>
     </tlLogic>
 </additional>

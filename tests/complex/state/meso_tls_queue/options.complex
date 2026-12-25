@@ -1,0 +1,12 @@
+--mesosim --meso-junction-control --meso-edgelength 500 --step-length 0.1
+--no-step-log --no-duration-log --no-warnings --time-to-teleport -1 -e 95
+-n net.net.xml -a input_additional.add.xml --vehroute-output.exit-times
+-r input_routes.rou.xml --vehroute-output vehroutes.xml
+--save-state.times 37.5 --save-state.files state.xml
+:
+--mesosim --meso-junction-control --meso-edgelength 500 --step-length 0.1
+--no-step-log --no-duration-log --no-warnings --time-to-teleport -1 -e 95
+-n net.net.xml -a input_additional.add.xml --vehroute-output.exit-times
+--load-state state.xml --begin 37.5 --vehroute-output vehroutes2.xml
+--compare vehroutes
+tests/complex/state/runner.py
