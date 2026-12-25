@@ -328,13 +328,11 @@ NIXMLTrafficLightsHandler::retrieveEdge(
 int
 NIXMLTrafficLightsHandler::retrieveLaneIndex(
     const SUMOSAXAttributes& attrs, SumoXMLAttr attr, NBEdge* edge, bool& ok, bool isDelete) {
-    int laneIndex = attrs.get<int>(attr, nullptr, ok);
-    if (myTranslateLaneIndices) {
-        laneIndex = edge->getLaneIndexFromPlainXML(laneIndex);
-    }
+    const int loadedIndex = attrs.get<int>(attr, nullptr, ok);
+    const int laneIndex = myTranslateLaneIndices ? edge->getLaneIndexFromPlainXML(loadedIndex) : loadedIndex;
     if (edge->getNumLanes() <= laneIndex) {
         if (!isDelete) {
-            WRITE_ERRORF(TL("Invalid lane index '%' for edge '%'."), toString(laneIndex), edge->getID());
+            WRITE_ERRORF(TL("Invalid lane index '%' for edge '%'."), toString(loadedIndex), edge->getID());
         }
         ok = false;
     }
