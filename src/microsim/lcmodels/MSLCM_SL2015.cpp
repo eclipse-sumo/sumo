@@ -3016,14 +3016,14 @@ MSLCM_SL2015::checkStrategicChange(int ret,
             if (canOvertakeRight(nv, cld.second, myVehicle.getLane()->getVehicleMaxSpeed(&myVehicle) - neighLane.getVehicleMaxSpeed(nv), HELP_OVERTAKE, vSafe, deltaV)) {
                 addLCSpeedAdvice(vSafe, LCA_MLEFT);
                 if (vSafe < myVehicle.getSpeed()) {
-                    mySpeedGainProbabilityRight += myVehicle.getActionStepLengthSecs() * myChangeProbThresholdLeft / 3;
+                    mySpeedGainProbabilityLeft += myVehicle.getActionStepLengthSecs() * myChangeProbThresholdLeft / 3;
                 }
 #ifdef DEBUG_STRATEGIC_CHANGE
                 if (gDebugFlag2) {
                     std::cout << SIMTIME
                               << " avoid overtaking on the right nv=" << nv->getID()
                               << " nvSpeed=" << nv->getSpeed()
-                              << " mySpeedGainProbabilityR=" << mySpeedGainProbabilityRight
+                              << " mySpeedGainProbabilityL=" << mySpeedGainProbabilityLeft
                               << " plannedSpeed=" << myVehicle.getSpeed() + ACCEL2SPEED(myLCAccelerationAdvices.back().first)
                               << "\n";
                 }
