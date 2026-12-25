@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T18:01:46.390680+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T18:02:00.464533+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -63,7 +63,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="WG" to="CS" fromLane="1" toLane="1"/>
     <connection from="WG" to="CE" fromLane="1" toLane="1"/>
 
-    <crossing node="C" edges="CS SC" priority="0" width="4.00" outlineShape="196.70,92.80 203.30,92.80 207.20,96.80 207.20,94.80 205.20,92.80 203.20,92.80 207.20,96.80 192.80,96.80 194.02,96.69 195.02,96.36 195.80,95.80 196.36,95.02 196.69,94.02"/>
-    <crossing node="C" edges="CG WG" priority="0" width="4.00" outlineShape="192.80,103.30 192.80,96.70 194.02,96.69 195.02,96.36 195.80,95.80 196.36,95.02 196.47,94.69 196.80,96.80 196.80,103.20"/>
-    <walkingArea node="C" edges="GC" shape="197.00,97.00 192.00,97.00 192.00,92.00 197.00,92.00" width="4.00"/>
+    <crossing node="C" edges="CS SC" priority="0" width="4.00" outlineShape="197.00,92.80 203.30,92.80 207.20,96.80 207.20,94.80 205.20,92.80 203.20,92.80 207.20,96.80 197.00,96.80 197.00,92.80 197.00,96.80"/>
+    <crossing node="C" edges="CG WG" priority="0" width="4.00" outlineShape="192.80,103.30 192.80,97.00 196.80,97.00 192.80,97.00 196.80,97.00 196.80,103.20"/>
+    <walkingArea node="C" edges="WG" shape="197.00,97.00 192.00,97.00 192.00,92.00 197.00,92.00" width="4.00">
+        <param key="name" value="merged"/>
+    </walkingArea>
 </connections>
