@@ -82,6 +82,12 @@ public:
 
     static bool isBidiFollower(const MSVehicle* ego, const MSVehicle* follower);
 
+    /** @brief return whether foe drives on a bidi edge against the direction of ego
+     * For a leader, the route of ego is searched from its current edge.
+     * For a follower, all edges upstream of the current edge are searched because ego may have entered from another edge.
+     * The first edge that foe occupies in either direction decides because both directions may be connected. */
+    static bool isOncoming(const MSVehicle& ego, const MSVehicle* foe, bool downstream);
+
     /// @brief whether the neighboring vehicle nv is unwilling to yield to help ego merge
     static bool unwillingToHelp(const MSVehicle& ego, double plannedSpeed, const MSVehicle& nv);
 };
