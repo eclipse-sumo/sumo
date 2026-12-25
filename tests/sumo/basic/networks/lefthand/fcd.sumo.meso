@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-10-10T00:41:06.526769+01:00 by Eclipse SUMO sumo v1_24_0+1332-56495c6bf50
+<!-- generated on 2026-11-30T14:58:05.749129+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -24,9 +24,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -48,59 +53,59 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="1.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="1.30" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="1.30" edge="WC" slope="0.00"/>
+        <person id="p0" x="1.39" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="1.39" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="2.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="2.60" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="2.60" edge="WC" slope="0.00"/>
+        <person id="p0" x="2.78" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="2.78" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="3.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="3.90" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="3.90" edge="WC" slope="0.00"/>
+        <person id="p0" x="4.17" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="4.17" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="4.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="5.19" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.19" edge="WC" slope="0.00"/>
+        <person id="p0" x="5.56" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="5.56" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="5.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="6.49" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="6.49" edge="WC" slope="0.00"/>
+        <person id="p0" x="6.94" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="6.94" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="6.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="7.79" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="7.79" edge="WC" slope="0.00"/>
+        <person id="p0" x="8.33" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="8.33" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="7.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="9.09" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="9.09" edge="WC" slope="0.00"/>
+        <person id="p0" x="9.72" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="9.72" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="8.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="10.39" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="10.39" edge="WC" slope="0.00"/>
+        <person id="p0" x="11.11" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="11.11" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="9.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="11.69" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="11.69" edge="WC" slope="0.00"/>
+        <person id="p0" x="12.50" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="12.50" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="10.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="12.99" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="12.99" edge="WC" slope="0.00"/>
+        <person id="p0" x="13.89" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="13.89" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="11.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="14.29" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="14.29" edge="WC" slope="0.00"/>
+        <person id="p0" x="15.28" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="15.28" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="12.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="15.58" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="15.58" edge="WC" slope="0.00"/>
+        <person id="p0" x="16.67" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="16.67" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="13.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="16.88" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="16.88" edge="WC" slope="0.00"/>
+        <person id="p0" x="18.06" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="18.06" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="14.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="0.00" edge="WC" slope="0.00"/>
-        <person id="p0" x="18.18" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="18.18" edge="WC" slope="0.00"/>
+        <person id="p0" x="19.44" y="107.95" angle="90.00" type="DEFAULT_PEDTYPE" speed="1.39" pos="19.44" edge="WC" slope="0.00"/>
     </timestep>
     <timestep time="15.00">
         <vehicle id="v0" x="0.00" y="104.95" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.89" pos="0.00" edge="WC" slope="0.00"/>

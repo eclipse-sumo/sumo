@@ -48,3 +48,6 @@ trip_walk_ride_walk_saveFirst
 
 # test a persontrip that resolves to walking, riding and walking. saved during the final walking stage.
 trip_walk_ride_walk_saveLast
+
+# preserve a fractional walking duration and position after reloading
+walk_nonInteracting_fractional

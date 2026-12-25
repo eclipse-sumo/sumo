@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T14:55:15.504159+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd.xml"/>
+        <save-state.times value="0.50"/>
+        <save-state.files value="state.xml"/>
+        <save-state.transportables value="true"/>
+    </output>
+
+    <time>
+        <end value="1.75"/>
+        <step-length value="0.25"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.begin value="0.50"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="micro" version="v1.28.0-0000000000" time="0.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <delay number="0" begin="0" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
+    <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
+    <transportables type="person" state="1 1 0 0 0 0 0 0 0">
+        <person id="walker" type="DEFAULT_PEDTYPE" depart="0.00" departPos="10.00" speedFactor="1.0600" state="8 1 0 0 0 -1 0 1280 1030 1280 10 11.029999999999999">
+            <walk edges="2/1to1/1" arrivalPos="11.03" speed="1.00" started="0.00" ended="-1"/>
+        </person>
+    </transportables>
+    <tlLogic id="0/0" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="0/1" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="0/2" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="1/0" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="1/1" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="1/2" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="2/0" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="2/1" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="2/2" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="3/0" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="3/1" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="3/2" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="4/0" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="4/1" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+    <tlLogic id="4/2" programID="0" phase="0" duration="500" until="31000" cycleTime="500" active="1"/>
+</snapshot>
