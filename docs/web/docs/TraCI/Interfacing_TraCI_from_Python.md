@@ -480,6 +480,24 @@ except traci.TraCIException:
     pass # or do something smarter
 ```
 
+The environment variable `TRACI_PRINT_ERROR` selects who prints a message for such an error.
+It does not change which exceptions are raised.
+
+| value     | sumo / sumo-gui | traci and libtraci client | libsumo |
+|-----------|-----------------|---------------------------|---------|
+| not set   | prints          | traci prints only errors within subscription results, libtraci is silent | silent |
+| `server`  | prints          | silent | silent |
+| `client`  | silent          | prints | silent |
+| `libsumo` | silent          | silent | prints |
+| `all`     | prints          | prints | prints |
+| `none`    | silent          | silent | silent |
+
+The variable needs to be set in the environment of the process which should behave accordingly.
+A simulation started with `traci.start` inherits it from the script.
+The client libraries print from their language bindings, C++ programs get no message.
+sumo-gui shows its messages in the message window.
+Messages which sumo does not print are also missing in the files given by **--log** and **--error-log**.
+
 ## Further Resources
 
 - The module [Simpla](../Simpla.md) provides a library for
