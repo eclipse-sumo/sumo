@@ -232,7 +232,7 @@ NIXMLTrafficLightsHandler::addTlConnection(const SUMOSAXAttributes& attrs) {
                      NBEdge::connections_finder(fromLane, to, toLane));
     if (con_it == connections.end()) {
         WRITE_ERROR("Connection from=" + from->getID() + " to=" + to->getID() +
-                    " fromLane=" + toString(fromLane) + " toLane=" + toString(toLane) + " not found");
+                    " fromLane=" + attrs.getString(SUMO_ATTR_FROM_LANE) + " toLane=" + attrs.getString(SUMO_ATTR_TO_LANE) + " not found");
         return;
     }
     NBEdge::Connection c = *con_it;
