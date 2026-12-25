@@ -86,6 +86,8 @@ The meanings of the written values are given in the following table.
 | containerNumber | \#                   | number of containers in the vehicle (not in [MESO](../../Simulation/Meso.md))                                                             |
 | stage           | string               | description of the current [stage](../../Specification/Persons.md#simulation_input) (only for persons and containers)          |
 
+When a person using the nonInteracting pedestrian model completes their plan with a walk, the dump records their final walking position at the arrival step. A person who continues to another stage is shown in their new stage.
+
 ## Additional Options
 
 The option **--netstate-dump.precision** {{DT_INT}} controls the number of significant digits when writing
