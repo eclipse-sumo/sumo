@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:25.922244+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-25T13:45:57.730568+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -237,11 +237,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id=":B4_Wolfenbuetteler_3" function="internal">
         <lane id=":B4_Wolfenbuetteler_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.51" length="23.50" shape="219.84,127.03 214.72,120.48 213.97,115.38 217.60,111.72 222.29,110.42"/>
     </edge>
-    <edge id=":B4_Wolfenbuetteler_22" function="internal">
-        <lane id=":B4_Wolfenbuetteler_22_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.88" shape="190.05,101.01 189.81,90.13"/>
-    </edge>
     <edge id=":B4_Wolfenbuetteler_23" function="internal">
-        <lane id=":B4_Wolfenbuetteler_23_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.51" length="3.45" shape="222.29,110.42 225.62,109.50"/>
+        <lane id=":B4_Wolfenbuetteler_23_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="10.88" shape="190.05,101.01 189.81,90.13"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_24" function="internal">
+        <lane id=":B4_Wolfenbuetteler_24_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.51" length="3.45" shape="222.29,110.42 225.62,109.50"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_4" function="internal">
         <lane id=":B4_Wolfenbuetteler_4_0" index="0" allow="tram" speed="13.43" length="29.98" shape="222.09,121.44 212.88,119.39 205.50,118.96 200.05,121.34 196.64,127.68"/>
@@ -251,57 +251,58 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
     <edge id=":B4_Wolfenbuetteler_6" function="internal">
         <lane id=":B4_Wolfenbuetteler_6_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="8.30" length="13.89" shape="223.04,94.53 222.42,98.81 222.45,102.25 223.64,104.81 226.52,106.43"/>
+        <lane id=":B4_Wolfenbuetteler_6_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="9.50" length="18.49" shape="219.87,94.11 219.18,99.65 219.53,104.06 221.48,107.35 225.62,109.50"/>
     </edge>
-    <edge id=":B4_Wolfenbuetteler_7" function="internal">
-        <lane id=":B4_Wolfenbuetteler_7_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="42.53" shape="219.87,94.11 217.60,105.74 214.94,115.18 211.53,124.39 206.96,135.35"/>
-        <lane id=":B4_Wolfenbuetteler_7_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="42.53" shape="216.69,93.69 214.51,104.88 211.98,113.97 208.70,122.84 204.31,133.38"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_9" function="internal">
-        <lane id=":B4_Wolfenbuetteler_9_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.95" length="28.62" shape="213.52,93.27 209.54,101.22 201.90,103.57 191.54,101.51 190.46,101.04"/>
+    <edge id=":B4_Wolfenbuetteler_8" function="internal">
+        <lane id=":B4_Wolfenbuetteler_8_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="42.12" shape="216.69,93.69 214.92,105.32 213.35,114.95 211.01,124.36 206.96,135.35"/>
+        <lane id=":B4_Wolfenbuetteler_8_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="42.12" shape="213.52,93.27 211.84,104.47 210.38,113.74 208.19,122.81 204.31,133.38"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_10" function="internal">
-        <lane id=":B4_Wolfenbuetteler_10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.93" length="26.93" shape="210.34,92.85 204.19,99.87 198.72,101.75 193.93,98.51 191.27,93.10"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_24" function="internal">
-        <lane id=":B4_Wolfenbuetteler_24_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.95" length="12.05" shape="190.46,101.04 179.41,96.24"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_25" function="internal">
-        <lane id=":B4_Wolfenbuetteler_25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.93" length="3.31" shape="191.27,93.10 189.81,90.13"/>
+        <lane id=":B4_Wolfenbuetteler_10_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.41" length="25.02" shape="210.34,92.85 206.74,100.18 199.82,102.55 190.43,100.92"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_11" function="internal">
-        <lane id=":B4_Wolfenbuetteler_11_0" index="0" allow="tram" speed="13.89" length="34.98" shape="204.21,92.04 204.42,101.31 207.75,108.06 214.11,113.04 223.41,116.97"/>
+        <lane id=":B4_Wolfenbuetteler_11_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.93" length="26.93" shape="210.34,92.85 204.19,99.87 198.72,101.75 193.93,98.51 191.27,93.10"/>
     </edge>
-    <edge id=":B4_Wolfenbuetteler_12" function="internal">
-        <lane id=":B4_Wolfenbuetteler_12_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.66" length="8.28" shape="180.86,93.39 182.93,93.95 184.67,93.45 185.95,92.00 186.64,89.71"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_13" function="internal">
-        <lane id=":B4_Wolfenbuetteler_13_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="47.65" shape="180.86,93.39 192.80,98.45 203.20,101.19 213.85,103.30 226.52,106.43"/>
-        <lane id=":B4_Wolfenbuetteler_13_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="47.65" shape="180.86,93.39 192.65,98.92 202.74,102.72 213.08,105.88 225.62,109.50"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_15" function="internal">
-        <lane id=":B4_Wolfenbuetteler_15_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="1.44" shape="180.86,93.39 181.57,94.65"/>
+    <edge id=":B4_Wolfenbuetteler_25" function="internal">
+        <lane id=":B4_Wolfenbuetteler_25_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.41" length="11.97" shape="190.43,100.92 179.41,96.24"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_26" function="internal">
-        <lane id=":B4_Wolfenbuetteler_26_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="3.23" shape="181.57,94.65 181.56,95.54 180.84,96.08 179.41,96.24"/>
+        <lane id=":B4_Wolfenbuetteler_26_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="7.93" length="3.31" shape="191.27,93.10 189.81,90.13"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_12" function="internal">
+        <lane id=":B4_Wolfenbuetteler_12_0" index="0" allow="tram" speed="13.89" length="34.98" shape="204.21,92.04 204.42,101.31 207.75,108.06 214.11,113.04 223.41,116.97"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_13" function="internal">
+        <lane id=":B4_Wolfenbuetteler_13_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.66" length="8.28" shape="180.86,93.39 182.93,93.95 184.67,93.45 185.95,92.00 186.64,89.71"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_14" function="internal">
+        <lane id=":B4_Wolfenbuetteler_14_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="47.65" shape="180.86,93.39 192.80,98.45 203.20,101.19 213.85,103.30 226.52,106.43"/>
+        <lane id=":B4_Wolfenbuetteler_14_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="47.65" shape="180.86,93.39 192.65,98.92 202.74,102.72 213.08,105.88 225.62,109.50"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_16" function="internal">
-        <lane id=":B4_Wolfenbuetteler_16_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.87" length="21.32" shape="181.25,116.25 182.49,109.42 182.99,103.62 182.16,99.13 179.41,96.24"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_17" function="internal">
-        <lane id=":B4_Wolfenbuetteler_17_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="27.95" shape="181.25,116.25 186.64,89.71"/>
-        <lane id=":B4_Wolfenbuetteler_17_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="27.95" shape="184.10,118.37 189.81,90.13"/>
-    </edge>
-    <edge id=":B4_Wolfenbuetteler_19" function="internal">
-        <lane id=":B4_Wolfenbuetteler_19_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.69" length="31.89" shape="186.95,120.48 191.50,110.37 199.70,105.98 211.19,106.10"/>
+        <lane id=":B4_Wolfenbuetteler_16_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="1.44" shape="180.86,93.39 181.57,94.65"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_27" function="internal">
-        <lane id=":B4_Wolfenbuetteler_27_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.69" length="14.82" shape="211.19,106.10 225.62,109.50"/>
+        <lane id=":B4_Wolfenbuetteler_27_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="3.23" shape="181.57,94.65 181.56,95.54 180.84,96.08 179.41,96.24"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_17" function="internal">
+        <lane id=":B4_Wolfenbuetteler_17_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="10.87" length="21.32" shape="181.25,116.25 182.49,109.42 182.99,103.62 182.16,99.13 179.41,96.24"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_18" function="internal">
+        <lane id=":B4_Wolfenbuetteler_18_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="27.95" shape="181.25,116.25 186.64,89.71"/>
+        <lane id=":B4_Wolfenbuetteler_18_1" index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="27.95" shape="184.10,118.37 189.81,90.13"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_20" function="internal">
-        <lane id=":B4_Wolfenbuetteler_20_0" index="0" allow="tram" speed="13.89" length="34.86" shape="194.05,125.76 196.48,116.55 198.05,108.81 199.24,101.00 200.51,91.55"/>
+        <lane id=":B4_Wolfenbuetteler_20_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.69" length="29.45" shape="186.95,120.48 191.50,110.37 199.70,105.98 208.76,106.07"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_28" function="internal">
+        <lane id=":B4_Wolfenbuetteler_28_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.69" length="17.25" shape="208.76,106.07 211.19,106.10 225.62,109.50"/>
     </edge>
     <edge id=":B4_Wolfenbuetteler_21" function="internal">
-        <lane id=":B4_Wolfenbuetteler_21_0" index="0" allow="tram" speed="13.89" length="35.45" shape="194.05,125.76 198.15,117.89 204.47,114.28 212.93,114.22 223.41,116.97"/>
+        <lane id=":B4_Wolfenbuetteler_21_0" index="0" allow="tram" speed="13.89" length="34.86" shape="194.05,125.76 196.48,116.55 198.05,108.81 199.24,101.00 200.51,91.55"/>
+    </edge>
+    <edge id=":B4_Wolfenbuetteler_22" function="internal">
+        <lane id=":B4_Wolfenbuetteler_22_0" index="0" allow="tram" speed="13.89" length="35.45" shape="194.05,125.76 198.15,117.89 204.47,114.28 212.93,114.22 223.41,116.97"/>
     </edge>
 
     <edge id="-384324387" from="B4_Wolfenbuetteler" to="3287940446" priority="3" type="highway.residential" shape="187.11,98.37 180.45,94.98">
@@ -657,20 +658,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="5"  state="rrr"/>
     </tlLogic>
     <tlLogic id="B4_Wolfenbuetteler" type="static" programID="0" offset="0">
-        <phase duration="13" state="rrrrrrGGGggrrrrrGGGgrr"/>
-        <phase duration="3"  state="rrrrrryyyggrrrrryyygrr"/>
-        <phase duration="6"  state="rrrrrrrrrGGrrrrrrrrGrr"/>
-        <phase duration="3"  state="rrrrrrrrryyrrrrrrrryrr"/>
-        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="15" state="GrrrGrGrrrrGGrrgGrrrGg"/>
-        <phase duration="3"  state="GrrryryrrrryGrrgyrrryy"/>
-        <phase duration="15" state="GGggrrrrrrrrGGGgrrrrrr"/>
-        <phase duration="3"  state="GGggrrrrrrrryyyyrrrrrr"/>
-        <phase duration="6"  state="GGGGrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="3"  state="yyyyrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrrr"/>
-        <phase duration="15" state="GrrrGgGrrrrGGrrgGrrrGg"/>
-        <phase duration="3"  state="yrrryyGrrrryyrryGrrryy"/>
+        <phase duration="13" state="rrrrrrGGGGggrrrrrGGGgrr"/>
+        <phase duration="3"  state="rrrrrryyyyggrrrrryyygrr"/>
+        <phase duration="6"  state="rrrrrrrrrrGGrrrrrrrrGrr"/>
+        <phase duration="3"  state="rrrrrrrrrryyrrrrrrrryrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="15" state="GrrrGrGGrrrrGGrrgGrrrGg"/>
+        <phase duration="3"  state="GrrryryyrrrryGrrgyrrryy"/>
+        <phase duration="15" state="GGggrrrrrrrrrGGGgrrrrrr"/>
+        <phase duration="3"  state="GGggrrrrrrrrryyyyrrrrrr"/>
+        <phase duration="6"  state="GGGGrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="3"  state="yyyyrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="1"  state="rrrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="15" state="GrrrGgGGrrrrGGrrgGrrrGg"/>
+        <phase duration="3"  state="yrrryyGGrrrryyrryGrrryy"/>
     </tlLogic>
 
     <junction id="1582161926" type="dead_end" x="222.40" y="0.00" incLanes="" intLanes="" shape="216.03,-0.66 228.77,0.66"/>
@@ -864,37 +865,38 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="B4_Wolfenbuetteler" type="traffic_light" x="204.84" y="114.57" incLanes="316779263#4_0 316779263#4_1 316779263#4_2 310003023#2_0 316779261#3_0 316779261#3_1 316779261#3_2 316779261#3_3 316779261#3_4 26811659#1_0 384324387_0 316779266#3_0 316779266#3_1 316779266#3_2 310143559#3_0" intLanes=":B4_Wolfenbuetteler_0_0 :B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_22_0 :B4_Wolfenbuetteler_23_0 :B4_Wolfenbuetteler_4_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_6_0 :B4_Wolfenbuetteler_7_0 :B4_Wolfenbuetteler_7_1 :B4_Wolfenbuetteler_24_0 :B4_Wolfenbuetteler_25_0 :B4_Wolfenbuetteler_11_0 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_13_1 :B4_Wolfenbuetteler_26_0 :B4_Wolfenbuetteler_16_0 :B4_Wolfenbuetteler_17_0 :B4_Wolfenbuetteler_17_1 :B4_Wolfenbuetteler_27_0 :B4_Wolfenbuetteler_20_0 :B4_Wolfenbuetteler_21_0" shape="218.14,134.85 226.97,104.90 225.01,103.27 224.47,101.79 224.23,99.88 224.28,97.53 224.63,94.74 185.06,89.50 180.97,91.65 178.06,97.36 179.83,115.19 208.28,136.33">
-        <request index="0"  response="0000000000000110000000" foes="0000000000000110000000" cont="0"/>
-        <request index="1"  response="1111110000001110000000" foes="1111111000001110010000" cont="0"/>
-        <request index="2"  response="1111100110001110000000" foes="1111100110011110010000" cont="1"/>
-        <request index="3"  response="1010000110100000110000" foes="1010000110100000110000" cont="1"/>
-        <request index="4"  response="0000000000000110000110" foes="0000000000000110001110" cont="0"/>
-        <request index="5"  response="1110000110001110000000" foes="1110000110011110001000" cont="0"/>
-        <request index="6"  response="0000000000000000000000" foes="0000000110000000000000" cont="0"/>
-        <request index="7"  response="0000000000000000000100" foes="1010000110100000110111" cont="0"/>
-        <request index="8"  response="0000000000000000000100" foes="1010000110100000110111" cont="0"/>
-        <request index="9"  response="0111110000000000000100" foes="0111111110100000100110" cont="1"/>
-        <request index="10" response="0101100000100000100100" foes="0101100000100000100100" cont="1"/>
-        <request index="11" response="0010000000001110000000" foes="1010000110011110001000" cont="0"/>
-        <request index="12" response="0001100000000000000000" foes="0001100000000000000000" cont="0"/>
-        <request index="13" response="0111100000101111000000" foes="0111100000101111101100" cont="0"/>
-        <request index="14" response="0111100000101111000000" foes="0111100000101111101100" cont="0"/>
-        <request index="15" response="0000010000001000000010" foes="0000010000001000000010" cont="1"/>
-        <request index="16" response="0000000000000000000000" foes="0000001000001000000010" cont="0"/>
-        <request index="17" response="0000000000000000000000" foes="0000000111011000000110" cont="0"/>
-        <request index="18" response="0000000000000000000100" foes="0000000111011000000110" cont="0"/>
-        <request index="19" response="0100000000100110000100" foes="0100000110101110101110" cont="1"/>
-        <request index="20" response="0010000000001000000100" foes="0010000110011000100110" cont="0"/>
-        <request index="21" response="0000000000100110000100" foes="0000000000100110101110" cont="0"/>
+    <junction id="B4_Wolfenbuetteler" type="traffic_light" x="204.84" y="114.57" incLanes="316779263#4_0 316779263#4_1 316779263#4_2 310003023#2_0 316779261#3_0 316779261#3_1 316779261#3_2 316779261#3_3 316779261#3_4 26811659#1_0 384324387_0 316779266#3_0 316779266#3_1 316779266#3_2 310143559#3_0" intLanes=":B4_Wolfenbuetteler_0_0 :B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_23_0 :B4_Wolfenbuetteler_24_0 :B4_Wolfenbuetteler_4_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_6_0 :B4_Wolfenbuetteler_6_1 :B4_Wolfenbuetteler_8_0 :B4_Wolfenbuetteler_8_1 :B4_Wolfenbuetteler_25_0 :B4_Wolfenbuetteler_26_0 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_14_0 :B4_Wolfenbuetteler_14_1 :B4_Wolfenbuetteler_27_0 :B4_Wolfenbuetteler_17_0 :B4_Wolfenbuetteler_18_0 :B4_Wolfenbuetteler_18_1 :B4_Wolfenbuetteler_28_0 :B4_Wolfenbuetteler_21_0 :B4_Wolfenbuetteler_22_0" shape="218.14,134.85 226.97,104.90 225.01,103.27 224.47,101.79 224.23,99.88 224.28,97.53 224.63,94.74 185.06,89.50 180.97,91.65 178.06,97.36 179.83,115.19 208.28,136.33">
+        <request index="0"  response="00000000000001100000000" foes="00000000000001100000000" cont="0"/>
+        <request index="1"  response="11111100000011100000000" foes="11111110000011100010000" cont="0"/>
+        <request index="2"  response="11111001100011100000000" foes="11111001100111100010000" cont="1"/>
+        <request index="3"  response="10100001101000011110000" foes="10100001101000011110000" cont="1"/>
+        <request index="4"  response="00000000000001100000110" foes="00000000000001100001110" cont="0"/>
+        <request index="5"  response="11100001100011100000000" foes="11100001100111100001000" cont="0"/>
+        <request index="6"  response="00000000000000000000000" foes="00100001100000000001000" cont="0"/>
+        <request index="7"  response="00000000000000000000000" foes="00100001100000000001000" cont="0"/>
+        <request index="8"  response="00000000000000000000100" foes="10100001101000000110111" cont="0"/>
+        <request index="9"  response="00000000000000000000100" foes="10100001101000000110111" cont="0"/>
+        <request index="10" response="01011100000000000000100" foes="01011111101000000100110" cont="1"/>
+        <request index="11" response="01011000001000000100100" foes="01011000001000000100100" cont="1"/>
+        <request index="12" response="00100000000011100000000" foes="10100001100111100001000" cont="0"/>
+        <request index="13" response="00011000000000000000000" foes="00011000000000000000000" cont="0"/>
+        <request index="14" response="01111000001011111000000" foes="01111000001011111101100" cont="0"/>
+        <request index="15" response="01111000001011111000000" foes="01111000001011111101100" cont="0"/>
+        <request index="16" response="00000100000010000000010" foes="00000100000010000000010" cont="1"/>
+        <request index="17" response="00000000000000000000000" foes="00000010000010000000010" cont="0"/>
+        <request index="18" response="00000000000000000000000" foes="00000001110110000000110" cont="0"/>
+        <request index="19" response="00000000000000000000100" foes="00000001110110000000110" cont="0"/>
+        <request index="20" response="01000000001001111000100" foes="01000001101001111101110" cont="1"/>
+        <request index="21" response="00100000000010000000100" foes="00100001100110000100110" cont="0"/>
+        <request index="22" response="00000000001001100000100" foes="00000000001001100101110" cont="0"/>
     </junction>
 
-    <junction id=":B4_Wolfenbuetteler_22_0" type="internal" x="190.05" y="101.01" incLanes=":B4_Wolfenbuetteler_2_0 384324387_0" intLanes=":B4_Wolfenbuetteler_4_0 :B4_Wolfenbuetteler_7_0 :B4_Wolfenbuetteler_7_1 :B4_Wolfenbuetteler_9_0 :B4_Wolfenbuetteler_10_0 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_13_1 :B4_Wolfenbuetteler_17_0 :B4_Wolfenbuetteler_17_1 :B4_Wolfenbuetteler_19_0 :B4_Wolfenbuetteler_20_0 :B4_Wolfenbuetteler_21_0"/>
-    <junction id=":B4_Wolfenbuetteler_23_0" type="internal" x="222.29" y="110.42" incLanes=":B4_Wolfenbuetteler_3_0 26811659#1_0 310003023#2_0 310143559#3_0 316779261#3_0 316779266#3_2 384324387_0" intLanes=":B4_Wolfenbuetteler_4_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_6_0 :B4_Wolfenbuetteler_11_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_13_1 :B4_Wolfenbuetteler_19_0 :B4_Wolfenbuetteler_21_0"/>
-    <junction id=":B4_Wolfenbuetteler_24_0" type="internal" x="190.46" y="101.04" incLanes=":B4_Wolfenbuetteler_9_0 316779266#3_0 316779266#3_1" intLanes=":B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_2_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_11_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_13_1 :B4_Wolfenbuetteler_15_0 :B4_Wolfenbuetteler_16_0 :B4_Wolfenbuetteler_17_0 :B4_Wolfenbuetteler_17_1 :B4_Wolfenbuetteler_20_0"/>
-    <junction id=":B4_Wolfenbuetteler_25_0" type="internal" x="191.27" y="93.10" incLanes=":B4_Wolfenbuetteler_10_0 26811659#1_0 310003023#2_0 310143559#3_0 316779263#4_2 316779266#3_0 316779266#3_1 384324387_0" intLanes=":B4_Wolfenbuetteler_2_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_11_0 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_17_0 :B4_Wolfenbuetteler_17_1 :B4_Wolfenbuetteler_20_0"/>
-    <junction id=":B4_Wolfenbuetteler_26_0" type="internal" x="181.57" y="94.65" incLanes=":B4_Wolfenbuetteler_15_0 316779261#3_3 316779263#4_1 316779266#3_0" intLanes=":B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_9_0 :B4_Wolfenbuetteler_16_0"/>
-    <junction id=":B4_Wolfenbuetteler_27_0" type="internal" x="211.19" y="106.10" incLanes=":B4_Wolfenbuetteler_19_0 316779261#3_0 316779261#3_1 316779261#3_2" intLanes=":B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_2_0 :B4_Wolfenbuetteler_3_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_6_0 :B4_Wolfenbuetteler_7_0 :B4_Wolfenbuetteler_7_1 :B4_Wolfenbuetteler_11_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_13_1 :B4_Wolfenbuetteler_20_0"/>
+    <junction id=":B4_Wolfenbuetteler_23_0" type="internal" x="190.05" y="101.01" incLanes=":B4_Wolfenbuetteler_2_0 384324387_0" intLanes=":B4_Wolfenbuetteler_4_0 :B4_Wolfenbuetteler_8_0 :B4_Wolfenbuetteler_8_1 :B4_Wolfenbuetteler_10_0 :B4_Wolfenbuetteler_11_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_14_0 :B4_Wolfenbuetteler_14_1 :B4_Wolfenbuetteler_18_0 :B4_Wolfenbuetteler_18_1 :B4_Wolfenbuetteler_20_0 :B4_Wolfenbuetteler_21_0 :B4_Wolfenbuetteler_22_0"/>
+    <junction id=":B4_Wolfenbuetteler_24_0" type="internal" x="222.29" y="110.42" incLanes=":B4_Wolfenbuetteler_3_0 26811659#1_0 310003023#2_0 310143559#3_0 316779261#3_0 316779261#3_1 316779266#3_2 384324387_0" intLanes=":B4_Wolfenbuetteler_4_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_6_0 :B4_Wolfenbuetteler_6_1 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_14_0 :B4_Wolfenbuetteler_14_1 :B4_Wolfenbuetteler_20_0 :B4_Wolfenbuetteler_22_0"/>
+    <junction id=":B4_Wolfenbuetteler_25_0" type="internal" x="190.43" y="100.92" incLanes=":B4_Wolfenbuetteler_10_0 316779266#3_0 316779266#3_1" intLanes=":B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_2_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_14_0 :B4_Wolfenbuetteler_14_1 :B4_Wolfenbuetteler_16_0 :B4_Wolfenbuetteler_17_0 :B4_Wolfenbuetteler_18_0 :B4_Wolfenbuetteler_18_1 :B4_Wolfenbuetteler_21_0"/>
+    <junction id=":B4_Wolfenbuetteler_26_0" type="internal" x="191.27" y="93.10" incLanes=":B4_Wolfenbuetteler_11_0 26811659#1_0 310003023#2_0 310143559#3_0 316779263#4_2 316779266#3_0 316779266#3_1 384324387_0" intLanes=":B4_Wolfenbuetteler_2_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_13_0 :B4_Wolfenbuetteler_18_0 :B4_Wolfenbuetteler_18_1 :B4_Wolfenbuetteler_21_0"/>
+    <junction id=":B4_Wolfenbuetteler_27_0" type="internal" x="181.57" y="94.65" incLanes=":B4_Wolfenbuetteler_16_0 316779261#3_4 316779263#4_1 316779266#3_0" intLanes=":B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_10_0 :B4_Wolfenbuetteler_17_0"/>
+    <junction id=":B4_Wolfenbuetteler_28_0" type="internal" x="208.76" y="106.07" incLanes=":B4_Wolfenbuetteler_20_0 316779261#3_0 316779261#3_1 316779261#3_2 316779261#3_3" intLanes=":B4_Wolfenbuetteler_1_0 :B4_Wolfenbuetteler_2_0 :B4_Wolfenbuetteler_3_0 :B4_Wolfenbuetteler_5_0 :B4_Wolfenbuetteler_6_0 :B4_Wolfenbuetteler_6_1 :B4_Wolfenbuetteler_8_0 :B4_Wolfenbuetteler_8_1 :B4_Wolfenbuetteler_12_0 :B4_Wolfenbuetteler_14_0 :B4_Wolfenbuetteler_14_1 :B4_Wolfenbuetteler_21_0"/>
 
     <connection from="-384324387" to="-396516546#3" fromLane="0" toLane="0" via=":3287940446_0_0" tl="3287940446" linkIndex="0" dir="s" state="O"/>
     <connection from="-396516546#0" to="396516546#0" fromLane="0" toLane="0" via=":3993282689_0_0" dir="t" state="M"/>
@@ -910,7 +912,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="25290479#0" to="25290479#1" fromLane="0" toLane="0" via=":7781218441_0_0" tl="7781218441" linkIndex="0" dir="s" state="O"/>
     <connection from="25290479#1" to="25290479#2" fromLane="0" toLane="0" via=":7781218438_0_0" tl="7781218438" linkIndex="0" dir="s" state="O"/>
     <connection from="26811659#0" to="26811659#1" fromLane="0" toLane="0" via=":7781218446_0_0" tl="7781218446" linkIndex="0" dir="s" state="O"/>
-    <connection from="26811659#1" to="310144574#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_11_0" tl="B4_Wolfenbuetteler" linkIndex="11" dir="r" state="o"/>
+    <connection from="26811659#1" to="310144574#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_12_0" tl="B4_Wolfenbuetteler" linkIndex="12" dir="r" state="o"/>
     <connection from="310003023#0" to="310003023#1" fromLane="0" toLane="0" via=":7781218448_0_0" tl="7781218448" linkIndex="0" dir="s" state="O"/>
     <connection from="310003023#1" to="310003023#2" fromLane="0" toLane="0" via=":3153581358_0_0" tl="3153581358" linkIndex="0" dir="s" state="O"/>
     <connection from="310003023#2" to="25290479#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_4_0" tl="B4_Wolfenbuetteler" linkIndex="4" dir="r" state="o"/>
@@ -918,8 +920,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="310143559#0" to="310143559#1" fromLane="0" toLane="0" via=":7781218437_0_0" tl="7781218437" linkIndex="0" dir="s" state="O"/>
     <connection from="310143559#1" to="310143559#2" fromLane="0" toLane="0" via=":7781218440_0_0" tl="7781218440" linkIndex="0" dir="s" state="O"/>
     <connection from="310143559#2" to="310143559#3" fromLane="0" toLane="0" via=":3155095017_0_0" tl="3155095017" linkIndex="0" dir="s" state="O"/>
-    <connection from="310143559#3" to="310264604" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_20_0" tl="B4_Wolfenbuetteler" linkIndex="20" dir="s" state="O"/>
-    <connection from="310143559#3" to="310144574#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_21_0" tl="B4_Wolfenbuetteler" linkIndex="21" dir="l" state="o"/>
+    <connection from="310143559#3" to="310264604" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_21_0" tl="B4_Wolfenbuetteler" linkIndex="21" dir="s" state="O"/>
+    <connection from="310143559#3" to="310144574#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_22_0" tl="B4_Wolfenbuetteler" linkIndex="22" dir="l" state="o"/>
     <connection from="310144574#0" to="310144574#1" fromLane="0" toLane="0" via=":3153585663_0_0" tl="3153585663" linkIndex="0" dir="s" state="O"/>
     <connection from="310144574#1" to="310144574#2" fromLane="0" toLane="0" via=":3153585678_0_0" tl="3153585678" linkIndex="0" dir="s" state="O"/>
     <connection from="316779260" to="316779261#0" fromLane="0" toLane="0" via=":1582162011_0_0" dir="s" state="M"/>
@@ -943,10 +945,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="316779261#2" to="316779261#3" fromLane="3" toLane="3" via=":3287940445_0_3" tl="3287940445" linkIndex="3" dir="s" state="O"/>
     <connection from="316779261#2" to="316779261#3" fromLane="4" toLane="4" via=":3287940445_0_4" tl="3287940445" linkIndex="4" dir="s" state="O"/>
     <connection from="316779261#3" to="32353230#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_6_0" tl="B4_Wolfenbuetteler" linkIndex="6" dir="r" state="O"/>
-    <connection from="316779261#3" to="23208747#0" fromLane="1" toLane="0" via=":B4_Wolfenbuetteler_7_0" tl="B4_Wolfenbuetteler" linkIndex="7" dir="s" state="O"/>
-    <connection from="316779261#3" to="23208747#0" fromLane="2" toLane="1" via=":B4_Wolfenbuetteler_7_1" tl="B4_Wolfenbuetteler" linkIndex="8" dir="s" state="O"/>
-    <connection from="316779261#3" to="-384324387" fromLane="3" toLane="0" via=":B4_Wolfenbuetteler_9_0" tl="B4_Wolfenbuetteler" linkIndex="9" dir="l" state="o"/>
-    <connection from="316779261#3" to="33289080#0" fromLane="4" toLane="1" via=":B4_Wolfenbuetteler_10_0" tl="B4_Wolfenbuetteler" linkIndex="10" dir="t" state="o"/>
+    <connection from="316779261#3" to="32353230#0" fromLane="1" toLane="1" via=":B4_Wolfenbuetteler_6_1" tl="B4_Wolfenbuetteler" linkIndex="7" dir="r" state="O"/>
+    <connection from="316779261#3" to="23208747#0" fromLane="2" toLane="0" via=":B4_Wolfenbuetteler_8_0" tl="B4_Wolfenbuetteler" linkIndex="8" dir="s" state="O"/>
+    <connection from="316779261#3" to="23208747#0" fromLane="3" toLane="1" via=":B4_Wolfenbuetteler_8_1" tl="B4_Wolfenbuetteler" linkIndex="9" dir="s" state="O"/>
+    <connection from="316779261#3" to="-384324387" fromLane="4" toLane="0" via=":B4_Wolfenbuetteler_10_0" tl="B4_Wolfenbuetteler" linkIndex="10" dir="l" state="o"/>
+    <connection from="316779261#3" to="33289080#0" fromLane="4" toLane="1" via=":B4_Wolfenbuetteler_11_0" tl="B4_Wolfenbuetteler" linkIndex="11" dir="t" state="o"/>
     <connection from="316779262" to="316779263#0" fromLane="0" toLane="0" via=":1582162268_0_0" dir="s" state="M"/>
     <connection from="316779262" to="316779263#0" fromLane="1" toLane="1" via=":1582162268_0_1" dir="s" state="M"/>
     <connection from="316779262" to="316779263#0" fromLane="1" toLane="2" via=":1582162268_0_2" dir="s" state="M"/>
@@ -975,10 +978,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="316779266#2" to="316779266#3" fromLane="0" toLane="0" via=":9710305460_0_0" tl="9710305460" linkIndex="0" dir="s" state="O"/>
     <connection from="316779266#2" to="316779266#3" fromLane="1" toLane="1" via=":9710305460_0_1" tl="9710305460" linkIndex="1" dir="s" state="O"/>
     <connection from="316779266#2" to="316779266#3" fromLane="2" toLane="2" via=":9710305460_0_2" tl="9710305460" linkIndex="2" dir="s" state="O"/>
-    <connection from="316779266#3" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_16_0" tl="B4_Wolfenbuetteler" linkIndex="16" dir="r" state="O"/>
-    <connection from="316779266#3" to="33289080#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_17_0" tl="B4_Wolfenbuetteler" linkIndex="17" dir="s" state="O"/>
-    <connection from="316779266#3" to="33289080#0" fromLane="1" toLane="1" via=":B4_Wolfenbuetteler_17_1" tl="B4_Wolfenbuetteler" linkIndex="18" dir="s" state="O"/>
-    <connection from="316779266#3" to="32353230#0" fromLane="2" toLane="1" via=":B4_Wolfenbuetteler_19_0" tl="B4_Wolfenbuetteler" linkIndex="19" dir="l" state="o"/>
+    <connection from="316779266#3" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_17_0" tl="B4_Wolfenbuetteler" linkIndex="17" dir="r" state="O"/>
+    <connection from="316779266#3" to="33289080#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_18_0" tl="B4_Wolfenbuetteler" linkIndex="18" dir="s" state="O"/>
+    <connection from="316779266#3" to="33289080#0" fromLane="1" toLane="1" via=":B4_Wolfenbuetteler_18_1" tl="B4_Wolfenbuetteler" linkIndex="19" dir="s" state="O"/>
+    <connection from="316779266#3" to="32353230#0" fromLane="2" toLane="1" via=":B4_Wolfenbuetteler_20_0" tl="B4_Wolfenbuetteler" linkIndex="20" dir="l" state="o"/>
     <connection from="320432219#0" to="320432219#1" fromLane="0" toLane="0" via=":3843771213_0_0" tl="3843771213" linkIndex="0" dir="s" state="O"/>
     <connection from="320432219#0" to="320432219#1" fromLane="1" toLane="1" via=":3843771213_0_1" tl="3843771213" linkIndex="1" dir="s" state="O"/>
     <connection from="320432219#0" to="320432219#1" fromLane="2" toLane="2" via=":3843771213_0_2" tl="3843771213" linkIndex="2" dir="s" state="O"/>
@@ -999,10 +1002,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="33289080#0" to="33289080#1" fromLane="1" toLane="1" via=":3287940443_0_1" tl="3287940443" linkIndex="1" dir="s" state="O"/>
     <connection from="33289080#1" to="33289080#2" fromLane="0" toLane="0" via=":5426362245_0_0" tl="5426362245" linkIndex="0" dir="s" state="O"/>
     <connection from="33289080#1" to="33289080#2" fromLane="1" toLane="1" via=":5426362245_0_1" tl="5426362245" linkIndex="1" dir="s" state="O"/>
-    <connection from="384324387" to="33289080#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_12_0" tl="B4_Wolfenbuetteler" linkIndex="12" dir="r" state="o"/>
-    <connection from="384324387" to="32353230#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_13_0" tl="B4_Wolfenbuetteler" linkIndex="13" dir="s" state="o"/>
-    <connection from="384324387" to="32353230#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_13_1" tl="B4_Wolfenbuetteler" linkIndex="14" dir="s" state="o"/>
-    <connection from="384324387" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_15_0" tl="B4_Wolfenbuetteler" linkIndex="15" dir="t" state="o"/>
+    <connection from="384324387" to="33289080#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_13_0" tl="B4_Wolfenbuetteler" linkIndex="13" dir="r" state="o"/>
+    <connection from="384324387" to="32353230#0" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_14_0" tl="B4_Wolfenbuetteler" linkIndex="14" dir="s" state="o"/>
+    <connection from="384324387" to="32353230#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_14_1" tl="B4_Wolfenbuetteler" linkIndex="15" dir="s" state="o"/>
+    <connection from="384324387" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_16_0" tl="B4_Wolfenbuetteler" linkIndex="16" dir="t" state="o"/>
     <connection from="396516546#0" to="396516546#1" fromLane="0" toLane="0" via=":35962316_1_0" dir="s" state="M"/>
     <connection from="396516546#1" to="396516546#2" fromLane="0" toLane="0" via=":3843771202_1_0" tl="3843771202" linkIndex="1" dir="s" state="O"/>
     <connection from="396516546#2" to="396516546#3" fromLane="0" toLane="0" via=":5426362256_1_0" tl="5426362256" linkIndex="1" dir="s" state="O"/>
@@ -1103,31 +1106,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":9710305460_0" to="316779266#3" fromLane="2" toLane="2" dir="s" state="M"/>
     <connection from=":B4_Wolfenbuetteler_0" to="23208747#0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":B4_Wolfenbuetteler_1" to="-384324387" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_2" to="33289080#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_22_0" dir="l" state="m"/>
-    <connection from=":B4_Wolfenbuetteler_22" to="33289080#0" fromLane="0" toLane="1" dir="l" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_3" to="32353230#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_23_0" dir="t" state="m"/>
-    <connection from=":B4_Wolfenbuetteler_23" to="32353230#0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_2" to="33289080#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_23_0" dir="l" state="m"/>
+    <connection from=":B4_Wolfenbuetteler_23" to="33289080#0" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_3" to="32353230#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_24_0" dir="t" state="m"/>
+    <connection from=":B4_Wolfenbuetteler_24" to="32353230#0" fromLane="0" toLane="1" dir="t" state="M"/>
     <connection from=":B4_Wolfenbuetteler_4" to="25290479#0" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":B4_Wolfenbuetteler_5" to="310264604" fromLane="0" toLane="0" dir="l" state="M"/>
     <connection from=":B4_Wolfenbuetteler_6" to="32353230#0" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_7" to="23208747#0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_7" to="23208747#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_9" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_24_0" dir="l" state="m"/>
-    <connection from=":B4_Wolfenbuetteler_24" to="-384324387" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_10" to="33289080#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_25_0" dir="t" state="m"/>
-    <connection from=":B4_Wolfenbuetteler_25" to="33289080#0" fromLane="0" toLane="1" dir="t" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_11" to="310144574#0" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_12" to="33289080#0" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_13" to="32353230#0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_13" to="32353230#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_15" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_26_0" dir="t" state="m"/>
-    <connection from=":B4_Wolfenbuetteler_26" to="-384324387" fromLane="0" toLane="0" dir="t" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_16" to="-384324387" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_17" to="33289080#0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_17" to="33289080#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_19" to="32353230#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_27_0" dir="l" state="m"/>
-    <connection from=":B4_Wolfenbuetteler_27" to="32353230#0" fromLane="0" toLane="1" dir="l" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_20" to="310264604" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B4_Wolfenbuetteler_21" to="310144574#0" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_6" to="32353230#0" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_8" to="23208747#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_8" to="23208747#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_10" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_25_0" dir="l" state="m"/>
+    <connection from=":B4_Wolfenbuetteler_25" to="-384324387" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_11" to="33289080#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_26_0" dir="t" state="m"/>
+    <connection from=":B4_Wolfenbuetteler_26" to="33289080#0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_12" to="310144574#0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_13" to="33289080#0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_14" to="32353230#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_14" to="32353230#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_16" to="-384324387" fromLane="0" toLane="0" via=":B4_Wolfenbuetteler_27_0" dir="t" state="m"/>
+    <connection from=":B4_Wolfenbuetteler_27" to="-384324387" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_17" to="-384324387" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_18" to="33289080#0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_18" to="33289080#0" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_20" to="32353230#0" fromLane="0" toLane="1" via=":B4_Wolfenbuetteler_28_0" dir="l" state="m"/>
+    <connection from=":B4_Wolfenbuetteler_28" to="32353230#0" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_21" to="310264604" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B4_Wolfenbuetteler_22" to="310144574#0" fromLane="0" toLane="0" dir="l" state="M"/>
 
 </net>

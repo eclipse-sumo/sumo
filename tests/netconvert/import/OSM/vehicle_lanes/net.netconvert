@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T07:42:21.514021+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
+<!-- generated on 2026-12-25T13:45:57.369348+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -268,7 +268,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":28137436_0_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.03" length="8.91" shape="215.05,150.44 213.15,148.87 211.21,148.40 209.32,149.03 207.57,150.76"/>
     </edge>
     <edge id=":28137436_1" function="internal">
-        <lane id=":28137436_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.11" length="25.52" shape="215.05,150.44 210.90,144.86 208.10,139.79 205.39,134.66 201.51,128.86"/>
+        <lane id=":28137436_1_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="11.11" length="25.17" shape="217.46,148.33 201.51,128.86"/>
     </edge>
     <edge id=":28137436_2" function="internal">
         <lane id=":28137436_2_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="4.67" shape="217.46,148.33 217.28,146.90 217.62,146.08 218.48,145.85 219.88,146.23"/>
@@ -1999,7 +1999,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-596514114#1" to="596514114#1" fromLane="0" toLane="1" via=":279262777_2_0" dir="t" state="m"/>
     <connection from="-596514114#2" to="-596514114#1" fromLane="0" toLane="0" via=":2261078797_0_0" tl="2261078797" linkIndex="0" dir="s" state="O"/>
     <connection from="-596514115#0" to="313465298#0" fromLane="0" toLane="0" via=":28137436_0_0" dir="r" state="m"/>
-    <connection from="-596514115#0" to="-207098749#4" fromLane="0" toLane="0" via=":28137436_1_0" dir="s" state="m"/>
+    <connection from="-596514115#0" to="-207098749#4" fromLane="1" toLane="0" via=":28137436_1_0" dir="s" state="m"/>
     <connection from="-596514115#0" to="596514115#0" fromLane="1" toLane="0" via=":28137436_2_0" dir="t" state="m"/>
     <connection from="-596514115#1" to="-596514115#0" fromLane="0" toLane="0" via=":1584034537_0_0" tl="1584034537" linkIndex="0" dir="s" state="O"/>
     <connection from="-596514115#1" to="-596514115#0" fromLane="1" toLane="1" via=":1584034537_0_1" tl="1584034537" linkIndex="1" dir="s" state="O"/>

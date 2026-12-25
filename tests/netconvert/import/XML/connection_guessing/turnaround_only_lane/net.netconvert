@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T17:08:24.264329+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T17:16:28.699633+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -240,18 +240,19 @@
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="H" type="priority" x="100.00" y="1600.00" incLanes="IH_0 JH_0 JH_1 GH_0 GH_1 GH_2" intLanes="" shape="110.40,1603.20 110.40,1596.80 108.18,1595.64 107.40,1594.20 106.84,1592.18 106.51,1589.58 106.40,1586.40 93.60,1586.40 93.16,1588.62 92.60,1589.40 91.82,1589.96 90.82,1590.29 89.60,1590.40 89.60,1609.60 94.16,1609.13 97.41,1607.94 102.59,1604.86 105.84,1603.67">
-        <request index="0"  response="000000000000" foes="100011000000"/>
-        <request index="1"  response="000000000000" foes="100011000000"/>
-        <request index="2"  response="000000000000" foes="100011000000"/>
-        <request index="3"  response="010000000000" foes="010111000000"/>
-        <request index="4"  response="010000100000" foes="010000100000"/>
-        <request index="5"  response="010000000000" foes="010000010000"/>
-        <request index="6"  response="010000001111" foes="110000001111"/>
-        <request index="7"  response="010000001111" foes="110000001111"/>
-        <request index="8"  response="000000001000" foes="000000001000"/>
-        <request index="9"  response="000000000000" foes="000000000000"/>
-        <request index="10" response="000000000000" foes="000011111000"/>
-        <request index="11" response="000011000111" foes="000011000111"/>
+        <request index="0"  response="0000000000000" foes="1000011000000"/>
+        <request index="1"  response="0000000000000" foes="1000011000000"/>
+        <request index="2"  response="0000000000000" foes="1000011000000"/>
+        <request index="3"  response="0111000000000" foes="0111111000000"/>
+        <request index="4"  response="0100000100000" foes="0100000100000"/>
+        <request index="5"  response="0100000000000" foes="0100000010000"/>
+        <request index="6"  response="0100000001111" foes="1100000001111"/>
+        <request index="7"  response="0100000001111" foes="1100000001111"/>
+        <request index="8"  response="0011000001000" foes="0011000001000"/>
+        <request index="9"  response="0000000000000" foes="0000100001000"/>
+        <request index="10" response="0000000000000" foes="0000100001000"/>
+        <request index="11" response="0000000000000" foes="0000011111000"/>
+        <request index="12" response="0000011000111" foes="0000011000111"/>
     </junction>
     <junction id="I" type="priority" x="200.00" y="1600.00" incLanes="HI_0" intLanes="" shape="200.00,1600.00 200.00,1596.80 200.00,1600.00">
         <request index="0" response="0" foes="0"/>
@@ -263,19 +264,20 @@
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="L" type="priority" x="100.00" y="1300.00" incLanes="OL_0 OL_1 ML_0 KL_0 KL_1 KL_2 KL_3" intLanes="" shape="93.60,1316.80 106.40,1316.80 106.16,1309.62 105.57,1304.34 104.03,1295.66 103.44,1290.38 103.20,1283.20 96.80,1283.20 96.00,1285.42 95.00,1286.20 93.60,1286.76 91.80,1287.09 89.60,1287.20 89.60,1312.80 91.82,1313.24 92.60,1313.80 93.16,1314.58 93.49,1315.58">
-        <request index="0"  response="0000000000000" foes="0000110000000"/>
-        <request index="1"  response="0000000000000" foes="0000110000000"/>
-        <request index="2"  response="0000000000000" foes="0000110000000"/>
-        <request index="3"  response="0110000000000" foes="0111110000000"/>
-        <request index="4"  response="0100001100000" foes="0100001100000"/>
-        <request index="5"  response="0100000000000" foes="0100000010000"/>
-        <request index="6"  response="0100000000000" foes="0100000010000"/>
-        <request index="7"  response="0100000001111" foes="1100000001111"/>
-        <request index="8"  response="0100000001111" foes="1100000001111"/>
-        <request index="9"  response="0010000001000" foes="0010000001000"/>
-        <request index="10" response="0000000000000" foes="0001000001000"/>
-        <request index="11" response="0000000000000" foes="0000111111000"/>
-        <request index="12" response="0000110000000" foes="0000110000000"/>
+        <request index="0"  response="00000000000000" foes="00000110000000"/>
+        <request index="1"  response="00000000000000" foes="00000110000000"/>
+        <request index="2"  response="00000000000000" foes="00000110000000"/>
+        <request index="3"  response="01110000000000" foes="01111110000000"/>
+        <request index="4"  response="01100001100000" foes="01100001100000"/>
+        <request index="5"  response="01100000000000" foes="01100000010000"/>
+        <request index="6"  response="01100000000000" foes="01100000010000"/>
+        <request index="7"  response="01100000001111" foes="11100000001111"/>
+        <request index="8"  response="01100000001111" foes="11100000001111"/>
+        <request index="9"  response="00010000001000" foes="00010000001000"/>
+        <request index="10" response="00000000000000" foes="00001000001000"/>
+        <request index="11" response="00000000000000" foes="00000111111000"/>
+        <request index="12" response="00000000000000" foes="00000111111000"/>
+        <request index="13" response="00000110000000" foes="00000110000000"/>
     </junction>
     <junction id="M" type="priority" x="100.00" y="1200.00" incLanes="LM_0" intLanes="" shape="100.00,1200.00 96.80,1200.00 100.00,1200.00">
         <request index="0" response="0" foes="0"/>
@@ -288,21 +290,22 @@
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="Q" type="priority" x="100.00" y="1000.00" incLanes="TQ_0 RQ_0 RQ_1 RQ_2 PQ_0 PQ_1 PQ_2 PQ_3" intLanes="" shape="113.60,1003.20 113.60,996.80 111.38,995.29 110.60,993.40 110.04,990.76 109.71,987.36 109.60,983.20 90.40,983.20 89.96,985.42 89.40,986.20 88.62,986.76 87.62,987.09 86.40,987.20 86.40,1012.80 92.42,1012.09 96.66,1010.31 103.34,1005.69 107.58,1003.91">
-        <request index="0"  response="000000000000000" foes="110001100000000"/>
-        <request index="1"  response="000000000000000" foes="110001100000000"/>
-        <request index="2"  response="000000000000000" foes="110001100000000"/>
-        <request index="3"  response="000000000000000" foes="110001100000000"/>
-        <request index="4"  response="001000000000000" foes="001011100000000"/>
-        <request index="5"  response="001000000000000" foes="001011100000000"/>
-        <request index="6"  response="001000010000000" foes="001000010000000"/>
-        <request index="7"  response="001000000000000" foes="001000001000000"/>
-        <request index="8"  response="001000000111111" foes="111000000111111"/>
-        <request index="9"  response="001000000111111" foes="111000000111111"/>
-        <request index="10" response="000000000110000" foes="000000000110000"/>
-        <request index="11" response="000000000000000" foes="000000000000000"/>
-        <request index="12" response="000000000000000" foes="000001111110000"/>
-        <request index="13" response="000001100001111" foes="000001100001111"/>
-        <request index="14" response="000001100001111" foes="000001100001111"/>
+        <request index="0"  response="0000000000000000" foes="1000001100000000"/>
+        <request index="1"  response="0000000000000000" foes="1000001100000000"/>
+        <request index="2"  response="0000000000000000" foes="1000001100000000"/>
+        <request index="3"  response="0000000000000000" foes="1000001100000000"/>
+        <request index="4"  response="0111100000000000" foes="0111111100000000"/>
+        <request index="5"  response="0111100000000000" foes="0111111100000000"/>
+        <request index="6"  response="0100000010000000" foes="0100000010000000"/>
+        <request index="7"  response="0100000000000000" foes="0100000001000000"/>
+        <request index="8"  response="0100000000111111" foes="1100000000111111"/>
+        <request index="9"  response="0100000000111111" foes="1100000000111111"/>
+        <request index="10" response="0011100000110000" foes="0011100000110000"/>
+        <request index="11" response="0000000000000000" foes="0000010000110000"/>
+        <request index="12" response="0000000000000000" foes="0000010000110000"/>
+        <request index="13" response="0000000000000000" foes="0000010000110000"/>
+        <request index="14" response="0000000000000000" foes="0000001111110000"/>
+        <request index="15" response="0000001100001111" foes="0000001100001111"/>
     </junction>
     <junction id="R" type="priority" x="100.00" y="900.00" incLanes="QR_0 QR_1 QR_2" intLanes="" shape="100.00,900.00 90.40,900.00 100.00,900.00">
         <request index="0" response="0" foes="0"/>
@@ -363,22 +366,22 @@
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="f" type="priority" x="100.00" y="100.00" incLanes="if_0 gf_0 hf_0 ef_0 ef_1 ef_2 ef_3" intLanes="" shape="96.80,107.20 103.20,107.20 103.64,104.98 104.20,104.20 104.98,103.64 105.98,103.31 107.20,103.20 107.20,96.80 104.98,95.73 104.20,94.40 103.64,92.53 103.31,90.13 103.20,87.20 96.80,87.20 96.36,89.42 95.80,90.20 95.02,90.76 94.02,91.09 92.80,91.20 92.80,103.20 95.02,103.64 95.80,104.20 96.36,104.98 96.69,105.98">
-        <request index="0"  response="0000000000100000" foes="0100010000100000"/>
-        <request index="1"  response="1011000001100000" foes="1011110001100000"/>
-        <request index="2"  response="1010001101100000" foes="1010001111100000"/>
-        <request index="3"  response="1000001000010000" foes="1000001000010000"/>
-        <request index="4"  response="0000000000000000" foes="1000001000001000"/>
+        <request index="0"  response="0000000000100000" foes="1000010000100000"/>
+        <request index="1"  response="0111000001100000" foes="0111110001100000"/>
+        <request index="2"  response="0110001101100000" foes="0110001111100000"/>
+        <request index="3"  response="0100001000010000" foes="0100001000010000"/>
+        <request index="4"  response="0000000000000000" foes="0100001000001000"/>
         <request index="5"  response="0000000000000000" foes="1100011000000111"/>
         <request index="6"  response="0011000000000000" foes="0011111000000110"/>
         <request index="7"  response="0010000100000100" foes="0010000100000100"/>
         <request index="8"  response="0010000000000000" foes="0010000010000100"/>
-        <request index="9"  response="1010000001110000" foes="1010000001111100"/>
-        <request index="10" response="1010000001100011" foes="1110000001100011"/>
+        <request index="9"  response="0110000001110000" foes="0110000001111100"/>
+        <request index="10" response="0110000001100011" foes="1110000001100011"/>
         <request index="11" response="0001000001000010" foes="0001000001000010"/>
         <request index="12" response="0000000000000000" foes="0000100001000010"/>
         <request index="13" response="0000000000000000" foes="0000011111000110"/>
-        <request index="14" response="0000010000100001" foes="0000010000100001"/>
-        <request index="15" response="0000000000110000" foes="0000011000111110"/>
+        <request index="14" response="0000000000110000" foes="0000011000111110"/>
+        <request index="15" response="0000010000100001" foes="0000010000100001"/>
     </junction>
     <junction id="g" type="priority" x="200.00" y="100.00" incLanes="fg_0" intLanes="" shape="200.00,100.00 200.00,96.80 200.00,100.00">
         <request index="0" response="0" foes="0"/>
@@ -400,7 +403,8 @@
     <connection from="FA" to="AF" fromLane="1" toLane="2" dir="t" state="M"/>
     <connection from="FB" to="BF" fromLane="1" toLane="1" dir="t" state="M"/>
     <connection from="GH" to="HJ" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="GH" to="HI" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="GH" to="HJ" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from="GH" to="HI" fromLane="2" toLane="0" dir="s" state="M"/>
     <connection from="GH" to="HG" fromLane="2" toLane="2" dir="t" state="m"/>
     <connection from="HG" to="GH" fromLane="2" toLane="2" dir="t" state="M"/>
     <connection from="HI" to="IH" fromLane="0" toLane="0" dir="t" state="M"/>
@@ -415,7 +419,8 @@
     <connection from="JH" to="HG" fromLane="1" toLane="2" dir="l" state="m"/>
     <connection from="JH" to="HJ" fromLane="1" toLane="1" dir="t" state="m"/>
     <connection from="KL" to="LM" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="KL" to="LO" fromLane="1" toLane="1" dir="l" state="M"/>
+    <connection from="KL" to="LO" fromLane="1" toLane="0" dir="l" state="M"/>
+    <connection from="KL" to="LO" fromLane="2" toLane="1" dir="l" state="M"/>
     <connection from="KL" to="LK" fromLane="3" toLane="3" dir="t" state="m"/>
     <connection from="LK" to="KL" fromLane="3" toLane="3" dir="t" state="M"/>
     <connection from="LM" to="ML" fromLane="0" toLane="0" dir="t" state="M"/>
@@ -433,8 +438,9 @@
     <connection from="OL" to="LM" fromLane="1" toLane="0" dir="s" state="m"/>
     <connection from="OL" to="LO" fromLane="1" toLane="1" dir="t" state="m"/>
     <connection from="PQ" to="QR" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="PQ" to="QT" fromLane="1" toLane="0" dir="s" state="M"/>
-    <connection from="PQ" to="QP" fromLane="2" toLane="2" dir="t" state="m"/>
+    <connection from="PQ" to="QR" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from="PQ" to="QR" fromLane="2" toLane="2" dir="r" state="M"/>
+    <connection from="PQ" to="QT" fromLane="3" toLane="0" dir="s" state="M"/>
     <connection from="PQ" to="QP" fromLane="3" toLane="3" dir="t" state="m"/>
     <connection from="QP" to="PQ" fromLane="3" toLane="3" dir="t" state="M"/>
     <connection from="QR" to="RQ" fromLane="2" toLane="2" dir="t" state="M"/>
@@ -453,15 +459,15 @@
     <connection from="UV" to="VY" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="UV" to="VX" fromLane="0" toLane="0" dir="s" state="m"/>
     <connection from="UV" to="VY" fromLane="1" toLane="1" dir="r" state="m"/>
-    <connection from="UV" to="VX" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="UV" to="VX" fromLane="2" toLane="0" dir="s" state="M"/>
     <connection from="UV" to="VU" fromLane="2" toLane="2" dir="t" state="m"/>
     <connection from="VU" to="UV" fromLane="2" toLane="2" dir="t" state="M"/>
     <connection from="VX" to="XV" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from="VY" to="YV" fromLane="1" toLane="0" dir="t" state="M"/>
     <connection from="WC" to="CS" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="WC" to="CS" fromLane="0" toLane="1" dir="r" state="M"/>
-    <connection from="WC" to="CE" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="WC" to="CE" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="WC" to="CE" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="WC" to="CE" fromLane="2" toLane="1" dir="s" state="M"/>
     <connection from="WC" to="CW" fromLane="2" toLane="1" dir="t" state="M"/>
     <connection from="XV" to="VU" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="XV" to="VU" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -486,8 +492,8 @@
     <connection from="db" to="bd" fromLane="0" toLane="0" dir="t" state="m"/>
     <connection from="ef" to="fh" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="ef" to="fg" fromLane="1" toLane="0" dir="s" state="M"/>
-    <connection from="ef" to="fe" fromLane="2" toLane="0" dir="t" state="m"/>
-    <connection from="ef" to="fi" fromLane="3" toLane="0" dir="l" state="m"/>
+    <connection from="ef" to="fi" fromLane="2" toLane="0" dir="l" state="m"/>
+    <connection from="ef" to="fe" fromLane="3" toLane="0" dir="t" state="m"/>
     <connection from="fe" to="ef" fromLane="0" toLane="3" dir="t" state="M"/>
     <connection from="fg" to="gf" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from="fh" to="hf" fromLane="0" toLane="0" dir="t" state="M"/>
