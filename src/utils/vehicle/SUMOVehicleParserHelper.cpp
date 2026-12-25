@@ -1331,6 +1331,10 @@ SUMOVehicleParserHelper::parseCFMParams(SUMOVTypeParameter* into, const SumoXMLT
                     case SUMO_ATTR_APPARENTDECEL:
                     case SUMO_ATTR_EMERGENCYDECEL:
                     case SUMO_ATTR_TAU:
+                    case SUMO_ATTR_TAU_FF:
+                    case SUMO_ATTR_TAU_FJ:
+                    case SUMO_ATTR_TAU_JF:
+                    case SUMO_ATTR_TAU_JJ:
                         if (CFMDoubleAttribute <= 0) {
                             WRITE_ERRORF(TL("Invalid Car-Following-Model Attribute %. Must be greater than 0"), toString(it));
                             return false;
@@ -1366,6 +1370,10 @@ SUMOVehicleParserHelper::getAllowedCFModelAttrs() {
     if (allowedCFModelAttrs.size() == 0) {
         std::set<SumoXMLAttr> genericParams;
         genericParams.insert(SUMO_ATTR_TAU);
+        genericParams.insert(SUMO_ATTR_TAU_FF);
+        genericParams.insert(SUMO_ATTR_TAU_FJ);
+        genericParams.insert(SUMO_ATTR_TAU_JF);
+        genericParams.insert(SUMO_ATTR_TAU_JJ);
         genericParams.insert(SUMO_ATTR_ACCEL);
         genericParams.insert(SUMO_ATTR_DECEL);
         genericParams.insert(SUMO_ATTR_APPARENTDECEL);

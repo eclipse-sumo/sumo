@@ -356,6 +356,36 @@ public:
         return myHeadwayTime;
     }
 
+    /// @name Net time gaps of the mesoscopic model (in SUMOTime units) for the free-free, free-jam, jam-free and jam-jam case
+    /// @param[in] segmentTau The time gap of the segment for a tau of 1
+    /// @param[in] laneScale The number of lanes represented by the queue of the segment
+    /// @return tauFF (tauFJ, ...) of the type divided by laneScale if set, otherwise segmentTau times tau
+    /// @{
+    inline double getHeadwayTimeFF(const SUMOTime segmentTau, const double laneScale, const SUMOTime extra = 0) const {
+        // extra is an additional time which is scaled with tau (the waiting time in meso-ltm)
+        return myHeadwayTimeFF < 0
+               ? getMesoHeadwayTime(myHeadwayTimeFF, segmentTau + extra, laneScale)
+               : getMesoHeadwayTime(myHeadwayTimeFF, segmentTau, laneScale) + (double)extra * getHeadwayTime();
+    }
+
+    inline double getHeadwayTimeFJ(const SUMOTime segmentTau, const double laneScale) const {
+        return getMesoHeadwayTime(myHeadwayTimeFJ, segmentTau, laneScale);
+    }
+
+    inline double getHeadwayTimeJF(const SUMOTime segmentTau, const double laneScale) const {
+        return getMesoHeadwayTime(myHeadwayTimeJF, segmentTau, laneScale);
+    }
+
+    inline double getHeadwayTimeJJ(const SUMOTime segmentTau, const double laneScale) const {
+        return getMesoHeadwayTime(myHeadwayTimeJJ, segmentTau, laneScale);
+    }
+    /// @}
+
+    /// @brief whether the type sets one of the values which define the jam-jam time gap (tauJF, tauJJ)
+    inline bool hasJamHeadwayTimes() const {
+        return myHeadwayTimeJF >= 0 || myHeadwayTimeJJ >= 0;
+    }
+
     /// @brief whether startupDelay should be applied after stopping
     virtual bool startupDelayStopped() const {
         return false;
@@ -770,6 +800,9 @@ protected:
     /// @brief The driver's desired time headway (aka reaction time tau) [s]
     double myHeadwayTime;
 
+    /// @brief The net time gaps of the mesoscopic model [s], negative if not set
+    const double myHeadwayTimeFF, myHeadwayTimeFJ, myHeadwayTimeJF, myHeadwayTimeJJ;
+
     /// @brief The startup delay after halting [s]
     SUMOTime myStartupDelay;
 
@@ -779,6 +812,10 @@ protected:
     /// @brief The vehicle's desired acceleration profile [m/s^2]
     LinearApproxHelpers::LinearApproxMap myDesAccelProfile;
 
-
+private:
+    /// @brief the value of the type divided by the number of lanes if set, otherwise the value of the segment times tau
+    inline double getMesoHeadwayTime(const double typeTau, const SUMOTime segmentTau, const double laneScale) const {
+        return typeTau < 0 ? (double)segmentTau * getHeadwayTime() : (double)TIME2STEPS(typeTau) / laneScale;
+    }
 
 };

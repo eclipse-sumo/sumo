@@ -36,6 +36,7 @@ class MSEdge;
 class MSLink;
 class MSDetectorFileOutput;
 class MSVehicleControl;
+class MSVehicleType;
 class MEVehicle;
 class OutputDevice;
 
@@ -552,17 +553,11 @@ public:
         myStartOffset = offset;
     }
 
-    /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
-    inline SUMOTime getMinTauWithVehLength(double lengthWithGap, double vehicleTau) const {
-        return (SUMOTime)((double)myTau_ff * vehicleTau + lengthWithGap * myTau_length);
-    }
+    /// @brief the free-flow gross time gap (leader front to follower front) using the values of the given vehicle type
+    SUMOTime getMinTauWithVehLength(const MSVehicleType& type) const;
 
     /// @brief like getMinTauWithVehLength but using the jam-state dependent net time gap of the given queue (as in getMeanSpeed)
-    inline SUMOTime getTauWithVehLength(int qIdx, double lengthWithGap, double vehicleTau) const {
-        assert(qIdx >= 0 && qIdx < (int)myQueues.size());
-        const SUMOTime tau = myQueues[qIdx].getOccupancy() < myJamThreshold ? myTau_ff : myTau_jf;
-        return tauWithVehLength(tau, lengthWithGap, vehicleTau);
-    }
+    SUMOTime getTauWithVehLength(int qIdx, const MSVehicleType& type) const;
 
 protected:
     /// @brief whether veh overtakes the queue's last vehicle, drawn from a number specific to vehicle and segment
@@ -595,7 +590,14 @@ protected:
         return (SUMOTime)((double)tau * vehicleTau + lengthWithGap * myTau_length);
     }
 
-    SUMOTime getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold) const;
+    /// @brief like tauWithVehLength for a net time gap which already depends on the vehicle type
+    inline SUMOTime grossTimeGap(double netTau, double lengthWithGap) const {
+        return (SUMOTime)(netTau + lengthWithGap * myTau_length);
+    }
+
+    /// @brief the net time gap for the jam-jam case, lengthFactor scales the vehicle length at the jam threshold
+    SUMOTime getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold,
+                      SUMOTime tauJF, SUMOTime tauJJ, double lengthFactor) const;
 
     /// @brief compute current headway depending on traffic state
     virtual SUMOTime computeHeadway(Queue& q, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const;
@@ -639,6 +641,9 @@ protected:
 
     /// @brief The time headway parameters, see the Eissfeldt thesis
     SUMOTime myTau_ff, myTau_fj, myTau_jf, myTau_jj;
+
+    /// @brief The number of lanes represented by the queue, the time headway parameters are divided by this
+    double myLaneScale = 1.;
 
     /// @brief Whether tls penalty is enabled
     bool myTLSPenalty;
