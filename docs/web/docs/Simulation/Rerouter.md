@@ -16,7 +16,7 @@ the definition. The declaration values are:
 
 | Attribute Name | Value Type  | Description                                                                                            |
 | -------------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| **id**         | id (string) | The id of of the rerouter                                                                              |
+| **id**         | id (string) | The id of the rerouter                                                                              |
 | **edges**      | stringList  | A list of edge ids where vehicles shall be rerouted                                                    |
 | probability    | float       | The probability for vehicle rerouting (0-1), default 1                                                 |
 | timeThreshold  | time (s)    | minimum accumulated waiting time before the rerouter takes effect (default 0 applies always)           |
