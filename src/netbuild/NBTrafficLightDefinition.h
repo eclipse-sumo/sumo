@@ -275,10 +275,12 @@ public:
                                 NBEdge* by, int byLane, bool incoming) = 0;
 
     /// @brief patches (loaded) signal plans by modifying lane indices
-    virtual void shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold = -1) {
+    /// @param[in] incoming Whether the affected lane is on the incoming edge
+    virtual void shiftTLConnectionLaneIndex(NBEdge* edge, int offset, int threshold, bool incoming) {
         UNUSED_PARAMETER(edge);
         UNUSED_PARAMETER(offset);
         UNUSED_PARAMETER(threshold);
+        UNUSED_PARAMETER(incoming);
     }
 
     /** @brief Returns the list of incoming edges (must be build first)
