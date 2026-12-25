@@ -1,0 +1,13 @@
+sumo unknown option exit code: 1
+netconvert unknown option exit code: 1
+netgenerate unknown option exit code: 1
+duarouter unknown option exit code: 1
+jtrrouter unknown option exit code: 1
+marouter unknown option exit code: 1
+dfrouter unknown option exit code: 1
+od2trips unknown option exit code: 1
+polyconvert unknown option exit code: 1
+activitygen unknown option exit code: 1
+sumo broken network exit code: 1
+sumo broken configuration exit code: 1
+sumo occupied port exit code: 1
