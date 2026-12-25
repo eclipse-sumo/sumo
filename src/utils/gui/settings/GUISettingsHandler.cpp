@@ -42,9 +42,10 @@
 // ===========================================================================
 // method definitions
 // ===========================================================================
-GUISettingsHandler::GUISettingsHandler(FXApp* app, const std::string& content, bool isFile, bool netedit) :
+GUISettingsHandler::GUISettingsHandler(FXApp* app, const std::string& content, bool isFile, bool netedit, bool storeSchemes) :
     SUMOSAXHandler(content),
     myApp(app),
+    myStoreSchemes(storeSchemes),
     mySettings(nullptr, "TEMPORARY_NAME", netedit),
     myDelay(-1), myLookFrom(-1, -1, -1), myLookAt(-1, -1, -1), myZCoordSet(true),
     myRotation(0),
@@ -489,7 +490,7 @@ void
 GUISettingsHandler::myEndElement(int element) {
     switch (element) {
         case SUMO_TAG_VIEWSETTINGS_SCHEME: {
-            if (mySettings.name != "") {
+            if (myStoreSchemes && mySettings.name != "") {
                 gSchemeStorage.add(mySettings);
                 myLoadedSettingNames.push_back(mySettings.name);
             }
@@ -561,7 +562,8 @@ GUISettingsHandler::addSettings(GUISUMOAbstractView* view) const {
 
 void
 GUISettingsHandler::applyViewport(GUISUMOAbstractView* view) const {
-    if (myLookFrom.z() > 0 || myZoom > 0) {
+    // a viewport with z and without zoom can only be shown in a 3D view
+    if (myZoom > 0 || (view->is3DView() && myLookFrom.z() > 0)) {
         // z value stores zoom so we must convert first
         double z = (view->is3DView()) ? myLookFrom.z() : view->getChanger().zoom2ZPos(myZoom);
         if (view->is3DView() && !myZCoordSet) { // set view angle to ground to at least 45 degrees if no Z coordinate is given

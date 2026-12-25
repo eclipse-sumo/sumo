@@ -43,8 +43,9 @@ class GUISettingsHandler : public SUMOSAXHandler {
 public:
     /** @brief Constructor
      * @param[in] file the file to parse
+     * @param[in] storeSchemes whether parsed color schemes are added to the global scheme storage
      */
-    GUISettingsHandler(FXApp* app, const std::string& content, bool isFile = true, bool netedit = false);
+    GUISettingsHandler(FXApp* app, const std::string& content, bool isFile = true, bool netedit = false, bool storeSchemes = true);
 
 
     /// @brief Destructor
@@ -145,6 +146,9 @@ public:
 private:
     /// @brief pointer to App
     FXApp* myApp;
+
+    /// @brief whether parsed color schemes are added to the global scheme storage
+    const bool myStoreSchemes;
 
     /// @brief The settings to fill
     GUIVisualizationSettings mySettings;
