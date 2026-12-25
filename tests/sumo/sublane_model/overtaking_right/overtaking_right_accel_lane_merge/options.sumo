@@ -1,0 +1,3 @@
+--no-step-log --no-duration-log --net-file=motorway.net.xml
+--routes=input_routes.rou.xml --fcd-output fcd.xml
+--device.fcd.explicit ramp --fcd-output.attributes speed,lane
