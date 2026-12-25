@@ -1521,6 +1521,14 @@ GNEApplicationWindow::handleEvent_FileLoaded(GUIEvent* e) {
             viewParent->getView()->addDecals(settings.getDecals());
             settings.applyViewport(viewParent->getView());
             settings.setSnapshots(viewParent->getView());
+        } else if (viewParent->getView() && (fileLoadedEvent->getType() == GNEEvent_FileLoaded::Type::SUMOCFG)
+                   && !mySumoOptions.isDefault("gui-settings-file")) {
+            // apply only viewport and decals of the sumo config, the other settings differ between sumo-gui and netedit
+            for (const std::string& file : mySumoOptions.getStringVector("gui-settings-file")) {
+                GUISettingsHandler settings(getApp(), file, true, true, false);
+                viewParent->getView()->addDecals(settings.getDecals());
+                settings.applyViewport(viewParent->getView());
+            }
         }
         // set network name on the caption
         setTitle(MFXUtils::getTitleText(myTitlePrefix, fileLoadedEvent->getFile().c_str()));

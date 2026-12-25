@@ -1,0 +1,4 @@
+<viewsettings type="osg">
+    <!-- a 3D viewport without zoom must not change the view of netedit -->
+    <viewport x="70" y="60" z="100" centerX="50" centerY="50"/>
+</viewsettings>
