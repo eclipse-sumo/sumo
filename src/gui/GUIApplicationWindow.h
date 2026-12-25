@@ -169,6 +169,9 @@ public:
     /// @brief Called on menu Edit->Edit Chosen
     long onCmdEditChosen(FXObject*, FXSelector, void*);
 
+    /// @brief select all vehicles, persons and containers of the chosen vehicle class
+    long onCmdSelectByVClass(FXObject*, FXSelector, void*);
+
     /// @brief Called on menu Edit->Edit Breakpoints
     long onCmdEditBreakpoints(FXObject*, FXSelector, void*);
 
@@ -422,11 +425,12 @@ protected:
     FXMenuPane* myFileMenu = nullptr,
                 *myEditMenu = nullptr,
                  *mySelectByPermissions = nullptr,
-                  *mySettingsMenu = nullptr,
-                   *myLocatorMenu = nullptr,
-                    *myControlMenu = nullptr,
-                     *myWindowMenu = nullptr,
-                      *myHelpMenu = nullptr;
+                  *mySelectByVClass = nullptr,
+                   *mySettingsMenu = nullptr,
+                    *myLocatorMenu = nullptr,
+                     *myControlMenu = nullptr,
+                      *myWindowMenu = nullptr,
+                       *myHelpMenu = nullptr;
 
     /// @brief FXMenu pane for recent networks
     FXMenuPane* myFileMenuRecentNetworks = nullptr;
@@ -436,6 +440,7 @@ protected:
 
     /// @brief the menu cascades
     FXMenuCascade* mySelectLanesMenuCascade = nullptr;
+    FXMenuCascade* mySelectObjectsMenuCascade = nullptr;
 
     /// @brief menuCheck for enable/disable load additionals in netedit
     FXMenuCheck* myLoadAdditionalsInNetedit = nullptr;
