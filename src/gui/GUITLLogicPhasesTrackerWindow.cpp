@@ -563,7 +563,7 @@ GUITLLogicPhasesTrackerWindow::drawValues(GUITLLogicPhasesTrackerPanel& caller) 
             if (myGreenMode->getCurrentItem() != 0) {
                 SUMOTime drawnDuration = 0;
                 double xOffset = 0;
-                if (state == LINKSTATE_TL_GREEN_MINOR || state == LINKSTATE_TL_GREEN_MAJOR) {
+                if (MSPhaseDefinition::isGreen(state)) {
                     if (myGreenMode->getCurrentItem() == 1) {
                         drawnDuration = *pd;
                     } else {

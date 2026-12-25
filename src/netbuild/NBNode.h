@@ -844,6 +844,11 @@ public:
         return isTrafficLight(myType);
     }
 
+    /// @brief whether the right-of-way rules of zipper junctions apply
+    inline bool isZipper() const {
+        return myType == SumoXMLNodeType::ZIPPER || myType == SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER;
+    }
+
     /// @brief check if node is a simple continuation
     bool isSimpleContinuation(bool checkLaneNumbers = true, bool checkWidth = false) const;
 

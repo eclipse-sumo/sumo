@@ -48,8 +48,8 @@ Vehicles that approach an intersection distinguish 3 cases
 - neither crossing nor merging takes place or the vehicle has
   right-of-way (linkState *M*,*G* or *O* ): vehicles drive across the
   intersection without slowdown
-- a zipper merge must be performed (only at junction of type
-  type="zipper", linkState *Z*). Speed depends directly on neighboring
+- a zipper merge must be performed (only at junctions of type
+  type="zipper" or type="traffic_light_zipper", linkState *Z*). Speed depends directly on neighboring
   traffic (braking only takes place on demand)
 - interference with other streams of traffic is possible
   (merging/crossing) and vehicle does not have right of way: vehicle

@@ -79,6 +79,7 @@ NWWriter_Amitran::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             case SumoXMLNodeType::TRAFFIC_LIGHT:
             case SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION:
             case SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED:
+            case SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER:
                 device << "\" type=\"trafficLight";
                 break;
             case SumoXMLNodeType::PRIORITY:

@@ -282,7 +282,7 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
     for (const MSPhaseDefinition* phase : myPhases) {
         const std::string& state = phase->getState();
         for (int i = 0; i < numLinks; i++)  {
-            if (state[i] == LINKSTATE_TL_GREEN_MAJOR) {
+            if (MSPhaseDefinition::isMajorGreen(state[i])) {
                 neverMajor[i] = false;
             }
         }
@@ -324,7 +324,7 @@ MSActuatedTrafficLightLogic::init(NLDetectorBuilder& nb) {
             std::map<MSInductLoop*, std::set<int> > loopLinks;
 
             for (int i = 0; i < numLinks; i++)  {
-                if (state[i] == LINKSTATE_TL_GREEN_MAJOR) {
+                if (MSPhaseDefinition::isMajorGreen(state[i])) {
                     greenLinks.insert(i);
                     if (phase->isActuated()) {
                         actuatedLinks.insert(i);
@@ -524,7 +524,7 @@ MSActuatedTrafficLightLogic::weakConflict(int tlIndex, const std::string& state)
             if (i == tlIndex) {
                 continue;
             }
-            if (state[i] == LINKSTATE_TL_GREEN_MAJOR || state[i] == LINKSTATE_TL_GREEN_MINOR) {
+            if (MSPhaseDefinition::isGreen(state[i])) {
                 for (MSLink* foe : getLinksAt(i)) {
                     // junction logic is based on junction link index rather than tl index
                     int foeIndex = foe->getIndex();
@@ -730,7 +730,7 @@ MSActuatedTrafficLightLogic::getMinimumMinDuration(MSLane* lane, const std::set<
         const MSPhaseDefinition* phase = myPhases[pI];
         const std::string& state = phase->getState();
         for (int i = 0; i < (int)state.size(); i++)  {
-            if (state[i] == LINKSTATE_TL_GREEN_MAJOR || state[i] == LINKSTATE_TL_GREEN_MINOR) {
+            if (MSPhaseDefinition::isGreen(state[i])) {
                 for (MSLane* cand : getLanesAt(i)) {
                     if (lane == cand) {
                         if (phase->isActuated()) {
@@ -749,7 +749,7 @@ MSActuatedTrafficLightLogic::getMinimumMinDuration(MSLane* lane, const std::set<
 bool
 MSActuatedTrafficLightLogic::hasMajor(const std::string& state, const LaneVector& lanes) const {
     for (int i = 0; i < (int)state.size(); i++) {
-        if (state[i] == LINKSTATE_TL_GREEN_MAJOR) {
+        if (MSPhaseDefinition::isMajorGreen(state[i])) {
             for (MSLane* cand : getLanesAt(i)) {
                 for (MSLane* lane : lanes) {
                     if (lane == cand) {
@@ -840,7 +840,7 @@ MSActuatedTrafficLightLogic::trySwitch() {
         const std::string& state = getCurrentPhaseDef().getState();
         SUMOTime lastDuration = SIMSTEP - myLastTrySwitchTime;
         for (int i = 0; i < myNumLinks; i++) {
-            if (state[i] == 'G' || state[i] == 'g') {
+            if (MSPhaseDefinition::isGreen(state[i])) {
                 myLinkGreenTimes[i] += lastDuration;
             } else {
                 myLinkGreenTimes[i] = 0;
@@ -1161,8 +1161,7 @@ MSActuatedTrafficLightLogic::canExtendLinkGreen(int target) {
     }
     const std::string& targetState = myPhases[target]->getState();
     for (int i = 0; i < myNumLinks; i++) {
-        if (myLinkGreenTimes[i] >= myLinkMaxGreenTimes[i] && (
-                    targetState[i] == 'G' || targetState[i] == 'g')) {
+        if (myLinkGreenTimes[i] >= myLinkMaxGreenTimes[i] && MSPhaseDefinition::isGreen(targetState[i])) {
             //std::cout << SIMTIME << " cannotExtendLinkGreen target=" << target << " i=" << i << "\n";
             return false;
         }
@@ -1178,8 +1177,8 @@ MSActuatedTrafficLightLogic::getLinkMinDuration(int target) const {
         const std::string& targetState = myPhases[target]->getState();
         for (int i = 0; i < myNumLinks; i++) {
             if (myLinkGreenTimes[i] < myLinkMinGreenTimes[i]
-                    && (state[i] == 'G' || state[i] == 'g')
-                    && !(targetState[i] == 'G' || targetState[i] == 'g')) {
+                    && MSPhaseDefinition::isGreen(state[i])
+                    && !MSPhaseDefinition::isGreen(targetState[i])) {
                 result = MAX2(result, myLinkMinGreenTimes[i] - myLinkGreenTimes[i]);
                 //std::cout << SIMTIME << " getLinkMinDuration myStep=" << myStep << " target=" << target << " i=" << i
                 //    << " greenTime=" << STEPS2TIME(myLinkGreenTimes[i]) << " min=" << STEPS2TIME(myLinkMinGreenTimes[i]) << " result=" << STEPS2TIME(result) << "\n";
@@ -1449,7 +1448,7 @@ MSActuatedTrafficLightLogic::evalAtomicExpression(const std::string& expr) const
                             // If somebody is looking at those values in the tracker
                             // this would be confusing
                             const LinkState ls = getCurrentPhaseDef().getSignalState(linkIndex);
-                            if ((fun == "g" && (ls == LINKSTATE_TL_GREEN_MAJOR || ls == LINKSTATE_TL_GREEN_MINOR))
+                            if ((fun == "g" && MSPhaseDefinition::isGreen(ls))
                                     || (fun == "r" && (ls == LINKSTATE_TL_RED || ls == LINKSTATE_TL_REDYELLOW))) {
                                 const SUMOTime currentGreen = SIMSTEP - myLastTrySwitchTime;
                                 return STEPS2TIME(times[linkIndex] + currentGreen);

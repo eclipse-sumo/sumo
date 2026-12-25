@@ -135,6 +135,9 @@ public:
         return myTLLogic;
     }
 
+    /// @brief whether no 'Z' in the given state belongs to a crossing or to a connection at another junction type than traffic_light_zipper
+    bool isValidZipperState(const std::string& state) const;
+
     /** @brief Sets the offset of this tls
      * @param[in] offset The offset of this cycle
      */

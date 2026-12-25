@@ -1217,7 +1217,10 @@ GNEJunction::setJunctionType(const std::string& value, GNEUndoList* undoList) {
     if (NBNode::isTrafficLight(SUMOXMLDefinitions::NodeTypes.get(value))) {
         if (getNBNode()->isTLControlled() &&
                 // if switching changing from or to traffic_light_right_on_red we need to remove the old plan
+                // (and likewise when leaving traffic_light_zipper because the plan may use 'Z')
                 (getNBNode()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED
+                 || (getNBNode()->getType() == SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER
+                     && SUMOXMLDefinitions::NodeTypes.get(value) != SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER)
                  || SUMOXMLDefinitions::NodeTypes.get(value) == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED)
            ) {
             // make a copy because we will modify the original
@@ -2059,6 +2062,7 @@ GNEJunction::getColorValue(const GUIVisualizationSettings& /* s */, int activeSc
         case 2:
             switch (myNBNode->getType()) {
                 case SumoXMLNodeType::TRAFFIC_LIGHT:
+                case SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER:
                     return 0;
                 case SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION:
                     return 1;
