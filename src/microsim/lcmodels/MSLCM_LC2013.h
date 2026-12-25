@@ -182,6 +182,10 @@ protected:
     /// @brief reserve space at the end of the lane to avoid dead locks
     bool saveBlockerLength(double length, double foeLeftSpace) override;
 
+    double getCooperativeSpeed() const override {
+        return myCooperativeSpeed;
+    }
+
     inline bool amBlockingLeader() {
         return (myOwnState & LCA_AMBLOCKINGLEADER) != 0;
     }

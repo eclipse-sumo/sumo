@@ -1299,6 +1299,9 @@ public:
         return myParkingVehicles;
     }
 
+    /// @brief retrieve parking vehicles blocked from re-entering this lane, sorted ascending by position
+    std::vector<MSVehicle*> getBlockedParkingVehicles() const;
+
     /// @brief whether this lane is selected in the GUI
     virtual bool isSelected() const {
         return false;

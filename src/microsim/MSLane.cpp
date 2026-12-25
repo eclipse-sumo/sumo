@@ -3767,6 +3767,26 @@ MSLane::removeParking(MSBaseVehicle* veh) {
     myParkingVehicles.erase(veh);
 }
 
+
+std::vector<MSVehicle*>
+MSLane::getBlockedParkingVehicles() const {
+    std::vector<MSVehicle*> result;
+    for (const MSBaseVehicle* bv : myParkingVehicles) {
+        MSVehicle* pv = const_cast<MSVehicle*>(dynamic_cast<const MSVehicle*>(bv));
+        if (pv != nullptr && pv->isParking() && !pv->keepStopping(true)
+                && pv->signalSet(MSVehicle::VEH_SIGNAL_BLINKER_LEFT | MSVehicle::VEH_SIGNAL_BLINKER_RIGHT)) {
+            result.push_back(pv);
+        }
+    }
+    if (result.size() > 1) {
+        std::sort(result.begin(), result.end(),
+        [](const MSVehicle* a, const MSVehicle* b) {
+            return a->getPositionOnLane() < b->getPositionOnLane();
+        });
+    }
+    return result;
+}
+
 bool
 MSLane::hasApproaching() const {
     for (const MSLink* link : myLinks) {

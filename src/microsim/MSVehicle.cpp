@@ -2574,9 +2574,9 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                 }
             }
         }
-        // adapt to vehicles blocked from (urgent) lane-changing
-        if (!opposite && lane->getEdge().hasLaneChanger()) {
-            const double vHelp = myLaneChangeModel->getCooperativeHelpSpeed(lane, seen);
+        // adapt to vehicles blocked from (urgent) lane-changing or parking egress
+        if (!opposite && (lane->getEdge().hasLaneChanger() || !lane->getParkingVehicles().empty())) {
+            const double vHelp = myLaneChangeModel->getCooperativeHelpSpeed(lane, seen, v);
 #ifdef DEBUG_PLAN_MOVE
             if (DEBUG_COND && vHelp < v) {
                 std::cout << SIMTIME << "   applying cooperativeHelpSpeed v=" << vHelp << "\n";

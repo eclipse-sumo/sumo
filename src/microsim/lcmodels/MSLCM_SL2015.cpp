@@ -1451,16 +1451,16 @@ MSLCM_SL2015::_wantsChangeSublane(
     }
 #endif
 
+    const bool helpLaneChanger = (amBlockingFollowerPlusNB()
+                                  // VARIANT_6 : counterNoHelp
+                                  && ((myOwnState & myLca) != 0))
+                                 || ((myPreviousState & LCA_COOPERATIVE) != 0
+                                     && !myCanChangeFully
+                                     && (laneOffset * getManeuverDist() > 0));
+    const bool helpParking = isParkingEgressBlocker(*lastBlocked, laDist)
+                             || (lastBlocked != firstBlocked && isParkingEgressBlocker(*firstBlocked, laDist));
     if (laneOffset != 0
-            && ((amBlockingFollowerPlusNB()
-                 // VARIANT_6 : counterNoHelp
-                 && ((myOwnState & myLca) != 0))
-                ||
-                // continue previous cooperative change
-                ((myPreviousState & LCA_COOPERATIVE) != 0
-                 && !myCanChangeFully
-                 // change is in the right direction
-                 && (laneOffset * getManeuverDist() > 0)))
+            && (helpLaneChanger || helpParking)
             && (inconvenience < myCooperativeParam)
             && (changeToBest || currentDistAllows(neighDist, abs(bestLaneOffset) + 1, laDist))) {
 
@@ -1473,7 +1473,7 @@ MSLCM_SL2015::_wantsChangeSublane(
 
         ret |= LCA_COOPERATIVE | LCA_URGENT ;//| LCA_CHANGE_TO_HELP;
         if (!cancelRequest(ret | getLCA(ret, latLaneDist), laneOffset)) {
-            latDist = amBlockingFollowerPlusNB() ? latLaneDist : getManeuverDist();
+            latDist = (amBlockingFollowerPlusNB() || helpParking) ? latLaneDist : getManeuverDist();
             maneuverDist = latDist;
             blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
                                     leaders, followers, blockers,
@@ -2068,44 +2068,7 @@ MSLCM_SL2015::_wantsChangeSublane(
 
 int
 MSLCM_SL2015::slowDownForBlocked(MSVehicle** blocked, int state) {
-    //  if this vehicle is blocking someone in front, we maybe decelerate to let him in
-    if ((*blocked) != nullptr) {
-        double gap = (*blocked)->getPositionOnLane() - (*blocked)->getVehicleType().getLength() - myVehicle.getPositionOnLane() - myVehicle.getVehicleType().getMinGap();
-#ifdef DEBUG_SLOWDOWN
-        if (gDebugFlag2) {
-            std::cout << SIMTIME
-                      << " veh=" << myVehicle.getID()
-                      << " blocked=" << Named::getIDSecure(*blocked)
-                      << " gap=" << gap
-                      << "\n";
-        }
-#endif
-        if (gap > POSITION_EPS) {
-            //const bool blockedWantsUrgentRight = (((*blocked)->getLaneChangeModel().getOwnState() & LCA_RIGHT != 0)
-            //    && ((*blocked)->getLaneChangeModel().getOwnState() & LCA_URGENT != 0));
-
-            if (myVehicle.getSpeed() < myVehicle.getCarFollowModel().getMaxDecel()
-                    //|| blockedWantsUrgentRight  // VARIANT_10 (helpblockedRight)
-               ) {
-                if ((*blocked)->getSpeed() < SUMO_const_haltingSpeed) {
-                    state |= LCA_AMBACKBLOCKER_STANDING;
-                } else {
-                    state |= LCA_AMBACKBLOCKER;
-                }
-                const double targetSpeed = getCarFollowModel().followSpeed(
-                                               &myVehicle, myVehicle.getSpeed(), (gap - POSITION_EPS),
-                                               (*blocked)->getSpeed(), (*blocked)->getCarFollowModel().getMaxDecel());
-#ifdef DEBUG_INFORM
-                if (gDebugFlag2) {
-                    std::cout << "   slowing down for blocked " << Named::getIDSecure(*blocked) << " targetSpeed=" << targetSpeed << "\n";
-                }
-#endif
-                addLCSpeedAdvice(targetSpeed, LCA_CHANGE_TO_HELP);
-                //(*blocked) = 0; // VARIANT_14 (furtherBlock)
-            }
-        }
-    }
-    return state;
+    return slowDownForBlockedVehicle(*blocked, state, myCooperativeSpeed);
 }
 
 

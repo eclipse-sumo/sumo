@@ -630,7 +630,11 @@ public:
     }
 
     /// @brief return speed for helping a vehicle that is blocked from changing
-    double getCooperativeHelpSpeed(const MSLane* lane, double distToLaneEnd) const;
+    double getCooperativeHelpSpeed(const MSLane* lane, double distToLaneEnd, double wantedSpeed = std::numeric_limits<double>::max()) const;
+
+    virtual double getCooperativeSpeed() const {
+        return 1.;
+    }
 
     SUMOTime getCooperativeHelpTime() const {
         return myCooperativeHelpTime;
@@ -654,6 +658,12 @@ protected:
 
     /// @brief whether the influencer cancels the given request
     bool cancelRequest(int state, int laneOffset);
+
+    /// @brief whether blocked is a parking-egress vehicle that ego overlaps or approaches within laDist
+    bool isParkingEgressBlocker(const MSVehicle* blocked, double laDist) const;
+
+    /// @brief compute useful slowdowns for blocked vehicles (shared by LC models)
+    int slowDownForBlockedVehicle(MSVehicle* blocked, int state, double cooperativeSpeed);
 
     /// @brief return the max of maxSpeedLat and lcMaxSpeedLatStanding
     double getMaxSpeedLat2() const;

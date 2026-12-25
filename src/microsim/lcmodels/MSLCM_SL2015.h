@@ -191,6 +191,10 @@ protected:
     /// @brief reserve space at the end of the lane to avoid dead locks
     bool saveBlockerLength(double length, double foeLeftSpace) override;
 
+    double getCooperativeSpeed() const override {
+        return myCooperativeSpeed;
+    }
+
     /// @brief whether the ego vehicle is driving outside edgebounds
     bool outsideEdge() const;
 
