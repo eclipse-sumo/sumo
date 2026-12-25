@@ -20,5 +20,5 @@ Statistics (avg of 400):
  WaitingTime: 0.24
  TimeLoss: 44.53
  DepartDelay: 42.86
-DijkstraRouter answered 154 queries and explored 3.00 edges on average.
+DijkstraRouter answered 185 queries and explored 3.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
