@@ -166,7 +166,8 @@ class AttrFinder(NestingHandler):
 
 
 def xmlescape(value):
-    return saxutils.escape(str(value), {'"': '&quot;'})
+    """Escape an attribute value, including whitespace normalized by XML parsers."""
+    return saxutils.escape(str(value), {'"': '&quot;', '\t': '&#9;', '\n': '&#10;', '\r': '&#13;'})
 
 
 def supports_comments():
