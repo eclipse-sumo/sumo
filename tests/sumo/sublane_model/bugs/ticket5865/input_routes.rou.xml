@@ -1,0 +1,13 @@
+<routes>
+    <vType id="ego" sigma="0" lcImpatience="0.2" lcTimeToImpatience="0"/>
+    <vType id="blocker" sigma="0" length="100"/>
+    <!-- blocks the lane change of ego until it leaves -->
+    <vehicle id="blocker" type="blocker" depart="0" departLane="1" departPos="500">
+        <route edges="beg"/>
+        <stop lane="beg_1" endPos="500" until="20"/>
+    </vehicle>
+    <vehicle id="ego" type="ego" depart="0" departLane="0" departPos="420">
+        <route edges="beg"/>
+        <stop lane="beg_1" endPos="499" duration="1"/>
+    </vehicle>
+</routes>

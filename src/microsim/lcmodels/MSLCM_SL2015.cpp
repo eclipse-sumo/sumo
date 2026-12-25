@@ -263,11 +263,13 @@ void
 MSLCM_SL2015::setOwnState(const int state) {
     MSAbstractLaneChangeModel::setOwnState(state);
     if (myVehicle.isActive()) {
+        // lcTimeToImpatience=0 disables impatience growth (like the default infinity)
+        const double delta = myTimeToImpatience > 0 ? myVehicle.getActionStepLengthSecs() / myTimeToImpatience : 0.;
         if ((state & (LCA_STRATEGIC | LCA_SPEEDGAIN)) != 0 && (state & LCA_BLOCKED) != 0) {
-            myImpatience = MIN2(1.0, myImpatience + myVehicle.getActionStepLengthSecs() / myTimeToImpatience);
+            myImpatience = MIN2(1.0, myImpatience + delta);
         } else {
             // impatience decays only to the driver-specific level
-            myImpatience = MAX2(myMinImpatience, myImpatience - myVehicle.getActionStepLengthSecs() / myTimeToImpatience);
+            myImpatience = MAX2(myMinImpatience, myImpatience - delta);
         }
 #ifdef DEBUG_STATE
         if (DEBUG_COND) {
