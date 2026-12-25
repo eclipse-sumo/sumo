@@ -2446,8 +2446,9 @@ MSBaseVehicle::getEmissionParameters() const {
         }
         myEnergyParams->setTransportableMass(tMass);
         if (!MSGlobals::gUseMesoSim && hasDeparted() && getSpeed() < SUMO_const_haltingSpeed) {
-            // a vehicle which left its off-road parking space keeps the stop until the next step but the engine is already running
-            const bool parked = isStoppedParking() && !(isParking() && isOnRoad());
+            // a vehicle which finished off-road parking keeps the stop while it waits to re-enter the lane and in the step
+            // of the insertion but the engine is already running
+            const bool parked = isStoppedParking() && !(isParking() && (isOnRoad() || isIdling()));
             myEnergyParams->setDynamicValues(isStopped() ? MAX2((SUMOTime)0, getNextStop().duration) : -1, parked, getWaitingTime(), 0.);
         }
     }
