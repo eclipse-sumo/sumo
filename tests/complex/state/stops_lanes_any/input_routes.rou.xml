@@ -1,0 +1,11 @@
+<routes>
+    <vType id="t0" sigma="0"/>
+    <vehicle id="onRoad" type="t0" depart="0" departLane="1">
+        <route edges="SC CN"/>
+        <stop edge="SC" lanes="ANY" endPos="80" duration="30"/>
+    </vehicle>
+    <vehicle id="parking" type="t0" depart="0" departLane="1">
+        <route edges="EC CS"/>
+        <stop edge="EC" lanes="ANY" endPos="60" duration="30" parking="true"/>
+    </vehicle>
+</routes>

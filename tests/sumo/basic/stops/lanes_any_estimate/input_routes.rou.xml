@@ -1,0 +1,23 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="automated" sigma="0" lcStrategic="-1" lcKeepRight="0"/>
+    <!-- the estimated delay does not depend on the lane, also after insertion and lane change -->
+    <vehicle id="blocker" depart="0" departLane="1" departPos="50">
+        <route edges="e0 e1 e2"/>
+        <stop lane="e0_1" endPos="55" duration="30"/>
+    </vehicle>
+    <vehicle id="delay" depart="0" departLane="1" departPos="10">
+        <route edges="e0 e1 e2"/>
+        <stop edge="e0" lanes="ANY" endPos="100" duration="5" arrival="20"/>
+    </vehicle>
+    <!-- lane e1_1 does not lead to e2 but it leads to the stop: no transition of control before the stop -->
+    <vehicle id="toc" type="automated" depart="0" departLane="1" departPos="100" departSpeed="10">
+        <route edges="e0 e1 e2"/>
+        <stop edge="e1" lanes="ANY" endPos="60" duration="5" arrival="20"/>
+        <param key="has.toc.device" value="true"/>
+        <param key="device.toc.manualType" value="DEFAULT_VEHTYPE"/>
+        <param key="device.toc.automatedType" value="automated"/>
+        <param key="device.toc.responseTime" value="5"/>
+        <param key="device.toc.dynamicToCThreshold" value="30"/>
+    </vehicle>
+</routes>

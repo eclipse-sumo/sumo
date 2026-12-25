@@ -1,0 +1,3 @@
+Error: Attribute 'lanes' only permits the value 'ANY' for a stop defined by attribute 'edge' on edge '1si' in vehicle 'value'.
+Error: Attribute 'lanes' only permits the value 'ANY' for a stop defined by attribute 'edge' on lane '1si_1' in vehicle 'noEdge'.
+Error: Attribute 'lanes' only permits the value 'ANY' for a stop defined by attribute 'edge' on lane '1si_1' in vehicle 'edgeAndLane'.

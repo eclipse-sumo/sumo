@@ -1,0 +1,14 @@
+<routes>
+    <vehicle id="value" depart="0">
+        <route edges="1si 2o"/>
+        <stop edge="1si" lanes="1si_1" duration="10"/>
+    </vehicle>
+    <vehicle id="noEdge" depart="0">
+        <route edges="1si 2o"/>
+        <stop lane="1si_1" lanes="ANY" duration="10"/>
+    </vehicle>
+    <vehicle id="edgeAndLane" depart="0">
+        <route edges="1si 2o"/>
+        <stop edge="1si" lane="1si_1" lanes="ANY" duration="10"/>
+    </vehicle>
+</routes>
