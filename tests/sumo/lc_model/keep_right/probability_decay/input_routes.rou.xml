@@ -1,0 +1,9 @@
+<routes>
+    <vType id="probe" maxSpeed="36" sigma="0" speedFactor="1" lcStrategic="0" lcCooperative="0" lcSpeedGain="0"
+           lcKeepRight="0.8" lcKeepRightAcceptanceTime="10"/>
+    <vType id="slow" maxSpeed="20" sigma="0" speedFactor="1" lcStrategic="0" lcCooperative="0" lcSpeedGain="0"
+           lcKeepRight="0"/>
+    <route id="main" edges="beg"/>
+    <vehicle id="ego" type="probe" route="main" depart="0" departPos="1000" departLane="1" departSpeed="max"/>
+    <vehicle id="right" type="slow" route="main" depart="5" departPos="1235" departLane="0" departSpeed="max"/>
+</routes>
