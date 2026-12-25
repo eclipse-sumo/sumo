@@ -108,7 +108,7 @@ Reason: All vehicles have left the simulation.
 Statistics (avg of 1000):
  RouteLength: 1001.84
  Speed: 5.60
- Duration: 221.66
+ Duration: 221.53
  WaitingTime: 69.21
  TimeLoss: 150.08
  DepartDelay: 25.79
@@ -127,7 +127,7 @@ Reason: All vehicles have left the simulation.
 Statistics (avg of 1000):
  RouteLength: 1001.49
  Speed: 5.91
- Duration: 204.65
+ Duration: 199.63
  WaitingTime: 61.11
  TimeLoss: 127.94
  DepartDelay: 0.40
