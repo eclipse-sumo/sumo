@@ -23,8 +23,10 @@
 #include <config.h>
 
 #include <cassert>
+#include <cmath>
 #include <vector>
 #include <utils/common/RGBColor.h>
+#include <utils/common/StdDefs.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/gui/images/GUIIcons.h>
 
@@ -69,6 +71,26 @@ public:
         myIcon(icon),
         myBgColor(bgColor) {
         addColor(baseColor, baseValue, colName);
+    }
+
+    /** @brief returns the threshold at position step / steps on the way from one value to another
+     *
+     * A logarithmic scale has its finest resolution at 'from'. If both values are
+     * positive, the thresholds grow by a constant factor. Otherwise, the logarithm
+     * of the (shifted) distance to 'from' is used.
+     */
+    static double interpolateThreshold(double from, double to, int step, int steps, bool logScale) {
+        const double range = to - from;
+        if (!logScale || range == 0) {
+            return from + range * step / steps;
+        }
+        const double fraction = (double)step / steps;
+        if (from > 0 && to > 0) {
+            return from * pow(to / from, fraction);
+        }
+        const double shift = MIN2(1.0, fabs(range) / 100.0);
+        const double distance = shift * (pow(fabs(range) / shift + 1, fraction) - 1);
+        return range > 0 ? from + distance : from - distance;
     }
 
     void setThreshold(const int pos, const double threshold) {

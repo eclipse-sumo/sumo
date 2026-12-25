@@ -172,6 +172,9 @@ public:
 
         /// @brief check button
         FXCheckButton* myFixRange = nullptr;
+
+        /// @brief check button
+        FXCheckButton* myLogScale = nullptr;
     };
 
     /** @brief Constructor

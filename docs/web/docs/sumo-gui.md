@@ -1148,6 +1148,9 @@ edgeData** in the visualization settings dialog.
 The button *Recalibrate Rainbow* can be used to generate a
 coloring scheme that spans the loaded data range for the selected attribute.
 Using the checkboxes min, max, center and 'fix range' it is also possible make the colors span a custom range.
+With the checkbox 'logarithmic', the thresholds are placed on a logarithmic instead of a linear scale, which helps if a few large values dominate the range.
+If the minimum and maximum are positive, the thresholds grow by a constant factor. Otherwise the logarithm of the distance to the minimum (shifted by 1, or by 1% of the range if this is smaller) is used.
+If 'center' is set, both halves of the scale start at the center value.
 When defining a color scheme, a dedicated color for missing data ('No Data') can always be configured.
 
 

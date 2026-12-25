@@ -2122,24 +2122,22 @@ GUISUMOAbstractView::buildMinMaxRainbow(const GUIVisualizationSettings& s, GUICo
             maxValue = MIN2(rs.maxThreshold - MIN2(1.0, rawRange / 100.0), maxValue);
             scheme.addColor(RGBColor(204, 204, 204), rs.maxThreshold);
         }
-        const double range = maxValue - minValue;
         scheme.addColor(rs.colors.front(), minValue);
         const int steps = (int)rs.colors.size() - 1;
         if (rs.setNeutral) {
             const int steps1 = steps / 2;
             const int steps2 = steps - steps1;
-            const double range1 = rs.neutralThreshold - minValue;
-            const double range2 = maxValue - rs.neutralThreshold;
+            // both halves start at the center so that a logarithmic scale is finest there
             for (int i = 1; i < steps1; i++) {
-                scheme.addColor(rs.colors[i], (minValue + range1 * i / steps1));
+                scheme.addColor(rs.colors[i], GUIColorScheme::interpolateThreshold(rs.neutralThreshold, minValue, steps1 - i, steps1, rs.logScale));
             }
             scheme.addColor(rs.colors[steps1], rs.neutralThreshold);
             for (int i = 1; i < steps2; i++) {
-                scheme.addColor(rs.colors[steps1 + i], (rs.neutralThreshold + range2 * i / steps2));
+                scheme.addColor(rs.colors[steps1 + i], GUIColorScheme::interpolateThreshold(rs.neutralThreshold, maxValue, i, steps2, rs.logScale));
             }
         } else {
             for (int i = 1; i < steps; i++) {
-                scheme.addColor(rs.colors[i], (minValue + range * i / steps));
+                scheme.addColor(rs.colors[i], GUIColorScheme::interpolateThreshold(minValue, maxValue, i, steps, rs.logScale));
             }
         }
         scheme.addColor(rs.colors.back(), maxValue);
