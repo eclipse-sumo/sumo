@@ -133,6 +133,9 @@ protected:
 
         void addReminders(MEVehicle* veh) const;
 
+        /// @brief let laneData register a vehicle which enters this queue and starts parking immediately
+        void notifyParking(MEVehicle* veh, const MSMoveReminder::Notification reason, const MSLane* enteredLane) const;
+
     private:
         /// The vClass permissions for this queue
         SVCPermissions myPermissions;
@@ -359,9 +362,10 @@ public:
      * @param[in] v The vehicle to remove
      * @param[in] leaveTime The time at which the vehicle is leaving the que
      * @param[in] reason The reason for removing to send to reminders
+     * @param[in] enteredLane The lane which the vehicle enters next (nullptr if unknown)
      * @return The next first vehicle to add to the net's que
      */
-    MEVehicle* removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason);
+    MEVehicle* removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Notification reason, const MSLane* const enteredLane = nullptr);
 
     /** @brief Returns the link the given car will use when passing the next junction
      *

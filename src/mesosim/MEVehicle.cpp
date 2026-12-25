@@ -34,6 +34,7 @@
 #include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
+#include <microsim/output/MSMeanData.h>
 #include <microsim/output/MSStopOut.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSEdge.h>
@@ -507,7 +508,53 @@ MEVehicle::updateDetectorForWriting(MSMoveReminder* rem, SUMOTime currentTime, S
 
 
 void
-MEVehicle::updateDetectors(const SUMOTime currentTime, const SUMOTime exitTime, const bool isLeave, const MSMoveReminder::Notification reason) {
+MEVehicle::activateReminders(const MSMoveReminder::Notification reason, const MSLane* enteredLane, const MSMoveReminder::Notification laneReason) {
+    if (laneReason == reason) {
+        MSBaseVehicle::activateReminders(reason, enteredLane);
+        return;
+    }
+    // notifyEnter may cause new reminders to be added so we cannot use an iterator
+    for (int i = 0; i < (int)myMoveReminders.size();) {
+        MSMoveReminder* rem = myMoveReminders[i].first;
+        const double remPos = myMoveReminders[i].second;
+        if (rem->getLane() != nullptr && remPos > 0.) {
+#ifdef _DEBUG
+            if (myTraceMoveReminders) {
+                traceMoveReminder("notifyEnter_skipped", rem, remPos, true);
+            }
+#endif
+            ++i;
+        } else {
+            const MSMoveReminder::Notification remReason = isLaneData(rem) ? laneReason : reason;
+            if (rem->notifyEnter(*this, remReason, enteredLane)) {
+#ifdef _DEBUG
+                if (myTraceMoveReminders) {
+                    traceMoveReminder("notifyEnter", rem, remPos, true);
+                }
+#endif
+                ++i;
+            } else {
+#ifdef _DEBUG
+                if (myTraceMoveReminders) {
+                    traceMoveReminder("notifyEnter", rem, remPos, false);
+                }
+#endif
+                myMoveReminders.erase(myMoveReminders.begin() + i);
+            }
+        }
+    }
+}
+
+
+bool
+MEVehicle::isLaneData(const MSMoveReminder* rem) {
+    return rem->getLane() != nullptr && dynamic_cast<const MSMeanData::MeanDataValues*>(rem) != nullptr;
+}
+
+
+void
+MEVehicle::updateDetectors(const SUMOTime currentTime, const SUMOTime exitTime, const bool isLeave,
+                           const MSMoveReminder::Notification reason, const MSLane* const enteredLane) {
     // segments of the same edge have the same reminder so no cleaning up must take place
     const bool cleanUp = isLeave && (reason != MSMoveReminder::NOTIFICATION_SEGMENT);
     for (MoveReminderCont::iterator rem = myMoveReminders.begin(); rem != myMoveReminders.end();) {
@@ -521,7 +568,7 @@ MEVehicle::updateDetectors(const SUMOTime currentTime, const SUMOTime exitTime, 
             }
 #endif
         }
-        if (!isLeave || rem->first->notifyLeave(*this, mySegment == nullptr ? 0 : mySegment->getLength(), reason)) {
+        if (!isLeave || rem->first->notifyLeave(*this, mySegment == nullptr ? 0 : mySegment->getLength(), reason, enteredLane)) {
 #ifdef _DEBUG
             if (isLeave && myTraceMoveReminders) {
                 traceMoveReminder("notifyLeave", rem->first, rem->second, true);
