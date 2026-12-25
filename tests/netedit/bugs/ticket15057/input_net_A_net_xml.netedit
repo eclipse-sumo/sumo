@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T16:03:41.275242+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T16:07:02.771033+00:00 by Eclipse SUMO netedit v1.29.0-0000000000
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
@@ -38,11 +38,11 @@
 
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,0.00,100.00" origBoundary="0.00,0.00,0.00,100.00" projParameter="!"/>
 
-    <edge id="A1A0" from="A1" to="A0" priority="-1">
-        <lane id="A1A0_0" index="0" speed="13.89" length="100.00" shape="1.60,100.00 1.60,0.00"/>
+    <edge id="A0A1" from="A0" to="A1" priority="-1">
+        <lane id="A0A1_0" index="0" speed="13.89" length="100.00" shape="-1.60,0.00 -1.60,100.00"/>
     </edge>
 
-    <junction id="A0" type="dead_end" x="0.00" y="0.00" incLanes="A1A0_0" intLanes="" shape="3.20,0.00 0.00,0.00"/>
-    <junction id="A1" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 3.20,100.00"/>
+    <junction id="A0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 -3.20,0.00"/>
+    <junction id="A1" type="dead_end" x="0.00" y="100.00" incLanes="A0A1_0" intLanes="" shape="-3.20,100.00 0.00,100.00"/>
 
 </net>
