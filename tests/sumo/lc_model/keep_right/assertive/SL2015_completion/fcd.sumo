@@ -74,15 +74,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="overtaken" pos="103.00" lane="beg_0" posLat="-1.10"/>
     </timestep>
     <timestep time="7.00">
-        <vehicle id="ego" pos="127.23" lane="beg_0" posLat="0.40"/>
-        <vehicle id="overtaken" pos="116.00" lane="beg_0" posLat="-0.10"/>
+        <vehicle id="ego" pos="127.23" lane="beg_0" posLat="1.10"/>
+        <vehicle id="overtaken" pos="116.00" lane="beg_0" posLat="-1.10"/>
     </timestep>
     <timestep time="8.00">
-        <vehicle id="ego" pos="141.12" lane="beg_0" posLat="0.00"/>
-        <vehicle id="overtaken" pos="126.63" lane="beg_0" posLat="0.90"/>
+        <vehicle id="ego" pos="141.12" lane="beg_0" posLat="0.40"/>
+        <vehicle id="overtaken" pos="129.00" lane="beg_0" posLat="-1.10"/>
     </timestep>
     <timestep time="9.00">
         <vehicle id="ego" pos="155.01" lane="beg_0" posLat="0.00"/>
-        <vehicle id="overtaken" pos="138.35" lane="beg_1" posLat="-1.30"/>
+        <vehicle id="overtaken" pos="139.93" lane="beg_0" posLat="-1.10"/>
     </timestep>
 </fcd-export>

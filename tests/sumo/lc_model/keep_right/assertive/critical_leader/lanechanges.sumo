@@ -43,5 +43,4 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <lanechanges>
-    <change id="ego" type="fast" time="3.00" from="beg_1" to="beg_0" dir="-1" speed="13.89" pos="89.67" reason="keepRight" leaderGap="5.67" leaderSecureGap="0.20" leaderSpeed="18.34" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
 </lanechanges>
