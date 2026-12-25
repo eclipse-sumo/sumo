@@ -1582,7 +1582,9 @@ MSLCM_LC2013::_wantsChange(
     const bool hasBidiNeighFollower = neighLane.getBidiLane() != nullptr && MSLCHelper::isBidiFollower(&myVehicle, neighFollow.first);
     const MSLane* neighNext = neigh->bestContinuations.size() > 1 ? neigh->bestContinuations[1] : nullptr;
     const MSLink* neighNextLink = neighNext != nullptr ? neigh->lane->getLinkTo(neighNext) : nullptr;
-    const bool currPotentialGain = driveToNextStop == -std::numeric_limits<double>::max()
+    // the opposite direction lane carries oncoming vehicles and their speed does not show which
+    // speed ego can reach. Changes to this lane and back always use the 1s anticipation
+    const bool currPotentialGain = !checkOpposite && driveToNextStop == -std::numeric_limits<double>::max()
                                    && (leader.first != nullptr || currentDist < neighDist || neighVMax > vMax);
     const bool neighPrioritized = !curr->lane->getEdge().isRoundabout()
                                   && (neighNext == nullptr ? best->bestContinuations.size() <= 1
