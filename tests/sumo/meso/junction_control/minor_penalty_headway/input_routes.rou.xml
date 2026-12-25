@@ -1,0 +1,7 @@
+<routes>
+    <vType id="car" length="3" minGap="2" sigma="0"/>
+    <!-- saturated minor approach -->
+    <flow id="minor" type="car" from="WC" to="CE" begin="0" period="1" number="5"/>
+    <!-- saturated priority approach, separated in time to avoid conflicts -->
+    <flow id="priority" type="car" from="SC" to="CE" begin="100" period="1" number="5"/>
+</routes>
