@@ -132,7 +132,7 @@ main(int argc, char* argv[]) {
             WRITE_ERROR(e.what());
         }
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
-        ret = 1;
+        ret = e.getExitCode();
 #ifndef _DEBUG
     } catch (const std::exception& e) {
         if (std::string(e.what()) != std::string("")) {

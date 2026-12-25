@@ -86,7 +86,7 @@ OptionsIO::getOptions(const bool commandLineOnly) {
     // preparse the options
     //  (maybe another configuration file was chosen)
     if (!OptionsParser::parse(myArgs, true)) {
-        throw ProcessError(TL("Could not parse commandline options."));
+        throw ProcessError(TL("Could not parse commandline options."), ProcessError::EXIT_COMMAND_LINE);
     }
     if (!commandLineOnly || OptionsCont::getOptions().isSet("save-configuration", false)) {
         // read the configuration when everything's ok
@@ -133,7 +133,7 @@ OptionsIO::loadConfiguration() {
         // reparse the options (overwrite the settings from the configuration file)
         oc.resetWritable();
         if (!OptionsParser::parse(myArgs)) {
-            throw ProcessError(TL("Could not parse commandline options."));
+            throw ProcessError(TL("Could not parse commandline options."), ProcessError::EXIT_COMMAND_LINE);
         }
     }
 }

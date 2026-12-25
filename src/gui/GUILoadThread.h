@@ -65,6 +65,11 @@ public:
 
     const std::string& getFileName() const;
 
+    /// @brief the exit code of the application if the last loading failed
+    int getExitCode() const {
+        return myExitCode;
+    }
+
 protected:
     /** @brief Closes the loading process
      *
@@ -96,5 +101,8 @@ protected:
 
     /// whether we are running in libsumo
     const bool myAmLibsumo;
+
+    /// @brief the exit code of the application if the last loading failed
+    int myExitCode = 1;
 
 };

@@ -510,9 +510,10 @@ and simply type `git pull`.
 
 ### What is the meaning of the different exit codes (linux command line)
 
-  0 is success, 1 is a recognized error and anything above is an
-  unorderly termination (crash). If you see exit codes other than 0 or
-  1 [please tell us about it](FAQ.md#how_do_i_report_erroneous_behavior_of_a_sumo_application)
+  0 is success, 1, 2 and 3 are recognized errors (see
+  [Exit Codes](Basics/Using_the_Command_Line_Applications.md#exit_codes))
+  and anything above is an unorderly termination (crash). If you see
+  exit codes above 3 [please tell us about it](FAQ.md#how_do_i_report_erroneous_behavior_of_a_sumo_application)
 
 ### What's the deal with *schema resolution* warnings / xsd errors?
 

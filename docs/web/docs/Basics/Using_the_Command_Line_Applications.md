@@ -379,6 +379,23 @@ Setting the option **--human-readable-time** also affects how some time values a
 ## Input
 All time values in options and xml input may always be given as seconds or in "HH:MM:SS" or "DD:HH:MM:SS" format.
 
+# Exit Codes
+
+The applications written in C++ (for instance [sumo](../sumo.md), [netconvert](../netconvert.md) or [duarouter](../duarouter.md)) return one of the following exit codes:
+
+| Code | Meaning |
+|------|---------|
+| 0 | success |
+| 1 | any error which has none of the codes below |
+| 2 | the command line options could not be parsed, for instance because of an unknown option or a non-numeric value for a number option |
+| 3 | [sumo](../sumo.md) or [sumo-gui](../sumo-gui.md) could not create the server socket for [TraCI](../TraCI/index.md), for instance because the port is in use |
+
+Errors which are found after parsing, for instance an invalid time value or an unknown option in a [configuration file](#configuration_files), lead to code 1.
+
+[sumo-gui](../sumo-gui.md) returns the codes 1 and 3 for errors while loading a simulation only when [`--quit-on-end`](../sumo-gui.md) is set. Otherwise it reports the error and keeps running.
+
+If [sumo](../sumo.md) receives a second interrupt or termination signal before it has ended, it exits immediately with the number of the signal (for instance 2 for SIGINT).
+
 # Using Python tools from the Command Line
 
 Many [tools](../Tools/index.md) that are distributed by SUMO (in the

@@ -1983,7 +1983,7 @@ GUIApplicationWindow::handleEvent_SimulationLoaded(GUIEvent* e) {
         setStatusBarText(TLF("Loading of '%' failed!", ec->myFile));
         if (GUIGlobals::gQuitOnEnd) {
             closeAllWindows();
-            getApp()->exit(1);
+            getApp()->exit(myLoadThread->getExitCode());
         }
     } else {
         // initialise simulation thread
