@@ -1,0 +1,13 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <route id="r" edges="A B"/>
+    <vehicle id="stopped" type="car" depart="0" route="r" departPos="stop" departLane="0">
+        <stop lane="A_0" endPos="197" duration="200"/>
+    </vehicle>
+    <vehicle id="hidden" type="car" depart="0" departLane="1" departPos="stop">
+        <route edges="B"/>
+        <stop lane="B_1" endPos="6" duration="200"/>
+    </vehicle>
+    <flow id="queue" type="car" begin="0" period="2" number="20" route="r" departLane="1" departPos="100" departSpeed="max"/>
+    <vehicle id="ego" type="car" depart="1" route="r" departPos="60" departLane="0"/>
+</routes>
