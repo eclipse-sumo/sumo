@@ -44,6 +44,13 @@ try:
     assert traci.person.getLaneID("p") == lane
     check_position("p", x, y)
 
+    # the lateral offset is kept beyond the lane end
+    for lateral in (0.5, -0.5):
+        traci.person.moveToXY("p", "SC", x + lateral, y - 2, keepRoute=1)
+        traci.simulationStep()
+        assert traci.person.getLaneID("p") == lane
+        check_position("p", x + lateral, y)
+
     traci.person.moveToXY("p", "SC", x + 0.5, y + 10, keepRoute=1)
     traci.simulationStep()
     check_position("p", x + 0.5, y + 10)
