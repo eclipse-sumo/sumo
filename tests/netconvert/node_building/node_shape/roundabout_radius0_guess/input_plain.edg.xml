@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="-E10" from="J14" to="J15" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="-E5" from="J6" to="J12" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="-E6" from="J7" to="J13" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="-E70" from="J11" to="J8" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="E1.17" from="J15" to="J14" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="E17" from="J11" to="J12" priority="-1" numLanes="2" speed="13.89" shape="842.99,573.39 842.58,569.35 842.84,564.41"/>
+    <edge id="E18" from="J12" to="J13" priority="-1" numLanes="2" speed="13.89" shape="842.84,564.41 846.79,563.96 851.25,564.05"/>
+    <edge id="E19" from="J13" to="J14" priority="-1" numLanes="2" speed="13.89" shape="851.25,564.05 851.83,568.28 851.57,573.06"/>
+    <edge id="E20" from="J14" to="J11" priority="-1" numLanes="2" speed="13.89" shape="851.57,573.06 847.01,573.48 842.99,573.39"/>
+    <edge id="E5.22" from="J12" to="J6" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="E60" from="J13" to="J7" priority="-1" numLanes="2" speed="13.89"/>
+    <edge id="E7" from="J8" to="J11" priority="-1" numLanes="2" speed="13.89"/>
+
+</edges>

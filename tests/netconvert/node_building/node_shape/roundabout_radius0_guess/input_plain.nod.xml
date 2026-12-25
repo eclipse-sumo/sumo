@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="J11" x="842.99" y="573.39" type="priority" radius="0.00"/>
+    <node id="J12" x="842.84" y="564.41" type="priority" radius="0.00"/>
+    <node id="J13" x="851.25" y="564.05" type="priority" radius="0.00"/>
+    <node id="J14" x="851.57" y="573.06" type="priority" radius="0.00"/>
+    <node id="J15" x="945.27" y="658.97" type="dead_end"/>
+    <node id="J6" x="662.26" y="405.33" type="dead_end"/>
+    <node id="J7" x="1051.12" y="368.37" type="dead_end"/>
+    <node id="J8" x="669.96" y="749.80" type="dead_end"/>
+</nodes>
