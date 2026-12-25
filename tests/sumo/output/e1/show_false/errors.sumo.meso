@@ -1,0 +1,9 @@
+Error: attribute 'show' is not declared for element 'busStop'
+ In file 'input_additional.add.xml'
+ At line/column 3/85.
+
+Error: attribute 'show' is not declared for element 'busStop'
+ In file 'input_additional.add.xml'
+ At line/column 3/85.
+
+Quitting (on error).
