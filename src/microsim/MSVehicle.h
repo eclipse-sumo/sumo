@@ -2124,7 +2124,7 @@ protected:
     /// @brief handle width transitions
     bool brakeForOverlap(const MSLink* link, const MSLane* lane) const;
 
-    /// @brief abort unfinished lane-change maneuvers and clamp lateral position when lanes merge
+    /// @brief abort unfinished lane-change maneuvers when lanes merge
     void checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, double oldPosLat);
 
 public:

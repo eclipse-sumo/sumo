@@ -5745,27 +5745,11 @@ MSVehicle::checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, do
             if (targetDir != 0 && isMergedNeighbor(targetDir)) {
                 myLaneChangeModel->setManeuverDist(0.);
                 myLaneChangeModel->setSpeedLat(0.);
-                if (myInfluencer != nullptr) {
-                    myInfluencer->resetLatDist();
-                }
-            }
-        }
-        const double overlap = getLateralOverlap(myState.myPosLat, myLane);
-        if (overlap > NUMERICAL_EPS) {
-            const int overlapDir = myState.myPosLat > 0 ? 1 : -1;
-            if (isMergedNeighbor(overlapDir)) {
-                const double maxPosLat = MAX2(0., 0.5 * (myLane->getWidth() - getWidth()));
-                const double clampedPosLat = overlapDir > 0 ? maxPosLat : -maxPosLat;
-                const double delta = clampedPosLat - myState.myPosLat;
-                myState.myPosLat = clampedPosLat;
-                myCachedPosition = Position::INVALID;
-                const double remDist = myLaneChangeModel->getManeuverDist();
-                if (remDist * delta > 0) {
-                    myLaneChangeModel->setManeuverDist(fabs(remDist) > fabs(delta) ? remDist - delta : 0.);
-                }
-                if (myInfluencer != nullptr && myInfluencer->getLatDist() * delta > 0) {
-                    const double traciRem = myInfluencer->getLatDist();
-                    myInfluencer->setSublaneChange(fabs(traciRem) > fabs(delta) ? traciRem - delta : 0.);
+                if (traciLatDist != 0) {
+                    // a vehicle beyond the road boundary moves back instead of continuing
+                    const double beyond = (myLane->getParallelLane(targetDir, false) != nullptr ? 0.
+                                           : MAX2(0., MIN2(targetDir * myState.myPosLat, getLateralOverlap(myState.myPosLat, myLane))));
+                    myInfluencer->setSublaneChange(-targetDir * beyond);
                 }
             }
         }
