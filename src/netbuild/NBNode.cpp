@@ -1999,7 +1999,7 @@ NBNode::isCombinedOnOffRamp(const NBEdge* in, const NBEdge* out1, const NBEdge* 
             visited.insert(prev);
             curr = prev;
         } else {
-            return curr == in && in->getLaneStruct(reliefFromLane - 1).accelRamp;
+            return curr == in && seen >= MIN_WEAVE_LENGTH && in->getLaneStruct(reliefFromLane - 1).accelRamp;
         }
     }
 }

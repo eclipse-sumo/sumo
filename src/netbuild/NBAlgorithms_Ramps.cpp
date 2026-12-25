@@ -65,7 +65,7 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
     NBEdgeCont& ec = nb.getEdgeCont();
     NBDistrictCont& dc = nb.getDistrictCont();
     std::set<NBEdge*> incremented;
-    std::vector<BuiltOffRamp> builtOffRamps;
+    std::map<NBNode*, std::string, ComparatorIdLess> builtOffRamps;
     // collect join exclusions
     std::set<std::string> noramps;
     if (oc.isSet("ramps.unset")) {
@@ -145,15 +145,22 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
     }
     const double maxWeaveLength = oc.getFloat("ramps.weave-connections");
     if (maxWeaveLength > 0) {
-        for (const BuiltOffRamp& offRamp : builtOffRamps) {
-            if (offRamp.node->getIncomingEdges().size() == 1 && offRamp.node->getOutgoingEdges().size() == 2) {
-                NBEdge* in = offRamp.node->getIncomingEdges()[0];
-                if (in->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_USER
-                        && offRamp.node->isCombinedOnOffRamp(in, offRamp.ramp, offRamp.highway,
-                                                             0, 0, 0, maxWeaveLength)) {
-                    in->addLane2LaneConnection(offRamp.ramp->getNumLanes(), offRamp.ramp, offRamp.ramp->getNumLanes() - 1,
-                                               NBEdge::Lane2LaneInfoType::VALIDATED, true);
-                }
+        for (const auto& item : builtOffRamps) {
+            NBNode* const node = item.first;
+            if (node->getIncomingEdges().size() != 1 || node->getOutgoingEdges().size() != 2) {
+                continue;
+            }
+            // building another ramp may have split the outgoing edges. The first part keeps the id
+            NBEdge* const in = node->getIncomingEdges()[0];
+            NBEdge* ramp = node->getOutgoingEdges()[0];
+            NBEdge* highway = node->getOutgoingEdges()[1];
+            if (ramp->getID() != item.second) {
+                std::swap(ramp, highway);
+            }
+            if (in->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_USER
+                    && node->isCombinedOnOffRamp(in, ramp, highway, 0, 0, 0, maxWeaveLength)) {
+                in->addLane2LaneConnection(ramp->getNumLanes(), ramp, ramp->getNumLanes() - 1,
+                                           NBEdge::Lane2LaneInfoType::VALIDATED, true);
             }
         }
     }
@@ -321,7 +328,7 @@ NBRampsComputer::buildOnRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDist
 void
 NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDistrictCont& dc, double rampLength, bool dontSplit, bool addLanes,
                               const std::set<NBNode*, ComparatorIdLess>& potOnRamps,
-                              std::vector<BuiltOffRamp>& builtOffRamps) {
+                              std::map<NBNode*, std::string, ComparatorIdLess>& builtOffRamps) {
     NBEdge* potHighway, *potRamp, *prev;
     getOffRampEdges(cur, &potHighway, &potRamp, &prev);
 #ifdef DEBUG_RAMPS
@@ -431,7 +438,7 @@ NBRampsComputer::buildOffRamp(NBNode* cur, NBNodeCont& nc, NBEdgeCont& ec, NBDis
             if (!first->addLane2LaneConnections(0, potRamp, 0, potRamp->getNumLanes(), NBEdge::Lane2LaneInfoType::VALIDATED, false)) {
                 throw ProcessError(TL("Could not set connection!"));
             }
-            builtOffRamps.push_back({cur, potRamp, potHighway});
+            builtOffRamps[cur] = potRamp->getID();
         }
         patchRampGeometry(potRamp, first, potHighway, true);
     }
