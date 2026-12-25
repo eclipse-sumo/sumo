@@ -1839,6 +1839,15 @@ protected:
      */
     void setEmergencyBlueLight(SUMOTime currentTime);
 
+    /// @brief return the bidi lane of the given lane if this vehicle must be visible there and nullptr otherwise
+    MSLane* getSharedBidiLane(const MSLane* lane) const;
+
+    /** @brief register this vehicle once on each of its further lanes, their bidi lanes and the bidi lane of the given lane
+     * @param[in] lane The lane of the vehicle front or nullptr if the vehicle is between lanes
+     * @param[in] renewFurther Whether unchanged further lanes are registered again (this triggers their collision check)
+     */
+    void updatePartialOccupation(const MSLane* lane, bool renewFurther = false);
+
     /// updates myFurtherLanes on lane insertion or after collision
     void computeFurtherLanes(MSLane* enteredLane, double pos, bool collision = false);
 
@@ -1933,6 +1942,8 @@ protected:
     std::vector<MSLane*> myFurtherLanes;
     /// @brief lateral positions on further lanes
     std::vector<double> myFurtherLanesPosLat;
+    /// @brief the lanes on which this vehicle is registered as partial occupator (excluding shadow lanes)
+    std::vector<MSLane*> myPartiallyOccupiedLanes;
 
     /// @brief State of things of the vehicle that can be on or off
     int mySignals;
