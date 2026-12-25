@@ -89,6 +89,14 @@ public:
     const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
                               MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages);
 
+    /// @brief add the personal vehicle which was built by reroute() to the simulation
+    void addPendingVehicle(MSNet* net);
+
+    /// @brief give personal vehicles ids which no other trip of the transportable uses
+    void setAppended() {
+        myAmAppended = true;
+    }
+
     /// logs end of the step
     const std::string setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now, const bool vehicleArrived);
 
@@ -172,6 +180,9 @@ private:
 
     /// @brief personal vehicle to add to simulation after parallel routing completes
     SUMOVehicle* myVehicleToAdd = nullptr;
+
+    /// @brief whether the trip is routed right away and appended to the plan (TraCI appendTrip)
+    bool myAmAppended = false;
 
 private:
     /// @brief Invalidated copy constructor.

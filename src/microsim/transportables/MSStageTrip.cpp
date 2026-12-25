@@ -123,17 +123,29 @@ MSStageTrip::getEdgePos(SUMOTime /* now */) const {
 std::vector<SUMOVehicle*>
 MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin) {
     std::vector<SUMOVehicleParameter*> pars;
+    const auto vehicleID = [&](const std::string& suffix) {
+        if (!myAmAppended) {
+            return transportable->getID() + "_" + suffix;
+        }
+        // other trips of the plan may be routed before or after this one
+        const std::string base = transportable->getID() + "_append" + suffix;
+        std::string id = base;
+        for (int i = 1; vehControl.getVehicle(id) != nullptr; i++) {
+            id = base + "." + toString(i);
+        }
+        return id;
+    };
     for (StringTokenizer st(myVTypes); st.hasNext();) {
         pars.push_back(new SUMOVehicleParameter());
         pars.back()->vtypeid = st.next();
         pars.back()->parametersSet |= VEHPARS_VTYPE_SET;
         pars.back()->departProcedure = DepartDefinition::TRIGGERED;
-        pars.back()->id = transportable->getID() + "_" + toString(pars.size() - 1);
+        pars.back()->id = vehicleID(toString(pars.size() - 1));
     }
     if (pars.empty()) {
         if ((myModeSet & SVC_PASSENGER) != 0) {
             pars.push_back(new SUMOVehicleParameter());
-            pars.back()->id = transportable->getID() + "_0";
+            pars.back()->id = vehicleID("0");
             pars.back()->departProcedure = DepartDefinition::TRIGGERED;
         }
         if ((myModeSet & SVC_TAXI) != 0) {
@@ -147,7 +159,7 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
         if ((myModeSet & SVC_BICYCLE) != 0) {
             pars.push_back(new SUMOVehicleParameter());
             pars.back()->vtypeid = DEFAULT_BIKETYPE_ID;
-            pars.back()->id = transportable->getID() + "_b0";
+            pars.back()->id = vehicleID("b0");
             pars.back()->departProcedure = DepartDefinition::TRIGGERED;
         }
     }
@@ -388,15 +400,21 @@ MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now
         MSStageWaiting start(myOrigin, myOriginStop, -1, transportable->getParameter().depart, myDepartPos, "start", true);
         result = reroute(transportable->getParameter().depart, net->getIntermodalRouter(0), transportable, &start, myOrigin, myDestination, stages);
     }
-    if (myVehicleToAdd != nullptr) {
-        net->getVehicleControl().addVehicle(myVehicleToAdd->getID(), myVehicleToAdd);
-        myVehicleToAdd = nullptr;
-    }
+    addPendingVehicle(net);
     int idx = 1;
     for (MSStage* stage : stages) {
         transportable->appendStage(stage, idx++);
     }
     return result;
+}
+
+
+void
+MSStageTrip::addPendingVehicle(MSNet* net) {
+    if (myVehicleToAdd != nullptr) {
+        net->getVehicleControl().addVehicle(myVehicleToAdd->getID(), myVehicleToAdd);
+        myVehicleToAdd = nullptr;
+    }
 }
 
 
