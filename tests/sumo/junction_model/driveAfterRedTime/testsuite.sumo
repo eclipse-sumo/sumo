@@ -39,3 +39,6 @@ red_15s_brake_foes
 
 # vehicle ignores red light (this time coming from the other direction
 red_15s_EW
+
+# vehicle ignores red lights and foes with minor green yield to it
+red_15s_minor_green_foes
