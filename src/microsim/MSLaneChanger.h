@@ -335,6 +335,9 @@ protected:
     /// @brief whether this edge allows changing to the opposite direction edge
     const bool myChangeToOpposite;
 
+    /// @brief whether these are the internal lanes of a zipper junction, where changing lanes is not permitted
+    const bool myOnZipper;
+
     /* @brief whether neigboring lanes target the same outgoing edge but have different foe links and
      * therefore require an extra MSLink::opened check before changing */
     bool checkOpened;

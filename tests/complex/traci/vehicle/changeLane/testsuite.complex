@@ -21,3 +21,9 @@ lane_deadend
 
 # test changeLane and behavior of surrounding traffic
 changed_while_blocked
+
+# request a lane change between action steps on a zipper junction (#6929)
+zipper_junction
+
+# request a change to the opposite direction on a zipper junction (#6929)
+zipper_junction_opposite

@@ -1,0 +1,11 @@
+<routes>
+    <!-- v0 wants to overtake v1 and could use the opposite internal lane -->
+    <vType id="slow" maxSpeed="1" sigma="0" lcStrategic="-1" lcKeepRight="0"/>
+    <vType id="fast" sigma="0" lcStrategic="-1" lcKeepRight="0" lcSpeedGain="100" lcOpposite="100" minGap="0.5"/>
+    <vehicle id="v1" type="slow" depart="0" departLane="1" departPos="174" departSpeed="max">
+        <route edges="ab zb"/>
+    </vehicle>
+    <vehicle id="v0" type="fast" depart="0" departLane="1" departPos="-12" departSpeed="8">
+        <route edges="ab zb"/>
+    </vehicle>
+</routes>
