@@ -243,15 +243,19 @@ MSRailSignalConstraint_Predecessor::PassedTracker::PassedTracker(MSLane* lane) :
     myPassed(1, ""),
     myLastIndex(-1) {
     if (MSGlobals::gUseMesoSim) {
-        MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(lane->getEdge());
-        if (segment != nullptr) {
+        // vehicles may depart on any segment of the edge
+        for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(lane->getEdge()); segment != nullptr; segment = segment->getNextSegment()) {
             segment->addDetector(this, segment->numQueues() == 1 ? 0 : lane->getIndex());
         }
     }
 }
 
 bool
-MSRailSignalConstraint_Predecessor::PassedTracker::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification /*reason*/, const MSLane* /*enteredLane*/) {
+MSRailSignalConstraint_Predecessor::PassedTracker::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* /*enteredLane*/) {
+    if (reason == MSMoveReminder::NOTIFICATION_SEGMENT) {
+        // meso: the vehicle was already on this edge
+        return false;
+    }
     myLastIndex = (myLastIndex + 1) % myPassed.size();
     myPassed[myLastIndex] = veh.getParameter().getParameter("tripId", veh.getID());
 #ifdef DEBUG_PASSED
@@ -259,7 +263,7 @@ MSRailSignalConstraint_Predecessor::PassedTracker::notifyEnter(SUMOTrafficObject
         std::cout << SIMTIME << " hasPassed " << veh.getID() << " tripId=" << veh.getParameter().getParameter("tripId", veh.getID()) << " index=" << myLastIndex << "\n";
     }
 #endif
-    // In meso only the entry to the tracked segment counts as a pass.
+    // In meso only the entry to the edge counts as a pass.
     return !MSGlobals::gUseMesoSim;
 }
 
