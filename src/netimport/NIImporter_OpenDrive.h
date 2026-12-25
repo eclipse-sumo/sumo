@@ -774,6 +774,11 @@ protected:
     static void setLaneAttributes(const OpenDriveEdge* e, NBEdge::Lane& sumoLane, const OpenDriveLane& odLane, bool saveOrigIDs, const NBTypeCont& tc);
     static void writeRoadObjects(const OpenDriveEdge* e);
 
+    /** @brief Returns whether no vehicle class may use both lanes and warns in this case
+     * @note Connections between such lanes are not imported
+     */
+    static bool isForbiddenConnection(const NBEdge* from, int fromLane, const NBEdge* to, int toLane);
+
     /// The names of openDrive-XML elements (for passing to GenericSAXHandler)
     static SequentialStringBijection::Entry openDriveTags[];
 
