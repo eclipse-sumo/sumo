@@ -90,3 +90,6 @@ ticket3385
 
 # For merging right turning lanes the right lane should  have priority, i.e.  0>3 and 11>14
 ticket4188
+
+# the turning main road has a lower priority in one of its directions (turning by 90 degrees at C and by 40 degrees at D)
+ticket3483
