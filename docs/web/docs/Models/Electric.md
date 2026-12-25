@@ -176,6 +176,21 @@ chargingStation as defined below:
 </routes>
 ```
 
+### Stopping until the battery is full
+
+With `triggered="charged"` the stop lasts until the battery of the vehicle reaches its maximum capacity.
+As for other [triggered stops](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#triggered_stops), `duration` and `until` define the minimum stopping time.
+The attribute `extension` limits the additional waiting time after that.
+
+```xml
+<stop chargingStation="myChargingStationID" triggered="charged"/>
+```
+
+- A vehicle without [battery device](#defining_electric_vehicles) ignores the trigger with a warning.
+- The stop does not end if the battery cannot become full (e.g. the charging power is zero or the vehicle is not parked at a charging station with attribute `parkingArea`) and no `extension` is given.
+- The trigger does not change the default of attribute `parking`.
+- The [mesoscopic model](../Simulation/Meso.md) does not support the trigger and ignores it with a warning.
+
 ## Charging Station output
 
 There are two variants of the charging station output. One lists values for all time steps whereas the other

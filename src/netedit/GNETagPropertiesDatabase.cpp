@@ -7187,7 +7187,7 @@ GNETagPropertiesDatabase::fillCommonStopAttributes(GNETagProperties* tagProperti
                 GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                 TL("Whether a person or container or both may end the stop"),
                 "false");
-        triggered->setDiscreteValues({"false", "person", "container", "join"});
+        triggered->setDiscreteValues({"false", "person", "container", "join", "charged"});
 
         new GNEAttributeProperties(tagProperties, SUMO_ATTR_EXPECTED,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::DEFAULTVALUE,

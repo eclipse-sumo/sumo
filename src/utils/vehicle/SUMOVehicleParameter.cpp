@@ -883,11 +883,13 @@ SUMOVehicleParameter::parseStopTriggers(const std::vector<std::string>& triggers
             stop.containerTriggered = true;
         } else if (val == toString(SUMO_ATTR_JOIN)) {
             stop.joinTriggered = true;
+        } else if (val == "charged") {
+            stop.chargedTriggered = true;
         } else {
             try {
                 stop.triggered = StringUtils::toBool(val);
             } catch (BoolFormatException&) {
-                WRITE_ERROR(TL("Value of stop attribute 'trigger' must be 'person', 'container', 'join' or a boolean"));
+                WRITE_ERROR(TL("Value of stop attribute 'trigger' must be 'person', 'container', 'join', 'charged' or a boolean"));
             }
         }
     }
@@ -915,6 +917,9 @@ SUMOVehicleParameter::Stop::getTriggers() const {
     }
     if (joinTriggered) {
         triggers.push_back(toString(SUMO_ATTR_JOIN));
+    }
+    if (chargedTriggered) {
+        triggers.push_back("charged");
     }
     return triggers;
 }

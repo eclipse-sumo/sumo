@@ -1241,7 +1241,7 @@ Stops can be children of vehicles, routes, persons or containers.
 | started            | float(s) or HH:MM:SS | ≥0                                                                                           | \-                 | the known time of arrival for the stop (i.e. as recorded by a prior simulation). Can be used to overrule 'arrival' by setting option **--use-stop-started** (i.e. when trying to reproduce known timings)                                                                          |
 | extension          | float(s) or HH:MM:SS | ≥0                                                                                           | \-                 | the maximum time by which to extend the stop duration due to boarding persons and when waiting for expected persons / triggered stopping
 | index              | int, "end", "fit" | 0≤index≤number of stops in the route                                                         | "end"              | Where to insert the stop in the vehicle's list of stops. If an index is given that is larger than the previous number of stops and the route loops over the stop edge multiple times, each increment of the index skips over one occurrence of the stop edge |
-| triggered          | string list              | "person", "container", "join", "true", "false"   | "false"   | List of necessary conditions for ending a stop ([see below](#triggered_stops))                                                                                      |
+| triggered          | string list              | "person", "container", "join", "charged", "true", "false" | "false"   | List of necessary conditions for ending a stop ([see below](#triggered_stops))                                                                                      |
 | boardingClasses    | string            | list of [vehicle classes](Simulation/VehiclePermissions.md) or `all`                            | `all`              | person classes allowed to board at the stop. An empty list prevents boarding. |
 | unboardingClasses  | string            | list of [vehicle classes](Simulation/VehiclePermissions.md) or `all`                            | `all`              | person classes allowed to leave at the stop. An empty list prevents alighting. |
 | expected           | string            | list of person IDs                                                                           |                    | list of persons that must board the vehicle before it may continue (only takes effect for triggered stops)             |
@@ -1291,6 +1291,7 @@ However, it is also possible to set other requirements that must be met for the 
 - `"container"`: the vehicle stops until at least one container has been loaded
   - the list of necessary and eligible containers can be further customized with attributes `expectedContainers` and `permitted`
 - `"join"`: the vehicle stops until having [joined with another vehicle](Simulation/Railways.md#joining_two_trains)
+- `"charged"`: the vehicle stops until its [battery](Models/Electric.md#stopping_until_the_battery_is_full) is full
 - `"true"`: alias for `"person"`
 - `"false"`: alias for not defining any trigger conditions
 
