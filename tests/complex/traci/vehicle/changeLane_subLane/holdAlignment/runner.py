@@ -13,8 +13,8 @@
 # SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 # @file    runner.py
-# @author  Jakob Erdmann
-# @date    2018-09-27
+# @author  Mark Colley
+# @date    2026-11-23
 
 import os
 import sys
