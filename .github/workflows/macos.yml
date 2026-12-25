@@ -115,13 +115,13 @@ jobs:
         defaults write org.xquartz.X11 enable_iglx -bool true
         x_up() { /opt/X11/bin/xdpyinfo -display :0 >/dev/null 2>&1; }
         for attempt in 1 2 3; do
-          open -a XQuartz
+          open -a XQuartz || true
           for i in $(seq 40); do x_up && break; sleep 1; done
           # the display has been seen to vanish right after coming up, so require it to be stable
           sleep 5
           x_up && break
           echo "XQuartz not stable on attempt $attempt, restarting"
-          pkill -x X11.bin; pkill -x Xquartz; pkill -x xinit; sleep 3
+          pkill -x X11.bin || true; pkill -x Xquartz || true; pkill -x xinit || true; sleep 3
         done
         x_up
         echo "DISPLAY=:0" >> "$GITHUB_ENV"
