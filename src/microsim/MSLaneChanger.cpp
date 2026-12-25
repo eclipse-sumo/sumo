@@ -367,8 +367,7 @@ MSLaneChanger::change() {
         checkTraCICommands(vehicle);
         if (oldstate != vehicle->getLaneChangeModel().getOwnState()) {
             changed = applyTraCICommands(vehicle);
-        }
-        if (!changed) {
+        } else {
             registerUnchanged(vehicle);
         }
         return changed;
@@ -477,21 +476,26 @@ MSLaneChanger::checkTraCICommands(MSVehicle* vehicle) {
 
 bool
 MSLaneChanger::applyTraCICommands(MSVehicle* vehicle) {
-    // Execute request if not blocked
+    // Execute request if not blocked and if the target lane exists and may be used.
+    // Changes to and from the opposite direction are left to changeOpposite in the next action step
     bool changed = false;
     const int state = vehicle->getLaneChangeModel().getOwnState();
     const int dir = (state & LCA_RIGHT) != 0 ? -1 : ((state & LCA_LEFT) != 0 ? 1 : 0);
-    const bool execute = dir != 0 && ((state & LCA_BLOCKED) == 0);
+    const bool execute = dir != 0 && ((state & LCA_BLOCKED) == 0)
+                         && !vehicle->getLaneChangeModel().isOpposite() && mayChange(dir);
     if (execute) {
         ChangerIt to = myCandi + dir;
         bool continuous = vehicle->getLaneChangeModel().startLaneChangeManeuver(myCandi->lane, to->lane, dir);
         if (continuous) {
+            // registers the vehicle even if it is still on its old lane
             changed = continueChange(vehicle, myCandi);
         } else {
             // insert vehicle into target lane
             to->registerHop(vehicle);
             changed = true;
         }
+    } else {
+        registerUnchanged(vehicle);
     }
     return changed;
 }

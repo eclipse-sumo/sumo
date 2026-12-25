@@ -182,7 +182,7 @@ protected:
     /// @note This is currently only used within non-actionsteps.
     void checkTraCICommands(MSVehicle* vehicle);
 
-    /// @brief Execute TraCI LC-commands.
+    /// @brief Execute TraCI LC-commands and register the vehicle on its lane.
     /// @note This is currently only used within non-actionsteps for the non-sublane model.
     /// @return whether lane was changed
     bool applyTraCICommands(MSVehicle* vehicle);
