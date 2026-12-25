@@ -47,6 +47,8 @@
 #include <microsim/MSJunctionControl.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSStoppingPlace.h>
+#include <microsim/MSTrainHelper.h>
+#include <microsim/MSVehicleType.h>
 #include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
 #include <utils/common/RGBColor.h>
@@ -359,14 +361,23 @@ GUIViewTraffic::doPaintGL(int mode, const Boundary& bound) {
 
     // draw decals (if not in grabbing mode)
     drawDecals();
+    if (myVisualizationSettings->drawForRectangleSelection) {
+        // getObjectsInBoundary() stored the scale of the visible view before changing the viewport
+        myVisualizationSettings->visibleScale = myVisualizationSettings->scale;
+    }
     myVisualizationSettings->scale = m2p(SUMO_const_laneWidth);
     if (myVisualizationSettings->showGrid) {
         paintGLGrid();
     }
     glLineWidth(1);
     glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-    const float minB[2] = { (float)bound.xmin(), (float)bound.ymin() };
-    const float maxB[2] = { (float)bound.xmax(), (float)bound.ymax() };
+    Boundary searchBound = bound;
+    if (myVisualizationSettings->drawForRectangleSelection) {
+        // vehicles are drawn along with their edge but may reach far beyond the boundary of the edge
+        searchBound.grow(getMaxVehicleReach());
+    }
+    const float minB[2] = { (float)searchBound.xmin(), (float)searchBound.ymin() };
+    const float maxB[2] = { (float)searchBound.xmax(), (float)searchBound.ymax() };
     glEnable(GL_POLYGON_OFFSET_FILL);
     glEnable(GL_POLYGON_OFFSET_LINE);
     const SUMORTree& grid = GUINet::getGUIInstance()->getVisualisationSpeedUp(myVisualizationSettings->secondaryShape);
@@ -393,6 +404,25 @@ GUIViewTraffic::doPaintGL(int mode, const Boundary& bound) {
     sm.getColorer(myVisualizationSettings->laneEdgeMode)->drawLegend();
     */
     return hits2;
+}
+
+
+double
+GUIViewTraffic::getMaxVehicleReach() const {
+    double result = 0;
+    MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+    vc.secureVehicles();
+    for (auto vehIt = vc.loadedVehBegin(); vehIt != vc.loadedVehEnd(); ++vehIt) {
+        const SUMOVehicle* const veh = vehIt->second;
+        if (veh->isOnRoad() || veh->isParking()) {
+            const MSVehicleType& type = veh->getVehicleType();
+            const double exaggeration = dynamic_cast<const GUIBaseVehicle*>(veh)->getExaggeration(*myVisualizationSettings);
+            const double upscaleLength = MSTrainHelper::getUpscaleLength(exaggeration, type.getLength(), type.getWidth(), myVisualizationSettings->vehicleQuality);
+            result = MAX2(result, type.getLength() * upscaleLength + type.getWidth() * exaggeration);
+        }
+    }
+    vc.releaseVehicles();
+    return result;
 }
 
 
