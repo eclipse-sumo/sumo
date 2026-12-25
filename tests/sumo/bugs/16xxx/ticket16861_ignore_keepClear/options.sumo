@@ -1,0 +1,4 @@
+--no-step-log --net-file=ticket16861/net.net.xml
+-r input_routes.rou.xml
+--no-internal-links
+--tripinfo-output tripinfos.xml

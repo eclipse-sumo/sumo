@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Vehicles, persons and containers (sorted by depart) -->
+    <vType id="t1" minGap="15" jmIgnoreKeepClearTime="0"/>
+    <vehicle id="v_0" depart="0.00" departPos="-10">
+        <route edges="E0 E1"/>
+        <stop edge="E1" duration="300" endPos="6"/>
+    </vehicle>
+    <vehicle id="v_1" depart="0.00" type="t1" departPos="last">
+        <route edges="E0 E1"/>
+    </vehicle>
+    <vehicle id="v_2" depart="0.00">
+        <route edges="E2 E3"/>
+    </vehicle>
+</routes>
