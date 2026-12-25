@@ -123,6 +123,9 @@
 
 #define JUNCTION_BLOCKAGE_TIME 5 // s
 
+// time of standing before a junction after which the request is withdrawn (checkRewindLinkLanes)
+#define JUNCTION_REQUEST_KEEP_TIME 3 // s
+
 // @todo Calibrate with real-world values / make configurable
 #define DIST_TO_STOPLINE_EXPECT_PRIORITY 1.0
 
@@ -3794,7 +3797,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
 #endif
 
         // the vehicle must change the lane on one of the next lanes (XXX: refs to code further below???, Leo)
-        if (link != nullptr && dpi.mySetRequest) {
+        if (link != nullptr && dpi.mySetRequest && !dpi.myHoldBack) {
 
             const LinkState ls = link->getState();
             // vehicles should brake when running onto a yellow light if the distance allows to halt in front
@@ -3961,7 +3964,7 @@ MSVehicle::processLinkApproaches(double& vSafe, double& vSafeMin, double& vSafeM
                 myJunctionEntryTime = SUMOTime_MAX;
                 myJunctionConflictEntryTime = SUMOTime_MAX;
             }
-            // we have: i->link == 0 || !i->setRequest
+            // we have: i->link == 0 || !i->setRequest || i->holdBack
             vSafe = dpi.myVLinkWait;
             if (link != nullptr || myStopDist < (myLane->getLength() - getPositionOnLane())) {
                 if (vSafe < getSpeed()) {
@@ -5493,6 +5496,8 @@ MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lf
         // abort requests
         if (removalBegin != -1 && !(removalBegin == 0 && myLane->getEdge().isInternal())) {
             const double brakeGap = getCarFollowModel().brakeGap(myState.mySpeed, getCarFollowModel().getMaxDecel(), 0.);
+            // the blockage may be resolved soon, so foes keep waiting while the vehicle only hesitates
+            bool keepRequest = getWaitingTime() < TIME2STEPS(JUNCTION_REQUEST_KEEP_TIME);
             while (removalBegin < (int)(lfLinks.size())) {
                 DriveProcessItem& dpi = lfLinks[removalBegin];
                 if (dpi.myLink == nullptr) {
@@ -5506,8 +5511,13 @@ MSVehicle::checkRewindLinkLanes(const double lengthsInFront, DriveItemVector& lf
 #endif
                 if (dpi.myDistance >= brakeGap + POSITION_EPS) {
                     // always leave junctions after requesting to enter
-                    if (!dpi.myLink->isExitLink() || !lfLinks[removalBegin - 1].mySetRequest) {
-                        dpi.mySetRequest = false;
+                    if (!dpi.myLink->isExitLink() || !lfLinks[removalBegin - 1].mySetRequest || lfLinks[removalBegin - 1].myHoldBack) {
+                        dpi.myHoldBack = true;
+                        if (!keepRequest) {
+                            dpi.mySetRequest = false;
+                        }
+                        // requests beyond the junction at which the vehicle stops are withdrawn at once
+                        keepRequest &= !dpi.myLink->isExitLink();
                     }
                 }
                 ++removalBegin;
