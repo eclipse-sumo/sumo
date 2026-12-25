@@ -275,12 +275,12 @@ GLHelper::drawFilledPolyTesselated(const PositionVector& v, bool close) {
 
 
 void
-GLHelper::drawRectangle(const Position& center, const double width, const double height) {
+GLHelper::drawRectangle(const Position& center, const double width, const double height, bool filled) {
     const double halfWidth = width * 0.5;
     const double halfHeight = height * 0.5;
     GLHelper::pushMatrix();
     glTranslated(center.x(), center.y(), 0);
-    glBegin(GL_QUADS);
+    glBegin(filled ? GL_QUADS : GL_LINE_LOOP);
     glVertex2d(-halfWidth, halfHeight);
     glVertex2d(-halfWidth, -halfHeight);
     glVertex2d(halfWidth, -halfHeight);
