@@ -1,0 +1,11 @@
+<viewsettings>
+    <scheme name="timeToEvent">
+        <vehicles vehicleMode="39" vehicleQuality="0" vehicle_exaggeration="3">
+            <colorScheme name="by time-to-event" interpolated="0">
+                <entry color="19,73,151" threshold="-1000"/>
+                <entry color="173,41,83" threshold="-20"/>
+                <entry color="31,141,61" threshold="0"/>
+            </colorScheme>
+        </vehicles>
+    </scheme>
+</viewsettings>
