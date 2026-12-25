@@ -27,3 +27,9 @@ very_long
 
 # do not try to overtake when stopped vehicle blocks the intended stop position (#12320)
 stop_same_pos
+
+# a stopped vehicle that is hidden by unstopped leaders lies beyond a junction and leaves enough space to overtake
+hidden_stopped_behind_junction
+
+# a stopped vehicle on an adjacent lane protrudes only slightly into the lane that is needed for overtaking
+hidden_stopped_on_adjacent_lane
