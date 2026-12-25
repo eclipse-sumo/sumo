@@ -1758,8 +1758,7 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
                             && myConflicts[i].flag != CONFLICT_NO_INTERSECTION
                             && !(leader->isStopped() || leader->willStop())
                             && leader->getJunctionEntryTimeNeverYield() < foeTLLink->getLastStateChange()
-                            && (!willPass || leader->getSpeed() < SUMO_const_haltingSpeed
-                                || SIMSTEP - leader->getTimeSinceStartup() >= leader->getJunctionEntryTimeNeverYield());
+                            && (!willPass || leader->getSpeed() < SUMO_const_haltingSpeed);
             if (stranded && !isInternalJunctionLink() && foeExitLink->getLane() != nullptr) {
                 const MSLane* foeTarget = foeExitLink->getLane();
                 const MSVehicle* targetLast = foeTarget->getLastAnyVehicle();
