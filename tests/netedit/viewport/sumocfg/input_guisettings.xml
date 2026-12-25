@@ -1,0 +1,6 @@
+<viewsettings>
+    <viewport zoom="300" x="20" y="30"/>
+    <!-- the image does not exist: netedit reports it iff it loads the decal -->
+    <decal file="input_decal.png" centerX="10" centerY="10" width="5" height="5"/>
+    <scheme name="sumo-gui scheme"/>
+</viewsettings>

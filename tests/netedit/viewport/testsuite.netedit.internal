@@ -5,3 +5,9 @@ load
 save
 
 settings
+
+# netedit applies viewport and decals of the settings file in a sumo config
+sumocfg
+
+# netedit option --gui-settings-file has priority over the sumo config
+sumocfg_own_settings
