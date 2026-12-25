@@ -1,0 +1,15 @@
+ Retrying in 1 seconds
+t=3.0 veh=v_cont_left lane=beg_0 posLat=0.00
+t=4.0 veh=v_cont_left lane=beg_0 posLat=0.00
+t=5.0 veh=v_cont_left lane=:gneJ1_0_0 posLat=0.80
+t=6.0 veh=v_cont_left lane=end_0 posLat=0.00
+t=7.0 veh=v_cont_left lane=end_0 posLat=0.00
+t=8.0 veh=v_cont_left lane=end_0 posLat=0.00
+t=18.0 veh=v_cont_right lane=beg_1 posLat=0.00
+t=19.0 veh=v_cont_right lane=beg_1 posLat=0.00
+t=20.0 veh=v_cont_right lane=:gneJ1_0_1 posLat=-0.80
+t=21.0 veh=v_cont_right lane=:gneJ1_0_0 posLat=1.60
+t=22.0 veh=v_cont_right lane=end_0 posLat=0.00
+t=23.0 veh=v_cont_right lane=end_0 posLat=0.00
+t=24.0 veh=v_cont_right lane=end_0 posLat=0.00
+t=25.0 veh=v_cont_right lane=end_0 posLat=0.00

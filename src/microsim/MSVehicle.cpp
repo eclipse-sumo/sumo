@@ -433,8 +433,35 @@ MSVehicle::Influencer::setLaneTimeLine(const std::vector<std::pair<SUMOTime, int
 
 
 void
-MSVehicle::Influencer::adaptLaneTimeLine(int indexShift) {
+MSVehicle::Influencer::adaptLaneTimeLine(const MSLane* oldLane, const MSLane* newLane) {
+    if (myLaneTimeLine.empty()) {
+        return;
+    }
+    const int indexShift = newLane->getIndex() - oldLane->getIndex();
+    const MSEdge& oldEdge = oldLane->getEdge();
+    const MSEdge& newEdge = newLane->getEdge();
+    const bool newInternal = newLane->isInternal();
     for (auto& item : myLaneTimeLine) {
+        if (item.second >= 0 && item.second < oldEdge.getNumLanes()) {
+            const MSLane* oldDest = oldEdge.getLanes()[item.second];
+            int bestNewIdx = -1;
+            int bestDist = std::numeric_limits<int>::max();
+            for (const MSLink* link : oldDest->getLinkCont()) {
+                const MSLane* cand = newInternal ? link->getViaLane() : link->getLane();
+                if (cand != nullptr && &cand->getEdge() == &newEdge) {
+                    const int candIdx = cand->getIndex();
+                    const int dist = abs(candIdx - (item.second + indexShift));
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestNewIdx = candIdx;
+                    }
+                }
+            }
+            if (bestNewIdx >= 0) {
+                item.second = bestNewIdx;
+                continue;
+            }
+        }
         item.second += indexShift;
     }
 }
@@ -5634,7 +5661,7 @@ MSVehicle::enterLaneAtMove(MSLane* enteredLane, bool onTeleporting) {
         assert(myLaneChangeModel->isOpposite() || haveValidStopEdges());
     }
     if (myInfluencer != nullptr) {
-        myInfluencer->adaptLaneTimeLine(myLane->getIndex() - oldLane->getIndex());
+        myInfluencer->adaptLaneTimeLine(oldLane, myLane);
     }
     if (!onTeleporting) {
         activateReminders(MSMoveReminder::NOTIFICATION_JUNCTION, enteredLane);
@@ -5643,16 +5670,24 @@ MSVehicle::enterLaneAtMove(MSLane* enteredLane, bool onTeleporting) {
             // transform lateral position when the lane width changes
             assert(oldLane != nullptr);
             const MSLink* const link = oldLane->getLinkTo(myLane);
+            const double oldPosLat = myState.myPosLat;
             if (link != nullptr) {
                 myState.myPosLat += link->getLateralShift();
             } else {
                 myState.myPosLat += (oldLane->getCenterOnEdge() - myLane->getCanonicalPredecessorLane()->getRightSideOnEdge()) / 2;
             }
-        } else if (fabs(myState.myPosLat) > NUMERICAL_EPS) {
-            const double overlap = MAX2(0.0, getLateralOverlap(myState.myPosLat, oldLane));
-            const double range = (oldLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap;
-            const double range2 = (myLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap;
-            myState.myPosLat *= range2 / range;
+            checkMergeManeuverAbort(oldLane, link, oldPosLat);
+        } else {
+            const double oldPosLat = myState.myPosLat;
+            if (fabs(myState.myPosLat) > NUMERICAL_EPS) {
+                const double overlap = MAX2(0.0, getLateralOverlap(myState.myPosLat, oldLane));
+                const double range = (oldLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap;
+                const double range2 = (myLane->getWidth() - getVehicleType().getWidth()) * 0.5 + overlap;
+                myState.myPosLat *= range2 / range;
+            }
+            if (myLaneChangeModel->isChangingLanes()) {
+                checkMergeManeuverAbort(oldLane, oldLane->getLinkTo(myLane), oldPosLat);
+            }
         }
         if (myLane->getBidiLane() != nullptr && (!isRailway(getVClass()) || (myLane->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
             // railways don't need to "see" each other when moving in opposite directions on the same track (efficiency)
@@ -5669,6 +5704,71 @@ MSVehicle::enterLaneAtMove(MSLane* enteredLane, bool onTeleporting) {
     // update via
     if (myParameter->via.size() > 0 &&  myLane->getEdge().getID() == myParameter->via.front()) {
         myParameter->via.erase(myParameter->via.begin());
+    }
+}
+
+
+void
+MSVehicle::checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, double oldPosLat) {
+    if (oldLane == nullptr || myLaneChangeModel->isOpposite()) {
+        return;
+    }
+    auto isMergedNeighbor = [&](int dir) -> bool {
+        if (link == nullptr) {
+            // only the neighboring lane leads to the entered lane, so nothing merges
+            return false;
+        }
+        const MSLane* oldNeigh = oldLane->getParallelLane(dir, false);
+        if (oldNeigh == nullptr) {
+            return false;
+        }
+        const MSLink* neighLink = oldNeigh->getLinkTo(myLane);
+        if (neighLink == nullptr) {
+            return false;
+        }
+        const double shiftDiff = fabs(neighLink->getLateralShift() - link->getLateralShift());
+        return shiftDiff < 0.5 * (oldLane->getWidth() + oldNeigh->getWidth()) - POSITION_EPS;
+    };
+    if (MSGlobals::gLateralResolution > 0) {
+        const double lcmManeuverDist = myLaneChangeModel->getManeuverDist();
+        const double traciLatDist = myInfluencer != nullptr ? myInfluencer->getLatDist() : 0.;
+        const double activeManeuverDist = traciLatDist != 0 ? traciLatDist : lcmManeuverDist;
+        if (activeManeuverDist != 0) {
+            const double halfOldWidth = 0.5 * oldLane->getWidth();
+            const double halfVehWidth = 0.5 * getWidth();
+            int targetDir = 0;
+            if (activeManeuverDist < 0 && oldPosLat - halfVehWidth + activeManeuverDist < -halfOldWidth) {
+                targetDir = -1;
+            } else if (activeManeuverDist > 0 && oldPosLat + halfVehWidth + activeManeuverDist > halfOldWidth) {
+                targetDir = 1;
+            }
+            if (targetDir != 0 && isMergedNeighbor(targetDir)) {
+                myLaneChangeModel->setManeuverDist(0.);
+                myLaneChangeModel->setSpeedLat(0.);
+                if (traciLatDist != 0) {
+                    // a vehicle beyond the road boundary moves back instead of continuing
+                    const double beyond = (myLane->getParallelLane(targetDir, false) != nullptr ? 0.
+                                           : MAX2(0., MIN2(targetDir * myState.myPosLat, getLateralOverlap(myState.myPosLat, myLane))));
+                    myInfluencer->setSublaneChange(-targetDir * beyond);
+                }
+            }
+        }
+    } else if (myLaneChangeModel->isChangingLanes()) {
+        const int dir = myLaneChangeModel->getLaneChangeDirection();
+        const bool isTurn = (link != nullptr
+                             && (link->getDirection() == LinkDirection::LEFT || link->getDirection() == LinkDirection::RIGHT));
+        if (!myLaneChangeModel->pastMidpoint()) {
+            const MSLane* oldTarget = oldLane->getParallelLane(dir, false);
+            if (!isTurn && oldTarget != nullptr
+                    && (isMergedNeighbor(dir)
+                        || myLane->getParallelLane(dir, false) == nullptr)) {
+                WRITE_WARNINGF(TL("Vehicle '%' could not finish continuous lane change (lane disappeared) time=%."),
+                               getID(), time2string(SIMSTEP));
+                myLaneChangeModel->endLaneChangeManeuver();
+            }
+        } else if (isMergedNeighbor(-dir)) {
+            myLaneChangeModel->endLaneChangeManeuver();
+        }
     }
 }
 

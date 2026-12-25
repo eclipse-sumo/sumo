@@ -1,0 +1,2 @@
+-n net.net.xml -r input_routes.rou.xml --lateral-resolution 0.4 --step-length 0.2
+--collision.action warn --no-step-log

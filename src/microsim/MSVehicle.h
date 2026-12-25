@@ -1451,10 +1451,11 @@ public:
          */
         void setLaneTimeLine(const std::vector<std::pair<SUMOTime, int> >& laneTimeLine);
 
-        /** @brief Adapts lane timeline when moving to a new lane and the lane index changes
-         * @param[in] indexShift The change in laneIndex
+        /** @brief Adapts lane timeline when moving to a new lane
+         * @param[in] oldLane The lane the vehicle left
+         * @param[in] newLane The lane the vehicle entered
          */
-        void adaptLaneTimeLine(int indexShift);
+        void adaptLaneTimeLine(const MSLane* oldLane, const MSLane* newLane);
 
         /** @brief Sets a new sublane-change request
          * @param[in] latDist The lateral distance for changing
@@ -2122,6 +2123,9 @@ protected:
 
     /// @brief handle width transitions
     bool brakeForOverlap(const MSLink* link, const MSLane* lane) const;
+
+    /// @brief abort unfinished lane-change maneuvers when lanes merge
+    void checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, double oldPosLat);
 
 public:
     void adaptToJunctionLeader(const std::pair<const MSVehicle*, double> leaderInfo,
