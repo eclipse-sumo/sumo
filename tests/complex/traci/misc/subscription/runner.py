@@ -61,6 +61,8 @@ try:
                             name = "1si_0"
                         elif dt._name in ("junction", "trafficlight"):
                             name = "A" if "CONSTRAINT" in variable else "0"
+                            if variable == "VAR_APPROACHING":  # needs the two lanes of a connection
+                                name = "1si_0"
                         else:
                             name = dt._name + "_0"
                         param = None
