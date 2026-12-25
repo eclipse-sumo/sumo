@@ -1,0 +1,24 @@
+Loading net ... done.
+Skipped until: 0.00
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachable'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachable'.
+Edge 'E3' not connected to edge 'E0' for vehicle 'unreachable'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachableStop'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachableStop'.
+Edge 'E3' not connected to edge 'E0' for vehicle 'unreachableStop'.
+Edge 'E3' not connected to edge 'E1' for vehicle 'loopWithGap'.
+    Backtracking to avoid detour of 58.58m for gap of 141.42m)
+Edge 'E3' not connected to edge 'E3' for vehicle 'repeatedEdge'.
+Edge 'E1' not connected to edge 'E3' for vehicle 'missingLoop'.
+Edge 'E3' not connected to edge 'E5' for vehicle 'missingLoopDetour'.
+Edge 'E5' not connected to edge 'E3' for vehicle 'missingLoopDetour'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachableAfterJump'.
+Edge 'E2' not connected to edge 'E0' for vehicle 'unreachableAfterJump'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'jumpInsteadOfLoop'.
+Edge 'E2' not connected to edge 'E4' for vehicle 'jumpInsteadOfLoop'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'jumpAfterLoop'.
+Edge 'E2' not connected to edge 'E2' for vehicle 'jumpAfterLoop'.
+Edge 'E2' not connected to edge 'E4' for vehicle 'jumpAfterLoop'.
+DijkstraRouter answered 16 queries and explored 3.38 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+Success.
