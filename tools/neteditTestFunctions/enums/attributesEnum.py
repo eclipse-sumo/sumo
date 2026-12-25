@@ -198,7 +198,7 @@ class attrs:
                 value = 2
 
         class delete:
-            protectElements = 4
+            protectElements = 6
 
         class changeParentElement:
             route = 4
