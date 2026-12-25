@@ -355,6 +355,7 @@ NEMALogic::constructTimingAndPhaseDefs(std::string& barriers, std::string& coord
     // Set the initial light state
     myPhase.setState(composeLightString());
     myPhase.setName(toString(myActivePhaseObjs[0]->phaseName) + "+" + toString(myActivePhaseObjs[1]->phaseName));
+    myPhase.myLastSwitch = SIMSTEP;
     setTrafficLightSignals(SIMSTEP);
     myStep = 0;
 
@@ -729,6 +730,20 @@ NEMALogic::resetLastSwitch(SUMOTime t) {
 }
 
 
+SUMOTime
+NEMALogic::mapTimeInCycle(SUMOTime t) const {
+    return ModeCycle((t - cycleRefPoint - offset) % myCycleLength, myCycleLength);
+}
+
+
+void
+NEMALogic::loadState(MSTLLogicControl& tlcontrol, SUMOTime t, int step, SUMOTime spentDuration, SUMOTime nextSwitch, SUMOTime timeInCycle, bool active) {
+    MSSimpleTrafficLightLogic::loadState(tlcontrol, t, step, spentDuration, nextSwitch, timeInCycle, active);
+    // getSpentDuration refers to the composite phase instead of myPhases
+    resetLastSwitch(t - spentDuration);
+}
+
+
 int NEMALogic::measureRingDistance(int p1, int p2, int ringNum) {
     int length = (int)rings[ringNum].size();
     int d = 0;
@@ -752,7 +767,7 @@ int NEMALogic::measureRingDistance(int p1, int p2, int ringNum) {
 
 
 SUMOTime
-NEMALogic::ModeCycle(SUMOTime a, SUMOTime b) {
+NEMALogic::ModeCycle(SUMOTime a, SUMOTime b) const {
     SUMOTime c = a - b;
     while (c >= b) {
         c = c - b;
@@ -1258,6 +1273,7 @@ NEMALogic::trySwitch() {
         if (newState != myPhase.getState()) {
             myPhase.setState(newState);
             myPhase.setName(toString(myActivePhaseObjs[0]->phaseName) + "+" + toString(myActivePhaseObjs[1]->phaseName));
+            myPhase.myLastSwitch = simTime;
             // ensure that SwitchCommand::execute notices a change
             myStep = 1 - myStep;
 
@@ -1289,6 +1305,7 @@ NEMALogic::implementTraciChanges(void) {
         }
         offset = myNextOffset;
         myCycleLength = myNextCycleLength;
+        myDefaultCycleTime = myCycleLength;
         // now that we have set the cycle length, offset and max duration, we need to update force off times
         calculateForceOffs();
         queuedTraciChanges = false;
