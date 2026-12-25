@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T21:42:08.711598+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T21:42:16.105099+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -56,7 +56,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_6_0" index="0" speed="7.80" length="13.44" shape="107.20,101.60 104.07,100.81 101.24,98.76 99.19,95.93 98.40,92.80"/>
     </edge>
     <edge id=":C_7" function="internal">
-        <lane id=":C_7_0" index="0" speed="3.65" length="4.67" shape="107.20,101.60 106.00,100.80 105.60,100.00 106.00,99.20 107.20,98.40"/>
+        <lane id=":C_7_0" index="0" speed="3.65" length="1.44" shape="107.20,101.60 106.00,100.80"/>
+    </edge>
+    <edge id=":C_16" function="internal">
+        <lane id=":C_16_0" index="0" speed="3.65" length="3.23" shape="106.00,100.80 105.60,100.00 106.00,99.20 107.20,98.40"/>
     </edge>
     <edge id=":C_8" function="internal">
         <lane id=":C_8_0" index="0" speed="6.53" length="9.09" shape="101.60,92.80 101.93,95.31 102.95,97.05 104.69,98.07 107.20,98.40"/>
@@ -65,10 +68,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_9_0" index="0" speed="13.89" length="14.40" shape="101.60,92.80 101.60,107.20"/>
     </edge>
     <edge id=":C_10" function="internal">
-        <lane id=":C_10_0" index="0" speed="7.80" length="13.44" shape="101.60,92.80 100.81,95.93 98.76,98.76 95.93,100.81 92.80,101.60"/>
+        <lane id=":C_10_0" index="0" speed="7.80" length="1.99" shape="101.60,92.80 101.11,94.73"/>
     </edge>
     <edge id=":C_11" function="internal">
-        <lane id=":C_11_0" index="0" speed="3.65" length="4.67" shape="101.60,92.80 100.80,94.00 100.00,94.40 99.20,94.00 98.40,92.80"/>
+        <lane id=":C_11_0" index="0" speed="3.65" length="1.31" shape="101.60,92.80 100.87,93.89"/>
+    </edge>
+    <edge id=":C_17" function="internal">
+        <lane id=":C_17_0" index="0" speed="7.80" length="11.45" shape="101.11,94.73 100.81,95.93 98.76,98.76 95.93,100.81 92.80,101.60"/>
+    </edge>
+    <edge id=":C_18" function="internal">
+        <lane id=":C_18_0" index="0" speed="3.65" length="3.36" shape="100.87,93.89 100.80,94.00 100.00,94.40 99.20,94.00 98.40,92.80"/>
     </edge>
     <edge id=":C_12" function="internal">
         <lane id=":C_12_0" index="0" speed="6.53" length="9.09" shape="92.80,98.40 95.31,98.07 97.05,97.05 98.07,95.31 98.40,92.80"/>
@@ -213,25 +222,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="WC_0" index="0" speed="13.89" length="92.80" shape="0.00,98.40 92.80,98.40"/>
     </edge>
 
-    <junction id="C" type="priority" x="100.00" y="100.00" incLanes="NC_0 EC_0 SC_0 WC_0" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_5_0 :C_6_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_11_0 :C_12_0 :C_13_0 :C_14_0 :C_15_0" shape="96.80,107.20 103.20,107.20 103.64,104.98 104.20,104.20 104.98,103.64 105.98,103.31 107.20,103.20 107.20,96.80 104.98,96.36 104.20,95.80 103.64,95.02 103.31,94.02 103.20,92.80 96.80,92.80 96.36,95.02 95.80,95.80 95.02,96.36 94.02,96.69 92.80,96.80 92.80,103.20 95.02,103.64 95.80,104.20 96.36,104.98 96.69,105.98">
-        <request index="0"  response="0000000000100000" foes="1000010000100000" cont="0"/>
-        <request index="1"  response="0111000001100000" foes="0111110001100000" cont="0"/>
-        <request index="2"  response="0110001101100000" foes="0110001111100000" cont="0"/>
-        <request index="3"  response="0100001000010000" foes="0100001000010000" cont="0"/>
-        <request index="4"  response="0000000000000000" foes="0100001000001000" cont="0"/>
-        <request index="5"  response="0000000000000000" foes="1100011000000111" cont="0"/>
-        <request index="6"  response="0000000000000000" foes="0011111000000110" cont="0"/>
-        <request index="7"  response="0010000100000100" foes="0010000100000100" cont="0"/>
-        <request index="8"  response="0000000000000000" foes="0010000010000100" cont="0"/>
-        <request index="9"  response="0000000001110000" foes="0110000001111100" cont="0"/>
-        <request index="10" response="0000000001100011" foes="1110000001100011" cont="0"/>
-        <request index="11" response="0001000001000010" foes="0001000001000010" cont="0"/>
-        <request index="12" response="0000000001000000" foes="0000100001000010" cont="0"/>
-        <request index="13" response="0000011101000000" foes="0000011111000110" cont="0"/>
-        <request index="14" response="0000011000110000" foes="0000011000111110" cont="0"/>
-        <request index="15" response="0000010000100001" foes="0000010000100001" cont="0"/>
-    </junction>
-    <junction id="D" type="priority" x="400.00" y="100.00" incLanes="N2D_0 E2D_0 S2D_0 W2D_0" intLanes=":D_0_0 :D_1_0 :D_2_0 :D_3_0 :D_4_0 :D_5_0 :D_6_0 :D_16_0 :D_8_0 :D_9_0 :D_17_0 :D_18_0 :D_12_0 :D_13_0 :D_14_0 :D_15_0" shape="396.80,112.86 403.20,112.86 403.48,110.98 403.84,110.63 404.34,110.67 404.98,111.10 405.76,111.93 410.68,107.84 408.26,105.07 406.35,102.94 404.93,101.05 403.95,99.00 403.38,96.38 403.20,92.80 396.80,92.80 396.36,95.02 395.80,95.80 395.02,96.36 394.02,96.69 392.80,96.80 392.80,103.20 395.02,104.27 395.80,105.61 396.36,107.49 396.69,109.91">
+    <junction id="C" type="priority" x="100.00" y="100.00" incLanes="NC_0 EC_0 SC_0 WC_0" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_5_0 :C_6_0 :C_16_0 :C_8_0 :C_9_0 :C_17_0 :C_18_0 :C_12_0 :C_13_0 :C_14_0 :C_15_0" shape="96.80,107.20 103.20,107.20 103.64,104.98 104.20,104.20 104.98,103.64 105.98,103.31 107.20,103.20 107.20,96.80 104.98,96.36 104.20,95.80 103.64,95.02 103.31,94.02 103.20,92.80 96.80,92.80 96.36,95.02 95.80,95.80 95.02,96.36 94.02,96.69 92.80,96.80 92.80,103.20 95.02,103.64 95.80,104.20 96.36,104.98 96.69,105.98">
         <request index="0"  response="0000010000100000" foes="1000010000100000" cont="0"/>
         <request index="1"  response="0111010001100000" foes="0111110001100000" cont="0"/>
         <request index="2"  response="0110001101100000" foes="0110001111100000" cont="0"/>
@@ -247,6 +238,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="12" response="0000000001000000" foes="0000100001000010" cont="0"/>
         <request index="13" response="0000011101000000" foes="0000011111000110" cont="0"/>
         <request index="14" response="0000011000110000" foes="0000011000111110" cont="0"/>
+        <request index="15" response="0000010000100001" foes="0000010000100001" cont="0"/>
+    </junction>
+    <junction id="D" type="priority" x="400.00" y="100.00" incLanes="N2D_0 E2D_0 S2D_0 W2D_0" intLanes=":D_0_0 :D_1_0 :D_2_0 :D_3_0 :D_4_0 :D_5_0 :D_6_0 :D_16_0 :D_8_0 :D_9_0 :D_17_0 :D_18_0 :D_12_0 :D_13_0 :D_14_0 :D_15_0" shape="396.80,112.86 403.20,112.86 403.48,110.98 403.84,110.63 404.34,110.67 404.98,111.10 405.76,111.93 410.68,107.84 408.26,105.07 406.35,102.94 404.93,101.05 403.95,99.00 403.38,96.38 403.20,92.80 396.80,92.80 396.36,95.02 395.80,95.80 395.02,96.36 394.02,96.69 392.80,96.80 392.80,103.20 395.02,104.27 395.80,105.61 396.36,107.49 396.69,109.91">
+        <request index="0"  response="0000010000100000" foes="1000010000100000" cont="0"/>
+        <request index="1"  response="0000010001100000" foes="0111110001100000" cont="0"/>
+        <request index="2"  response="0110001101100000" foes="0110001111100000" cont="0"/>
+        <request index="3"  response="0100001000010000" foes="0100001000010000" cont="0"/>
+        <request index="4"  response="0000001000000000" foes="0100001000001000" cont="0"/>
+        <request index="5"  response="0000001000000000" foes="1100011000000111" cont="0"/>
+        <request index="6"  response="0000000000000000" foes="0011111000000110" cont="0"/>
+        <request index="7"  response="0010000100000100" foes="0010000100000100" cont="1"/>
+        <request index="8"  response="0000000000000000" foes="0010000010000100" cont="0"/>
+        <request index="9"  response="0000000001000000" foes="0110000001111100" cont="0"/>
+        <request index="10" response="0000000001100000" foes="1110000001100011" cont="1"/>
+        <request index="11" response="0001000001000010" foes="0001000001000010" cont="1"/>
+        <request index="12" response="0000000001000010" foes="0000100001000010" cont="0"/>
+        <request index="13" response="0000011101000010" foes="0000011111000110" cont="0"/>
+        <request index="14" response="0000011000110010" foes="0000011000111110" cont="0"/>
         <request index="15" response="0000010000100001" foes="0000010000100001" cont="0"/>
     </junction>
     <junction id="E" type="priority" x="200.00" y="100.00" incLanes="CE_0" intLanes=":E_0_0" shape="200.00,100.00 200.00,96.80 200.00,100.00">
@@ -274,6 +283,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
+    <junction id=":C_16_0" type="internal" x="106.00" y="100.80" incLanes=":C_7_0 NC_0 SC_0 WC_0" intLanes=":C_2_0 :C_8_0 :C_13_0"/>
+    <junction id=":C_17_0" type="internal" x="101.11" y="94.73" incLanes=":C_10_0 EC_0" intLanes=":C_0_0 :C_1_0 :C_5_0 :C_6_0 :C_13_0 :C_14_0 :C_15_0"/>
+    <junction id=":C_18_0" type="internal" x="100.87" y="93.89" incLanes=":C_11_0 EC_0 NC_0 WC_0" intLanes=":C_1_0 :C_6_0 :C_12_0"/>
     <junction id=":D_16_0" type="internal" x="406.84" y="109.48" incLanes=":D_7_0 N2D_0 S2D_0 W2D_0" intLanes=":D_2_0 :D_8_0 :D_13_0"/>
     <junction id=":D_17_0" type="internal" x="401.20" y="95.81" incLanes=":D_10_0 E2D_0" intLanes=":D_0_0 :D_1_0 :D_5_0 :D_6_0 :D_13_0 :D_14_0 :D_15_0"/>
     <junction id=":D_18_0" type="internal" x="400.86" y="93.91" incLanes=":D_11_0 E2D_0 N2D_0 W2D_0" intLanes=":D_1_0 :D_6_0 :D_12_0"/>
@@ -286,8 +298,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="DN2" to="N2D" fromLane="0" toLane="0" via=":N2_0_0" dir="t" state="M"/>
     <connection from="DS2" to="S2D" fromLane="0" toLane="0" via=":S2_0_0" dir="t" state="M"/>
     <connection from="DW2" to="W2D" fromLane="0" toLane="0" via=":W2_0_0" dir="t" state="M"/>
-    <connection from="E2D" to="DN2" fromLane="0" toLane="0" via=":D_4_0" dir="r" state="M"/>
-    <connection from="E2D" to="DW2" fromLane="0" toLane="0" via=":D_5_0" dir="R" state="M"/>
+    <connection from="E2D" to="DN2" fromLane="0" toLane="0" via=":D_4_0" dir="r" state="m"/>
+    <connection from="E2D" to="DW2" fromLane="0" toLane="0" via=":D_5_0" dir="R" state="m"/>
     <connection from="E2D" to="DS2" fromLane="0" toLane="0" via=":D_6_0" dir="s" state="M"/>
     <connection from="E2D" to="DE2" fromLane="0" toLane="0" via=":D_7_0" dir="t" state="m"/>
     <connection from="EC" to="CN" fromLane="0" toLane="0" via=":C_4_0" dir="r" state="M"/>
@@ -326,11 +338,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":C_4" to="CN" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_5" to="CW" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":C_6" to="CS" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":C_7" to="CE" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":C_7" to="CE" fromLane="0" toLane="0" via=":C_16_0" dir="t" state="m"/>
+    <connection from=":C_16" to="CE" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":C_8" to="CE" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_9" to="CN" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":C_10" to="CW" fromLane="0" toLane="0" dir="l" state="M"/>
-    <connection from=":C_11" to="CS" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":C_10" to="CW" fromLane="0" toLane="0" via=":C_17_0" dir="l" state="m"/>
+    <connection from=":C_17" to="CW" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":C_11" to="CS" fromLane="0" toLane="0" via=":C_18_0" dir="t" state="m"/>
+    <connection from=":C_18" to="CS" fromLane="0" toLane="0" dir="t" state="M"/>
     <connection from=":C_12" to="CS" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":C_13" to="CE" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":C_14" to="CN" fromLane="0" toLane="0" dir="l" state="M"/>
