@@ -248,7 +248,7 @@ The following objects can be accessed by right-click:
   "Simulation parameters") button.
 
   !!! note
-        Simulation Parameters include all values available via [verbose output](Simulation/Output/index.md#commandline_output_verbose) such as departed, running and arrived vehicles. It also includes network statistics such as number of edges and nodes.
+        Simulation Parameters include all values available via [verbose output](Simulation/Output/index.md#commandline_output_verbose) such as departed, running and arrived vehicles. It also includes network statistics such as number of edges and nodes. The value *distance driven* is the total distance of all vehicles so far, including vehicles which have not arrived yet (e.g. because they are parking). After [loading a state](Simulation/SaveAndLoad.md), vehicles which arrived before the state was saved are not included. If the parameters are opened during a simulation step (e.g. while a TraCI client pauses the simulation), the value is *nan* until this step ends.
 
 The following additional functions are available via right-click:
 

@@ -242,6 +242,25 @@ void
 GUINet::simulationStep() {
     FXMutexLock locker(myLock);
     MSNet::simulationStep();
+    // trackers request the value in every step even if the dialog is closed
+    if (myNeedDistanceDriven.exchange(false) || GUIParameterTableWindow::isOpen(this)) {
+        myDistanceDriven = myVehicleControl->getTotalDistance() / 1000.;
+    } else {
+        myDistanceDriven = std::numeric_limits<double>::quiet_NaN();
+    }
+}
+
+
+double
+GUINet::getDistanceDriven() const {
+    // the odometer depends on the route, the stops and the (interpolated) mesoscopic position which all change during a step.
+    // Waiting for the end of the step would block the GUI because the step includes the waiting time for a TraCI client
+    myNeedDistanceDriven = true;
+    if (myLock.trylock()) {
+        myDistanceDriven = myVehicleControl->getTotalDistance() / 1000.;
+        myLock.unlock();
+    }
+    return myDistanceDriven;
 }
 
 
@@ -511,6 +530,7 @@ GUINet::getParameterWindow(GUIMainWindow& app,
                 new FunctionBinding<MSVehicleControl, double>(&getVehicleControl(), &MSVehicleControl::getVehicleMeanSpeed));
     ret->mkItem(TL("avg. relative speed"), true,
                 new FunctionBinding<MSVehicleControl, double>(&getVehicleControl(), &MSVehicleControl::getVehicleMeanSpeedRelative));
+    ret->mkItem(TL("distance driven [km]"), true, new FunctionBinding<GUINet, double>(this, &GUINet::getDistanceDriven));
     if (myPersonControl != nullptr) {
         ret->mkItem(TL("loaded persons [#]"), true,
                     new FunctionBinding<MSTransportableControl, int>(&getPersonControl(), &MSTransportableControl::getLoadedNumber));

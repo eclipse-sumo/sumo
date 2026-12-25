@@ -81,6 +81,13 @@ GUIMEVehicleControl::insertVehicleIDs(std::vector<GUIGlID>& into) {
     }
 }
 
+double
+GUIMEVehicleControl::getTotalDistance() const {
+    FXMutexLock locker(myLock);
+    return MSVehicleControl::getTotalDistance();
+}
+
+
 std::pair<double, double>
 GUIMEVehicleControl::getVehicleMeanSpeeds() const {
     FXMutexLock locker(myLock);
