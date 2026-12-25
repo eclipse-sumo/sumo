@@ -54,4 +54,7 @@ stop_stoppingPlace
 
 # person is inserted to the appointed position of a edge, not next to the edge. 
 person_inserted_departPos
+
+# systematic tests for connected/disconnected person plans (see #8470)
+disconnected_plan
 errors
