@@ -114,7 +114,12 @@ jobs:
             $TEXTTEST_CALL -a sumo.gui,netedit.internal
           fi
         else
-          $TEXTTEST_CALL -a complex,tools
+          SUITE_FILTER=()
+          if [[ "$OS" == "macos" ]]; then
+            # macos.yml uses the same filter file and starts XQuartz, this job has no X server
+            SUITE_FILTER=(-ts '^(?!sumo-gui)')
+          fi
+          $TEXTTEST_CALL -a complex,tools "${SUITE_FILTER[@]}"
         fi
 
     - name: Cleaning up test environment
