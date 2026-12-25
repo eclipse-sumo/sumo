@@ -3,6 +3,7 @@
         <phase duration="30" state="G"/>
         <phase duration="30" state="r"/>
     </tlLogic>
+    <connection from="in" to="out" fromLane="0" toLane="1" tl="b" linkIndex="0"/>
     <connection from="in" to="out" fromLane="1" toLane="1" tl="b" linkIndex="0"/>
     <connection from="in" to="out" fromLane="2" toLane="1" tl="b" linkIndex="0"/>
 </tlLogics>
