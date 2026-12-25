@@ -84,283 +84,283 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="8.00">
         <vehicle id="stopOnLane" speed="0.20" lane="WC_0" laneChangeModel.lookAheadSpeed="6.17"/>
-        <vehicle id="stopParking" speed="0.02" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopParking" speed="0.02" lane="EC_0" laneChangeModel.lookAheadSpeed="6.70"/>
         <vehicle id="waypoint" speed="2.45" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="9.00">
         <vehicle id="stopOnLane" speed="0.08" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="6.03"/>
         <vehicle id="waypoint" speed="2.22" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="10.00">
-        <vehicle id="stopOnLane" speed="0.07" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.07" lane="WC_0" laneChangeModel.lookAheadSpeed="4.52"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="5.43"/>
         <vehicle id="waypoint" speed="1.99" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="4.06"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="4.89"/>
         <vehicle id="waypoint" speed="1.92" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="3.66"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="4.40"/>
         <vehicle id="waypoint" speed="2.38" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="13.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="3.29"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="3.96"/>
         <vehicle id="waypoint" speed="2.33" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="2.96"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="3.56"/>
         <vehicle id="waypoint" speed="2.62" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="15.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="2.67"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="3.21"/>
         <vehicle id="waypoint" speed="1.78" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="16.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="2.40"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="2.89"/>
         <vehicle id="waypoint" speed="2.95" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="17.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="2.16"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="2.60"/>
         <vehicle id="waypoint" speed="2.76" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.94"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="2.34"/>
         <vehicle id="waypoint" speed="2.37" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.75"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="2.10"/>
         <vehicle id="waypoint" speed="1.95" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="20.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.57"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.89"/>
         <vehicle id="waypoint" speed="2.19" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="21.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.42"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.70"/>
         <vehicle id="waypoint" speed="2.73" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="22.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.28"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.53"/>
         <vehicle id="waypoint" speed="2.94" lane="NC_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="23.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.15"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.38"/>
         <vehicle id="waypoint" speed="5.03" lane="NC_0" laneChangeModel.lookAheadSpeed="7.95"/>
     </timestep>
     <timestep time="24.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="1.03"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.24"/>
         <vehicle id="waypoint" speed="7.56" lane=":C_1_0" laneChangeModel.lookAheadSpeed="7.88"/>
     </timestep>
     <timestep time="25.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.93"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.12"/>
         <vehicle id="waypoint" speed="10.16" lane=":C_1_0" laneChangeModel.lookAheadSpeed="10.16"/>
     </timestep>
     <timestep time="26.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.84"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="1.01"/>
         <vehicle id="waypoint" speed="12.35" lane="CS_0" laneChangeModel.lookAheadSpeed="12.35"/>
     </timestep>
     <timestep time="27.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.75"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.91"/>
         <vehicle id="waypoint" speed="12.87" lane="CS_0" laneChangeModel.lookAheadSpeed="12.87"/>
     </timestep>
     <timestep time="28.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.68"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.82"/>
         <vehicle id="waypoint" speed="13.67" lane="CS_0" laneChangeModel.lookAheadSpeed="13.67"/>
     </timestep>
     <timestep time="29.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.61"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.73"/>
         <vehicle id="waypoint" speed="12.90" lane="CS_0" laneChangeModel.lookAheadSpeed="13.52"/>
     </timestep>
     <timestep time="30.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.55"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.66"/>
         <vehicle id="waypoint" speed="13.54" lane="CS_0" laneChangeModel.lookAheadSpeed="13.54"/>
     </timestep>
     <timestep time="31.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.49"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.59"/>
         <vehicle id="waypoint" speed="13.50" lane="CS_0" laneChangeModel.lookAheadSpeed="13.53"/>
     </timestep>
     <timestep time="32.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.44"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.53"/>
         <vehicle id="waypoint" speed="13.44" lane="CS_0" laneChangeModel.lookAheadSpeed="13.51"/>
     </timestep>
     <timestep time="33.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.40"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.48"/>
     </timestep>
     <timestep time="34.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.36"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.43"/>
     </timestep>
     <timestep time="35.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.32"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.39"/>
     </timestep>
     <timestep time="36.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.29"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.35"/>
     </timestep>
     <timestep time="37.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.26"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.32"/>
     </timestep>
     <timestep time="38.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.24"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.28"/>
     </timestep>
     <timestep time="39.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.21"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.26"/>
     </timestep>
     <timestep time="40.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.19"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.23"/>
     </timestep>
     <timestep time="41.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.17"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.21"/>
     </timestep>
     <timestep time="42.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.16"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.19"/>
     </timestep>
     <timestep time="43.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.14"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.17"/>
     </timestep>
     <timestep time="44.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.13"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.15"/>
     </timestep>
     <timestep time="45.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.11"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.14"/>
     </timestep>
     <timestep time="46.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.10"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.12"/>
     </timestep>
     <timestep time="47.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.09"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.11"/>
     </timestep>
     <timestep time="48.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.08"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.10"/>
     </timestep>
     <timestep time="49.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.07"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.09"/>
     </timestep>
     <timestep time="50.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.07"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.08"/>
     </timestep>
     <timestep time="51.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.06"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.07"/>
     </timestep>
     <timestep time="52.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.05"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.07"/>
     </timestep>
     <timestep time="53.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.05"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.06"/>
     </timestep>
     <timestep time="54.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.04"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.05"/>
     </timestep>
     <timestep time="55.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.04"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.05"/>
     </timestep>
     <timestep time="56.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.04"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.04"/>
     </timestep>
     <timestep time="57.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.03"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.04"/>
     </timestep>
     <timestep time="58.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.03"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="59.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.03"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="60.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.02"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="61.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.02"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="62.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.02"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="63.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.02"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="64.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.02"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="65.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.01"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="66.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.01"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.01"/>
     </timestep>
     <timestep time="67.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="7.45"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.01"/>
+        <vehicle id="stopParking" speed="0.00" lane="EC_0" laneChangeModel.lookAheadSpeed="0.01"/>
     </timestep>
     <timestep time="68.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="2.53" lane="EC_0" laneChangeModel.lookAheadSpeed="6.51"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.01"/>
+        <vehicle id="stopParking" speed="2.53" lane="EC_0" laneChangeModel.lookAheadSpeed="2.53"/>
     </timestep>
     <timestep time="69.00">
-        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="5.01"/>
-        <vehicle id="stopParking" speed="4.26" lane="EC_0" laneChangeModel.lookAheadSpeed="6.08"/>
+        <vehicle id="stopOnLane" speed="0.00" lane="WC_0" laneChangeModel.lookAheadSpeed="0.01"/>
+        <vehicle id="stopParking" speed="4.26" lane="EC_0" laneChangeModel.lookAheadSpeed="4.26"/>
     </timestep>
     <timestep time="70.00">
-        <vehicle id="stopOnLane" speed="1.48" lane="WC_0" laneChangeModel.lookAheadSpeed="4.34"/>
-        <vehicle id="stopParking" speed="6.02" lane="EC_0" laneChangeModel.lookAheadSpeed="6.07"/>
+        <vehicle id="stopOnLane" speed="1.48" lane="WC_0" laneChangeModel.lookAheadSpeed="1.48"/>
+        <vehicle id="stopParking" speed="6.02" lane="EC_0" laneChangeModel.lookAheadSpeed="6.02"/>
     </timestep>
     <timestep time="71.00">
-        <vehicle id="stopOnLane" speed="3.84" lane="WC_0" laneChangeModel.lookAheadSpeed="4.24"/>
+        <vehicle id="stopOnLane" speed="3.84" lane="WC_0" laneChangeModel.lookAheadSpeed="3.84"/>
         <vehicle id="stopParking" speed="8.11" lane="EC_0" laneChangeModel.lookAheadSpeed="8.11"/>
     </timestep>
     <timestep time="72.00">

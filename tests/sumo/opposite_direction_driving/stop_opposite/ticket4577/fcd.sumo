@@ -70,196 +70,196 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="stopOpposite" speed="0.17" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
     </timestep>
     <timestep time="9.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="9.60"/>
     </timestep>
     <timestep time="10.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="8.64"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="7.77"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="7.00"/>
     </timestep>
     <timestep time="13.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="6.30"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="5.67"/>
     </timestep>
     <timestep time="15.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="5.10"/>
     </timestep>
     <timestep time="16.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="4.59"/>
     </timestep>
     <timestep time="17.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="4.13"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="3.72"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="3.35"/>
     </timestep>
     <timestep time="20.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="3.01"/>
     </timestep>
     <timestep time="21.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="2.71"/>
     </timestep>
     <timestep time="22.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="2.44"/>
     </timestep>
     <timestep time="23.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="2.20"/>
     </timestep>
     <timestep time="24.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.98"/>
     </timestep>
     <timestep time="25.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.78"/>
     </timestep>
     <timestep time="26.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.60"/>
     </timestep>
     <timestep time="27.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.44"/>
     </timestep>
     <timestep time="28.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.30"/>
     </timestep>
     <timestep time="29.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.17"/>
     </timestep>
     <timestep time="30.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="1.05"/>
     </timestep>
     <timestep time="31.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.94"/>
     </timestep>
     <timestep time="32.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.85"/>
     </timestep>
     <timestep time="33.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.77"/>
     </timestep>
     <timestep time="34.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.69"/>
     </timestep>
     <timestep time="35.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.62"/>
     </timestep>
     <timestep time="36.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.56"/>
     </timestep>
     <timestep time="37.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.50"/>
     </timestep>
     <timestep time="38.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.45"/>
     </timestep>
     <timestep time="39.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.41"/>
     </timestep>
     <timestep time="40.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.37"/>
     </timestep>
     <timestep time="41.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.33"/>
     </timestep>
     <timestep time="42.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.30"/>
     </timestep>
     <timestep time="43.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.27"/>
     </timestep>
     <timestep time="44.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.24"/>
     </timestep>
     <timestep time="45.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.22"/>
     </timestep>
     <timestep time="46.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.19"/>
     </timestep>
     <timestep time="47.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.18"/>
     </timestep>
     <timestep time="48.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.16"/>
     </timestep>
     <timestep time="49.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.14"/>
     </timestep>
     <timestep time="50.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.13"/>
     </timestep>
     <timestep time="51.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.11"/>
     </timestep>
     <timestep time="52.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.10"/>
     </timestep>
     <timestep time="53.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.09"/>
     </timestep>
     <timestep time="54.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.08"/>
     </timestep>
     <timestep time="55.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.08"/>
     </timestep>
     <timestep time="56.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.07"/>
     </timestep>
     <timestep time="57.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.06"/>
     </timestep>
     <timestep time="58.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.05"/>
     </timestep>
     <timestep time="59.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.05"/>
     </timestep>
     <timestep time="60.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.04"/>
     </timestep>
     <timestep time="61.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.04"/>
     </timestep>
     <timestep time="62.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.04"/>
     </timestep>
     <timestep time="63.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="64.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="65.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.03"/>
     </timestep>
     <timestep time="66.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="67.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="68.00">
-        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="10.66"/>
+        <vehicle id="stopOpposite" speed="0.00" lane="-a_0" laneChangeModel.lookAheadSpeed="0.02"/>
     </timestep>
     <timestep time="69.00">
-        <vehicle id="stopOpposite" speed="1.39" lane="-a_0" laneChangeModel.lookAheadSpeed="9.73"/>
+        <vehicle id="stopOpposite" speed="1.39" lane="-a_0" laneChangeModel.lookAheadSpeed="1.39"/>
     </timestep>
     <timestep time="70.00">
-        <vehicle id="stopOpposite" speed="3.91" lane="a_0" laneChangeModel.lookAheadSpeed="9.15"/>
+        <vehicle id="stopOpposite" speed="3.91" lane="a_0" laneChangeModel.lookAheadSpeed="3.91"/>
     </timestep>
     <timestep time="71.00">
-        <vehicle id="stopOpposite" speed="5.59" lane="a_0" laneChangeModel.lookAheadSpeed="8.80"/>
+        <vehicle id="stopOpposite" speed="5.59" lane="a_0" laneChangeModel.lookAheadSpeed="5.59"/>
     </timestep>
     <timestep time="72.00">
-        <vehicle id="stopOpposite" speed="7.33" lane="a_0" laneChangeModel.lookAheadSpeed="8.65"/>
+        <vehicle id="stopOpposite" speed="7.33" lane="a_0" laneChangeModel.lookAheadSpeed="7.33"/>
     </timestep>
     <timestep time="73.00">
         <vehicle id="stopOpposite" speed="9.05" lane="a_0" laneChangeModel.lookAheadSpeed="9.05"/>
