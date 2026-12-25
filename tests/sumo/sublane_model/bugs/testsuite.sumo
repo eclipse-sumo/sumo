@@ -124,3 +124,5 @@ ticket18289
 # duplicate vehicles in myPartialVehicles
 ticket8361
 ticket8361_bidi
+# long vehicle remains visible behind the turnaround
+ticket8361_bidi_rear
