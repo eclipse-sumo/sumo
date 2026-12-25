@@ -107,9 +107,9 @@ public:
          *
          * @return True if vehicle hasn't passed the reminder completely.
          */
-        bool notifyMove(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed) override;
+        bool notifyMove(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed);
 
-        bool notifyMoveFraction(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed, double duration) override;
+        bool notifyMoveFraction(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed, double duration);
 
 
         /** @brief Called if the vehicle leaves the reminder's lane
