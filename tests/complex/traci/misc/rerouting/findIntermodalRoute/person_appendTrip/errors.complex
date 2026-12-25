@@ -1,0 +1,7 @@
+Error: Answered with error to command 0xce: Invalid edge 'unknown' for person: 'error'
+Error: Answered with error to command 0xce: Unknown person mode 'plane' for person 'error';
+ must be a combination of ("car", "taxi", "bicycle" or "public")
+Error: Answered with error to command 0xce: The vehicle type 'unknown' in a trip for person 'error' is not known.
+Error: Answered with error to command 0xce: Invalid arrivalPos for trip of person 'error'.
+Warning: No connection between edge 'A0B0' and edge 'railWE' found.
+Error: Answered with error to command 0xce: No connection found between edge 'A0B0' and edge 'railWE' for person 'error'.

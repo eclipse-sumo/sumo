@@ -15,3 +15,6 @@ taxi_startEndWalk
 
 # append a trip stage directly instead of calling findIntermodalRoute
 appendTrip_car_public_speedFactor
+
+# append an intermodal trip to the plan of a person
+person_appendTrip
