@@ -123,6 +123,7 @@ MSVehicleControl::initVehicle(MSBaseVehicle* built, const bool ignoreStopErrors,
         built->initDevices();
         if (source != VehicleDefinitionSource::STATE) {
             built->addStops(ignoreStopErrors, nullptr, addRouteStops);
+            built->checkArrivalPos();
         }
     } catch (ProcessError&) {
         delete built;

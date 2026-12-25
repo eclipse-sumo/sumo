@@ -732,6 +732,17 @@ public:
      */
     void addStops(const bool ignoreStopErrors, MSRouteIterator* searchStart = nullptr, bool addRouteStops = true);
 
+    /// @brief warn if the given arrivalPos lies before the last stop on the arrival edge
+    void checkArrivalPos() const;
+
+    /** @brief Returns the upper bound for drawing a random departPos
+     *
+     * The bound is the end position of the first stop if that stop lies on the depart edge
+     *
+     * @param[in] length The length of the depart edge
+     */
+    double getRandomDepartPosBound(const double length) const;
+
     /// @brief check whether all stop.edge MSRouteIterators are valid and in order
     bool haveValidStopEdges(bool silent = false) const;
 

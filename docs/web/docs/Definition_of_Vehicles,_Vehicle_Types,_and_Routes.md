@@ -313,7 +313,7 @@ vehicle is tried to be inserted;
 - `≥0`: the position on the lane, starting at the lane's begin; must be
 smaller than the starting lane's length
 - `"random"`: a random position is chosen; it is not retried to insert the
-vehicle if the first try fails
+vehicle if the first try fails. If the first stop lies on the departure edge, the position is chosen between the begin of the lane and the `endPos` of that stop
 - `"free"`: a free position (if existing) is used
 - `"random_free"`: at first, ten random positions are tried, if all fail, "free" is applied
 - `"base"`: the vehicle is tried to be inserted at the position which lets its
@@ -382,6 +382,8 @@ considered to have arrived;
   the lane's begin; Negative values count from the end of the lane
 - "`random`": a random position is chosen at
   departure; If vehicle is rerouted a new random position is selected.
+
+A warning is issued if a `<FLOAT>` value lies before the `endPos` of the last stop on the arrival edge. For a parkingArea stop, the value is compared with the `startPos` of the parkingArea.
 
 ### arrivalSpeed
 
