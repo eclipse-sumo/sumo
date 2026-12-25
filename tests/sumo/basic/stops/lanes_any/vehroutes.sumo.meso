@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T11:57:12.442597+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T11:57:35.396853+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,28 +46,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="stop" depart="0.00" departLane="1" arrival="74.00">
         <route edges="1si 2o"/>
-        <stop edge="1si" endPos="100.00" duration="10.00"/>
+        <stop edge="1si" lanes="ANY" endPos="100.00" duration="10.00"/>
     </vehicle>
 
     <vehicle id="waypoint" depart="60.00" departLane="0" arrival="124.00">
         <route edges="1si 4o"/>
-        <stop edge="1si" startPos="10.00" endPos="240.00" speed="5.00"/>
+        <stop edge="1si" lanes="ANY" startPos="10.00" endPos="240.00" speed="5.00"/>
     </vehicle>
 
     <vehicle id="nextStop" depart="150.00" departLane="0" arrival="234.00">
         <route edges="1si 3o"/>
-        <stop edge="1si" endPos="150.00" duration="10.00"/>
+        <stop edge="1si" lanes="ANY" endPos="150.00" duration="10.00"/>
         <stop lane="1si_2" endPos="230.00" duration="10.00"/>
     </vehicle>
 
     <vehicle id="insertion" depart="250.00" departLane="1" departPos="0.00" departSpeed="13.8889" speedFactor="1.0000" arrival="324.00">
         <route edges="1si 2o"/>
-        <stop edge="1si" endPos="100.00" duration="10.00"/>
+        <stop edge="1si" lanes="ANY" endPos="100.00" duration="10.00"/>
     </vehicle>
 
     <vehicle id="insertionAhead" depart="300.00" departPos="166.67" departSpeed="11.1096" speedFactor="1.0000" arrival="381.00">
         <route edges="1fi 1si 2o"/>
-        <stop edge="1si" endPos="8.00" duration="10.00"/>
+        <stop edge="1si" lanes="ANY" endPos="8.00" duration="10.00"/>
     </vehicle>
 
     <vehicle id="blocker" depart="400.00" departLane="0" departPos="83.33" arrival="558.00">
@@ -82,12 +82,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <vehicle id="jam" depart="405.00" departLane="0" departPos="83.33" arrival="562.00">
         <route edges="1si 2o"/>
-        <stop edge="1si" startPos="60.00" endPos="200.00" speed="10.00"/>
+        <stop edge="1si" lanes="ANY" startPos="60.00" endPos="200.00" speed="10.00"/>
     </vehicle>
 
     <vehicle id="jamUntil" depart="405.00" departLane="0" departPos="0.00" arrival="564.00">
         <route edges="1si 2o"/>
-        <stop edge="1si" startPos="60.00" endPos="95.00" until="470.00" speed="10.00"/>
+        <stop edge="1si" lanes="ANY" startPos="60.00" endPos="95.00" until="470.00" speed="10.00"/>
     </vehicle>
 
 </routes>

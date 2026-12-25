@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T16:36:34.036187+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T16:51:37.355247+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -49,75 +49,75 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
     <timestep time="0.00">
-        <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="10.00" lane="e0_1" arrivalDelay="5.09"/>
+        <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="10.00" lane="e0_1" arrivalDelay="-9.31"/>
         <vehicle id="toc" type="automated" pos="100.00" lane="e0_1" arrivalDelay="-6.73"/>
     </timestep>
     <timestep time="1.00">
-        <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="12.60" lane="e0_1" arrivalDelay="5.00"/>
-        <vehicle id="toc" type="automated@toc" pos="112.60" lane="e0_1" arrivalDelay="-6.99"/>
+        <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="12.60" lane="e0_1" arrivalDelay="-9.40"/>
+        <vehicle id="toc" type="automated" pos="112.60" lane="e0_1" arrivalDelay="-6.82"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="17.80" lane="e0_1" arrivalDelay="4.91"/>
-        <vehicle id="toc" type="automated@toc" pos="125.20" lane="e0_1" arrivalDelay="-6.90"/>
+        <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="17.80" lane="e0_1" arrivalDelay="-9.49"/>
+        <vehicle id="toc" type="automated" pos="126.49" lane="e0_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="3.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="25.60" lane="e0_0" arrivalDelay="-9.59"/>
-        <vehicle id="toc" type="automated@toc" pos="137.80" lane="e0_1" arrivalDelay="-6.80"/>
+        <vehicle id="toc" type="automated" pos="140.38" lane="e0_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="4.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="36.00" lane="e0_0" arrivalDelay="-9.68"/>
-        <vehicle id="toc" type="automated@toc" pos="150.40" lane="e0_1" arrivalDelay="-6.71"/>
+        <vehicle id="toc" type="automated" pos="154.27" lane="e0_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="5.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="49.00" lane="e0_0" arrivalDelay="-9.77"/>
-        <vehicle id="toc" type="automated@toc" pos="163.00" lane="e0_1" arrivalDelay="-6.62"/>
+        <vehicle id="toc" type="automated" pos="168.16" lane="e0_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="6.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="62.89" lane="e0_0" arrivalDelay="-9.78"/>
-        <vehicle id="toc" type="automated@toc" pos="175.60" lane="e0_1" arrivalDelay="-6.52"/>
+        <vehicle id="toc" type="automated" pos="182.05" lane="e0_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="7.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="76.78" lane="e0_0" arrivalDelay="-9.78"/>
-        <vehicle id="toc" type="automated@toc" pos="188.20" lane="e0_1" arrivalDelay="-6.43"/>
+        <vehicle id="toc" type="automated" pos="195.94" lane="e0_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="8.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="89.02" lane="e0_0" arrivalDelay="-9.85"/>
-        <vehicle id="toc" type="automated@toc" pos="0.70" lane="e1_1" arrivalDelay="8.07"/>
+        <vehicle id="toc" type="automated" pos="9.73" lane="e1_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="9.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="96.76" lane="e0_0" arrivalDelay="-9.91"/>
-        <vehicle id="toc" type="automated@toc" pos="13.30" lane="e1_1" arrivalDelay="8.16"/>
+        <vehicle id="toc" type="automated" pos="23.62" lane="e1_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="10.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="100.00" lane="e0_0" arrivalDelay="-9.64"/>
-        <vehicle id="toc" type="automated@toc" pos="25.90" lane="e1_1" arrivalDelay="8.25"/>
+        <vehicle id="toc" type="automated" pos="37.51" lane="e1_1" arrivalDelay="-6.84"/>
     </timestep>
     <timestep time="11.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="100.00" lane="e0_0" arrivalDelay="-9.00"/>
-        <vehicle id="toc" type="automated@toc" pos="38.50" lane="e1_1" arrivalDelay="8.35"/>
+        <vehicle id="toc" type="automated" pos="49.51" lane="e1_1" arrivalDelay="-6.91"/>
     </timestep>
     <timestep time="12.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="100.00" lane="e0_0" arrivalDelay="-9.00"/>
-        <vehicle id="toc" type="automated@toc" pos="50.17" lane="e1_1" arrivalDelay="8.40"/>
+        <vehicle id="toc" type="automated" pos="57.00" lane="e1_1" arrivalDelay="-6.95"/>
     </timestep>
     <timestep time="13.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="100.00" lane="e0_0" arrivalDelay="-9.00"/>
-        <vehicle id="toc" type="automated@toc" pos="57.33" lane="e1_1" arrivalDelay="8.39"/>
+        <vehicle id="toc" type="automated" pos="60.00" lane="e1_1" arrivalDelay="-6.67"/>
     </timestep>
     <timestep time="14.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="100.00" lane="e0_0" arrivalDelay="-9.00"/>
-        <vehicle id="toc" type="automated@toc" pos="60.00" lane="e1_1" arrivalDelay="8.70"/>
+        <vehicle id="toc" type="automated" pos="60.00" lane="e1_1" arrivalDelay="-6.00"/>
     </timestep>
     <timestep time="15.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="100.00" lane="e0_0" arrivalDelay="-9.00"/>
-        <vehicle id="toc" type="DEFAULT_VEHTYPE" pos="60.00" lane="e1_1" arrivalDelay="9.40"/>
+        <vehicle id="toc" type="automated" pos="60.00" lane="e1_1" arrivalDelay="-6.00"/>
     </timestep>
     <timestep time="16.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="102.60" lane="e0_0" arrivalDelay="0.00"/>
-        <vehicle id="toc" type="DEFAULT_VEHTYPE" pos="60.00" lane="e1_1" arrivalDelay="10.40"/>
+        <vehicle id="toc" type="automated" pos="60.00" lane="e1_1" arrivalDelay="-6.00"/>
     </timestep>
     <timestep time="17.00">
         <vehicle id="delay" type="DEFAULT_VEHTYPE" pos="107.80" lane="e0_0" arrivalDelay="0.00"/>
-        <vehicle id="toc" type="DEFAULT_VEHTYPE" pos="60.00" lane="e1_1" arrivalDelay="11.40"/>
+        <vehicle id="toc" type="automated" pos="60.00" lane="e1_1" arrivalDelay="-6.00"/>
     </timestep>
 </fcd-export>
