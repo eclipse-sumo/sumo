@@ -149,6 +149,16 @@ class positions:
                     x = 498
                     y = 236
 
+                # top right corner of the junction
+                class cornerTopRight:
+                    x = 544
+                    y = 171
+
+                # junction area beside the edges, where no lane covers the junction
+                class insideTopRight:
+                    x = 547
+                    y = 187
+
                 class up:
                     x = 495
                     y = 23
