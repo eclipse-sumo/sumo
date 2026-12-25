@@ -1,3 +1,1 @@
-Error: Value of stop attribute 'trigger' must be 'person', 'container', 'join' or a boolean
-Error: Value of stop attribute 'trigger' must be 'person', 'container', 'join' or a boolean
-Error: Value of stop attribute 'trigger' must be 'person', 'container', 'join' or a boolean
+Warning: Vehicle 'noBattery' ignores charged triggered stop on lane 'D2_0' because it has no battery device.

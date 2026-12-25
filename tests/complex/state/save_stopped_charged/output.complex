@@ -1,5 +1,0 @@
-<     <stopinfo id="charging" type="ev" lane="middle_0" pos="79.97" parking="0" started="10.00" ended="11.00" chargingStation="cs" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
->     <stopinfo id="noBattery" type="ev" lane="middle_0" pos="72.42" parking="0" started="11.00" ended="31.00" chargingStation="cs" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-<     <stopinfo id="noBattery" type="ev" lane="middle_0" pos="72.42" parking="0" started="11.00" ended="31.00" chargingStation="cs" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-> </stops>
-< </stops>
