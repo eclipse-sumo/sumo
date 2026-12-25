@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-24 21:21:45.281835 by Eclipse SUMO gtfs2pt.py v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-24 21:22:04.768965 by Eclipse SUMO gtfs2pt.py v1_29_0+0855-ebb58989ad0
 <configuration>
     <gtfs value="gtfs.zip"/>
     <date value="20260319"/>
@@ -17,7 +17,7 @@
         <stop busStop="200.1" duration="10" until="600"/> <!-- Oberkotzau -->
         <stop busStop="200.2" duration="10" until="1140"/> <!-- Hof Hbf -->
     </route>
-    <vehicle id="200.0" route="200" type="train" depart="36050" line="Métro_4">
+    <vehicle id="200.0" route="200" type="inferred_metro" depart="36050" line="Métro_4">
         <param key="gtfs.route_name" value="Métro 4"/>
         <param key="gtfs.trip_headsign" value="Hof Hbf"/>
     </vehicle>
