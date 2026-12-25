@@ -41,6 +41,9 @@ wide_lane_merge2_unregulated
 # 2 lanes merge into a wide lane
 wide_lane_merge2_zipper
 
+# two vehicles drive side by side on a lane that merges with its neighboring lane (see #12663)
+lane_merge_side_by_side
+
 # test lane changing while on an intersection
 2lanes_turn
 
