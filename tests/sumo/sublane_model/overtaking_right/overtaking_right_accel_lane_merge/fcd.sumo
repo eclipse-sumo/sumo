@@ -65,56 +65,50 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="ramp" speed="22.00" lane="merge_0"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="ramp" speed="17.50" lane="merge_0"/>
+        <vehicle id="ramp" speed="22.00" lane="merge_0"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="ramp" speed="13.00" lane="merge_0"/>
+        <vehicle id="ramp" speed="19.34" lane="merge_0"/>
     </timestep>
     <timestep time="13.00">
-        <vehicle id="ramp" speed="11.06" lane="merge_0"/>
+        <vehicle id="ramp" speed="14.84" lane="merge_1"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="ramp" speed="10.72" lane="merge_1"/>
+        <vehicle id="ramp" speed="13.01" lane="merge_1"/>
     </timestep>
     <timestep time="15.00">
-        <vehicle id="ramp" speed="10.72" lane="merge_1"/>
+        <vehicle id="ramp" speed="15.61" lane="end_0"/>
     </timestep>
     <timestep time="16.00">
-        <vehicle id="ramp" speed="13.32" lane=":D_1_0"/>
+        <vehicle id="ramp" speed="18.21" lane="end_0"/>
     </timestep>
     <timestep time="17.00">
-        <vehicle id="ramp" speed="15.92" lane="end_0"/>
+        <vehicle id="ramp" speed="20.81" lane="end_0"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="ramp" speed="17.74" lane="end_0"/>
+        <vehicle id="ramp" speed="21.68" lane="end_0"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="ramp" speed="17.56" lane="end_0"/>
+        <vehicle id="ramp" speed="20.74" lane="end_0"/>
     </timestep>
     <timestep time="20.00">
-        <vehicle id="ramp" speed="17.42" lane="end_0"/>
+        <vehicle id="ramp" speed="19.99" lane="end_0"/>
     </timestep>
     <timestep time="21.00">
-        <vehicle id="ramp" speed="17.31" lane="end_0"/>
+        <vehicle id="ramp" speed="19.40" lane="end_0"/>
     </timestep>
     <timestep time="22.00">
-        <vehicle id="ramp" speed="17.24" lane="end_0"/>
+        <vehicle id="ramp" speed="18.92" lane="end_0"/>
     </timestep>
     <timestep time="23.00">
-        <vehicle id="ramp" speed="17.18" lane="end_0"/>
+        <vehicle id="ramp" speed="18.53" lane="end_0"/>
     </timestep>
     <timestep time="24.00">
-        <vehicle id="ramp" speed="17.13" lane="end_0"/>
+        <vehicle id="ramp" speed="18.23" lane="end_0"/>
     </timestep>
-    <timestep time="25.00">
-        <vehicle id="ramp" speed="17.10" lane="end_0"/>
-    </timestep>
-    <timestep time="26.00">
-        <vehicle id="ramp" speed="17.07" lane="end_0"/>
-    </timestep>
-    <timestep time="27.00">
-        <vehicle id="ramp" speed="17.06" lane="end_0"/>
-    </timestep>
+    <timestep time="25.00"/>
+    <timestep time="26.00"/>
+    <timestep time="27.00"/>
     <timestep time="28.00"/>
     <timestep time="29.00"/>
     <timestep time="30.00"/>
