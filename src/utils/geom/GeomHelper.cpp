@@ -277,9 +277,15 @@ GeomHelper::makeRing(const double radius1, const double radius2, const Position&
 
 
 
+int
+GeomHelper::calculateParkingColumns(int capacity, int rows) {
+    return capacity / rows + (capacity % rows != 0);
+}
+
+
 const Position
 GeomHelper::calculateLotSpacePosition(const PositionVector& shape, const int index, const double spaceDim, const double angle,
-                                      const double width, const double length) {
+                                      const double width, const double length, const int row) {
     //declare pos
     Position pos;
     // declare shape offsets
@@ -314,7 +320,24 @@ GeomHelper::calculateLotSpacePosition(const PositionVector& shape, const int ind
         pos.setz((startOffset.z() + endOffset.z()) / 2);
         pos = pos.rotateAround2D(hlp_angle, startOffset);
     }
+    if (row != 0 && startOffset.distanceTo2D(endOffset) > POSITION_EPS) {
+        const double radians = DEG2RAD(angle);
+        const double depth = std::abs(width * std::cos(radians)) + std::abs(length * std::sin(radians));
+        pos.sub(PositionVector::sideOffset(startOffset, endOffset, row * depth));
+    }
     return pos;
+}
+
+
+PositionVector
+GeomHelper::calculateLotSpaceShape(const Position& pos, double rotation, double width, double length) {
+    const double halfWidth = width / 2;
+    PositionVector shape({Position(-halfWidth, 0), Position(halfWidth, 0),
+                          Position(halfWidth, length), Position(-halfWidth, length)});
+    shape.closePolygon();
+    shape.rotate2D(DEG2RAD(rotation));
+    shape.add(pos);
+    return shape;
 }
 
 

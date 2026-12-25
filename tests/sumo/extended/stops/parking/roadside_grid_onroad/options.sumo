@@ -1,0 +1,2 @@
+--net-file net2.net.xml --additional-files input_additional.add.xml
+--xml-validation local --no-step-log --duration-log.disable

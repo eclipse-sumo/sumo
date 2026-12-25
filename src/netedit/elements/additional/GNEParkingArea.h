@@ -52,7 +52,7 @@ public:
      */
     GNEParkingArea(const std::string& id, GNENet* net, FileBucket* fileBucket, GNELane* lane, const double startPos, const double endPos,
                    const std::string& departPos, const std::string& name, const std::vector<std::string>& badges, const bool friendlyPosition,
-                   const int roadSideCapacity, const bool onRoad, const double width, const double length, const double angle, const bool lefthand,
+                   const int roadSideCapacity, const int roadsideRows, const bool onRoad, const double width, const double length, const double angle, const bool lefthand,
                    const Parameterised::Map& parameters);
 
     /// @brief Destructor
@@ -143,13 +143,16 @@ protected:
     /// @brief roadside capacity of Parking Area
     int myRoadSideCapacity = 0;
 
+    /// @brief Number of rows of generated parking spaces.
+    int myRoadsideRows = 1;
+
     /// @brief Whether vehicles stay on the road
     bool myOnRoad = false;
 
     /// @brief width of Parking Area
     double myWidth = 0;
 
-    /// @brief Length of Parking Area (by default (endPos - startPos) / roadsideCapacity
+    /// @brief Length of a generated bay (defaults to the spacing between columns).
     double myLength = 0;
 
     /// @brief lefthand

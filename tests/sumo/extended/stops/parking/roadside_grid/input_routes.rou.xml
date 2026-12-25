@@ -1,0 +1,11 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0" speedFactor="1"/>
+    <flow id="parallel" begin="0" number="6" period="4">
+        <route edges="CE"/>
+        <stop parkingArea="grid" duration="200"/>
+    </flow>
+    <flow id="perpendicular" begin="0" number="4" period="4">
+        <route edges="CW"/>
+        <stop parkingArea="angled" duration="200"/>
+    </flow>
+</routes>

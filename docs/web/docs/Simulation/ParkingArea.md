@@ -23,6 +23,14 @@ A road-side parkingArea is defined as in the following:
 <parkingArea id="ParkAreaA" lane="a_0" startPos="200" endPos="250" roadsideCapacity="5" angle="45" length="30"/>
 ```
 
+Use `roadsideRows` to arrange generated off-road spaces in multiple rows. SUMO distributes `roadsideCapacity` spaces across columns along the lane and fills each column from the lane outward. The space angle, width and length determine the spacing between rows.
+
+```xml
+<parkingArea id="ParkAreaGrid" lane="a_0" startPos="100" endPos="130" roadsideCapacity="6" roadsideRows="2"/>
+```
+
+This creates six spaces in two rows. Additional `<space>` elements count separately toward capacity.
+
 Additionally, individual parking spaces can be defined:
 
 ```xml
@@ -54,9 +62,10 @@ The parkingArea supports the following attributes:
 | friendlyPos      | bool           | *true,false*                                                                                 | *false*                                    | whether invalid stop positions should be corrected automatically (default *false*)                                         |
 | name             | string         | simple String                                                                                |                                            | Arbitrary text to describe the parking area. This is only used for visualization purposes.                                 |
 | roadsideCapacity | int            | non-negative                                                                                 | 1 (if no parking space is defined, else 0) | The number of parking spaces for road-side parking                                                                         |
+| roadsideRows     | int            | positive                                                                                     | 1                                          | The maximum number of rows of generated parking spaces. Multiple rows require off-road parking.                           |
 | onRoad           | bool           |                                                                                              | false                                      | Whether vehicles remain on the road while parking.<br>**Note:**<br>If set to *true*, only roadsideCapacity is used and no `<space>`-definitions are permitted.                                                                        |
 | width            | float          | positive                                                                                     | 3.2                                        | The width of the road-side parking spaces                                                                                  |
-| length           | float          | positive                                                                                     | (endPos - startPos) / roadsideCapacity     | The length of the road-side parking spaces                                                                                 |
+| length           | float          | positive                                                                                     | Parking area length divided by number of columns | The length of the road-side parking spaces                                                                           |
 | angle            | float (degree) |                                                                                              | 0                                          | The angle of the road-side parking spaces relative to the lane angle, positive means clockwise                             |
 | lefthand         | bool           |     | *false*    | Whether road-side parking spaces should be drawn on the left side of the lane   |
 | acceptedBadges   | string list |     |  | The set of keywords which give access to the parking area (an empty value means free access to all) |

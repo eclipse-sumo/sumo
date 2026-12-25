@@ -73,7 +73,7 @@ public:
      */
     GUIParkingArea(const std::string& id,
                    const std::vector<std::string>& lines, const std::vector<std::string>& badges, MSLane& lane,
-                   double frompos, double topos, unsigned int capacity,
+                   double frompos, double topos, unsigned int capacity, int roadsideRows,
                    double width, double length, double angle, const std::string& name,
                    bool onRoad,
                    const std::string& departPos,

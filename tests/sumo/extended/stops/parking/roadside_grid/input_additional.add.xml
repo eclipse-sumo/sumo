@@ -1,0 +1,9 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <parkingArea id="grid" lane="CE_0" startPos="20" endPos="65"
+                 roadsideCapacity="5" roadsideRows="2" width="4" length="8">
+        <space x="170" y="82"/>
+    </parkingArea>
+    <parkingArea id="angled" lane="CW_0" startPos="20" endPos="65"
+                 roadsideCapacity="4" roadsideRows="2" width="4" length="8" angle="90" lefthand="true"/>
+</additional>
