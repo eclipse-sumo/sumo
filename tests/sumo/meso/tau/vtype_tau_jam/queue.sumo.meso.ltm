@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T11:02:14.824898+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T11:08:57.077228+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -64,31 +64,30 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </data>
     <data timestep="120.00">
         <lanes>
-            <lane id="1/1to2/1_0" segment="6" queueing_time="9.84" queueing_length="5.00" queueing_count="1"/>
-            <lane id="2/1to3/1_0" segment="0" queueing_time="51.63" queueing_length="86.92" queueing_count="4"/>
-            <lane id="2/1to3/1_0" segment="1" queueing_time="67.75" queueing_length="150.26" queueing_count="13"/>
-            <lane id="2/1to3/1_0" segment="2" queueing_time="83.88" queueing_length="140.51" queueing_count="13"/>
-            <lane id="2/1to3/1_0" segment="3" queueing_time="0.00" queueing_length="143.18" queueing_count="13"/>
+            <lane id="2/1to3/1_0" segment="2" queueing_time="61.03" queueing_length="101.76" queueing_count="4"/>
+            <lane id="2/1to3/1_0" segment="3" queueing_time="0.00" queueing_length="144.82" queueing_count="13"/>
         </lanes>
     </data>
     <data timestep="180.00">
         <lanes>
-            <lane id=":2/1_0_0" segment="0" queueing_time="44.65" queueing_length="5.00" queueing_count="1"/>
-            <lane id="1/1to2/1_0" segment="9" queueing_time="38.83" queueing_length="27.50" queueing_count="4"/>
-            <lane id="2/1to3/1_0" segment="0" queueing_time="69.80" queueing_length="95.00" queueing_count="13"/>
-            <lane id="2/1to3/1_0" segment="1" queueing_time="85.93" queueing_length="95.00" queueing_count="13"/>
-            <lane id="2/1to3/1_0" segment="2" queueing_time="11.25" queueing_length="95.00" queueing_count="12"/>
-            <lane id="2/1to3/1_0" segment="3" queueing_time="0.00" queueing_length="51.28" queueing_count="7"/>
+            <lane id="2/1to3/1_0" segment="1" queueing_time="40.24" queueing_length="96.48" queueing_count="10"/>
+            <lane id="2/1to3/1_0" segment="2" queueing_time="0.00" queueing_length="95.00" queueing_count="12"/>
+            <lane id="2/1to3/1_0" segment="3" queueing_time="0.00" queueing_length="89.30" queueing_count="12"/>
         </lanes>
     </data>
     <data timestep="240.00">
         <lanes>
-            <lane id="1/1to2/1_0" segment="8" queueing_time="62.48" queueing_length="20.00" queueing_count="3"/>
-            <lane id="1/1to2/1_0" segment="9" queueing_time="11.25" queueing_length="95.00" queueing_count="12"/>
-            <lane id="2/1to3/1_0" segment="0" queueing_time="0.00" queueing_length="5.04" queueing_count="1"/>
+            <lane id=":2/1_0_0" segment="0" queueing_time="5.15" queueing_length="5.00" queueing_count="1"/>
+            <lane id="1/1to2/1_0" segment="9" queueing_time="3.75" queueing_length="5.00" queueing_count="1"/>
         </lanes>
     </data>
     <data timestep="300.00">
+        <lanes/>
+    </data>
+    <data timestep="360.00">
+        <lanes/>
+    </data>
+    <data timestep="420.00">
         <lanes/>
     </data>
 </queue-export>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T11:02:14.826636+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T11:08:57.078702+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -58,31 +58,39 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="100.00" id="ld">
         <edge id="1/1to2/1">
-            <lane id="1/1to2/1_0" sampledSeconds="2487.12" density="25.38" speed="17.85"/>
+            <lane id="1/1to2/1_0" sampledSeconds="1787.11" density="18.24" speed="12.46"/>
         </edge>
         <edge id="2/1to3/1">
-            <lane id="2/1to3/1_0" sampledSeconds="877.37" density="8.95" speed="8.97"/>
+            <lane id="2/1to3/1_0" sampledSeconds="679.56" density="6.93" speed="7.28"/>
         </edge>
     </interval>
     <interval begin="100.00" end="200.00" id="ld">
         <edge id="1/1to2/1">
-            <lane id="1/1to2/1_0" sampledSeconds="1903.87" density="19.43" speed="7.69"/>
+            <lane id="1/1to2/1_0" sampledSeconds="2678.13" density="27.33" speed="7.41"/>
         </edge>
         <edge id="2/1to3/1">
-            <lane id="2/1to3/1_0" sampledSeconds="4829.04" density="49.28" speed="2.27"/>
+            <lane id="2/1to3/1_0" sampledSeconds="3500.88" density="35.73" speed="2.68"/>
         </edge>
     </interval>
     <interval begin="200.00" end="300.00" id="ld">
         <edge id="1/1to2/1">
-            <lane id="1/1to2/1_0" sampledSeconds="843.13" density="8.60" speed="0.86"/>
+            <lane id="1/1to2/1_0" sampledSeconds="1786.57" density="18.23" speed="9.78"/>
         </edge>
         <edge id="2/1to3/1">
-            <lane id="2/1to3/1_0" sampledSeconds="3255.39" density="33.22" speed="15.81"/>
+            <lane id="2/1to3/1_0" sampledSeconds="4257.18" density="43.44" speed="6.39"/>
         </edge>
     </interval>
-    <interval begin="300.00" end="326.00" id="ld">
+    <interval begin="300.00" end="400.00" id="ld">
+        <edge id="1/1to2/1">
+            <lane id="1/1to2/1_0" sampledSeconds="48.59" density="0.50" speed="3.90"/>
+        </edge>
         <edge id="2/1to3/1">
-            <lane id="2/1to3/1_0" sampledSeconds="212.52" density="8.34" speed="19.60"/>
+            <lane id="2/1to3/1_0" sampledSeconds="3084.38" density="31.48" speed="8.23"/>
+        </edge>
+    </interval>
+    <interval begin="400.00" end="455.00" id="ld">
+        <edge id="2/1to3/1">
+            <lane id="2/1to3/1_0" sampledSeconds="469.10" density="8.70" speed="16.06"/>
         </edge>
     </interval>
 </meandata>

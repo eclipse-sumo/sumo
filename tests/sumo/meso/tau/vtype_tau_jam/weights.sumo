@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T11:02:10.650181+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T11:08:54.034779+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -119,11 +119,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id=":9/1_0" traveltime="0.05"/>
         <edge id=":9/1_1" traveltime="0.15"/>
         <edge id="1/1to10/1" traveltime="50.00"/>
-        <edge id="1/1to2/1" traveltime="50.02"/>
+        <edge id="1/1to2/1" traveltime="50.09"/>
         <edge id="10/1to1/1" traveltime="50.00"/>
         <edge id="10/1to9/1" traveltime="50.00"/>
         <edge id="2/1to1/1" traveltime="50.00"/>
-        <edge id="2/1to3/1" traveltime="50.23"/>
+        <edge id="2/1to3/1" traveltime="50.24"/>
         <edge id="3/1to2/1" traveltime="50.00"/>
         <edge id="3/1to4/1" traveltime="50.00"/>
         <edge id="4/1to3/1" traveltime="50.00"/>
@@ -161,11 +161,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id=":9/1_0" traveltime="0.05"/>
         <edge id=":9/1_1" traveltime="0.15"/>
         <edge id="1/1to10/1" traveltime="50.00"/>
-        <edge id="1/1to2/1" traveltime="50.27"/>
+        <edge id="1/1to2/1" traveltime="50.32"/>
         <edge id="10/1to1/1" traveltime="50.00"/>
         <edge id="10/1to9/1" traveltime="50.00"/>
         <edge id="2/1to1/1" traveltime="50.00"/>
-        <edge id="2/1to3/1" traveltime="50.40"/>
+        <edge id="2/1to3/1" traveltime="50.46"/>
         <edge id="3/1to2/1" traveltime="50.00"/>
         <edge id="3/1to4/1" traveltime="50.00"/>
         <edge id="4/1to3/1" traveltime="50.00"/>
@@ -203,11 +203,179 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id=":9/1_0" traveltime="0.05"/>
         <edge id=":9/1_1" traveltime="0.15"/>
         <edge id="1/1to10/1" traveltime="50.00"/>
-        <edge id="1/1to2/1" traveltime="50.27"/>
+        <edge id="1/1to2/1" traveltime="50.59"/>
         <edge id="10/1to1/1" traveltime="50.00"/>
         <edge id="10/1to9/1" traveltime="50.00"/>
         <edge id="2/1to1/1" traveltime="50.00"/>
-        <edge id="2/1to3/1" traveltime="50.40"/>
+        <edge id="2/1to3/1" traveltime="50.64"/>
+        <edge id="3/1to2/1" traveltime="50.00"/>
+        <edge id="3/1to4/1" traveltime="50.00"/>
+        <edge id="4/1to3/1" traveltime="50.00"/>
+        <edge id="4/1to5/1" traveltime="50.00"/>
+        <edge id="5/1to4/1" traveltime="50.00"/>
+        <edge id="5/1to6/1" traveltime="50.00"/>
+        <edge id="6/1to5/1" traveltime="50.00"/>
+        <edge id="6/1to7/1" traveltime="50.00"/>
+        <edge id="7/1to6/1" traveltime="50.00"/>
+        <edge id="7/1to8/1" traveltime="50.00"/>
+        <edge id="8/1to7/1" traveltime="50.00"/>
+        <edge id="8/1to9/1" traveltime="50.00"/>
+        <edge id="9/1to10/1" traveltime="50.00"/>
+        <edge id="9/1to8/1" traveltime="50.00"/>
+    </interval>
+    <interval id="device.rerouting" begin="400.00" end="500.00">
+        <edge id=":1/1_0" traveltime="0.15"/>
+        <edge id=":1/1_1" traveltime="0.05"/>
+        <edge id=":10/1_0" traveltime="0.05"/>
+        <edge id=":10/1_1" traveltime="0.15"/>
+        <edge id=":2/1_0" traveltime="0.16"/>
+        <edge id=":2/1_1" traveltime="0.05"/>
+        <edge id=":3/1_0" traveltime="0.15"/>
+        <edge id=":3/1_1" traveltime="0.05"/>
+        <edge id=":4/1_0" traveltime="0.15"/>
+        <edge id=":4/1_1" traveltime="0.05"/>
+        <edge id=":5/1_0" traveltime="0.15"/>
+        <edge id=":5/1_1" traveltime="0.05"/>
+        <edge id=":6/1_0" traveltime="0.15"/>
+        <edge id=":6/1_1" traveltime="0.05"/>
+        <edge id=":7/1_0" traveltime="0.05"/>
+        <edge id=":7/1_1" traveltime="0.15"/>
+        <edge id=":8/1_0" traveltime="0.05"/>
+        <edge id=":8/1_1" traveltime="0.15"/>
+        <edge id=":9/1_0" traveltime="0.05"/>
+        <edge id=":9/1_1" traveltime="0.15"/>
+        <edge id="1/1to10/1" traveltime="50.00"/>
+        <edge id="1/1to2/1" traveltime="50.86"/>
+        <edge id="10/1to1/1" traveltime="50.00"/>
+        <edge id="10/1to9/1" traveltime="50.00"/>
+        <edge id="2/1to1/1" traveltime="50.00"/>
+        <edge id="2/1to3/1" traveltime="50.86"/>
+        <edge id="3/1to2/1" traveltime="50.00"/>
+        <edge id="3/1to4/1" traveltime="50.00"/>
+        <edge id="4/1to3/1" traveltime="50.00"/>
+        <edge id="4/1to5/1" traveltime="50.00"/>
+        <edge id="5/1to4/1" traveltime="50.00"/>
+        <edge id="5/1to6/1" traveltime="50.00"/>
+        <edge id="6/1to5/1" traveltime="50.00"/>
+        <edge id="6/1to7/1" traveltime="50.00"/>
+        <edge id="7/1to6/1" traveltime="50.00"/>
+        <edge id="7/1to8/1" traveltime="50.00"/>
+        <edge id="8/1to7/1" traveltime="50.00"/>
+        <edge id="8/1to9/1" traveltime="50.00"/>
+        <edge id="9/1to10/1" traveltime="50.00"/>
+        <edge id="9/1to8/1" traveltime="50.00"/>
+    </interval>
+    <interval id="device.rerouting" begin="500.00" end="600.00">
+        <edge id=":1/1_0" traveltime="0.15"/>
+        <edge id=":1/1_1" traveltime="0.05"/>
+        <edge id=":10/1_0" traveltime="0.05"/>
+        <edge id=":10/1_1" traveltime="0.15"/>
+        <edge id=":2/1_0" traveltime="0.16"/>
+        <edge id=":2/1_1" traveltime="0.05"/>
+        <edge id=":3/1_0" traveltime="0.15"/>
+        <edge id=":3/1_1" traveltime="0.05"/>
+        <edge id=":4/1_0" traveltime="0.15"/>
+        <edge id=":4/1_1" traveltime="0.05"/>
+        <edge id=":5/1_0" traveltime="0.15"/>
+        <edge id=":5/1_1" traveltime="0.05"/>
+        <edge id=":6/1_0" traveltime="0.15"/>
+        <edge id=":6/1_1" traveltime="0.05"/>
+        <edge id=":7/1_0" traveltime="0.05"/>
+        <edge id=":7/1_1" traveltime="0.15"/>
+        <edge id=":8/1_0" traveltime="0.05"/>
+        <edge id=":8/1_1" traveltime="0.15"/>
+        <edge id=":9/1_0" traveltime="0.05"/>
+        <edge id=":9/1_1" traveltime="0.15"/>
+        <edge id="1/1to10/1" traveltime="50.00"/>
+        <edge id="1/1to2/1" traveltime="51.10"/>
+        <edge id="10/1to1/1" traveltime="50.00"/>
+        <edge id="10/1to9/1" traveltime="50.00"/>
+        <edge id="2/1to1/1" traveltime="50.00"/>
+        <edge id="2/1to3/1" traveltime="51.05"/>
+        <edge id="3/1to2/1" traveltime="50.00"/>
+        <edge id="3/1to4/1" traveltime="50.00"/>
+        <edge id="4/1to3/1" traveltime="50.00"/>
+        <edge id="4/1to5/1" traveltime="50.00"/>
+        <edge id="5/1to4/1" traveltime="50.00"/>
+        <edge id="5/1to6/1" traveltime="50.00"/>
+        <edge id="6/1to5/1" traveltime="50.00"/>
+        <edge id="6/1to7/1" traveltime="50.00"/>
+        <edge id="7/1to6/1" traveltime="50.00"/>
+        <edge id="7/1to8/1" traveltime="50.00"/>
+        <edge id="8/1to7/1" traveltime="50.00"/>
+        <edge id="8/1to9/1" traveltime="50.00"/>
+        <edge id="9/1to10/1" traveltime="50.00"/>
+        <edge id="9/1to8/1" traveltime="50.00"/>
+    </interval>
+    <interval id="device.rerouting" begin="600.00" end="700.00">
+        <edge id=":1/1_0" traveltime="0.15"/>
+        <edge id=":1/1_1" traveltime="0.05"/>
+        <edge id=":10/1_0" traveltime="0.05"/>
+        <edge id=":10/1_1" traveltime="0.15"/>
+        <edge id=":2/1_0" traveltime="0.16"/>
+        <edge id=":2/1_1" traveltime="0.05"/>
+        <edge id=":3/1_0" traveltime="0.15"/>
+        <edge id=":3/1_1" traveltime="0.05"/>
+        <edge id=":4/1_0" traveltime="0.15"/>
+        <edge id=":4/1_1" traveltime="0.05"/>
+        <edge id=":5/1_0" traveltime="0.15"/>
+        <edge id=":5/1_1" traveltime="0.05"/>
+        <edge id=":6/1_0" traveltime="0.15"/>
+        <edge id=":6/1_1" traveltime="0.05"/>
+        <edge id=":7/1_0" traveltime="0.05"/>
+        <edge id=":7/1_1" traveltime="0.15"/>
+        <edge id=":8/1_0" traveltime="0.05"/>
+        <edge id=":8/1_1" traveltime="0.15"/>
+        <edge id=":9/1_0" traveltime="0.05"/>
+        <edge id=":9/1_1" traveltime="0.15"/>
+        <edge id="1/1to10/1" traveltime="50.00"/>
+        <edge id="1/1to2/1" traveltime="51.10"/>
+        <edge id="10/1to1/1" traveltime="50.00"/>
+        <edge id="10/1to9/1" traveltime="50.00"/>
+        <edge id="2/1to1/1" traveltime="50.00"/>
+        <edge id="2/1to3/1" traveltime="51.23"/>
+        <edge id="3/1to2/1" traveltime="50.00"/>
+        <edge id="3/1to4/1" traveltime="50.00"/>
+        <edge id="4/1to3/1" traveltime="50.00"/>
+        <edge id="4/1to5/1" traveltime="50.00"/>
+        <edge id="5/1to4/1" traveltime="50.00"/>
+        <edge id="5/1to6/1" traveltime="50.00"/>
+        <edge id="6/1to5/1" traveltime="50.00"/>
+        <edge id="6/1to7/1" traveltime="50.00"/>
+        <edge id="7/1to6/1" traveltime="50.00"/>
+        <edge id="7/1to8/1" traveltime="50.00"/>
+        <edge id="8/1to7/1" traveltime="50.00"/>
+        <edge id="8/1to9/1" traveltime="50.00"/>
+        <edge id="9/1to10/1" traveltime="50.00"/>
+        <edge id="9/1to8/1" traveltime="50.00"/>
+    </interval>
+    <interval id="device.rerouting" begin="700.00" end="800.00">
+        <edge id=":1/1_0" traveltime="0.15"/>
+        <edge id=":1/1_1" traveltime="0.05"/>
+        <edge id=":10/1_0" traveltime="0.05"/>
+        <edge id=":10/1_1" traveltime="0.15"/>
+        <edge id=":2/1_0" traveltime="0.16"/>
+        <edge id=":2/1_1" traveltime="0.05"/>
+        <edge id=":3/1_0" traveltime="0.15"/>
+        <edge id=":3/1_1" traveltime="0.05"/>
+        <edge id=":4/1_0" traveltime="0.15"/>
+        <edge id=":4/1_1" traveltime="0.05"/>
+        <edge id=":5/1_0" traveltime="0.15"/>
+        <edge id=":5/1_1" traveltime="0.05"/>
+        <edge id=":6/1_0" traveltime="0.15"/>
+        <edge id=":6/1_1" traveltime="0.05"/>
+        <edge id=":7/1_0" traveltime="0.05"/>
+        <edge id=":7/1_1" traveltime="0.15"/>
+        <edge id=":8/1_0" traveltime="0.05"/>
+        <edge id=":8/1_1" traveltime="0.15"/>
+        <edge id=":9/1_0" traveltime="0.05"/>
+        <edge id=":9/1_1" traveltime="0.15"/>
+        <edge id="1/1to10/1" traveltime="50.00"/>
+        <edge id="1/1to2/1" traveltime="51.10"/>
+        <edge id="10/1to1/1" traveltime="50.00"/>
+        <edge id="10/1to9/1" traveltime="50.00"/>
+        <edge id="2/1to1/1" traveltime="50.00"/>
+        <edge id="2/1to3/1" traveltime="51.23"/>
         <edge id="3/1to2/1" traveltime="50.00"/>
         <edge id="3/1to4/1" traveltime="50.00"/>
         <edge id="4/1to3/1" traveltime="50.00"/>

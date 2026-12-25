@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T11:02:10.809187+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T11:08:54.027908+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -52,20 +52,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="AB" exitTimes="25.60"/>
     </vehicle>
 
-    <vehicle id="slow.1" type="slow" depart="1.00" arrival="26.60">
-        <route edges="AB" exitTimes="26.60"/>
+    <vehicle id="slow.1" type="slow" depart="1.00" arrival="27.30">
+        <route edges="AB" exitTimes="27.30"/>
     </vehicle>
 
-    <vehicle id="slow.2" type="slow" depart="2.00" arrival="27.60">
-        <route edges="AB" exitTimes="27.60"/>
+    <vehicle id="slow.2" type="slow" depart="2.00" arrival="28.90">
+        <route edges="AB" exitTimes="28.90"/>
     </vehicle>
 
-    <vehicle id="slow.3" type="slow" depart="3.00" arrival="28.60">
-        <route edges="AB" exitTimes="28.60"/>
+    <vehicle id="slow.3" type="slow" depart="3.00" arrival="30.60">
+        <route edges="AB" exitTimes="30.60"/>
     </vehicle>
 
-    <vehicle id="slow.4" type="slow" depart="4.00" arrival="29.60">
-        <route edges="AB" exitTimes="29.60"/>
+    <vehicle id="slow.4" type="slow" depart="4.00" arrival="32.30">
+        <route edges="AB" exitTimes="32.30"/>
     </vehicle>
 
 </routes>

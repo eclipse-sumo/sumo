@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T11:02:10.614634+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T11:08:54.203907+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -60,32 +60,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="1/1to2/1" exitTimes="51.60"/>
     </vehicle>
 
-    <vehicle id="slow.1" type="slow" depart="1.00" arrival="51.60">
-        <route edges="3/1to4/1" exitTimes="51.60"/>
-    </vehicle>
-
     <vehicle id="default.2" type="default" depart="2.00" arrival="53.10">
         <route edges="1/1to2/1" exitTimes="53.10"/>
     </vehicle>
 
-    <vehicle id="slow.2" type="slow" depart="2.00" arrival="53.10">
-        <route edges="3/1to4/1" exitTimes="53.10"/>
+    <vehicle id="slow.1" type="slow" depart="1.00" arrival="53.40">
+        <route edges="3/1to4/1" exitTimes="53.40"/>
     </vehicle>
 
     <vehicle id="default.3" type="default" depart="3.00" arrival="54.60">
         <route edges="1/1to2/1" exitTimes="54.60"/>
     </vehicle>
 
-    <vehicle id="slow.3" type="slow" depart="3.00" arrival="54.60">
-        <route edges="3/1to4/1" exitTimes="54.60"/>
-    </vehicle>
-
     <vehicle id="default.4" type="default" depart="5.00" arrival="56.10">
         <route edges="1/1to2/1" exitTimes="56.10"/>
     </vehicle>
 
-    <vehicle id="slow.4" type="slow" depart="5.00" arrival="56.10">
-        <route edges="3/1to4/1" exitTimes="56.10"/>
+    <vehicle id="slow.2" type="slow" depart="2.00" arrival="56.80">
+        <route edges="3/1to4/1" exitTimes="56.80"/>
+    </vehicle>
+
+    <vehicle id="slow.3" type="slow" depart="3.00" arrival="60.20">
+        <route edges="3/1to4/1" exitTimes="60.20"/>
+    </vehicle>
+
+    <vehicle id="slow.4" type="slow" depart="5.00" arrival="63.60">
+        <route edges="3/1to4/1" exitTimes="63.60"/>
     </vehicle>
 
 </routes>
