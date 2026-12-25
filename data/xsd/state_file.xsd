@@ -76,6 +76,8 @@
         <xsd:attribute name="id" type="xsd:string" use="required"/>
         <xsd:attribute name="vTypes" type="xsd:string" use="required"/>
         <xsd:attribute name="probabilities" type="xsd:string" use="required"/>
+        <xsd:attribute name="deterministic" type="xsd:int" use="optional"/>
+        <xsd:attribute name="state" type="xsd:string" use="optional"/>
     </xsd:complexType>
 
     <xsd:complexType name="routeDistributionStateType">

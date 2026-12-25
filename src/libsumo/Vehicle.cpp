@@ -1639,6 +1639,8 @@ Vehicle::add(const std::string& vehID,
         vehicleParams.vtypeid = typeID;
         vehicleParams.parametersSet |= VEHPARS_VTYPE_SET;
     }
+    // a type that cannot be added must not block a deterministic distribution
+    MSNet::getInstance()->getVehicleControl().advanceVTypeSequence(vehicleParams.vtypeid, vehicleType);
     if (SUMOVehicleParserHelper::isInternalRouteID(routeID)) {
         WRITE_WARNINGF(TL("Internal routes receive an ID starting with '!' and must not be referenced in other vehicle or flow definitions. Please remove all references to route '%' in case it is internal."), routeID);
     }
@@ -1781,6 +1783,8 @@ Vehicle::add(const std::string& vehID,
             MSNet::getInstance()->getVehicleControl().deleteVehicle(vehicle, true);
             throw TraCIException("Vehicle '" + vehID + "' has no valid route (" + msg + "). ");
         }
+        // adding the vehicle takes the type again
+        MSNet::getInstance()->getVehicleControl().advanceVTypeSequence(vehicleParams.vtypeid, vehicleType, true);
         MSNet::getInstance()->getVehicleControl().addVehicle(vehicleParams.id, vehicle);
         if (vehicleParams.departProcedure != DepartDefinition::TRIGGERED && vehicleParams.departProcedure != DepartDefinition::CONTAINER_TRIGGERED) {
             MSNet::getInstance()->getInsertionControl().add(vehicle);
@@ -2071,6 +2075,7 @@ Vehicle::setType(const std::string& vehID, const std::string& typeID) {
     }
     MSBaseVehicle* veh = Helper::getVehicle(vehID);
     veh->replaceVehicleType(vehicleType);
+    MSNet::getInstance()->getVehicleControl().advanceVTypeSequence(typeID, vehicleType);
     MSVehicle* microVeh = dynamic_cast<MSVehicle*>(veh);
     if (microVeh != nullptr && microVeh->isOnRoad()) {
         microVeh->updateBestLanes(true);

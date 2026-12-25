@@ -64,7 +64,7 @@ MSDevice_Transportable::MSDevice_Transportable(SUMOVehicle& holder, const std::s
     const std::string key = "device." + deviceName() + ".loadedType";
     const std::string loadedTypeID = holder.getStringParam(key);
     if (loadedTypeID != "") {
-        myLoadedType = MSNet::getInstance()->getVehicleControl().getVType(loadedTypeID, getEquipmentRNG());
+        myLoadedType = MSNet::getInstance()->getVehicleControl().drawVType(loadedTypeID, getEquipmentRNG());
         if (myLoadedType == nullptr) {
             throw InvalidArgument(TLF("Vehicle type '%' in parameter '%' of vehicle '%' is not known.", loadedTypeID, key, holder.getID()));
         }
