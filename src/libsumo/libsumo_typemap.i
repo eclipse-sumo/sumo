@@ -95,9 +95,9 @@
 %extend SWIG_MODULE::Person {
 %pythoncode %{
     @staticmethod
-    def add(personID, edgeID, pos, *args, **kwargs):
+    def add(personID, edgeID, pos, depart=-3, typeID="DEFAULT_PEDTYPE"):
         add = person._addAtKeyword if isinstance(pos, str) else person._addAtNumber
-        return add(personID, edgeID, pos, *args, **kwargs)
+        return add(personID, edgeID, pos, depart, typeID)
 %}
 }
 
