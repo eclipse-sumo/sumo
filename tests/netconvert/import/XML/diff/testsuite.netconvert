@@ -63,3 +63,21 @@ change_permissions_filtered_postload
 
 # make an uncontrolled connection controlled 
 make_controlled
+
+# replace a crossing by one on another arm, the signal plan is rebuilt (#2789)
+replace_crossing
+
+# the same with a second crossing which keeps its place but needs a new link index
+replace_crossing_reindex
+
+# replace a crossing and supply the signal plan, the plan is kept
+replace_crossing_tll
+
+# a slow junction gets its signal plan computed twice, the plan is rebuilt once
+replace_crossing_slow_junction
+
+# adding a connection recomputes the plan from scratch, it is not rebuilt again
+replace_crossing_add_connection
+
+# add a crossing for a spare signal index while splitting a crossed edge
+split_crossed_edge

@@ -49,7 +49,8 @@ NBLoadedSUMOTLDef::NBLoadedSUMOTLDef(const std::string& id, const std::string& p
     myTLLogic(nullptr),
     myReconstructAddedConnections(false),
     myReconstructRemovedConnections(false),
-    myPhasesLoaded(false) {
+    myPhasesLoaded(false),
+    myCrossingStatesCurrent(false) {
     myTLLogic = new NBTrafficLightLogic(id, programID, 0, offset, type);
 }
 
@@ -60,7 +61,8 @@ NBLoadedSUMOTLDef::NBLoadedSUMOTLDef(const NBTrafficLightDefinition& def, const 
     myTLLogic(new NBTrafficLightLogic(logic)),
     myReconstructAddedConnections(false),
     myReconstructRemovedConnections(false),
-    myPhasesLoaded(false) {
+    myPhasesLoaded(false),
+    myCrossingStatesCurrent(false) {
     assert(def.getType() == logic.getType());
     myControlledLinks = def.getControlledLinks();
     myControlledNodes = def.getNodes();
@@ -332,6 +334,12 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
     }
     const int numNormalLinks = noLinksAll;
     int oldCrossings = 0;
+    // the plan and the loaded link indices do not fit a crossing which replaces another one
+    // (netedit keeps the plan because the user may have edited it)
+    const bool replaced = !myPhasesLoaded && !myCrossingStatesCurrent && !NBNetBuilder::runningNetedit() && crossingsReplaced();
+    if (replaced) {
+        resetCrossingIndices();
+    }
     // collect crossings
     bool customIndex = false;
     std::vector<NBNode::Crossing*> crossings;
@@ -341,12 +349,12 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
         customIndex |= (*i)->setCrossingTLIndices(getID(), noLinksAll);
         copy(c.begin(), c.end(), std::back_inserter(crossings));
         noLinksAll += (int)c.size();
-        oldCrossings += (*i)->numCrossingsFromSumoNet();
+        oldCrossings += (int)(*i)->getCrossingsFromSumoNet().size();
     }
-    if ((int)crossings.size() != oldCrossings) {
+    if (replaced || (int)crossings.size() != oldCrossings) {
         std::vector<NBTrafficLightLogic::PhaseDefinition> phases = myTLLogic->getPhases();
         // do not rebuilt crossing states there are custom indices and the state string is long enough
-        if (phases.size() > 0 && (
+        if (phases.size() > 0 && (replaced ||
                     (int)(phases.front().state.size()) < noLinksAll ||
                     ((int)(phases.front().state.size()) > noLinksAll && !customIndex))) {
             // collect edges
@@ -369,8 +377,42 @@ NBLoadedSUMOTLDef::patchIfCrossingsAdded() {
 
             delete myTLLogic;
             myTLLogic = newLogic;
+            myCrossingStatesCurrent = true;
         } else if (phases.size() == 0) {
             WRITE_WARNINGF(TL("Could not patch tlLogic '%' for changed crossings"), getID());
+        }
+    }
+}
+
+
+bool
+NBLoadedSUMOTLDef::crossingsReplaced() const {
+    bool added = false;
+    bool removed = false;
+    for (const NBNode* const n : myControlledNodes) {
+        std::vector<EdgeSet> missing = n->getCrossingsFromSumoNet();
+        for (const NBNode::Crossing* const c : n->getCrossings()) {
+            auto it = std::find(missing.begin(), missing.end(), EdgeSet(c->edges.begin(), c->edges.end()));
+            if (it == missing.end()) {
+                // a crossing with a user defined linkIndex is meant to fit the loaded plan
+                added |= c->customTLIndex == NBConnection::InvalidTlIndex;
+            } else {
+                missing.erase(it);
+            }
+        }
+        removed |= !missing.empty();
+    }
+    return added && removed;
+}
+
+
+void
+NBLoadedSUMOTLDef::resetCrossingIndices() {
+    for (NBNode* n : myControlledNodes) {
+        for (NBNode::Crossing* c : n->getCrossings()) {
+            c->customTLIndex = NBConnection::InvalidTlIndex;
+            c->customTLIndex2 = NBConnection::InvalidTlIndex;
+            c->tlLinkIndex2 = NBConnection::InvalidTlIndex;
         }
     }
 }
@@ -497,13 +539,7 @@ NBLoadedSUMOTLDef::reconstructLogic() {
         // do not rebuild the logic when running netedit and all links are already covered by the program
         if (!myPhasesLoaded && !(netedit && hasValidIndices())) {
             // reset crossing custom indices before rebuilding logic
-            for (NBNode* n : myControlledNodes) {
-                for (NBNode::Crossing* c : n->getCrossings()) {
-                    c->customTLIndex = NBConnection::InvalidTlIndex;
-                    c->customTLIndex2 = NBConnection::InvalidTlIndex;
-                    c->tlLinkIndex2 = NBConnection::InvalidTlIndex;
-                }
-            }
+            resetCrossingIndices();
             // rebuild the logic from scratch
             // XXX if a connection with the same from- and to-edge already exisits, its states could be copied instead
             NBOwnTLDef dummy(DummyID, myControlledNodes, 0, getType());
@@ -518,6 +554,7 @@ NBLoadedSUMOTLDef::reconstructLogic() {
             }
             delete myTLLogic;
             myTLLogic = newLogic;
+            myCrossingStatesCurrent = true;
             if (newLogic != nullptr) {
                 newLogic->setID(getID());
                 newLogic->setType(getType());

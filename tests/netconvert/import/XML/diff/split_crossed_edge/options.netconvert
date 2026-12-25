@@ -1,0 +1,4 @@
+--sumo-net-file input_net.net.xml
+-e input_plain.edg.xml
+-x input_plain.con.xml
+-o net.net.xml

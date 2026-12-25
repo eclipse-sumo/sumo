@@ -753,8 +753,8 @@ public:
     /// @brief discard previously built walkingareas (required for repeated computation by netedit)
     void discardWalkingareas();
 
-    /// @brief get num of crossings from sumo net
-    int numCrossingsFromSumoNet() const {
+    /// @brief get the crossed edges of the crossings from sumo net
+    const std::vector<EdgeSet>& getCrossingsFromSumoNet() const {
         return myCrossingsLoadedFromSumoNet;
     }
 
@@ -1008,8 +1008,8 @@ private:
     /// @brief whether to discard all pedestrian crossings
     bool myDiscardAllCrossings;
 
-    /// @brief number of crossings loaded from a sumo net
-    int myCrossingsLoadedFromSumoNet;
+    /// @brief the crossed edges of each crossing loaded from a sumo net
+    std::vector<EdgeSet> myCrossingsLoadedFromSumoNet;
 
     /// @brief geometry error after computation of internal lane shapes
     double myDisplacementError;

@@ -1189,6 +1189,11 @@ The attributes are described in the following.
 | linkIndex2     | int                                                                                                                 | specifies a custom index within the signal plan (for the backward direction)                                                                                  |
 | discard        | bool                                                                                                                | Whether the crossing with the given edges shall be discarded. If discard is set to *true* omitting the *edges* attribute results in discarding all crossings. |
 
+When patching a traffic light controlled intersection of a *.net.xml* file, a crossing may be replaced by
+discarding it and adding another one. netconvert then rebuilds the crossing states of the loaded signal plans.
+The rebuild assigns new indices to all crossings of the intersection, also if they define **linkIndex** or **linkIndex2**.
+The plan is not rebuilt if every added crossing defines a **linkIndex** or if the phases are loaded with option **--tllogic-files**.
+
 Pedestrians may only cross the street at a crossing. Crossings may have
 priority which means, pedestrians are free to walk without
 considerations for vehicular traffic. This can be used to model the

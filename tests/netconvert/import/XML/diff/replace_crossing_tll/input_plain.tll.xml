@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tlLogics version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tllogic_file.xsd">
+    <tlLogic id="C" type="static" programID="0" offset="0">
+        <phase duration="40" state="GGrrrrG"/>
+        <phase duration="5"  state="yyrrrrr"/>
+        <phase duration="40" state="rrGGggr"/>
+        <phase duration="5"  state="rryyyyr"/>
+    </tlLogic>
+</tlLogics>
