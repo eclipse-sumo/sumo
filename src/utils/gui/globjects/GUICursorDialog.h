@@ -94,6 +94,9 @@ protected:
     /// @brief menu command for move down list
     FXMenuCommand* myMoveDownMenuCommand = nullptr;
 
+    /// @brief menu command for delete all listed elements
+    FXMenuCommand* myDeleteAllMenuCommand = nullptr;
+
     /// @brief container for menu commands and GLObjects
     std::vector<std::pair<FXMenuCommand*, GUIGlObject*> > myMenuCommandGLObjects;
 

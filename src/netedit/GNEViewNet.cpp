@@ -752,6 +752,39 @@ GNEViewNet::openSelectDialogAtCursor(const std::vector<GUIGlObject*>& GLObjects)
 }
 
 
+bool
+GNEViewNet::canDeleteGLObjects(const std::vector<GUIGlObject*>& GLObjects) const {
+    if ((myEditModes.isCurrentSupermodeNetwork() && (myEditModes.networkEditMode == NetworkEditMode::NETWORK_DELETE)) ||
+            (myEditModes.isCurrentSupermodeDemand() && (myEditModes.demandEditMode == DemandEditMode::DEMAND_DELETE)) ||
+            (myEditModes.isCurrentSupermodeData() && (myEditModes.dataEditMode == DataEditMode::DATA_DELETE))) {
+        for (const auto& GLObject : GLObjects) {
+            if (!GLObject->isGLObjectLocked()) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+void
+GNEViewNet::deleteGLObjects(const std::vector<GUIGlObject*>& GLObjects) {
+    myUndoList->begin(GUIIcon::MODEDELETE, TL("delete all overlapped elements"));
+    for (const auto& GLObject : GLObjects) {
+        // an element may be gone already because it was removed together with a parent
+        for (const auto& AC : myNet->getAttributeCarriers()->retrieveAttributeCarriers()) {
+            if (AC->getGUIGlObject() == GLObject) {
+                if (!GLObject->isGLObjectLocked()) {
+                    GLObject->deleteGLObject();
+                }
+                break;
+            }
+        }
+    }
+    myUndoList->end();
+}
+
+
 void
 GNEViewNet::saveVisualizationSettings() const {
     // first check if we have to save gui settings in a file (only used for testing purposes)
