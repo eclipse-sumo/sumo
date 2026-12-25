@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T00:28:51.555895+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <type-files value="input_plain.typ.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <plain-output-prefix value="plain"/>
+        <plain-output.omit-defaults value="true"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="allowAll" from="A" to="B" type="full" allow="all"/>
+    <edge id="laneSpeed" from="B" to="A" type="full">
+        <lane index="0" speed="20.00"/>
+        <lane index="1" speed="5.00"/>
+    </edge>
+    <edge id="ownValues" from="B" to="A" priority="4" type="full" numLanes="1" speed="15.00" width="2.00" allow="bus"/>
+    <edge id="roundedInType" from="A" to="B" priority="-1" type="rounded" numLanes="1" shape="0.00,-1.67 100.03,-1.67"/>
+    <edge id="typeValues" from="A" to="B" type="full"/>
+    <edge id="unsetInType" from="A" to="B" priority="-1" type="bare" numLanes="1"/>
+    <edge id="untyped" from="B" to="A" priority="3" numLanes="2" speed="20.00"/>
+</edges>

@@ -22,5 +22,8 @@ osm_sidewalk_access
 
 plain_roundtrip
 
+# rebuild a network from plain files without the values of the edge types (#9809)
+plain_omit_defaults
+
 # explicit scalar grade on edges
 edge_grade
