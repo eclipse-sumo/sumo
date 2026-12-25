@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="car" sigma="0"/>
+    <vType id="bus" vClass="bus" sigma="0"/>
+
+    <!-- stopping vehicles delay the outflow to the north and to the east -->
+    <vehicle id="0_jamN" type="car" depart="11" departLane="best">
+        <route edges="S -N"/>
+        <stop lane="-N_1" endPos="10" duration="80"/>
+    </vehicle>
+    <!-- enters the junction on green and is still there when its signal turns red -->
+    <vehicle id="1_strandedN" type="car" depart="48" departLane="0">
+        <route edges="S -N"/>
+        <stop lane="-N_1" endPos="30" duration="80"/>
+    </vehicle>
+    <vehicle id="2_jamE" type="bus" depart="52" departLane="best">
+        <route edges="W -E"/>
+        <stop lane="-E_1" endPos="10" duration="60"/>
+    </vehicle>
+    <vehicle id="3_strandedE" type="bus" depart="65" departLane="0">
+        <route edges="W -E"/>
+        <stop lane="-E_1" endPos="10" duration="80"/>
+    </vehicle>
+    <vehicle id="4_left" type="car" depart="118" departLane="0">
+        <route edges="E -S"/>
+    </vehicle>
+    <!-- must not enter the junction on green while 1_strandedN is in the way.
+         (the ids decide which vehicle yields if the entry times are equal) -->
+    <vehicle id="5_straightE" type="car" depart="135" departLane="1">
+        <route edges="W -E"/>
+    </vehicle>
+    <vehicle id="6_straightN" type="car" depart="137" departLane="best">
+        <route edges="S -N"/>
+    </vehicle>
+</routes>
