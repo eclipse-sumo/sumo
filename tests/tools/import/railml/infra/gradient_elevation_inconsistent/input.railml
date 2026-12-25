@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="t1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="b1" pos="0"><connection id="c31_b" ref="c31_a"/></trackBegin>
+          <trackEnd id="e1" pos="100"><connection id="c12_a" ref="c12_b"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping id="p1a" pos="0"><geoCoord coord="52.000 13.000" epsgCode="4326"/></geoMapping>
+            <geoMapping id="p1b" pos="100"><geoCoord coord="52.000 13.00145" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+          <gradientChanges><gradientChange id="g1" pos="0" slope="20"/></gradientChanges>
+        </trackElements>
+      </track>
+      <track id="t2" mainDir="up">
+        <trackTopology>
+          <trackBegin id="b2" pos="0"><connection id="c12_b" ref="c12_a"/></trackBegin>
+          <trackEnd id="e2" pos="100"><connection id="c23_a" ref="c23_b"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping id="p2a" pos="0"><geoCoord coord="52.000 13.00145" epsgCode="4326"/></geoMapping>
+            <geoMapping id="p2b" pos="100"><geoCoord coord="52.0009 13.000725" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+          <gradientChanges><gradientChange id="g2" pos="0" slope="10"/></gradientChanges>
+        </trackElements>
+      </track>
+      <track id="t3" mainDir="up">
+        <trackTopology>
+          <trackBegin id="b3" pos="0"><connection id="c23_b" ref="c23_a"/></trackBegin>
+          <trackEnd id="e3" pos="100"><connection id="c31_a" ref="c31_b"/></trackEnd>
+        </trackTopology>
+        <trackElements>
+          <geoMappings>
+            <geoMapping id="p3a" pos="0"><geoCoord coord="52.0009 13.000725" epsgCode="4326"/></geoMapping>
+            <geoMapping id="p3b" pos="100"><geoCoord coord="52.000 13.000" epsgCode="4326"/></geoMapping>
+          </geoMappings>
+          <gradientChanges><gradientChange id="g3" pos="0" slope="-20"/></gradientChanges>
+        </trackElements>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>
