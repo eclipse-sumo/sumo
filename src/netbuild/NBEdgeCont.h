@@ -574,6 +574,15 @@ public:
     /// @brief fix roundabout information after splitting an edge
     void patchRoundabouts(NBEdge* orig, NBEdge* part1, NBEdge* part2, std::set<EdgeSet>& roundabouts);
 
+    /// @brief returns the edge which was split to build the given edge (nullptr if there is none)
+    const NBEdge* getSplitParent(const NBEdge* part) const;
+
+    /// @brief whether edge (or the edge it was split from) declares cand (or the edge it was split from) as opposite
+    bool isDeclaredOpposite(const NBEdge* edge, const NBEdge* cand) const;
+
+    /// @brief set opposite lanes between a new split part and the reverse edge between the same nodes
+    void joinSplitOpposites(NBEdge* part);
+
     /// @brief Returns true if this edge matches one of the removal criteria
     bool ignoreFilterMatch(NBEdge* edge);
 
@@ -763,8 +772,8 @@ private:
 
     /// @brief the number of splits of edges during the building
     std::map<const NBEdge*, std::pair<NBEdge*, NBEdge*> > myEdgesSplit;
-    /// @brief the edges that were created as result of splitting
-    std::set<const NBEdge*> myWasSplit;
+    /// @brief the edges that were created as result of splitting and the edge they were split from
+    std::map<const NBEdge*, const NBEdge*> myWasSplit;
 
     /// @name Settings for accepting/dismissing edges
     /// @{

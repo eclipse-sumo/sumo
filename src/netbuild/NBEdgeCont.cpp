@@ -410,6 +410,7 @@ NBEdgeCont::retrievePossiblySplit(const std::string& id, double pos) const {
 void
 NBEdgeCont::erase(NBDistrictCont& dc, NBEdge* edge) {
     extract(dc, edge);
+    myWasSplit.erase(edge);
     delete edge;
 }
 
@@ -542,11 +543,15 @@ NBEdgeCont::processSplits(NBEdge* e, std::vector<Split> splits,
             currLanes = newLanes;
         }  else if (exp.pos == 0) {
             const int laneCountDiff = e->getNumLanes() - (int)exp.lanes.size();
+            // the opposite lane always belongs to the leftmost lane
+            const std::string oppositeID = e->getLanes().back().oppositeID;
+            e->getLaneStruct(e->getNumLanes() - 1).oppositeID = "";
             if (laneCountDiff < 0) {
                 e->incLaneNo(-laneCountDiff);
             } else {
                 e->decLaneNo(laneCountDiff);
             }
+            e->getLaneStruct(e->getNumLanes() - 1).oppositeID = oppositeID;
             currLanes = exp.lanes;
             // invalidate traffic light definition loaded from a SUMO network
             // XXX it would be preferable to reconstruct the phase definitions heuristically
@@ -737,6 +742,15 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
             myEdges2Remove.insert(two->getID());
         }
     }
+    // a part of an earlier split which is split again no longer reverses its opposite part
+    const std::string oppositeID = edge->getLanes().back().oppositeID;
+    if (oppositeID != "" && getSplitParent(edge) != nullptr) {
+        NBEdge* const opposite = retrieve(SUMOXMLDefinitions::getEdgeIDFromLane(oppositeID));
+        if (opposite != nullptr && getSplitParent(opposite) != nullptr
+                && opposite->getLanes().back().oppositeID == edge->getLaneID(edge->getNumLanes() - 1)) {
+            opposite->getLaneStruct(opposite->getNumLanes() - 1).oppositeID = "";
+        }
+    }
     // erase the splitted edge
     patchRoundabouts(edge, one, two, myRoundabouts);
     patchRoundabouts(edge, one, two, myGuessedRoundabouts);
@@ -745,9 +759,62 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     insert(one, true);  // duplicate id check happened earlier
     insert(two, true);  // duplicate id check happened earlier
     myEdgesSplit[edge] = {one, two};
-    myWasSplit.insert(one);
-    myWasSplit.insert(two);
+    myWasSplit[one] = edge;
+    myWasSplit[two] = edge;
+    if (oppositeID == "-") {
+        // opposite driving is disabled explicitly
+        one->getLaneStruct(one->getNumLanes() - 1).oppositeID = oppositeID;
+        two->getLaneStruct(two->getNumLanes() - 1).oppositeID = oppositeID;
+    }
+    // restore opposite lanes if the reverse direction was split at the same node
+    joinSplitOpposites(one);
+    joinSplitOpposites(two);
     return true;
+}
+
+
+const NBEdge*
+NBEdgeCont::getSplitParent(const NBEdge* part) const {
+    const auto it = myWasSplit.find(part);
+    return it == myWasSplit.end() ? nullptr : it->second;
+}
+
+
+bool
+NBEdgeCont::isDeclaredOpposite(const NBEdge* edge, const NBEdge* cand) const {
+    // the parts of a split edge have no opposite of their own, so we look at the edges they come from
+    std::string oppositeID;
+    for (const NBEdge* e = edge; e != nullptr && oppositeID == ""; e = getSplitParent(e)) {
+        oppositeID = e->getLanes().back().oppositeID;
+    }
+    if (oppositeID == "" || oppositeID == "-") {
+        return false;
+    }
+    const std::string oppositeEdgeID = SUMOXMLDefinitions::getEdgeIDFromLane(oppositeID);
+    for (const NBEdge* c = cand; c != nullptr; c = getSplitParent(c)) {
+        if (c->getID() == oppositeEdgeID) {
+            return true;
+        }
+    }
+    return false;
+}
+
+
+void
+NBEdgeCont::joinSplitOpposites(NBEdge* part) {
+    for (NBEdge* const cand : part->getToNode()->getOutgoingEdges()) {
+        if (cand->getToNode() == part->getFromNode() && (isDeclaredOpposite(part, cand) || isDeclaredOpposite(cand, part))) {
+            NBEdge::Lane& partLane = part->getLaneStruct(part->getNumLanes() - 1);
+            NBEdge::Lane& candLane = cand->getLaneStruct(cand->getNumLanes() - 1);
+            // keep "-" which disables opposite driving for one direction
+            if (partLane.oppositeID != "-") {
+                partLane.oppositeID = cand->getLaneID(cand->getNumLanes() - 1);
+            }
+            if (candLane.oppositeID != "-") {
+                candLane.oppositeID = part->getLaneID(part->getNumLanes() - 1);
+            }
+        }
+    }
 }
 
 
