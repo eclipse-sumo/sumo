@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+  <node id="1" lat="52.5000" lon="13.4000"/>
+  <node id="2" lat="52.5000" lon="13.4010"/>
+  <node id="3" lat="52.5010" lon="13.4000"/>
+  <node id="4" lat="52.5010" lon="13.4010"/>
+  <node id="5" lat="52.5020" lon="13.4000"/>
+  <node id="6" lat="52.5020" lon="13.4010"/>
+  <node id="7" lat="52.5030" lon="13.4000"/>
+  <node id="8" lat="52.5030" lon="13.4010"/>
+  <node id="9" lat="52.5040" lon="13.4000"/>
+  <node id="10" lat="52.5040" lon="13.4010"/>
+  <node id="11" lat="52.5050" lon="13.4000"/>
+  <node id="12" lat="52.5050" lon="13.4010"/>
+  <node id="13" lat="52.5060" lon="13.4000"/>
+  <node id="14" lat="52.5060" lon="13.4010"/>
+  <node id="15" lat="52.5070" lon="13.4000"/>
+  <node id="16" lat="52.5070" lon="13.4010"/>
+  <node id="17" lat="52.5080" lon="13.4000"/>
+  <node id="18" lat="52.5080" lon="13.4010"/>
+  <node id="19" lat="52.5090" lon="13.4000"/>
+  <node id="20" lat="52.5090" lon="13.4010"/>
+  <!-- 1: unmarked lanes inferred from turn:lanes (3 lanes instead of type default 1) -->
+  <way id="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="turn:lanes" v="left|through|right"/>
+  </way>
+  <!-- 2: asymmetric 3/1 split preserved from directional turn:lanes on lanes=4 -->
+  <way id="2">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="4"/>
+    <tag k="turn:lanes:forward" v="left|through|right"/>
+    <tag k="turn:lanes:backward" v="through"/>
+  </way>
+  <!-- 3: priority order (width:lanes > access:lanes) when counts disagree -->
+  <way id="3">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="width:lanes" v="3.5|3.5|4.0"/>
+    <tag k="bus:lanes" v="yes|yes"/>
+  </way>
+  <!-- 4: maxspeed:lanes infers 3 lanes and applies per-lane speeds -->
+  <way id="4">
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="maxspeed:lanes" v="80|50|50"/>
+  </way>
+  <!-- 5: reverse oneway (-1) routes unsuffixed turn:lanes to backward edge -->
+  <way id="5">
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="turn:lanes" v="left|through|right"/>
+  </way>
+  <!-- 6: one-sided turn:lanes:forward on lanes=4 infers 3/1 split -->
+  <way id="6">
+    <nd ref="11"/>
+    <nd ref="12"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="4"/>
+    <tag k="turn:lanes:forward" v="left|through|right"/>
+  </way>
+  <!-- 7: non-standard destination:lanes and non-motor bicycle:lanes must not infer -->
+  <way id="7">
+    <nd ref="13"/>
+    <nd ref="14"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="destination:lanes" v="Berlin|Potsdam|Leipzig"/>
+    <tag k="bicycle:lanes" v="no|yes|designated"/>
+  </way>
+  <!-- 8: single-token change:lanes without pipe must not infer -->
+  <way id="8">
+    <nd ref="15"/>
+    <nd ref="16"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="change:lanes" v="no"/>
+  </way>
+  <!-- 9: disagreeing forward (3) and backward (2) hints on lanes=4 must keep 2/2 even split -->
+  <way id="9">
+    <nd ref="17"/>
+    <nd ref="18"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="lanes" v="4"/>
+    <tag k="turn:lanes:forward" v="left|through|right"/>
+    <tag k="turn:lanes:backward" v="through|right"/>
+  </way>
+  <!-- 10: equal-rank access :lanes tags (hgv before bus) break ties deterministically (bus > hgv -> 3 lanes) -->
+  <way id="10">
+    <nd ref="19"/>
+    <nd ref="20"/>
+    <tag k="highway" v="secondary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="hgv:lanes" v="no|yes"/>
+    <tag k="bus:lanes" v="yes|yes|designated"/>
+  </way>
+</osm>

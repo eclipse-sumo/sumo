@@ -405,6 +405,7 @@ configuration: [sumoConfiguration.xsd](https://sumo.dlr.de/xsd/neteditConfigurat
 | **--osm.speedlimit-none** {{DT_FLOAT}} | The speed limit to be set when there is no actual speed limit in reality; *default:* **39.4444** |
 | **--osm.annotate-defaults** {{DT_BOOL}} | Whether edges should carry information on the usage of typemap defaults; *default:* **false** |
 | **--osm.etcs-moving-block** {{DT_BOOL}} | Whether ETCS2 track sections should default to moving-block mode; *default:* **false** |
+| **--osm.infer-lanes** {{DT_BOOL}} | Infer missing lane counts and directional splits from OSM :lanes tags; *default:* **false** |
 | **--matsim.keep-length** {{DT_BOOL}} | The edge lengths given in the MATSim-file will be kept; *default:* **false** |
 | **--matsim.lanes-from-capacity** {{DT_BOOL}} | The lane number will be computed from the capacity; *default:* **false** |
 | **--shapefile.street-id** {{DT_STR}} | Read edge ids from column STR |
