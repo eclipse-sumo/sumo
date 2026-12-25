@@ -1,0 +1,40 @@
+<edges>
+    <edge id="AB" from="A" to="B">
+        <neigh lane="BA_0"/>
+        <split id="X" pos="100"/>
+    </edge>
+    <edge id="BA" from="B" to="A">
+        <neigh lane="AB_0"/>
+        <split id="X" pos="300"/>
+    </edge>
+    <!-- two splits, opposite lane declared for one direction only -->
+    <edge id="CD" from="C" to="D">
+        <neigh lane="DC_0"/>
+        <split id="Y" pos="200"/>
+        <split id="Z" pos="400"/>
+    </edge>
+    <edge id="DC" from="D" to="C">
+        <split id="Z" pos="200"/>
+        <split id="Y" pos="400"/>
+    </edge>
+    <!-- the number of lanes changes at the start of the edge -->
+    <edge id="EF" from="E" to="F">
+        <neigh lane="FE_0"/>
+        <split pos="0" lanes="0 1"/>
+        <split id="V" pos="100" lanes="0"/>
+    </edge>
+    <edge id="FE" from="F" to="E" numLanes="2">
+        <neigh lane="EF_1"/>
+        <split pos="0" lanes="0"/>
+        <split id="V" pos="300" lanes="0 1"/>
+    </edge>
+    <!-- opposite driving is disabled for one direction -->
+    <edge id="GH" from="G" to="H">
+        <neigh lane="-"/>
+        <split id="U" pos="100"/>
+    </edge>
+    <edge id="HG" from="H" to="G">
+        <neigh lane="GH_0"/>
+        <split id="U" pos="300"/>
+    </edge>
+</edges>

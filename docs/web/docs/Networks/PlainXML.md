@@ -746,6 +746,10 @@ as follows:
 In the above input the inner-most lanes of edges *a* and *b* are
 declared as adjacent.
 
+If both edges are [split](#road_segment_refining) at the same nodes, the
+inner-most lanes of the parts which connect the same nodes in opposite
+directions are declared as adjacent.
+
 ## Deleting edges or lanes
 
 In order to delete an edge or lane which comes from a different source
