@@ -275,7 +275,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="pf_0.11" x="-5.89" y="46.00" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.11" speed="1.42" pos="4.61" edge="start" slope="0.00"/>
     </timestep>
     <timestep time="26.00">
-        <person id="pf_0.3" x="17.61" y="46.42" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.3" speed="1.30" pos="0.00" edge="rerout_fix" slope="0.00"/>
+        <person id="pf_0.3" x="17.61" y="46.45" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.3" speed="1.30" pos="0.00" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.2" x="19.33" y="46.46" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.2" speed="1.30" pos="1.72" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.1" x="21.11" y="46.44" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.1" speed="1.30" pos="3.50" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.6" x="6.67" y="46.24" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.6" speed="1.15" pos="4.42" edge="rerout_fix" slope="0.00"/>
@@ -415,7 +415,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="pf_0.0" x="38.23" y="44.86" angle="104.34" type="DEFAULT_PEDTYPE@pf_0.0" speed="1.47" pos="4.61" edge="ziel2" slope="0.00"/>
     </timestep>
     <timestep time="34.00">
-        <person id="pf_0.5" x="17.61" y="46.41" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.5" speed="1.15" pos="0.00" edge="rerout_fix" slope="0.00"/>
+        <person id="pf_0.5" x="17.61" y="46.45" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.5" speed="1.15" pos="0.00" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.3" x="27.97" y="46.37" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.3" speed="1.30" pos="3.85" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.9" x="8.88" y="46.28" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.9" speed="1.19" pos="3.91" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.7" x="14.27" y="46.39" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.7" speed="1.16" pos="4.03" edge="rerout_fix" slope="0.00"/>
@@ -722,7 +722,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="pf_0.9" x="24.35" y="46.41" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.9" speed="1.19" pos="4.36" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.14" x="15.93" y="46.42" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.14" speed="1.32" pos="4.47" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.7" x="29.27" y="46.36" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.7" speed="1.15" pos="4.74" edge="rerout_fix" slope="0.00"/>
-        <person id="pf_0.10" x="22.61" y="46.40" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.10" speed="1.12" pos="5.00" edge="rerout_fix" slope="0.00"/>
+        <person id="pf_0.10" x="22.61" y="46.43" angle="90.61" type="DEFAULT_PEDTYPE@pf_0.10" speed="1.12" pos="5.00" edge="rerout_fix" slope="0.00"/>
         <person id="pf_0.23" x="-8.93" y="45.94" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.23" speed="1.23" pos="1.57" edge="start" slope="0.00"/>
         <person id="pf_0.18" x="4.14" y="46.19" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.18" speed="1.30" pos="4.24" edge="start" slope="0.00"/>
         <person id="pf_0.22" x="-6.10" y="46.00" angle="88.90" type="DEFAULT_PEDTYPE@pf_0.22" speed="1.35" pos="4.40" edge="start" slope="0.00"/>
