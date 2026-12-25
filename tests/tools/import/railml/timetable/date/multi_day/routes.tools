@@ -17,7 +17,7 @@
             <param key="published.arrival" value="08:10:00"/>
             <param key="published.departure" value="08:12:00"/>
         </stop>
-        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+        <stop trainStop="ocp-D"  arrival="08:20:00" duration="30" boardingClasses="" unboardingClasses="">  <!-- Dorf -->
             <param key="commercial" value="false"/>
             <param key="operationalStopOrdered" value="true"/>
         </stop>
@@ -28,7 +28,7 @@
             <param key="published.arrival" value="1:08:10:00"/>
             <param key="published.departure" value="1:08:12:00"/>
         </stop>
-        <stop trainStop="ocp-D"  arrival="1:08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+        <stop trainStop="ocp-D"  arrival="1:08:20:00" duration="30" boardingClasses="" unboardingClasses="">  <!-- Dorf -->
             <param key="commercial" value="false"/>
             <param key="operationalStopOrdered" value="true"/>
         </stop>
@@ -43,7 +43,7 @@
             <param key="published.arrival" value="2:08:10:00"/>
             <param key="published.departure" value="2:08:12:00"/>
         </stop>
-        <stop trainStop="ocp-D"  arrival="2:08:20:00" duration="30" onDemand="true">  <!-- Dorf -->
+        <stop trainStop="ocp-D"  arrival="2:08:20:00" duration="30" boardingClasses="" unboardingClasses="">  <!-- Dorf -->
             <param key="commercial" value="false"/>
             <param key="operationalStopOrdered" value="true"/>
         </stop>

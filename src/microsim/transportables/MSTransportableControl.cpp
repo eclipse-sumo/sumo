@@ -41,6 +41,7 @@
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSStop.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSStoppingPlace.h>
@@ -311,8 +312,10 @@ bool
 MSTransportableControl::hasAnyWaiting(const MSEdge* edge, SUMOVehicle* vehicle) const {
     const auto wait = myWaiting4Vehicle.find(edge);
     if (wait != myWaiting4Vehicle.end()) {
+        const SVCPermissions boardingClasses = vehicle->getNextStop().pars.boardingClasses;
         for (const MSTransportable* t : wait->second) {
-            if (t->isWaitingFor(vehicle)
+            if ((!t->isPerson() || (boardingClasses & t->getVClass()) != 0)
+                    && t->isWaitingFor(vehicle)
                     && vehicle->allowsBoarding(t)
                     && vehicle->isStoppedInRange(t->getEdgePos(), MSGlobals::gStopTolerance, true)) {
                 return true;
