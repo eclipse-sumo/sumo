@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25 02:51:02.300560 by Eclipse SUMO gtfs2pt.py v1_29_0+0854-82ccecb8bcf
+<configuration>
+    <merged-csv value="data.csv"/>
+    <modes value="bus"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml"/>
+    <use-gtfs-stopids value="True"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="t1" edges="198087353#1 5134732 314841164#0 37976103#0 171756596">
+        <stop busStop="gtfs_stop1" duration="10" until="0"/> <!-- stopname1 -->
+        <stop busStop="gtfs_stop2" duration="10" until="50"/> <!-- stopname2 -->
+    </route>
+    <route id="t2" edges="37983000 28381788 28106472#0 191875413#0 191875413#1 32269752#1 5021505#0 288839942#0 54684974 13002096#0 54684973#0 33230516 315421255#0 499618367 27220201#0">
+        <stop busStop="gtfs_stop3" duration="10" until="0"/> <!-- stopname3 -->
+        <stop busStop="gtfs_stop1#1" duration="10" until="50"/> <!-- stopname1 -->
+    </route>
+    <route id="t3" edges="-22978945#1 -198087353#0 -5148300 22978949#0 54684975#0 54684975#11 23386846#0 37983000">
+        <stop busStop="gtfs_stop1#1" duration="10" until="0"/> <!-- stopname1 -->
+        <stop busStop="gtfs_stop3" duration="10" until="50"/> <!-- stopname3 -->
+    </route>
+    <vehicle id="t1.0" route="t1" type="bus" depart="10" line="t1">
+        <param key="gtfs.route_name" value="t1"/>
+    </vehicle>
+    <vehicle id="t2.0" route="t2" type="bus" depart="10" line="t2">
+        <param key="gtfs.route_name" value="t2"/>
+    </vehicle>
+    <vehicle id="t3.0" route="t3" type="bus" depart="10" line="t3">
+        <param key="gtfs.route_name" value="t3"/>
+    </vehicle>
+</routes>

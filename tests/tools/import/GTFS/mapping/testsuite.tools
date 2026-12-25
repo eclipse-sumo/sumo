@@ -23,6 +23,9 @@ stops_gtfs_ids
 # see #18237
 stops_gtfs_ids2
 
+# a stop_id that is mapped to more than two lanes needs distinct ids
+stops_gtfs_ids3
+
 # load stops with invalid sequence numbers
 bad_sequence
 
