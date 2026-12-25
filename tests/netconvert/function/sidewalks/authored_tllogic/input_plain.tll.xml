@@ -1,0 +1,8 @@
+<tlLogics>
+    <tlLogic id="b" type="static" programID="0" offset="0">
+        <phase duration="30" state="G"/>
+        <phase duration="30" state="r"/>
+    </tlLogic>
+    <connection from="in" to="out" fromLane="1" toLane="1" tl="b" linkIndex="0"/>
+    <connection from="in" to="out" fromLane="2" toLane="1" tl="b" linkIndex="0"/>
+</tlLogics>

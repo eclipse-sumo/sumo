@@ -20,3 +20,4 @@ guess.from-permissions
 
 # Connection indices precede insertion of automatic sidewalks.
 authored_connections
+authored_tllogic
