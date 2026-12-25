@@ -46,7 +46,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="491.00" id="DEFAULT_LANEDATA">
         <edge id="main_beg">
-            <lane id="main_beg_0" sampledSeconds="1571.59" traveltime="5.67" overlapTraveltime="5.95" density="31.87" overlapDensity="33.40" laneDensity="31.87" occupancy="16.32" waitingTime="0.00" timeLoss="240.71" speed="16.94" speedRelative="0.85" departed="256" arrived="0" entered="0" left="256" laneChangedFrom="0" laneChangedTo="0" flow="1938.78" distance="25337.56"/>
+            <lane id="main_beg_0" sampledSeconds="1448.18" traveltime="5.68" overlapTraveltime="5.96" density="29.25" overlapDensity="30.78" laneDensity="29.25" occupancy="15.01" waitingTime="0.00" timeLoss="222.97" speed="16.92" speedRelative="0.85" departed="256" arrived="0" entered="0" left="256" laneChangedFrom="0" laneChangedTo="0" flow="1777.08" distance="23224.32"/>
         </edge>
         <edge id="main_end">
             <lane id="main_end_0" sampledSeconds="3200.51" traveltime="11.01" overlapTraveltime="11.27" density="31.95" overlapDensity="32.59" laneDensity="31.95" occupancy="15.92" waitingTime="0.00" timeLoss="289.21" speed="18.19" speedRelative="0.91" departed="0" arrived="285" entered="285" left="0" laneChangedFrom="0" laneChangedTo="0" flow="2089.61" distance="56999.93"/>
