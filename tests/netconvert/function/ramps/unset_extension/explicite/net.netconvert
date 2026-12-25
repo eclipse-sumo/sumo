@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T00:29:31.590447+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T00:31:00.233530+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -45,37 +45,26 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="300.00,50.00" convBoundary="0.00,0.00,1200.00,50.00" origBoundary="-300.00,-50.00,900.00,0.00" projParameter="!"/>
 
     <edge id="h1" from="A" to="B" priority="-1">
-        <lane id="h1_0" index="0" speed="30.00" length="100.00" acceleration="1" shape="301.73,42.00 400.00,42.00"/>
-        <lane id="h1_1" index="1" speed="30.00" length="100.00" shape="301.73,45.20 400.00,45.20"/>
-        <lane id="h1_2" index="2" speed="30.00" length="100.00" shape="301.73,48.40 400.00,48.40"/>
+        <lane id="h1_0" index="0" speed="30.00" length="100.00" acceleration="1" shape="301.73,42.00 396.00,42.00"/>
+        <lane id="h1_1" index="1" speed="30.00" length="100.00" shape="301.73,45.20 396.00,45.20"/>
+        <lane id="h1_2" index="2" speed="30.00" length="100.00" shape="301.73,48.40 396.00,48.40"/>
     </edge>
     <edge id="h2" from="B" to="C" priority="-1">
-        <lane id="h2_0" index="0" speed="30.00" length="100.00" acceleration="1" shape="400.00,42.00 500.00,42.00"/>
-        <lane id="h2_1" index="1" speed="30.00" length="100.00" shape="400.00,45.20 500.00,45.20"/>
-        <lane id="h2_2" index="2" speed="30.00" length="100.00" shape="400.00,48.40 500.00,48.40"/>
+        <lane id="h2_0" index="0" speed="30.00" length="100.00" shape="404.00,45.20 500.00,45.20"/>
+        <lane id="h2_1" index="1" speed="30.00" length="100.00" shape="404.00,48.40 500.00,48.40"/>
     </edge>
-    <edge id="h3" from="h3-AddedOnRampNode" to="D" priority="-1">
-        <lane id="h3_0" index="0" speed="30.00" length="50.00" shape="554.00,45.20 600.00,45.20"/>
-        <lane id="h3_1" index="1" speed="30.00" length="50.00" shape="554.00,48.40 600.00,48.40"/>
+    <edge id="h3" from="C" to="D" priority="-1">
+        <lane id="h3_0" index="0" speed="30.00" length="100.00" shape="500.00,45.20 600.00,45.20"/>
+        <lane id="h3_1" index="1" speed="30.00" length="100.00" shape="500.00,48.40 600.00,48.40"/>
     </edge>
-    <edge id="h3-AddedOnRampEdge" from="C" to="h3-AddedOnRampNode" priority="-1">
-        <lane id="h3-AddedOnRampEdge_0" index="0" speed="30.00" length="50.00" acceleration="1" shape="500.00,42.00 546.00,42.00"/>
-        <lane id="h3-AddedOnRampEdge_1" index="1" speed="30.00" length="50.00" shape="500.00,45.20 546.00,45.20"/>
-        <lane id="h3-AddedOnRampEdge_2" index="2" speed="30.00" length="50.00" shape="500.00,48.40 546.00,48.40"/>
-    </edge>
-    <edge id="h4" from="D" to="h4-AddedOffRampNode" priority="-1">
-        <lane id="h4_0" index="0" speed="30.00" length="50.00" shape="600.00,45.20 646.00,45.20"/>
-        <lane id="h4_1" index="1" speed="30.00" length="50.00" shape="600.00,48.40 646.00,48.40"/>
-    </edge>
-    <edge id="h4-AddedOffRampEdge" from="h4-AddedOffRampNode" to="E" priority="-1">
-        <lane id="h4-AddedOffRampEdge_0" index="0" speed="30.00" length="50.00" shape="654.00,42.00 700.00,42.00"/>
-        <lane id="h4-AddedOffRampEdge_1" index="1" speed="30.00" length="50.00" shape="654.00,45.20 700.00,45.20"/>
-        <lane id="h4-AddedOffRampEdge_2" index="2" speed="30.00" length="50.00" shape="654.00,48.40 700.00,48.40"/>
+    <edge id="h4" from="D" to="E" priority="-1">
+        <lane id="h4_0" index="0" speed="30.00" length="100.00" shape="600.00,45.20 696.00,45.20"/>
+        <lane id="h4_1" index="1" speed="30.00" length="100.00" shape="600.00,48.40 696.00,48.40"/>
     </edge>
     <edge id="h5" from="E" to="F" priority="-1">
-        <lane id="h5_0" index="0" speed="30.00" length="100.00" shape="700.00,42.00 800.00,42.00"/>
-        <lane id="h5_1" index="1" speed="30.00" length="100.00" shape="700.00,45.20 800.00,45.20"/>
-        <lane id="h5_2" index="2" speed="30.00" length="100.00" shape="700.00,48.40 800.00,48.40"/>
+        <lane id="h5_0" index="0" speed="30.00" length="100.00" shape="704.00,42.00 800.00,42.00"/>
+        <lane id="h5_1" index="1" speed="30.00" length="100.00" shape="704.00,45.20 800.00,45.20"/>
+        <lane id="h5_2" index="2" speed="30.00" length="100.00" shape="704.00,48.40 800.00,48.40"/>
     </edge>
     <edge id="h6" from="F" to="G" priority="-1">
         <lane id="h6_0" index="0" speed="30.00" length="100.00" shape="800.00,42.00 898.27,42.00"/>
@@ -102,21 +91,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
     </junction>
-    <junction id="B" type="priority" x="400.00" y="50.00" incLanes="h1_0 h1_1 h1_2" intLanes="" shape="400.00,50.00 400.00,40.40 400.00,50.00">
-        <request index="0" response="000" foes="000"/>
-        <request index="1" response="000" foes="000"/>
-        <request index="2" response="000" foes="000"/>
+    <junction id="B" type="priority" x="400.00" y="50.00" incLanes="h1_0 h1_1 h1_2" intLanes="" shape="404.00,50.00 404.00,43.60 400.97,42.77 399.03,41.23 397.79,40.64 396.00,40.40 396.00,50.00">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="C" type="priority" x="500.00" y="50.00" incLanes="h2_0 h2_1 h2_2" intLanes="" shape="500.00,50.00 500.00,40.40 500.00,50.00">
-        <request index="0" response="000" foes="000"/>
-        <request index="1" response="000" foes="000"/>
-        <request index="2" response="000" foes="000"/>
+    <junction id="C" type="priority" x="500.00" y="50.00" incLanes="h2_0 h2_1" intLanes="" shape="500.00,50.00 500.00,43.60 500.00,50.00">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="D" type="priority" x="600.00" y="50.00" incLanes="h3_0 h3_1" intLanes="" shape="600.00,50.00 600.00,43.60 600.00,50.00">
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="E" type="priority" x="700.00" y="50.00" incLanes="h4-AddedOffRampEdge_0 h4-AddedOffRampEdge_1 h4-AddedOffRampEdge_2" intLanes="" shape="700.00,50.00 700.00,40.40 700.00,50.00">
+    <junction id="E" type="priority" x="700.00" y="50.00" incLanes="h4_0 h4_1" intLanes="" shape="704.00,50.00 704.00,40.40 700.97,41.23 699.03,42.77 697.79,43.36 696.00,43.60 696.00,50.00">
         <request index="0" response="000" foes="000"/>
         <request index="1" response="000" foes="000"/>
         <request index="2" response="000" foes="000"/>
@@ -133,34 +120,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </junction>
     <junction id="begin" type="dead_end" x="0.00" y="50.00" incLanes="" intLanes="" shape="0.00,50.00 0.00,43.60"/>
     <junction id="end" type="dead_end" x="1200.00" y="50.00" incLanes="out_0 out_1" intLanes="" shape="1200.00,43.60 1200.00,50.00"/>
-    <junction id="h3-AddedOnRampNode" type="priority" x="550.00" y="50.00" incLanes="h3-AddedOnRampEdge_0 h3-AddedOnRampEdge_1 h3-AddedOnRampEdge_2" intLanes="" shape="554.00,50.00 554.00,43.60 550.97,42.77 549.03,41.23 547.79,40.64 546.00,40.40 546.00,50.00">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
-    </junction>
-    <junction id="h4-AddedOffRampNode" type="priority" x="650.00" y="50.00" incLanes="h4_0 h4_1" intLanes="" shape="654.00,50.00 654.00,40.40 650.97,41.23 649.03,42.77 647.79,43.36 646.00,43.60 646.00,50.00">
-        <request index="0" response="000" foes="000"/>
-        <request index="1" response="000" foes="000"/>
-        <request index="2" response="000" foes="000"/>
-    </junction>
     <junction id="off" type="dead_end" x="1200.00" y="0.00" incLanes="offRamp_0" intLanes="" shape="1199.54,-3.17 1200.00,0.00"/>
     <junction id="on" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.46,-3.17"/>
 
-    <connection from="h1" to="h2" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="h1" to="h2" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="h1" to="h2" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from="h2" to="h3-AddedOnRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="h2" to="h3-AddedOnRampEdge" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="h2" to="h3-AddedOnRampEdge" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from="h1" to="h2" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="h1" to="h2" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from="h2" to="h3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="h2" to="h3" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="h3" to="h4" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="h3" to="h4" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="h3-AddedOnRampEdge" to="h3" fromLane="1" toLane="0" dir="s" state="M"/>
-    <connection from="h3-AddedOnRampEdge" to="h3" fromLane="2" toLane="1" dir="s" state="M"/>
-    <connection from="h4" to="h4-AddedOffRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="h4" to="h4-AddedOffRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>
-    <connection from="h4" to="h4-AddedOffRampEdge" fromLane="1" toLane="2" dir="s" state="M"/>
-    <connection from="h4-AddedOffRampEdge" to="h5" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="h4-AddedOffRampEdge" to="h5" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from="h4-AddedOffRampEdge" to="h5" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from="h4" to="h5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="h4" to="h5" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="h4" to="h5" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from="h5" to="h6" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="h5" to="h6" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="h5" to="h6" fromLane="2" toLane="2" dir="s" state="M"/>
