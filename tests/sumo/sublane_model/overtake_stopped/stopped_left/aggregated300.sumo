@@ -43,9 +43,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="575.00" id="laneData">
         <edge id="beg">
-            <lane id="beg_0" sampledSeconds="8777.21" traveltime="97.75" overlapTraveltime="97.98" density="5.08" overlapDensity="5.10" laneDensity="5.08" occupancy="2.54" waitingTime="44.00" timeLoss="1187.02" speed="30.63" speedRelative="0.85" departed="70" arrived="112" entered="0" left="0" laneChangedFrom="95" laneChangedTo="137" flow="560.73" distance="268324.35"/>
-            <lane id="beg_1" sampledSeconds="6579.30" traveltime="101.23" overlapTraveltime="101.46" density="3.81" overlapDensity="3.82" laneDensity="3.81" occupancy="1.91" waitingTime="272.00" timeLoss="1237.58" speed="29.58" speedRelative="0.82" departed="83" arrived="111" entered="0" left="0" laneChangedFrom="171" laneChangedTo="199" flow="405.74" distance="194159.12"/>
-            <lane id="beg_2" sampledSeconds="3655.42" traveltime="110.36" overlapTraveltime="110.55" density="2.12" overlapDensity="2.12" laneDensity="2.12" occupancy="1.06" waitingTime="187.00" timeLoss="474.59" speed="27.15" speedRelative="0.75" departed="73" arrived="3" entered="0" left="0" laneChangedFrom="104" laneChangedTo="34" flow="207.34" distance="99216.44"/>
+            <lane id="beg_0" sampledSeconds="8812.22" traveltime="97.19" overlapTraveltime="97.42" density="5.10" overlapDensity="5.12" laneDensity="5.10" occupancy="2.55" waitingTime="27.00" timeLoss="1150.47" speed="30.80" speedRelative="0.86" departed="70" arrived="111" entered="0" left="0" laneChangedFrom="91" laneChangedTo="132" flow="566.23" distance="270956.21"/>
+            <lane id="beg_1" sampledSeconds="6360.44" traveltime="98.57" overlapTraveltime="98.80" density="3.68" overlapDensity="3.69" laneDensity="3.68" occupancy="1.84" waitingTime="226.00" timeLoss="1056.51" speed="30.38" speedRelative="0.84" departed="83" arrived="113" entered="0" left="0" laneChangedFrom="160" laneChangedTo="190" flow="402.76" distance="192732.01"/>
+            <lane id="beg_2" sampledSeconds="3549.73" traveltime="108.49" overlapTraveltime="108.68" density="2.06" overlapDensity="2.06" laneDensity="2.06" occupancy="1.03" waitingTime="143.00" timeLoss="402.41" speed="27.61" speedRelative="0.77" departed="73" arrived="2" entered="0" left="0" laneChangedFrom="99" laneChangedTo="28" flow="204.82" distance="98011.78"/>
         </edge>
     </interval>
 </meandata>

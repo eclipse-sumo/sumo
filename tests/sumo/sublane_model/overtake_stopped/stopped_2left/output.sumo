@@ -16,8 +16,8 @@ Vehicles:
  Teleports: 1 (Jam: 1)
 Statistics (avg of 237):
  RouteLength: 2475.78
- Speed: 10.85
- Duration: 276.50
- WaitingTime: 134.81
- TimeLoss: 203.28
+ Speed: 10.60
+ Duration: 284.72
+ WaitingTime: 132.07
+ TimeLoss: 211.50
  DepartDelay: 0.56

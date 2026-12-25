@@ -58,25 +58,25 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="stopped1" speed="0.00" pos="100.00" lane="beg_1" posLat="0.00"/>
     </timestep>
     <timestep time="0.50">
-        <vehicle id="car0" speed="0.01" pos="92.49" lane="beg_0" posLat="0.45"/>
+        <vehicle id="car0" speed="0.01" pos="92.49" lane="beg_0" posLat="0.51"/>
         <vehicle id="car1" speed="0.01" pos="92.49" lane="beg_1" posLat="-0.60"/>
         <vehicle id="stopped0" speed="0.00" pos="100.00" lane="beg_0" posLat="0.00"/>
         <vehicle id="stopped1" speed="0.00" pos="100.00" lane="beg_1" posLat="0.00"/>
     </timestep>
     <timestep time="1.00">
-        <vehicle id="car0" speed="0.02" pos="92.50" lane="beg_0" posLat="0.17"/>
+        <vehicle id="car0" speed="0.02" pos="92.50" lane="beg_0" posLat="0.50"/>
         <vehicle id="car1" speed="0.02" pos="92.50" lane="beg_1" posLat="-0.60"/>
         <vehicle id="stopped0" speed="0.00" pos="100.00" lane="beg_0" posLat="0.00"/>
         <vehicle id="stopped1" speed="0.00" pos="100.00" lane="beg_1" posLat="0.00"/>
     </timestep>
     <timestep time="1.50">
-        <vehicle id="car0" speed="0.00" pos="92.50" lane="beg_0" posLat="0.10"/>
+        <vehicle id="car0" speed="0.00" pos="92.50" lane="beg_0" posLat="0.50"/>
         <vehicle id="car1" speed="0.00" pos="92.50" lane="beg_1" posLat="-0.60"/>
         <vehicle id="stopped0" speed="0.00" pos="100.00" lane="beg_0" posLat="0.00"/>
         <vehicle id="stopped1" speed="0.00" pos="100.00" lane="beg_1" posLat="0.00"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="car0" speed="0.00" pos="92.50" lane="beg_0" posLat="0.10"/>
+        <vehicle id="car0" speed="0.00" pos="92.50" lane="beg_0" posLat="0.50"/>
         <vehicle id="car1" speed="0.00" pos="92.50" lane="beg_1" posLat="-0.60"/>
         <vehicle id="stopped0" speed="0.00" pos="100.00" lane="beg_0" posLat="0.00"/>
         <vehicle id="stopped1" speed="0.00" pos="100.00" lane="beg_1" posLat="0.00"/>

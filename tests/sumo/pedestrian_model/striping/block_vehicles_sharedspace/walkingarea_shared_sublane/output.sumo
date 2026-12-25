@@ -13,22 +13,22 @@ Vehicles:
  Inserted: 79
  Running: 2
  Waiting: 0
- Teleports: 2 (Collisions: 3)
+ Teleports: 1 (Collisions: 2)
  Emergency Braking: 1
 Persons:
  Inserted: 581 (Loaded: 2051)
  Running: 69
 Statistics (avg of 77):
  RouteLength: 188.12
- Speed: 7.02
- Duration: 29.79
- WaitingTime: 3.87
- TimeLoss: 15.84
+ Speed: 6.90
+ Duration: 30.53
+ WaitingTime: 4.13
+ TimeLoss: 16.53
  DepartDelay: 0.08
 Pedestrian Statistics (avg of 512 walks):
  RouteLength: 154.07
- Duration: 111.82
- TimeLoss: 0.89
+ Duration: 111.83
+ TimeLoss: 0.90
 DijkstraRouter answered 547 queries and explored 9.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 581 queries and explored 25.00 edges on average.
