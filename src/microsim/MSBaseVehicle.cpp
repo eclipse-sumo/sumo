@@ -399,6 +399,9 @@ MSBaseVehicle::computeRouteFromOrigin(SUMOTime t, const std::string& info, SUMOA
                         SUMOTime arrival = stopEdgeInfo.arrival;
                         if (arrival > 0) {
                             SUMOTime delay = startTime - arrival;
+                            //std::cout << " t=" << time2string(t) << " veh=" << getID() << " info=" << info << " stopIndex=" << stopIndex
+                            //   << " into=" << toString(into) << " sourcePos=" << sourcePos << " stopPos=" << stopPos
+                            //   << " startTime=" << time2string(startTime) << " arrival=" << time2string(arrival) << " delay=" << time2string(delay) << "\n";
                             if (delay > 0) {
                                 if (delay > maxDelay) {
                                     stopEdgeInfo.skipped = true;
@@ -421,38 +424,39 @@ MSBaseVehicle::computeRouteFromOrigin(SUMOTime t, const std::string& info, SUMOA
             source = edges.back();
             stopEdgeInfo.routeIndex = (int)edges.size() - 1;
         } else {
-                if (priority >= 0) {
-                    stopEdgeInfo.skipped = true;
-                    hasSkipped = true;
-                    continue;
-                } else if (stopEdgeInfo.isSink) {
-                    edges.clear();
-                    if (source == stopEdge && stops.size() == 1 && sourcePos > myArrivalPos) {
-                        edges.push_back(stopEdge);
-                        WRITE_WARNING(TLF("Vehicle '%' ignores arrivalPos % when driving from edge '%' to edge '%' with departPos %.",
-                                          getID(), myArrivalPos, source->getID(), stopEdge->getID(), sourcePos));
-                    }
-                } else if (dynamicStopPos) {
-                    // special case: no failure on dynamically computed stop position
-                    // (the stopping place is occupied and its free position lies behind the vehicle).
-                    // The stop is served on the current edge, so keep the edges found so far and continue
-                    // with the next stop; clearing them broke the edges.pop_back() above (#18698)
-                    if (edges.empty()) {
-                        edges.push_back(source);
-                    } else {
-                        edges.back() = source;
-                    }
-                    stopEdgeInfo.routeIndex = (int)edges.size() - 1;
-                } else {
-                    std::string error = TLF("Vehicle '%' has no valid route from edge '%' to stop edge '%'.", getID(), source->getID(), stopEdge->getID());
-                    if (MSGlobals::gCheckRoutes || silent) {
-                        throw ProcessError(error);
-                    } else {
-                        WRITE_WARNING(error);
-                        edges.push_back(source);
-                        source = stopEdge;
-                    }
+            if (priority >= 0) {
+                stopEdgeInfo.skipped = true;
+                hasSkipped = true;
+                continue;
+            } else if (stopEdgeInfo.isSink) {
+                //error = TLF("Vehicle '%' has no valid route from edge '%' to destination edge '%'.", getID(), source->getID(), stopEdge->getID());
+                edges.clear();
+                if (source == stopEdge && stops.size() == 1 && sourcePos > myArrivalPos) {
+                    edges.push_back(stopEdge);
+                    WRITE_WARNING(TLF("Vehicle '%' ignores arrivalPos % when driving from edge '%' to edge '%' with departPos %.",
+                                getID(), myArrivalPos, source->getID(), stopEdge->getID(), sourcePos));
                 }
+            } else if (dynamicStopPos) {
+                // special case: no failure on dynamically computed stop position
+                // (the stopping place is occupied and its free position lies behind the vehicle).
+                // The stop is served on the current edge, so keep the edges found so far and continue
+                // with the next stop; clearing them broke the edges.pop_back() above (#18698)
+                if (edges.empty()) {
+                    edges.push_back(source);
+                } else {
+                    edges.back() = source;
+                }
+                stopEdgeInfo.routeIndex = (int)edges.size() - 1;
+            } else {
+                std::string error = TLF("Vehicle '%' has no valid route from edge '%' to stop edge '%'.", getID(), source->getID(), stopEdge->getID());
+                if (MSGlobals::gCheckRoutes || silent) {
+                    throw ProcessError(error);
+                } else {
+                    WRITE_WARNING(error);
+                    edges.push_back(source);
+                    source = stopEdge;
+                }
+            }
         }
     }
     if (hasSkipped) {
@@ -479,7 +483,7 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
                 source = myRoute->getEdges().front();
             }
         } else {
-                source = myRoute->getEdges().front();
+            source = myRoute->getEdges().front();
         }
     } else {
         source = *getRerouteOrigin();
@@ -573,15 +577,15 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
                         hasSkipped = candHasSkipped;
                     }
                 }
-        }
-        if (edges.empty()) {
-            if (!silent) {
-                computeRouteFromOrigin(t, info, router, false, false, source, sink, edges, stops, hasSkipped);
             }
-        } else if (bestSource != source) {
-            edges.insert(edges.begin(), *myCurrEdge);
-            oldEdgesRemaining.assign(myCurrEdge, myRoute->end());
-        }
+            if (edges.empty()) {
+                if (!silent) {
+                    computeRouteFromOrigin(t, info, router, false, false, source, sink, edges, stops, hasSkipped);
+                }
+            } else if (bestSource != source) {
+                edges.insert(edges.begin(), *myCurrEdge);
+                oldEdgesRemaining.assign(myCurrEdge, myRoute->end());
+            }
         }
     } else {
         computeRouteFromOrigin(t, info, router, onInit, silent, source, sink, edges, stops, hasSkipped);
@@ -803,7 +807,7 @@ MSBaseVehicle::replaceRoute(ConstMSRoutePtr newRoute, const std::string& info, b
         if (std::find(myRoute->begin(), myRoute->end(), stopEdge) == myRoute->end()) {
             it = myPastStops.erase(it);
         } else {
-                ++it;
+            ++it;
         }
     }
     // if we did not drive yet it may be best to simply reassign the stops from scratch
@@ -1190,21 +1194,21 @@ MSBaseVehicle::activateReminders(const MSMoveReminder::Notification reason, cons
 #endif
             ++i;
         } else {
-                if (rem->notifyEnter(*this, reason, enteredLane)) {
-    #ifdef _DEBUG
-                    if (myTraceMoveReminders) {
-                        traceMoveReminder("notifyEnter", rem, remPos, true);
-                    }
-    #endif
-                    ++i;
-                } else {
-    #ifdef _DEBUG
-                    if (myTraceMoveReminders) {
-                        traceMoveReminder("notifyEnter", rem, remPos, false);
-                    }
-    #endif
-                    myMoveReminders.erase(myMoveReminders.begin() + i);
+            if (rem->notifyEnter(*this, reason, enteredLane)) {
+#ifdef _DEBUG
+                if (myTraceMoveReminders) {
+                    traceMoveReminder("notifyEnter", rem, remPos, true);
                 }
+#endif
+                ++i;
+            } else {
+#ifdef _DEBUG
+                if (myTraceMoveReminders) {
+                    traceMoveReminder("notifyEnter", rem, remPos, false);
+                }
+#endif
+                myMoveReminders.erase(myMoveReminders.begin() + i);
+            }
         }
     }
 }
@@ -1285,7 +1289,7 @@ MSBaseVehicle::calculateArrivalParams(bool onInit) {
             WRITE_WARNINGF(TL("Vehicle '%' has no usable arrivalLane on edge '%'."), getID(), arrivalEdge->getID());
             myArrivalLane = 0;
         } else {
-                myArrivalLane = usable[RandHelper::rand(0, (int)usable.size())]->getIndex();
+            myArrivalLane = usable[RandHelper::rand(0, (int)usable.size())]->getIndex();
         }
     }
     if (myParameter->arrivalSpeedProcedure == ArrivalSpeedDefinition::GIVEN) {
@@ -1312,7 +1316,7 @@ MSBaseVehicle::setDepartAndArrivalEdge() {
         if (pars->departEdge >= routeEdges) {
             WRITE_WARNINGF(TL("Ignoring departEdge % for vehicle '%' with % route edges"), toString(pars->departEdge), getID(), toString(routeEdges));
         } else {
-                myCurrEdge = myRoute->begin() + pars->departEdge;
+            myCurrEdge = myRoute->begin() + pars->departEdge;
         }
     }
     if (pars->arrivalEdgeProcedure == RouteIndexDefinition::RANDOM) {
@@ -1461,7 +1465,7 @@ MSBaseVehicle::replaceParkingArea(MSParkingArea* parkingArea, std::string& error
             stopPar.duration += iter->duration;
             myStops.erase(iter++);
         } else {
-                break;
+            break;
         }
     }
     stopPar.lane = parkingArea->getLane().getID();
@@ -1705,19 +1709,19 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
                 ++iter;
             }
         } else {
-                int index = stopPar.index;
-                while (index > 0) {
-                    prevStopEdge = iter->edge;
-                    prevStopPos = iter->pars.endPos;
-                    ++iter;
-                    --index;
-                }
-    #ifdef DEBUG_ADD_STOP
-                if (DEBUG_COND) {
-                    std::cout << " (@fit) prevStopEdge=" << (*prevStopEdge)->getID() << " index=" << (int)(prevStopEdge - myRoute->begin()) << "\n";
-                }
-    #endif
-                stop.edge = std::find(prevStopEdge, myRoute->end(), stopEdge);
+            int index = stopPar.index;
+            while (index > 0) {
+                prevStopEdge = iter->edge;
+                prevStopPos = iter->pars.endPos;
+                ++iter;
+                --index;
+            }
+#ifdef DEBUG_ADD_STOP
+            if (DEBUG_COND) {
+                std::cout << " (@fit) prevStopEdge=" << (*prevStopEdge)->getID() << " index=" << (int)(prevStopEdge - myRoute->begin()) << "\n";
+            }
+#endif
+            stop.edge = std::find(prevStopEdge, myRoute->end(), stopEdge);
         }
     }
     const bool wasTooClose = errorMsg != "" && errorMsg.find("too close") != std::string::npos;
@@ -1842,8 +1846,8 @@ MSBaseVehicle::setSkips(MSStop& stop, int prevActiveStops) {
             itPrev = myRoute->begin() + myPastStops.back().routeIndex;
             prevEndPos = myPastStops.back().endPos;
         } else {
-                itPrev = myRoute->begin() + myParameter->departEdge;
-                prevEndPos = myDepartPos;
+            itPrev = myRoute->begin() + myParameter->departEdge;
+            prevEndPos = myDepartPos;
         }
         //auto itPrevOrig = itPrev;
         if (*itPrev == *stop.edge && prevEndPos > stop.pars.endPos) {
@@ -1884,12 +1888,12 @@ MSBaseVehicle::activateRemindersOnReroute(SUMOTime /*currentTime*/) {
 #endif
             ++i;
         } else {
-    #ifdef _DEBUG
-                if (myTraceMoveReminders) {
-                    traceMoveReminder("notifyReroute", rem->first, rem->second, false);
-                }
-    #endif
-                myMoveReminders.erase(myMoveReminders.begin() + i);
+#ifdef _DEBUG
+            if (myTraceMoveReminders) {
+                traceMoveReminder("notifyReroute", rem->first, rem->second, false);
+            }
+#endif
+            myMoveReminders.erase(myMoveReminders.begin() + i);
         }
     }
     resetApproachOnReroute();
@@ -1940,7 +1944,7 @@ MSBaseVehicle::haveValidStopEdges(bool silent) const {
                 it = myRoute->end(); // signal failure
             }
         } else {
-                it = std::find(start, myRoute->end(), &stop.lane->getEdge());
+            it = std::find(start, myRoute->end(), &stop.lane->getEdge());
         }
         if (it == myRoute->end()) {
             if (!silent) {
@@ -1949,27 +1953,27 @@ MSBaseVehicle::haveValidStopEdges(bool silent) const {
             }
             ok = false;
         } else {
-                MSRouteIterator it2;
-                for (it2 = myRoute->begin(); it2 != myRoute->end(); it2++) {
-                    if (it2 == stop.edge) {
-                        break;
-                    }
+            MSRouteIterator it2;
+            for (it2 = myRoute->begin(); it2 != myRoute->end(); it2++) {
+                if (it2 == stop.edge) {
+                    break;
                 }
-                if (it2 == myRoute->end()) {
-                    if (!silent) {
-                        WRITE_ERRORF("Stop % on edge '%' used invalid route index for vehicle '%' at time=%.",
-                                     i, stop.lane->getEdge().getID(), getID(), time2string(SIMSTEP));
-                    }
-                    ok = false;
-                } else if (it2 < start) {
-                    if (!silent) {
-                        WRITE_ERRORF("Stop % on edge '%' used invalid (relative) route index % expected after % for vehicle '%' at time=%.",
-                                     i, stop.lane->getEdge().getID(), toString(it2 - myCurrEdge), toString(start - myCurrEdge), getID(), time2string(SIMSTEP));
-                    }
-                    ok = false;
-                } else {
-                    start = stop.edge;
+            }
+            if (it2 == myRoute->end()) {
+                if (!silent) {
+                    WRITE_ERRORF("Stop % on edge '%' used invalid route index for vehicle '%' at time=%.",
+                                 i, stop.lane->getEdge().getID(), getID(), time2string(SIMSTEP));
                 }
+                ok = false;
+            } else if (it2 < start) {
+                if (!silent) {
+                    WRITE_ERRORF("Stop % on edge '%' used invalid (relative) route index % expected after % for vehicle '%' at time=%.",
+                                 i, stop.lane->getEdge().getID(), toString(it2 - myCurrEdge), toString(start - myCurrEdge), getID(), time2string(SIMSTEP));
+                }
+                ok = false;
+            } else {
+                start = stop.edge;
+            }
         }
         i++;
     }
@@ -2135,12 +2139,12 @@ MSBaseVehicle::abortNextStop(int nextStopIndex) {
         if (nextStopIndex == 0 && isStopped()) {
             resumeFromStopping();
         } else {
-                auto stopIt = myStops.begin();
-                std::advance(stopIt, nextStopIndex);
-                if (stopIt->parkingarea != nullptr && stopIt->parkingarea->isReservable()) {
-                    stopIt->parkingarea->removeSpaceReservation(this);
-                }
-                myStops.erase(stopIt);
+            auto stopIt = myStops.begin();
+            std::advance(stopIt, nextStopIndex);
+            if (stopIt->parkingarea != nullptr && stopIt->parkingarea->isReservable()) {
+                stopIt->parkingarea->removeSpaceReservation(this);
+            }
+            myStops.erase(stopIt);
         }
         if (!hasDeparted() && (int)myParameter->stops.size() > nextStopIndex) {
             // stops will be rebuilt from scratch on rerouting so we must patch the stops in myParameter
@@ -2766,7 +2770,7 @@ MSBaseVehicle::createDevice(const std::string& deviceName) {
                 routingDevice->notifyEnter(*this, MSMoveReminder::NOTIFICATION_DEPARTED);
             }
         } else {
-                throw InvalidArgument(TLF("creating device of type '%' is not supported", deviceName));
+            throw InvalidArgument(TLF("creating device of type '%' is not supported", deviceName));
         }
     }
 }
