@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include <iostream>
+#include <set>
 #include <utility>
 #include <cmath>
 #include <cassert>
@@ -34,6 +35,7 @@
 #endif
 #include <foreign/fontstash/fontstash.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/Parameterised.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/SysUtils.h>
@@ -2083,6 +2085,37 @@ GUISUMOAbstractView::setDelay(double delay) {
 void
 GUISUMOAbstractView::setBreakpoints(const std::vector<SUMOTime>& breakpoints) {
     myApp->setBreakpoints(breakpoints);
+}
+
+
+std::vector<std::string>
+GUISUMOAbstractView::getObjectParamKeys(GUIGlObjectType objectType) const {
+    std::set<std::string> keys;
+    visitParameterised(objectType, [&keys](const Parameterised & object) {
+        for (const auto& item : object.getParametersMap()) {
+            keys.insert(item.first);
+        }
+    });
+    return std::vector<std::string>(keys.begin(), keys.end());
+}
+
+
+void
+GUISUMOAbstractView::buildParamRainbow(const GUIVisualizationSettings& s, GUIColorScheme& scheme, GUIGlObjectType objectType,
+                                       const std::string& key, const GUIVisualizationRainbowSettings& rs) {
+    double minValue = std::numeric_limits<double>::infinity();
+    double maxValue = -std::numeric_limits<double>::infinity();
+    bool hasMissingData = false;
+    visitParameterised(objectType, [&](const Parameterised & object) {
+        const double value = GUIVisualizationSettings::getParameterValue(object, key);
+        if (value == GUIVisualizationSettings::MISSING_DATA) {
+            hasMissingData = true;
+        } else {
+            minValue = MIN2(minValue, value);
+            maxValue = MAX2(maxValue, value);
+        }
+    });
+    buildMinMaxRainbow(s, scheme, rs, minValue, maxValue, hasMissingData);
 }
 
 

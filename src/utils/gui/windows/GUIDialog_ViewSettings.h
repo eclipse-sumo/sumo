@@ -174,6 +174,35 @@ public:
         FXCheckButton* myFixRange = nullptr;
     };
 
+    /// @brief widgets for coloring by a freely chosen parameter
+    class ParamPanel {
+
+    public:
+        /** @brief constructor
+         * @param[in] keyParent receives the combo box for the parameter key
+         * @param[in] target receiver of the widget messages
+         * @param[in] rainbowParent receives a rainbow panel (nullptr: no rainbow panel)
+         * @param[in] rainbowSettings initial settings of the rainbow panel
+         */
+        ParamPanel(FXComposite* keyParent, GUIDialog_ViewSettings* target, FXComposite* rainbowParent = nullptr,
+                   const GUIVisualizationRainbowSettings* rainbowSettings = nullptr);
+
+        /// @brief destructor
+        ~ParamPanel();
+
+        /// @brief hide the widgets on tabs which do not offer the scheme
+        void hide();
+
+        /// @brief show the current key and offer all known keys
+        void fill(const std::string& current, const std::vector<std::string>& keys);
+
+        /// @brief the parameter key
+        FXComboBox* myKey = nullptr;
+
+        /// @brief rainbow panel (may be nullptr)
+        RainbowPanel* myRainbow = nullptr;
+    };
+
     /** @brief Constructor
      * @param[in] parent The view to report changed settings to
      * @param[in, out] settings The current settings that can be changed
@@ -410,7 +439,7 @@ protected:
     FXCheckButton* myShowChargingInfo = nullptr;
     /*FXCheckButton* myShowLaneChangePreference = nullptr;*/
 
-    FXComboBox* myVehicleParamKey = nullptr;
+    ParamPanel* myVehicleParamPanel = nullptr;
     FXComboBox* myVehicleScalingParamKey = nullptr;
     FXComboBox* myVehicleTextParamKey = nullptr;
 
@@ -561,6 +590,13 @@ protected:
     RainbowPanel* myDataRainbowPanel = nullptr;
     RainbowPanel* myVehicleRainbowPanel = nullptr;
 
+    /// @brief param panels
+    ParamPanel* myJunctionParamPanel = nullptr;
+    ParamPanel* myPersonParamPanel = nullptr;
+    ParamPanel* myContainerParamPanel = nullptr;
+    ParamPanel* myPOIParamPanel = nullptr;
+    ParamPanel* myPolyParamPanel = nullptr;
+
     /// @brief load/save-menu
     FXCheckButton* mySaveViewPort = nullptr;
     FXCheckButton* mySaveDelay = nullptr;
@@ -629,6 +665,9 @@ protected:
 
     /// @brief reload known POI parameters
     void updatePOIParams();
+
+    /// @brief enable the panel if the scheme colors by parameter and reload the known keys
+    void updateParamPanel(ParamPanel* panel, const GUIColorScheme& scheme, const std::string& key, GUIGlObjectType objectType);
 
     /// @brief build header
     void buildHeader(FXVerticalFrame* contentFrame);

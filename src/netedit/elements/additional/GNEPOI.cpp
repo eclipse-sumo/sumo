@@ -634,7 +634,7 @@ GNEPOI::drawPOI(const GUIVisualizationSettings& s, const GUIVisualizationSetting
         // push matrix
         GLHelper::pushMatrix();
         // set POI color
-        GUIPointOfInterest::setPOIColor(s, getShapeColor(), this, drawUsingSelectColor());
+        GUIPointOfInterest::setPOIColor(s, getShapeColor(), this, *this, drawUsingSelectColor());
         // add extra offset z provided by icon to avoid overlapping
         if (myDrawInFront) {
             glTranslated(position.x(), position.y(), (double)GLO_FRONTELEMENT + (double)myPOIIcon);

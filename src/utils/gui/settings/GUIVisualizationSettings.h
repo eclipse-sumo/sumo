@@ -36,6 +36,7 @@
 // ===========================================================================
 class BaseSchemeInfoSource;
 class OutputDevice;
+class Parameterised;
 class GUIVisualizationSettings;
 class GUIGlObject;
 
@@ -660,6 +661,9 @@ public:
     void initNeteditDefaults();
     void initSumoGuiDefaults();
 
+    /// @brief return the numerical value of the given parameter or MISSING_DATA
+    static double getParameterValue(const Parameterised& object, const std::string& key);
+
     /** @brief Writes the settings into an output device
      * @param[in] dev The device to write the settings into
      */
@@ -801,6 +805,8 @@ public:
     std::string edgeParam, laneParam;
     /// @brief key for coloring by vehicle parameter
     std::string vehicleParam;
+    /// @brief keys for coloring the other object types by parameter
+    std::string junctionParam, personParam, containerParam, poiParam, polyParam;
     /// @brief key for scaling by vehicle parameter
     std::string vehicleScaleParam;
     /// @brief key for rendering vehicle textual parameter
@@ -866,6 +872,9 @@ public:
     GUIVisualizationTextSettings vehicleName, vehicleValue, vehicleScaleValue, vehicleText;
 
     GUIVisualizationRainbowSettings vehicleValueRainBow;
+
+    /// @brief rainbow settings for the object types which are colored by parameter
+    GUIVisualizationRainbowSettings personValueRainBow, containerValueRainBow, poiValueRainBow, polyValueRainBow;
     /// @}
 
 

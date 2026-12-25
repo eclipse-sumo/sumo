@@ -209,6 +209,10 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             if (myCurrentColorer == SUMO_TAG_VIEWSETTINGS_PERSONS) {
                 myCurrentScheme = mySettings.personColorer.getSchemeByName(name);
             }
+            if (myCurrentColorer == SUMO_TAG_VIEWSETTINGS_CONTAINERS && name == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL) {
+                // the other container schemes were never loaded; existing files shall look as before
+                myCurrentScheme = mySettings.containerColorer.getSchemeByName(name);
+            }
             if (myCurrentColorer == SUMO_TAG_VIEWSETTINGS_JUNCTIONS) {
                 myCurrentScheme = mySettings.junctionColorer.getSchemeByName(name);
             }
@@ -301,6 +305,8 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_PERSONS:
+            mySettings.personParam = attrs.getStringSecure("personParam", mySettings.personParam);
+            mySettings.personValueRainBow = parseRainbowSettings("personValueRainbow", attrs, mySettings.personValueRainBow);
             mySettings.personColorer.setActive(StringUtils::toInt(attrs.getStringSecure("personMode", "0")));
             mySettings.personQuality = StringUtils::toInt(attrs.getStringSecure("personQuality", toString(mySettings.personQuality)));
             mySettings.personSize = parseSizeSettings("person", attrs, mySettings.personSize);
@@ -311,6 +317,8 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_CONTAINERS:
+            mySettings.containerParam = attrs.getStringSecure("containerParam", mySettings.containerParam);
+            mySettings.containerValueRainBow = parseRainbowSettings("containerValueRainbow", attrs, mySettings.containerValueRainBow);
             mySettings.containerColorer.setActive(StringUtils::toInt(attrs.getStringSecure("containerMode", "0")));
             mySettings.containerQuality = StringUtils::toInt(attrs.getStringSecure("containerQuality", toString(mySettings.containerQuality)));
             mySettings.containerSize = parseSizeSettings("container", attrs, mySettings.containerSize);
@@ -318,6 +326,7 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_JUNCTIONS:
+            mySettings.junctionParam = attrs.getStringSecure("junctionParam", mySettings.junctionParam);
             mySettings.junctionColorer.setActive(StringUtils::toInt(attrs.getStringSecure("junctionMode", "0")));
             mySettings.drawLinkTLIndex = parseTextSettings("drawLinkTLIndex", attrs, mySettings.drawLinkTLIndex);
             mySettings.drawLinkJunctionIndex = parseTextSettings("drawLinkJunctionIndex", attrs, mySettings.drawLinkJunctionIndex);
@@ -385,6 +394,8 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             mySettings.colorSettings.busStopColor = parseColor(attrs, "busStopColor", mySettings.colorSettings.busStopColor);
             break;
         case SUMO_TAG_VIEWSETTINGS_POIS:
+            mySettings.poiParam = attrs.getStringSecure("poiParam", mySettings.poiParam);
+            mySettings.poiValueRainBow = parseRainbowSettings("poiValueRainbow", attrs, mySettings.poiValueRainBow);
             mySettings.poiTextParam = attrs.getStringSecure("poiTextParam", mySettings.poiTextParam);
             mySettings.poiSize = parseSizeSettings("poi", attrs, mySettings.poiSize);
             mySettings.poiDetail = StringUtils::toInt(attrs.getStringSecure("poiDetail", toString(mySettings.poiDetail)));
@@ -392,17 +403,19 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             mySettings.poiFullName = parseTextSettings("poiFullName", attrs, mySettings.poiFullName);
             mySettings.poiType = parseTextSettings("poiType", attrs, mySettings.poiType);
             mySettings.poiText = parseTextSettings("poiText", attrs, mySettings.poiText);
-            mySettings.poiColorer.setActive(StringUtils::toInt(attrs.getStringSecure("personMode", "0")));
+            mySettings.poiColorer.setActive(StringUtils::toInt(attrs.getStringSecure("poiMode", attrs.getStringSecure("personMode", "0"))));
             mySettings.poiUseCustomLayer = StringUtils::toBool(attrs.getStringSecure("poiUseCustomLayer", toString(mySettings.poiUseCustomLayer)));
             mySettings.poiCustomLayer = StringUtils::toDouble(attrs.getStringSecure("poiCustomLayer", toString(mySettings.poiCustomLayer)));
             myCurrentColorer = element;
             break;
         case SUMO_TAG_VIEWSETTINGS_POLYS:
+            mySettings.polyParam = attrs.getStringSecure("polyParam", mySettings.polyParam);
+            mySettings.polyValueRainBow = parseRainbowSettings("polyValueRainbow", attrs, mySettings.polyValueRainBow);
             mySettings.polySize = parseSizeSettings("poly", attrs, mySettings.polySize);
             mySettings.polyName = parseTextSettings("polyName", attrs, mySettings.polyName);
             mySettings.polyFullName = parseTextSettings("polyFullName", attrs, mySettings.polyFullName);
             mySettings.polyType = parseTextSettings("polyType", attrs, mySettings.polyType);
-            mySettings.polyColorer.setActive(StringUtils::toInt(attrs.getStringSecure("personMode", "0")));
+            mySettings.polyColorer.setActive(StringUtils::toInt(attrs.getStringSecure("polyMode", attrs.getStringSecure("personMode", "0"))));
             mySettings.polyUseCustomLayer = StringUtils::toBool(attrs.getStringSecure("polyUseCustomLayer", toString(mySettings.polyUseCustomLayer)));
             mySettings.polyCustomLayer = StringUtils::toDouble(attrs.getStringSecure("polyCustomLayer", toString(mySettings.polyCustomLayer)));
             myCurrentColorer = element;
