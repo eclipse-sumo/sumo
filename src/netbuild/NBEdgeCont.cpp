@@ -1105,6 +1105,21 @@ NBEdgeCont::guessOpposites() {
 
 
 void
+NBEdgeCont::guessBidiEdges() {
+    for (const auto& item : myEdges) {
+        NBEdge* const edge = item.second;
+        // railway tracks with identical geometry already are bidi edges without the mark
+        if (!edge->isBidi() && edge->getBidiEdge() == nullptr) {
+            // keep the mark only if the edge is written as bidi edge. The check for potential bidi edges
+            // (netedit) also accepts straight center-spread edges which do not overlap
+            edge->setBidi(true);
+            edge->setBidi(edge->isBidiEdge());
+        }
+    }
+}
+
+
+void
 NBEdgeCont::recheckLaneSpread() {
     for (EdgeCont::iterator i = myEdges.begin(); i != myEdges.end(); ++i) {
         NBEdge* opposite = getOppositeByID(i->first);

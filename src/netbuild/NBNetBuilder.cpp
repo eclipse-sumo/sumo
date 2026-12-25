@@ -350,6 +350,10 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Computing turning directions"));
     NBTurningDirectionsComputer::computeTurnDirections(myNodeCont);
     PROGRESS_TIME_MESSAGE(before);
+    // must be done before avoiding overlap, which moves the geometries of non-bidi edges apart
+    if (oc.exists("bidi.guess") && oc.getBool("bidi.guess")) {
+        myEdgeCont.guessBidiEdges();
+    }
     // correct edge geometries to avoid overlap
     if (oc.exists("geometry.avoid-overlap") && oc.getBool("geometry.avoid-overlap")) {
         myNodeCont.avoidOverlap();
@@ -456,6 +460,10 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     // resort edges based on the node and edge shapes
     NBNodesEdgesSorter::sortNodesEdges(myNodeCont, true);
     NBTurningDirectionsComputer::computeTurnDirections(myNodeCont, false);
+    // the lanes of curved edges may overlap only after they were cut at the junctions
+    if (oc.exists("bidi.guess") && oc.getBool("bidi.guess")) {
+        myEdgeCont.guessBidiEdges();
+    }
 
     // APPLY SPEED MODIFICATIONS
     if (oc.exists("speed.offset")) {

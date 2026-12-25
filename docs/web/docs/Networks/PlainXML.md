@@ -464,7 +464,7 @@ Let's list an edge's attributes again:
 | bikeLaneWidth  | float \>= 0                           | Adds a bicycle lane with the given width (defaults to -1 which adds nothing).  |
 | grade          | float (optional)                      | Overrides the slope of the entire edge with a signed percentage. Positive values are uphill in the driving direction, and zero represents level travel. TraCI reports the corresponding slope in degrees. |
 | distance       | float                                 | [Kilometrage](../Simulation/Distances.md#defining_and_using_linear_coordinates) at the start of this edge. If the value is positive, kilometrage increases in driving direction; if the value is negative, kilometrage decreases. Kilometrage along the edge is computed as abs(*distance* + *offsetFromStart*).  |
-| bidi           | id                                    | Declares the opposite-direction edge that should form a pair of bidi-edges with this edge |
+| bidi           | id                                    | Declares the opposite-direction edge that should form a pair of bidi-edges with this edge. The [netconvert](../netconvert.md) option **--bidi.guess** declares opposite edges as bidi-edges if they have identical center geometry or overlapping leftmost lanes |
 | routingType    | id                                    | Used together with [preference](../Simulation/Routing.md#routing_by_travel_time_and_routingtype) to set custom edge preferences for routing |
 
 The priority plays a role during the computation of the way-giving rules
