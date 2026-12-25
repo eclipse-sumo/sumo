@@ -36,6 +36,9 @@ edge_type
 # tests for lane queues in meso 
 lane_queue
 
+# tracked edgeData with a vehicle that returns to an edge
+edgeData_tracking_loop
+
 # ignoring lanes by vclass
 ignore_lanes
 interpolate

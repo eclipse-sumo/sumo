@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T01:41:29.835325+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="net.nod.xml"/>
+        <edge-files value="net.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="0.00,0.00,200.00,200.00" projParameter="!"/>
+
+    <edge id="ab" from="a" to="b" priority="-1">
+        <lane id="ab_0" index="0" speed="13.89" length="200.00" shape="0.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="bc" from="b" to="c" priority="-1">
+        <lane id="bc_0" index="0" speed="13.89" length="223.61" shape="201.43,0.72 101.43,200.72"/>
+    </edge>
+    <edge id="ca" from="c" to="a" priority="-1">
+        <lane id="ca_0" index="0" speed="13.89" length="223.61" shape="98.57,200.72 -1.43,0.72"/>
+    </edge>
+
+    <junction id="a" type="priority" x="0.00" y="0.00" incLanes="ca_0" intLanes="" shape="-2.86,1.43 -0.00,-0.00 0.00,-3.20 -2.62,-2.69 -3.30,-2.04 -3.57,-1.14 -3.43,0.02">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="b" type="priority" x="200.00" y="0.00" incLanes="ab_0" intLanes="" shape="200.00,-3.20 200.00,0.00 202.86,1.43 203.57,-1.14 203.30,-2.04 202.62,-2.69 201.52,-3.07">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="c" type="priority" x="100.00" y="200.00" incLanes="bc_0" intLanes="" shape="102.86,201.43 100.00,200.00 97.14,201.43 99.05,203.98 100.00,204.29 100.95,203.98 101.91,203.02">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+
+    <connection from="ab" to="bc" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="bc" to="ca" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="ca" to="ab" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>

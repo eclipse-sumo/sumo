@@ -1,0 +1,5 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="ab" from="a" to="b"/>
+    <edge id="bc" from="b" to="c"/>
+    <edge id="ca" from="c" to="a"/>
+</edges>
