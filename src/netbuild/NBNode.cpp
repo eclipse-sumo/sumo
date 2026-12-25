@@ -314,7 +314,6 @@ NBNode::NBNode(const std::string& id, const Position& position,
     myFringeType(FringeType::DEFAULT),
     myRoundaboutType(RoundaboutType::DEFAULT),
     myDiscardAllCrossings(false),
-    myCrossingsLoadedFromSumoNet(0),
     myDisplacementError(0),
     myIsBentPriority(false),
     myTypeWasGuessed(false) {
@@ -340,7 +339,6 @@ NBNode::NBNode(const std::string& id, const Position& position, NBDistrict* dist
     myFringeType(FringeType::DEFAULT),
     myRoundaboutType(RoundaboutType::DEFAULT),
     myDiscardAllCrossings(false),
-    myCrossingsLoadedFromSumoNet(0),
     myDisplacementError(0),
     myIsBentPriority(false),
     myTypeWasGuessed(false) {
@@ -2034,6 +2032,11 @@ NBNode::replaceInCrossings(NBEdge* which, NBEdge* by) {
             edges.erase(std::remove(edges.begin(), edges.end(), which), edges.end());
         } else {
             std::replace(edges.begin(), edges.end(), which, by);
+        }
+    }
+    for (EdgeSet& edges : myCrossingsLoadedFromSumoNet) {
+        if (edges.erase(which) > 0) {
+            edges.insert(by);
         }
     }
 }
@@ -4222,7 +4225,7 @@ NBNode::addCrossing(EdgeVector edges, double width, bool priority, int tlIndex, 
     }
     myCrossings.push_back(std::unique_ptr<Crossing>(c));
     if (fromSumoNet) {
-        myCrossingsLoadedFromSumoNet += 1;
+        myCrossingsLoadedFromSumoNet.emplace_back(edges.begin(), edges.end());
     }
     return c;
 }
