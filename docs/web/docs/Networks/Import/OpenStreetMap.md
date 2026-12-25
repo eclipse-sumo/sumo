@@ -389,7 +389,7 @@ and new node type.
 
 ## Terminal Turning Circles
 
-NETCONVERT marks a node with `highway=turning_circle` as `fringe="inner"` if it is at the end of a single mapped way and the input has no continuation at that node. A node with `noexit=no` stays eligible for fringe guessing. `--fringe.guess` preserves the inner fringe at mapped dead ends. [OpenStreetMap turning circle tagging](https://wiki.openstreetmap.org/wiki/Tag:highway=turning_circle)
+NETCONVERT marks a node with `highway=turning_circle` as `fringe="inner"` if it is at the end of a single mapped way and no other imported way continues at that node. A node with `noexit=no` stays eligible for fringe guessing. `--fringe.guess` preserves the inner fringe at mapped dead ends. [OpenStreetMap turning circle tagging](https://wiki.openstreetmap.org/wiki/Tag:highway=turning_circle)
 
 ## Highway On- and Off-Ramps
 
