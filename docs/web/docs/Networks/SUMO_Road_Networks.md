@@ -256,6 +256,7 @@ Special cases are so called [internal junctions](#internal_junctions). These mar
 
 - left-turning vehicles that yield to oncoming traffic
 - right-turning vehicles that yield to pedestrian crossings
+- straight-going vehicles that leave a priority road which turns right and yield to oncoming traffic on that road, at junctions without a traffic light (mirrored for left-hand networks)
 
 The connection corresponding to such a movement are split into two internal lanes: one lane before the waiting position and one lane after the waiting position. The lanes after an internal junction always have their own internal edge.
 
