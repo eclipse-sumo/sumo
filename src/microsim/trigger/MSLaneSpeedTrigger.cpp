@@ -26,7 +26,7 @@
 #include <string>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/WrappingCommand.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/xml/XMLSubSys.h>
 #include <utils/common/StringUtils.h>

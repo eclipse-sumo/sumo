@@ -33,7 +33,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/importio/LineReader.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/sysframe/GeoConvHelper.h>
 #include <netbuild/NBNetBuilder.h>
 #include <netbuild/NBNode.h>
 #include <netbuild/NBNodeCont.h>

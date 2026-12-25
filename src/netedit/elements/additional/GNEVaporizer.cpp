@@ -18,6 +18,8 @@
 //
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/GNENet.h>
 #include <netedit/GNETagProperties.h>
@@ -81,7 +83,7 @@ GNEVaporizer::writeAdditional(OutputDevice& device) const {
     device.writeAttr(SUMO_ATTR_BEGIN, time2string(myBegin));
     device.writeAttr(SUMO_ATTR_END, time2string(myEnd));
     // write parameters (Always after children to avoid problems with additionals.xsd)
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -304,7 +306,7 @@ GNEVaporizer::isValid(SumoXMLAttr key, const std::string& value) {
                 return false;
             }
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         default:
             return isCommonAttributeValid(key, value);
     }

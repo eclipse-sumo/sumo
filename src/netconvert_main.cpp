@@ -36,12 +36,13 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/RandHelper.h>
-#include <utils/common/SystemFrame.h>
+#include <utils/sysframe/SystemFrame.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/distribution/DistributionCont.h>
 #include <utils/xml/XMLSubSys.h>
-#include <utils/iodevices/OutputDevice.h>
-#include <utils/geom/GeoConvHelper.h>
+#include <utils/common/iodevices/OutputDevice.h>
+#include <utils/common/FileHelpers.h>
+#include <utils/sysframe/GeoConvHelper.h>
 
 
 // ===========================================================================
@@ -74,7 +75,32 @@ fillOptions() {
     NIFrame::fillOptions(oc);
     NBFrame::fillOptions(oc, false);
     NWFrame::fillOptions(oc, false);
-    RandHelper::insertRandOptions(oc);
+    SystemFrame::insertRandOptions(oc);
+}
+
+
+void
+applyPlainInputPrefix() {
+    OptionsCont& oc = OptionsCont::getOptions();
+    if (!oc.isSet("plain-input-prefix")) {
+        return;
+    }
+    const std::string prefix = oc.getString("plain-input-prefix");
+    const std::vector<std::pair<std::string, std::string> > suffixes = {
+        {"nod", "node-files"},
+        {"edg", "edge-files"},
+        {"con", "connection-files"},
+        {"tll", "tllogic-files"},
+        {"typ", "type-files"},
+    };
+    for (const auto& item : suffixes) {
+        const std::string file = prefix + "." + item.first + ".xml";
+        if (FileHelpers::isReadable(file)) {
+            oc.set(item.second, file);
+        } else {
+            WRITE_WARNINGF(TL("Missing plain input file '%'."), file);
+        }
+    }
 }
 
 
@@ -107,6 +133,7 @@ main(int argc, char** argv) {
             SystemFrame::close();
             return 0;
         }
+        applyPlainInputPrefix();
         if (oc.isSet("edge-files") && !oc.isSet("type-files") && oc.isDefault("ignore-errors.edge-type")) {
             oc.setDefault("ignore-errors.edge-type", "true");
         }
@@ -114,11 +141,11 @@ main(int argc, char** argv) {
         if (oc.isDefault("aggregate-warnings")) {
             oc.setDefault("aggregate-warnings", "5");
         }
-        MsgHandler::initOutputOptions();
+        SystemFrame::initOutputOptions();
         if (!checkOptions()) {
             throw ProcessError();
         }
-        RandHelper::initRandGlobal();
+        SystemFrame::initRandGlobal();
         // build the projection
         if (!GeoConvHelper::init(oc)) {
             throw ProcessError(TL("Could not build projection!"));

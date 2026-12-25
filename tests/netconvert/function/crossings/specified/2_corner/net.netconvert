@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-06-27 14:13:03 by Eclipse SUMO netconvert Version v1_20_0+0884-42872f29db1
+<!-- generated on 2026-12-22T20:27:30.287779+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,10 +40,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,100.00" convBoundary="0.00,0.00,100.00,100.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" allow="passenger" speed="8.37" length="15.61" shape="7.70,101.60 3.63,100.97 0.72,99.09 -1.02,95.95 -1.60,91.55"/>
+        <lane id=":C_0_0" index="0" allow="passenger" speed="8.39" length="15.72" shape="7.70,101.60 3.46,100.98 0.58,99.12 -1.07,95.98 -1.60,91.55"/>
     </edge>
     <edge id=":C_1" function="internal">
-        <lane id=":C_1_0" index="0" allow="passenger" speed="6.95" length="10.45" shape="1.60,91.55 1.98,94.55 3.12,96.69 5.03,97.97 7.70,98.40"/>
+        <lane id=":C_1_0" index="0" allow="passenger" speed="6.98" length="10.53" shape="1.60,91.55 1.94,94.55 3.00,96.69 4.89,97.97 7.70,98.40"/>
     </edge>
     <edge id=":C_c0" function="crossing" crossingEdges="CE EC">
         <lane id=":C_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="5.70,96.80 5.70,103.20" outlineShape="7.70,96.70 7.70,103.30 4.37,102.88 3.70,102.64 3.70,94.47 4.32,95.49 5.20,96.22 6.32,96.65"/>
@@ -61,13 +61,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":E_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="100.00,98.40 101.20,99.20 101.60,100.00 101.20,100.80 100.00,101.60"/>
     </edge>
     <edge id=":E_w0" function="walkingarea">
-        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.03" width="3.75" shape="100.00,103.20 100.00,104.70 100.00,93.05 100.00,96.80"/>
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.03" width="3.75" shape="100.00,104.70 100.00,93.05 103.75,93.05 103.75,104.70"/>
     </edge>
     <edge id=":S_0" function="internal">
         <lane id=":S_0_0" index="0" allow="passenger" speed="3.65" length="4.67" shape="-1.60,0.00 -0.80,-1.20 0.00,-1.60 0.80,-1.20 1.60,0.00"/>
     </edge>
     <edge id=":S_w0" function="walkingarea">
-        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="3.20,0.00 6.20,0.00 -6.20,0.00 -3.20,0.00"/>
+        <lane id=":S_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="6.20,0.00 -6.20,0.00 -6.20,-3.00 6.20,-3.00"/>
     </edge>
 
     <edge id="CE" from="C" to="E" priority="3">

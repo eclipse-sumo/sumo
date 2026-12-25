@@ -32,7 +32,7 @@
 #include <utils/common/StringBijection.h>
 #include <utils/common/RGBColor.h>
 #include <utils/foxtools/fxheader.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 #include "GUIGlObjectTypes.h"
 
@@ -272,6 +272,9 @@ protected:
      * @param[in] addSeparator Whether a separator shall be added, too
      */
     void buildPopupHeader(GUIGLObjectPopupMenu* ret, GUIMainWindow& app, bool addSeparator = true);
+
+    /// @brief Build a popup header with a display title specific to the object
+    void buildPopupHeader(GUIGLObjectPopupMenu* ret, GUIMainWindow& app, bool addSeparator, const std::string& title);
 
     /** @brief Builds an entry which allows to center to the object
      * @param[in, filled] ret The popup menu to add the entry to

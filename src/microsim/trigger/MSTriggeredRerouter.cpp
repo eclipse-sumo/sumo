@@ -31,7 +31,7 @@
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/Command.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
@@ -100,8 +100,7 @@ MSTriggeredRerouter::MSTriggeredRerouter(const std::string& id,
     myRadius(radius),
     myTimeThreshold(timeThreshold),
     myHaveParkProbs(false),
-    myHaveClosingUntil(false)
-{
+    myHaveClosingUntil(false) {
     myInstances[id] = this;
     // build actors
     for (const MSEdge* const e : edges) {
@@ -686,12 +685,13 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
     const MSEdge* newEdge = lastEdge;
     // ok, try using a new destination
     double newArrivalPos = -1;
-    const MSEdgeVector closed = rerouteDef->getClosedEdges();
+    // edges closed with allow/disallow stay open for the permitted classes
+    const MSEdgeVector closed = rerouteDef->getClosedEdges(tObject.getVClass());
     const bool destUnreachable = std::find(closed.begin(), closed.end(), lastEdge) != closed.end();
     bool keepDestination = false;
     // if we have a closingReroute, only assign new destinations to vehicles which cannot reach their original destination
     // if we have a closingLaneReroute, no new destinations should be assigned
-    if (closed.empty() || destUnreachable || (rerouteDef->isVia && affected(tObject.getUpcomingEdgeIDs(), closed))) {
+    if (rerouteDef->closed.empty() || destUnreachable || (rerouteDef->isVia && affected(tObject.getUpcomingEdgeIDs(), closed))) {
         newEdge = rerouteDef->edgeProbs.getOverallProb() > 0 ? rerouteDef->edgeProbs.get() : lastEdge;
         assert(newEdge != nullptr);
         if (newEdge == &mySpecialDest_terminateRoute) {
@@ -721,7 +721,7 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
                 tObject.setRoutingMode(tObject.getRoutingMode() & ~libsumo::ROUTING_MODE_IGNORE_TRANSIENT_PERMISSIONS);
             } else if (hasReroutingDevice && dynamic_cast<MSDevice_Routing*>(tObject.getDevice(typeid(MSDevice_Routing)))->getPeriod() > 0) {
                 WRITE_WARNINGF(TL("Periodic rerouting and rerouting mode 8 for vehicle '%' are incompatible with closingReroute attribute 'until' in rerouter (vehicle may return to an invalid route."),
-                        tObject.getID(), getID());
+                               tObject.getID(), getID());
             }
         }
         if (tObject.isVehicle()) {
@@ -902,18 +902,67 @@ MSTriggeredRerouter::getUserProbability() const {
 
 
 double
+MSTriggeredRerouter::getRouteProbability(SUMOTime time, const std::string& routeID) const {
+    for (const RerouteInterval& ri : myIntervals) {
+        if (ri.begin <= time && ri.end > time) {
+            const std::vector<ConstMSRoutePtr>& vals = ri.routeProbs.getVals();
+            const std::vector<double>& probs = ri.routeProbs.getProbs();
+            for (int i = 0; i < (int)vals.size(); i++) {
+                if (vals[i]->getID() == routeID) {
+                    return probs[i];
+                }
+            }
+        }
+    }
+    return -1.;
+}
+
+
+bool
+MSTriggeredRerouter::setRouteProbability(SUMOTime time, ConstMSRoutePtr route, double prob) {
+    RerouteInterval* activeRouteInterval = nullptr;
+    RerouteInterval* firstActiveInterval = nullptr;
+    for (RerouteInterval& ri : myIntervals) {
+        if (ri.begin <= time && ri.end > time) {
+            if (firstActiveInterval == nullptr) {
+                firstActiveInterval = &ri;
+            }
+            const std::vector<ConstMSRoutePtr>& vals = ri.routeProbs.getVals();
+            if (!vals.empty()) {
+                if (activeRouteInterval == nullptr) {
+                    activeRouteInterval = &ri;
+                }
+                for (const ConstMSRoutePtr& cand : vals) {
+                    if (cand == route) {
+                        ri.routeProbs.setProb(route, prob);
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    RerouteInterval* target = activeRouteInterval != nullptr ? activeRouteInterval : firstActiveInterval;
+    if (target == nullptr) {
+        return false;
+    }
+    target->routeProbs.setProb(route, prob);
+    return true;
+}
+
+
+double
 MSTriggeredRerouter::getStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVehicle* veh) {
     return (sp->getElement() == SUMO_TAG_PARKING_AREA
-                    ? (double)dynamic_cast<MSParkingArea*>(sp)->getOccupancyIncludingRemoteReservations(veh)
-                    : (double)sp->getStoppedVehicles().size());
+            ? (double)dynamic_cast<MSParkingArea*>(sp)->getOccupancyIncludingRemoteReservations(veh)
+            : (double)sp->getStoppedVehicles().size());
 }
 
 
 double
 MSTriggeredRerouter::getLastStepStoppingPlaceOccupancy(MSStoppingPlace* sp, const SUMOVehicle* veh) {
     return (sp->getElement() == SUMO_TAG_PARKING_AREA
-                    ? (double)dynamic_cast<MSParkingArea*>(sp)->getLastStepOccupancyIncludingRemoteReservations(veh)
-                    : (double)sp->getStoppedVehicles().size());
+            ? (double)dynamic_cast<MSParkingArea*>(sp)->getLastStepOccupancyIncludingRemoteReservations(veh)
+            : (double)sp->getStoppedVehicles().size());
 }
 
 

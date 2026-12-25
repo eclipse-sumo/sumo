@@ -389,7 +389,14 @@ sumo-gui -n test.net.xml -g settings.xml
 
 There are several ways to deal with the incompatibility:
 
-- use `--reproject` to convert the web-mercator tiles to UTM-tiles (recommended, this requires the gdal binaries which are part of SUMO under windows and can be install on ubuntu using `apt install gdal-bin`)
+- use `--reproject` to convert the web-mercator tiles to UTM-tiles (recommended, this requires the gdal binaries
+  `gdalwarp` and `gdal_translate` to be found in the `PATH`). They are part of the SUMO installer and the
+  `eclipse-sumo` wheel under Windows, on ubuntu they can be installed using `apt install gdal-bin`, on macOS using
+  `brew install gdal`. If you run the tools from a source checkout on Windows without the SUMO binaries, you can
+  install GDAL via the
+  unofficial pip wheels from [cgohlke](https://github.com/cgohlke/geospatial-wheels/releases) (`pip install gdal`
+  with `--find-links` pointing to the release assets). The executables are then located in the `osgeo` folder of
+  your python `site-packages`, which has to be added to the `PATH`.
 - build your network in web-mercator projection (not recommended because this is a lousy projection and roads will have the wrong lengths!)
 - accept some gaps in your tiles
 
@@ -433,7 +440,7 @@ python tools/runSeeds.py -k test.sumocfg --seeds 7,11,13
 - option **--seeds** can either be given as a list or as a range (`0:100`).
 - the application path can be set with option **--application** (**-a**). Default is *sumo*.
    - by passing a comma-separated list of applications, each one will be run with all seeds and results will be put into a subfolder
-- the application config path must be set with with option **--configuration** (**-k**)
+- the application config path must be set with option **--configuration** (**-k**)
    - by passing a comma-separated list of configs, each one will be run with all seeds and results will be put into a subfolder
 - option **--output-prefix** (**-p**) can be used to define a prefix for all written output files. The string "SEED" is replaced by the current seed. (default prefix is "SEED.")
 - option **--threads INT** can be used to perform application runs in parallel
