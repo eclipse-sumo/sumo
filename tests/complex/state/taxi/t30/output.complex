@@ -18,11 +18,11 @@ Persons:
  Inserted: 2
  Running: 0
 Statistics (avg of 2):
- RouteLength: 331.43
- Speed: 7.02
+ RouteLength: 370.84
+ Speed: 9.91
  Duration: 78.50
- WaitingTime: 4.50
- TimeLoss: 8.46
+ WaitingTime: 0.00
+ TimeLoss: 3.56
  DepartDelay: 1.50
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 2 rides):
@@ -51,11 +51,11 @@ Persons:
  Inserted: 0 (Loaded: 2)
  Running: 0
 Statistics (avg of 2):
- RouteLength: 331.43
- Speed: 7.02
+ RouteLength: 370.84
+ Speed: 9.91
  Duration: 78.50
- WaitingTime: 4.50
- TimeLoss: 8.46
+ WaitingTime: 0.00
+ TimeLoss: 3.56
  DepartDelay: 1.50
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 2 rides):

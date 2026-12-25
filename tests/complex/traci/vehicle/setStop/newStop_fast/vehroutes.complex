@@ -26,7 +26,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="ego" depart="0.00" departSpeed="14.7234" speedFactor="1.0600" arrival="24.00">
+    <vehicle id="ego" depart="0.00" departSpeed="14.7234" speedFactor="1.0600" arrival="22.00">
         <route edges="SC CN"/>
         <stop lane="SC_0" startPos="55.00" endPos="55.10" duration="3.00"/>
     </vehicle>

@@ -52,78 +52,75 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="3.00">
         <vehicle id="overtaking" x="11.45" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="5.31" pos="11.45" lane="VODUGES_beg_0" slope="0.00"/>
-        <vehicle id="stopped" x="49.11" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="2.24" pos="49.11" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="3.12" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="4.00">
-        <vehicle id="overtaking" x="18.34" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="6.90" pos="18.34" lane="VODUGES_beg_0" slope="0.00"/>
-        <vehicle id="stopped" x="49.87" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.75" pos="49.87" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="18.34" y="-0.58" angle="81.21" type="DEFAULT_VEHTYPE" speed="6.90" pos="18.34" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="5.00">
-        <vehicle id="overtaking" x="26.96" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="8.62" pos="26.96" lane="VODUGES_beg_0" slope="0.00"/>
-        <vehicle id="stopped" x="49.99" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.13" pos="49.99" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="26.96" y="0.58" angle="82.95" type="DEFAULT_VEHTYPE" speed="8.62" pos="173.04" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="6.00">
-        <vehicle id="overtaking" x="35.63" y="-0.58" angle="82.99" type="DEFAULT_VEHTYPE" speed="8.67" pos="35.63" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="35.48" y="1.65" angle="82.86" type="DEFAULT_VEHTYPE" speed="8.52" pos="164.52" lane="-VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="7.00">
-        <vehicle id="overtaking" x="40.25" y="0.58" angle="77.30" type="DEFAULT_VEHTYPE" speed="4.61" pos="159.75" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="45.68" y="1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="10.19" pos="154.32" lane="-VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="8.00">
-        <vehicle id="overtaking" x="41.49" y="1.65" angle="68.49" type="DEFAULT_VEHTYPE" speed="1.25" pos="158.51" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="58.41" y="0.58" angle="94.79" type="DEFAULT_VEHTYPE" speed="12.73" pos="141.59" lane="-VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="9.00">
-        <vehicle id="overtaking" x="44.42" y="1.65" angle="80.86" type="DEFAULT_VEHTYPE" speed="2.92" pos="155.58" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="71.66" y="-0.58" angle="94.60" type="DEFAULT_VEHTYPE" speed="13.25" pos="71.66" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="10.00">
-        <vehicle id="overtaking" x="49.88" y="1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="5.46" pos="150.12" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="84.95" y="-1.65" angle="94.59" type="DEFAULT_VEHTYPE" speed="13.29" pos="84.95" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="overtaking" x="57.30" y="1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="7.42" pos="142.70" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="98.39" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.44" pos="98.39" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="overtaking" x="66.56" y="0.58" angle="96.57" type="DEFAULT_VEHTYPE" speed="9.26" pos="133.44" lane="-VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="111.22" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.83" pos="111.22" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="13.00">
-        <vehicle id="overtaking" x="78.36" y="-0.58" angle="95.16" type="DEFAULT_VEHTYPE" speed="11.80" pos="78.36" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="124.99" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.77" pos="124.99" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="overtaking" x="92.13" y="-1.65" angle="94.43" type="DEFAULT_VEHTYPE" speed="13.77" pos="92.13" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="138.59" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.60" pos="138.59" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="15.00">
-        <vehicle id="overtaking" x="105.74" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.60" pos="105.74" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="152.24" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.65" pos="152.24" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="16.00">
-        <vehicle id="overtaking" x="119.38" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.65" pos="119.38" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="165.84" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.60" pos="165.84" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="17.00">
-        <vehicle id="overtaking" x="132.98" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.60" pos="132.98" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="179.28" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.44" pos="179.28" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="overtaking" x="146.42" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.44" pos="146.42" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="overtaking" x="193.01" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.73" pos="193.01" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="overtaking" x="160.15" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.73" pos="160.15" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="20.00">
-        <vehicle id="overtaking" x="173.55" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.39" pos="173.55" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="21.00">
-        <vehicle id="overtaking" x="186.18" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.64" pos="186.18" lane="VODUGES_beg_0" slope="0.00"/>
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="22.00">
@@ -373,49 +370,43 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="104.00">
-        <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="52.16" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="2.16" pos="52.16" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="105.00">
-        <vehicle id="stopped" x="50.00" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="0.00" pos="50.00" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="56.70" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="4.54" pos="56.70" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="106.00">
-        <vehicle id="stopped" x="52.54" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="2.55" pos="52.54" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="63.76" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="7.06" pos="63.76" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="107.00">
-        <vehicle id="stopped" x="57.38" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="4.83" pos="57.38" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="73.36" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="9.60" pos="73.36" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="108.00">
-        <vehicle id="stopped" x="64.61" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="7.23" pos="64.61" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="85.25" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="11.89" pos="85.25" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="109.00">
-        <vehicle id="stopped" x="73.48" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="8.87" pos="73.48" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="98.94" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.69" pos="98.94" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="110.00">
-        <vehicle id="stopped" x="84.73" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="11.25" pos="84.73" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="111.86" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.92" pos="111.86" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="111.00">
-        <vehicle id="stopped" x="97.90" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.16" pos="97.90" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="125.54" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.68" pos="125.54" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="112.00">
-        <vehicle id="stopped" x="110.53" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.64" pos="110.53" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="138.74" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.20" pos="138.74" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="113.00">
-        <vehicle id="stopped" x="123.61" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.08" pos="123.61" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="151.37" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.64" pos="151.37" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="114.00">
-        <vehicle id="stopped" x="136.54" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.93" pos="136.54" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="164.46" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.08" pos="164.46" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="115.00">
-        <vehicle id="stopped" x="150.23" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.69" pos="150.23" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="177.38" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.93" pos="177.38" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
     <timestep time="116.00">
-        <vehicle id="stopped" x="163.17" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.94" pos="163.17" lane="VODUGES_beg_0" slope="0.00"/>
+        <vehicle id="stopped" x="191.07" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.69" pos="191.07" lane="VODUGES_beg_0" slope="0.00"/>
     </timestep>
-    <timestep time="117.00">
-        <vehicle id="stopped" x="175.98" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="12.82" pos="175.98" lane="VODUGES_beg_0" slope="0.00"/>
-    </timestep>
-    <timestep time="118.00">
-        <vehicle id="stopped" x="189.47" y="-1.65" angle="90.00" type="DEFAULT_VEHTYPE" speed="13.48" pos="189.47" lane="VODUGES_beg_0" slope="0.00"/>
-    </timestep>
-    <timestep time="119.00"/>
+    <timestep time="117.00"/>
 </fcd-export>

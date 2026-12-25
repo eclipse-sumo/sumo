@@ -30,7 +30,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="a" depart="0.00" arrival="120.00">
+    <person id="a" depart="0.00" arrival="117.00">
         <ride from="A1B1" to="D2D3" arrivalPos="92.10" lines="taxi"/>
     </person>
 

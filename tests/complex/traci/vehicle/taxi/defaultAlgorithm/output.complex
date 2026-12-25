@@ -22,7 +22,3 @@
 20.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()
 21.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()
 22.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()
-23.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()
-24.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()
-25.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()
-26.0 all=('taxi_0', 'taxi_1') empty=('taxi_0', 'taxi_1') pickup=() dropoff=() pickup+dropoff=()

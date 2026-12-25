@@ -18,7 +18,7 @@ Warning: Departure time for vehicle 'departInThePast' is in the past; using curr
 /home/micha/sumo/tests/../tests/complex/traci/vehicle/vehicle/runner.py:384: UserWarning: Call to deprecated function getNextStops.
   print("legacy getNextStops", traci.vehicle.getNextStops(parkingVeh))
 Warning: Vehicle 'parking2' aborts stop.
-Warning: Teleporting vehicle 'collider'; collision with vehicle 'blocker', lane='2fi_0', gap=-3.74, latGap=-1.80, time=117.00, stage=events.
+Warning: Teleporting vehicle 'collider'; collision with vehicle 'blocker', lane='2fi_0', gap=-4.80, latGap=-1.80, time=117.00, stage=events.
 Warning: Vehicle 'collider' ends teleporting on edge '2si', time=117.00.
 Warning: No connection between edge '3fi' and edge 'disconnected' found.
 Warning: No route for vehicle 'failVeh' found.

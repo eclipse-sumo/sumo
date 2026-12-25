@@ -35,7 +35,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p1" depart="1.00" arrival="469.00">
+    <person id="p1" depart="1.00" arrival="462.00">
         <ride from="A0B0" to="B1A1" arrivalPos="894.80" lines="taxi"/>
         <walk edges="accessB" busStop="stopB_N"/> <!-- B -->
     </person>

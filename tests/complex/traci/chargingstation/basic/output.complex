@@ -25,14 +25,14 @@ time: 25.0
   stop=stop1 vC=0 vIDs=()
   stop=stop2 vC=0 vIDs=()
 time: 30.0
-  stop=stop1 vC=0 vIDs=()
-  stop=stop2 vC=0 vIDs=()
-time: 35.0
   stop=stop1 vC=1 vIDs=('f.3',)
   stop=stop2 vC=0 vIDs=()
-time: 40.0
+time: 35.0
   stop=stop1 vC=3 vIDs=('f.3', 'f.4', 'f.5')
   stop=stop2 vC=0 vIDs=()
-time: 45.0
+time: 40.0
   stop=stop1 vC=2 vIDs=('f.4', 'f.5')
+  stop=stop2 vC=0 vIDs=()
+time: 45.0
+  stop=stop1 vC=0 vIDs=()
   stop=stop2 vC=0 vIDs=()
