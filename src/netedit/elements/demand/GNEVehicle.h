@@ -340,6 +340,9 @@ protected:
     const SUMOVehicleParameter& getSUMOVehicleParameter() const;
 
 private:
+    /// @brief get problem of departEdge and arrivalEdge (empty if both are within the route)
+    std::string getRouteIndexProblem() const;
+
     /// @brief method for setting the attribute and nothing else
     void setAttribute(SumoXMLAttr key, const std::string& value) override;
 
