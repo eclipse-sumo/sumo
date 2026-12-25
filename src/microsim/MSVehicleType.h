@@ -676,6 +676,9 @@ private:
     bool myWarnedActionStepLengthBallisticOnce;
     bool myWarnedStepLengthTauOnce;
 
+    /// @brief Indicator whether the user was already warned once about using IDM or IDMM without ballistic update
+    static bool myWarnedIDMEulerUpdateOnce;
+
     /// @brief the running index
     const int myIndex;
 

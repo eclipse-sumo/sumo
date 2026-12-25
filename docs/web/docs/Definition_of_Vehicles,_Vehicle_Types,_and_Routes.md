@@ -804,8 +804,8 @@ following table.
 | carFollowing-KraussOrig1    | KraussOrig1                                     | The original Krauß-model                                                                     |
 | carFollowing-PWagner2009    | PWagner2009                                     | A model by Peter Wagner, using Todosiev's action points                                      |
 | carFollowing-BKerner        | BKerner                                         | A model by Boris Kerner<br><br>**Caution:** currently under work                             |
-| carFollowing-IDM            | IDM                                             | The Intelligent Driver Model by Martin Treiber<br><br>**Caution:** Default parameters result in very conservative lane changing gap acceptance |
-| carFollowing-IDMM           | IDMM                                            | Variant of IDMM<br><br>**Caution:** lacking documentation                                    |
+| carFollowing-IDM            | IDM                                             | The Intelligent Driver Model by Martin Treiber<br><br>**Caution:** Default parameters result in very conservative lane changing gap acceptance<br><br>SUMO warns if it is used without [ballistic update](Simulation/Basic_Definition.md#defining_the_integration_method) |
+| carFollowing-IDMM           | IDMM                                            | Variant of IDMM<br><br>**Caution:** lacking documentation<br><br>SUMO warns if it is used without [ballistic update](Simulation/Basic_Definition.md#defining_the_integration_method)                                    |
 | carFollowing-EIDM           | EIDM                                            | [Extended Intelligent Driver Model for subsecond simulation by Dominik Salles](Car-Following-Models/EIDM.md)                 |
 | carFollowing-KraussPS       | KraussPS                                        | the default Krauss model with consideration of road slope                                    |
 | carFollowing-KraussAB       | KraussAB                                        | the default Krauss model with bounded acceleration (only relevant when using PHEM classes)   |
