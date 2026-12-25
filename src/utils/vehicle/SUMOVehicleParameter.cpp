@@ -200,7 +200,9 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
             if (repetitionOffset >= 0 && !wasSet(VEHPARS_POISSON_SET)) {
                 dev.writeAttr(SUMO_ATTR_PERIOD, StringUtils::adjustDecimalValue(STEPS2TIME(repetitionOffset), 20));
             } else {
-                dev.writeAttr(SUMO_ATTR_PERIOD, "exp(" + StringUtils::adjustDecimalValue(poissonRate, 10) + ")");
+                // a saved state needs the full precision to continue with the same departure times
+                const int precision = altTag == SUMO_TAG_FLOWSTATE ? 20 : 10;
+                dev.writeAttr(SUMO_ATTR_PERIOD, "exp(" + StringUtils::adjustDecimalValue(poissonRate, precision) + ")");
             }
         }
         if (wasSet(VEHPARS_PROB_SET) && repetitionProbability > 0) {
