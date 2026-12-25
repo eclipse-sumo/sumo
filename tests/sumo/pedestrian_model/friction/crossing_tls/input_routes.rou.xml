@@ -1,0 +1,13 @@
+<routes>
+    <!-- the crossing turns green at time 204, persons who reach it earlier must wait -->
+    <vType id="ped" vClass="pedestrian" speedDev="0"/>
+    <person id="p0" type="ped" depart="0" departPos="30.0">
+        <walk edges="NC CS" arrivalPos="10"/>
+    </person>
+    <person id="p1" type="ped" depart="50" departPos="30.4">
+        <walk edges="NC CS" arrivalPos="10"/>
+    </person>
+    <person id="p2" type="ped" depart="100" departPos="30.8">
+        <walk edges="NC CS" arrivalPos="10"/>
+    </person>
+</routes>
