@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2022-11-03 20:39:07 by Eclipse SUMO sumo Version v1_14_1+2214-c901407
+<!-- generated on 2026-12-25T00:39:29.139946+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="three_split.net.xml"/>
@@ -29,6 +29,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -49,12 +51,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <mesosim value="true"/>
     </mesoscopic>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <bt-output>
     <bt id="left">
-        <seen id="right" tBeg="3.00" observerPosBeg="-33.71,464.64,-33.71" observerSpeedBeg="1.39" observerLaneIDBeg="beg" observerLanePosBeg="0.00" seenPosBeg="4.13,498.35" seenSpeedBeg="1.39" seenLaneIDBeg="beg" seenLanePosBeg="4.17" tEnd="377.44" observerPosEnd="501.65,521.14" observerSpeedEnd="1.39" observerLaneIDEnd="beg2left" observerLanePosEnd="20.78" seenPosEnd="498.35,471.25" seenSpeedEnd="1.39" seenLaneIDEnd="beg2right" seenLanePosEnd="25.00" observerRoute="beg beg2left" seenRoute="beg beg2right">
+        <seen id="right" tBeg="3.00" observerPosBeg="-33.71,464.64,-33.71" observerSpeedBeg="1.39" observerLaneIDBeg="beg" observerLanePosBeg="0.00" seenPosBeg="4.13,498.35" seenSpeedBeg="1.39" seenLaneIDBeg="beg" seenLanePosBeg="4.17" tEnd="377.42" observerPosEnd="501.65,521.17" observerSpeedEnd="1.39" observerLaneIDEnd="beg2left" observerLanePosEnd="20.83" seenPosEnd="498.35,471.28" seenSpeedEnd="1.39" seenLaneIDEnd="beg2right" seenLanePosEnd="25.00" observerRoute="beg beg2left" seenRoute="beg beg2right">
             <recognitionPoint t="4.00" observerPos="1.38,498.35" observerSpeed="1.39" observerLaneID="beg" observerLanePos="1.39" seenPos="5.50,498.35" seenSpeed="1.39" seenLaneID="beg" seenLanePos="5.56"/>
             <recognitionPoint t="5.00" observerPos="2.75,498.35" observerSpeed="1.39" observerLaneID="beg" observerLanePos="2.78" seenPos="6.88,498.35" seenSpeed="1.39" seenLaneID="beg" seenLanePos="6.94"/>
             <recognitionPoint t="6.00" observerPos="4.13,498.35" observerSpeed="1.39" observerLaneID="beg" observerLanePos="4.17" seenPos="8.25,498.35" seenSpeed="1.39" seenLaneID="beg" seenLanePos="8.33"/>
@@ -415,44 +417,45 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <recognitionPoint t="361.00" observerPos="492.50,498.35" observerSpeed="1.39" observerLaneID="beg" observerLanePos="497.22" seenPos="498.35,493.87" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="1.39"/>
             <recognitionPoint t="362.00" observerPos="493.87,498.35" observerSpeed="1.39" observerLaneID="beg" observerLanePos="498.61" seenPos="498.35,492.50" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="2.78"/>
             <recognitionPoint t="363.00" observerPos="501.65,501.45" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="0.00" seenPos="498.35,491.12" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="4.17"/>
-            <recognitionPoint t="364.00" observerPos="501.65,502.81" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="1.39" seenPos="498.35,489.75" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="5.56"/>
-            <recognitionPoint t="365.00" observerPos="501.65,504.18" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="2.77" seenPos="498.35,488.37" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="6.94"/>
-            <recognitionPoint t="366.00" observerPos="501.65,505.54" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="4.16" seenPos="498.35,487.00" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="8.33"/>
-            <recognitionPoint t="367.00" observerPos="501.65,506.90" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="5.54" seenPos="498.35,485.62" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="9.72"/>
-            <recognitionPoint t="368.00" observerPos="501.65,508.27" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="6.93" seenPos="498.35,484.24" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="11.11"/>
-            <recognitionPoint t="369.00" observerPos="501.65,509.63" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="8.31" seenPos="498.35,482.87" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="12.50"/>
-            <recognitionPoint t="370.00" observerPos="501.65,511.00" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="9.70" seenPos="498.35,481.49" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="13.89"/>
-            <recognitionPoint t="371.00" observerPos="501.65,512.36" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="11.08" seenPos="498.35,480.12" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="15.28"/>
-            <recognitionPoint t="372.00" observerPos="501.65,513.72" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="12.47" seenPos="498.35,478.74" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="16.67"/>
-            <recognitionPoint t="373.00" observerPos="501.65,515.09" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="13.85" seenPos="498.35,477.36" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="18.06"/>
-            <recognitionPoint t="374.00" observerPos="501.65,516.45" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="15.24" seenPos="498.35,475.99" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="19.44"/>
-            <recognitionPoint t="375.00" observerPos="501.65,517.81" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="16.62" seenPos="498.35,474.61" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="20.83"/>
-            <recognitionPoint t="376.00" observerPos="501.65,519.18" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="18.01" seenPos="498.35,473.24" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="22.22"/>
-            <recognitionPoint t="377.00" observerPos="501.65,520.54" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="19.39" seenPos="498.35,471.86" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="23.61"/>
-            <recognitionPoint t="377.44" observerPos="501.65,521.14" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="20.78" seenPos="498.35,471.25" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="25.00"/>
+            <recognitionPoint t="364.00" observerPos="501.65,502.82" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="1.39" seenPos="498.35,489.75" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="5.56"/>
+            <recognitionPoint t="365.00" observerPos="501.65,504.18" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="2.78" seenPos="498.35,488.37" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="6.94"/>
+            <recognitionPoint t="366.00" observerPos="501.65,505.55" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="4.17" seenPos="498.35,487.00" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="8.33"/>
+            <recognitionPoint t="367.00" observerPos="501.65,506.92" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="5.56" seenPos="498.35,485.62" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="9.72"/>
+            <recognitionPoint t="368.00" observerPos="501.65,508.29" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="6.94" seenPos="498.35,484.24" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="11.11"/>
+            <recognitionPoint t="369.00" observerPos="501.65,509.65" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="8.33" seenPos="498.35,482.87" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="12.50"/>
+            <recognitionPoint t="370.00" observerPos="501.65,511.02" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="9.72" seenPos="498.35,481.49" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="13.89"/>
+            <recognitionPoint t="371.00" observerPos="501.65,512.39" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="11.11" seenPos="498.35,480.12" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="15.28"/>
+            <recognitionPoint t="372.00" observerPos="501.65,513.76" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="12.50" seenPos="498.35,478.74" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="16.67"/>
+            <recognitionPoint t="373.00" observerPos="501.65,515.12" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="13.89" seenPos="498.35,477.36" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="18.06"/>
+            <recognitionPoint t="374.00" observerPos="501.65,516.49" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="15.28" seenPos="498.35,475.99" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="19.44"/>
+            <recognitionPoint t="375.00" observerPos="501.65,517.86" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="16.67" seenPos="498.35,474.61" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="20.83"/>
+            <recognitionPoint t="376.00" observerPos="501.65,519.23" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="18.06" seenPos="498.35,473.24" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="22.22"/>
+            <recognitionPoint t="377.00" observerPos="501.65,520.59" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="19.44" seenPos="498.35,471.86" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="23.61"/>
+            <recognitionPoint t="377.42" observerPos="501.65,521.17" observerSpeed="1.39" observerLaneID="beg2left" observerLanePos="20.83" seenPos="498.35,471.28" seenSpeed="1.39" seenLaneID="beg2right" seenLanePos="25.00"/>
         </seen>
-        <seen id="right" tBeg="1791.13" observerPosBeg="1498.35,532.94" observerSpeedBeg="1.39" observerLaneIDBeg="left2end" observerLanePosBeg="472.31" seenPosBeg="1501.65,483.05" seenSpeedBeg="1.39" seenLaneIDBeg="right2end" seenLanePosBeg="488.89" tEnd="2355.00" observerPosEnd="2248.61,498.35" observerSpeedEnd="1.39" observerLaneIDEnd="rend" observerLanePosEnd="248.61" seenPosEnd="2248.61,498.35" seenSpeedEnd="1.39" seenLaneIDEnd="rend" seenLanePosEnd="248.61" observerRoute="left2end end rend" seenRoute="right2end end rend">
-            <recognitionPoint t="1792.00" observerPos="1498.35,532.94" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="472.31" seenPos="1501.65,483.05" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="488.89"/>
-            <recognitionPoint t="1794.00" observerPos="1498.35,529.03" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="475.08" seenPos="1501.65,487.00" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="491.67"/>
-            <recognitionPoint t="1795.00" observerPos="1498.35,527.67" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="476.46" seenPos="1501.65,488.37" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="493.06"/>
-            <recognitionPoint t="1796.00" observerPos="1498.35,526.30" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="477.85" seenPos="1501.65,489.75" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="494.44"/>
-            <recognitionPoint t="1797.00" observerPos="1498.35,524.94" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="479.23" seenPos="1501.65,491.12" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="495.83"/>
-            <recognitionPoint t="1798.00" observerPos="1498.35,523.57" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="480.62" seenPos="1501.65,492.50" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="497.22"/>
-            <recognitionPoint t="1799.00" observerPos="1498.35,522.21" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="482.00" seenPos="1501.65,493.87" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="498.61"/>
-            <recognitionPoint t="1800.00" observerPos="1498.35,520.85" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="483.39" seenPos="1504.75,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="0.00"/>
-            <recognitionPoint t="1801.00" observerPos="1498.35,519.48" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="484.77" seenPos="1506.13,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="1.39"/>
-            <recognitionPoint t="1802.00" observerPos="1498.35,518.12" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="486.16" seenPos="1507.50,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="2.78"/>
-            <recognitionPoint t="1803.00" observerPos="1498.35,516.76" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="487.54" seenPos="1508.88,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="4.17"/>
-            <recognitionPoint t="1804.00" observerPos="1498.35,515.39" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="488.93" seenPos="1510.25,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="5.56"/>
-            <recognitionPoint t="1805.00" observerPos="1498.35,514.03" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="490.31" seenPos="1511.63,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="6.94"/>
-            <recognitionPoint t="1806.00" observerPos="1498.35,512.67" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="491.70" seenPos="1513.00,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="8.33"/>
-            <recognitionPoint t="1807.00" observerPos="1498.35,511.30" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="493.08" seenPos="1514.38,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="9.72"/>
-            <recognitionPoint t="1808.00" observerPos="1498.35,509.94" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="494.47" seenPos="1515.76,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="11.11"/>
-            <recognitionPoint t="1809.00" observerPos="1498.35,508.57" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="495.85" seenPos="1517.13,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="12.50"/>
-            <recognitionPoint t="1810.00" observerPos="1498.35,507.21" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="497.24" seenPos="1518.51,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="13.89"/>
-            <recognitionPoint t="1811.00" observerPos="1498.35,505.85" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="498.62" seenPos="1519.88,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="15.28"/>
-            <recognitionPoint t="1812.00" observerPos="1498.35,504.48" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="500.01" seenPos="1521.26,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="16.67"/>
-            <recognitionPoint t="1813.00" observerPos="1498.35,503.12" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="501.39" seenPos="1522.63,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="18.06"/>
+        <seen id="right" tBeg="1790.67" observerPosBeg="1498.35,532.30" observerSpeedBeg="1.39" observerLaneIDBeg="left2end" observerLanePosBeg="472.22" seenPosBeg="1501.65,482.41" seenSpeedBeg="1.39" seenLaneIDBeg="right2end" seenLanePosBeg="487.50" tEnd="2355.00" observerPosEnd="2248.61,498.35" observerSpeedEnd="1.39" observerLaneIDEnd="rend" observerLanePosEnd="248.61" seenPosEnd="2248.61,498.35" seenSpeedEnd="1.39" seenLaneIDEnd="rend" seenLanePosEnd="248.61" observerRoute="left2end end rend" seenRoute="right2end end rend">
+            <recognitionPoint t="1792.00" observerPos="1498.35,530.47" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="473.61" seenPos="1501.65,484.24" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="488.89"/>
+            <recognitionPoint t="1793.00" observerPos="1498.35,529.11" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="475.00" seenPos="1501.65,485.62" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="490.28"/>
+            <recognitionPoint t="1794.00" observerPos="1498.35,527.74" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="476.39" seenPos="1501.65,486.99" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="491.67"/>
+            <recognitionPoint t="1795.00" observerPos="1498.35,526.37" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="477.78" seenPos="1501.65,488.37" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="493.06"/>
+            <recognitionPoint t="1796.00" observerPos="1498.35,525.00" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="479.17" seenPos="1501.65,489.75" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="494.44"/>
+            <recognitionPoint t="1797.00" observerPos="1498.35,523.64" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="480.56" seenPos="1501.65,491.12" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="495.83"/>
+            <recognitionPoint t="1798.00" observerPos="1498.35,522.27" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="481.94" seenPos="1501.65,492.50" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="497.22"/>
+            <recognitionPoint t="1799.00" observerPos="1498.35,520.90" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="483.33" seenPos="1501.65,493.87" seenSpeed="1.39" seenLaneID="right2end" seenLanePos="498.61"/>
+            <recognitionPoint t="1800.00" observerPos="1498.35,519.53" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="484.72" seenPos="1504.75,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="0.00"/>
+            <recognitionPoint t="1801.00" observerPos="1498.35,518.17" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="486.11" seenPos="1506.13,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="1.39"/>
+            <recognitionPoint t="1802.00" observerPos="1498.35,516.80" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="487.50" seenPos="1507.50,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="2.78"/>
+            <recognitionPoint t="1803.00" observerPos="1498.35,515.43" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="488.89" seenPos="1508.88,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="4.17"/>
+            <recognitionPoint t="1804.00" observerPos="1498.35,514.06" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="490.28" seenPos="1510.25,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="5.56"/>
+            <recognitionPoint t="1805.00" observerPos="1498.35,512.70" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="491.67" seenPos="1511.63,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="6.94"/>
+            <recognitionPoint t="1806.00" observerPos="1498.35,511.33" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="493.06" seenPos="1513.00,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="8.33"/>
+            <recognitionPoint t="1807.00" observerPos="1498.35,509.96" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="494.44" seenPos="1514.38,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="9.72"/>
+            <recognitionPoint t="1808.00" observerPos="1498.35,508.59" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="495.83" seenPos="1515.76,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="11.11"/>
+            <recognitionPoint t="1809.00" observerPos="1498.35,507.23" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="497.22" seenPos="1517.13,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="12.50"/>
+            <recognitionPoint t="1810.00" observerPos="1498.35,505.86" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="498.61" seenPos="1518.51,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="13.89"/>
+            <recognitionPoint t="1811.00" observerPos="1498.35,504.49" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="500.00" seenPos="1519.88,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="15.28"/>
+            <recognitionPoint t="1812.00" observerPos="1498.35,503.13" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="501.39" seenPos="1521.26,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="16.67"/>
+            <recognitionPoint t="1813.00" observerPos="1498.35,501.76" observerSpeed="1.39" observerLaneID="left2end" observerLanePos="502.78" seenPos="1522.63,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="18.06"/>
             <recognitionPoint t="1814.00" observerPos="1504.75,498.35" observerSpeed="1.39" observerLaneID="end" observerLanePos="0.00" seenPos="1524.01,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="19.44"/>
             <recognitionPoint t="1815.00" observerPos="1506.13,498.35" observerSpeed="1.39" observerLaneID="end" observerLanePos="1.39" seenPos="1525.39,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="20.83"/>
             <recognitionPoint t="1816.00" observerPos="1507.50,498.35" observerSpeed="1.39" observerLaneID="end" observerLanePos="2.78" seenPos="1526.76,498.35" seenSpeed="1.39" seenLaneID="end" seenLanePos="22.22"/>
