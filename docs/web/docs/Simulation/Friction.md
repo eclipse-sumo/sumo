@@ -24,6 +24,10 @@ For instance, a single vehicle can be equipped as in the following minimal examp
 The friction device will work with the lanes friction attribute, which defaults to 1 and can be modified
 either directly in the network or dynamically using traci/libsumo.
 
+# Pedestrian Behavior
+Persons walk slower on lanes with reduced friction, see [pedestrian simulation](Pedestrians.md#road_friction).
+They need no device.
+
 # Vehicle Behavior
 A vehicle with a friction device will determine a perceived friction by adding random noise to friction
 coefficient of the lane and then calculate a new maximum speed for the lane by applying the following factor:

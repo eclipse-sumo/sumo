@@ -1091,11 +1091,15 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
         const MSLane* nextLane = p.myNLI.lane;
         const MSLink* link = p.myNLI.link;
         const double dist = p.distToLaneEnd();
-        const double speed(p.getStage()->getConfiguredSpeed() >= 0
-                           ? p.getStage()->getConfiguredSpeed()
-                           : ((nextLane != nullptr && (USE_NET_SPEEDS || nextLane->isNormal() || nextLane->isInternal()))
-                              ? nextLane->getVehicleMaxSpeed(p.getPerson())
-                              : p.getStage()->getMaxSpeed(p.getPerson())));
+        const double drySpeed(p.getStage()->getConfiguredSpeed() >= 0
+                              ? p.getStage()->getConfiguredSpeed()
+                              : ((nextLane != nullptr && (USE_NET_SPEEDS || nextLane->isNormal() || nextLane->isInternal()))
+                                 ? nextLane->getVehicleMaxSpeed(p.getPerson())
+                                 : p.getStage()->getMaxSpeed(p.getPerson())));
+        const double nextFriction = getFrictionFactor(nextLane != nullptr ? nextLane : lane);
+        const double speed = drySpeed * nextFriction;
+        // the link is approached with the friction of the current lane
+        const double linkLookahead = LOOKAHEAD_SAMEDIR * drySpeed * MAX2(nextFriction, getFrictionFactor(lane));
 
 
         if (nextLane != nullptr && dist <= LOOKAHEAD_ONCOMING_DIST) {
@@ -1125,11 +1129,11 @@ MSPModel_Striping::moveInDirectionOnLane(Pedestrians& pedestrians, const MSLane*
         if DEBUGCOND(p) {
             gDebugFlag1 = true; // get debug output from MSLink
             std::cout << "   link=" << (link == nullptr ? "NULL" : link->getViaLaneOrLane()->getID())
-                      << " dist=" << dist << " d2=" << dist - p.getMinGap() << " la=" << LOOKAHEAD_SAMEDIR* speed << "\n";
+                      << " dist=" << dist << " d2=" << dist - p.getMinGap() << " la=" << linkLookahead << "\n";
         }
         if (link != nullptr
                 // only check close before junction, @todo we should take deceleration into account here
-                && dist - p.getMinGap() < LOOKAHEAD_SAMEDIR * speed
+                && dist - p.getMinGap() < linkLookahead
                 // persons move before vehicles so we subtract DELTA_TO because they cannot rely on vehicles having passed the intersection in the current time step
                 && (!link->opened(currentTime - DELTA_T, speed, speed, passingLength, p.getImpatience(), speed, 0, 0, nullptr, p.ignoreRed(link), p.getPerson())
                     || p.stopForYellow(link))) {
@@ -1221,8 +1225,8 @@ MSPModel_Striping::registerCrossingApproach(const PState& ped, const MSLane* cro
     assert(ped.getLane()->isWalkingArea());
     const WalkingAreaPath* wa = getWalkingAreaPath(&ped.getLane()->getEdge(), beforeWA, crossing);
     const double speed = ped.getStage()->getMaxSpeed(ped.getPerson()) * (1 - dawdling / 2);
-    arrivalTime += TIME2STEPS(wa->length / speed);
-    SUMOTime leavingTime = arrivalTime + TIME2STEPS(crossing->getLength() / speed);
+    arrivalTime += TIME2STEPS(wa->length / (speed * getFrictionFactor(ped.getLane())));
+    SUMOTime leavingTime = arrivalTime + TIME2STEPS(crossing->getLength() / (speed * getFrictionFactor(crossing)));
     crossing->getIncomingLanes()[0].viaLink->setApproachingPerson(ped.getPerson(), arrivalTime, leavingTime);
     if DEBUGCOND(ped) {
         std::cout << SIMTIME << " register " << ped.getPerson()->getID() << " at crossing " << crossing->getID() << "\n";
@@ -1921,7 +1925,8 @@ MSPModel_Striping::PState::walk(const Obstacles& obs) {
                          ? myStage->getConfiguredSpeed()
                          : (USE_NET_SPEEDS || myLane->isNormal() || myLane->isInternal()
                             ? myLane->getVehicleMaxSpeed(myPerson)
-                            : myStage->getMaxSpeed(myPerson)));
+                            : myStage->getMaxSpeed(myPerson)))
+                        * getFrictionFactor(myLane);
     // ultimate goal is to choose the preferred stripe (chosen)
     const int current = stripe();
     const int other = otherStripe();
