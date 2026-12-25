@@ -1954,6 +1954,10 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         if (con.contPos == UNSPECIFIED_CONTPOS) {
             con.contPos = defaultContPos;
         }
+        if (isTurningDirectionAt(con.toEdge) && myLanes[con.fromLane].endOffset < 0) {
+            // the stop line is inside the junction. Waiting even further inside would block crossing traffic
+            crossingPositions.first = -1;
+        }
         if (con.contPos != UNSPECIFIED_CONTPOS) {
             // apply custom internal junction position
             if (con.contPos <= 0 || con.contPos >= shape.length()) {
@@ -4461,6 +4465,64 @@ NBEdge::setEndOffset(int lane, double offset) {
     }
     assert(lane < (int)myLanes.size());
     myLanes[lane].endOffset = offset;
+}
+
+
+void
+NBEdge::limitNegativeEndOffsets() {
+    bool limited = false;
+    for (int i = 0; i < (int)myLanes.size(); i++) {
+        const double offset = myLanes[i].endOffset;
+        if (offset >= 0) {
+            continue;
+        }
+        if (isSidewalk(myLanes[i].permissions)) {
+            // the walkingarea starts at the junction border
+            myLanes[i].endOffset = UNSPECIFIED_OFFSET;
+            limited = true;
+            continue;
+        }
+        const PositionVector& shape = myLanes[i].shape;
+        Position dir = shape[-1] - shape[-2];
+        dir.setz(0);
+        dir.norm2D();
+        double maxExtension = -offset;
+        for (const Connection& con : myConnections) {
+            // turnarounds become longer when the lane is extended
+            if (con.fromLane != i || con.toEdge == nullptr || isTurningDirectionAt(con.toEdge)) {
+                continue;
+            }
+            Position gap = con.toEdge->getLaneShape(con.toLane)[0] - shape[-1];
+            gap.setz(0);
+            double space = gap.dotProduct(dir);
+            if (con.toEdge->isBidiRail()) {
+                // the start of the target lane is extended towards this lane as well
+                space += MIN2(0., con.toEdge->getTurnDestination(true)->getEndOffset());
+            }
+            maxExtension = MIN2(maxExtension, MAX2(0., space - POSITION_EPS));
+        }
+        const Position stopLine = shape[-1] + dir * maxExtension;
+        if (!myTo->getShape().around(stopLine)) {
+            // stop at the opposite junction border
+            PositionVector border = myTo->getShape();
+            border.closePolygon();
+            maxExtension = 0;
+            for (const double dist : PositionVector(shape[-1], stopLine).intersectsAtLengths2D(border)) {
+                maxExtension = MAX2(maxExtension, dist - POSITION_EPS);
+            }
+        }
+        // values from a written network are rounded and must be accepted again
+        if (maxExtension < -offset - (maxExtension > 0 ? 0.5 * POSITION_EPS : 0.)) {
+            WRITE_WARNINGF(TL("Limiting endOffset % of lane '%' to % to keep the stop line inside junction '%' and in front of the target lanes."),
+                           toString(offset), getLaneID(i), toString(maxExtension > 0 ? -maxExtension : 0.), myTo->getID());
+            myLanes[i].endOffset = maxExtension > 0 ? -maxExtension : UNSPECIFIED_OFFSET;
+            limited = true;
+        }
+    }
+    if (limited) {
+        // the edge value must not override the limited lane values
+        myEndOffset = hasLaneSpecificEndOffset() ? UNSPECIFIED_OFFSET : myLanes.front().endOffset;
+    }
 }
 
 

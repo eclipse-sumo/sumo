@@ -604,6 +604,13 @@ NWWriter_SUMO::writeLane(OutputDevice& into, const std::string& lID,
         assert(startOffset + endOffset < shape.length());
         shape = shape.getSubpart(startOffset, shape.length() - endOffset);
     }
+    // negative offsets extend the lane into the junction
+    if (endOffset < 0) {
+        shape.extrapolate(-endOffset, false, true);
+    }
+    if (startOffset < 0) {
+        shape.extrapolate(-startOffset, true);
+    }
     into.writeAttr(SUMO_ATTR_SHAPE, shape);
     if (type != "") {
         into.writeAttr(SUMO_ATTR_TYPE, type);

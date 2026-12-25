@@ -57,7 +57,7 @@
         </xsd:attribute>
         <xsd:attribute name="length" type="positiveFloatType" use="optional"/>
         <xsd:attribute name="width" type="positiveFloatType" use="optional"/>
-        <xsd:attribute name="endOffset" type="nonNegativeFloatType" use="optional"/>
+        <xsd:attribute name="endOffset" type="floatType" use="optional"/>
         <xsd:attribute name="allow" type="xsd:string" use="optional"/>
         <xsd:attribute name="disallow" type="xsd:string" use="optional"/>
         <xsd:attribute name="distance" type="floatType"/>
@@ -92,7 +92,7 @@
         <xsd:attribute name="width" type="positiveFloatType" use="optional"/>
         <xsd:attribute name="prefer" type="xsd:string" use="optional"/>
         <xsd:attribute name="acceleration" type="boolType" use="optional"/>
-        <xsd:attribute name="endOffset" type="nonNegativeFloatType" use="optional"/>
+        <xsd:attribute name="endOffset" type="floatType" use="optional"/>
         <xsd:attribute name="shape" type="shapeType" use="optional"/>
         <xsd:attribute name="type" type="xsd:string" use="optional"/>
         <xsd:attribute name="changeRight" type="xsd:string" use="optional"/>
