@@ -477,6 +477,11 @@ Connection::readVariables(tcpip::Storage& inMsg, const std::string& objectID, in
                         StoHelp::readJunctionFoeVector(inMsg, r->value);
                         into[objectID][variableID] = r;
                         break;
+                    } else if (variableID == libsumo::VAR_APPROACHING) {
+                        auto r = std::make_shared<libsumo::TraCIApproachingDataVectorWrapped>();
+                        StoHelp::readApproachingDataVector(inMsg, r->value);
+                        into[objectID][variableID] = r;
+                        break;
                     } else if (variableID == libsumo::CMD_CHANGELANE) {
                         auto r = std::make_shared<libsumo::TraCIIntList>();
                         r->value.push_back(StoHelp::readTypedInt(inMsg));

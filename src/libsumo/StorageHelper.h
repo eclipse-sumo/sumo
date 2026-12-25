@@ -388,6 +388,19 @@ public:
         }
     }
 
+    static inline void readApproachingDataVector(tcpip::Storage& inputStorage, std::vector<libsumo::TraCIApproachingData>& result, const std::string& error = "") {
+        const int n = readTypedInt(inputStorage, error);
+        for (int i = 0; i < n; ++i) {
+            libsumo::TraCIApproachingData a;
+            a.id = readTypedString(inputStorage);
+            a.willPass = readBool(inputStorage);
+            a.dist = readTypedDouble(inputStorage);
+            a.arrivalTime = readTypedDouble(inputStorage);
+            a.leavingTime = readTypedDouble(inputStorage);
+            result.emplace_back(a);
+        }
+    }
+
     static inline void readStopVector(tcpip::Storage& inputStorage, std::vector<libsumo::TraCINextStopData>& result, const std::string& error = "") {
         const int n = readTypedInt(inputStorage, error);
         for (int i = 0; i < n; ++i) {

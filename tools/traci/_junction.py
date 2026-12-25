@@ -22,12 +22,26 @@ from .domain import Domain
 from . import constants as tc
 
 
+def _readApproaching(result):
+    result.read("!Bi")
+    approaching = []
+    for _ in range(result.readInt()):
+        vehID = result.readTypedString()
+        willPass = bool(result.read("!BB")[1])
+        distance = result.readTypedDouble()
+        arrivalTime = result.readTypedDouble()
+        leavingTime = result.readTypedDouble()
+        approaching.append((vehID, willPass, distance, arrivalTime, leavingTime))
+    return tuple(approaching)
+
+
 class JunctionDomain(Domain):
 
     def __init__(self):
         Domain.__init__(self, "junction", tc.CMD_GET_JUNCTION_VARIABLE, tc.CMD_SET_JUNCTION_VARIABLE,
                         tc.CMD_SUBSCRIBE_JUNCTION_VARIABLE, tc.RESPONSE_SUBSCRIBE_JUNCTION_VARIABLE,
-                        tc.CMD_SUBSCRIBE_JUNCTION_CONTEXT, tc.RESPONSE_SUBSCRIBE_JUNCTION_CONTEXT)
+                        tc.CMD_SUBSCRIBE_JUNCTION_CONTEXT, tc.RESPONSE_SUBSCRIBE_JUNCTION_CONTEXT,
+                        {tc.VAR_APPROACHING: _readApproaching})
 
     def getPosition(self, junctionID, includeZ=False):
         """getPosition(string, bool) -> (double, double) or (double, double, double)
@@ -56,3 +70,13 @@ class JunctionDomain(Domain):
         Returns the ids of the edges that start at this junction
         """
         return self._getUniversal(tc.OUTGOING_EDGES, junctionID)
+
+    def getApproaching(self, laneID, targetLaneID):
+        """getApproaching(string, string) -> tuple((string, bool, double, double, double))
+
+        Returns the vehicles which are registered as approaching the connection from laneID to targetLaneID
+        as tuples (vehicleID, willPass, distance, arrivalTime, leavingTime). The distance to the connection
+        is given in m, the estimated times at which the vehicle arrives at and leaves the connection are
+        simulation times in s. The distance is INVALID_DOUBLE_VALUE in the mesoscopic model.
+        """
+        return self._getUniversal(tc.VAR_APPROACHING, laneID, "s", targetLaneID)

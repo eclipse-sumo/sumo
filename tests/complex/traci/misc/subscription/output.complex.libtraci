@@ -105,6 +105,7 @@ Subscribing to inductionloop.LAST_STEP_TIME_SINCE_DETECTION.
 Subscribing to inductionloop.LAST_STEP_VEHICLE_DATA.
 Expecting failure for inductionloop.ADD subscription.
 Could not add subscription. Get Induction Loop Variable: unsupported variable 0x80 specified
+Subscribing to junction.VAR_APPROACHING.
 Subscribing to junction.ID_COUNT.
 Subscribing to junction.TRACI_ID_LIST.
 Subscribing to junction.INCOMING_EDGES.
@@ -696,7 +697,8 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
        78: <libtraci.libtraci.TraCIResult; proxy of <Swig Object of type 'libsumo::TraCIResult *' at 0x00000207991BD2C0> >,
        123: ('1si', '2si', '3si', '4si'),
        124: ('1o', '2o', '3o', '4o'),
-       126: ''}}
+       126: ''},
+ '1si_0': {63: ()}}
 {'1si_0': {0: ('1fi_0',
                '1o_0',
                '1si_0',
