@@ -16,11 +16,16 @@
 # @author  Mark Colley
 # @date    2026-12-02
 
+import os
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
-import sumolib
-import traci
+if "SUMO_HOME" in os.environ:
+    sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
+
+import sumolib  # noqa
+import traci  # noqa
 
 
 def build_network(name, options):
@@ -92,7 +97,8 @@ protected = build_network("protected", lane_foes + restriction)
 assert protected_edges(default) == []
 assert protected_edges(unaffected) == []
 assert protected_edges(protected) == [("main", 35.5)]
-fractional = build_network("fractional", lane_foes + ["--check-lane-foes.no-change-distance", "0.001", "--precision", "0"])
+fractional = build_network("fractional", lane_foes + [
+    "--check-lane-foes.no-change-distance", "0.001", "--precision", "0"])
 assert protected_edges(fractional) == [("main", 0.001)]
 subprocess.check_call([
     sumolib.checkBinary("netconvert"), "-s", protected, "-o", "cleared.net.xml",
@@ -106,5 +112,6 @@ run("sublane", protected, 15, "main_1", ["--lateral-resolution", "0.8"])
 run("between action steps", protected, 15, "main_1", action_step=0.4)
 
 short_zone = build_network("short_zone", lane_foes + ["--check-lane-foes.no-change-distance", "15"])
-run("already crossing", short_zone, 10, "main_1", ["--lateral-resolution", "0.8"], with_minor=False, expected_exit="out_0")
+run("already crossing", short_zone, 10, "main_1", ["--lateral-resolution", "0.8"],
+    with_minor=False, expected_exit="out_0")
 run("continuous", protected, 15, "main_1", ["--lanechange.duration", "1"])
