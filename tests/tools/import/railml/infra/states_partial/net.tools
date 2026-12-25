@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T11:22:56.058282+01:00 by Eclipse SUMO netconvert v1_29_0+0406-e3a72482b2d
+<!-- generated on 2026-12-16T20:52:58.950606+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -56,22 +56,22 @@
         <lane id=":te1_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="3000.00,0.00 3000.00,0.00"/>
     </edge>
 
-    <edge id="-tr1" from="te1" to="sig2" priority="-1" type="None" length="499.90" bidi="tr1.2500" distance="-3000.00">
+    <edge id="-tr1" from="te1" to="sig2" priority="-1" type="None" routingType="2" length="499.90" bidi="tr1.2500" distance="-3000.00">
         <lane id="-tr1_0" index="0" allow="rail" speed="13.89" length="499.90" shape="3000.00,0.00 2500.00,0.00"/>
     </edge>
-    <edge id="-tr1.2000" from="tr1_closed0_from" to="tb1" priority="-1" type="None" length="999.90" bidi="tr1" distance="-1000.00">
+    <edge id="-tr1.2000" from="tr1_closed0_from" to="tb1" priority="-1" type="None" routingType="2" length="999.90" bidi="tr1" distance="-1000.00">
         <lane id="-tr1.2000_0" index="0" allow="rail" speed="13.89" length="999.90" shape="1000.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-tr1.500" from="sig2" to="tr1_closed0_to" priority="-1" type="None" length="499.90" bidi="tr1.2000" distance="-2500.00">
+    <edge id="-tr1.500" from="sig2" to="tr1_closed0_to" priority="-1" type="None" routingType="2" length="499.90" bidi="tr1.2000" distance="-2500.00">
         <lane id="-tr1.500_0" index="0" allow="rail" speed="13.89" length="499.90" shape="2500.00,0.00 2000.00,0.00"/>
     </edge>
-    <edge id="tr1" from="tb1" to="tr1_closed0_from" priority="-1" type="None" length="999.90" bidi="-tr1.2000">
+    <edge id="tr1" from="tb1" to="tr1_closed0_from" priority="-1" type="None" routingType="2" length="999.90" bidi="-tr1.2000">
         <lane id="tr1_0" index="0" allow="rail" speed="13.89" length="999.90" shape="0.00,0.00 1000.00,0.00"/>
     </edge>
-    <edge id="tr1.2000" from="tr1_closed0_to" to="sig2" priority="-1" type="None" length="499.90" bidi="-tr1.500">
+    <edge id="tr1.2000" from="tr1_closed0_to" to="sig2" priority="-1" type="None" routingType="2" length="499.90" bidi="-tr1.500">
         <lane id="tr1.2000_0" index="0" allow="rail" speed="13.89" length="499.90" shape="2000.00,0.00 2500.00,0.00"/>
     </edge>
-    <edge id="tr1.2500" from="sig2" to="te1" priority="-1" type="None" length="499.90" bidi="-tr1">
+    <edge id="tr1.2500" from="sig2" to="te1" priority="-1" type="None" routingType="2" length="499.90" bidi="-tr1">
         <lane id="tr1.2500_0" index="0" allow="rail" speed="13.89" length="499.90" shape="2500.00,0.00 3000.00,0.00"/>
     </edge>
 

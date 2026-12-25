@@ -26,7 +26,7 @@ pipeline {
                 cmake --install jupedsim-build --config Release
 
                 # Cloning SUMO
-                git -c advice.detachedHead=false clone -q --filter=tree:0 --branch v1_29_0 https://github.com/eclipse-sumo/sumo.git
+                git -c advice.detachedHead=false clone -q --filter=tree:0 --branch main https://github.com/eclipse-sumo/sumo.git
                 export SUMO_HOME=\${WORKSPACE}/sumo
 
                 # Creating virtual env for Python for the whole process

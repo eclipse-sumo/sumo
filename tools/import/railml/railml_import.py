@@ -17,7 +17,8 @@
 # @date    2026-12-07
 
 """processing chain for importing a railML scenario
-due to many data fields being optional in railML, heuristical post-processing is needed for correct track assignment and train routing
+due to many data fields being optional in railML,
+heuristical post-processing is needed for correct track assignment and train routing
 
 1. import infrastructure
 2. import timetable and define trips with best-guess stop track assignment
@@ -140,7 +141,8 @@ if __name__ == "__main__":
         write_used_stops(infra_opts.stp, vehroutes2, stop_file)
     config = infra_opts.basename + ".sumocfg"
     subprocess.call([SUMO, "-C", config, "-n", prioNet,
-                     "-a", ",".join([stop_file, vehroutes2]),
+                     "-a", ",".join([stop_file, vehroutes2, infra_opts.poi]
+                                    + ([infra_opts.det] if infra_opts.detectors else [])),
                      "-b", begin,
                      "--no-step-log",
                      "--human-readable-time",

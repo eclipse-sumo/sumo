@@ -1,3 +1,5 @@
 # mainDir is only the preferred direction, both directions are imported unless requested otherwise
 default
 oneway
+custom_bidi
+invalid_routing_types

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T11:27:15.427059+01:00 by Eclipse SUMO netconvert v1_29_0+0406-e3a72482b2d
+<!-- generated on 2026-12-16T20:52:59.099954+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -52,16 +52,16 @@
         <lane id=":te4_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1000.00,200.00 1000.00,200.00"/>
     </edge>
 
-    <edge id="-tr3" from="te3" to="tb3" priority="-1" type="None" length="1000.00" bidi="tr3" distance="-1000.00">
+    <edge id="-tr3" from="te3" to="tb3" priority="-1" type="None" routingType="0" length="1000.00" bidi="tr3" distance="-1000.00">
         <lane id="-tr3_0" index="0" allow="rail" speed="13.89" length="1000.00" shape="1000.00,0.00 0.00,0.00"/>
     </edge>
-    <edge id="-tr4" from="te4" to="tb4" priority="-1" type="None" length="1000.00" bidi="tr4" distance="-1000.00">
+    <edge id="-tr4" from="te4" to="tb4" priority="-1" type="None" routingType="0" length="1000.00" bidi="tr4" distance="-1000.00">
         <lane id="-tr4_0" index="0" allow="rail" speed="13.89" length="1000.00" shape="1000.00,200.00 0.00,200.00"/>
     </edge>
-    <edge id="tr3" from="tb3" to="te3" priority="-1" type="None" length="1000.00" bidi="-tr3">
+    <edge id="tr3" from="tb3" to="te3" priority="-1" type="None" routingType="4" length="1000.00" bidi="-tr3">
         <lane id="tr3_0" index="0" allow="rail" speed="13.89" length="1000.00" shape="0.00,0.00 1000.00,0.00"/>
     </edge>
-    <edge id="tr4" from="tb4" to="te4" priority="-1" type="None" length="1000.00" bidi="-tr4">
+    <edge id="tr4" from="tb4" to="te4" priority="-1" type="None" routingType="4" length="1000.00" bidi="-tr4">
         <lane id="tr4_0" index="0" allow="rail" speed="13.89" length="1000.00" shape="0.00,200.00 1000.00,200.00"/>
     </edge>
 
