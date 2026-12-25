@@ -344,7 +344,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             cdevice.closeTag();
         }
     }
-    // write custom walkingarea shapes to the connections file
+    // write custom walkingarea shapes and params to the connections file
     for (std::map<std::string, NBNode*>::const_iterator it_node = nc.begin(); it_node != nc.end(); ++it_node) {
         for (const auto& wacs : it_node->second->getWalkingAreaCustomShapes()) {
             cdevice.openTag(SUMO_TAG_WALKINGAREA);
@@ -352,6 +352,7 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             cdevice.writeAttr(SUMO_ATTR_EDGES, joinNamedToString(wacs.edges, " "));
             NWWriter_SUMO::writeShape(cdevice, gch, wacs.shape, SUMO_ATTR_SHAPE, useGeo, geoAccuracy, wacs.shape.size() != 0);
             cdevice.writeOptionalAttr(SUMO_ATTR_WIDTH, wacs.width, wacs.width == NBEdge::UNSPECIFIED_WIDTH);
+            XMLHelpers::writeParams(cdevice, wacs);
             cdevice.closeTag();
         }
     }

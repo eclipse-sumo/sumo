@@ -2036,6 +2036,14 @@ NBNode::replaceInCrossings(NBEdge* which, NBEdge* by) {
             std::replace(edges.begin(), edges.end(), which, by);
         }
     }
+    for (auto& wacs : myWalkingAreaCustomShapes) {
+        const auto it = std::find(wacs.edges.begin(), wacs.edges.end(), which);
+        // the insertion compares ids. This must be avoided for an edge that was moved to another node and then deleted
+        if (it != wacs.edges.end() && hasWalkingAreaEdges(wacs, which)) {
+            wacs.edges.erase(it);
+            wacs.edges.insert(by);
+        }
+    }
 }
 
 
@@ -3473,6 +3481,7 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
     if (myAllEdges.size() == 0) {
         return;
     }
+    const std::vector<WalkingAreaCustomShape> customShapes = getWalkingAreaCustomShapes();
     EdgeVector allEdges = getEdgesSortedByAngleAtNodeCenter();
     const bool isTurnaround = myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
                               && myIncomingEdges.front()->getTurnDestination(true) == myOutgoingEdges.front();
@@ -3868,8 +3877,8 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
             wa.shape.push_back(rectangleShape[1] + away);
         }
         // apply custom shapes
-        if (myWalkingAreaCustomShapes.size() > 0) {
-            for (auto wacs : myWalkingAreaCustomShapes) {
+        if (customShapes.size() > 0) {
+            for (const auto& wacs : customShapes) {
                 // every edge in wasc.edges must be part of connected
                 if ((wacs.shape.size() != 0 || wacs.width != NBEdge::UNSPECIFIED_WIDTH) && includes(connected, wacs.edges)) {
                     if (wacs.shape.size() != 0) {
@@ -3903,6 +3912,7 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         myWalkingAreas.push_back(wa);
     }
     // build walkingAreas between split crossings
+    const int firstBetween = (int)myWalkingAreas.size();
     std::vector<Crossing*> validCrossings = getCrossings();
     for (std::vector<Crossing*>::iterator it = validCrossings.begin(); it != validCrossings.end(); ++it) {
         Crossing& prev = **it;
@@ -3933,8 +3943,8 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
             wa.refEdges.insert(prev.edges.begin(), prev.edges.end());
             wa.refEdges.insert(next.edges.begin(), next.edges.end());
             // apply custom shapes
-            if (myWalkingAreaCustomShapes.size() > 0) {
-                for (auto wacs : myWalkingAreaCustomShapes) {
+            if (customShapes.size() > 0) {
+                for (const auto& wacs : customShapes) {
                     // every edge in wacs.edges must be part of crossed
                     if (wacs.shape.size() != 0 && wacs.edges.size() > 1 && includes(wa.refEdges, wacs.edges)) {
                         wa.shape = wacs.shape;
@@ -3946,6 +3956,23 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
             wa.length = MAX2(POSITION_EPS, prev.shape.back().distanceTo2D(next.shape.front()));
             myWalkingAreas.push_back(wa);
             DEBUGCOUT(gDebugFlag1, "     build wa=" << wa.id << "\n")
+        }
+    }
+    // apply params
+    for (const auto& wacs : customShapes) {
+        // the edges of a split crossing identify the walkingArea in between
+        // even if the sidewalks of these edges share another walkingArea
+        int first = 0;
+        for (int i = firstBetween; i < (int)myWalkingAreas.size(); i++) {
+            if (myWalkingAreas[i].refEdges == wacs.edges) {
+                first = firstBetween;
+            }
+        }
+        for (int i = first; i < (int)myWalkingAreas.size(); i++) {
+            WalkingArea& wa = myWalkingAreas[i];
+            if ((i < firstBetween || wacs.edges.size() > 1) && includes(wa.refEdges, wacs.edges)) {
+                wa.updateParameters(wacs.getParametersMap());
+            }
         }
     }
 }
@@ -4147,13 +4174,47 @@ NBNode::edgesBetween(const NBEdge* e1, const NBEdge* e2) const {
 }
 
 
-void
+Parameterised*
 NBNode::addWalkingAreaShape(EdgeVector edges, const PositionVector& shape, double width) {
     WalkingAreaCustomShape wacs;
     wacs.edges.insert(edges.begin(), edges.end());
     wacs.shape = shape;
     wacs.width = width;
     myWalkingAreaCustomShapes.push_back(wacs);
+    return &myWalkingAreaCustomShapes.back();
+}
+
+
+void
+NBNode::removeWalkingAreaShapes(const NBEdge* edge) {
+    myWalkingAreaCustomShapes.erase(std::remove_if(myWalkingAreaCustomShapes.begin(), myWalkingAreaCustomShapes.end(),
+    [edge](const WalkingAreaCustomShape & wacs) {
+        // compare pointers because a replacement of the edge may have the same id
+        return std::find(wacs.edges.begin(), wacs.edges.end(), edge) != wacs.edges.end();
+    }), myWalkingAreaCustomShapes.end());
+}
+
+
+bool
+NBNode::hasWalkingAreaEdges(const WalkingAreaCustomShape& wacs, const NBEdge* ignored) const {
+    // compare pointers because an edge that left this node may have been deleted
+    return std::all_of(wacs.edges.begin(), wacs.edges.end(), [this, ignored](const NBEdge * e) {
+        return e == ignored || std::find(myAllEdges.begin(), myAllEdges.end(), e) != myAllEdges.end();
+    });
+}
+
+
+std::vector<NBNode::WalkingAreaCustomShape>
+NBNode::getWalkingAreaCustomShapes() const {
+    std::vector<WalkingAreaCustomShape> result;
+    for (const auto& wacs : myWalkingAreaCustomShapes) {
+        if (hasWalkingAreaEdges(wacs)) {
+            result.push_back(wacs);
+            // restore the order because the edge ids may have changed (i.e. --numerical-ids)
+            result.back().edges = std::set<const NBEdge*, ComparatorIdLess>(wacs.edges.begin(), wacs.edges.end());
+        }
+    }
+    return result;
 }
 
 
