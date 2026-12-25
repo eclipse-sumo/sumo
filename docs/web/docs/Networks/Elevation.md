@@ -44,3 +44,4 @@ Furthermore, there is an "extra" version of [sumo-gui](../sumo-gui.md) [availabl
 - [Electric vehicle model](../Models/Electric.md)
 - [PHEMLight emission model](../Models/Emissions/PHEMlight.md)
 - [carFollowModel="KraussPS"](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#car-following_models)
+- vType attribute [`maxAccelProfile`](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#car-following_model_parameters)
