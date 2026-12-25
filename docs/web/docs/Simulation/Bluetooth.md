@@ -60,7 +60,7 @@ The option **--bt-output** generates an XML output file of the following form:
         ... more contacts of the same vehicle ...
     </bt>
 
-    ... more data of of sensor vehicles ...
+    ... more data of sensor vehicles ...
 </bt-output>
 ```
 
@@ -106,5 +106,5 @@ in the following table.
 
 To simulate detection events between vehicles and a road-side-unit
 (RSU), it is convenient to place a stopped vehicle at the side of the
-road. This can be accomplished by by setting [attribute
+road. This can be accomplished by setting [attribute
 *parking="true"*](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#stops_and_waypoints).
