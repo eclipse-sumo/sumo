@@ -29,7 +29,7 @@
 #include <utils/common/SUMOTime.h>
 #include <utils/common/ToString.h>
 #include <utils/vehicle/SUMOVehicle.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include "SUMOAbstractRouter.h"
 #include "DijkstraRouter.h"
 #include "AStarRouter.h"
@@ -344,6 +344,9 @@ private:
 
     bool loopedLineTransfer(const _IntermodalEdge* prev, const _IntermodalEdge* cur, double prevTime, double time) {
         assert(prev != nullptr);
+        if (prev->getPTPattern() != cur->getPTPattern()) {
+            return true;
+        }
         if (myIntermodalNet->isLooped(cur->getLine())) {
             // check if the last two edges are served by different vehicles
             std::string intended1;

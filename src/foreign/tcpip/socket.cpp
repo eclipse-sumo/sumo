@@ -518,7 +518,10 @@ namespace tcpip
 		receiveComplete(&buffer[0], lengthLen);
 		Storage length_storage(&buffer[0], lengthLen);
 		const int totalLen = length_storage.readInt();
-		assert(totalLen > lengthLen);
+		if (totalLen <= lengthLen) {
+			// there is no empty TraCI message, so the declared length needs at least the bytes of the length descriptor
+			throw SocketException("tcpip::Socket::receiveExact: invalid message length " + std::to_string(totalLen));
+		}
 
 		// extent buffer
 		buffer.resize(totalLen);
