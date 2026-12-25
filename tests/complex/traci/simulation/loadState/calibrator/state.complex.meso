@@ -35,10 +35,11 @@
 
 <snapshot type="meso" version="v1_28_0+0141-b852030622e" count="1" time="20.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="r0" state="1" edges="SC CN"/>
+    <calibrator id="cali" begin="0" next="20000" speed="33.33" state="1 0 0 1 0 0 1 1 0 0 0 1.00 35.32"/>
     <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.06" decel="4.50"/>
     <vType id="car" sigma="0"/>
-    <vehicle id="cali.0.0" type="car" depart="18.00" departPos="random_free" departSpeed="max" route="r0" distance="0 0" speedFactor="1.0600" state="2074 18000 0 0 0 0 20603 18000 9223372036854774807 0 0 0 0 20603">
-        <device id="tripinfo_cali.0.0" state="SC_0 35.3246 -0 0 0 0 0 -1 -1000 NONE -1 0 -1"/>
+    <vehicle id="cali.0.0" type="car" depart="18.00" departPos="random_free" departSpeed="max" route="r0" distance="0.00 0" speedFactor="1.0600" state="2074 18000 0 0 0 0 20603 18000 9223372036854774807 0 0 0 0 20603">
+        <device id="tripinfo_cali.0.0" state="SC_0 35.32 -0.00 0 0 0 0 -1 -1000 NONE -1.00 0.00 -1.00 0"/>
         <rem id="meandata_calibrator_cali" time="19000" pos="35.32"/>
     </vehicle>
     <segment id="SC:0">

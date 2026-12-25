@@ -45,6 +45,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
 #include <microsim/output/MSDetectorControl.h>
+#include <microsim/trigger/MSCalibrator.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSLink.h>
@@ -162,6 +163,9 @@ MSStateHandler::saveState(const std::string& file, SUMOTime step, bool usePrefix
         dispatcher->saveState(out, MSDevice_Taxi::getNextDispatchTime());
     }
     MSRoute::dict_saveState(out);
+    for (const auto& calibrator : MSCalibrator::getInstances()) {
+        calibrator.second->saveState(out);
+    }
     MSNet::getInstance()->getVehicleControl().saveState(out);
     MSNet::getInstance()->getInsertionControl().saveState(out);
     if (OptionsCont::getOptions().getBool("save-state.transportables")) {
@@ -506,6 +510,14 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
             // the detector may belong to an output which is not loaded
             if (det != nullptr) {
                 det->loadState(attrs, myOffset);
+            }
+            break;
+        }
+        case SUMO_TAG_CALIBRATOR: {
+            const auto& calibrators = MSCalibrator::getInstances();
+            const auto calibrator = calibrators.find(attrs.getString(SUMO_ATTR_ID));
+            if (calibrator != calibrators.end()) {
+                calibrator->second->loadState(attrs, myOffset);
             }
             break;
         }

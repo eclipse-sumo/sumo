@@ -92,6 +92,22 @@ MSMeanData_Net::MSLaneMeanDataValues::reset(bool) {
     occupationSum = 0;
     minimalVehicleLength = INVALID_DOUBLE;
     resetTime = SIMSTEP;
+    myRestoredCalibrationState = false;
+}
+
+
+void
+MSMeanData_Net::MSLaneMeanDataValues::saveCalibrationState(std::ostream& out) const {
+    out << nVehDeparted << ' ' << nVehEntered << ' ' << nVehVaporized << ' '
+        << nVehTeleported << ' ' << sampleSeconds << ' ' << travelledDistance;
+}
+
+
+void
+MSMeanData_Net::MSLaneMeanDataValues::loadCalibrationState(std::istream& in) {
+    in >> nVehDeparted >> nVehEntered >> nVehVaporized >> nVehTeleported
+       >> sampleSeconds >> travelledDistance;
+    myRestoredCalibrationState = true;
 }
 
 
@@ -238,6 +254,7 @@ MSMeanData_Net::MSLaneMeanDataValues::notifyEnter(SUMOTrafficObject& veh, MSMove
             } else if (reason == MSMoveReminder::NOTIFICATION_LANE_CHANGE) {
                 ++nVehLaneChangeTo;
             } else if (reason != MSMoveReminder::NOTIFICATION_TELEPORT
+                    && !(reason == MSMoveReminder::NOTIFICATION_LOAD_STATE && myRestoredCalibrationState)
                     && (myParent == nullptr || reason != MSMoveReminder::NOTIFICATION_SEGMENT)) {
                 ++nVehEntered;
             }
