@@ -1,0 +1,1 @@
+--no-step-log --net-file=net.net.xml -r=input_routes.rou.xml --tripinfo-output=tripinfos.xml --step-length 0.2 --device.rerouting.probability 1 --device.rerouting.period 0.2 --device.rerouting.threshold.constant 10000

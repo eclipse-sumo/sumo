@@ -29,6 +29,9 @@ personTrip
 reroute_congestions
 tlsPenalty
 
+# a rejected route must not change the behavior of vehicles which are close to a junction (car-following model with internal state)
+rejected_close_to_junction
+
 # handlng stops while rerouting
 stops
 
