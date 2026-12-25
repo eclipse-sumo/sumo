@@ -387,6 +387,10 @@ NIXMLEdgesHandler::addEdge(const SUMOSAXAttributes& attrs) {
             WRITE_ERRORF(TL("Curvature for edge '%' must be finite."), myCurrentID);
         }
     }
+    // preserve the macroscopic connector function (e.g. from plain-xml output)
+    if (attrs.getOpt<SumoXMLEdgeFunc>(SUMO_ATTR_FUNCTION, myCurrentID.c_str(), ok, SumoXMLEdgeFunc::NORMAL) == SumoXMLEdgeFunc::CONNECTOR) {
+        myCurrentEdge->setAsMacroscopicConnector();
+    }
     // preserve bidi edge (only as bool, the actual edge will be recomputed)
     const std::string bidi = attrs.getOpt<std::string>(SUMO_ATTR_BIDI, myCurrentID.c_str(), ok, "");
     myCurrentEdge->setBidi(myCurrentEdge->getBidiEdge() != nullptr || myCurrentEdge->isBidi() || bidi != "");
