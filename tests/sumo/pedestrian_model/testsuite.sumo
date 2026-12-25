@@ -1,2 +1,5 @@
 nonInteracting
 striping
+
+# road friction reduces the walking speed
+friction

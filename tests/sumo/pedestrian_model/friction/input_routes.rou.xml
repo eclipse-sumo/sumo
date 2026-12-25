@@ -1,0 +1,9 @@
+<routes>
+    <vType id="ped" vClass="pedestrian" speedDev="0"/>
+    <person id="default" type="ped" depart="0" departPos="0">
+        <walk edges="AB BC" arrivalPos="-1"/>
+    </person>
+    <person id="explicitSpeed" type="ped" depart="200" departPos="0">
+        <walk edges="AB BC" arrivalPos="-1" speed="2"/>
+    </person>
+</routes>

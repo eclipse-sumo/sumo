@@ -50,6 +50,12 @@ const double MSPModel::RANDOM_POS_LAT(-std::numeric_limits<double>::max());
 // ===========================================================================
 // MSPModel method definitions
 // ===========================================================================
+double
+MSPModel::getFrictionFactor(const MSLane* lane) {
+    return MAX2(lane->getFrictionCoefficient(), NUMERICAL_EPS);
+}
+
+
 int
 MSPModel::canTraverse(int dir, const ConstMSEdgeVector& route, int& passedEdges) {
     const MSJunction* junction = nullptr;

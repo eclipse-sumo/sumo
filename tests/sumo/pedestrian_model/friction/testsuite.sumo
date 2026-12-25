@@ -1,0 +1,6 @@
+# the second edge has friction="0.5", walking on it takes twice as long
+striping
+nonInteracting
+
+# persons must wait for the green light in front of a crossing with friction="0.1"
+crossing_tls

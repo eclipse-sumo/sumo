@@ -144,7 +144,7 @@ MSPModel_NonInteracting::PState::computeDuration(const MSEdge* prev, const MSSta
     }
     // ensure that a result > 0 is returned even if the walk ends immediately
     // adding 0.5ms is done to ensure proper rounding
-    myCurrentDuration = MAX2((SUMOTime)1, TIME2STEPS(fabs(myCurrentEndPos - myCurrentBeginPos) / stage.getMaxSpeed(myCommand->getTransportable())));
+    myCurrentDuration = MAX2((SUMOTime)1, TIME2STEPS(fabs(myCurrentEndPos - myCurrentBeginPos) / getWalkingSpeed(stage)));
     //std::cout << std::setprecision(8) << SIMTIME << " curBeg=" << myCurrentBeginPos << " curEnd=" << myCurrentEndPos << " speed=" << stage.getMaxSpeed(myCommand->getTransportable()) << " dur=" << myCurrentDuration << "\n";
     // round to the next timestep to avoid systematic higher walking speed
     if ((myCurrentDuration % DELTA_T) > 0) {
@@ -200,7 +200,17 @@ MSPModel_NonInteracting::PState::getAngle(const MSStageMoving& stage, SUMOTime n
 
 double
 MSPModel_NonInteracting::PState::getSpeed(const MSStageMoving& stage) const {
-    return stage.getMaxSpeed(myCommand->getTransportable());
+    return getWalkingSpeed(stage);
+}
+
+
+double
+MSPModel_NonInteracting::PState::getWalkingSpeed(const MSStageMoving& stage) const {
+    const MSLane* lane = getSidewalk<MSEdge, MSLane>(stage.getEdge());
+    if (lane == nullptr) {
+        lane = stage.getEdge()->getLanes().front();
+    }
+    return stage.getMaxSpeed(myCommand->getTransportable()) * getFrictionFactor(lane);
 }
 
 
@@ -228,6 +238,13 @@ MSPModel_NonInteracting::CState::getPosition(const MSStageMoving& stage, SUMOTim
     const double dist = myCurrentBeginPosition.distanceTo2D(myCurrentEndPosition);    //distance between begin and end position of this tranship stage
     double pos = MIN2(STEPS2TIME(now - myLastEntryTime) * stage.getMaxSpeed(), dist);    //the container shall not go beyond its end position
     return PositionVector::positionAtOffset2D(myCurrentBeginPosition, myCurrentEndPosition, pos, 0);
+}
+
+
+double
+MSPModel_NonInteracting::CState::getSpeed(const MSStageMoving& stage) const {
+    // containers are not slowed down by road friction
+    return stage.getMaxSpeed(myCommand->getTransportable());
 }
 
 
