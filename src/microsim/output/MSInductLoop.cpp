@@ -192,8 +192,8 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
             // simultaneous entries overlap
             myPreviousRearExitTime = entryTime;
         }
-        updateNetTimeGap();
         myVehiclesOnDet[&veh] = entryTime;
+        updateNetTimeGap();
         myEnteredVehicleNumber++;
 #ifdef DEBUG_E1_NOTIFY_MOVE
         if (DEBUG_COND) {
