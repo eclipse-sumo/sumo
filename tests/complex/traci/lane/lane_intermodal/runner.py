@@ -39,4 +39,14 @@ for iLane in [":C_15_0", ":C_c0_0"]:
     except traci.TraCIException:
         pass
 
+# a plain link, a link with an internal junction and the link behind that internal junction
+for laneID, toLaneID in [("SC_3", "CN_3"), ("SC_4", "CW_4"), (":C_17_0", ":C_32_0")]:
+    try:
+        print("foes %s %s" % (laneID, toLaneID), traci.lane.getFoes(laneID, toLaneID))
+        for internal, allFoes in [(True, False), (False, True), (True, True)]:
+            print("  internal=%s allFoes=%s" % (internal, allFoes),
+                  traci.lane.getFoes(laneID, toLaneID, internal, allFoes))
+    except traci.TraCIException as e:
+        print(e)
+
 traci.close()

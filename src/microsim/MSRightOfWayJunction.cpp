@@ -107,24 +107,6 @@ MSRightOfWayJunction::postloadInit() {
                     }
                 }
             }
-            std::vector<MSLink*> foes;
-            for (int c = 0; c < maxNo; ++c) {
-                if (linkFoes.test(c)) {
-                    MSLink* foe = sortedLinks[c].second;
-                    foes.push_back(foe);
-                    MSLane* l = foe->getViaLane();
-                    if (l == nullptr) {
-                        continue;
-                    }
-                    // add foe links after an internal junction
-                    for (MSLink* const vLink : l->getLinkCont()) {
-                        if (vLink->getViaLane() != nullptr) {
-                            foes.push_back(vLink);
-                        }
-                    }
-                }
-            }
-
             if (MSGlobals::gUsingInternalLanes && myInternalLanes.size() > 0) {
                 int li = 0;
                 for (int c = 0; c < (int)sortedLinks.size(); ++c) {
@@ -181,6 +163,34 @@ MSRightOfWayJunction::postloadInit() {
             }
         }
     }
+}
+
+
+std::vector<MSLink*>
+MSRightOfWayJunction::getAllFoeLinks(const MSLink* const srcLink) const {
+    std::vector<MSLink*> foes;
+    if (srcLink->getIndex() < 0) {
+        return foes;
+    }
+    const MSLogicJunction::LinkBits& linkFoes = myLogic->getFoesFor(srcLink->getIndex());
+    for (const MSLane* const lane : myIncomingLanes) {
+        for (MSLink* const foe : lane->getLinkCont()) {
+            if (foe->getIndex() >= 0 && linkFoes.test(foe->getIndex())) {
+                foes.push_back(foe);
+                const MSLane* const via = foe->getViaLane();
+                if (via == nullptr) {
+                    continue;
+                }
+                // add foe links after an internal junction
+                for (MSLink* const vLink : via->getLinkCont()) {
+                    if (vLink->getViaLane() != nullptr) {
+                        foes.push_back(vLink);
+                    }
+                }
+            }
+        }
+    }
+    return foes;
 }
 
 

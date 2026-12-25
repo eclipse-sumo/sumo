@@ -229,10 +229,16 @@ Lane::getLastStepVehicleIDs(const std::string& laneID) {
 
 
 std::vector<std::string>
-Lane::getFoes(const std::string& laneID, const std::string& toLaneID) {
+Lane::getFoes(const std::string& laneID, const std::string& toLaneID, const bool internal, const bool allFoes) {
     tcpip::Storage content;
-    content.writeUnsignedByte(libsumo::TYPE_STRING);
-    content.writeString(toLaneID);
+    if (internal || allFoes) {
+        StoHelp::writeCompound(content, 3);
+        StoHelp::writeTypedString(content, toLaneID);
+        StoHelp::writeTypedByte(content, internal);
+        StoHelp::writeTypedByte(content, allFoes);
+    } else {
+        StoHelp::writeTypedString(content, toLaneID);
+    }
     return Dom::getStringVector(libsumo::VAR_FOES, laneID, &content);
 }
 

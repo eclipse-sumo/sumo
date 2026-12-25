@@ -103,4 +103,7 @@ for step in range(3, 6):
     print("pending 2fi_0:", traci.lane.getPendingVehicles("2fi_0"))
     traci.simulationStep()
     print(traci.lane.getSubscriptionResults(laneID))
+# this network has no internal lanes
+print("all foes", traci.lane.getFoes("1si_0", "3o_0", False, True))
+print("all internal foes", traci.lane.getFoes("1si_0", "3o_0", True, True))
 traci.close()

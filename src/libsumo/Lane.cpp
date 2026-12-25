@@ -29,6 +29,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSLink.h>
+#include <microsim/MSRightOfWayJunction.h>
 #include <microsim/MSInsertionControl.h>
 #include <utils/geom/GeomHelper.h>
 #include <libsumo/Helper.h>
@@ -286,7 +287,7 @@ Lane::getLastStepVehicleIDs(const std::string& laneID) {
 
 
 std::vector<std::string>
-Lane::getFoes(const std::string& laneID, const std::string& toLaneID) {
+Lane::getFoes(const std::string& laneID, const std::string& toLaneID, const bool internal, const bool allFoes) {
     if (toLaneID == "") {
         return getInternalFoes(laneID);
     }
@@ -295,8 +296,23 @@ Lane::getFoes(const std::string& laneID, const std::string& toLaneID) {
     if (link == nullptr) {
         throw TraCIException("No connection from lane '" + laneID + "' to lane '" + toLaneID + "'");
     }
-    for (const MSLink* foe : link->getFoeLinks()) {
-        foeIDs.push_back(foe->getLaneBefore()->getID());
+    std::vector<MSLink*> foeLinks = link->getFoeLinks();
+    if (allFoes) {
+        // the junction stores all conflicts for the link which enters it
+        const MSLink* const entry = link->getCorrespondingEntryLink();
+        const MSRightOfWayJunction* const junction = dynamic_cast<const MSRightOfWayJunction*>(entry->getJunction());
+        foeLinks = junction == nullptr ? std::vector<MSLink*>() : junction->getAllFoeLinks(entry);
+    }
+    for (const MSLink* foe : foeLinks) {
+        if (!internal) {
+            foeIDs.push_back(foe->getLaneBefore()->getID());
+        } else {
+            // the link onto a crossing has no via lane
+            const MSLane* const foeLane = foe->getViaLaneOrLane();
+            if (foeLane->isInternal() || foeLane->isCrossing()) {
+                foeIDs.push_back(foeLane->getID());
+            }
+        }
     }
     return foeIDs;
 }
@@ -520,8 +536,21 @@ Lane::handleVariable(const std::string& objID, const int variable, VariableWrapp
             return wrapper->wrapDouble(objID, variable, getAngle(objID, StoHelp::readTypedDouble(*paramData)));
         case VAR_BIDI:
             return wrapper->wrapString(objID, variable, getBidiLane(objID));
-        case VAR_FOES:
-            return wrapper->wrapStringList(objID, variable, getFoes(objID, StoHelp::readTypedString(*paramData)));
+        case VAR_FOES: {
+            // either only the target lane or a compound of the target lane and two flags
+            std::string toLaneID;
+            bool internal = false;
+            bool allFoes = false;
+            if (paramData->readUnsignedByte() == libsumo::TYPE_COMPOUND) {
+                paramData->readInt();
+                toLaneID = StoHelp::readTypedString(*paramData);
+                internal = StoHelp::readTypedByte(*paramData) != 0;
+                allFoes = StoHelp::readTypedByte(*paramData) != 0;
+            } else {
+                toLaneID = paramData->readString();
+            }
+            return wrapper->wrapStringList(objID, variable, getFoes(objID, toLaneID, internal, allFoes));
+        }
         case LANE_LINKS:
             return wrapper->wrapConnectionVector(objID, variable, getLinks(objID));
         case VAR_PARAMETER:
