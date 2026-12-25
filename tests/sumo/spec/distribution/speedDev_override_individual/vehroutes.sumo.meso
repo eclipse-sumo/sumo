@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-20T11:11:15.903487+01:00 by Eclipse SUMO sumo v1_26_0+1271-22ab7f6fcca
+<!-- generated on 2026-12-25T00:54:29.311797+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg end"/>
     </vehicle>
 
-    <vehicle id="trip0" type="v" depart="4.00" departSpeed="17.671" speedFactor="1.0383" arrival="75.00">
+    <vehicle id="trip0" type="v" depart="4.00" departSpeed="17.3943" speedFactor="1.0383" arrival="75.00">
         <route edges="beg end"/>
     </vehicle>
 
