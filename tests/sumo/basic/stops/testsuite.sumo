@@ -51,3 +51,12 @@ stop_queued2
 
 # let multiple vehicles stop with the same stop definition
 stop_queued3
+
+# stops and waypoints with lanes="ANY" are served on any lane of the edge
+lanes_any
+
+# invalid use of the stop attribute lanes
+lanes_any_invalid
+
+# lanes="ANY": estimated delay and dynamic transition of control do not depend on the lane
+lanes_any_estimate
