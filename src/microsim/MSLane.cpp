@@ -395,7 +395,7 @@ MSLane::setPartialOccupation(MSVehicle* v) {
 #ifdef HAVE_FOX
     ScopedLocker<> lock(myPartialOccupatorMutex, MSGlobals::gNumSimThreads > 1);
 #endif
-    //assert(std::find(myPartialVehicles.begin(), myPartialVehicles.end(), v) == myPartialVehicles.end());
+    assert(std::find(myPartialVehicles.begin(), myPartialVehicles.end(), v) == myPartialVehicles.end());
     myPartialVehicles.push_back(v);
     return myLength;
 }
@@ -470,10 +470,6 @@ MSLane::incorporateVehicle(MSVehicle* veh, double pos, double speed, double posL
     myEdge->markDelayed();
     if (wasInactive) {
         MSNet::getInstance()->getEdgeControl().gotActive(this);
-    }
-    if (getBidiLane() != nullptr && (!isRailway(veh->getVClass()) || (getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
-        // railways don't need to "see" each other when moving in opposite directions on the same track (efficiency)
-        getBidiLane()->setPartialOccupation(veh);
     }
 }
 
