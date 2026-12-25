@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<edges version="1.16" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <location netOffset="-397692.34,-5808546.97" convBoundary="3050.00,1800.00,3200.00,1900.00" origBoundary="13.455920,52.416195,13.575739,52.459222" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="-E0" from="J1" to="J0" priority="-1" numLanes="2" speed="13.89" shape="3100.00,1848.40 3050.00,1848.40"/>
+    <edge id="-E1" from="J2" to="J1" priority="-1" numLanes="2" speed="13.89" shape="3150.00,1848.40 3100.00,1848.40"/>
+    <edge id="-E2" from="J3" to="J2" priority="-1" numLanes="2" speed="13.89" shape="3200.00,1848.40 3150.00,1848.40"/>
+    <edge id="-E3" from="J4" to="J1" priority="-1" numLanes="1" speed="13.89"/>
+    <edge id="-E4" from="J5" to="J2" priority="-1" numLanes="1" speed="13.89"/>
+    <edge id="E0" from="J0" to="J1" priority="-1" numLanes="2" speed="13.89" shape="3050.00,1851.60 3100.00,1851.60"/>
+    <edge id="E1" from="J1" to="J2" priority="-1" numLanes="2" speed="13.89" shape="3100.00,1851.60 3150.00,1851.60"/>
+    <edge id="E2" from="J2" to="J3" priority="-1" numLanes="2" speed="13.89" shape="3150.00,1851.60 3200.00,1851.60"/>
+    <edge id="E3" from="J1" to="J4" priority="-1" numLanes="1" speed="13.89"/>
+    <edge id="E4" from="J2" to="J5" priority="-1" numLanes="1" speed="13.89"/>
+</edges>
