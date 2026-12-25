@@ -1,0 +1,13 @@
+Loading net ... done.
+Skipped until: 0.00
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachable'.
+Building Contraction Hierarchy for vClass='passenger' and time=0.00 (6 edges)
+ ...
+Created 2 shortcuts.
+Recomputed priority 9 times.
+done (0ms).
+ done.
+Edge 'E2' not connected to edge 'E2' for vehicle 'unreachable'.
+Edge 'E3' not connected to edge 'E0' for vehicle 'unreachable'.
+Edge 'E2' not connected to edge 'E5' for vehicle 'unreachable'.
+Edge 'E5' not connected to edge 'E4' for vehicle 'unreachable'.

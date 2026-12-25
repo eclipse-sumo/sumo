@@ -1,0 +1,8 @@
+<routes>
+    <!-- the second stop requires a loop and only the loop itself avoids a detour -->
+    <vehicle id="loopWithGap" depart="0">
+        <route edges="B0toB1 B1toC1 B1toA1 B1toC1 B0toB1 B1toB2"/>
+        <stop lane="B0toB1_0" endPos="15" duration="1"/>
+        <stop lane="B0toB1_0" endPos="10" duration="1"/>
+    </vehicle>
+</routes>

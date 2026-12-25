@@ -74,3 +74,6 @@ departEdge_arrivalEdge
 
 # test option repair.backtrack-stepwise
 backtrack_stepwise
+
+# a loop on the first edge is followed by an unreachable edge or the route lacks the loop
+loop_on_first_edge
