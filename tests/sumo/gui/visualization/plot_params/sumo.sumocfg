@@ -1,0 +1,10 @@
+<configuration>
+    <input>
+        <net-file value="../../../net.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+    <report>
+        <no-step-log value="true"/>
+        <duration-log.disable value="true"/>
+    </report>
+</configuration>
