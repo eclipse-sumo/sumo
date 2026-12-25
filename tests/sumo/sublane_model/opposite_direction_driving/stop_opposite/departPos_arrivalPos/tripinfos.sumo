@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T22:36:02.705928+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <stop-output value="stopinfos.xml"/>
+    </output>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="2"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="arrivalPosBehindStop" depart="0.00" departLane="a_0" departPos="0.00" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="17.00" arrivalLane="a_0" arrivalPos="100.00" arrivalPosLat="0.00" arrivalSpeed="13.89" duration="17.00" routeLength="100.00" waitingTime="0.00" waitingCount="0" stopTime="3.00" timeLoss="2.19" rerouteNo="0" devices="tripinfo_arrivalPosBehindStop" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="arrivalPosBeforeStop" depart="60.00" departLane="a_0" departPos="0.00" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="72.00" arrivalLane="-a_0" arrivalPos="40.00" arrivalPosLat="0.00" arrivalSpeed="2.60" duration="12.00" routeLength="40.00" waitingTime="0.00" waitingCount="0" stopTime="3.00" timeLoss="2.19" rerouteNo="0" devices="tripinfo_arrivalPosBeforeStop" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="departPosRandom" depart="120.00" departLane="a_0" departPos="87.20" departPosLat="0.00" departSpeed="0.00" departDelay="0.00" arrival="421.00" arrivalLane="-a_0" arrivalPos="200.00" arrivalPosLat="0.00" arrivalSpeed="0.00" duration="301.00" routeLength="112.80" waitingTime="301.00" waitingCount="1" stopTime="0.00" timeLoss="301.00" rerouteNo="0" devices="tripinfo_departPosRandom" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized="teleport"/>
+</tripinfos>

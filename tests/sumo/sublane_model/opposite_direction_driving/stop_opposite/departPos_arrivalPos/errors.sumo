@@ -1,0 +1,3 @@
+Warning: Teleporting vehicle 'departPosRandom'; waited too long (wrong lane), lane='-a_0', time=421.00.
+Warning: Vehicle 'departPosRandom' teleports beyond arrival edge 'a', time=421.00.
+Warning: Vehicle 'departPosRandom' skips stop on lane '-a_0' time=421.00.

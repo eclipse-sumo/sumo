@@ -44,3 +44,6 @@ noconflict_parking
 
 # stopping on the opposite side with oncoming traffic, forcing opposite traffic to evade. increased stopping time
 3oncoming_stopPosLat_danger3
+
+# random departPos and given arrivalPos with a stop on the opposite side
+departPos_arrivalPos
