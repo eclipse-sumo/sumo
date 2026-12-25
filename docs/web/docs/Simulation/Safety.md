@@ -29,6 +29,11 @@ of the following keywords:
 - **none**: no action is taken
 - **remove**: both vehicles are removed from the simulation
 
+With action *teleport*, a collision between vehicles on the same lane teleports and stops neither vehicle if one of them is [remote-controlled via moveToXY](../TraCI/Change_Vehicle_State.md#move_to_xy_0xb4).
+The collision is still reported (warning, collision output, TraCI collision retrieval), and the statistics count a collision but no teleport.
+If the vehicles still overlap when the remote control has expired (10s after the last *moveToXY* command), the collision is reported and counted again and handled like any other collision.
+This rule does not apply to collisions between vehicles on different lanes of an intersection (**--collision.check-junctions**).
+
 Additionally there is the possibility of stopping vehicles for a fixed
 time before the *collision action* takes place. This allows for pile-ups
 and traffic disturbance. To enable stopping, the option **--collision.stoptime** {{DT_TIME}} must be set
