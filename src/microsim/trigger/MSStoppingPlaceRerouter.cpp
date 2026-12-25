@@ -27,6 +27,8 @@
 #include <microsim/MSParkingArea.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleType.h>
+#include <microsim/devices/MSDevice_Routing.h>
+#include <microsim/devices/MSRoutingEngine.h>
 #include <microsim/trigger/MSChargingStation.h>
 #include "MSStoppingPlaceRerouter.h"
 
@@ -167,6 +169,7 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
                 bool valid = evaluateDestination(veh, brakeGap, newDestination, onTheWay, getLastStepStoppingPlaceOccupancy(onTheWay, &veh), 1, router, stoppingPlaces, newRoutes, stopApproaches, maxValues, scores, insertStopIndex, keepCurrentStop);
                 if (!valid) {
                     WRITE_WARNINGF(TL("Stopping place '%' along the way cannot be used by vehicle '%' for unknown reason"), onTheWay->getID(), veh.getID());
+                    getRouter(veh); // reset closed edges
                     return nullptr;
                 }
                 newRoute = newRoutes[onTheWay];
@@ -478,8 +481,12 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
             }
 
             // The time to reach the new stopping place
-            const double correctionLastEdge = ((alternative->getLane().getLength() - alternative->getEndLanePosition()) / alternative->getLane().getVehicleMaxSpeed(&veh));
-            const double correctionFirstEdge = veh.getPositionOnLane() / edgesToStop.front()->getVehicleMaxSpeed(&veh);
+            // (the unused parts of the first and last edge are subtracted with the speed that a rerouting device assumes there)
+            const bool hasReroutingDevice = veh.getDevice(typeid(MSDevice_Routing)) != nullptr;
+            const double speedLastEdge = hasReroutingDevice ? MSRoutingEngine::getAssumedSpeed(stoppingPlaceEdge, &veh) : alternative->getLane().getVehicleMaxSpeed(&veh);
+            const double speedFirstEdge = hasReroutingDevice ? MSRoutingEngine::getAssumedSpeed(edgesToStop.front(), &veh) : edgesToStop.front()->getVehicleMaxSpeed(&veh);
+            const double correctionLastEdge = ((alternative->getLane().getLength() - alternative->getEndLanePosition()) / speedLastEdge);
+            const double correctionFirstEdge = veh.getPositionOnLane() / speedFirstEdge;
 
             stoppingPlaceValues["timeto"] = router.recomputeCosts(edgesToStop, &veh, SIMSTEP) - correctionLastEdge - correctionFirstEdge;
             ConstMSEdgeVector newEdges = edgesToStop;
@@ -497,7 +504,7 @@ MSStoppingPlaceRerouter::evaluateDestination(SUMOVehicle& veh, double brakeGap, 
                                    veh.getID(), alternative->getID(), time2string(SIMSTEP));
                 }
                 // The time to reach this area
-                stoppingPlaceValues["timefrom"] = router.recomputeCosts(edgesFromStop, &veh, SIMSTEP) - (alternative->getEndLanePosition() / alternative->getLane().getSpeedLimit());
+                stoppingPlaceValues["timefrom"] = router.recomputeCosts(edgesFromStop, &veh, SIMSTEP) - (alternative->getEndLanePosition() / (hasReroutingDevice ? speedLastEdge : alternative->getLane().getSpeedLimit()));
                 newEdges.insert(newEdges.end(), edgesFromStop.begin() + 1, edgesFromStop.end());
                 newEdges.insert(newEdges.end(), route.begin() + nextDestinationIndex + 1, route.end());
             }
@@ -548,7 +555,9 @@ MSStoppingPlaceRerouter::useStoppingPlace(MSStoppingPlace* /* stoppingPlace */) 
 
 SUMOAbstractRouter<MSEdge, SUMOVehicle>&
 MSStoppingPlaceRerouter::getRouter(SUMOVehicle& veh, const Prohibitions& prohibited) {
-    return MSNet::getInstance()->getRouterTT(veh.getRNGIndex(), prohibited);
+    return veh.getDevice(typeid(MSDevice_Routing)) != nullptr
+           ? MSRoutingEngine::getRouterTT(veh.getRNGIndex(), veh.getVClass(), prohibited)
+           : MSNet::getInstance()->getRouterTT(veh.getRNGIndex(), prohibited);
 }
 
 

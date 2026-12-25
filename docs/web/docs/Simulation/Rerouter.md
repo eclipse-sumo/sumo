@@ -400,6 +400,8 @@ vType](../Simulation/GenericParameters.md):
 | parking.distancefrom.weight | 0             | The road distance from the parking area to the vehicle destination      | no                         |
 | parking.timefrom.weight     | 0             | The assumed travel time from the parking area to the vehicle destination | no                         |
 
+The routes to and from each candidate and their travel times are computed with the (smoothed) travel times of the [rerouting device](../Demand/Automatic_Routing.md) if the vehicle is equipped with one.
+
 When 'parking.probability.weight' is set to a positive value, a random number between 0 and attribute 'probability' is drawn for each candidate parkingArea. This value is then normalized to the range [0,1] by dividing with the maximum probability value of all parkingAreaReroute elements. The inverted normalized value is then multiplied with parking.probability.weight to enter into the candidate score.
 
 ### Further parameters to affect parking behavior

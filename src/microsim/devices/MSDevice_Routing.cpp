@@ -253,7 +253,8 @@ MSDevice_Routing::notifyLeave(SUMOTrafficObject& /* veh */, double /* lastPos */
 void
 MSDevice_Routing::notifyStopEnded() {
     if (myRerouteAfterStop) {
-        reroute(SIMSTEP);
+        // vehicles are moving and may use the routers of the threadPool (i.e. in a rerouter), so we cannot safely use its threads
+        reroute(SIMSTEP, false, false);
         myRerouteAfterStop = false;
     }
 }
@@ -326,7 +327,7 @@ MSDevice_Routing::wrappedRerouteCommandExecute(SUMOTime currentTime) {
 
 
 void
-MSDevice_Routing::reroute(const SUMOTime currentTime, const bool onInit) {
+MSDevice_Routing::reroute(const SUMOTime currentTime, const bool onInit, const bool useThreads) {
     MSRoutingEngine::initEdgeWeights(myHolder.getVClass());
     //check whether the weights did change since the last reroute
     if (myLastRouting > MSRoutingEngine::getLastAdaptation() || !myActive) {
@@ -352,7 +353,12 @@ MSDevice_Routing::reroute(const SUMOTime currentTime, const bool onInit) {
         }
     }
     myLastRouting = currentTime;
-    MSRoutingEngine::reroute(myHolder, currentTime, "device.rerouting", onInit);
+    if (useThreads) {
+        MSRoutingEngine::reroute(myHolder, currentTime, "device.rerouting", onInit);
+    } else {
+        myHolder.reroute(currentTime, "device.rerouting", MSRoutingEngine::getRouterTT(myHolder.getRNGIndex(), myHolder.getVClass()),
+                         onInit, MSRoutingEngine::withTaz());
+    }
     if (myInvalidation && myHolder.isOnRoad()) {
         MSVehicleRouter& router = MSRoutingEngine::getRouterTT(myHolder.getRNGIndex(), myHolder.getVClass());
         const ConstMSEdgeVector remaining(myHolder.getCurrentRouteEdge(), myHolder.getRoute().end());
