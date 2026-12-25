@@ -21,18 +21,18 @@ Persons:
 Statistics (avg of 25):
  RouteLength: 736.62
  Speed: 7.85
- Duration: 143.68
+ Duration: 142.96
  WaitingTime: 0.00
  TimeLoss: 7.85
  DepartDelay: 0.00
 Pedestrian Statistics (avg of 1370 walks):
  RouteLength: 53.81
- Duration: 45.74
+ Duration: 45.86
  TimeLoss: 6.89
 Ride Statistics (avg of 641 rides):
  WaitingTime: 115.53
  RouteLength: 356.37
- Duration: 44.17
+ Duration: 43.80
  Bus: 239
  Train: 402
 DijkstraRouter answered 2509 queries and explored 7.18 edges on average.

@@ -20,7 +20,7 @@ Persons:
 Statistics (avg of 2):
  RouteLength: 15052.44
  Speed: 11.18
- Duration: 2428.00
+ Duration: 2302.00
  WaitingTime: 0.00
  TimeLoss: 174.20
  DepartDelay: 0.00
@@ -28,7 +28,7 @@ Statistics (avg of 2):
 Ride Statistics (avg of 20 rides):
  WaitingTime: 993.35
  RouteLength: 920.39
- Duration: 144.50
+ Duration: 141.55
  Taxi: 20
 DijkstraRouter answered 90 queries and explored 26.96 edges on average.
 DijkstraRouter spent 0.01s answering queries (0.16ms on average).
@@ -53,7 +53,7 @@ Persons:
 Statistics (avg of 2):
  RouteLength: 15052.44
  Speed: 11.18
- Duration: 2428.00
+ Duration: 2302.00
  WaitingTime: 0.00
  TimeLoss: 174.20
  DepartDelay: 0.00
@@ -61,7 +61,7 @@ Statistics (avg of 2):
 Ride Statistics (avg of 20 rides):
  WaitingTime: 993.35
  RouteLength: 920.39
- Duration: 144.50
+ Duration: 141.55
  Taxi: 20
 DijkstraRouter answered 82 queries and explored 27.78 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.02ms on average).
