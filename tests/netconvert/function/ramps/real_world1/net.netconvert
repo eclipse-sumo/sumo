@@ -490,8 +490,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="259172363" type="priority" x="1778.08" y="688.89" incLanes="23911029_0 23911029_1" intLanes="" shape="1775.09,692.91 1780.23,689.11 1778.70,686.91 1773.36,690.44">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
+        <request index="0" response="000" foes="010"/>
+        <request index="1" response="001" foes="001"/>
+        <request index="2" response="000" foes="000"/>
     </junction>
     <junction id="273022912" type="dead_end" x="3004.35" y="618.84" incLanes="" intLanes="" shape="3004.33,614.04 3004.37,623.64"/>
     <junction id="273022924" type="dead_end" x="3011.19" y="594.04" incLanes="25228270#1_0 25228270#1_1 25228270#1_2" intLanes="" shape="3011.50,589.25 3010.88,598.83"/>
@@ -582,12 +583,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="00" foes="00"/>
     </junction>
     <junction id="30430112" type="priority" x="1840.25" y="685.65" incLanes="134605344#1_0 134605344#1_1" intLanes="" shape="1841.88,686.93 1840.97,680.71 1839.73,680.90 1839.30,680.97 1838.87,681.07 1838.35,681.19 1837.65,681.38 1839.33,687.56">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
+        <request index="0" response="000" foes="010"/>
+        <request index="1" response="001" foes="001"/>
+        <request index="2" response="000" foes="000"/>
     </junction>
     <junction id="30430113" type="priority" x="1875.91" y="757.51" incLanes="23911028_0 23911028_1" intLanes="" shape="1875.48,759.67 1880.68,755.92 1878.93,753.49 1873.74,757.23">
-        <request index="0" response="00" foes="00"/>
-        <request index="1" response="00" foes="00"/>
+        <request index="0" response="000" foes="010"/>
+        <request index="1" response="001" foes="001"/>
+        <request index="2" response="000" foes="000"/>
     </junction>
     <junction id="30430120" type="priority" x="1864.96" y="720.93" incLanes="18361879-AddedOffRampEdge_0 18361879-AddedOffRampEdge_1" intLanes="" shape="1865.73,725.68 1865.16,719.31 1864.82,719.34 1864.70,719.35 1864.59,719.38 1864.45,719.41 1864.26,719.45">
         <request index="0" response="00" foes="00"/>
@@ -692,6 +695,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="10802652-AddedOffRampEdge" to="10802650#0" fromLane="2" toLane="2" dir="s" state="M"/>
     <connection from="134605344#0" to="134605344#1" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="134605344#1" to="18361868" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="134605344#1" to="18361868" fromLane="1" toLane="0" dir="s" state="m"/>
     <connection from="134605344#1" to="134605344#2" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="134605344#2" to="30145370-AddedOnRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="149600933" to="149600934" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -719,8 +723,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="23911027" to="23911028" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="23911027" to="23911028" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="23911028" to="18361879" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="23911028" to="18361879" fromLane="1" toLane="0" dir="s" state="m"/>
     <connection from="23911028" to="30996897" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="23911029" to="18361876" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="23911029" to="18361876" fromLane="1" toLane="0" dir="s" state="m"/>
     <connection from="23911029" to="23911030" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="23911030" to="85268178" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="25087004#0" to="25087004#0-AddedOffRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>

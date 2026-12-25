@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="hw_in" from="J0" to="J1" numLanes="2" speed="27.78"/>
+    <edge id="on" from="J4" to="J1" numLanes="1" speed="22.22"/>
+    <edge id="weave" from="J1" to="J2" numLanes="3" speed="27.78" length="400"/>
+    <edge id="hw_out" from="J2" to="J3" numLanes="2" speed="27.78"/>
+    <edge id="off" from="J2" to="J5" numLanes="1" speed="22.22"/>
+</edges>

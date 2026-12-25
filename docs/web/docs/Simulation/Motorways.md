@@ -54,7 +54,7 @@ if possible but can still continue their route if that lane is occupied.
 ![Connectivity at on-off-ramp](../images/OnOffRamp.png)
 Connectivity at on-off-ramp
 
-You can create this kind of connectivity in [netedit connection mode](../Netedit/editModesNetwork.md#edit_connections) with <kbd>Ctrl</kbd> + <kbd>click</kbd>.
+[netconvert](../netconvert.md) builds this extra connection by default for combined on-off-ramps with a weaving length up to 300 m. Use **--ramps.weave-connections** to change the maximum weaving length in meters or set it to 0 to disable the extra connection. You can also edit this connectivity manually in [netedit connection mode](../Netedit/editModesNetwork.md#edit_connections) with <kbd>Ctrl</kbd> + <kbd>click</kbd>.
 
 !!! note
     A similar problem can be found in some types of multi-lane roundabouts. The same solution is applicable.

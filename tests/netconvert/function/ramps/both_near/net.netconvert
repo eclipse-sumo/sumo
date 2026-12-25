@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:56:09 by Eclipse SUMO netconvert Version v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-15T05:34:17.636458+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="input_nodes.nod.xml"/>
@@ -35,7 +35,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <xml-validation value="never"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
@@ -73,10 +73,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id="1" type="dead_end" x="0.00" y="0.00" incLanes="s4_0 s4_1 s4_2" intLanes="" shape="-0.00,9.60 -0.00,0.00"/>
     <junction id="2" type="priority" x="950.00" y="0.00" incLanes="s3_0 s3_1 s3_2 s3_3" intLanes="" shape="951.90,12.80 951.90,0.00 948.50,0.00 948.50,9.60 948.16,10.07 948.95,13.17 950.02,12.91 950.41,12.85 950.79,12.81 951.26,12.80">
-        <request index="0" response="0000" foes="0000"/>
-        <request index="1" response="0000" foes="0000"/>
-        <request index="2" response="0000" foes="0000"/>
-        <request index="3" response="0000" foes="0000"/>
+        <request index="0" response="00000" foes="00010"/>
+        <request index="1" response="00001" foes="00001"/>
+        <request index="2" response="00000" foes="00000"/>
+        <request index="3" response="00000" foes="00000"/>
+        <request index="4" response="00000" foes="00000"/>
     </junction>
     <junction id="2a" type="dead_end" x="200.00" y="200.00" incLanes="off_0" intLanes="" shape="200.79,203.10 200.00,200.00"/>
     <junction id="3" type="priority" x="1000.00" y="0.00" incLanes="s2_0 s2_1 s2_2 s2_3" intLanes="" shape="1000.00,12.80 1000.00,0.00 1000.00,12.80">
@@ -103,6 +104,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="s2" to="s3" fromLane="2" toLane="2" dir="s" state="M"/>
     <connection from="s2" to="s3" fromLane="3" toLane="3" dir="s" state="M"/>
     <connection from="s3" to="off" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="s3" to="off" fromLane="1" toLane="0" dir="R" state="m"/>
     <connection from="s3" to="s4" fromLane="1" toLane="0" dir="s" state="M"/>
     <connection from="s3" to="s4" fromLane="2" toLane="1" dir="s" state="M"/>
     <connection from="s3" to="s4" fromLane="3" toLane="2" dir="s" state="M"/>

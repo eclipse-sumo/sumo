@@ -1456,8 +1456,15 @@ NBNode::computeLanes2Lanes() {
                 std::swap(out1, out2);
                 std::swap(out1Offset, out2Offset);
             }
-            in->addLane2LaneConnections(inOffset, out1, out1Offset, out1->getNumLanes() - out1Offset, NBEdge::Lane2LaneInfoType::COMPUTED, true);
-            in->addLane2LaneConnections(out1->getNumLanes() + inOffset - out1Offset - deltaLaneSum, out2, out2Offset, out2->getNumLanes() - out2Offset, NBEdge::Lane2LaneInfoType::COMPUTED, false);
+            const int out1Lanes = out1->getNumLanes() - out1Offset;
+            in->addLane2LaneConnections(inOffset, out1, out1Offset, out1Lanes, NBEdge::Lane2LaneInfoType::COMPUTED, true);
+            const OptionsCont& oc = OptionsCont::getOptions();
+            if (deltaLaneSum == 0 && oc.exists("ramps.weave-connections")
+                    && isCombinedOnOffRamp(in, out1, out2, inOffset, out1Offset, out2Offset,
+                                           oc.getFloat("ramps.weave-connections"))) {
+                in->addLane2LaneConnection(inOffset + out1Lanes, out1, out1Offset + out1Lanes - 1, NBEdge::Lane2LaneInfoType::COMPUTED, true);
+            }
+            in->addLane2LaneConnections(out1Lanes + inOffset - deltaLaneSum, out2, out2Offset, out2->getNumLanes() - out2Offset, NBEdge::Lane2LaneInfoType::COMPUTED, false);
             if (in->getSpecialLane(SVC_BICYCLE) >= 0) {
                 recheckVClassConnections(out1);
                 recheckVClassConnections(out2);
@@ -1911,6 +1918,89 @@ NBNode::addedLanesRight(NBEdge* out, int addedLanes) const {
         return addedTurnLanes;
     } else {
         return MIN2(addedTurnLanes / 2, outLanesRight);
+    }
+}
+
+
+bool
+NBNode::isCombinedOnOffRamp(const NBEdge* in, const NBEdge* out1, const NBEdge* out2,
+                            int inOffset, int out1Offset, int out2Offset, double maxWeaveLength) const {
+    if (maxWeaveLength <= 0 || NBNode::isTrafficLight(myType)) {
+        return false;
+    }
+    const OptionsCont& oc = OptionsCont::getOptions();
+    if (oc.exists("ramps.unset") && oc.isSet("ramps.unset")) {
+        const std::vector<std::string>& noramps = oc.getStringVector("ramps.unset");
+        if (std::find(noramps.begin(), noramps.end(), in->getID()) != noramps.end()) {
+            return false;
+        }
+    }
+    const int inUsable = in->getNumLanes() - inOffset;
+    const int out1Usable = out1->getNumLanes() - out1Offset;
+    const int out2Usable = out2->getNumLanes() - out2Offset;
+    if (out1Usable < 1 || out2Usable < 1 || inUsable != out1Usable + out2Usable) {
+        return false;
+    }
+    const int reliefFromLane = inOffset + out1Usable;
+    const int reliefToLane = out1Offset + out1Usable - 1;
+    if ((in->getPermissions(reliefFromLane) & out1->getPermissions(reliefToLane) & SVC_PASSENGER) == 0
+            || (in->getPermissions(reliefFromLane - 1) & out2->getPermissions(out2Offset) & SVC_PASSENGER) == 0) {
+        return false;
+    }
+    if (in->getSpecialLane(SVC_TRAM) != -1 || out1->getSpecialLane(SVC_TRAM) != -1) {
+        return false;
+    }
+    double seen = in->getLoadedLength();
+    if (seen > maxWeaveLength) {
+        return false;
+    }
+    const NBEdge* curr = in;
+    std::set<const NBEdge*> visited;
+    visited.insert(curr);
+    while (true) {
+        const NBNode* from = curr->getFromNode();
+        if (from->getIncomingEdges().size() == 2 && from->getOutgoingEdges().size() == 1) {
+            const NBEdge* in1 = from->getIncomingEdges()[0];
+            const NBEdge* in2 = from->getIncomingEdges()[1];
+            if (in1 == curr || in2 == curr || in1->isTurningDirectionAt(curr) || in2->isTurningDirectionAt(curr)) {
+                return false;
+            }
+            int in1Offset = MAX2(0, in1->getFirstNonPedestrianNonBicycleLaneIndex(FORWARD, true));
+            int in2Offset = MAX2(0, in2->getFirstNonPedestrianNonBicycleLaneIndex(FORWARD, true));
+            const double a1 = in1->getAngleAtNode(from);
+            const double a2 = in2->getAngleAtNode(from);
+            if (GeomHelper::getCCWAngleDiff(a1, a2) > GeomHelper::getCWAngleDiff(a1, a2)) {
+                std::swap(in1, in2);
+                std::swap(in1Offset, in2Offset);
+            }
+            const int in1Usable = in1->getNumLanes() - in1Offset;
+            const int in2Usable = in2->getNumLanes() - in2Offset;
+            if (in1Usable < 1 || in2Usable < 1 || in1Usable + in2Usable != inUsable) {
+                return false;
+            }
+            if ((in1->getPermissions(in1->getNumLanes() - 1) & SVC_PASSENGER) == 0
+                    || (in2->getPermissions(in2Offset) & SVC_PASSENGER) == 0) {
+                return false;
+            }
+            return seen >= MIN_WEAVE_LENGTH && in1Usable <= out1Usable;
+        } else if (from->getIncomingEdges().size() == 1 && from->getOutgoingEdges().size() == 1) {
+            const NBEdge* prev = from->getIncomingEdges()[0];
+            if (prev == curr || visited.count(prev) > 0 || prev->isTurningDirectionAt(curr)) {
+                return false;
+            }
+            const int prevOffset = MAX2(0, prev->getFirstNonPedestrianNonBicycleLaneIndex(FORWARD, true));
+            if (prev->getNumLanes() - prevOffset != inUsable) {
+                return false;
+            }
+            seen += prev->getLoadedLength();
+            if (seen > maxWeaveLength) {
+                return false;
+            }
+            visited.insert(prev);
+            curr = prev;
+        } else {
+            return curr == in && seen >= MIN_WEAVE_LENGTH && in->getLaneStruct(reliefFromLane - 1).accelRamp;
+        }
     }
 }
 

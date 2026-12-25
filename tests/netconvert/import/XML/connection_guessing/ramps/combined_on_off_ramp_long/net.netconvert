@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16T10:09:51.970020+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,40.00" convBoundary="0.00,0.00,600.00,40.00" origBoundary="-100.00,-40.00,500.00,0.00" projParameter="!"/>
+
+    <edge id="hw_in" from="J0" to="J1" priority="-1">
+        <lane id="hw_in_0" index="0" speed="27.78" length="89.89" shape="0.00,35.20 82.50,35.20"/>
+        <lane id="hw_in_1" index="1" speed="27.78" length="89.89" shape="0.00,38.40 82.50,38.40"/>
+    </edge>
+    <edge id="hw_out" from="J2" to="J3" priority="-1">
+        <lane id="hw_out_0" index="0" speed="27.78" length="89.90" shape="517.50,35.20 600.00,35.20"/>
+        <lane id="hw_out_1" index="1" speed="27.78" length="89.90" shape="517.50,38.40 600.00,38.40"/>
+    </edge>
+    <edge id="off" from="J2" to="J5" priority="-1">
+        <lane id="off_0" index="0" speed="22.22" length="90.51" shape="517.37,31.33 599.41,-1.49"/>
+    </edge>
+    <edge id="on" from="J4" to="J1" priority="-1">
+        <lane id="on_0" index="0" speed="22.22" length="90.34" shape="0.59,-1.49 82.63,31.33"/>
+    </edge>
+    <edge id="weave" from="J1" to="J2" priority="-1" length="400.00">
+        <lane id="weave_0" index="0" speed="27.78" length="400.00" acceleration="1" shape="86.12,32.00 513.88,32.00"/>
+        <lane id="weave_1" index="1" speed="27.78" length="400.00" shape="86.12,35.20 513.88,35.20"/>
+        <lane id="weave_2" index="2" speed="27.78" length="400.00" shape="86.12,38.40 513.88,38.40"/>
+    </edge>
+
+    <junction id="J0" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,40.00 0.00,33.60"/>
+    <junction id="J1" type="priority" x="100.00" y="40.00" incLanes="on_0 hw_in_0 hw_in_1" intLanes="" shape="86.12,40.00 86.12,30.40 85.02,30.38 84.63,30.33 84.25,30.23 83.81,30.07 83.22,29.84 82.04,32.81 82.50,33.60 82.50,40.00">
+        <request index="0" response="000" foes="000"/>
+        <request index="1" response="000" foes="000"/>
+        <request index="2" response="000" foes="000"/>
+    </junction>
+    <junction id="J2" type="priority" x="500.00" y="40.00" incLanes="weave_0 weave_1 weave_2" intLanes="" shape="517.50,40.00 517.50,33.60 517.96,32.81 516.78,29.84 515.75,30.23 515.37,30.33 514.98,30.38 514.51,30.40 513.88,30.40 513.88,40.00">
+        <request index="0" response="000" foes="000"/>
+        <request index="1" response="000" foes="000"/>
+        <request index="2" response="000" foes="000"/>
+    </junction>
+    <junction id="J3" type="dead_end" x="600.00" y="40.00" incLanes="hw_out_0 hw_out_1" intLanes="" shape="600.00,33.60 600.00,40.00"/>
+    <junction id="J4" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 1.19,-2.97"/>
+    <junction id="J5" type="dead_end" x="600.00" y="0.00" incLanes="off_0" intLanes="" shape="598.81,-2.97 600.00,0.00"/>
+
+    <connection from="hw_in" to="weave" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="hw_in" to="weave" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from="on" to="weave" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="weave" to="off" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from="weave" to="hw_out" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from="weave" to="hw_out" fromLane="2" toLane="1" dir="s" state="M"/>
+
+</net>

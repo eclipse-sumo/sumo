@@ -222,6 +222,7 @@
     <ramp_guessing>
         <ramps.guess value="false" synonymes="guess-ramps" deprecated="guess-ramps" type="BOOL" help="Enable ramp-guessing"/>
         <ramps.guess-acceleration-lanes value="true" type="BOOL" help="Guess on-ramps and mark acceleration lanes if they exist but do not add new lanes"/>
+        <ramps.weave-connections value="300" type="FLOAT" help="Build extra off-ramp connections at weaving sections up to FLOAT meters long (0 disables them)"/>
         <ramps.max-ramp-speed value="-1" synonymes="ramp-guess.max-ramp-speed" deprecated="ramp-guess.max-ramp-speed" type="FLOAT" help="Treat edges with speed &gt; FLOAT as no ramps"/>
         <ramps.min-highway-speed value="21.9444" synonymes="ramp-guess.min-highway-speed" deprecated="ramp-guess.min-highway-speed" type="FLOAT" help="Treat edges with speed &lt; FLOAT as no highways"/>
         <ramps.ramp-length value="100" synonymes="ramp-guess.ramp-length" deprecated="ramp-guess.ramp-length" type="FLOAT" help="Use FLOAT as ramp-length"/>

@@ -612,6 +612,9 @@
         <!-- Guess on-ramps and mark acceleration lanes if they exist but do not add new lanes -->
         <ramps.guess-acceleration-lanes value="true" type="BOOL"/>
 
+        <!-- Build extra off-ramp connections at weaving sections up to FLOAT meters long (0 disables them) -->
+        <ramps.weave-connections value="300" type="FLOAT"/>
+
         <!-- Treat edges with speed &gt; FLOAT as no ramps -->
         <ramps.max-ramp-speed value="-1" synonymes="ramp-guess.max-ramp-speed" deprecated="ramp-guess.max-ramp-speed" type="FLOAT"/>
 
