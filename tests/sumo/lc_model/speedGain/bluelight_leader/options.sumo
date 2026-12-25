@@ -1,0 +1,2 @@
+--device.bluelight.explicit ev0,ev1
+--tripinfo-output tripinfos.xml

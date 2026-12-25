@@ -104,3 +104,9 @@ emergency_redlight
 
 # test usage of SL2015
 SL2015
+
+# do not overtake a leader with an active bluelight device through the opposite direction
+bluelight_leader
+
+# a stopped vehicle with bluelight device is passed through the opposite direction
+bluelight_stopped_leader

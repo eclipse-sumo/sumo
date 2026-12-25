@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T07:26:08.374573+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <tripinfo-output value="tripinfos.xml"/>
+        <lanechange-output value="lanechanges.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <bluelight_device>
+        <device.bluelight.explicit value="ev0,ev1"/>
+    </bluelight_device>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="ev0" depart="0.00" departLane="beg_0" departPos="100.00" departSpeed="8.00" departDelay="0.00" arrival="63.00" arrivalLane="beg_0" arrivalPos="600.00" arrivalSpeed="8.00" duration="63.00" routeLength="500.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_ev0 bluelight_ev0" vType="ev" speedFactor="1.00" vaporized="">
+        <bluelight/>
+    </tripinfo>
+    <tripinfo id="ego0" depart="0.00" departLane="beg_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="65.00" arrivalLane="beg_0" arrivalPos="600.00" arrivalSpeed="13.20" duration="65.00" routeLength="594.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="21.39" rerouteNo="0" devices="tripinfo_ego0" vType="ego" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="ev1" depart="100.00" departLane="beg_1" departPos="100.00" departSpeed="8.00" departDelay="0.00" arrival="163.00" arrivalLane="beg_1" arrivalPos="600.00" arrivalSpeed="8.00" duration="63.00" routeLength="500.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_ev1 bluelight_ev1" vType="ev" speedFactor="1.00" vaporized="">
+        <bluelight/>
+    </tripinfo>
+    <tripinfo id="ego1" depart="100.00" departLane="beg_1" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="165.00" arrivalLane="beg_1" arrivalPos="600.00" arrivalSpeed="13.20" duration="65.00" routeLength="594.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="21.39" rerouteNo="0" devices="tripinfo_ego1" vType="egoNoKeepRight" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="ego2" depart="200.00" departLane="beg_0" departPos="5.10" departSpeed="13.89" departDelay="0.00" arrival="243.00" arrivalLane="beg_0" arrivalPos="600.00" arrivalSpeed="13.89" duration="43.00" routeLength="594.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.05" rerouteNo="0" devices="tripinfo_ego2" vType="ego" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="slow" depart="200.00" departLane="beg_0" departPos="100.00" departSpeed="8.00" departDelay="0.00" arrival="263.00" arrivalLane="beg_0" arrivalPos="600.00" arrivalSpeed="8.00" duration="63.00" routeLength="500.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_slow" vType="slow" speedFactor="1.00" vaporized=""/>
+</tripinfos>

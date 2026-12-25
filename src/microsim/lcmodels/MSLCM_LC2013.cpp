@@ -1721,6 +1721,13 @@ MSLCM_LC2013::_wantsChange(
         adaptSpeedToPedestrians(&neighLane, neighLaneVSafe);
     }
 
+    if (leader.first != nullptr && leader.first->getLaneChangeModel().hasBlueLight() && !leader.first->isStopped()) {
+        // do not overtake a driving vehicle with an active bluelight device
+        neighLaneVSafe = MIN2(neighLaneVSafe, thisLaneVSafe);
+        mySpeedGainProbabilityLeft = MIN2(mySpeedGainProbabilityLeft, (long long int)0);
+        mySpeedGainProbabilityRight = MIN2(mySpeedGainProbabilityRight, (long long int)0);
+    }
+
     const double relativeGain = (neighLaneVSafe - thisLaneVSafe) / MAX2(neighLaneVSafe,
                                 RELGAIN_NORMALIZATION_MIN_SPEED);
 
