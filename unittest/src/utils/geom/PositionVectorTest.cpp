@@ -27,7 +27,7 @@
 #include <utils/geom/GeomHelper.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/MsgHandler.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 
 
 #define EXPECT_DOUBLEVEC_EQUAL(v1, v2) \

@@ -1,0 +1,6 @@
+Loading net ... done.
+Skipped until: 0.00
+Edge 'absEnd' not connected to edge 'beg2left' for vehicle 'stepwise_fail'.
+DijkstraRouter answered 3 queries and explored 1.00 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+Success.

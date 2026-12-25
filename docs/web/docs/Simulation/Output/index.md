@@ -212,7 +212,7 @@ may differ from emitted for two reason:
 simulation end
 - Waiting: number of vehicles which could not yet be inserted into the
 network due to congestion
-- Teleports: number of of times that vehicles were teleported for any
+- Teleports: number of times that vehicles were teleported for any
 of the following reasons (These reasons are given whenever a
 teleport warning is issued)
   - [Collision](../Why_Vehicles_are_teleporting.md#collisions):
