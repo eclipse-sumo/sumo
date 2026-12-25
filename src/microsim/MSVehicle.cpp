@@ -4587,6 +4587,8 @@ MSVehicle::processLaneAdvances(std::vector<MSLane*>& passedLanes, std::string& e
                 if (approachedLane != myLane && approachedLane != nullptr) {
                     leaveLane(MSMoveReminder::NOTIFICATION_JUNCTION, approachedLane);
                     myState.myPos -= myLane->getLength();
+                    // the position may have been cached with the old lane when resuming from a stop
+                    myCachedPosition = Position::INVALID;
                     assert(myState.myPos > 0);
                     enterLaneAtMove(approachedLane);
                     if (link->isEntryLink()) {

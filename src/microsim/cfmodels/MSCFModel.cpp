@@ -323,7 +323,8 @@ MSCFModel::interactionGap(const MSVehicle* const veh, double vL) const {
 
 double
 MSCFModel::maxNextSpeed(double speed, const MSVehicle* const veh) const {
-    const double slope = veh == nullptr ? 0. : veh->getSlope();
+    // only maxAccelProfile depends on the slope
+    const double slope = veh == nullptr || myMaxAccelProfile.empty() ? 0. : veh->getSlope();
     return MAX2(0., MIN2(speed + (double) ACCEL2SPEED(getCurrentAccel(speed, slope)), myType->getMaxSpeed()));
 }
 
