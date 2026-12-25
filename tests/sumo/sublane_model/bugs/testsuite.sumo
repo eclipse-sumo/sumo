@@ -126,3 +126,5 @@ ticket8361
 ticket8361_bidi
 # long vehicle remains visible behind the turnaround
 ticket8361_bidi_rear
+# the bidi lane of the entered lane is still occupied by the shadow lane (fails only with active assertions)
+ticket8361_bidi_shadow
