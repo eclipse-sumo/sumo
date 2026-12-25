@@ -1,0 +1,6 @@
+<routes>
+    <vehicle id="stopOpposite" depart="0" departSpeed="max">
+        <route edges="a"/>
+        <stop lane="a_1" endPos="80" duration="60"/>
+    </vehicle>
+</routes>

@@ -113,6 +113,8 @@ public:
 
     void prepareStep(SumoRNG* rng) override;
 
+    void updateLookAheadSpeed() override;
+
     /// @brief whether the current vehicles shall be debugged
     bool debugVehicle() const override;
 

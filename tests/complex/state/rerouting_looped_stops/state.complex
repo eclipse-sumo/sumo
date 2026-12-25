@@ -2590,7 +2590,7 @@
         <stop parkingArea="PAA0A1" until="14215.00"/>
         <device id="routing_123_0_0" state="600000 8400000"/>
     </vehicle>
-    <vehicle id="124_0_0" depart="2260.00" departPos="stop" route="!124_0_0!var#1" distance="4396.95 7" speedFactor="1.0609" reroute="1" state="262152 2260000 45 21.40 0 3458.09 10765000 1 3548000 12 9223372036854774807 9223372036854774807 9223372036854774807" pos="42.80 37.80 0.00" speed="0.00 0.00" angle="180.00" posLat="0.00" waitingTime="100000 1 12000 311000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="124_0_0" depart="2260.00" departPos="stop" route="!124_0_0!var#1" distance="4396.95 7" speedFactor="1.0609" reroute="1" state="262152 2260000 45 21.40 0 3458.09 10765000 1 3548000 12 9223372036854774807 9223372036854774807 9223372036854774807" pos="42.80 37.80 0.00" speed="0.00 0.00" angle="180.00" posLat="0.00" waitingTime="100000 1 12000 311000" lcStateBase="0.00" lcState2="0 0 0 1798 0">
         <stop parkingArea="PAB1A1" until="5860.00" started="2270.00" ended="5860.00"/>
         <stop parkingArea="PAC4D4" until="6098.00" started="6179.00" ended="6180.00"/>
         <stop parkingArea="PAD2C2" until="6240.00" started="7325.00" ended="7332.00"/>
@@ -3167,7 +3167,7 @@
         <stop parkingArea="PAD1D2" until="14256.00"/>
         <device id="routing_161_0_0" state="600000 10200000"/>
     </vehicle>
-    <vehicle id="162_0_0" depart="2932.00" departPos="stop" route="!162_0_0!var#1" distance="5013.77 5" speedFactor="0.9928" reroute="1" state="262152 2932000 51 21.40 0 1758.56 10770000 1 3436000 11 9223372036854774807 9223372036854774807 9223372036854774807" pos="64.18 59.18 0.00" speed="0.00 0.00" angle="0.00" posLat="0.00" waitingTime="100000 2 1000 2000 42000 214000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="162_0_0" depart="2932.00" departPos="stop" route="!162_0_0!var#1" distance="5013.77 5" speedFactor="0.9928" reroute="1" state="262152 2932000 51 21.40 0 1758.56 10770000 1 3436000 11 9223372036854774807 9223372036854774807 9223372036854774807" pos="64.18 59.18 0.00" speed="0.00 0.00" angle="0.00" posLat="0.00" waitingTime="100000 2 1000 2000 42000 214000" lcStateBase="0.00" lcState2="0 0 0 12709 0">
         <stop parkingArea="PAB1C1" until="6532.00" started="2943.00" ended="6532.00"/>
         <stop parkingArea="PAC3C2" until="6880.00" started="6567.00" ended="7396.00"/>
         <stop parkingArea="PAE3E4" until="7084.00" started="7493.00" ended="7494.00"/>
@@ -4032,7 +4032,7 @@
         <stop parkingArea="PAC1C0" until="14393.00"/>
         <device id="routing_229_0_0" state="600000 10200000"/>
     </vehicle>
-    <vehicle id="230_0_0" depart="4185.00" departPos="stop" route="!230_0_0!var#1" distance="3715.52 5" speedFactor="0.9948" reroute="1" state="262152 4185000 38 0.00 25000 1850.29 10775000 1 -435000 8 9223372036854774807 9223372036854774807 9223372036854774807" pos="85.60 80.60 0.00" speed="0.00 0.00" angle="180.00" posLat="0.00" waitingTime="100000 2 0 25000 46000 344000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="230_0_0" depart="4185.00" departPos="stop" route="!230_0_0!var#1" distance="3715.52 5" speedFactor="0.9948" reroute="1" state="262152 4185000 38 0.00 25000 1850.29 10775000 1 -435000 8 9223372036854774807 9223372036854774807 9223372036854774807" pos="85.60 80.60 0.00" speed="0.00 0.00" angle="180.00" posLat="0.00" waitingTime="100000 2 0 25000 46000 344000" lcStateBase="0.00" lcState2="0 0 0 43954 0">
         <stop parkingArea="PAC2D2" until="7785.00" started="4346.00" ended="7785.00"/>
         <stop parkingArea="PAB3C3" until="8241.00" started="7867.00" ended="8241.00"/>
         <stop parkingArea="PAA2B2" until="8528.00" started="8548.00" ended="8549.00"/>
@@ -4133,7 +4133,7 @@
         <stop parkingArea="PAE1E0" until="14235.00" started="10500.00"/>
         <device id="routing_238_0_0" state="600000 10200000"/>
     </vehicle>
-    <vehicle id="239_0_0" depart="4345.00" departPos="stop" route="!239_0_0!var#2" distance="2498.14 4" speedFactor="1.0954" reroute="1" state="262152 4345000 26 21.40 0 1280.05 10748000 1 3180000 7 9223372036854774807 9223372036854774807 9223372036854774807" pos="44.80 39.80 0.00" speed="0.00 0.00" angle="0.00" posLat="0.00" waitingTime="100000 1 21000 321000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="239_0_0" depart="4345.00" departPos="stop" route="!239_0_0!var#2" distance="2498.14 4" speedFactor="1.0954" reroute="1" state="262152 4345000 26 21.40 0 1280.05 10748000 1 3180000 7 9223372036854774807 9223372036854774807 9223372036854774807" pos="44.80 39.80 0.00" speed="0.00 0.00" angle="0.00" posLat="0.00" waitingTime="100000 1 21000 321000" lcStateBase="0.00" lcState2="0 0 0 708 0">
         <stop parkingArea="PAC0B0" until="7945.00" started="4352.00" ended="7945.00"/>
         <stop parkingArea="PAC3B3" until="8364.00" started="8096.00" ended="8437.00"/>
         <stop parkingArea="PAD2C2" until="8470.00" started="8667.00" ended="8677.00"/>

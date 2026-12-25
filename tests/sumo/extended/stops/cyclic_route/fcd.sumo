@@ -181,7 +181,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="veh0" speed="0.00" pos="4.00" lane="1si_0"/>
     </timestep>
     <timestep time="48.00">
-        <vehicle id="veh0" speed="2.60" pos="6.60" lane="1si_1"/>
+        <vehicle id="veh0" speed="2.60" pos="6.60" lane="1si_0"/>
     </timestep>
     <timestep time="49.00">
         <vehicle id="veh0" speed="5.20" pos="11.80" lane="1si_1"/>

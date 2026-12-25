@@ -261,6 +261,9 @@ public:
     /// @brief rng belongs to the lane that moves the vehicle (not the lane it just entered)
     virtual void prepareStep(SumoRNG* rng);
 
+    /// @brief updates the speed that determines the strategic look-ahead distance from the current speed
+    virtual void updateLookAheadSpeed() {}
+
     /** @brief Called to examine whether the vehicle wants to change
      * using the given laneOffset.
      * This method gets the information about the surrounding vehicles
