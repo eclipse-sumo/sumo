@@ -1,2 +1,4 @@
 #Error while connecting: tcpip::Socket::connect() @ connect: Connection refused
+Warning: Keeping remote-controlled collision participants: vehicle 'veh0', vehicle 'veh1', lane='e_m0_0', gap=-2.32, time=5.00, stage=move.
 Warning: Vehicle 'veh0' performs emergency braking on lane 'e_m0_0' with decel=9.00, wished=4.50, severity=1.00, time=6.00.
+Warning: Keeping remote-controlled collision participants: vehicle 'veh1', vehicle 'veh0', lane='e_m0_0', gap=-2.85, time=10.00, stage=remoteControl.
