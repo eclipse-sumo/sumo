@@ -1423,6 +1423,8 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "entryPos",          SUMO_ATTR_ENTRYPOS },
     { "routeLength",       SUMO_ATTR_ROUTELENGTH },
     { "headway",           SUMO_ATTR_HEADWAY },
+    { "lastRearExit",      SUMO_ATTR_LAST_REAR_EXIT },
+    { "netTimeGap",        SUMO_ATTR_NET_TIME_GAP },
     { "cchEffort",         SUMO_ATTR_CCH_EFFORT },
     { "cchPending",        SUMO_ATTR_CCH_PENDING },
     { "arcs",              SUMO_ATTR_ARCS },

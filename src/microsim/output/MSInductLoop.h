@@ -231,6 +231,9 @@ public:
      */
     double getTimeSinceLastDetection() const;
 
+    /// @brief Gap from the previous rear exit to the latest front entry, or -1 if unavailable
+    double getLastNetTimeGap() const;
+
     /// @brief Return the most recent detection gap without updating live vehicle positions from the GUI.
     double getDisplayTimeSinceLastDetection() const;
 
@@ -367,6 +370,12 @@ protected:
     /// @brief helper function for mapping person movement
     void notifyMovePerson(MSTransportable* p, int dir, double pos);
 
+    /// @brief records the exit of a vehicle for the net time gap (leaveTime is INVALID_DOUBLE if the rear exit was not measured)
+    void recordRearExit(const double entryTime, const double leaveTime);
+
+    /// @brief computes the net time gap before the last front entry from all vehicles that entered earlier
+    void updateNetTimeGap();
+
     /// @brief helper function for managing meso timings
     typedef std::priority_queue<SUMOTime, std::vector<SUMOTime>, std::greater<SUMOTime>> TimeQueue;
     static void discardOldTimes(TimeQueue& tq, SUMOTime now);
@@ -387,6 +396,18 @@ protected:
 
     /// @brief Leave-time of the last vehicle detected [s]
     double myLastLeaveTime;
+
+    /// @brief Time of the last full rear exit [s] or INVALID_DOUBLE if it was not measured
+    double myLastRearExitTime = INVALID_DOUBLE;
+
+    /// @brief Time of the last measured front entry [s] or INVALID_DOUBLE if it was not measured
+    double myLastFrontEntryTime = INVALID_DOUBLE;
+
+    /// @brief Time of the last full rear exit among vehicles that entered before myLastFrontEntryTime [s]
+    double myPreviousRearExitTime = INVALID_DOUBLE;
+
+    /// @brief The most recently measured gap in seconds
+    double myLastNetTimeGap = -1;
 
     /// @brief extrapolated leave times for meso vehicle
     mutable TimeQueue myNextMesoLeaveTimes;

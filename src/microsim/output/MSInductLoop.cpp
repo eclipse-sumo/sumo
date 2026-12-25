@@ -26,6 +26,7 @@
 #include <config.h>
 
 #include "MSInductLoop.h"
+#include <algorithm>
 #include <cassert>
 #include <numeric>
 #include <utility>
@@ -152,6 +153,9 @@ MSInductLoop::notifyEnter(SUMOTrafficObject& veh, Notification reason, const MSL
 #endif
             myVehiclesOnDet[&veh] = SIMTIME;
             myEnteredVehicleNumber++;
+            // A vehicle inserted on the detector has no measured front entry.
+            myLastRearExitTime = INVALID_DOUBLE;
+            myLastFrontEntryTime = INVALID_DOUBLE;
         }
     }
     return true;
@@ -180,7 +184,16 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
     if (newPos >= myPosition && oldPos < myPosition) {
         // entered the detector by move
         const double timeBeforeEnter = MSCFModel::passingTime(oldPos, myPosition, newPos, oldSpeed, newSpeed);
-        myVehiclesOnDet[&veh] = SIMTIME + timeBeforeEnter;
+        const double entryTime = SIMTIME + timeBeforeEnter;
+        if (myLastFrontEntryTime == INVALID_DOUBLE || entryTime > myLastFrontEntryTime) {
+            myLastFrontEntryTime = entryTime;
+            myPreviousRearExitTime = myLastRearExitTime;
+        } else if (entryTime == myLastFrontEntryTime) {
+            // simultaneous entries overlap
+            myPreviousRearExitTime = entryTime;
+        }
+        myVehiclesOnDet[&veh] = entryTime;
+        updateNetTimeGap();
         myEnteredVehicleNumber++;
 #ifdef DEBUG_E1_NOTIFY_MOVE
         if (DEBUG_COND) {
@@ -203,6 +216,7 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
                 assert(entryTime <= leaveTime);
                 myVehicleDataCont.push_back(VehicleData(veh, entryTime, leaveTime, false, myEndPosition - myPosition));
                 myLastLeaveTime = leaveTime;
+                recordRearExit(entryTime, leaveTime);
 #ifdef DEBUG_E1_NOTIFY_MOVE
                 if (DEBUG_COND) {
                     std::cout << SIMTIME << " det=" << getID() << " leftVeh=" << veh.getID() << " oldBackPos=" << oldBackPos << " newBackPos=" << newBackPos << "\n";
@@ -218,7 +232,12 @@ MSInductLoop::notifyMove(SUMOTrafficObject& veh, double oldPos,
         } else {
             // vehicle is already beyond the detector...
             // This can happen even if it is still registered in myVehiclesOnDet, e.g., after teleport.
-            myVehiclesOnDet.erase(&veh);
+            const std::map<SUMOTrafficObject*, double>::iterator it = myVehiclesOnDet.find(&veh);
+            if (it != myVehiclesOnDet.end()) {
+                const double entryTime = it->second;
+                myVehiclesOnDet.erase(it);
+                recordRearExit(entryTime, INVALID_DOUBLE);
+            }
 #ifdef DEBUG_E1_NOTIFY_MOVE
             if (DEBUG_COND) {
                 std::cout << SIMTIME << " det=" << getID() << " leftVeh=" << veh.getID() << " oldBackPos=" << oldBackPos << " newBackPos=" << newBackPos << " (unusual)\n";
@@ -298,6 +317,7 @@ MSInductLoop::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder
             myVehiclesOnDet.erase(it);
             myVehicleDataCont.push_back(VehicleData(veh, entryTime, leaveTime, true));
             myLastLeaveTime = leaveTime;
+            recordRearExit(entryTime, INVALID_DOUBLE);
         }
         return false;
     }
@@ -372,6 +392,53 @@ MSInductLoop::getTimeSinceLastDetection() const {
 }
 
 
+void
+MSInductLoop::recordRearExit(const double entryTime, const double leaveTime) {
+    const bool beforeLastEntry = myLastFrontEntryTime != INVALID_DOUBLE && entryTime < myLastFrontEntryTime;
+    if (leaveTime == INVALID_DOUBLE) {
+        myLastRearExitTime = INVALID_DOUBLE;
+        if (beforeLastEntry) {
+            // keep the current gap because the exit that determines it is unknown
+            myLastFrontEntryTime = INVALID_DOUBLE;
+        }
+        return;
+    }
+    if (myLastRearExitTime == INVALID_DOUBLE || leaveTime > myLastRearExitTime) {
+        myLastRearExitTime = leaveTime;
+    }
+    if (beforeLastEntry) {
+        if (myPreviousRearExitTime == INVALID_DOUBLE || leaveTime > myPreviousRearExitTime) {
+            myPreviousRearExitTime = leaveTime;
+        }
+        updateNetTimeGap();
+    }
+}
+
+
+void
+MSInductLoop::updateNetTimeGap() {
+    // Vehicles on different lanes may move in any order within a step, so a leader may be processed after its follower.
+    const bool covered = std::any_of(myVehiclesOnDet.begin(), myVehiclesOnDet.end(),
+    [this](const std::pair<SUMOTrafficObject* const, double>& item) {
+        return item.second < myLastFrontEntryTime;
+    });
+    if (covered) {
+        myLastNetTimeGap = 0;
+    } else if (myPreviousRearExitTime != INVALID_DOUBLE) {
+        myLastNetTimeGap = MAX2(0., myLastFrontEntryTime - myPreviousRearExitTime);
+    }
+}
+
+
+double
+MSInductLoop::getLastNetTimeGap() const {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, myNeedLock);
+#endif
+    return myLastNetTimeGap;
+}
+
+
 double
 MSInductLoop::getDisplayTimeSinceLastDetection() const {
     if (mySegment != nullptr && MSGlobals::gMesoInterpolatePos) {
@@ -405,6 +472,13 @@ MSInductLoop::saveState(OutputDevice& out) const {
         out.writeAttr(SUMO_ATTR_LAST, getTimes(myLastMesoLeaveTimes, SIMSTEP));
         // used for the next detection when a vehicle leaves the segment
         out.writeAttr(SUMO_ATTR_HEADWAY, toString<SUMOTime>(mySegment->getLastHeadway()));
+    } else {
+        if (myLastRearExitTime != INVALID_DOUBLE && myVehiclesOnDet.empty()) {
+            out.writeAttr(SUMO_ATTR_LAST_REAR_EXIT, myLastRearExitTime);
+        }
+        if (myLastNetTimeGap >= 0) {
+            out.writeAttr(SUMO_ATTR_NET_TIME_GAP, myLastNetTimeGap);
+        }
     }
     out.closeTag();
 }
@@ -414,6 +488,13 @@ void
 MSInductLoop::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bool ok = true;
     myLastLeaveTime = attrs.get<double>(SUMO_ATTR_TIME, getID().c_str(), ok) - STEPS2TIME(offset);
+    if (attrs.hasAttribute(SUMO_ATTR_LAST_REAR_EXIT)) {
+        myLastRearExitTime = attrs.get<double>(SUMO_ATTR_LAST_REAR_EXIT, getID().c_str(), ok) - STEPS2TIME(offset);
+    } else {
+        myLastRearExitTime = INVALID_DOUBLE;
+    }
+    myLastFrontEntryTime = INVALID_DOUBLE;
+    myLastNetTimeGap = attrs.getOpt<double>(SUMO_ATTR_NET_TIME_GAP, getID().c_str(), ok, -1);
     if (mySegment != nullptr) {
         for (const std::string& t : StringTokenizer(attrs.getString(SUMO_ATTR_NEXT)).getVector()) {
             myNextMesoLeaveTimes.push(StringUtils::toLong(t) - offset);
@@ -769,6 +850,9 @@ MSInductLoop::VehicleData::VehicleData(const SUMOTrafficObject& v, double entryT
 void
 MSInductLoop::clearState(SUMOTime time) {
     myLastLeaveTime = STEPS2TIME(time);
+    myLastRearExitTime = INVALID_DOUBLE;
+    myLastFrontEntryTime = INVALID_DOUBLE;
+    myLastNetTimeGap = -1;
     myEnteredVehicleNumber = 0;
     myLastVehicleDataCont.clear();
     myVehicleDataCont.clear();
