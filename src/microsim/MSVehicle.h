@@ -659,6 +659,8 @@ public:
      */
     ConstMSEdgeVector::const_iterator getRerouteOrigin() const;
 
+    ConstMSEdgeVector getSafeRerouteOrigins() const override;
+
 
     /** @brief Returns the SUMOTime waited (speed was lesser than 0.1m/s)
      *
@@ -2223,6 +2225,9 @@ protected:
 
     /// @brief reset rail signal approach information
     void resetApproachOnReroute();
+
+    /// @brief check whether switching from origLink to candLink on myLane is safe within braking distance
+    bool isSafeRerouteLink(const MSLink* origLink, const MSLink* candLink, double remDist) const;
 
 private:
     /// @brief The per vehicle variables of the car following model

@@ -146,6 +146,9 @@ alightingPersons
 # check handling of stops (#14789)
 changeTarget
 
+# check safe outgoing edge selection when changing target close to a junction (#12773)
+changeTarget_close_to_junction
+
 # retrieve vehicle information after arrival
 keepAfterArrival
 

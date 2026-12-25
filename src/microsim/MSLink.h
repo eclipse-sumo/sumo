@@ -284,10 +284,10 @@ public:
     }
 
     /// @brief get walkingarea as foes
-    const MSLane* getWalkingAreaFoe() {
+    const MSLane* getWalkingAreaFoe() const {
         return myWalkingAreaFoe;
     }
-    const MSLane* getWalkingAreaFoeExit() {
+    const MSLane* getWalkingAreaFoeExit() const {
         return myWalkingAreaFoeExit;
     }
 

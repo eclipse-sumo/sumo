@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-20T12:17:36.318759+01:00 by Eclipse SUMO sumo v1_28_0+0690-13c0e984c23
+<!-- generated on 2026-12-25T10:26:26.949369+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -33,7 +33,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_28_0+0690-13c0e984c23" time="100.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="micro" version="v1.29.0-0000000000" time="100.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <route id="!0" state="0" edges="D0E0 E0E1 E1D1 D1C1 C1B1 B1A1 A1A0"/>
     <route id="!10" state="0" edges="D4C4 C4C3 C3C2 C2C1 C1D1 D1E1"/>
     <route id="!100" state="0" edges="E3E4 E4D4 D4D3 D3D2 D2E2 E2E3"/>
@@ -147,7 +147,7 @@
     <route id="!24!var#1" state="0" edges="D0D1 D1D2 D2C2 C2C3 C3B3 B3B4 B4B3"/>
     <route id="!26!var#1" state="0" edges="B2B1 B1C1 C1D1 D1D2 D2E2 E2E3"/>
     <route id="!27!var#2" state="0" edges="D0E0 E0E1 E1E2 E2D2 D2D3 D3D4 D4C4 C4D4"/>
-    <route id="!28!var#2" state="0" edges="B0A0 A0A1 A1B1 B1B2 B2C2 C2D2 D2D3"/>
+    <route id="!28!var#2" state="0" edges="B0A0 A0A1 A1A2 A2A3 A3B3 B3B2 B2C2 C2D2 D2D3"/>
     <route id="!29!var#2" state="0" edges="B0A0 A0A1 A1A2 A2A3 A3A4 A4B4 B4C4"/>
     <route id="!3" state="0" edges="E1E2 E2D2 D2C2 C2B2 B2A2 A2A3"/>
     <route id="!30!var#1" state="0" edges="E4E3 E3D3 D3D2 D2D1 D1D0 D0E0"/>
@@ -163,14 +163,14 @@
     <route id="!44!var#1" state="0" edges="A2B2 B2B1 B1A1 A1A2"/>
     <route id="!45!var#2" state="0" edges="A3A2 A2B2 B2C2 C2D2 D2D1 D1D0 D0D1"/>
     <route id="!46!var#1" state="0" edges="D3E3 E3E2 E2E1 E1D1 D1D0 D0C0 C0D0"/>
-    <route id="!47!var#2" state="0" edges="A2A1 A1A2 A2B2 B2B3 B3B4 B4C4"/>
+    <route id="!47!var#2" state="0" edges="A2A1 A1A2 A2A3 A3A4 A4B4 B4C4"/>
     <route id="!48" state="0" edges="E4E3 E3D3 D3C3 C3B3"/>
     <route id="!49!var#2" state="0" edges="E3E4 E4D4 D4D3 D3D2 D2D1 D1D0 D0E0 E0E1"/>
     <route id="!5!var#1" state="0" edges="B1B0 B0B1 B1C1 C1C2 C2C3"/>
     <route id="!50!var#1" state="0" edges="A0A1 A1B1 B1B2 B2C2 C2D2 D2D1"/>
     <route id="!51!var#1" state="0" edges="D1D2 D2D3 D3C3 C3B3"/>
     <route id="!52!var#2" state="0" edges="B2B1 B1B0 B0C0 C0D0 D0E0"/>
-    <route id="!53!var#2" state="0" edges="A3A2 A2B2 B2B1 B1C1 C1B1"/>
+    <route id="!53!var#2" state="0" edges="A3A2 A2A1 A1B1 B1C1 C1B1"/>
     <route id="!54!var#2" state="0" edges="C1C2 C2D2 D2D3 D3E3 E3E2"/>
     <route id="!55!var#1" state="0" edges="E1E0 E0D0 D0D1 D1D2 D2C2 C2B2 B2B1"/>
     <route id="!56!var#2" state="0" edges="C2C3 C3C2 C2B2 B2B1 B1B0 B0B1"/>
@@ -191,14 +191,14 @@
     <route id="!71" state="0" edges="B2B1 B1C1 C1D1 D1E1 E1D1"/>
     <route id="!72!var#2" state="0" edges="C0D0 D0C0 C0B0 B0B1 B1A1"/>
     <route id="!73" state="0" edges="C3C2 C2D2 D2D3"/>
-    <route id="!74!var#1" state="0" edges="B1A1 A1A2 A2A3 A3B3 B3A3"/>
+    <route id="!74!var#2" state="0" edges="B1A1 A1A2 A2A3 A3B3 B3A3"/>
     <route id="!75!var#1" state="0" edges="E4E3 E3E2 E2E1 E1D1 D1D0 D0E0"/>
     <route id="!76" state="0" edges="C1C0 C0C1 C1C2 C2D2"/>
     <route id="!77" state="0" edges="A3A4 A4B4 B4B3 B3B2 B2B1 B1B0"/>
     <route id="!78" state="0" edges="B3C3 C3C4 C4C3"/>
     <route id="!79" state="0" edges="B1B2 B2B1 B1B0"/>
     <route id="!8!var#1" state="0" edges="B1B0 B0B1 B1B2 B2B3 B3B4 B4C4 C4C3"/>
-    <route id="!80!var#2" state="0" edges="A2A1 A1A0 A0B0 B0C0 C0D0 D0D1"/>
+    <route id="!80!var#1" state="0" edges="A2A1 A1B1 B1C1 C1D1 D1D0 D0D1"/>
     <route id="!81" state="0" edges="B1B2 B2C2 C2D2 D2E2 E2D2"/>
     <route id="!82!var#2" state="0" edges="E0E1 E1D1 D1C1 C1B1 B1A1 A1A2 A2A1"/>
     <route id="!83" state="0" edges="B1C1 C1D1 D1D0"/>
@@ -219,17 +219,17 @@
     <route id="!97" state="0" edges="C1C0 C0D0 D0E0 E0E1"/>
     <route id="!98!var#1" state="0" edges="C3C4 C4B4 B4B3 B3B2 B2B1 B1A1 A1B1"/>
     <route id="!99" state="0" edges="E4E3 E3D3 D3D4 D4E4"/>
-    <delay number="81" begin="200" end="15" depart="159.00" time="777.00" speedFactor="1.18" decel="4.50"/>
+    <delay number="81" begin="200" end="15" depart="160.00" time="776.00" speedFactor="1.18" decel="4.50"/>
     <vType id="DEFAULT_VEHTYPE"/>
-    <vehicle id="0" depart="0.00" route="!0" distance="1000.00 0" speedFactor="1.0600" state="0 0 5 5.10 0 18.32 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="193.00 188.00 8.79" speed="8.79 12.08" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="0" depart="0.00" route="!0" distance="1000.00 0" speedFactor="1.0600" state="0 0 5 5.10 0 17.98 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="198.00 193.00 6.14" speed="6.14 10.64" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_0" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_0" state="10000 90000"/>
     </vehicle>
-    <vehicle id="3" depart="3.00" route="!3" distance="1000.00 0" speedFactor="1.0827" state="0 3000 5 5.10 0 19.20 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="160.12 155.12 13.34" speed="13.34 13.75" angle="0.00" posLat="0.00" waitingTime="100000 1 14000 15000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="3" depart="3.00" route="!3" distance="1000.00 0" speedFactor="1.0827" state="0 3000 5 5.10 0 19.22 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="159.73 154.73 13.71" speed="13.71 14.30" angle="0.00" posLat="0.00" waitingTime="100000 1 14000 15000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_3" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_3" state="10000 93000"/>
     </vehicle>
-    <vehicle id="4" depart="4.00" route="!4!var#1" distance="1000.00 1" speedFactor="1.0303" state="0 4000 5 5.10 0 13.03 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="178.12 173.12 13.42" speed="13.42 13.29" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="4" depart="4.00" route="!4!var#1" distance="1000.00 1" speedFactor="1.0303" state="0 4000 5 5.10 0 12.85 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="180.77 175.77 13.42" speed="13.42 13.29" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_4" state="0 0.00 0.00 5.10 -1.00 1 D0C0 34000 !4 device.rerouting 1 1 1"/>
         <device id="routing_4" state="10000 94000"/>
     </vehicle>
@@ -277,11 +277,11 @@
         <device id="vehroute_19" state="0 0.00 0.00 5.10 -1.00 5 !NULL 19000 !19 device.rerouting -1 0 1 E0E1 29000 !19!var#1 device.rerouting 0 0 1 E1D1 39000 !19!var#2 device.rerouting 1 1 1 D2D3 69000 !19!var#1 device.rerouting 3 3 1 D2D3 79000 !19!var#2 device.rerouting 3 3 1"/>
         <device id="routing_19" state="10000 99000"/>
     </vehicle>
-    <vehicle id="20" depart="20.00" route="!20" distance="800.00 0" speedFactor="1.0181" state="0 20000 4 5.10 0 16.49 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="89.13 84.13 13.09" speed="13.09 13.46" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="20" depart="20.00" route="!20" distance="800.00 0" speedFactor="1.0181" state="0 20000 4 5.10 0 21.32 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="20.80 15.80 8.60" speed="8.60 6.31" angle="0.00" posLat="0.00" waitingTime="100000 1 5000 6000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_20" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_20" state="10000 90000"/>
     </vehicle>
-    <vehicle id="22" depart="22.00" route="!22" distance="600.00 0" speedFactor="0.9750" state="0 22000 3 5.10 5000 18.87 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="192.40 187.40 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 5000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="22" depart="22.00" route="!22" distance="600.00 0" speedFactor="0.9750" state="0 22000 3 5.10 3000 18.87 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="192.40 187.40 0.01" speed="0.01 0.02" angle="90.00" posLat="0.00" waitingTime="100000 1 0 3000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_22" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_22" state="10000 92000"/>
     </vehicle>
@@ -293,15 +293,15 @@
         <device id="vehroute_26" state="0 0.00 0.00 5.10 -1.00 3 !NULL 26000 !26 device.rerouting -1 0 1 B1C1 66000 !26!var#1 device.rerouting 1 1 1 C1D1 86000 !26!var#2 device.rerouting 2 2 1"/>
         <device id="routing_26" state="10000 96000"/>
     </vehicle>
-    <vehicle id="27" depart="27.00" route="!27!var#2" distance="600.00 4" speedFactor="0.9488" state="0 27000 3 5.10 0 11.74 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="199.30 194.30 4.20" speed="4.20 8.56" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="27" depart="27.00" route="!27!var#2" distance="600.00 4" speedFactor="0.9488" state="0 27000 3 5.10 0 11.99 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="195.99 190.99 6.93" speed="6.93 11.43" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_27" state="0 0.00 0.00 5.10 -1.00 4 D0E0 37000 !27 device.rerouting 0 0 1 E0E1 47000 !27!var#1 device.rerouting 1 1 1 E1E2 67000 !27!var#2 device.rerouting 2 2 1 E2D2 87000 !27!var#1 device.rerouting 3 3 1"/>
         <device id="routing_27" state="10000 97000"/>
     </vehicle>
-    <vehicle id="28" depart="28.00" route="!28!var#2" distance="800.00 2" speedFactor="1.1318" state="0 30000 4 5.10 0 9.02 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="148.02 143.02 15.69" speed="15.69 15.50" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_28" state="0 0.00 0.00 5.10 -1.00 2 B0A0 40000 !28 device.rerouting 0 0 1 A0A1 50000 !28!var#1 device.rerouting 1 1 1"/>
+    <vehicle id="28" depart="28.00" route="!28!var#2" distance="800.00 6" speedFactor="1.1318" state="0 30000 4 5.10 0 9.69 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="137.46 132.46 11.57" speed="11.57 10.78" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_28" state="0 0.00 0.00 5.10 -1.00 6 B0A0 40000 !28 device.rerouting 0 0 1 A0A1 50000 !28!var#1 device.rerouting 1 1 1 A0A1 60000 !28!var#2 device.rerouting 1 1 1 A1A2 70000 !28!var#1 device.rerouting 2 2 1 A2A3 80000 !28!var#2 device.rerouting 3 3 1 A3B3 90000 !28!var#1 device.rerouting 4 4 1"/>
         <device id="routing_28" state="10000 90000"/>
     </vehicle>
-    <vehicle id="29" depart="29.00" route="!29!var#2" distance="600.00 4" speedFactor="0.9313" state="0 33000 3 5.10 0 5.80 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="183.86 178.86 11.99" speed="11.99 12.83" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="29" depart="29.00" route="!29!var#2" distance="600.00 4" speedFactor="0.9313" state="0 33000 3 5.10 0 5.81 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="183.70 178.70 11.71" speed="11.71 12.54" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_29" state="0 0.00 0.00 5.10 -1.00 4 !NULL 29000 !29 device.rerouting -1 0 1 A0A1 53000 !29!var#1 device.rerouting 1 1 1 A1A2 73000 !29!var#2 device.rerouting 2 2 1 A2A3 93000 !29!var#1 device.rerouting 3 3 1"/>
         <device id="routing_29" state="10000 93000"/>
     </vehicle>
@@ -317,11 +317,11 @@
         <device id="vehroute_32" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_32" state="10000 92000"/>
     </vehicle>
-    <vehicle id="35" depart="35.00" route="!35!var#2" distance="600.00 6" speedFactor="1.0197" state="0 35000 3 5.10 0 9.46 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="177.59 172.59 12.83" speed="12.83 13.50" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="35" depart="35.00" route="!35!var#2" distance="600.00 6" speedFactor="1.0197" state="0 35000 3 5.10 0 9.88 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="171.60 166.60 13.27" speed="13.27 13.11" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_35" state="0 0.00 0.00 5.10 -1.00 6 !NULL 35000 !35 device.rerouting -1 0 1 B1A1 45000 !35!var#1 device.rerouting 0 0 1 A1B1 55000 !35!var#2 device.rerouting 1 1 1 B1B2 75000 !35!var#1 device.rerouting 2 2 1 B1B2 85000 !35!var#2 device.rerouting 2 2 1 B2C2 95000 !35!var#1 device.rerouting 3 3 1"/>
         <device id="routing_35" state="10000 95000"/>
     </vehicle>
-    <vehicle id="36" depart="36.00" route="!36!var#1" distance="600.00 5" speedFactor="0.9732" state="0 37000 3 5.10 0 6.45 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="156.06 151.06 12.63" speed="12.63 12.56" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="36" depart="36.00" route="!36!var#1" distance="600.00 5" speedFactor="0.9732" state="0 37000 3 5.10 0 6.25 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="158.68 153.68 12.63" speed="12.63 12.56" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_36" state="0 0.00 0.00 5.10 -1.00 5 !NULL 36000 !36 device.rerouting -1 0 1 E1E0 47000 !36!var#1 device.rerouting 0 0 1 E0D0 57000 !36!var#2 device.rerouting 1 1 1 D0C0 77000 !36!var#1 device.rerouting 2 2 1 D0C0 87000 !36!var#2 device.rerouting 2 2 1"/>
         <device id="routing_36" state="10000 97000"/>
     </vehicle>
@@ -333,7 +333,7 @@
         <device id="vehroute_40" state="0 0.00 0.00 5.10 -1.00 2 !NULL 40000 !40 device.rerouting -1 0 1 C4C3 60000 !40!var#1 device.rerouting 1 1 1"/>
         <device id="routing_40" state="10000 90000"/>
     </vehicle>
-    <vehicle id="41" depart="41.00" route="!41!var#1" distance="600.00 5" speedFactor="0.9571" state="0 41000 3 5.10 0 8.25 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="66.52 61.52 12.08" speed="12.08 13.21" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="41" depart="41.00" route="!41!var#1" distance="600.00 5" speedFactor="0.9571" state="0 41000 3 5.10 0 8.18 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="67.48 62.48 12.99" speed="12.99 12.42" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_41" state="0 0.00 0.00 5.10 -1.00 5 !NULL 41000 !41 device.rerouting -1 0 1 C4B4 61000 !41!var#1 device.rerouting 0 0 1 B4B3 71000 !41!var#2 device.rerouting 1 1 1 B3B2 81000 !41!var#1 device.rerouting 2 2 1 B3B2 91000 !41!var#2 device.rerouting 2 2 1"/>
         <device id="routing_41" state="10000 91000"/>
     </vehicle>
@@ -341,20 +341,20 @@
         <device id="vehroute_43" state="0 0.00 0.00 5.10 -1.00 3 E4E3 53000 !43 device.rerouting 0 0 1 E3D3 73000 !43!var#1 device.rerouting 1 1 1 E3D3 83000 !43!var#2 device.rerouting 1 1 1"/>
         <device id="routing_43" state="10000 93000"/>
     </vehicle>
-    <vehicle id="44" depart="44.00" route="!44!var#1" distance="400.00 1" speedFactor="1.0434" state="0 44000 2 5.10 0 16.91 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="157.07 152.07 14.06" speed="14.06 13.69" angle="270.00" posLat="0.00" waitingTime="100000 1 30000 35000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="44" depart="44.00" route="!44!var#1" distance="400.00 1" speedFactor="1.0434" state="0 44000 2 5.10 0 17.01 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="155.72 150.72 13.55" speed="13.55 14.34" angle="270.00" posLat="0.00" waitingTime="100000 1 30000 35000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_44" state="0 0.00 0.00 5.10 -1.00 1 A2B2 54000 !44 device.rerouting 0 0 1"/>
         <device id="routing_44" state="10000 94000"/>
     </vehicle>
-    <vehicle id="45" depart="45.00" route="!45!var#2" distance="400.00 4" speedFactor="1.0880" state="0 45000 2 5.10 3000 14.64 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="199.89 194.89 0.00" speed="0.00 0.04" angle="90.00" posLat="0.00" waitingTime="100000 1 0 3000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="45" depart="45.00" route="!45!var#2" distance="400.00 4" speedFactor="1.0880" state="0 45000 2 5.10 3000 14.64 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="199.90 194.90 0.00" speed="0.00 0.01" angle="90.00" posLat="0.00" waitingTime="100000 1 0 3000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_45" state="0 0.00 0.00 5.10 -1.00 4 !NULL 45000 !45 device.rerouting -1 0 1 A3A2 55000 !45!var#1 device.rerouting 0 0 1 A2B2 65000 !45!var#2 device.rerouting 1 1 1 A2B2 75000 !45!var#1 device.rerouting 1 1 1"/>
         <device id="routing_45" state="10000 95000"/>
     </vehicle>
-    <vehicle id="46" depart="46.00" route="!46!var#1" distance="600.00 3" speedFactor="0.9974" state="0 46000 3 5.10 0 6.18 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="53.67 48.67 13.47" speed="13.47 12.91" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="46" depart="46.00" route="!46!var#1" distance="600.00 3" speedFactor="0.9974" state="0 46000 3 5.10 0 6.21 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="53.29 48.29 12.85" speed="12.85 12.95" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_46" state="0 0.00 0.00 5.10 -1.00 3 D3E3 56000 !46 device.rerouting 0 0 1 E3E2 66000 !46!var#1 device.rerouting 1 1 1 E3E2 76000 !46!var#2 device.rerouting 1 1 1"/>
         <device id="routing_46" state="10000 96000"/>
     </vehicle>
-    <vehicle id="47" depart="47.00" route="!47!var#2" distance="400.00 2" speedFactor="0.9005" state="0 47000 2 5.10 0 10.28 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="126.92 121.92 11.58" speed="11.58 12.16" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_47" state="0 0.00 0.00 5.10 -1.00 2 A2A1 67000 !47 device.rerouting 0 0 1 A1A2 77000 !47!var#1 device.rerouting 1 1 1"/>
+    <vehicle id="47" depart="47.00" route="!47!var#2" distance="400.00 4" speedFactor="0.9005" state="0 47000 2 5.10 0 11.06 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="117.21 112.21 12.03" speed="12.03 11.38" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_47" state="0 0.00 0.00 5.10 -1.00 4 A2A1 67000 !47 device.rerouting 0 0 1 A1A2 77000 !47!var#1 device.rerouting 1 1 1 A1A2 87000 !47!var#2 device.rerouting 1 1 1 A2A3 97000 !47!var#1 device.rerouting 2 2 1"/>
         <device id="routing_47" state="10000 97000"/>
     </vehicle>
     <vehicle id="48" depart="48.00" route="!48" distance="400.00 0" speedFactor="0.8769" state="0 48000 2 5.10 0 9.08 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="115.74 110.74 12.07" speed="12.07 12.14" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
@@ -365,7 +365,7 @@
         <device id="vehroute_49" state="0 0.00 0.00 5.10 -1.00 2 E3E4 69000 !49 device.rerouting 0 0 1 E4D4 79000 !49!var#1 device.rerouting 1 1 1"/>
         <device id="routing_49" state="10000 99000"/>
     </vehicle>
-    <vehicle id="50" depart="50.00" route="!50!var#1" distance="200.00 3" speedFactor="0.8549" state="0 53000 1 5.10 7000 12.75 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="199.90 194.90 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 7000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="50" depart="50.00" route="!50!var#1" distance="200.00 3" speedFactor="0.8549" state="0 53000 1 5.10 6000 12.75 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="199.90 194.90 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 6000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_50" state="0 0.00 0.00 5.10 -1.00 3 !NULL 50000 !50 device.rerouting -1 0 1 A1B1 83000 !50!var#1 device.rerouting 1 1 1 A1B1 93000 !50!var#2 device.rerouting 1 1 1"/>
         <device id="routing_50" state="10000 93000"/>
     </vehicle>
@@ -373,19 +373,19 @@
         <device id="vehroute_51" state="0 0.00 0.00 5.10 -1.00 1 D1D2 80000 !51 device.rerouting 0 0 1"/>
         <device id="routing_51" state="10000 90000"/>
     </vehicle>
-    <vehicle id="52" depart="52.00" route="!52!var#2" distance="200.00 2" speedFactor="1.0168" state="0 74000 1 5.10 0 6.94 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="60.22 55.22 13.11" speed="13.11 12.90" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="52" depart="52.00" route="!52!var#2" distance="200.00 2" speedFactor="1.0168" state="0 74000 1 5.10 0 6.73 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="63.12 58.12 13.11" speed="13.11 13.14" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_52" state="0 0.00 0.00 5.10 -1.00 2 B2B1 84000 !52 device.rerouting 0 0 1 B2B1 94000 !52!var#1 device.rerouting 0 0 1"/>
         <device id="routing_52" state="10000 94000"/>
     </vehicle>
-    <vehicle id="53" depart="53.00" route="!53!var#2" distance="400.00 2" speedFactor="1.0958" state="0 53000 2 5.10 0 9.96 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="153.63 148.63 14.22" speed="14.22 14.83" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_53" state="0 0.00 0.00 5.10 -1.00 2 !NULL 53000 !53 device.rerouting -1 0 1 A2B2 83000 !53!var#1 device.rerouting 1 1 1"/>
+    <vehicle id="53" depart="53.00" route="!53!var#2" distance="400.00 2" speedFactor="1.0958" state="0 53000 2 5.10 0 11.29 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="133.34 128.34 14.15" speed="14.15 14.22" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_53" state="0 0.00 0.00 5.10 -1.00 2 !NULL 53000 !53 device.rerouting -1 0 1 A3A2 73000 !53!var#1 device.rerouting 0 0 1"/>
         <device id="routing_53" state="10000 93000"/>
     </vehicle>
     <vehicle id="54" depart="54.00" route="!54!var#2" distance="400.00 2" speedFactor="1.0032" state="0 56000 2 5.10 0 5.82 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="123.15 118.15 13.16" speed="13.16 13.07" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_54" state="0 0.00 0.00 5.10 -1.00 2 !NULL 54000 !54 device.rerouting -1 0 1 C2D2 76000 !54!var#1 device.rerouting 1 1 1"/>
         <device id="routing_54" state="10000 96000"/>
     </vehicle>
-    <vehicle id="55" depart="55.00" route="!55!var#1" distance="400.00 5" speedFactor="0.9960" state="0 55000 2 5.10 0 5.29 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="140.66 135.66 12.57" speed="12.57 12.61" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="55" depart="55.00" route="!55!var#1" distance="400.00 5" speedFactor="0.9960" state="0 55000 2 5.10 0 5.39 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="139.28 134.28 12.57" speed="12.57 12.61" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_55" state="0 0.00 0.00 5.10 -1.00 5 !NULL 55000 !55 device.rerouting -1 0 1 E1E0 65000 !55!var#1 device.rerouting 0 0 1 E0D0 75000 !55!var#2 device.rerouting 1 1 1 E0D0 85000 !55!var#1 device.rerouting 1 1 1 D0D1 95000 !55!var#2 device.rerouting 2 2 1"/>
         <device id="routing_55" state="10000 95000"/>
     </vehicle>
@@ -393,7 +393,7 @@
         <device id="vehroute_56" state="0 0.00 0.00 5.10 -1.00 4 !NULL 56000 !56 device.rerouting -1 0 1 C2C3 66000 !56!var#1 device.rerouting 0 0 1 C2C3 76000 !56!var#2 device.rerouting 0 0 1 C3C2 86000 !56!var#1 device.rerouting 1 1 1"/>
         <device id="routing_56" state="10000 96000"/>
     </vehicle>
-    <vehicle id="58" depart="58.00" route="!58!var#2" distance="200.00 2" speedFactor="1.0236" state="0 73000 1 5.10 0 5.73 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="93.28 88.28 13.51" speed="13.51 13.18" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="58" depart="58.00" route="!58!var#2" distance="200.00 2" speedFactor="1.0236" state="0 73000 1 5.10 0 5.52 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="96.29 91.29 13.51" speed="13.51 13.18" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_58" state="0 0.00 0.00 5.10 -1.00 2 !NULL 58000 !58 device.rerouting -1 0 1 B2C2 83000 !58!var#1 device.rerouting 0 0 1"/>
         <device id="routing_58" state="10000 93000"/>
     </vehicle>
@@ -409,33 +409,33 @@
         <device id="vehroute_61" state="0 0.00 0.00 5.10 -1.00 2 !NULL 61000 !61 device.rerouting -1 0 1 D3D4 74000 !61!var#1 device.rerouting 0 0 1"/>
         <device id="routing_61" state="10000 94000"/>
     </vehicle>
-    <vehicle id="62" depart="62.00" route="!62!var#1" distance="200.00 1" speedFactor="1.0158" state="0 62000 1 5.10 1000 10.08 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="184.89 179.89 0.07" speed="0.07 0.11" angle="90.00" posLat="0.00" waitingTime="100000 1 0 1000" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="62" depart="62.00" route="!62!var#1" distance="200.00 1" speedFactor="1.0158" state="0 62000 1 5.10 1000 10.09 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="184.85 179.85 0.05" speed="0.05 0.13" angle="90.00" posLat="0.00" waitingTime="100000 1 0 1000" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_62" state="0 0.00 0.00 5.10 -1.00 1 A0A1 72000 !62 device.rerouting 0 0 1"/>
         <device id="routing_62" state="10000 92000"/>
     </vehicle>
-    <vehicle id="63" depart="63.00" route="!63!var#2" distance="400.00 2" speedFactor="0.9870" state="0 63000 2 5.10 0 5.43 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="24.20 19.20 13.11" speed="13.11 13.61" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="63" depart="63.00" route="!63!var#2" distance="400.00 2" speedFactor="0.9870" state="0 63000 2 5.10 0 5.39 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="24.78 19.78 13.70" speed="13.70 13.61" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_63" state="0 0.00 0.00 5.10 -1.00 2 B0B1 83000 !63 device.rerouting 1 1 1 B0B1 93000 !63!var#1 device.rerouting 1 1 1"/>
         <device id="routing_63" state="10000 93000"/>
     </vehicle>
-    <vehicle id="64" depart="64.00" route="!64" distance="400.00 0" speedFactor="0.9376" state="0 64000 2 5.10 0 4.00 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="8.78 3.78 12.41" speed="12.41 12.11" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="64" depart="64.00" route="!64" distance="400.00 0" speedFactor="0.9376" state="0 64000 2 5.10 0 3.94 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="9.54 4.54 12.63" speed="12.63 12.08" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_64" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_64" state="10000 94000"/>
     </vehicle>
-    <vehicle id="65" depart="65.00" route="!65" distance="200.00 0" speedFactor="0.8823" state="0 65000 1 5.10 0 4.59 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="165.52 160.52 11.07" speed="11.07 11.76" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="65" depart="65.00" route="!65" distance="200.00 0" speedFactor="0.8823" state="0 65000 1 5.10 0 4.15 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="170.86 165.86 12.13" speed="12.13 11.80" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_65" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_65" state="10000 95000"/>
     </vehicle>
-    <vehicle id="66" depart="66.00" route="!66!var#1" distance="200.00 3" speedFactor="0.9068" state="0 67000 1 5.10 0 4.14 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="155.98 150.98 12.51" speed="12.51 11.63" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_66" state="0 0.00 0.00 5.10 -1.00 3 !NULL 66000 !66 device.rerouting -1 0 1 E1E0 87000 !66!var#1 device.rerouting 0 0 1 E0D0 97000 !66!var#2 device.rerouting 1 1 1"/>
+    <vehicle id="66" depart="66.00" route="!66!var#1" distance="200.00 3" speedFactor="0.9068" state="0 67000 1 5.10 0 4.09 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="156.63 151.63 12.17" speed="12.17 12.29" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_66" state="0 0.00 0.00 5.10 -1.00 3 !NULL 66000 !66 device.rerouting -1 0 1 E0D0 87000 !66!var#1 device.rerouting 1 1 1 E0D0 97000 !66!var#2 device.rerouting 1 1 1"/>
         <device id="routing_66" state="10000 97000"/>
     </vehicle>
-    <vehicle id="67" depart="67.00" route="!67!var#2" distance="200.00 4" speedFactor="0.9146" state="0 67000 1 5.10 0 4.18 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="158.53 153.53 12.18" speed="12.18 11.76" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="67" depart="67.00" route="!67!var#2" distance="200.00 4" speedFactor="0.9146" state="0 67000 1 5.10 0 4.17 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="158.59 153.59 11.83" speed="11.83 11.46" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_67" state="0 0.00 0.00 5.10 -1.00 4 !NULL 67000 !67 device.rerouting -1 0 1 A2A3 77000 !67!var#1 device.rerouting 0 0 1 A3B3 87000 !67!var#2 device.rerouting 1 1 1 A3B3 97000 !67!var#1 device.rerouting 1 1 1"/>
         <device id="routing_67" state="10000 97000"/>
     </vehicle>
-    <vehicle id="68" depart="68.00" route="!68!var#1" distance="200.00 3" speedFactor="1.0400" state="0 76000 1 5.10 0 9.13 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="5.48 0.48 3.69" speed="3.69 1.89" angle="0.00" posLat="0.00" waitingTime="100000 1 3000 4000" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_68" state="0 0.00 0.00 5.10 -1.00 3 !NULL 68000 !68 device.rerouting -1 0 1 A2A1 86000 !68!var#1 device.rerouting 0 0 1 A2A1 96000 !68!var#2 device.rerouting 0 0 1"/>
-        <device id="routing_68" state="10000 96000"/>
+    <vehicle id="68" depart="68.00" route="!68!var#1" distance="200.00 3" speedFactor="1.0400" state="0 78000 1 5.10 0 7.28 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="3.33 198.33 5.19" speed="5.19 4.43" angle="64.20" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_68" state="0 0.00 0.00 5.10 -1.00 3 !NULL 68000 !68 device.rerouting -1 0 1 A2A1 88000 !68!var#1 device.rerouting 0 0 1 A2A1 98000 !68!var#2 device.rerouting 0 0 1"/>
+        <device id="routing_68" state="10000 98000"/>
     </vehicle>
     <vehicle id="69" depart="69.00" route="!69" distance="0.00 0" speedFactor="1.0221" state="0 90000 0 5.10 0 3.32 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="85.81 80.81 14.08" speed="14.08 13.33" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_69" state="0 0.00 0.00 5.10 -1.00 0"/>
@@ -445,11 +445,11 @@
         <device id="vehroute_70" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_70" state="10000 90000"/>
     </vehicle>
-    <vehicle id="71" depart="71.00" route="!71" distance="200.00 0" speedFactor="0.9729" state="0 80000 1 5.10 0 4.10 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="6.52 1.52 9.04" speed="9.04 6.50" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="71" depart="71.00" route="!71" distance="200.00 0" speedFactor="0.9729" state="0 80000 1 5.10 0 4.10 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="6.52 1.52 9.27" speed="9.27 6.92" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_71" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_71" state="10000 90000"/>
     </vehicle>
-    <vehicle id="72" depart="72.00" route="!72!var#2" distance="200.00 2" speedFactor="0.9401" state="0 72000 1 5.10 0 5.06 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="91.64 86.64 12.29" speed="12.29 12.10" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="72" depart="72.00" route="!72!var#2" distance="200.00 2" speedFactor="0.9401" state="0 72000 1 5.10 0 5.02 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="92.11 87.11 12.88" speed="12.88 12.29" angle="270.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_72" state="0 0.00 0.00 5.10 -1.00 2 C0D0 82000 !72 device.rerouting 0 0 1 C0D0 92000 !72!var#1 device.rerouting 0 0 1"/>
         <device id="routing_72" state="10000 92000"/>
     </vehicle>
@@ -457,9 +457,9 @@
         <device id="vehroute_73" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_73" state="10000 99000"/>
     </vehicle>
-    <vehicle id="74" depart="74.00" route="!74!var#1" distance="200.00 3" speedFactor="0.9551" state="0 76000 1 5.10 0 4.07 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="56.26 51.26 13.26" speed="13.26 12.77" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_74" state="0 0.00 0.00 5.10 -1.00 3 !NULL 74000 !74 device.rerouting -1 0 1 B1A1 86000 !74!var#1 device.rerouting 0 0 1 A1A2 96000 !74!var#2 device.rerouting 1 1 1"/>
-        <device id="routing_74" state="10000 96000"/>
+    <vehicle id="74" depart="74.00" route="!74!var#2" distance="200.00 2" speedFactor="0.9551" state="0 74000 1 5.10 0 4.22 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="80.82 75.82 13.11" speed="13.11 12.99" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_74" state="0 0.00 0.00 5.10 -1.00 2 !NULL 74000 !74 device.rerouting -1 0 1 B1A1 84000 !74!var#1 device.rerouting 0 0 1"/>
+        <device id="routing_74" state="10000 94000"/>
     </vehicle>
     <vehicle id="75" depart="75.00" route="!75!var#1" distance="200.00 1" speedFactor="0.9849" state="0 75000 1 5.10 0 4.42 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="72.98 67.98 13.65" speed="13.65 12.78" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_75" state="0 0.00 0.00 5.10 -1.00 1 !NULL 75000 !75 device.rerouting -1 0 1"/>
@@ -477,19 +477,19 @@
         <device id="vehroute_78" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_78" state="10000 91000"/>
     </vehicle>
-    <vehicle id="79" depart="79.00" route="!79" distance="0.00 0" speedFactor="1.0869" state="0 82000 0 5.10 0 4.36 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="195.96 190.96 6.77" speed="6.77 10.58" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="79" depart="79.00" route="!79" distance="0.00 0" speedFactor="1.0869" state="0 82000 0 5.10 0 4.26 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="197.37 192.37 6.03" speed="6.03 9.51" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_79" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_79" state="10000 92000"/>
     </vehicle>
-    <vehicle id="80" depart="80.00" route="!80!var#2" distance="0.00 2" speedFactor="1.0345" state="0 89000 0 5.10 0 2.93 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="106.68 101.68 13.20" speed="13.20 13.23" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_80" state="0 0.00 0.00 5.10 -1.00 2 !NULL 80000 !80 device.rerouting -1 0 1 A2A1 99000 !80!var#1 device.rerouting 0 0 1"/>
-        <device id="routing_80" state="10000 99000"/>
+    <vehicle id="80" depart="80.00" route="!80!var#1" distance="0.00 1" speedFactor="1.0345" state="0 90000 0 5.10 0 3.38 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="85.79 80.79 13.77" speed="13.77 13.40" angle="180.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <device id="vehroute_80" state="0 0.00 0.00 5.10 -1.00 1 !NULL 80000 !80 device.rerouting -1 0 1"/>
+        <device id="routing_80" state="10000 80000"/>
     </vehicle>
-    <vehicle id="81" depart="81.00" route="!81" distance="0.00 0" speedFactor="0.9981" state="0 85000 0 5.10 0 3.49 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="150.75 145.75 13.74" speed="13.74 12.86" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="81" depart="81.00" route="!81" distance="0.00 0" speedFactor="0.9981" state="0 85000 0 5.10 0 3.52 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="150.43 145.43 12.83" speed="12.83 13.21" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_81" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_81" state="10000 95000"/>
     </vehicle>
-    <vehicle id="82" depart="82.00" route="!82!var#2" distance="0.00 2" speedFactor="1.0169" state="0 82000 0 5.10 0 3.61 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="194.26 189.26 9.31" speed="9.31 13.81" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="82" depart="82.00" route="!82!var#2" distance="0.00 2" speedFactor="1.0169" state="0 82000 0 5.10 0 3.67 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="193.43 188.43 9.56" speed="9.56 14.06" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_82" state="0 0.00 0.00 5.10 -1.00 2 !NULL 82000 !82 device.rerouting -1 0 1 E0E1 92000 !82!var#1 device.rerouting 0 0 1"/>
         <device id="routing_82" state="10000 92000"/>
     </vehicle>
@@ -501,7 +501,7 @@
         <device id="vehroute_84" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_84" state="10000 94000"/>
     </vehicle>
-    <vehicle id="85" depart="85.00" route="!85" distance="0.00 0" speedFactor="0.9759" state="0 85000 0 5.10 0 2.87 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="155.96 150.96 13.06" speed="13.06 13.07" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="85" depart="85.00" route="!85" distance="0.00 0" speedFactor="0.9759" state="0 85000 0 5.10 0 2.82 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="156.70 151.70 13.37" speed="13.37 13.38" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_85" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_85" state="10000 95000"/>
     </vehicle>
@@ -513,12 +513,12 @@
         <device id="vehroute_87" state="-1 0.00 -1.00 -1.00 -1.00 0"/>
         <device id="routing_87" state="10000 87000"/>
     </vehicle>
-    <vehicle id="88" depart="88.00" route="!88!var#1" distance="0.00 1" speedFactor="1.0071" state="0 90000 0 5.10 0 2.86 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="91.01 86.01 13.52" speed="13.52 13.47" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="88" depart="88.00" route="!88!var#1" distance="0.00 1" speedFactor="1.0071" state="0 90000 0 5.10 0 3.55 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="81.37 76.37 13.59" speed="13.59 12.89" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_88" state="0 0.00 0.00 5.10 -1.00 1 !NULL 88000 !88 device.rerouting -1 0 1"/>
         <device id="routing_88" state="10000 88000"/>
     </vehicle>
     <vehicle id="89" depart="89.00" route="!89!var#1" distance="0.00 1" speedFactor="1.0220" state="0 89000 0 5.10 0 3.34 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="99.69 94.69 13.11" speed="13.11 13.39" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
-        <device id="vehroute_89" state="0 0.00 0.00 5.10 -1.00 1 !NULL 89000 !89 device.rerouting -1 0 1"/>
+        <device id="vehroute_89" state="0 0.00 0.00 5.10 -1.00 1 C0D0 99000 !89 device.rerouting 0 0 1"/>
         <device id="routing_89" state="10000 99000"/>
     </vehicle>
     <vehicle id="90" depart="90.00" route="!90" distance="0.00 0" speedFactor="1.0167" state="0 9223372036854774807 0 -1.00 0 0.00 0 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="5.10 0.10 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
@@ -533,7 +533,7 @@
         <device id="vehroute_92" state="0 0.00 0.00 5.10 -1.00 1 !NULL 92000 !92 device.rerouting -1 0 1"/>
         <device id="routing_92" state="10000 92000"/>
     </vehicle>
-    <vehicle id="93" depart="93.00" route="!93" distance="0.00 0" speedFactor="0.9214" state="0 93000 0 5.10 0 3.12 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="41.90 36.90 11.26" speed="11.26 8.95" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+    <vehicle id="93" depart="93.00" route="!93" distance="0.00 0" speedFactor="0.9214" state="0 93000 0 5.10 0 2.73 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="46.96 41.96 11.92" speed="11.92 9.46" angle="0.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
         <device id="vehroute_93" state="0 0.00 0.00 5.10 -1.00 0"/>
         <device id="routing_93" state="10000 93000"/>
     </vehicle>
@@ -965,25 +965,25 @@
         <vehicles value="4"/>
     </lane>
     <lane id="A1A2_0">
-        <vehicles value="68 74 20"/>
+        <vehicles value="68 20 74"/>
     </lane>
     <lane id="A1B1_0">
-        <vehicles value="62 22 50"/>
+        <vehicles value="53 62 22 50"/>
     </lane>
     <lane id="A2A1_0">
         <vehicles value="80"/>
     </lane>
     <lane id="A2A3_0">
-        <vehicles value="3 29"/>
+        <vehicles value="47 3 29"/>
     </lane>
     <lane id="A2B2_0">
-        <vehicles value="88 47"/>
+        <vehicles value="88"/>
     </lane>
     <lane id="A3A2_0">
         <vehicles value="65"/>
     </lane>
     <lane id="A3B3_0">
-        <vehicles value="67"/>
+        <vehicles value="28 67"/>
     </lane>
     <lane id="A4B4_0">
         <vehicles value="77"/>
@@ -1003,14 +1003,11 @@
     <lane id="B1C1_0">
         <vehicles value="71 83"/>
     </lane>
-    <lane id="B2B1_0">
-        <vehicles value="53"/>
-    </lane>
     <lane id="B2B3_0">
         <vehicles value="70"/>
     </lane>
     <lane id="B2C2_0">
-        <vehicles value="41 28 35 45"/>
+        <vehicles value="41 35 45"/>
     </lane>
     <lane id="B3B2_0">
         <vehicles value="40"/>
@@ -1127,26 +1124,26 @@
         <edge id="A0A1" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="A0B0" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="A1A0" speed="13.85" pastSpeed="14.45 14.64 14.81 13.10 14.19 14.12 13.32 13.19 13.29 13.42"/>
-        <edge id="A1A2" speed="10.95" pastSpeed="13.89 13.89 7.08 8.55 10.36 10.53 12.52 13.30 9.37 10.01"/>
-        <edge id="A1B1" speed="3.33" pastSpeed="10.64 8.13 5.80 4.29 2.75 1.21 0.36 0.07 0.04 0.02"/>
-        <edge id="A2A1" speed="9.25" pastSpeed="8.36 7.86 8.84 10.14 9.17 7.69 6.81 7.15 13.23 13.20"/>
-        <edge id="A2A3" speed="13.00" pastSpeed="11.38 12.60 12.93 13.61 13.80 13.71 13.11 12.93 13.29 12.66"/>
-        <edge id="A2B2" speed="10.18" pastSpeed="5.82 7.00 7.98 9.43 10.17 11.34 12.35 12.29 12.82 12.55"/>
-        <edge id="A3A2" speed="11.32" pastSpeed="11.35 10.98 11.02 11.44 11.55 11.28 11.62 11.14 11.76 11.07"/>
+        <edge id="A1A2" speed="10.97" pastSpeed="13.89 13.89 13.89 9.52 11.15 12.66 7.70 8.41 9.65 8.97"/>
+        <edge id="A1B1" speed="5.96" pastSpeed="10.57 9.07 8.26 6.65 5.82 4.47 3.98 3.64 3.59 3.55"/>
+        <edge id="A2A1" speed="8.17" pastSpeed="8.87 9.18 7.99 7.41 5.82 5.38 6.51 7.88 8.91 13.77"/>
+        <edge id="A2A3" speed="12.50" pastSpeed="10.67 11.93 12.81 12.96 12.89 12.84 12.86 12.80 12.74 12.48"/>
+        <edge id="A2B2" speed="7.63" pastSpeed="0.00 1.62 3.16 5.12 6.62 8.75 11.12 13.40 12.89 13.59"/>
+        <edge id="A3A2" speed="11.78" pastSpeed="12.24 11.76 11.86 11.66 11.33 11.69 11.48 11.89 11.80 12.13"/>
         <edge id="A3A4" speed="13.46" pastSpeed="12.66 12.56 13.15 13.40 13.34 13.89 13.89 13.89 13.89 13.89"/>
-        <edge id="A3B3" speed="12.10" pastSpeed="12.11 12.45 11.83 12.25 12.51 11.72 11.55 12.65 11.76 12.18"/>
+        <edge id="A3B3" speed="11.89" pastSpeed="12.22 11.78 12.34 12.13 12.16 11.90 11.82 11.76 11.12 11.70"/>
         <edge id="A4B4" speed="13.31" pastSpeed="14.19 13.66 13.89 13.89 13.89 13.16 12.72 12.58 12.43 12.70"/>
         <edge id="B0A0" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="B0B1" speed="13.13" pastSpeed="13.36 12.73 12.93 13.04 12.69 12.42 13.10 13.21 13.89 13.89"/>
         <edge id="B0C0" speed="8.14" pastSpeed="13.89 13.89 13.89 13.89 0.00 1.59 3.44 5.15 6.66 9.00"/>
-        <edge id="B1A1" speed="12.06" pastSpeed="12.27 12.51 12.58 12.00 10.59 11.97 12.31 12.08 12.88 11.43"/>
-        <edge id="B1B0" speed="13.31" pastSpeed="12.27 13.74 15.25 15.67 10.65 11.80 12.53 13.47 13.93 13.78"/>
-        <edge id="B1B2" speed="13.07" pastSpeed="11.84 12.83 13.71 13.91 13.83 13.76 13.40 13.91 12.35 11.21"/>
-        <edge id="B1C1" speed="12.65" pastSpeed="12.37 12.92 13.30 13.21 12.54 12.40 12.77 13.11 13.10 10.78"/>
+        <edge id="B1A1" speed="11.93" pastSpeed="12.58 12.55 10.98 12.33 11.93 11.83 12.24 12.49 12.49 9.85"/>
+        <edge id="B1B0" speed="13.45" pastSpeed="12.27 13.74 15.25 15.67 10.97 12.12 12.85 13.79 14.05 13.78"/>
+        <edge id="B1B2" speed="13.00" pastSpeed="12.52 13.57 13.80 13.39 13.56 13.29 13.48 13.46 12.11 10.85"/>
+        <edge id="B1C1" speed="12.66" pastSpeed="12.37 12.92 13.30 13.21 12.54 12.40 12.77 13.11 13.10 10.89"/>
         <edge id="B2A2" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
-        <edge id="B2B1" speed="12.67" pastSpeed="12.14 12.70 11.81 10.45 14.15 13.82 14.23 12.49 10.66 14.22"/>
+        <edge id="B2B1" speed="11.46" pastSpeed="13.03 12.60 10.80 8.76 12.35 12.35 12.84 11.01 6.92 13.89"/>
         <edge id="B2B3" speed="12.92" pastSpeed="9.55 11.42 13.65 13.58 13.99 13.19 13.33 14.20 13.13 13.19"/>
-        <edge id="B2C2" speed="11.82" pastSpeed="13.26 12.17 14.66 14.11 11.68 11.09 10.08 10.38 10.56 10.15"/>
+        <edge id="B2C2" speed="10.68" pastSpeed="12.63 11.32 14.20 13.60 10.37 9.45 9.12 8.88 8.51 8.75"/>
         <edge id="B3A3" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="B3B2" speed="12.55" pastSpeed="10.31 11.08 11.24 9.69 13.56 14.21 14.10 13.84 13.55 13.90"/>
         <edge id="B3B4" speed="12.43" pastSpeed="12.15 12.60 12.43 11.87 10.90 11.45 10.37 13.94 14.22 14.40"/>
@@ -1163,7 +1160,7 @@
         <edge id="C2B2" speed="12.91" pastSpeed="13.89 13.89 13.89 13.89 13.89 11.90 11.75 12.11 11.99 11.92"/>
         <edge id="C2C1" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="C2C3" speed="10.76" pastSpeed="11.01 11.33 10.81 10.62 10.55 10.52 11.24 10.96 10.36 10.24"/>
-        <edge id="C2D2" speed="11.83" pastSpeed="13.89 13.89 7.30 9.35 11.58 13.76 13.67 13.34 10.30 11.24"/>
+        <edge id="C2D2" speed="12.07" pastSpeed="13.89 13.89 8.08 10.13 12.35 13.80 13.67 13.34 10.30 11.24"/>
         <edge id="C3B3" speed="12.92" pastSpeed="14.45 14.50 10.00 6.92 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="C3C2" speed="11.83" pastSpeed="11.85 12.36 11.88 12.60 12.08 12.87 11.24 8.60 12.43 12.43"/>
         <edge id="C3C4" speed="13.50" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 10.68 13.24"/>
@@ -1171,8 +1168,8 @@
         <edge id="C4B4" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="C4C3" speed="13.23" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 9.62 11.54 13.93"/>
         <edge id="C4D4" speed="-0.00" pastSpeed="0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"/>
-        <edge id="D0C0" speed="12.25" pastSpeed="13.89 13.89 9.37 11.33 12.03 13.03 12.67 11.86 12.10 12.29"/>
-        <edge id="D0D1" speed="13.14" pastSpeed="12.94 13.06 12.64 13.64 13.52 13.48 13.30 13.77 12.61 12.49"/>
+        <edge id="D0C0" speed="12.29" pastSpeed="13.89 13.89 9.37 10.94 13.03 12.67 11.86 12.10 12.29 12.88"/>
+        <edge id="D0D1" speed="13.16" pastSpeed="12.94 13.06 12.64 13.64 13.52 13.48 13.30 13.77 12.61 12.60"/>
         <edge id="D0E0" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="D1C1" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="D1D0" speed="15.15" pastSpeed="13.89 13.89 13.89 15.91 15.44 15.66 15.62 15.24 16.25 15.67"/>
@@ -1187,14 +1184,14 @@
         <edge id="D4C4" speed="12.40" pastSpeed="15.41 14.43 14.71 14.48 14.32 11.74 8.29 13.89 7.62 9.07"/>
         <edge id="D4D3" speed="11.02" pastSpeed="11.56 10.84 11.16 10.74 11.76 11.24 10.73 10.64 10.74 10.74"/>
         <edge id="D4E4" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
-        <edge id="E0D0" speed="12.20" pastSpeed="12.62 12.00 12.24 11.78 11.74 12.67 12.36 12.18 11.87 12.51"/>
-        <edge id="E0E1" speed="10.45" pastSpeed="13.51 14.12 13.18 6.87 7.75 8.10 9.03 10.28 11.38 10.29"/>
-        <edge id="E1D1" speed="13.51" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.30 13.05 12.95 12.91 13.47"/>
+        <edge id="E0D0" speed="12.23" pastSpeed="12.05 12.45 12.33 12.07 12.34 12.22 12.24 12.25 12.18 12.17"/>
+        <edge id="E0E1" speed="10.63" pastSpeed="13.31 13.18 13.12 6.76 7.83 8.94 9.67 11.03 11.76 10.74"/>
+        <edge id="E1D1" speed="13.47" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.30 13.30 12.90 12.95 12.85"/>
         <edge id="E1E0" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
         <edge id="E1E2" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
-        <edge id="E2D2" speed="11.42" pastSpeed="13.06 13.16 12.68 12.79 12.58 12.25 12.61 12.27 8.56 4.20"/>
+        <edge id="E2D2" speed="11.61" pastSpeed="12.27 11.90 11.94 12.36 12.47 12.20 12.54 12.06 11.43 6.93"/>
         <edge id="E2E1" speed="13.58" pastSpeed="12.68 13.42 13.84 12.96 13.48 13.89 13.89 13.89 13.89 13.89"/>
-        <edge id="E2E3" speed="12.83" pastSpeed="10.70 12.09 13.20 13.11 13.29 13.54 13.18 13.07 13.07 13.06"/>
+        <edge id="E2E3" speed="12.91" pastSpeed="11.03 13.20 13.10 13.54 12.40 13.07 13.03 12.94 13.38 13.37"/>
         <edge id="E3D3" speed="9.19" pastSpeed="11.04 11.29 11.70 11.31 12.22 12.23 11.00 6.85 3.64 0.59"/>
         <edge id="E3E2" speed="11.52" pastSpeed="13.89 13.89 13.89 13.89 12.62 7.17 8.28 9.48 10.45 11.69"/>
         <edge id="E3E4" speed="13.89" pastSpeed="13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89 13.89"/>
