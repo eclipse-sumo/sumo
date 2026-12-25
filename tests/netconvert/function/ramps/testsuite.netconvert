@@ -93,3 +93,6 @@ both_near_no_weave_connections
 
 # the off-ramp of a combined on-off-ramp is split by a subsequent off-ramp
 both_near_split_off_ramp
+
+# the off-ramp gets another lane for the subsequent off-ramp
+both_near_widened_off_ramp
