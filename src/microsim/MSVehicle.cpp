@@ -5869,6 +5869,10 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
         if (notification == MSMoveReminder::NOTIFICATION_PARKING && myInfluencer != nullptr) {
             drawOutsideNetwork(false);
         }
+        if (notification == MSMoveReminder::NOTIFICATION_PARKING && myEnergyParams != nullptr) {
+            // the stop is only removed in the next step but the engine is already running
+            myEnergyParams->setDynamicValues(-1, false, getWaitingTime(), 0.);
+        }
         // set and activate the new lane's reminders, teleports already did that at enterLaneAtMove
         for (std::vector< MSMoveReminder* >::const_iterator rem = enteredLane->getMoveReminders().begin(); rem != enteredLane->getMoveReminders().end(); ++rem) {
             addReminder(*rem);

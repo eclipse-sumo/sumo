@@ -2446,7 +2446,9 @@ MSBaseVehicle::getEmissionParameters() const {
         }
         myEnergyParams->setTransportableMass(tMass);
         if (!MSGlobals::gUseMesoSim && hasDeparted() && getSpeed() < SUMO_const_haltingSpeed) {
-            myEnergyParams->setDynamicValues(isStopped() ? MAX2((SUMOTime)0, getNextStop().duration) : -1, isStoppedParking(), getWaitingTime(), 0.);
+            // a vehicle which left its off-road parking space keeps the stop until the next step but the engine is already running
+            const bool parked = isStoppedParking() && !(isParking() && isOnRoad());
+            myEnergyParams->setDynamicValues(isStopped() ? MAX2((SUMOTime)0, getNextStop().duration) : -1, parked, getWaitingTime(), 0.);
         }
     }
     return myEnergyParams;
