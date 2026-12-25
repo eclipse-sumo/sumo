@@ -1,0 +1,10 @@
+<routes>
+    <vehicle id="short" depart="0" departPos="last" departSpeed="0" color="magenta">
+        <route edges="short"/>
+        <stop lane="short_0" duration="1000"/>
+    </vehicle>
+    <vehicle id="long" depart="0" departPos="150" departSpeed="0" color="cyan">
+        <route edges="long"/>
+        <stop lane="long_0" endPos="150" duration="1000"/>
+    </vehicle>
+</routes>
