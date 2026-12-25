@@ -238,6 +238,8 @@ Processing Options:
                                         lanes usable for overtaking
   --opposites.guess.fix-lengths        Ensure that opposite edges have the same
                                         length
+  --bidi.guess                         Mark opposite edges with overlapping
+                                        geometry as bidirectional
   --fringe.guess                       Enable guessing of network fringe nodes
   --fringe.guess.speed-threshold FLOAT  Guess disconnected edges above the given
                                         speed as outer fringe
