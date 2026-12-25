@@ -253,6 +253,7 @@
         <rectangular-lane-cut value="false" type="BOOL" help="Forces rectangular cuts between lanes and intersections"/>
         <check-lane-foes.roundabout value="true" type="BOOL" help="Allow driving onto a multi-lane road if there are foes on other lanes (at roundabouts)"/>
         <check-lane-foes.all value="false" type="BOOL" help="Allow driving onto a multi-lane road if there are foes on other lanes (everywhere)"/>
+        <check-lane-foes.no-change-distance value="0" type="FLOAT" help="Prohibit lane changes within this distance (m) on priority approaches affected by lane-specific foes"/>
     </junctions>
 
     <pedestrian>
