@@ -113,6 +113,7 @@ this is a fatal error and stops the simulation. This can be switched off
 by using **--ignore-route-errors** which will leave the route untouched in the error case. If the
 vehicle did not have a route yet (because it was defined using a trip)
 and cannot find one and **--ignore-route-errors** is used, it will not be inserted.
+The option **--ignore-route-errors.discard** discards all vehicles that have no valid route on insertion.
 
 Alternatively to using attributes "from" and "to" it is also possible to
 use "fromTaz" and "toTaz", if a [district file is

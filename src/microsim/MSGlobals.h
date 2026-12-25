@@ -90,6 +90,9 @@ public:
     /** information whether the routes shall be checked for connectivity */
     static bool gCheckRoutes;
 
+    /// @brief Whether vehicles with an invalid route shall be discarded on insertion
+    static bool gDiscardInvalidRoutes;
+
     /** information whether dangerous insertion speeds are permitted */
     static bool gEmergencyInsert;
 

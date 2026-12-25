@@ -49,12 +49,14 @@ MSInsertionControl::MSInsertionControl(MSVehicleControl& vc,
                                        SUMOTime maxDepartDelay,
                                        bool eagerInsertionCheck,
                                        int maxVehicleNumber,
-                                       SUMOTime randomDepartOffset) :
+                                       SUMOTime randomDepartOffset,
+                                       SUMOTime maxDepartDelayInvalid) :
     myVehicleControl(vc),
     myMaxDepartDelay(maxDepartDelay),
     myEagerInsertionCheck(eagerInsertionCheck),
     myMaxVehicleNumber(maxVehicleNumber),
     myPendingEmitsUpdateTime(SUMOTime_MIN),
+    myMaxDepartDelayInvalid(maxDepartDelayInvalid),
     myFlowRNG("flow") {
     myMaxRandomDepartOffset = randomDepartOffset;
     SystemFrame::initRandGlobal(&myFlowRNG);
@@ -155,6 +157,15 @@ MSInsertionControl::emitVehicles(SUMOTime time) {
 }
 
 
+bool
+MSInsertionControl::lacksPermission(SUMOVehicle& veh, std::string& msg) const {
+    return (myMaxDepartDelayInvalid > 0 && !MSGlobals::gDiscardInvalidRoutes
+            && !veh.hasValidRouteStart(msg)
+            // permissions can change but a missing lane or an impossible departSpeed cannot
+            && (veh.getRouteValidity(false) & MSBaseVehicle::ROUTE_START_INVALID_LANE) == 0);
+}
+
+
 int
 MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
                               MSVehicleContainer::VehicleVector& refusedEmits) {
@@ -163,7 +174,10 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
     if (veh->isOnRoad()) {
         return 1;
     }
-    if ((myMaxVehicleNumber < 0 || (int)MSNet::getInstance()->getVehicleControl().getRunningVehicleNo() < myMaxVehicleNumber)
+    std::string msg;
+    const bool notPermitted = lacksPermission(*veh, msg);
+    if (!notPermitted
+            && (myMaxVehicleNumber < 0 || (int)MSNet::getInstance()->getVehicleControl().getRunningVehicleNo() < myMaxVehicleNumber)
             && edge.insertVehicle(*veh, time, false, myEagerInsertionCheck || veh->getParameter().departProcedure == DepartDefinition::SPLIT)) {
         // Successful insertion
         return 1;
@@ -178,8 +192,17 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
         // remove vehicles which shall not be inserted for some reason
         myAbortedEmits.erase(veh);
         myVehicleControl.deleteVehicle(veh, true);
+    } else if (notPermitted) {
+        if (time - veh->getParameter().depart < myMaxDepartDelayInvalid) {
+            // wait for the permission without blocking the insertion of other vehicles on this edge
+            refusedEmits.push_back(veh);
+            return 0;
+        }
+        WRITE_WARNING(msg);
+        myVehicleControl.deleteVehicle(veh, true);
     } else if ((veh->getRouteValidity(false) & (
-                    MSBaseVehicle::ROUTE_START_INVALID_LANE
+                    MSBaseVehicle::ROUTE_INVALID
+                    | MSBaseVehicle::ROUTE_START_INVALID_LANE
                     | MSBaseVehicle::ROUTE_START_INVALID_PERMISSIONS)) != 0) {
         myVehicleControl.deleteVehicle(veh, true);
     } else {
@@ -215,7 +238,8 @@ MSInsertionControl::checkCandidates(SUMOTime time, const bool preCheck) {
         for (veh = myPendingEmits.begin(); veh != myPendingEmits.end(); veh++) {
             SUMOVehicle* const v = *veh;
             const MSEdge* const edge = v->getEdge();
-            if (edge->insertVehicle(*v, time, true, myEagerInsertionCheck)) {
+            std::string msg;
+            if (lacksPermission(*v, msg) || edge->insertVehicle(*v, time, true, myEagerInsertionCheck)) {
                 myEmitCandidates.insert(v);
             } else {
                 MSDevice_Routing* dev = static_cast<MSDevice_Routing*>(v->getDevice(typeid(MSDevice_Routing)));

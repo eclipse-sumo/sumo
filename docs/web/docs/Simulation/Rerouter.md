@@ -573,7 +573,7 @@ To following effects occur:
 ## Departure on a closed edge
 
 When the departure edge for a vehicle is closed, vehicles will ignore this for
-'soft' closing. For a 'hard' closing the simulation will raise an error. If **--ignore-route-errors** is set, the vehicle will be discarded with a warning.
+'soft' closing. For a 'hard' closing the simulation will raise an error. If **--ignore-route-errors** is set, the vehicle will be discarded with a warning. If **--max-depart-delay.invalid** {{DT_TIME}} is set, the vehicle waits up to the given time for the end of the closing before it is discarded.
 
 ## Skipping stops and optimizing reached stops
 

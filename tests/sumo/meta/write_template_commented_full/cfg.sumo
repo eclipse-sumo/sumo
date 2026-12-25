@@ -414,6 +414,9 @@
         <!-- Do not check whether routes are connected -->
         <ignore-route-errors value="false" type="BOOL"/>
 
+        <!-- Discard vehicles with an invalid route on insertion (implies ignore-route-errors) -->
+        <ignore-route-errors.discard value="false" type="BOOL"/>
+
         <!-- Do not check whether accidents occur -->
         <ignore-accidents value="false" type="BOOL"/>
 
@@ -485,6 +488,9 @@
 
         <!-- How long vehicles wait for departure before being skipped, defaults to -1 which means vehicles are never skipped -->
         <max-depart-delay value="-1" type="TIME"/>
+
+        <!-- How long vehicles which are not permitted on their departure edge or lane wait before being discarded -->
+        <max-depart-delay.invalid value="0" type="TIME"/>
 
         <!-- Whether insertion on an edge shall not be repeated in same step once failed -->
         <sloppy-insert value="false" type="BOOL"/>
