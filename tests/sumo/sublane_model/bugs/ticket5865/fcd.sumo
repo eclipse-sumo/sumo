@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T19:44:19.265358+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T19:45:04.922644+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -49,61 +49,61 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="ego" speed="0.00" pos="420.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="1.00">
-        <vehicle id="ego" speed="2.60" pos="422.60" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="2.60" pos="422.60" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="2.00">
-        <vehicle id="ego" speed="5.20" pos="427.80" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="5.20" pos="427.80" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="3.00">
-        <vehicle id="ego" speed="7.80" pos="435.60" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="7.80" pos="435.60" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="4.00">
-        <vehicle id="ego" speed="10.40" pos="446.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="10.40" pos="446.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="5.00">
-        <vehicle id="ego" speed="13.00" pos="459.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="13.00" pos="459.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="6.00">
-        <vehicle id="ego" speed="13.89" pos="472.89" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="13.89" pos="472.89" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="7.00">
-        <vehicle id="ego" speed="13.20" pos="486.09" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="13.20" pos="486.09" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="8.00">
-        <vehicle id="ego" speed="8.70" pos="494.80" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="8.70" pos="494.80" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="9.00">
-        <vehicle id="ego" speed="4.20" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="4.20" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="10.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="13.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="14.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="15.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="16.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="17.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="1.00"/>
+        <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
     </timestep>
     <timestep time="20.00">
         <vehicle id="ego" speed="0.00" pos="499.00" lane="beg_0" laneChangeModel.lcImpatience="0.20"/>
