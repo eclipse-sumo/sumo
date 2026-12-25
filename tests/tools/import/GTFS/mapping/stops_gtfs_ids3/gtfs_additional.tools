@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25 02:51:02.190256 by Eclipse SUMO gtfs2pt.py v1_29_0+0854-82ccecb8bcf
+<!-- generated on 2026-12-25 03:03:11.994927 by Eclipse SUMO gtfs2pt.py v1_29_0+0856-def3cf7e409
 <configuration>
     <merged-csv value="data.csv"/>
     <modes value="bus"/>
@@ -15,5 +15,5 @@
     <busStop id="gtfs_stop2" lane="171756596_0" startPos="31.34" endPos="44.34" friendlyPos="true" name="stopname2"/>
     <busStop id="gtfs_stop3" lane="37983000_0" startPos="28.47" endPos="41.47" friendlyPos="true" name="stopname3"/>
     <busStop id="gtfs_stop1#1" lane="27220201#0_0" startPos="0.00" endPos="13.00" friendlyPos="true" name="stopname1"/>
-    <busStop id="gtfs_stop1#1" lane="-22978945#1_0" startPos="91.82" endPos="104.82" friendlyPos="true" name="stopname1"/>
+    <busStop id="gtfs_stop1#2" lane="-22978945#1_0" startPos="91.82" endPos="104.82" friendlyPos="true" name="stopname1"/>
 </additional>
