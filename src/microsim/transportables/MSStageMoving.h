@@ -116,6 +116,9 @@ public:
 
     virtual void replaceRoute(MSTransportable* const transportable, const ConstMSEdgeVector& edges, int routeOffset);
 
+    /// @brief place transportable on its current route edge if it is still registered on an internal edge, walkingarea or crossing
+    void leaveInternalEdge(MSTransportable* const transportable);
+
     inline const std::vector<const MSEdge*>& getRoute() const {
         return myRoute;
     }
