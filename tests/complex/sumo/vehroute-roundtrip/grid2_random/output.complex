@@ -1,50 +1,50 @@
-Loading net-file from 'input_net.net.xml' ... done (12ms).
+Loading net-file from 'input_net.net.xml' ... done (110ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0558-1762aea5e31 started with time: 0.00.
-Simulation ended at time: 1380.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 1325.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.82s
- Real time factor: 1676.79
- UPS: 362369.380316
+ Duration: 10.87s
+ Real time factor: 121.951
+ UPS: 24665.347446
 Vehicles:
  Inserted: 2000
  Running: 0
  Waiting: 0
- Teleports: 2 (Jam: 1, Yield: 1)
+ Teleports: 1 (Yield: 1)
 Statistics (avg of 2000):
- RouteLength: 470.86
- Speed: 4.16
- Duration: 149.12
- WaitingTime: 78.86
- TimeLoss: 112.36
- DepartDelay: 7.65
-DijkstraRouter answered 5569 queries and explored 40.96 edges on average.
-DijkstraRouter spent 0.03s answering queries (0.01ms on average).
-Loading net-file from 'input_net.net.xml' ... done (9ms).
+ RouteLength: 465.52
+ Speed: 4.32
+ Duration: 133.99
+ WaitingTime: 64.55
+ TimeLoss: 97.61
+ DepartDelay: 4.05
+DijkstraRouter answered 5094 queries and explored 39.66 edges on average.
+DijkstraRouter spent 0.46s answering queries (0.09ms on average).
+Loading net-file from 'input_net.net.xml' ... done (25ms).
 Loading route-files incrementally from 'vr.xml'
 Loading done.
-Simulation version v1_27_1+0558-1762aea5e31 started with time: 0.00.
-Simulation ended at time: 1380.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 1325.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.64s
- Real time factor: 2173.23
- UPS: 469653.543307
+ Duration: 2.44s
+ Real time factor: 543.478
+ UPS: 109921.657096
 Vehicles:
  Inserted: 2000
  Running: 0
  Waiting: 0
- Teleports: 2 (Jam: 1, Yield: 1)
+ Teleports: 1 (Yield: 1)
 Statistics (avg of 2000):
- RouteLength: 470.86
- Speed: 4.16
- Duration: 149.12
- WaitingTime: 78.86
- TimeLoss: 112.36
+ RouteLength: 465.52
+ Speed: 4.32
+ Duration: 133.99
+ WaitingTime: 64.55
+ TimeLoss: 97.61
  DepartDelay: 0.00
-<     <performance clockBegin="1788180733.31" clockEnd="1788180734.13" clockDuration="0.82" traciDuration="0.00" realTimeFactor="1676.79" vehicleUpdatesPerSecond="362369.38" personUpdatesPerSecond="0.00" begin="0.00" end="1380.00" duration="1380.00"/>
->     <performance clockBegin="1788180734.19" clockEnd="1788180734.82" clockDuration="0.64" traciDuration="0.00" realTimeFactor="2173.23" vehicleUpdatesPerSecond="469653.54" personUpdatesPerSecond="0.00" begin="0.00" end="1380.00" duration="1380.00"/>
-<     <vehicleTripStatistics count="2000" routeLength="470.86" speed="4.16" duration="149.12" waitingTime="78.86" timeLoss="112.36" departDelay="7.65" departDelayWaiting="-1.00" totalTravelTime="298230.00" totalDepartDelay="15309.00"/>
->     <vehicleTripStatistics count="2000" routeLength="470.86" speed="4.16" duration="149.12" waitingTime="78.86" timeLoss="112.36" departDelay="0.00" departDelayWaiting="-1.00" totalTravelTime="298230.00" totalDepartDelay="0.00"/>
+<     <performance clockBegin="1798222936.45" clockEnd="1798222947.31" clockDuration="10.87" traciDuration="14.48" realTimeFactor="121.95" vehicleUpdatesPerSecond="24665.35" personUpdatesPerSecond="0.00" begin="0.00" end="1325.00" duration="1325.00"/>
+>     <performance clockBegin="1798222947.52" clockEnd="1798222949.95" clockDuration="2.44" traciDuration="0.00" realTimeFactor="543.48" vehicleUpdatesPerSecond="109921.66" personUpdatesPerSecond="0.00" begin="0.00" end="1325.00" duration="1325.00"/>
+<     <vehicleTripStatistics count="2000" routeLength="465.52" speed="4.32" duration="133.99" waitingTime="64.55" timeLoss="97.61" departDelay="4.05" departDelayWaiting="-1.00" totalTravelTime="267989.00" totalDepartDelay="8107.00"/>
+>     <vehicleTripStatistics count="2000" routeLength="465.52" speed="4.32" duration="133.99" waitingTime="64.55" timeLoss="97.61" departDelay="0.00" departDelayWaiting="-1.00" totalTravelTime="267989.00" totalDepartDelay="0.00"/>
