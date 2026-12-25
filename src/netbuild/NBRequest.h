@@ -131,6 +131,9 @@ public:
     /// @brief writes the XML-representation of the logic as a bitset-logic XML representation
     void computeLogic(const bool checkLaneFoes);
 
+    /// @brief priority approaches where a lane change can introduce a conflict for a yielding movement
+    EdgeSet getLaneFoeApproaches() const;
+
     void writeLogic(OutputDevice& into) const;
 
     const std::string& getFoes(int linkIndex) const;
