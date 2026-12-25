@@ -42,15 +42,16 @@ GNEDestProbReroute::GNEDestProbReroute(GNENet* net):
 GNEDestProbReroute::GNEDestProbReroute(GNEAdditional* rerouterIntervalParent, const std::string& newEdgeDestination, double probability):
     GNEAdditional(rerouterIntervalParent, SUMO_TAG_DEST_PROB_REROUTE, ""),
     GNEAdditionalListed(this),
-    myNewEdgeDestination(newEdgeDestination),
     myProbability(probability) {
     // set parents
     setParent<GNEAdditional*>(rerouterIntervalParent);
-    GNEEdge* realEdge = myNet->getAttributeCarriers()->retrieveEdge(newEdgeDestination, false);
-    if (realEdge) {
-        setParent<GNEEdge*>(realEdge);
+    myNewEdgeDestination = myNet->getAttributeCarriers()->retrieveEdge(newEdgeDestination, false);
+    if (myNewEdgeDestination) {
+        setParent<GNEEdge*>(myNewEdgeDestination);
         // update boundary of rerouter parent
         rerouterIntervalParent->getParentAdditionals().front()->updateCenteringBoundary(true);
+    } else {
+        mySpecialDestination = newEdgeDestination;
     }
 }
 #ifdef _MSC_VER
@@ -159,7 +160,7 @@ GNEDestProbReroute::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_ID:
             return getMicrosimID();
         case SUMO_ATTR_EDGE:
-            return myNewEdgeDestination;
+            return myNewEdgeDestination ? myNewEdgeDestination->getID() : mySpecialDestination;
         case SUMO_ATTR_PROB:
             return toString(myProbability);
         case GNE_ATTR_PARENT:
@@ -231,7 +232,7 @@ GNEDestProbReroute::getPopUpID() const {
 
 std::string
 GNEDestProbReroute::getHierarchyName() const {
-    return getTagStr() + ": " + myNewEdgeDestination;
+    return getTagStr() + ": " + getAttribute(SUMO_ATTR_EDGE);
 }
 
 // ===========================================================================
@@ -246,7 +247,10 @@ GNEDestProbReroute::setAttribute(SumoXMLAttr key, const std::string& value) {
             setAdditionalID(value);
             break;
         case SUMO_ATTR_EDGE:
-            myNewEdgeDestination = value;
+            // edges take precedence over the special values (as in the simulation)
+            myNewEdgeDestination = myNet->getAttributeCarriers()->retrieveEdge(value, false);
+            mySpecialDestination = myNewEdgeDestination ? "" : value;
+            replaceAdditionalParentEdges(myNewEdgeDestination ? value : "");
             break;
         case SUMO_ATTR_PROB:
             myProbability = parse<double>(value);
