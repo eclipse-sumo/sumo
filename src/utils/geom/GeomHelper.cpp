@@ -306,7 +306,7 @@ GeomHelper::calculateLotSpacePosition(const PositionVector& shape, const int ind
             pos.sety(startOffset.y() + 0.5 * width * (1 - cos(radianAngle)) - length * sin(radianAngle));
         } else if (normAngle <= 180) {
             pos.sety(startOffset.y() + 0.5 * width * (1 + cos(radianAngle)) - length * sin(radianAngle));
-        } else if (angle <= 270) {
+        } else if (normAngle <= 270) {
             pos.sety(startOffset.y() + 0.5 * width * (1 - cos(radianAngle - M_PI)));
         } else {
             pos.sety(startOffset.y() + 0.5 * width * (1 + cos(radianAngle - M_PI)));

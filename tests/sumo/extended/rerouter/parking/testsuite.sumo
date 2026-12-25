@@ -22,6 +22,9 @@ angled_roadside_parking
 # test angled roadside parking (including vehicle positions)
 angled_roadside_parking_trailer
 
+# negative angles give the same vehicle positions as the equivalent positive angles
+angled_roadside_parking_negative
+
 # test what happens if a queue forms and a vehicle wants to exit the parkingarea
 congestion
 
