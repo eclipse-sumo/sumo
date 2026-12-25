@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T18:01:46.390680+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <plain-output-prefix value="plain"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <edge_removal>
+        <keep-edges.explicit value="WG,GW,GC,CG,CE,EC,CS,SC"/>
+        <keep-edges.postload value="true"/>
+    </edge_removal>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="CE"/>
+
+    <connection from="CG"/>
+
+    <connection from="CS"/>
+
+    <connection from="EC" to="CG" fromLane="1" toLane="1"/>
+    <connection from="EC" to="CS" fromLane="1" toLane="1"/>
+
+    <connection from="SC" to="CE" fromLane="1" toLane="1"/>
+    <connection from="SC" to="CG" fromLane="1" toLane="1"/>
+
+    <connection from="WG" to="CS" fromLane="1" toLane="1"/>
+    <connection from="WG" to="CE" fromLane="1" toLane="1"/>
+
+    <crossing node="C" edges="CS SC" priority="0" width="4.00" outlineShape="196.70,92.80 203.30,92.80 207.20,96.80 207.20,94.80 205.20,92.80 203.20,92.80 207.20,96.80 192.80,96.80 194.02,96.69 195.02,96.36 195.80,95.80 196.36,95.02 196.69,94.02"/>
+    <crossing node="C" edges="CG WG" priority="0" width="4.00" outlineShape="192.80,103.30 192.80,96.70 194.02,96.69 195.02,96.36 195.80,95.80 196.36,95.02 196.47,94.69 196.80,96.80 196.80,103.20"/>
+    <walkingArea node="C" edges="GC" shape="197.00,97.00 192.00,97.00 192.00,92.00 197.00,92.00" width="4.00"/>
+</connections>

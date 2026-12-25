@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections>
+    <crossing node="E" edges="CE" priority="1"/>
+    <crossing node="E" edges="EC" priority="1"/>
+    <walkingArea node="E" edges="CE">
+        <param key="name" value="end"/>
+    </walkingArea>
+    <walkingArea node="E" edges="CE EC">
+        <param key="name" value="end_median"/>
+    </walkingArea>
+</connections>

@@ -1,0 +1,2 @@
+Warning: Invalid pedestrian topology: crossing ':C_c0' across [CE] has no target.
+Warning: Invalid pedestrian topology at junction 'E'; crossing ':E_c0' starts and ends at walkingarea ':E_w0'.
