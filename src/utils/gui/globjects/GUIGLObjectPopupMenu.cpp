@@ -26,7 +26,7 @@
 #include <utils/common/StringTokenizer.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
-#include <utils/foxtools/MFXLinkLabel.h>
+#include <utils/gui/foxwidgets/MFXLinkLabel.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 #include <utils/gui/div/GUIParameterTableWindow.h>

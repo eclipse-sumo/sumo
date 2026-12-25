@@ -28,7 +28,7 @@
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/geom/GeomHelper.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <microsim/devices/MSDevice_Tripinfo.h>
@@ -97,8 +97,7 @@ MEVehicle::getAngle() const {
 double
 MEVehicle::getSlope() const {
     const MSLane* const lane = getEdge()->getLanes()[MAX2(0, getQueIndex())];
-    return lane->getShape().slopeDegreeAtOffset(lane->interpolateLanePosToGeometryPos(getPositionOnLane()
-                - (MSGlobals::gSlopeCentered ? getLength() / 2 : 0)));
+    return lane->getSlopeAtPosition(getPositionOnLane() - (MSGlobals::gSlopeCentered ? getLength() / 2 : 0));
 }
 
 
@@ -713,6 +712,10 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
             setSegment(nullptr, 0);
             assert(myEventTime != SUMOTime_MIN);
             MSGlobals::gMesoNet->addLeaderCar(this, nullptr, true);
+            // MELoop::teleportVehicle registered the reminders of the edge being
+            // teleported across (entry was already notified before saving),
+            // same as MESegment::loadState does for vehicles on a segment
+            MSGlobals::gMesoNet->getSegmentForEdge(**myCurrEdge)->addReminders(this);
         }
         // see MSBaseVehicle constructor
         if (myParameter->wasSet(VEHPARS_FORCE_REROUTE)) {

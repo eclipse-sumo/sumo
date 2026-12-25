@@ -34,7 +34,7 @@
 #include <microsim/transportables/MSTransportableControl.h>
 #include <utils/vehicle/SUMOVehicle.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice_String.h>
+#include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/xml/SUMOSAXAttributes.h>
 #include "MSDevice_Vehroutes.h"
 
@@ -67,8 +67,8 @@ void
 MSDevice_Vehroutes::init() {
     const OptionsCont& oc = OptionsCont::getOptions();
     if (oc.isSet("vehroute-output")) {
-        OutputDevice::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
-        OutputDevice& od = OutputDevice::getDeviceByOption("vehroute-output");
+        OptionsCont::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
+        OutputDevice& od = OptionsCont::getDeviceByOption("vehroute-output");
         if (!od.isXML()) {
             WRITE_WARNING("Vehroute output does not fully support tabular formats. Sorting and stop output will not work.");
         }
@@ -343,7 +343,7 @@ MSDevice_Vehroutes::generateOutput(OutputDevice* /*tripinfoOut*/) const {
 void
 MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     const OptionsCont& oc = OptionsCont::getOptions();
-    OutputDevice& routeOut = OutputDevice::getDeviceByOption("vehroute-output");
+    OutputDevice& routeOut = OptionsCont::getDeviceByOption("vehroute-output");
     OutputDevice_String stringOut(1);
     OutputDevice& od = mySorted && routeOut.isXML() ? stringOut : routeOut;
     SUMOVehicleParameter tmp = myHolder.getParameter();
