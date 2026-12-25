@@ -12,3 +12,6 @@ decals_load
 
 # taking snapshots
 snapshot
+
+# Loading color and scale modes by name, unknown names are reported
+scheme_names
