@@ -26,7 +26,7 @@
 #include <iostream>
 #include <map>
 #include <sstream>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <microsim/MSLink.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEventControl.h>
