@@ -159,7 +159,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="rend_car-1.00:rend_bwd-1.00" line="!access" length="0.00" successors="rend_bwd-1.00"/>
     <edge id="rend_depart_connector:rend_car-1.00" line="!access" length="0.00" successors="rend_car-1.00"/>
     <edge id="rend_depart_connector:rend_car-1.00:taxi" line="!access" length="0.00" successors="rend_car-1.00"/>
-    <edge id="beg2left" line="!stop" length="0.00" successors="beg2left:beg2left_fwd250.00 beg2left:beg2left_bwd-1.00 train:left2end"/>
+    <edge id="beg2left" line="!stop" length="0.00" successors="beg2left:beg2left_fwd250.00 beg2left:beg2left_bwd-1.00 beg2left:train:left2end"/>
     <edge id="gneE0_car240.00" line="!car" length="1000.00" successors="gneE0_car1240.00 gneE0_car240.00:left2end"/>
     <edge id="gneE0_car-1.00:beg2left" line="!access" length="0.00" successors="beg2left"/>
     <edge id="beg2left_fwd250.00" line="!ped" length="245.30" successors="left_fwd-1.00 beg2left_arrival_connector250.00"/>
@@ -190,6 +190,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <edge id="left2end_depart_connector250.00" line="!connector" length="243.80" successors="left2end_fwd250.00 left2end_bwd250.00 left2end_car250.00"/>
     <edge id="left2end_arrival_connector250.00" line="!connector" length="243.80" successors=""/>
     <edge id="train:left2end" line="train" length="1379.19" successors="left2end"/>
+    <edge id="beg2left:train:left2end" line="!access" length="0.00" successors="train:left2end"/>
     <edge id=":absEnd_0_fwd-1.00::absEnd_0_car-1.00:taxi" line="!access" length="0.00" successors=":absEnd_0_car-1.00"/>
     <edge id=":beg_0_fwd-1.00::beg_0_car-1.00:taxi" line="!access" length="0.00" successors=":beg_0_car-1.00"/>
     <edge id=":beg_1_fwd-1.00::beg_1_car-1.00:taxi" line="!access" length="0.00" successors=":beg_1_car-1.00"/>

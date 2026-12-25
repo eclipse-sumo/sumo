@@ -37,16 +37,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" costs="0.00 160.00 50.00 0.00"/>
     </person>
     <person id="transferReserve" depart="900.00" departPos="250.00">
-        <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" costs="0.00 160.00 50.00 0.00"/>
+        <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" rideReserve="30.00" costs="0.00 160.00 350.00 0.00"/>
     </person>
     <person id="access" depart="1000.00" departPos="250.00">
         <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" costs="0.00 60.00 50.00 0.00"/>
     </person>
     <person id="accessReserve" depart="1000.00" departPos="250.00">
-        <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" costs="0.00 60.00 50.00 0.00"/>
+        <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" rideReserve="30.00" costs="0.00 360.00 350.00 0.00"/>
     </person>
     <person id="fromStop" depart="1000.00">
         <stop busStop="beg_0" duration="0.00"/>
-        <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" costs="60.00 50.00 0.00"/>
+        <personTrip from="beg" to="end" modes="public" departPos="250.00" walkFactor="0.75" rideReserve="30.00" costs="360.00 350.00 0.00"/>
     </person>
 </routes>

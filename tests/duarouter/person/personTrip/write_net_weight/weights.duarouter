@@ -191,6 +191,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="left2end_depart_connector250.00" traveltime="0.00" effort="0.00"/>
         <edge id="left2end_arrival_connector250.00" traveltime="0.00" effort="0.00"/>
         <edge id="train:left2end" traveltime="60.00" effort="0.00"/>
+        <edge id="beg2left:train:left2end" traveltime="0.00" effort="0.00"/>
         <edge id=":absEnd_0_fwd-1.00::absEnd_0_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id=":beg_0_fwd-1.00::beg_0_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
         <edge id=":beg_1_fwd-1.00::beg_1_car-1.00:taxi" traveltime="300.00" effort="0.00"/>
