@@ -395,8 +395,18 @@ class Net:
             if not allowFallback:
                 raise
             warnings.warn("Module 'rtree' not available. Using brute-force fallback.")
+            point = (x, y)
+            xmin, ymin, xmax, ymax = x - r, y - r, x + r, y + r
+            # Avoid the extra geometry check for network-wide lookups.
+            (netMinX, netMinY), (netMaxX, netMaxY) = self.getBBoxXY()
+            checkBounds = netMinX < xmin or netMinY < ymin or netMaxX > xmax or netMaxY > ymax
             for the_edge in self._edges:
-                d = sumolib.geomhelper.distancePointToPolygon((x, y), the_edge.getShape(includeJunctions))
+                shape = the_edge.getShape(includeJunctions)
+                if checkBounds and len(shape) > 1:
+                    left, bottom, right, top = sumolib.geomhelper.addToBoundingBox(shape)
+                    if right < xmin or left > xmax or top < ymin or bottom > ymax:
+                        continue
+                d = sumolib.geomhelper.distancePointToPolygon(point, shape)
                 if d < r:
                     edges.append((the_edge, d))
         return edges
