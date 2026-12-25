@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="sumo-test">
+  <!-- 101: motor_vehicle=no overridden by bus=yes + bicycle=yes (bus before motor_vehicle) -->
+  <node id="1011" lat="52.5000" lon="13.4000"/>
+  <node id="1012" lat="52.5000" lon="13.4010"/>
+  <!-- 102: bus=no before psv=yes (specific denial overrides general allow) -->
+  <node id="1021" lat="52.5010" lon="13.4000"/>
+  <node id="1022" lat="52.5010" lon="13.4010"/>
+  <!-- 103: bus=yes before psv=no (specific allow overrides general denial) -->
+  <node id="1031" lat="52.5020" lon="13.4000"/>
+  <node id="1032" lat="52.5020" lon="13.4010"/>
+  <!-- 104: fine-grained mode denials (motorcar, hgv, taxi, motorcycle, moped) -->
+  <node id="1041" lat="52.5030" lon="13.4000"/>
+  <node id="1042" lat="52.5030" lon="13.4010"/>
+  <!-- 105: access=delivery on pedestrian zone keeps pedestrians and adds delivery + bus -->
+  <node id="1051" lat="52.5040" lon="13.4000"/>
+  <node id="1052" lat="52.5040" lon="13.4010"/>
+  <!-- 106: motor_vehicle=delivery on residential blocks cars/trucks, keeps delivery/foot/bike -->
+  <node id="1061" lat="52.5050" lon="13.4000"/>
+  <node id="1062" lat="52.5050" lon="13.4010"/>
+  <!-- 107: access=yes on footway must not add motor vehicles -->
+  <node id="1071" lat="52.5060" lon="13.4000"/>
+  <node id="1072" lat="52.5060" lon="13.4010"/>
+  <!-- 108: access=no overridden by motor_vehicle=yes -->
+  <node id="1081" lat="52.5070" lon="13.4000"/>
+  <node id="1082" lat="52.5070" lon="13.4010"/>
+  <!-- 109: per-lane hierarchy (#16783): bus:lanes before psv:lanes + hgv:lanes -->
+  <node id="1091" lat="52.5080" lon="13.4000"/>
+  <node id="1092" lat="52.5080" lon="13.4010"/>
+  <!-- 110: oneway=-1 unsuffixed access:lanes + bicycle:lanes (access:lanes=yes does not add foot) -->
+  <node id="1101" lat="52.5090" lon="13.4000"/>
+  <node id="1102" lat="52.5090" lon="13.4010"/>
+  <!-- 111: bare access=no blocks all road traffic including bus (keeping emergency/authority) -->
+  <node id="1111" lat="52.5100" lon="13.4000"/>
+  <node id="1112" lat="52.5100" lon="13.4010"/>
+  <!-- 112: vehicle:lanes=yes|no + bus:lanes=no|designated (curb lane 0 becomes designated bus lane; bike-access adds bicycle) -->
+  <node id="1121" lat="52.5110" lon="13.4000"/>
+  <node id="1122" lat="52.5110" lon="13.4010"/>
+  <!-- 113: access=no + emergency=no blocks all classes including emergency/authority -->
+  <node id="1131" lat="52.5120" lon="13.4000"/>
+  <node id="1132" lat="52.5120" lon="13.4010"/>
+  <!-- 114: access=emergency restricts road to emergency/authority only -->
+  <node id="1141" lat="52.5130" lon="13.4000"/>
+  <node id="1142" lat="52.5130" lon="13.4010"/>
+  <!-- 115: access=no + psv=bus allows bus only (no taxi) and keeps psv type -->
+  <node id="1151" lat="52.5140" lon="13.4000"/>
+  <node id="1152" lat="52.5140" lon="13.4010"/>
+  <!-- 116: bare vehicle:lanes=yes|no blocks all vehicles (motor + bicycle) on curb lane 0 -->
+  <node id="1161" lat="52.5150" lon="13.4000"/>
+  <node id="1162" lat="52.5150" lon="13.4010"/>
+
+  <way id="101">
+    <nd ref="1011"/>
+    <nd ref="1012"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="bus" v="yes"/>
+    <tag k="bicycle" v="yes"/>
+    <tag k="motor_vehicle" v="no"/>
+  </way>
+
+  <way id="102">
+    <nd ref="1021"/>
+    <nd ref="1022"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="bus" v="no"/>
+    <tag k="psv" v="yes"/>
+  </way>
+
+  <way id="103">
+    <nd ref="1031"/>
+    <nd ref="1032"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="bus" v="yes"/>
+    <tag k="psv" v="no"/>
+  </way>
+
+  <way id="104">
+    <nd ref="1041"/>
+    <nd ref="1042"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="motorcar" v="no"/>
+    <tag k="hgv" v="no"/>
+    <tag k="taxi" v="no"/>
+    <tag k="motorcycle" v="no"/>
+    <tag k="moped" v="no"/>
+  </way>
+
+  <way id="105">
+    <nd ref="1051"/>
+    <nd ref="1052"/>
+    <tag k="highway" v="pedestrian"/>
+    <tag k="access" v="delivery"/>
+    <tag k="psv" v="yes"/>
+  </way>
+
+  <way id="106">
+    <nd ref="1061"/>
+    <nd ref="1062"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="motor_vehicle" v="delivery"/>
+  </way>
+
+  <way id="107">
+    <nd ref="1071"/>
+    <nd ref="1072"/>
+    <tag k="highway" v="footway"/>
+    <tag k="access" v="yes"/>
+  </way>
+
+  <way id="108">
+    <nd ref="1081"/>
+    <nd ref="1082"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="access" v="no"/>
+    <tag k="motor_vehicle" v="yes"/>
+  </way>
+
+  <way id="109">
+    <nd ref="1091"/>
+    <nd ref="1092"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="4"/>
+    <tag k="bus:lanes" v="yes|yes|designated|designated"/>
+    <tag k="psv:lanes" v="yes|yes|designated|no"/>
+    <tag k="hgv:lanes" v="no|yes|no|no"/>
+  </way>
+
+  <way id="110">
+    <nd ref="1101"/>
+    <nd ref="1102"/>
+    <tag k="highway" v="trunk"/>
+    <tag k="oneway" v="-1"/>
+    <tag k="lanes" v="2"/>
+    <tag k="access:lanes" v="no|yes"/>
+    <tag k="bicycle:lanes" v="designated|yes"/>
+  </way>
+
+  <way id="111">
+    <nd ref="1111"/>
+    <nd ref="1112"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="access" v="no"/>
+  </way>
+
+  <way id="112">
+    <nd ref="1121"/>
+    <nd ref="1122"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="vehicle:lanes" v="yes|no"/>
+    <tag k="bus:lanes" v="no|designated"/>
+  </way>
+
+  <way id="113">
+    <nd ref="1131"/>
+    <nd ref="1132"/>
+    <tag k="highway" v="residential"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="access" v="no"/>
+    <tag k="emergency" v="no"/>
+  </way>
+
+  <way id="114">
+    <nd ref="1141"/>
+    <nd ref="1142"/>
+    <tag k="highway" v="service"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="access" v="emergency"/>
+  </way>
+
+  <way id="115">
+    <nd ref="1151"/>
+    <nd ref="1152"/>
+    <tag k="highway" v="service"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="access" v="no"/>
+    <tag k="psv" v="bus"/>
+  </way>
+
+  <way id="116">
+    <nd ref="1161"/>
+    <nd ref="1162"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="lanes" v="2"/>
+    <tag k="vehicle:lanes" v="yes|no"/>
+  </way>
+</osm>

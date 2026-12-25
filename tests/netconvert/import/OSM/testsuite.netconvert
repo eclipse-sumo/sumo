@@ -145,3 +145,6 @@ oneway_reverse_lanes
 
 # --construction-date filtering of OSM construction ways and stop nodes (#8555)
 construction_date
+
+# OSM access hierarchy and per-lane access overrides (#15307, #16783)
+access_hierarchy
