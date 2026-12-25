@@ -1,0 +1,3 @@
+Warning: Missing green phase in tlLogic 'C', program 'minor' for tl-index 5.
+Warning: Teleporting vehicle 'foe.3'; junction collision with vehicle 'ego', lane=':C_11_1', gap=-1.00, time=16.00, stage=move.
+Warning: Vehicle 'foe.3' ends teleporting on edge 'CN', time=16.00.
