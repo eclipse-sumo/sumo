@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <vector>
+#include <utils/foxtools/fxheader.h>
 #include <microsim/transportables/MSTransportableControl.h>
 
 
@@ -60,11 +61,29 @@ public:
 
     /** @brief Returns the list of all known persons by gl-id
      * @param[fill] into The list to fill with vehicle ids
-     * @todo Well, what about concurrent modifications?
      */
     void insertIDs(std::vector<GUIGlID>& into);
+
+    /// @brief adds a single transportable while no other thread reads the transportables
+    bool add(MSTransportable* transportable) override;
+
+    /// @brief removes a single transportable while no other thread reads the transportables
+    void erase(MSTransportable* transportable) override;
+
+    /// @brief removes all transportables while no other thread reads the transportables
+    void clearState() override;
+
+    /// @brief lock access to transportable removal/additions for thread synchronization
+    void secureTransportables();
+
+    /// @brief unlock access to transportable removal/additions for thread synchronization
+    void releaseTransportables();
 
 protected:
 
     const bool myIsPerson;
+
+private:
+    /// @brief The mutex used to avoid concurrent updates of the transportables
+    mutable FXMutex myLock;
 };

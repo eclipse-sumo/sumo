@@ -96,6 +96,13 @@ GUIMEVehicleControl::getHaltingVehicleNo() const {
 
 
 void
+GUIMEVehicleControl::clearState(const bool reinit) {
+    FXMutexLock locker(myLock);
+    MEVehicleControl::clearState(reinit);
+}
+
+
+void
 GUIMEVehicleControl::secureVehicles() {
     myLock.lock();
 }
