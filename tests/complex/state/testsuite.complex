@@ -52,6 +52,9 @@ xml
 # ensure correct exitTimes after loading state
 vehroute_exit_times
 
+# continue the sequence of deterministic vtype dists after loading state
+dists_deterministic
+
 # include route and vtype dists with xml output
 dists_xml
 

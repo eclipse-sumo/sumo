@@ -10,6 +10,9 @@ calibrate_type_junction_local
 # map from one type distribution to another.
 calibrate_type_distribution
 
+# map to a deterministic type distribution
+calibrate_type_deterministic
+
 # calibrate type and speed at the same time
 type_and_speed
 

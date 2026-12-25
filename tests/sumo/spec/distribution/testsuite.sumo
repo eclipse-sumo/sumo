@@ -1,6 +1,18 @@
 # checks using basic vtype distribution
 vtype_basic
 
+# vtype distributions with attribute deterministic assign exact counts
+vtype_deterministic
+
+# deterministic vtype distributions with upscaled traffic
+vtype_deterministic_scale_up
+
+# deterministic vtype distributions with downscaled traffic and types that have their own scale
+vtype_deterministic_scale_down
+
+# deterministic vtype distributions with types that cannot be used (not allowed on the departure edge or invalid device parameters)
+vtype_deterministic_permissions
+
 # per-type departure and arrival parameters
 vtype_depart_arrival
 

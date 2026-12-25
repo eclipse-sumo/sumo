@@ -1,0 +1,12 @@
+<routes>
+    <route id="r" edges="WC CE"/>
+    <!-- the trips are routed in parallel -->
+    <personFlow id="trip" begin="0" end="1" number="10">
+        <stop edge="WC" duration="1"/>
+        <personTrip to="CE" modes="car" vTypes="tripDist"/>
+    </personFlow>
+    <personFlow id="defaultTrip" begin="0" end="1" number="10">
+        <stop edge="WC" duration="1"/>
+        <personTrip to="CE" modes="car"/>
+    </personFlow>
+</routes>

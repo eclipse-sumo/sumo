@@ -1,0 +1,8 @@
+Warning: Vehicle class 'bicycle' of vType 'bike' is set as ignored by option --meso-ignore-lanes-by-vclass to ensure default vehicle capacity. Set option --meso-lane-queue for multi-modal meso simulation
+Warning: Vehicle class 'bicycle' of vType 'invalidToC' is set as ignored by option --meso-ignore-lanes-by-vclass to ensure default vehicle capacity. Set option --meso-lane-queue for multi-modal meso simulation
+Warning: Reducing period to 1 for calibrator 'c'
+Warning: Ignoring vehicle type 'car' when routing person 'p.0' because it is not allowed on the start edge.
+Warning: Ignoring vehicle type 'car' when routing person 'p.1' because it is not allowed on the start edge.
+Warning: Vehicle 'c.0.1' is not allowed to depart on any lane of edge 'beg'.
+Warning: ToC device is not supported by the mesoscopic simulation.
+Warning: ToC device is not supported by the mesoscopic simulation.

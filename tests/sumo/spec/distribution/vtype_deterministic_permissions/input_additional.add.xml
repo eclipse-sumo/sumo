@@ -1,0 +1,15 @@
+<additional>
+    <!-- type car is not allowed on edge beg and must not block the sequences -->
+    <vType id="car"/>
+    <vType id="bike" vClass="bicycle"/>
+    <vType id="invalidToC" vClass="bicycle">
+        <param key="has.toc.device" value="true"/>
+    </vType>
+    <vTypeDistribution id="tripDist" deterministic="2" vTypes="car bike" probabilities="0.5 0.5"/>
+    <vTypeDistribution id="calibratorDist" deterministic="2" vTypes="car bike" probabilities="0.5 0.5"/>
+    <vTypeDistribution id="vehicleDist" deterministic="2" vTypes="invalidToC bike" probabilities="0.5 0.5"/>
+    <route id="r" edges="beg end"/>
+    <calibrator id="c" edge="beg" pos="0" period="10">
+        <flow begin="0" end="60" route="r" type="calibratorDist" vehsPerHour="360"/>
+    </calibrator>
+</additional>

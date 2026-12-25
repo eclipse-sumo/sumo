@@ -1,0 +1,51 @@
+<routes>
+    <vType id="a" sigma="0"/>
+    <vType id="b" sigma="0"/>
+    <vType id="none" scale="0"/>
+    <vType id="half" scale="0.5"/>
+    <vType id="tenth" scale="0.1"/>
+    <vType id="p" vClass="pedestrian"/>
+    <vType id="noPerson" vClass="pedestrian" scale="0"/>
+    <route id="r" edges="beg end"/>
+
+    <vTypeDistribution id="vehDist" deterministic="4" vTypes="a b" probabilities="0.5 0.5"/>
+    <vTypeDistribution id="zeroVehDist" deterministic="2" vTypes="none a"/>
+    <vTypeDistribution id="zeroFlowDist" deterministic="2" vTypes="none b"/>
+    <vTypeDistribution id="tenthDist" deterministic="2" vTypes="tenth a"/>
+    <vTypeDistribution id="halfDist" deterministic="2" vTypes="half b"/>
+    <vTypeDistribution id="personDist" deterministic="2" vTypes="noPerson p"/>
+
+    <personFlow id="persons" type="personDist" begin="0" end="80" number="8">
+        <walk edges="beg end"/>
+    </personFlow>
+    <vehicle id="v0" type="vehDist" route="r" depart="0"/>
+    <vehicle id="v1" type="vehDist" route="r" depart="1"/>
+    <vehicle id="v2" type="vehDist" route="r" depart="2"/>
+    <vehicle id="v3" type="vehDist" route="r" depart="3"/>
+    <vehicle id="v4" type="vehDist" route="r" depart="4"/>
+    <vehicle id="v5" type="vehDist" route="r" depart="5"/>
+    <vehicle id="v6" type="vehDist" route="r" depart="6"/>
+    <vehicle id="v7" type="vehDist" route="r" depart="7"/>
+    <vehicle id="z0" type="zeroVehDist" route="r" depart="10"/>
+    <vehicle id="z1" type="zeroVehDist" route="r" depart="11"/>
+    <vehicle id="z2" type="zeroVehDist" route="r" depart="12"/>
+    <vehicle id="z3" type="zeroVehDist" route="r" depart="13"/>
+    <vehicle id="h0" type="halfDist" route="r" depart="20"/>
+    <vehicle id="h1" type="halfDist" route="r" depart="21"/>
+    <vehicle id="h2" type="halfDist" route="r" depart="22"/>
+    <vehicle id="h3" type="halfDist" route="r" depart="23"/>
+    <vehicle id="h4" type="halfDist" route="r" depart="24"/>
+    <vehicle id="h5" type="halfDist" route="r" depart="25"/>
+    <vehicle id="h6" type="halfDist" route="r" depart="26"/>
+    <vehicle id="h7" type="halfDist" route="r" depart="27"/>
+    <vehicle id="h8" type="halfDist" route="r" depart="28"/>
+    <vehicle id="h9" type="halfDist" route="r" depart="29"/>
+    <vehicle id="h10" type="halfDist" route="r" depart="30"/>
+    <vehicle id="h11" type="halfDist" route="r" depart="31"/>
+    <vehicle id="h12" type="halfDist" route="r" depart="32"/>
+    <vehicle id="h13" type="halfDist" route="r" depart="33"/>
+    <vehicle id="h14" type="halfDist" route="r" depart="34"/>
+    <vehicle id="h15" type="halfDist" route="r" depart="35"/>
+    <flow id="tenth" type="tenthDist" route="r" begin="40" end="120" number="40"/>
+    <flow id="flow" type="zeroFlowDist" route="r" begin="40" end="120" number="8"/>
+</routes>

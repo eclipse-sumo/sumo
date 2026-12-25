@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T01:51:49.170008+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <time>
+        <end value="400"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p.2" depart="20.00" arrival="90.00">
+        <ride from="beg" to="end" arrivalPos="50.00" lines="p.2_0"/>
+    </person>
+
+    <vehicle id="p.2_0" type="bike" depart="triggered" arrivalPos="50.00" arrivalSpeed="0.00" arrival="90.00">
+        <routeDistribution>
+            <route replacedOnEdge="" reason="person:p.2" replacedAtTime="20.00" probability="0" edges="beg"/>
+            <route edges="beg end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="c.0.0" type="bike" depart="42.00" arrival="119.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="c.0.1" type="bike" depart="43.00" arrival="120.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="c.0.2" type="bike" depart="46.00" arrival="122.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="c.0.3" type="bike" depart="53.00" arrival="129.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="c.0.4" type="bike" depart="57.00" arrival="133.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="v.0" type="bike" depart="100.00" arrival="178.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="v.1" type="bike" depart="105.00" arrival="184.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <person id="p.0" depart="0.00" arrival="280.00">
+        <walk edges="beg end"/>
+    </person>
+
+    <person id="p.1" depart="10.00" arrival="290.00">
+        <walk edges="beg end"/>
+    </person>
+
+    <person id="p.3" depart="30.00" arrival="311.00">
+        <walk edges="beg end"/>
+    </person>
+
+</routes>

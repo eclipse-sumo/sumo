@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T15:48:44.971417+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <processing>
+        <scale value="0.5"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="v0" type="b" depart="0.00" arrival="36.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="v2" type="a" depart="2.00" arrival="38.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="v4" type="a" depart="4.00" arrival="40.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="v6" type="b" depart="6.00" arrival="42.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="h0" type="half" depart="20.00" arrival="56.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="h4" type="b" depart="24.00" arrival="60.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="h6" type="b" depart="26.00" arrival="62.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="h8" type="b" depart="28.00" arrival="64.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="h12" type="b" depart="32.00" arrival="68.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="h14" type="b" depart="34.00" arrival="70.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="tenth.0" type="tenth" depart="40.00" arrival="76.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <vehicle id="tenth.1" type="tenth" depart="80.00" arrival="116.00">
+        <route edges="beg end"/>
+    </vehicle>
+
+    <person id="persons.0" type="p" depart="0.00" arrival="540.00">
+        <walk edges="beg end"/>
+    </person>
+
+    <person id="persons.4" type="p" depart="40.00" arrival="580.00">
+        <walk edges="beg end"/>
+    </person>
+
+    <person id="persons.6" type="p" depart="60.00" arrival="600.00">
+        <walk edges="beg end"/>
+    </person>
+
+</routes>
