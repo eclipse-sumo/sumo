@@ -31,6 +31,13 @@ both_ramp_explicite
 # network with an both ramps, explicite set, near nodes (joined into one ramp)
 both_near_explicite
 
+# fully closed reverse edges (common in OpenDRIVE networks) do not prevent ramps, see #13027
+both_ramp_closed_reverse
+both_ramp_closed_reverse_explicite
+
+# the first highway edges are shorter than the ramp length, the ramps continue past closed reverse edges
+both_ramp_closed_reverse_short
+
 # network with both ramps, guessing enabled but the default ids cannot be used
 both_ramp_id_clash
 
