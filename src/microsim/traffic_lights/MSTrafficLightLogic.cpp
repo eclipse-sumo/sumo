@@ -53,8 +53,13 @@ const MSTrafficLightLogic::LaneVector MSTrafficLightLogic::myEmptyLaneVector;
  * ----------------------------------------------------------------------- */
 MSTrafficLightLogic::SwitchCommand::SwitchCommand(MSTLLogicControl& tlcontrol,
         MSTrafficLightLogic* tlLogic, SUMOTime nextSwitch) :
+    SwitchCommand(tlcontrol, tlLogic, nextSwitch, nextSwitch) {}
+
+
+MSTrafficLightLogic::SwitchCommand::SwitchCommand(MSTLLogicControl& tlcontrol,
+        MSTrafficLightLogic* tlLogic, SUMOTime nextSwitch, SUMOTime assumedNextSwitch) :
     myTLControl(tlcontrol), myTLLogic(tlLogic),
-    myAssumedNextSwitch(nextSwitch), myAmValid(true) {
+    myAssumedNextSwitch(assumedNextSwitch), myScheduledSwitch(nextSwitch), myAmValid(true) {
     // higher than default command priority of 0
     priority = std::numeric_limits<int>::max();
 }
@@ -69,6 +74,9 @@ MSTrafficLightLogic::SwitchCommand::execute(SUMOTime t) {
     // check whether this command has been descheduled
     if (!myAmValid) {
         return 0;
+    }
+    if (myScheduledSwitch < 0) {
+        myScheduledSwitch = t;
     }
     if (!myTLLogic->isActive() && myTLLogic->sleep(t)) {
         // the program catches up on the skipped switches when it is read or activated
@@ -92,6 +100,7 @@ MSTrafficLightLogic::SwitchCommand::execute(SUMOTime t) {
         }
     }
     myAssumedNextSwitch = t + next;
+    myScheduledSwitch += next;
     return next;
 }
 
@@ -107,6 +116,7 @@ MSTrafficLightLogic::SwitchCommand::deschedule(MSTrafficLightLogic* tlLogic) {
 
 SUMOTime
 MSTrafficLightLogic::SwitchCommand::shiftTime(SUMOTime currentTime, SUMOTime execTime, SUMOTime newTime) {
+    myScheduledSwitch = newTime;
     if (myTLLogic->getDefaultCycleTime() == DELTA_T) {
         // MSRailSignal
         return newTime;
@@ -130,6 +140,8 @@ MSTrafficLightLogic::MSTrafficLightLogic(MSTLLogicControl& tlcontrol, const std:
     myLogicType(logicType),
     myCurrentDurationIncrement(-1),
     myPendingSwitch(-1),
+    myPendingAssumedSwitch(-1),
+    myFirstSkippedSwitchStep(0),
     myDefaultCycleTime(0),
     myAmActive(true) {
     mySwitchCommand = new SwitchCommand(tlcontrol, this, delay);
@@ -451,7 +463,7 @@ MSTrafficLightLogic::getLinkIndex(const MSLink* const link) const {
 // ----------- Dynamic Information Retrieval
 SUMOTime
 MSTrafficLightLogic::getNextSwitchTime() const {
-    return mySwitchCommand != nullptr ? mySwitchCommand->getNextSwitchTime() : myPendingSwitch;
+    return mySwitchCommand != nullptr ? mySwitchCommand->getNextSwitchTime() : myPendingAssumedSwitch;
 }
 
 
@@ -459,7 +471,7 @@ void
 MSTrafficLightLogic::wakeUp(MSTLLogicControl& tlcontrol) {
     catchUp();
     if (myPendingSwitch >= 0) {
-        mySwitchCommand = new SwitchCommand(tlcontrol, this, myPendingSwitch);
+        mySwitchCommand = new SwitchCommand(tlcontrol, this, myPendingSwitch, myPendingAssumedSwitch);
         MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(mySwitchCommand, myPendingSwitch);
         myPendingSwitch = -1;
     }

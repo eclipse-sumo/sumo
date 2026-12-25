@@ -462,6 +462,8 @@ protected:
         SwitchCommand(MSTLLogicControl& tlcontrol,
                       MSTrafficLightLogic* tlLogic,
                       SUMOTime nextSwitch);
+        SwitchCommand(MSTLLogicControl& tlcontrol, MSTrafficLightLogic* tlLogic,
+                      SUMOTime nextSwitch, SUMOTime assumedNextSwitch);
 
         /// @brief Destructor
         ~SwitchCommand();
@@ -486,6 +488,11 @@ protected:
             return myAssumedNextSwitch;
         }
 
+        /// @brief Returns the event deadline used to schedule the next switch
+        SUMOTime getScheduledSwitchTime() const {
+            return myScheduledSwitch;
+        }
+
         /** @brief Reschedule or deschedule the command when quick-loading state
          *
          * The implementations should return -1 if the command shall not be re-scheduled,
@@ -508,6 +515,9 @@ protected:
 
         /// @brief Assumed switch time (may change in case of adaptive traffic lights)
         SUMOTime myAssumedNextSwitch;
+
+        /// @brief Deadline kept by the event queue
+        SUMOTime myScheduledSwitch;
 
         /// @brief Information whether this switch command is still valid
         bool myAmValid;
@@ -552,8 +562,14 @@ protected:
     /// @brief The current switch command
     SwitchCommand* mySwitchCommand;
 
-    /// @brief The time of the next switch of a sleeping program (-1 if it is not sleeping)
+    /// @brief Event deadline for a sleeping program (-1 when the event is queued)
     SUMOTime myPendingSwitch;
+
+    /// @brief Assumed switch time reported while the event is unqueued
+    SUMOTime myPendingAssumedSwitch;
+
+    /// @brief Earliest simulation step at which a skipped switch could execute
+    SUMOTime myFirstSkippedSwitchStep;
 
     /// @brief The cycle time (without changes)
     SUMOTime myDefaultCycleTime;

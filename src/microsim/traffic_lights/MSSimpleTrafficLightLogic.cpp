@@ -123,8 +123,10 @@ MSSimpleTrafficLightLogic::sleep(SUMOTime t) {
         return false;
     }
     // the event control deletes the switch command
+    myPendingSwitch = mySwitchCommand->getScheduledSwitchTime();
+    myPendingAssumedSwitch = mySwitchCommand->getNextSwitchTime();
+    myFirstSkippedSwitchStep = t;
     mySwitchCommand = nullptr;
-    myPendingSwitch = t;
     return true;
 }
 
@@ -138,10 +140,15 @@ MSSimpleTrafficLightLogic::catchUp() {
     const SUMOTime now = SIMSTEP;
     const SUMOTime end = MSNet::getInstance()->getTLSControl().switchEventsDone(now) ? now + DELTA_T : now;
     while (myPendingSwitch < end) {
-        SUMOTime next = switchAt(myPendingSwitch);
+        // The queue runs a deadline during the step that contains it. An overdue
+        // deadline runs at the step when the queue first encounters it.
+        const SUMOTime step = MAX2(myFirstSkippedSwitchStep,
+                                  end - DELTA_T * (1 + (end - 1 - myPendingSwitch) / DELTA_T));
+        SUMOTime next = switchAt(step);
         while (next == 0) {
-            next = switchAt(myPendingSwitch);
+            next = switchAt(step);
         }
+        myPendingAssumedSwitch = step + next;
         myPendingSwitch += next;
     }
 }
