@@ -1,0 +1,5 @@
+--no-step-log --net-file=net.net.xml --routes=input_routes.rou.xml
+--end 15
+--fcd-output fcd.xml
+--device.fcd.begin 12
+--fcd-output.attributes speed,pos,lane
