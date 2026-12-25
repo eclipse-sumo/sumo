@@ -5732,7 +5732,7 @@ MSVehicle::checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, do
     if (MSGlobals::gLateralResolution > 0) {
         const double lcmManeuverDist = myLaneChangeModel->getManeuverDist();
         const double traciLatDist = myInfluencer != nullptr ? myInfluencer->getLatDist() : 0.;
-        const double activeManeuverDist = lcmManeuverDist != 0 ? lcmManeuverDist : traciLatDist;
+        const double activeManeuverDist = traciLatDist != 0 ? traciLatDist : lcmManeuverDist;
         if (activeManeuverDist != 0) {
             const double halfOldWidth = 0.5 * oldLane->getWidth();
             const double halfVehWidth = 0.5 * getWidth();
