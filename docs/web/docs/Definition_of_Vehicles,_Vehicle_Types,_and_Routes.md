@@ -1231,6 +1231,7 @@ Stops can be children of vehicles, routes, persons or containers.
 | parkingArea        | string            | valid parkingArea ids                                                                        | \-                 | for more info see [parkingArea](Simulation/ParkingArea.md#letting_vehicles_stop_at_a_parking_area) |
 | lane               | string            | lane id                                                                                      | \-                 | the lane id takes the form <edge_id\>\_<lane_index\>. the edge has to be part of the corresponding route. If the edge supports [opposite direction driving](Simulation/OppositeDirectionDriving.md), the lane index may use values beyond the lane indices of the stop edge to define stops on the opposite side.   |
 | edge               | string            | edge id  | \-                 | the vehicle with stop on the rightmost lane that allows its vClass |
+| lanes              | string            | ANY | \-                 | requires attribute `edge`. The stop is served on any lane of the edge ([see below](#stops_on_any_lane))                              |
 | endPos             | float(m)          | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | lane.length        |                                                                                                                        |
 | startPos           | float(m)          | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | endPos-0.2m        | there must be a difference of more than 0.1m between *startPos* and *endPos*                                           |
 | friendlyPos        | bool              | true,false                                                                                   | false              | whether invalid stop positions should be corrected automatically                                                       |
@@ -1274,6 +1275,17 @@ Stops can be children of vehicles, routes, persons or containers.
 
 !!! note
     Bus stops must have a length of at least 10
+
+## Stops on any lane
+
+```xml
+<stop edge="E0" lanes="ANY" duration="10"/>
+```
+
+A stop or waypoint with `lanes="ANY"` does not influence the choice of the lane. The vehicle selects its lane as if the stop did not exist and it reaches the stop on any lane of the edge at the given position. A vehicle does not start a lane change during a stop. It completes a lane change that is already in progress when it reaches the stop (option **--lanechange.duration**). During a waypoint (attribute `speed`), the vehicle may change to other lanes of the edge, even if it halts there in a traffic jam or waits for the time `until`. It does not start to overtake on the [opposite direction lane](Simulation/OppositeDirectionDriving.md) during a stop or a waypoint.
+
+!!! note
+    TraCI command `setStop` identifies an existing stop by lane index and end position. A stop with `lanes="ANY"` has the index of the rightmost lane that allows the vehicle class. It has the index of the vehicle lane as soon as it is the next stop and the vehicle drives on the stop edge.
 
 ## startPos and endPos
 - by default vehicles will try to stop at the given endPos

@@ -956,7 +956,7 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
     // (the code is duplicated in the loop)
     if (aVehicle->hasStops()) {
         const MSStop& nextStop = aVehicle->getNextStop();
-        if (nextStop.lane == this) {
+        if (nextStop.allowsLane(this)) {
             std::stringstream msg;
             double distToStop, safeSpeed;
             if (nextStop.pars.speed > 0) {
@@ -1155,9 +1155,9 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
             // (this block is duplicated before the loop to deal with the insertion lane)
             if (aVehicle->hasStops()) {
                 const MSStop& nextStop = aVehicle->getNextStop();
-                if (nextStop.lane == nextLane) {
+                if (nextStop.allowsLane(nextLane)) {
                     std::stringstream msg;
-                    msg << "scheduled stop on lane '" << nextStop.lane->getID() << "' too close";
+                    msg << "scheduled stop on lane '" << nextLane->getID() << "' too close";
                     const double distToStop = seen + nextStop.pars.endPos;
                     if (checkFailure(aVehicle, speed, dist, cfModel.insertionStopSpeed(aVehicle, speed, distToStop),
                                      patchSpeedSpecial, msg.str(), InsertionCheck::STOP)) {
