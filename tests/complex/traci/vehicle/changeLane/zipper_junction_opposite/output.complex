@@ -1,7 +1,7 @@
 t=1.0 lane=ab_1 latPos=0.00
 t=2.0 lane=ab_1 latPos=0.00
 t=3.0 lane=:z_4_1 latPos=0.00
-t=4.0 lane=:z_4_1 latPos=1.00
-t=5.0 lane=bz_1 latPos=1.20
-t=6.0 lane=bz_1 latPos=0.70
+t=4.0 lane=:z_4_1 latPos=0.00
+t=5.0 lane=zb_1 latPos=1.00
+t=6.0 lane=bz_1 latPos=1.20
 t=7.0 lane=bz_1 latPos=0.70
