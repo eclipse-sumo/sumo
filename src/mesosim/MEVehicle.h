@@ -394,9 +394,15 @@ public:
 
     using MSBaseVehicle::activateReminders;
 
-    /** @brief Activates reminders when entering a segment, converting segment notifications to lane changes for lane-based reminders
+    /** @brief Activates reminders when entering a segment
+     * @param[in] reason The reason for all reminders except laneData
+     * @param[in] enteredLane The lane which corresponds to the entered queue
+     * @param[in] laneReason The reason for laneData
      */
-    void activateReminders(const MSMoveReminder::Notification reason, const MSLane* enteredLane, const bool laneChanged);
+    void activateReminders(const MSMoveReminder::Notification reason, const MSLane* enteredLane, const MSMoveReminder::Notification laneReason);
+
+    /// @brief whether the reminder collects laneData
+    static bool isLaneData(const MSMoveReminder* rem);
 
     /** @brief Updates all vehicle detectors
      */

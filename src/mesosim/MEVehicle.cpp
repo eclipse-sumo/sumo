@@ -34,6 +34,7 @@
 #include <microsim/devices/MSDevice_Tripinfo.h>
 #include <microsim/devices/MSDevice_Vehroutes.h>
 #include <microsim/devices/MSDevice_Taxi.h>
+#include <microsim/output/MSMeanData.h>
 #include <microsim/output/MSStopOut.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSEdge.h>
@@ -507,8 +508,8 @@ MEVehicle::updateDetectorForWriting(MSMoveReminder* rem, SUMOTime currentTime, S
 
 
 void
-MEVehicle::activateReminders(const MSMoveReminder::Notification reason, const MSLane* enteredLane, const bool laneChanged) {
-    if (!laneChanged) {
+MEVehicle::activateReminders(const MSMoveReminder::Notification reason, const MSLane* enteredLane, const MSMoveReminder::Notification laneReason) {
+    if (laneReason == reason) {
         MSBaseVehicle::activateReminders(reason, enteredLane);
         return;
     }
@@ -524,7 +525,7 @@ MEVehicle::activateReminders(const MSMoveReminder::Notification reason, const MS
 #endif
             ++i;
         } else {
-            const MSMoveReminder::Notification remReason = rem->getLane() != nullptr ? MSMoveReminder::NOTIFICATION_LANE_CHANGE : reason;
+            const MSMoveReminder::Notification remReason = isLaneData(rem) ? laneReason : reason;
             if (rem->notifyEnter(*this, remReason, enteredLane)) {
 #ifdef _DEBUG
                 if (myTraceMoveReminders) {
@@ -542,6 +543,12 @@ MEVehicle::activateReminders(const MSMoveReminder::Notification reason, const MS
             }
         }
     }
+}
+
+
+bool
+MEVehicle::isLaneData(const MSMoveReminder* rem) {
+    return rem->getLane() != nullptr && dynamic_cast<const MSMeanData::MeanDataValues*>(rem) != nullptr;
 }
 
 
