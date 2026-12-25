@@ -1,0 +1,16 @@
+<routes>
+    <vType id="wheelchair" vClass="wheelchair" carFollowModel="IDM"/>
+    <vType id="container" vClass="container" carFollowModel="IDM"/>
+    <vType id="idm" carFollowModel="IDM" sigma="0" speedDev="0"/>
+    <vType id="idmm" carFollowModel="IDMM" sigma="0" speedDev="0"/>
+    <vType id="eidm" carFollowModel="EIDM" sigma="0" speedDev="0"/>
+    <vehicle id="idm" type="idm" depart="0">
+        <route edges="1fi 1si"/>
+    </vehicle>
+    <vehicle id="idmm" type="idmm" depart="5">
+        <route edges="1fi 1si"/>
+    </vehicle>
+    <vehicle id="eidm" type="eidm" depart="10">
+        <route edges="1fi 1si"/>
+    </vehicle>
+</routes>
