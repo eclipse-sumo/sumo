@@ -27,7 +27,7 @@
 #include <string>
 
 #include <utils/common/SUMOTime.h>
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 
 // ===========================================================================
