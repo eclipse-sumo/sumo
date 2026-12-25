@@ -1068,8 +1068,8 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
             return false;
         }
     }
-    if (haveRed() && !MSGlobals::gUseMesoSim && myIndex >= 0 && myJunction->getLogic() != nullptr) {
-        // A red-light override still yields to conflicting approaches that can proceed.
+    if (haveRed() && ego != nullptr && ego->isVehicle() && !MSGlobals::gUseMesoSim && myIndex >= 0 && myJunction->getLogic() != nullptr) {
+        // A vehicle that overrides a red light still yields to conflicting approaches that can proceed.
         // The junction response includes only foes with priority under the underlying road rules.
         const auto& conflicts = myJunction->getLogic()->getFoesFor(myIndex);
         const auto& response = myJunction->getLogic()->getResponseFor(myIndex);
