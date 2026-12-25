@@ -1,0 +1,3 @@
+--no-step-log -t --net-file=net.net.xml --route-files=input_routes.rou.xml
+--collision.check-junctions --collision.action warn --collision.stoptime 5
+--step-length 1.0 -e 15

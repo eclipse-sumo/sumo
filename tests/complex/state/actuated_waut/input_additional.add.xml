@@ -1,0 +1,22 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="C" type="actuated" programID="a" offset="0">
+        <phase duration="10" state="GGgrrrGGgrrr" minDur="10" maxDur="50"/>
+        <phase duration="3"  state="yyyrrryyyrrr"/>
+        <phase duration="10" state="rrrGGgrrrGGg" minDur="10" maxDur="50"/>
+        <phase duration="3"  state="rrryyyrrryyy"/>
+    </tlLogic>
+    <tlLogic id="C" type="actuated" programID="b" offset="0">
+        <phase duration="20" state="GGgrrrGGgrrr" minDur="20" maxDur="50"/>
+        <phase duration="3"  state="yyyrrryyyrrr"/>
+        <phase duration="20" state="rrrGGgrrrGGg" minDur="20" maxDur="50"/>
+        <phase duration="3"  state="rrryyyrrryyy"/>
+    </tlLogic>
+    <WAUT id="w" refTime="0" startProg="a">
+        <wautSwitch time="40" to="b"/>
+        <wautSwitch time="80" to="a"/>
+        <wautSwitch time="120" to="b"/>
+        <wautSwitch time="160" to="a"/>
+    </WAUT>
+    <wautJunction wautID="w" junctionID="C" procedure="GSP"/>
+    <timedEvent type="SaveTLSSwitchStates" source="C" dest="tls_state.xml"/>
+</additional>

@@ -28,7 +28,7 @@
 #include <utils/gui/windows/GUIAppEnum.h>
 #include <utils/gui/windows/GUISUMOAbstractView.h>
 #include <utils/foxtools/MFXUtils.h>
-#include <utils/foxtools/MFXComboBoxIcon.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/ToString.h>
 #include <utils/common/StringUtils.h>
@@ -39,7 +39,7 @@
 #include <utils/gui/div/GUIIOGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/importio/LineReader.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/gui/settings/GUISettingsHandler.h>
 #include <utils/gui/div/GUIGlobalViewObjectsHandler.h>
 
@@ -71,6 +71,7 @@ FXDEFMAP(GUIDialog_ViewSettings) GUIDialog_ViewSettingsMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_SIMPLE_VIEW_EXPORT, GUIDialog_ViewSettings::onCmdExportSetting),
     FXMAPFUNC(SEL_UPDATE,   MID_SIMPLE_VIEW_EXPORT, GUIDialog_ViewSettings::onUpdExportSetting),
     FXMAPFUNC(SEL_COMMAND,  MID_SIMPLE_VIEW_IMPORT, GUIDialog_ViewSettings::onCmdImportSetting),
+    FXMAPFUNC(SEL_COMMAND,  MID_SIMPLE_VIEW_IMPORT_RECENT, GUIDialog_ViewSettings::onCmdImportRecentSetting),
     FXMAPFUNC(SEL_UPDATE,   MID_SIMPLE_VIEW_IMPORT, GUIDialog_ViewSettings::onUpdImportSetting),
     // decals
     FXMAPFUNC(SEL_COMMAND,  MID_SIMPLE_VIEW_LOAD_DECAL,         GUIDialog_ViewSettings::onCmdLoadDecal),
@@ -98,7 +99,8 @@ GUIDialog_ViewSettings::GUIDialog_ViewSettings(GUISUMOAbstractView* parent, GUIV
     GUIPersistentWindowPos(this, "VIEWSETTINGS", true, 20, 40, 700, 500, 400, 20),
     myParent(parent),
     mySettings(settings),
-    myBackup(parent->getApp(), settings->name, settings->netedit) {
+    myBackup(parent->getApp(), settings->name, settings->netedit),
+    myRecentSettings(parent->getApp(), "viewSettings") {
     // make a backup copy
     myBackup.copy(*settings);
     // create content frame
@@ -401,11 +403,13 @@ GUIDialog_ViewSettings::onCmdNameChange(FXObject*, FXSelector, void* ptr) {
     myPOIUseCustomLayer->setCheck(mySettings->poiUseCustomLayer);
     myPOICustomLayer->setValue(mySettings->poiCustomLayer);
     myPOINamePanel->update(mySettings->poiName);
+    myPOIFullNamePanel->update(mySettings->poiFullName);
     myPOITypePanel->update(mySettings->poiType);
     myPOITextPanel->update(mySettings->poiText);
     myPOISizePanel->update(mySettings->poiSize);
 
     myPolyNamePanel->update(mySettings->polyName);
+    myPolyFullNamePanel->update(mySettings->polyFullName);
     myPolyTypePanel->update(mySettings->polyType);
     myPolySizePanel->update(mySettings->polySize);
     myPolyUseCustomLayer->setCheck(mySettings->polyUseCustomLayer);
@@ -722,6 +726,7 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.poiColorer.setActive(myPOIColorMode->getCurrentItem());
     tmpSettings.poiDetail = myPoiDetail->getValue();
     tmpSettings.poiName = myPOINamePanel->getSettings();
+    tmpSettings.poiFullName = myPOIFullNamePanel->getSettings();
     tmpSettings.poiType = myPOITypePanel->getSettings();
     tmpSettings.poiText = myPOITextPanel->getSettings();
     tmpSettings.poiSize = myPOISizePanel->getSettings();
@@ -730,6 +735,7 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
 
     tmpSettings.polyColorer.setActive(myPolyColorMode->getCurrentItem());
     tmpSettings.polyName = myPolyNamePanel->getSettings();
+    tmpSettings.polyFullName = myPolyFullNamePanel->getSettings();
     tmpSettings.polyType = myPolyTypePanel->getSettings();
     tmpSettings.polySize = myPolySizePanel->getSettings();
     tmpSettings.polyUseCustomLayer = myPolyUseCustomLayer->getCheck() != FALSE;
@@ -1206,7 +1212,7 @@ GUIDialog_ViewSettings::onUpdExportSetting(FXObject* sender, FXSelector, void* p
 
 
 long
-GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void* /*data*/) {
+GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void*) {
     FXFileDialog opendialog(this, TL("Import view settings"));
     opendialog.setIcon(GUIIconSubSys::getIcon(GUIIcon::OPEN));
     opendialog.setSelectMode(SELECTFILE_ANY);
@@ -1216,9 +1222,47 @@ GUIDialog_ViewSettings::onCmdImportSetting(FXObject*, FXSelector, void* /*data*/
     }
     if (opendialog.execute()) {
         gCurrentFolder = opendialog.getDirectory();
-        loadSettings(opendialog.getFilename().text());
+        const std::string file = opendialog.getFilename().text();
+        myRecentSettings.appendFile(file.c_str());
+        updateRecentSettingsMenu();
+        loadSettings(file);
     }
     return 1;
+}
+
+long
+GUIDialog_ViewSettings::onCmdImportRecentSetting(FXObject*, FXSelector, void* fileData) {
+    if (fileData != nullptr) {
+        const std::string file = (const char*)fileData;
+        myRecentSettings.appendFile(file.c_str());
+        updateRecentSettingsMenu();
+        loadSettings(file);
+    }
+    return 1;
+}
+
+
+void
+GUIDialog_ViewSettings::updateRecentSettingsMenu() {
+    for (int i = 1; i <= 10; ++i) {
+        const FXString key = FXStringFormat("FILE%d", i);
+        const FXchar* filename = getApp()->reg().readStringEntry("viewSettings", key.text(), nullptr);
+        FXMenuCommand* menuItem = myRecentSettingsMenuItems[i - 1];
+        if (filename == nullptr) {
+            menuItem->setText(FXString::null);
+            menuItem->hide();
+        } else {
+            FXString label;
+            if (i < 10) {
+                label.format("&%d %s", i, filename);
+            } else {
+                label.format("1&0 %s", filename);
+            }
+            menuItem->setText(label);
+            menuItem->show();
+        }
+    }
+    myRecentSettingsMenu->recalc();
 }
 
 
@@ -1855,6 +1899,24 @@ GUIDialog_ViewSettings::buildHeader(FXVerticalFrame* contentFrame) {
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Export setting to file"), GUIIconSubSys::getIcon(GUIIcon::SAVE), this, MID_SIMPLE_VIEW_EXPORT, GUIDesignButtonToolbar);
     GUIDesigns::buildFXButton(horizontalFrame, "", "", TL("Load setting from file"), GUIIconSubSys::getIcon(GUIIcon::OPEN), this, MID_SIMPLE_VIEW_IMPORT, GUIDesignButtonToolbar);
 
+    myRecentSettingsMenu = new FXMenuPane(this);
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_1));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_2));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_3));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_4));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_5));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_6));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_7));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_8));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_9));
+    myRecentSettingsMenuItems.push_back(GUIDesigns::buildFXMenuCommandRecentFile(myRecentSettingsMenu, "", &myRecentSettings, FXRecentFiles::ID_FILE_10));
+    new FXMenuSeparator(myRecentSettingsMenu);
+    GUIDesigns::buildFXMenuCommand(myRecentSettingsMenu, TL("Cl&ear Recent Settings"), nullptr, &myRecentSettings, FXRecentFiles::ID_CLEAR);
+    myRecentSettings.setTarget(this);
+    myRecentSettings.setSelector(MID_SIMPLE_VIEW_IMPORT_RECENT);
+    new FXMenuButton(horizontalFrame, TL("Recent"), nullptr, myRecentSettingsMenu, GUIDesignButtonToolbarWithText | MENUBUTTON_DOWN);
+    updateRecentSettingsMenu();
+
     new FXVerticalSeparator(horizontalFrame);
     new FXLabel(horizontalFrame, TL("Export includes:"), nullptr, GUIDesignViewSettingsLabel1);
     mySaveViewPort = new FXCheckButton(horizontalFrame, TL("Viewport"));
@@ -2345,6 +2407,7 @@ GUIDialog_ViewSettings::buildPOIsFrame(FXTabBook* tabbook) {
     myPOICustomLayer->setValue(mySettings->poiCustomLayer);
 
     myPOINamePanel = new NamePanel(m61, this, TL("Show poi id"), mySettings->poiName);
+    myPOIFullNamePanel = new NamePanel(m61, this, TL("Show poi name"), mySettings->poiFullName);
     myPOITypePanel = new NamePanel(m61, this, TL("Show poi type"), mySettings->poiType);
     myPOITextPanel = new NamePanel(m61, this, TL("Show poi text param"), mySettings->poiText);
     myPOITextParamKey = new FXComboBox(myPOITextPanel->myMatrix0, 1, this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
@@ -2382,6 +2445,7 @@ GUIDialog_ViewSettings::buildPolygonsFrame(FXTabBook* tabbook) {
     myPolyCustomLayer->setValue(mySettings->polyCustomLayer);
 
     myPolyNamePanel = new NamePanel(m91, this, TL("Show polygon id"), mySettings->polyName);
+    myPolyFullNamePanel = new NamePanel(m91, this, TL("Show polygon name"), mySettings->polyFullName);
     myPolyTypePanel = new NamePanel(m91, this, TL("Show polygon types"), mySettings->polyType);
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 

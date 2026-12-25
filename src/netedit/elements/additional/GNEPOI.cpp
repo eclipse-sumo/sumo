@@ -18,6 +18,8 @@
 // A class for visualizing and editing POIS in netedit
 /****************************************************************************/
 
+#include <utils/sysframe/XMLHelpers.h>
+
 #include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/elements/moving/GNEMoveElementLaneSingle.h>
 #include <netedit/elements/moving/GNEMoveElementViewResizable.h>
@@ -185,7 +187,7 @@ GNEPOI::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_ICON, SUMOXMLDefinitions::POIIcons.getString(myPOIIcon));
     }
     // params
-    writeParams(device);
+    XMLHelpers::writeParams(device, *this);
     device.closeTag();
 }
 
@@ -579,7 +581,7 @@ GNEPOI::isValid(SumoXMLAttr key, const std::string& value) {
         case SUMO_ATTR_ANGLE:
             return canParse<double>(value);
         case SUMO_ATTR_NAME:
-            return SUMOXMLDefinitions::isValidAttribute(value);
+            return StringUtils::isValidAttribute(value);
         default:
             if (getTagProperty()->getTag() == GNE_TAG_POILANE) {
                 return myMoveElementLaneSingle->isMovingAttributeValid(key, value);
@@ -635,7 +637,7 @@ GNEPOI::drawPOI(const GUIVisualizationSettings& s, const GUIVisualizationSetting
         GUIPointOfInterest::setPOIColor(s, getShapeColor(), this, drawUsingSelectColor());
         // add extra offset z provided by icon to avoid overlapping
         if (myDrawInFront) {
-            glTranslated(position.x(), position.y(), GLO_FRONTELEMENT + (double)myPOIIcon);
+            glTranslated(position.x(), position.y(), (double)GLO_FRONTELEMENT + (double)myPOIIcon);
         } else {
             glTranslated(position.x(), position.y(), s.poiUseCustomLayer ? s.poiCustomLayer : getShapeLayer() + (double)myPOIIcon);
         }
@@ -669,6 +671,9 @@ GNEPOI::drawPOI(const GUIVisualizationSettings& s, const GUIVisualizationSetting
         if (!s.drawForRectangleSelection) {
             const Position namePos = position;
             drawName(namePos, s.scale, s.poiName, s.angle);
+            if (s.poiFullName.show(this) && !myAdditionalName.empty()) {
+                GLHelper::drawTextSettings(s.poiFullName, myAdditionalName, namePos, s.scale, s.angle);
+            }
             if (s.poiType.show(this)) {
                 const Position p = namePos + Position(0, -0.6 * s.poiType.size / s.scale);
                 GLHelper::drawTextSettings(s.poiType, getShapeType(), p, s.scale, s.angle);
