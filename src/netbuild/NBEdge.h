@@ -1756,6 +1756,18 @@ private:
      */
     void moveConnectionToRight(int lane);
 
+    /// @brief whether the turnaround is the only guessed connection of the given lane (false if the user defined or deleted connections of single lanes)
+    bool isTurnaroundOnly(int lane) const;
+
+    /** @brief gives the lane a connection by serving an unused target lane
+     *
+     * Searches to the right for a connection next to an unused target lane,
+     *  serves that target lane from the neighbouring lane and shifts the
+     *  connections in between one lane to the left.
+     * @return whether an unused target lane was found
+     */
+    bool shiftConnectionsToLane(int lane);
+
     /// @brief whether the connection can originate on newFromLane
     bool canMoveConnection(const Connection& con, int newFromLane) const;
     /// @}
