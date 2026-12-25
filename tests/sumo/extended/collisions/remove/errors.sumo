@@ -5,13 +5,11 @@ Warning: Removing collision participants: vehicle 'always_right.1', vehicle 'hor
 Warning: Removing collision participants: vehicle 'always_right.2', vehicle 'horizontal.2', lane='2o_0', gap=-5.00, time=35.00, stage=move.
 Warning: Removing collision participants: vehicle 'always_right.3', vehicle 'horizontal.3', lane='2o_0', gap=-5.00, time=39.00, stage=move.
 Warning: Removing collision participants: vehicle 'always_right.4', vehicle 'horizontal.4', lane='2o_0', gap=-5.00, time=43.00, stage=move.
-Warning: Removing collision participants: vehicle 'always_right.7', vehicle 'horizontal.8', lane='2o_0', gap=-0.14, time=55.00, stage=move.
 Warning: Removing collision participants: vehicle 'always_right.12', vehicle 'horizontal.15', lane='2o_0', gap=-5.00, time=75.00, stage=move.
 Warning: Removing collision participants: vehicle 'always_right.13', vehicle 'horizontal.16', lane='2o_0', gap=-5.00, time=79.00, stage=move.
-Warning: Removing collision participants: vehicle 'horizontal.20', vehicle 'always_right.16', lane='2o_0', gap=-4.12, time=91.00, stage=move.
-Warning: Vehicle 'horizontal.23' performs emergency stop at the end of lane '1si_1' because of a red traffic light (decel=-4.89, offset=1.09), time=102.00.
-Warning: Removing collision participants: vehicle 'horizontal.24', vehicle 'horizontal.23', lane='1si_1', gap=-1.11, time=105.00, stage=move.
+Warning: Removing collision participants: vehicle 'horizontal.20', vehicle 'always_right.16', lane='2o_0', gap=-1.54, time=91.00, stage=move.
+Warning: Vehicle 'horizontal.23' performs emergency stop at the end of lane '1si_1' because of a red traffic light (decel=-9.39, offset=0.90), time=101.00.
+Warning: Teleporting vehicle 'horizontal.23'; waited too long (yield), lane='1si_1', time=402.00.
+Warning: Vehicle 'horizontal.23' ends teleporting on edge '2o', time=402.00.
 Warning: Teleporting vehicle 'always_right.19'; waited too long (yield), lane='3si_0', time=404.00.
 Warning: Vehicle 'always_right.19' ends teleporting on edge '2o', time=404.00.
-Warning: Teleporting vehicle 'horizontal.25'; waited too long (yield), lane='1si_1', time=408.00.
-Warning: Vehicle 'horizontal.25' ends teleporting on edge '2o', time=408.00.

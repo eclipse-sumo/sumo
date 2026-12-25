@@ -1,49 +1,49 @@
-***Starting server on port 60279 ***
+***Starting server on port 32877 ***
 Loading net-file from 'input_net.net.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_21_0+1557-fb9ec070d59 started with time: 0.00.
-Simulation ended at time: 193.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 162.00.
 Reason: TraCI issued load command.
 Performance:
- Duration: 0.16s
- TraCI-Duration: 0.10s
- Real time factor: 1198.76
- UPS: 27068.322981
+ Duration: 0.15s
+ TraCI-Duration: 0.09s
+ Real time factor: 1102.04
+ UPS: 29197.278912
 Vehicles:
  Inserted: 100
  Running: 0
  Waiting: 0
 Statistics (avg of 100):
  RouteLength: 189.19
- Speed: 5.41
- Duration: 43.58
- WaitingTime: 17.84
- TimeLoss: 29.40
+ Speed: 5.44
+ Duration: 42.92
+ WaitingTime: 17.27
+ TimeLoss: 28.74
  DepartDelay: 1.04
 DijkstraRouter answered 100 queries and explored 3.55 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-Loading net-file from 'input_net.net.xml' ... done (8ms).
+Loading net-file from 'input_net.net.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_21_0+1557-fb9ec070d59 started with time: 0.00.
-Simulation ended at time: 193.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 162.00.
 Reason: TraCI requested termination.
 Performance:
- Duration: 0.14s
- TraCI-Duration: 0.09s
- Real time factor: 1398.55
- UPS: 31579.710145
+ Duration: 0.18s
+ TraCI-Duration: 0.12s
+ Real time factor: 920.455
+ UPS: 24386.363636
 Vehicles:
  Inserted: 100
  Running: 0
  Waiting: 0
 Statistics (avg of 100):
  RouteLength: 189.19
- Speed: 5.41
- Duration: 43.58
- WaitingTime: 17.84
- TimeLoss: 29.40
+ Speed: 5.44
+ Duration: 42.92
+ WaitingTime: 17.27
+ TimeLoss: 28.74
  DepartDelay: 1.04
 DijkstraRouter answered 100 queries and explored 3.55 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

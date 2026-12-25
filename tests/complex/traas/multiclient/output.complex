@@ -856,9 +856,13 @@ Step 75.8
 Step 75.9
 Step 76.0
 Step 76.1
+  veh=v43 len=4.5 entry=76.12541576124482 leave=-1.0 type=car
 Step 76.2
+  veh=v43 len=4.5 entry=76.12541576124482 leave=-1.0 type=car
 Step 76.3
+  veh=v43 len=4.5 entry=76.12541576124482 leave=-1.0 type=car
 Step 76.4
+  veh=v43 len=4.5 entry=76.12541576124482 leave=76.43758966958308 type=car
 Step 76.5
 Step 76.6
 Step 76.7
@@ -868,15 +872,10 @@ Step 77.0
 Step 77.1
 Step 77.2
 Step 77.3
-  veh=v44 len=4.5 entry=77.39717324452202 leave=-1.0 type=car
 Step 77.4
-  veh=v44 len=4.5 entry=77.39717324452202 leave=-1.0 type=car
 Step 77.5
-  veh=v44 len=4.5 entry=77.39717324452202 leave=-1.0 type=car
 Step 77.6
-  veh=v44 len=4.5 entry=77.39717324452202 leave=-1.0 type=car
 Step 77.7
-  veh=v44 len=4.5 entry=77.39717324452202 leave=77.70767169389278 type=car
 Step 77.8
 Step 77.9
 Step 78.0
@@ -892,9 +891,13 @@ Step 78.9
 Step 79.0
 Step 79.1
 Step 79.2
+  veh=v46 len=4.5 entry=79.21173998930547 leave=-1.0 type=car
 Step 79.3
+  veh=v46 len=4.5 entry=79.21173998930547 leave=-1.0 type=car
 Step 79.4
+  veh=v46 len=4.5 entry=79.21173998930547 leave=-1.0 type=car
 Step 79.5
+  veh=v46 len=4.5 entry=79.21173998930547 leave=79.5365585997661 type=car
 Step 79.6
 Step 79.7
 Step 79.8
@@ -925,9 +928,13 @@ Step 82.2
 Step 82.3
 Step 82.4
 Step 82.5
+  veh=v47 len=4.5 entry=82.53368632868614 leave=-1.0 type=car
 Step 82.6
+  veh=v47 len=4.5 entry=82.53368632868614 leave=-1.0 type=car
 Step 82.7
+  veh=v47 len=4.5 entry=82.53368632868614 leave=-1.0 type=car
 Step 82.8
+  veh=v47 len=4.5 entry=82.53368632868614 leave=82.8934576580292 type=car
 Step 82.9
 Step 83.0
 Step 83.1
@@ -960,9 +967,13 @@ Step 85.7
 Step 85.8
 Step 85.9
 Step 86.0
+  veh=v50 len=4.5 entry=86.00704006610536 leave=-1.0 type=car
 Step 86.1
+  veh=v50 len=4.5 entry=86.00704006610536 leave=-1.0 type=car
 Step 86.2
+  veh=v50 len=4.5 entry=86.00704006610536 leave=-1.0 type=car
 Step 86.3
+  veh=v50 len=4.5 entry=86.00704006610536 leave=86.38600144413019 type=car
 Step 86.4
 Step 86.5
 Step 86.6
@@ -975,9 +986,13 @@ Step 87.2
 Step 87.3
 Step 87.4
 Step 87.5
+  veh=v51 len=4.5 entry=87.5106616724331 leave=-1.0 type=car
 Step 87.6
+  veh=v51 len=4.5 entry=87.5106616724331 leave=-1.0 type=car
 Step 87.7
+  veh=v51 len=4.5 entry=87.5106616724331 leave=-1.0 type=car
 Step 87.8
+  veh=v51 len=4.5 entry=87.5106616724331 leave=87.88975421476127 type=car
 Step 87.9
 Step 88.0
 Step 88.1
@@ -990,17 +1005,17 @@ Step 88.7
 Step 88.8
 Step 88.9
 Step 89.0
+  veh=v54 len=4.5 entry=89.02512132067805 leave=-1.0 type=car
 Step 89.1
+  veh=v54 len=4.5 entry=89.02512132067805 leave=-1.0 type=car
 Step 89.2
-  veh=v50 len=4.5 entry=89.2265404115412 leave=-1.0 type=car
+  veh=v54 len=4.5 entry=89.02512132067805 leave=-1.0 type=car
 Step 89.3
-  veh=v50 len=4.5 entry=89.2265404115412 leave=-1.0 type=car
+  veh=v54 len=4.5 entry=89.02512132067805 leave=-1.0 type=car
 Step 89.4
-  veh=v50 len=4.5 entry=89.2265404115412 leave=-1.0 type=car
+  veh=v54 len=4.5 entry=89.02512132067805 leave=89.40351341388858 type=car
 Step 89.5
-  veh=v50 len=4.5 entry=89.2265404115412 leave=-1.0 type=car
 Step 89.6
-  veh=v50 len=4.5 entry=89.2265404115412 leave=89.60550178956602 type=car
 Step 89.7
 Step 89.8
 Step 89.9
@@ -1010,17 +1025,17 @@ Step 90.2
 Step 90.3
 Step 90.4
 Step 90.5
+  veh=v55 len=4.5 entry=90.5324921487103 leave=-1.0 type=car
 Step 90.6
+  veh=v55 len=4.5 entry=90.5324921487103 leave=-1.0 type=car
 Step 90.7
-  veh=v52 len=4.5 entry=90.74910749249224 leave=-1.0 type=car
+  veh=v55 len=4.5 entry=90.5324921487103 leave=-1.0 type=car
 Step 90.8
-  veh=v52 len=4.5 entry=90.74910749249224 leave=-1.0 type=car
+  veh=v55 len=4.5 entry=90.5324921487103 leave=-1.0 type=car
 Step 90.9
-  veh=v52 len=4.5 entry=90.74910749249224 leave=-1.0 type=car
+  veh=v55 len=4.5 entry=90.5324921487103 leave=90.91081359321652 type=car
 Step 91.0
-  veh=v52 len=4.5 entry=90.74910749249224 leave=-1.0 type=car
 Step 91.1
-  veh=v52 len=4.5 entry=90.74910749249224 leave=91.12678001193126 type=car
 Step 91.2
 Step 91.3
 Step 91.4
@@ -1030,16 +1045,17 @@ Step 91.7
 Step 91.8
 Step 91.9
 Step 92.0
+  veh=v58 len=4.5 entry=92.05514529451794 leave=-1.0 type=car
 Step 92.1
+  veh=v58 len=4.5 entry=92.05514529451794 leave=-1.0 type=car
 Step 92.2
+  veh=v58 len=4.5 entry=92.05514529451794 leave=-1.0 type=car
 Step 92.3
-  veh=v54 len=4.5 entry=92.32430991096753 leave=-1.0 type=car
+  veh=v58 len=4.5 entry=92.05514529451794 leave=-1.0 type=car
 Step 92.4
-  veh=v54 len=4.5 entry=92.32430991096753 leave=-1.0 type=car
+  veh=v58 len=4.5 entry=92.05514529451794 leave=92.43224673429124 type=car
 Step 92.5
-  veh=v54 len=4.5 entry=92.32430991096753 leave=-1.0 type=car
 Step 92.6
-  veh=v54 len=4.5 entry=92.32430991096753 leave=92.69704314379517 type=car
 Step 92.7
 Step 92.8
 Step 92.9
@@ -1049,29 +1065,34 @@ Step 93.2
 Step 93.3
 Step 93.4
 Step 93.5
+  veh=v59 len=4.5 entry=93.56601952832628 leave=-1.0 type=car
 Step 93.6
+  veh=v59 len=4.5 entry=93.56601952832628 leave=-1.0 type=car
 Step 93.7
+  veh=v59 len=4.5 entry=93.56601952832628 leave=-1.0 type=car
 Step 93.8
+  veh=v59 len=4.5 entry=93.56601952832628 leave=-1.0 type=car
 Step 93.9
+  veh=v59 len=4.5 entry=93.56601952832628 leave=93.94293128427961 type=car
 Step 94.0
 Step 94.1
 Step 94.2
-  veh=v57 len=4.5 entry=94.22884844934855 leave=-1.0 type=car
 Step 94.3
-  veh=v57 len=4.5 entry=94.22884844934855 leave=-1.0 type=car
 Step 94.4
-  veh=v57 len=4.5 entry=94.22884844934855 leave=-1.0 type=car
 Step 94.5
-  veh=v57 len=4.5 entry=94.22884844934855 leave=94.57621405636185 type=car
 Step 94.6
 Step 94.7
 Step 94.8
 Step 94.9
 Step 95.0
 Step 95.1
+  veh=v62 len=4.5 entry=95.10196632956404 leave=-1.0 type=car
 Step 95.2
+  veh=v62 len=4.5 entry=95.10196632956404 leave=-1.0 type=car
 Step 95.3
+  veh=v62 len=4.5 entry=95.10196632956404 leave=-1.0 type=car
 Step 95.4
+  veh=v62 len=4.5 entry=95.10196632956404 leave=95.4768177357441 type=car
 Step 95.5
 Step 95.6
 Step 95.7
@@ -1082,15 +1103,15 @@ Step 96.1
 Step 96.2
 Step 96.3
 Step 96.4
-  veh=v58 len=4.5 entry=96.43136924288684 leave=-1.0 type=car
 Step 96.5
-  veh=v58 len=4.5 entry=96.43136924288684 leave=-1.0 type=car
 Step 96.6
-  veh=v58 len=4.5 entry=96.43136924288684 leave=-1.0 type=car
+  veh=v63 len=4.5 entry=96.61678862026369 leave=-1.0 type=car
 Step 96.7
-  veh=v58 len=4.5 entry=96.43136924288684 leave=96.74787381701096 type=car
+  veh=v63 len=4.5 entry=96.61678862026369 leave=-1.0 type=car
 Step 96.8
+  veh=v63 len=4.5 entry=96.61678862026369 leave=-1.0 type=car
 Step 96.9
+  veh=v63 len=4.5 entry=96.61678862026369 leave=96.99138577167487 type=car
 Step 97.0
 Step 97.1
 Step 97.2
@@ -1102,13 +1123,9 @@ Step 97.7
 Step 97.8
 Step 97.9
 Step 98.0
-  veh=v60 len=4.5 entry=98.0213716529403 leave=-1.0 type=car
 Step 98.1
-  veh=v60 len=4.5 entry=98.0213716529403 leave=-1.0 type=car
 Step 98.2
-  veh=v60 len=4.5 entry=98.0213716529403 leave=-1.0 type=car
 Step 98.3
-  veh=v60 len=4.5 entry=98.0213716529403 leave=98.33749456137286 type=car
 Step 98.4
 Step 98.5
 Step 98.6
@@ -1117,17 +1134,18 @@ Step 98.8
 Step 98.9
 Step 99.0
 Step 99.1
+  veh=v66 len=4.5 entry=99.14421601743688 leave=-1.0 type=car
 Step 99.2
+  veh=v66 len=4.5 entry=99.14421601743688 leave=-1.0 type=car
 Step 99.3
+  veh=v66 len=4.5 entry=99.14421601743688 leave=-1.0 type=car
 Step 99.4
+  veh=v66 len=4.5 entry=99.14421601743688 leave=-1.0 type=car
 Step 99.5
-  veh=v61 len=4.5 entry=99.52439189139956 leave=-1.0 type=car
+  veh=v66 len=4.5 entry=99.14421601743688 leave=99.5014878326921 type=car
 Step 99.6
-  veh=v61 len=4.5 entry=99.52439189139956 leave=-1.0 type=car
 Step 99.7
-  veh=v61 len=4.5 entry=99.52439189139956 leave=-1.0 type=car
 Step 99.8
-  veh=v61 len=4.5 entry=99.52439189139956 leave=99.84538948630167 type=car
 Step 99.9
 Step 100.0
 Step 100.1
@@ -1136,9 +1154,13 @@ Step 100.3
 Step 100.4
 Step 100.5
 Step 100.6
+  veh=v67 len=4.5 entry=100.61788271492364 leave=-1.0 type=car
 Step 100.7
+  veh=v67 len=4.5 entry=100.61788271492364 leave=-1.0 type=car
 Step 100.8
+  veh=v67 len=4.5 entry=100.61788271492364 leave=-1.0 type=car
 Step 100.9
+  veh=v67 len=4.5 entry=100.61788271492364 leave=100.97534415978706 type=car
 Step 101.0
 Step 101.1
 Step 101.2
@@ -1151,9 +1173,13 @@ Step 101.8
 Step 101.9
 Step 102.0
 Step 102.1
+  veh=v70 len=4.5 entry=102.10847424358809 leave=-1.0 type=car
 Step 102.2
+  veh=v70 len=4.5 entry=102.10847424358809 leave=-1.0 type=car
 Step 102.3
+  veh=v70 len=4.5 entry=102.10847424358809 leave=-1.0 type=car
 Step 102.4
+  veh=v70 len=4.5 entry=102.10847424358809 leave=102.46495898126561 type=car
 Step 102.5
 Step 102.6
 Step 102.7
@@ -1166,10 +1192,15 @@ Step 103.2
 Step 103.3
 Step 103.4
 Step 103.5
+  veh=v71 len=4.5 entry=103.5867864243591 leave=-1.0 type=car
 Step 103.6
+  veh=v71 len=4.5 entry=103.5867864243591 leave=-1.0 type=car
 Step 103.7
+  veh=v71 len=4.5 entry=103.5867864243591 leave=-1.0 type=car
 Step 103.8
+  veh=v71 len=4.5 entry=103.5867864243591 leave=-1.0 type=car
 Step 103.9
+  veh=v71 len=4.5 entry=103.5867864243591 leave=103.94325263826252 type=car
 Step 104.0
 Step 104.1
 Step 104.2
@@ -1183,10 +1214,15 @@ Step 104.9
 Step 105.0
 Step 105.1
 Step 105.2
+  veh=v74 len=4.5 entry=105.25438924834917 leave=-1.0 type=car
 Step 105.3
+  veh=v74 len=4.5 entry=105.25438924834917 leave=-1.0 type=car
 Step 105.4
+  veh=v74 len=4.5 entry=105.25438924834917 leave=-1.0 type=car
 Step 105.5
+  veh=v74 len=4.5 entry=105.25438924834917 leave=-1.0 type=car
 Step 105.6
+  veh=v74 len=4.5 entry=105.25438924834917 leave=105.60262771928888 type=car
 Step 105.7
 Step 105.8
 Step 105.9
@@ -1199,10 +1235,15 @@ Step 106.4
 Step 106.5
 Step 106.6
 Step 106.7
+  veh=v75 len=4.5 entry=106.75885087174329 leave=-1.0 type=car
 Step 106.8
+  veh=v75 len=4.5 entry=106.75885087174329 leave=-1.0 type=car
 Step 106.9
+  veh=v75 len=4.5 entry=106.75885087174329 leave=-1.0 type=car
 Step 107.0
+  veh=v75 len=4.5 entry=106.75885087174329 leave=-1.0 type=car
 Step 107.1
+  veh=v75 len=4.5 entry=106.75885087174329 leave=107.1262382255023 type=car
 Step 107.2
 Step 107.3
 Step 107.4
@@ -1215,40 +1256,42 @@ Step 108.0
 Step 108.1
 Step 108.2
 Step 108.3
+  veh=v78 len=4.5 entry=108.36196140030475 leave=-1.0 type=car
 Step 108.4
+  veh=v78 len=4.5 entry=108.36196140030475 leave=-1.0 type=car
 Step 108.5
+  veh=v78 len=4.5 entry=108.36196140030475 leave=-1.0 type=car
 Step 108.6
+  veh=v78 len=4.5 entry=108.36196140030475 leave=-1.0 type=car
 Step 108.7
+  veh=v78 len=4.5 entry=108.36196140030475 leave=108.74420161451478 type=car
 Step 108.8
 Step 108.9
 Step 109.0
 Step 109.1
-  veh=v66 len=4.5 entry=109.11007083936242 leave=-1.0 type=car
 Step 109.2
-  veh=v66 len=4.5 entry=109.11007083936242 leave=-1.0 type=car
 Step 109.3
-  veh=v66 len=4.5 entry=109.11007083936242 leave=-1.0 type=car
 Step 109.4
-  veh=v66 len=4.5 entry=109.11007083936242 leave=109.46734265461765 type=car
 Step 109.5
 Step 109.6
 Step 109.7
 Step 109.8
 Step 109.9
+  veh=v79 len=4.5 entry=109.97399263041179 leave=-1.0 type=car
 Step 110.0
+  veh=v79 len=4.5 entry=109.97399263041179 leave=-1.0 type=car
 Step 110.1
+  veh=v79 len=4.5 entry=109.97399263041179 leave=-1.0 type=car
 Step 110.2
+  veh=v79 len=4.5 entry=109.97399263041179 leave=-1.0 type=car
 Step 110.3
+  veh=v79 len=4.5 entry=109.97399263041179 leave=110.3730077107483 type=car
 Step 110.4
 Step 110.5
 Step 110.6
-  veh=v68 len=4.5 entry=110.62083449038214 leave=-1.0 type=car
 Step 110.7
-  veh=v68 len=4.5 entry=110.62083449038214 leave=-1.0 type=car
 Step 110.8
-  veh=v68 len=4.5 entry=110.62083449038214 leave=-1.0 type=car
 Step 110.9
-  veh=v68 len=4.5 entry=110.62083449038214 leave=110.97581787949389 type=car
 Step 111.0
 Step 111.1
 Step 111.2
@@ -1257,19 +1300,20 @@ Step 111.4
 Step 111.5
 Step 111.6
 Step 111.7
+  veh=v82 len=4.5 entry=111.77448545625484 leave=-1.0 type=car
 Step 111.8
+  veh=v82 len=4.5 entry=111.77448545625484 leave=-1.0 type=car
 Step 111.9
+  veh=v82 len=4.5 entry=111.77448545625484 leave=-1.0 type=car
 Step 112.0
+  veh=v82 len=4.5 entry=111.77448545625484 leave=-1.0 type=car
 Step 112.1
+  veh=v82 len=4.5 entry=111.77448545625484 leave=112.18021550356326 type=car
 Step 112.2
 Step 112.3
-  veh=v70 len=4.5 entry=112.3383255752297 leave=-1.0 type=car
 Step 112.4
-  veh=v70 len=4.5 entry=112.3383255752297 leave=-1.0 type=car
 Step 112.5
-  veh=v70 len=4.5 entry=112.3383255752297 leave=-1.0 type=car
 Step 112.6
-  veh=v70 len=4.5 entry=112.3383255752297 leave=112.67844688548496 type=car
 Step 112.7
 Step 112.8
 Step 112.9
@@ -1281,10 +1325,15 @@ Step 113.4
 Step 113.5
 Step 113.6
 Step 113.7
+  veh=v83 len=4.5 entry=113.71086973026789 leave=-1.0 type=car
 Step 113.8
+  veh=v83 len=4.5 entry=113.71086973026789 leave=-1.0 type=car
 Step 113.9
+  veh=v83 len=4.5 entry=113.71086973026789 leave=-1.0 type=car
 Step 114.0
+  veh=v83 len=4.5 entry=113.71086973026789 leave=-1.0 type=car
 Step 114.1
+  veh=v83 len=4.5 entry=113.71086973026789 leave=114.11866514156061 type=car
 Step 114.2
 Step 114.3
 Step 114.4
@@ -1299,32 +1348,39 @@ Step 115.2
 Step 115.3
 Step 115.4
 Step 115.5
+  veh=v86 len=4.5 entry=115.55270044113509 leave=-1.0 type=car
 Step 115.6
+  veh=v86 len=4.5 entry=115.55270044113509 leave=-1.0 type=car
 Step 115.7
+  veh=v86 len=4.5 entry=115.55270044113509 leave=-1.0 type=car
 Step 115.8
+  veh=v86 len=4.5 entry=115.55270044113509 leave=-1.0 type=car
 Step 115.9
+  veh=v86 len=4.5 entry=115.55270044113509 leave=115.97366581283718 type=car
 Step 116.0
 Step 116.1
 Step 116.2
 Step 116.3
-  veh=v72 len=4.5 entry=116.35179076215641 leave=-1.0 type=car
 Step 116.4
-  veh=v72 len=4.5 entry=116.35179076215641 leave=-1.0 type=car
 Step 116.5
-  veh=v72 len=4.5 entry=116.35179076215641 leave=-1.0 type=car
 Step 116.6
-  veh=v72 len=4.5 entry=116.35179076215641 leave=116.69640737961564 type=car
 Step 116.7
 Step 116.8
 Step 116.9
 Step 117.0
 Step 117.1
 Step 117.2
+  veh=v87 len=4.5 entry=117.28174925064644 leave=-1.0 type=car
 Step 117.3
+  veh=v87 len=4.5 entry=117.28174925064644 leave=-1.0 type=car
 Step 117.4
+  veh=v87 len=4.5 entry=117.28174925064644 leave=-1.0 type=car
 Step 117.5
+  veh=v87 len=4.5 entry=117.28174925064644 leave=-1.0 type=car
 Step 117.6
+  veh=v87 len=4.5 entry=117.28174925064644 leave=-1.0 type=car
 Step 117.7
+  veh=v87 len=4.5 entry=117.28174925064644 leave=117.72757328241173 type=car
 Step 117.8
 Step 117.9
 Step 118.0
@@ -1334,34 +1390,30 @@ Step 118.3
 Step 118.4
 Step 118.5
 Step 118.6
-  veh=v74 len=4.5 entry=118.68920648676297 leave=-1.0 type=car
 Step 118.7
-  veh=v74 len=4.5 entry=118.68920648676297 leave=-1.0 type=car
 Step 118.8
-  veh=v74 len=4.5 entry=118.68920648676297 leave=-1.0 type=car
 Step 118.9
-  veh=v74 len=4.5 entry=118.68920648676297 leave=-1.0 type=car
 Step 119.0
-  veh=v74 len=4.5 entry=118.68920648676297 leave=119.02841084449875 type=car
 Step 119.1
 Step 119.2
+  veh=v90 len=4.5 entry=119.23589909733776 leave=-1.0 type=car
 Step 119.3
+  veh=v90 len=4.5 entry=119.23589909733776 leave=-1.0 type=car
 Step 119.4
+  veh=v90 len=4.5 entry=119.23589909733776 leave=-1.0 type=car
 Step 119.5
+  veh=v90 len=4.5 entry=119.23589909733776 leave=-1.0 type=car
 Step 119.6
+  veh=v90 len=4.5 entry=119.23589909733776 leave=119.69222116080834 type=car
 Step 119.7
 Step 119.8
 Step 119.9
 Step 120.0
 Step 120.1
 Step 120.2
-  veh=v76 len=4.5 entry=120.2472742998281 leave=-1.0 type=car
 Step 120.3
-  veh=v76 len=4.5 entry=120.2472742998281 leave=-1.0 type=car
 Step 120.4
-  veh=v76 len=4.5 entry=120.2472742998281 leave=-1.0 type=car
 Step 120.5
-  veh=v76 len=4.5 entry=120.2472742998281 leave=120.58010942672466 type=car
 Step 120.6
 Step 120.7
 Step 120.8
@@ -1387,17 +1439,18 @@ Step 122.7
 Step 122.8
 Step 122.9
 Step 123.0
-  veh=v78 len=4.5 entry=123.07090603627996 leave=-1.0 type=car
 Step 123.1
-  veh=v78 len=4.5 entry=123.07090603627996 leave=-1.0 type=car
 Step 123.2
-  veh=v78 len=4.5 entry=123.07090603627996 leave=-1.0 type=car
 Step 123.3
-  veh=v78 len=4.5 entry=123.07090603627996 leave=123.39253224701503 type=car
+  veh=v94 len=4.5 entry=123.38785332067658 leave=-1.0 type=car
 Step 123.4
+  veh=v94 len=4.5 entry=123.38785332067658 leave=-1.0 type=car
 Step 123.5
+  veh=v94 len=4.5 entry=123.38785332067658 leave=-1.0 type=car
 Step 123.6
+  veh=v94 len=4.5 entry=123.38785332067658 leave=-1.0 type=car
 Step 123.7
+  veh=v94 len=4.5 entry=123.38785332067658 leave=123.74979366699665 type=car
 Step 123.8
 Step 123.9
 Step 124.0
@@ -1410,16 +1463,17 @@ Step 124.6
 Step 124.7
 Step 124.8
 Step 124.9
+  veh=v95 len=4.5 entry=124.97414045169188 leave=-1.0 type=car
 Step 125.0
+  veh=v95 len=4.5 entry=124.97414045169188 leave=-1.0 type=car
 Step 125.1
+  veh=v95 len=4.5 entry=124.97414045169188 leave=-1.0 type=car
 Step 125.2
-  veh=v80 len=4.5 entry=125.22164890213209 leave=-1.0 type=car
+  veh=v95 len=4.5 entry=124.97414045169188 leave=-1.0 type=car
 Step 125.3
-  veh=v80 len=4.5 entry=125.22164890213209 leave=-1.0 type=car
+  veh=v95 len=4.5 entry=124.97414045169188 leave=125.3874777249769 type=car
 Step 125.4
-  veh=v80 len=4.5 entry=125.22164890213209 leave=-1.0 type=car
 Step 125.5
-  veh=v80 len=4.5 entry=125.22164890213209 leave=125.53481862864096 type=car
 Step 125.6
 Step 125.7
 Step 125.8
@@ -1432,10 +1486,15 @@ Step 126.4
 Step 126.5
 Step 126.6
 Step 126.7
+  veh=v98 len=4.5 entry=126.73634813778455 leave=-1.0 type=car
 Step 126.8
+  veh=v98 len=4.5 entry=126.73634813778455 leave=-1.0 type=car
 Step 126.9
+  veh=v98 len=4.5 entry=126.73634813778455 leave=-1.0 type=car
 Step 127.0
+  veh=v98 len=4.5 entry=126.73634813778455 leave=-1.0 type=car
 Step 127.1
+  veh=v98 len=4.5 entry=126.73634813778455 leave=127.19621149720209 type=car
 Step 127.2
 Step 127.3
 Step 127.4
@@ -1446,43 +1505,46 @@ Step 127.8
 Step 127.9
 Step 128.0
 Step 128.1
-  veh=v82 len=4.5 entry=128.19920001905436 leave=-1.0 type=car
 Step 128.2
-  veh=v82 len=4.5 entry=128.19920001905436 leave=-1.0 type=car
 Step 128.3
-  veh=v82 len=4.5 entry=128.19920001905436 leave=-1.0 type=car
 Step 128.4
-  veh=v82 len=4.5 entry=128.19920001905436 leave=-1.0 type=car
 Step 128.5
-  veh=v82 len=4.5 entry=128.19920001905436 leave=128.51778993160568 type=car
 Step 128.6
+  veh=v100 len=4.5 entry=128.6928883461831 leave=-1.0 type=car
 Step 128.7
+  veh=v100 len=4.5 entry=128.6928883461831 leave=-1.0 type=car
 Step 128.8
+  veh=v100 len=4.5 entry=128.6928883461831 leave=-1.0 type=car
 Step 128.9
+  veh=v100 len=4.5 entry=128.6928883461831 leave=-1.0 type=car
 Step 129.0
+  veh=v100 len=4.5 entry=128.6928883461831 leave=-1.0 type=car
 Step 129.1
+  veh=v100 len=4.5 entry=128.6928883461831 leave=129.1902240347107 type=car
 Step 129.2
 Step 129.3
 Step 129.4
 Step 129.5
 Step 129.6
 Step 129.7
-  veh=v84 len=4.5 entry=129.70780562830245 leave=-1.0 type=car
 Step 129.8
-  veh=v84 len=4.5 entry=129.70780562830245 leave=-1.0 type=car
 Step 129.9
-  veh=v84 len=4.5 entry=129.70780562830245 leave=-1.0 type=car
 Step 130.0
-  veh=v84 len=4.5 entry=129.70780562830245 leave=130.0268951788541 type=car
 Step 130.1
 Step 130.2
 Step 130.3
 Step 130.4
+  veh=v99 len=4.5 entry=130.42625297367667 leave=-1.0 type=car
 Step 130.5
+  veh=v99 len=4.5 entry=130.42625297367667 leave=-1.0 type=car
 Step 130.6
+  veh=v99 len=4.5 entry=130.42625297367667 leave=-1.0 type=car
 Step 130.7
+  veh=v99 len=4.5 entry=130.42625297367667 leave=-1.0 type=car
 Step 130.8
+  veh=v99 len=4.5 entry=130.42625297367667 leave=-1.0 type=car
 Step 130.9
+  veh=v99 len=4.5 entry=130.42625297367667 leave=130.99169957771537 type=car
 Step 131.0
 Step 131.1
 Step 131.2
@@ -1502,22 +1564,25 @@ Step 132.5
 Step 132.6
 Step 132.7
 Step 132.8
+  veh=v102 len=4.5 entry=132.8461376172293 leave=-1.0 type=car
 Step 132.9
+  veh=v102 len=4.5 entry=132.8461376172293 leave=-1.0 type=car
 Step 133.0
+  veh=v102 len=4.5 entry=132.8461376172293 leave=-1.0 type=car
 Step 133.1
+  veh=v102 len=4.5 entry=132.8461376172293 leave=-1.0 type=car
 Step 133.2
+  veh=v102 len=4.5 entry=132.8461376172293 leave=-1.0 type=car
 Step 133.3
+  veh=v102 len=4.5 entry=132.8461376172293 leave=-1.0 type=car
 Step 133.4
+  veh=v102 len=4.5 entry=132.8461376172293 leave=133.418503577586 type=car
 Step 133.5
 Step 133.6
 Step 133.7
-  veh=v86 len=4.5 entry=133.74697387626807 leave=-1.0 type=car
 Step 133.8
-  veh=v86 len=4.5 entry=133.74697387626807 leave=-1.0 type=car
 Step 133.9
-  veh=v86 len=4.5 entry=133.74697387626807 leave=-1.0 type=car
 Step 134.0
-  veh=v86 len=4.5 entry=133.74697387626807 leave=134.0703981370981 type=car
 Step 134.1
 Step 134.2
 Step 134.3
@@ -1540,15 +1605,17 @@ Step 135.9
 Step 136.0
 Step 136.1
 Step 136.2
+  veh=v104 len=4.5 entry=136.2597220919362 leave=-1.0 type=car
 Step 136.3
-  veh=v88 len=4.5 entry=136.32840850958843 leave=-1.0 type=car
+  veh=v104 len=4.5 entry=136.2597220919362 leave=-1.0 type=car
 Step 136.4
-  veh=v88 len=4.5 entry=136.32840850958843 leave=-1.0 type=car
+  veh=v104 len=4.5 entry=136.2597220919362 leave=-1.0 type=car
 Step 136.5
-  veh=v88 len=4.5 entry=136.32840850958843 leave=-1.0 type=car
+  veh=v104 len=4.5 entry=136.2597220919362 leave=-1.0 type=car
 Step 136.6
-  veh=v88 len=4.5 entry=136.32840850958843 leave=136.65009859207618 type=car
+  veh=v104 len=4.5 entry=136.2597220919362 leave=-1.0 type=car
 Step 136.7
+  veh=v104 len=4.5 entry=136.2597220919362 leave=136.78608343197308 type=car
 Step 136.8
 Step 136.9
 Step 137.0
@@ -1565,18 +1632,21 @@ Step 138.0
 Step 138.1
 Step 138.2
 Step 138.3
+  veh=v106 len=4.5 entry=138.32856800303614 leave=-1.0 type=car
 Step 138.4
+  veh=v106 len=4.5 entry=138.32856800303614 leave=-1.0 type=car
 Step 138.5
+  veh=v106 len=4.5 entry=138.32856800303614 leave=-1.0 type=car
 Step 138.6
+  veh=v106 len=4.5 entry=138.32856800303614 leave=-1.0 type=car
 Step 138.7
+  veh=v106 len=4.5 entry=138.32856800303614 leave=-1.0 type=car
 Step 138.8
-  veh=v90 len=4.5 entry=138.80982679521847 leave=-1.0 type=car
+  veh=v106 len=4.5 entry=138.32856800303614 leave=-1.0 type=car
 Step 138.9
-  veh=v90 len=4.5 entry=138.80982679521847 leave=-1.0 type=car
+  veh=v106 len=4.5 entry=138.32856800303614 leave=138.95558744933908 type=car
 Step 139.0
-  veh=v90 len=4.5 entry=138.80982679521847 leave=-1.0 type=car
 Step 139.1
-  veh=v90 len=4.5 entry=138.80982679521847 leave=139.13764752625357 type=car
 Step 139.2
 Step 139.3
 Step 139.4
@@ -1592,13 +1662,21 @@ Step 140.3
 Step 140.4
 Step 140.5
 Step 140.6
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 140.7
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 140.8
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 140.9
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 141.0
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 141.1
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 141.2
+  veh=v108 len=4.5 entry=140.63856039501624 leave=-1.0 type=car
 Step 141.3
+  veh=v108 len=4.5 entry=140.63856039501624 leave=141.3713837421557 type=car
 Step 141.4
 Step 141.5
 Step 141.6
@@ -1631,24 +1709,27 @@ Step 144.2
 Step 144.3
 Step 144.4
 Step 144.5
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 144.6
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 144.7
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 144.8
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 144.9
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 145.0
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 145.1
+  veh=v112 len=4.5 entry=144.53372217904408 leave=-1.0 type=car
 Step 145.2
+  veh=v112 len=4.5 entry=144.53372217904408 leave=145.24586988024407 type=car
 Step 145.3
 Step 145.4
-  veh=v92 len=4.5 entry=145.48443240273102 leave=-1.0 type=car
 Step 145.5
-  veh=v92 len=4.5 entry=145.48443240273102 leave=-1.0 type=car
 Step 145.6
-  veh=v92 len=4.5 entry=145.48443240273102 leave=-1.0 type=car
 Step 145.7
-  veh=v92 len=4.5 entry=145.48443240273102 leave=-1.0 type=car
 Step 145.8
-  veh=v92 len=4.5 entry=145.48443240273102 leave=145.87307693496885 type=car
 Step 145.9
 Step 146.0
 Step 146.1
@@ -1661,36 +1742,36 @@ Step 146.7
 Step 146.8
 Step 146.9
 Step 147.0
-  veh=v94 len=4.5 entry=147.017264521719 leave=-1.0 type=car
 Step 147.1
-  veh=v94 len=4.5 entry=147.017264521719 leave=-1.0 type=car
 Step 147.2
-  veh=v94 len=4.5 entry=147.017264521719 leave=-1.0 type=car
 Step 147.3
-  veh=v94 len=4.5 entry=147.017264521719 leave=-1.0 type=car
 Step 147.4
-  veh=v94 len=4.5 entry=147.017264521719 leave=147.4047686271662 type=car
 Step 147.5
 Step 147.6
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 147.7
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 147.8
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 147.9
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 148.0
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 148.1
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 148.2
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 148.3
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 148.4
+  veh=v114 len=4.5 entry=147.6147461569638 leave=-1.0 type=car
 Step 148.5
+  veh=v114 len=4.5 entry=147.6147461569638 leave=148.52696934246774 type=car
 Step 148.6
-  veh=v96 len=4.5 entry=148.6022515978911 leave=-1.0 type=car
 Step 148.7
-  veh=v96 len=4.5 entry=148.6022515978911 leave=-1.0 type=car
 Step 148.8
-  veh=v96 len=4.5 entry=148.6022515978911 leave=-1.0 type=car
 Step 148.9
-  veh=v96 len=4.5 entry=148.6022515978911 leave=-1.0 type=car
 Step 149.0
-  veh=v96 len=4.5 entry=148.6022515978911 leave=149.0221777235357 type=car
 Step 149.1
 Step 149.2
 Step 149.3
@@ -1705,47 +1786,49 @@ Step 150.1
 Step 150.2
 Step 150.3
 Step 150.4
-  veh=v98 len=4.5 entry=150.4138146239882 leave=-1.0 type=car
 Step 150.5
-  veh=v98 len=4.5 entry=150.4138146239882 leave=-1.0 type=car
 Step 150.6
-  veh=v98 len=4.5 entry=150.4138146239882 leave=-1.0 type=car
 Step 150.7
-  veh=v98 len=4.5 entry=150.4138146239882 leave=-1.0 type=car
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 150.8
-  veh=v98 len=4.5 entry=150.4138146239882 leave=-1.0 type=car
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 150.9
-  veh=v98 len=4.5 entry=150.4138146239882 leave=150.90633819878963 type=car
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.0
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.1
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.2
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.3
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.4
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.5
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.6
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.7
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.8
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 151.9
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 152.0
+  veh=v116 len=4.5 entry=150.73572032459685 leave=-1.0 type=car
 Step 152.1
+  veh=v116 len=4.5 entry=150.73572032459685 leave=152.1949932716498 type=car
 Step 152.2
 Step 152.3
 Step 152.4
 Step 152.5
 Step 152.6
-  veh=v100 len=4.5 entry=152.657580173784 leave=-1.0 type=car
 Step 152.7
-  veh=v100 len=4.5 entry=152.657580173784 leave=-1.0 type=car
 Step 152.8
-  veh=v100 len=4.5 entry=152.657580173784 leave=-1.0 type=car
 Step 152.9
-  veh=v100 len=4.5 entry=152.657580173784 leave=-1.0 type=car
 Step 153.0
-  veh=v100 len=4.5 entry=152.657580173784 leave=-1.0 type=car
 Step 153.1
-  veh=v100 len=4.5 entry=152.657580173784 leave=-1.0 type=car
 Step 153.2
-  veh=v100 len=4.5 entry=152.657580173784 leave=153.20026673136982 type=car
 Step 153.3
 Step 153.4
 Step 153.5
@@ -1771,374 +1854,503 @@ Step 155.4
 Step 155.5
 Step 155.6
 Step 155.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 155.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 155.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.0
 Step 156.1, tlsPhase 1 (Transition to East-West)
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.1
-  veh=v102 len=4.5 entry=156.19789178884716 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.2
-  veh=v102 len=4.5 entry=156.19789178884716 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.3
-  veh=v102 len=4.5 entry=156.19789178884716 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.4
-  veh=v102 len=4.5 entry=156.19789178884716 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.5
-  veh=v102 len=4.5 entry=156.19789178884716 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.6
-  veh=v102 len=4.5 entry=156.19789178884716 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.7
-  veh=v102 len=4.5 entry=156.19789178884716 leave=156.7199617141148 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 156.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 157.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 158.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.0
 Step 159.1, tlsPhase 2 (East-West)
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 159.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.2
-  veh=v104 len=4.5 entry=160.239856236708 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.3
-  veh=v104 len=4.5 entry=160.239856236708 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.4
-  veh=v104 len=4.5 entry=160.239856236708 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.5
-  veh=v104 len=4.5 entry=160.239856236708 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.6
-  veh=v104 len=4.5 entry=160.239856236708 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.7
-  veh=v104 len=4.5 entry=160.239856236708 leave=160.77571526516854 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 160.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 161.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.4
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.5
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.6
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.7
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.8
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 162.9
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.0
-  veh=v106 len=4.5 entry=162.41990632762617 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.1
-  veh=v106 len=4.5 entry=162.41990632762617 leave=163.13614804239864 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 163.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 164.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.0
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.1
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.2
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.3
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.4
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.5
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.6
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.7
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.8
-  veh=v108 len=4.5 entry=165.01227531333592 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 165.9
-  veh=v108 len=4.5 entry=165.01227531333592 leave=165.9799384822227 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 166.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 167.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 168.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.4
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.5
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.6
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.7
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.8
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 169.9
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.0
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.1
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.2
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.3
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.4
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.5
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.6
-  veh=v112 len=4.5 entry=169.41197465099515 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.7
-  veh=v112 len=4.5 entry=169.41197465099515 leave=170.7069151326788 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 170.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 171.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.7
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.8
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 172.9
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.0
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.1
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.2
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.3
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.4
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.5
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.6
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 173.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 174.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 175.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 176.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 177.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 178.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.8
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 179.9
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 180.0
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=-1.0 type=car
 Step 180.1
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
+  veh=v118 len=4.5 entry=155.72839505345004 leave=180.14438833198292 type=car
 Step 180.2
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
 Step 180.3
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
 Step 180.4
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
 Step 180.5
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
 Step 180.6
-  veh=v114 len=4.5 entry=173.72706477196155 leave=-1.0 type=car
 Step 180.7
-  veh=v114 len=4.5 entry=173.72706477196155 leave=180.75574812838124 type=car
 Step 180.8
 Step 180.9
 Step 181.0
@@ -2150,51 +2362,51 @@ Step 181.5
 Step 181.6
 Step 181.7
 Step 181.8
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 181.9
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.0
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.1
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.2
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.3
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.4
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.5
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.6
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.7
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.8
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 182.9
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.0
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.1
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.2
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.3
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.4
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.5
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.6
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=-1.0 type=car
 Step 183.7
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
+  veh=v120 len=4.5 entry=181.8998881073363 leave=183.78669627678977 type=car
 Step 183.8
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
 Step 183.9
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
 Step 184.0
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
 Step 184.1
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
 Step 184.2
-  veh=v116 len=4.5 entry=182.47087500701025 leave=-1.0 type=car
 Step 184.3
-  veh=v116 len=4.5 entry=182.47087500701025 leave=184.3205114898359 type=car
 Step 184.4
 Step 184.5
 Step 184.6
@@ -2202,279 +2414,286 @@ Step 184.7
 Step 184.8
 Step 184.9
 Step 185.0
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.1
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.2
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.3
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.4
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.5
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.6
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.7
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.8
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 185.9
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 186.0
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 186.1
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=-1.0 type=car
 Step 186.2
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
+  veh=v122 len=4.5 entry=185.04007096803787 leave=186.266530527111 type=car
 Step 186.3
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
 Step 186.4
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
 Step 186.5
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
 Step 186.6
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
 Step 186.7
-  veh=v118 len=4.5 entry=185.5827249619842 leave=-1.0 type=car
 Step 186.8
-  veh=v118 len=4.5 entry=185.5827249619842 leave=186.80208475194172 type=car
 Step 186.9
 Step 187.0
 Step 187.1
 Step 187.2
 Step 187.3
 Step 187.4
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 187.5
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 187.6
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 187.7
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 187.8
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 187.9
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 188.0
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 188.1
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 188.2
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 188.3
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
+  veh=v124 len=4.5 entry=187.42155157414075 leave=-1.0 type=car
 Step 188.4
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
+  veh=v124 len=4.5 entry=187.42155157414075 leave=188.41013440037602 type=car
 Step 188.5
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
 Step 188.6
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
 Step 188.7
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
 Step 188.8
-  veh=v120 len=4.5 entry=187.9796532431719 leave=-1.0 type=car
 Step 188.9
-  veh=v120 len=4.5 entry=187.9796532431719 leave=188.9622176296506 type=car
 Step 189.0
 Step 189.1
 Step 189.2
 Step 189.3
 Step 189.4
 Step 189.5
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 189.6
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 189.7
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 189.8
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 189.9
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 190.0
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 190.1
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 190.2
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
+  veh=v126 len=4.5 entry=189.519816343554 leave=-1.0 type=car
 Step 190.3
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
+  veh=v126 len=4.5 entry=189.519816343554 leave=190.37610557932328 type=car
 Step 190.4
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
 Step 190.5
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
 Step 190.6
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
 Step 190.7
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
 Step 190.8
-  veh=v122 len=4.5 entry=190.1027576727277 leave=-1.0 type=car
 Step 190.9
-  veh=v122 len=4.5 entry=190.1027576727277 leave=190.95147968963656 type=car
 Step 191.0
 Step 191.1
 Step 191.2
 Step 191.3
 Step 191.4
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 191.5
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 191.6
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 191.7
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 191.8
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 191.9
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 192.0
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 192.1
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
+  veh=v128 len=4.5 entry=191.46139632409646 leave=-1.0 type=car
 Step 192.2
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
+  veh=v128 len=4.5 entry=191.46139632409646 leave=192.23371068106368 type=car
 Step 192.3
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
 Step 192.4
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
 Step 192.5
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
 Step 192.6
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
 Step 192.7
-  veh=v124 len=4.5 entry=192.0733190899911 leave=-1.0 type=car
 Step 192.8
-  veh=v124 len=4.5 entry=192.0733190899911 leave=192.8347079940539 type=car
 Step 192.9
 Step 193.0
 Step 193.1
 Step 193.2
 Step 193.3
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 193.4
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 193.5
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 193.6
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 193.7
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 193.8
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 193.9
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
+  veh=v130 len=4.5 entry=193.30500738755856 leave=-1.0 type=car
 Step 194.0
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
+  veh=v130 len=4.5 entry=193.30500738755856 leave=194.01673098317775 type=car
 Step 194.1
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
 Step 194.2
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
 Step 194.3
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
 Step 194.4
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
 Step 194.5
-  veh=v126 len=4.5 entry=193.9623667119146 leave=-1.0 type=car
 Step 194.6
-  veh=v126 len=4.5 entry=193.9623667119146 leave=194.66148662249 type=car
 Step 194.7
 Step 194.8
 Step 194.9
 Step 195.0
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.1
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.2
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.3
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.4
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.5
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.6
+  veh=v131 len=4.5 entry=195.07588630644815 leave=-1.0 type=car
 Step 195.7
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
+  veh=v131 len=4.5 entry=195.07588630644815 leave=195.74012130751558 type=car
 Step 195.8
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
 Step 195.9
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
 Step 196.0
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
 Step 196.1
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
 Step 196.2
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
 Step 196.3
-  veh=v128 len=4.5 entry=195.79183325186224 leave=-1.0 type=car
 Step 196.4
-  veh=v128 len=4.5 entry=195.79183325186224 leave=196.44522772644504 type=car
 Step 196.5
 Step 196.6
 Step 196.7
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 196.8
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 196.9
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 197.0
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 197.1
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 197.2
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 197.3
+  veh=v132 len=4.5 entry=196.79205646976294 leave=-1.0 type=car
 Step 197.4
+  veh=v132 len=4.5 entry=196.79205646976294 leave=197.41914454087913 type=car
 Step 197.5
 Step 197.6
-  veh=v130 len=4.5 entry=197.61424148732345 leave=-1.0 type=car
 Step 197.7
-  veh=v130 len=4.5 entry=197.61424148732345 leave=-1.0 type=car
 Step 197.8
-  veh=v130 len=4.5 entry=197.61424148732345 leave=-1.0 type=car
 Step 197.9
-  veh=v130 len=4.5 entry=197.61424148732345 leave=-1.0 type=car
 Step 198.0
-  veh=v130 len=4.5 entry=197.61424148732345 leave=-1.0 type=car
 Step 198.1
-  veh=v130 len=4.5 entry=197.61424148732345 leave=-1.0 type=car
 Step 198.2
-  veh=v130 len=4.5 entry=197.61424148732345 leave=198.22592567577283 type=car
 Step 198.3
 Step 198.4
+  veh=v134 len=4.5 entry=198.46665978313746 leave=-1.0 type=car
 Step 198.5
+  veh=v134 len=4.5 entry=198.46665978313746 leave=-1.0 type=car
 Step 198.6
+  veh=v134 len=4.5 entry=198.46665978313746 leave=-1.0 type=car
 Step 198.7
+  veh=v134 len=4.5 entry=198.46665978313746 leave=-1.0 type=car
 Step 198.8
+  veh=v134 len=4.5 entry=198.46665978313746 leave=-1.0 type=car
 Step 198.9
+  veh=v134 len=4.5 entry=198.46665978313746 leave=-1.0 type=car
 Step 199.0
+  veh=v134 len=4.5 entry=198.46665978313746 leave=199.0664919284944 type=car
 Step 199.1
 Step 199.2
 Step 199.3
-  veh=v131 len=4.5 entry=199.38143564207738 leave=-1.0 type=car
 Step 199.4
-  veh=v131 len=4.5 entry=199.38143564207738 leave=-1.0 type=car
 Step 199.5
-  veh=v131 len=4.5 entry=199.38143564207738 leave=-1.0 type=car
 Step 199.6
-  veh=v131 len=4.5 entry=199.38143564207738 leave=-1.0 type=car
 Step 199.7
-  veh=v131 len=4.5 entry=199.38143564207738 leave=-1.0 type=car
 Step 199.8
-  veh=v131 len=4.5 entry=199.38143564207738 leave=-1.0 type=car
 Step 199.9
-  veh=v131 len=4.5 entry=199.38143564207738 leave=199.96452583091556 type=car
 Step 200.0
 Step 200.1
+  veh=v136 len=4.5 entry=200.11419281965757 leave=-1.0 type=car
 Step 200.2
+  veh=v136 len=4.5 entry=200.11419281965757 leave=-1.0 type=car
 Step 200.3
+  veh=v136 len=4.5 entry=200.11419281965757 leave=-1.0 type=car
 Step 200.4
+  veh=v136 len=4.5 entry=200.11419281965757 leave=-1.0 type=car
 Step 200.5
+  veh=v136 len=4.5 entry=200.11419281965757 leave=-1.0 type=car
 Step 200.6
+  veh=v136 len=4.5 entry=200.11419281965757 leave=200.69243774173916 type=car
 Step 200.7
 Step 200.8
 Step 200.9
 Step 201.0
 Step 201.1
-  veh=v132 len=4.5 entry=201.11959365092923 leave=-1.0 type=car
 Step 201.2
-  veh=v132 len=4.5 entry=201.11959365092923 leave=-1.0 type=car
 Step 201.3
-  veh=v132 len=4.5 entry=201.11959365092923 leave=-1.0 type=car
 Step 201.4
-  veh=v132 len=4.5 entry=201.11959365092923 leave=-1.0 type=car
 Step 201.5
-  veh=v132 len=4.5 entry=201.11959365092923 leave=-1.0 type=car
 Step 201.6
-  veh=v132 len=4.5 entry=201.11959365092923 leave=201.67996730564766 type=car
 Step 201.7
+  veh=v138 len=4.5 entry=201.74141565512346 leave=-1.0 type=car
 Step 201.8
+  veh=v138 len=4.5 entry=201.74141565512346 leave=-1.0 type=car
 Step 201.9
+  veh=v138 len=4.5 entry=201.74141565512346 leave=-1.0 type=car
 Step 202.0
+  veh=v138 len=4.5 entry=201.74141565512346 leave=-1.0 type=car
 Step 202.1
+  veh=v138 len=4.5 entry=201.74141565512346 leave=-1.0 type=car
 Step 202.2
+  veh=v138 len=4.5 entry=201.74141565512346 leave=-1.0 type=car
 Step 202.3
+  veh=v138 len=4.5 entry=201.74141565512346 leave=202.30209739328063 type=car
 Step 202.4
 Step 202.5
 Step 202.6
 Step 202.7
 Step 202.8
-  veh=v134 len=4.5 entry=202.83465187751148 leave=-1.0 type=car
 Step 202.9
-  veh=v134 len=4.5 entry=202.83465187751148 leave=-1.0 type=car
 Step 203.0
-  veh=v134 len=4.5 entry=202.83465187751148 leave=-1.0 type=car
 Step 203.1
-  veh=v134 len=4.5 entry=202.83465187751148 leave=-1.0 type=car
 Step 203.2
-  veh=v134 len=4.5 entry=202.83465187751148 leave=-1.0 type=car
 Step 203.3
-  veh=v134 len=4.5 entry=202.83465187751148 leave=203.37441758928088 type=car
+  veh=v140 len=4.5 entry=203.35304722924766 leave=-1.0 type=car
 Step 203.4
+  veh=v140 len=4.5 entry=203.35304722924766 leave=-1.0 type=car
 Step 203.5
+  veh=v140 len=4.5 entry=203.35304722924766 leave=-1.0 type=car
 Step 203.6
+  veh=v140 len=4.5 entry=203.35304722924766 leave=-1.0 type=car
 Step 203.7
+  veh=v140 len=4.5 entry=203.35304722924766 leave=-1.0 type=car
 Step 203.8
+  veh=v140 len=4.5 entry=203.35304722924766 leave=203.8990305135164 type=car
 Step 203.9
 Step 204.0
 Step 204.1
@@ -2482,21 +2701,21 @@ Step 204.2
 Step 204.3
 Step 204.4
 Step 204.5
-  veh=v136 len=4.5 entry=204.54074920941395 leave=-1.0 type=car
 Step 204.6
-  veh=v136 len=4.5 entry=204.54074920941395 leave=-1.0 type=car
 Step 204.7
-  veh=v136 len=4.5 entry=204.54074920941395 leave=-1.0 type=car
 Step 204.8
-  veh=v136 len=4.5 entry=204.54074920941395 leave=-1.0 type=car
 Step 204.9
-  veh=v136 len=4.5 entry=204.54074920941395 leave=-1.0 type=car
+  veh=v141 len=4.5 entry=204.95226646373996 leave=-1.0 type=car
 Step 205.0
-  veh=v136 len=4.5 entry=204.54074920941395 leave=205.05843236821877 type=car
+  veh=v141 len=4.5 entry=204.95226646373996 leave=-1.0 type=car
 Step 205.1
+  veh=v141 len=4.5 entry=204.95226646373996 leave=-1.0 type=car
 Step 205.2
+  veh=v141 len=4.5 entry=204.95226646373996 leave=-1.0 type=car
 Step 205.3
+  veh=v141 len=4.5 entry=204.95226646373996 leave=-1.0 type=car
 Step 205.4
+  veh=v141 len=4.5 entry=204.95226646373996 leave=205.48571849477867 type=car
 Step 205.5
 Step 205.6
 Step 205.7
@@ -2505,20 +2724,20 @@ Step 205.9
 Step 206.0
 Step 206.1
 Step 206.2
-  veh=v138 len=4.5 entry=206.29279975732896 leave=-1.0 type=car
 Step 206.3
-  veh=v138 len=4.5 entry=206.29279975732896 leave=-1.0 type=car
 Step 206.4
-  veh=v138 len=4.5 entry=206.29279975732896 leave=-1.0 type=car
 Step 206.5
-  veh=v138 len=4.5 entry=206.29279975732896 leave=-1.0 type=car
+  veh=v143 len=4.5 entry=206.54131842376842 leave=-1.0 type=car
 Step 206.6
-  veh=v138 len=4.5 entry=206.29279975732896 leave=-1.0 type=car
+  veh=v143 len=4.5 entry=206.54131842376842 leave=-1.0 type=car
 Step 206.7
-  veh=v138 len=4.5 entry=206.29279975732896 leave=206.7845132496961 type=car
+  veh=v143 len=4.5 entry=206.54131842376842 leave=-1.0 type=car
 Step 206.8
+  veh=v143 len=4.5 entry=206.54131842376842 leave=-1.0 type=car
 Step 206.9
+  veh=v143 len=4.5 entry=206.54131842376842 leave=-1.0 type=car
 Step 207.0
+  veh=v143 len=4.5 entry=206.54131842376842 leave=207.0626787604453 type=car
 Step 207.1
 Step 207.2
 Step 207.3
@@ -2528,19 +2747,19 @@ Step 207.6
 Step 207.7
 Step 207.8
 Step 207.9
-  veh=v140 len=4.5 entry=207.99650727903602 leave=-1.0 type=car
 Step 208.0
-  veh=v140 len=4.5 entry=207.99650727903602 leave=-1.0 type=car
 Step 208.1
-  veh=v140 len=4.5 entry=207.99650727903602 leave=-1.0 type=car
+  veh=v144 len=4.5 entry=208.11482426490335 leave=-1.0 type=car
 Step 208.2
-  veh=v140 len=4.5 entry=207.99650727903602 leave=-1.0 type=car
+  veh=v144 len=4.5 entry=208.11482426490335 leave=-1.0 type=car
 Step 208.3
-  veh=v140 len=4.5 entry=207.99650727903602 leave=-1.0 type=car
+  veh=v144 len=4.5 entry=208.11482426490335 leave=-1.0 type=car
 Step 208.4
-  veh=v140 len=4.5 entry=207.99650727903602 leave=208.47075489284376 type=car
+  veh=v144 len=4.5 entry=208.11482426490335 leave=-1.0 type=car
 Step 208.5
+  veh=v144 len=4.5 entry=208.11482426490335 leave=-1.0 type=car
 Step 208.6
+  veh=v144 len=4.5 entry=208.11482426490335 leave=208.62147178921148 type=car
 Step 208.7
 Step 208.8
 Step 208.9
@@ -2552,21 +2771,21 @@ Step 209.3
 Step 209.4
 Step 209.5
 Step 209.6
+  veh=v145 len=4.5 entry=209.67004526478937 leave=-1.0 type=car
 Step 209.7
+  veh=v145 len=4.5 entry=209.67004526478937 leave=-1.0 type=car
 Step 209.8
+  veh=v145 len=4.5 entry=209.67004526478937 leave=-1.0 type=car
 Step 209.9
+  veh=v145 len=4.5 entry=209.67004526478937 leave=-1.0 type=car
 Step 210.0
-  veh=v142 len=4.5 entry=210.0926501938266 leave=-1.0 type=car
+  veh=v145 len=4.5 entry=209.67004526478937 leave=-1.0 type=car
 Step 210.1
-  veh=v142 len=4.5 entry=210.0926501938266 leave=-1.0 type=car
+  veh=v145 len=4.5 entry=209.67004526478937 leave=210.16595476993518 type=car
 Step 210.2
-  veh=v142 len=4.5 entry=210.0926501938266 leave=-1.0 type=car
 Step 210.3
-  veh=v142 len=4.5 entry=210.0926501938266 leave=-1.0 type=car
 Step 210.4
-  veh=v142 len=4.5 entry=210.0926501938266 leave=-1.0 type=car
 Step 210.5
-  veh=v142 len=4.5 entry=210.0926501938266 leave=210.51425751203195 type=car
 Step 210.6
 Step 210.7
 Step 210.8
@@ -2574,11 +2793,17 @@ Step 210.9
 Step 211.0
 Step 211.1
 Step 211.2
+  veh=v148 len=4.5 entry=211.23133114920796 leave=-1.0 type=car
 Step 211.3
+  veh=v148 len=4.5 entry=211.23133114920796 leave=-1.0 type=car
 Step 211.4
+  veh=v148 len=4.5 entry=211.23133114920796 leave=-1.0 type=car
 Step 211.5
+  veh=v148 len=4.5 entry=211.23133114920796 leave=-1.0 type=car
 Step 211.6
+  veh=v148 len=4.5 entry=211.23133114920796 leave=-1.0 type=car
 Step 211.7
+  veh=v148 len=4.5 entry=211.23133114920796 leave=211.7387058088837 type=car
 Step 211.8
 Step 211.9
 Step 212.0
@@ -2591,11 +2816,17 @@ Step 212.5
 Step 212.6
 Step 212.7
 Step 212.8
+  veh=v150 len=4.5 entry=212.84123878951846 leave=-1.0 type=car
 Step 212.9
+  veh=v150 len=4.5 entry=212.84123878951846 leave=-1.0 type=car
 Step 213.0
+  veh=v150 len=4.5 entry=212.84123878951846 leave=-1.0 type=car
 Step 213.1
+  veh=v150 len=4.5 entry=212.84123878951846 leave=-1.0 type=car
 Step 213.2
+  veh=v150 len=4.5 entry=212.84123878951846 leave=-1.0 type=car
 Step 213.3
+  veh=v150 len=4.5 entry=212.84123878951846 leave=213.3628194492797 type=car
 Step 213.4
 Step 213.5
 Step 213.6
@@ -2607,12 +2838,19 @@ Step 214.1
 Step 214.2
 Step 214.3
 Step 214.4
+  veh=v151 len=4.5 entry=214.49437079408327 leave=-1.0 type=car
 Step 214.5
+  veh=v151 len=4.5 entry=214.49437079408327 leave=-1.0 type=car
 Step 214.6
+  veh=v151 len=4.5 entry=214.49437079408327 leave=-1.0 type=car
 Step 214.7
+  veh=v151 len=4.5 entry=214.49437079408327 leave=-1.0 type=car
 Step 214.8
+  veh=v151 len=4.5 entry=214.49437079408327 leave=-1.0 type=car
 Step 214.9
+  veh=v151 len=4.5 entry=214.49437079408327 leave=-1.0 type=car
 Step 215.0
+  veh=v151 len=4.5 entry=214.49437079408327 leave=215.0306617657674 type=car
 Step 215.1
 Step 215.2
 Step 215.3
@@ -2624,34 +2862,42 @@ Step 215.8
 Step 215.9
 Step 216.0
 Step 216.1
+  veh=v154 len=4.5 entry=216.18745447183528 leave=-1.0 type=car
 Step 216.2
+  veh=v154 len=4.5 entry=216.18745447183528 leave=-1.0 type=car
 Step 216.3
+  veh=v154 len=4.5 entry=216.18745447183528 leave=-1.0 type=car
 Step 216.4
+  veh=v154 len=4.5 entry=216.18745447183528 leave=-1.0 type=car
 Step 216.5
+  veh=v154 len=4.5 entry=216.18745447183528 leave=-1.0 type=car
 Step 216.6
+  veh=v154 len=4.5 entry=216.18745447183528 leave=-1.0 type=car
 Step 216.7
+  veh=v154 len=4.5 entry=216.18745447183528 leave=216.73976294467533 type=car
 Step 216.8
 Step 216.9
 Step 217.0
 Step 217.1
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.2
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.3
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.4
-  veh=v148 len=4.5 entry=217.1649344275375 leave=-1.0 type=car
 Step 217.5
-  veh=v148 len=4.5 entry=217.1649344275375 leave=217.50003380907808 type=car
 Step 217.6
 Step 217.7
 Step 217.8
 Step 217.9
+  veh=v155 len=4.5 entry=217.91940991688338 leave=-1.0 type=car
 Step 218.0
+  veh=v155 len=4.5 entry=217.91940991688338 leave=-1.0 type=car
 Step 218.1
+  veh=v155 len=4.5 entry=217.91940991688338 leave=-1.0 type=car
 Step 218.2
+  veh=v155 len=4.5 entry=217.91940991688338 leave=-1.0 type=car
 Step 218.3
+  veh=v155 len=4.5 entry=217.91940991688338 leave=-1.0 type=car
 Step 218.4
+  veh=v155 len=4.5 entry=217.91940991688338 leave=218.4894483008627 type=car
 Step 218.5
 Step 218.6
 Step 218.7
@@ -2663,17 +2909,20 @@ Step 219.2
 Step 219.3
 Step 219.4
 Step 219.5
-  veh=v150 len=4.5 entry=219.51230984823854 leave=-1.0 type=car
 Step 219.6
-  veh=v150 len=4.5 entry=219.51230984823854 leave=-1.0 type=car
+  veh=v158 len=4.5 entry=219.6912406877571 leave=-1.0 type=car
 Step 219.7
-  veh=v150 len=4.5 entry=219.51230984823854 leave=-1.0 type=car
+  veh=v158 len=4.5 entry=219.6912406877571 leave=-1.0 type=car
 Step 219.8
-  veh=v150 len=4.5 entry=219.51230984823854 leave=219.84873153263464 type=car
+  veh=v158 len=4.5 entry=219.6912406877571 leave=-1.0 type=car
 Step 219.9
+  veh=v158 len=4.5 entry=219.6912406877571 leave=-1.0 type=car
 Step 220.0
+  veh=v158 len=4.5 entry=219.6912406877571 leave=-1.0 type=car
 Step 220.1
+  veh=v158 len=4.5 entry=219.6912406877571 leave=-1.0 type=car
 Step 220.2
+  veh=v158 len=4.5 entry=219.6912406877571 leave=220.28100492333476 type=car
 Step 220.3
 Step 220.4
 Step 220.5
@@ -2682,21 +2931,24 @@ Step 220.7
 Step 220.8
 Step 220.9
 Step 221.0
-  veh=v152 len=4.5 entry=221.02995147289823 leave=-1.0 type=car
 Step 221.1
-  veh=v152 len=4.5 entry=221.02995147289823 leave=-1.0 type=car
 Step 221.2
-  veh=v152 len=4.5 entry=221.02995147289823 leave=-1.0 type=car
 Step 221.3
-  veh=v152 len=4.5 entry=221.02995147289823 leave=221.36223702162349 type=car
 Step 221.4
 Step 221.5
+  veh=v159 len=4.5 entry=221.5040578025004 leave=-1.0 type=car
 Step 221.6
+  veh=v159 len=4.5 entry=221.5040578025004 leave=-1.0 type=car
 Step 221.7
+  veh=v159 len=4.5 entry=221.5040578025004 leave=-1.0 type=car
 Step 221.8
+  veh=v159 len=4.5 entry=221.5040578025004 leave=-1.0 type=car
 Step 221.9
+  veh=v159 len=4.5 entry=221.5040578025004 leave=-1.0 type=car
 Step 222.0
+  veh=v159 len=4.5 entry=221.5040578025004 leave=-1.0 type=car
 Step 222.1
+  veh=v159 len=4.5 entry=221.5040578025004 leave=222.11593004404955 type=car
 Step 222.2
 Step 222.3
 Step 222.4
@@ -2706,19 +2958,22 @@ Step 222.7
 Step 222.8
 Step 222.9
 Step 223.0
-  veh=v154 len=4.5 entry=223.02411697069283 leave=-1.0 type=car
 Step 223.1
-  veh=v154 len=4.5 entry=223.02411697069283 leave=-1.0 type=car
 Step 223.2
-  veh=v154 len=4.5 entry=223.02411697069283 leave=-1.0 type=car
 Step 223.3
-  veh=v154 len=4.5 entry=223.02411697069283 leave=223.3394173279026 type=car
+  veh=v162 len=4.5 entry=223.36029884902445 leave=-1.0 type=car
 Step 223.4
+  veh=v162 len=4.5 entry=223.36029884902445 leave=-1.0 type=car
 Step 223.5
+  veh=v162 len=4.5 entry=223.36029884902445 leave=-1.0 type=car
 Step 223.6
+  veh=v162 len=4.5 entry=223.36029884902445 leave=-1.0 type=car
 Step 223.7
+  veh=v162 len=4.5 entry=223.36029884902445 leave=-1.0 type=car
 Step 223.8
+  veh=v162 len=4.5 entry=223.36029884902445 leave=-1.0 type=car
 Step 223.9
+  veh=v162 len=4.5 entry=223.36029884902445 leave=223.99709448137517 type=car
 Step 224.0
 Step 224.1
 Step 224.2
@@ -2726,32 +2981,30 @@ Step 224.3
 Step 224.4
 Step 224.5
 Step 224.6
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 224.7
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 224.8
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 224.9
-  veh=v156 len=4.5 entry=224.67249715013224 leave=-1.0 type=car
 Step 225.0
-  veh=v156 len=4.5 entry=224.67249715013224 leave=225.01454394816602 type=car
 Step 225.1
 Step 225.2
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.3
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.4
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.5
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.6
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.7
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.8
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
+  veh=v163 len=4.5 entry=225.26300303147454 leave=-1.0 type=car
 Step 225.9
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
+  veh=v163 len=4.5 entry=225.26300303147454 leave=225.92833567713308 type=car
 Step 226.0
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
 Step 226.1
-  veh=v155 len=4.5 entry=225.8926229685579 leave=-1.0 type=car
 Step 226.2
-  veh=v155 len=4.5 entry=225.8926229685579 leave=226.28480126138678 type=car
 Step 226.3
 Step 226.4
 Step 226.5
@@ -2762,13 +3015,21 @@ Step 226.9
 Step 227.0
 Step 227.1
 Step 227.2
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.3
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.4
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.5
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.6
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.7
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.8
+  veh=v166 len=4.5 entry=227.2163819120551 leave=-1.0 type=car
 Step 227.9
+  veh=v166 len=4.5 entry=227.2163819120551 leave=227.91469187961897 type=car
 Step 228.0
 Step 228.1
 Step 228.2
@@ -2780,19 +3041,23 @@ Step 228.7
 Step 228.8
 Step 228.9
 Step 229.0
-  veh=v159 len=4.5 entry=229.01578937008574 leave=-1.0 type=car
 Step 229.1
-  veh=v159 len=4.5 entry=229.01578937008574 leave=-1.0 type=car
 Step 229.2
-  veh=v159 len=4.5 entry=229.01578937008574 leave=-1.0 type=car
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.3
-  veh=v159 len=4.5 entry=229.01578937008574 leave=229.36742080320772 type=car
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.4
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.5
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.6
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.7
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.8
+  veh=v167 len=4.5 entry=229.22626764231606 leave=-1.0 type=car
 Step 229.9
+  veh=v167 len=4.5 entry=229.22626764231606 leave=229.9632677816185 type=car
 Step 230.0
 Step 230.1
 Step 230.2
@@ -2807,25 +3072,28 @@ Step 231.0
 Step 231.1
 Step 231.2
 Step 231.3
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 231.4
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 231.5
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 231.6
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 231.7
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 231.8
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 231.9
+  veh=v170 len=4.5 entry=231.30021688036564 leave=-1.0 type=car
 Step 232.0
+  veh=v170 len=4.5 entry=231.30021688036564 leave=232.08350469374335 type=car
 Step 232.1
 Step 232.2
 Step 232.3
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
 Step 232.4
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
 Step 232.5
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
 Step 232.6
-  veh=v161 len=4.5 entry=232.39147586255777 leave=-1.0 type=car
 Step 232.7
-  veh=v161 len=4.5 entry=232.39147586255777 leave=232.72180560109868 type=car
 Step 232.8
 Step 232.9
 Step 233.0
@@ -2833,25 +3101,30 @@ Step 233.1
 Step 233.2
 Step 233.3
 Step 233.4
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 233.5
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 233.6
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 233.7
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 233.8
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 233.9
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 234.0
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 234.1
+  veh=v171 len=4.5 entry=233.4487811057071 leave=-1.0 type=car
 Step 234.2
+  veh=v171 len=4.5 entry=233.4487811057071 leave=234.28872592412174 type=car
 Step 234.3
 Step 234.4
 Step 234.5
 Step 234.6
-  veh=v160 len=4.5 entry=234.61240377377834 leave=-1.0 type=car
 Step 234.7
-  veh=v160 len=4.5 entry=234.61240377377834 leave=-1.0 type=car
 Step 234.8
-  veh=v160 len=4.5 entry=234.61240377377834 leave=-1.0 type=car
 Step 234.9
-  veh=v160 len=4.5 entry=234.61240377377834 leave=234.98114276999215 type=car
 Step 235.0
 Step 235.1
 Step 235.2
@@ -2859,25 +3132,31 @@ Step 235.3
 Step 235.4
 Step 235.5
 Step 235.6
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 235.7
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 235.8
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 235.9
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 236.0
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 236.1
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 236.2
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 236.3
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 236.4
+  veh=v174 len=4.5 entry=235.6863850502166 leave=-1.0 type=car
 Step 236.5
+  veh=v174 len=4.5 entry=235.6863850502166 leave=236.59800686217264 type=car
 Step 236.6
 Step 236.7
 Step 236.8
-  veh=v164 len=4.5 entry=236.81637828694448 leave=-1.0 type=car
 Step 236.9
-  veh=v164 len=4.5 entry=236.81637828694448 leave=-1.0 type=car
 Step 237.0
-  veh=v164 len=4.5 entry=236.81637828694448 leave=-1.0 type=car
 Step 237.1
-  veh=v164 len=4.5 entry=236.81637828694448 leave=237.1964613645988 type=car
 Step 237.2
 Step 237.3
 Step 237.4
@@ -2887,16 +3166,27 @@ Step 237.7
 Step 237.8
 Step 237.9
 Step 238.0
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.1
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.2
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.3
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.4
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.5
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.6
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.7
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.8
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 238.9
+  veh=v175 len=4.5 entry=238.03459368688783 leave=-1.0 type=car
 Step 239.0
+  veh=v175 len=4.5 entry=238.03459368688783 leave=239.04062222144353 type=car
 Step 239.1
 Step 239.2
 Step 239.3
@@ -2907,26 +3197,34 @@ Step 239.7
 Step 239.8
 Step 239.9
 Step 240.0
-  veh=v166 len=4.5 entry=240.01754037726317 leave=-1.0 type=car
 Step 240.1
-  veh=v166 len=4.5 entry=240.01754037726317 leave=-1.0 type=car
 Step 240.2
-  veh=v166 len=4.5 entry=240.01754037726317 leave=-1.0 type=car
 Step 240.3
-  veh=v166 len=4.5 entry=240.01754037726317 leave=240.39168771671302 type=car
 Step 240.4
 Step 240.5
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 240.6
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 240.7
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 240.8
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 240.9
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.0
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.1
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.2
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.3
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.4
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.5
+  veh=v178 len=4.5 entry=240.52614047775845 leave=-1.0 type=car
 Step 241.6
+  veh=v178 len=4.5 entry=240.52614047775845 leave=241.6640748850589 type=car
 Step 241.7
 Step 241.8
 Step 241.9
@@ -2941,39 +3239,43 @@ Step 242.7
 Step 242.8
 Step 242.9
 Step 243.0
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
 Step 243.1
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
 Step 243.2
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.3
-  veh=v168 len=4.5 entry=243.0942004369661 leave=-1.0 type=car
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.4
-  veh=v168 len=4.5 entry=243.0942004369661 leave=243.48018302141912 type=car
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.5
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.6
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.7
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.8
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 243.9
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 244.0
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 244.1
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 244.2
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 244.3
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 244.4
+  veh=v180 len=4.5 entry=243.216424139048 leave=-1.0 type=car
 Step 244.5
+  veh=v180 len=4.5 entry=243.216424139048 leave=244.5565316735728 type=car
 Step 244.6
 Step 244.7
 Step 244.8
 Step 244.9
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
 Step 245.0
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
 Step 245.1
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
 Step 245.2
-  veh=v170 len=4.5 entry=244.9167133099505 leave=-1.0 type=car
 Step 245.3
-  veh=v170 len=4.5 entry=244.9167133099505 leave=245.37030746842672 type=car
 Step 245.4
 Step 245.5
 Step 245.6
@@ -2983,23 +3285,41 @@ Step 245.9
 Step 246.0
 Step 246.1
 Step 246.2
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.3
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.4
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.5
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.6
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.7
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.8
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 246.9
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.0
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.1
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.2
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.3
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.4
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.5
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.6
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.7
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.8
+  veh=v181 len=4.5 entry=246.21146995862713 leave=-1.0 type=car
 Step 247.9
+  veh=v181 len=4.5 entry=246.21146995862713 leave=247.9161478921109 type=car
 Step 248.0
 Step 248.1
 Step 248.2
@@ -3018,45 +3338,62 @@ Step 249.4
 Step 249.5
 Step 249.6
 Step 249.7
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 249.8
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 249.9
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.0
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.1
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.2
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.3
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.4
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.5
-  veh=v172 len=4.5 entry=250.20840319019632 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.6
-  veh=v172 len=4.5 entry=250.20840319019632 leave=250.61326757278877 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.7
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.8
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 250.9
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.0
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.1
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.2
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.3
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.4
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.5
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.6
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.7
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.8
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 251.9
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 252.0
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 252.1
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 252.2
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 252.3
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=-1.0 type=car
 Step 252.4
-  veh=v174 len=4.5 entry=252.04031342883061 leave=-1.0 type=car
+  veh=v184 len=4.5 entry=249.76938504738726 leave=252.44130861671246 type=car
 Step 252.5
-  veh=v174 len=4.5 entry=252.04031342883061 leave=252.5514602653576 type=car
 Step 252.6
 Step 252.7
 Step 252.8
@@ -3073,548 +3410,642 @@ Step 253.8
 Step 253.9
 Step 254.0
 Step 254.1
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.2
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.3
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.4
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.5
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.6
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.7
-  veh=v176 len=4.5 entry=254.16627324921967 leave=-1.0 type=car
 Step 254.8
-  veh=v176 len=4.5 entry=254.16627324921967 leave=254.80172264983443 type=car
 Step 254.9
 Step 255.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 255.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.7
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.8
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 256.9
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.0
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.1
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.2
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.3
-  veh=v178 len=4.5 entry=256.7145929810379 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.4
-  veh=v178 len=4.5 entry=256.7145929810379 leave=257.4804599234244 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 257.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 258.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.6
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.7
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.8
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 259.9
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.0
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.1
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.2
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.3
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.4
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.5
-  veh=v180 len=4.5 entry=259.65575844801987 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.6
-  veh=v180 len=4.5 entry=259.65575844801987 leave=260.6139271218403 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 260.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 261.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.0
 Step 262.1, tlsPhase 1 (Transition to East-West)
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 262.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.2
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.3
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.4
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.5
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.6
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.7
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.8
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 263.9
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.0
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.1
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.2
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.3
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.4
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.5
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.6
-  veh=v182 len=4.5 entry=263.2973086043086 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.7
-  veh=v182 len=4.5 entry=263.2973086043086 leave=264.7052579392981 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 264.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.0
 Step 265.1, tlsPhase 2 (East-West)
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 265.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 266.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.7
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.8
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 267.9
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.0
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.1
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.2
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.3
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.4
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.5
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.6
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 268.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 269.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 270.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 271.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 272.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 273.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 274.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 275.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 276.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 277.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 278.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 279.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 280.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 281.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 282.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 283.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 284.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.3
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.4
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.5
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.6
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.7
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.8
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 285.9
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 286.0
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 286.1
-  veh=v186 len=4.5 entry=268.7721136841589 leave=-1.0 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=-1.0 type=car
 Step 286.2
-  veh=v186 len=4.5 entry=268.7721136841589 leave=286.295559917177 type=car
+  veh=v186 len=4.5 entry=255.0353932248511 leave=286.2576110998673 type=car
 Step 286.3
 Step 286.4
 Step 286.5
@@ -3632,44 +4063,45 @@ Step 287.6
 Step 287.7
 Step 287.8
 Step 287.9
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.0
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.1
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.2
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.3
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.4
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.5
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.6
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.7
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.8
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 288.9
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.0
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.1
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.2
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.3
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.4
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.5
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.6
-  veh=v185 len=4.5 entry=287.9450860666413 leave=-1.0 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.7
-  veh=v185 len=4.5 entry=287.9450860666413 leave=289.7160316932944 type=car
+  veh=v187 len=4.5 entry=287.9439986835467 leave=-1.0 type=car
 Step 289.8
+  veh=v187 len=4.5 entry=287.9439986835467 leave=289.8006466301982 type=car
 Step 289.9
 Step 290.0
 Step 290.1
@@ -3681,33 +4113,34 @@ Step 290.6
 Step 290.7
 Step 290.8
 Step 290.9
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
 Step 291.0
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.1
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.2
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.3
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.4
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.5
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.6
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.7
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.8
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 291.9
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 292.0
-  veh=v188 len=4.5 entry=290.93974430773255 leave=-1.0 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 292.1
-  veh=v188 len=4.5 entry=290.93974430773255 leave=292.1174185585747 type=car
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 292.2
+  veh=v191 len=4.5 entry=291.07497010879933 leave=-1.0 type=car
 Step 292.3
+  veh=v191 len=4.5 entry=291.07497010879933 leave=292.33813222895805 type=car
 Step 292.4
 Step 292.5
 Step 292.6
@@ -3717,30 +4150,30 @@ Step 292.9
 Step 293.0
 Step 293.1
 Step 293.2
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
 Step 293.3
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
 Step 293.4
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
 Step 293.5
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 293.6
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 293.7
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 293.8
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 293.9
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 294.0
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 294.1
-  veh=v190 len=4.5 entry=293.2553667350063 leave=-1.0 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 294.2
-  veh=v190 len=4.5 entry=293.2553667350063 leave=294.21593423955517 type=car
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 294.3
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 294.4
+  veh=v193 len=4.5 entry=293.53040296095884 leave=-1.0 type=car
 Step 294.5
+  veh=v193 len=4.5 entry=293.53040296095884 leave=294.57467902212136 type=car
 Step 294.6
 Step 294.7
 Step 294.8
@@ -3749,327 +4182,327 @@ Step 295.0
 Step 295.1
 Step 295.2
 Step 295.3
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
 Step 295.4
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
 Step 295.5
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
 Step 295.6
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
 Step 295.7
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 295.8
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 295.9
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.0
-  veh=v192 len=4.5 entry=295.31649849548376 leave=-1.0 type=car
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.1
-  veh=v192 len=4.5 entry=295.31649849548376 leave=296.1562539073463 type=car
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.2
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.3
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.4
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.5
+  veh=v195 len=4.5 entry=295.72973023450663 leave=-1.0 type=car
 Step 296.6
+  veh=v195 len=4.5 entry=295.72973023450663 leave=296.64581324720194 type=car
 Step 296.7
 Step 296.8
 Step 296.9
 Step 297.0
 Step 297.1
 Step 297.2
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
 Step 297.3
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
 Step 297.4
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
 Step 297.5
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
 Step 297.6
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
 Step 297.7
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 297.8
-  veh=v194 len=4.5 entry=297.23412984608143 leave=-1.0 type=car
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 297.9
-  veh=v194 len=4.5 entry=297.23412984608143 leave=297.9930937283613 type=car
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.0
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.1
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.2
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.3
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.4
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.5
+  veh=v197 len=4.5 entry=297.7743471675243 leave=-1.0 type=car
 Step 298.6
+  veh=v197 len=4.5 entry=297.7743471675243 leave=298.6012074533723 type=car
 Step 298.7
 Step 298.8
 Step 298.9
 Step 299.0
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.1
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.2
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.3
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.4
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.5
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.6
-  veh=v196 len=4.5 entry=299.0601498663358 leave=-1.0 type=car
 Step 299.7
-  veh=v196 len=4.5 entry=299.0601498663358 leave=299.76458065467966 type=car
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 299.8
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 299.9
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 300.0
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 300.1
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 300.2
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 300.3
+  veh=v199 len=4.5 entry=299.7095875213853 leave=-1.0 type=car
 Step 300.4
+  veh=v199 len=4.5 entry=299.7095875213853 leave=300.4709478070794 type=car
 Step 300.5
 Step 300.6
 Step 300.7
 Step 300.8
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 300.9
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 301.0
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 301.1
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 301.2
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 301.3
-  veh=v198 len=4.5 entry=300.82688838259656 leave=-1.0 type=car
 Step 301.4
-  veh=v198 len=4.5 entry=300.82688838259656 leave=301.49134807322406 type=car
 Step 301.5
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 301.6
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 301.7
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 301.8
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 301.9
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 302.0
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 302.1
+  veh=v201 len=4.5 entry=301.5667180307331 leave=-1.0 type=car
 Step 302.2
+  veh=v201 len=4.5 entry=301.5667180307331 leave=302.2791086353264 type=car
 Step 302.3
 Step 302.4
 Step 302.5
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 302.6
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 302.7
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 302.8
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 302.9
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 303.0
-  veh=v200 len=4.5 entry=302.55176056678937 leave=-1.0 type=car
 Step 303.1
-  veh=v200 len=4.5 entry=302.55176056678937 leave=303.18543539068 type=car
 Step 303.2
 Step 303.3
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 303.4
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 303.5
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 303.6
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 303.7
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 303.8
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 303.9
+  veh=v203 len=4.5 entry=303.365975681499 leave=-1.0 type=car
 Step 304.0
+  veh=v203 len=4.5 entry=303.365975681499 leave=304.0373103993043 type=car
 Step 304.1
 Step 304.2
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.3
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.4
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.5
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.6
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.7
-  veh=v202 len=4.5 entry=304.24571409590396 leave=-1.0 type=car
 Step 304.8
-  veh=v202 len=4.5 entry=304.24571409590396 leave=304.8548088764892 type=car
 Step 304.9
 Step 305.0
 Step 305.1
+  veh=v205 len=4.5 entry=305.1137418442541 leave=-1.0 type=car
 Step 305.2
+  veh=v205 len=4.5 entry=305.1137418442541 leave=-1.0 type=car
 Step 305.3
+  veh=v205 len=4.5 entry=305.1137418442541 leave=-1.0 type=car
 Step 305.4
+  veh=v205 len=4.5 entry=305.1137418442541 leave=-1.0 type=car
 Step 305.5
+  veh=v205 len=4.5 entry=305.1137418442541 leave=-1.0 type=car
 Step 305.6
+  veh=v205 len=4.5 entry=305.1137418442541 leave=-1.0 type=car
 Step 305.7
+  veh=v205 len=4.5 entry=305.1137418442541 leave=305.7509468045976 type=car
 Step 305.8
 Step 305.9
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.0
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.1
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.2
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.3
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.4
-  veh=v204 len=4.5 entry=305.9155578079183 leave=-1.0 type=car
 Step 306.5
-  veh=v204 len=4.5 entry=305.9155578079183 leave=306.5024962592662 type=car
 Step 306.6
 Step 306.7
 Step 306.8
+  veh=v207 len=4.5 entry=306.8210329144364 leave=-1.0 type=car
 Step 306.9
+  veh=v207 len=4.5 entry=306.8210329144364 leave=-1.0 type=car
 Step 307.0
+  veh=v207 len=4.5 entry=306.8210329144364 leave=-1.0 type=car
 Step 307.1
+  veh=v207 len=4.5 entry=306.8210329144364 leave=-1.0 type=car
 Step 307.2
+  veh=v207 len=4.5 entry=306.8210329144364 leave=-1.0 type=car
 Step 307.3
+  veh=v207 len=4.5 entry=306.8210329144364 leave=-1.0 type=car
 Step 307.4
+  veh=v207 len=4.5 entry=306.8210329144364 leave=307.4312561117913 type=car
 Step 307.5
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 307.6
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 307.7
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 307.8
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 307.9
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 308.0
-  veh=v206 len=4.5 entry=307.5609386807262 leave=-1.0 type=car
 Step 308.1
-  veh=v206 len=4.5 entry=307.5609386807262 leave=308.1294298053559 type=car
 Step 308.2
 Step 308.3
 Step 308.4
+  veh=v209 len=4.5 entry=308.49857806216323 leave=-1.0 type=car
 Step 308.5
+  veh=v209 len=4.5 entry=308.49857806216323 leave=-1.0 type=car
 Step 308.6
+  veh=v209 len=4.5 entry=308.49857806216323 leave=-1.0 type=car
 Step 308.7
+  veh=v209 len=4.5 entry=308.49857806216323 leave=-1.0 type=car
 Step 308.8
+  veh=v209 len=4.5 entry=308.49857806216323 leave=-1.0 type=car
 Step 308.9
+  veh=v209 len=4.5 entry=308.49857806216323 leave=-1.0 type=car
 Step 309.0
+  veh=v209 len=4.5 entry=308.49857806216323 leave=309.08694863277987 type=car
 Step 309.1
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.2
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.3
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.4
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.5
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.6
-  veh=v208 len=4.5 entry=309.18911737657146 leave=-1.0 type=car
 Step 309.7
-  veh=v208 len=4.5 entry=309.18911737657146 leave=309.7421502306123 type=car
 Step 309.8
 Step 309.9
 Step 310.0
 Step 310.1
+  veh=v211 len=4.5 entry=310.153001210933 leave=-1.0 type=car
 Step 310.2
+  veh=v211 len=4.5 entry=310.153001210933 leave=-1.0 type=car
 Step 310.3
+  veh=v211 len=4.5 entry=310.153001210933 leave=-1.0 type=car
 Step 310.4
+  veh=v211 len=4.5 entry=310.153001210933 leave=-1.0 type=car
 Step 310.5
+  veh=v211 len=4.5 entry=310.153001210933 leave=-1.0 type=car
 Step 310.6
+  veh=v211 len=4.5 entry=310.153001210933 leave=-1.0 type=car
 Step 310.7
+  veh=v211 len=4.5 entry=310.153001210933 leave=310.7232767418827 type=car
 Step 310.8
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
 Step 310.9
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
 Step 311.0
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
 Step 311.1
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
 Step 311.2
-  veh=v210 len=4.5 entry=310.80387735131114 leave=-1.0 type=car
 Step 311.3
-  veh=v210 len=4.5 entry=310.80387735131114 leave=311.3436239219688 type=car
 Step 311.4
 Step 311.5
 Step 311.6
 Step 311.7
+  veh=v213 len=4.5 entry=311.78920343422874 leave=-1.0 type=car
 Step 311.8
+  veh=v213 len=4.5 entry=311.78920343422874 leave=-1.0 type=car
 Step 311.9
+  veh=v213 len=4.5 entry=311.78920343422874 leave=-1.0 type=car
 Step 312.0
+  veh=v213 len=4.5 entry=311.78920343422874 leave=-1.0 type=car
 Step 312.1
+  veh=v213 len=4.5 entry=311.78920343422874 leave=-1.0 type=car
 Step 312.2
+  veh=v213 len=4.5 entry=311.78920343422874 leave=-1.0 type=car
 Step 312.3
+  veh=v213 len=4.5 entry=311.78920343422874 leave=312.3441058729425 type=car
 Step 312.4
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
 Step 312.5
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
 Step 312.6
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
 Step 312.7
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
 Step 312.8
-  veh=v212 len=4.5 entry=312.4087468466778 leave=-1.0 type=car
 Step 312.9
-  veh=v212 len=4.5 entry=312.4087468466778 leave=312.93622232801283 type=car
 Step 313.0
 Step 313.1
 Step 313.2
 Step 313.3
 Step 313.4
+  veh=v215 len=4.5 entry=313.40904903309183 leave=-1.0 type=car
 Step 313.5
+  veh=v215 len=4.5 entry=313.40904903309183 leave=-1.0 type=car
 Step 313.6
+  veh=v215 len=4.5 entry=313.40904903309183 leave=-1.0 type=car
 Step 313.7
+  veh=v215 len=4.5 entry=313.40904903309183 leave=-1.0 type=car
 Step 313.8
+  veh=v215 len=4.5 entry=313.40904903309183 leave=-1.0 type=car
 Step 313.9
+  veh=v215 len=4.5 entry=313.40904903309183 leave=313.9494801173725 type=car
 Step 314.0
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
 Step 314.1
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
 Step 314.2
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
 Step 314.3
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
 Step 314.4
-  veh=v214 len=4.5 entry=314.00955166506856 leave=-1.0 type=car
 Step 314.5
-  veh=v214 len=4.5 entry=314.00955166506856 leave=314.52199980605394 type=car
 Step 314.6
 Step 314.7
 Step 314.8
 Step 314.9
 Step 315.0
 Step 315.1, tlsPhase 3 (Transition to North-South)
+  veh=v217 len=4.5 entry=315.0143043890569 leave=-1.0 type=car
 Step 315.1
+  veh=v217 len=4.5 entry=315.0143043890569 leave=-1.0 type=car
 Step 315.2
+  veh=v217 len=4.5 entry=315.0143043890569 leave=-1.0 type=car
 Step 315.3
+  veh=v217 len=4.5 entry=315.0143043890569 leave=-1.0 type=car
 Step 315.4
+  veh=v217 len=4.5 entry=315.0143043890569 leave=-1.0 type=car
 Step 315.5
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
+  veh=v217 len=4.5 entry=315.0143043890569 leave=315.54207390114817 type=car
 Step 315.6
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
 Step 315.7
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
 Step 315.8
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
 Step 315.9
-  veh=v216 len=4.5 entry=315.5945908198827 leave=-1.0 type=car
 Step 316.0
-  veh=v216 len=4.5 entry=315.5945908198827 leave=316.0943849782788 type=car
 Step 316.1
 Step 316.2
 Step 316.3
 Step 316.4
 Step 316.5
 Step 316.6
+  veh=v219 len=4.5 entry=316.6069194281563 leave=-1.0 type=car
 Step 316.7
+  veh=v219 len=4.5 entry=316.6069194281563 leave=-1.0 type=car
 Step 316.8
+  veh=v219 len=4.5 entry=316.6069194281563 leave=-1.0 type=car
 Step 316.9
+  veh=v219 len=4.5 entry=316.6069194281563 leave=-1.0 type=car
 Step 317.0
+  veh=v219 len=4.5 entry=316.6069194281563 leave=-1.0 type=car
 Step 317.1
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
+  veh=v219 len=4.5 entry=316.6069194281563 leave=317.1333245967975 type=car
 Step 317.2
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
 Step 317.3
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
 Step 317.4
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
 Step 317.5
-  veh=v218 len=4.5 entry=317.18224527401617 leave=-1.0 type=car
 Step 317.6
-  veh=v218 len=4.5 entry=317.18224527401617 leave=317.68833845523835 type=car
 Step 317.7
 Step 317.8
 Step 317.9
@@ -4077,506 +4510,527 @@ Step 318.0
 Step 318.1, tlsPhase 0 (North-South)
 Step 318.1
 Step 318.2
+  veh=v221 len=4.5 entry=318.23161589377645 leave=-1.0 type=car
 Step 318.3
+  veh=v221 len=4.5 entry=318.23161589377645 leave=-1.0 type=car
 Step 318.4
+  veh=v221 len=4.5 entry=318.23161589377645 leave=-1.0 type=car
 Step 318.5
+  veh=v221 len=4.5 entry=318.23161589377645 leave=-1.0 type=car
 Step 318.6
+  veh=v221 len=4.5 entry=318.23161589377645 leave=-1.0 type=car
 Step 318.7
+  veh=v221 len=4.5 entry=318.23161589377645 leave=318.77039176134105 type=car
 Step 318.8
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
 Step 318.9
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
 Step 319.0
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
 Step 319.1
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
 Step 319.2
-  veh=v220 len=4.5 entry=318.8233005313703 leave=-1.0 type=car
 Step 319.3
-  veh=v220 len=4.5 entry=318.8233005313703 leave=319.3403492601696 type=car
 Step 319.4
 Step 319.5
 Step 319.6
 Step 319.7
 Step 319.8
+  veh=v223 len=4.5 entry=319.89813620810565 leave=-1.0 type=car
 Step 319.9
+  veh=v223 len=4.5 entry=319.89813620810565 leave=-1.0 type=car
 Step 320.0
+  veh=v223 len=4.5 entry=319.89813620810565 leave=-1.0 type=car
 Step 320.1
+  veh=v223 len=4.5 entry=319.89813620810565 leave=-1.0 type=car
 Step 320.2
+  veh=v223 len=4.5 entry=319.89813620810565 leave=-1.0 type=car
 Step 320.3
+  veh=v223 len=4.5 entry=319.89813620810565 leave=-1.0 type=car
 Step 320.4
+  veh=v223 len=4.5 entry=319.89813620810565 leave=320.45017043479993 type=car
 Step 320.5
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 320.6
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 320.7
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 320.8
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 320.9
-  veh=v222 len=4.5 entry=320.5662101300507 leave=-1.0 type=car
 Step 321.0
-  veh=v222 len=4.5 entry=320.5662101300507 leave=321.0878167020515 type=car
 Step 321.1
 Step 321.2
 Step 321.3
 Step 321.4
 Step 321.5
 Step 321.6
+  veh=v225 len=4.5 entry=321.6032589974071 leave=-1.0 type=car
 Step 321.7
+  veh=v225 len=4.5 entry=321.6032589974071 leave=-1.0 type=car
 Step 321.8
+  veh=v225 len=4.5 entry=321.6032589974071 leave=-1.0 type=car
 Step 321.9
+  veh=v225 len=4.5 entry=321.6032589974071 leave=-1.0 type=car
 Step 322.0
+  veh=v225 len=4.5 entry=321.6032589974071 leave=-1.0 type=car
 Step 322.1
+  veh=v225 len=4.5 entry=321.6032589974071 leave=322.1701249305372 type=car
 Step 322.2
 Step 322.3
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
 Step 322.4
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
 Step 322.5
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
 Step 322.6
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
 Step 322.7
-  veh=v224 len=4.5 entry=322.31210458982906 leave=-1.0 type=car
 Step 322.8
-  veh=v224 len=4.5 entry=322.31210458982906 leave=322.84515924425654 type=car
 Step 322.9
 Step 323.0
 Step 323.1
 Step 323.2
 Step 323.3
+  veh=v227 len=4.5 entry=323.34629770693306 leave=-1.0 type=car
 Step 323.4
+  veh=v227 len=4.5 entry=323.34629770693306 leave=-1.0 type=car
 Step 323.5
+  veh=v227 len=4.5 entry=323.34629770693306 leave=-1.0 type=car
 Step 323.6
+  veh=v227 len=4.5 entry=323.34629770693306 leave=-1.0 type=car
 Step 323.7
+  veh=v227 len=4.5 entry=323.34629770693306 leave=-1.0 type=car
 Step 323.8
+  veh=v227 len=4.5 entry=323.34629770693306 leave=-1.0 type=car
 Step 323.9
+  veh=v227 len=4.5 entry=323.34629770693306 leave=323.9299104059271 type=car
 Step 324.0
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.1
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.2
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.3
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.4
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.5
-  veh=v226 len=4.5 entry=324.09839459797485 leave=-1.0 type=car
 Step 324.6
-  veh=v226 len=4.5 entry=324.09839459797485 leave=324.64434712488236 type=car
 Step 324.7
 Step 324.8
 Step 324.9
 Step 325.0
 Step 325.1
+  veh=v229 len=4.5 entry=325.1284104576465 leave=-1.0 type=car
 Step 325.2
+  veh=v229 len=4.5 entry=325.1284104576465 leave=-1.0 type=car
 Step 325.3
+  veh=v229 len=4.5 entry=325.1284104576465 leave=-1.0 type=car
 Step 325.4
+  veh=v229 len=4.5 entry=325.1284104576465 leave=-1.0 type=car
 Step 325.5
+  veh=v229 len=4.5 entry=325.1284104576465 leave=-1.0 type=car
 Step 325.6
+  veh=v229 len=4.5 entry=325.1284104576465 leave=-1.0 type=car
 Step 325.7
+  veh=v229 len=4.5 entry=325.1284104576465 leave=325.7309289765031 type=car
 Step 325.8
 Step 325.9
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
 Step 326.0
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
 Step 326.1
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
 Step 326.2
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
 Step 326.3
-  veh=v228 len=4.5 entry=325.9392350163119 leave=-1.0 type=car
 Step 326.4
-  veh=v228 len=4.5 entry=325.9392350163119 leave=326.4978926400683 type=car
 Step 326.5
 Step 326.6
 Step 326.7
 Step 326.8
 Step 326.9
+  veh=v231 len=4.5 entry=326.95100654891945 leave=-1.0 type=car
 Step 327.0
+  veh=v231 len=4.5 entry=326.95100654891945 leave=-1.0 type=car
 Step 327.1
+  veh=v231 len=4.5 entry=326.95100654891945 leave=-1.0 type=car
 Step 327.2
+  veh=v231 len=4.5 entry=326.95100654891945 leave=-1.0 type=car
 Step 327.3
+  veh=v231 len=4.5 entry=326.95100654891945 leave=-1.0 type=car
 Step 327.4
+  veh=v231 len=4.5 entry=326.95100654891945 leave=-1.0 type=car
 Step 327.5
+  veh=v231 len=4.5 entry=326.95100654891945 leave=327.57498344524026 type=car
 Step 327.6
 Step 327.7
 Step 327.8
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 327.9
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 328.0
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 328.1
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 328.2
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 328.3
-  veh=v230 len=4.5 entry=327.8651402914604 leave=-1.0 type=car
 Step 328.4
-  veh=v230 len=4.5 entry=327.8651402914604 leave=328.4333681803788 type=car
 Step 328.5
 Step 328.6
 Step 328.7
 Step 328.8
+  veh=v233 len=4.5 entry=328.81642399702724 leave=-1.0 type=car
 Step 328.9
+  veh=v233 len=4.5 entry=328.81642399702724 leave=-1.0 type=car
 Step 329.0
+  veh=v233 len=4.5 entry=328.81642399702724 leave=-1.0 type=car
 Step 329.1
+  veh=v233 len=4.5 entry=328.81642399702724 leave=-1.0 type=car
 Step 329.2
+  veh=v233 len=4.5 entry=328.81642399702724 leave=-1.0 type=car
 Step 329.3
+  veh=v233 len=4.5 entry=328.81642399702724 leave=-1.0 type=car
 Step 329.4
+  veh=v233 len=4.5 entry=328.81642399702724 leave=329.4649134223206 type=car
 Step 329.5
 Step 329.6
 Step 329.7
 Step 329.8
 Step 329.9
 Step 330.0
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
 Step 330.1
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
 Step 330.2
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
 Step 330.3
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
 Step 330.4
-  veh=v232 len=4.5 entry=330.0110037021667 leave=-1.0 type=car
 Step 330.5
-  veh=v232 len=4.5 entry=330.0110037021667 leave=330.5707011224292 type=car
 Step 330.6
 Step 330.7
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 330.8
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 330.9
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 331.0
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 331.1
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 331.2
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 331.3
+  veh=v235 len=4.5 entry=330.7281771884725 leave=-1.0 type=car
 Step 331.4
+  veh=v235 len=4.5 entry=330.7281771884725 leave=331.4047334520955 type=car
 Step 331.5
 Step 331.6
 Step 331.7
 Step 331.8
 Step 331.9
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.0
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.1
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.2
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.3
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.4
-  veh=v233 len=4.5 entry=331.90875252715483 leave=-1.0 type=car
 Step 332.5
-  veh=v233 len=4.5 entry=331.90875252715483 leave=332.5028850343767 type=car
 Step 332.6
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 332.7
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 332.8
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 332.9
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 333.0
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 333.1
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 333.2
+  veh=v236 len=4.5 entry=332.69039093164736 leave=-1.0 type=car
 Step 333.3
+  veh=v236 len=4.5 entry=332.69039093164736 leave=333.39962261275156 type=car
 Step 333.4
 Step 333.5
 Step 333.6
 Step 333.7
 Step 333.8
 Step 333.9
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.0
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.1
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.2
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.3
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.4
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.5
-  veh=v234 len=4.5 entry=333.99289048621034 leave=-1.0 type=car
 Step 334.6
-  veh=v234 len=4.5 entry=333.99289048621034 leave=334.6039547370674 type=car
 Step 334.7
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 334.8
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 334.9
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 335.0
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 335.1
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 335.2
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 335.3
+  veh=v239 len=4.5 entry=334.7089878794736 leave=-1.0 type=car
 Step 335.4
+  veh=v239 len=4.5 entry=334.7089878794736 leave=335.4567579879001 type=car
 Step 335.5
 Step 335.6
 Step 335.7
 Step 335.8
 Step 335.9
 Step 336.0
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.1
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.2
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.3
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.4
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.5
-  veh=v236 len=4.5 entry=336.0371942723043 leave=-1.0 type=car
 Step 336.6
-  veh=v236 len=4.5 entry=336.0371942723043 leave=336.68364481136484 type=car
 Step 336.7
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 336.8
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 336.9
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 337.0
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 337.1
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 337.2
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 337.3
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 337.4
+  veh=v240 len=4.5 entry=336.7917640343979 leave=-1.0 type=car
 Step 337.5
+  veh=v240 len=4.5 entry=336.7917640343979 leave=337.5856983091926 type=car
 Step 337.6
 Step 337.7
 Step 337.8
 Step 337.9
 Step 338.0
 Step 338.1
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.2
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.3
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.4
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.5
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.6
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.7
-  veh=v238 len=4.5 entry=338.1670243731199 leave=-1.0 type=car
 Step 338.8
-  veh=v238 len=4.5 entry=338.1670243731199 leave=338.8501076895978 type=car
 Step 338.9
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.0
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.1
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.2
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.3
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.4
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.5
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.6
+  veh=v243 len=4.5 entry=338.94920887962087 leave=-1.0 type=car
 Step 339.7
+  veh=v243 len=4.5 entry=338.94920887962087 leave=339.7997833628126 type=car
 Step 339.8
 Step 339.9
 Step 340.0
 Step 340.1
 Step 340.2
 Step 340.3
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.4
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.5
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.6
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.7
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.8
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 340.9
-  veh=v239 len=4.5 entry=340.32071397594086 leave=-1.0 type=car
 Step 341.0
-  veh=v239 len=4.5 entry=340.32071397594086 leave=341.0565137782357 type=car
 Step 341.1
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.2
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.3
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.4
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.5
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.6
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.7
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.8
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 341.9
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 342.0
+  veh=v244 len=4.5 entry=341.19600405580854 leave=-1.0 type=car
 Step 342.1
+  veh=v244 len=4.5 entry=341.19600405580854 leave=342.11841791251123 type=car
 Step 342.2
 Step 342.3
 Step 342.4
 Step 342.5
 Step 342.6
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 342.7
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 342.8
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 342.9
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 343.0
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 343.1
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 343.2
-  veh=v240 len=4.5 entry=342.6048104874902 leave=-1.0 type=car
 Step 343.3
-  veh=v240 len=4.5 entry=342.6048104874902 leave=343.39615514974423 type=car
 Step 343.4
 Step 343.5
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 343.6
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 343.7
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 343.8
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 343.9
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 344.0
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 344.1
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 344.2
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 344.3
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 344.4
+  veh=v247 len=4.5 entry=343.55386337302815 leave=-1.0 type=car
 Step 344.5
+  veh=v247 len=4.5 entry=343.55386337302815 leave=344.57086908562667 type=car
 Step 344.6
 Step 344.7
 Step 344.8
 Step 344.9
 Step 345.0
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.1
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.2
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.3
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.4
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.5
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.6
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.7
-  veh=v242 len=4.5 entry=345.0214987255729 leave=-1.0 type=car
 Step 345.8
-  veh=v242 len=4.5 entry=345.0214987255729 leave=345.8812624450781 type=car
 Step 345.9
 Step 346.0
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.1
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.2
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.3
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.4
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.5
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.6
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.7
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.8
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 346.9
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 347.0
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 347.1
+  veh=v248 len=4.5 entry=346.055706714117 leave=-1.0 type=car
 Step 347.2
+  veh=v248 len=4.5 entry=346.055706714117 leave=347.20505584884944 type=car
 Step 347.3
 Step 347.4
 Step 347.5
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 347.6
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 347.7
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 347.8
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 347.9
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 348.0
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 348.1
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 348.2
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 348.3
-  veh=v244 len=4.5 entry=347.5230219722912 leave=-1.0 type=car
 Step 348.4
-  veh=v244 len=4.5 entry=347.5230219722912 leave=348.49317064989833 type=car
 Step 348.5
 Step 348.6
 Step 348.7
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 348.8
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 348.9
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.0
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.1
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.2
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.3
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.4
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.5
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.6
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.7
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.8
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 349.9
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 350.0
+  veh=v251 len=4.5 entry=348.7573137651625 leave=-1.0 type=car
 Step 350.1
+  veh=v251 len=4.5 entry=348.7573137651625 leave=350.10976907847163 type=car
 Step 350.2
 Step 350.3
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.4
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.5
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.6
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.7
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.8
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 350.9
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 351.0
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 351.1
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 351.2
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 351.3
-  veh=v246 len=4.5 entry=350.3440747577154 leave=-1.0 type=car
 Step 351.4
-  veh=v246 len=4.5 entry=350.3440747577154 leave=351.4437591985995 type=car
 Step 351.5
 Step 351.6
 Step 351.7
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 351.8
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 351.9
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.0
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.1
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.2
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.3
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.4
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.5
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.6
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.7
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.8
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 352.9
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 353.0
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 353.1
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 353.2
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 353.3
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=351.76538952679 leave=-1.0 type=car
 Step 353.4
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
+  veh=v252 len=4.5 entry=351.76538952679 leave=353.4843943500575 type=car
 Step 353.5
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 353.6
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 353.7
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 353.8
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 353.9
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.0
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.1
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.2
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.3
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.4
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.5
-  veh=v248 len=4.5 entry=353.2341153677915 leave=-1.0 type=car
 Step 354.6
-  veh=v248 len=4.5 entry=353.2341153677915 leave=354.66330131033516 type=car
 Step 354.7
 Step 354.8
 Step 354.9
@@ -4584,65 +5038,74 @@ Step 355.0
 Step 355.1
 Step 355.2
 Step 355.3
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 355.4
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 355.5
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 355.6
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 355.7
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 355.8
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 355.9
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.0
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.1
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.2
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.3
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.4
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.5
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.6
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.7
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.8
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 356.9
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.0
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.1
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.2
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.3
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.4
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.5
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.6
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.7
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.8
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 357.9
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v255 len=4.5 entry=355.33952210680934 leave=-1.0 type=car
 Step 358.0
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
+  veh=v255 len=4.5 entry=355.33952210680934 leave=358.0314428914884 type=car
 Step 358.1
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.2
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.3
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.4
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.5
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.6
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.7
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.8
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 358.9
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 359.0
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 359.1
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 359.2
-  veh=v252 len=4.5 entry=357.516179766267 leave=-1.0 type=car
 Step 359.3
-  veh=v252 len=4.5 entry=357.516179766267 leave=359.38309637285914 type=car
 Step 359.4
 Step 359.5
 Step 359.6

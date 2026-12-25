@@ -10,14 +10,14 @@ Warning: Teleporting vehicle 'always_right.3'; collision with vehicle 'horizonta
 Warning: Vehicle 'always_right.3' teleports beyond arrival edge '2o', time=39.00.
 Warning: Teleporting vehicle 'always_right.4'; collision with vehicle 'horizontal.4', lane='2o_0', gap=-5.00, time=43.00, stage=move.
 Warning: Vehicle 'always_right.4' teleports beyond arrival edge '2o', time=43.00.
-Warning: Teleporting vehicle 'always_right.7'; collision with vehicle 'horizontal.8', lane='2o_0', gap=-2.00, time=55.00, stage=move.
+Warning: Teleporting vehicle 'always_right.7'; collision with vehicle 'horizontal.8', lane='2o_0', gap=-0.77, time=55.00, stage=move.
 Warning: Vehicle 'always_right.7' teleports beyond arrival edge '2o', time=55.00.
 Warning: Teleporting vehicle 'always_right.12'; collision with vehicle 'horizontal.15', lane='2o_0', gap=-5.00, time=75.00, stage=move.
 Warning: Vehicle 'always_right.12' teleports beyond arrival edge '2o', time=75.00.
 Warning: Teleporting vehicle 'always_right.13'; collision with vehicle 'horizontal.16', lane='2o_0', gap=-5.00, time=79.00, stage=move.
 Warning: Vehicle 'always_right.13' teleports beyond arrival edge '2o', time=79.00.
-Warning: Vehicle 'horizontal.23' performs emergency stop at the end of lane '1si_1' because of a red traffic light (decel=-4.89, offset=1.09), time=102.00.
-Warning: Teleporting vehicle 'horizontal.23'; waited too long (yield), lane='1si_1', time=403.00.
-Warning: Vehicle 'horizontal.23' ends teleporting on edge '2o', time=403.00.
+Warning: Vehicle 'horizontal.23' performs emergency stop at the end of lane '1si_1' because of a red traffic light (decel=-9.39, offset=0.90), time=101.00.
+Warning: Teleporting vehicle 'horizontal.23'; waited too long (yield), lane='1si_1', time=402.00.
+Warning: Vehicle 'horizontal.23' ends teleporting on edge '2o', time=402.00.
 Warning: Teleporting vehicle 'always_right.19'; waited too long (yield), lane='3si_0', time=404.00.
 Warning: Vehicle 'always_right.19' ends teleporting on edge '2o', time=404.00.
