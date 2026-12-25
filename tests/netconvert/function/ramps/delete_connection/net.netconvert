@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T19:55:32.139873+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <ramp_guessing>
+        <ramps.guess value="true"/>
+    </ramp_guessing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,80.00" convBoundary="0.00,0.00,1500.00,80.00" origBoundary="0.00,-80.00,1500.00,0.00" projParameter="!"/>
+
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" speed="22.50" length="3.37" shape="498.55,71.60 499.45,71.80 500.20,71.92 500.96,71.98 501.89,72.00"/>
+    </edge>
+    <edge id=":B_1" function="internal">
+        <lane id=":B_1_0" index="0" speed="30.00" length="3.39" shape="498.50,75.20 501.89,75.20"/>
+        <lane id=":B_1_1" index="1" speed="30.00" length="3.39" shape="498.50,78.40 501.89,78.40"/>
+    </edge>
+    <edge id=":BC-AddedOnRampNode_0" function="internal">
+        <lane id=":BC-AddedOnRampNode_0_0" index="0" speed="30.00" length="8.00" shape="596.00,75.20 604.00,75.20"/>
+        <lane id=":BC-AddedOnRampNode_0_1" index="1" speed="30.00" length="8.00" shape="596.00,78.40 604.00,78.40"/>
+    </edge>
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" speed="4.31" length="6.44" shape="971.38,75.20 972.96,74.62 973.71,73.28 973.52,71.75 972.26,70.63"/>
+    </edge>
+    <edge id=":C_1" function="internal">
+        <lane id=":C_1_0" index="0" speed="30.00" length="16.62" shape="971.38,75.20 988.00,75.20"/>
+        <lane id=":C_1_1" index="1" speed="30.00" length="16.62" shape="971.38,78.40 988.00,78.40"/>
+    </edge>
+
+    <edge id="AB" from="A" to="B" priority="10">
+        <lane id="AB_0" index="0" speed="30.00" length="498.50" shape="0.00,75.20 498.50,75.20"/>
+        <lane id="AB_1" index="1" speed="30.00" length="498.50" shape="0.00,78.40 498.50,78.40"/>
+    </edge>
+    <edge id="BC" from="BC-AddedOnRampNode" to="C" priority="10">
+        <lane id="BC_0" index="0" speed="30.00" length="367.38" shape="604.00,75.20 971.38,75.20"/>
+        <lane id="BC_1" index="1" speed="30.00" length="367.38" shape="604.00,78.40 971.38,78.40"/>
+    </edge>
+    <edge id="BC-AddedOnRampEdge" from="B" to="BC-AddedOnRampNode" priority="10">
+        <lane id="BC-AddedOnRampEdge_0" index="0" speed="30.00" length="94.11" acceleration="1" shape="501.89,72.00 596.00,72.00"/>
+        <lane id="BC-AddedOnRampEdge_1" index="1" speed="30.00" length="94.11" shape="501.89,75.20 596.00,75.20"/>
+        <lane id="BC-AddedOnRampEdge_2" index="2" speed="30.00" length="94.11" shape="501.89,78.40 596.00,78.40"/>
+    </edge>
+    <edge id="CD" from="C" to="D" priority="10">
+        <lane id="CD_0" index="0" speed="30.00" length="512.00" shape="988.00,75.20 1500.00,75.20"/>
+        <lane id="CD_1" index="1" speed="30.00" length="512.00" shape="988.00,78.40 1500.00,78.40"/>
+    </edge>
+    <edge id="off" from="C" to="S" priority="1">
+        <lane id="off_0" index="0" speed="15.00" length="186.17" shape="972.26,70.63 799.41,1.49"/>
+    </edge>
+    <edge id="on" from="R" to="B" priority="1" shape="200.00,0.00 500.00,73.60">
+        <lane id="on_0" index="0" speed="15.00" length="307.01" shape="200.38,-1.55 498.55,71.60"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="80.00" incLanes="" intLanes="" shape="0.00,80.00 0.00,73.60"/>
+    <junction id="B" type="priority" x="500.00" y="80.00" incLanes="on_0 AB_0 AB_1" intLanes=":B_0_0 :B_1_0 :B_1_1" shape="501.89,80.00 501.89,70.40 500.78,70.39 500.39,70.35 500.01,70.29 499.55,70.19 498.93,70.04 498.17,73.15 498.50,73.60 498.50,80.00">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="BC-AddedOnRampNode" type="priority" x="600.00" y="80.00" incLanes="BC-AddedOnRampEdge_0 BC-AddedOnRampEdge_1 BC-AddedOnRampEdge_2" intLanes=":BC-AddedOnRampNode_0_0 :BC-AddedOnRampNode_0_1" shape="604.00,80.00 604.00,73.60 600.97,72.77 599.03,71.23 597.79,70.64 596.00,70.40 596.00,80.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="C" type="priority" x="1000.00" y="80.00" incLanes="BC_0 BC_1" intLanes=":C_0_0 :C_1_0 :C_1_1" shape="988.00,80.00 988.00,73.60 984.65,73.47 982.20,73.10 980.22,72.47 978.29,71.60 975.98,70.49 972.86,69.14 971.67,72.11 971.38,73.60 971.38,80.00">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="D" type="dead_end" x="1500.00" y="80.00" incLanes="CD_0 CD_1" intLanes="" shape="1500.00,73.60 1500.00,80.00"/>
+    <junction id="R" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 200.76,-3.11"/>
+    <junction id="S" type="dead_end" x="800.00" y="0.00" incLanes="off_0" intLanes="" shape="798.81,2.97 800.00,0.00"/>
+
+    <connection from="AB" to="BC-AddedOnRampEdge" fromLane="0" toLane="1" via=":B_1_0" dir="s" state="M"/>
+    <connection from="AB" to="BC-AddedOnRampEdge" fromLane="1" toLane="2" via=":B_1_1" dir="s" state="M"/>
+    <connection from="BC" to="off" fromLane="0" toLane="0" via=":C_0_0" dir="r" state="M"/>
+    <connection from="BC" to="CD" fromLane="0" toLane="0" via=":C_1_0" dir="s" state="M"/>
+    <connection from="BC" to="CD" fromLane="1" toLane="1" via=":C_1_1" dir="s" state="M"/>
+    <connection from="BC-AddedOnRampEdge" to="BC" fromLane="1" toLane="0" via=":BC-AddedOnRampNode_0_0" dir="s" state="M"/>
+    <connection from="BC-AddedOnRampEdge" to="BC" fromLane="2" toLane="1" via=":BC-AddedOnRampNode_0_1" dir="s" state="M"/>
+    <connection from="on" to="BC-AddedOnRampEdge" fromLane="0" toLane="0" via=":B_0_0" dir="s" state="M"/>
+
+    <connection from=":B_0" to="BC-AddedOnRampEdge" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":B_1" to="BC-AddedOnRampEdge" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":B_1" to="BC-AddedOnRampEdge" fromLane="1" toLane="2" dir="s" state="M"/>
+    <connection from=":BC-AddedOnRampNode_0" to="BC" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":BC-AddedOnRampNode_0" to="BC" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":C_0" to="off" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":C_1" to="CD" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_1" to="CD" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>

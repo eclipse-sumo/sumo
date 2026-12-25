@@ -87,3 +87,6 @@ subsequent_offramps
 
 # two onramps within a short distance of each other
 subsequent_onramps
+
+# loaded <delete> connections on an edge that is split by ramp guessing (issue #4401)
+delete_connection

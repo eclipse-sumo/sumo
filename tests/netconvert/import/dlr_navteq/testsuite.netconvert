@@ -24,6 +24,9 @@ connected_lanes
 # only some lanes of an edge have definitions, the rest must be guessed
 connected_lanes_partial
 
+# loaded lane connections are kept when the edges are split (issue #4401)
+connected_lanes_partial_split
+
 # only some lanes of an edge have definitions, the rest must be guessed and all this at a junction cluster that is joined (#5400)
 connected_lanes_partial_join
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<edges>
+    <edge id="in" from="A" to="J1" allow="tram"/>
+    <edge id="mid" from="J1" to="J2" allow="tram"/>
+    <edge id="tram" from="J2" to="B" allow="tram"/>
+    <edge id="side" from="J1" to="C" allow="tram"/>
+    <edge id="road" from="M" to="N" disallow="tram"/>
+</edges>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<edges>
+    <edge id="AC" from="A" to="C" numLanes="2"/>
+    <edge id="CB" from="C" to="B" numLanes="2" shape="0,0 100,50 200,0"/>
+    <edge id="CF" from="C" to="F"/>
+    <edge id="BD" from="B" to="D" numLanes="2"/>
+    <edge id="BE" from="B" to="E"/>
+</edges>
