@@ -1,0 +1,4 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <laneData id="untracked" file="aggregated.xml" excludeEmpty="true" writeAttributes="sampledSeconds departed arrived entered left laneChangedFrom laneChangedTo"/>
+    <laneData id="tracked" file="aggregated_60.xml" freq="60" excludeEmpty="true" trackVehicles="true" writeAttributes="sampledSeconds departed arrived entered left laneChangedFrom laneChangedTo"/>
+</additional>
