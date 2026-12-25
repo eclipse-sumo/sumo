@@ -11,6 +11,7 @@
                         <xsd:extension base="edgeLaneDataType">
                             <xsd:sequence>
                                 <xsd:element minOccurs="0" maxOccurs="unbounded" name="lane" type="edgeLaneDataType"/>
+                                <xsd:element minOccurs="0" maxOccurs="unbounded" name="segment" type="edgeLaneDataType"/>
                             </xsd:sequence>
                         </xsd:extension>
                     </xsd:complexContent>

@@ -114,9 +114,10 @@ MSMeanData_Harmonoise::MSMeanData_Harmonoise(const std::string& id,
         const std::string& vTypes,
         const std::string& writeAttributes,
         const std::vector<MSEdge*>& edges,
-        AggregateType aggregate) :
+        AggregateType aggregate,
+        const bool withSegments) :
     MSMeanData(id, dumpBegin, dumpEnd, useLanes, excludeEmpty,
-               withInternal, trackVehicles, 0, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate) {
+               withInternal, trackVehicles, 0, maxTravelTime, minSamples, vTypes, writeAttributes, edges, aggregate, withSegments) {
 }
 
 
@@ -136,6 +137,11 @@ MSMeanData_Harmonoise::detectorUpdate(const SUMOTime step) {
         const std::vector<MeanDataValues*>& lm = *i;
         for (std::vector<MeanDataValues*>::const_iterator j = lm.begin(); j != lm.end(); ++j) {
             (*j)->update();
+        }
+    }
+    for (const std::vector<MeanDataValues*>& segValues : mySegmentMeasures) {
+        for (MeanDataValues* const segData : segValues) {
+            segData->update();
         }
     }
 }
