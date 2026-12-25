@@ -1,1 +1,4 @@
 pyautogui_start_stop
+
+# selecting vehicles drawn with constant size by clicking on their shape
+vehicle_picking
