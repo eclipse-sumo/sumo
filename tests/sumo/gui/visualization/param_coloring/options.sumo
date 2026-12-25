@@ -1,0 +1,1 @@
+-n net.net.xml -r input_routes.rou.xml -a input_additional.add.xml --gui-settings-file settings.xml --window-size 500,500 --no-step-log -e 10
