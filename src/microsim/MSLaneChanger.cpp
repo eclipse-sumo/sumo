@@ -25,6 +25,7 @@
 #include <config.h>
 
 #include "MSLaneChanger.h"
+#include "MSJunction.h"
 #include "MSNet.h"
 #include "MSLink.h"
 #include "MSVehicle.h"
@@ -122,14 +123,15 @@ MSLaneChanger::ChangeElem::registerHop(MSVehicle* vehicle) {
 // ===========================================================================
 MSLaneChanger::MSLaneChanger(const std::vector<MSLane*>* lanes, bool allowChanging) :
     myAllowsChanging(allowChanging),
-    myChangeToOpposite(lanes->front()->getEdge().canChangeToOpposite()) {
+    myChangeToOpposite(lanes->front()->getEdge().canChangeToOpposite()),
+    myOnZipper(lanes->front()->isInternal() && lanes->front()->getEdge().getToJunction()->getType() == SumoXMLNodeType::ZIPPER) {
 
     // Fill the changer with the lane-data.
     myChanger.reserve(lanes->size());
     for (std::vector<MSLane*>::const_iterator lane = lanes->begin(); lane != lanes->end(); ++lane) {
         myChanger.push_back(ChangeElem(*lane));
-        myChanger.back().mayChangeRight = lane != lanes->begin();
-        myChanger.back().mayChangeLeft = (lane + 1) != lanes->end();
+        myChanger.back().mayChangeRight = !myOnZipper && lane != lanes->begin();
+        myChanger.back().mayChangeLeft = !myOnZipper && (lane + 1) != lanes->end();
         if ((*lane)->isInternal()) {
             // avoid changing on internal sibling lane
             if (myChanger.back().mayChangeRight && (*lane)->getLogicalPredecessorLane() == (*(lane - 1))->getLogicalPredecessorLane()) {
@@ -481,7 +483,8 @@ MSLaneChanger::applyTraCICommands(MSVehicle* vehicle) {
     bool changed = false;
     const int state = vehicle->getLaneChangeModel().getOwnState();
     const int dir = (state & LCA_RIGHT) != 0 ? -1 : ((state & LCA_LEFT) != 0 ? 1 : 0);
-    const bool execute = dir != 0 && ((state & LCA_BLOCKED) == 0);
+    // the request may come from a step between two actions, so the lane limits must be checked here as well
+    const bool execute = dir != 0 && ((state & LCA_BLOCKED) == 0) && (dir == -1 ? myCandi->mayChangeRight : myCandi->mayChangeLeft);
     if (execute) {
         ChangerIt to = myCandi + dir;
         bool continuous = vehicle->getLaneChangeModel().startLaneChangeManeuver(myCandi->lane, to->lane, dir);
@@ -1278,6 +1281,10 @@ MSLaneChanger::changeOpposite(MSVehicle* vehicle, std::pair<MSVehicle*, double> 
     const bool isOpposite = vehicle->getLaneChangeModel().isOpposite();
     MSLane* source = vehicle->getMutableLane();
     MSLane* opposite = isOpposite ? source->getParallelLane(1) : source->getOpposite();
+    if (myOnZipper && !isOpposite) {
+        // returning from the opposite side stays possible
+        return false;
+    }
 
 #ifdef DEBUG_CHANGE_OPPOSITE
     gDebugFlag5 = DEBUG_COND;
