@@ -90,3 +90,6 @@ subsequent_onramps
 
 # combined on-off-ramp with guessed lanes and weave connections disabled
 both_near_no_weave_connections
+
+# the off-ramp of a combined on-off-ramp is split by a subsequent off-ramp
+both_near_split_off_ramp

@@ -21,3 +21,6 @@ combined_on_off_ramp_long
 
 # add the relief connection when a longer weaving length is configured
 combined_on_off_ramp_raised_limit
+
+# the acceleration lane marks a weaving section that is shorter than the minimum length
+combined_on_off_ramp_acceleration_short

@@ -1,0 +1,4 @@
+<nodes>
+<node id="a" x="0" y="0"/><node id="b" x="500" y="0"/><node id="r" x="200" y="-80"/><node id="q" x="200" y="80"/>
+<node id="c" x="700" y="0"/><node id="d" x="1200" y="0"/><node id="o" x="900" y="-80"/>
+</nodes>
