@@ -127,6 +127,14 @@ Their width can be customized and they can either be configured as prioritized (
 3.  select edges that shall be crossed
 4.  click *Create Crossing*
 
+Crossings must be used together with lanes that prohibit pedestrians. A crossing over edges without such a lane is discarded when the network is computed. When a crossed edge permits pedestrians on all lanes, a dialog offers these solutions:
+
+- prohibit pedestrians on all lanes of the crossed edges
+- prohibit pedestrians on all lanes of the crossed edges and add sidewalks
+- ignore (the crossing is created and the edges remain unchanged)
+
+The first two solutions can also be applied to all edges which have the same [edge type](../SUMO_edge_type_file.md) as one of the crossed edges and permit pedestrians on at least one lane. Edges without a type count as having the same type, so in a network without edge types this changes all edges which permit pedestrians. Lanes which permit only pedestrians remain unchanged. Changing only the crossed edges may not suffice: If the other edges at the junction permit pedestrians on all lanes, both ends of the crossing can fall on the same walking area and the crossing is discarded with the warning *Invalid pedestrian topology*. A single undo step reverts the crossing and the changes of the edges. *Cancel* creates nothing. The checkbox *Disable pedestrian dialog* in the crossing frame suppresses the dialog.
+
 !!! note
     For crossings to be visible in **netedit**, the *Compute Junctions (F5)* functionality must be triggered at once.
 

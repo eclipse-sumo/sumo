@@ -1,0 +1,20 @@
+# prohibit pedestrians and add sidewalks, check undo redo
+add_sidewalks
+
+# the same for all edges of the same type
+add_sidewalks_same_type
+
+# prohibit pedestrians
+prohibit
+
+# prohibit pedestrians on all edges of the same type
+prohibit_same_type
+
+# cancel the dialog, then create the crossing without changes
+ignore
+
+# disable the dialog with the checkbox
+disabled
+
+# one undo step reverts the crossing and the edge changes
+undo
