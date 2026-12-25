@@ -1311,9 +1311,8 @@ MSBaseVehicle::isStopped() const {
 
 bool
 MSBaseVehicle::isParking() const {
-    return (isStopped() && (myStops.begin()->pars.parking == ParkingType::OFFROAD)
-            && (myStops.begin()->parkingarea == nullptr || !myStops.begin()->parkingarea->parkOnRoad())
-            && (myStops.begin()->getSpeed() == 0 || getSpeed() < SUMO_const_haltingSpeed));
+    return (isStoppedParking() && (myStops.begin()->pars.parking == ParkingType::OFFROAD)
+            && (myStops.begin()->parkingarea == nullptr || !myStops.begin()->parkingarea->parkOnRoad()));
 }
 
 
@@ -1331,7 +1330,8 @@ MSBaseVehicle::isStoppedTriggered() const {
 
 bool
 MSBaseVehicle::isStoppedParking() const {
-    return isStopped() && (myStops.begin()->pars.parking == ParkingType::OFFROAD);
+    return (isStopped() && (myStops.begin()->pars.parking == ParkingType::OFFROAD || myStops.begin()->parkingarea != nullptr)
+            && (myStops.begin()->getSpeed() == 0 || getSpeed() < SUMO_const_haltingSpeed));
 }
 
 
@@ -2445,6 +2445,12 @@ MSBaseVehicle::getEmissionParameters() const {
             }
         }
         myEnergyParams->setTransportableMass(tMass);
+        if (!MSGlobals::gUseMesoSim && hasDeparted() && getSpeed() < SUMO_const_haltingSpeed) {
+            // a vehicle which finished off-road parking keeps the stop while it waits to re-enter the lane and in the step
+            // of the insertion but the engine is already running
+            const bool parked = isStoppedParking() && !(isParking() && (isOnRoad() || isIdling()));
+            myEnergyParams->setDynamicValues(isStopped() ? MAX2((SUMOTime)0, getNextStop().duration) : -1, parked, getWaitingTime(), 0.);
+        }
     }
     return myEnergyParams;
 }
