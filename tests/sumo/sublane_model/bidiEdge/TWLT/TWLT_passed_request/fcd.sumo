@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T18:49:47.418888+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T18:49:54.065680+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -70,10 +70,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="6.00">
         <vehicle id="ego" speed="9.13" pos="13.00" lane="bc_0"/>
-        <vehicle id="oncoming" speed="9.39" pos="33.55" lane="ba_1"/>
+        <vehicle id="oncoming" speed="13.89" pos="38.05" lane="ba_1"/>
     </timestep>
     <timestep time="7.00">
         <vehicle id="ego" speed="11.73" pos="24.73" lane="bc_1"/>
-        <vehicle id="oncoming" speed="11.99" pos="45.54" lane="ba_1"/>
+        <vehicle id="oncoming" speed="13.89" pos="51.94" lane="ba_1"/>
     </timestep>
 </fcd-export>

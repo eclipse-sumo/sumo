@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T18:26:30.061968+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T18:27:01.393891+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -71,42 +71,42 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="3.00">
         <vehicle id="ego" speed="6.65" pos="13.39" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="5.99" pos="6.97" lane="E3_0"/>
+        <vehicle id="oncoming" speed="7.29" pos="7.62" lane="E3_0"/>
     </timestep>
     <timestep time="3.50">
         <vehicle id="ego" speed="6.76" pos="16.77" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="5.99" pos="9.96" lane="E3_0"/>
+        <vehicle id="oncoming" speed="8.59" pos="11.91" lane="E3_0"/>
     </timestep>
     <timestep time="4.00">
         <vehicle id="ego" speed="6.83" pos="20.18" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="5.99" pos="12.96" lane="E3_0"/>
+        <vehicle id="oncoming" speed="9.89" pos="16.86" lane="E3_0"/>
     </timestep>
     <timestep time="4.50">
         <vehicle id="ego" speed="6.88" pos="23.62" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="7.29" pos="16.60" lane="E3_0"/>
+        <vehicle id="oncoming" speed="11.19" pos="22.45" lane="E3_0"/>
     </timestep>
     <timestep time="5.00">
         <vehicle id="ego" speed="6.92" pos="27.08" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="8.59" pos="20.89" lane="E3_0"/>
+        <vehicle id="oncoming" speed="12.49" pos="28.69" lane="E3_0"/>
     </timestep>
     <timestep time="5.50">
         <vehicle id="ego" speed="6.94" pos="30.55" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="9.89" pos="25.83" lane="E3_0"/>
+        <vehicle id="oncoming" speed="13.79" pos="35.58" lane="E3_0"/>
     </timestep>
     <timestep time="6.00">
         <vehicle id="ego" speed="6.96" pos="34.03" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="11.19" pos="31.43" lane="E3_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="42.53" lane="E3_0"/>
     </timestep>
     <timestep time="6.50">
         <vehicle id="ego" speed="6.97" pos="37.52" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="12.49" pos="37.67" lane="E3_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="49.47" lane="E3_0"/>
     </timestep>
     <timestep time="7.00">
         <vehicle id="ego" speed="6.98" pos="41.01" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="13.79" pos="44.56" lane="E3_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="56.42" lane="E3_0"/>
     </timestep>
     <timestep time="7.50">
         <vehicle id="ego" speed="6.99" pos="44.50" lane="-E2_0"/>
-        <vehicle id="oncoming" speed="13.89" pos="51.51" lane="E3_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="63.36" lane="E3_0"/>
     </timestep>
 </fcd-export>
