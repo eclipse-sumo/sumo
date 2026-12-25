@@ -582,6 +582,9 @@
         <!-- TLSs with unspecified type will use STR as their algorithm -->
         <tls.default-type value="static" type="STR"/>
 
+        <!-- Set existing road traffic light programs to the type given by --tls.default-type -->
+        <tls.reset-type value="false" type="BOOL"/>
+
         <!-- Set phase layout four grouping opposite directions or grouping all movements for one incoming edge [&apos;opposites&apos;, &apos;incoming&apos;] -->
         <tls.layout value="opposites" type="STR"/>
 
