@@ -945,6 +945,41 @@ struct TraCIJunctionFoeVectorWrapped : TraCIResult {
 };
 
 
+struct TraCIApproachingData {
+    /// @brief the id of the approaching vehicle
+    std::string id;
+    /// @brief whether the vehicle requests to pass the link
+    bool willPass;
+    /// @brief the distance to the link
+    double dist;
+    /// @brief the estimated time at which the vehicle arrives at the link
+    double arrivalTime;
+    /// @brief the estimated time at which the vehicle leaves the link
+    double leavingTime;
+
+    std::string getString() const {
+        std::ostringstream os;
+        os << "TraCIApproachingData(id=" << id << ", willPass=" << willPass << ", dist=" << dist << ", arrivalTime=" << arrivalTime << ", leavingTime=" << leavingTime << ")";
+        return os.str();
+    }
+};
+
+
+struct TraCIApproachingDataVectorWrapped : TraCIResult {
+    std::string getString() const override {
+        std::ostringstream os;
+        os << "TraCIApproachingDataVectorWrapped[";
+        for (const TraCIApproachingData& v : value) {
+            os << v.getString() << ",";
+        }
+        os << "]";
+        return os.str();
+    }
+
+    std::vector<TraCIApproachingData> value;
+};
+
+
 }
 
 // pop MSVC warnings

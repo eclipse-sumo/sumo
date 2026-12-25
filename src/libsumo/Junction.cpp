@@ -27,9 +27,12 @@
 #include <utils/shapes/ShapeContainer.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
+#include <microsim/MSLane.h>
+#include <microsim/MSLink.h>
 #include <microsim/MSJunctionControl.h>
 #include <libsumo/TraCIConstants.h>
 #include "Helper.h"
+#include "StorageHelper.h"
 #include "Junction.h"
 
 
@@ -86,6 +89,36 @@ Junction::getOutgoingEdges(const std::string& junctionID) {
     std::vector<std::string> result;
     for (const MSEdge* edge : getJunction(junctionID)->getOutgoing()) {
         result.push_back(edge->getID());
+    }
+    return result;
+}
+
+
+std::vector<TraCIApproachingData>
+Junction::getApproaching(const std::string& laneID, const std::string& targetLaneID) {
+    const MSLane* const lane = MSLane::dictionary(laneID);
+    if (lane == nullptr) {
+        throw TraCIException("Lane '" + laneID + "' is not known");
+    }
+    const MSLane* const targetLane = MSLane::dictionary(targetLaneID);
+    if (targetLane == nullptr) {
+        throw TraCIException("Lane '" + targetLaneID + "' is not known");
+    }
+    const MSLink* const link = lane->getLinkTo(targetLane);
+    if (link == nullptr) {
+        throw TraCIException("No connection from lane '" + laneID + "' to lane '" + targetLaneID + "'");
+    }
+    std::vector<TraCIApproachingData> result;
+    for (const auto& item : link->getApproaching()) {
+        const MSLink::ApproachingVehicleInformation& avi = item.second;
+        TraCIApproachingData data;
+        data.id = item.first->getID();
+        data.willPass = avi.willPass;
+        // meso registers the segment length instead of the distance to the link
+        data.dist = MSGlobals::gUseMesoSim ? INVALID_DOUBLE_VALUE : avi.dist;
+        data.arrivalTime = STEPS2TIME(avi.arrivalTime);
+        data.leavingTime = STEPS2TIME(avi.leavingTime);
+        result.push_back(data);
     }
     return result;
 }
@@ -170,6 +203,9 @@ Junction::handleVariable(const std::string& objID, const int variable, VariableW
             return wrapper->wrapStringList(objID, variable, getIncomingEdges(objID));
         case OUTGOING_EDGES:
             return wrapper->wrapStringList(objID, variable, getOutgoingEdges(objID));
+        case VAR_APPROACHING:
+            // the object id is the id of the incoming lane
+            return wrapper->wrapApproachingDataVector(objID, variable, getApproaching(objID, StoHelp::readTypedString(*paramData)));
         case libsumo::VAR_PARAMETER_WITH_KEY:
             paramData->readUnsignedByte();
             return wrapper->wrapStringPair(objID, variable, getParameterWithKey(objID, paramData->readString()));
