@@ -4,4 +4,6 @@ TestFunctions: 'reference.png' found. Position: 304 - 168
 TestFunctions: Clicked over position 802 - 404
 TestFunctions: Clicked over position 704 - 388
 TestFunctions: Clicked over position 704 - 418
-Function crossingPedestrianDialog not implemented in InternalTestStep
+TestFunctions: Clicked over position 304 - 168
+TestFunctions: Clicked over position 304 - 168
+TestFunctions: Netedit closed successfully
