@@ -58,9 +58,9 @@ GUITriggerBuilder::buildLaneSpeedTrigger(MSNet& net,
 
 MSTriggeredRerouter*
 GUITriggerBuilder::buildRerouter(MSNet& net, const std::string& id,
-                                 MSEdgeVector& edges, double prob, bool off, bool optional,
+                                 MSEdgeVector& edges, const std::vector<MSLane*>& lanes, double prob, bool off, bool optional,
                                  SUMOTime timeThreshold, const std::string& vTypes, const Position& pos, const double radius) {
-    GUITriggeredRerouter* rr = new GUITriggeredRerouter(id, edges, prob, off, optional, timeThreshold, vTypes, pos, radius,
+    GUITriggeredRerouter* rr = new GUITriggeredRerouter(id, edges, lanes, prob, off, optional, timeThreshold, vTypes, pos, radius,
             dynamic_cast<GUINet&>(net).getVisualisationSpeedUp());
     return rr;
 }
