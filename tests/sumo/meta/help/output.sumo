@@ -63,6 +63,8 @@ Output Options:
   -H, --human-readable-time            Write time values as hour:minute:second
                                         or day:hour:minute:second rather than
                                         seconds
+  --output.flush                       Flush output streams after each
+                                        simulation step
   --netstate-dump FILE                 Save complete network states into FILE
   --netstate-dump.empty-edges          Write also empty edges completely when
                                         dumping

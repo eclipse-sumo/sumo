@@ -96,4 +96,17 @@ OutputDevice_File::~OutputDevice_File() {
 }
 
 
+void
+OutputDevice_File::flush() {
+#ifdef HAVE_ZLIB
+    auto* compressed = dynamic_cast<zstr::ofstream*>(myFileStream);
+    if (compressed != nullptr) {
+        compressed->flush();
+        return;
+    }
+#endif
+    OutputDevice::flush();
+}
+
+
 /****************************************************************************/

@@ -18,5 +18,8 @@ convertRoad
 # Tests the simulation API
 findRoute
 
+# Check step and detector output while SUMO is still running (#2305)
+flush_output
+
 # routing modes which the intermodal router does not support are rejected
 findIntermodalRoute_routingMode

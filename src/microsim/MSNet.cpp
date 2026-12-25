@@ -241,6 +241,7 @@ MSNet::MSNet(MSVehicleControl* vc, MSEventControl* beginOfTimestepEvents,
     myStep = string2time(oc.getString("begin"));
     myStateLoaderTime = myStep - 1,
     myMaxTeleports = oc.getInt("max-num-teleports");
+    myFlushOutput = oc.getBool("output.flush");
     myLogExecutionTime = !oc.getBool("no-duration-log");
     myLogStepNumber = !oc.getBool("no-step-log");
     myLogStepPeriod = oc.getInt("step-log.period");
@@ -972,6 +973,9 @@ MSNet::postMoveStep() {
     // update and write (if needed) detector values
     mySimStepDuration = SysUtils::getCurrentMillis() - mySimStepDuration;
     writeOutput();
+    if (myFlushOutput) {
+        OutputDevice::flushAll();
+    }
 
     if (myLogExecutionTime) {
         myVehiclesMoved += myVehicleControl->getRunningVehicleNo();
