@@ -169,7 +169,8 @@ MSInsertionControl::tryInsert(SUMOTime time, SUMOVehicle* veh,
         return 1;
     }
     // An explicit meso insertion order may require another vehicle on the same edge to depart first.
-    if (!MSGlobals::gUseMesoSim || !edge.getLanes()[0]->hasParameter("insertionOrder:" + veh->getID())) {
+    // Taz edges have no lanes.
+    if (!MSGlobals::gUseMesoSim || edge.getLanes().empty() || !edge.getLanes()[0]->hasParameter("insertionOrder:" + veh->getID())) {
         edge.setLastFailedInsertionTime(time);
     }
     if (myMaxDepartDelay >= 0 && time - veh->getParameter().depart > myMaxDepartDelay) {
