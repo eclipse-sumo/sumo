@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T10:14:48.923137+01:00 by Eclipse SUMO netconvert v1_29_0+0822-17dc583f9fae
+<!-- generated on 2026-12-25T13:45:57.162044+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -1205,7 +1205,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":5502464305_0_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="6.56" length="8.70" shape="210.91,341.42 218.30,336.83"/>
     </edge>
     <edge id=":5502464305_1" function="internal">
-        <lane id=":5502464305_1_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.41" length="9.95" shape="210.91,341.42 210.07,343.91 208.52,345.52 206.71,347.02 205.05,349.19"/>
+        <lane id=":5502464305_1_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.41" length="13.77" shape="208.28,335.92 207.89,339.68 207.43,342.78 206.59,345.77 205.05,349.19"/>
     </edge>
     <edge id=":5502464305_2" function="internal">
         <lane id=":5502464305_2_0" index="0" allow="bus" speed="4.03" length="5.43" shape="208.28,335.92 206.64,335.61 205.84,334.94 205.90,333.91 206.82,332.50"/>
@@ -4382,7 +4382,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="743117131#0" to="155062255#0" fromLane="1" toLane="0" via=":2727232102_2_0" dir="l" state="="/>
     <connection from="743117131#0" to="-743117131#0" fromLane="1" toLane="0" via=":2727232102_3_0" dir="t" state="="/>
     <connection from="743117131#1" to="572772264" fromLane="0" toLane="0" via=":5502464305_0_0" dir="r" state="M"/>
-    <connection from="743117131#1" to="-266550338#5" fromLane="0" toLane="0" via=":5502464305_1_0" dir="s" state="M"/>
+    <connection from="743117131#1" to="-266550338#5" fromLane="1" toLane="0" via=":5502464305_1_0" dir="s" state="M"/>
     <connection from="743117131#1" to="-743117131#1" fromLane="1" toLane="0" via=":5502464305_2_0" dir="t" state="="/>
     <connection from="743117132#0" to="743117132#1" fromLane="0" toLane="0" via=":6955881399_0_0" tl="6955881399" linkIndex="0" dir="s" state="O"/>
     <connection from="743117132#0" to="743117132#1" fromLane="1" toLane="1" via=":6955881399_0_1" tl="6955881399" linkIndex="1" dir="s" state="O"/>

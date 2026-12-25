@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-23T07:42:23.118766+01:00 by Eclipse SUMO netconvert v1_29_0+0819-a43b644d62ef
+<!-- generated on 2026-12-25T13:45:58.249381+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -843,13 +843,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":28581602_0_0" index="0" allow="bus bicycle" speed="13.89" length="13.91" shape="254.16,158.58 248.68,145.80"/>
     </edge>
     <edge id=":28581602_1" function="internal">
-        <lane id=":28581602_1_0" index="0" allow="bus bicycle" speed="8.77" length="5.78" shape="254.16,158.58 253.19,154.64 253.50,152.95"/>
+        <lane id=":28581602_1_0" index="0" allow="bus bicycle" speed="8.77" length="4.06" shape="254.16,158.58 253.19,154.64"/>
     </edge>
     <edge id=":28581602_2" function="internal">
         <lane id=":28581602_2_0" index="0" allow="bus bicycle" speed="3.68" length="1.46" width="3.25" shape="254.16,158.58 254.45,157.14"/>
     </edge>
     <edge id=":28581602_11" function="internal">
-        <lane id=":28581602_11_0" index="0" allow="bus bicycle" speed="8.77" length="9.39" shape="253.50,152.95 253.79,151.41 255.88,148.63 259.40,146.06"/>
+        <lane id=":28581602_11_0" index="0" allow="bus bicycle" speed="8.77" length="11.11" shape="253.19,154.64 253.79,151.41 255.88,148.63 259.40,146.06"/>
     </edge>
     <edge id=":28581602_12" function="internal">
         <lane id=":28581602_12_0" index="0" allow="bus bicycle" speed="3.68" length="3.28" width="3.25" shape="254.45,157.14 255.05,156.46 255.96,156.53 257.17,157.35"/>
@@ -864,7 +864,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":28581602_5_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="5.48" length="6.65" shape="254.50,143.15 255.49,144.99 256.59,146.18 257.87,146.58 259.40,146.06"/>
     </edge>
     <edge id=":28581602_6" function="internal">
-        <lane id=":28581602_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="14.52" width="3.25" shape="254.50,143.15 255.66,146.92 255.92,150.22 256.14,153.53 257.17,157.35"/>
+        <lane id=":28581602_6_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="14.03" width="3.25" shape="251.59,144.48 257.17,157.35"/>
     </edge>
     <edge id=":28581602_7" function="internal">
         <lane id=":28581602_7_0" index="0" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="3.65" length="1.44" shape="251.59,144.48 251.36,145.90"/>
@@ -6904,8 +6904,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id=":28137449_14_0" type="internal" x="103.16" y="425.92" incLanes=":28137449_8_0 -683609958#2_0 -71339967_0 81552990#3_0" intLanes=":28137449_1_0 :28137449_5_0 :28137449_9_0"/>
     <junction id=":28581587_23_0" type="internal" x="209.14" y="41.51" incLanes=":28581587_7_0 -29116100#0_1" intLanes=":28581587_2_0 :28581587_8_0 :28581587_9_0 :28581587_10_0 :28581587_11_0 :28581587_12_0 :28581587_14_0 :28581587_21_0"/>
     <junction id=":28581587_24_0" type="internal" x="196.04" y="49.84" incLanes=":28581587_22_0 -29116101#0_0 596514114#1_1 596514119#1_0 596514119#1_1 596514121#2_0" intLanes=":28581587_0_0 :28581587_5_0 :28581587_5_1 :28581587_9_0 :28581587_17_0"/>
-    <junction id=":28581602_11_0" type="internal" x="253.50" y="152.95" incLanes=":28581602_1_0 29116101#3_0" intLanes=":28581602_4_0 :28581602_5_0 :28581602_6_0 :28581602_9_0 :28581602_10_0"/>
-    <junction id=":28581602_12_0" type="internal" x="254.45" y="157.14" incLanes=":28581602_2_0 26645942#1_0 26646072#1_0 29116101#3_0" intLanes=":28581602_3_0 :28581602_6_0 :28581602_10_0"/>
+    <junction id=":28581602_11_0" type="internal" x="253.19" y="154.64" incLanes=":28581602_1_0 29116101#3_0 29116101#3_1" intLanes=":28581602_4_0 :28581602_5_0 :28581602_6_0 :28581602_9_0 :28581602_10_0"/>
+    <junction id=":28581602_12_0" type="internal" x="254.45" y="157.14" incLanes=":28581602_2_0 26645942#1_0 26646072#1_0 29116101#3_1" intLanes=":28581602_3_0 :28581602_6_0 :28581602_10_0"/>
     <junction id=":28581602_13_0" type="internal" x="251.36" y="145.90" incLanes=":28581602_7_0 -28682845#0_0 26645942#1_0" intLanes=":28581602_0_0 :28581602_8_0"/>
     <junction id=":28581626_9_0" type="internal" x="280.18" y="220.59" incLanes=":28581626_1_0 28682845#0_0" intLanes=":28581626_3_0 :28581626_4_0 :28581626_7_0 :28581626_8_0"/>
     <junction id=":28581626_10_0" type="internal" x="281.24" y="222.83" incLanes=":28581626_2_0 28682845#0_0 4803426#1_0" intLanes=":28581626_4_0 :28581626_8_0"/>
@@ -7568,7 +7568,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="29116101#2" to="29116101#3" fromLane="0" toLane="0" via=":1584034753_1_0" tl="1584034753" linkIndex="1" dir="s" state="O"/>
     <connection from="29116101#2" to="29116101#3" fromLane="1" toLane="1" via=":1584034753_1_1" tl="1584034753" linkIndex="2" dir="s" state="O"/>
     <connection from="29116101#3" to="-26646072#1" fromLane="0" toLane="0" via=":28581602_5_0" dir="r" state="M"/>
-    <connection from="29116101#3" to="28682845#0" fromLane="0" toLane="0" via=":28581602_6_0" dir="s" state="M"/>
+    <connection from="29116101#3" to="28682845#0" fromLane="1" toLane="0" via=":28581602_6_0" dir="s" state="M"/>
     <connection from="29116101#3" to="-29116101#3" fromLane="1" toLane="0" via=":28581602_7_0" dir="t" state="m"/>
     <connection from="313465295#0" to="313465295#1" fromLane="0" toLane="0" via=":28137435_2_0" dir="s" state="M"/>
     <connection from="313465295#0" to="-313465295#0" fromLane="0" toLane="0" via=":28137435_3_0" dir="t" state="m"/>

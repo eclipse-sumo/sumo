@@ -23,6 +23,8 @@ play an important role during network building (see
 Still, one may want not to add them. In this cases, it is possible to
 disallow their appending using option **--no-turnarounds**.
 
+When connections are guessed, a lane does not remain turnaround-only as long as a lane of another target edge is unused. The connections of the edge are shifted to use that target lane. Lanes with different permissions may prevent this. Edges for which connections of single lanes were defined or deleted in the input are not modified. With option **--no-turnarounds.except-turnlane**, a lane without other connections remains a turnaround lane.
+
 ## Removing Geometry Nodes
 
 In most input networks one may find nodes where one street comes in and
