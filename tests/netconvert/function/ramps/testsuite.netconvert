@@ -87,3 +87,6 @@ subsequent_offramps
 
 # two onramps within a short distance of each other
 subsequent_onramps
+
+# ramp extensions stop before edges listed in ramps.unset, see #11495
+unset_extension
