@@ -340,7 +340,8 @@ MSMeanData::MeanDataValueTracker::notifyLeave(SUMOTrafficObject& veh, double las
         it->second->myNumVehicleLeft++;
     }
     const bool keep = it->second->myValues->notifyLeave(veh, lastPos, reason, enteredLane);
-    if (!keep && reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
+    if (MSGlobals::gUseMesoSim && !keep && reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
+        // in microsim, erasing would let edgeData count a vehicle again after each lane change
         myTrackedData.erase(it);
     }
     return keep;
