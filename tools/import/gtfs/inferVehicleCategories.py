@@ -52,7 +52,7 @@ RAIL_TYPES = {'2', '100', '113', '400', '403', '404', *RAIL_CODES, 'S'}
 BUS_TYPES = {'3', '700', '703', '704', '716'}
 NAME_RULES = {
     'rail': ((r'^s(?:-bahn\b|\s*\d)', 'Suburban rail'),
-             (r'^u(?:-bahn\b|\s*\d)|\b(?:m[eÃƒÂ©]tro|subway)\b', 'Metro'),
+             (r'^u(?:-bahn\b|\s*\d)|\b(?:m[eé]tro|subway)\b', 'Metro'),
              (r'\bnight\b', 'Night train'),
              (r'\bshuttle\b', 'Rail shuttle'),
              (r'\bexpress\b', 'Express rail')),
