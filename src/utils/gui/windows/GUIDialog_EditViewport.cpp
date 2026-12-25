@@ -30,6 +30,7 @@
 #include <utils/gui/div/GUIIOGlobals.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/settings/GUISettingsHandler.h>
+#include <utils/gui/settings/GUIVisualizationSettings.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/sysframe/GeoConvHelper.h>
 
@@ -252,7 +253,7 @@ GUIDialog_EditViewport::onCmdLoad(FXObject*, FXSelector, void*) {
     }
     if (opendialog.execute()) {
         gCurrentFolder = opendialog.getDirectory();
-        GUISettingsHandler handler(getApp(), opendialog.getFilename().text());
+        GUISettingsHandler handler(getApp(), opendialog.getFilename().text(), true, myParent->getVisualisationSettings().netedit);
         handler.applyViewport(myParent);
         setValues(myParent->getChanger().getZoom(), myParent->getChanger().getXPos(), myParent->getChanger().getYPos(), myParent->getChanger().getRotation());
     }
