@@ -454,7 +454,8 @@
         <xsd:attribute name="id" type="idType" use="required"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
         <xsd:attribute name="color" type="colorType" use="optional"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="lanes" type="xsd:string" use="optional"/>
         <xsd:attribute name="startPos" type="floatType"/>
         <xsd:attribute name="endPos" type="floatType"/>
         <xsd:attribute name="angle" type="floatType" use="optional"/>
@@ -472,7 +473,8 @@
         <xsd:attribute name="id" type="idType" use="required"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
         <xsd:attribute name="color" type="colorType" use="optional"/>
-        <xsd:attribute name="lane" type="xsd:string" use="required"/>
+        <xsd:attribute name="lane" type="xsd:string" use="optional"/>
+        <xsd:attribute name="lanes" type="xsd:string" use="optional"/>
         <xsd:attribute name="startPos" type="floatType"/>
         <xsd:attribute name="endPos" type="floatType"/>
         <xsd:attribute name="angle" type="floatType" use="optional"/>

@@ -20,6 +20,8 @@ randomDuration
 
 # Tests whether stops can be handled
 simple_stop
+multiLaneStop
+multiLaneStop_disconnected
 
 # define stop at start of edge
 close_to_start

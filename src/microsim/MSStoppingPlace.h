@@ -89,7 +89,8 @@ public:
                     int capacity = 0,
                     double parkingLength = 0,
                     const RGBColor& color = RGBColor::INVISIBLE,
-                    double angle = 90);
+                    double angle = 90,
+                    const std::vector<MSLane*>& lanes = {});
 
 
 
@@ -102,6 +103,18 @@ public:
      * @return Reference to the lane the stop is located at
      */
     const MSLane& getLane() const;
+
+    const std::vector<MSLane*>& getLanes() const;
+
+    bool hasLane(const MSLane* lane) const;
+
+    bool coversPosition(const MSLane* lane, double pos) const;
+
+    bool isReachedOnLane(const MSLane* lane, double pos, double vehicleLength) const;
+
+    double getStartPos() const;
+
+    double getStopLength() const;
 
 
     /** @brief Returns the begin position of this stop
@@ -175,6 +188,8 @@ public:
      * @return The waiting position along the stop lane
      */
     double getWaitingPositionOnLane(MSTransportable* t) const;
+
+    const MSLane& getWaitingLane(MSTransportable* t) const;
 
 
     /** @brief For vehicles at the stop this gives the actual stopping
@@ -253,7 +268,7 @@ public:
     }
 
     inline double getParkingLength() const {
-        return (myEndPos - myBegPos) / myParkingFactor;
+        return getStopLength() / myParkingFactor;
     }
 
     /// @brief get IDs of persons waiting at this stop
@@ -301,6 +316,12 @@ protected:
     /// @brief The end position this bus stop is located at
     const double myEndPos;
 
+    /// @brief The ordered lanes covered by this stopping place
+    const std::vector<MSLane*> myLanes;
+
+    /// @brief The offset of each lane start relative to the stop start
+    std::vector<double> myLaneOffsets;
+
     /// @brief The last free position at this stop (variable)
     double myLastFreePos;
     /// @brief The length of the last parking vehicle (or 0 if there is none)
@@ -313,7 +334,7 @@ protected:
     const int myTransportableCapacity;
 
     /// @brief the scaled space capacity for parking vehicles
-    const double myParkingFactor;
+    double myParkingFactor;
 
     /// @brief The color of the stopping place
     const RGBColor myColor;
@@ -334,6 +355,9 @@ protected:
     std::vector<Access> myAccessPos;
 
 private:
+    double getWaitingLength() const;
+    void getWaitingLanePosition(MSTransportable* t, const MSLane*& lane, double& pos) const;
+
     /// @brief Invalidated copy constructor.
     MSStoppingPlace(const MSStoppingPlace&);
 

@@ -1841,8 +1841,45 @@ MSVehicle::processNextStop(double currentVelocity) {
                 updateBestLanes(true);
             }
         }
+        MSStoppingPlace* const stopPlace = stop.busstop != nullptr ? stop.busstop : stop.containerstop;
+        bool multiLaneStop = false;
+        if (stopPlace != nullptr && stopPlace->getLanes().size() > 1 && stopPlace->hasLane(myLane)
+                && stop.edge >= myCurrEdge) {
+            const std::vector<MSLane*>& stopLanes = stopPlace->getLanes();
+            const int currentRouteIndex = std::distance(myRoute->begin(), myCurrEdge);
+            int routeIndex = std::distance(myRoute->begin(), stop.edge);
+            std::vector<int> laneRouteIndices(stopLanes.size(), -1);
+            bool routeMatchesStopLanes = true;
+            for (size_t i = stopLanes.size(); i-- > 0;) {
+                if (!stopLanes[i]->isNormal()) {
+                    continue;
+                }
+                if (routeIndex < currentRouteIndex || myRoute->getEdges()[routeIndex] != &stopLanes[i]->getEdge()) {
+                    routeMatchesStopLanes = false;
+                    break;
+                }
+                laneRouteIndices[i] = routeIndex--;
+            }
+            if (routeMatchesStopLanes) {
+                for (size_t i = 0; i < stopLanes.size(); ++i) {
+                    if (stopLanes[i] != myLane) {
+                        continue;
+                    }
+                    int laneRouteIndex = laneRouteIndices[i];
+                    for (int previous = (int)i - 1; laneRouteIndex < 0 && previous >= 0; --previous) {
+                        if (stopLanes[previous]->isNormal()) {
+                            laneRouteIndex = laneRouteIndices[previous];
+                        }
+                    }
+                    if (laneRouteIndex == currentRouteIndex) {
+                        multiLaneStop = true;
+                        break;
+                    }
+                }
+            }
+        }
         // is the next stop on the current lane?
-        if (stop.edge == myCurrEdge) {
+        if (stop.edge == myCurrEdge || multiLaneStop) {
             // get the stopping position
             bool useStoppingPlace = stop.busstop != nullptr || stop.containerstop != nullptr || stop.parkingarea != nullptr;
             bool fitsOnStoppingPlace = true;
@@ -1882,7 +1919,10 @@ MSVehicle::processNextStop(double currentVelocity) {
                 // count (long) busStop as reached when fully within and jammed before the designated spot
                 reachedThreshold = MIN2(reachedThreshold, stop.pars.startPos + getLength());
             }
-            const bool posReached = myState.pos() >= reachedThreshold && currentVelocity <= stop.getSpeed() + SUMO_const_haltingSpeed && myLane == stop.lane;
+            const bool posReached = (multiLaneStop
+                                     ? stopPlace->isReachedOnLane(myLane, myState.pos(), getLength())
+                                     : myState.pos() >= reachedThreshold && myLane == stop.lane)
+                                    && currentVelocity <= stop.getSpeed() + SUMO_const_haltingSpeed;
 #ifdef DEBUG_STOPS
             if (DEBUG_COND) {
                 std::cout <<  "   pos=" << myState.pos() << " speed=" << currentVelocity << " targetPos=" << targetPos << " fits=" << fitsOnStoppingPlace
