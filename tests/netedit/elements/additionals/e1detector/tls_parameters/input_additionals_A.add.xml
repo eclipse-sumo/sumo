@@ -1,0 +1,6 @@
+<additional>
+    <inductionLoop id="det_rename" lane="Edge4_1" pos="15.00" period="300.00" file="e1_0.xml"/>
+    <inductionLoop id="det_delete" lane="EdgeCenter1_1" pos="21.71" period="300.00" file="e1_1.xml"/>
+    <laneAreaDetector id="det_rename" lane="Edge0_0" pos="1.00" length="5.00" period="300.00" file="e2_0.xml"/>
+    <laneAreaDetector id="det_delete" lane="Edge0_1" pos="1.00" length="5.00" period="300.00" file="e2_1.xml"/>
+</additional>
