@@ -1,0 +1,24 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <flow id="searching" begin="0" period="2" number="30" from="A0A1" to="D2D3" departSpeed="max">
+        <stop parkingArea="parkB1B2" duration="10"/>
+    </flow>
+    <!-- vehicles that are due for periodic rerouting while they stop compute the new route when the stop ends -->
+    <flow id="stoppingA" begin="0" period="2" number="30" from="D0C0" to="A3B3" departSpeed="max">
+        <stop lane="C1C2_0" endPos="30" duration="1"/>
+        <stop lane="C1C2_0" endPos="80" duration="1"/>
+        <stop lane="B2B1_0" endPos="30" duration="1"/>
+        <stop lane="B2B1_0" endPos="80" duration="1"/>
+        <stop lane="C1D1_0" endPos="30" duration="1"/>
+        <stop lane="C1D1_0" endPos="80" duration="1"/>
+    </flow>
+    <flow id="stoppingB" begin="0" period="2" number="30" from="A3A2" to="D0C0" departSpeed="max">
+        <stop lane="B2C2_0" endPos="30" duration="1"/>
+        <stop lane="B2C2_0" endPos="80" duration="1"/>
+        <stop lane="C1B1_0" endPos="30" duration="1"/>
+        <stop lane="C1B1_0" endPos="80" duration="1"/>
+        <stop lane="B0C0_0" endPos="30" duration="1"/>
+        <stop lane="B0C0_0" endPos="80" duration="1"/>
+    </flow>
+</routes>
