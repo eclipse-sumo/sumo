@@ -44,6 +44,27 @@ TrackerValueDesc::TrackerValueDesc(const std::string& name,
       myRecordingBegin(recordBegin), myTmpLastAggValue(0) {}
 
 
+TrackerValueDesc::TrackerValueDesc(const std::string& name,
+                                   const RGBColor& col,
+                                   const std::vector<std::pair<double, double> >& points)
+    : myName(name), myActiveCol(col), myInactiveCol(col),
+      myStaticPoints(points),
+      myMin(0), myMax(0),
+      myAggregationInterval(1),
+      myInvalidValue(INVALID_DOUBLE),
+      myValidNo(0),
+      myRecordingBegin(0), myTmpLastAggValue(0) {
+    for (const std::pair<double, double>& point : points) {
+        addValue(point.second);
+    }
+    if (myMin == myMax) {
+        // a constant list needs a value range to be drawn
+        myMin -= 0.5;
+        myMax += 0.5;
+    }
+}
+
+
 TrackerValueDesc::~TrackerValueDesc() {
     // just to quit cleanly on a failure
     if (myLock.locked()) {
@@ -138,7 +159,7 @@ TrackerValueDesc::unlockValues() {
 void
 TrackerValueDesc::setAggregationSpan(SUMOTime as) {
     FXMutexLock locker(myLock);
-    if (myAggregationInterval != as / DELTA_T) {
+    if (!isStatic() && myAggregationInterval != as / DELTA_T) {
         myAggregationInterval = (int)(as / DELTA_T);
         // ok, the aggregation has changed,
         //  let's recompute the list of aggregated values

@@ -47,9 +47,9 @@ FXIMPLEMENT(GUIParam_PopupMenuInterface, FXMenuPane, GUIParam_PopupMenuInterface
 // ===========================================================================
 GUIParam_PopupMenuInterface::GUIParam_PopupMenuInterface(GUIMainWindow& app,
         GUIParameterTableWindow& parentWindow, GUIGlObject& o, const std::string& varName,
-        ValueSource<double>* src)
+        ValueSource<double>* src, const std::vector<std::pair<double, double> >& points)
     : FXMenuPane(&parentWindow), myObject(&o), myParentWindow(&parentWindow),
-      myApplication(&app), myVarName(varName), mySource(src) {
+      myApplication(&app), myVarName(varName), mySource(src), myPoints(points) {
 }
 
 
@@ -61,10 +61,12 @@ GUIParam_PopupMenuInterface::~GUIParam_PopupMenuInterface() {
 long
 GUIParam_PopupMenuInterface::onCmdOpenTracker(FXObject*, FXSelector, void*) {
     std::string trackerName = myVarName + " from " + myObject->getFullName();
-    TrackerValueDesc* newTracked = new TrackerValueDesc(myVarName, RGBColor::BLACK, myApplication->getCurrentSimTime(), myApplication->getTrackerInterval());
-    if (!GUIParameterTracker::addTrackedMultiplot(*myObject, mySource->copy(), newTracked)) {
+    TrackerValueDesc* newTracked = myPoints.empty()
+                                   ? new TrackerValueDesc(myVarName, RGBColor::BLACK, myApplication->getCurrentSimTime(), myApplication->getTrackerInterval())
+                                   : new TrackerValueDesc(myVarName, RGBColor::BLACK, myPoints);
+    if (!GUIParameterTracker::addTrackedMultiplot(*myObject, mySource == nullptr ? nullptr : mySource->copy(), newTracked)) {
         GUIParameterTracker* tr = new GUIParameterTracker(*myApplication, trackerName);
-        tr->addTracked(*myObject, mySource->copy(), newTracked);
+        tr->addTracked(*myObject, mySource == nullptr ? nullptr : mySource->copy(), newTracked);
         tr->create();
         tr->show();
     }

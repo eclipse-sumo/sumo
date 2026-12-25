@@ -133,19 +133,26 @@ GUIParameterTracker::buildToolBar() {
 
 bool
 GUIParameterTracker::addTrackedMultiplot(GUIGlObject& o, ValueSource<double>* src, TrackerValueDesc* newTracked) {
-    bool first = true;
+    bool added = false;
     for (GUIParameterTracker* tr : myMultiPlots) {
-        if (first) {
-            first = false;
-        } else {
+        // static lists and values tracked over time have unrelated x-axes
+        if (tr->myTracked.front()->isStatic() != newTracked->isStatic()) {
+            continue;
+        }
+        if (added) {
             // each Tracker gets its own copy to simplify cleanup
-            newTracked = new TrackerValueDesc(newTracked->getName(), RGBColor::BLACK, newTracked->getRecordingBegin(),
-                                              STEPS2TIME(newTracked->getAggregationSpan()));
-            src = src->copy();
+            if (newTracked->isStatic()) {
+                newTracked = new TrackerValueDesc(newTracked->getName(), RGBColor::BLACK, newTracked->getStaticPoints());
+            } else {
+                newTracked = new TrackerValueDesc(newTracked->getName(), RGBColor::BLACK, newTracked->getRecordingBegin(),
+                                                  STEPS2TIME(newTracked->getAggregationSpan()));
+                src = src->copy();
+            }
         }
         tr->addTracked(o, src, newTracked);
+        added = true;
     }
-    return myMultiPlots.size() > 0;
+    return added;
 }
 
 
@@ -153,8 +160,13 @@ void
 GUIParameterTracker::addTracked(GUIGlObject& o, ValueSource<double>* src,
                                 TrackerValueDesc* newTracked) {
     myTracked.push_back(newTracked);
-    // build connection (is automatically set into an execution map)
-    myValuePassers.push_back(new GLObjectValuePassConnector<double>(o, src, newTracked));
+    if (newTracked->isStatic()) {
+        // the list is complete and there is nothing to aggregate
+        myAggregationInterval->disable();
+    } else {
+        // build connection (is automatically set into an execution map)
+        myValuePassers.push_back(new GLObjectValuePassConnector<double>(o, src, newTracked));
+    }
     update();
 }
 
@@ -222,6 +234,11 @@ GUIParameterTracker::onCmdSave(FXObject*, FXSelector, void*) {
     }
     try {
         OutputDevice& dev = OutputDevice::getDevice(file.text());
+        if (!myTracked.empty() && myTracked.front()->isStatic()) {
+            writeStaticPoints(dev);
+            dev.close();
+            return 1;
+        }
         // write header
         std::vector<TrackerValueDesc*>::iterator i;
         dev << "# Time";
@@ -261,6 +278,31 @@ GUIParameterTracker::onCmdSave(FXObject*, FXSelector, void*) {
 }
 
 
+void
+GUIParameterTracker::writeStaticPoints(OutputDevice& dev) const {
+    // every list has its own x values and therefore its own pair of columns
+    int rows = 0;
+    dev << "# ";
+    for (int i = 0; i < (int)myTracked.size(); i++) {
+        dev << (i == 0 ? "" : ";") << "x;" << myTracked[i]->getName();
+        rows = MAX2(rows, (int)myTracked[i]->getStaticPoints().size());
+    }
+    dev << '\n';
+    for (int j = 0; j < rows; j++) {
+        for (int i = 0; i < (int)myTracked.size(); i++) {
+            const std::vector<std::pair<double, double> >& points = myTracked[i]->getStaticPoints();
+            dev << (i == 0 ? "" : ";");
+            if (j < (int)points.size()) {
+                dev << points[j].first << ';' << points[j].second;
+            } else {
+                dev << ';';
+            }
+        }
+        dev << '\n';
+    }
+}
+
+
 long
 GUIParameterTracker::onMultiPlot(FXObject*, FXSelector, void*) {
     if (myMultiPlot->getCheck()) {
@@ -290,7 +332,7 @@ GUIParameterTracker::GUIParameterTrackerPanel::GUIParameterTrackerPanel(
     FXComposite* c, GUIMainWindow& app,
     GUIParameterTracker& parent)
     : FXGLCanvas(c, app.getGLVisual(), app.getBuildGLCanvas(), (FXObject*) nullptr, (FXSelector) 0, LAYOUT_SIDE_TOP | LAYOUT_FILL_X | LAYOUT_FILL_Y, 0, 0, 300, 200),
-      myParent(&parent) {}
+      myParent(&parent), myMouseX(0) {}
 
 
 GUIParameterTracker::GUIParameterTrackerPanel::~GUIParameterTrackerPanel() {}
@@ -320,7 +362,9 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
     const double fontHeight = 0.1 * 300. /  myHeightInPixels;
     const bool isMultiPlot = myParent->myTracked.size() > 1;
     const std::vector<double>& values = desc.getAggregatedValues();
-    if (values.size() < 2) {
+    const std::vector<std::pair<double, double> >& points = desc.getStaticPoints();
+    const bool isStatic = desc.isStatic();
+    if (values.size() < 2 && !isStatic) {
         // draw name
         glTranslated(-.9, 0.9, 0);
         GLHelper::drawText(desc.getName(), Position((double)index / (double)myParent->myTracked.size(), 0.), 1, fontHeight, col, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
@@ -362,17 +406,31 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
     int mIndex = 0;
     double mouseValue = std::numeric_limits<double>::max();
     latest = values.back();
+    // all static lists of this window share one x-axis
+    double xMin = std::numeric_limits<double>::max();
+    double xMax = std::numeric_limits<double>::lowest();
+    if (isStatic) {
+        for (const TrackerValueDesc* const other : myParent->myTracked) {
+            for (const std::pair<double, double>& point : other->getStaticPoints()) {
+                xMin = MIN2(xMin, point.first);
+                xMax = MAX2(xMax, point.first);
+            }
+        }
+    }
+    const auto toPlotX = [xMin, xMax](double x) {
+        return xMax > xMin ? 2.0 * (x - xMin) / (xMax - xMin) : 1.0;
+    };
     // init values
     const double xStep = 2.0 / (double) values.size();
     std::vector<double>::const_iterator i = values.begin();
     double yp = (*i);
-    double xp = 0;
+    double xp = isStatic ? toPlotX(points.front().first) : 0;
     i++;
     GLHelper::setColor(col);
     for (; i != values.end(); i++) {
         double yn = (*i);
-        double xn = xp + xStep;
-        if (xp < mx && mx < xn) {
+        double xn = isStatic ? toPlotX(points[i - values.begin()].first) : xp + xStep;
+        if (!isStatic && xp < mx && mx < xn) {
             mouseValue = yp;
             mIndex = (int)(i - values.begin()) - 1;
             glPushMatrix();
@@ -390,6 +448,28 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
         yp = yn;
         xp = xn;
     }
+    if (isStatic) {
+        // mark all points and highlight the one next to the mouse cursor
+        int closest = -1;
+        if (mx > -0.05 && mx < 2.05) {
+            closest = 0;
+            for (int j = 1; j < (int)points.size(); j++) {
+                if (fabs(toPlotX(points[j].first) - mx) < fabs(toPlotX(points[closest].first) - mx)) {
+                    closest = j;
+                }
+            }
+            mIndex = closest;
+            mouseValue = values[closest];
+        }
+        for (int j = 0; j < (int)points.size(); j++) {
+            GLHelper::pushMatrix();
+            GLHelper::setColor(j != closest ? col : (isMultiPlot ? col.changedBrightness(-40).changedAlpha(-100) : RGBColor::BLUE));
+            glTranslated(toPlotX(points[j].first), values[j], 0);
+            glScaled(12.0 / myWidthInPixels, 6.0 * desc.getRange() / myHeightInPixels, 0);
+            GLHelper::drawFilledCircle(1, 8);
+            GLHelper::popMatrix();
+        }
+    }
     desc.unlockValues();
     GLHelper::popMatrix();
 
@@ -398,7 +478,7 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
 
     // draw min time
     SUMOTime beginStep = desc.getRecordingBegin();
-    std::string begStr = time2string(beginStep);
+    std::string begStr = isStatic ? toString(xMin) : time2string(beginStep);
     double w = 50 / myWidthInPixels;
     glTranslated(-0.8 - w / 2., -0.88, 0);
     GLHelper::drawText(begStr, Position(0, 0), 1, fontHeight, RGBColor::BLACK, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
@@ -406,7 +486,7 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
 
     // draw max time
     glTranslated(0.75, -0.88, 0);
-    GLHelper::drawText(time2string(beginStep + static_cast<SUMOTime>(values.size() * desc.getAggregationSpan())),
+    GLHelper::drawText(isStatic ? toString(xMax) : time2string(beginStep + static_cast<SUMOTime>(values.size() * desc.getAggregationSpan())),
                        Position(0, 0), 1, fontHeight, RGBColor::BLACK, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
     glTranslated(-0.75, 0.88, 0);
 
@@ -426,11 +506,14 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
     glTranslated(0.98, -.92, 0);
 
     // draw current value (with contrasting color)
-    double p = (double) 0.8 -
-               ((double) 1.6 / (desc.getMax() - desc.getMin()) * (latest - desc.getMin()));
-    glTranslated(-0.98, -(p + .02), 0);
-    GLHelper::drawText(toString(latest), Position(isMultiPlot ? 0.1 : 0, 0), 1, fontHeight, isMultiPlot ? col.changedBrightness(50) : RGBColor::RED, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
-    glTranslated(0.98, p + .02, 0);
+    double p = 0;
+    if (!isStatic) {
+        p = (double) 0.8 -
+            ((double) 1.6 / (desc.getMax() - desc.getMin()) * (latest - desc.getMin()));
+        glTranslated(-0.98, -(p + .02), 0);
+        GLHelper::drawText(toString(latest), Position(isMultiPlot ? 0.1 : 0, 0), 1, fontHeight, isMultiPlot ? col.changedBrightness(50) : RGBColor::RED, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
+        glTranslated(0.98, p + .02, 0);
+    }
 
     // draw moused value
     if (mouseValue != std::numeric_limits<double>::max()) {
@@ -440,10 +523,12 @@ GUIParameterTracker::GUIParameterTrackerPanel::drawValue(TrackerValueDesc& desc,
         GLHelper::drawText(toString(mouseValue), Position(isMultiPlot ? 0.1 : 0, 0), 1, fontHeight, isMultiPlot ? col.changedBrightness(-40) : RGBColor::BLUE, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
         glTranslated(0.98, p + .02, 0);
 
-        if (index == 0) {
-            // time is the same for all plots so we only draw it once
-            const std::string mouseTime = time2string(beginStep + static_cast<SUMOTime>(mIndex * desc.getAggregationSpan()));
-            glTranslated(1.6 * (double)mIndex / (double)values.size() - 0.8, -0.9, 0);
+        if (index == 0 || isStatic) {
+            // time is the same for all tracked plots so we only draw it once (static lists may differ in x)
+            const std::string mouseTime = isStatic ? toString(points[mIndex].first)
+                                          : time2string(beginStep + static_cast<SUMOTime>(mIndex * desc.getAggregationSpan()));
+            const double mousePos = isStatic ? toPlotX(points[mIndex].first) : 2.0 * (double)mIndex / (double)values.size();
+            glTranslated(0.8 * (mousePos - 1), -0.9, 0);
             GLHelper::drawText(mouseTime, Position(0, 0), 1, fontHeight, isMultiPlot ? col.changedBrightness(-40) : RGBColor::BLUE, 0, FONS_ALIGN_LEFT | FONS_ALIGN_MIDDLE, fontWidth);
         }
     }

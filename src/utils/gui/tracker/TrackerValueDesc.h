@@ -46,6 +46,10 @@ public:
                      SUMOTime recordBegin,
                      double aggregationSeconds);
 
+    /// Constructor for a static list of (x, y) points which does not change over time
+    TrackerValueDesc(const std::string& name, const RGBColor& col,
+                     const std::vector<std::pair<double, double> >& points);
+
     /// Destructor
     ~TrackerValueDesc();
 
@@ -73,6 +77,16 @@ public:
         The values will be locked - no further addition will be perfomed until
         the method "unlockValues" will be called */
     const std::vector<double>& getAggregatedValues();
+
+    /// Returns the points of a static list (empty for values tracked over time)
+    const std::vector<std::pair<double, double> >& getStaticPoints() const {
+        return myStaticPoints;
+    }
+
+    /// Whether this is a static list instead of values tracked over time
+    bool isStatic() const {
+        return !myStaticPoints.empty();
+    }
 
     /// Returns the name of the value
     const std::string& getName() const;
@@ -105,6 +119,9 @@ private:
 
     /// Values collected
     std::vector<double> myValues;
+
+    /// The points of a static list
+    const std::vector<std::pair<double, double> > myStaticPoints;
 
     /// Collected values in their aggregated form
     std::vector<double> myAggregatedValues;
