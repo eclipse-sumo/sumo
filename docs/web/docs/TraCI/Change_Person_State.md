@@ -69,6 +69,8 @@ A depart time value of -3 is interpreted as immediate departure
 | :-------------------: | :-------------: | :--------------: | :------------: | :-----------------: | :-----------------: | :-----------------: | :----: | :-----------------: | :-------------------: |
 | value type *compound* | item number (4) | value type *int* | stage type (3) | value type *string* | destination edge ID | value type *string* | lines  | value type *string* | stopID (may be empty) |
 
+Removing or replacing stage 0 raises a TraCI error while the person is aboard a moving vehicle. The `removeStages` helper checks for this condition before removing future stages.
+
 ### replace stage (0xcd)
 
 | byte                | int             | byte           | int               | byte                | int              | byte           | int        | byte              | string               | byte              | string              | byte              | string                  | byte                  | stringList | byte              | double     | byte              | double | byte              | double | byte              | string                  | byte              | double | byte              | double    | byte              | double     | byte              | string                     |
