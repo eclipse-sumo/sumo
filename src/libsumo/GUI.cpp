@@ -33,7 +33,7 @@
 #include <utils/xml/XMLSubSys.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIRunThread.h>
-#include <guisim/GUIVehicle.h>
+#include <guisim/GUIBaseVehicle.h>
 #include <guisim/GUIPerson.h>
 #include <guisim/GUIContainer.h>
 #include <microsim/MSFrame.h>
@@ -202,7 +202,11 @@ GUI::trackVehicle(const std::string& viewID, const std::string& vehID) {
         GUIGlID glID = 0;
         SUMOVehicle* veh = MSNet::getInstance()->getVehicleControl().getVehicle(vehID);
         if (veh != nullptr) {
-            glID = static_cast<GUIVehicle*>(veh)->getGlID();
+            const GUIBaseVehicle* const guiVeh = dynamic_cast<const GUIBaseVehicle*>(veh);
+            if (guiVeh == nullptr) {
+                throw TraCIException("Vehicle '" + vehID + "' has no graphical representation.");
+            }
+            glID = guiVeh->getGlID();
         } else {
             MSTransportable* person = MSNet::getInstance()->getPersonControl().get(vehID);
             if (person != nullptr) {
