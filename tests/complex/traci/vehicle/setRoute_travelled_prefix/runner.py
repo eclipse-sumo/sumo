@@ -28,8 +28,7 @@ import sumolib  # noqa: E402
 import traci  # noqa: E402
 
 
-network = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "net.net.xml")
-traci.start([sumolib.checkBinary("sumo"), "-n", network, "--no-step-log",
+traci.start([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "--no-step-log",
              "--default.speeddev", "0"] + sys.argv[1:])
 try:
     initial = ("1fi", "1si", "1o") * 2 + ("1fi", "1si", "2o")
