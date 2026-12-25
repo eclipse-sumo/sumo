@@ -1,0 +1,3 @@
+--no-step-log --no-duration-log --net-file=net2.net.xml --routes=input_routes.rou.xml
+--meso-minor-penalty 1 --meso-taujf 4
+--vehroute-output vehroutes.xml --vehroute-output.exit-times

@@ -590,6 +590,12 @@ protected:
     /// @brief whether the given link may be passed because the option meso-junction-control.limited is set
     bool limitedControlOverride(const MSLink* link) const;
 
+    /// @brief whether the option meso-minor-penalty affects vehicles which pass the given link
+    bool isPenalizedMinorLink(const MSLink* link) const;
+
+    /// @brief raise the net time gap to at least tau_jf if the vehicle leaves the segment over a penalized minor link
+    SUMOTime applyMinorPenaltyTau(SUMOTime tau, const MEVehicle* veh) const;
+
     /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
     inline SUMOTime tauWithVehLength(SUMOTime tau, double lengthWithGap, double vehicleTau) const {
         return (SUMOTime)((double)tau * vehicleTau + lengthWithGap * myTau_length);
