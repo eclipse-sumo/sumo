@@ -11,25 +11,25 @@ Loading additional-files from '000/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '000/input_routes_000.rou.xml'
 Loading done.
 Simulation version v1.29.0-0000000000 started with time: 0.00.
-Simulation ended at time: 4627.00.
+Simulation ended at time: 4618.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 4.62s
- Real time factor: 1001.52
- UPS: 69526.839827
+ Duration: 3.25s
+ Real time factor: 1420.92
+ UPS: 97970.769231
 Vehicles:
  Inserted: 1000
  Running: 0
  Waiting: 0
 Statistics (avg of 1000):
- RouteLength: 1083.04
- Speed: 4.71
- Duration: 321.21
- WaitingTime: 118.13
- TimeLoss: 262.27
- DepartDelay: 867.11
-DijkstraRouter answered 392 queries and explored 6.59 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.01ms on average).
+ RouteLength: 1084.52
+ Speed: 4.78
+ Duration: 318.40
+ WaitingTime: 115.41
+ TimeLoss: 259.35
+ DepartDelay: 864.98
+DijkstraRouter answered 399 queries and explored 6.54 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '001/iteration_001_input_routes_000.duarcfg']
 Success.
@@ -43,25 +43,25 @@ Loading additional-files from '001/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '001/input_routes_001.rou.xml'
 Loading done.
 Simulation version v1.29.0-0000000000 started with time: 0.00.
-Simulation ended at time: 2900.00.
+Simulation ended at time: 2864.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 2.63s
- Real time factor: 1101.41
- UPS: 106413.976453
+ Duration: 1.93s
+ Real time factor: 1481.63
+ UPS: 140496.120021
 Vehicles:
  Inserted: 1000
  Running: 0
  Waiting: 0
 Statistics (avg of 1000):
- RouteLength: 1181.25
- Speed: 5.78
- Duration: 280.19
- WaitingTime: 86.84
- TimeLoss: 205.79
- DepartDelay: 154.53
-DijkstraRouter answered 528 queries and explored 6.10 edges on average.
-DijkstraRouter spent 0.01s answering queries (0.01ms on average).
+ RouteLength: 1181.62
+ Speed: 5.90
+ Duration: 271.58
+ WaitingTime: 82.62
+ TimeLoss: 197.16
+ DepartDelay: 154.59
+DijkstraRouter answered 526 queries and explored 6.02 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '002/iteration_002_input_routes_001.duarcfg']
 Success.
@@ -70,29 +70,29 @@ Success.
 Success.
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/sumo', '-c', '002/iteration_002.sumocfg']
-Loading net-file from '002/../input_net.net.xml' ... done (0ms).
+Loading net-file from '002/../input_net.net.xml' ... done (6ms).
 Loading additional-files from '002/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '002/input_routes_002.rou.xml'
 Loading done.
 Simulation version v1.29.0-0000000000 started with time: 0.00.
-Simulation ended at time: 2648.00.
+Simulation ended at time: 2548.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 3.66s
- Real time factor: 723.3
- UPS: 78794.045343
+ Duration: 1.92s
+ Real time factor: 1327.08
+ UPS: 152327.604167
 Vehicles:
  Inserted: 1000
  Running: 0
  Waiting: 0
 Statistics (avg of 1000):
- RouteLength: 1195.56
- Speed: 5.52
- Duration: 288.46
- WaitingTime: 83.81
- TimeLoss: 211.27
- DepartDelay: 104.82
-DijkstraRouter answered 611 queries and explored 6.90 edges on average.
+ RouteLength: 1201.98
+ Speed: 5.51
+ Duration: 292.47
+ WaitingTime: 85.86
+ TimeLoss: 213.85
+ DepartDelay: 91.37
+DijkstraRouter answered 715 queries and explored 7.30 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '003/iteration_003_input_routes_002.duarcfg']
@@ -103,60 +103,60 @@ Success.
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/sumo', '-c', '003/iteration_003.sumocfg']
 Loading net-file from '003/../input_net.net.xml' ... done (1ms).
-Loading additional-files from '003/../edgedata.add.xml' ... done (0ms).
+Loading additional-files from '003/../edgedata.add.xml' ... done (1ms).
 Loading route-files incrementally from '003/input_routes_003.rou.xml'
 Loading done.
 Simulation version v1.29.0-0000000000 started with time: 0.00.
-Simulation ended at time: 2547.00.
+Simulation ended at time: 2549.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 2.66s
- Real time factor: 957.519
- UPS: 106104.511278
+ Duration: 1.23s
+ Real time factor: 2080.82
+ UPS: 243813.061224
 Vehicles:
  Inserted: 1000
  Running: 0
  Waiting: 0
 Statistics (avg of 1000):
- RouteLength: 1187.69
- Speed: 5.52
- Duration: 282.24
- WaitingTime: 78.10
- TimeLoss: 204.33
- DepartDelay: 79.77
-DijkstraRouter answered 557 queries and explored 6.18 edges on average.
+ RouteLength: 1188.64
+ Speed: 5.30
+ Duration: 298.67
+ WaitingTime: 85.91
+ TimeLoss: 220.21
+ DepartDelay: 68.50
+DijkstraRouter answered 654 queries and explored 6.22 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '004/iteration_004_input_routes_003.duarcfg']
 Success.
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/duarouter', '-c', '004/iteration_004_input_routes2_003.duarcfg']
-Warning: No interval matches passed time=454.12 in edge 'c'.
+Warning: No interval matches passed time=274.92 in edge 'c'.
  Using edge's length / max speed.
 Success.
 -------------------------------------------------------------------------------
 ['/scr1/sumo/bin/sumo', '-c', '004/iteration_004.sumocfg']
-Loading net-file from '004/../input_net.net.xml' ... done (0ms).
-Loading additional-files from '004/../edgedata.add.xml' ... done (0ms).
+Loading net-file from '004/../input_net.net.xml' ... done (5ms).
+Loading additional-files from '004/../edgedata.add.xml' ... done (1ms).
 Loading route-files incrementally from '004/input_routes_004.rou.xml'
 Loading done.
 Simulation version v1.29.0-0000000000 started with time: 0.00.
-Simulation ended at time: 2585.00.
+Simulation ended at time: 2640.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 2.77s
- Real time factor: 934.225
- UPS: 101742.320202
+ Duration: 3.16s
+ Real time factor: 834.915
+ UPS: 92554.079696
 Vehicles:
  Inserted: 1000
  Running: 0
  Waiting: 0
 Statistics (avg of 1000):
- RouteLength: 1184.97
- Speed: 5.54
- Duration: 281.52
- WaitingTime: 77.31
- TimeLoss: 203.66
- DepartDelay: 83.58
-DijkstraRouter answered 554 queries and explored 5.84 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+ RouteLength: 1179.73
+ Speed: 5.46
+ Duration: 292.66
+ WaitingTime: 84.98
+ TimeLoss: 215.09
+ DepartDelay: 77.55
+DijkstraRouter answered 555 queries and explored 5.94 edges on average.
+DijkstraRouter spent 0.02s answering queries (0.03ms on average).

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-01T12:00:19.814372+01:00 by Eclipse SUMO sumo v1_27_1+0583-505f6c31ec2
+<!-- generated on 2026-12-25T09:40:17.645746+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -41,10 +41,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1_file.xsd">
-    <interval begin="0.00" end="900.00" id="beg2_0" nVehContrib="482" flow="1928.00" occupancy="9.51" speed="28.65" harmonicMeanSpeed="28.15" length="5.00" nVehEntered="482"/>
-    <interval begin="0.00" end="900.00" id="beg2_1" nVehContrib="552" flow="2208.00" occupancy="9.45" speed="32.58" harmonicMeanSpeed="32.45" length="5.00" nVehEntered="552"/>
-    <interval begin="900.00" end="1800.00" id="beg2_0" nVehContrib="487" flow="1948.00" occupancy="9.79" speed="28.64" harmonicMeanSpeed="27.64" length="5.00" nVehEntered="487"/>
-    <interval begin="900.00" end="1800.00" id="beg2_1" nVehContrib="569" flow="2276.00" occupancy="9.96" speed="31.89" harmonicMeanSpeed="31.74" length="5.00" nVehEntered="569"/>
-    <interval begin="1800.00" end="1900.00" id="beg2_0" nVehContrib="47" flow="1692.00" occupancy="8.08" speed="29.15" harmonicMeanSpeed="29.08" length="5.00" nVehEntered="47"/>
-    <interval begin="1800.00" end="1900.00" id="beg2_1" nVehContrib="62" flow="2232.00" occupancy="9.89" speed="31.48" harmonicMeanSpeed="31.35" length="5.00" nVehEntered="62"/>
+    <interval begin="0.00" end="900.00" id="beg2_0" nVehContrib="475" flow="1900.00" occupancy="9.14" speed="29.06" harmonicMeanSpeed="28.86" length="5.00" nVehEntered="476"/>
+    <interval begin="0.00" end="900.00" id="beg2_1" nVehContrib="543" flow="2172.00" occupancy="9.25" speed="32.73" harmonicMeanSpeed="32.62" length="5.00" nVehEntered="543"/>
+    <interval begin="900.00" end="1800.00" id="beg2_0" nVehContrib="498" flow="1992.00" occupancy="9.65" speed="28.82" harmonicMeanSpeed="28.66" length="5.00" nVehEntered="497"/>
+    <interval begin="900.00" end="1800.00" id="beg2_1" nVehContrib="581" flow="2324.00" occupancy="10.15" speed="31.93" harmonicMeanSpeed="31.82" length="5.00" nVehEntered="582"/>
+    <interval begin="1800.00" end="1899.00" id="beg2_0" nVehContrib="47" flow="1709.09" occupancy="8.35" speed="28.52" harmonicMeanSpeed="28.44" length="5.00" nVehEntered="47"/>
+    <interval begin="1800.00" end="1899.00" id="beg2_1" nVehContrib="65" flow="2363.64" occupancy="10.03" speed="32.59" harmonicMeanSpeed="32.47" length="5.00" nVehEntered="64"/>
 </detector>
