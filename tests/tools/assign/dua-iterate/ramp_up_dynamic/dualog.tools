@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '000/iteration_000_input_trips.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '000/iteration_000_input_trips.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '000/iteration_000.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '000/iteration_000.sumocfg']
 Loading net-file from '000/../input_net.net.xml' ... done (0ms).
 Loading additional-files from '000/../edgedata.add.xml' ... done (2ms).
 Loading route-files incrementally from '000/input_trips_000.rou.xml.gz'
@@ -34,10 +34,10 @@ Vehicles:
  Waiting: 0
  Teleports: 7 (Yield: 7)
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '001/iteration_001_input_trips_000.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '001/iteration_001_input_trips_000.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '001/iteration_001.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '001/iteration_001.sumocfg']
 Loading net-file from '001/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '001/../edgedata.add.xml' ... done (1ms).
 Loading route-files incrementally from '001/input_trips_001.rou.xml.gz'
@@ -61,10 +61,10 @@ Vehicles:
  Waiting: 0
  Teleports: 3 (Yield: 3)
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '002/iteration_002_input_trips_001.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '002/iteration_002_input_trips_001.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '002/iteration_002.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '002/iteration_002.sumocfg']
 Loading net-file from '002/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '002/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '002/input_trips_002.rou.xml.gz'
@@ -94,10 +94,10 @@ Vehicles:
  Waiting: 0
  Teleports: 6 (Yield: 6)
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '003/iteration_003_input_trips_002.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '003/iteration_003_input_trips_002.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '003/iteration_003.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '003/iteration_003.sumocfg']
 Loading net-file from '003/../input_net.net.xml' ... done (8ms).
 Loading additional-files from '003/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '003/input_trips_003.rou.xml.gz'
@@ -125,10 +125,10 @@ Vehicles:
  Waiting: 0
  Teleports: 5 (Yield: 5)
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '004/iteration_004_input_trips_003.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '004/iteration_004_input_trips_003.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '004/iteration_004.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '004/iteration_004.sumocfg']
 Loading net-file from '004/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '004/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '004/input_trips_004.rou.xml.gz'

@@ -1,11 +1,11 @@
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '000/iteration_000_input_routes.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '000/iteration_000_input_routes.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '000/iteration_000_input_routes2.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '000/iteration_000_input_routes2.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '000/iteration_000.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '000/iteration_000.sumocfg']
 Loading net-file from '000/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '000/../edgedata.add.xml' ... done (1ms).
 Loading route-files incrementally from '000/input_routes_000.rou.xml'
@@ -31,13 +31,13 @@ Statistics (avg of 1000):
 DijkstraRouter answered 399 queries and explored 6.58 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '001/iteration_001_input_routes_000.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '001/iteration_001_input_routes_000.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '001/iteration_001_input_routes2_000.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '001/iteration_001_input_routes2_000.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '001/iteration_001.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '001/iteration_001.sumocfg']
 Loading net-file from '001/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '001/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '001/input_routes_001.rou.xml'
@@ -63,13 +63,13 @@ Statistics (avg of 1000):
 DijkstraRouter answered 532 queries and explored 6.08 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '002/iteration_002_input_routes_001.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '002/iteration_002_input_routes_001.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '002/iteration_002_input_routes2_001.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '002/iteration_002_input_routes2_001.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '002/iteration_002.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '002/iteration_002.sumocfg']
 Loading net-file from '002/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '002/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '002/input_routes_002.rou.xml'
@@ -95,13 +95,13 @@ Statistics (avg of 1000):
 DijkstraRouter answered 720 queries and explored 7.48 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '003/iteration_003_input_routes_002.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '003/iteration_003_input_routes_002.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '003/iteration_003_input_routes2_002.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '003/iteration_003_input_routes2_002.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '003/iteration_003.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '003/iteration_003.sumocfg']
 Loading net-file from '003/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '003/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '003/input_routes_003.rou.xml'
@@ -127,15 +127,15 @@ Statistics (avg of 1000):
 DijkstraRouter answered 600 queries and explored 6.42 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '004/iteration_004_input_routes_003.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '004/iteration_004_input_routes_003.duarcfg']
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/duarouter', '-c', '004/iteration_004_input_routes2_003.duarcfg']
+['/scr1/sumo/bin/duarouter', '-c', '004/iteration_004_input_routes2_003.duarcfg']
 Warning: No interval matches passed time=716.40 in edge 'c'.
  Using edge's length / max speed.
 Success.
 -------------------------------------------------------------------------------
-['/home/mark/sumo-goal-20261224/wt/p1/bin/sumo', '-c', '004/iteration_004.sumocfg']
+['/scr1/sumo/bin/sumo', '-c', '004/iteration_004.sumocfg']
 Loading net-file from '004/../input_net.net.xml' ... done (1ms).
 Loading additional-files from '004/../edgedata.add.xml' ... done (0ms).
 Loading route-files incrementally from '004/input_routes_004.rou.xml'
