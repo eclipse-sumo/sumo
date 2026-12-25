@@ -15,10 +15,14 @@
 # @author  Josh
 # @date    2026-11-26
 
+import os
 import subprocess
+import sys
 from xml.etree import ElementTree as ET
 
-import sumolib
+if 'SUMO_HOME' in os.environ:
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+import sumolib  # noqa
 
 
 netconvert = sumolib.checkBinary("netconvert")
