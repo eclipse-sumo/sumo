@@ -711,6 +711,9 @@ MSFrame::fillOptions() {
     oc.doRegister("persontrip.walkfactor", new Option_Float(double(0.75)));
     oc.addDescription("persontrip.walkfactor", "Persons", TL("Use FLOAT as a factor on pedestrian maximum speed during intermodal routing"));
 
+    oc.doRegister("persontrip.rideReserve", new Option_String("0", "TIME"));
+    oc.addDescription("persontrip.rideReserve", "Persons", TL("Buffer time before boarding a ride at a stop during intermodal routing"));
+
     oc.doRegister("persontrip.walk-opposite-factor", new Option_Float(1.0));
     oc.addDescription("persontrip.walk-opposite-factor", "Persons", TL("Use FLOAT as a factor on walking speed against vehicle traffic direction"));
 
@@ -999,6 +1002,10 @@ MSFrame::checkOptions() {
         if (oc.isDefault("pedestrian.model")) {
             oc.setDefault("pedestrian.model", "nonInteracting");
         }
+    }
+    if (string2time(oc.getString("persontrip.rideReserve")) < 0) {
+        WRITE_ERROR(TL("The value of option persontrip.rideReserve must not be negative."));
+        ok = false;
     }
     if (string2time(oc.getString("device.fcd.begin")) < 0) {
         oc.setDefault("device.fcd.begin", oc.getString("begin"));

@@ -736,11 +736,12 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
             }
             const MSStage* cur = p->getCurrentStage();
             double walkfactor = OptionsCont::getOptions().getFloat("persontrip.walkfactor");
+            const double rideReserve = STEPS2TIME(string2time(OptionsCont::getOptions().getString("persontrip.rideReserve")));
             std::string group = stage.intended; //OptionsCont::getOptions().getString("persontrip.default.group");
             const SUMOTime duration = -1;
             const double speed = -1;
             return new MSStageTrip(cur->getDestination(), cur->getDestinationStop(), to, bs,
-                                   duration, modeSet, stage.vType, speed, walkfactor, group,
+                                   duration, modeSet, stage.vType, speed, walkfactor, rideReserve, group,
                                    MSPModel::UNSPECIFIED_POS_LAT, hasArrivalPos, arrivalPos);
         }
         default:

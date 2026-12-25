@@ -408,7 +408,16 @@ MSTransportable::reroute(SUMOTime t, const std::string& /* info */, MSTransporta
     }
     std::vector<MSStage*> stages;
     MSStageWaiting start(getEdge(), getCurrentStage()->getOriginStop(), -1, t, getEdgePos(), "start", true);
-    if (trip->reroute(t, router, this, &start, getEdge(), getRerouteDestination(), stages) == "") {
+    SUMOTime waited = 0;
+    if (getCurrentStage()->isWaiting4Vehicle()) {
+        // the person waits since the last stage before the rides that were replaced by earlier reroutings
+        MSTransportablePlan::const_iterator last = myStep - 1;
+        while ((*last)->getStageType() == MSStageType::DRIVING && (*last)->getDeparted() < 0) {
+            last--;
+        }
+        waited = t - (*last)->getArrived();
+    }
+    if (trip->reroute(t, router, this, &start, getEdge(), getRerouteDestination(), stages, waited) == "") {
         // check whether the new plan actually differs
         while (tripEndOffset >= 0 && !stages.empty() && stages.back()->equals(*getNextStage(tripEndOffset))) {
             delete stages.back();
@@ -568,7 +577,7 @@ MSTransportable::rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* repl
             std::cout << " replace subsequent walk with a trip\n";
 #endif
             MSStageTrip* newStage = new MSStageTrip(stage->getDestination(), nullptr, nextStage->getDestination(),
-                                                    nextStage->getDestinationStop(), -1, 0, "", -1, 1, getID(), 0, true, nextStage->getArrivalPos());
+                                                    nextStage->getDestinationStop(), -1, 0, "", -1, 1, 0, getID(), 0, true, nextStage->getArrivalPos());
             removeStage(1);
             appendStage(newStage, 1);
         } else if (nextStage->getStageType() == MSStageType::WAITING) {
@@ -577,7 +586,7 @@ MSTransportable::rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* repl
             std::cout << "   arrivalPos=" << nextStage->getArrivalPos() << "\n";
 #endif
             MSStageTrip* newStage = new MSStageTrip(stage->getDestination(), nullptr, nextStage->getDestination(),
-                                                    nextStage->getDestinationStop(), -1, 0, "", -1, 1, getID(), 0, true, nextStage->getArrivalPos());
+                                                    nextStage->getDestinationStop(), -1, 0, "", -1, 1, 0, getID(), 0, true, nextStage->getArrivalPos());
             appendStage(newStage, 1);
         }
         // if the plan contains another ride with the same vehicle from the same
@@ -601,7 +610,7 @@ MSTransportable::rerouteParkingArea(MSStoppingPlace* orig, MSStoppingPlace* repl
                         std::cout << " replace later walk before ride (" << (it - myPlan->begin()) << ")\n";
 #endif
                         MSStageTrip* newStage = new MSStageTrip(prevStage->getFromEdge(), nullptr, stage->getDestination(),
-                                                                replacement, -1, 0, "", -1, 1, getID(), 0, true, stage->getArrivalPos());
+                                                                replacement, -1, 0, "", -1, 1, 0, getID(), 0, true, stage->getArrivalPos());
                         int prevStageRelIndex = (int)(it - 1 - myStep);
                         removeStage(prevStageRelIndex);
                         appendStage(newStage, prevStageRelIndex);

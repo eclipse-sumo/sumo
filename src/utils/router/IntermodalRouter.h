@@ -117,10 +117,10 @@ public:
                  const double arrivalPos, const std::string& stopID,
                  const double speed, const V* const vehicle,
                  const SUMOVTypeParameter& pars,
-                 const SVCPermissions modeSet, const SUMOTime msTime,
-                 std::vector<TripItem>& into, const double externalFactor = 0.) {
+                 const SVCPermissions modeSet, const SUMOTime msTime, const double rideReserve,
+                 std::vector<TripItem>& into, const double externalFactor = 0., const double waited = 0.) {
         createNet();
-        _IntermodalTrip trip(from, to, departPos, arrivalPos, speed, msTime, nullptr, pars, vehicle, modeSet, myExternalEffort, externalFactor);
+        _IntermodalTrip trip(from, to, departPos, arrivalPos, speed, msTime, nullptr, pars, vehicle, modeSet, myExternalEffort, externalFactor, rideReserve, waited);
         std::vector<const _IntermodalEdge*> intoEdges;
         //std::cout << "compute from=" << from->getID() << " to=" << to->getID() << " dPos=" << departPos << " aPos=" << arrivalPos << " stopID=" << stopID << " speed=" << speed << " veh=" << Named::getIDSecure(vehicle) << " modeSet=" << modeSet << " t=" << msTime << " iFrom=" << myIntermodalNet->getDepartEdge(from, trip.departPos)->getID() << " iTo=" << (stopID != "" ? myIntermodalNet->getStopEdge(stopID) : myIntermodalNet->getArrivalEdge(to, trip.arrivalPos))->getID() << "\n";
         const _IntermodalEdge* iFrom = originStopID != "" ? myIntermodalNet->getStopEdge(originStopID) : myIntermodalNet->getDepartEdge(from, trip.departPos);
@@ -133,6 +133,10 @@ public:
             double time = STEPS2TIME(msTime);
             double effort = 0.;
             double length = 0.;
+            // values at the end of the last edge which was added to a trip item
+            double prevTime = time;
+            double prevEffort = effort;
+            double prevLength = length;
             const _IntermodalEdge* prev = nullptr;
             for (const _IntermodalEdge* iEdge : intoEdges) {
                 bool addedEdge = false;
@@ -176,13 +180,14 @@ public:
                         }
                     }
                 }
-                const double prevTime = time;
-                const double prevEffort = effort;
-                const double prevLength = length;
                 myInternalRouter->updateViaCost(prev, iEdge, &trip, time, effort, length);
                 // correct intermodal length:
                 length += iEdge->getPartialLength(&trip) - iEdge->getLength();
                 prev = iEdge;
+                if (iEdge->isBoarding()) {
+                    // the ride reserve counts towards the following ride
+                    continue;
+                }
                 if (!into.empty()) {
                     into.back().traveltime += time - prevTime;
                     into.back().cost += effort - prevEffort;
@@ -194,6 +199,9 @@ public:
                         into.back().exitTimes.push_back(time);
                     }
                 }
+                prevTime = time;
+                prevEffort = effort;
+                prevLength = length;
             }
         } else {
             const std::string oType = originStopID != "" ? "stop" : "edge";
@@ -306,7 +314,8 @@ private:
 
     inline void createNet() {
         if (myIntermodalNet == nullptr) {
-            myIntermodalNet = new Network(E::getAllEdges(), false, myCarWalkTransfer);
+            // the fare calculation counts the stops passed, so rides must not bypass the stop edges there
+            myIntermodalNet = new Network(E::getAllEdges(), false, myCarWalkTransfer, myExternalEffort == nullptr);
             myIntermodalNet->addCarEdges(E::getAllEdges(), myTaxiWait);
             myCallback(*this);
         }
