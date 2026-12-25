@@ -1032,7 +1032,7 @@ MSE2Collector::integrateMoveNotification(VehicleInfo* vi, const MoveNotification
 // Accumulate detector values
     myVehicleSamples += mni->timeOnDetector;
     myTotalTimeLoss += mni->timeLoss;
-    mySpeedSum += mni->speed * mni->timeOnDetector;
+    mySpeedSum += mni->travelledDistance;
     myCurrentVehicleSamples += mni->timeOnDetector;
     myCurrentMeanSpeed += mni->speed * mni->timeOnDetector;
     myCurrentMeanLength += mni->lengthOnDetector;
@@ -1067,7 +1067,11 @@ MSE2Collector::makeMoveNotification(const SUMOTrafficObject& veh, double oldPos,
     // Note that at this point, vehInfo.currentLane points to the lane at the beginning of the last timestep,
     // and vehInfo.enteredLanes is a list of lanes entered in the last timestep
     double timeLoss;
-    calculateTimeLossAndTimeOnDetector(veh, oldPos, newPos, vehInfo, timeOnDetector, timeLoss);
+    double travelledDistance;
+    calculateTimeLossAndTimeOnDetector(veh, oldPos, newPos, vehInfo, timeOnDetector, timeLoss, travelledDistance);
+    if (MSGlobals::gSemiImplicitEulerUpdate) {
+        travelledDistance = newSpeed * timeOnDetector;
+    }
 
     // The length of the part of the vehicle on the detector at the end of the last time step
     // may be shorter than vehicle's length if its back reaches out
@@ -1095,7 +1099,7 @@ MSE2Collector::makeMoveNotification(const SUMOTrafficObject& veh, double oldPos,
     /* Store new infos */
     return new MoveNotificationInfo(veh.getID(), oldPos, newPos, newSpeed, veh.getAcceleration(),
                                     myDetectorLength - (vehInfo.entryOffset + newPos),
-                                    timeOnDetector, lengthOnDetector, timeLoss,
+                                    timeOnDetector, lengthOnDetector, timeLoss, travelledDistance,
                                     STEPS2TIME(veh.getWaitingTime()), stillOnDetector);
 }
 
@@ -1265,7 +1269,7 @@ MSE2Collector::processJams(std::vector<JamInfo*>& jams, JamInfo* currentJam) {
 }
 
 void
-MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, double oldPos, double newPos, const VehicleInfo& vi, double& timeOnDetector, double& timeLoss) const {
+MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, double oldPos, double newPos, const VehicleInfo& vi, double& timeOnDetector, double& timeLoss, double& travelledDistance) const {
     assert(veh.getID() == vi.id);
     assert(newPos + vi.entryOffset >= 0);
 
@@ -1273,6 +1277,7 @@ MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, 
         // vehicle is stopped
         timeLoss = TS;
         timeOnDetector = TS;
+        travelledDistance = 0.;
         return;
     }
 
@@ -1285,8 +1290,6 @@ MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, 
         // Vehicle entered the detector in the last step, either traversing the detector start or somewhere in the middle.
         entryTime = MSCFModel::passingTime(oldPos, entryPos, newPos, veh.getPreviousSpeed(), veh.getSpeed());
     }
-    // speed at detector entry
-    double entrySpeed = MSCFModel::speedAfterTime(entryTime, veh.getPreviousSpeed(), newPos - oldPos);
     // Calculate time spent on detector until reaching newPos or a detector exit
     double exitPos = MIN2(newPos, -vi.exitOffset + vi.length);
     assert(entryPos < exitPos);
@@ -1299,17 +1302,15 @@ MSE2Collector::calculateTimeLossAndTimeOnDetector(const SUMOTrafficObject& veh, 
         exitTime = MSCFModel::passingTime(oldPos, exitPos, newPos, veh.getPreviousSpeed(), veh.getSpeed());
     }
 
-    // Vehicle's Speed when leaving the detector
-    double exitSpeed = MSCFModel::speedAfterTime(exitTime, veh.getPreviousSpeed(), newPos - oldPos);
-
     // Maximal speed on vehicle's current lane (== lane before last time step)
     // Note: this disregards the possibility of different maximal speeds on different traversed lanes.
     //       (we accept this as discretization error)
     double vmax = MAX2(veh.getLane()->getVehicleMaxSpeed(&veh), NUMERICAL_EPS);
 
-    // Time loss suffered on the detector
+    // A ballistic sample can include time at rest after the vehicle has stopped.
     timeOnDetector = exitTime - entryTime;
-    timeLoss = MAX2(0., timeOnDetector * (vmax - (entrySpeed + exitSpeed) / 2) / vmax);
+    travelledDistance = timeOnDetector > 0. ? MAX2(0., exitPos - MAX2(oldPos, entryPos)) : 0.;
+    timeLoss = MAX2(0., timeOnDetector - travelledDistance / vmax);
 
 #ifdef DEBUG_E2_TIME_ON_DETECTOR
     if (DEBUG_COND) {
