@@ -154,6 +154,8 @@ Crossing after editing their shape
 
 The green polygon outline allows adding and moving geometry points by left-clicking anywhere on the outline and dragging. Shift-clicking a geometry point deletes it.
 
+A moved geometry point of a custom junction shape snaps to the closest edge corner if the distance is at most 0.75m. The edge corners are the outer corners of the incoming and outgoing edges of the junction at the ends of their lanes. Lane dividers are not snapping targets. Snapping to an edge corner takes precedence over snapping to the grid. The elevation of the point does not change. netedit computes the network when the editing of a junction shape starts, unless the network is already up to date.
+
 ## Additionals
 
 - *inner/lane position*: Additionals that are placed over an edge or lane haven two different mouse position. Inner position is the

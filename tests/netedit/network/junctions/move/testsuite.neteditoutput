@@ -1,3 +1,12 @@
 after_recomputing
 
 basic
+
+# Snap custom junction shape points to edge corners
+snap_custom_shape_to_corner
+
+# Edge corners take precedence over the active grid
+snap_custom_shape_to_corner_grid
+
+# Snap in a loaded network that was not computed before editing the shape
+snap_custom_shape_to_corner_loaded

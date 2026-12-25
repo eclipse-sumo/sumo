@@ -3643,7 +3643,7 @@ GNEViewNet::onCmdEditJunctionShape(FXObject*, FXSelector, void*) {
     GNEJunction* junction = getJunctionAtPopupPosition();
     if (junction) {
         // check if network has to be updated
-        if (junction->getNBNode()->getShape().size() == 0) {
+        if ((junction->getNBNode()->getShape().size() == 0) || !myNet->isNetRecomputed()) {
             // recompute the whole network
             myNet->computeAndUpdate(OptionsCont::getOptions(), false);
         }
