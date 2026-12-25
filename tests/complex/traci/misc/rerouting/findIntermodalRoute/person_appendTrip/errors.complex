@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "tests/complex/traci/misc/rerouting/findIntermodalRoute/person_appendTrip/runner.py", line 56, in <module>
+    traci.person.appendTrip("public", "B0B1", "public")
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/traci/domain.py", line 140, in __getattribute__
+    attribute = object.__getattribute__(self, name)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PersonDomain' object has no attribute 'appendTrip'
+sys:1: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=1, proto=0, laddr=('127.0.0.1', 33642), raddr=('127.0.0.1', 45189)>
+/usr/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 3881228 is still running
+Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
+Quitting (on error).
