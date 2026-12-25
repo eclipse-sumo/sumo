@@ -460,7 +460,7 @@ NBNodeShapeComputer::computeNodeShapeDefault(bool simpleContinuation) {
     }
 
 
-    if (!simpleContinuation && newAll.size() >= 3) {
+    if (!simpleContinuation && newAll.size() >= 3 && myNode.keepsCurvesInside()) {
         ensureCurvingLanesContained(newAll, same, geomsCCW, geomsCW, outerCCW, outerCW, distances, distances2, useEndpoints, advanceStopLine);
     }
 
@@ -1257,7 +1257,7 @@ NBNodeShapeComputer::ensureCurvingLanesContained(
         PositionVector curve = myNode.computeSmoothShape(
                                    begShape, endShape, 9, false,
                                    5. * cwOuter->getNumLanes(), 5. * ccwOuter->getNumLanes(),
-                                   nullptr, NBNode::AVOID_WIDE_LEFT_TURN);
+                                   nullptr, NBNode::AVOID_WIDE_LEFT_TURN | NBNode::HOBBY_CURVE);
         if (curve.size() < 2) {
             continue;
         }
