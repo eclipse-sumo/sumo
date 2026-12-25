@@ -1,0 +1,5 @@
+Warning: Vehicle 'collider' moved by TraCI from 104.95,10.00 to 104.95,77.00 (dist 67.00) with implied speed of 67.00 (exceeding maximum speed 55.56). time=1.00.
+Warning: Teleporting vehicle 'collider'; collision with vehicle 'victim', lane='SC_0', gap=-4.50, time=12.00, stage=move.
+Warning: Vehicle 'collider' ends teleporting on edge 'CN', time=12.00.
+Warning: Teleporting vehicle 'follower'; collision with vehicle 'leader', lane='SC_0', gap=-5.50, latGap=-1.80, time=2.00, stage=move.
+Warning: Vehicle 'follower' ends teleporting on edge 'CN', time=2.00.
