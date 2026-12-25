@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-02T08:53:57.807615+01:00 by Eclipse SUMO sumo v1_28_0+0997-0ba1abbdca9
+<!-- generated on 2026-12-25T01:09:58.050751+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -38,7 +38,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="meso" version="v1_28_0+0997-0ba1abbdca9" count="246" time="121.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="meso" version="v1.29.0-0000000000" count="246" time="121.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <rngState default="0" routeHandler="236" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
@@ -196,7 +196,7 @@
     <vehicle id="v_1.91" depart="200.200" route="r" distance="0.000000000 0" speedFactor="0.833600000" state="2048 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808"/>
     <vehicle id="v_1.92" depart="202.400" route="r" distance="0.000000000 0" speedFactor="0.921400000" state="2048 9223372036854774807 0 -1000 -1 0 -9223372036854775808 -9223372036854775808 9223372036854774807 0 0 0 -1 -9223372036854775808"/>
     <segment id="A0B0:0">
-        <vehicles time="119719" blockTime="119772" value="v_1.50 v_1.49 v_1.48 v_1.47" state="132500 127946 124957 123310 121384 119575"/>
+        <vehicles time="119719" blockTime="119772" value="v_1.50 v_1.49 v_1.48 v_1.47" state="132500 117990 0 127946 113436 0 124957 110447 0 123310 108800 0 121384 106874 0 119575 105065 0"/>
     </segment>
     <segment id="B0C0:0">
         <vehicles time="103806" blockTime="119718" value="v_1.46 v_1.45 v_1.44 v_1.43 v_1.42 v_1.41 v_1.40 v_1.39 v_1.38"/>
@@ -205,18 +205,18 @@
         <vehicles time="90471" blockTime="103805" value="v_1.37 v_1.36 v_1.35 v_1.34 v_1.33 v_1.32 v_1.31 v_1.30 v_1.29 v_1.28 v_1.27 v_1.26"/>
     </segment>
     <segment id="C0D0:0">
-        <vehicles time="121090" blockTime="120172" value="" state="120172 j120172"/>
+        <vehicles time="121090" blockTime="120172" value="" state="120172 118772 1 j120172"/>
     </segment>
     <segment id="D0E0:0">
-        <vehicles time="121564" blockTime="120489" value="v_1.25 v_1.24 v_1.23 v_1.22 v_1.21 v_1.20 v_1.19 v_1.18 v_1.17" state="137881 136137 134425 132151 j137881"/>
+        <vehicles time="121564" blockTime="120489" value="v_1.25 v_1.24 v_1.23 v_1.22 v_1.21 v_1.20 v_1.19 v_1.18 v_1.17" state="137881 119861 1 136137 118117 1 134425 116405 1 132151 114131 1 j137881"/>
     </segment>
     <segment id="E0F0:0">
-        <vehicles time="120951" blockTime="121563" value="v_1.16 v_1.15 v_1.14 v_1.13 v_1.12 v_1.11" state="133805 132180 130420 128715 126976 125330 123551 121897 120269"/>
+        <vehicles time="120951" blockTime="121563" value="v_1.16 v_1.15 v_1.14 v_1.13 v_1.12 v_1.11" state="133805 119295 0 132180 117670 0 130420 115910 0 128715 114205 0 126976 112466 0 125330 110820 0 123551 109041 0 121897 107387 0 120269 105759 0"/>
     </segment>
     <segment id="F0right0:0">
-        <vehicles time="119484" blockTime="120950" value="v_1.10 v_1.9 v_1.8 v_1.7 v_1.6" state="133994 132215 129570 127942 126278 124573 122053"/>
+        <vehicles time="119484" blockTime="120950" value="v_1.10 v_1.9 v_1.8 v_1.7 v_1.6" state="133994 119484 0 132215 117705 0 129570 115060 0 127942 113432 0 126278 111768 0 124573 110063 0 122053 107543 0"/>
     </segment>
     <segment id="left0A0:0">
-        <vehicles time="119773" blockTime="-9223372036854775808" value="v_1.54 v_1.53 v_1.52 v_1.51" state="132692 130931 128976 126720 124505 120728"/>
+        <vehicles time="119773" blockTime="-9223372036854775808" value="v_1.54 v_1.53 v_1.52 v_1.51" state="132692 118182 0 130931 116421 0 128976 114466 0 126720 112210 0 124505 109995 0 120728 106218 0"/>
     </segment>
 </snapshot>
