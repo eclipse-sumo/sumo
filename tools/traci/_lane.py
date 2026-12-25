@@ -283,9 +283,9 @@ class LaneDomain(Domain):
         If allFoes is True, all conflicting connections are regarded, also those without right of way.
         Both flags are ignored if toLaneID is empty.
         """
-        if internal or allFoes:
-            return self._getUniversal(tc.VAR_FOES, laneID, "tsbb", 3, toLaneID, internal, allFoes)
-        return self._getUniversal(tc.VAR_FOES, laneID, "s", toLaneID)
+        if not internal and not allFoes:
+            return self._getUniversal(tc.VAR_FOES, laneID, "s", toLaneID)
+        return self._getUniversal(tc.VAR_FOES, laneID, "tsbb", 3, toLaneID, internal, allFoes)
 
     def getInternalFoes(self, laneID):
         """getFoes(string) -> tuple(string)
