@@ -91,6 +91,14 @@ The Delete mode is used to remove an element of your network. The following is p
 - Delete crossings
 - Delete additionals
 
+The combo box "Click on selected element" in the delete frame defines what a left click on a selected element removes:
+
+- "Ignore selection": only the clicked element. It is handled like an unselected element, so the options under "Protect Elements" apply.
+- "Delete by type": all selected elements of the same netedit element type as the clicked element (for example all selected junctions). Types with separate names in netedit count separately, such as `poi` and `poiLane`, or `vehicle` and `vehicleWithRoute`. A vehicle or flow whose embedded route is removed this way is removed too, and so is a person or container whose last plans are removed.
+- "Delete all" (default): all selected elements of the current supermode.
+
+A click on an unselected element and the `Del` key don't depend on this setting.
+
 The delete frame own a list of elements that is filled automatically with the childs of the current element under the cursor. This list of child elements can be marked using Control + left-Click, and every child can be centered, inspected or removed individually with a right click over an element.
 
 ![](../images/GNEDeleteFrame1.png)

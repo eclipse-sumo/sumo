@@ -1,0 +1,7 @@
+<data>
+    <interval id="interval" begin="0.00" end="3600.00">
+        <edge id="Edge0" speed="1.00"/>
+        <edge id="Edge2" speed="2.00"/>
+        <edgeRelation from="Edge4" to="Edge5" count="1"/>
+    </interval>
+</data>
