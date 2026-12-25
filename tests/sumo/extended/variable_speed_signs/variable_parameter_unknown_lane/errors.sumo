@@ -1,5 +1,2 @@
-Error: no declaration found for element 'variableParameter'
- In file 'input_additional.add.xml'
- At line/column 3/62.
-
+Error: The lane 'unknown_0' to use within variableParameter 'vp' is not known.
 Quitting (on error).
