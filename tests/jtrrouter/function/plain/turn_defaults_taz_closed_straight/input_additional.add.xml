@@ -1,0 +1,7 @@
+<additional>
+
+    <taz id="dest">
+        <tazSink id="AB" weight="1"/>
+    </taz>
+
+</additional>

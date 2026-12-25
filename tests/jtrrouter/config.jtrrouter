@@ -5,6 +5,7 @@ copy_test_path:input_flows.flows.xml
 copy_test_path:input_turns.turns.xml
 copy_test_path:input_turns_1.turns.xml
 copy_test_path:input_turns_2.turns.xml
+copy_test_path:input_additional.add.xml
 
 [collate_file]
 routes:routes.rou.xml

@@ -23,11 +23,41 @@
 #include <config.h>
 
 #include <algorithm>
+#include <array>
 #include <cassert>
+#include <numeric>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/RandHelper.h>
+#include <utils/common/SUMOXMLDefinitions.h>
+#include <utils/common/StdDefs.h>
+#include <utils/common/ToString.h>
 #include "ROJTREdge.h"
 #include <utils/distribution/RandomDistributor.h>
+
+
+// ===========================================================================
+// static helpers
+// ===========================================================================
+namespace {
+// the turn defaults are given in the order right, straight, left, turnaround
+const int TURNAROUND = 3;
+// successors without a link direction (TAZ connectors)
+const int NO_DIRECTION = -1;
+
+int
+getTurnIndex(const std::string& dir) {
+    if (dir == toString(LinkDirection::RIGHT) || dir == toString(LinkDirection::PARTRIGHT)) {
+        return 0;
+    } else if (dir == toString(LinkDirection::STRAIGHT)) {
+        return 1;
+    } else if (dir == toString(LinkDirection::LEFT) || dir == toString(LinkDirection::PARTLEFT)) {
+        return 2;
+    } else if (dir == toString(LinkDirection::TURN) || dir == toString(LinkDirection::TURN_LEFTHAND)) {
+        return TURNAROUND;
+    }
+    return NO_DIRECTION;
+}
+}
 
 
 // ===========================================================================
@@ -49,6 +79,7 @@ ROJTREdge::~ROJTREdge() {
 void
 ROJTREdge::addSuccessor(ROEdge* s, ROEdge* via, std::string dir) {
     ROEdge::addSuccessor(s, via, dir);
+    myTurnIndices.emplace(s, getTurnIndex(dir));
     ROJTREdge* js = static_cast<ROJTREdge*>(s);
     if (myFollowingDefs.find(js) == myFollowingDefs.end()) {
         myFollowingDefs[js] = new ValueTimeLine<double>();
@@ -86,12 +117,11 @@ ROJTREdge::chooseNext(const ROVehicle* const veh, double time, const std::set<co
         }
     }
     // if no loaded definitions are valid for this time, try to use the defaults
-    if (dist.getOverallProb() == 0) {
-        for (int i = 0; i < (int)myParsedTurnings.size(); ++i) {
+    if (dist.getOverallProb() == 0 && !myTurnDefaults.empty()) {
+        const std::vector<double> probs = getDefaultProbs(veh);
+        for (int i = 0; i < (int)probs.size(); ++i) {
             if (avoid.count(myFollowingEdges[i]) == 0) {
-                if (veh == nullptr || !myFollowingEdges[i]->prohibits(veh)) {
-                    dist.add(static_cast<ROJTREdge*>(myFollowingEdges[i]), myParsedTurnings[i]);
-                }
+                dist.add(static_cast<ROJTREdge*>(myFollowingEdges[i]), probs[i]);
             }
         }
     }
@@ -106,22 +136,68 @@ ROJTREdge::chooseNext(const ROVehicle* const veh, double time, const std::set<co
 
 void
 ROJTREdge::setTurnDefaults(const std::vector<double>& defs) {
-    // I hope, we'll find a less ridiculous solution for this
-    std::vector<double> tmp(defs.size()*myFollowingEdges.size(), 0);
-    // store in less common multiple
-    for (int i = 0; i < (int)defs.size(); ++i) {
-        for (int j = 0; j < (int)myFollowingEdges.size(); ++j) {
-            tmp[i * myFollowingEdges.size() + j] = defs[i] / 100. / (double)myFollowingEdges.size();
+    myTurnDefaults = defs;
+}
+
+
+std::vector<double>
+ROJTREdge::getDefaultProbs(const ROVehicle* const veh) const {
+    const int numFollowers = (int)myFollowingEdges.size();
+    const int numDefs = (int)myTurnDefaults.size();
+    std::vector<double> probs(numFollowers, 0.);
+    std::vector<int> dirs(numFollowers, NO_DIRECTION);
+    std::array<int, TURNAROUND + 1> numWithDir{};
+    std::vector<int> connectors;
+    double connectorSum = 0;
+    for (int i = 0; i < numFollowers; ++i) {
+        if (veh != nullptr && myFollowingEdges[i]->prohibits(veh)) {
+            continue;
+        }
+        dirs[i] = myTurnIndices.at(myFollowingEdges[i]);
+        if (dirs[i] == NO_DIRECTION) {
+            // TAZ connectors get their part of the values when these are spread evenly over all followers
+            for (int k = i * numDefs; k < (i + 1) * numDefs; ++k) {
+                probs[i] += myTurnDefaults[k / numFollowers] / numFollowers;
+            }
+            connectorSum += probs[i];
+            connectors.push_back(i);
+        } else {
+            numWithDir[dirs[i]]++;
         }
     }
-    // parse from less common multiple
-    for (int i = 0; i < (int)myFollowingEdges.size(); ++i) {
-        double value = 0;
-        for (int j = 0; j < (int)defs.size(); ++j) {
-            value += tmp[i * defs.size() + j];
+    // the allowed links share what the connectors leave
+    std::array<double, TURNAROUND + 1> dirProbs{};
+    double linkSum = 0;
+    for (int dir = 0; dir < numDefs; ++dir) {
+        if (numWithDir[dir] > 0) {
+            dirProbs[dir] = myTurnDefaults[dir];
+            linkSum += dirProbs[dir];
         }
-        myParsedTurnings.push_back((double) value);
     }
+    if (linkSum == 0) {
+        // no allowed direction has a positive value, turn around only if there is no other link
+        for (int dir = 0; dir <= TURNAROUND; ++dir) {
+            if (dir != TURNAROUND || linkSum == 0) {
+                dirProbs[dir] = numWithDir[dir];
+                linkSum += dirProbs[dir];
+            }
+        }
+    }
+    if (linkSum > 0) {
+        const double total = std::accumulate(myTurnDefaults.begin(), myTurnDefaults.end(), 0.);
+        const double factor = connectorSum > 0 ? MAX2(0., total - connectorSum) / linkSum : 1.;
+        for (int i = 0; i < numFollowers; ++i) {
+            if (dirs[i] != NO_DIRECTION) {
+                // links with the same direction split its value
+                probs[i] = dirProbs[dirs[i]] / numWithDir[dirs[i]] * factor;
+            }
+        }
+    } else if (connectorSum == 0) {
+        for (const int i : connectors) {
+            probs[i] = 1;
+        }
+    }
+    return probs;
 }
 
 

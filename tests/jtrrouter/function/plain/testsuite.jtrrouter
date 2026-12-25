@@ -27,3 +27,33 @@ flow0
 
 # write named routes
 named-routes
+
+# three values are mapped to the right, straight and left directions of the network (#7924)
+turn_defaults_three_values
+
+# all values of the existing directions are zero
+turn_defaults_no_straight
+
+# several successors share a turn direction
+turn_defaults_shared_directions
+
+# TAZ connectors have no turn direction
+turn_defaults_taz
+
+# the only road ahead is closed to the vehicle class
+turn_defaults_closed_road
+
+# TAZ connector at a junction where all turn values are zero
+turn_defaults_taz_no_straight
+
+# the only direction with a positive value is closed to the vehicle class
+turn_defaults_closed_straight
+
+# TAZ connector at a dead end where the only road is a turnaround
+turn_defaults_taz_dead_end
+
+# TAZ connector and the only direction with a positive value is closed to the vehicle class
+turn_defaults_taz_closed_straight
+
+# two successors share a direction and one of them is closed to the vehicle class
+turn_defaults_closed_shared
