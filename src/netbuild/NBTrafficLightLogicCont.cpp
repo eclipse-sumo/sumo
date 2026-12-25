@@ -136,6 +136,11 @@ NBTrafficLightLogicCont::removeProgram(const std::string id, const std::string p
             }
             myComputed[id].erase(programID);
         }
+        if (myDefinitions[id].empty()) {
+            // release the id. The entry in myComputed stays: insert() (netedit undo) only
+            // restores myDefinitions, and exist() shall then report the id as used again
+            myDefinitions.erase(id);
+        }
         return true;
     } else {
         return false;
