@@ -30,13 +30,14 @@ def getPositions():
         edge = "3si"
         length = traci.lane.getLength(edge + "_0")
         randomIDs = [f"random{index}" for index in range(4)]
-        departures = [(personID, "random") for personID in randomIDs] + [("negative", -2), ("number", "12.5")]
+        departures = [(personID, "random") for personID in randomIDs] + [("negative", -2), ("number", "12.5"), ("float", 12.5)]
         for personID, position in departures:
-            traci.person.add(personID, edge, position)
+            traci.person.add(personID=personID, edgeID=edge, pos=position)
             traci.person.appendWaitingStage(personID, 10)
         traci.simulationStep()
         assert math.isclose(traci.person.getLanePosition("negative"), length - 2)
         assert math.isclose(traci.person.getLanePosition("number"), 12.5)
+        assert traci.person.getLanePosition("float") == 12.5
         positions = [traci.person.getLanePosition(personID) for personID in randomIDs]
         assert all(0 <= pos < length for pos in positions)
         assert len(set(positions)) == len(positions)
