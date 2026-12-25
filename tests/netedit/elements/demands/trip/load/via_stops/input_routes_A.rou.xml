@@ -1,0 +1,19 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- via does not contain the edge of the stop: warning -->
+    <trip id="trip_stoppingPlace" from="Edge0" to="Edge2" via="Edge1" depart="0.00">
+        <stop busStop="busStopA" duration="10.00"/>
+    </trip>
+    <!-- via does not contain the edge of the waypoint: warning -->
+    <trip id="trip_waypoint" from="Edge0" to="Edge2" via="Edge2" depart="0.00">
+        <stop lane="Edge1_1" speed="5.00"/>
+    </trip>
+    <!-- via contains the edges of all stops: no warning -->
+    <trip id="trip_covered" from="Edge0" to="Edge2" via="Edge1 Edge2" depart="0.00">
+        <stop lane="Edge1_1" duration="10.00"/>
+        <stop busStop="busStopA" duration="10.00"/>
+    </trip>
+    <!-- no via: no warning -->
+    <trip id="trip_noVia" from="Edge0" to="Edge2" depart="0.00">
+        <stop lane="Edge1_1" duration="10.00"/>
+    </trip>
+</routes>
