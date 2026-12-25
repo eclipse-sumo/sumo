@@ -182,6 +182,12 @@ GNEEdge::getNetworkElementProblem() const {
 
 void
 GNEEdge::updateGeometry() {
+    updateGeometries({this});
+}
+
+
+void
+GNEEdge::updateNetworkGeometry() {
     // first check if myUpdateGeometry flag is enabled
     if (myUpdateGeometry) {
         // Update geometry of lanes
@@ -196,33 +202,61 @@ GNEEdge::updateGeometry() {
         for (const auto& childAdditional : getChildAdditionals()) {
             childAdditional->updateGeometry();
         }
-        // Update geometry of additionals demand elements vinculated to this edge
-        for (const auto& childDemandElement : getChildDemandElements()) {
-            childDemandElement->updateGeometry();
-        }
-        // Update geometry of additionals generic datas vinculated to this edge
-        for (const auto& childGenericData : getChildGenericDatas()) {
-            childGenericData->updateGeometry();
-        }
         // compute geometry of path elements elements vinculated with this edge (depending of showDemandElements)
         if (myNet->getViewNet() && myNet->getViewNet()->getNetworkViewOptions().showDemandElements()) {
             for (const auto& childAdditional : getChildAdditionals()) {
                 childAdditional->computePathElement();
             }
-            for (const auto& childDemandElement : getChildDemandElements()) {
-                childDemandElement->computePathElement();
+        }
+    }
+}
+
+
+void
+GNEEdge::updateGeometries(const std::vector<GNEEdge*>& edges) {
+    // demand elements and generic datas can be children of several edges, but must be updated only once
+    std::vector<GNEDemandElement*> demandElements;
+    std::vector<GNEGenericData*> genericDatas;
+    std::set<const GNEAttributeCarrier*> collected;
+    for (const auto& edge : edges) {
+        edge->updateNetworkGeometry();
+        if (edge->myUpdateGeometry) {
+            for (const auto& demandElement : edge->getChildDemandElements()) {
+                if (collected.insert(demandElement).second) {
+                    demandElements.push_back(demandElement);
+                }
             }
-            for (const auto& childGenericData : getChildGenericDatas()) {
-                childGenericData->computePathElement();
+            for (const auto& genericData : edge->getChildGenericDatas()) {
+                if (collected.insert(genericData).second) {
+                    genericDatas.push_back(genericData);
+                }
             }
         }
     }
-    // update vehicle geometry
-    updateVehicleSpreadGeometries();
-    // update stack labels
-    updateVehicleStackLabels();
-    updatePersonStackLabels();
-    updateContainerStackLabels();
+    // Update geometry of additionals demand elements vinculated to the edges
+    for (const auto& demandElement : demandElements) {
+        demandElement->updateGeometry();
+    }
+    // Update geometry of additionals generic datas vinculated to the edges (this computes their paths)
+    for (const auto& genericData : genericDatas) {
+        genericData->updateGeometry();
+    }
+    // compute paths of demand elements (depending of showDemandElements)
+    for (const auto& demandElement : demandElements) {
+        const auto viewNet = demandElement->getNet()->getViewNet();
+        // routes compute their path already in updateGeometry()
+        if (viewNet && viewNet->getNetworkViewOptions().showDemandElements() && !demandElement->getTagProperty()->isRoute()) {
+            demandElement->computePathElement();
+        }
+    }
+    for (const auto& edge : edges) {
+        // update vehicle geometry
+        edge->updateVehicleSpreadGeometries();
+        // update stack labels
+        edge->updateVehicleStackLabels();
+        edge->updatePersonStackLabels();
+        edge->updateContainerStackLabels();
+    }
 }
 
 
