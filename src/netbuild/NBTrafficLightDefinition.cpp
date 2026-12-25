@@ -172,6 +172,7 @@ NBTrafficLightDefinition::computeBrakingTime(double minDecel) const {
 void
 NBTrafficLightDefinition::setParticipantsInformation() {
     // collect the information about participating edges and links
+    myInnerEdgeContinuations.clear();
     collectEdges();
     collectLinks();
 }
@@ -197,10 +198,46 @@ NBTrafficLightDefinition::collectReachable(EdgeVector outer, const EdgeVector& w
 }
 
 
+// Follow real connections through simple road splits inside this signal group.
+static bool
+findWithinPath(NBEdge* edge, const EdgeVector& outgoing, EdgeVector& path) {
+    path.clear();
+    while (std::find(outgoing.begin(), outgoing.end(), edge) == outgoing.end()) {
+        const NBNode* split = edge->getFromNode();
+        const SumoXMLNodeType type = split->getType();
+        if ((type != SumoXMLNodeType::PRIORITY && type != SumoXMLNodeType::NOJUNCTION
+                && type != SumoXMLNodeType::RIGHT_BEFORE_LEFT && type != SumoXMLNodeType::LEFT_BEFORE_RIGHT)
+                || split->isTLControlled() || !split->isSimpleContinuation(false) || !split->getCrossings().empty()) {
+            return false;
+        }
+        const EdgeVector& incoming = split->getIncomingEdges();
+        const auto connects = [&](const NBEdge* predecessor) {
+            return predecessor->getFromNode() != edge->getToNode() && predecessor->isConnectedTo(edge, true);
+        };
+        const auto previous = std::find_if(incoming.begin(), incoming.end(), connects);
+        if (previous == incoming.end() || *previous == edge || std::find(path.begin(), path.end(), *previous) != path.end()
+                || std::any_of(std::next(previous), incoming.end(), connects) || (*previous)->getNumLanes() != edge->getNumLanes()) {
+            return false;
+        }
+        // The phase generator matches successive links by lane index.
+        for (int lane = 0; lane < edge->getNumLanes(); ++lane) {
+            if (!(*previous)->hasConnectionTo(edge, lane, lane) || (*previous)->getPermissions(lane) != edge->getPermissions(lane)) {
+                return false;
+            }
+        }
+        path.push_back(edge);
+        edge = *previous;
+    }
+    path.push_back(edge);
+    return true;
+}
+
+
 void
 NBTrafficLightDefinition::collectEdges() {
     myIncomingEdges.clear();
     myEdgesWithin.clear();
+    myInnerEdgeContinuations.clear();
     EdgeVector myOutgoing;
     // collect the edges from the participating nodes
     for (std::vector<NBNode*>::iterator i = myControlledNodes.begin(); i != myControlledNodes.end(); i++) {
@@ -210,22 +247,26 @@ NBTrafficLightDefinition::collectEdges() {
         copy(outgoing.begin(), outgoing.end(), back_inserter(myOutgoing));
     }
     EdgeVector outer;
-    // check which of the edges are completely within the junction
-    //  add them to the list of edges lying within the node
+    EdgeVector within;
+    EdgeVector path;
     for (NBEdge* edge : myIncomingEdges) {
         edge->setInsideTLS(false); // reset
-        // an edge lies within the logic if it is outgoing as well as incoming
-        EdgeVector::iterator k = std::find(myOutgoing.begin(), myOutgoing.end(), edge);
-        if (k != myOutgoing.end()) {
+        if (std::find(myOutgoing.begin(), myOutgoing.end(), edge) != myOutgoing.end()) {
             myEdgesWithin.push_back(edge);
-        } else  {
+            within.push_back(edge);
+        } else if (myControlledNodes.size() > 1 && findWithinPath(edge, myOutgoing, path)) {
+            // Intermediate edges are needed for reachability. Only the last edge enters a controlled junction.
+            myEdgesWithin.push_back(edge);
+            within.insert(within.end(), path.begin(), path.end());
+            myInnerEdgeContinuations.emplace(path.back(), edge);
+        } else {
             outer.push_back(edge);
         }
     }
     // collect edges that are reachable from the outside via controlled connections
-    std::set<NBEdge*> reachable = collectReachable(outer, myEdgesWithin, true);
+    std::set<NBEdge*> reachable = collectReachable(outer, within, true);
     // collect edges that are reachable from the outside regardless of controllability
-    std::set<NBEdge*> reachable2 = collectReachable(outer, myEdgesWithin, false);
+    std::set<NBEdge*> reachable2 = collectReachable(outer, within, false);
 
     const bool uncontrolledWithin = OptionsCont::getOptions().getBool("tls.uncontrolled-within");
     for (EdgeVector::iterator j = myEdgesWithin.begin(); j != myEdgesWithin.end(); ++j) {
@@ -244,6 +285,13 @@ NBTrafficLightDefinition::collectEdges() {
             WRITE_WARNINGF(TL("Unreachable edge '%' within tlLogic '%'"), edge->getID(), getID());
         }
     }
+}
+
+
+const NBEdge*
+NBTrafficLightDefinition::getInnerEdgeContinuation(const NBEdge* edge) const {
+    const auto it = myInnerEdgeContinuations.find(edge);
+    return it == myInnerEdgeContinuations.end() ? edge : it->second;
 }
 
 
@@ -319,7 +367,8 @@ NBTrafficLightDefinition::forbids(const NBEdge* const possProhibitorFrom,
             return false;
         }
         // the links are located at different nodes
-        const EdgeVector& ev1 = possProhibitedTo->getConnectedEdges();
+        const NBEdge* const prohibitedContinuation = getInnerEdgeContinuation(possProhibitedTo);
+        const EdgeVector& ev1 = prohibitedContinuation->getConnectedEdges();
         // go through the following edge,
         //  check whether one of these connections is prohibited
         for (i = ev1.begin(); i != ev1.end(); ++i) {
@@ -332,13 +381,13 @@ NBTrafficLightDefinition::forbids(const NBEdge* const possProhibitorFrom,
             if (incnode != outnode2) {
                 continue;
             }
-            if (incnode->getDirection(possProhibitedTo, *i) != LinkDirection::STRAIGHT) {
+            if (incnode->getDirection(prohibitedContinuation, *i) != LinkDirection::STRAIGHT) {
                 continue;
             }
             bool ret1 = incnode->foes(possProhibitorFrom, possProhibitorTo,
-                                      possProhibitedTo, *i);
+                                      prohibitedContinuation, *i);
             bool ret2 = incnode->forbids(possProhibitorFrom, possProhibitorTo,
-                                         possProhibitedTo, *i,
+                                         prohibitedContinuation, *i,
                                          regardNonSignalisedLowerPriority);
             bool ret = ret1 || ret2;
             if (ret) {
@@ -351,12 +400,13 @@ NBTrafficLightDefinition::forbids(const NBEdge* const possProhibitorFrom,
             }
         }
 
-        const EdgeVector& ev2 = possProhibitorTo->getConnectedEdges();
+        const NBEdge* const prohibitorContinuation = getInnerEdgeContinuation(possProhibitorTo);
+        const EdgeVector& ev2 = prohibitorContinuation->getConnectedEdges();
         // go through the following edge,
         //  check whether one of these connections is prohibited
         for (i = ev2.begin(); i != ev2.end(); ++i) {
             std::vector<NBNode*>::const_iterator incoming2 =
-                find_if(myControlledNodes.begin(), myControlledNodes.end(), NBContHelper::node_with_incoming_finder(possProhibitorTo));
+                find_if(myControlledNodes.begin(), myControlledNodes.end(), NBContHelper::node_with_incoming_finder(prohibitorContinuation));
             if (incoming2 == myControlledNodes.end()) {
                 continue;
             }
@@ -364,12 +414,12 @@ NBTrafficLightDefinition::forbids(const NBEdge* const possProhibitorFrom,
             if (incnode2 != outnode) {
                 continue;
             }
-            if (incnode2->getDirection(possProhibitorTo, *i) != LinkDirection::STRAIGHT) {
+            if (incnode2->getDirection(prohibitorContinuation, *i) != LinkDirection::STRAIGHT) {
                 continue;
             }
-            bool ret1 = incnode2->foes(possProhibitorTo, *i,
+            bool ret1 = incnode2->foes(prohibitorContinuation, *i,
                                        possProhibitedFrom, possProhibitedTo);
-            bool ret2 = incnode2->forbids(possProhibitorTo, *i,
+            bool ret2 = incnode2->forbids(prohibitorContinuation, *i,
                                           possProhibitedFrom, possProhibitedTo,
                                           regardNonSignalisedLowerPriority);
             bool ret = ret1 || ret2;
