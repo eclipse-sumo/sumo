@@ -1591,6 +1591,7 @@ MSVehicle::isSafeRerouteLink(const MSLink* origLink, const MSLink* candLink, dou
         }
     }
     // Ensure switching does not force emergency braking for vehicles already on via/target lanes
+    // (followSpeed is not usable here because it modifies the state of several car-following models)
     const MSCFModel& cfModel = getCarFollowModel();
     const double vMinSafe = MAX2(0., myState.mySpeed - ACCEL2SPEED(cfModel.getMaxDecel()));
     const MSLane* const viaLane = candLink->getViaLane();
@@ -1599,7 +1600,7 @@ MSVehicle::isSafeRerouteLink(const MSLink* origLink, const MSLink* candLink, dou
         const MSVehicle* const pred = viaLane->getLastAnyVehicle();
         if (pred != nullptr && pred != this) {
             const double gap = distToLane + pred->getBackPositionOnLane(viaLane) - getVehicleType().getMinGap();
-            if (gap < 0 || cfModel.followSpeed(this, myState.mySpeed, gap, pred->getSpeed(), pred->getCarFollowModel().getMaxDecel(), pred) < vMinSafe) {
+            if (gap < 0 || cfModel.maximumSafeFollowSpeed(gap, myState.mySpeed, pred->getSpeed(), pred->getCarFollowModel().getMaxDecel()) < vMinSafe) {
                 return false;
             }
         }
@@ -1612,7 +1613,7 @@ MSVehicle::isSafeRerouteLink(const MSLink* origLink, const MSLink* candLink, dou
     const MSVehicle* const pred = nextLane->getLastAnyVehicle();
     if (pred != nullptr && pred != this) {
         const double gap = distToLane + pred->getBackPositionOnLane(nextLane) - getVehicleType().getMinGap();
-        if (gap < 0 || cfModel.followSpeed(this, myState.mySpeed, gap, pred->getSpeed(), pred->getCarFollowModel().getMaxDecel(), pred) < vMinSafe) {
+        if (gap < 0 || cfModel.maximumSafeFollowSpeed(gap, myState.mySpeed, pred->getSpeed(), pred->getCarFollowModel().getMaxDecel()) < vMinSafe) {
             return false;
         }
     }
