@@ -1,0 +1,13 @@
+<nodes>
+    <node id="C" x="0" y="0" type="priority"/>
+    <node id="N" x="0" y="100"/>
+    <node id="E" x="100" y="0"/>
+    <node id="S" x="0" y="-100"/>
+    <node id="W" x="-100" y="0"/>
+
+    <node id="D" x="300" y="0" type="priority"/>
+    <node id="N2" x="300" y="100"/>
+    <node id="E2" x="364" y="77"/>
+    <node id="S2" x="300" y="-100"/>
+    <node id="W2" x="200" y="0"/>
+</nodes>

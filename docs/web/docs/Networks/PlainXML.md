@@ -259,7 +259,11 @@ This is used as the default for nodes controlled by traffic lights of type [NEMA
 
 - To model a turning priority road, all incoming and outgoing edges
 that make up this road must have a a higher priority value than the
-non-prioritized road edges.
+non-prioritized road edges. At junctions with
+rightOfWay `default` and without traffic lights, one incoming edge of
+a turning priority road may have a lower priority than the other edges
+of this road (which share one value) if it is still higher than the
+priority of all non-prioritized road edges.
 - For [roundabouts](#roundabouts), the edges within the
 roundabout always get the right of way over the edges incoming from
 the outside.
