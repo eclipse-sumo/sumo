@@ -114,7 +114,7 @@ main(int argc, char** argv) {
         MsgHandler::getErrorInstance()->inform(TL("Quitting (on error)."), false);
         // we need to delete the network explicitly to trigger the cleanup in the correct order
         delete net;
-        ret = 1;
+        ret = e.getExitCode();
 #ifndef _DEBUG
     } catch (const std::exception& e) {
         if (std::string(e.what()) != std::string("")) {

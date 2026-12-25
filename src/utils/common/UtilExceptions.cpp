@@ -48,14 +48,14 @@
 // ---------------------------------------------------------------------------
 
 ProcessError::ProcessError() :
-    std::runtime_error(TL("Process Error")) {
+    std::runtime_error(TL("Process Error")), myExitCode(1) {
     // process trace
     processTrace();
 }
 
 
-ProcessError::ProcessError(const std::string& msg) :
-    std::runtime_error(msg) {
+ProcessError::ProcessError(const std::string& msg, const int exitCode) :
+    std::runtime_error(msg), myExitCode(exitCode) {
     // process trace
     processTrace();
 }

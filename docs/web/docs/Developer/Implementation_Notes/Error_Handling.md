@@ -72,7 +72,9 @@ contains a message which is reported as soon as the try/catch-block
 located in the main function is reached. As in earlier versions of SUMO,
 a ProcessError could be called with no message (in this case the message
 is set to "Process Error"), we only print the message if the caught
-ProcessError has really one set.
+ProcessError has really one set. The optional second parameter of the
+constructor sets the [exit code](../../Basics/Using_the_Command_Line_Applications.md#exit_codes)
+of the application, which is 1 by default.
 
 ```
 int
@@ -88,8 +90,8 @@ main(int argc, char **argv)
             MsgHandler::getErrorInstance()->inform(e.what());
         }
         MsgHandler::getErrorInstance()->inform("Quitting (on error).", false);
-        // set return code to "failure"
-        ret = 1;
+        // set return code to the one of the error (1 by default)
+        ret = e.getExitCode();
 #ifndef _DEBUG
     } catch (...) {
         MsgHandler::getErrorInstance()->inform("Quitting (on unknown error).", false);
