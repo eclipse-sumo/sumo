@@ -5074,6 +5074,13 @@ MSVehicle::getSharedBidiLane(const MSLane* lane) const {
 }
 
 
+bool
+MSVehicle::isOccupying(const MSLane* lane) const {
+    return lane != nullptr && (lane == myLane
+                               || std::find(myPartiallyOccupiedLanes.begin(), myPartiallyOccupiedLanes.end(), lane) != myPartiallyOccupiedLanes.end());
+}
+
+
 void
 MSVehicle::updatePartialOccupation(const MSLane* lane, bool renewFurther) {
     std::vector<MSLane*> occupied;
@@ -5103,6 +5110,8 @@ MSVehicle::updatePartialOccupation(const MSLane* lane, bool renewFurther) {
     }
     for (MSLane* const l : occupied) {
         if (std::find(kept.begin(), kept.end(), l) == kept.end()) {
+            // the shadow lane may already occupy the lane (i.e. when turning around onto the bidi lane of the shadow lane)
+            myLaneChangeModel->releaseShadowOccupation(l);
             l->setPartialOccupation(this);
         }
     }
@@ -5120,16 +5129,6 @@ MSVehicle::updateFurtherLanes(std::vector<MSLane*>& furtherLanes, std::vector<do
                                   << " passed=" << toString(passedLanes)
                                   << "\n";
 #endif
-    // the lane change model calls this for the further lanes of the shadow lane
-    const bool isShadow = &furtherLanes != &myFurtherLanes;
-    if (isShadow) {
-        for (MSLane* further : furtherLanes) {
-            further->resetPartialOccupation(this);
-            if (getSharedBidiLane(further) != nullptr) {
-                further->getBidiLane()->resetPartialOccupation(this);
-            }
-        }
-    }
 
     std::vector<MSLane*> newFurther;
     std::vector<double> newFurtherPosLat;
@@ -5144,12 +5143,6 @@ MSVehicle::updateFurtherLanes(std::vector<MSLane*>& furtherLanes, std::vector<do
             MSLane* further = *pi;
             newFurther.push_back(further);
             backPosOnPreviousLane += further->getLength();
-            if (isShadow) {
-                further->setPartialOccupation(this);
-                if (getSharedBidiLane(further) != nullptr) {
-                    further->getBidiLane()->setPartialOccupation(this);
-                }
-            }
             if (fi != furtherLanes.end() && further == *fi) {
                 // Lateral position on this lane is already known. Assume constant and use old value.
                 newFurtherPosLat.push_back(*fpi);
@@ -5184,7 +5177,8 @@ MSVehicle::updateFurtherLanes(std::vector<MSLane*>& furtherLanes, std::vector<do
         furtherLanes.clear();
         furtherLanesPosLat.clear();
     }
-    if (!isShadow) {
+    if (&furtherLanes == &myFurtherLanes) {
+        // the lane change model registers the further lanes of the shadow lane itself
         updatePartialOccupation(myLane, true);
     }
 #ifdef DEBUG_SETFURTHER

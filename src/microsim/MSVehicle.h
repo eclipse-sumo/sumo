@@ -1241,6 +1241,12 @@ public:
                               std::vector<double>& furtherLanesPosLat,
                               const std::vector<MSLane*>& passedLanes);
 
+    /// @brief return the bidi lane of the given lane if this vehicle must be visible there and nullptr otherwise
+    MSLane* getSharedBidiLane(const MSLane* lane) const;
+
+    /// @brief return whether this vehicle occupies the given lane by its front, its further lanes or their bidi lanes
+    bool isOccupying(const MSLane* lane) const;
+
     /// @brief get bounding rectangle
     PositionVector getBoundingBox(double offset = 0) const;
 
@@ -1838,9 +1844,6 @@ protected:
     /** @brief sets the blue flashing light for emergency vehicles
      */
     void setEmergencyBlueLight(SUMOTime currentTime);
-
-    /// @brief return the bidi lane of the given lane if this vehicle must be visible there and nullptr otherwise
-    MSLane* getSharedBidiLane(const MSLane* lane) const;
 
     /** @brief register this vehicle once on each of its further lanes, their bidi lanes and the bidi lane of the given lane
      * @param[in] lane The lane of the vehicle front or nullptr if the vehicle is between lanes
