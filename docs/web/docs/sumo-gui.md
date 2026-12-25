@@ -730,8 +730,8 @@ Each text can be configured with regard to its size color and background color. 
 | by priority                              |         | By the right-of-way priority using during network building                                                                                                             |
 | by height at start                       | m       | By the z-coordinate at the start of the lane                                                                                                                           |
 | by height at segment start               | m       | By the z-coordinate at the start of each geometry segment                                                                                                              |
-| by inclination                           | %       | By the average change in height between start and end of the lane per m                                                                                                |
-| by segment inclination                   | %       | By the average change in height between start and end of each geometry segment                                                                                         |
+| by inclination                           | m/m     | By the average change in height between start and end of the lane per m                                                                                                |
+| by segment inclination                   | m/m     | By the average change in height between start and end of each geometry segment                                                                                         |
 | by average speed                         | m/s     | By the average speed of vehicles on the lane                                                                                                                           |
 | by average relative speed                | %       | By the average speed of vehicles on the lane as percentage of the allowed speed      |
 | by routing device assumed speed          | m/s   | The averaged speed [computed by the rerouting device](Demand/Automatic_Routing.md#edge_weights) |
