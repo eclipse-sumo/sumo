@@ -324,8 +324,8 @@ GNETagPropertiesDatabase::getHierarchyDepth() const {
 void
 GNETagPropertiesDatabase::writeAttributeHelp() const {
     const std::string opt = "attribute-help-output";
-    OutputDevice::createDeviceByOption(opt);
-    OutputDevice& dev = OutputDevice::getDeviceByOption(opt);
+    OptionsCont::createDeviceByOption(opt);
+    OutputDevice& dev = OptionsCont::getDeviceByOption(opt);
     dev << "# Netedit attribute help\n";
     for (const auto& tagProperty : myTagProperties) {
         if (tagProperty.second->getAttributeProperties().begin() == tagProperty.second->getAttributeProperties().end()) {
@@ -862,6 +862,17 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE | GNEAttributeProperties::Property::COPYABLE,
                                    GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The name of a routingType"));
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_GRADE,
+                                   GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Grade in percent. Leave empty to derive it from edge geometry."));
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_CURVATURE,
+                                   GNEAttributeProperties::Property::FLOAT | GNEAttributeProperties::Property::DEFAULTVALUE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("Curvature in inverse meters. Zero uses the edge geometry."),
+                                   "0");
 
     }
     currentTag = SUMO_TAG_LANE;
@@ -2465,14 +2476,15 @@ GNETagPropertiesDatabase::fillWireElements() {
         // set attribute properties
         fillIDAttribute(myTagProperties[currentTag], true);
 
+        // Wire creation uses the parent and consecutive lane selectors.
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_SUBSTATIONID,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE,
-                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
                                    TL("Substation to which the circuit is connected"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_LANES,
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::UNIQUE,
-                                   GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                                   GNEAttributeProperties::Edit::EDITMODE,
                                    TL("List of consecutive lanes of the circuit"));
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_STARTPOS,
@@ -7192,6 +7204,16 @@ GNETagPropertiesDatabase::fillCommonStopAttributes(GNETagProperties* tagProperti
                                GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::LIST | GNEAttributeProperties::Property::DEFAULTVALUE,
                                GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
                                TL("List of elements that can board the vehicle before it may continue"));
+
+    new GNEAttributeProperties(tagProperties, SUMO_ATTR_BOARDING_CLASSES,
+                               GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE,
+                               GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                               TL("Person vehicle classes allowed to board at this stop"), "all");
+
+    new GNEAttributeProperties(tagProperties, SUMO_ATTR_UNBOARDING_CLASSES,
+                               GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DEFAULTVALUE,
+                               GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                               TL("Person vehicle classes allowed to leave at this stop"), "all");
 
     auto parking = new GNEAttributeProperties(tagProperties, SUMO_ATTR_PARKING,
             GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DISCRETE | GNEAttributeProperties::Property::DEFAULTVALUE,

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-16T22:02:31.642522+00:00 by Eclipse SUMO netconvert v1_29_0+0569-a57198d35
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <edge-files value="out.mileage.edg.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="1000.00,0.00,2000.00,0.00" origBoundary="1000.00,0.00,2000.00,0.00" projParameter="!"/>
+
+    <edge id=":begin_0" function="internal">
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1000.00,0.00 1000.00,0.00"/>
+    </edge>
+    <edge id=":end_0" function="internal">
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="2000.00,0.00 2000.00,0.00"/>
+    </edge>
+    <edge id=":overlap_0" function="internal" bidi=":overlap_1">
+        <lane id=":overlap_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1800.00,0.00 1800.00,0.00"/>
+    </edge>
+    <edge id=":overlap_1" function="internal" bidi=":overlap_0">
+        <lane id=":overlap_1_0" index="0" allow="rail" speed="19.44" length="0.10" shape="1800.00,0.00 1800.00,0.00"/>
+    </edge>
+    <edge id=":signal_0" function="internal" bidi=":signal_1">
+        <lane id=":signal_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1400.00,0.00 1400.00,0.00"/>
+    </edge>
+    <edge id=":signal_1" function="internal" bidi=":signal_0">
+        <lane id=":signal_1_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1400.00,0.00 1400.00,0.00"/>
+    </edge>
+    <edge id=":slow_0" function="internal" bidi=":slow_1">
+        <lane id=":slow_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1500.00,0.00 1500.00,0.00"/>
+    </edge>
+    <edge id=":slow_1" function="internal" bidi=":slow_0">
+        <lane id=":slow_1_0" index="0" allow="rail" speed="16.66" length="0.10" shape="1500.00,0.00 1500.00,0.00"/>
+    </edge>
+    <edge id=":slower_0" function="internal" bidi=":slower_1">
+        <lane id=":slower_0_0" index="0" allow="rail" speed="13.89" length="0.10" shape="1900.00,0.00 1900.00,0.00"/>
+    </edge>
+    <edge id=":slower_1" function="internal" bidi=":slower_0">
+        <lane id=":slower_1_0" index="0" allow="rail" speed="18.05" length="0.10" shape="1900.00,0.00 1900.00,0.00"/>
+    </edge>
+
+    <edge id="-track" from="end" to="slower" priority="-1" type="None" routingType="2" length="99.90" bidi="track.900" distance="-200.00">
+        <lane id="-track_0" index="0" allow="rail" speed="13.89" length="99.90" shape="2000.00,0.00 1900.00,0.00"/>
+    </edge>
+    <edge id="-track.100" from="slower" to="overlap" priority="-1" type="None" routingType="2" length="99.90" bidi="track.800" distance="-100.00">
+        <lane id="-track.100_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1900.00,0.00 1800.00,0.00"/>
+    </edge>
+    <edge id="-track.200" from="overlap" to="slow" priority="-1" type="None" routingType="2" length="299.90" bidi="track.500" distance="4600.00">
+        <lane id="-track.200_0" index="0" allow="rail" speed="13.89" length="299.90" shape="1800.00,0.00 1500.00,0.00"/>
+    </edge>
+    <edge id="-track.500" from="slow" to="signal" priority="-1" type="None" routingType="2" length="99.90" bidi="track.400" distance="4900.00">
+        <lane id="-track.500_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1500.00,0.00 1400.00,0.00"/>
+    </edge>
+    <edge id="-track.600" from="signal" to="begin" priority="-1" type="None" routingType="2" length="399.90" bidi="track" distance="-1400.00">
+        <lane id="-track.600_0" index="0" allow="rail" speed="13.89" length="399.90" shape="1400.00,0.00 1000.00,0.00"/>
+    </edge>
+    <edge id="track" from="begin" to="signal" priority="-1" type="None" routingType="2" length="399.90" bidi="-track.600" distance="1000.00">
+        <lane id="track_0" index="0" allow="rail" speed="13.89" length="399.90" shape="1000.00,0.00 1400.00,0.00"/>
+    </edge>
+    <edge id="track.400" from="signal" to="slow" priority="-1" type="None" routingType="2" length="99.90" bidi="-track.500" distance="-5000.00">
+        <lane id="track.400_0" index="0" allow="rail" speed="13.89" length="99.90" shape="1400.00,0.00 1500.00,0.00"/>
+    </edge>
+    <edge id="track.500" from="slow" to="overlap" priority="-1" type="None" routingType="2" length="299.90" bidi="-track.200" distance="-4900.00">
+        <lane id="track.500_0" index="0" allow="rail" speed="19.44" length="299.90" shape="1500.00,0.00 1800.00,0.00"/>
+    </edge>
+    <edge id="track.800" from="overlap" to="slower" priority="-1" type="None" routingType="2" length="99.90" bidi="-track.100">
+        <lane id="track.800_0" index="0" allow="rail" speed="19.44" length="99.90" shape="1800.00,0.00 1900.00,0.00"/>
+    </edge>
+    <edge id="track.900" from="slower" to="end" priority="-1" type="None" routingType="2" length="99.90" bidi="-track" distance="100.00">
+        <lane id="track.900_0" index="0" allow="rail" speed="16.67" length="99.90" shape="1900.00,0.00 2000.00,0.00"/>
+    </edge>
+
+    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-track.600_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="track.900_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="overlap" type="priority" x="1800.00" y="0.00" incLanes="-track.100_0 track.500_0" intLanes=":overlap_0_0 :overlap_1_0" shape="1800.00,1.60 1800.00,-1.60 1800.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="signal" type="rail_signal" x="1400.00" y="0.00" incLanes="-track.500_0 track_0" intLanes=":signal_0_0 :signal_1_0" shape="1400.00,1.60 1400.00,-1.60 1400.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="slow" type="priority" x="1500.00" y="0.00" incLanes="-track.200_0 track.400_0" intLanes=":slow_0_0 :slow_1_0" shape="1500.00,1.60 1500.00,-1.60 1500.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="slower" type="priority" x="1900.00" y="0.00" incLanes="-track_0 track.800_0" intLanes=":slower_0_0 :slower_1_0" shape="1900.00,1.60 1900.00,-1.60 1900.00,1.60">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="-track" to="-track.100" fromLane="0" toLane="0" via=":slower_0_0" dir="s" state="M"/>
+    <connection from="-track.100" to="-track.200" fromLane="0" toLane="0" via=":overlap_0_0" dir="s" state="M"/>
+    <connection from="-track.200" to="-track.500" fromLane="0" toLane="0" via=":slow_0_0" dir="s" state="M"/>
+    <connection from="-track.500" to="-track.600" fromLane="0" toLane="0" uncontrolled="1" via=":signal_0_0" dir="s" state="M"/>
+    <connection from="-track.600" to="track" fromLane="0" toLane="0" speed="0.10" via=":begin_0_0" dir="t" state="M"/>
+    <connection from="track" to="track.400" fromLane="0" toLane="0" via=":signal_1_0" tl="signal" linkIndex="0" dir="s" state="O"/>
+    <connection from="track.400" to="track.500" fromLane="0" toLane="0" via=":slow_1_0" dir="s" state="M"/>
+    <connection from="track.500" to="track.800" fromLane="0" toLane="0" via=":overlap_1_0" dir="s" state="M"/>
+    <connection from="track.800" to="track.900" fromLane="0" toLane="0" via=":slower_1_0" dir="s" state="M"/>
+    <connection from="track.900" to="-track" fromLane="0" toLane="0" speed="0.10" via=":end_0_0" dir="t" state="M"/>
+
+    <connection from=":begin_0" to="track" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":end_0" to="-track" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":overlap_0" to="-track.200" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":overlap_1" to="track.800" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signal_0" to="-track.600" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signal_1" to="track.400" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":slow_0" to="-track.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":slow_1" to="track.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":slower_0" to="-track.100" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":slower_1" to="track.900" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

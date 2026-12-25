@@ -20,3 +20,9 @@ init_slow_veh
 
 # both buffers of the CCH metric keep the same update threshold state
 cch_update_threshold
+
+# a CCH metric no route query used since the last adaptation is refilled when its vType routes again
+cch_unused_vtype
+
+# test option weights.tls-penalty with weight-output
+tls_penalty

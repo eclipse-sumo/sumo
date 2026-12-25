@@ -11,10 +11,10 @@ since 1999. PHEM is based on an extensive European set of vehicle
 measurements and covers passenger cars, light duty vehicles and heavy
 duty vehicles from city buses up to 40 ton semi-trailers.
 
-Within [COLOMBO](http://web.archive.org/web/20240722054138/https://verkehrsforschung.dlr.de/en/projects/colombo), a simplified version of PHEM,
+Within [COLOMBO](https://web.archive.org/web/20240722054138/https://verkehrsforschung.dlr.de/en/projects/colombo), a simplified version of PHEM,
 embedded into SUMO, was developed. The [PHEMlight](https://www.itna.tugraz.at/assets/files/areas/em/PHEMlight_en.pdf) model is the result of
 this work. An in-depth description can be found in
-[COLOMBO](http://web.archive.org/web/20240722054138/https://verkehrsforschung.dlr.de/en/projects/colombo)'s deliverable
+[COLOMBO](https://web.archive.org/web/20240722054138/https://verkehrsforschung.dlr.de/en/projects/colombo)'s deliverable
 [D4.2](https://web.archive.org/web/20170808122505/https://www.colombo-fp7.eu/results_deliverables.php). The model
 received a major update to version 2.0.0.0 in the beginning of 2016
 which also used new names for all vehicle classes, most notably all

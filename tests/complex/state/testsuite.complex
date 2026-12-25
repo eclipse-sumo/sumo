@@ -144,6 +144,9 @@ teleporting_highbegin
 # load actuated tls
 actuated
 
+# load actuated tls with time-of-day program switching (WAUT)
+actuated_waut
+
 # an uncoordinated traffic light keeps its time in cycle when loading state
 tls_cycleTime
 
@@ -161,6 +164,9 @@ continous_lanechange
 
 # a vehicle that waits on the junction for a foe keeps waiting after loading state
 junction_approach
+
+# resume between action steps with pending junction approaches
+action_step_approach
 
 # vehicle stops twice in the same spot, state is saved before departure
 stops_looped
@@ -185,6 +191,10 @@ device_prob
 
 # flow saved and loaded with meandata output
 meandata
+
+# state saved between two edge weight updates keeps the update times
+rerouting_adaptation
+
 sortedVehroutes
 
 # remove vehicle on state loading and re-use it's id

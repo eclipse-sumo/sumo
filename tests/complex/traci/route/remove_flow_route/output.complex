@@ -1,0 +1,5 @@
+ Retrying in 1 seconds
+could not remove route !flow: Route '!flow' cannot be removed, it is used by flow 'flow'.
+removed route unused
+routes ['!flow']
+21.0 vehicles ('flow.0', 'flow.1', 'flow.2', 'flow.3', 'flow.4')

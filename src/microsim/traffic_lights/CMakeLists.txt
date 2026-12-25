@@ -70,4 +70,4 @@ set(microsim_traffic_lights_STAT_SRCS
 add_library(microsim_traffic_lights STATIC ${microsim_traffic_lights_STAT_SRCS})
 set_property(TARGET microsim_traffic_lights PROPERTY PROJECT_LABEL "z_microsim_traffic_lights")
 target_link_libraries(microsim_traffic_lights PUBLIC mesosim microsim microsim_devices microsim_output microsim_transportables
-                      netload utils_common utils_iodevices utils_options utils_sysframe utils_xml)
+                      netload utils_common utils_options utils_sysframe utils_xml)
