@@ -24,6 +24,7 @@
 
 #include <vector>
 #include <map>
+#include <set>
 
 #include "GUIGlObjectTypes.h"
 #include "GUIGlObject.h"
@@ -44,6 +45,14 @@ public:
     /// @brief destructor
     ~GUIGlObject_AbstractAdd();
 
+    /// @brief Returns whether the object shall be drawn (attribute "show")
+    bool isShown() const {
+        return myIsShown;
+    }
+
+    /// @brief Hides the object with the given type and id which gets built later
+    static void hide(GUIGlObjectType type, const std::string& id);
+
     /// @brief Clears the dictionary (the objects will not be deleted)
     static void clearDictionary();
 
@@ -60,6 +69,12 @@ public:
     static std::vector<GUIGlID> getIDList(GUIGlObjectType typeFilter);
 
 protected:
+    /// @brief Whether the object shall be drawn
+    bool myIsShown;
+
+    /// @brief The type and id of all objects which shall not be drawn
+    static std::set<std::pair<GUIGlObjectType, std::string> > myHiddenObjects;
+
     /// @brief Map from names of loaded additional objects to the objects themselves
     static std::map<std::string, GUIGlObject_AbstractAdd*> myObjects;
 

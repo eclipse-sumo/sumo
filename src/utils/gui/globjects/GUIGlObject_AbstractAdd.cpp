@@ -34,13 +34,15 @@
 
 std::map<std::string, GUIGlObject_AbstractAdd*> GUIGlObject_AbstractAdd::myObjects;
 std::vector<GUIGlObject_AbstractAdd*> GUIGlObject_AbstractAdd::myObjectList;
+std::set<std::pair<GUIGlObjectType, std::string> > GUIGlObject_AbstractAdd::myHiddenObjects;
 
 // ===========================================================================
 // method definitions
 // ===========================================================================
 
 GUIGlObject_AbstractAdd::GUIGlObject_AbstractAdd(GUIGlObjectType type, const std::string& id, FXIcon* icon) :
-    GUIGlObject(type, id, icon) {
+    GUIGlObject(type, id, icon),
+    myIsShown(myHiddenObjects.count(std::make_pair(type, id)) == 0) {
     myObjects[getFullName()] = this;
     myObjectList.push_back(this);
 }
@@ -57,6 +59,13 @@ GUIGlObject_AbstractAdd::clearDictionary() {
     }
     myObjects.clear();
     myObjectList.clear();
+    myHiddenObjects.clear();
+}
+
+
+void
+GUIGlObject_AbstractAdd::hide(GUIGlObjectType type, const std::string& id) {
+    myHiddenObjects.insert(std::make_pair(type, id));
 }
 
 

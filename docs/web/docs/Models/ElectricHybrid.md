@@ -144,6 +144,7 @@ are put on/off the overhead wire. At least one such segment has to be connected 
 | **voltageSource**   | boolean    | *true* or *false*      | *false*     | If *true*, the beginning point of the segment is connected to a substation  |
 | **startPos**        | float      | 0 <= *x* < lane.length | 0           | Starting position in the specified lane                                   |
 | **endPos**          | float      | 0 < *x* <= lane.length | lane.length | Ending position in the specified lane                                     |
+| **show**            | boolean    | *true* or *false*      | *true*      | Whether [sumo-gui](../sumo-gui.md) draws the segment; the simulation is not affected |
 
 
 Overhead wire segments are defined in an additional file using the following format:
@@ -169,6 +170,7 @@ selected overhead wire segments (these are typically overhead wire segments in t
 | **substationId**        | string     | valid substation ID |         | Substation which can employ the overhead wire clamp                                         |
 | **idSegmentStartClamp** | string     | valid segment ID    |         | ID of the overhead wire segment, to the start of which the overhead wire clamp is connected |
 | **idSegmentEndClamp**   | string     | valid segment ID    |         | ID of the overhead wire segment, to the end of which the overhead wire clamp is connected   |
+| **show**                | boolean    | *true* or *false*   | *true*  | Whether [sumo-gui](../sumo-gui.md) draws the clamp; the simulation is not affected |
 
 An example of using the `<overheadWireClamp>` element connecting the contact line segments on
 lanes `-gneE0_0` and `gneE0_0` is given below:
@@ -186,6 +188,7 @@ using the `<overheadWire>` element with the following attributes:
 | ----------------------- | ---------- | --------------------------------- | ------- | -------------------------------------------------------------- |
 | **segments**            | string[]   | list of overhead wire segment IDs |         | Segments that form the given circuit                           |
 | **substationId**        | string     | valid substation ID               |         | Substation to which the circuit is connected                   |
+| **show**                | boolean    | *true* or *false*                 | *true*  | Whether [sumo-gui](../sumo-gui.md) draws the segments which are generated for internal lanes; the simulation is not affected |
 | **clamps**              | string[]   | list of overhead wire clamp IDs   |         | Overhead wire clamps which interconnect overhead wire segments |
 | **forbiddenInnerLanes** | string[]   | list of forbidden lane IDs        |         | Inner lanes, where placing of overhead wire is restricted      |
 

@@ -153,6 +153,7 @@
         <xsd:attribute name="mesoTLS" use="optional" type="boolType"/>
         <!-- allow reading typed detectors (dfrouter/flowrouter) -->
         <xsd:attribute name="type" type="xsd:string" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="vTypeProbeType">
@@ -215,6 +216,7 @@
         <xsd:attribute name="expectArrival" type="boolType" use="optional"/>
         <xsd:attribute name="pos" type="xsd:string" use="optional"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="detEntryExitType">
@@ -335,6 +337,7 @@
         <xsd:attribute name="pos" type="xsd:string" use="optional"/>
         <xsd:attribute name="vTypes" type="xsd:string" use="optional"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="routeProbeType">
@@ -429,6 +432,7 @@
         <xsd:attribute name="visible" type="boolType" use="optional"/>
         <xsd:attribute name="off" type="boolType" use="optional"/>
         <xsd:attribute name="optional" type="boolType" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="instantInductionLoopType">
@@ -444,6 +448,7 @@
         <xsd:attribute name="vTypes" type="xsd:string" use="optional"/>
         <xsd:attribute name="nextEdges" type="xsd:string" use="optional"/>
         <xsd:attribute name="detectPersons" type="xsd:string" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="busStopType">
@@ -462,6 +467,7 @@
         <xsd:attribute name="lines" type="xsd:string" use="optional"/>
         <xsd:attribute name="personCapacity" type="nonNegativeIntType" use="optional"/>
         <xsd:attribute name="parkingLength" type="nonNegativeFloatType" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="containerStopType">
@@ -480,6 +486,7 @@
         <xsd:attribute name="lines" type="xsd:string" use="optional"/>
         <xsd:attribute name="containerCapacity" type="nonNegativeIntType" use="optional"/>
         <xsd:attribute name="parkingLength" type="nonNegativeFloatType" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="chargingStationType">
@@ -511,6 +518,7 @@
         <xsd:attribute name="waitingTime" type="nonNegativeFloatType" use="optional"/>
         <xsd:attribute name="parkingArea" type="xsd:string" use="optional"/>
         <xsd:attribute name="angle" type="floatType" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="overheadWireSegmentType">
@@ -523,6 +531,7 @@
         <xsd:attribute name="startPos" type="floatType" use="optional"/>
         <xsd:attribute name="endPos" type="floatType" use="optional"/>
         <xsd:attribute name="friendlyPos" type="boolType" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="tractionSubstationType">
@@ -543,6 +552,7 @@
         <xsd:attribute name="substationId" type="xsd:string" use="required"/>
         <xsd:attribute name="idSegmentStartClamp" type="xsd:string" use="required"/>
         <xsd:attribute name="idSegmentEndClamp" type="xsd:string" use="required"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="overheadWireType">
@@ -553,6 +563,7 @@
         <xsd:attribute name="substationId" type="xsd:string" use="required"/>
         <xsd:attribute name="clamps" type="xsd:string" use="optional"/>
         <xsd:attribute name="forbiddenInnerLanes" type="xsd:string" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:simpleType name="accessPosType">
@@ -599,6 +610,7 @@
         <xsd:attribute name="lefthand" type="boolType" use="optional"/>
         <xsd:attribute name="acceptedBadges" type="xsd:string" use="optional"/>
         <xsd:attribute name="reservable" type="boolType"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="parkingSpaceType">
@@ -637,6 +649,7 @@
         <xsd:attribute name="jamThreshold" type="floatType" use="optional"/>
         <xsd:attribute name="vTypes" type="xsd:string" use="optional"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
+        <xsd:attribute name="show" use="optional" type="boolType"/>
     </xsd:complexType>
 
     <xsd:complexType name="vaporizerType">

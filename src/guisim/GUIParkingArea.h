@@ -143,6 +143,9 @@ public:
     const std::string getReservationString() const;
 
 private:
+    /// @brief draws the vehicles which park on this area
+    void drawParkingVehicles(const GUIVisualizationSettings& s) const;
+
     /// @brief The rotations of the shape parts
     std::vector<double> myShapeRotations;
 

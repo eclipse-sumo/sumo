@@ -127,6 +127,9 @@ GUIChargingStation::getCenteringBoundary() const {
 
 void
 GUIChargingStation::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     // Draw Charging Station
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();

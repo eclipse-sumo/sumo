@@ -89,6 +89,15 @@ void
 NLHandler::myStartElement(int element,
                           const SUMOSAXAttributes& attrs) {
     try {
+        // attribute "show" only affects the drawing in sumo-gui (e2Detector and overheadWire evaluate it when they are built)
+        if (attrs.hasAttribute(SUMO_ATTR_SHOW_DETECTOR) && element != SUMO_TAG_E2DETECTOR
+                && element != SUMO_TAG_LANE_AREA_DETECTOR && element != SUMO_TAG_OVERHEAD_WIRE_SECTION) {
+            bool ok = true;
+            const std::string id = attrs.getOpt<std::string>(SUMO_ATTR_ID, nullptr, ok, "");
+            if (!attrs.get<bool>(SUMO_ATTR_SHOW_DETECTOR, id.c_str(), ok)) {
+                myTriggerBuilder.hideAdditional((SumoXMLTag)element, id);
+            }
+        }
         switch (element) {
             case SUMO_TAG_NET: {
                 bool ok;

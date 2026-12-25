@@ -25,6 +25,7 @@ the definition. The declaration values are:
 | optional       | bool        | Whether the vehicle / person needs to request rerouting actively, *default:false*                      |
 | pos            | float       | The position on the edge, *default:undefined*                                                          |
 | radius         | float       | At which distance the rerouter will trigger, *default:infinity*                                        |
+| show           | bool        | Whether [sumo-gui](../sumo-gui.md) draws the rerouter (default *true*); the simulation is not affected |
 
 A rerouter may work in several different ways. Within a time period you
 may close an edge, or assign new destinations or predefined routes to

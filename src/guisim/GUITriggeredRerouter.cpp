@@ -455,6 +455,9 @@ GUITriggeredRerouter::GUITriggeredRerouterEdge::getParameterWindow(GUIMainWindow
 
 void
 GUITriggeredRerouter::GUITriggeredRerouterEdge::drawGL(const GUIVisualizationSettings& s) const {
+    if (!myParent->isShown()) {
+        return;
+    }
     const double exaggeration = getExaggeration(s);
     if (s.scale * exaggeration >= 3) {
         GLHelper::pushName(getGlID());

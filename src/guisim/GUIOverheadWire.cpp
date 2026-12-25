@@ -95,6 +95,8 @@ GUIOverheadWireClamp::GUIOverheadWireClamp(const std::string& id, MSLane& lane_s
     myFGShape.clear();
     myFGShape.push_back(lane_start.getShape().front());
     myFGShape.push_back(lane_end.getShape().back());
+    // the ids of clamps are independent of the segment ids (which cannot contain a space)
+    myIsShown = myHiddenObjects.count(std::make_pair(GLO_OVERHEAD_WIRE_SEGMENT, "clamp " + id)) == 0;
 }
 
 GUIOverheadWireClamp::~GUIOverheadWireClamp() {
@@ -145,6 +147,9 @@ GUIOverheadWire::getCenteringBoundary() const {
 
 void
 GUIOverheadWire::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     // Draw overhead wire segment
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
@@ -362,6 +367,9 @@ GUIOverheadWireClamp::getCenteringBoundary() const {
 
 void
 GUIOverheadWireClamp::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     // Draw overhead wire segment
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();

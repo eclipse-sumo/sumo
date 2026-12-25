@@ -191,6 +191,14 @@ protected:
     /// @}
 
 
+    /** @brief Marks an additional object as not to be drawn
+     *
+     * e2Detector handles attribute "show" itself because traffic lights may toggle it
+     * @param[in] tag The type of the object
+     * @param[in] id The id of the object
+     */
+    void hideAdditional(SumoXMLTag tag, const std::string& id) override;
+
     /** @brief End a parking area
      * (it must be added to the SUMORTree after all parking spaces are loaded
      */
