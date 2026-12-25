@@ -629,10 +629,11 @@ def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes, tri
                     basePreferred = preferredStop
                     if stop in stopID2Lane:
                         oldID = stop
-                        if '#' in stop and stop.rsplit('#', 1)[-1].isdigit():
-                            stop = "%s#%s" % (stop.rsplit('#', 1)[0], int(stop.rsplit('#', 1)[-1]) + 1)
-                        else:
-                            stop += "#1"
+                        while stop in stopID2Lane:
+                            if '#' in stop and stop.rsplit('#', 1)[-1].isdigit():
+                                stop = "%s#%s" % (stop.rsplit('#', 1)[0], int(stop.rsplit('#', 1)[-1]) + 1)
+                            else:
+                                stop += "#1"
                         print("Warning: GTFS stop_id '%s' occurs on lane '%s' and '%s', assigning new id '%s'." % (
                             oldID, stopID2Lane[oldID], laneID, stop), file=sys.stderr)
                     if not options.skip_access:

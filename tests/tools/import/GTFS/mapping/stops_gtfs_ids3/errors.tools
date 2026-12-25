@@ -1,0 +1,2 @@
+Warning: GTFS stop_id 'gtfs_stop1' occurs on lane '198087353#1_0' and '27220201#0_0', assigning new id 'gtfs_stop1#1'.
+Warning: GTFS stop_id 'gtfs_stop1' occurs on lane '198087353#1_0' and '-22978945#1_0', assigning new id 'gtfs_stop1#2'.
