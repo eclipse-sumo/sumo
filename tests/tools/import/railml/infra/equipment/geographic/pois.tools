@@ -9,6 +9,18 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="b0" lon="13.4" lat="52.5" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="tr"/>
+        <param key="node" value="begin"/>
+        <param key="pos" value="0"/>
+        <param key="absPos" value="1000"/>
+    </poi>
+    <poi id="b1" lon="13.406" lat="52.502" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="tr"/>
+        <param key="node" value="end"/>
+        <param key="pos" value="500"/>
+        <param key="absPos" value="1500"/>
+    </poi>
     <poi id="distant" lane="tr_0" pos="50.0" posLat="-0.7" type="signal:distant" color="255,255,128" width="1" height="1" layer="10.4">
         <param key="name" value="signal"/>
         <param key="dir" value="up"/>

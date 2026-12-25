@@ -72,9 +72,11 @@
 
     <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-tr.200_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="end" type="priority" x="1500.00" y="0.00" incLanes="tr.300_0" intLanes=":end_0_0" shape="1500.00,-1.60 1500.00,1.60 1500.00,-1.60 1500.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="main" type="rail_signal" x="1300.00" y="0.00" incLanes="-tr_0 tr_0" intLanes=":main_0_0 :main_1_0" shape="1300.00,1.60 1300.00,-1.60 1300.00,1.60">
         <request index="0" response="00" foes="00" cont="0"/>

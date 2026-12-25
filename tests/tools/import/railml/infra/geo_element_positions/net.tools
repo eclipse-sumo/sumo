@@ -90,9 +90,11 @@
 
     <junction id="begin" type="priority" x="0.00" y="31.37" incLanes="-main.150_0" intLanes=":begin_0_0" shape="-0.83,32.74 0.83,30.00 -0.83,32.74 0.83,30.00">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="end" type="priority" x="140.34" y="138.80" incLanes="main.50_0" intLanes=":end_0_0" shape="141.42,137.62 139.26,139.98 141.42,137.62 139.26,139.98">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="road" type="rail_crossing" x="37.91" y="54.48" incLanes="-main_0 -road_roadB_0 main_0 -road_roadA_0" intLanes=":road_0_0 :road_1_0 :road_2_0 :road_3_0" shape="41.02,58.25 42.68,55.52 42.07,54.90 41.94,54.52 41.93,54.09 42.05,53.62 42.28,53.09 36.64,50.08 36.10,50.72 35.79,50.87 35.44,50.90 35.06,50.82 34.65,50.62 32.98,53.35 33.60,53.92 33.73,54.24 33.74,54.59 33.64,54.97 33.41,55.37 38.68,59.00 39.41,58.24 39.79,58.05 40.19,57.98 40.60,58.05" name="Road crossing">
         <request index="0" response="0000" foes="1010" cont="0"/>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-17 13:57:15.802066 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
+<configuration>
+    <output-basename value="out"/>
+    <no-geo value="True"/>
+    <infile value="input.railml"/>
+    <no-validate value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="bufferBegin" x="100.0" y="0.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="name" value="West &amp; siding"/>
+        <param key="description" value="Start"/>
+        <param key="track" value="a"/>
+        <param key="node" value="aBegin"/>
+        <param key="pos" value="0"/>
+        <param key="absPos" value="100"/>
+    </poi>
+    <poi id="bufferEnd" x="200.0" y="200.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="c"/>
+        <param key="node" value="cEnd"/>
+        <param key="pos" value="100"/>
+        <param key="absPos" value="200"/>
+    </poi>
+</additional>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 16:39:33.399331 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0532-6c43c4d0173
+<!-- generated on 2026-12-17 13:57:02.825988 by Eclipse SUMO railml_importInfrastructure.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <infile value="input_data.xml"/>
@@ -8,6 +8,18 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="bufferBegin" lon="13.0" lat="52.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="main"/>
+        <param key="node" value="begin"/>
+        <param key="pos" value="0"/>
+        <param key="absPos" value="0"/>
+    </poi>
+    <poi id="bufferEnd" lon="13.002" lat="52.001" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="main"/>
+        <param key="node" value="end"/>
+        <param key="pos" value="200"/>
+        <param key="absPos" value="200"/>
+    </poi>
     <poi id="road.main" lon="13.000499999999999" lat="52.0002" type="levelCrossing:lights" color="80,120,160" width="1" height="1" layer="10.4">
         <param key="name" value="levelCrossing"/>
         <param key="pos" value="50"/>

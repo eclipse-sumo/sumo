@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T20:52:53.307757+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-17T13:57:08.151926+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
@@ -80,11 +80,11 @@
         <lane id="host_0" index="0" allow="rail" speed="13.89" length="100.00" shape="101.50,0.00 200.00,0.00"/>
     </edge>
 
-    <junction id="a-east" type="priority" x="200.00" y="0.00" incLanes="branch_0 host_0" intLanes=":a-east_0_0 :a-east_1_0" shape="200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60">
+    <junction id="a-east" type="priority" x="200.00" y="0.00" incLanes="branch_0 host_0" intLanes=":a-east_0_0 :a-east_1_0" shape="200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60 200.00,-1.60 200.00,1.60" fringe="outer">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="west" type="priority" x="0.00" y="0.00" incLanes="-approach_0" intLanes=":west_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+    <junction id="west" type="priority" x="0.00" y="0.00" incLanes="-approach_0" intLanes=":west_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="z-main" type="priority" x="100.00" y="0.00" incLanes="-branch_0 -host_0 approach_0" intLanes=":z-main_0_0 :z-main_1_0 :z-main_2_0 :z-main_3_0" shape="101.50,1.60 101.50,-1.60 98.50,-1.60 98.50,1.60">

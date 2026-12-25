@@ -83,8 +83,12 @@
         <lane id="raisedCrossing_roadB_0" index="0" allow="passenger" speed="13.89" length="27.56" shape="100.98,27.30,97.83 103.52,-0.15,97.83"/>
     </edge>
 
-    <junction id="begin" type="dead_end" x="2.79" y="33.66" z="92.50" incLanes="-rail.100_0" intLanes="" shape="2.83,35.26,92.50 2.75,32.06,92.50 2.83,35.26,92.50 2.75,32.06,92.50"/>
-    <junction id="end" type="dead_end" x="201.85" y="28.19" z="100.50" incLanes="rail.100_0" intLanes="" shape="201.81,26.59,100.50 201.89,29.79,100.50 201.81,26.59,100.50 201.89,29.79,100.50"/>
+    <junction id="begin" type="dead_end" x="2.79" y="33.66" z="92.50" incLanes="-rail.100_0" intLanes="" shape="2.83,35.26,92.50 2.75,32.06,92.50 2.83,35.26,92.50 2.75,32.06,92.50">
+        <param key="buffer_stop" value="true"/>
+    </junction>
+    <junction id="end" type="dead_end" x="201.85" y="28.19" z="100.50" incLanes="rail.100_0" intLanes="" shape="201.81,26.59,100.50 201.89,29.79,100.50 201.81,26.59,100.50 201.89,29.79,100.50">
+        <param key="buffer_stop" value="true"/>
+    </junction>
     <junction id="raisedCrossing" type="rail_crossing" x="102.25" y="30.93" z="97.83" incLanes="-rail_0 -raisedCrossing_roadB_0 rail_0 -raisedCrossing_roadA_0" intLanes=":raisedCrossing_0_0 :raisedCrossing_1_0 :raisedCrossing_2_0 :raisedCrossing_3_0" shape="109.61,32.33,97.83 109.52,29.12,97.83 107.37,29.02,97.83 106.63,28.83,97.83 106.12,28.56,97.83 105.82,28.19,97.83 105.76,27.74,97.83 99.39,27.15,97.83 97.60,28.45,97.83 95.48,28.95,97.83 92.54,29.34,97.83 88.77,29.63,97.83 84.19,29.82,97.83 84.27,33.03,97.83 84.35,33.45,97.83 86.35,39.53,97.83 91.24,37.70,97.83 94.82,36.05,97.83 97.75,34.63,97.83 100.74,33.50,97.83 104.47,32.71,97.83">
         <request index="0" response="0000" foes="1010" cont="0"/>
         <request index="1" response="0101" foes="0101" cont="0"/>

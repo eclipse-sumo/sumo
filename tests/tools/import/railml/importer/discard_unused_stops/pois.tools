@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 13:38:54.809086 by Eclipse SUMO railml_import.py v1_29_0+0520-21b6d5b7005
+<!-- generated on 2026-12-17 14:02:22.713539 by Eclipse SUMO railml_import.py v1.29.0-0000000000
 <configuration>
     <output-basename value="out"/>
     <no-geo value="True"/>
@@ -10,6 +10,18 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="westernEnd" x="0.0" y="0.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="main"/>
+        <param key="node" value="west"/>
+        <param key="pos" value="0"/>
+        <param key="absPos" value="0"/>
+    </poi>
+    <poi id="easternEnd" x="2000.0" y="0.0" type="bufferStop" color="255,0,0" width="3" height="3" layer="10.0">
+        <param key="track" value="main"/>
+        <param key="node" value="east"/>
+        <param key="pos" value="2000"/>
+        <param key="absPos" value="2000"/>
+    </poi>
     <poi id="originOnMain" type="crossSection" x="300.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
     <poi id="throughOnMain" type="crossSection" x="950.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>
     <poi id="destinationOnMain" type="crossSection" x="1650.0" y="0.0" color="0,128,255" width="3" height="3" layer="10"/>

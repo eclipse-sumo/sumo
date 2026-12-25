@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T14:17:08.352688+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+<!-- generated on 2026-12-22T10:32:06.924471+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="out.tmp.net.xml"/>
+        <edge-files value="out.tunnel.edg.xml"/>
         <connection-files value="out.con.xml"/>
     </input>
 
@@ -71,9 +72,11 @@
 
     <junction id="begin" type="priority" x="2000.00" y="0.00" incLanes="-tr.200_0" intLanes=":begin_0_0" shape="2000.00,1.60 2000.00,-1.60 2000.00,1.60 2000.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="end" type="priority" x="3000.00" y="0.00" incLanes="tr.300_0" intLanes=":end_0_0" shape="3000.00,-1.60 3000.00,1.60 3000.00,-1.60 3000.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="main" type="rail_signal" x="2600.00" y="0.00" incLanes="-tr_0 tr_0" intLanes=":main_0_0 :main_1_0" shape="2600.00,1.60 2600.00,-1.60 2600.00,1.60">
         <request index="0" response="00" foes="00" cont="0"/>
