@@ -35,3 +35,6 @@ lcSigma
 
 # avoid strong lateral acceleration due to random lateral movement
 lcSigma_queued
+
+# standing vehicles do not slide sideways to keep minGapLat, bicycles still do
+standing_minGapLat
