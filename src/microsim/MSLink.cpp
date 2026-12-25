@@ -1071,15 +1071,24 @@ MSLink::opened(SUMOTime arrivalTime, double arrivalSpeed, double leaveSpeed, dou
     if (haveRed() && ego != nullptr && ego->isVehicle() && !MSGlobals::gUseMesoSim && myIndex >= 0 && myJunction->getLogic() != nullptr) {
         // A vehicle that overrides a red light still yields to conflicting approaches that can proceed.
         // The junction response includes only foes with priority under the underlying road rules.
-        const auto& conflicts = myJunction->getLogic()->getFoesFor(myIndex);
-        const auto& response = myJunction->getLogic()->getResponseFor(myIndex);
+        const MSJunctionLogic* const logic = myJunction->getLogic();
+        const auto& conflicts = logic->getFoesFor(myIndex);
+        const auto& response = logic->getResponseFor(myIndex);
         for (const MSEdge* edge : myJunction->getIncoming()) {
+            if (edge->isInternal() || edge->isCrossing()) {
+                // exit links share the index of their entry link but not its signal state
+                continue;
+            }
             for (const MSLane* lane : edge->getLanes()) {
                 for (const MSLink* foe : lane->getLinkCont()) {
-                    if (foe->myJunction == myJunction && foe->myIndex >= 0 && conflicts.test(foe->myIndex)
-                            && !response.test(foe->myIndex) && !foe->haveRed()
-                            && foe->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == foe->getLane(),
-                                                 impatience, decel, waitingTime, collectFoes, ego, false, dist)) {
+                    if (foe->myJunction != myJunction || foe->myIndex < 0 || foe->haveRed()
+                            || !conflicts.test(foe->myIndex) || response.test(foe->myIndex)) {
+                        continue;
+                    }
+                    // foes with a minor green light already yield to this link. Waiting for them would block both sides
+                    const bool foeYields = !foe->havePriority() && !foe->haveYellow() && logic->getResponseFor(foe->myIndex).test(myIndex);
+                    if (!foeYields && foe->blockedAtTime(arrivalTime, leaveTime, arrivalSpeed, leaveSpeed, myLane == foe->getLane(),
+                                                         impatience, decel, waitingTime, collectFoes, ego, false, dist)) {
                         return false;
                     }
                 }
