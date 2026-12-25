@@ -722,6 +722,28 @@ MESegment::limitedControlOverride(const MSLink* link) const {
 }
 
 
+bool
+MESegment::isPenalizedMinorLink(const MSLink* link) const {
+    return (!link->havePriority() &&
+            // do not apply penalty on top of tLSPenalty
+            !myTLSPenalty &&
+            // do not apply penalty if limited control is active
+            (!MSGlobals::gMesoLimitedJunctionControl || limitedControlOverride(link)));
+}
+
+
+SUMOTime
+MESegment::applyMinorPenaltyTau(SUMOTime tau, const MEVehicle* veh) const {
+    if (myCheckMinorPenalty) {
+        const MSLink* const link = getLink(veh, true);
+        if (link != nullptr && isPenalizedMinorLink(link)) {
+            return MAX2(tau, myTau_jf);
+        }
+    }
+    return tau;
+}
+
+
 SUMOTime
 MESegment::computeHeadway(Queue& /*q*/, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const {
     const bool nextFree = qNext.getOccupancy() <= next->myJamThreshold;
@@ -729,7 +751,7 @@ MESegment::computeHeadway(Queue& /*q*/, const Queue& qNext, const MESegment* con
                           ? (nextFree ? myTau_ff : myTau_fj)
                           : (nextFree ? myTau_jf : getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold)));
     assert(tau >= 0);
-    SUMOTime headway = tauWithVehLength(tau, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+    SUMOTime headway = tauWithVehLength(applyMinorPenaltyTau(tau, veh), veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime());
     if (myTLSPenalty) {
         const MSLink* const tllink = getLink(veh, true);
         if (tllink != nullptr && tllink->isTLSControlled()) {
@@ -1099,11 +1121,7 @@ MESegment::getLinkPenalty(const MEVehicle* veh) const {
             result += link->getMesoTLSPenalty();
         }
         // minor tls links may get an additional penalty
-        if (!link->havePriority() &&
-                // do not apply penalty on top of tLSPenalty
-                !myTLSPenalty &&
-                // do not apply penalty if limited control is active
-                (!MSGlobals::gMesoLimitedJunctionControl || limitedControlOverride(link))) {
+        if (isPenalizedMinorLink(link)) {
             result += myMinorPenalty;
         }
         return result;
