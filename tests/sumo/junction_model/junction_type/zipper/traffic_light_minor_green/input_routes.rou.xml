@@ -1,0 +1,5 @@
+<routes>
+    <flow id="left" begin="0" end="20" period="5" from="EC" to="CS" departSpeed="max"/>
+    <flow id="merge" begin="0" end="20" period="3" from="WC" to="CE" departLane="random" departSpeed="max"/>
+    <flow id="gap" begin="26" end="60" period="8" from="WC" to="CE" departLane="random" departSpeed="max"/>
+</routes>

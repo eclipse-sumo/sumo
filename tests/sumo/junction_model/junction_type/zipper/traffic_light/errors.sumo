@@ -1,0 +1,3 @@
+Error: Attribute 'type' in definition of junction 'C' is not a valid node type.
+Error: Unknown from-node 'C' for edge ':C_0'.
+Quitting (on error).

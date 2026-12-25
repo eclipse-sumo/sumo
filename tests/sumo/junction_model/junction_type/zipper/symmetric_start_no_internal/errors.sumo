@@ -1,0 +1,3 @@
+Warning: Network contains internal links which are ignored. Vehicles will 'jump' across junctions and thus underestimate route lengths and travel times.
+Warning: Teleporting vehicle 'a'; waited too long (jam), lane='AC_0', time=310.00.
+Warning: Vehicle 'a' ends teleporting on edge 'CD', time=310.00.

@@ -1,0 +1,5 @@
+<edges>
+    <edge id="AC" from="A" to="C"/>
+    <edge id="BC" from="B" to="C"/>
+    <edge id="CD" from="C" to="D"/>
+</edges>

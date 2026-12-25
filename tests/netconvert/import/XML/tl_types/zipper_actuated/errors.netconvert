@@ -1,0 +1,7 @@
+Error: When adding phase: illegal character 'Z' in state
+Error: Edge's 'AC' from-node 'A' is not known.
+Error: Edge's 'BC' from-node 'B' is not known.
+Error: Edge's 'CD' from-node 'C' is not known.
+Error: Missing position (at node ID='C').
+Error: No edges loaded.
+Quitting (on error).

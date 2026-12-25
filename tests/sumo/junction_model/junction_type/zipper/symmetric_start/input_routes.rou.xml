@@ -1,0 +1,11 @@
+<routes>
+    <vType id="t" sigma="0" speedDev="0"/>
+    <vehicle id="a" type="t" depart="0" departPos="last">
+        <route edges="AC CD"/>
+        <stop edge="AC" endPos="-1" until="10"/>
+    </vehicle>
+    <vehicle id="b" type="t" depart="0" departPos="last">
+        <route edges="BC CD"/>
+        <stop edge="BC" endPos="-1" until="10"/>
+    </vehicle>
+</routes>

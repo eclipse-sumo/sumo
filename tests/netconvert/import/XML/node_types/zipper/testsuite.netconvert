@@ -16,3 +16,6 @@ merge_intersection_difficult_angles
 
 # two edges merging into one
 merge_intersection_difficult_angles_pass
+
+# two edges merging into one with a pedestrian crossing (both links must be zipper links)
+merge_pedestrian_crossing
