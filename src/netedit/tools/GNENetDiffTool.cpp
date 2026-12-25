@@ -27,7 +27,7 @@
 #include <netedit/elements/GNEGeneralHandler.h>
 #include <netedit/frames/common/GNESelectorFrame.h>
 #include <utils/common/FileHelpers.h>
-#include <utils/iodevices/PlainXMLFormatter.h>
+#include <utils/common/iodevices/PlainXMLFormatter.h>
 #include <utils/xml/XMLSubSys.h>
 
 #include "GNENetDiffTool.h"
