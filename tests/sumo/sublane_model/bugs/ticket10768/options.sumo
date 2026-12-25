@@ -1,0 +1,1 @@
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml --lanechange-output lanechanges.xml --lateral-resolution 0.8 --emergencydecel.warning-threshold 0.5 --fcd-output fcd.xml --fcd-output.attributes lane,pos,posLat,speed --device.fcd.explicit passer --device.fcd.begin 140

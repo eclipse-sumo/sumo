@@ -1,0 +1,2 @@
+Warning: Vehicle 'ego' performs emergency braking on lane 'beg_2' with decel=7.22, wished=4.50, severity=0.60, time=7.00.
+Warning: Vehicle 'foe' performs emergency braking on lane 'beg_0' with decel=6.76, wished=4.50, severity=0.50, time=7.00.

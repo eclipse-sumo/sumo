@@ -1,0 +1,30 @@
+<routes>
+    <vType id="car" sigma="0"/>
+    <vType id="slow" sigma="0" maxSpeed="2"/>
+    <route id="r0" edges="beg end"/>
+    <!-- beg_2 has a major link, beg_0 and beg_1 have zipper links -->
+    <vehicle id="slow" type="slow" route="r0" depart="0" departSpeed="max" departPos="140" departLane="2"/>
+    <vehicle id="follower" type="car" route="r0" depart="0" departSpeed="max" departPos="100" departLane="2"/>
+    <!-- changes to a zipper lane within the zipper distance because it stops there -->
+    <vehicle id="stopper" type="car" route="r0" depart="40" departSpeed="max" departPos="100" departLane="2">
+        <stop lane="beg_1" endPos="180" duration="5"/>
+    </vehicle>
+    <!-- overtakes farther than the zipper distance from the junction -->
+    <vehicle id="slowUpstream" type="slow" route="r0" depart="80" departSpeed="max" departPos="50" departLane="2"/>
+    <vehicle id="early" type="car" route="r0" depart="80" departSpeed="max" departPos="10" departLane="2"/>
+    <!-- changes to a zipper lane within the zipper distance because its lane does not lead to the stop behind the junction -->
+    <vehicle id="required" type="car" route="r0" depart="200" departSpeed="max" departPos="100" departLane="2">
+        <stop lane="end_0" endPos="20" duration="5"/>
+    </vehicle>
+    <!-- changes to a zipper lane within the zipper distance to pass a stopped vehicle -->
+    <vehicle id="stopped" type="car" route="r0" depart="240" departSpeed="0" departPos="150" departLane="2">
+        <stop lane="beg_2" endPos="150" duration="15"/>
+    </vehicle>
+    <vehicle id="passStopped" type="car" route="r0" depart="240" departSpeed="5" departPos="110" departLane="2"/>
+    <!-- passes the stopped vehicle although its lane change model never changes for strategic reasons -->
+    <vType id="noStrategic" sigma="0" lcStrategic="-1"/>
+    <vehicle id="stopped2" type="car" route="r0" depart="280" departSpeed="0" departPos="150" departLane="2">
+        <stop lane="beg_2" endPos="150" duration="30"/>
+    </vehicle>
+    <vehicle id="passStopped2" type="noStrategic" route="r0" depart="280" departSpeed="5" departPos="110" departLane="2"/>
+</routes>

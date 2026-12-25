@@ -1,0 +1,36 @@
+<routes>
+    <vType id="car" sigma="0"/>
+    <vType id="slow" sigma="0" maxSpeed="8"/>
+    <route id="r0" edges="beg end"/>
+    <!-- beg_2 has a major link, beg_0 and beg_1 have zipper links -->
+    <vehicle id="leader" type="slow" route="r0" depart="0" departSpeed="0" departPos="175" departLane="2" speedFactor="1.01"/>
+    <vehicle id="ego" type="car" route="r0" depart="0" departSpeed="max" departPos="110" departLane="2" speedFactor="1.06"/>
+    <vehicle id="foe" type="car" route="r0" depart="0" departSpeed="8" departPos="110" departLane="0" speedFactor="0.94"/>
+    <!-- changes to a zipper lane within the zipper distance because it stops there -->
+    <vehicle id="stopper" type="car" route="r0" depart="40" departSpeed="max" departPos="100" departLane="2">
+        <stop lane="beg_1" endPos="180" duration="5"/>
+    </vehicle>
+    <!-- crosses the start of the zipper distance during its lane change -->
+    <vType id="verySlow" sigma="0" maxSpeed="3"/>
+    <vehicle id="leader2" type="verySlow" route="r0" depart="80" departSpeed="max" departPos="93" departLane="2"/>
+    <vehicle id="upstream" type="car" route="r0" depart="80" departSpeed="3" departPos="85" departLane="2"/>
+    <!-- moves aside within its major lane while passing a wide vehicle on the zipper lane -->
+    <vType id="wide" sigma="0" width="4" maxSpeed="3"/>
+    <vehicle id="wide" type="wide" route="r0" depart="140" departSpeed="max" departPos="160" departLane="1"/>
+    <vehicle id="passer" type="car" route="r0" depart="140" departSpeed="max" departPos="110" departLane="2"/>
+    <!-- changes to a zipper lane within the zipper distance because its lane does not lead to the stop behind the junction -->
+    <vehicle id="required" type="car" route="r0" depart="200" departSpeed="max" departPos="100" departLane="2">
+        <stop lane="end_0" endPos="20" duration="5"/>
+    </vehicle>
+    <!-- changes to a zipper lane within the zipper distance to pass a stopped vehicle -->
+    <vehicle id="stopped" type="car" route="r0" depart="240" departSpeed="0" departPos="150" departLane="2">
+        <stop lane="beg_2" endPos="150" duration="15"/>
+    </vehicle>
+    <vehicle id="passStopped" type="car" route="r0" depart="240" departSpeed="5" departPos="110" departLane="2"/>
+    <!-- passes the stopped vehicle although its lane change model never changes for strategic reasons -->
+    <vType id="noStrategic" sigma="0" lcStrategic="-1"/>
+    <vehicle id="stopped2" type="car" route="r0" depart="280" departSpeed="0" departPos="150" departLane="2">
+        <stop lane="beg_2" endPos="150" duration="30"/>
+    </vehicle>
+    <vehicle id="passStopped2" type="noStrategic" route="r0" depart="280" departSpeed="5" departPos="110" departLane="2"/>
+</routes>
