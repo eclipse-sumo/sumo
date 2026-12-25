@@ -1428,6 +1428,11 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme.addColor(RGBColor::YELLOW, 5000.);
     scheme.addColor(RGBColor::RED, 10000.);
     vehicleColorer.addScheme(scheme);
+    scheme = GUIColorScheme("by time-to-event", TL("by time-to-event"), RGBColor::RED, "", false, -60, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::YELLOW, 0.);
+    scheme.addColor(RGBColor::GREEN, 60.);
+    scheme.setAllowsNegativeValues(true);
+    vehicleColorer.addScheme(scheme);
 
     /// add person coloring schemes
     personColorer.addScheme(GUIColorScheme("given person/type color", TL("given person/type color"), RGBColor::BLUE, "", true));

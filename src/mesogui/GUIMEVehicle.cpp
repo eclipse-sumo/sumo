@@ -221,6 +221,8 @@ GUIMEVehicle::getColorValue(const GUIVisualizationSettings& /* s */, int activeS
             return hasDeparted() ? STEPS2TIME(SIMSTEP - getDeparture()) : 0;
         case 38: // distance travelled
             return hasDeparted() ? getOdometer() : 0;
+        case 39: // time-to-event, negative once the planned leave time has passed
+            return hasDeparted() ? STEPS2TIME(MIN2(getEventTime(), getBlockTime()) - SIMSTEP) : 0;
     }
     return 0;
 }
