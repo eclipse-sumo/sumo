@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-20T13:03:14.145426+01:00 by Eclipse SUMO sumo v1_26_0+0736-a86b6e37931
+<!-- generated on 2026-12-25T09:40:48.806952+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -28,6 +28,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <extrapolate-departpos value="true"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
     </processing>
 
     <report>
@@ -46,28 +48,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <SSMLog>
-    <conflict begin="171.00" end="174.75" ego="flow_1.26" foe="flow_0.2">
-        <minTTC time="174.25" position="4274.54,101.78" type="20" value="0.44" speed="21.61"/>
+    <conflict begin="171.00" end="175.00" ego="flow_1.26" foe="flow_0.2">
+        <minTTC time="174.50" position="4275.98,101.78" type="20" value="0.25" speed="20.20"/>
     </conflict>
-    <conflict begin="172.25" end="174.75" ego="flow_1.26" foe="flow_0.5">
-        <minTTC time="174.25" position="4240.58,101.79" type="20" value="1.71" speed="21.61"/>
+    <conflict begin="172.25" end="175.00" ego="flow_1.26" foe="flow_0.5">
+        <minTTC time="174.50" position="4242.63,101.78" type="20" value="1.57" speed="20.20"/>
     </conflict>
-    <conflict begin="171.00" end="174.75" ego="flow_0.2" foe="flow_1.26">
-        <minTTC time="174.25" position="4274.54,101.78" type="20" value="0.44" speed="23.17"/>
+    <conflict begin="171.00" end="175.00" ego="flow_0.2" foe="flow_1.26">
+        <minTTC time="174.50" position="4275.98,101.78" type="20" value="0.25" speed="21.55"/>
     </conflict>
-    <conflict begin="172.25" end="174.75" ego="flow_0.5" foe="flow_1.26">
-        <minTTC time="174.25" position="4240.58,101.79" type="20" value="1.71" speed="29.64"/>
+    <conflict begin="172.25" end="175.00" ego="flow_0.5" foe="flow_1.26">
+        <minTTC time="174.50" position="4242.63,101.78" type="20" value="1.57" speed="29.07"/>
     </conflict>
     <conflict begin="326.00" end="330.00" ego="flow_1.67" foe="flow_0.47">
-        <minTTC time="329.50" position="4217.01,101.79" type="20" value="0.40" speed="19.38"/>
+        <minTTC time="329.50" position="4218.41,101.79" type="20" value="0.42" speed="19.38"/>
     </conflict>
     <conflict begin="326.00" end="330.00" ego="flow_0.47" foe="flow_1.67">
-        <minTTC time="329.50" position="4217.01,101.79" type="20" value="0.40" speed="22.29"/>
-    </conflict>
-    <conflict begin="461.25" end="462.00" ego="flow_1.101" foe="flow_0.80">
-        <minTTC time="461.50" position="3674.12,101.83" type="20" value="2.49" speed="30.15"/>
-    </conflict>
-    <conflict begin="461.25" end="462.00" ego="flow_0.80" foe="flow_1.101">
-        <minTTC time="461.50" position="3674.12,101.83" type="20" value="2.49" speed="20.35"/>
+        <minTTC time="329.50" position="4218.41,101.79" type="20" value="0.42" speed="22.28"/>
     </conflict>
 </SSMLog>

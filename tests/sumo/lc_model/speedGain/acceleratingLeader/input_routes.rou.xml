@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r0" edges="beg"/>
+
+    <!-- the accelerating leader reaches the same speed as ego, the left lane gives no speed gain -->
+    <vehicle id="sameSpeed.leader" type="truck" route="r0" depart="0" departLane="0" departPos="50" departSpeed="4"/>
+    <vehicle id="sameSpeed.ego" type="truck" route="r0" depart="0" departLane="0" departPos="25" departSpeed="4"/>
+    <vehicle id="sameSpeed.fast" type="car" route="r0" depart="0" departLane="1" departPos="100" departSpeed="max"/>
+
+    <!-- the accelerating leader stays slower than the traffic on the left lane, ego should change early -->
+    <vehicle id="slowLeader.leader" type="tractor" route="r0" depart="300" departLane="0" departPos="50" departSpeed="0"/>
+    <vehicle id="slowLeader.ego" type="truck" route="r0" depart="300" departLane="0" departPos="25" departSpeed="0"/>
+    <vehicle id="slowLeader.fast" type="car" route="r0" depart="300" departLane="1" departPos="100" departSpeed="max"/>
+</routes>

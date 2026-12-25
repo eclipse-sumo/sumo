@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-03-04 15:48:20 by Eclipse SUMO sumo Version v1_22_0+0626-81fd0e9bc42
+<!-- generated on 2026-12-25T09:40:47.869127+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,6 +29,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -48,89 +50,87 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
     <timestep time="240.00">
-        <vehicle id="left.73" acceleration="0.27"/>
+        <vehicle id="left.73" acceleration="0.51"/>
     </timestep>
     <timestep time="241.00">
-        <vehicle id="left.73" acceleration="-0.09"/>
+        <vehicle id="left.73" acceleration="-0.23"/>
     </timestep>
     <timestep time="242.00">
-        <vehicle id="left.73" acceleration="-0.75"/>
+        <vehicle id="left.73" acceleration="-0.23"/>
     </timestep>
     <timestep time="243.00">
-        <vehicle id="left.73" acceleration="0.24"/>
+        <vehicle id="left.73" acceleration="0.01"/>
     </timestep>
     <timestep time="244.00">
-        <vehicle id="left.73" acceleration="0.43"/>
+        <vehicle id="left.73" acceleration="-0.29"/>
     </timestep>
     <timestep time="245.00">
-        <vehicle id="left.73" acceleration="0.63"/>
+        <vehicle id="left.73" acceleration="0.94"/>
     </timestep>
     <timestep time="246.00">
-        <vehicle id="left.73" acceleration="0.44"/>
+        <vehicle id="left.73" acceleration="0.02"/>
     </timestep>
     <timestep time="247.00">
-        <vehicle id="left.73" acceleration="-0.18"/>
+        <vehicle id="left.73" acceleration="-0.51"/>
     </timestep>
     <timestep time="248.00">
-        <vehicle id="left.73" acceleration="0.51"/>
+        <vehicle id="left.73" acceleration="0.66"/>
     </timestep>
     <timestep time="249.00">
-        <vehicle id="left.73" acceleration="-0.56"/>
+        <vehicle id="left.73" acceleration="-0.06"/>
     </timestep>
     <timestep time="250.00">
-        <vehicle id="left.73" acceleration="-0.19"/>
+        <vehicle id="left.73" acceleration="-0.33"/>
     </timestep>
     <timestep time="251.00">
-        <vehicle id="left.73" acceleration="-0.05"/>
+        <vehicle id="left.73" acceleration="0.42"/>
     </timestep>
     <timestep time="252.00">
-        <vehicle id="left.73" acceleration="-0.03"/>
+        <vehicle id="left.73" acceleration="0.12"/>
     </timestep>
     <timestep time="253.00">
-        <vehicle id="left.73" acceleration="-0.34"/>
+        <vehicle id="left.73" acceleration="0.11"/>
     </timestep>
     <timestep time="254.00">
-        <vehicle id="left.73" acceleration="0.51"/>
+        <vehicle id="left.73" acceleration="1.15"/>
     </timestep>
     <timestep time="255.00">
-        <vehicle id="left.73" acceleration="-0.34"/>
+        <vehicle id="left.73" acceleration="0.35"/>
     </timestep>
     <timestep time="256.00">
-        <vehicle id="left.73" acceleration="-0.22"/>
+        <vehicle id="left.73" acceleration="0.25"/>
     </timestep>
     <timestep time="257.00">
-        <vehicle id="left.73" acceleration="0.82"/>
+        <vehicle id="left.73" acceleration="-0.27"/>
     </timestep>
     <timestep time="258.00">
-        <vehicle id="left.73" acceleration="1.45"/>
+        <vehicle id="left.73" acceleration="2.33"/>
     </timestep>
     <timestep time="259.00">
-        <vehicle id="left.73" acceleration="2.16"/>
+        <vehicle id="left.73" acceleration="1.72"/>
     </timestep>
     <timestep time="260.00">
         <vehicle id="left.73" acceleration="1.34"/>
     </timestep>
     <timestep time="261.00">
-        <vehicle id="left.73" acceleration="1.85"/>
+        <vehicle id="left.73" acceleration="2.14"/>
     </timestep>
     <timestep time="262.00">
-        <vehicle id="left.73" acceleration="1.94"/>
+        <vehicle id="left.73" acceleration="1.35"/>
     </timestep>
     <timestep time="263.00">
-        <vehicle id="left.73" acceleration="1.61"/>
+        <vehicle id="left.73" acceleration="2.09"/>
     </timestep>
     <timestep time="264.00">
-        <vehicle id="left.73" acceleration="1.50"/>
+        <vehicle id="left.73" acceleration="1.61"/>
     </timestep>
     <timestep time="265.00">
-        <vehicle id="left.73" acceleration="1.69"/>
+        <vehicle id="left.73" acceleration="1.50"/>
     </timestep>
     <timestep time="266.00">
-        <vehicle id="left.73" acceleration="1.84"/>
+        <vehicle id="left.73" acceleration="1.69"/>
     </timestep>
-    <timestep time="267.00">
-        <vehicle id="left.73" acceleration="2.59"/>
-    </timestep>
+    <timestep time="267.00"/>
     <timestep time="268.00"/>
     <timestep time="269.00"/>
     <timestep time="270.00"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-27T11:30:54.524768+01:00 by Eclipse SUMO sumo v1_27_0+0028-4afeaf1bc48
+<!-- generated on 2026-12-25T09:40:21.625194+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -151,9 +151,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="1471.00" id="2881" programID="NEMA" phase="1" state="yyyyyrrrrrrr" name="4+4"/>
     <tlsState time="1476.00" id="2881" programID="NEMA" phase="0" state="rrrrrrrrrrrr" name="4+4"/>
     <tlsState time="1477.00" id="2881" programID="NEMA" phase="1" state="srrrrGGGGrrr" name="1+6"/>
-    <tlsState time="1490.00" id="2881" programID="NEMA" phase="0" state="srrrrGGyyrrr" name="1+6"/>
-    <tlsState time="1494.00" id="2881" programID="NEMA" phase="1" state="srrrrGGrrrrr" name="1+6"/>
-    <tlsState time="1495.00" id="2881" programID="NEMA" phase="0" state="srrrrGGrrGGG" name="2+6"/>
+    <tlsState time="1491.00" id="2881" programID="NEMA" phase="0" state="srrrrGGyyrrr" name="1+6"/>
+    <tlsState time="1495.00" id="2881" programID="NEMA" phase="1" state="srrrrGGrrrrr" name="1+6"/>
+    <tlsState time="1496.00" id="2881" programID="NEMA" phase="0" state="srrrrGGrrGGG" name="2+6"/>
     <tlsState time="1565.00" id="2881" programID="NEMA" phase="1" state="srrrryyrryyy" name="2+6"/>
     <tlsState time="1569.00" id="2881" programID="NEMA" phase="0" state="rrrrrrrrrrrr" name="2+6"/>
     <tlsState time="1570.00" id="2881" programID="NEMA" phase="1" state="GGGGGrrrrrrr" name="4+4"/>
@@ -187,18 +187,18 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <tlsState time="1951.00" id="2881" programID="NEMA" phase="1" state="yyyyyrrrrrrr" name="4+4"/>
     <tlsState time="1956.00" id="2881" programID="NEMA" phase="0" state="rrrrrrrrrrrr" name="4+4"/>
     <tlsState time="1957.00" id="2881" programID="NEMA" phase="1" state="srrrrGGGGrrr" name="1+6"/>
-    <tlsState time="1971.00" id="2881" programID="NEMA" phase="0" state="srrrrGGyyrrr" name="1+6"/>
-    <tlsState time="1975.00" id="2881" programID="NEMA" phase="1" state="srrrrGGrrrrr" name="1+6"/>
-    <tlsState time="1976.00" id="2881" programID="NEMA" phase="0" state="srrrrGGrrGGG" name="2+6"/>
+    <tlsState time="1973.00" id="2881" programID="NEMA" phase="0" state="srrrrGGyyrrr" name="1+6"/>
+    <tlsState time="1977.00" id="2881" programID="NEMA" phase="1" state="srrrrGGrrrrr" name="1+6"/>
+    <tlsState time="1978.00" id="2881" programID="NEMA" phase="0" state="srrrrGGrrGGG" name="2+6"/>
     <tlsState time="2045.00" id="2881" programID="NEMA" phase="1" state="srrrryyrryyy" name="2+6"/>
     <tlsState time="2049.00" id="2881" programID="NEMA" phase="0" state="rrrrrrrrrrrr" name="2+6"/>
     <tlsState time="2050.00" id="2881" programID="NEMA" phase="1" state="GGGGGrrrrrrr" name="4+4"/>
     <tlsState time="2071.00" id="2881" programID="NEMA" phase="0" state="yyyyyrrrrrrr" name="4+4"/>
     <tlsState time="2076.00" id="2881" programID="NEMA" phase="1" state="rrrrrrrrrrrr" name="4+4"/>
     <tlsState time="2077.00" id="2881" programID="NEMA" phase="0" state="srrrrGGGGrrr" name="1+6"/>
-    <tlsState time="2084.00" id="2881" programID="NEMA" phase="1" state="srrrrGGyyrrr" name="1+6"/>
-    <tlsState time="2088.00" id="2881" programID="NEMA" phase="0" state="srrrrGGrrrrr" name="1+6"/>
-    <tlsState time="2089.00" id="2881" programID="NEMA" phase="1" state="srrrrGGrrGGG" name="2+6"/>
+    <tlsState time="2085.00" id="2881" programID="NEMA" phase="1" state="srrrrGGyyrrr" name="1+6"/>
+    <tlsState time="2089.00" id="2881" programID="NEMA" phase="0" state="srrrrGGrrrrr" name="1+6"/>
+    <tlsState time="2090.00" id="2881" programID="NEMA" phase="1" state="srrrrGGrrGGG" name="2+6"/>
     <tlsState time="2165.00" id="2881" programID="NEMA" phase="0" state="srrrryyrryyy" name="2+6"/>
     <tlsState time="2169.00" id="2881" programID="NEMA" phase="1" state="rrrrrrrrrrrr" name="2+6"/>
     <tlsState time="2170.00" id="2881" programID="NEMA" phase="0" state="GGGGGrrrrrrr" name="4+4"/>

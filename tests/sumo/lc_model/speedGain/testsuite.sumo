@@ -21,3 +21,6 @@ keepRight0_speedGainLookahead5
 
 # neighboring lane permits higher speed and ego should change
 laneSpeed_higher
+
+# the leader accelerates and ego should only change if the left lane permits a higher speed than the leader can reach
+acceleratingLeader

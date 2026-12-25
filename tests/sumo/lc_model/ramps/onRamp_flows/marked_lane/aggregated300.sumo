@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-25T12:37:54.265381+01:00 by Eclipse SUMO sumo v1_27_1+0469-e17aa8a62df
+<!-- generated on 2026-12-25T09:40:40.196301+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,22 +39,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
-    <interval begin="0.00" end="1030.00" id="laneData">
+    <interval begin="0.00" end="1024.00" id="laneData">
         <edge id="beg2">
-            <lane id="beg2_0" sampledSeconds="2507.94" traveltime="111.32" overlapTraveltime="114.47" density="0.78" overlapDensity="0.81" laneDensity="0.78" occupancy="0.40" waitingTime="43.00" timeLoss="663.48" speed="26.18" speedRelative="0.73" departed="370" arrived="0" entered="0" left="264" laneChangedFrom="108" laneChangedTo="2" flow="75.16" distance="64342.75"/>
-            <lane id="beg2_1" sampledSeconds="2268.45" traveltime="88.27" overlapTraveltime="88.51" density="0.71" overlapDensity="0.74" laneDensity="0.71" occupancy="0.36" waitingTime="0.00" timeLoss="138.81" speed="33.86" speedRelative="0.94" departed="325" arrived="0" entered="0" left="431" laneChangedFrom="2" laneChangedTo="108" flow="87.21" distance="74657.25"/>
+            <lane id="beg2_0" sampledSeconds="2678.92" traveltime="120.09" overlapTraveltime="123.85" density="0.83" overlapDensity="0.87" laneDensity="0.83" occupancy="0.43" waitingTime="39.00" timeLoss="853.95" speed="24.20" speedRelative="0.67" departed="377" arrived="0" entered="0" left="260" laneChangedFrom="118" laneChangedTo="1" flow="74.64" distance="63526.76"/>
+            <lane id="beg2_1" sampledSeconds="2283.31" traveltime="87.93" overlapTraveltime="88.13" density="0.72" overlapDensity="0.75" laneDensity="0.72" occupancy="0.37" waitingTime="0.00" timeLoss="134.17" speed="34.01" speedRelative="0.94" departed="318" arrived="0" entered="0" left="435" laneChangedFrom="1" laneChangedTo="118" flow="88.68" distance="75473.24"/>
         </edge>
         <edge id="end">
-            <lane id="end_0" sampledSeconds="4014.91" traveltime="8.50" overlapTraveltime="8.67" density="19.94" overlapDensity="20.30" laneDensity="19.94" occupancy="9.85" waitingTime="0.00" timeLoss="1448.51" speed="22.73" speedRelative="0.63" departed="0" arrived="464" entered="464" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1621.75" distance="89088.00"/>
-            <lane id="end_1" sampledSeconds="2680.68" traveltime="5.77" overlapTraveltime="5.91" density="13.25" overlapDensity="13.56" laneDensity="13.25" occupancy="6.61" waitingTime="0.00" timeLoss="213.62" speed="33.31" speedRelative="0.93" departed="0" arrived="454" entered="454" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1586.80" distance="87168.00"/>
+            <lane id="end_0" sampledSeconds="3923.67" traveltime="8.45" overlapTraveltime="8.62" density="19.61" overlapDensity="19.96" laneDensity="19.61" occupancy="9.69" waitingTime="0.00" timeLoss="1397.10" speed="22.85" speedRelative="0.63" departed="0" arrived="457" entered="456" left="0" laneChangedFrom="0" laneChangedTo="1" flow="1603.80" distance="87588.84"/>
+            <lane id="end_1" sampledSeconds="2731.92" traveltime="5.78" overlapTraveltime="5.93" density="13.59" overlapDensity="13.90" laneDensity="13.59" occupancy="6.78" waitingTime="0.00" timeLoss="228.53" speed="33.23" speedRelative="0.92" departed="0" arrived="461" entered="462" left="0" laneChangedFrom="1" laneChangedTo="0" flow="1623.54" distance="88667.06"/>
         </edge>
         <edge id="merge">
-            <lane id="merge_0" sampledSeconds="1664.71" traveltime="11.95" overlapTraveltime="12.60" density="17.57" overlapDensity="17.57" laneDensity="17.57" occupancy="8.58" waitingTime="448.00" timeLoss="1306.45" speed="7.70" speedRelative="0.21" departed="0" arrived="0" entered="223" left="0" laneChangedFrom="223" laneChangedTo="0" flow="486.88" distance="12815.84"/>
-            <lane id="merge_1" sampledSeconds="3490.00" traveltime="9.85" overlapTraveltime="10.24" density="34.72" overlapDensity="36.83" laneDensity="34.72" occupancy="17.57" waitingTime="244.00" timeLoss="2558.19" speed="9.47" speedRelative="0.26" departed="0" arrived="0" entered="264" left="464" laneChangedFrom="23" laneChangedTo="223" flow="1167.46" distance="30730.17"/>
-            <lane id="merge_2" sampledSeconds="1345.66" traveltime="2.87" overlapTraveltime="3.02" density="13.45" overlapDensity="14.20" laneDensity="13.45" occupancy="6.74" waitingTime="0.00" timeLoss="153.12" speed="32.09" speedRelative="0.89" departed="0" arrived="0" entered="431" left="454" laneChangedFrom="0" laneChangedTo="23" flow="1554.20" distance="40909.97"/>
+            <lane id="merge_0" sampledSeconds="1835.43" traveltime="13.13" overlapTraveltime="13.84" density="19.48" overlapDensity="19.48" laneDensity="19.48" occupancy="9.56" waitingTime="645.00" timeLoss="1475.80" speed="7.01" speedRelative="0.19" departed="0" arrived="0" entered="223" left="0" laneChangedFrom="223" laneChangedTo="0" flow="491.43" distance="12860.28"/>
+            <lane id="merge_1" sampledSeconds="3712.76" traveltime="10.69" overlapTraveltime="11.06" density="37.34" overlapDensity="39.41" laneDensity="37.34" occupancy="18.85" waitingTime="270.00" timeLoss="2793.72" speed="8.77" speedRelative="0.24" departed="0" arrived="0" entered="260" left="456" laneChangedFrom="27" laneChangedTo="223" flow="1156.70" distance="30269.62"/>
+            <lane id="merge_2" sampledSeconds="1335.72" traveltime="2.81" overlapTraveltime="2.97" density="13.41" overlapDensity="14.18" laneDensity="13.41" occupancy="6.72" waitingTime="0.00" timeLoss="131.78" speed="32.67" speedRelative="0.91" departed="0" arrived="0" entered="435" left="462" laneChangedFrom="0" laneChangedTo="27" flow="1579.21" distance="41326.09"/>
         </edge>
         <edge id="onRamp">
-            <lane id="onRamp_0" sampledSeconds="2194.03" traveltime="9.70" overlapTraveltime="10.01" density="6.89" overlapDensity="7.11" laneDensity="6.89" occupancy="3.50" waitingTime="3.00" timeLoss="333.96" speed="30.45" speedRelative="0.85" departed="223" arrived="0" entered="0" left="223" laneChangedFrom="0" laneChangedTo="0" flow="766.15" distance="65700.25"/>
+            <lane id="onRamp_0" sampledSeconds="2203.30" traveltime="9.74" overlapTraveltime="10.05" density="6.96" overlapDensity="7.18" laneDensity="6.96" occupancy="3.53" waitingTime="11.00" timeLoss="343.23" speed="30.33" speedRelative="0.84" departed="223" arrived="0" entered="0" left="223" laneChangedFrom="0" laneChangedTo="0" flow="770.64" distance="65700.25"/>
         </edge>
     </interval>
 </meandata>
