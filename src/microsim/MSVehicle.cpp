@@ -5714,6 +5714,10 @@ MSVehicle::checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, do
         return;
     }
     auto isMergedNeighbor = [&](int dir) -> bool {
+        if (link == nullptr) {
+            // only the neighboring lane leads to the entered lane, so nothing merges
+            return false;
+        }
         const MSLane* oldNeigh = oldLane->getParallelLane(dir, false);
         if (oldNeigh == nullptr) {
             return false;
@@ -5722,13 +5726,8 @@ MSVehicle::checkMergeManeuverAbort(const MSLane* oldLane, const MSLink* link, do
         if (neighLink == nullptr) {
             return false;
         }
-        if (link != nullptr) {
-            const double shiftDiff = fabs(neighLink->getLateralShift() - link->getLateralShift());
-            if (shiftDiff >= 0.5 * (oldLane->getWidth() + oldNeigh->getWidth()) - POSITION_EPS) {
-                return false;
-            }
-        }
-        return true;
+        const double shiftDiff = fabs(neighLink->getLateralShift() - link->getLateralShift());
+        return shiftDiff < 0.5 * (oldLane->getWidth() + oldNeigh->getWidth()) - POSITION_EPS;
     };
     if (MSGlobals::gLateralResolution > 0) {
         const double lcmManeuverDist = myLaneChangeModel->getManeuverDist();
