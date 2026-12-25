@@ -362,6 +362,7 @@ SUMOVTypeParameter::SUMOVTypeParameter(const std::string& vtid, const SUMOVehicl
       maxPlatformDistance(3.),
       timeToTeleport(TTT_UNSET),
       timeToTeleportBidi(TTT_UNSET),
+      timeToTeleportDisconnected(TTT_UNSET),
       speedFactorPremature(-1),
       frontSeatPos(1.7),
       seatingWidth(-1),
@@ -580,6 +581,9 @@ SUMOVTypeParameter::write(OutputDevice& dev) const {
     }
     if (wasSet(VTYPEPARS_TTT_BIDI_SET)) {
         dev.writeAttr(SUMO_ATTR_TIME_TO_TELEPORT_BIDI, time2string(timeToTeleportBidi));
+    }
+    if (wasSet(VTYPEPARS_TTT_DISCONNECTED_SET)) {
+        dev.writeAttr(SUMO_ATTR_TIME_TO_TELEPORT_DISCONNECTED, time2string(timeToTeleportDisconnected));
     }
     if (wasSet(VTYPEPARS_SPEEDFACTOR_PREMATURE_SET)) {
         dev.writeAttr(SUMO_ATTR_SPEEDFACTOR_PREMATURE, speedFactorPremature);
@@ -1100,6 +1104,12 @@ SUMOVTypeParameter::getTimeToTeleport(SUMOTime defaultValue) const {
 SUMOTime
 SUMOVTypeParameter::getTimeToTeleportBidi(SUMOTime defaultValue) const {
     return timeToTeleportBidi == TTT_UNSET ? defaultValue : timeToTeleportBidi;
+}
+
+
+SUMOTime
+SUMOVTypeParameter::getTimeToTeleportDisconnected(SUMOTime defaultValue) const {
+    return timeToTeleportDisconnected == TTT_UNSET ? defaultValue : timeToTeleportDisconnected;
 }
 
 LinearApproxHelpers::LinearApproxMap

@@ -2432,9 +2432,10 @@ MSLane::executeMovements(const SUMOTime t) {
     if (firstNotStopped != nullptr) {
         const SUMOTime ttt = firstNotStopped->getVehicleType().getParameter().getTimeToTeleport(MSGlobals::gTimeToGridlock);
         const SUMOTime tttb = firstNotStopped->getVehicleType().getParameter().getTimeToTeleportBidi(MSGlobals::gTimeToTeleportBidi);
-        if (ttt > 0 || MSGlobals::gTimeToGridlockHighways > 0 || MSGlobals::gTimeToTeleportDisconnected >= 0 || tttb > 0 || MSGlobals::gTimeToTeleportRSDeadlock > 0) {
+        const SUMOTime tttd = firstNotStopped->getVehicleType().getParameter().getTimeToTeleportDisconnected(MSGlobals::gTimeToTeleportDisconnected);
+        if (ttt > 0 || MSGlobals::gTimeToGridlockHighways > 0 || tttd >= 0 || tttb > 0 || MSGlobals::gTimeToTeleportRSDeadlock > 0) {
             const bool wrongLane = !appropriate(firstNotStopped);
-            const bool disconnected = (MSGlobals::gTimeToTeleportDisconnected >= 0
+            const bool disconnected = (tttd >= 0
                                        && firstNotStopped->succEdge(1) != nullptr
                                        && firstNotStopped->getEdge()->allowedLanes(*firstNotStopped->succEdge(1), firstNotStopped->getVClass()) == nullptr);
 
@@ -2445,7 +2446,7 @@ MSLane::executeMovements(const SUMOTime t) {
                             && firstNotStopped->getWaitingTime() > MSGlobals::gTimeToGridlockHighways
                             && getSpeedLimit() > MSGlobals::gGridlockHighwaysSpeed && wrongLane
                             && !disconnected;
-            const bool r3 = disconnected && firstNotStopped->getWaitingTime() > MSGlobals::gTimeToTeleportDisconnected;
+            const bool r3 = disconnected && firstNotStopped->getWaitingTime() > tttd;
             const bool r4 = !r1 && !r2 && !r3 && tttb > 0
                             && firstNotStopped->getWaitingTime() > tttb && getBidiLane() && !disconnected;
             const bool r5 = MSGlobals::gTimeToTeleportRSDeadlock > 0 && MSRailSignalControl::hasInstance() && !r1 && !r2 && !r3 && !r4

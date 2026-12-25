@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="long" sigma="0" length="95"/>
+    <vType id="ten" sigma="0" timeToTeleportDisconnected="10"/>
+    <!-- the blocker stops at the end of 'beg' and fills the last mesoscopic segment -->
+    <vehicle id="blocker" type="long" depart="0">
+        <route edges="beg middle"/>
+        <stop lane="beg_0" endPos="495" duration="100"/>
+    </vehicle>
+    <vehicle id="ten" type="ten" depart="10">
+        <route edges="beg end rend"/>
+    </vehicle>
+</routes>
