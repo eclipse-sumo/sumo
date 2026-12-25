@@ -392,6 +392,55 @@ MSLCHelper::isBidiFollower(const MSVehicle* ego, const MSVehicle* follower) {
 
 
 bool
+MSLCHelper::isOncoming(const MSVehicle& ego, const MSVehicle* foe, bool downstream) {
+    if (foe == nullptr) {
+        return false;
+    }
+    // foe may be on a junction between two edges or its back may still be on other edges
+    ConstMSEdgeVector foeEdges({&foe->getLane()->getNormalSuccessorLane()->getEdge(), &foe->getLane()->getNormalPredecessorLane()->getEdge()});
+    for (const MSLane* const further : foe->getFurtherLanes()) {
+        foeEdges.push_back(&further->getEdge());
+    }
+    ConstMSEdgeVector foeBidiEdges;
+    for (const MSEdge* const edge : foeEdges) {
+        if (edge->getBidiEdge() != nullptr) {
+            foeBidiEdges.push_back(edge->getBidiEdge());
+        }
+    }
+    if (foeBidiEdges.empty()) {
+        return false;
+    }
+    // edges to search with the distance between them and the current edge of ego
+    std::vector<std::pair<const MSEdge*, double> > search;
+    const ConstMSEdgeVector& route = ego.getRoute().getEdges();
+    for (int i = ego.getRoutePosition(); i < (int)route.size() && (downstream || search.empty()); i++) {
+        search.push_back(std::make_pair(route[i], 0.));
+    }
+    // ego may have entered from another edge than its follower. Use the range of MSLane::getFollowersOnConsecutive
+    const double maxDist = ego.getLane()->getMaximumBrakeDist();
+    std::set<const MSEdge*> visited({search.front().first});
+    for (int i = 0; i < (int)search.size(); i++) {
+        const MSEdge* const edge = search[i].first;
+        if (std::find(foeEdges.begin(), foeEdges.end(), edge) != foeEdges.end()) {
+            return false;
+        }
+        if (std::find(foeBidiEdges.begin(), foeBidiEdges.end(), edge) != foeBidiEdges.end()) {
+            return true;
+        }
+        const double dist = search[i].second + (i == 0 ? 0 : edge->getLength());
+        if (!downstream && dist < maxDist) {
+            for (const MSEdge* const pred : edge->getPredecessors()) {
+                if (visited.insert(pred).second) {
+                    search.push_back(std::make_pair(pred, dist));
+                }
+            }
+        }
+    }
+    return false;
+}
+
+
+bool
 MSLCHelper::unwillingToHelp(const MSVehicle& ego, double plannedSpeed, const MSVehicle& nv) {
     if (nv.getLaneChangeModel().getCooperativeHelpTime() < 0 || ego.getWaitingTime() < nv.getLaneChangeModel().getCooperativeHelpTime()) {
         // ego vehicle has not been waiting long enough to be eligible for unconditional help

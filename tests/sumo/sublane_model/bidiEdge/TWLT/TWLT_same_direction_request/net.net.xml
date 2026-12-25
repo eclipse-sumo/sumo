@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T17:07:20.068385+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="net.nod.xml"/>
+        <edge-files value="net.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="false"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,1.60" convBoundary="0.00,0.00,300.00,3.20" origBoundary="0.00,-1.60,300.00,1.60" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" speed="13.90" length="0.10" shape="0.00,1.60 0.00,1.60"/>
+    </edge>
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" speed="13.90" length="0.10" shape="300.00,1.60 300.00,1.60"/>
+    </edge>
+
+    <edge id="AB" from="A" to="B" priority="-1" shape="0.00,3.20 300.00,3.20" bidi="BA">
+        <lane id="AB_0" index="0" speed="13.90" length="300.00" shape="0.00,-1.60 300.00,-1.60"/>
+        <lane id="AB_1" index="1" speed="13.90" length="300.00" shape="0.00,1.60 300.00,1.60"/>
+    </edge>
+    <edge id="BA" from="B" to="A" priority="-1" shape="300.00,0.00 0.00,0.00" bidi="AB">
+        <lane id="BA_0" index="0" speed="13.90" length="300.00" shape="300.00,4.80 0.00,4.80"/>
+        <lane id="BA_1" index="1" speed="13.90" length="300.00" shape="300.00,1.60 0.00,1.60"/>
+    </edge>
+
+    <junction id="A" type="priority" x="0.00" y="1.60" incLanes="BA_0 BA_1" intLanes=":A_0_0" shape="0.00,3.20 0.00,6.40 0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="B" type="priority" x="300.00" y="1.60" incLanes="AB_0 AB_1" intLanes=":B_0_0" shape="300.00,0.00 300.00,-3.20 300.00,3.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="AB" to="BA" fromLane="1" toLane="1" via=":B_0_0" dir="t" state="M"/>
+    <connection from="BA" to="AB" fromLane="1" toLane="1" via=":A_0_0" dir="t" state="M"/>
+
+    <connection from=":A_0" to="AB" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":B_0" to="BA" fromLane="0" toLane="1" dir="t" state="M"/>
+
+</net>

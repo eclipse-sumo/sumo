@@ -48,6 +48,9 @@ bikePreferOvertakeRight
 # broken departure symmetry
 2edges_between2
 
+# an oncoming vehicle that still occupies the edge with its back must not be asked to adapt its speed
+2edges_oncoming_request
+
 # a single pair of bidi-edges and 2 vehicles in the same direction
 1edge_insertion
 

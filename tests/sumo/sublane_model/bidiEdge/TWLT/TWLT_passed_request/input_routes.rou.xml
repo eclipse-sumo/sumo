@@ -1,0 +1,10 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- ego enters from the side road after the oncoming vehicle has passed the junction on the shared median lane -->
+    <vType id="t" sigma="0"/>
+    <vehicle id="oncoming" type="t" depart="0" departPos="110" departLane="1" departSpeed="10">
+        <route edges="cb ba"/>
+    </vehicle>
+    <vehicle id="ego" type="t" depart="0" departPos="30" departSpeed="5">
+        <route edges="sb bc cb"/>
+    </vehicle>
+</routes>

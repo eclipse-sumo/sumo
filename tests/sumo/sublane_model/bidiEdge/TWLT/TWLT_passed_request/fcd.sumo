@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T18:49:54.065680+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="speed,pos,lane"/>
+    </output>
+
+    <time>
+        <end value="8"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="ego" speed="5.00" pos="30.00" lane="sb_0"/>
+        <vehicle id="oncoming" speed="10.00" pos="110.00" lane="cb_1"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="ego" speed="7.60" pos="37.60" lane="sb_0"/>
+        <vehicle id="oncoming" speed="12.60" pos="122.60" lane="cb_1"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="ego" speed="9.00" pos="46.60" lane="sb_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="136.49" lane="cb_1"/>
+    </timestep>
+    <timestep time="3.00">
+        <vehicle id="ego" speed="4.50" pos="51.10" lane="sb_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="7.58" lane=":b_0_1"/>
+    </timestep>
+    <timestep time="4.00">
+        <vehicle id="ego" speed="6.53" pos="6.43" lane=":b_3_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="10.27" lane="ba_1"/>
+    </timestep>
+    <timestep time="5.00">
+        <vehicle id="ego" speed="6.53" pos="3.87" lane="bc_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="24.16" lane="ba_1"/>
+    </timestep>
+    <timestep time="6.00">
+        <vehicle id="ego" speed="9.13" pos="13.00" lane="bc_0"/>
+        <vehicle id="oncoming" speed="13.89" pos="38.05" lane="ba_1"/>
+    </timestep>
+    <timestep time="7.00">
+        <vehicle id="ego" speed="11.73" pos="24.73" lane="bc_1"/>
+        <vehicle id="oncoming" speed="13.89" pos="51.94" lane="ba_1"/>
+    </timestep>
+</fcd-export>
