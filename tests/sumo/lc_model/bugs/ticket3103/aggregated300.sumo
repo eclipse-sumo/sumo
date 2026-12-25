@@ -41,10 +41,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
-    <interval begin="0.00" end="1211.00" id="laneData">
+    <interval begin="0.00" end="1213.00" id="laneData">
         <edge id="beg2">
-            <lane id="beg2_0" sampledSeconds="84013.47" traveltime="266.44" overlapTraveltime="266.57" density="23.17" overlapDensity="23.19" laneDensity="23.17" occupancy="11.59" waitingTime="452.00" timeLoss="55410.25" speed="11.24" speedRelative="0.31" departed="358" arrived="365" entered="0" left="0" laneChangedFrom="411" laneChangedTo="418" flow="936.78" distance="942849.69"/>
-            <lane id="beg2_1" sampledSeconds="109328.81" traveltime="370.58" overlapTraveltime="370.81" density="30.16" overlapDensity="30.17" laneDensity="30.16" occupancy="15.08" waitingTime="780.00" timeLoss="84087.31" speed="8.08" speedRelative="0.22" departed="265" arrived="258" entered="0" left="0" laneChangedFrom="418" laneChangedTo="411" flow="876.75" distance="882425.83"/>
+            <lane id="beg2_0" sampledSeconds="84228.57" traveltime="261.10" overlapTraveltime="261.22" density="23.19" overlapDensity="23.21" laneDensity="23.19" occupancy="11.60" waitingTime="398.00" timeLoss="54989.46" speed="11.47" speedRelative="0.32" departed="358" arrived="370" entered="0" left="0" laneChangedFrom="425" laneChangedTo="437" flow="956.83" distance="964613.37"/>
+            <lane id="beg2_1" sampledSeconds="108702.02" traveltime="368.88" overlapTraveltime="369.12" density="29.94" overlapDensity="29.95" laneDensity="29.94" occupancy="14.97" waitingTime="547.00" timeLoss="83438.83" speed="8.12" speedRelative="0.23" departed="272" arrived="260" entered="0" left="0" laneChangedFrom="437" laneChangedTo="425" flow="874.28" distance="881393.96"/>
         </edge>
     </interval>
 </meandata>

@@ -14,13 +14,13 @@ Vehicles:
  Running: 0
  Waiting: 0
 Statistics (avg of 143):
- RouteLength: 926.37
- Speed: 12.08
- Duration: 92.19
- WaitingTime: 28.43
- TimeLoss: 44.12
- DepartDelay: 21.12
-DijkstraRouter answered 65 queries and explored 3.91 edges on average.
+ RouteLength: 924.97
+ Speed: 11.79
+ Duration: 92.37
+ WaitingTime: 26.67
+ TimeLoss: 44.54
+ DepartDelay: 16.60
+DijkstraRouter answered 64 queries and explored 3.91 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 33 queries and explored 3.82 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

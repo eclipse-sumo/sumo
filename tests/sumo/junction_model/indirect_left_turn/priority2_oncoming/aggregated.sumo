@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-25T12:38:02.525394+01:00 by Eclipse SUMO sumo v1_27_1+0469-e17aa8a62df
+<!-- generated on 2026-12-25T16:23:34.529519+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -54,7 +54,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="CN" sampledSeconds="6.81" traveltime="6.45" overlapTraveltime="6.81" density="0.07" overlapDensity="0.07" laneDensity="0.03" occupancy="0.02" waitingTime="0.00" timeLoss="0.00" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="1" left="1" laneChangedFrom="0" laneChangedTo="0" flow="3.43" distance="89.60"/>
         <edge id="CS" sampledSeconds="849.68" traveltime="8.45" overlapTraveltime="8.85" density="8.80" overlapDensity="9.03" laneDensity="4.40" occupancy="2.18" waitingTime="0.00" timeLoss="196.04" speed="10.69" speedRelative="0.77" departed="0" arrived="98" entered="98" left="0" laneChangedFrom="0" laneChangedTo="0" flow="336.00" distance="8780.80"/>
         <edge id="CW" sampledSeconds="639.20" traveltime="7.37" overlapTraveltime="7.73" density="6.50" overlapDensity="6.79" laneDensity="3.25" occupancy="1.61" waitingTime="0.00" timeLoss="76.35" speed="12.23" speedRelative="0.88" departed="0" arrived="83" entered="83" left="0" laneChangedFrom="0" laneChangedTo="0" flow="284.57" distance="7436.80"/>
-        <edge id="EC" sampledSeconds="5240.18" traveltime="274.91" overlapTraveltime="275.80" density="55.52" overlapDensity="55.70" laneDensity="27.76" occupancy="13.90" waitingTime="4950.00" timeLoss="5110.78" speed="0.34" speedRelative="0.02" departed="0" arrived="0" entered="19" left="19" laneChangedFrom="9" laneChangedTo="9" flow="65.14" distance="1702.40"/>
+        <edge id="EC" sampledSeconds="5240.18" traveltime="274.91" overlapTraveltime="275.80" density="55.52" overlapDensity="55.70" laneDensity="27.76" occupancy="13.90" waitingTime="4951.00" timeLoss="5110.78" speed="0.34" speedRelative="0.02" departed="0" arrived="0" entered="19" left="19" laneChangedFrom="9" laneChangedTo="9" flow="65.14" distance="1702.40"/>
         <edge id="NC" sampledSeconds="663.46" traveltime="6.71" overlapTraveltime="7.08" density="6.66" overlapDensity="7.05" laneDensity="3.33" occupancy="1.71" waitingTime="0.00" timeLoss="25.19" speed="13.36" speedRelative="0.96" departed="98" arrived="0" entered="1" left="99" laneChangedFrom="16" laneChangedTo="16" flow="320.30" distance="8370.60"/>
         <edge id="SC" sampledSeconds="2479.59" traveltime="23.95" overlapTraveltime="31.58" density="19.93" overlapDensity="26.36" laneDensity="9.96" occupancy="5.12" waitingTime="1689.00" timeLoss="1944.78" speed="3.00" speedRelative="0.22" departed="83" arrived="0" entered="0" left="83" laneChangedFrom="0" laneChangedTo="0" flow="268.37" distance="7013.50"/>
     </interval>

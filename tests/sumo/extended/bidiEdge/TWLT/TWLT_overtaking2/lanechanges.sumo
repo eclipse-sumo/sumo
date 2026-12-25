@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-21T09:29:09.291158+01:00 by Eclipse SUMO sumo v1_26_0+1303-a2d1750f3ba
+<!-- generated on 2026-12-25T16:23:31.852184+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -56,8 +56,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <change id="v.13" type="DEFAULT_VEHTYPE" time="46.00" from="E1_0" to="E1_1" dir="1" speed="2.11" pos="19.52" reason="speedGain" leaderGap="3.68" leaderSecureGap="0.00" leaderSpeed="5.14" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="3.57" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
     <change id="v.14" type="DEFAULT_VEHTYPE" time="49.00" from="E1_0" to="E1_1" dir="1" speed="0.29" pos="20.48" reason="speedGain" leaderGap="4.16" leaderSecureGap="0.00" leaderSpeed="5.78" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.61" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
     <change id="v.15" type="DEFAULT_VEHTYPE" time="52.00" from="E1_0" to="E1_1" dir="1" speed="0.70" pos="19.99" reason="speedGain" leaderGap="7.93" leaderSecureGap="0.00" leaderSpeed="6.34" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="3.10" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
-    <change id="v.16" type="DEFAULT_VEHTYPE" time="55.00" from="E1_0" to="E1_1" dir="1" speed="0.27" pos="20.56" reason="speedGain" leaderGap="9.22" leaderSecureGap="0.00" leaderSpeed="6.52" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.53" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
-    <change id="v.17" type="DEFAULT_VEHTYPE" time="58.00" from="E1_0" to="E1_1" dir="1" speed="0.78" pos="20.31" reason="speedGain" leaderGap="4.75" leaderSecureGap="0.00" leaderSpeed="4.79" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.78" origLeaderSecureGap="0.02" origLeaderSpeed="0.00"/>
-    <change id="v.18" type="DEFAULT_VEHTYPE" time="61.00" from="E1_0" to="E1_1" dir="1" speed="0.86" pos="20.30" reason="speedGain" leaderGap="7.33" leaderSecureGap="0.00" leaderSpeed="6.01" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.80" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
-    <change id="v.19" type="DEFAULT_VEHTYPE" time="64.00" from="E1_0" to="E1_1" dir="1" speed="0.76" pos="20.41" reason="speedGain" leaderGap="9.59" leaderSecureGap="0.00" leaderSpeed="6.92" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.69" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
+    <change id="v.17" type="DEFAULT_VEHTYPE" time="53.00" from="E1_0" to="E1_1" dir="1" speed="2.84" pos="2.90" reason="speedGain" leaderGap="15.33" leaderSecureGap="0.00" leaderSpeed="3.24" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="8.55" origLeaderSecureGap="0.00" origLeaderSpeed="4.85"/>
+    <change id="v.16" type="DEFAULT_VEHTYPE" time="57.00" from="E1_0" to="E1_1" dir="1" speed="0.00" pos="20.59" reason="speedGain" leaderGap="5.05" leaderSecureGap="0.00" leaderSpeed="10.10" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.50" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
+    <change id="v.19" type="DEFAULT_VEHTYPE" time="58.00" from="E1_0" to="E1_1" dir="1" speed="1.49" pos="4.14" reason="speedGain" leaderGap="12.99" leaderSecureGap="0.00" leaderSpeed="1.54" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="5.80" origLeaderSecureGap="0.00" origLeaderSpeed="2.76"/>
+    <change id="v.18" type="DEFAULT_VEHTYPE" time="62.00" from="E1_0" to="E1_1" dir="1" speed="0.22" pos="20.52" reason="speedGain" leaderGap="4.05" leaderSecureGap="0.00" leaderSpeed="8.37" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.58" origLeaderSecureGap="0.12" origLeaderSpeed="0.00"/>
 </lanechanges>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-14T06:22:00.075191+01:00 by Eclipse SUMO sumo v1_26_0+0586-69dd46f7418
+<!-- generated on 2026-12-25T16:23:30.761481+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -30,6 +30,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -58,30 +60,32 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="4.00">
         <vehicle id="1" speed="8.27" pos="25.93" lane="beg_1"/>
-        <vehicle id="2" speed="1.42" pos="6.52" lane="beg_1"/>
+        <vehicle id="2" speed="1.42" pos="6.52" lane="beg_2"/>
+        <vehicle id="3" speed="0.00" pos="5.10" lane="beg_1"/>
     </timestep>
     <timestep time="5.00">
         <vehicle id="1" speed="9.95" pos="35.88" lane="beg_1"/>
-        <vehicle id="2" speed="3.08" pos="9.61" lane="beg_1"/>
+        <vehicle id="2" speed="2.86" pos="9.38" lane="beg_2"/>
+        <vehicle id="3" speed="1.66" pos="6.76" lane="beg_1"/>
     </timestep>
     <timestep time="6.00">
         <vehicle id="1" speed="11.34" pos="47.22" lane="beg_1"/>
-        <vehicle id="2" speed="4.83" pos="14.44" lane="beg_1"/>
-        <vehicle id="3" speed="0.00" pos="5.10" lane="beg_1"/>
+        <vehicle id="2" speed="5.46" pos="14.84" lane="beg_2"/>
+        <vehicle id="3" speed="3.41" pos="10.17" lane="beg_1"/>
     </timestep>
     <timestep time="7.00">
         <vehicle id="1" speed="13.46" pos="60.67" lane="beg_1"/>
-        <vehicle id="2" speed="6.21" pos="20.65" lane="beg_1"/>
-        <vehicle id="3" speed="1.69" pos="6.79" lane="beg_1"/>
+        <vehicle id="2" speed="7.63" pos="22.47" lane="beg_2"/>
+        <vehicle id="3" speed="4.78" pos="14.95" lane="beg_1"/>
     </timestep>
     <timestep time="8.00">
-        <vehicle id="1" speed="15.21" pos="75.89" lane="beg_1"/>
-        <vehicle id="2" speed="7.64" pos="28.29" lane="beg_1"/>
-        <vehicle id="3" speed="3.44" pos="10.23" lane="beg_1"/>
+        <vehicle id="1" speed="15.48" pos="76.15" lane="beg_1"/>
+        <vehicle id="2" speed="10.06" pos="32.52" lane="beg_2"/>
+        <vehicle id="3" speed="6.54" pos="21.49" lane="beg_1"/>
     </timestep>
     <timestep time="9.00">
-        <vehicle id="1" speed="16.81" pos="92.69" lane="beg_1"/>
-        <vehicle id="2" speed="9.06" pos="37.35" lane="beg_1"/>
-        <vehicle id="3" speed="6.00" pos="16.23" lane="beg_1"/>
+        <vehicle id="1" speed="16.91" pos="93.06" lane="beg_1"/>
+        <vehicle id="2" speed="12.09" pos="44.61" lane="beg_2"/>
+        <vehicle id="3" speed="8.30" pos="29.79" lane="beg_1"/>
     </timestep>
 </fcd-export>

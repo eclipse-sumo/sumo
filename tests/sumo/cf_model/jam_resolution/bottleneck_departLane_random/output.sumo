@@ -10,13 +10,13 @@ Performance:
  Real time factor: 7272.73
  UPS: 306303.030303
 Vehicles:
- Inserted: 951 (Loaded: 1200)
- Running: 56
- Waiting: 249
-Statistics (avg of 895):
- RouteLength: 498.13
- Speed: 12.89
- Duration: 65.06
- WaitingTime: 21.60
- TimeLoss: 50.77
- DepartDelay: 87.12
+ Inserted: 952 (Loaded: 1200)
+ Running: 59
+ Waiting: 248
+Statistics (avg of 893):
+ RouteLength: 497.48
+ Speed: 12.91
+ Duration: 65.12
+ WaitingTime: 22.11
+ TimeLoss: 50.85
+ DepartDelay: 84.70

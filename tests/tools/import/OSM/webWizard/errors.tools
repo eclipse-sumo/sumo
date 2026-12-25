@@ -120,7 +120,6 @@ Warning: 19 total messages of type: The vehicle '%' has no valid route.
 Warning: 8 total messages of type: No connection between % '%' and % '%' found%.
 Warning: 8 total messages of type: No route for trip in person '%'.
 Warning: 7 total messages of type: Not using public transport line '%' for routing persons. It has less than two usable stops.
-Warning: Vehicle 'pt_tram_M1:2.0' performs emergency braking on lane '-22820560#0_0' with decel=3.00, wished=1.50, severity=1.00, time=1103.00.
 Warning: Person 'ped151' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped121' aborted waiting for ANY at busStop '-3867910429'.
 Warning: Person 'ped135' aborted waiting for ANY at busStop '-3867910429'.
