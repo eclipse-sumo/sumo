@@ -1034,21 +1034,34 @@ Person::moveToXY(const std::string& personID, const std::string& edgeID, const d
     if (found || mayLeaveNetwork) {
         // compute lateral offset
         if (found) {
-            // A walking area uses paths that do not follow its lane shape.
-            const double perpDist = lane->getShape().distance2D(pos, !lane->isWalkingArea());
-            if (perpDist != GeomHelper::INVALID_OFFSET) {
+            const PositionVector& shape = lane->getShape();
+            const double maxPosLat = 0.5 * (lane->getWidth() + p->getVehicleType().getWidth());
+            const double nearestOffset = shape.nearest_offset_to_point2D(pos, false);
+            const bool atBegin = nearestOffset < NUMERICAL_EPS;
+            const bool atEnd = nearestOffset > shape.length2D() - NUMERICAL_EPS;
+            // a walking area uses paths that do not follow its lane shape
+            if (!lane->isWalkingArea() && (atBegin || atEnd)) {
+                // pos may lie beyond the lane, only measure perpendicular to the first or last segment
+                const Position& p1 = atBegin ? shape[0] : shape[-2];
+                const Position& p2 = atBegin ? shape[1] : shape[-1];
+                lanePosLat = shape.isLeft(p1, p2, pos) / p1.distanceTo2D(p2);
+                if (!mayLeaveNetwork) {
+                    lanePosLat = MAX2(-maxPosLat, MIN2(lanePosLat, maxPosLat));
+                }
+            } else {
+                const double perpDist = shape.distance2D(pos, false);
                 lanePosLat = perpDist;
                 if (!mayLeaveNetwork) {
-                    lanePosLat = MIN2(lanePosLat, 0.5 * (lane->getWidth() + p->getVehicleType().getWidth()));
+                    lanePosLat = MIN2(lanePosLat, maxPosLat);
                 }
                 // figure out whether the offset is to the left or to the right
-                PositionVector tmp = lane->getShape();
+                PositionVector tmp = shape;
                 try {
                     tmp.move2side(-lanePosLat); // moved to left
                 } catch (ProcessError&) {
                     WRITE_WARNINGF(TL("Could not determine position on lane '%' at lateral position %."), lane->getID(), toString(-lanePosLat));
                 }
-                //std::cout << " lane=" << lane->getID() << " posLat=" << lanePosLat << " shape=" << lane->getShape() << " tmp=" << tmp << " tmpDist=" << tmp.distance2D(pos) << "\n";
+                //std::cout << " lane=" << lane->getID() << " posLat=" << lanePosLat << " shape=" << shape << " tmp=" << tmp << " tmpDist=" << tmp.distance2D(pos) << "\n";
                 if (tmp.distance2D(pos) > perpDist) {
                     lanePosLat = -lanePosLat;
                 }
