@@ -61,6 +61,10 @@ MSCFModel::MSCFModel(const MSVehicleType* vtype) :
     myApparentDecel(vtype->getParameter().getCFParam(SUMO_ATTR_APPARENTDECEL, myDecel)),
     myCollisionMinGapFactor(vtype->getParameter().getCFParam(SUMO_ATTR_COLLISION_MINGAP_FACTOR, 1)),
     myHeadwayTime(vtype->getParameter().getCFParam(SUMO_ATTR_TAU, 1.0)),
+    myHeadwayTimeFF(vtype->getParameter().getCFParam(SUMO_ATTR_TAU_FF, -1)),
+    myHeadwayTimeFJ(vtype->getParameter().getCFParam(SUMO_ATTR_TAU_FJ, -1)),
+    myHeadwayTimeJF(vtype->getParameter().getCFParam(SUMO_ATTR_TAU_JF, -1)),
+    myHeadwayTimeJJ(vtype->getParameter().getCFParam(SUMO_ATTR_TAU_JJ, -1)),
     myStartupDelay(TIME2STEPS(vtype->getParameter().getCFParam(SUMO_ATTR_STARTUP_DELAY, 0.0))),
     myMaxAccelProfile(vtype->getParameter().getCFProfile(SUMO_ATTR_MAXACCEL_PROFILE, SUMOVTypeParameter::getDefaultMaxAccelProfile(vtype->getParameter().vehicleClass, myAccel))),
     myDesAccelProfile(vtype->getParameter().getCFProfile(SUMO_ATTR_DESACCEL_PROFILE, SUMOVTypeParameter::getDefaultDesAccelProfile(vtype->getParameter().vehicleClass, myAccel)))

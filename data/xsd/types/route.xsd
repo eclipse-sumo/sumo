@@ -279,6 +279,10 @@
         <xsd:attribute name="vehdynamics" type="boolType"/>
         <xsd:attribute name="maxvehpreview" type="positiveIntType"/>
         <xsd:attribute name="startupDelay" type="nonNegativeFloatType"/>
+        <xsd:attribute name="tauFF" type="positiveFloatType"/>
+        <xsd:attribute name="tauFJ" type="positiveFloatType"/>
+        <xsd:attribute name="tauJF" type="positiveFloatType"/>
+        <xsd:attribute name="tauJJ" type="positiveFloatType"/>
         <xsd:attribute name="timeToTeleport" type="floatType"/>
         <xsd:attribute name="timeToTeleportBidi" type="floatType"/>
         <xsd:attribute name="speedFactorPremature" type="nonNegativeFloatType"/>

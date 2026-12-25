@@ -85,9 +85,12 @@ MELSegment::computeHeadway(Queue& /*q*/, const Queue& /*qNext*/, const MESegment
     // then the queing state would be "sticky" because queuingTimeLoss is computed with tau_ff
     // and every leader car that uses tau_jf applies queing timeLoss to it's followers
     const SUMOTime waiting = veh->getWaitingTime();
-    SUMOTime headway = tauWithVehLength(waiting > 0 ? myTau_ff + MIN2(waiting, myTau_jf - myTau_ff) : myTau_ff,
-                                        veh->getVehicleType().getLengthWithGap(),
-                                        veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+    const MSCFModel& cfm = veh->getVehicleType().getCarFollowModel();
+    // the net time gap of a blocked vehicle grows with its waiting time from tau_ff up to tau_jf
+    const double netTau = waiting > 0
+                          ? MIN2(cfm.getHeadwayTimeFF(myTau_ff, myLaneScale, waiting), cfm.getHeadwayTimeJF(myTau_jf, myLaneScale))
+                          : cfm.getHeadwayTimeFF(myTau_ff, myLaneScale);
+    SUMOTime headway = grossTimeGap(netTau, veh->getVehicleType().getLengthWithGap());
     if (myTLSPenalty) {
         const MSLink* const tllink = getLink(veh, true);
         if (tllink != nullptr && tllink->isTLSControlled()) {

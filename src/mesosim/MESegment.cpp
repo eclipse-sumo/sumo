@@ -36,6 +36,8 @@
 #include <microsim/output/MSXMLRawOut.h>
 #include <microsim/output/MSDetectorFileOutput.h>
 #include <microsim/MSVehicleControl.h>
+#include <microsim/MSVehicleType.h>
+#include <microsim/cfmodels/MSCFModel.h>
 #include <microsim/devices/MSDevice.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
@@ -238,6 +240,7 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
     myCapacity = capacity;
     if (myQueues.size() == 1) {
         const double laneScale = capacity / myLength;
+        myLaneScale = laneScale;
         myQueueCapacity = capacity;
         myTau_length = (double)TIME2STEPS(1) / MAX2(MESO_MIN_SPEED, myMeanSpeed) / laneScale;
         // Eissfeldt p. 90 and 151 ff.
@@ -246,6 +249,7 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
         myTau_jf = (SUMOTime)((double)edgeType.taujf / laneScale);
         myTau_jj = (SUMOTime)((double)edgeType.taujj / laneScale);
     } else {
+        myLaneScale = 1.;
         myTau_ff = edgeType.tauff;
         myTau_fj = edgeType.taufj;
         myTau_jf = edgeType.taujf;
@@ -371,6 +375,23 @@ MESegment::removeDetector(MSMoveReminder* data) {
 */
 
 
+SUMOTime
+MESegment::getMinTauWithVehLength(const MSVehicleType& type) const {
+    return grossTimeGap(type.getCarFollowModel().getHeadwayTimeFF(myTau_ff, myLaneScale), type.getLengthWithGap());
+}
+
+
+SUMOTime
+MESegment::getTauWithVehLength(int qIdx, const MSVehicleType& type) const {
+    assert(qIdx >= 0 && qIdx < (int)myQueues.size());
+    const MSCFModel& cfm = type.getCarFollowModel();
+    const double netTau = myQueues[qIdx].getOccupancy() < myJamThreshold
+                          ? cfm.getHeadwayTimeFF(myTau_ff, myLaneScale)
+                          : cfm.getHeadwayTimeJF(myTau_jf, myLaneScale);
+    return grossTimeGap(netTau, type.getLengthWithGap());
+}
+
+
 void
 MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
     const SUMOTime currentTime = MSNet::getInstance()->getCurrentTimeStep();
@@ -380,7 +401,7 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
             for (std::vector<MEVehicle*>::const_reverse_iterator i = q.getVehicles().rbegin(); i != q.getVehicles().rend(); ++i) {
                 const SUMOTime exitTime = MAX2(earliestExitTime, (*i)->getEventTime());
                 (*i)->updateDetectorForWriting(&data, currentTime, exitTime);
-                earliestExitTime = exitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
+                earliestExitTime = exitTime + getMinTauWithVehLength((*i)->getVehicleType());
             }
         }
     } else {
@@ -388,7 +409,7 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
         for (std::vector<MEVehicle*>::const_reverse_iterator i = myQueues[queueIndex].getVehicles().rbegin(); i != myQueues[queueIndex].getVehicles().rend(); ++i) {
             const SUMOTime exitTime = MAX2(earliestExitTime, (*i)->getEventTime());
             (*i)->updateDetectorForWriting(&data, currentTime, exitTime);
-            earliestExitTime = exitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
+            earliestExitTime = exitTime + getMinTauWithVehLength((*i)->getVehicleType());
         }
     }
 }
@@ -516,13 +537,13 @@ MESegment::getMeanSpeed(bool useCached) const {
         myLastMeanSpeedUpdate = currentTime;
         double v = 0;
         int count = 0;
-        for (const Queue& q : myQueues) {
-            const SUMOTime tau = q.getOccupancy() < myJamThreshold ? myTau_ff : myTau_jf;
+        for (int qIdx = 0; qIdx < (int)myQueues.size(); qIdx++) {
+            const Queue& q = myQueues[qIdx];
             SUMOTime earliestExitTime = currentTime;
             count += q.size();
             for (std::vector<MEVehicle*>::const_reverse_iterator veh = q.getVehicles().rbegin(); veh != q.getVehicles().rend(); ++veh) {
                 v += (*veh)->getConservativeSpeed(earliestExitTime); // earliestExitTime is updated!
-                earliestExitTime += tauWithVehLength(tau, (*veh)->getVehicleType().getLengthWithGap(), (*veh)->getVehicleType().getCarFollowModel().getHeadwayTime());
+                earliestExitTime += getTauWithVehLength(qIdx, (*veh)->getVehicleType());
             }
         }
         if (count == 0) {
@@ -566,7 +587,7 @@ MESegment::updateMesoPositions() const {
             double maxPos = segmentOffset + segLength - getMinDistanceToEnd(qIdx, lengthAhead, SIMSTEP);
             const double oldPos = MAX2(0., veh->getMesoPosition());
             if (i > 0) {
-                earliestExitTime += getMinTauWithVehLength(vehLength, veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+                earliestExitTime += getMinTauWithVehLength(veh->getVehicleType());
                 maxPos = MIN2(maxPos, prevPos - vehLength / lanesCovered);
             }
             lengthAhead += vehLength;
@@ -725,11 +746,28 @@ MESegment::limitedControlOverride(const MSLink* link) const {
 SUMOTime
 MESegment::computeHeadway(Queue& /*q*/, const Queue& qNext, const MESegment* const next, const MEVehicle* veh) const {
     const bool nextFree = qNext.getOccupancy() <= next->myJamThreshold;
-    const SUMOTime tau = (!veh->wasJammed()
-                          ? (nextFree ? myTau_ff : myTau_fj)
-                          : (nextFree ? myTau_jf : getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold)));
-    assert(tau >= 0);
-    SUMOTime headway = tauWithVehLength(tau, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+    const MSCFModel& cfm = veh->getVehicleType().getCarFollowModel();
+    const double lengthWithGap = veh->getVehicleType().getLengthWithGap();
+    SUMOTime headway;
+    if (!veh->wasJammed()) {
+        headway = grossTimeGap(nextFree
+                               ? cfm.getHeadwayTimeFF(myTau_ff, myLaneScale)
+                               : cfm.getHeadwayTimeFJ(myTau_fj, myLaneScale), lengthWithGap);
+    } else if (nextFree) {
+        headway = grossTimeGap(cfm.getHeadwayTimeJF(myTau_jf, myLaneScale), lengthWithGap);
+    } else if (!cfm.hasJamHeadwayTimes()) {
+        // the jam-jam function is computed for a tau of 1 and the result is scaled with the tau of the type
+        const SUMOTime tau = getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold, myTau_jf, myTau_jj, 1.);
+        headway = tauWithVehLength(tau, lengthWithGap, cfm.getHeadwayTime());
+    } else {
+        // the values of the type are not scaled with tau, so the jam-jam function is computed from the final net time gaps
+        const SUMOTime tau = getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold,
+                                      (SUMOTime)cfm.getHeadwayTimeJF(myTau_jf, myLaneScale),
+                                      (SUMOTime)cfm.getHeadwayTimeJJ(myTau_jj, myLaneScale),
+                                      cfm.getHeadwayTime());
+        headway = grossTimeGap((double)tau, lengthWithGap);
+    }
+    assert(headway >= 0);
     if (myTLSPenalty) {
         const MSLink* const tllink = getLink(veh, true);
         if (tllink != nullptr && tllink->isTLSControlled()) {
@@ -769,7 +807,8 @@ MESegment::send(MEVehicle* veh, MESegment* const next, const int nextQIdx, SUMOT
 
 
 SUMOTime
-MESegment::getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold) const {
+MESegment::getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold,
+                    SUMOTime tauJF, SUMOTime tauJJ, double lengthFactor) const {
     // compute coefficients for the jam-jam headway function
     // this function models the effect that "empty space" needs to move
     // backwards through the downstream segment before the upstream segment may
@@ -779,9 +818,9 @@ MESegment::getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJ
     // downstream segment x
     // f is a linear function that passes through the following fixed points:
     // f(n_jam_threshold) = tau_jf_withLength (for continuity)
-    // f(headwayCapacity) = myTau_jj * headwayCapacity
+    // f(headwayCapacity) = tauJJ * headwayCapacity
 
-    const SUMOTime tau_jf_withLength = tauWithVehLength(myTau_jf, DEFAULT_VEH_LENGTH_WITH_GAP, 1.);
+    const SUMOTime tau_jf_withLength = tauWithVehLength(tauJF, DEFAULT_VEH_LENGTH_WITH_GAP * lengthFactor, 1.);
     // number of vehicles that fit into the NEXT queue (could be larger than expected with DEFAULT_VEH_LENGTH_WITH_GAP!)
     const double headwayCapacity = MAX2(nextQueueSize, nextQueueCapacity / DEFAULT_VEH_LENGTH_WITH_GAP);
     // number of vehicles above which the NEXT queue is jammed
@@ -789,8 +828,8 @@ MESegment::getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJ
 
     // slope a and axis offset b for the jam-jam headway function
     // solving f(x) = a * x + b
-    const double a = (STEPS2TIME(myTau_jj) * headwayCapacity - STEPS2TIME(tau_jf_withLength)) / (headwayCapacity - n_jam_threshold);
-    const double b = headwayCapacity * (STEPS2TIME(myTau_jj) - a);
+    const double a = (STEPS2TIME(tauJJ) * headwayCapacity - STEPS2TIME(tau_jf_withLength)) / (headwayCapacity - n_jam_threshold);
+    const double b = headwayCapacity * (STEPS2TIME(tauJJ) - a);
 
     // it is only well defined for nextQueueSize >= n_jam_threshold (which may not be the case for longer vehicles), so we take the MAX
     return TIME2STEPS(a * MAX2(nextQueueSize, n_jam_threshold) + b);
@@ -879,7 +918,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
                 }
                 cars.insert(cars.begin() + 1, veh);
             } else {
-                tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
+                tleave = MAX2(leaderOut + getMinTauWithVehLength(cars[0]->getVehicleType()), tleave);
                 cars.insert(cars.begin(), veh);
             }
         }
@@ -889,7 +928,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         if (!isDepart && !isTeleport) {
             // departs and teleports could take place anywhere on the edge so they should not block regular flow
             // the -1 facilitates interleaving of multiple streams
-            q.setEntryBlockTime(time + tauWithVehLength(myTau_ff, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime()) - 1);
+            q.setEntryBlockTime(time + getMinTauWithVehLength(veh->getVehicleType()) - 1);
         }
         q.setOccupancy(MIN2(myQueueCapacity, q.getOccupancy() + veh->getVehicleType().getLengthWithGap()));
         veh->setEventTime(tleave);
@@ -938,7 +977,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
     v->updateDetectors(currentTime, oldExit, false);
-    oldEarliestExitTime = oldExit + tauWithVehLength(myTau_ff, v->getVehicleType().getLengthWithGap(), v->getVehicleType().getCarFollowModel().getHeadwayTime());
+    oldEarliestExitTime = oldExit + getMinTauWithVehLength(v->getVehicleType());
     SUMOTime newEvent = MAX2(newArrival(v, newSpeed, currentTime), blockTime);
     if (v->getEventTime() != newEvent) {
         MSGlobals::gMesoNet->removeLeaderCar(v);
@@ -948,7 +987,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
     for (std::vector<MEVehicle*>::const_reverse_iterator i = vehs.rbegin() + 1; i != vehs.rend(); ++i) {
         const SUMOTime oldExitTime = MAX2(oldEarliestExitTime, (*i)->getEventTime());
         (*i)->updateDetectors(currentTime, oldExitTime, false);
-        const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
+        const SUMOTime minTau = getMinTauWithVehLength((*i)->getVehicleType());
         oldEarliestExitTime = oldExitTime + minTau;
         newEvent = MAX2(newArrival(*i, newSpeed, currentTime), newEvent + minTau);
         (*i)->setEventTime(newEvent);

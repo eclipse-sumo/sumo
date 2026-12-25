@@ -87,6 +87,14 @@ The headways are scaled according to the inverse of the lane number
 
 Each of these values is multiplied with the 'tau' configure in the vehicle type (`vType`) of the considered vehicle (default 'tau' is *1*).
 
+A vehicle type may set its own time gaps with the `vType` attributes `tauFF`, `tauFJ`, `tauJF` and `tauJJ` (in s, greater than 0):
+
+```xml
+<vType id="truck" tauFF="1.8" tauJF="2.5"/>
+```
+
+An attribute that is set replaces the product of the corresponding option (or edge type value) and 'tau'. The other cases keep this product. As for the options, the value refers to a single lane and is divided by the number of lanes. As for 'tau', the headway after a vehicle leaves a segment uses the values of that vehicle, so they determine the time gap to the vehicle behind it. The automatic jam threshold (see below) and, with **--meso-ltm**, the travel time of gaps do not depend on these attributes. With **--meso-ltm** only `tauFF` and `tauJF` take effect.
+
 !!! note
     The values tauff, taufj and taujf denote net-time gaps (vehicle front bumper to leader back-bumper). The actual gross time gap is computed from this by taking into account the vehicle length.
 

@@ -1202,6 +1202,10 @@ enum SumoXMLAttr {
     SUMO_ATTR_SIGMA_STEP, // used by: Krauss
     SUMO_ATTR_STARTUP_DELAY,
     SUMO_ATTR_TAU,
+    SUMO_ATTR_TAU_FF,     // used by: meso
+    SUMO_ATTR_TAU_FJ,     // used by: meso
+    SUMO_ATTR_TAU_JF,     // used by: meso
+    SUMO_ATTR_TAU_JJ,     // used by: meso
     SUMO_ATTR_TMP1,
     SUMO_ATTR_TMP2,
     SUMO_ATTR_TMP3,
