@@ -1,0 +1,30 @@
+TRACI_PRINT_ERROR=None
+ Retrying in 1 seconds
+Vehicle 'unknown' is not known.
+GUI is not running, command not implemented in command line sumo
+Error! Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=server
+ Retrying in 1 seconds
+Vehicle 'unknown' is not known.
+GUI is not running, command not implemented in command line sumo
+Error! Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=client
+ Retrying in 1 seconds
+Vehicle 'unknown' is not known.
+GUI is not running, command not implemented in command line sumo
+Error! Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=libsumo
+ Retrying in 1 seconds
+Vehicle 'unknown' is not known.
+GUI is not running, command not implemented in command line sumo
+Error! Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=none
+ Retrying in 1 seconds
+Vehicle 'unknown' is not known.
+GUI is not running, command not implemented in command line sumo
+Error! Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=all
+ Retrying in 1 seconds
+Vehicle 'unknown' is not known.
+GUI is not running, command not implemented in command line sumo
+Error! Get PoI Variable: unsupported variable 0x40 specified

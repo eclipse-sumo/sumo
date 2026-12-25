@@ -1,0 +1,24 @@
+TRACI_PRINT_ERROR=None
+Error: Answered with error to command 0xa4: Vehicle 'unknown' is not known.
+Error: Requested command not implemented (0xac): GUI is not running, command not implemented in command line sumo
+Error: Answered with error to command 0xa7: Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=server
+Error: Answered with error to command 0xa4: Vehicle 'unknown' is not known.
+Error: Requested command not implemented (0xac): GUI is not running, command not implemented in command line sumo
+Error: Answered with error to command 0xa7: Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=client
+Error: Answered with error to command 0xa4: Vehicle 'unknown' is not known.
+Error: Requested command not implemented (0xac): GUI is not running, command not implemented in command line sumo
+Error: Answered with error to command 0xa7: Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=libsumo
+Error: Answered with error to command 0xa4: Vehicle 'unknown' is not known.
+Error: Requested command not implemented (0xac): GUI is not running, command not implemented in command line sumo
+Error: Answered with error to command 0xa7: Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=none
+Error: Answered with error to command 0xa4: Vehicle 'unknown' is not known.
+Error: Requested command not implemented (0xac): GUI is not running, command not implemented in command line sumo
+Error: Answered with error to command 0xa7: Get PoI Variable: unsupported variable 0x40 specified
+TRACI_PRINT_ERROR=all
+Error: Answered with error to command 0xa4: Vehicle 'unknown' is not known.
+Error: Requested command not implemented (0xac): GUI is not running, command not implemented in command line sumo
+Error: Answered with error to command 0xa7: Get PoI Variable: unsupported variable 0x40 specified
