@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T01:06:00.251473+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T01:18:57.703348+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -50,8 +50,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="ten" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="200.00" routeLength="400.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_ten" vType="ten" speedFactor="1.00" vaporized="end"/>
-    <tripinfo id="tenWithTimeToTeleport" depart="40.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="160.00" routeLength="400.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_tenWithTimeToTeleport" vType="tenWithTimeToTeleport" speedFactor="1.00" vaporized="end"/>
+    <tripinfo id="ten" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="65.00" arrivalLane="rend_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="65.00" routeLength="1500.00" waitingTime="11.00" waitingCount="1" stopTime="0.00" timeLoss="11.00" rerouteNo="0" devices="tripinfo_ten" vType="ten" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="tenWithTimeToTeleport" depart="40.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="104.00" arrivalLane="rend_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="64.00" routeLength="1500.00" waitingTime="10.00" waitingCount="1" stopTime="0.00" timeLoss="10.00" rerouteNo="0" devices="tripinfo_tenWithTimeToTeleport" vType="tenWithTimeToTeleport" speedFactor="1.00" vaporized=""/>
     <tripinfo id="unset" depart="80.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="120.00" routeLength="400.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_unset" vType="unset" speedFactor="1.00" vaporized="end"/>
     <tripinfo id="disabled" depart="120.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="80.00" routeLength="400.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_disabled" vType="disabled" speedFactor="1.00" vaporized="end"/>
 </tripinfos>

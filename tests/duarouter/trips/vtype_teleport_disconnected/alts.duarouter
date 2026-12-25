@@ -32,13 +32,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vType id="ten"/>
+    <vType id="ten" timeToTeleportDisconnected="10.00"/>
     <vehicle id="ten" type="ten" depart="0.00">
         <routeDistribution last="0">
             <route cost="125.90" probability="1.00000000" edges="beg middle end rend"/>
         </routeDistribution>
     </vehicle>
-    <vType id="disabled"/>
+    <vType id="disabled" timeToTeleportDisconnected="-1.00"/>
     <vehicle id="disabled" type="disabled" depart="0.00">
         <routeDistribution last="0">
             <route cost="125.90" probability="1.00000000" edges="beg middle end rend"/>
