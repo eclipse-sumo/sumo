@@ -1,0 +1,145 @@
+# Ordered list of tests in test suite. Add as appropriate
+geo_element_positions
+
+lines
+
+mileage_direction
+
+# measured elevations at geographic mapping points
+geo_elevations
+
+# road geometry at an oblique level crossing
+level_crossing_angle
+
+# road widths at level crossings
+level_crossing_width
+
+# level crossing that is missing in the visualization
+vis_missing_element
+
+timetable_stop_types
+
+# import all stop types
+timetable_stop_types_waypoints
+connection_groups
+
+# block posts become stops only with -w
+waypoints
+no_waypoints
+
+# distance (kilometrage) is defined at the start of an edge in driving direction
+kilometrage
+mileage_changes
+
+# tunnels and track equipment annotations
+equipment
+
+# tunnel attributes and edge associations across splits
+tunnels
+
+# platform edges become pedestrian edges
+platforms
+
+# induction loops for railML train detectors
+detectors
+
+input_errors
+
+# switch positions are compared numerically and straight connections do not shift the track
+switch_pos
+
+# connections that are declared by railML are written explicitly
+explicit_connections
+
+# speedChange end / 999.9 handling
+speed_end
+
+# speed changes that round to the same written speed do not cause splits
+speed_redundant
+
+# colocated speed changes use the highest vMax per direction
+speed_duplicate
+
+# speed changes without a direction are skipped with a warning
+speed_change_direction
+
+# speed levels (infraAttributes profileRef) are ignored without --train-category, vMax is used
+speed_profile_vmax
+
+# speedChanges with unknown profileRef are not filtered, vMax is used
+speed_profile_unknown
+
+# with --train-category, a profileRef that gives no speed for the category warns once and vMax is used
+speed_profile_category_unknown
+
+# special characters in names and descriptions are escaped
+xml_escape
+
+# coordinates with epsgCode are converted to WGS84
+epsg
+epsg_default
+
+maindir
+
+# switches and crossings within a track get explicit connections
+mid_track_connections
+
+# declared switch speeds apply to both traversals of the connection
+switch_connection_speed
+
+# connections with passable="false" at a simple crossing are not used, the other track passes straight
+crossing_not_passable
+
+# the tracks linked to a crossing pass straight through it and do not connect to the crossed track
+crossing_legs
+
+# a doubleSwitchCrossing at a track end connects all tracks of one side with all tracks of the other side
+double_slip_at_end
+
+# a simpleSwitchCrossing at a track end: the crossing track passes straight, one diagonal move is declared
+simple_slip_at_end
+
+# see #20771
+positive_begin
+
+# abstract layout of several input files
+abstract_two_files
+
+# the speed at the start of a track is taken from the preceding track
+speed_inherit
+
+# only operational elements are imported by default
+states
+
+# planned elements can be selected
+states_planned
+
+# a section of a track can be closed by a state with from/to
+states_partial
+
+# the temporal validity of states depends on --date
+states_date
+
+# speedChange "end" without a previous speed on the track restores the speed of the upstream track
+speed_inherit_end
+
+# kmDir of stops follows the kilometrage direction of their section, rounding noise is no kilometrage jump
+mileage_stops
+
+# select one abstract infrastructure visualization
+visualizations
+
+# OCP track references become traffic assignment zones
+ocp_taz
+
+# parent OCP references on stops in a hierarchy
+ocp_hierarchy
+
+# ignore explicit and inherited speeds when speed changes are disabled
+speed_changes_disabled
+
+# Keep roads at the elevation of the generated rail crossing
+geo_level_crossing
+
+# A geographic level crossing can share an elevated split with another track
+geo_level_crossing_shared_split

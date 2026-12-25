@@ -50,8 +50,8 @@
 #include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
 #include <utils/common/RGBColor.h>
-#include <utils/foxtools/MFXButtonTooltip.h>
-#include <utils/foxtools/MFXCheckableButton.h>
+#include <utils/gui/foxwidgets/MFXButtonTooltip.h>
+#include <utils/gui/foxwidgets/MFXCheckableButton.h>
 #include <utils/foxtools/MFXImageHelper.h>
 #include <utils/geom/PositionVector.h>
 #include <utils/gui/div/GLHelper.h>

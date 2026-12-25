@@ -40,6 +40,11 @@ BuildRequires:  python3-build
 BuildRequires:  python3-hatchling
 BuildRequires:  python3-pip
 BuildRequires:  pkgconfig(geos)
+BuildRequires:  grpc-devel
+%if 0%{?fedora_version}
+BuildRequires:  grpc-plugins
+BuildRequires:  pkgconfig(protobuf-lite)
+%endif
 BuildRequires:  libjupedsim-devel
 %endif
 %if 0%{?fedora_version} > 36
@@ -59,6 +64,7 @@ BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xerces-c)
 BuildRequires:  fdupes
 BuildRequires:  pkgconfig(gdal)
+BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(proj)
 BuildRequires:  gl2ps-devel
 BuildRequires:  eigen3-devel

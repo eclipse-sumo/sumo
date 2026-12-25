@@ -280,7 +280,7 @@ class WebSocket(object):
                     try:
                         key = self.request.headers['Sec-WebSocket-Key']
                         k = key.encode('ascii') + GUID_STR.encode('ascii')
-                        k_s = base64.b64encode(hashlib.sha1(k).digest()).decode('ascii')
+                        k_s = base64.b64encode(hashlib.sha1(k).digest()).decode('ascii')  # NOSONAR: SHA-1 is mandated by RFC 6455 4.2.2  # noqa
                         hStr = HANDSHAKE_STR % {'acceptstr': k_s}
                         self.sendq.append((BINARY, hStr.encode('ascii')))
                         self.handshaked = True
