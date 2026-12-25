@@ -1,0 +1,10 @@
+<routes>
+    <vType id="fast" sigma="0" lcAssertive="5" lcKeepRight="10" lcKeepRightAcceptanceTime="1" width="1.0" minGapLat="1" maxSpeedLat="0.3"/>
+    <vType id="slow" sigma="0" maxSpeed="13" lcKeepRight="0" lcSpeedGain="0"/>
+    <vType id="narrow" sigma="0" width="0.5" minGapLat="0" lcKeepRight="0" lcSpeedGain="0"/>
+    <route id="r" edges="beg"/>
+    <vehicle id="overtaken" type="slow" route="r" depart="0" departPos="14" departLane="0" departPosLat="left" departSpeed="max" insertionChecks="none"/>
+    <!-- shares the lane of the ego and leaves too little lateral space -->
+    <vehicle id="beside" type="narrow" route="r" depart="0" departPos="31" departLane="1" departPosLat="left" departSpeed="max" insertionChecks="none"/>
+    <vehicle id="ego" type="fast" route="r" depart="0" departPos="30" departLane="1" departPosLat="right" departSpeed="max" insertionChecks="none"/>
+</routes>

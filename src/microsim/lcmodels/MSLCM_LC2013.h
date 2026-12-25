@@ -98,7 +98,7 @@ public:
 
     void resetState() override;
 
-    double getSafetyFactor() const override;
+    double getSafetyFactor(const bool keepRight = false) const override;
 
     double getOppositeSafetyFactor() const override;
 

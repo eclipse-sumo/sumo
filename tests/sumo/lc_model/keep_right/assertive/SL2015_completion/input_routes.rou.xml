@@ -1,0 +1,7 @@
+<routes>
+    <vType id="fast" sigma="0" lcAssertive="5" lcKeepRight="10" lcKeepRightAcceptanceTime="1" maxSpeedLat="0.7"/>
+    <vType id="slow" sigma="0" maxSpeed="13" width="1.0" latAlignment="compact" lcKeepRight="0" lcSpeedGain="0"/>
+    <route id="r" edges="beg"/>
+    <vehicle id="ego" type="fast" route="r" depart="0" departPos="30" departLane="1" departPosLat="left" departSpeed="max" insertionChecks="none"/>
+    <vehicle id="overtaken" type="slow" route="r" depart="0" departPos="25" departLane="0" departPosLat="left" departSpeed="max" insertionChecks="none"/>
+</routes>

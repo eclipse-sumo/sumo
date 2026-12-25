@@ -848,6 +848,12 @@ MSLaneChanger::checkChange(
     double secureOrigFrontGap = MSAbstractLaneChangeModel::NO_NEIGHBOR;
 
     const double tauRemainder = vehicle->getActionStepLength() == DELTA_T ? 0 : MAX2(vehicle->getCarFollowModel().getHeadwayTime() - TS, 0.);
+    // during opposite direction driving, the vehicle are handled in
+    // downstream rather than upstream order, the neighFollower may have
+    // been the actual follower in this simulation step and should not
+    // block changing in this case
+    const bool ignoreNeighFollow = neighFollow.first != nullptr && vehicle->getLaneChangeModel().isOpposite()
+                                   && neighFollow.first->getLaneChangeModel().getLastLaneChangeOffset() == laneOffset;
     // safe back gap
     if ((blocked & blockedByFollower) == 0 && neighFollow.first != nullptr) {
         // Calculate secure gap conservatively with vNextFollower / vNextLeader as
@@ -876,12 +882,7 @@ MSLaneChanger::checkChange(
         }
 #endif
         if (neighFollow.second < secureBackGap * vehicle->getLaneChangeModel().getSafetyFactor()) {
-            if (vehicle->getLaneChangeModel().isOpposite()
-                    && neighFollow.first->getLaneChangeModel().getLastLaneChangeOffset() == laneOffset) {
-                // during opposite direction driving, the vehicle are handled in
-                // downstream rather than upstream order, the neighFollower may have
-                // been the actual follower in this simulation step and should not
-                // block changing in this case
+            if (ignoreNeighFollow) {
 #ifdef DEBUG_CHECK_CHANGE
                 if (DEBUG_COND) {
                     std::cout << "  ignoring opposite follower who changed in this step\n";
@@ -956,6 +957,18 @@ MSLaneChanger::checkChange(
     int state = blocked | vehicle->getLaneChangeModel().wantsChange(
                     laneOffset, msg, blocked, leader, follower, neighLead, neighFollow, *targetLane, preb, &(myCandi->lastBlocked), &(myCandi->firstBlocked));
 
+    // the reason for changing is only known now: check the secure gaps of a keep-right change again
+    const bool keepRight = (state & LCA_KEEPRIGHT) != 0;
+    if (keepRight) {
+        const double safetyFactor = vehicle->getLaneChangeModel().getSafetyFactor(keepRight);
+        if (neighFollow.first != nullptr && neighFollow.second < secureBackGap * safetyFactor && !ignoreNeighFollow) {
+            state |= blockedByFollower;
+        }
+        if (neighLead.first != nullptr && neighLead.second < secureFrontGap * safetyFactor) {
+            state |= blockedByLeader;
+        }
+    }
+
     if (blocked == 0 && (state & LCA_WANTS_LANECHANGE) != 0 && neighLead.first != nullptr) {
         // do a more careful (but expensive) check to ensure that a
         // safety-critical leader is not being overlooked
@@ -970,7 +983,7 @@ MSLaneChanger::checkChange(
             if (neighLead2.first != nullptr && neighLead2.first != neighLead.first) {
                 const double secureGap = vehicle->getCarFollowModel().getSecureGap(vehicle, neighLead2.first, vehicle->getSpeed(),
                                          neighLead2.first->getSpeed(), neighLead2.first->getCarFollowModel().getMaxDecel());
-                const double secureGap2 = secureGap * vehicle->getLaneChangeModel().getSafetyFactor();
+                const double secureGap2 = secureGap * vehicle->getLaneChangeModel().getSafetyFactor(keepRight);
 #ifdef DEBUG_SURROUNDING_VEHICLES
                 if (DEBUG_COND) {
                     std::cout << SIMTIME << "   found critical leader=" << neighLead2.first->getID()

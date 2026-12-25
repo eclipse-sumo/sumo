@@ -136,7 +136,7 @@ occupied. For urgent (strategic) lane-changes this produces behavior
 where the ego vehicle violates the lateral minimum gap of its
 neighbor and thereby triggers evasive lateral movement (pushing).
 - **lcAssertive**: Willingness to accept lower front and rear gaps on
-the target lane. default: 0, range 0 to 1
+the target lane. Values above 1 do not apply to keep-right changes. default: 1, range: positive reals
 - **lcImpatience**: dynamic factor for modifying lcAssertive and
 lcPushy. default: 0 (no effect) range -1 to 1. Impatience acts as a
 multiplier. At -1 the multiplier is 0.5 and at 1 the multiplier is
