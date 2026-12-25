@@ -1,1 +1,116 @@
  Retrying in 1 seconds
+step 1.0
+ first road=E0 pos=60.00
+ second road=E0 pos=40.00
+ approaching
+step 2.0
+ first road=E0 pos=62.02
+ second road=E0 pos=41.83
+ approaching
+  first willPass=False distance=36.00 arrivalTime=4.37 leavingTime=5.61
+  second willPass=False distance=56.00 arrivalTime=21.54 leavingTime=24.58
+step 3.0
+ first road=E0 pos=66.38
+ second road=E0 pos=46.18
+ approaching
+  first willPass=False distance=33.98 arrivalTime=4.65 leavingTime=5.89
+  second willPass=False distance=54.17 arrivalTime=13.22 leavingTime=15.66
+step 4.0
+ first road=E0 pos=72.43
+ second road=E0 pos=52.88
+ approaching
+  first willPass=False distance=29.62 arrivalTime=4.82 leavingTime=6.06
+  second willPass=False distance=49.82 arrivalTime=9.17 leavingTime=11.04
+step 5.0
+ first road=E0 pos=80.19
+ second road=E0 pos=60.94
+ approaching
+  first willPass=False distance=23.57 arrivalTime=5.09 leavingTime=6.34
+  second willPass=False distance=43.12 arrivalTime=7.78 leavingTime=9.33
+step 6.0
+ first road=E0 pos=89.50
+ second road=E0 pos=69.44
+ approaching
+  first willPass=False distance=15.81 arrivalTime=5.32 leavingTime=6.56
+  second willPass=False distance=35.06 arrivalTime=7.69 leavingTime=9.18
+step 7.0
+ first road=E0 pos=94.47
+ second road=E0 pos=78.59
+ approaching
+  first willPass=False distance=6.50 arrivalTime=5.52 leavingTime=6.76
+  second willPass=False distance=26.56 arrivalTime=7.56 leavingTime=8.95
+step 8.0
+ first road=E0 pos=94.94
+ second road=E0 pos=84.26
+ approaching
+  first willPass=False distance=1.53 arrivalTime=6.20 leavingTime=7.88
+  second willPass=False distance=17.41 arrivalTime=8.61 leavingTime=10.54
+step 9.0
+ first road=E0 pos=94.98
+ second road=E0 pos=86.77
+ approaching
+  first willPass=False distance=1.06 arrivalTime=7.31 leavingTime=9.91
+  second willPass=False distance=11.74 arrivalTime=10.70 leavingTime=13.53
+step 10.0
+ first road=E0 pos=94.99
+ second road=E0 pos=87.40
+ approaching
+  first willPass=False distance=1.02 arrivalTime=8.33 leavingTime=11.05
+  second willPass=False distance=9.23 arrivalTime=20.88 leavingTime=24.74
+step 11.0
+ first road=E0 pos=95.00
+ second road=E0 pos=87.46
+ approaching
+  first willPass=False distance=1.01 arrivalTime=9.33 leavingTime=12.06
+  second willPass=False distance=8.60 arrivalTime=95.04 leavingTime=99.23
+step 12.0
+ first road=E0 pos=95.00
+ second road=E0 pos=87.49
+ approaching
+  first willPass=False distance=1.00 arrivalTime=10.33 leavingTime=13.07
+  second willPass=False distance=8.54 arrivalTime=95.43 leavingTime=99.65
+step 13.0
+ first road=E0 pos=95.00
+ second road=E0 pos=87.50
+ approaching
+  first willPass=False distance=1.00 arrivalTime=11.33 leavingTime=14.07
+  second willPass=False distance=8.51 arrivalTime=96.05 leavingTime=100.30
+step 14.0
+ first road=E0 pos=95.00
+ second road=E0 pos=87.50
+ approaching
+  first willPass=False distance=1.00 arrivalTime=12.33 leavingTime=15.07
+  second willPass=False distance=8.50 arrivalTime=97.04 leavingTime=101.28
+step 15.0
+ first road=:J1_1 pos=0.73
+ second road=E0 pos=87.50
+ approaching
+  first willPass=True distance=1.00 arrivalTime=13.33 leavingTime=16.07
+  second willPass=True distance=8.50 arrivalTime=98.03 leavingTime=102.27
+step 16.0
+ first road=:J1_1 pos=5.05
+ second road=E0 pos=88.69
+ approaching
+  second willPass=True distance=8.50 arrivalTime=18.92 leavingTime=28.30
+step 17.0
+ first road=E1 pos=0.37
+ second road=E0 pos=91.53
+ approaching
+  second willPass=True distance=7.31 arrivalTime=16.32 leavingTime=19.04
+step 18.0
+ first road=E1 pos=8.81
+ second road=E0 pos=96.00
+ approaching
+  second willPass=True distance=4.47 arrivalTime=16.70 leavingTime=18.89
+step 19.0
+ first road=E1 pos=19.56
+ second road=:J1_1 pos=6.64
+ approaching
+  second willPass=True distance=0.00 arrivalTime=17.00 leavingTime=18.85
+step 20.0
+ first road=E1 pos=32.08
+ second road=E1 pos=3.76
+ approaching
+Lane 'unknown' is not known
+Lane 'unknown' is not known
+No connection from lane 'E0_0' to lane '-E0_0'

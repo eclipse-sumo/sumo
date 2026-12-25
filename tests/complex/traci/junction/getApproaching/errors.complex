@@ -1,10 +1,3 @@
-Traceback (most recent call last):
-  File "tests/complex/traci/junction/getApproaching/runner.py", line 45, in <module>
-    printApproaching(traci.junction.getApproaching("E0_0", "E1_0"))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "tools/traci/domain.py", line 140, in __getattribute__
-    attribute = object.__getattribute__(self, name)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'JunctionDomain' object has no attribute 'getApproaching'
-Error: tcpip::Socket::recvAndCheck @ recv: peer shutdown
-Quitting (on error).
+Error: Answered with error to command 0xa9: Lane 'unknown' is not known
+Error: Answered with error to command 0xa9: Lane 'unknown' is not known
+Error: Answered with error to command 0xa9: No connection from lane 'E0_0' to lane '-E0_0'
