@@ -1,0 +1,13 @@
+<neteditConfiguration>
+    <input>
+        <sumo-net-file value="input_net_A.net.xml"/>
+        <route-files value="input_routes_A.rou.xml"/>
+    </input>
+    <netedit>
+        <force-saving value="true"/>
+    </netedit>
+    <report>
+        <xml-validation.routes value="always"/>
+        <error-log value="log.txt"/>
+    </report>
+</neteditConfiguration>

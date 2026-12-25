@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="transfer" edges="beg middle end"/>
+    <container id="byRoute" depart="0">
+        <tranship route="transfer" departPos="10" arrivalPos="20" speed="5"/>
+    </container>
+</routes>

@@ -244,7 +244,8 @@ RORouteHandler::myStartElement(int element,
                 break;
             }
             case SUMO_TAG_RIDE:
-                break; // handled in addRide, called from SUMORouteHandler::myStartElement
+            case SUMO_TAG_TRANSHIP:
+                break; // handled by SUMORouteHandler::myStartElement
             case SUMO_TAG_CONTAINER:
             case SUMO_TAG_CONTAINERFLOW:
                 myActiveContainerPlan = new OutputDevice_String(1);
@@ -253,7 +254,6 @@ RORouteHandler::myStartElement(int element,
                 (*myActiveContainerPlan) << attrs;
                 break;
             case SUMO_TAG_TRANSPORT:
-            case SUMO_TAG_TRANSHIP:
                 if (myActiveContainerPlan == nullptr) {
                     throw ProcessError(TLF("Found % outside container element", toString((SumoXMLTag)element)));
                 }
@@ -1129,7 +1129,32 @@ RORouteHandler::addTransport(const SUMOSAXAttributes& attrs) {
 
 
 void
-RORouteHandler::addTranship(const SUMOSAXAttributes& /*attrs*/) {
+RORouteHandler::addTranship(const SUMOSAXAttributes& attrs) {
+    if (myActiveContainerPlan == nullptr) {
+        throw ProcessError(TLF("Found % outside container element", toString(SUMO_TAG_TRANSHIP)));
+    }
+    if (attrs.hasAttribute(SUMO_ATTR_ROUTE)) {
+        bool ok = true;
+        const std::string& containerID = myVehicleParameter->id;
+        const std::string routeID = attrs.get<std::string>(SUMO_ATTR_ROUTE, containerID.c_str(), ok);
+        const RORouteDef* routeDef = myNet.getRouteDef(routeID);
+        const std::shared_ptr<const RORoute> route = routeDef == nullptr ? nullptr : routeDef->getFirstRoute();
+        if (route == nullptr) {
+            throw ProcessError(TLF("The route '%' for tranship of container '%' is not known.", routeID, containerID));
+        }
+        // Keep the exported stage independent of the input route definition.
+        myActiveContainerPlan->openTag(SUMO_TAG_TRANSHIP).writeAttr(SUMO_ATTR_EDGES, toString(route->getEdgeVector()), false, true);
+        for (const std::string& attribute : attrs.getAttributeNames()) {
+            if (attribute != toString(SUMO_ATTR_ROUTE) && attribute != toString(SUMO_ATTR_EDGES)) {
+                myActiveContainerPlan->writeAttr(attribute, attrs.getStringSecure(attribute, ""), false, true);
+            }
+        }
+    } else {
+        myActiveContainerPlan->openTag(SUMO_TAG_TRANSHIP);
+        (*myActiveContainerPlan) << attrs;
+    }
+    myActiveContainerPlan->closeTag();
+    myActiveContainerPlanSize++;
 }
 
 

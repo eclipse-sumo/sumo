@@ -262,6 +262,8 @@ GNEPlanCreator::showPlanCreatorModule(const GNEPlanSelector* planSelector, const
         // add last element of previous plan
         if (previousTagProperty->planToEdge() || previousTagProperty->planEdge()) {
             addFromToEdge(myPreviousPlanElement->getParentEdges().back());
+        } else if (previousTagProperty->isPlanTranship() && previousTagProperty->planRoute()) {
+            addFromToEdge(myPreviousPlanElement->getLastPathLane()->getParentEdge());
         } else if (previousTagProperty->planToJunction()) {
             addFromToJunction(myPreviousPlanElement->getParentJunctions().back());
         } else if (previousTagProperty->planToTAZ()) {
