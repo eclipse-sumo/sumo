@@ -1580,12 +1580,12 @@ MSLCM_LC2013::_wantsChange(
     const double leaderSpeed1s = leader.first != nullptr ? leader.first->getSpeed() + MAX2(0., leader.first->getAcceleration()) : 0.;
     const double refSpeed = MAX2(maxSpeed1s, leaderSpeed1s) + 5 / 3.6;
     const bool hasBidiNeighFollower = neighLane.getBidiLane() != nullptr && MSLCHelper::isBidiFollower(&myVehicle, neighFollow.first);
-    const MSLane* neighNext = neigh.bestContinuations.size() > 1 ? neigh.bestContinuations[1] : nullptr;
-    const MSLink* neighNextLink = neighNext != nullptr ? neigh.lane->getLinkTo(neighNext) : nullptr;
+    const MSLane* neighNext = neigh->bestContinuations.size() > 1 ? neigh->bestContinuations[1] : nullptr;
+    const MSLink* neighNextLink = neighNext != nullptr ? neigh->lane->getLinkTo(neighNext) : nullptr;
     const bool currPotentialGain = driveToNextStop == -std::numeric_limits<double>::max()
                                    && (leader.first != nullptr || currentDist < neighDist || neighVMax > vMax);
-    const bool neighPrioritized = !curr.lane->getEdge().isRoundabout()
-                                  && (neighNext == nullptr ? best.bestContinuations.size() <= 1
+    const bool neighPrioritized = !curr->lane->getEdge().isRoundabout()
+                                  && (neighNext == nullptr ? best->bestContinuations.size() <= 1
                                       : (!neighNext->getEdge().isRoundabout() && neighNextLink != nullptr && neighNextLink->havePriority()));
     const bool fastNeighLane = currPotentialGain && neighPrioritized && (neighLead.first != nullptr && !hasBidiNeighLeader
                                ? neighLead.first->getSpeed() > refSpeed
