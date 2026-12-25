@@ -254,7 +254,7 @@ traffic assignment zone.
 !!! caution
     When using TAZ with [sumo](sumo.md) and [duarouter](duarouter.md), their edges will be selected to minimize travel time. This is different from TAZ usage in [od2trips](od2trips.md) where edges are selected according to a probability distribution.
 
-Use `viaTaz` on a trip or flow to pass through intermediate traffic assignment zones. Give the zone IDs in travel order, separated by spaces. Each leg is routed to an incoming edge of the next zone before the router computes the following leg.
+Use `viaTaz` on a trip or flow to pass through intermediate traffic assignment zones. Give the zone IDs in travel order, separated by spaces. Each leg is routed to an incoming edge of the next zone before the router computes the following leg. If `via` and `viaTaz` are both given, `viaTaz` is used.
 
 ```xml
 <trip id="example" depart="0" fromTaz="origin" viaTaz="districtA districtB" toTaz="destination"/>
