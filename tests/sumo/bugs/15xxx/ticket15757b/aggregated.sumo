@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-31T16:08:15.925570+01:00 by Eclipse SUMO sumo v1_27_1+0560-941092aa293
+<!-- generated on 2026-12-25T16:23:36.831160+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,8 +40,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
-    <interval begin="0.00" end="7534.00" id="DEFAULT_EDGEDATA">
-        <edge id="E0" sampledSeconds="142593.02" traveltime="1851.37" overlapTraveltime="1874.03" density="94.61" overlapDensity="94.63" laneDensity="47.30" occupancy="32.84" waitingTime="129395.27" timeLoss="141304.80" speed="0.11" speedRelative="0.01" departed="0" arrived="77" entered="231" left="154" laneChangedFrom="34" laneChangedTo="34" flow="36.79" distance="15400.00"/>
-        <edge id="E1" sampledSeconds="76738.08" traveltime="900.63" overlapTraveltime="996.60" density="92.05" overlapDensity="101.86" laneDensity="46.02" occupancy="33.35" waitingTime="71143.90" timeLoss="76144.36" speed="0.11" speedRelative="0.01" departed="77" arrived="0" entered="0" left="77" laneChangedFrom="24" laneChangedTo="24" flow="36.79" distance="7700.00"/>
+    <interval begin="0.00" end="7526.00" id="DEFAULT_EDGEDATA">
+        <edge id="E0" sampledSeconds="140333.81" traveltime="1822.05" overlapTraveltime="1846.00" density="93.21" overlapDensity="93.23" laneDensity="46.60" occupancy="32.50" waitingTime="128147.02" timeLoss="139046.62" speed="0.11" speedRelative="0.01" departed="0" arrived="77" entered="231" left="154" laneChangedFrom="54" laneChangedTo="54" flow="36.83" distance="15399.97"/>
+        <edge id="E1" sampledSeconds="78513.23" traveltime="932.00" overlapTraveltime="1019.65" density="95.35" overlapDensity="104.32" laneDensity="47.68" occupancy="34.11" waitingTime="72968.65" timeLoss="77919.52" speed="0.11" speedRelative="0.01" departed="77" arrived="0" entered="0" left="77" laneChangedFrom="23" laneChangedTo="23" flow="36.83" distance="7700.00"/>
     </interval>
 </meandata>
