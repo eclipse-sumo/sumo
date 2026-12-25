@@ -22,7 +22,8 @@
 #include <gtest/gtest.h>
 #include <utils/common/Parameterised.h>
 #include <utils/sysframe/XMLHelpers.h>
-#include "../iodevices/OutputDeviceMock.h"
+
+#include <utils/iodevices/OutputDeviceMock.h>
 
 
 TEST(XMLHelpers, writeParams) {

@@ -37,6 +37,7 @@
 #include "MSDriveWay.h"
 #include <microsim/MSEventControl.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSGlobals.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/MsgHandler.h>
@@ -96,6 +97,7 @@ MSTLLogicControl::TLSLogicVariants::saveInitialStates() {
 void
 MSTLLogicControl::TLSLogicVariants::saveState(OutputDevice& out) {
     for (const auto& item : myVariants) {
+        item.second->catchUp();
         item.second->saveState(out);
     }
 }
@@ -241,8 +243,13 @@ MSTLLogicControl::TLSLogicVariants::switchTo(MSTLLogicControl& tlc, const std::s
         previous->deactivateProgram();
     }
     myCurrentProgram = next;
+    myCurrentProgram->wakeUp(tlc);
     myCurrentProgram->activateProgram();
     myCurrentProgram->setTrafficLightSignals(MSNet::getInstance()->getCurrentTimeStep());
+    // The online program uses a synthetic phase duration for immediate signal states.
+    if ((MSGlobals::gUseMesoSim || MSGlobals::gTLSPenalty > 0) && tlc.myNetWasLoaded && next != previous && programID != TRACI_PROGRAM) {
+        myCurrentProgram->initMesoTLSPenalties();
+    }
     if (state != myCurrentProgram->getCurrentPhaseDef().getState()) {
         myCurrentProgram->resetLastSwitch(SIMSTEP);
     };
@@ -293,6 +300,7 @@ bool
 MSTLLogicControl::WAUTSwitchProcedure::trySwitch(SUMOTime step) {
     // switch to the next programm if the GSP is reached
     if (isPosAtGSP(step, *myFrom)) {
+        myTo->catchUp();
         // adapt program's state
         if (mySwitchSynchron) {
             adaptLogic(step);
@@ -538,7 +546,7 @@ MSTLLogicControl::WAUTSwitchProcedure_Stretch::stretchLogic(SUMOTime step, SUMOT
  * method definitions for MSTLLogicControl
  * ----------------------------------------------------------------------- */
 MSTLLogicControl::MSTLLogicControl()
-    : myNetWasLoaded(false) {}
+    : myNetWasLoaded(false), myLastSwitchCheck(-1) {}
 
 
 MSTLLogicControl::~MSTLLogicControl() {
@@ -820,6 +828,7 @@ MSTLLogicControl::initSwitchProcess(WAUT& waut, const WAUTJunction& junction, co
 
 void
 MSTLLogicControl::check2Switch(SUMOTime step) {
+    myLastSwitchCheck = step;
     for (std::vector<WAUTSwitchProcess>::iterator i = myCurrentlySwitched.begin(); i != myCurrentlySwitched.end();) {
         const WAUTSwitchProcess& proc = *i;
         if (proc.proc->trySwitch(step)) {
@@ -894,6 +903,7 @@ MSTLLogicControl::clearState(SUMOTime time, bool quickReload) {
         delete p.proc;
     }
     myCurrentlySwitched.clear();
+    myLastSwitchCheck = -1;
     if (quickReload) {
         for (const auto& variants : myLogics) {
             for (auto& logic : variants.second->getAllLogics()) {

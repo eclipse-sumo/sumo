@@ -20,7 +20,7 @@
 #pragma once
 #include <config.h>
 
-#include <utils/xml/SUMOXMLDefinitions.h>
+#include <utils/common/SUMOXMLDefinitions.h>
 
 #include "GNEMoveOffset.h"
 #include "GNEMoveResult.h"

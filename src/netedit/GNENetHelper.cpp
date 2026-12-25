@@ -3550,7 +3550,7 @@ GNENetHelper::SavingStatus::askSaveNetwork(GNEDialog::Result& commonResult) cons
         return GNEDialog::Result::CANCEL;
     } else {
         // open save dialog
-        const GNESaveDialog saveDialog(GNEApp, TL("network"));
+        const GNESaveDialog saveDialog(GNEApp, TL("Save network"));
         // continue depending of result
         if (saveDialog.getResult() == GNEDialog::Result::ABORT) {
             commonResult = GNEDialog::Result::ABORT;
@@ -3582,7 +3582,7 @@ GNENetHelper::SavingStatus::askSaveAdditionalElements(GNEDialog::Result& commonR
         return GNEDialog::Result::CANCEL;
     } else {
         // open save dialog
-        const GNESaveDialog saveDialog(GNEApp, TL("additional elements"));
+        const GNESaveDialog saveDialog(GNEApp, TL("Save additional elements"));
         // continue depending of result
         if (saveDialog.getResult() == GNEDialog::Result::ABORT) {
             commonResult = GNEDialog::Result::ABORT;
@@ -3614,7 +3614,7 @@ GNENetHelper::SavingStatus::askSaveDemandElements(GNEDialog::Result& commonResul
         return GNEDialog::Result::CANCEL;
     } else {
         // open save dialog
-        const GNESaveDialog saveDialog(GNEApp, TL("demand elements"));
+        const GNESaveDialog saveDialog(GNEApp, TL("Save demand elements"));
         // continue depending of result
         if (saveDialog.getResult() == GNEDialog::Result::ABORT) {
             commonResult = GNEDialog::Result::ABORT;
@@ -3646,7 +3646,7 @@ GNENetHelper::SavingStatus::askSaveDataElements(GNEDialog::Result& commonResult)
         return GNEDialog::Result::CANCEL;
     } else {
         // open save dialog
-        const GNESaveDialog saveDialog(GNEApp, TL("data elements"));
+        const GNESaveDialog saveDialog(GNEApp, TL("Save data elements"));
         // continue depending of result
         if (saveDialog.getResult() == GNEDialog::Result::ABORT) {
             commonResult = GNEDialog::Result::ABORT;
@@ -3678,7 +3678,7 @@ GNENetHelper::SavingStatus::askSaveMeanDataElements(GNEDialog::Result& commonRes
         return GNEDialog::Result::CANCEL;
     } else {
         // open save dialog
-        const GNESaveDialog saveDialog(GNEApp, TL("meanData elements"));
+        const GNESaveDialog saveDialog(GNEApp, TL("Save meanData elements"));
         // continue depending of result
         if (saveDialog.getResult() == GNEDialog::Result::ABORT) {
             commonResult = GNEDialog::Result::ABORT;
