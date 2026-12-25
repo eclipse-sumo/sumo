@@ -19,5 +19,5 @@ tripinfo_vss
 # a vehicle that is teleporting when saving state keeps the edgeData reminders of the edge it teleports across
 teleport_edgedata
 
-# vehicles that a rerouter already checked are not checked again when loading state
+# vehicles that a rerouter already checked are not checked again when loading state (interval active when the state is saved)
 rerouter_probability
