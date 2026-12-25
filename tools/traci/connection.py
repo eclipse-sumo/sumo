@@ -21,6 +21,7 @@
 
 from __future__ import print_function
 from __future__ import absolute_import
+import os
 import socket
 import struct
 import sys
@@ -61,6 +62,19 @@ def switch(label):
     _connections[""] = con
     for domain in DOMAINS:
         domain._setConnection(con)
+
+
+def _printError(message):
+    if os.environ.get("TRACI_PRINT_ERROR") in ("client", "all"):
+        print("Error:", message, file=sys.stderr)
+
+
+def _printSubscriptionError(message):
+    # without TRACI_PRINT_ERROR these errors go to stdout, they do not raise an exception
+    if "TRACI_PRINT_ERROR" in os.environ:
+        _printError(message)
+    else:
+        print("Error!", message)
 
 
 class Connection(StepManager):
@@ -143,6 +157,7 @@ class Connection(StepManager):
             if prefix[2] or err:
                 self._string = bytes()
                 self._queue = []
+                _printError(err)
                 raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
             elif prefix[1] != command:
                 raise FatalTraCIError("Received answer %s for command %s." % (prefix[1], command))
@@ -250,7 +265,7 @@ class Connection(StepManager):
             while numVars > 0:
                 varID, status = result.read("!BB")
                 if status:
-                    print("Error!", result.readTypedString())
+                    _printSubscriptionError(result.readTypedString())
                 elif response in self._subscriptionMapping:
                     self._subscriptionMapping[response].add(objectID, varID, result)
                 else:
@@ -268,7 +283,7 @@ class Connection(StepManager):
                 for __ in range(numVars):
                     varID, status = result.read("!BB")
                     if status:
-                        print("Error!", result.readTypedString())
+                        _printSubscriptionError(result.readTypedString())
                     elif contextDomain in self._subscriptionMapping:
                         subsMap.addContext(objectID, oid, varID,
                                            self._subscriptionMapping[contextDomain].parse(varID, result))
