@@ -55,6 +55,12 @@ try:
     traci.simulationStep()
     check_position("p", x + 0.5, y + 10)
 
+    # a person far beyond the lane end leaves the network and keeps the exact position
+    for lateral in (0, 1):
+        traci.person.moveToXY("p", "SC", x + lateral, y - 10, keepRoute=3)
+        traci.simulationStep()
+        check_position("p", x + lateral, y - 10)
+
     print("The lane endpoint adds no lateral offset.")
 finally:
     traci.close()
