@@ -172,6 +172,9 @@ public:
     // Note: Issues a warning when the grouping of def is incompatible with the current states
     void copyIndices(NBTrafficLightDefinition* def);
 
+    /// @brief remember the indices of a connection removed by an import edge filter
+    void noteFilteredConnection(int linkIndex, int linkIndex2);
+
     /// @brief perform optional final checks (on writing)
     void finalChecks() const;
 
@@ -221,6 +224,13 @@ private:
 
     /// @brief set of edges with shifted lane indices (to avoid shifting twice)
     std::set<NBEdge*> myShifted;
+
+    /// @brief imported signal indices whose connections were removed by edge filtering
+    /// These indices are valid only while the imported state columns retain their numbering.
+    std::set<int> myFilteredConnectionIndices;
+
+    /// @brief adjust imported filter provenance after deleting a state column
+    void shiftFilteredConnectionIndices(int removedIndex);
 
     /// @brief whether the logic must be reconstructed
     bool myReconstructAddedConnections;
