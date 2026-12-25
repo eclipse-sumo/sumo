@@ -722,12 +722,14 @@ public:
     }
 
     /** @brief Returns the public transport stop delay in seconds
+     * @param[in] nextStopIndex The index of the upcoming stop (0 is the next stop)
      */
-    double getStopDelay() const;
+    double getStopDelay(int nextStopIndex = 0) const;
 
     /** @brief Returns the estimated public transport stop arrival delay in seconds
+     * @param[in] nextStopIndex The index of the upcoming stop (0 is the next stop)
      */
-    double getStopArrivalDelay() const;
+    double getStopArrivalDelay(int nextStopIndex = 0) const;
 
     /** @brief Returns the vehicle's direction in radians
      * @return The vehicle's current angle
@@ -2196,6 +2198,15 @@ protected:
 
     /// @brief return time (s) and distance to the next stop
     std::pair<double, double> estimateTimeToNextStop() const;
+
+    /** @brief return time (s) and distance from the given state to the given stop
+     * @param[in] onStopLane Whether the given lane is on the same route edge as the stop
+     */
+    std::pair<double, double> estimateTimeToStop(const MSStop& stop, MSRouteIterator start, const MSLane* lane, double pos,
+            double speed, bool steadySpeed, bool onStopLane) const;
+
+    /// @brief estimated arrival (s) and departure at the stop with the given index > 0, chaining all stops before it
+    std::pair<double, SUMOTime> estimateStopTimes(int nextStopIndex) const;
 
     /* @brief special considerations for opposite direction driving so that the
      * result can be used directly by getPositionOnLane(...) */

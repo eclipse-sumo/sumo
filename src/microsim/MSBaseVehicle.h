@@ -377,14 +377,14 @@ public:
 
     /** @brief Returns the estimated public transport stop (departure) delay in seconds
      */
-    virtual double getStopDelay() const {
+    virtual double getStopDelay(int /* nextStopIndex */ = 0) const {
         /// @todo implement for meso
         return -1;
     }
 
     /** @brief Returns the estimated public transport stop arrival delay in seconds
      */
-    virtual double getStopArrivalDelay() const {
+    virtual double getStopArrivalDelay(int /* nextStopIndex */ = 0) const {
         /// @todo implement for meso
         return INVALID_DOUBLE;
     }
