@@ -38,7 +38,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p0" depart="triggered" color="red" arrival="94.00">
+    <person id="p0" depart="triggered" color="red" arrival="93.00">
         <ride from="E0" to="E1" parkingArea="pa_0" lines="vehicle_0"/>
         <walk edges="E1 E0"/>
     </person>
@@ -53,7 +53,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <stop parkingArea="pa_0" duration="100.00"/>
     </vehicle>
 
-    <vehicle id="vehicle_1" type="car" depart="20.00" arrival="179.00">
+    <vehicle id="vehicle_1" type="car" depart="20.00" arrival="178.00">
         <routeDistribution>
             <route replacedOnEdge="E0" reason="parking_rerouter:parkingAreaReroute" replacedAtTime="20.00" probability="0" edges="E0 E1"/>
             <route edges="E0 E1 E2 E3 E0 E1"/>

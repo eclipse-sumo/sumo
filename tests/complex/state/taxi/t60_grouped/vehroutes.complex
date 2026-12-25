@@ -38,27 +38,27 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p0.0" depart="0.00" arrival="201.00">
+    <person id="p0.0" depart="0.00" arrival="198.00">
         <ride from="C1C2" to="B0C0" arrivalPos="285.60" lines="taxi"/>
     </person>
 
-    <person id="p0.1" depart="0.00" arrival="203.00">
+    <person id="p0.1" depart="0.00" arrival="200.00">
         <ride from="C1C2" to="B0C0" arrivalPos="285.60" lines="taxi"/>
     </person>
 
-    <person id="p0.2" depart="0.00" arrival="205.00">
+    <person id="p0.2" depart="0.00" arrival="202.00">
         <ride from="C1C2" to="B0C0" arrivalPos="285.60" lines="taxi"/>
     </person>
 
-    <person id="p1.0" depart="0.00" arrival="243.00">
+    <person id="p1.0" depart="0.00" arrival="237.00">
         <ride from="C1C2" to="A0B0" arrivalPos="287.60" lines="taxi"/>
     </person>
 
-    <person id="p1.1" depart="0.00" arrival="245.00">
+    <person id="p1.1" depart="0.00" arrival="239.00">
         <ride from="C1C2" to="A0B0" arrivalPos="287.60" lines="taxi"/>
     </person>
 
-    <person id="p1.2" depart="0.00" arrival="247.00">
+    <person id="p1.2" depart="0.00" arrival="241.00">
         <ride from="C1C2" to="A0B0" arrivalPos="287.60" lines="taxi"/>
     </person>
 

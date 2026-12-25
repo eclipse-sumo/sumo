@@ -4,7 +4,7 @@ Loading route-files incrementally from 'data/pt.rou.xml'
 Loading route-files incrementally from 'data/persons.rou.xml'
 Loading done.
 Simulation version v1_29_0+0016-3033e2d13a5 started with time: 0.00.
-Simulation ended at time: 4050.00.
+Simulation ended at time: 4049.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.19s
@@ -20,22 +20,22 @@ Persons:
  Running: 0
 Statistics (avg of 25):
  RouteLength: 736.62
- Speed: 7.84
+ Speed: 7.85
  Duration: 143.68
- WaitingTime: 0.16
- TimeLoss: 7.79
+ WaitingTime: 0.00
+ TimeLoss: 7.85
  DepartDelay: 0.00
 Pedestrian Statistics (avg of 1370 walks):
  RouteLength: 53.81
  Duration: 45.74
- TimeLoss: 6.78
+ TimeLoss: 6.89
 Ride Statistics (avg of 641 rides):
- WaitingTime: 117.75
+ WaitingTime: 115.53
  RouteLength: 356.37
  Duration: 44.17
  Bus: 239
  Train: 402
-DijkstraRouter answered 2521 queries and explored 7.18 edges on average.
+DijkstraRouter answered 2509 queries and explored 7.18 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).
 DijkstraRouter answered 729 queries and explored 77.93 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

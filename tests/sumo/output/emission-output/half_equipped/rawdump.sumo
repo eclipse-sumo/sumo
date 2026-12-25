@@ -372,101 +372,99 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="7740.01" CO="139.68" HC="0.82" NOx="3.36" PMx="0.16" fuel="2468.69" electricity="0.00" noise="70.01" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="8.99" speed="9.52" angle="90.00" x="117.04" y="95.05"/>
     </timestep>
     <timestep time="230.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="8168.18" CO="130.75" HC="0.79" NOx="3.51" PMx="0.17" fuel="2605.25" electricity="0.00" noise="69.85" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="20.51" speed="11.52" angle="90.00" x="128.56" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="7913.54" CO="126.08" HC="0.76" NOx="3.40" PMx="0.16" fuel="2524.03" electricity="0.00" noise="69.53" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="20.44" speed="11.45" angle="90.00" x="128.49" y="95.05"/>
     </timestep>
     <timestep time="231.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="8350.32" CO="121.67" HC="0.75" NOx="3.56" PMx="0.17" fuel="2663.34" electricity="0.00" noise="69.78" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="33.78" speed="13.27" angle="90.00" x="141.83" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="6038.04" CO="78.64" HC="0.50" NOx="2.48" PMx="0.11" fuel="1925.84" electricity="0.00" noise="67.21" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="33.04" speed="12.60" angle="90.00" x="141.09" y="95.05"/>
     </timestep>
     <timestep time="232.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="56.47" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="43.26" speed="9.48" angle="90.00" x="151.31" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="56.18" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="42.23" speed="9.19" angle="90.00" x="150.28" y="95.05"/>
     </timestep>
     <timestep time="233.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="50.03" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="48.82" speed="5.55" angle="90.00" x="156.87" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="50.14" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="47.76" speed="5.53" angle="90.00" x="155.81" y="95.05"/>
     </timestep>
     <timestep time="234.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="37.51" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.87" speed="1.05" angle="90.00" x="157.92" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="43.89" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="2.24" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="235.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2587.91" CO="162.30" HC="0.80" NOx="1.18" PMx="0.06" fuel="825.48" electricity="0.00" noise="51.77" route="r1" type="HBEFA3/PC_G_EU4" waiting="1.00" lane="CE_0" pos="49.97" speed="0.10" angle="90.00" x="158.02" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="46.10" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="236.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2622.08" CO="164.41" HC="0.81" NOx="1.20" PMx="0.07" fuel="836.38" electricity="0.00" noise="55.60" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.02" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="237.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.86" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="238.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="239.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="240.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="241.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="242.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="243.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="244.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="245.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="246.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="247.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="248.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="249.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="250.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="251.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="252.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="253.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="254.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="255.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="2624.72" CO="164.78" HC="0.81" NOx="1.20" PMx="0.07" fuel="837.22" electricity="0.00" noise="55.94" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.98" speed="0.00" angle="90.00" x="158.03" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="3586.12" CO="148.51" HC="0.76" NOx="1.60" PMx="0.08" fuel="1143.85" electricity="0.00" noise="66.22" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="52.15" speed="2.15" angle="90.00" x="160.20" y="95.05"/>
     </timestep>
     <timestep time="256.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="3392.71" CO="147.71" HC="0.75" NOx="1.51" PMx="0.08" fuel="1082.16" electricity="0.00" noise="65.27" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="51.93" speed="1.95" angle="90.00" x="159.98" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="3538.74" CO="126.36" HC="0.66" NOx="1.54" PMx="0.07" fuel="1128.73" electricity="0.00" noise="63.45" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="55.68" speed="3.53" angle="90.00" x="163.73" y="95.05"/>
     </timestep>
     <timestep time="257.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="3549.88" CO="128.68" HC="0.67" NOx="1.55" PMx="0.07" fuel="1132.28" electricity="0.00" noise="63.64" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="55.33" speed="3.39" angle="90.00" x="163.38" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="5556.47" CO="136.72" HC="0.75" NOx="2.43" PMx="0.12" fuel="1772.27" electricity="0.00" noise="68.26" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="61.48" speed="5.80" angle="90.00" x="169.53" y="95.05"/>
     </timestep>
     <timestep time="258.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="4281.38" CO="120.84" HC="0.65" NOx="1.85" PMx="0.09" fuel="1365.58" electricity="0.00" noise="65.11" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="60.33" speed="5.01" angle="90.00" x="168.38" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="7535.48" CO="147.84" HC="0.85" NOx="3.30" PMx="0.16" fuel="2403.46" electricity="0.00" noise="70.48" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="69.79" speed="8.31" angle="90.00" x="177.84" y="95.05"/>
     </timestep>
     <timestep time="259.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="5221.45" CO="117.69" HC="0.66" NOx="2.25" PMx="0.10" fuel="1665.41" electricity="0.00" noise="66.56" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="67.11" speed="6.77" angle="90.00" x="175.16" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="7335.33" CO="124.38" HC="0.74" NOx="3.15" PMx="0.15" fuel="2339.62" electricity="0.00" noise="69.03" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="80.05" speed="10.26" angle="90.00" x="188.10" y="95.05"/>
     </timestep>
     <timestep time="260.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="5362.51" CO="103.35" HC="0.60" NOx="2.27" PMx="0.10" fuel="1710.40" electricity="0.00" noise="66.26" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="75.39" speed="8.29" angle="90.00" x="183.44" y="95.05"/>
+        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="6580.16" CO="96.58" HC="0.60" NOx="2.76" PMx="0.13" fuel="2098.75" electricity="0.00" noise="67.76" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="91.75" speed="11.70" angle="90.00" x="199.80" y="95.05"/>
     </timestep>
-    <timestep time="261.00">
-        <vehicle id="2" eclass="HBEFA3/PC_G_EU4" CO2="6750.54" CO="114.22" HC="0.68" NOx="2.88" PMx="0.13" fuel="2153.10" electricity="0.00" noise="68.19" route="r1" type="HBEFA3/PC_G_EU4" waiting="0.00" lane="CE_0" pos="85.45" speed="10.06" angle="90.00" x="193.50" y="95.05"/>
-    </timestep>
+    <timestep time="261.00"/>
     <timestep time="262.00"/>
     <timestep time="263.00"/>
     <timestep time="264.00"/>
@@ -623,31 +621,31 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="6005.87" CO="26.48" HC="0.35" NOx="2.73" PMx="0.10" fuel="1908.98" electricity="0.00" noise="65.87" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="4.30" speed="8.02" angle="90.00" x="112.35" y="95.05"/>
     </timestep>
     <timestep time="319.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="6544.40" CO="36.93" HC="0.45" NOx="3.30" PMx="0.12" fuel="2084.22" electricity="0.00" noise="66.64" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="13.78" speed="9.48" angle="90.00" x="121.83" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="7877.98" CO="57.22" HC="0.67" NOx="3.94" PMx="0.20" fuel="2515.39" electricity="0.00" noise="68.04" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="14.09" speed="9.79" angle="90.00" x="122.14" y="95.05"/>
     </timestep>
     <timestep time="320.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="11959.55" CO="423.14" HC="2.34" NOx="6.95" PMx="1.04" fuel="3986.71" electricity="0.00" noise="72.27" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="25.79" speed="12.01" angle="90.00" x="133.84" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="7560.79" CO="53.17" HC="0.62" NOx="3.89" PMx="0.18" fuel="2413.23" electricity="0.00" noise="67.83" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="25.40" speed="11.30" angle="90.00" x="133.45" y="95.05"/>
     </timestep>
     <timestep time="321.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="62.35" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="37.53" speed="11.73" angle="90.00" x="145.58" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="3884.97" CO="6.37" HC="0.12" NOx="0.99" PMx="0.03" fuel="1229.40" electricity="0.00" noise="64.78" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="37.27" speed="11.87" angle="90.00" x="145.32" y="95.05"/>
     </timestep>
     <timestep time="322.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="55.02" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="45.88" speed="8.35" angle="90.00" x="153.93" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="54.76" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="45.50" speed="8.24" angle="90.00" x="153.55" y="95.05"/>
     </timestep>
     <timestep time="323.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="45.76" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.73" speed="3.85" angle="90.00" x="157.78" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="0.00" CO="0.00" HC="0.00" NOx="0.00" PMx="0.00" fuel="0.00" electricity="0.00" noise="47.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="4.50" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="324.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="39.72" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="49.88" speed="0.15" angle="90.00" x="157.93" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="36.15" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="325.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.62" route="r1" type="PHEMlight/PC_G_EU4" waiting="1.00" lane="CE_0" pos="49.95" speed="0.07" angle="90.00" x="158.00" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="326.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.85" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.05" angle="90.00" x="158.05" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="327.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.74" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="328.00">
         <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
@@ -698,28 +696,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
     </timestep>
     <timestep time="344.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="2738.21" CO="3.16" HC="0.06" NOx="0.61" PMx="0.01" fuel="865.83" electricity="0.00" noise="63.81" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="51.65" speed="1.65" angle="90.00" x="159.70" y="95.05"/>
     </timestep>
     <timestep time="345.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="685.16" CO="0.44" HC="0.02" NOx="0.06" PMx="0.00" fuel="216.48" electricity="0.00" noise="55.94" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="50.00" speed="0.00" angle="90.00" x="158.05" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="3720.52" CO="5.74" HC="0.11" NOx="0.92" PMx="0.03" fuel="1177.18" electricity="0.00" noise="63.42" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="54.72" speed="3.07" angle="90.00" x="162.77" y="95.05"/>
     </timestep>
     <timestep time="346.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="2822.94" CO="3.22" HC="0.07" NOx="0.63" PMx="0.01" fuel="892.60" electricity="0.00" noise="64.02" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="51.69" speed="1.69" angle="90.00" x="159.74" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="8110.96" CO="60.20" HC="0.70" NOx="3.97" PMx="0.22" fuel="2590.43" electricity="0.00" noise="69.06" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="60.26" speed="5.54" angle="90.00" x="168.31" y="95.05"/>
     </timestep>
     <timestep time="347.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="6296.45" CO="31.92" HC="0.40" NOx="3.05" PMx="0.11" fuel="2003.44" electricity="0.00" noise="67.63" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="55.68" speed="3.99" angle="90.00" x="163.73" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="9098.18" CO="87.30" HC="0.94" NOx="4.61" PMx="0.32" fuel="2915.68" electricity="0.00" noise="69.77" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="68.19" speed="7.93" angle="90.00" x="176.24" y="95.05"/>
     </timestep>
     <timestep time="348.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="5640.00" CO="20.63" HC="0.29" NOx="2.28" PMx="0.08" fuel="1790.55" electricity="0.00" noise="65.21" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="61.24" speed="5.57" angle="90.00" x="169.29" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="11280.37" CO="287.05" HC="1.92" NOx="6.27" PMx="1.07" fuel="3704.45" electricity="0.00" noise="71.58" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="78.67" speed="10.47" angle="90.00" x="186.72" y="95.05"/>
     </timestep>
     <timestep time="349.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="7761.44" CO="55.73" HC="0.65" NOx="3.92" PMx="0.20" fuel="2477.86" electricity="0.00" noise="68.04" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="68.83" speed="7.59" angle="90.00" x="176.88" y="95.05"/>
+        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="7156.91" CO="48.02" HC="0.56" NOx="3.83" PMx="0.15" fuel="2283.14" electricity="0.00" noise="67.60" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="90.51" speed="11.85" angle="90.00" x="198.56" y="95.05"/>
     </timestep>
-    <timestep time="350.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="8236.91" CO="62.12" HC="0.73" NOx="4.00" PMx="0.23" fuel="2631.16" electricity="0.00" noise="68.43" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="78.32" speed="9.49" angle="90.00" x="186.37" y="95.05"/>
-    </timestep>
-    <timestep time="351.00">
-        <vehicle id="3" eclass="PHEMlight/PC_G_EU4" CO2="6505.32" CO="36.14" HC="0.44" NOx="3.26" PMx="0.12" fuel="2071.49" electricity="0.00" noise="66.75" route="r1" type="PHEMlight/PC_G_EU4" waiting="0.00" lane="CE_0" pos="89.11" speed="10.79" angle="90.00" x="197.16" y="95.05"/>
-    </timestep>
-    <timestep time="352.00"/>
+    <timestep time="350.00"/>
 </emission-export>

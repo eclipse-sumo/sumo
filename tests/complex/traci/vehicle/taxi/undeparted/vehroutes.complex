@@ -29,7 +29,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p0" depart="0.00" arrival="126.00">
+    <person id="p0" depart="0.00" arrival="120.00">
         <ride from="A2B2" to="C2D2" arrivalPos="90.60" lines="taxi"/>
     </person>
 

@@ -57,7 +57,7 @@
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="10.00" end="20.00">
-        <edge id="A0B0" traveltime="42.58"/>
+        <edge id="A0B0" traveltime="40.29"/>
         <edge id="B0A0" traveltime="21.60"/>
         <edge id="B0C0" traveltime="21.60"/>
         <edge id="C0B0" traveltime="21.60"/>
@@ -65,7 +65,7 @@
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="20.00" end="30.00">
-        <edge id="A0B0" traveltime="38.68"/>
+        <edge id="A0B0" traveltime="36.78"/>
         <edge id="B0A0" traveltime="21.60"/>
         <edge id="B0C0" traveltime="21.60"/>
         <edge id="C0B0" traveltime="21.60"/>
@@ -73,41 +73,41 @@
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="30.00" end="40.00">
-        <edge id="A0B0" traveltime="35.45"/>
+        <edge id="A0B0" traveltime="33.90"/>
         <edge id="B0A0" traveltime="21.60"/>
-        <edge id="B0C0" traveltime="21.60"/>
+        <edge id="B0C0" traveltime="21.66"/>
         <edge id="C0B0" traveltime="21.60"/>
         <edge id="C0D0" traveltime="21.60"/>
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="40.00" end="50.00">
-        <edge id="A0B0" traveltime="32.76"/>
+        <edge id="A0B0" traveltime="31.43"/>
         <edge id="B0A0" traveltime="21.60"/>
-        <edge id="B0C0" traveltime="21.65"/>
+        <edge id="B0C0" traveltime="21.64"/>
         <edge id="C0B0" traveltime="21.60"/>
         <edge id="C0D0" traveltime="21.60"/>
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="50.00" end="60.00">
-        <edge id="A0B0" traveltime="30.45"/>
+        <edge id="A0B0" traveltime="29.30"/>
         <edge id="B0A0" traveltime="21.60"/>
-        <edge id="B0C0" traveltime="21.65"/>
+        <edge id="B0C0" traveltime="21.95"/>
         <edge id="C0B0" traveltime="21.60"/>
         <edge id="C0D0" traveltime="21.60"/>
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="60.00" end="70.00">
-        <edge id="A0B0" traveltime="28.45"/>
+        <edge id="A0B0" traveltime="27.44"/>
         <edge id="B0A0" traveltime="21.60"/>
-        <edge id="B0C0" traveltime="21.65"/>
+        <edge id="B0C0" traveltime="21.95"/>
         <edge id="C0B0" traveltime="21.60"/>
         <edge id="C0D0" traveltime="21.60"/>
         <edge id="D0C0" traveltime="21.60"/>
     </interval>
     <interval id="device.rerouting" begin="70.00" end="80.00">
-        <edge id="A0B0" traveltime="28.45"/>
+        <edge id="A0B0" traveltime="26.42"/>
         <edge id="B0A0" traveltime="21.60"/>
-        <edge id="B0C0" traveltime="21.65"/>
+        <edge id="B0C0" traveltime="21.95"/>
         <edge id="C0B0" traveltime="21.60"/>
         <edge id="C0D0" traveltime="21.60"/>
         <edge id="D0C0" traveltime="21.60"/>
