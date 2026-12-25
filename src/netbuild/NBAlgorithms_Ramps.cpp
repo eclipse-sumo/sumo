@@ -157,7 +157,9 @@ NBRampsComputer::computeRamps(NBNetBuilder& nb, OptionsCont& oc, bool mayAddOrRe
             if (ramp->getID() != item.second) {
                 std::swap(ramp, highway);
             }
-            if (in->getStep() < NBEdge::EdgeBuildingStep::LANES2LANES_USER
+            // widening an outgoing edge removes all connections of the incoming edge.
+            // NBNode::computeLanes2Lanes then builds them together with the extra connection
+            if (in->getStep() == NBEdge::EdgeBuildingStep::LANES2LANES_DONE
                     && node->isCombinedOnOffRamp(in, ramp, highway, 0, 0, 0, maxWeaveLength)) {
                 in->addLane2LaneConnection(ramp->getNumLanes(), ramp, ramp->getNumLanes() - 1,
                                            NBEdge::Lane2LaneInfoType::VALIDATED, true);
