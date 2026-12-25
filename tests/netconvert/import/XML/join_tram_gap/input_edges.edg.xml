@@ -1,0 +1,9 @@
+<edges>
+    <edge id="road0" from="A" to="B" spreadType="center" allow="passenger"/>
+    <edge id="road1" from="B" to="C" spreadType="center" allow="passenger" shape="100,0 150,-4 200,0"/>
+    <edge id="road2" from="C" to="D" spreadType="center" allow="passenger"/>
+    <edge id="track0" from="TA" to="TB" spreadType="center" allow="tram"/>
+    <edge id="gap" from="TB" to="TC" spreadType="center" allow="tram" shape="100,0 150,4 200,0"/>
+    <edge id="track2" from="TC" to="TD" spreadType="center" allow="tram"/>
+    <edge id="trackEnd" from="TD" to="TE" spreadType="center" allow="tram"/>
+</edges>
