@@ -1,0 +1,33 @@
+<routes>
+    <vType id="car" latAlignment="arbitrary" sigma="0"/>
+    <vType id="bike" vClass="bicycle" latAlignment="arbitrary" sigma="0"/>
+    <!-- lcSublane=0: no alignment movement, only the road boundary moves this vehicle -->
+    <vType id="noAlign" latAlignment="arbitrary" sigma="0" lcSublane="0"/>
+    <route id="r0" edges="beg"/>
+    <!-- stopped vehicles keep the followers behind them at speed 0 -->
+    <vehicle id="stopped0" type="car" route="r0" depart="0" departLane="0" departPos="stop">
+        <stop lane="beg_0" endPos="100" duration="20"/>
+    </vehicle>
+    <vehicle id="stopped1" type="car" route="r0" depart="0" departLane="1" departPos="stop">
+        <stop lane="beg_1" endPos="100" duration="20"/>
+    </vehicle>
+    <vehicle id="stopped2" type="car" route="r0" depart="0" departLane="0" departPos="stop">
+        <stop lane="beg_0" endPos="200" duration="20"/>
+    </vehicle>
+    <vehicle id="stopped3" type="car" route="r0" depart="0" departLane="1" departPos="stop">
+        <stop lane="beg_1" endPos="200" duration="20"/>
+    </vehicle>
+    <vehicle id="stopped4" type="car" route="r0" depart="0" departLane="0" departPos="stop">
+        <stop lane="beg_0" endPos="300" duration="20"/>
+    </vehicle>
+    <vehicle id="stopped5" type="car" route="r0" depart="0" departLane="1" departPos="stop">
+        <stop lane="beg_1" endPos="300" duration="20"/>
+    </vehicle>
+    <!-- side by side below minGapLat -->
+    <vehicle id="car0" type="car" route="r0" depart="0" departLane="0" departPos="92.49" departPosLat="0.6"/>
+    <vehicle id="car1" type="car" route="r0" depart="0" departLane="1" departPos="92.49" departPosLat="-0.6"/>
+    <vehicle id="bike0" type="bike" route="r0" depart="0" departLane="0" departPos="194.49" departPosLat="1.1"/>
+    <vehicle id="bike1" type="bike" route="r0" depart="0" departLane="1" departPos="194.49" departPosLat="-1.1"/>
+    <!-- partially outside of the road -->
+    <vehicle id="offroad" type="noAlign" route="r0" depart="0" departLane="0" departPos="292.49" departPosLat="-1.2"/>
+</routes>
