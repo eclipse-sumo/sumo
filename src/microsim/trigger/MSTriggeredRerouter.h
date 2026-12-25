@@ -71,9 +71,10 @@ public:
      *
      * @param[in] id The id of the rerouter
      * @param[in] edges The edges the rerouter is placed at
+     * @param[in] lanes The lanes the rerouter is restricted to (empty means all lanes of the edges)
      * @param[in] prob The probability the rerouter reoutes vehicles with
      */
-    MSTriggeredRerouter(const std::string& id, const MSEdgeVector& edges,
+    MSTriggeredRerouter(const std::string& id, const MSEdgeVector& edges, const std::vector<MSLane*>& lanes,
                         double prob, bool off, bool optional, SUMOTime timeThreshold,
                         const std::string& vTypes, const Position& pos, const double radius);
 
@@ -178,9 +179,10 @@ public:
 
     /** @brief Tries to reroute the vehicle
      *
-     * It will not try to reroute if it is a
+     * A rerouter on edges will not try to reroute if it is a
      * lane change because there should be another rerouter on the lane
-     * the vehicle is coming from.
+     * the vehicle is coming from. A rerouter on lanes reroutes
+     * whenever the vehicle enters one of its lanes.
      * Returns false - the vehicle will not be rerouted again.
      *
      * @param[in] veh The entering vehicle.
@@ -216,6 +218,9 @@ public:
     bool notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason, const MSLane* enteredLane = 0);
 
     bool triggerRouting(SUMOTrafficObject& veh, MSMoveReminder::Notification reason);
+
+    /// @brief Returns whether vehicles on the given lane are notified
+    bool isTriggerLane(const MSLane* lane) const;
 
     /// Returns the rerouting definition valid for the given time and object, nullptr if none
     const RerouteInterval* getCurrentReroute(SUMOTime time, SUMOTrafficObject& obj) const;
@@ -360,6 +365,9 @@ protected:
 protected:
     /// @brief edges where vehicles are notified
     const MSEdgeVector myEdges;
+
+    /// @brief whether the rerouter was defined on lanes instead of edges
+    const bool myAmOnLanes;
 
     /// List of rerouting definition intervals
     std::vector<RerouteInterval> myIntervals;

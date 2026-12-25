@@ -229,9 +229,9 @@ GUITriggeredRerouter::GUITriggeredRerouterPopupMenu::onCmdOpenManip(FXObject*,
 // GUITriggeredRerouter - methods
 // -------------------------------------------------------------------------
 
-GUITriggeredRerouter::GUITriggeredRerouter(const std::string& id, const MSEdgeVector& edges, double prob,
+GUITriggeredRerouter::GUITriggeredRerouter(const std::string& id, const MSEdgeVector& edges, const std::vector<MSLane*>& lanes, double prob,
         bool off, bool optional, SUMOTime timeThreshold, const std::string& vTypes, const Position& pos, const double radius, SUMORTree& rtree) :
-    MSTriggeredRerouter(id, edges, prob, off, optional, timeThreshold, vTypes, pos, radius),
+    MSTriggeredRerouter(id, edges, lanes, prob, off, optional, timeThreshold, vTypes, pos, radius),
     GUIGlObject_AbstractAdd(GLO_REROUTER, id, GUIIconSubSys::getIcon(GUIIcon::REROUTER)),
     myShiftProbDistIndex(0) {
     // add visualisation objects for edges which trigger the rerouter
@@ -373,6 +373,9 @@ GUITriggeredRerouter::shiftProbs() {
             if (rrEdge->getRerouterEdgeType() == REROUTER_TRIGGER_EDGE) {
                 if (!MSGlobals::gUseMesoSim) {
                     for (MSLane* lane : rrEdge->getEdge()->getLanes()) {
+                        if (!isTriggerLane(lane)) {
+                            continue;
+                        }
                         for (const MSVehicle* veh : lane->getVehiclesSecure()) {
                             const_cast<MSVehicle*>(veh)->addReminder(this);
                         }
@@ -398,7 +401,8 @@ GUITriggeredRerouter::GUITriggeredRerouterEdge::GUITriggeredRerouterEdge(GUIEdge
     const std::vector<MSLane*>& lanes = edge->getLanes();
     if (pos == Position::INVALID || radius == std::numeric_limits<double>::max()) {
         for (const MSLane* lane : lanes) {
-            if ((lane->getPermissions() & ~SVC_PEDESTRIAN) == 0) {
+            if ((lane->getPermissions() & ~SVC_PEDESTRIAN) == 0
+                    || (edgeType == REROUTER_TRIGGER_EDGE && !parent->isTriggerLane(lane))) {
                 continue;
             }
             const PositionVector& v = lane->getShape();

@@ -25,6 +25,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <string>
 #include <mesosim/MELoop.h>
 #include <mesosim/METriggeredCalibrator.h>
@@ -711,13 +712,30 @@ NLTriggerBuilder::parseAndBuildRerouter(MSNet& net, const SUMOSAXAttributes& att
     if (MSTriggeredRerouter::getInstances().count(id) > 0) {
         throw InvalidArgument("Could not build rerouter '" + id + "'; probably declared twice.");
     }
+    if (attrs.hasAttribute(SUMO_ATTR_EDGES) == attrs.hasAttribute(SUMO_ATTR_LANES)) {
+        throw InvalidArgument("Rerouter '" + id + "' needs either the attribute 'edges' or the attribute 'lanes'.");
+    }
     MSEdgeVector edges;
-    for (const std::string& edgeID : attrs.get<std::vector<std::string> >(SUMO_ATTR_EDGES, id.c_str(), ok)) {
-        MSEdge* edge = MSEdge::dictionary(edgeID);
-        if (edge == nullptr) {
-            throw InvalidArgument("The edge '" + edgeID + "' to use within rerouter '" + id + "' is not known.");
+    std::vector<MSLane*> lanes;
+    if (attrs.hasAttribute(SUMO_ATTR_LANES)) {
+        for (const std::string& laneID : attrs.get<std::vector<std::string> >(SUMO_ATTR_LANES, id.c_str(), ok)) {
+            MSLane* lane = MSLane::dictionary(laneID);
+            if (lane == nullptr) {
+                throw InvalidArgument("The lane '" + laneID + "' to use within rerouter '" + id + "' is not known.");
+            }
+            lanes.push_back(lane);
+            if (std::find(edges.begin(), edges.end(), &lane->getEdge()) == edges.end()) {
+                edges.push_back(&lane->getEdge());
+            }
         }
-        edges.push_back(edge);
+    } else {
+        for (const std::string& edgeID : attrs.get<std::vector<std::string> >(SUMO_ATTR_EDGES, id.c_str(), ok)) {
+            MSEdge* edge = MSEdge::dictionary(edgeID);
+            if (edge == nullptr) {
+                throw InvalidArgument("The edge '" + edgeID + "' to use within rerouter '" + id + "' is not known.");
+            }
+            edges.push_back(edge);
+        }
     }
     if (!ok) {
         throw InvalidArgument("The edge to use within rerouter '" + id + "' is not known.");
@@ -755,7 +773,7 @@ NLTriggerBuilder::parseAndBuildRerouter(MSNet& net, const SUMOSAXAttributes& att
     if (!ok) {
         throw InvalidArgument("Could not parse rerouter '" + id + "'.");
     }
-    MSTriggeredRerouter* trigger = buildRerouter(net, id, edges, prob, off, optional, timeThreshold, vTypes, p, radius);
+    MSTriggeredRerouter* trigger = buildRerouter(net, id, edges, lanes, prob, off, optional, timeThreshold, vTypes, p, radius);
     // read in the trigger description
     trigger->registerParent(SUMO_TAG_REROUTER, myHandler);
 }
@@ -809,9 +827,9 @@ NLTriggerBuilder::buildCalibrator(const std::string& id,
 
 MSTriggeredRerouter*
 NLTriggerBuilder::buildRerouter(MSNet&, const std::string& id,
-                                MSEdgeVector& edges, double prob, bool off, bool optional,
+                                MSEdgeVector& edges, const std::vector<MSLane*>& lanes, double prob, bool off, bool optional,
                                 SUMOTime timeThreshold, const std::string& vTypes, const Position& pos, const double radius) {
-    return new MSTriggeredRerouter(id, edges, prob, off, optional, timeThreshold, vTypes, pos, radius);
+    return new MSTriggeredRerouter(id, edges, lanes, prob, off, optional, timeThreshold, vTypes, pos, radius);
 }
 
 

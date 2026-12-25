@@ -5,11 +5,12 @@ title: Rerouter
 # Rerouter
 
 Rerouter changes the route of a vehicle as soon as the vehicle moves
-onto a specified edge.
+onto a specified edge or lane.
 
 A rerouter is set into the simulated network by adding the following
 declaration line to an {{AdditionalFile}}: `<rerouter id="<REROUTER_ID>" edges="<EDGE_ID>[;<EDGE_ID>]*" file="<DEFINITION_FILE>" [probability="<PROBABILITY>"]/>`.
 Rerouter may be placed on several edges, at least one edge is necessary.
+Alternatively, it may be placed on [specific lanes](#rerouters_on_lanes).
 Furthermore, it is possible to define the probability for rerouting a
 vehicle by giving a number between 0 (none) and 1 (all) already within
 the definition. The declaration values are:
@@ -18,6 +19,7 @@ the definition. The declaration values are:
 | -------------- | ----------- | ------------------------------------------------------------------------------------------------------ |
 | **id**         | id (string) | The id of the rerouter                                                                              |
 | **edges**      | stringList  | A list of edge ids where vehicles shall be rerouted                                                    |
+| **lanes**      | stringList  | A list of lane ids where vehicles shall be rerouted (instead of **edges**)                             |
 | probability    | float       | The probability for vehicle rerouting (0-1), default 1                                                 |
 | timeThreshold  | time (s)    | minimum accumulated waiting time before the rerouter takes effect (default 0 applies always)           |
 | vTypes         | stringList  | Space-separated list of vType IDs for which this rerouter should apply (default "" applies to all)     |
@@ -29,6 +31,20 @@ the definition. The declaration values are:
 A rerouter may work in several different ways. Within a time period you
 may close an edge, or assign new destinations or predefined routes to
 vehicles. The next sections will describe these actions in detail.
+
+## Rerouters on lanes
+
+A rerouter defines either the attribute **edges** or the attribute **lanes**:
+
+```xml
+<rerouter id="<REROUTER_ID>" lanes="<LANE_ID>[ <LANE_ID>]*">
+```
+
+Such a rerouter only applies to vehicles and persons on one of the listed lanes.
+It is triggered each time they enter one of these lanes, including by a lane change.
+A rerouter on edges is not triggered by a lane change.
+The [mesoscopic simulation](Meso.md) has no lanes and uses the edges of the listed lanes instead.
+[netedit](../Netedit/index.md) does not support the attribute **lanes** yet.
 
 ## Definition styles
 
