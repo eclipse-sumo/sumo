@@ -2095,6 +2095,11 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
     const bool origNames = OptionsCont::getOptions().getBool("output.original-names");
     // find continous runs of matched edges for each tramEdge
     std::vector<const NBEdge*> unmergedTracks;
+    // merging moves the ends of neighboring tracks so the original nodes must be remembered
+    std::map<const NBEdge*, std::pair<const NBNode*, const NBNode*> > trackNodes;
+    for (const NBEdge* const tramEdge : tramEdges) {
+        trackNodes[tramEdge] = std::make_pair(tramEdge->getFromNode(), tramEdge->getToNode());
+    }
     for (NBEdge* tramEdge : tramEdges) {
         std::vector<std::pair<double, std::pair<NBEdge*, int> > > roads;
         for (auto item : matches) {
@@ -2212,11 +2217,16 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
         }
     }
 
-    const auto findMergedRoad = [&matches](const EdgeVector& adjacent) -> const NBEdge* {
-        for (NBEdge* const edge : adjacent) {
-            const auto match = matches.lower_bound({edge, 0});
-            if (match != matches.end() && match->first.first == edge) {
-                return edge;
+    // find a road that absorbed a track which originally continued the given track (and is not its opposite direction)
+    const auto findMergedRoad = [&matches, &trackNodes](const NBEdge * track, bool before) -> const NBEdge* {
+        const auto& nodes = trackNodes[track];
+        for (NBEdge* const road : (before ? track->getFromNode()->getIncomingEdges() : track->getToNode()->getOutgoingEdges())) {
+            for (auto match = matches.lower_bound({road, 0}); match != matches.end() && match->first.first == road; ++match) {
+                const auto& merged = trackNodes[match->second];
+                if ((before ? merged.second == nodes.first : merged.first == nodes.second)
+                        && (merged.first != nodes.second || merged.second != nodes.first)) {
+                    return road;
+                }
             }
         }
         return nullptr;
@@ -2224,8 +2234,8 @@ NBEdgeCont::joinTramEdges(NBDistrictCont& dc, NBPTStopCont& sc, NBPTLineCont& lc
     for (const NBEdge* track : unmergedTracks) {
         // Neighboring merges can remove a track when they collapse its endpoints.
         if (retrieve(track->getID()) == track) {
-            const NBEdge* before = findMergedRoad(track->getFromNode()->getIncomingEdges());
-            const NBEdge* after = findMergedRoad(track->getToNode()->getOutgoingEdges());
+            const NBEdge* before = findMergedRoad(track, true);
+            const NBEdge* after = findMergedRoad(track, false);
             if (before != nullptr && after != nullptr) {
                 WRITE_WARNINGF(TL("Tram edge '%' remains unmerged between road edges '%' and '%'."), track->getID(),
                                before->getID(), after->getID());
