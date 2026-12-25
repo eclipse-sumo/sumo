@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T02:02:08.904353+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T02:02:42.641965+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,8 +39,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <lanechanges>
-    <change id="follower" type="car" time="4.00" from="beg_2" to="beg_1" dir="-1" speed="4.93" pos="138.06" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="4.94" origLeaderSecureGap="2.00" origLeaderSpeed="2.00"/>
-    <change id="slow" type="slow" time="7.00" from="beg_2" to="beg_1" dir="-1" speed="2.00" pos="154.00" reason="keepRight" leaderGap="9.47" leaderSecureGap="0.00" leaderSpeed="12.73" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="slow" type="slow" time="31.00" from="end_1" to="end_0" dir="-1" speed="2.00" pos="0.08" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="follower" type="car" time="35.00" from="end_1" to="end_0" dir="-1" speed="12.40" pos="24.58" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="11.50" followerSecureGap="0.00" followerSpeed="2.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
     <change id="stopper" type="car" time="41.00" from="beg_2" to="beg_1" dir="-1" speed="13.89" pos="113.89" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
     <change id="stopper" type="car" time="59.00" from="end_0" to="end_1" dir="1" speed="9.79" pos="40.50" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="10.58" origLeaderSecureGap="8.08" origLeaderSpeed="2.00"/>
     <change id="early" type="car" time="84.00" from="beg_2" to="beg_1" dir="-1" speed="4.93" pos="48.06" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="4.94" origLeaderSecureGap="2.00" origLeaderSpeed="2.00"/>
