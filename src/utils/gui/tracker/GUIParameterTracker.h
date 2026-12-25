@@ -70,7 +70,7 @@ public:
 
     /** @brief Adds a further time line to display
      * @param[in] o The object to get values from
-     * @param[in] src The value source of the object
+     * @param[in] src The value source of the object (nullptr for a static list)
      * @param[in] newTracked The description of the tracked value
      */
     void addTracked(GUIGlObject& o, ValueSource<double>* src,
@@ -175,6 +175,9 @@ public:
 private:
     /// @brief Builds the tool bar
     void buildToolBar();
+
+    /// @brief Writes the points of all static lists as csv
+    void writeStaticPoints(OutputDevice& dev) const;
 
 protected:
     /// @brief The main application

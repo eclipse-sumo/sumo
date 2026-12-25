@@ -116,7 +116,7 @@ GUIMEInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
     ret->mkItem("position [m]", false, myPosition);
     ret->mkItem("lane", false, myDetector.mySegment->getID());
     // close building
-    ret->closeBuilding();
+    ret->closeBuilding(&myDetector);
     return ret;
 }
 

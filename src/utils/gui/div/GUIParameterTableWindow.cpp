@@ -23,12 +23,15 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include <utils/foxtools/fxheader.h>
 #include "GUIParameterTableWindow.h"
 #include <utils/gui/globjects/GUIGlObject.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
+#include <utils/common/StringTokenizer.h>
+#include <utils/common/StringUtils.h>
 #include <utils/common/Parameterised.h>
 #include <utils/gui/div/GUIParam_PopupMenu.h>
 #include <utils/gui/windows/GUIAppEnum.h>
@@ -152,12 +155,16 @@ GUIParameterTableWindow::onLeftBtnPress(FXObject* sender, FXSelector sel, void* 
     FXEvent* e = (FXEvent*) eventData;
     int row = myTable->rowAtY(e->win_y);
     int col = myTable->colAtX(e->win_x);
-    if (col == 2 && row >= 0 && row < (int)myItems.size()) {
+    if (col == 2 && row >= 0 && row < (int)myItems.size() && myObject != nullptr) {
         GUIParameterTableItemInterface* i = myItems[row];
-        if (i->dynamic() && i->getdoubleSourceCopy() != nullptr) {
+        const auto staticPlot = myStaticPlots.find(row);
+        const bool isStatic = staticPlot != myStaticPlots.end();
+        if (isStatic || (i->dynamic() && i->getdoubleSourceCopy() != nullptr)) {
             // open tracker directly
             const std::string trackerName = i->getName() + " of " + myObject->getFullName();
-            TrackerValueDesc* newTracked = new TrackerValueDesc(i->getName(), RGBColor::BLACK, myApplication->getCurrentSimTime(), myApplication->getTrackerInterval());
+            TrackerValueDesc* newTracked = isStatic
+                                           ? new TrackerValueDesc(i->getName(), RGBColor::BLACK, staticPlot->second)
+                                           : new TrackerValueDesc(i->getName(), RGBColor::BLACK, myApplication->getCurrentSimTime(), myApplication->getTrackerInterval());
             if (!GUIParameterTracker::addTrackedMultiplot(*myObject, i->getdoubleSourceCopy(), newTracked)) {
                 GUIParameterTracker* tr = new GUIParameterTracker(*myApplication, trackerName);
                 tr->addTracked(*myObject, i->getdoubleSourceCopy(), newTracked);
@@ -181,7 +188,9 @@ GUIParameterTableWindow::onRightButtonPress(FXObject* /*sender*/, FXSelector /*s
         return 1;
     }
     GUIParameterTableItemInterface* i = myItems[row];
-    if (!i->dynamic()) {
+    const auto staticPlot = myStaticPlots.find(row);
+    const bool isStatic = staticPlot != myStaticPlots.end();
+    if (!i->dynamic() && !isStatic) {
         return 1;
     }
     if (myObject == nullptr) {
@@ -189,8 +198,9 @@ GUIParameterTableWindow::onRightButtonPress(FXObject* /*sender*/, FXSelector /*s
     }
 
     ValueSource<double>* doubleSource = i->getdoubleSourceCopy();
-    if (doubleSource != nullptr) {
-        GUIParam_PopupMenuInterface* p = new GUIParam_PopupMenuInterface(*myApplication, *this, *myObject, i->getName(), doubleSource);
+    if (doubleSource != nullptr || isStatic) {
+        GUIParam_PopupMenuInterface* p = new GUIParam_PopupMenuInterface(*myApplication, *this, *myObject, i->getName(), doubleSource,
+                isStatic ? staticPlot->second : std::vector<std::pair<double, double> >());
         GUIDesigns::buildFXMenuCommand(p, TL("Open in new Tracker"), nullptr, p, MID_OPENTRACKER);
         // set geometry
         p->setX(static_cast<FXEvent*>(eventData)->root_x);
@@ -265,6 +275,15 @@ GUIParameterTableWindow::closeBuilding(const Parameterised* p) {
         const Parameterised::Map& map = p->getParametersMap();
         for (Parameterised::Map::const_iterator it = map.begin(); it != map.end(); ++it) {
             mkItem(("param:" + it->first).c_str(), false, it->second);
+            // the labels of a plot need the font of the view (netedit has no shared canvas and offers no plots)
+            if (StringUtils::startsWith(it->first, "plot_") && myApplication->getBuildGLCanvas() != nullptr) {
+                const std::vector<std::pair<double, double> > points = parsePlotPoints(it->second);
+                if (!points.empty()) {
+                    const int row = (int)myItems.size() - 1;
+                    myStaticPlots[row] = points;
+                    myTable->setItemIcon(row, 2, GUIIconSubSys::getIcon(GUIIcon::TRACKER));
+                }
+            }
         }
     }
     const int rows = (int)myItems.size() + 1;
@@ -298,6 +317,27 @@ GUIParameterTableWindow::checkFont(const std::string& text) {
     if (missingChar) {
         myTable->setFont(myApplication->getFallbackFont());
     }
+}
+
+
+std::vector<std::pair<double, double> >
+GUIParameterTableWindow::parsePlotPoints(const std::string& value) {
+    std::vector<std::pair<double, double> > result;
+    for (const std::string& token : StringTokenizer(value).getVector()) {
+        const std::vector<std::string> xy = StringTokenizer(token, ",").getVector();
+        if (xy.size() != 2) {
+            return {};
+        }
+        try {
+            result.emplace_back(StringUtils::toDouble(xy[0]), StringUtils::toDouble(xy[1]));
+        } catch (ProcessError&) {
+            return {};
+        }
+        if (!std::isfinite(result.back().first) || !std::isfinite(result.back().second)) {
+            return {};
+        }
+    }
+    return result;
 }
 
 

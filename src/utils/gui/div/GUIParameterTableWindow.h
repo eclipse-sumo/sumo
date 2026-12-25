@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <vector>
+#include <map>
 #include <string>
 #include <algorithm>
 #include <functional>
@@ -233,6 +234,9 @@ private:
     /// @brief The list of table rows
     std::vector<GUIParameterTableItemInterface*> myItems;
 
+    /// @brief The points of the plot_ parameters, indexed by table row
+    std::map<int, std::vector<std::pair<double, double> > > myStaticPlots;
+
     /// @brief y-position for opening new tracker window
     int myTrackerY;
 
@@ -241,6 +245,9 @@ private:
 
     /// @brief A lock assuring save updates in case of object deletion
     mutable FXMutex myLock;
+
+    /// @brief returns the points of a list "x1,y1 x2,y2 ..." or nothing if the value is malformed
+    static std::vector<std::pair<double, double> > parsePlotPoints(const std::string& value);
 
     /// @brief returns the number of parameters if obj is Parameterised and 0 otherwise
     static int numParams(const GUIGlObject* obj);
