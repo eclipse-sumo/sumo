@@ -40,7 +40,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/MSVehicleControl.h>
-#include <utils/foxtools/MFXComboBoxIcon.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 #include <libsumo/TraCIDefs.h>
 #include <libsumo/Helper.h>
 #include <libsumo/GUI.h>
