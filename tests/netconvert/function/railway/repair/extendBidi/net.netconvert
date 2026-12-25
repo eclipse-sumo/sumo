@@ -51,16 +51,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-2.59,-200.00,502.64,0.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
 
     <edge id=":gneJ39_0" function="internal">
-        <lane id=":gneJ39_0_0" index="0" allow="rail" speed="27.78" length="1.60" shape="100.00,-100.00 100.00,-98.40"/>
+        <lane id=":gneJ39_0_0" index="0" allow="rail" speed="27.78" length="0.10" shape="100.00,-100.00 100.00,-98.40"/>
     </edge>
     <edge id=":gneJ39_1" function="internal">
-        <lane id=":gneJ39_1_0" index="0" allow="rail" speed="27.78" length="1.60" shape="100.00,-101.60 100.00,-100.00"/>
+        <lane id=":gneJ39_1_0" index="0" allow="rail" speed="27.78" length="0.10" shape="100.00,-101.60 100.00,-100.00"/>
     </edge>
     <edge id=":gneJ40_0" function="internal">
-        <lane id=":gneJ40_0_0" index="0" allow="rail" speed="27.78" length="1.60" shape="200.00,-98.40 200.00,-100.00"/>
+        <lane id=":gneJ40_0_0" index="0" allow="rail" speed="27.78" length="0.10" shape="200.00,-98.40 200.00,-100.00"/>
     </edge>
     <edge id=":gneJ40_1" function="internal">
-        <lane id=":gneJ40_1_0" index="0" allow="rail" speed="27.78" length="1.60" shape="200.00,-100.00 200.00,-101.60"/>
+        <lane id=":gneJ40_1_0" index="0" allow="rail" speed="27.78" length="0.10" shape="200.00,-100.00 200.00,-101.60"/>
     </edge>
     <edge id=":gneJ45_0" function="internal" bidi=":gneJ45_1">
         <lane id=":gneJ45_0_0" index="0" allow="rail" speed="27.78" length="0.10" shape="100.00,0.00 100.00,0.00"/>

@@ -76,7 +76,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
     <edge id="-140407867" from="485124047" to="1538384838" name="Bürgermeister-Ulrich-Straße" priority="10" type="highway.tertiary" shape="113069.99,-31127.55 113119.90,-31039.05 113122.30,-31034.78 113133.88,-31014.28 113147.61,-30989.31 113184.35,-30926.50 113195.05,-30908.94 113200.88,-30898.90">
-        <lane id="-140407867_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="1249.25" shape="113072.13,-31127.02 113121.29,-31039.84 113123.69,-31035.57 113135.28,-31015.06 113149.00,-30990.10 113185.72,-30927.32 113196.43,-30909.76 113202.26,-30899.70">
+        <lane id="-140407867_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="759.20" shape="113072.13,-31127.02 113121.29,-31039.84 113123.69,-31035.57 113135.28,-31015.06 113149.00,-30990.10 113185.72,-30927.32 113196.43,-30909.76 113202.26,-30899.70">
             <param key="origId" value="140407867"/>
         </lane>
         <param key="ref" value="As 6"/>
@@ -413,7 +413,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </lane>
     </edge>
     <edge id="140407867" from="1538384838" to="485124047" name="Bürgermeister-Ulrich-Straße" priority="10" type="highway.tertiary" shape="113200.88,-30898.90 113195.05,-30908.94 113184.35,-30926.50 113147.61,-30989.31 113133.88,-31014.28 113122.30,-31034.78 113119.90,-31039.05 113069.99,-31127.55">
-        <lane id="140407867_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="1249.25" shape="113199.50,-30898.10 113193.67,-30908.12 113182.98,-30925.68 113146.22,-30988.52 113132.48,-31013.50 113120.91,-31033.99 113118.51,-31038.27 113069.34,-31125.45">
+        <lane id="140407867_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship cable_car subway" speed="13.89" length="759.20" shape="113199.50,-30898.10 113193.67,-30908.12 113182.98,-30925.68 113146.22,-30988.52 113132.48,-31013.50 113120.91,-31033.99 113118.51,-31038.27 113069.34,-31125.45">
             <param key="origId" value="140407867"/>
         </lane>
         <param key="ref" value="As 6"/>

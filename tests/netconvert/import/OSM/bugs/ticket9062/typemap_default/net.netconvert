@@ -95,8 +95,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="143308549#2_1" index="1" disallow="tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="13.89" length="43.29" shape="556.80,473.73 574.17,491.12"/>
     </edge>
     <edge id="158236381" from="cluster_1652675097_1652675099_1704693785_2697454318_#12more" to="1704693804" priority="17" type="highway.service|railway.tram" spreadType="center" shape="595.66,511.58 648.00,543.58">
-        <lane id="158236381_0" index="0" allow="pedestrian" speed="13.89" length="77.84" width="2.00" shape="596.99,510.52 648.84,542.22"/>
-        <lane id="158236381_1" index="1" allow="bus delivery bicycle tram" speed="13.89" length="77.84" shape="595.64,512.75 647.48,544.43"/>
+        <lane id="158236381_0" index="0" allow="pedestrian" speed="13.89" length="76.85" width="2.00" shape="596.99,510.52 648.84,542.22"/>
+        <lane id="158236381_1" index="1" allow="bus delivery bicycle tram" speed="13.89" length="76.85" shape="595.64,512.75 647.48,544.43"/>
     </edge>
     <edge id="206889079#0" from="1704693810" to="2169462564" priority="17" type="railway.tram" spreadType="center">
         <lane id="206889079#0_0" index="0" allow="tram" speed="13.89" length="61.95" shape="645.30,547.24 592.71,514.73"/>

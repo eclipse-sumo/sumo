@@ -56,12 +56,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <access lane="181020318#1_0" pos="0.82" length="90.62" friendlyPos="1"/>
     </trainStop>
     <busStop id="1907551292" name="Freiheit" lane="180892741#0_0" startPos="12.10" endPos="27.10" friendlyPos="true" lines="164 N90"/>
-    <trainStop id="370884692" name="Bahnhofstraße/Lindenstraße" lane="175925602_1" startPos="41.23" endPos="66.23" friendlyPos="true" lines="60 61 62 68 63"/>
+    <trainStop id="370884692" name="Bahnhofstraße/Lindenstraße" lane="175925602_1" startPos="40.77" endPos="65.77" friendlyPos="true" lines="60 61 62 68 63"/>
     <busStop id="3923335405" name="Bahnhofstraße/Lindenstraße" lane="175772156_1" startPos="50.52" endPos="65.52" friendlyPos="true" lines="164 N90"/>
-    <busStop id="3923335406" name="Bahnhofstraße/Lindenstraße" lane="175925602_1" startPos="60.42" endPos="75.42" friendlyPos="true" lines="164 N90"/>
+    <busStop id="3923335406" name="Bahnhofstraße/Lindenstraße" lane="175925602_1" startPos="59.84" endPos="74.84" friendlyPos="true" lines="164 N90"/>
     <busStop id="534413010" name="Bahnhofstraße/Lindenstraße" lane="672958015#2_0" startPos="32.80" endPos="47.80" friendlyPos="true"/>
     <trainStop id="94942335" name="Bahnhofstraße/Lindenstraße" lane="175925594#1_0" startPos="48.42" endPos="73.42" friendlyPos="true" lines="27 60 67">
-        <access lane="175769910_0" pos="9.82" length="8.48" friendlyPos="1"/>
+        <access lane="175769910_0" pos="9.67" length="8.48" friendlyPos="1"/>
         <access lane="175769919#0_0" pos="0.00" length="87.48" friendlyPos="1"/>
         <access lane="310306840#0_0" pos="0.00" length="39.35" friendlyPos="1"/>
         <access lane="310306840#1_0" pos="0.00" length="78.80" friendlyPos="1"/>

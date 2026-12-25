@@ -96,7 +96,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-144.121.42_1" index="1" speed="13.89" length="20.39" shape="411.31,688.69 411.02,688.98"/>
     </edge>
     <edge id="-148" from="147" to="-148.80.00" priority="-1" shape="398.40,800.00 398.40,720.00">
-        <lane id="-148_0" index="0" speed="13.89" length="81.91" shape="396.80,800.00 396.80,724.00"/>
+        <lane id="-148_0" index="0" speed="13.89" length="80.31" shape="396.80,800.00 396.80,724.00"/>
     </edge>
     <edge id="-148.80.00" from="-148.80.00" to="130" priority="-1" shape="401.60,720.00 401.60,700.00">
         <lane id="-148.80.00_0" index="0" speed="13.89" length="20.45" shape="396.80,716.00 396.80,708.80"/>
@@ -110,7 +110,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-15.180.00_1" index="1" speed="13.89" length="20.45" shape="500.00,416.00 500.00,408.80"/>
     </edge>
     <edge id="-152" from="151" to="-152.80.00" priority="-1" shape="300.00,698.40 380.00,698.40">
-        <lane id="-152_0" index="0" speed="13.89" length="81.91" shape="300.00,696.80 376.00,696.80"/>
+        <lane id="-152_0" index="0" speed="13.89" length="80.31" shape="300.00,696.80 376.00,696.80"/>
     </edge>
     <edge id="-152.80.00" from="-152.80.00" to="130" priority="-1" shape="380.00,701.60 400.00,701.60">
         <lane id="-152.80.00_0" index="0" speed="13.89" length="20.45" shape="384.00,696.80 391.20,696.80"/>
@@ -166,7 +166,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-45.80.00_1" index="1" speed="13.89" length="20.45" shape="484.00,100.00 491.20,100.00"/>
     </edge>
     <edge id="-5" from="4" to="-5.80.00" priority="-1" shape="600.00,401.60 520.00,401.60">
-        <lane id="-5_0" index="0" speed="13.89" length="81.91" shape="600.00,403.20 524.00,403.20"/>
+        <lane id="-5_0" index="0" speed="13.89" length="80.31" shape="600.00,403.20 524.00,403.20"/>
     </edge>
     <edge id="-5.80.00" from="-5.80.00" to="1" priority="-1" shape="520.00,398.40 500.00,398.40">
         <lane id="-5.80.00_0" index="0" speed="13.89" length="20.45" shape="516.00,403.20 508.80,403.20"/>
@@ -214,14 +214,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-75.121.42_1" index="1" speed="13.89" length="20.39" shape="111.31,411.31 111.02,411.03"/>
     </edge>
     <edge id="-79" from="78" to="-79.80.00" priority="-1" shape="0.00,398.40 80.00,398.40">
-        <lane id="-79_0" index="0" speed="13.89" length="81.91" shape="0.00,396.80 76.00,396.80"/>
+        <lane id="-79_0" index="0" speed="13.89" length="80.31" shape="0.00,396.80 76.00,396.80"/>
     </edge>
     <edge id="-79.80.00" from="-79.80.00" to="59" priority="-1" shape="80.00,401.60 100.00,401.60">
         <lane id="-79.80.00_0" index="0" speed="13.89" length="20.45" shape="84.00,396.80 91.20,396.80"/>
         <lane id="-79.80.00_1" index="1" speed="13.89" length="20.45" shape="84.00,400.00 91.20,400.00"/>
     </edge>
     <edge id="-92" from="91" to="-92.180.00" priority="-1" shape="98.40,600.00 98.40,420.00">
-        <lane id="-92_0" index="0" speed="13.89" length="181.91" shape="96.80,600.00 96.80,424.00"/>
+        <lane id="-92_0" index="0" speed="13.89" length="180.31" shape="96.80,600.00 96.80,424.00"/>
     </edge>
     <edge id="-92.180.00" from="-92.180.00" to="59" priority="-1" shape="101.60,420.00 101.60,400.00">
         <lane id="-92.180.00_0" index="0" speed="13.89" length="20.39" shape="96.80,416.00 96.80,415.59"/>
@@ -270,7 +270,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="144.121.42_1" index="1" speed="13.89" length="20.45" shape="488.69,611.31 493.78,606.22"/>
     </edge>
     <edge id="148" from="130" to="147" priority="-1" shape="401.60,700.00 401.60,800.00">
-        <lane id="148_0" index="0" speed="13.89" length="101.74" shape="403.20,708.80 403.20,800.00"/>
+        <lane id="148_0" index="0" speed="13.89" length="100.14" shape="403.20,708.80 403.20,800.00"/>
     </edge>
     <edge id="15" from="1" to="15.180.00" priority="-1" shape="501.60,400.00 501.60,580.00">
         <lane id="15_0" index="0" speed="13.89" length="180.45" shape="503.20,408.80 503.20,576.00"/>
@@ -280,7 +280,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="15.180.00_1" index="1" speed="13.89" length="20.39" shape="500.00,584.00 500.00,584.41"/>
     </edge>
     <edge id="152" from="130" to="151" priority="-1" shape="400.00,701.60 300.00,701.60">
-        <lane id="152_0" index="0" speed="13.89" length="101.74" shape="391.20,703.20 300.00,703.20"/>
+        <lane id="152_0" index="0" speed="13.89" length="100.14" shape="391.20,703.20 300.00,703.20"/>
     </edge>
     <edge id="23" from="10" to="23.80.00" priority="-1" shape="400.00,401.60 320.00,401.60">
         <lane id="23_0" index="0" speed="13.89" length="80.45" shape="391.20,403.20 324.00,403.20"/>
@@ -320,7 +320,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="45_0" index="0" speed="13.89" length="100.28" shape="491.20,103.20 409.33,103.20"/>
     </edge>
     <edge id="5" from="1" to="4" priority="-1" shape="500.00,398.40 600.00,398.40">
-        <lane id="5_0" index="0" speed="13.89" length="101.74" shape="508.80,396.80 600.00,396.80"/>
+        <lane id="5_0" index="0" speed="13.89" length="100.14" shape="508.80,396.80 600.00,396.80"/>
     </edge>
     <edge id="55" from="26" to="54" priority="-1" shape="500.00,98.40 600.00,98.40">
         <lane id="55_0" index="0" speed="13.89" length="100.25" shape="508.80,96.80 588.41,96.80"/>
@@ -360,10 +360,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="75.121.42_1" index="1" speed="13.89" length="20.39" shape="188.69,488.69 188.98,488.97"/>
     </edge>
     <edge id="79" from="59" to="78" priority="-1" shape="100.00,401.60 0.00,401.60">
-        <lane id="79_0" index="0" speed="13.89" length="101.74" shape="91.20,403.20 0.00,403.20"/>
+        <lane id="79_0" index="0" speed="13.89" length="100.14" shape="91.20,403.20 0.00,403.20"/>
     </edge>
     <edge id="92" from="59" to="91" priority="-1" shape="101.60,400.00 101.60,600.00">
-        <lane id="92_0" index="0" speed="13.89" length="201.68" shape="103.20,415.59 103.20,600.00"/>
+        <lane id="92_0" index="0" speed="13.89" length="200.08" shape="103.20,415.59 103.20,600.00"/>
     </edge>
 
     <junction id="-109.80.00" type="priority" x="400.00" y="420.00" incLanes="-109_0" intLanes="" shape="395.20,424.00 398.40,424.00 399.23,420.97 400.77,419.03 401.36,417.79 401.60,416.00 395.20,416.00">

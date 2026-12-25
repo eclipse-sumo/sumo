@@ -161,3 +161,6 @@ ticket16557c
 
 # nans
 ticket17182
+
+# straight edge length inflated by OSM placement offset (#20780)
+ticket20780

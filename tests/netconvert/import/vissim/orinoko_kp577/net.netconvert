@@ -322,7 +322,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="7_0" index="0" speed="13.89" length="177.44" shape="1062.93,1048.95 1163.50,924.36"/>
     </edge>
     <edge id="70" from="605001185" to="605001155" name="VISUM Strecke 905005462" priority="-1" type="83" spreadType="center" shape="3379.41,2788.72 3408.42,2697.16">
-        <lane id="70_0" index="0" speed="13.89" length="110.08" shape="3379.41,2788.72 3408.42,2697.16"/>
+        <lane id="70_0" index="0" speed="13.89" length="106.58" shape="3379.41,2788.72 3408.42,2697.16"/>
     </edge>
     <edge id="71" from="605001186" to="605001184" name="VISUM Strecke 905005617" priority="-1" type="83" spreadType="center" shape="2485.63,1060.29 2729.23,736.61">
         <lane id="71_0" index="0" speed="13.89" length="426.91" shape="2485.63,1060.29 2729.23,736.61"/>
@@ -387,13 +387,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="89_0" index="0" speed="13.89" length="608.62" shape="2117.50,1557.15 2473.78,1076.17"/>
     </edge>
     <edge id="9" from="605001143" to="605001141" name="VISUM Strecke 53091573" priority="-1" type="83" spreadType="center" shape="1039.71,1078.17 1050.57,1064.43">
-        <lane id="9_0" index="0" speed="13.89" length="31.07" shape="1039.71,1078.17 1050.57,1064.43"/>
+        <lane id="9_0" index="0" speed="13.89" length="27.57" shape="1039.71,1078.17 1050.57,1064.43"/>
     </edge>
     <edge id="90" from="605001186" to="605001190" name="VISUM Strecke 905006042" priority="-1" type="83" spreadType="center" shape="2476.59,1078.25 2120.31,1559.23">
         <lane id="90_0" index="0" speed="13.89" length="608.61" shape="2476.59,1078.25 2120.31,1559.23"/>
     </edge>
     <edge id="91" from="605001191" to="605001165" name="N5\Fischbacher Hauptstrasse/ (905006117)" priority="-1" type="86" spreadType="center" shape="4019.78,3210.43 3936.92,3118.77">
-        <lane id="91_0" index="0" speed="13.89" length="137.02" shape="4019.78,3210.43 3936.92,3118.77"/>
+        <lane id="91_0" index="0" speed="13.89" length="133.51" shape="4019.78,3210.43 3936.92,3118.77"/>
     </edge>
     <edge id="92" from="605001165" to="605001191" name="N5\Fischbacher Hauptstrasse/ (905006117)" priority="-1" type="86" spreadType="center" shape="3939.52,3116.42 4022.38,3208.08">
         <lane id="92_0" index="0" speed="13.89" length="133.69" shape="3939.52,3116.42 4022.38,3208.08"/>

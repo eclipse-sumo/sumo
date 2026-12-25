@@ -2055,6 +2055,17 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         if (con.customLength != UNSPECIFIED_LOADED_LENGTH) {
             // split length proportionally
             lengthSum += (shapeLength != 0 ? firstLength / shapeLength : 1) * con.customLength;
+        } else if (n.getShape().area() <= POSITION_EPS && dir == LinkDirection::STRAIGHT && !con.haveVia && con.customShape.empty()) {
+            // ignore purely lateral displacement (e.g. from OSM placement=*) at zero-area straight continuations (#20780)
+            const Position delta = shape.back() - shape.front();
+            const double angle = getLaneShape(con.fromLane).angleAt2D(-2);
+            const double longitudinal = delta.x() * cos(angle) + delta.y() * sin(angle);
+            const double lateral = fabs(-delta.x() * sin(angle) + delta.y() * cos(angle));
+            if (lateral > POSITION_EPS) {
+                lengthSum += MIN2(firstLength, hypot(fabs(longitudinal), delta.z()));
+            } else {
+                lengthSum += firstLength;
+            }
         } else {
             lengthSum += firstLength;
         }
@@ -4073,11 +4084,24 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
         return true;
     }
     const double maxJunctionSize = OptionsCont::getOptions().getFloat("geometry.remove.max-junction-size");
+    const double junctionSize = myGeom.back().distanceTo2D(possContinuation->myGeom.front());
     if (maxJunctionSize >= 0) {
-        const double junctionSize = myGeom.back().distanceTo2D(possContinuation->myGeom.front());
         if (junctionSize > maxJunctionSize + POSITION_EPS) {
             reason = "junction size (" + toString(junctionSize) + ") > max-junction-size (" + toString(maxJunctionSize) + ")";
             return false;
+        }
+    }
+    // do not join edges across a lateral offset step (e.g. from OSM placement=*)
+    if (junctionSize > POSITION_EPS) {
+        const double angle = myGeom.angleAt2D(-2);
+        if (fabs(GeomHelper::angleDiff(angle, possContinuation->myGeom.angleAt2D(0))) < DEG2RAD(45)) {
+            const Position delta = possContinuation->myGeom.front() - myGeom.back();
+            const double longitudinal = delta.x() * cos(angle) + delta.y() * sin(angle);
+            const double lateral = fabs(-delta.x() * sin(angle) + delta.y() * cos(angle));
+            if (lateral > POSITION_EPS && lateral > fabs(longitudinal)) {
+                reason = "lateral offset (" + toString(lateral) + ")";
+                return false;
+            }
         }
     }
     // the priority, too (?)
@@ -4944,8 +4968,12 @@ NBEdge::getFinalLength() const {
     if (OptionsCont::getOptions().getBool("no-internal-links") && !hasLoadedLength()) {
         // use length to junction center even if a modified geometry was given
         PositionVector geom = cutAtIntersection(myGeom);
-        geom.push_back_noDoublePos(getToNode()->getCenter());
-        geom.push_front_noDoublePos(getFromNode()->getCenter());
+        if (getToNode()->getShape().area() > POSITION_EPS || geom.back().distanceTo2D(myGeom.back()) > POSITION_EPS) {
+            geom.push_back_noDoublePos(getToNode()->getCenter());
+        }
+        if (getFromNode()->getShape().area() > POSITION_EPS || geom.front().distanceTo2D(myGeom.front()) > POSITION_EPS) {
+            geom.push_front_noDoublePos(getFromNode()->getCenter());
+        }
         result = geom.length();
     }
     double avgEndOffset = 0;
