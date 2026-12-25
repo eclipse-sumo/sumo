@@ -24,8 +24,7 @@ def counts():
     return traci.calibrator.getPassed("source"), traci.calibrator.getInserted("source")
 
 
-net = os.path.join(os.environ["SUMO_HOME"], "tests", "sumo", "three_split.net.xml")
-options = [sumolib.checkBinary("sumo"), "-n", net, "-a", "input_additional.add.xml",
+options = [sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-a", "input_additional.add.xml",
            "--no-step-log", "--no-duration-log"] + sys.argv[1:]
 
 traci.start(options)
