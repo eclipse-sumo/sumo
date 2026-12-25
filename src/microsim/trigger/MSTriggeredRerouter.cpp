@@ -369,8 +369,10 @@ MSTriggeredRerouter::myEndElement(int element) {
             MSNet::getInstance()->getBeginOfTimestepEvents()->addEvent(
                 new WrappingCommand<MSTriggeredRerouter>(this, &MSTriggeredRerouter::setPermissions), myParsedRerouteInterval.begin);
         }
-        if (MSGlobals::gUseMesoSim && !myAmOptional && myRadius == std::numeric_limits<double>::max()) {
+        if (MSGlobals::gUseMesoSim && !myAmOptional && myRadius == std::numeric_limits<double>::max()
+                && closingBegin > simBegin - DELTA_T) {
             // A meso vehicle may stay on the rerouter edge without a movement notification.
+            // Vehicles from a loaded state were already checked if the interval started before.
             const SUMOTime offset = MAX2<SUMOTime>(0, myParsedRerouteInterval.begin - simBegin);
             const SUMOTime start = simBegin + offset + (DELTA_T - offset % DELTA_T) % DELTA_T;
             if (start < myParsedRerouteInterval.end) {
