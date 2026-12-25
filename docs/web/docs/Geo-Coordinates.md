@@ -34,7 +34,7 @@ geo-referenced network, the option *Show cursor geo-position in* permits to open
 
 Furthermore, the option *Copy cursor geo-position to
 clipboard* is available. The resulting *lat,lon* coordinates are
-suitable for pasting into any map engine such as [maps.google.com](http://www.google.com/maps) or
+suitable for pasting into any map engine such as [maps.google.com](https://www.google.com/maps) or
 [maps.bing.com](https://www.bing.com/maps).
 
 Also, the network coordinates as well as the
@@ -67,7 +67,7 @@ netconvert --sumo-net-file myNet.net.xml --plain-output-prefix plain --proj.plai
 - [FCD-output](Simulation/Output/FCDOutput.md) can be obtained
   in geo-coordinates by adding the option **--fcd-output.geo**
 - [FCD-output](Simulation/Output/FCDOutput.md) can also be obtained
-  in utm-coordinates by adding the option **--fcd-output.utm**, where the the network offset is added to the absolute coordinates of each vehicle (center of front bumper). The value depends on the given geographic projection.
+  in utm-coordinates by adding the option **--fcd-output.utm**, where the network offset is added to the absolute coordinates of each vehicle (center of front bumper). The value depends on the given geographic projection.
 
 - [duarouter](duarouter.md) supports option **--write-trips.geo** to create trip definitions with geo-coordinates (see above)
 

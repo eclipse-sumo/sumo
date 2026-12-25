@@ -1,0 +1,12 @@
+<routes>
+    <vType id="car" speedDev="0" sigma="0"/>
+    <!-- routes only at 170 and 230, so its CCH metric is not customized at the adaptations in between -->
+    <vType id="rare" speedDev="0" sigma="0"/>
+    <!-- marks the edges as delayed so that their speeds are adapted -->
+    <vehicle id="seed" type="car" depart="0" departSpeed="max">
+        <route edges="beg beg2right right right2end end"/>
+    </vehicle>
+    <!-- right is fastest until 200, left from 210 on -->
+    <flow id="probe" type="car" begin="170" end="260" period="10" from="beg" to="end" departSpeed="max"/>
+    <flow id="rare" type="rare" begin="170" end="260" period="60" from="beg" to="end" departSpeed="max"/>
+</routes>

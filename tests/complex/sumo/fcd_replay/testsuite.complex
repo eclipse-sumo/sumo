@@ -1,0 +1,5 @@
+# Replay-created vehicles leave after the final recorded sample
+terminal
+
+# replay trajectories at different recording and simulation time resolutions
+timestamps
