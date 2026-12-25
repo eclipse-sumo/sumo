@@ -94,6 +94,7 @@ protected:
         OPENDRIVE_TAG_LANESECTION,
         OPENDRIVE_TAG_LANEOFFSET,
         OPENDRIVE_TAG_ACCESS,
+        OPENDRIVE_TAG_ROADMARK,
         OPENDRIVE_TAG_LEFT,
         OPENDRIVE_TAG_CENTER,
         OPENDRIVE_TAG_RIGHT,
@@ -180,7 +181,8 @@ protected:
         OPENDRIVE_ATTR_NAME,
         OPENDRIVE_ATTR_UNIT,    // xodr v1.4
         OPENDRIVE_ATTR_SIGNALID,
-        OPENDRIVE_ATTR_FILE
+        OPENDRIVE_ATTR_FILE,
+        OPENDRIVE_ATTR_LANECHANGE
     };
 
 
@@ -317,6 +319,17 @@ protected:
 
 
     /**
+     * @struct OpenDriveRoadMark
+     * @brief The lane changes which a road mark forbids, by the direction of the OpenDRIVE lane id
+     */
+    struct OpenDriveRoadMark {
+        double sOffset; //!< The start of the road mark relative to the lane section
+        bool forbidIncrease; //!< Whether changing to the next higher lane id is forbidden
+        bool forbidDecrease; //!< Whether changing to the next lower lane id is forbidden
+    };
+
+
+    /**
      * @struct OpenDriveLane
      * @brief Representation of a lane
      */
@@ -333,6 +346,9 @@ protected:
         /// @brief compute the actual SUMO lane permissions given the lane type as a start solution
         SVCPermissions computePermission(const NBTypeCont& tc, const std::vector<std::string>& allowed, const std::vector<std::string>& denied) const;
 
+        /// @brief whether the road mark at the given offset forbids to cross it towards a higher or lower lane id
+        bool forbidsChange(double offset, bool increase) const;
+
         int id; //!< The lane's id
         std::string level; //!< The lane's level (not used)
         std::string type; //!< The lane's type
@@ -343,6 +359,7 @@ protected:
         double width; //The lane's maximum width
         SVCPermissions permission; //!< The access permissions (set in post-processing)
         std::vector<OpenDriveWidth> widthData;
+        std::vector<OpenDriveRoadMark> roadMarks; //!< The road marks at the outer border of the lane
     };
 
 
@@ -375,6 +392,15 @@ protected:
 
 
         bool buildAttributeChanges(const NBTypeCont& tc, std::vector<OpenDriveLaneSection>& newSections);
+
+        /** @brief whether the road marks between the lane and the next imported lane forbid to change there
+         *
+         * All road marks on the way are regarded because lanes in between may not be imported.
+         * @param[in] laneID The OpenDRIVE id of the lane to leave
+         * @param[in] idStep The direction of the change (1: towards higher lane ids, -1: towards lower lane ids)
+         * @return Whether changing is forbidden (false if there is no imported lane on this side)
+         */
+        bool forbidsChange(int laneID, int idStep) const;
         OpenDriveLaneSection buildLaneSection(const NBTypeCont& tc, double startPos);
         /// @brief The starting offset of this lane section
         double s;
@@ -772,6 +798,9 @@ protected:
     static void recomputeWidths(OpenDriveLaneSection& sec, double start, double end, double sectionStart, double sectionEnd);
     static void recomputeWidths(std::vector<OpenDriveLane>& lanes, double start, double end, double sectionStart, double sectionEnd);
     static void setLaneAttributes(const OpenDriveEdge* e, NBEdge::Lane& sumoLane, const OpenDriveLane& odLane, bool saveOrigIDs, const NBTypeCont& tc);
+
+    /// @brief forbid the lane changes which the road marks on both sides of the lane do not permit
+    static void setChangeProhibitions(NBEdge::Lane& sumoLane, const OpenDriveLaneSection& section, const OpenDriveLane& odLane);
     static void writeRoadObjects(const OpenDriveEdge* e);
 
     /// The names of openDrive-XML elements (for passing to GenericSAXHandler)

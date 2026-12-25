@@ -95,6 +95,7 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "right",            NIImporter_OpenDrive::OPENDRIVE_TAG_RIGHT },
     { "lane",             NIImporter_OpenDrive::OPENDRIVE_TAG_LANE },
     { "access",           NIImporter_OpenDrive::OPENDRIVE_TAG_ACCESS },
+    { "roadMark",         NIImporter_OpenDrive::OPENDRIVE_TAG_ROADMARK },
     { "signal",           NIImporter_OpenDrive::OPENDRIVE_TAG_SIGNAL },
     { "signalReference",  NIImporter_OpenDrive::OPENDRIVE_TAG_SIGNALREFERENCE },
     { "controller",       NIImporter_OpenDrive::OPENDRIVE_TAG_CONTROLLER },
@@ -169,6 +170,7 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveAttrs[] = {
     { "max",            NIImporter_OpenDrive::OPENDRIVE_ATTR_MAX },
     { "sOffset",        NIImporter_OpenDrive::OPENDRIVE_ATTR_SOFFSET },
     { "rule",           NIImporter_OpenDrive::OPENDRIVE_ATTR_RULE },
+    { "laneChange",     NIImporter_OpenDrive::OPENDRIVE_ATTR_LANECHANGE },
     { "restriction",    NIImporter_OpenDrive::OPENDRIVE_ATTR_RESTRICTION },
     { "name",           NIImporter_OpenDrive::OPENDRIVE_ATTR_NAME },
     { "signalId",       NIImporter_OpenDrive::OPENDRIVE_ATTR_SIGNALID },
@@ -564,6 +566,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     if (lp != (*j).laneMap.end()) {
                         int sumoLaneIndex = lp->second;
                         setLaneAttributes(e, currRight->getLaneStruct(sumoLaneIndex), odl, saveOrigIDs, tc);
+                        setChangeProhibitions(currRight->getLaneStruct(sumoLaneIndex), *j, odl);
                         laneIndexMap[std::make_pair(currRight, sumoLaneIndex)] = odl.id;
                         if (useOffsets) {
                             PositionVector laneShape = laneGeom;
@@ -622,6 +625,7 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     if (lp != (*j).laneMap.end()) {
                         int sumoLaneIndex = lp->second;
                         setLaneAttributes(e, currLeft->getLaneStruct(sumoLaneIndex), *k, saveOrigIDs, tc);
+                        setChangeProhibitions(currLeft->getLaneStruct(sumoLaneIndex), *j, *k);
                         laneIndexMap[std::make_pair(currLeft, sumoLaneIndex)] = (*k).id;
                         if (useOffsets) {
                             PositionVector laneShape = laneGeom;
@@ -1123,6 +1127,20 @@ NIImporter_OpenDrive::setLaneAttributes(const OpenDriveEdge* e, NBEdge::Lane& su
         sumoLane.permissions = SVC_EMERGENCY | SVC_AUTHORITY;
     }
 }
+
+
+void
+NIImporter_OpenDrive::setChangeProhibitions(NBEdge::Lane& sumoLane, const OpenDriveLaneSection& section, const OpenDriveLane& odLane) {
+    // lane ids increase from right to left along the reference line but the lanes with positive ids have the opposite driving direction
+    const int outward = odLane.id > 0 ? 1 : -1;
+    if (section.forbidsChange(odLane.id, -outward)) {
+        sumoLane.changeLeft = SVC_AUTHORITY;
+    }
+    if (section.forbidsChange(odLane.id, outward)) {
+        sumoLane.changeRight = SVC_AUTHORITY;
+    }
+}
+
 
 void
 NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
@@ -2279,6 +2297,44 @@ NIImporter_OpenDrive::OpenDriveLaneSection::buildAttributeChanges(const NBTypeCo
 
 
 
+bool
+NIImporter_OpenDrive::OpenDriveLaneSection::forbidsChange(int laneID, int idStep) const {
+    bool result = false;
+    do {
+        // each lane has its road marks at the outer border, so the border belongs to the lane which is closer to the center
+        const int borderID = abs(laneID) < abs(laneID + idStep) ? laneID : laneID + idStep;
+        laneID += idStep;
+        const OpenDriveLane* border = nullptr;
+        for (const auto& item : lanesByDir) {
+            for (const OpenDriveLane& lane : item.second) {
+                if (lane.id == borderID) {
+                    border = &lane;
+                }
+            }
+        }
+        if (border == nullptr) {
+            // there is no imported lane on this side
+            return false;
+        }
+        result |= border->forbidsChange(s - sOrig, idStep > 0);
+    } while (laneMap.count(laneID) == 0);
+    return result;
+}
+
+
+bool
+NIImporter_OpenDrive::OpenDriveLane::forbidsChange(double offset, bool increase) const {
+    bool result = false;
+    for (const OpenDriveRoadMark& mark : roadMarks) {
+        if (mark.sOffset > offset + NUMERICAL_EPS) {
+            break;
+        }
+        result = increase ? mark.forbidIncrease : mark.forbidDecrease;
+    }
+    return result;
+}
+
+
 // ---------------------------------------------------------------------------
 // edge
 // ---------------------------------------------------------------------------
@@ -2624,6 +2680,26 @@ NIImporter_OpenDrive::myStartElement(int element,
                               << "\n";
                 }
 #endif
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_ROADMARK: {
+            if (myElementStack.size() >= 2 && myElementStack[myElementStack.size() - 1] == OPENDRIVE_TAG_LANE) {
+                const double sOffset = attrs.getOpt<double>(OPENDRIVE_ATTR_SOFFSET, myCurrentEdge.id.c_str(), ok, 0, false);
+                const std::string type = attrs.getOpt<std::string>(OPENDRIVE_ATTR_TYPE, myCurrentEdge.id.c_str(), ok, "", false);
+                const std::string laneChange = attrs.getOpt<std::string>(OPENDRIVE_ATTR_LANECHANGE, myCurrentEdge.id.c_str(), ok, "", false);
+                OpenDriveLane& l = myCurrentEdge.laneSections.back().lanesByDir[myCurrentLaneDirection].back();
+                bool forbidIncrease = laneChange == "decrease" || laneChange == "none";
+                bool forbidDecrease = laneChange == "increase" || laneChange == "none";
+                if (!forbidIncrease && !forbidDecrease && laneChange != "both") {
+                    // no explicit permission, so the line type decides. Double lines are listed from
+                    // the inside to the outside (for the center lane from left to right)
+                    const bool firstSolid = type == "solid" || type == "solid solid" || type == "solid broken";
+                    const bool secondSolid = type == "solid" || type == "solid solid" || type == "broken solid";
+                    forbidIncrease = l.id > 0 ? firstSolid : secondSolid;
+                    forbidDecrease = l.id > 0 ? secondSolid : firstSolid;
+                }
+                l.roadMarks.push_back({sOffset, forbidIncrease, forbidDecrease});
             }
         }
         break;
