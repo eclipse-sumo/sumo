@@ -1,4 +1,11 @@
  Retrying in 1 seconds
-1.3 3si_0:v2 3si_0:v1 3si_0:v1 3si_0:v0 3si_0:v0 3si_1:v3 3si_1:v3
-1.5 3si_0:v3 3si_0:v2 3si_0:v1 3si_0:v0 3si_1:v3 3si_1:v1 3si_1:v0
-1.7 3si_0:v3 3si_0:v1 3si_0:v0 3si_1:v3 3si_1:v2 3si_1:v1 3si_1:v0
+1.3 3si_0:v2 3si_0:v1 3si_0:v0 3si_1:v3
+1.7 3si_1:v3 3si_1:v2 3si_1:v1 3si_1:v0
+3.2 3si_1:v3 3si_1:v2 3si_1:v1 4o_0:v0
+4.1 3si_1:v3 3si_1:v2 3si_1:v1
+4.9 3si_1:v3 3si_1:v2 4o_0:v1
+5.8 3si_1:v3 3si_1:v2
+6.7 3si_1:v3 4o_0:v2
+7.6 3si_1:v3
+8.4 4o_0:v3
+9.3
