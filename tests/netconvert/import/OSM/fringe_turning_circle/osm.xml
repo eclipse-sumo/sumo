@@ -1,0 +1,34 @@
+<osm version="0.6">
+    <node id="1" lat="52.0000" lon="13.0000"/>
+    <node id="2" lat="52.0000" lon="13.0010">
+        <tag k="highway" v="turning_circle"/>
+    </node>
+    <node id="3" lat="52.0005" lon="13.0000"/>
+    <node id="4" lat="52.0005" lon="13.0005">
+        <tag k="highway" v="turning_circle"/>
+    </node>
+    <node id="5" lat="52.0005" lon="13.0010"/>
+    <node id="6" lat="52.0010" lon="13.0000"/>
+    <node id="7" lat="52.0010" lon="13.0005">
+        <tag k="highway" v="turning_circle"/>
+    </node>
+    <node id="8" lat="52.0010" lon="13.0010"/>
+    <node id="9" lat="52.0015" lon="13.0000"/>
+    <node id="10" lat="52.0015" lon="13.0010">
+        <tag k="noexit" v="yes"/>
+    </node>
+    <node id="11" lat="52.0020" lon="13.0000"/>
+    <node id="12" lat="52.0020" lon="13.0010">
+        <tag k="highway" v="turning_circle"/>
+        <tag k="noexit" v="no"/>
+    </node>
+    <node id="13" lat="52.0025" lon="13.0000"/>
+    <node id="14" lat="52.0025" lon="13.0010"/>
+    <way id="100"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/></way>
+    <way id="101"><nd ref="3"/><nd ref="4"/><nd ref="5"/><tag k="highway" v="residential"/></way>
+    <way id="102"><nd ref="6"/><nd ref="7"/><tag k="highway" v="residential"/></way>
+    <way id="103"><nd ref="7"/><nd ref="8"/><tag k="highway" v="footway"/></way>
+    <way id="104"><nd ref="9"/><nd ref="10"/><tag k="highway" v="residential"/></way>
+    <way id="105"><nd ref="11"/><nd ref="12"/><tag k="highway" v="residential"/></way>
+    <way id="106"><nd ref="13"/><nd ref="14"/><tag k="highway" v="residential"/></way>
+</osm>
