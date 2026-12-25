@@ -2,4 +2,5 @@
     <laneData id="ld_seg" file="aggregated.xml" excludeEmpty="true" withSegments="true"/>
     <edgeData id="agg_seg" file="aggregated_15.xml" excludeEmpty="true" aggregate="true" withSegments="true"/>
     <edgeData id="ami_seg" type="amitran" file="aggregated_60.xml" excludeEmpty="true" withSegments="true"/>
+    <edgeData id="traffic_ami_seg" type="traffic amitran" file="aggregated_1.xml" excludeEmpty="true" withSegments="true"/>
 </additional>

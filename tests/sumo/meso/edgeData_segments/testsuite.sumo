@@ -9,3 +9,6 @@ track_vehicles
 
 # warnings when withSegments is combined with unsupported modes
 warnings
+
+# a tracked vehicle that returns to an edge is counted again, with and without segments
+track_vehicles_loop
