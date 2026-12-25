@@ -1,2 +1,2 @@
-Error: When adding phase: illegal character 'Z' in state
+Error: State 'Z' in tlLogic 'C' is only permitted for connections at junctions of type 'traffic_light_zipper'.
 Quitting (on error).

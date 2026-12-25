@@ -1,2 +1,2 @@
-Error: Illegal character 'Z' in tlLogic 'C', program '1' in phase 0
+Error: Illegal character 'Z' in tlLogic 'C', program '1' in phase 0 ('Z' is only permitted for connections at junctions of type 'traffic_light_zipper')
 Quitting (on error).

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T06:10:39.380831+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T06:11:19.317353+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -40,6 +40,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="a" depart="0.00" departLane="AC_0" departPos="197.76" departSpeed="0.00" departDelay="0.00" arrival="317.00" arrivalLane="CD_0" arrivalPos="98.11" arrivalSpeed="13.89" duration="317.00" routeLength="98.21" waitingTime="301.00" waitingCount="1" stopTime="9.00" timeLoss="301.00" rerouteNo="0" devices="tripinfo_a" vType="t" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="b" depart="1.00" departLane="BC_0" departPos="198.56" departSpeed="0.00" departDelay="0.00" arrival="319.00" arrivalLane="CD_0" arrivalPos="98.11" arrivalSpeed="13.89" duration="318.00" routeLength="98.21" waitingTime="300.00" waitingCount="1" stopTime="8.00" timeLoss="302.19" rerouteNo="0" devices="tripinfo_b" vType="t" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="a" depart="0.00" departLane="AC_0" departPos="197.76" departSpeed="0.00" departDelay="0.00" arrival="19.00" arrivalLane="CD_0" arrivalPos="98.11" arrivalSpeed="13.89" duration="19.00" routeLength="98.21" waitingTime="0.00" waitingCount="0" stopTime="9.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_a" vType="t" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="b" depart="1.00" departLane="BC_0" departPos="198.56" departSpeed="0.00" departDelay="0.00" arrival="21.00" arrivalLane="CD_0" arrivalPos="98.11" arrivalSpeed="13.89" duration="20.00" routeLength="98.21" waitingTime="2.00" waitingCount="1" stopTime="8.00" timeLoss="4.60" rerouteNo="0" devices="tripinfo_b" vType="t" speedFactor="1.00" vaporized=""/>
 </tripinfos>

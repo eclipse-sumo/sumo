@@ -1,3 +1,1 @@
-Error: Attribute 'type' in definition of junction 'C' is not a valid node type.
-Error: Unknown from-node 'C' for edge ':C_0'.
-Quitting (on error).
+Warning: Missing green phase in tlLogic 'C', program '1' for tl-index 0.
