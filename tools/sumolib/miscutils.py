@@ -454,7 +454,11 @@ def getBaseName(filename):
     """strip extensions such as .net.xml.gz"""
     if filename[-11:] == ".net.xml.gz" and len(filename) > 11:
         return filename[:-11]
+    if filename[-11:] == ".rou.xml.gz" and len(filename) > 11:
+        return filename[:-11]
     elif filename[-8:] == ".net.xml" and len(filename) > 8:
+        return filename[:-8]
+    elif filename[-8:] == ".rou.xml" and len(filename) > 8:
         return filename[:-8]
     elif filename[-7:] == ".xml.gz" and len(filename) > 7:
         return filename[:-7]

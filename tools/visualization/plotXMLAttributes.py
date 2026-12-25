@@ -793,7 +793,10 @@ def main(options):
             plt.xticks(range(len(labels)), labels)
         else:
             plt.yticks(range(len(labels)), labels)
-        plt.boxplot(boxdata, vert=options.xattr == BOX_ATTR)
+        if sumolib.visualization.helpers.mpl_version >= sumolib.visualization.helpers.version.parse("3.10"):
+            plt.boxplot(boxdata, orientation="vertical" if vertical else "horizontal")
+        else:
+            plt.boxplot(boxdata, vert=vertical)
 
     elif options.barplot and numericXCount == 0:
         plt.xticks(barTicks, barLabels)

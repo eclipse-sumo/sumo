@@ -29,7 +29,7 @@
 #include <utils/common/StdDefs.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/options/OptionsCont.h>
-#include <utils/iodevices/OutputDevice.h>
+#include <utils/common/iodevices/OutputDevice.h>
 #include <utils/emissions/PollutantsInterface.h>
 #include <utils/emissions/HelpersHarmonoise.h>
 #include <libsumo/TraCIConstants.h>
@@ -127,6 +127,7 @@ MSBaseVehicle::MSBaseVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     , myTraceMoveReminders(myShallTraceMoveReminders.count(pars->id) > 0)
 #endif
 {
+    pars->applyDepartArrivalDefaults(type->getParameter().defaultVehicleParameters);
     if ((*myRoute->begin())->isTazConnector() || myRoute->getLastEdge()->isTazConnector()) {
         pars->parametersSet |= VEHPARS_FORCE_REROUTE;
     }
@@ -240,15 +241,13 @@ MSBaseVehicle::getUpcomingEdgeIDs() const {
 
 
 bool
-MSBaseVehicle::stopsAt(MSStoppingPlace* stop) const {
+MSBaseVehicle::stopsAt(MSStoppingPlace* stop, SUMOVehicleClass personClass) const {
     if (stop == nullptr) {
         return false;
     }
     for (const MSStop& s : myStops) {
-        if (s.busstop == stop
-                || s.containerstop == stop
-                || s.parkingarea == stop
-                || s.chargingStation == stop) {
+        if ((s.busstop == stop || s.containerstop == stop || s.parkingarea == stop || s.chargingStation == stop)
+                && (personClass == SVC_IGNORING || (s.pars.unboardingClasses & personClass) != 0)) {
             return true;
         }
     }
@@ -256,9 +255,10 @@ MSBaseVehicle::stopsAt(MSStoppingPlace* stop) const {
 }
 
 bool
-MSBaseVehicle::stopsAtEdge(const MSEdge* edge) const {
+MSBaseVehicle::stopsAtEdge(const MSEdge* edge, SUMOVehicleClass personClass) const {
     for (const MSStop& s : myStops) {
-        if (&s.lane->getEdge() == edge) {
+        if (&s.lane->getEdge() == edge
+                && (personClass == SVC_IGNORING || (s.pars.unboardingClasses & personClass) != 0)) {
             return true;
         }
     }
@@ -402,8 +402,10 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
             source = stopEdge;
             continue;
         }
+        // a stop on the current edge whose dynamically computed position lies behind the vehicle is no failure (see below)
+        const bool dynamicStopPos = source == stopEdge && stopEdgeInfo.stopPar != nullptr && stopEdgeInfo.stopPar->endPos >= sourcePos;
         // !!! need to adapt t here
-        router.compute(source, sourcePos, stopEdge, stopEdgeInfo.pos, this, t, into, silent || priority >= 0);
+        router.compute(source, sourcePos, stopEdge, stopEdgeInfo.pos, this, t, into, silent || priority >= 0 || dynamicStopPos);
 #ifdef DEBUG_REROUTE
         if (DEBUG_COND) {
             std::cout << SIMTIME << " reroute veh=" << getID() << " source=" << source->getID() << " sourcePos=" << sourcePos << " target=" << stopEdgeInfo.edge->getID() << " targetPos=" << stopEdgeInfo.pos << " edges=" << toString(into) << "\n";
@@ -460,9 +462,17 @@ MSBaseVehicle::reroute(SUMOTime t, const std::string& info, SUMOAbstractRouter<M
                     WRITE_WARNING(TLF("Vehicle '%' ignores arrivalPos % when driving from edge '%' to edge '%' with departPos %.",
                                 getID(), myArrivalPos, source->getID(), stopEdge->getID(), sourcePos));
                 }
-            } else if (source == stopEdge && stopEdgeInfo.stopPar != nullptr && stopEdgeInfo.stopPar->endPos >= sourcePos) {
+            } else if (dynamicStopPos) {
                 // special case: no failure on dynamically computed stop position
-                edges.clear();
+                // (the stopping place is occupied and its free position lies behind the vehicle).
+                // The stop is served on the current edge, so keep the edges found so far and continue
+                // with the next stop; clearing them broke the edges.pop_back() above (#18698)
+                if (edges.empty()) {
+                    edges.push_back(source);
+                } else {
+                    edges.back() = source;
+                }
+                stopEdgeInfo.routeIndex = (int)edges.size() - 1;
             } else {
                 std::string error = TLF("Vehicle '%' has no valid route from edge '%' to stop edge '%'.", getID(), source->getID(), stopEdge->getID());
                 if (MSGlobals::gCheckRoutes || silent) {
@@ -878,9 +888,12 @@ MSBaseVehicle::allowsBoarding(const MSTransportable* t) const {
     } else if (!t->isPerson() && getContainerNumber() >= getVehicleType().getContainerCapacity()) {
         return false;
     }
-    if (isStopped() && myStops.begin()->pars.permitted.size() > 0
-            && myStops.begin()->pars.permitted.count(t->getID()) == 0) {
-        return false;
+    if (isStopped()) {
+        const SUMOVehicleParameter::Stop& stop = myStops.front().pars;
+        if ((t->isPerson() && (stop.boardingClasses & t->getVClass()) == 0)
+                || (!stop.permitted.empty() && stop.permitted.count(t->getID()) == 0)) {
+            return false;
+        }
     }
     MSDevice_Taxi* taxiDevice = static_cast<MSDevice_Taxi*>(getDevice(typeid(MSDevice_Taxi)));
     if (taxiDevice != nullptr) {
@@ -983,7 +996,7 @@ MSBaseVehicle::hasValidRoute(std::string& msg, MSRouteIterator start, MSRouteIte
 bool
 MSBaseVehicle::hasValidRouteStart(std::string& msg) {
     if (!(*myCurrEdge)->isTazConnector()) {
-        if (myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
+        if (!MSGlobals::gLowerDepartSpeed && myParameter->departSpeedProcedure == DepartSpeedDefinition::GIVEN && myParameter->departSpeed > myType->getMaxSpeed() + SPEED_EPS) {
             msg = TLF("Departure speed for vehicle '%' is too high for the vehicle type '%'.", getID(), myType->getID());
             myRouteValidity |= ROUTE_START_INVALID_LANE;
             return false;
@@ -2994,7 +3007,7 @@ MSBaseVehicle::initMoveReminderOutput(const OptionsCont& oc) {
 
 void
 MSBaseVehicle::traceMoveReminder(const std::string& type, MSMoveReminder* rem, double pos, bool keep) const {
-    OutputDevice& od = OutputDevice::getDeviceByOption("movereminder-output");
+    OutputDevice& od = OptionsCont::getDeviceByOption("movereminder-output");
     od.openTag("movereminder");
     od.writeAttr(SUMO_ATTR_TIME, STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep()));
     od.writeAttr("veh", getID());

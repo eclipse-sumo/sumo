@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2022-03-08 16:43:25 by Eclipse SUMO netconvert Version v1_12_0+1230-1e9008d
+<!-- generated on 2026-12-22T20:27:26.398284+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="input_net.net.xml"/>
@@ -25,33 +25,26 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="false"/>
     </processing>
 
     <junctions>
-        <no-internal-links value="false"/>
         <no-turnarounds value="true"/>
         <junctions.corner-detail value="0"/>
-        <junctions.limit-turn-speed value="-1"/>
-        <rectangular-lane-cut value="true"/>
+        <junctions.limit-turn-speed value="-1.00"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="false"/>
-    </pedestrian>
 
     <report>
         <xml-validation value="never"/>
-        <aggregate-warnings value="5"/>
     </report>
 
-</configuration>
+</netconvertConfiguration>
 -->
 
 <OpenDRIVE>
-    <header revMajor="1" revMinor="4" name="" version="1.00" date="Tue Mar  8 16:43:25 2022" north="100.00" south="0.00" east="200.00" west="0.00"/>
+    <header revMajor="1" revMinor="4" name="" version="1.00" date="Tue Dec 22 20:27:26 2026" north="100.00" south="0.00" east="200.00" west="0.00"/>
     <road name="" length="95.27796539" id="30" junction="-1">
         <link>
             <predecessor elementType="junction" elementId="1"/>
@@ -295,15 +288,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <userData code="sumoId" value="b"/>
     </road>
 
-    <road name=":gneJ3_0" length="8.18016536" id="34" junction="1">
+    <road name=":gneJ3_0" length="8.25495378" id="34" junction="1">
         <link>
             <predecessor elementType="road" elementId="31" contactPoint="end"/>
             <successor elementType="road" elementId="30" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="102.63187591" y="4.04608948" hdg="-2.35619449" length="8.18016536">
-                <paramPoly3 aU="-0.00000000" bU="8.61564210" cU="-1.26173157" dU="0.00000000" aV="0.00000000" bV="0.00000000" cV="-3.04608948" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="102.63187591" y="4.04608948" hdg="-2.35619449" length="8.25495378">
+                <paramPoly3 aU="-0.00000000" bU="10.34344310" cU="-5.93907339" dU="2.94954081" aV="0.00000000" bV="0.00000000" cV="-1.82434967" dV="-1.22173981" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -324,7 +317,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-2"/>
                             <successor id="-2"/>
                         </link>
-                        <width sOffset="0" a="3.20" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="3.20" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -333,7 +326,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-3"/>
                             <successor id="-3"/>
                         </link>
-                        <width sOffset="0" a="3.20" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="3.20" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -342,7 +335,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-4"/>
                             <successor id="-4"/>
                         </link>
-                        <width sOffset="0" a="2.00" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="2.00" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -351,7 +344,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-5"/>
                             <successor id="-5"/>
                         </link>
-                        <width sOffset="0" a="2.00" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="2.00" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -361,15 +354,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <objects/>
         <signals/>
     </road>
-    <road name=":gneJ3_3" length="9.75327409" id="35" junction="1">
+    <road name=":gneJ3_3" length="9.84244489" id="35" junction="1">
         <link>
             <predecessor elementType="road" elementId="32" contactPoint="end"/>
             <successor elementType="road" elementId="33" contactPoint="start"/>
         </link>
         <type s="0" type="town"/>
         <planView>
-            <geometry s="0.00000000" x="95.27796539" y="-1.00000000" hdg="0.00000000" length="9.75327409">
-                <paramPoly3 aU="0.00000000" bU="10.27249635" cU="-1.50437226" dU="0.00000000" aV="0.00000000" bV="0.00000000" cV="3.63187591" dV="0.00000000" pRange="normalized"/>
+            <geometry s="0.00000000" x="95.27796539" y="-1.00000000" hdg="0.00000000" length="9.84244489">
+                <paramPoly3 aU="0.00000000" bU="12.33256678" cU="-7.08120289" dU="3.51676020" aV="0.00000000" bV="0.00000000" cV="2.17518614" dV="1.45668977" pRange="normalized"/>
             </geometry>
         </planView>
         <elevationProfile>
@@ -390,7 +383,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-2"/>
                             <successor id="-2"/>
                         </link>
-                        <width sOffset="0" a="3.20" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="3.20" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -399,7 +392,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-3"/>
                             <successor id="-3"/>
                         </link>
-                        <width sOffset="0" a="3.20" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="3.20" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -408,7 +401,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-4"/>
                             <successor id="-4"/>
                         </link>
-                        <width sOffset="0" a="2.00" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="2.00" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>
@@ -417,7 +410,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
                             <predecessor id="-5"/>
                             <successor id="-5"/>
                         </link>
-                        <width sOffset="0" a="2.00" b="0" c="0" d="0"/>
+                        <width sOffset="0" a="2.00" b="0.00" c="0.00" d="0.00"/>
                         <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.13"/>
                         <speed sOffset="0" max="13.89"/>
                     </lane>

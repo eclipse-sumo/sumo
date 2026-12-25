@@ -1321,6 +1321,12 @@ RouteHandler::parseStopParameters(SUMOVehicleParameter::Stop& stop, const SUMOSA
     // permitted transportables
     const std::vector<std::string>& permitted = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_PERMITTED, nullptr, ok);
     stop.permitted.insert(permitted.begin(), permitted.end());
+    if (attrs.hasAttribute(SUMO_ATTR_BOARDING_CLASSES)) {
+        stop.boardingClasses = parseVehicleClasses(attrs.getStringSecure(SUMO_ATTR_BOARDING_CLASSES, ""));
+    }
+    if (attrs.hasAttribute(SUMO_ATTR_UNBOARDING_CLASSES)) {
+        stop.unboardingClasses = parseVehicleClasses(attrs.getStringSecure(SUMO_ATTR_UNBOARDING_CLASSES, ""));
+    }
     // expected containers
     const std::vector<std::string>& expectedContainers = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_EXPECTED_CONTAINERS, nullptr, ok);
     stop.awaitedContainers.insert(expectedContainers.begin(), expectedContainers.end());
