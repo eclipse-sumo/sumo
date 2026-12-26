@@ -24,6 +24,7 @@
 #include <netbuild/NBFrame.h>
 #include <netedit/changes/GNEChange_EdgeType.h>
 #include <netedit/dialogs/basic/GNEQuestionBasicDialog.h>
+#include <netedit/dialogs/basic/GNEWarningBasicDialog.h>
 #include <netedit/dialogs/fix/GNEFixNetworkElements.h>
 #include <netedit/dialogs/GNEAboutDialog.h>
 #include <netedit/dialogs/GNEUndoListDialog.h>
@@ -3567,6 +3568,10 @@ GNEApplicationWindow::onCmdSaveNetwork(FXObject* sender, FXSelector sel, void* p
     } else {
         // always recompute before saving
         myNet->computeNetwork(this);
+        // inform the user if the network to be saved has neither junctions nor edges
+        if (myNet->getAttributeCarriers()->getJunctions().empty() && myNet->getAttributeCarriers()->getEdges().empty()) {
+            GNEWarningBasicDialog(this, TL("Save network"), TL("The network is empty."));
+        }
         bool saved = false;
         try {
             // obtain invalid networkElements (currently only edges or crossings
