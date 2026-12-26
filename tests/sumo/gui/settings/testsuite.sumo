@@ -12,3 +12,6 @@ decals_load
 
 # taking snapshots
 snapshot
+
+# coloring by insertion backlog while vehicles are removed from the queue
+insertion_backlog
