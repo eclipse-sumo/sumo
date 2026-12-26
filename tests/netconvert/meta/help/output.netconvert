@@ -241,6 +241,13 @@ Processing Options:
   --fringe.guess                       Enable guessing of network fringe nodes
   --fringe.guess.speed-threshold FLOAT  Guess disconnected edges above the given
                                         speed as outer fringe
+  --add-fringe-connectors STR[]        Connect each edge that leaves the
+                                        network at a dead end to an edge
+                                        entering at a dead end with a new edge
+                                        for the vClasses in STR[]
+  --add-fringe-connectors.factor FLOAT  Set the length of fringe connectors to
+                                        their straight-line distance multiplied
+                                        by FLOAT
   --lefthand                           Assumes left-hand traffic on the network
   --edges.join                         Merges edges which connect the same
                                         nodes and are close to each other

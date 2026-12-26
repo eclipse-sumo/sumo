@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T12:54:55.139971+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <add-fringe-connectors value="bus"/>
+        <lefthand value="true"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" lefthand="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="374.00,375.00" convBoundary="0.00,-0.00,177.00,296.00" origBoundary="-374.00,-375.00,-197.00,-79.00" projParameter="!"/>
+
+    <edge id=":n12_0" function="internal">
+        <lane id=":n12_0_0" index="0" allow="bus" speed="3.24" length="3.20" shape="80.51,296.59 83.49,295.41"/>
+    </edge>
+    <edge id=":n12_1" function="internal">
+        <lane id=":n12_1_0" index="0" speed="3.65" length="4.67" shape="80.51,296.59 81.70,297.41 82.59,297.49 83.19,296.82 83.49,295.41"/>
+    </edge>
+    <edge id=":n12_2" function="internal">
+        <lane id=":n12_2_0" index="0" allow="bus" speed="3.24" length="3.20" shape="80.51,296.59 83.49,295.41"/>
+    </edge>
+    <edge id=":n6_0" function="internal">
+        <lane id=":n6_0_0" index="0" disallow="bus" speed="12.57" length="33.99" shape="5.70,85.30 2.09,89.73 2.14,96.79 4.79,106.00 8.97,116.86"/>
+    </edge>
+    <edge id=":n6_1" function="internal">
+        <lane id=":n6_1_0" index="0" disallow="bus" speed="11.82" length="33.22" shape="5.70,85.30 2.32,89.58 3.02,96.23 6.70,104.89 12.27,115.15"/>
+    </edge>
+    <edge id=":n6_2" function="internal">
+        <lane id=":n6_2_0" index="0" disallow="bus" speed="13.89" length="0.75" shape="11.85,115.43 11.84,115.21 11.96,115.07 12.13,115.05 12.27,115.15"/>
+    </edge>
+    <edge id=":n6_3" function="internal">
+        <lane id=":n6_3_0" index="0" allow="bus" speed="3.25" length="3.21" shape="11.85,115.43 8.97,116.86"/>
+    </edge>
+    <edge id=":n6_4" function="internal">
+        <lane id=":n6_4_0" index="0" speed="3.65" length="0.62" shape="11.85,115.43 11.30,115.12"/>
+    </edge>
+    <edge id=":n6_6" function="internal">
+        <lane id=":n6_6_0" index="0" speed="3.65" length="4.06" shape="11.30,115.12 10.59,114.71 9.69,114.71 9.15,115.42 8.97,116.86"/>
+    </edge>
+    <edge id=":n6_5" function="internal">
+        <lane id=":n6_5_0" index="0" allow="bus" speed="3.25" length="3.21" shape="11.85,115.43 8.97,116.86"/>
+    </edge>
+
+    <edge id="e12_6" from="n12" to="n6" priority="7">
+        <lane id="e12_6_0" index="0" speed="13.89" length="193.71" shape="83.49,295.41 11.85,115.43"/>
+    </edge>
+    <edge id="e12_6_connector" from="n6" to="n12" priority="7" length="221.72">
+        <lane id="e12_6_connector_0" index="0" allow="bus" speed="13.89" length="221.72" shape="8.97,116.86 80.51,296.59"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="e5_6" from="n5" to="n6" priority="7">
+        <lane id="e5_6_0" index="0" disallow="bus" speed="13.89" length="191.35" shape="176.27,-1.43 5.70,85.30"/>
+    </edge>
+    <edge id="e6_12" from="n6" to="n12" priority="8">
+        <lane id="e6_12_0" index="0" speed="13.89" length="193.45" shape="8.97,116.86 80.51,296.59"/>
+    </edge>
+    <edge id="e6_12_connector" from="n12" to="n6" priority="8" length="221.72">
+        <lane id="e6_12_connector_0" index="0" allow="bus" speed="13.89" length="221.72" shape="83.49,295.41 11.85,115.43"/>
+        <param key="fringeConnector" value="true"/>
+    </edge>
+    <edge id="e6_9" from="n6" to="n9" priority="2">
+        <lane id="e6_9_0" index="0" disallow="bus" speed="13.89" length="94.74" shape="12.27,115.15 58.60,197.78"/>
+    </edge>
+
+    <junction id="n12" type="priority" x="82.00" y="296.00" incLanes="e6_12_0 e12_6_connector_0" intLanes=":n12_0_0 :n12_1_0 :n12_2_0" shape="82.00,296.00 79.03,297.18 82.00,296.00">
+        <request index="0" response="000" foes="100" cont="0"/>
+        <request index="1" response="000" foes="100" cont="0"/>
+        <request index="2" response="011" foes="011" cont="0"/>
+    </junction>
+    <junction id="n5" type="dead_end" x="177.00" y="-0.00" incLanes="" intLanes="" shape="177.00,-0.00 175.55,-2.85"/>
+    <junction id="n6" type="priority" x="0.00" y="90.00" incLanes="e5_6_0 e12_6_0 e6_12_connector_0" intLanes=":n6_0_0 :n6_1_0 :n6_2_0 :n6_3_0 :n6_6_0 :n6_5_0" shape="4.98,83.88 6.43,86.73 5.60,90.62 6.34,94.59 7.86,99.89 10.14,106.53 13.21,114.52 10.93,116.04 10.46,116.27 7.48,117.45 4.21,108.47 2.08,100.84 1.09,94.57 1.24,89.65 2.54,86.09">
+        <request index="0" response="000000" foes="110000" cont="0"/>
+        <request index="1" response="000000" foes="110100" cont="0"/>
+        <request index="2" response="000010" foes="100010" cont="0"/>
+        <request index="3" response="000000" foes="100000" cont="0"/>
+        <request index="4" response="000011" foes="100011" cont="1"/>
+        <request index="5" response="011111" foes="011111" cont="0"/>
+    </junction>
+    <junction id="n9" type="dead_end" x="60.00" y="197.00" incLanes="e6_9_0" intLanes="" shape="57.21,198.57 60.00,197.00"/>
+
+    <junction id=":n6_6_0" type="internal" x="11.30" y="115.12" incLanes=":n6_4_0 e5_6_0" intLanes=":n6_0_0 :n6_1_0 :n6_5_0"/>
+
+    <connection from="e12_6" to="e6_9" fromLane="0" toLane="0" via=":n6_2_0" dir="l" state="m"/>
+    <connection from="e12_6" to="e12_6_connector" fromLane="0" toLane="0" via=":n6_3_0" dir="T" state="M"/>
+    <connection from="e12_6" to="e6_12" fromLane="0" toLane="0" via=":n6_4_0" dir="T" state="m"/>
+    <connection from="e12_6_connector" to="e12_6" fromLane="0" toLane="0" via=":n12_2_0" dir="T" state="m"/>
+    <connection from="e5_6" to="e6_12" fromLane="0" toLane="0" via=":n6_0_0" dir="R" state="M"/>
+    <connection from="e5_6" to="e6_9" fromLane="0" toLane="0" via=":n6_1_0" dir="r" state="M"/>
+    <connection from="e6_12" to="e6_12_connector" fromLane="0" toLane="0" keepClear="0" via=":n12_0_0" dir="T" state="M"/>
+    <connection from="e6_12" to="e12_6" fromLane="0" toLane="0" keepClear="0" via=":n12_1_0" dir="T" state="M"/>
+    <connection from="e6_12_connector" to="e6_12" fromLane="0" toLane="0" via=":n6_5_0" dir="T" state="m"/>
+
+    <connection from=":n12_0" to="e6_12_connector" fromLane="0" toLane="0" dir="T" state="M"/>
+    <connection from=":n12_1" to="e12_6" fromLane="0" toLane="0" dir="T" state="M"/>
+    <connection from=":n12_2" to="e12_6" fromLane="0" toLane="0" dir="T" state="M"/>
+    <connection from=":n6_0" to="e6_12" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":n6_1" to="e6_9" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":n6_2" to="e6_9" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":n6_3" to="e12_6_connector" fromLane="0" toLane="0" dir="T" state="M"/>
+    <connection from=":n6_4" to="e6_12" fromLane="0" toLane="0" via=":n6_6_0" dir="T" state="m"/>
+    <connection from=":n6_6" to="e6_12" fromLane="0" toLane="0" dir="T" state="M"/>
+    <connection from=":n6_5" to="e6_12" fromLane="0" toLane="0" dir="T" state="M"/>
+
+</net>
