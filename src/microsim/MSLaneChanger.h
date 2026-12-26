@@ -217,6 +217,16 @@ protected:
         const std::pair<MSVehicle* const, double>& neighFollow,
         const std::vector<MSVehicle::LaneQ>& preb) const;
 
+    /** @brief get the restriction by the next traffic light at which the vehicle can no longer stop when driving on the given lane
+     * @param[in] maneuverTime The time until the vehicle enters the target lane
+     * @param[out] view The number of route edges up to the place that determines the result
+     * @return 0: no restriction, 1: yellow light, 2: red light, -1: the lane does not continue the route
+     */
+    static int getSignalRestriction(const MSVehicle* vehicle, const MSLane* lane, double maneuverTime, int& view);
+
+    /// @brief whether the vehicle would change towards a more restrictive traffic light at which it can no longer stop
+    static bool unsafeSignalAhead(const MSVehicle* vehicle, const MSLane* targetLane, double maneuverTime);
+
     /* @brief call lanechange model to check the merits of an opposite-direction
      * change and update state accordingly */
     virtual bool checkChangeOpposite(

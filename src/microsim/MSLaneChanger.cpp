@@ -795,6 +795,51 @@ MSLaneChanger::checkChangeWithinEdge(
 }
 
 int
+MSLaneChanger::getSignalRestriction(const MSVehicle* vehicle, const MSLane* lane, double maneuverTime, int& view) {
+    // the vehicle can only react to the signal in the first action step after it entered the target lane
+    const double headway = maneuverTime + STEPS2TIME(vehicle->getActionStepLength() - DELTA_T);
+    const double speed = vehicle->getSpeed() + MAX2(0., headway * vehicle->getAcceleration());
+    const MSCFModel& cfModel = vehicle->getCarFollowModel();
+    const double dist = cfModel.brakeGap(speed, cfModel.getMaxDecel(), headway);
+    const std::vector<MSLane*>& bestLaneConts = vehicle->getBestLanesContinuation(lane);
+    double seen = lane->getLength() - vehicle->getPositionOnLane();
+    view = 1;
+    while (seen - lane->getVehicleStopOffset(vehicle) < dist) {
+        std::vector<MSLink*>::const_iterator link = MSLane::succLinkSec(*vehicle, view, *lane, bestLaneConts);
+        if (lane->isLinkEnd(link)) {
+            return vehicle->succEdge(view) == nullptr ? 0 : -1;
+        }
+        if (((*link)->haveRed() || (*link)->haveYellow()) && !vehicle->ignoreRed(*link, false)) {
+            return (*link)->haveRed() ? 2 : 1;
+        }
+        lane = (*link)->getViaLaneOrLane();
+        if (!lane->isInternal()) {
+            view++;
+        }
+        seen += lane->getLength();
+    }
+    return 0;
+}
+
+
+bool
+MSLaneChanger::unsafeSignalAhead(const MSVehicle* vehicle, const MSLane* targetLane, double maneuverTime) {
+    if (vehicle->getLaneChangeModel().isOpposite() || &targetLane->getEdge() != &vehicle->getLane()->getEdge()) {
+        return false;
+    }
+    int targetView;
+    const int targetRestriction = getSignalRestriction(vehicle, targetLane, maneuverTime, targetView);
+    if (targetRestriction <= 0) {
+        return false;
+    }
+    int view;
+    const int restriction = getSignalRestriction(vehicle, vehicle->getLane(), maneuverTime, view);
+    // if the current lane ends before the signal of the target lane, the vehicle must change anyway
+    return restriction >= 0 ? targetRestriction > restriction : targetView < view;
+}
+
+
+int
 MSLaneChanger::checkChange(
     int laneOffset,
     const MSLane* targetLane,
@@ -998,6 +1043,19 @@ MSLaneChanger::checkChange(
             }
         }
         if (vehicle->unsafeLinkAhead(targetLane, targetZipperDist)) {
+            state |= blockedByLeader;
+        }
+    }
+
+    if (blocked == 0 && (state & LCA_WANTS_LANECHANGE) != 0) {
+        double maneuverTime = 0;
+        if (MSGlobals::gLaneChangeDuration > DELTA_T) {
+            // a continuous maneuver enters the target lane at half time
+            const MSAbstractLaneChangeModel& lcm = vehicle->getLaneChangeModel();
+            const double latDist = 0.5 * (vehicle->getLane()->getWidth() + targetLane->getWidth());
+            maneuverTime = MAX2(0., 0.5 * lcm.estimateLCDuration(vehicle->getSpeed(), latDist, lcm.getAssumedDecelForLaneChangeDuration(), (state & LCA_URGENT) != 0));
+        }
+        if (unsafeSignalAhead(vehicle, targetLane, maneuverTime)) {
             state |= blockedByLeader;
         }
     }
