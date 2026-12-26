@@ -40,7 +40,8 @@ public:
                    double _speed, SUMOTime _departTime, const N* _node,
                    const SUMOVTypeParameter& _pars,
                    const V* _vehicle = 0, const SVCPermissions _modeSet = SVC_PEDESTRIAN,
-                   const EffortCalculator* const _calc = nullptr, const double _externalFactor = 0.) :
+                   const EffortCalculator* const _calc = nullptr, const double _externalFactor = 0.,
+                   const bool _toStop = false) :
         from(_from),
         to(_to),
         departPos(_departPos < 0 ? _from->getLength() + _departPos : _departPos),
@@ -52,7 +53,8 @@ public:
         vehicle(_vehicle),
         modeSet(_modeSet),
         calc(_calc),
-        externalFactor(_externalFactor) {
+        externalFactor(_externalFactor),
+        toStop(_toStop) {
     }
 
     // exists just for debugging purposes
@@ -103,6 +105,7 @@ public:
     const SVCPermissions modeSet;
     const EffortCalculator* const calc;
     const double externalFactor;
+    const bool toStop; // whether the destination is a stop
 
 private:
     /// @brief Invalidated assignment operator.

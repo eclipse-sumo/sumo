@@ -23,6 +23,7 @@
 #ifdef HAVE_FOX
 #include <utils/foxtools/fxheader.h>
 #endif
+#include <utils/common/StdDefs.h>
 #include "IntermodalEdge.h"
 
 
@@ -38,7 +39,8 @@ private:
 public:
     CarEdge(int numericalID, const E* edge, const double pos = -1.) :
         _IntermodalEdge(edge->getID() + "_car" + toString(pos), numericalID, edge, "!car"),
-        myStartPos(pos >= 0 ? pos : 0.) { }
+        myStartPos(pos >= 0 ? pos : 0.),
+        myHaveSidewalk(getSidewalk<E, L>(edge) != nullptr) { }
 
     bool includeInRoute(bool /* allEdges */) const {
         return true;
@@ -95,17 +97,26 @@ public:
     }
 
     bool prohibits(const IntermodalTrip<E, N, V>* const trip) const {
-        return trip->vehicle == 0 || this->getEdge()->prohibits(trip->vehicle);
+        return trip->vehicle == 0 || this->getEdge()->prohibits(trip->vehicle) || isBackward(trip);
     }
 
     double getPartialLength(const IntermodalTrip<E, N, V>* const trip) const {
         double length = this->getLength();
+        const bool departHere = this->getEdge() == trip->from && trip->departPos >= myStartPos && trip->departPos < myStartPos + this->getLength();
+        // a trip which starts here drives a loop if the destination is a stop behind departPos (reached via its StopEdge)
+        // or lies at the start of this split (which belongs to the split before, see IntermodalNetwork::getArrivalEdge)
+        const bool startsLoop = departHere && trip->from == trip->to && trip->departPos > trip->arrivalPos
+                                && (trip->toStop || (trip->arrivalPos == myStartPos && myStartPos > 0));
         // checking arrivalPos first to have it correct for identical depart and arrival edge
-        if (this->getEdge() == trip->to && trip->arrivalPos >= myStartPos && trip->arrivalPos < myStartPos + this->getLength()) {
+        if (!startsLoop && this->getEdge() == trip->to && trip->arrivalPos >= myStartPos && trip->arrivalPos < myStartPos + this->getLength()) {
             length = trip->arrivalPos - myStartPos;
         }
-        if (this->getEdge() == trip->from && trip->departPos >= myStartPos && trip->departPos < myStartPos + this->getLength()) {
+        if (departHere) {
             length -= trip->departPos - myStartPos;
+        }
+        if (length < 0 && (trip->getVClass() & gTaxiClasses) != 0) {
+            // taxis drive the loop which is planned by the dispatcher, only consider the part of the loop within this split
+            length += this->getLength();
         }
         return length;
     }
@@ -129,6 +140,21 @@ public:
     }
 
 private:
+    /** @brief whether using this split means driving backwards from departPos to arrivalPos on the same edge
+     *
+     * With a sidewalk, this is the case if the trip starts and ends in this split. A position at the end of a split
+     * belongs to that split and not to the next one (see IntermodalNetwork::getDepartEdge and IntermodalNetwork::getArrivalEdge).
+     * Without a sidewalk, every trip enters the first split and leaves from the last one, so the splits do not matter.
+     * Trips to a stop are excluded because the stop may also be reached by a loop or via an access on another edge.
+     * Taxis are excluded because the dispatcher plans the loop.
+     */
+    inline bool isBackward(const IntermodalTrip<E, N, V>* const trip) const {
+        return (this->getEdge() == trip->from && this->getEdge() == trip->to && !trip->toStop
+                && trip->departPos > trip->arrivalPos
+                && (!myHaveSidewalk || (trip->departPos <= getEndPos() + NUMERICAL_EPS
+                                        && (trip->arrivalPos > myStartPos || myStartPos == 0.)))
+                && (trip->getVClass() & gTaxiClasses) == 0);
+    }
 
     inline double getPartialTravelTime(double fullTravelTime, const IntermodalTrip<E, N, V>* const trip) const {
         const double distTravelled = getPartialLength(trip);
@@ -139,6 +165,9 @@ private:
 private:
     /// @brief the starting position for split edges
     const double myStartPos;
+
+    /// @brief whether pedestrians may use the edge (otherwise the connectors are not split, see IntermodalNetwork::addAccess)
+    const bool myHaveSidewalk;
 
     /// @brief The successors available for a given vClass
     mutable std::map<SUMOVehicleClass, std::vector<_IntermodalEdge*> > myClassesSuccessorMap;
