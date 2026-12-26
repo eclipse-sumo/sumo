@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T18:27:58.275837+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T18:49:57.718693+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -45,10 +45,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p0" depart="0.00" arrival="959.00">
+    <person id="p0" depart="0.00" arrival="528.00">
         <walk edges="beg" busStop="beg_0"/>
-        <ride from="beg" to="middle" busStop="mid_0" intended="bus_C.1" depart="310.00"/>
-        <walk edges="middle end"/>
+        <ride from="beg" to="end" busStop="end_0" intended="bus_D.1" depart="330.00"/>
+        <walk edges="end"/>
     </person>
 
 </routes>

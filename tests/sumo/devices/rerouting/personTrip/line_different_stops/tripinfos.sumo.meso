@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T18:27:58.275635+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T18:49:57.718410+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,11 +47,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <tripinfo id="bus_C.0" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="122.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="122.00" routeLength="2000.00" waitingTime="0.00" waitingCount="0" stopTime="13.24" timeLoss="13.24" rerouteNo="1" devices="tripinfo_bus_C.0 routing_bus_C.0" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
     <tripinfo id="bus_D.0" depart="0.00" departLane="beg_0" departPos="0.00" departSpeed="23.28" departDelay="0.00" arrival="144.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="4.22" duration="144.00" routeLength="2000.00" waitingTime="0.70" waitingCount="0" stopTime="34.29" timeLoss="35.69" rerouteNo="1" devices="tripinfo_bus_D.0 routing_bus_D.0" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="bus_C.1" depart="300.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="422.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="122.00" routeLength="2000.00" waitingTime="0.00" waitingCount="0" stopTime="13.24" timeLoss="13.24" rerouteNo="1" devices="tripinfo_bus_C.1 routing_bus_C.1 person_bus_C.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
-    <tripinfo id="bus_D.1" depart="300.00" departLane="beg_0" departPos="0.00" departSpeed="23.28" departDelay="0.00" arrival="444.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="4.22" duration="144.00" routeLength="2000.00" waitingTime="0.70" waitingCount="0" stopTime="34.29" timeLoss="35.69" rerouteNo="1" devices="tripinfo_bus_D.1 routing_bus_D.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
-    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="959.00" waitingTime="134.40" timeLoss="0.00" traveltime="824.60">
+    <tripinfo id="bus_C.1" depart="300.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="422.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="27.80" duration="122.00" routeLength="2000.00" waitingTime="0.00" waitingCount="0" stopTime="13.24" timeLoss="13.24" rerouteNo="1" devices="tripinfo_bus_C.1 routing_bus_C.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="bus_D.1" depart="300.00" departLane="beg_0" departPos="0.00" departSpeed="23.28" departDelay="0.00" arrival="444.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="4.22" duration="144.00" routeLength="2000.00" waitingTime="0.70" waitingCount="0" stopTime="34.29" timeLoss="35.69" rerouteNo="1" devices="tripinfo_bus_D.1 routing_bus_D.1 person_bus_D.1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="528.00" waitingTime="150.40" timeLoss="0.00" traveltime="377.60">
         <walk depart="0.00" departPos="0.00" arrival="180.00" arrivalPos="250.00" duration="180.00" routeLength="250.00" timeLoss="0.00" maxSpeed="1.39" waitingTime="0.00"/>
-        <ride waitingTime="134.40" vehicle="bus_C.1" depart="314.40" arrival="347.00" arrivalPos="400.00" duration="32.60" routeLength="500.00" timeLoss="0.00"/>
-        <walk depart="347.00" departPos="400.00" arrival="959.00" arrivalPos="250.00" duration="612.00" routeLength="850.00" timeLoss="0.00" maxSpeed="1.39" waitingTime="0.00"/>
+        <ride waitingTime="150.40" vehicle="bus_D.1" depart="330.40" arrival="420.00" arrivalPos="400.00" duration="89.60" routeLength="1500.00" timeLoss="0.00"/>
+        <walk depart="420.00" departPos="400.00" arrival="528.00" arrivalPos="250.00" duration="108.00" routeLength="150.00" timeLoss="0.00" maxSpeed="1.39" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>
