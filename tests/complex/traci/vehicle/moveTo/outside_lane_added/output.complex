@@ -1,0 +1,17 @@
+ Retrying in 1 seconds
+truck moveTo C_0 -50
+  lane=C_0 pos=-50.00
+truck moveTo C_0 -120
+  lane=C_0 pos=-120.00
+truck moveTo B_0 -3
+  lane=B_0 pos=-3.00
+truck moveTo C_0 -300
+  lane=C_0 pos=-300.00
+car moveTo C_0 -50
+  lane=C_0 pos=-50.00
+car moveTo C_0 -120
+  lane=C_0 pos=-120.00
+car moveTo B_0 -3
+  lane=B_0 pos=-3.00
+car moveTo C_0 -300
+  lane=C_0 pos=-300.00
