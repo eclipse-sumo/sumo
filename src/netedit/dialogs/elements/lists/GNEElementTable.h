@@ -27,6 +27,7 @@
 // ===========================================================================
 
 class GNEAttributeCarrier;
+class MFXComboBoxIcon;
 
 // ===========================================================================
 // class definitions
@@ -135,8 +136,11 @@ public:
         /// @brief index label
         FXLabel* myIndexLabel = nullptr;
 
-        /// @brief list with textfields and their associated attribute
+        /// @brief list with textfields and their associated attribute (textfield is nullptr if a combo box is used)
         std::vector<std::pair<SumoXMLAttr, MFXTextFieldIcon*> > myAttributeTextFields;
+
+        /// @brief combo box for selecting the parkingArea of a parkingAreaReroute
+        MFXComboBoxIcon* myParkingAreaComboBox = nullptr;
 
         /// @brief remove button
         FXButton* myRemoveButton = nullptr;
@@ -148,6 +152,9 @@ public:
         FXButton* myOpenDialogButton = nullptr;
 
     private:
+        /// @brief fill the parkingArea combo box and select the current parkingArea
+        void updateParkingAreaComboBox();
+
         /// @brief Invalidated duplicate constructor.
         Row(const Row&) = delete;
 
