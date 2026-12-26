@@ -25,6 +25,7 @@
 #include <vector>
 #include <set>
 #include <cassert>
+#include <functional>
 #include <iterator>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/ToString.h>
@@ -537,42 +538,50 @@ NBLoadedSUMOTLDef::reconstructLogic() {
                 it++;
             } else {
                 // remove connection
-                const int removed = con.getTLIndex();
                 it = myControlledLinks.erase(it);
                 // no automatic modificaions when running netedit
                 if (!myPhasesLoaded && !(netedit && hasValidIndices())) {
-                    // shift index off successive connections and remove entry from all phases if the tlIndex was only used by this connection
-                    bool exclusive = true;
-                    for (NBConnection& other : myControlledLinks) {
-                        if (other != con && other.getTLIndex() == removed) {
-                            exclusive = false;
-                            break;
-                        }
-                    }
-                    if (exclusive) {
-                        // shift indices above the removed index downward
+                    // shift index off successive connections and remove entry from all phases if a tlIndex was only used by this connection
+                    // (highest index first so that the lower index remains valid)
+                    for (const int removed : std::set<int, std::greater<int> >({con.getTLIndex(), con.getTLIndex2()})) {
+                        bool exclusive = removed != NBConnection::InvalidTlIndex;
                         for (NBConnection& other : myControlledLinks) {
-                            if (other.getTLIndex() > removed) {
-                                other.setTLIndex(other.getTLIndex() - 1);
+                            if (other.getTLIndex() == removed || other.getTLIndex2() == removed) {
+                                exclusive = false;
+                                break;
                             }
                         }
-                        // shift crossing custom indices above the removed index downward
                         for (NBNode* n : myControlledNodes) {
                             for (NBNode::Crossing* c : n->getCrossings()) {
-                                if (c->customTLIndex > removed) {
-                                    c->customTLIndex--;
+                                if (c->customTLIndex == removed || c->customTLIndex2 == removed) {
+                                    exclusive = false;
                                 }
                             }
                         }
-                        // rebuild the logic
-                        NBTrafficLightLogic* newLogic = new NBTrafficLightLogic(getID(), getProgramID(), 0, myOffset, myType);
-                        for (const NBTrafficLightLogic::PhaseDefinition& phase : myTLLogic->getPhases()) {
-                            std::string newState = phase.state;
-                            newState.erase(newState.begin() + removed);
-                            newLogic->addStep(phase.duration, newState);
+                        if (exclusive) {
+                            // shift indices above the removed index downward
+                            for (NBConnection& other : myControlledLinks) {
+                                if (other.getTLIndex() > removed) {
+                                    other.setTLIndex(other.getTLIndex() - 1);
+                                }
+                                if (other.getTLIndex2() > removed) {
+                                    other.setTLIndex2(other.getTLIndex2() - 1);
+                                }
+                            }
+                            // shift crossing custom indices above the removed index downward
+                            for (NBNode* n : myControlledNodes) {
+                                for (NBNode::Crossing* c : n->getCrossings()) {
+                                    if (c->customTLIndex > removed) {
+                                        c->customTLIndex--;
+                                    }
+                                    if (c->customTLIndex2 > removed) {
+                                        c->customTLIndex2--;
+                                    }
+                                }
+                            }
+                            // remove the state of this index but keep the phases and their attributes
+                            myTLLogic->deleteStateIndex(removed);
                         }
-                        delete myTLLogic;
-                        myTLLogic = newLogic;
                     }
                 }
             }
