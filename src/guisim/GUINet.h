@@ -22,6 +22,8 @@
 #pragma once
 #include <config.h>
 
+#include <atomic>
+#include <limits>
 #include <string>
 #include <utility>
 #include <microsim/MSNet.h>
@@ -202,6 +204,13 @@ public:
     /// Sets the duration of the last step's idle part
     void setIdleDuration(int val);
     //}
+
+    /** @brief return the distance [km] driven by all vehicles so far
+     *
+     * While a simulation step is in progress, this returns the value of the previous step
+     *  or NaN if the value was not needed in the previous step
+     */
+    double getDistanceDriven() const;
 
     double getAvgRouteLength() const {
         return MSDevice_Tripinfo::getAvgRouteLength();
@@ -420,6 +429,12 @@ protected:
 
     long myLastVehicleMovementCount, myOverallVehicleCount;
     long myOverallSimDuration;
+
+    /// @brief the distance [km] driven by all vehicles (updated at the end of each step while the dialog is open or the value is tracked)
+    mutable std::atomic<double> myDistanceDriven{std::numeric_limits<double>::quiet_NaN()};
+
+    /// @brief whether the driven distance was requested since the end of the previous step
+    mutable std::atomic<bool> myNeedDistanceDriven{false};
 
     /// @brief loaded edge data for visualization
     std::map<std::string, MSEdgeWeightsStorage*> myLoadedEdgeData;

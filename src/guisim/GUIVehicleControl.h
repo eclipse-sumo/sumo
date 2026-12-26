@@ -108,6 +108,9 @@ public:
      */
     virtual int getHaltingVehicleNo() const override;
 
+    /// @brief Returns the distance [m] driven by all departed vehicles so far (with locking)
+    virtual double getTotalDistance() const override;
+
     /// @brief get current absolute and relative mean vehicle speed in the network
     virtual std::pair<double, double> getVehicleMeanSpeeds() const override;
 

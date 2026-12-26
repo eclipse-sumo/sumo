@@ -239,6 +239,14 @@ public:
      */
     virtual int getHaltingVehicleNo() const;
 
+    /** @brief Returns the distance [m] driven by all departed vehicles so far
+     *
+     * Includes vehicles which left the simulation and vehicles which are
+     * still running or parked.
+     * @return The total driven distance
+     */
+    virtual double getTotalDistance() const;
+
     /// @brief get current absolute and relative mean vehicle speed in the network
     virtual std::pair<double, double> getVehicleMeanSpeeds() const;
     double getVehicleMeanSpeed() const {
@@ -651,6 +659,9 @@ private:
 
     /// @brief The aggregated time vehicles needed to accomplish their route (in seconds)
     double myTotalTravelTime;
+
+    /// @brief The aggregated distance [m] driven by deleted vehicles
+    double myTotalDistance;
     /// @}
 
 
