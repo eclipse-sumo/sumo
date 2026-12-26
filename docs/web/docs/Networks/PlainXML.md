@@ -942,6 +942,11 @@ Here, a connection from the edge's "*<FROM_EDGE_ID\>*" lane with the number *<IN
 
 Connection permissions are also respected when the network has no internal links or SUMO is run with **--no-internal-links**.
 
+If a connection between two existing edges cannot be inserted (e.g. because
+the lane index is too high), [netconvert](../netconvert.md) reports an error and
+writes no network. With option **--ignore-errors** or **--ignore-errors.connections**
+the connection is skipped with a warning.
+
 ### Deleting connections
 
 [netconvert](../netconvert.md) may be used to patch existing sumo networks (*.net.xml* files) and changing connections is one of the supported use cases.
