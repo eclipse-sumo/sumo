@@ -1,0 +1,6 @@
+<routes>
+    <vehicle id="probe" depart="0" departPos="50" departSpeed="0">
+        <route edges="1fi 1si"/>
+        <stop lane="1fi_0" endPos="53" duration="600"/>
+    </vehicle>
+</routes>

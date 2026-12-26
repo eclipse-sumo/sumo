@@ -1,0 +1,16 @@
+Loading net ... done.
+Skipped until: 0.00
+Edge 'left' not connected to edge 'absEnd' for vehicle '0'.
+Building Contraction Hierarchy for vClass='ignoring' and time=0.00 (15 edges)
+ ...
+Created 2 shortcuts.
+Recomputed priority 20 times.
+done (0ms).
+ done.
+    Taking detour of 286.74m to avoid gap of 707.11m)
+Edge 'absEnd' not connected to edge 'left2end' for vehicle '0'.
+Edge 'beg2left' not connected to edge 'middle' for vehicle '1'.
+Edge 'end' not connected to edge 'left' for vehicle '1'.
+CHRouter answered 7 queries and explored 4.29 edges on average.
+CHRouter spent 0.00s answering queries (0.00ms on average).
+Success.

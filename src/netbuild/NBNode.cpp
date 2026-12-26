@@ -30,6 +30,7 @@
 #include <deque>
 #include <set>
 #include <cmath>
+#include <limits>
 #include <iterator>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/StringUtils.h>
@@ -92,7 +93,7 @@ const int NBNode::FOUR_CONTROL_POINTS(4);
 const int NBNode::AVOID_INTERSECTING_LEFT_TURNS(8);
 const int NBNode::SCURVE_IGNORE(16);
 const int NBNode::INDIRECT_LEFT(32);
-const int NBNode::FORWARD_CONTROL_POINTS(64);
+const int NBNode::HOBBY_CURVE(64);
 
 SVCPermissions NBNode::myHaveRailSignalClasses;
 SVCPermissions NBNode::myPermitUnsignalizedClasses;
@@ -109,8 +110,7 @@ NBNode::ApproachingDivider::ApproachingDivider(
     myCurrentOutgoing(currentOutgoing),
     myNumStraight(0),
     myIsBikeEdge(currentOutgoing->getPermissions() == SVC_BICYCLE),
-    myIsBusEdge((currentOutgoing->getPermissions() & SVC_BUS) != 0 && (currentOutgoing->getPermissions() & ~(SVC_BUS | SVC_VULNERABLE)) == 0)
-{
+    myIsBusEdge((currentOutgoing->getPermissions() & SVC_BUS) != 0 && (currentOutgoing->getPermissions() & ~(SVC_BUS | SVC_VULNERABLE)) == 0) {
     // collect lanes which are expliclity targeted
     std::set<int> approachedLanes;
     bool hasIncomingBusLane = false;
@@ -593,6 +593,73 @@ NBNode::isSimpleContinuation(bool checkLaneNumbers, bool checkWidth) const {
 }
 
 
+/// @brief smooth transition from 0 (x <= lo) to 1 (x >= hi)
+static double
+smoothstepHobby(double lo, double hi, double x) {
+    const double t = MIN2(1., MAX2(0., (x - lo) / (hi - lo)));
+    return t * t * (3. - 2. * t);
+}
+
+/** @brief Add the two control points of a cubic bezier curve whose handles follow Hobby's formula
+ * @param[in] scale scale of the handles (1: tangent arc)
+ * @param[in] fade factor (0..1) shrinking the handles towards a straight line
+ * @param[in] maxBeg, maxEnd upper limits for the handle lengths (left turn rules), applied with weight maxWeight
+ * Straight lines (almost straight, no tangent intersection ...) are decided by the caller (legacy rules).
+ * This function only has to approach them continuously:
+ *  - the handles are limited to the chord length (rho diverges for reversing tangents)
+ *  - the scale fades to 1 between 90 and 150 degrees of total turn (literature fit favors smaller scales for large turns)
+ *  - between 30 and 60 degrees of total turn, the handles are blended into a regime where they stay inside the triangle
+ *    beg - tangent intersection - end (like the legacy quadratic curve) and fade out if the intersection approaches
+ *    one of the end points or disappears (diverging tangents), which ends in a straight line
+ */
+static void
+addHobbyControlPoints(PositionVector& init, const PositionVector& begShape, const PositionVector& endShape, double scale,
+                      double maxBeg = std::numeric_limits<double>::max(), double maxEnd = std::numeric_limits<double>::max(),
+                      double maxWeight = 1, double fade = 1) {
+    const auto rho = [](double a, double b) {
+        return (2 + sqrt(2.) * (sin(a) - sin(b) / 16) * (sin(b) - sin(a) / 16) * (cos(a) - cos(b)))
+               / (1 + 0.5 * (sqrt(5.) - 1) * cos(a) + 0.5 * (3 - sqrt(5.)) * cos(b));
+    };
+    const Position& beg = begShape.back();
+    const Position& end = endShape.front();
+    const double dist = beg.distanceTo2D(end);
+    const double t0 = begShape.angleAt2D(-2);
+    const double t1 = endShape.angleAt2D(0);
+    const double chord = beg.angleTo2D(end);
+    // angles from the chord to the start tangent and from the end tangent to the chord
+    const double theta = GeomHelper::angleDiff(chord, t0);
+    const double phi = GeomHelper::angleDiff(t1, chord);
+    const double turn = fabs(atan2(sin(theta + phi), cos(theta + phi)));
+    const double fadedScale = scale > 1 ? 1 + (scale - 1) * (1 - smoothstepHobby(DEG2RAD(90), DEG2RAD(150), turn)) : scale;
+    // handle lengths relative to the chord
+    double relBeg = MIN2(1., fadedScale * rho(theta, phi) / 3.);
+    double relEnd = MIN2(1., fadedScale * rho(phi, theta) / 3.);
+    const double sinSum = sin(theta + phi);
+    // law of sines for the triangle beg - tangent intersection - end (relative to the chord)
+    const bool intersects = theta * phi > 0 && fabs(theta + phi) < M_PI && fabs(sinSum) > NUMERICAL_EPS;
+    const double inside = smoothstepHobby(DEG2RAD(30), DEG2RAD(60), turn);
+    double weight = fade;
+    if (intersects) {
+        const double capBeg = fabs(sin(phi) / sinSum);
+        const double capEnd = fabs(sin(theta) / sinSum);
+        relBeg += inside * (MIN2(relBeg, capBeg) - relBeg);
+        relEnd += inside * (MIN2(relEnd, capEnd) - relEnd);
+        weight += inside * (smoothstepHobby(0, 0.25, MIN2(capBeg, capEnd)) - 1);
+    } else {
+        // reversing turns (the end point lies behind the start) need the loop, not a straight line.
+        // The loop fades out when a tangent approaches the chord (same limit as for intersecting tangents)
+        const double loop = smoothstepHobby(DEG2RAD(90), DEG2RAD(120), turn) * smoothstepHobby(0, 0.25, MIN2(fabs(sin(theta)), fabs(sin(phi))));
+        weight -= inside * (1 - loop);
+    }
+    // the caps are blended in by maxWeight
+    const double freeBeg = relBeg * weight * dist;
+    const double freeEnd = relEnd * weight * dist;
+    const double lenBeg = freeBeg + maxWeight * (MIN2(freeBeg, maxBeg) - freeBeg);
+    const double lenEnd = freeEnd + maxWeight * (MIN2(freeEnd, maxEnd) - freeEnd);
+    init.push_back(Position(beg.x() + lenBeg * cos(t0), beg.y() + lenBeg * sin(t0), beg.z()));
+    init.push_back(Position(end.x() - lenEnd * cos(t1), end.y() - lenEnd * sin(t1), end.z()));
+}
+
 PositionVector
 NBNode::computeSmoothShape(const PositionVector& begShape,
                            const PositionVector& endShape,
@@ -607,7 +674,8 @@ NBNode::computeSmoothShape(const PositionVector& begShape,
     if ((shapeFlag & INDIRECT_LEFT) != 0) {
         return indirectLeftShape(begShape, endShape, numPoints);
     }
-    PositionVector init = bezierControlPoints(begShape, endShape, isTurnaround, extrapolateBeg, extrapolateEnd, ok, recordError, DEG2RAD(5), shapeFlag);
+    const double hobbyScale = (shapeFlag & HOBBY_CURVE) != 0 ? OptionsCont::getOptions().getFloat("junctions.curve-scale") : 0;
+    PositionVector init = bezierControlPoints(begShape, endShape, isTurnaround, extrapolateBeg, extrapolateEnd, ok, recordError, DEG2RAD(5), shapeFlag, hobbyScale);
 #ifdef DEBUG_SMOOTH_GEOM
     if (DEBUGCOND) {
         std::cout << "computeSmoothShape node " << getID() << " begShape=" << begShape << " endShape=" << endShape << " init=" << init << " shapeFlag=" << shapeFlag << "\n";
@@ -618,31 +686,9 @@ NBNode::computeSmoothShape(const PositionVector& begShape,
         ret.push_back(begShape.back());
         ret.push_back(endShape.front());
         return ret;
+    } else {
+        return init.bezier(numPoints).smoothedZFront();
     }
-
-    PositionVector shape = init.bezier(numPoints).smoothedZFront();
-    if ((shapeFlag & FORWARD_CONTROL_POINTS) != 0 && !isTurnaround && init.size() == 3 && shape.size() > 2 && getShape().size() > 2) {
-        const auto pointsBackward = [&begShape, &endShape](const PositionVector& laneShape) {
-            return fabs(GeomHelper::angleDiff(begShape.angleAt2D(-2), laneShape.angleAt2D(0))) > M_PI / 2 + NUMERICAL_EPS
-                   || fabs(GeomHelper::angleDiff(laneShape.angleAt2D(-2), endShape.angleAt2D(0))) > M_PI / 2 + NUMERICAL_EPS;
-        };
-        if (pointsBackward(shape)) {
-            // The quadratic starts or ends by pointing back along an adjacent lane.
-            const double controlLength = MIN2(10.0, begShape.back().distanceTo2D(endShape.front()) / 2);
-            PositionVector controls = bezierControlPoints(begShape, endShape, false, controlLength, controlLength,
-                                      ok, nullptr, DEG2RAD(5), shapeFlag | FOUR_CONTROL_POINTS);
-            if (controls.size() == 4) {
-                PositionVector replacement = controls.bezier(numPoints).smoothedZFront();
-                if (replacement.size() > 2 && !pointsBackward(replacement)
-                        && std::all_of(replacement.begin() + 1, replacement.end() - 1, [this](const Position& p) {
-                    return getShape().around(p);
-                })) {
-                    return replacement;
-                }
-            }
-        }
-    }
-    return shape;
 }
 
 PositionVector
@@ -655,7 +701,8 @@ NBNode::bezierControlPoints(
     bool& ok,
     NBNode* recordError,
     double straightThresh,
-    int shapeFlag) {
+    int shapeFlag,
+    double hobbyScale) {
 
     const Position beg = begShape.back();
     const Position end = endShape.front();
@@ -699,13 +746,15 @@ NBNode::bezierControlPoints(
                 const double displacementAngle = GeomHelper::angleDiff(begShape.angleAt2D(-2), beg.angleTo2D(end));
                 const double bendDeg = RAD2DEG(fabs(displacementAngle - angle));
                 const double halfDistance = dist / 2;
+                // the Hobby curve fades out continuously (instead of jumping to a straight line) when the bend becomes extreme
+                const double extremeness = smoothstepHobby(22.5, 30, bendDeg) * smoothstepHobby(0.13, 0.2, pow(bendDeg / 45, 2) / dist);
                 if (fabs(displacementAngle) <= straightThresh && fabs(angle) <= straightThresh) {
 #ifdef DEBUG_SMOOTH_GEOM
                     if (DEBUGCOND2(recordError)) std::cout << "   bezierControlPoints identified straight line beg=" << beg << " end=" << end
                                                                << " angle=" << RAD2DEG(angle) << " displacementAngle=" << RAD2DEG(displacementAngle) << "\n";
 #endif
                     return PositionVector();
-                } else if (bendDeg > 22.5 && pow(bendDeg / 45, 2) / dist > 0.13) {
+                } else if (bendDeg > 22.5 && pow(bendDeg / 45, 2) / dist > 0.13 && (hobbyScale <= 0 || extremeness >= 1)) {
                     // do not allow s-curves with extreme bends
                     // (a linear dependency is to restrictive at low displacementAngles and too permisive at high angles)
 #ifdef DEBUG_SMOOTH_GEOM
@@ -720,12 +769,22 @@ NBNode::bezierControlPoints(
                         recordError->myDisplacementError = MAX2(recordError->myDisplacementError, (double)fabs(sin(displacementAngle) * dist));
                     }
                     return PositionVector();
+                } else if (hobbyScale > 0) {
+                    addHobbyControlPoints(init, begShape, endShape, hobbyScale, std::numeric_limits<double>::max(), std::numeric_limits<double>::max(), 1, 1 - extremeness);
                 } else {
                     const double endLength = begShape[-2].distanceTo2D(begShape[-1]);
-                    const double off1 = endLength + MIN2(extrapolateBeg, halfDistance);
-                    init.push_back(PositionVector::positionAtOffset2D(begShapeEndLineRev[1], begShapeEndLineRev[0], off1));
-                    const double off2 = EXT - MIN2(extrapolateEnd, halfDistance);
-                    init.push_back(PositionVector::positionAtOffset2D(endShapeBegLine[0], endShapeBegLine[1], off2));
+                    double lenBeg = MIN2(extrapolateBeg, halfDistance);
+                    double lenEnd = MIN2(extrapolateEnd, halfDistance);
+                    // towards the turning branch (45 degrees) the handles approach the cubic equivalent of the
+                    // quadratic curve through the tangent intersection to avoid a jump of the shape
+                    const Position intersect = endShapeBegLine.intersectionPosition2D(begShapeEndLineRev);
+                    if (intersect != Position::INVALID && (shapeFlag & FOUR_CONTROL_POINTS) == 0) {
+                        const double w = smoothstepHobby(DEG2RAD(44), M_PI / 4., fabs(angle));
+                        lenBeg += w * (2. / 3. * intersect.distanceTo2D(beg) - lenBeg);
+                        lenEnd += w * (2. / 3. * intersect.distanceTo2D(end) - lenEnd);
+                    }
+                    init.push_back(PositionVector::positionAtOffset2D(begShapeEndLineRev[1], begShapeEndLineRev[0], endLength + lenBeg));
+                    init.push_back(PositionVector::positionAtOffset2D(endShapeBegLine[0], endShapeBegLine[1], EXT - lenEnd));
 #ifdef DEBUG_SMOOTH_GEOM
                     if (DEBUGCOND2(recordError)) std::cout << "   bezierControlPoints found s-curve beg=" << beg << " end=" << end
                                                                << " angle=" << RAD2DEG(angle) << " displacementAngle=" << RAD2DEG(displacementAngle)
@@ -793,6 +852,20 @@ NBNode::bezierControlPoints(
                     }
                     ok = false;
                     return PositionVector();
+                } else if (hobbyScale > 0) {
+                    // the flags for wide and intersecting left turns limit the handle lengths as in the legacy shape
+                    // (blended in smoothly instead of the legacy switch at 95 degrees and 20m)
+                    double maxBeg = std::numeric_limits<double>::max();
+                    double maxEnd = maxBeg;
+                    double maxWeight = 0;
+                    if ((shapeFlag & AVOID_WIDE_LEFT_TURN) != 0) {
+                        maxWeight = ((shapeFlag & AVOID_INTERSECTING_LEFT_TURNS) != 0 ? 1
+                                     : smoothstepHobby(DEG2RAD(90), DEG2RAD(100), angle) * smoothstepHobby(15, 25, MAX2(distBeg, distEnd)));
+                        const double factor = ((shapeFlag & AVOID_INTERSECTING_LEFT_TURNS) == 0 ? 1 : MIN2(0.6, 16 / dist));
+                        maxBeg = MIN2(distBeg * factor / 1.2, dist * factor / 1.8);
+                        maxEnd = MIN2(distEnd * factor / 1.2, dist * factor / 1.8);
+                    }
+                    addHobbyControlPoints(init, begShape, endShape, hobbyScale, maxBeg, maxEnd, maxWeight);
                 } else if ((shapeFlag & FOUR_CONTROL_POINTS)) {
                     init.push_back(begShapeEndLineRev.positionAtOffset2D(EXT - extrapolateBeg));
                     init.push_back(endShapeBegLine.positionAtOffset2D(EXT - extrapolateEnd));
@@ -877,7 +950,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
     bool useCustomShape = con.customShape.size() > 0;
     if (useCustomShape) {
         // ensure that the shape starts and ends at the intersection boundary
-        PositionVector startBorder = fromE->getNodeBorder(this);
+        PositionVector startBorder = fromE->getClippedNodeBorder(this);
         if (startBorder.size() == 0) {
             startBorder = fromShape.getOrthogonal(fromShape.back(), 1, true);
         }
@@ -895,7 +968,7 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
                     WRITE_WARNINGF(TL("Custom shape has distance % to incoming lane for connection %."), offset, con.getDescription(fromE));
                 }
             }
-            PositionVector endBorder = con.toEdge->getNodeBorder(this);
+            PositionVector endBorder = con.toEdge->getClippedNodeBorder(this);
             if (endBorder.size() == 0) {
                 endBorder = toShape.getOrthogonal(toShape.front(), 1, false);
             }
@@ -930,9 +1003,57 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
             std::cout << "computeInternalLaneShape node " << getID() << " fromE=" << fromE->getID() << " toE=" << con.toEdge->getID() << "\n";
         }
 #endif
+        const bool isTurnaround = fromE->getTurnDestination() == con.toEdge;
         ret = computeSmoothShape(fromShape, toShape,
-                                 numPoints, fromE->getTurnDestination() == con.toEdge,
-                                 extrapolateBeg, extrapolateEnd, recordError, shapeFlag | FORWARD_CONTROL_POINTS);
+                                 numPoints, isTurnaround,
+                                 extrapolateBeg, extrapolateEnd, recordError,
+                                 shapeFlag | HOBBY_CURVE);
+        if (!isTurnaround && dir != LinkDirection::TURN && !con.indirectLeft && ret.size() >= 2 && getShape().size() > 2
+                && OptionsCont::getOptions().getFloat("junctions.curve-scale") > 0
+                && fromShape.size() >= 2 && toShape.size() >= 2
+                && fromShape[-2].distanceTo2D(fromShape.back()) > NUMERICAL_EPS && toShape[0].distanceTo2D(toShape[1]) > NUMERICAL_EPS
+                && fromShape.back().distanceTo2D(toShape.front()) > NUMERICAL_EPS) {
+            const double startAngle = fromShape.angleAt2D(-2);
+            const double endAngle = toShape.angleAt2D(0);
+            const auto pointsBackward = [&](const PositionVector& shape) {
+                return shape.size() >= 2
+                       && ((shape[0].distanceTo2D(shape[1]) > NUMERICAL_EPS
+                            && fabs(GeomHelper::angleDiff(startAngle, shape.angleAt2D(0))) > M_PI / 2 + NUMERICAL_EPS)
+                           || (shape[-2].distanceTo2D(shape.back()) > NUMERICAL_EPS
+                               && fabs(GeomHelper::angleDiff(shape.angleAt2D(-2), endAngle)) > M_PI / 2 + NUMERICAL_EPS));
+            };
+            if (pointsBackward(ret)) {
+                // Keep the existing Hobby curve unless the legacy quadratic has the same reversal.
+                bool ok = true;
+                PositionVector legacy = bezierControlPoints(fromShape, toShape, isTurnaround,
+                                              extrapolateBeg, extrapolateEnd, ok, nullptr, DEG2RAD(5), shapeFlag);
+                if (legacy.size() == 3 && pointsBackward(legacy.bezier(numPoints))) {
+                    const Position& beg = fromShape.back();
+                    const Position& end = toShape.front();
+                    const double length = MIN2(10.0, beg.distanceTo2D(end) / 2);
+                    PositionVector controls;
+                    controls.push_back(beg);
+                    controls.push_back(Position(beg.x() + length * cos(startAngle), beg.y() + length * sin(startAngle), beg.z()));
+                    controls.push_back(Position(end.x() - length * cos(endAngle), end.y() - length * sin(endAngle), end.z()));
+                    controls.push_back(end);
+                    PositionVector replacement = controls.bezier(numPoints);
+                    if (replacement.size() > 2 && replacement.front() == beg && replacement.back() == end
+                            && !pointsBackward(replacement)
+                            && std::all_of(replacement.begin() + 1, replacement.end() - 1,
+                                           [this](const Position& point) { return getShape().around(point); })) {
+                        PositionVector border = getShape();
+                        border.closePolygon();
+                        const double maxOffset = replacement.length2D() - POSITION_EPS;
+                        const auto crossings = replacement.intersectsAtLengths2D(border);
+                        if (std::none_of(crossings.begin(), crossings.end(), [maxOffset](double offset) {
+                            return offset > POSITION_EPS && offset < maxOffset;
+                        })) {
+                            ret = replacement.smoothedZFront();
+                        }
+                    }
+                }
+            }
+        }
     }
     const NBEdge::Lane& lane = fromE->getLaneStruct(con.fromLane);
     if (lane.endOffset > 0) {
@@ -1895,6 +2016,7 @@ NBNode::replaceOutgoing(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, 0, laneOff);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1927,6 +2049,7 @@ NBNode::replaceIncoming(NBEdge* which, NBEdge* by, int laneOff) {
     }
     // replace within the connetion prohibition dependencies
     replaceInConnectionProhibitions(which, by, laneOff, 0);
+    replaceInCrossings(which, by);
 }
 
 
@@ -1947,6 +2070,20 @@ NBNode::replaceIncoming(const EdgeVector& which, NBEdge* by) {
     }
 }
 
+
+
+void
+NBNode::replaceInCrossings(NBEdge* which, NBEdge* by) {
+    for (auto& c : myCrossings) {
+        EdgeVector& edges = c->edges;
+        if (std::find(edges.begin(), edges.end(), by) != edges.end()) {
+            // several crossed edges were joined into one
+            edges.erase(std::remove(edges.begin(), edges.end(), which), edges.end());
+        } else {
+            std::replace(edges.begin(), edges.end(), which, by);
+        }
+    }
+}
 
 
 void
@@ -3384,6 +3521,8 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
         return;
     }
     EdgeVector allEdges = getEdgesSortedByAngleAtNodeCenter();
+    const bool isTurnaround = myIncomingEdges.size() == 1 && myOutgoingEdges.size() == 1
+                              && myIncomingEdges.front()->getTurnDestination(true) == myOutgoingEdges.front();
     // shapes are all pointing away from the intersection
     std::vector<std::pair<NBEdge*, NBEdge::Lane> > normalizedLanes;
     for (EdgeVector::const_iterator it = allEdges.begin(); it != allEdges.end(); ++it) {
@@ -3629,6 +3768,7 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                 continue;
             }
         }
+        const PositionVector rectangleShape = wa.shape;
         if (count == (int)normalizedLanes.size()) {
             // junction is covered by the whole walkingarea
             wa.shape = myPoly;
@@ -3761,6 +3901,18 @@ NBNode::buildWalkingAreas(int cornerDetail, double joinMinDist) {
                     DEBUGCOUT(gDebugFlag1, " outerCurve=" << curve << "\n")
                 }
             }
+        }
+        if (isTurnaround && !connectsCrossing && count != (int)normalizedLanes.size() && rectangleShape.size() > 3) {
+            // we have a turnaround with a street and sidewalks, make sure the walkingarea is a wide enough rectangle connecting them
+            const PositionVector& laneShape = normalizedLanes[waIndices[i].first].second.shape;
+            Position away = laneShape[0] - laneShape[1];
+            away.norm2D();
+            away.mul(wa.width);
+            wa.shape.clear();
+            wa.shape.push_back(rectangleShape[1]);
+            wa.shape.push_back(rectangleShape[-2]);
+            wa.shape.push_back(rectangleShape[-2] + away);
+            wa.shape.push_back(rectangleShape[1] + away);
         }
         // apply custom shapes
         if (myWalkingAreaCustomShapes.size() > 0) {
