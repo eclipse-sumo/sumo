@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T17:17:20.632163+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T18:52:07.641838+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -60,32 +60,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <person id="car" depart="200.00" departPos="950.00" arrival="208.00">
-        <ride from="A0B0" to="A0B0" arrivalPos="945.00" lines="car_0" routeLength="0.00"/>
+    <person id="car" depart="200.00" departPos="950.00" arrival="204.00">
+        <walk edges="A0B0" arrivalPos="945.00" routeLength="5.00"/>
     </person>
 
-    <vehicle id="car_0" depart="triggered" departPos="887.04" arrivalPos="945.00" arrivalSpeed="0.00" arrival="208.00" routeLength="57.96">
-        <route edges="A0B0"/>
-    </vehicle>
-
-    <person id="bicycle" depart="200.00" departPos="950.00" arrival="218.00">
-        <ride from="A0B0" to="A0B0" arrivalPos="945.00" lines="bicycle_b0" routeLength="0.00"/>
+    <person id="bicycle" depart="200.00" departPos="950.00" arrival="204.00">
+        <walk edges="A0B0" arrivalPos="945.00" routeLength="5.00"/>
     </person>
 
-    <vehicle id="bicycle_b0" type="DEFAULT_BIKETYPE" depart="triggered" departPos="887.04" arrivalPos="945.00" arrivalSpeed="0.00" arrival="218.00" routeLength="57.96">
-        <route edges="A0B0"/>
-    </vehicle>
-
-    <person id="split" depart="400.00" departPos="150.00" arrival="543.00">
-        <ride from="A0B0" to="A0B0" arrivalPos="50.00" lines="split_0" routeLength="3893.84"/>
+    <person id="split" depart="400.00" departPos="150.00" arrival="472.00">
+        <walk edges="A0B0" arrivalPos="50.00" routeLength="100.00"/>
     </person>
-
-    <vehicle id="split_0" depart="triggered" departPos="98.56" arrivalPos="50.00" arrivalSpeed="0.00" arrival="543.00" routeLength="1931.99">
-        <routeDistribution>
-            <route replacedOnEdge="" reason="person:split" replacedAtTime="400.00" probability="0" edges="A0B0" routeLength="887.04"/>
-            <route edges="A0B0 B0A0 A0B0"/>
-        </routeDistribution>
-    </vehicle>
 
     <person id="stop" depart="600.00" departPos="950.00" arrival="686.00">
         <ride from="A0B0" to="A0B0" busStop="bs0" lines="stop_0" routeLength="3105.36"/>
