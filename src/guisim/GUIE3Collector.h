@@ -110,6 +110,9 @@ public:
          */
         Boundary getCenteringBoundary() const override;
 
+        /// @brief Returns the value of the attribute "name"
+        const std::string getOptionalName() const override;
+
         /** @brief Draws the object
          * @param[in] s The settings for the current view (may influence drawing)
          * @see GUIGlObject::drawGL

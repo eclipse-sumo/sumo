@@ -102,6 +102,12 @@ GUIE3Collector::MyWrapper::getParameterWindow(GUIMainWindow& app,
 }
 
 
+const std::string
+GUIE3Collector::MyWrapper::getOptionalName() const {
+    return myDetector.myName;
+}
+
+
 void
 GUIE3Collector::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
     GLHelper::pushName(getGlID());
@@ -120,6 +126,9 @@ GUIE3Collector::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
     }
     GLHelper::popMatrix();
     drawName(getCenteringBoundary().getCenter(), s.scale, s.addName);
+    if (s.addFullName.show(this) && myDetector.myName != "") {
+        GLHelper::drawTextSettings(s.addFullName, myDetector.myName, getCenteringBoundary().getCenter(), s.scale, s.angle, GLO_MAX - getType());
+    }
     GLHelper::popName();
 }
 

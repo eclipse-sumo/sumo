@@ -20,6 +20,7 @@ the definition. The declaration values are:
 | **edges**      | stringList  | A list of edge ids where vehicles shall be rerouted                                                    |
 | probability    | float       | The probability for vehicle rerouting (0-1), default 1                                                 |
 | timeThreshold  | time (s)    | minimum accumulated waiting time before the rerouter takes effect (default 0 applies always)           |
+| name           | string      | Name of the rerouter; [sumo-gui](../sumo-gui.md) draws it if *Show full name* is enabled for additionals |
 | vTypes         | stringList  | Space-separated list of vType IDs for which this rerouter should apply (default "" applies to all)     |
 | off            | bool        | Whether the router should be inactive initially (and switched on in the gui), *default:false*          |
 | optional       | bool        | Whether the vehicle / person needs to request rerouting actively, *default:false*                      |

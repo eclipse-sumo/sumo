@@ -83,6 +83,7 @@ The complete list of attributes is:
 | speedThreshold | float                   | The speed-based threshold that describes how slow a vehicle has to be to be recognized as halting; *in m/s, default: 5/3.6m/s*.   |
 | jamThreshold   | float                   | The maximum distance to the next standing vehicle in order to make this vehicle count as a participant to the jam; *in m, default: 10m*.     |
 | friendlyPos    | bool                    | If set, no error will be reported if the detector is placed behind the lane. Instead, the detector will be placed 0.1 meters from the lane's end or at position 0.1, if the position was negative and larger than the lane's length after multiplication with -1; *default: false*. |
+| name           | string                  | Name of the detector; [sumo-gui](../../sumo-gui.md) draws it if *Show full name* is enabled for additionals |
 | vTypes         | string                  | space separated list of vehicle type ids to consider, "" means all; default "".  |
 | nextEdges      | stringList              | list of edge ids that must all be part of the future route of the vehicle to qualify for detection (default *empty*). Instead of giving one or more "normal" edges it is permitted to give a single internal edge. In this case, the vehicle will be detected if it drives over that internal edge immediately after the detector edge.  |
 | detectPersons   | string            | [detect persons instead of vehicles (pedestrians or passengers)](../Pedestrians.md#detectors_for_pedestrians)       |
