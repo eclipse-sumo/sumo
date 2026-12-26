@@ -21,3 +21,6 @@ keepRight0_speedGainLookahead5
 
 # neighboring lane permits higher speed and ego should change
 laneSpeed_higher
+
+# do not change towards a red light if it is too late for braking (#3431)
+red_neighbor_lane

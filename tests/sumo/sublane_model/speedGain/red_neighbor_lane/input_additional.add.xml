@@ -1,0 +1,8 @@
+<additional>
+    <!-- both lanes are green when the vehicles are inserted, afterwards only lane we_0 stays green -->
+    <tlLogic id="C" type="static" programID="1" offset="0">
+        <phase duration="1" state="GG"/>
+        <phase duration="3" state="Gy"/>
+        <phase duration="60" state="Gr"/>
+    </tlLogic>
+</additional>

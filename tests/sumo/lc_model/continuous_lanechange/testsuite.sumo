@@ -62,4 +62,10 @@ lcSigma
 
 # change between lanes with different elevation
 lane_elevation
+
+# do not start to change towards a red light if it is too late for braking after the change (#3431)
+red_neighbor_lane
 bugs
+
+# same with a lane that ends shortly behind the light and forces a later change (#3431)
+red_neighbor_lane_short_edge

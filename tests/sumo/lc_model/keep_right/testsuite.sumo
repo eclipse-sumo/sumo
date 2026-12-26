@@ -19,3 +19,6 @@ fast_follower_acceptanceTime
 medium_traffic
 # keepRight must work with lcSpeedGain=0 (#17793)
 speedGain0
+
+# do not change towards a yellow or red light behind the next edge if it is too late for braking (#3431)
+signal_next_edge
