@@ -7,3 +7,9 @@ invert
 load
 
 save
+
+# invert the selection of a lane using the contextual menu
+invert_contextual_lane
+
+# invert the selection of an edge using the contextual menu
+invert_contextual_edge

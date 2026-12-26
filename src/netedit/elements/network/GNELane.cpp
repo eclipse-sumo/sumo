@@ -531,6 +531,10 @@ GNELane::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
     } else {
         GUIDesigns::buildFXMenuCommand(ret, TL("Add Edge To Selected"), GUIIconSubSys::getIcon(GUIIcon::FLAG_PLUS), myNet->getViewNet(), MID_GNE_ADDSELECT_EDGE);
     }
+    // build invert selection (only if either the lane or its edge is selected)
+    if (isAttributeCarrierSelected() != getParentEdges().front()->isAttributeCarrierSelected()) {
+        GUIDesigns::buildFXMenuCommand(ret, TL("Invert selection"), GUIIconSubSys::getIcon(GUIIcon::FLAG), myNet->getViewNet(), MID_GNE_INVERTSELECTION);
+    }
     // add separator
     new FXMenuSeparator(ret);
     // delete lane

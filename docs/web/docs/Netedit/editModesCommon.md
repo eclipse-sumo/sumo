@@ -127,6 +127,7 @@ Selected elements are painted with a different color
 - by matching object attributes [(see below)](#match_attribute)
 - by loading a saved selection
 - by inverting an existing selection
+- via the context menu of a lane: if either the lane or its edge is selected, **Invert selection** moves the selection to the other one. A selected lane is unselected and its edge is selected. A selected edge is unselected and all its lanes are selected
 
 !!! note
     Junctions and lanes can also be selected by <ctrl\>+<left click\> regardless of editing mode

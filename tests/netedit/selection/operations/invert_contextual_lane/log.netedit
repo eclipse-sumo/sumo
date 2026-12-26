@@ -1,0 +1,9 @@
+Warning: Discarding invalid crossing ':J0_c1' at junction 'J0' with edges [-E1] (no walkingarea found).
+Warning: Discarding invalid crossing ':J0_c1' at junction 'J0' with edges [-E1] (no walkingarea found).
+Warning: Discarding invalid crossing ':J0_c1' at junction 'J0' with edges [-E1] (no walkingarea found).
+Warning: Discarding invalid crossing ':J0_c1' at junction 'J0' with edges [-E1] (no walkingarea found).
+Warning: Edge '-E0' is not connected to outgoing edges at junction 'J0'.
+Warning: Lane 'E4_0' is not connected from any incoming edge at junction 'J4'.
+Warning: Lane 'E8_0' is not connected from any incoming edge at junction 'J7'.
+Warning: Unused state in tlLogic 'J0', program '0' at tl-index 3
+Warning: Unused state in tlLogic 'J0', program '0' at tl-index 3
