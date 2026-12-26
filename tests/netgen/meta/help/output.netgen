@@ -203,6 +203,9 @@ Processing Options:
   --geometry.remove.max-junction-size FLOAT  Prevent removal of junctions with
                                         a size above FLOAT as defined by custom
                                         edge endpoints
+  --geometry.remove.max-angle FLOAT    Prevent removal of junctions where the
+                                        edge direction changes by more than
+                                        DEGREES
   --geometry.max-segment-length FLOAT  splits geometry to restrict segment
                                         length
   --geometry.max-grade FLOAT           Warn about edge geometries with a grade

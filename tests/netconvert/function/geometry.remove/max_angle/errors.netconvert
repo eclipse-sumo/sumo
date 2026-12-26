@@ -1,6 +1,0 @@
-Error: On processing option '--geometry.remove.max-angle':
- No option with the name 'geometry.remove.max-angle' exists.
-Error: The parameter '15' is not allowed in this context.
- Switch or parameter name expected.
-Error: Could not parse commandline options.
-Quitting (on error).

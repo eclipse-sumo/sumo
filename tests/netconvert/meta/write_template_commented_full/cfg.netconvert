@@ -294,6 +294,9 @@
         <!-- Prevent removal of junctions with a size above FLOAT as defined by custom edge endpoints -->
         <geometry.remove.max-junction-size value="-1" type="FLOAT"/>
 
+        <!-- Prevent removal of junctions where the edge direction changes by more than DEGREES -->
+        <geometry.remove.max-angle value="-1" type="FLOAT"/>
+
         <!-- splits geometry to restrict segment length -->
         <geometry.max-segment-length value="0" type="FLOAT"/>
 
