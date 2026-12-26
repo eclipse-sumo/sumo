@@ -44,6 +44,7 @@
 #include <microsim/MSVehicle.h>
 #include <microsim/MSJunction.h>
 #include <microsim/MSLane.h>
+#include <microsim/MSLeaderInfo.h>
 #include <microsim/MSLink.h>
 #include <microsim/MSStop.h>
 #include <microsim/MSParkingArea.h>
@@ -682,6 +683,48 @@ GUIVehicle::drawBestLanes() const {
             GLHelper::drawLine(s1);
 
             glColor3d(r, g, 0);
+        }
+    }
+}
+
+
+void
+GUIVehicle::drawOccupiedSpace(const GUIVisualizationSettings& s) const {
+    if (!isOnRoad()) {
+        return;
+    }
+    RGBColor col = setColor(s);
+    col.setAlpha((unsigned char)(col.alpha() / 2));
+    GLHelper::setColor(col);
+    std::vector<MSLane*> lanes = getFurtherLanes();
+    lanes.push_back(myLane);
+    if (getLaneChangeModel().getShadowLane() != nullptr) {
+        lanes.push_back(getLaneChangeModel().getShadowLane());
+    }
+    const std::vector<MSLane*>& shadowFurther = getLaneChangeModel().getShadowFurtherLanes();
+    lanes.insert(lanes.end(), shadowFurther.begin(), shadowFurther.end());
+    const bool s2 = s.secondaryShape;
+    for (const MSLane* const lane : lanes) {
+        // front and back are swapped when driving in the opposite direction
+        const double front = getPositionOnLane(lane);
+        const double back = getBackPositionOnLane(lane);
+        const double begin = MAX2(0.0, MIN2(front, back));
+        const double end = MIN2(lane->getLength(), MAX2(front, back));
+        // lateral extent, measured from the right border of the lane
+        double right = 0;
+        double left = lane->getWidth();
+        if (MSGlobals::gLateralResolution > 0) {
+            int rightmost;
+            int leftmost;
+            MSLeaderInfo(lane->getWidth()).getSubLanes(this, getLatOffset(lane), rightmost, leftmost);
+            right = rightmost * MSGlobals::gLateralResolution;
+            left = MIN2(left, (leftmost + 1) * MSGlobals::gLateralResolution);
+        }
+        if (begin < end && right < left) {
+            const double factor = lane->getLengthGeometryFactor(s2);
+            PositionVector shape = lane->getShape(s2).getSubpart(begin * factor, end * factor);
+            shape.move2side((lane->getWidth() - right - left) * 0.5 * (MSGlobals::gLefthand ? -1 : 1));
+            GLHelper::drawBoxLines(shape, (left - right) * 0.5);
         }
     }
 }

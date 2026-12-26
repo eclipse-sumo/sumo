@@ -530,6 +530,10 @@ enum {
     MID_SHOW_FOES,
     MID_SHOW_LFLINKITEMS,
     MID_HIDE_LFLINKITEMS,
+    /// @brief Show the space occupied by a vehicle
+    MID_SHOW_OCCUPIED_SPACE,
+    /// @brief Hide the space occupied by a vehicle
+    MID_HIDE_OCCUPIED_SPACE,
     /// @brief select transportables of a vehicle
     MID_SELECT_TRANSPORTED,
     /// @brief toggle stop state of a vehicle or person

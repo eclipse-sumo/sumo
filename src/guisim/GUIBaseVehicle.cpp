@@ -90,6 +90,8 @@ FXDEFMAP(GUIBaseVehicle::GUIBaseVehiclePopupMenu) GUIBaseVehiclePopupMenuMap[] =
     FXMAPFUNC(SEL_COMMAND, MID_STOP_TRACK, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdStopTrack),
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_LFLINKITEMS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowLFLinkItems),
     FXMAPFUNC(SEL_COMMAND, MID_HIDE_LFLINKITEMS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdHideLFLinkItems),
+    FXMAPFUNC(SEL_COMMAND, MID_SHOW_OCCUPIED_SPACE, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowOccupiedSpace),
+    FXMAPFUNC(SEL_COMMAND, MID_HIDE_OCCUPIED_SPACE, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdHideOccupiedSpace),
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_FOES, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowFoes),
     FXMAPFUNC(SEL_COMMAND, MID_SELECT_TRANSPORTED, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdSelectTransported),
     FXMAPFUNC(SEL_COMMAND, MID_SHOW_STOPS, GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowStops),
@@ -230,6 +232,22 @@ long
 GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdHideLFLinkItems(FXObject*, FXSelector, void*) {
     assert(myObject->getType() == GLO_VEHICLE);
     static_cast<GUIBaseVehicle*>(myObject)->removeActiveAddVisualisation(myParent, VO_SHOW_LFLINKITEMS);
+    return 1;
+}
+
+long
+GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdShowOccupiedSpace(FXObject*, FXSelector, void*) {
+    assert(myObject->getType() == GLO_VEHICLE);
+    if (!static_cast<GUIBaseVehicle*>(myObject)->hasActiveAddVisualisation(myParent, VO_DRAW_OCCUPIED_SPACE)) {
+        static_cast<GUIBaseVehicle*>(myObject)->addActiveAddVisualisation(myParent, VO_DRAW_OCCUPIED_SPACE);
+    }
+    return 1;
+}
+
+long
+GUIBaseVehicle::GUIBaseVehiclePopupMenu::onCmdHideOccupiedSpace(FXObject*, FXSelector, void*) {
+    assert(myObject->getType() == GLO_VEHICLE);
+    static_cast<GUIBaseVehicle*>(myObject)->removeActiveAddVisualisation(myParent, VO_DRAW_OCCUPIED_SPACE);
     return 1;
 }
 
@@ -413,6 +431,11 @@ GUIBaseVehicle::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) {
         GUIDesigns::buildFXMenuCommand(ret, TL("Hide Link Items"), nullptr, ret, MID_HIDE_LFLINKITEMS);
     } else {
         GUIDesigns::buildFXMenuCommand(ret, TL("Show Link Items"), nullptr, ret, MID_SHOW_LFLINKITEMS);
+    }
+    if (hasActiveAddVisualisation(&parent, VO_DRAW_OCCUPIED_SPACE)) {
+        GUIDesigns::buildFXMenuCommand(ret, TL("Hide Occupied Space"), nullptr, ret, MID_HIDE_OCCUPIED_SPACE);
+    } else {
+        GUIDesigns::buildFXMenuCommand(ret, TL("Draw Occupied Space"), nullptr, ret, MID_SHOW_OCCUPIED_SPACE);
     }
     new FXMenuSeparator(ret);
     if (parent.getTrackedID() != getGlID()) {
@@ -735,6 +758,9 @@ GUIBaseVehicle::drawGLAdditional(GUISUMOAbstractView* const parent, const GUIVis
         } else {
             drawRoute(s, 0, 0.15, false, noLoop);
         }
+    }
+    if (hasActiveAddVisualisation(parent, VO_DRAW_OCCUPIED_SPACE)) {
+        drawOccupiedSpace(s);
     }
     if (hasActiveAddVisualisation(parent, VO_SHOW_LFLINKITEMS)) {
         drawAction_drawLinkItems(s);
