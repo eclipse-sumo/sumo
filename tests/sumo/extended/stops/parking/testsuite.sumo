@@ -31,3 +31,15 @@ busstop_parkingLength_mixed2
 # custom departPos at parkingArea
 parkingArea_departPos
 parkingArea_parkingFalse
+
+# use a free parkingArea on the stop lane and stop on the road otherwise (#9691)
+opportunistic
+
+# a person waiting at the stop position boards at the parkingArea (#9691)
+opportunistic_person
+
+# overtake before parking and ignore a parkingArea beyond the next stop (#9691)
+opportunistic_two_lanes
+
+# no space is free ahead when the vehicles can still stop there (#9691)
+opportunistic_passing

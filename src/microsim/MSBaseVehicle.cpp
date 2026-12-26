@@ -1338,8 +1338,7 @@ MSBaseVehicle::isStoppedParking() const {
 bool
 MSBaseVehicle::isStoppedInRange(const double pos, const double tolerance, bool checkFuture) const {
     if (isStopped() || (checkFuture && hasStops())) {
-        const MSStop& stop = myStops.front();
-        return stop.pars.startPos - tolerance <= pos && stop.pars.endPos + tolerance >= pos;
+        return myStops.front().isInRange(pos, tolerance);
     }
     return false;
 }
@@ -1370,6 +1369,11 @@ MSBaseVehicle::replaceParkingArea(MSParkingArea* parkingArea, std::string& error
         } else {
             break;
         }
+    }
+    if (stopPar.lane != parkingArea->getLane().getID()) {
+        // the given position of an opportunistic stop refers to the old lane
+        stopPar.givenStartPos = -1;
+        stopPar.givenEndPos = -1;
     }
     stopPar.lane = parkingArea->getLane().getID();
     stopPar.parkingarea = parkingArea->getID();

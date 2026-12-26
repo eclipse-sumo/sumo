@@ -50,6 +50,7 @@
 #include <microsim/MSLink.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSNet.h>
+#include <microsim/MSStoppingPlace.h>
 #include <microsim/MSVehicleTransfer.h>
 #include <microsim/MSInsertionControl.h>
 #include <microsim/MSEdgeControl.h>
@@ -582,6 +583,22 @@ MSStateHandler::myEndElement(int element) {
     if (element != SUMO_TAG_PARAM && myVehicleParameter == nullptr && myCurrentVType == nullptr) {
         myLastParameterised = nullptr;
     }
+}
+
+
+Parameterised*
+MSStateHandler::addStop(const SUMOSAXAttributes& attrs) {
+    Parameterised* const result = MSRouteHandler::addStop(attrs);
+    SUMOVehicleParameter::Stop* const stop = dynamic_cast<SUMOVehicleParameter::Stop*>(result);
+    if (stop != nullptr && stop->parkingarea != "" && attrs.hasAttribute(SUMO_ATTR_STARTPOS)) {
+        // written by MSStop::write
+        bool ok = true;
+        stop->givenStartPos = attrs.get<double>(SUMO_ATTR_STARTPOS, stop->parkingarea.c_str(), ok);
+        stop->givenEndPos = attrs.get<double>(SUMO_ATTR_ENDPOS, stop->parkingarea.c_str(), ok);
+        stop->endPos = MSNet::getInstance()->getStoppingPlace(stop->parkingarea, SUMO_TAG_PARKING_AREA)->getEndLanePosition();
+        stop->parametersSet &= ~(STOP_START_SET | STOP_END_SET);
+    }
+    return result;
 }
 
 

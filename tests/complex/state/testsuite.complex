@@ -98,6 +98,9 @@ load_flow_state_only
 save_parking
 save_parking_busStop
 
+# a person boards who waits behind the parkingArea at the given stop position (#9691)
+save_parking_opportunistic
+
 # parking vehicle is blocked from re-entering the road
 save_parking_blocked
 save_rng

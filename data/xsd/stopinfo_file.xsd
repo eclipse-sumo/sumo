@@ -18,7 +18,17 @@
             <xsd:attribute name="lane" use="optional" type="xsd:string"/>
             <xsd:attribute name="edge" use="optional" type="xsd:string"/>
             <xsd:attribute name="pos" use="required" type="xsd:string"/>
-            <xsd:attribute name="parking" use="required" type="boolType"/>
+            <xsd:attribute name="parking" use="required">
+                <xsd:simpleType>
+                    <xsd:union memberTypes="boolType">
+                        <xsd:simpleType>
+                            <xsd:restriction base="xsd:string">
+                                <xsd:enumeration value="opportunistic"/>
+                            </xsd:restriction>
+                        </xsd:simpleType>
+                    </xsd:union>
+                </xsd:simpleType>
+            </xsd:attribute>
             <xsd:attribute name="started" use="required" type="floatType"/>
             <xsd:attribute name="ended" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="delay" use="optional" type="floatType"/>
