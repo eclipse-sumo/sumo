@@ -1,1 +1,3 @@
 Warning: Value of tau=0.80 in vehicle type 'car' lower than simulation step size may cause collisions.
+Warning: Teleporting vehicle 't.743'; collision with vehicle 'c.1855', lane='26_1', gap=-1.68, time=1672.00, stage=move.
+Warning: Vehicle 't.743' ends teleporting on edge '27', time=1682.00.
