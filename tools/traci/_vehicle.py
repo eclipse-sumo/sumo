@@ -1352,6 +1352,9 @@ class VehicleDomain(VTypeDomain):
         """moveTo(string, string, double, integer) -> None
 
         Move a vehicle to a new position along its current route.
+        A negative position refers to the preceding lanes of the route. With a
+        position beyond the length of the lane, the vehicle passes to the
+        succeeding lanes in the next simulation step.
         """
         self._setCmd(tc.VAR_MOVE_TO, vehID, "tsdi", 3, laneID, pos, reason)
 
