@@ -15,7 +15,7 @@ Repeatedly clicking on the same location will also cycle through all elements at
 
 ## Setting Attributes
 
-Modifications have to be confirmed by hitting <Enter\> (except for Boolean attributes). If the entered value is not appropriate for the modified attribute, the value will turn red to indicate the problem.
+Modifications have to be confirmed by hitting <Enter\> (except for Boolean attributes). If the entered value is not appropriate for the modified attribute, the value will turn red to indicate the problem. The status bar at the bottom of the window then names the attribute and the rejected value. It also says so if the rejected ID is already used by another element.
 
 Some attributes have pre-computed values (i.e. edge length) but can be overrule by user-defined input. Pre-computed values are indicated in blue.
 

@@ -176,6 +176,10 @@ GNEAttributesEditorType::showAttributesEditor(const std::unordered_set<GNEAttrib
 
 void
 GNEAttributesEditorType::hideAttributesEditor() {
+    // the rejected value is no longer visible, therefore its message is obsolete (the rows are shared with other editors)
+    for (const auto& row : myAttributesEditorRows) {
+        row->clearInvalidValueMessage(this);
+    }
     myEditedACs.clear();
     myAttributesEditorRows.clear();
     // hide all rows before hidding table
@@ -318,7 +322,7 @@ GNEAttributesEditorType::checkAttributes(const bool showWarning) {
                 // show warning
                 WRITE_WARNING(errorMessage);
                 // set message in status bar
-                myFrameParent->getViewNet()->setStatusBarText(errorMessage);
+                row->showInvalidValueMessage(row->getCurrentValue());
                 return false;
             }
         }
