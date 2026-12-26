@@ -1,0 +1,8 @@
+<connections>
+    <!-- slow indirect left turn whose second part (across the wide road) takes longer than the first one -->
+    <connection from="SC" to="CW" fromLane="0" toLane="0" indirect="true" speed="7"/>
+    <connection from="SC" to="CN" fromLane="1" toLane="0"/>
+    <connection from="NC" to="CS" fromLane="0" toLane="0"/>
+    <connection from="EC" to="CW" fromLane="0" toLane="0"/>
+    <connection from="EC" to="CW" fromLane="1" toLane="1"/>
+</connections>

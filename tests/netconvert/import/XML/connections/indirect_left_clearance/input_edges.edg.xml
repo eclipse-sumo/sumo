@@ -1,0 +1,14 @@
+<edges>
+    <edge id="SC" from="S" to="C" priority="2" numLanes="3">
+        <lane index="0" allow="bicycle"/>
+    </edge>
+    <edge id="CN" from="C" to="N" priority="2"/>
+    <edge id="NC" from="N" to="C" priority="2" numLanes="4"/>
+    <edge id="CS" from="C" to="S" priority="2"/>
+    <edge id="EC" from="E" to="C" priority="1" numLanes="2">
+        <lane index="0" allow="bicycle"/>
+    </edge>
+    <edge id="CW" from="C" to="W" priority="1" numLanes="2">
+        <lane index="0" allow="bicycle"/>
+    </edge>
+</edges>
