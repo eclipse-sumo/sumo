@@ -1,5 +1,8 @@
 default
 
+# load calibrator with attribute friendlyPos
+friendlypos
+
 id
 
 jamthreshold

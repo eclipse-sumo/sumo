@@ -1,0 +1,11 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+    <!-- friendly position beyond the length -->
+    <calibrator id="calibrator01" edge="Edge0" pos="500" friendlyPos="true" period="100.00" output="calibrator01.txt"/>
+    <!-- friendly position on the lane -->
+    <calibrator id="calibrator02" edge="Edge1" pos="18" friendlyPos="true" period="100.00" output="calibrator02.txt"/>
+    <!-- friendlyPos disabled -->
+    <calibrator id="calibrator03" edge="Edge2" pos="18" friendlyPos="false" period="100.00" output="calibrator03.txt"/>
+    <!-- non valid position (beyond the length) -->
+    <calibrator id="calibrator04" edge="Edge3" pos="500" period="100.00" output="calibrator04.txt"/>
+</additional>
