@@ -1960,6 +1960,15 @@ MSVehicle::processNextStop(double currentVelocity) {
                     if (splitVeh == nullptr) {
                         WRITE_WARNINGF(TL("Vehicle '%' to split from vehicle '%' is not known. time=%."), stop.pars.split, getID(), SIMTIME)
                     } else {
+                        // the check is skipped when restoring a stop from state because the train is already shortened then
+                        if (!stop.startedFromState && splitVeh->getVehicleType().getLength() > myType->getLength() + NUMERICAL_EPS) {
+                            const std::string msg = TLF("Vehicle '%' to split from vehicle '%' is longer than the vehicle being split (% > %). time=%.",
+                                                        stop.pars.split, getID(), splitVeh->getVehicleType().getLength(), myType->getLength(), SIMTIME);
+                            if (MSGlobals::gCheckRoutes) {
+                                throw ProcessError(msg);
+                            }
+                            WRITE_WARNING(msg);
+                        }
                         MSNet::getInstance()->getInsertionControl().add(splitVeh);
                         splitVeh->getRoute().getEdges()[0]->removeWaiting(splitVeh);
                         MSNet::getInstance()->getVehicleControl().unregisterOneWaiting();
