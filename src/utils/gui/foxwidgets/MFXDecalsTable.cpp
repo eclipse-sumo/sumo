@@ -766,8 +766,8 @@ MFXDecalsTable::Column::adjustColumnWidth() {
         int columnWidth = GUIDesignHeight;
         // adjust depending of label
         if ((myType == 's') || (myType == 'p') || (myType == 'c')) {
-            // calculate top label width
-            columnWidth = myTopLabel->getFont()->getTextWidth(myTopLabel->getText().text(), myTopLabel->getText().length() + EXTRAMARGIN);
+            // calculate top label width with room for additional digits
+            columnWidth = myTopLabel->getFont()->getTextWidth(myTopLabel->getText() + FXString('0', EXTRAMARGIN));
         } else if (myType == 'i') {
             // indices with three or more digits need a wider column
             for (const auto& row : myTable->myRows) {
