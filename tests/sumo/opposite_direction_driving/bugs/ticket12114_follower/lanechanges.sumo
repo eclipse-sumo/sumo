@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T14:55:32.629603+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T19:51:48.064193+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -44,6 +44,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <lanechanges>
     <change id="first" type="car" time="4.00" from="VODUGES_beg_0" to="-VODUGES_beg_0" dir="1" speed="13.89" pos="27.78" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="33.92" origLeaderSecureGap="28.56" origLeaderSpeed="0.00"/>
-    <change id="second" type="slower" time="6.00" from="VODUGES_end_0" to="-VODUGES_end_0" dir="1" speed="5.50" pos="0.80" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="6.20" origLeaderSecureGap="1.00" origLeaderSpeed="0.00"/>
-    <change id="second" type="slower" time="9.00" from="-VODUGES_end_0" to="VODUGES_end_0" dir="-1" speed="10.00" pos="111.70" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="11.90" followerSecureGap="0.00" followerSpeed="0.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="first" type="car" time="8.00" from="-VODUGES_end_0" to="VODUGES_end_0" dir="-1" speed="13.89" pos="116.29" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="7.31" followerSecureGap="0.00" followerSpeed="0.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="second" type="slower" time="9.00" from="VODUGES_end_0" to="-VODUGES_end_0" dir="1" speed="0.00" pos="4.50" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.50" origLeaderSecureGap="0.00" origLeaderSpeed="0.00"/>
+    <change id="second" type="slower" time="12.00" from="-VODUGES_end_0" to="VODUGES_end_0" dir="-1" speed="7.80" pos="120.50" reason="strategic|urgent" leaderGap="54.77" leaderSecureGap="0.00" leaderSpeed="13.89" followerGap="3.10" followerSecureGap="0.00" followerSpeed="0.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
 </lanechanges>
