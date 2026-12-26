@@ -45,6 +45,18 @@ inline const L* getSidewalk(const E* edge, SUMOVehicleClass svc = SVC_PEDESTRIAN
             return lane;
         }
     }
+    if (svc == SVC_WHEELCHAIR) {
+        // road lanes often disallow nothing but pedestrians, use them only if there is no other lane
+        for (const L* const lane : lanes) {
+            if (lane->allowsVehicleClass(svc) && isForVulnerableModes(lane->getPermissions())) {
+                return lane;
+            }
+        }
+        const L* const sidewalk = getSidewalk<E, L>(edge);
+        if (sidewalk != nullptr) {
+            return sidewalk;
+        }
+    }
     for (const L* const lane : lanes) {
         if (lane->allowsVehicleClass(svc)) {
             return lane;

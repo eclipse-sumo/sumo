@@ -1,0 +1,10 @@
+<routes>
+    <vType id="p" vClass="pedestrian"/>
+    <vType id="w" vClass="wheelchair"/>
+    <person id="p" type="p" depart="0" departPos="78">
+        <walk edges="-E0 E1" arrivalPos="20"/>
+    </person>
+    <person id="w" type="w" depart="0" departPos="78">
+        <walk edges="-E0 E1" arrivalPos="20"/>
+    </person>
+</routes>

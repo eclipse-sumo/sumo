@@ -38,6 +38,9 @@ no_sidewalks
 # multiple lanes that allow pedestrians on one edge. Prefere the exclusive lane
 multiple_pedestrian_lanes
 
+# wheelchair users take sidewalks and crossings although the road lane does not disallow them
+wheelchair
+
 # Copy of disconnected_route
 disconnected_route
 
