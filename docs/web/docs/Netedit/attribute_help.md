@@ -363,6 +363,7 @@ child element of [entryExitDetector](#entryexitdetector)
 |id|unique string|ID of calibrator|
 |edge|unique string|The id of an edge in the simulation network|
 |pos|unique float|The position on the lane the calibrator shall be laid on in meters *default:* **0.00**|
+|friendlyPos|boolean|If set, no error will be reported if element is placed behind the lane. Instead, it will be placed 0.1 meters from the lanes end or at position 0.1, if the position was negative and larger than the lanes length after multiplication with - 1 *default:* **0**|
 |name|string|Optional name for calibrator|
 |period|SUMOTime|The aggregation interval in which to calibrate the flows. Default is step-length *default:* **1.00**|
 |routeProbe|string|The id of the routeProbe element from which to determine the route distribution for generated vehicles|
@@ -376,6 +377,7 @@ child element of [entryExitDetector](#entryexitdetector)
 |id|unique string|ID of calibratorLane|
 |lane|unique string|The name of the lane the calibratorLane shall be located at|
 |pos|unique float|The position on the lane the calibratorLane shall be laid on in meters *default:* **0.00**|
+|friendlyPos|boolean|If set, no error will be reported if element is placed behind the lane. Instead, it will be placed 0.1 meters from the lanes end or at position 0.1, if the position was negative and larger than the lanes length after multiplication with - 1 *default:* **0**|
 |name|string|Optional name for calibratorLane|
 |period|SUMOTime|The aggregation interval in which to calibrate the flows. Default is step-length *default:* **1.00**|
 |routeProbe|string|The id of the routeProbe element from which to determine the route distribution for generated vehicles|

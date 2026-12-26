@@ -317,11 +317,12 @@ public:
      * @param[in] outfile te file in which write results
      * @param[in] jamThreshold A threshold value to detect and clear unexpected jamming
      * @param[in] vTypes space separated list of vehicle type ids to consider
+     * @param[in] friendlyPos enable or disable friendly position
      * @param[in] parameters generic parameters
      */
     bool buildLaneCalibrator(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id, const std::string& laneID,
                              const double pos, const std::string& name, const std::string& outfile, const SUMOTime period, const std::string& routeprobe,
-                             const double jamThreshold, const std::vector<std::string>& vTypes, const Parameterised::Map& parameters);
+                             const double jamThreshold, const std::vector<std::string>& vTypes, const bool friendlyPos, const Parameterised::Map& parameters);
 
     /**@brief builds a microscopic calibrator over an edge
      * @param[in] sumoBaseObject sumo base object used for build
@@ -333,11 +334,12 @@ public:
      * @param[in] routeProbe route probe vinculated with this calibrator
      * @param[in] jamThreshold A threshold value to detect and clear unexpected jamming
      * @param[in] vTypes space separated list of vehicle type ids to consider
+     * @param[in] friendlyPos enable or disable friendly position
      * @param[in] parameters generic parameters
      */
     bool buildEdgeCalibrator(const CommonXMLStructure::SumoBaseObject* sumoBaseObject, const std::string& id, const std::string& edgeID,
                              const double pos, const std::string& name, const std::string& outfile, const SUMOTime period, const std::string& routeprobe,
-                             const double jamThreshold, const std::vector<std::string>& vTypes, const Parameterised::Map& parameters);
+                             const double jamThreshold, const std::vector<std::string>& vTypes, const bool friendlyPos, const Parameterised::Map& parameters);
 
     /**@brief builds a calibrator flow
      * @param[in] sumoBaseObject sumo base object used for build

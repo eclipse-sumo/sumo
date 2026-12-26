@@ -1832,6 +1832,8 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
 
         fillPosOverLaneAttribute(myTagProperties[currentTag]);
 
+        fillFriendlyPosAttribute(myTagProperties[currentTag]);
+
         fillNameAttribute(myTagProperties[currentTag]);
 
         new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_PERIOD,
@@ -1872,6 +1874,8 @@ GNETagPropertiesDatabase::fillAdditionalElements() {
         fillLaneAttribute(myTagProperties[currentTag], false);
 
         fillPosOverLaneAttribute(myTagProperties[currentTag]);
+
+        fillFriendlyPosAttribute(myTagProperties[currentTag]);
 
         fillNameAttribute(myTagProperties[currentTag]);
 

@@ -545,6 +545,7 @@ AdditionalHandler::parseSumoBaseObject(CommonXMLStructure::SumoBaseObject* obj) 
                                         obj->getStringAttribute(SUMO_ATTR_ROUTEPROBE),
                                         obj->getDoubleAttribute(SUMO_ATTR_JAM_DIST_THRESHOLD),
                                         obj->getStringListAttribute(SUMO_ATTR_VTYPES),
+                                        obj->getBoolAttribute(SUMO_ATTR_FRIENDLY_POS),
                                         obj->getParameters())) {
                     obj->markAsCreated();
                 }
@@ -560,6 +561,7 @@ AdditionalHandler::parseSumoBaseObject(CommonXMLStructure::SumoBaseObject* obj) 
                                         obj->getStringAttribute(SUMO_ATTR_ROUTEPROBE),
                                         obj->getDoubleAttribute(SUMO_ATTR_JAM_DIST_THRESHOLD),
                                         obj->getStringListAttribute(SUMO_ATTR_VTYPES),
+                                        obj->getBoolAttribute(SUMO_ATTR_FRIENDLY_POS),
                                         obj->getParameters())) {
                     obj->markAsCreated();
                 }
@@ -1474,6 +1476,7 @@ AdditionalHandler::parseCalibratorAttributes(const SUMOSAXAttributes& attrs) {
     const double jamThreshold = attrs.getOpt<double>(SUMO_ATTR_JAM_DIST_THRESHOLD, id.c_str(), parsedOk, 0.5);
     const std::string output = attrs.getOpt<std::string>(SUMO_ATTR_OUTPUT, id.c_str(), parsedOk, "");
     const std::vector<std::string> vehicleTypes = attrs.getOpt<std::vector<std::string> >(SUMO_ATTR_VTYPES, id.c_str(), parsedOk, std::vector<std::string>());
+    const bool friendlyPos = attrs.getOpt<bool>(SUMO_ATTR_FRIENDLY_POS, id.c_str(), parsedOk, false);
     // continue if flag is ok
     if (parsedOk) {
         // set tag depending of edge/lane
@@ -1492,6 +1495,7 @@ AdditionalHandler::parseCalibratorAttributes(const SUMOSAXAttributes& attrs) {
         myCommonXMLStructure.getCurrentSumoBaseObject()->addDoubleAttribute(SUMO_ATTR_JAM_DIST_THRESHOLD, jamThreshold);
         myCommonXMLStructure.getCurrentSumoBaseObject()->addStringAttribute(SUMO_ATTR_OUTPUT, output);
         myCommonXMLStructure.getCurrentSumoBaseObject()->addStringListAttribute(SUMO_ATTR_VTYPES, vehicleTypes);
+        myCommonXMLStructure.getCurrentSumoBaseObject()->addBoolAttribute(SUMO_ATTR_FRIENDLY_POS, friendlyPos);
     } else {
         myCommonXMLStructure.getCurrentSumoBaseObject()->setTag(SUMO_TAG_ERROR);
     }

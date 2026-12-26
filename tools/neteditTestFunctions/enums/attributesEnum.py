@@ -1464,46 +1464,27 @@ class attrs:
     class calibrator:
         class create:
             id = 5
-            name = 6
-            period = 7
-            routeProbe = 8
-            outputButton = 9
-            output = 10
-            jamTreshold = 11
-            vTypes = 12
-            parameters = 14
-            parametersButton = 15
-            center = 17
-            additionalFileButton = 18
-            additionalFile = 19
-            helpDialog = 20
-            reset = 21
+            friendlyPos = 6
+            name = 7
+            period = 8
+            routeProbe = 9
+            outputButton = 10
+            output = 11
+            jamTreshold = 12
+            vTypes = 13
+            parameters = 15
+            parametersButton = 16
+            center = 18
+            additionalFileButton = 19
+            additionalFile = 20
+            helpDialog = 21
+            reset = 22
 
         class inspect:
             id = 2
             edge = 3
             pos = 4
-            name = 5
-            period = 6
-            routeProbe = 7
-            outputButton = 8
-            output = 9
-            jamTreshold = 10
-            vTypes = 11
-            parameters = 13
-            parametersButton = 14
-            frontButton = 16
-            calibratorDialog = 17
-            additionalFileButton = 18
-            additionalFile = 19
-            helpDialog = 20
-            reset = 21
-
-        class inspectLane:
-            id = 2
-            lane = 3
-            laneMoveUp = 4
-            pos = 5
+            friendlyPos = 5
             name = 6
             period = 7
             routeProbe = 8
@@ -1520,21 +1501,44 @@ class attrs:
             helpDialog = 21
             reset = 22
 
+        class inspectLane:
+            id = 2
+            lane = 3
+            laneMoveUp = 4
+            pos = 5
+            friendlyPos = 6
+            name = 7
+            period = 8
+            routeProbe = 9
+            outputButton = 10
+            output = 11
+            jamTreshold = 12
+            vTypes = 13
+            parameters = 15
+            parametersButton = 16
+            frontButton = 18
+            calibratorDialog = 19
+            additionalFileButton = 20
+            additionalFile = 21
+            helpDialog = 22
+            reset = 23
+
         class inspectSelection:
-            name = 2
-            period = 3
-            routeProbe = 4
-            outputButton = 5
-            output = 6
-            jamTreshold = 7
-            vTypes = 8
-            parameters = 10
-            parametersButton = 11
-            frontButton = 13
-            additionalFileButton = 14
-            additionalFile = 15
-            helpDialog = 16
-            reset = 17
+            friendlyPos = 2
+            name = 3
+            period = 4
+            routeProbe = 5
+            outputButton = 6
+            output = 7
+            jamTreshold = 8
+            vTypes = 9
+            parameters = 11
+            parametersButton = 12
+            frontButton = 14
+            additionalFileButton = 15
+            additionalFile = 16
+            helpDialog = 17
+            reset = 18
 
     # routeProbe
 
