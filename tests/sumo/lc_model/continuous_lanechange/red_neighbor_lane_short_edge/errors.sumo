@@ -1,2 +1,0 @@
-Warning: Vehicle 'ego' performs emergency braking on lane 'we_1' with decel=9.00, wished=4.50, severity=1.00, time=4.00.
-Warning: Vehicle 'ego' performs emergency stop at the end of lane 'we_1' because of a red traffic light (decel=-11.31, offset=1.39), time=4.00.
