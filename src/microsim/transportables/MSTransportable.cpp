@@ -675,6 +675,13 @@ MSTransportable::setRoutingMode(int value) {
     UNUSED_PARAMETER(value);
 }
 
+
+MSTransportableControl&
+MSTransportable::getControl() const {
+    return myAmPerson ? MSNet::getInstance()->getPersonControl() : MSNet::getInstance()->getContainerControl();
+}
+
+
 void
 MSTransportable::saveState(OutputDevice& out) {
     // this saves lots of departParameters which are only needed for transportables that did not yet depart
@@ -702,6 +709,9 @@ MSTransportable::saveState(OutputDevice& out) {
     std::ostringstream state;
     state << myParameter->parametersSet << " " << (isAccess ? toString(stepIdx - 0.5, 1) : toString(stepIdx));
     (*myStep)->saveState(state, this);
+    if (!hasDeparted()) {
+        getControl().saveFlowMember(state, this);
+    }
     out.writeAttr(SUMO_ATTR_STATE, state.str());
     const MSStage* previous = nullptr;
     for (const MSStage* const stage : *myPlan) {
@@ -733,6 +743,9 @@ MSTransportable::loadState(const std::string& state) {
         myStep = myPlan->begin() + (int)step;
     }
     (*myStep)->loadState(this, iss);
+    if (!hasDeparted()) {
+        getControl().loadFlowMember(iss, this);
+    }
     for (int i = 1; i < step; i++) {
         if ((*myPlan)[i]->getStageType() == MSStageType::DRIVING) {
             dynamic_cast<MSStageDriving*>((*myPlan)[i])->setWaitingSince((*myPlan)[i - 1]->getArrived());

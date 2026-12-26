@@ -375,7 +375,7 @@ or edges can be reopened for traffic by selecting *Reopen lane* or
 
 ## Scaling the amount of Traffic
 
-The 'Scale Traffic' input in the top menu bar allows scaling the amount of traffic up and down. This works as for the sumo option **--scale**. The frequency / probability of any loaded flows is scaled in proportion and any newly loaded vehicles will be scaled as well.
+The 'Scale Traffic' input in the top menu bar allows scaling the amount of traffic up and down. This works as for the sumo option **--scale**. The frequency / probability of any loaded flows is scaled in proportion and any newly loaded vehicles will be scaled as well. Persons and containers of a `personFlow` or `containerFlow` use the scale which is valid at their departure time (see [personFlows](Specification/Persons.md#repeated_persons_personflows)).
 
 ## Setting Vehicle Speed Factor
 
