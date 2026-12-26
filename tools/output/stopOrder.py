@@ -37,13 +37,14 @@ from sumolib.xml import parse  # noqa
 def get_options(args=None):
     parser = sumolib.options.ArgumentParser(description="Sample routes to match counts")
     parser.add_argument("-r", "--route-file", dest="routeFile",
-                        help="Input route file")
+                        help="Input route file", category="input")
     parser.add_argument("-s", "--stop-file", dest="stopFile",
-                        help="Input stop-output file")
+                        help="Input stop-output file", category="input")
     parser.add_argument("-H", "--human-readable-time", dest="hrTime", action="store_true", default=False,
-                        help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds")
+                        help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds",
+                        category="output")
     parser.add_argument("-v", "--verbose", action="store_true",
-                        default=False, help="tell me what you are doing")
+                        default=False, help="tell me what you are doing", category="processing")
 
     options = parser.parse_args(args=args)
     if options.routeFile is None or options.stopFile is None:

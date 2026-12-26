@@ -76,38 +76,38 @@ if __name__ == "__main__":
     argParser = sumolib.options.ArgumentParser(usage=usage)
     argParser.add_argument("-n", "--net-file",
                            dest="net_file",
-                           help="Network file to work with. Mandatory.")
+                           help="Network file to work with. Mandatory.", category="input")
     argParser.add_argument("-l", "--detector-length",
                            dest="requested_detector_length",
                            help="Length of the detector in meters "
                            "(-1 for maximal length).",
                            type=int,
-                           default=250)
+                           default=250, category="processing")
     argParser.add_argument("-d", "--distance-to-TLS",
                            dest="requested_distance_to_tls",
                            help="Distance of the detector to the traffic "
                            "light in meters. Defaults to 0.1m.",
                            type=float,
-                           default=.1)
+                           default=.1, category="processing")
     argParser.add_argument("-f", "--frequency",
                            dest="frequency",
                            help="Detector's frequency. Defaults to 60.",
                            type=int,
-                           default=60)
+                           default=60, category="time")
     argParser.add_argument("-o", "--output",
                            dest="output",
                            help="The name of the file to write the detector "
                            "definitions into. Defaults to e2.add.xml.",
-                           default="e2.add.xml")
+                           default="e2.add.xml", category="output")
     argParser.add_argument("-r", "--results-file",
                            dest="results",
                            help="The name of the file the detectors write "
                            "their output into. Defaults to e2output.xml.",
-                           default="e2output.xml")
+                           default="e2output.xml", category="output")
     argParser.add_argument("--tl-coupled", action="store_true",
                            dest="tlCoupled",
                            default=False,
-                           help="Couple output frequency to traffic light phase")
+                           help="Couple output frequency to traffic light phase", category="processing")
 
     options = argParser.parse_args()
     if not options.net_file:

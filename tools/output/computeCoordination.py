@@ -38,21 +38,21 @@ from sumolib.miscutils import parseTime  # noqa
 def getOptions(args=None):
     argParser = sumolib.options.ArgumentParser()
     argParser.add_argument("-f", "--fcd-file", dest="fcdfile",
-                           help="Input fcd file (mandatory)")
+                           help="Input fcd file (mandatory)", category="input")
     argParser.add_argument("-m", "--min-speed", dest="minspeed", type=float, default=5,
-                           help="Minimum speed to consider vehicle undelayed")
+                           help="Minimum speed to consider vehicle undelayed", category="processing")
     argParser.add_argument("--filter-route", dest="filterRoute",
                            help="only consider vehicles that passed the given list of edges in order " +
-                                "(regardless of gaps)")
+                                "(regardless of gaps)", category="processing")
     argParser.add_argument("--entry",
                            help="detect delay after vehicles have passend one of the entry edges " +
-                                "(defaults to the first edge of the route)")
+                                "(defaults to the first edge of the route)", category="processing")
     argParser.add_argument("--exit",
                            help="detect delay until vehicles have passend one of the exit edges " +
-                                "(defaults to the last edge of the route)")
+                                "(defaults to the last edge of the route)", category="processing")
     argParser.add_argument("--full-output", dest="fullOutput",
                            help="For each vehicle that applies, write the time when it entered the corridor " +
-                                "and the time when it was first delayed (-1 for undelayed)")
+                                "and the time when it was first delayed (-1 for undelayed)", category="output")
     options = argParser.parse_args()
 
     if options.fcdfile is None:

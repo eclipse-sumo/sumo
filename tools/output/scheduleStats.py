@@ -63,27 +63,28 @@ GROUPSTATS = {
 def get_options(args=None):
     parser = sumolib.options.ArgumentParser(description="Compare route-file stop timing with stop-output")
     parser.add_argument("-r", "--route-file", dest="routeFile",
-                        help="Input route file")
+                        help="Input route file", category="input")
     parser.add_argument("-s", "--stop-file", dest="stopFile",
-                        help="Input stop-output file")
+                        help="Input stop-output file", category="input")
     parser.add_argument("-o", "--xml-output", dest="output",
-                        help="xml output file")
+                        help="xml output file", category="output")
     parser.add_argument("-t", "--statistic-type", default="d", dest="sType",
-                        help="Code for statistic type from %s" % STATS.keys())
+                        help="Code for statistic type from %s" % STATS.keys(), category="processing")
     parser.add_argument("-g", "--group-by", dest="groupBy",
-                        help="Code for grouping results")
+                        help="Code for grouping results", category="processing")
     parser.add_argument("-i", "--histogram", dest="histogram", type=float,
-                        help="histogram bin size")
+                        help="histogram bin size", category="processing")
     parser.add_argument("-I", "--group-histogram", dest="gHistogram", type=float,
-                        help="group histogram bin size")
+                        help="group histogram bin size", category="processing")
     parser.add_argument("-T", "--group-statistic-type", dest="gType", default="mean",
-                        help="attribute for group statistic from %s" % GROUPSTATS.keys())
+                        help="attribute for group statistic from %s" % GROUPSTATS.keys(), category="processing")
     parser.add_argument("-p", "--precision", default=1, type=int,
-                        help="output precision")
+                        help="output precision", category="output")
     parser.add_argument("-H", "--human-readable-time", dest="hrTime", action="store_true", default=False,
-                        help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds")
+                        help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds",
+                        category="output")
     parser.add_argument("-v", "--verbose", action="store_true",
-                        default=False, help="tell me what you are doing")
+                        default=False, help="tell me what you are doing", category="processing")
 
     options = parser.parse_args(args=args)
     if options.routeFile is None or options.stopFile is None:

@@ -27,8 +27,8 @@ from sumolib.options import ArgumentParser  # noqa
 
 def parse_args():
     optParser = ArgumentParser()
-    optParser.add_argument("net", help="net file")
-    optParser.add_argument("routes", help="route file")
+    optParser.add_argument("net", help="net file", category="input")
+    optParser.add_argument("routes", help="route file", category="input")
     return optParser.parse_args()
 
 
