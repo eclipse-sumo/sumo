@@ -1782,7 +1782,7 @@ MSLCM_SL2015::_wantsChangeSublane(
                           << "\n";
             }
 #endif
-            if (wantsKeepRight(myKeepRightProbability)
+            if (!isSlide && wantsKeepRight(myKeepRightProbability)
                     /*&& latLaneDist <= -NUMERICAL_EPS * myVehicle.getActionStepLengthSecs()*/) {
                 ret |= LCA_KEEPRIGHT;
                 assert(myVehicle.getLane()->getIndex() > neighLane.getIndex() || isOpposite());
