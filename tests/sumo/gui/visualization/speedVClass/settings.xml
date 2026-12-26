@@ -1,0 +1,10 @@
+<viewsettings>
+    <viewport zoom="1500" x="500" y="500"/>
+    <scheme name="standard">
+        <edges laneEdgeMode="40" speedVClass="truck"/>
+        <legend showColorLegend="1"/>
+    </scheme>
+    <decals>
+        <snapshot file="out.png" time="5"/>
+    </decals>
+</viewsettings>
