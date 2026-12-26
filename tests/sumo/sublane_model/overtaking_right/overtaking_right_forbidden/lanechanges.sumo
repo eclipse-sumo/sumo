@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T23:39:15.550465+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T01:03:27.456365+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -41,4 +41,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <lanechanges>
+    <change id="overtaking" type="fast" time="9.00" from="beg_0" to="beg_1" dir="1" speed="30.44" pos="1161.84" reason="speedGain" leaderGap="58.16" leaderSecureGap="61.10" leaderSpeed="25.00" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
+    <change id="overtaking" type="fast" time="12.00" from="beg_1" to="beg_2" dir="1" speed="28.43" pos="1248.93" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="46.07" origLeaderSecureGap="46.99" origLeaderSpeed="25.00" latGap="None"/>
+    <change id="overtaking" type="fast" time="32.00" from="beg_2" to="beg_1" dir="-1" speed="36.00" pos="1952.29" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="147.29" followerSecureGap="0.00" followerSpeed="25.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
+    <change id="overtaking" type="fast" time="50.00" from="beg_1" to="beg_0" dir="-1" speed="36.00" pos="2600.29" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None" latGap="None"/>
 </lanechanges>
