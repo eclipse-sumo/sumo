@@ -19,6 +19,9 @@ split_edge
 # add and remove pedestrian crossings
 crossing
 
+# add, change and reset custom speeds of crossings and walkingareas
+crossing_speed
+
 # add and remove roundabout
 roundabout
 

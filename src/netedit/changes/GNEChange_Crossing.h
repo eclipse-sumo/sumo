@@ -41,11 +41,14 @@ public:
      * @param[in] edges vector of edges of crossing
      * @param[in] width value with the width of crossing
      * @param[in] priority boolean with the priority of crossing
+     * @param[in] customShape custom shape of crossing
+     * @param[in] customSpeed custom speed of crossing
      * @param[in] check if in the moment of change connection was selected
      * @param[in] forward Whether to create/delete (true/false)
      */
     GNEChange_Crossing(GNEJunction* junctionParent, const std::vector<NBEdge*>& edges, double width,
-                       bool priority, int customTLIndex, int customTLIndex2, const PositionVector& customShape, bool selected, bool forward);
+                       bool priority, int customTLIndex, int customTLIndex2, const PositionVector& customShape,
+                       double customSpeed, bool selected, bool forward);
 
     /**@brief Constructor for creating/deleting an crossing based on an existing object
      */
@@ -90,4 +93,7 @@ private:
 
     /// @brief priority of GNECrossing
     PositionVector myCustomShape;
+
+    /// @brief custom speed of GNECrossing
+    double myCustomSpeed;
 };

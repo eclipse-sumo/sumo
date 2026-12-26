@@ -43,6 +43,18 @@ sumonet_customTLIndex
 # 4 arm junction with crossings on all sides and custom primary and secondary tl indices
 sumonet_customTLIndex2
 
+# custom speed for crossings and walkingareas, see #15940
+custom_speed
+
+# custom speed for the walkingarea between split crossings, the edges are also connected by another walkingarea, see #15940
+custom_speed_split
+
+# reimport .net.xml and keep custom speeds of crossings and walkingareas, see #15940
+sumonet_custom_speed
+
+# reimport .net.xml and join the edge which identifies a walkingarea with custom speed, see #15940
+sumonet_custom_speed_removed_node
+
 # reimport .net.xml and keep the crossings with its custom shape
 sumonet_customshape
 
