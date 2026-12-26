@@ -49,3 +49,9 @@ osm_traffic_sign_lefthand
 
 # OSM traffic sign tag to OpenDrive export
 osm_traffic_sign_LHLL
+
+# geometry-like nodes without junction space
+geometry_like
+
+# as above, but the opposite edge has no incoming connection
+geometry_like_unconnected

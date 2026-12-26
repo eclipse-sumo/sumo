@@ -1,0 +1,11 @@
+<nodes>
+    <node id="a" x="0" y="0"/>
+    <node id="b" x="100" y="0"/>
+    <node id="c" x="200" y="0"/>
+    <!-- left turn: the connecting road has a length at the outer lane border and is kept -->
+    <node id="d" x="0" y="100"/>
+    <node id="e" x="100" y="100"/>
+    <node id="f" x="200" y="130"/>
+    <!-- slight right turn: the connecting road has no length -->
+    <node id="g" x="300" y="159.5"/>
+</nodes>

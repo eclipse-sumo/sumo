@@ -1,0 +1,13 @@
+<edges>
+    <edge id="ab" from="a" to="b" numLanes="2">
+        <lane index="0" allow="pedestrian"/>
+    </edge>
+    <edge id="bc" from="b" to="c" numLanes="2">
+        <lane index="0" allow="pedestrian"/>
+    </edge>
+    <edge id="cb" from="c" to="b"/>
+    <edge id="ba" from="b" to="a"/>
+    <edge id="de" from="d" to="e" numLanes="2"/>
+    <edge id="ef" from="e" to="f" numLanes="2"/>
+    <edge id="fg" from="f" to="g" numLanes="2"/>
+</edges>

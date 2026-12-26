@@ -1,0 +1,7 @@
+<edges>
+    <edge id="ab" from="a" to="b"/>
+    <edge id="bc" from="b" to="c"/>
+    <!-- no connection from db to be -->
+    <edge id="db" from="d" to="b" allow="bus"/>
+    <edge id="be" from="b" to="e" allow="bicycle"/>
+</edges>
