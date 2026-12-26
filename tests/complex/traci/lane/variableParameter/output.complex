@@ -1,0 +1,27 @@
+begin 0
+ Retrying in 1 seconds
+0.0 ['', '', '']
+1.0 ['', '', '']
+2.0 ['', '', '']
+3.0 ['first', 'first', '']
+4.0 ['first', 'first', '']
+5.0 ['second value', 'second value', '']
+6.0 ['second value', 'second value', '']
+7.0 ['3.5', '3.5', '']
+loaded state0.xml
+0.0 ['', '', '']
+1.0 ['', '', '']
+2.0 ['', '', '']
+3.0 ['first', 'first', '']
+4.0 ['first', 'first', '']
+loaded state3.xml
+3.0 ['first', 'first', '']
+4.0 ['first', 'first', '']
+5.0 ['second value', 'second value', '']
+6.0 ['second value', 'second value', '']
+7.0 ['3.5', '3.5', '']
+begin 5
+ Retrying in 1 seconds
+5.0 ['second value', 'second value', '']
+6.0 ['second value', 'second value', '']
+7.0 ['3.5', '3.5', '']

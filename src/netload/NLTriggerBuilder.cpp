@@ -38,6 +38,7 @@
 #include <microsim/output/MSDetectorControl.h>
 #include <microsim/output/MSRouteProbe.h>
 #include <microsim/trigger/MSLaneSpeedTrigger.h>
+#include <microsim/trigger/MSLaneParameterTrigger.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
 #include <microsim/trigger/MSCalibrator.h>
 #include <microsim/trigger/MSChargingStation.h>
@@ -140,6 +141,33 @@ NLTriggerBuilder::parseAndBuildLaneSpeedTrigger(MSNet& net, const SUMOSAXAttribu
     } catch (ProcessError& e) {
         throw InvalidArgument(e.what());
     }
+}
+
+
+void
+NLTriggerBuilder::parseAndBuildLaneParameterTrigger(const SUMOSAXAttributes& attrs) {
+    bool ok = true;
+    const std::string id = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
+    if (!ok) {
+        return;
+    }
+    const std::string key = attrs.get<std::string>(SUMO_ATTR_KEY, id.c_str(), ok);
+    std::vector<MSLane*> lanes;
+    for (const std::string& laneID : attrs.get<std::vector<std::string> >(SUMO_ATTR_LANES, id.c_str(), ok)) {
+        MSLane* lane = MSLane::dictionary(laneID);
+        if (lane == nullptr) {
+            throw InvalidArgument("The lane '" + laneID + "' to use within variableParameter '" + id + "' is not known.");
+        }
+        lanes.push_back(lane);
+    }
+    if (!ok) {
+        return;
+    }
+    if (lanes.empty()) {
+        throw InvalidArgument("No lane defined for variableParameter '" + id + "'.");
+    }
+    MSLaneParameterTrigger* trigger = new MSLaneParameterTrigger(id, lanes, key);
+    trigger->registerParent(SUMO_TAG_VARIABLE_PARAMETER, myHandler);
 }
 
 

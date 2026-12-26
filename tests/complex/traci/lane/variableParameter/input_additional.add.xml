@@ -1,0 +1,7 @@
+<additional>
+    <variableParameter id="vp" lanes="A1A2_0 A0A1_0" key="myKey">
+        <step time="2" value="first"/>
+        <step time="4" value="second value"/>
+        <step time="6" value="3.5"/>
+    </variableParameter>
+</additional>

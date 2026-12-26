@@ -26,6 +26,7 @@
             <xsd:element name="WAUT" type="WAUTType" minOccurs="0"/>
             <xsd:element name="wautJunction" type="wautJunctionType" minOccurs="0"/>
             <xsd:element name="variableSpeedSign" type="variableSpeedSignType" minOccurs="0"/>
+            <xsd:element name="variableParameter" type="variableParameterType" minOccurs="0"/>
             <xsd:element name="routeProbe" type="routeProbeType" minOccurs="0"/>
             <xsd:element name="rerouter" type="rerouterType" minOccurs="0"/>
             <xsd:element name="instantInductionLoop" type="instantInductionLoopType" minOccurs="0"/>
@@ -335,6 +336,20 @@
         <xsd:attribute name="pos" type="xsd:string" use="optional"/>
         <xsd:attribute name="vTypes" type="xsd:string" use="optional"/>
         <xsd:attribute name="name" type="xsd:string" use="optional"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="variableParameterType">
+        <xsd:sequence>
+            <xsd:element name="step" minOccurs="1" maxOccurs="unbounded">
+                <xsd:complexType>
+                    <xsd:attribute name="time" type="timeType" use="required"/>
+                    <xsd:attribute name="value" type="xsd:string" use="required"/>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="idType" use="required"/>
+        <xsd:attribute name="lanes" type="xsd:string" use="required"/>
+        <xsd:attribute name="key" type="xsd:string" use="required"/>
     </xsd:complexType>
 
     <xsd:complexType name="routeProbeType">

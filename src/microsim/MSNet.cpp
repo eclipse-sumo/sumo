@@ -101,6 +101,7 @@
 #include <microsim/traffic_lights/MSDriveWay.h>
 #include <microsim/trigger/MSCalibrator.h>
 #include <microsim/trigger/MSChargingStation.h>
+#include <microsim/trigger/MSLaneParameterTrigger.h>
 #include <microsim/trigger/MSLaneSpeedTrigger.h>
 #include <microsim/trigger/MSOverheadWire.h>
 #include <microsim/trigger/MSTriggeredRerouter.h>
@@ -1068,6 +1069,7 @@ MSNet::clearAll() {
     delete MSVehicleTransfer::getInstance();
     MSDevice::cleanupAll();
     MSCalibrator::cleanup();
+    MSLaneParameterTrigger::cleanup();
     while (!MSLaneSpeedTrigger::getInstances().empty()) {
         delete MSLaneSpeedTrigger::getInstances().begin()->second;
     }
@@ -1142,6 +1144,7 @@ MSNet::clearState(const SUMOTime step, bool quickReload) {
     myBeginOfTimestepEvents->clearState(myStep, step);
     myEndOfTimestepEvents->clearState(myStep, step);
     myInsertionEvents->clearState(myStep, step);
+    MSLaneParameterTrigger::clearState(step);
     MSRoutingEngine::clearState();
     MSRailSignalControl::clearState();
     MSDriveWay::clearState();

@@ -36,3 +36,6 @@ vclass
 
 # writing defaults for an unused edge should print the vss speed
 empty_edge
+
+# a variableParameter element with an unknown lane
+variable_parameter_unknown_lane
