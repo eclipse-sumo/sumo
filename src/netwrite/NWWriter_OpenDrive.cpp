@@ -1374,8 +1374,17 @@ NWWriter_OpenDrive::writeRoadObjectPoly(OutputDevice& device, const NBEdge* e, c
     if (p->hasParameter("name")) {
         device.writeAttr("name", StringUtils::escapeXML(p->getParameter("name", ""), true));
     }
+    if (shapeType == "crosswalk") {
+        shape.closePolygon();
+        if (!lefthand) {
+            sideOffset = 0;
+        }
+        // corners are relative to the position of the object. This differs from the center
+        // because crossings lie beyond the end of the road and because t was reset
+        center = roadShape.positionAtOffset2D(edgeOffset, -sideOffset);
+    }
     device.writeAttr("s", edgeOffset);
-    device.writeAttr("t", shapeType == "crosswalk" && !lefthand ? 0 : sideOffset);
+    device.writeAttr("t", sideOffset);
     double hdg = -edgeAngle;
     if (p->hasParameter("hdg")) {
         try {
@@ -1405,7 +1414,7 @@ NWWriter_OpenDrive::writeRoadObjectPoly(OutputDevice& device, const NBEdge* e, c
     device.writeAttr("id", 0);
     device.writeAttr("fillType", "concrete");
     device.writeAttr("outer", "true");
-    device.writeAttr("closed", p->getShape().isClosed() ? "true" : "false");
+    device.writeAttr("closed", shape.isClosed() ? "true" : "false");
     device.writeAttr("laneType", "border");
 
     shape.sub(center);
