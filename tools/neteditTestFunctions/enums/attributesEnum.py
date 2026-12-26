@@ -231,12 +231,12 @@ class attrs:
             keepClear = 8
             rightOfWay = 9
             fringe = 11
-            name = 13
-            parameters = 15
-            parametersButton = 16
-            frontButton = 18
-            helpDialog = 19
-            reset = 20
+            name = 17
+            parameters = 19
+            parametersButton = 20
+            frontButton = 22
+            helpDialog = 23
+            reset = 24
 
         class inspectTLS:
             id = 2
@@ -247,15 +247,15 @@ class attrs:
             keepClear = 8
             rightOfWay = 9
             fringe = 11
-            name = 13
-            tlType = 14
-            tlLayout = 16
-            tl = 18
-            parameters = 20
-            parametersButton = 21
-            frontButton = 23
-            helpDialog = 24
-            reset = 25
+            name = 17
+            tlType = 18
+            tlLayout = 20
+            tl = 22
+            parameters = 24
+            parametersButton = 25
+            frontButton = 27
+            helpDialog = 28
+            reset = 29
 
         class inspectSelection:
             type = 2
@@ -263,12 +263,12 @@ class attrs:
             keepClear = 4
             rightOfWay = 5
             fringe = 6
-            name = 7
-            parameters = 9
-            parametersButton = 10
-            frontButton = 12
-            helpDialog = 13
-            reset = 14
+            name = 11
+            parameters = 13
+            parametersButton = 14
+            frontButton = 16
+            helpDialog = 17
+            reset = 18
 
         class inspectSelectionTLS:
             type = 2
@@ -276,15 +276,15 @@ class attrs:
             keepClear = 4
             rightOfWay = 5
             fringe = 6
-            name = 7
-            tlType = 8
-            tlLayout = 9
-            tl = 11
-            parameters = 14
-            parametersButton = 15
-            frontButton = 17
-            helpDialog = 18
-            reset = 19
+            name = 11
+            tlType = 12
+            tlLayout = 13
+            tl = 15
+            parameters = 18
+            parametersButton = 19
+            frontButton = 21
+            helpDialog = 22
+            reset = 23
 
     # edge
 

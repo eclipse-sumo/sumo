@@ -164,6 +164,7 @@ DEFAULT_VALUES['radius'] = "-1"
 DEFAULT_VALUES['allow'] = "all"
 DEFAULT_VALUES['rightOfWay'] = "default"
 DEFAULT_VALUES['fringe'] = "default"
+DEFAULT_VALUES['shapeStyle'] = "default"
 
 IGNORE_TAGS = set([TAG_LOCATION])
 
