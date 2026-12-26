@@ -102,6 +102,9 @@ public:
 
         /// @}
 
+        /// @brief leave join mode without changing the network
+        void abortJoinTLS();
+
     protected:
         /// @brief FOX needs this
         FOX_CONSTRUCTOR(TLSJunction)
@@ -194,6 +197,9 @@ public:
 
         /// @brief get current program ID
         const std::string getCurrentTLSProgramID() const;
+
+        /// @brief switch to the given program if it exists
+        void selectProgram(const std::string& programID);
 
         /// @brief discard changes
         void discardChanges(const bool editJunctionAgain);
@@ -621,6 +627,9 @@ public:
 
     /// @brief update modules
     void updateModules();
+
+    /// @brief refresh the frame after undo/redo, keeping the current junction and program
+    void updateFrameAfterUndoRedo() override;
 
     /**@brief edits the traffic light for the given clicked junction
      * @param[in] clickedPosition clicked position

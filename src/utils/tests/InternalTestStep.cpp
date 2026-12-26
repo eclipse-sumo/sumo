@@ -154,6 +154,8 @@ InternalTestStep::InternalTestStep(InternalTest* testSystem, const std::string& 
         leftClickOffset("left");
     } else if (function == "typeKey") {
         typeKey();
+    } else if (function == "typeTwoKeys") {
+        typeTwoKeys();
     } else if (function == "moveElementHorizontal") {
         moveElementHorizontal();
     } else if (function == "moveElementVertical") {
@@ -698,6 +700,16 @@ InternalTestStep::typeKey() const {
         writeError("typeKey", 0, "<key>");
     } else {
         buildPressKeyEvent(Category::APP, getStringArgument(myArguments[0]), true);
+    }
+}
+
+
+void
+InternalTestStep::typeTwoKeys() const {
+    if (myArguments.size() != 2) {
+        writeError("typeTwoKeys", 0, "<key, key>");
+    } else {
+        buildTwoPressKeyEvent(Category::APP, getStringArgument(myArguments[0]), getStringArgument(myArguments[1]), true);
     }
 }
 
@@ -2673,7 +2685,7 @@ InternalTestStep::buildTwoPressKeyEvent(Category category, const std::string& ke
     if (keyA == "shift") {
         pressEvent->state = SHIFTMASK;
         releaseEvent->state = SHIFTMASK;
-    } else if (keyA == "control") {
+    } else if (keyA == "control" || keyA == "ctrl") {
         pressEvent->state = CONTROLMASK;
         releaseEvent->state = CONTROLMASK;
     } else if (keyA == "alt") {
