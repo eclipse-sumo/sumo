@@ -1,0 +1,23 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0" maxSpeed="14"/>
+    <!-- leaves the road at junction C -->
+    <route id="turn_at_junction" edges="WC CS"/>
+    <!-- turns right from the minor road onto the lane which the overtaking vehicle uses -->
+    <route id="minor" edges="NC CW"/>
+
+    <vehicle id="stopped0" type="car" route="turn_at_junction" depart="0" departPos="110">
+        <stop lane="WC_0" endPos="114" duration="100"/>
+    </vehicle>
+    <vehicle id="stopped1" type="car" route="turn_at_junction" depart="0" departPos="180">
+        <stop lane="WC_0" endPos="184" duration="100"/>
+    </vehicle>
+    <vehicle id="stopped2" type="car" route="turn_at_junction" depart="0" departPos="240">
+        <stop lane="WC_0" endPos="244" duration="100"/>
+    </vehicle>
+    <vehicle id="stopped3" type="car" route="turn_at_junction" depart="0" departPos="270">
+        <stop lane="WC_0" endPos="274" duration="100"/>
+    </vehicle>
+    <vehicle id="overtaking" type="car" route="turn_at_junction" depart="1" departPos="0" departSpeed="max"/>
+    <!-- enters the network when the other vehicle is already on the opposite side. The opposite lane has a higher speed limit than the own lane -->
+    <vehicle id="turning" type="car" route="minor" depart="8" departPos="10" departSpeed="max"/>
+</routes>

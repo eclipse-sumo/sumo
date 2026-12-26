@@ -37,7 +37,8 @@ Vehicles may overtake through the opposite direction lane to improve
 their travel speed. The decision to perform such a maneuver is subject
 to additional checks in regard to
 
-- oncoming vehicles
+- oncoming vehicles, including vehicles that turn onto the opposite lane
+  from a minor road or by a turnaround
 - the assumed duration for overtaking the leading vehicle(s)
 - the presence of free space at the end of the column being overtaken
   (maximum look-ahead is currently fixed at 150m and overtaking may

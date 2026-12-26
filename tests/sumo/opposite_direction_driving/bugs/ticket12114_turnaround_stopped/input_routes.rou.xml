@@ -1,0 +1,15 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <vType id="slow" sigma="0" speedDev="0" maxSpeed="3"/>
+    <!-- turns around at the next junction after a long stop and must not prevent overtaking while it is stopped -->
+    <vehicle id="stopped" type="car" depart="0" departPos="55">
+        <route edges="B1B2 B2B1"/>
+        <stop lane="B1B2_0" endPos="60" duration="100"/>
+    </vehicle>
+    <vehicle id="queued" type="slow" depart="0" departPos="46">
+        <route edges="B1B2 B2B3"/>
+    </vehicle>
+    <vehicle id="ego" type="car" depart="6" departPos="37">
+        <route edges="B1B2 B2B3"/>
+    </vehicle>
+</routes>
