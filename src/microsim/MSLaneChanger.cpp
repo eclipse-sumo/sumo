@@ -308,11 +308,11 @@ MSLaneChanger::findCandidate() {
 
 
 bool
-MSLaneChanger::mayChange(int direction) const {
+MSLaneChanger::mayChange(int direction, bool ignoreMinorGreen) const {
     if (direction == 0) {
         return true;
     }
-    if (!myAllowsChanging) {
+    if (!myAllowsChanging || (!ignoreMinorGreen && isBlockedByMinorGreen())) {
         return false;
     }
     SUMOVehicleClass svc = veh(myCandi)->getVClass();
@@ -323,6 +323,17 @@ MSLaneChanger::mayChange(int direction) const {
     } else {
         return false;
     }
+}
+
+
+bool
+MSLaneChanger::isBlockedByMinorGreen() const {
+    // the state is checked at runtime because it changes with the signal phases.
+    // Vehicles on the opposite side did not use the link that leads to this lane
+    return (myChanger.size() > 1
+            && myCandi->lane->isInternal()
+            && !veh(myCandi)->getLaneChangeModel().isOpposite()
+            && myCandi->lane->getIncomingLanes().front().viaLink->getCorrespondingEntryLink()->getState() == LINKSTATE_TL_GREEN_MINOR);
 }
 
 
@@ -376,7 +387,9 @@ MSLaneChanger::change() {
 
     // Check for changes to the opposite lane if vehicle is active
     std::pair<MSVehicle* const, double> leader = getRealLeader(myCandi);
-    if (myChanger.size() == 1 || vehicle->getLaneChangeModel().isOpposite() || (!mayChange(-1) && !mayChange(1))) {
+    if (myChanger.size() == 1 || vehicle->getLaneChangeModel().isOpposite()
+            // a ban due to minor green does not permit using the opposite side instead
+            || (!mayChange(-1, true) && !mayChange(1, true))) {
         if (changeOpposite(vehicle, leader, myCandi->lastStopped)) {
             return true;
         }
@@ -482,7 +495,7 @@ MSLaneChanger::applyTraCICommands(MSVehicle* vehicle) {
     const int state = vehicle->getLaneChangeModel().getOwnState();
     const int dir = (state & LCA_RIGHT) != 0 ? -1 : ((state & LCA_LEFT) != 0 ? 1 : 0);
     const bool execute = dir != 0 && ((state & LCA_BLOCKED) == 0);
-    if (execute) {
+    if (execute && !isBlockedByMinorGreen()) {
         ChangerIt to = myCandi + dir;
         bool continuous = vehicle->getLaneChangeModel().startLaneChangeManeuver(myCandi->lane, to->lane, dir);
         if (continuous) {
