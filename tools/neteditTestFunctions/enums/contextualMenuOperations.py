@@ -159,6 +159,24 @@ class contextualMenu:
 
     class edges:
 
+        # add lane to selected
+        class addLaneToSelected:
+            mainMenuPosition = 7
+            subMenuAPosition = 0
+            subMenuBPosition = 0
+
+        # add or remove edge from selected
+        class toggleEdgeSelected:
+            mainMenuPosition = 8
+            subMenuAPosition = 0
+            subMenuBPosition = 0
+
+        # invert selection (only if either lane or edge is selected)
+        class invertSelection:
+            mainMenuPosition = 9
+            subMenuAPosition = 0
+            subMenuBPosition = 0
+
         class edgeOperations:
 
             # split edge
