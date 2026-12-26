@@ -367,6 +367,7 @@ void
 RONet::writeIntermodal(const OptionsCont& options, ROIntermodalRouter& router) const {
     if (options.exists("intermodal-network-output") && options.isSet("intermodal-network-output")) {
         OptionsCont::createDeviceByOption("intermodal-network-output", "intermodal");
+        createIntermodalNet(router);
         router.writeNetwork(OutputDevice::getDevice(options.getString("intermodal-network-output")));
     }
     if (options.exists("intermodal-weight-output") && options.isSet("intermodal-weight-output")) {
@@ -376,6 +377,7 @@ RONet::writeIntermodal(const OptionsCont& options, ROIntermodalRouter& router) c
         dev.writeAttr(SUMO_ATTR_ID, "intermodalweights");
         dev.writeAttr(SUMO_ATTR_BEGIN, 0);
         dev.writeAttr(SUMO_ATTR_END, SUMOTime_MAX);
+        createIntermodalNet(router);
         router.writeWeights(dev);
         dev.closeTag();
     }
@@ -794,11 +796,20 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
                     // add task
                     if (maxNumThreads > 0) {
                         const int numThreads = (int)myThreadPool.size();
-                        if (numThreads == 0) {
-                            // This is the very first routing. Since at least the CHRouter needs initialization
-                            // before it gets cloned, we do not do this in parallel
+                        // routing a vehicle applies due lane closures (RORouteDef::repairCurrentRoute)
+                        const ROVehicle* const veh = dynamic_cast<const ROVehicle*>(routable);
+                        const bool closuresDue = veh != nullptr && myLaneProhibitionTimes.size() > 0
+                                                 && myLaneProhibitionTimes.begin()->first <= STEPS2TIME(veh->getDepartureTime());
+                        if (numThreads == 0 || closuresDue) {
+                            // The very first routing is not done in parallel since at least the CHRouter needs
+                            // initialization before it gets cloned. Lane closures modify permissions and successors
+                            // so no other thread may route meanwhile
+                            myThreadPool.waitAll();
                             routable->computeRoute(provider, removeLoops, myErrorHandler);
-                            new WorkerThread(myThreadPool, provider);
+                            if (numThreads == 0) {
+                                createIntermodalNet(provider.getIntermodalRouter());
+                                new WorkerThread(myThreadPool, provider);
+                            }
                         } else {
                             // add thread if necessary
                             if (numThreads < maxNumThreads && myThreadPool.isFull()) {
@@ -1022,6 +1033,40 @@ RONet::addLaneProhibition(const ROLane* lane, const RouterProhibition& prohibiti
 
 
 void
+RONet::createIntermodalNet(ROIntermodalRouter& router) const {
+    if (router.getNetwork() != nullptr) {
+        return;
+    }
+    // the network is built only once and must include sidewalks that are closed temporarily
+    std::map<const ROLane*, SVCPermissions> closed;
+    for (const auto& item : myLaneProhibitionTimes) {
+        for (const ROLane* const lane : item.second) {
+            const RouterProhibition& rp = myLaneProhibitions.at(lane);
+            if (item.first != rp.begin) {
+                // the closure is active and rp stores the original permissions
+                closed[lane] = lane->getPermissions();
+                setLanePermissions(lane, rp.permissions);
+            }
+        }
+    }
+    router.createNet();
+    for (const auto& item : closed) {
+        setLanePermissions(item.first, item.second);
+    }
+}
+
+
+void
+RONet::setLanePermissions(const ROLane* lane, SVCPermissions permissions) {
+    const_cast<ROLane*>(lane)->setPermissions(permissions);
+    lane->getEdge().resetSuccessors();
+    for (ROEdge* pred : lane->getEdge().getPredecessors()) {
+        pred->resetSuccessors();
+    }
+}
+
+
+void
 RONet::updateLaneProhibitions(SUMOTime begin) {
     const double beginS = STEPS2TIME(begin);
     while (myLaneProhibitionTimes.size() > 0 && myLaneProhibitionTimes.begin()->first <= beginS) {
@@ -1030,11 +1075,7 @@ RONet::updateLaneProhibitions(SUMOTime begin) {
             const SVCPermissions orig = lane->getPermissions();
             assert(myLaneProhibitions.count(lane) != 0);
             RouterProhibition& rp = myLaneProhibitions[lane];
-            const_cast<ROLane*>(lane)->setPermissions(rp.permissions);
-            lane->getEdge().resetSuccessors();
-            for (ROEdge* pred : lane->getEdge().getPredecessors()) {
-                pred->resetSuccessors();
-            }
+            setLanePermissions(lane, rp.permissions);
             if (t == rp.begin) {
                 // schedule restoration of original permissions. This works
                 // without a stack because there is at most one prohibition per lane

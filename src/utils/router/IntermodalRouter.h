@@ -304,6 +304,8 @@ private:
         return edge->getTravelTime(trip, time) + trip->externalFactor * trip->calc->getEffort(edge->getNumericalID());
     }
 
+public:
+    /// @brief build the network and the internal router unless they exist
     inline void createNet() {
         if (myIntermodalNet == nullptr) {
             myIntermodalNet = new Network(E::getAllEdges(), false, myCarWalkTransfer);
@@ -341,7 +343,7 @@ private:
         }
     }
 
-
+private:
     bool loopedLineTransfer(const _IntermodalEdge* prev, const _IntermodalEdge* cur, double prevTime, double time) {
         assert(prev != nullptr);
         if (prev->getPTPattern() != cur->getPTPattern()) {

@@ -351,6 +351,7 @@ ROPerson::computeIntermodal(SUMOTime time, const RORouterProvider& provider,
                             std::vector<TripItem*>& resultItems, MsgHandler* const errorHandler) {
     const double speed = getMaxSpeed() * trip->getWalkFactor();
     std::vector<ROIntermodalRouter::TripItem> result;
+    RONet::getInstance()->createIntermodalNet(provider.getIntermodalRouter());
     provider.getIntermodalRouter().compute(trip->getOrigin(), trip->getDestination(),
                                            trip->getDepartPos(), trip->getStopOrigin(),
                                            trip->getArrivalPos(), trip->getStopDest(),

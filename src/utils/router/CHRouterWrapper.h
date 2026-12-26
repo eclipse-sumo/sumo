@@ -62,36 +62,50 @@ class CHRouterWrapper: public SUMOAbstractRouter<E, V> {
 
 public:
     /** @brief Constructor
+     * @param[in] fallback router for queries with prohibited edges (owned, nullptr = prohibitions are not supported)
      */
     CHRouterWrapper(const std::vector<E*>& edges, const bool ignoreErrors, typename SUMOAbstractRouter<E, V>::Operation operation,
-                    const SUMOTime begin, const SUMOTime end, const SUMOTime weightPeriod, bool havePermissions, const int numThreads) :
+                    const SUMOTime begin, const SUMOTime end, const SUMOTime weightPeriod, bool havePermissions, const int numThreads,
+                    SUMOAbstractRouter<E, V>* fallback = nullptr) :
         SUMOAbstractRouter<E, V>("CHRouterWrapper", ignoreErrors, operation, nullptr, havePermissions, false),
         myEdges(edges),
         myIgnoreErrors(ignoreErrors),
         myBegin(begin),
         myEnd(end),
         myWeightPeriod(weightPeriod),
-        myMaxNumInstances(numThreads) {
+        myMaxNumInstances(numThreads),
+        myFallback(fallback) {
+        if (myFallback != nullptr) {
+            // the base class needs them to check prohibitions (isValid, recomputeCosts)
+            for (const E* const edge : edges) {
+                this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edge));
+            }
+        }
     }
 
     ~CHRouterWrapper() {
         for (typename RouterMap::iterator i = myRouters.begin(); i != myRouters.end(); ++i) {
             delete i->second;
         }
+        delete myFallback;
     }
 
     virtual void prohibit(const std::map<const E*, RouterProhibition>& toProhibit) override {
-        if (toProhibit.size() > 0) {
+        if (myFallback != nullptr) {
+            SUMOAbstractRouter<E, V>::prohibit(toProhibit);
+            myFallback->prohibit(toProhibit);
+        } else if (toProhibit.size() > 0) {
             WRITE_WARNINGF(TL("Routing algorithm CHWrapper does not support dynamic closing of edges%"), "");
         }
     }
 
     bool supportsProhibitions() const override {
-        return false;
+        return myFallback != nullptr;
     }
 
     virtual SUMOAbstractRouter<E, V>* clone() override {
-        CHRouterWrapper<E, V>* clone = new CHRouterWrapper<E, V>(myEdges, myIgnoreErrors, this->myOperation, myBegin, myEnd, myWeightPeriod, this->myHavePermissions, myMaxNumInstances);
+        CHRouterWrapper<E, V>* clone = new CHRouterWrapper<E, V>(myEdges, myIgnoreErrors, this->myOperation, myBegin, myEnd, myWeightPeriod, this->myHavePermissions, myMaxNumInstances,
+                myFallback == nullptr ? nullptr : myFallback->clone());
         for (const auto& item : myRouters) {
             clone->myRouters[item.first] = static_cast<CHRouterType*>(item.second->clone());
         }
@@ -104,11 +118,31 @@ public:
         for (auto item : myRouters) {
             item.second->setMsgHandler(errorMsgHandler);
         }
+        if (myFallback != nullptr) {
+            myFallback->setMsgHandler(errorMsgHandler);
+        }
+    }
+
+    void setBulkMode(const bool mode) override {
+        SUMOAbstractRouter<E, V>::setBulkMode(mode);
+        if (myFallback != nullptr) {
+            myFallback->setBulkMode(mode);
+        }
+    }
+
+    void reset(const V* const vehicle) override {
+        if (myFallback != nullptr) {
+            myFallback->reset(vehicle);
+        }
     }
 
 
     bool compute(const E* from, const E* to, const V* const vehicle,
                  SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
+        if (this->hasProhibitions()) {
+            // the hierarchies cannot avoid prohibited edges
+            return myFallback->compute(from, to, vehicle, msTime, into, silent);
+        }
         const std::pair<const SUMOVehicleClass, const double> svc = std::make_pair(vehicle->getVClass(), vehicle->getMaxSpeed());
         if (myRouters.count(svc) == 0) {
             // create new router for the given permissions and maximum speed
@@ -137,4 +171,7 @@ private:
     const SUMOTime myEnd;
     const SUMOTime myWeightPeriod;
     const int myMaxNumInstances;
+
+    /// @brief router for queries with prohibited edges (owned, may be nullptr)
+    SUMOAbstractRouter<E, V>* const myFallback;
 };

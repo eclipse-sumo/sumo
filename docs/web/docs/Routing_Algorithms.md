@@ -57,6 +57,11 @@ When loading a network with edge permissions, a separate preprocessing is trigge
 This works like *CH* but performs separate preprocessing for every vehicle class that is encountered, thereby
 enabling routing in multi modal scenarios.
 
+Queries with prohibited edges are answered by an embedded A\* router because the hierarchies cannot avoid these edges.
+This applies to vehicles that are rerouted by a [closed edge](Simulation/Rerouter.md) in [sumo](sumo.md). All other queries in sumo
+follow a closure after the hierarchies were rebuilt (see **--device.rerouting.adaptation-interval**).
+In [duarouter](duarouter.md), loaded edge or lane closures make *CHWrapper* use A\* for all queries.
+
 ## CCH (Customizable Contraction Hierarchies)
 
 [Customizable Contraction Hierarchies](https://doi.org/10.1145/2886843)
@@ -125,7 +130,7 @@ by some of the applications that implement CCH ([sumo](sumo.md),
 | Time-dependent weights (**--weight-files**, **--weight-period**) | yes | yes | no (rebuilds per period) | no (rebuilds per period) | partial (duarouter only) |
 | Edge permissions / vClass restrictions | yes | yes | no (use CHWrapper) | yes | yes |
 | **--restriction-params** | yes | yes | no | yes | partial (duarouter only) |
-| Per-query prohibitions (rerouter / TraCI closures not already reflected as a live permission change) | yes | yes | yes | yes | falls back to embedded A\* |
+| Per-query prohibitions (rerouter / TraCI closures not already reflected as a live permission change) | yes | yes | no (warning) | falls back to embedded A\* | falls back to embedded A\* |
 | **--weights.priority-factor** | yes | yes | yes | yes | yes |
 | **--weights.random-factor** | yes (exact, per query) | yes (exact, per query) | not supported | not supported | approximated: one frozen realization per metric (sumo keeps several with **--device.rerouting.cch-ensemble**) |
 | Routing preferences | yes | yes | not supported | not supported | yes (exact, metrics are keyed by vehicle type) |

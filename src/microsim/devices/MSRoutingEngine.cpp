@@ -658,9 +658,12 @@ MSRoutingEngine::initRouter(SUMOVehicle* vehicle) {
     } else if (routingAlgorithm == "CHWrapper" || routingAlgorithm == "CH") {
         // use CHWrapper instead of CH if the net has permissions
         const SUMOTime weightPeriod = myAdaptationInterval > 0 ? myAdaptationInterval : SUMOTime_MAX;
+        // embedded fallback for queries with prohibited edges
+        SUMOAbstractRouter<MSEdge, SUMOVehicle>* fallback =
+            new AStarRouter<MSEdge, SUMOVehicle, MSMapMatcher>(MSEdge::getAllEdges(), true, myEffortFunc, nullptr, true);
         router = new CHRouterWrapper<MSEdge, SUMOVehicle>(
             MSEdge::getAllEdges(), true, myEffortFunc,
-            string2time(oc.getString("begin")), string2time(oc.getString("end")), weightPeriod, hasPermissions, oc.getInt("device.rerouting.threads"));
+            string2time(oc.getString("begin")), string2time(oc.getString("end")), weightPeriod, hasPermissions, oc.getInt("device.rerouting.threads"), fallback);
     } else if (routingAlgorithm == "CCH") {
         // CCH metrics are keyed by vehicle TYPE and filled with a reference
         // vehicle of the type (customizeCCH), mirroring duarouter's

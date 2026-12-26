@@ -167,9 +167,16 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
             const SUMOTime weightPeriod = (oc.isSet("weight-files") ?
                                            string2time(oc.getString("weight-period")) :
                                            SUMOTime_MAX);
-            router = new CHRouterWrapper<ROEdge, ROVehicle>(
-                ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op,
-                begin, end, weightPeriod, net.hasPermissions(), oc.getInt("routing-threads"));
+            SUMOAbstractRouter<ROEdge, ROVehicle>* fallback = new AStarRouter<ROEdge, ROVehicle, ROMapMatcher>(
+                ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op, nullptr, net.hasPermissions());
+            if (net.hasLaneProhibitions()) {
+                // lane closures change permissions during routing, which the hierarchies do not follow
+                router = fallback;
+            } else {
+                router = new CHRouterWrapper<ROEdge, ROVehicle>(
+                    ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op,
+                    begin, end, weightPeriod, net.hasPermissions(), oc.getInt("routing-threads"), fallback);
+            }
         } else if (routingAlgorithm == "CCH") {
             // One weight-independent hierarchy over the union graph; one
             // customized metric per (vehicle type, weight period), built
