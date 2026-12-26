@@ -1,0 +1,5 @@
+<routes>
+    <personFlow id="s" begin="0" end="60" period="10">
+        <stop busStop="bs" duration="2"/>
+    </personFlow>
+</routes>
