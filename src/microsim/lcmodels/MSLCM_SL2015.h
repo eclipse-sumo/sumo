@@ -334,6 +334,12 @@ protected:
         return MSGlobals::gLateralResolution > 0 ? MSGlobals::gLateralResolution : myVehicle.getLane()->getWidth();
     }
 
+    /** @brief return the lateral speed limit for alignment movements on a turning connection
+     * @param[in] latDist The lateral distance that remains for the alignment
+     * @return The speed that completes latDist at the end of the connection (no limit elsewhere and while halting)
+     */
+    double getMaxSpeedLatTurnAlignment(double latDist) const;
+
     /// @brief commit to lane change maneuver potentially overriding safe speed
     void commitManoeuvre(int blocked, int blockedFully,
                          const MSLeaderDistanceInfo& leaders,

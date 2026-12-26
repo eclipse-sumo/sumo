@@ -1,0 +1,4 @@
+<routes>
+    <vType id="bike" vClass="bicycle" lcTurnAlignmentDistance="100"/>
+    <trip id="NE" depart="0" from="gneE4.18" to="gneE5" type="bike" departPos="5" departPosLat="left"/>
+</routes>
