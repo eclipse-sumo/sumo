@@ -1,2 +1,12 @@
  Retrying in 1 seconds
-Error: parkingArea 'pa_0' for vehicle 'update' on lane '-a_0' is not downstream the current route.
+update [('pa_0', '-a_0', 20.0)]
+time 41.0 arrived update
+replace [('pa_0', '-a_0', 15.0)]
+replace [('pa_1', 'a_0', 5.0)]
+time 77.0 arrived replace
+cancel []
+time 118.0 arrived cancel
+late at 179.45
+rejected: parkingArea 'pa_0' for vehicle 'late' on lane '-a_0' is not downstream the current route.
+late []
+time 167.0 arrived late

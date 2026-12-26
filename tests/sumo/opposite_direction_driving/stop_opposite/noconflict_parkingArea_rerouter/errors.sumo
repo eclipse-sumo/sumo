@@ -1,3 +1,1 @@
 Warning: ParkingArea 'pa_0' is targeted by rerouter 'rr' but doesn't have its own rerouter. This may cause parking search to abort.
-Error: parkingArea 'pa_0' for vehicle 'ego' on lane '-a_0' is not downstream the current route.
-Quitting (on error).
