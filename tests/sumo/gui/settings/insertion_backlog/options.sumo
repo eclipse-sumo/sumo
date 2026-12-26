@@ -1,0 +1,1 @@
+-n net.net.xml -r input_routes.rou.xml --no-step-log --no-warnings --gui-settings-file settings.xml --max-depart-delay 3 -e 1000
