@@ -31,7 +31,7 @@ The following output attributes are generated:
 | type               | (type) id     | The type of the vehicle that stopped                                 |
 | lane               | id            | The lane on which the vehicle stopped                                |
 | pos                | double        | The lane position at which the vehicle stopped                       |
-| parking            | bool          | Whether the vehicle left the road (*true*) or stayed on it (*false*) |
+| parking            | bool          | Whether the vehicle left the road (*true*) or stayed on it (*false*). The value *opportunistic* is written where it has no effect, for example in the mesoscopic model |
 | started            | time (s)      | The time at which the vehicle stopped                                |
 | ended              | time (s)      | The time at which the vehicle resumed driving                        |
 | delay              | time (s, optional) | The difference between 'ended' and 'until' (only if stop had attribute 'until' set) |

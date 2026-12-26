@@ -139,6 +139,11 @@ MSStop::write(OutputDevice& dev) const {
         tmp.containerTriggered = false;
     }
     tmp.write(dev, false);
+    if (pars.givenEndPos >= 0) {
+        // persons and containers may still wait at the given position of an opportunistic stop
+        dev.writeAttr(SUMO_ATTR_STARTPOS, pars.givenStartPos);
+        dev.writeAttr(SUMO_ATTR_ENDPOS, pars.givenEndPos);
+    }
     // if the stop has already started but hasn't ended yet we are writing it in
     // the context of saveState (but we do not want to write the attribute twice
     if (pars.started >= 0 && (pars.parametersSet & STOP_STARTED_SET) == 0) {
@@ -220,7 +225,7 @@ MSStop::getSpeed() const {
 
 bool
 MSStop::isInRange(const double pos, const double tolerance) const {
-    return pars.startPos - tolerance <= pos && pars.endPos + tolerance >= pos;
+    return pars.isInRange(pos, tolerance);
 }
 
 
