@@ -1,0 +1,2 @@
+--node-files=input_nodes.nod.xml --edge-files=input_edges.edg.xml
+--connection-files=input_connections.con.xml --no-turnarounds --output=net.net.xml
