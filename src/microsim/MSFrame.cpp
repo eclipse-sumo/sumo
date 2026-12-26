@@ -504,8 +504,8 @@ MSFrame::fillOptions() {
     oc.doRegister("lower-departspeed", new Option_Bool(false));
     oc.addDescription("lower-departspeed", "Processing", TL("Allow lowering numerical departSpeed when it clashes with unavoidable conditions (upcoming stops, speed limits, minor links)"));
 
-    oc.doRegister("random-depart-offset", new Option_String("0", "TIME"));
-    oc.addDescription("random-depart-offset", "Processing", TL("Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME]"));
+    oc.doRegister("random-depart-offset", new Option_String("0"));
+    oc.addDescription("random-depart-offset", "Processing", TL("Each vehicle receives a random offset to its depart value drawn uniformly from [0, TIME] or from a distribution such as normc(mean,deviation,min,max) with non-negative min"));
 
     oc.doRegister("lanechange.duration", new Option_String("0", "TIME"));
     oc.addDescription("lanechange.duration", "Processing", TL("Duration of a lane change maneuver (default 0)"));

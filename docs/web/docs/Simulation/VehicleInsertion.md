@@ -113,7 +113,7 @@ For specialized use cases the following tips may help to achieve even more inser
 
 ## Global options that affect Departure
 
-- **--random-depart-offset** {{DT_TIME}}: randomly delays departure time for all vehicles
+- **--random-depart-offset** {{DT_STR}}: randomly delays departure time for all vehicles (see [Randomness](Randomness.md#departure_times))
 - **--max-num-vehicles** {{DT_INT}}: limits the total amount of vehicles that may exist in the network.
   Setting this may cause delayed insertion
 - **--max-depart-delay** {{DT_TIME}}: removes vehicles from the insertion queue after a set amount of

@@ -337,9 +337,11 @@ Processing Options:
                                         when it clashes with unavoidable
                                         conditions (upcoming stops, speed
                                         limits, minor links)
-  --random-depart-offset TIME          Each vehicle receives a random offset to
+  --random-depart-offset STR           Each vehicle receives a random offset to
                                         its depart value drawn uniformly from
-                                        [0, TIME]
+                                        [0, TIME] or from a distribution such as
+                                        normc(mean,deviation,min,max) with
+                                        non-negative min
   --lanechange.duration TIME           Duration of a lane change maneuver
                                         (default 0)
   --lanechange.overtake-right          Whether overtaking on the right on

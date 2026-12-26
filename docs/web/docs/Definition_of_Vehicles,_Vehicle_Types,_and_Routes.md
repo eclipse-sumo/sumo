@@ -284,7 +284,7 @@ network, the actual depart time may be later.
 - When using option **--max-depart-delay** {{DT_TIME}} the vehicle is discarded if unable to depart
   after the given delay
 - A random offset to the specified depart time is added for each
-  vehicle when using option **--random-depart-offset** {{DT_TIME}}
+  vehicle when using option [**--random-depart-offset**](Simulation/Randomness.md#departure_times) {{DT_STR}}
 - When using the special value *triggered*, the vehicle will depart as
   soon as a [person enters it](Specification/Persons.md#riding).
 - The special value *begin* will trigger a depart at simulation start.
