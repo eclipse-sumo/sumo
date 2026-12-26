@@ -1,0 +1,15 @@
+<routes>
+    <vType id="car" sigma="0" lcKeepRight="100"/>
+    <route id="WE" edges="WC CE"/>
+
+    <!-- the stopped vehicle keeps "v" on the left lane until shortly before the crossing -->
+    <vehicle id="stopped" type="car" depart="0" departLane="3" departPos="77" route="WE">
+        <stop lane="WC_3" endPos="77" duration="20"/>
+    </vehicle>
+
+    <person id="p" depart="0" departPos="-1">
+        <walk edges="EC WC" arrivalPos="-20"/>
+    </person>
+
+    <vehicle id="v" type="car" depart="6" departLane="4" departSpeed="max" route="WE"/>
+</routes>
