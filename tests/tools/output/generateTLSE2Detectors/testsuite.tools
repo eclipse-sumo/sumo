@@ -9,3 +9,6 @@ cross3ltl
 
 # output coupled to tls
 coupled
+
+# save template
+save_template

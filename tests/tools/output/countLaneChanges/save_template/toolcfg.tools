@@ -1,0 +1,3 @@
+<configuration>
+    <dumpfile value="None" type="string" help="dump file path" category="processing" required="true" positional="true"/>
+</configuration>
