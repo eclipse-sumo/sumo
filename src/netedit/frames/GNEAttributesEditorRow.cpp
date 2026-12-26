@@ -148,6 +148,14 @@ GNEAttributesEditorRow::showAttributeRow(GNEAttributesEditorType* attributeTable
     if (attrProperty->isFlow() && !attributeEnabled) {
         return hideAttributeRow();
     }
+    // gray out flow attributes that only some of the edited flows define. Terminate and spacing stay editable to unify the flows
+    bool definedByAll = true;
+    if (multipleEditedACs && attrProperty->isFlow() && !attrProperty->isAlwaysEnabled() &&
+            (attribute != GNE_ATTR_FLOW_TERMINATE) && (attribute != GNE_ATTR_FLOW_SPACING)) {
+        for (const auto& AC : myAttributeTable->myEditedACs) {
+            definedByAll &= AC->isAttributeEnabled(attribute);
+        }
+    }
     // expected and joins depend of triggered
     if (tagPropertyParent->isVehicleStop() && !attributeEnabled) {
         if (attribute == SUMO_ATTR_EXPECTED) {
@@ -198,7 +206,7 @@ GNEAttributesEditorRow::showAttributeRow(GNEAttributesEditorType* attributeTable
         myValueLaneDownButton->hide();
     }
     // enable depending of supermode
-    enableElements(attrProperty, forceDisable);
+    enableElements(attrProperty, forceDisable || !definedByAll);
     // Show row
     show();
     return true;
