@@ -41,6 +41,7 @@ When inspecting an element that is [selected](#select) along with multiple eleme
 - Only non-unique attributes are listed (i.e. lane-width but not lane-ID)
 - If the elements differ in their attributes, the whole range of occurring values is shown
 - All selected elements of the same type are modified at the same time when setting a new value
+- For junctions, the position of the clicked junction is also listed. A new value moves all selected junctions and their custom shapes by the offset between the new and the shown position. This offset includes the elevation, and a value without z-coordinate sets the elevation of the clicked junction to 0. The inner geometry points of selected edges are not moved.
 
 ## Generic Parameters
 Most simulation objects support [Generic Parameters](../Simulation/GenericParameters.md) to express custom user data and supplemental configurations. They can be edited with the 'Edit parameters' dialog which is accessible with the 'Edit parameters' button.
