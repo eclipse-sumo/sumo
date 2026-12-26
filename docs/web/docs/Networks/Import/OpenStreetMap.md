@@ -325,6 +325,8 @@ before the node id.
 To cover the cases where this heuristic fails, the options below may be
 used to computed a joint tls plan for multiple nodes.
 
+Signals on the nodes of a *highway=motorway* way with a *tunnel* tag other than *no* are not imported as traffic lights. This includes the nodes at both ends of the way. A signal on a node that also belongs to a road other than *motorway* or *motorway_link* is kept.
+
 ### Joining traffic lights
 
 OSM does not have the possibility to assign several nodes to a single

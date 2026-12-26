@@ -286,6 +286,8 @@ protected:
         bool myCurrentIsRoad;
         /// @brief Information whether this road is part of a roundabout
         bool myAmInRoundabout;
+        /// @brief Whether this way is tagged as a tunnel
+        bool myIsTunnel = false;
         /// @brief Whether OSM explicitly classifies the way as a circular junction.
         bool myIsCircularJunction = false;
         /// @brief Way metadata that rules out an inferred roundabout.

@@ -234,6 +234,37 @@ NIImporter_OpenStreetMap::load(const OptionsCont& oc, NBNetBuilder& nb) {
         PROGRESS_DONE_MESSAGE();
     }
 
+    // signals in motorway tunnels do not control the traffic during normal operation
+    std::set<long long int> tunnelSignals;
+    for (const auto& edgeIt : myEdges) {
+        const Edge* const e = edgeIt.second;
+        if (e->myIsTunnel) {
+            // the type may be a compound like "bus|highway.motorway"
+            const std::vector<std::string> types = StringTokenizer(e->myHighWayType, compoundTypeSeparator).getVector();
+            if (std::find(types.begin(), types.end(), "highway.motorway") != types.end()) {
+                for (const long long int node : e->myCurrentNodes) {
+                    if (myOSMNodes.find(node)->second->tlsControlled) {
+                        tunnelSignals.insert(node);
+                    }
+                }
+            }
+        }
+    }
+    if (!tunnelSignals.empty()) {
+        // keep signals at junctions with other roads (but not motorway or motorway_link)
+        for (const auto& edgeIt : myEdges) {
+            const Edge* const e = edgeIt.second;
+            if (e->myHighWayType.find("highway.motorway") == std::string::npos) {
+                for (const long long int node : e->myCurrentNodes) {
+                    tunnelSignals.erase(node);
+                }
+            }
+        }
+        for (const long long int node : tunnelSignals) {
+            myOSMNodes.find(node)->second->tlsControlled = false;
+        }
+    }
+
     /* Mark which nodes are used (by edges or traffic lights).
      * This is necessary to detect which OpenStreetMap nodes are for
      * geometry only */
@@ -2133,6 +2164,7 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
                 && key != "maxspeed:forward" && key != "maxspeed:backward"
                 && key != "maxspeed:lanes" && key != "maxspeed:lanes:forward" && key != "maxspeed:lanes:backward"
                 && key != "junction" && key != "name" && key != "tracks" && key != "layer"
+                && key != "tunnel"
                 && key != "route"
                 && !StringUtils::startsWith(key, "cycleway")
                 && !StringUtils::startsWith(key, "sidewalk")
@@ -2523,6 +2555,8 @@ NIImporter_OpenStreetMap::EdgesHandler::myStartElement(int element, const SUMOSA
         } else if (key == "ref") {
             myCurrentEdge->ref = value;
             myCurrentEdge->setParameter("ref", value);
+        } else if (key == "tunnel") {
+            myCurrentEdge->myIsTunnel = value != "no";
         } else if (key == "layer") {
             try {
                 myCurrentEdge->myLayer = StringUtils::toInt(value);
