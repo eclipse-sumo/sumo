@@ -1,0 +1,18 @@
+<edges>
+    <edge id="-1357" from="1356" to="879" numLanes="2" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+    <edge id="1357" from="879" to="1356" numLanes="2" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+    <edge id="1415" from="1356" to="522" numLanes="2" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+    <edge id="1425" from="1356" to="1424" numLanes="2" speed="13.89">
+        <lane index="0" allow="pedestrian" width="2"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+</edges>
