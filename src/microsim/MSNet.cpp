@@ -43,10 +43,12 @@
 #include <utils/common/ScopedLocker.h>
 #endif
 #include <utils/common/MsgHandler.h>
+#include <utils/common/StringUtils.h>
 #include <utils/common/ToString.h>
 #include <utils/common/SysUtils.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/WrappingCommand.h>
+#include <utils/distribution/Distribution_Parameterized.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/iodevices/OutputDevice_File.h>
@@ -244,8 +246,23 @@ MSNet::MSNet(MSVehicleControl* vc, MSEventControl* beginOfTimestepEvents,
     myLogExecutionTime = !oc.getBool("no-duration-log");
     myLogStepNumber = !oc.getBool("no-step-log");
     myLogStepPeriod = oc.getInt("step-log.period");
+    const std::string randomDepartOffset = oc.getString("random-depart-offset");
+    SUMOTime maxRandomDepartOffset = 0;
+    Distribution_Parameterized randomDepartOffsetDist;
+    if (StringUtils::startsWith(randomDepartOffset, "norm")) {
+        std::string error;
+        if (!Distribution_Parameterized::isValidDescription(randomDepartOffset, error)) {
+            throw ProcessError(TLF("Invalid value for option 'random-depart-offset' (%).", error));
+        }
+        randomDepartOffsetDist = Distribution_Parameterized(randomDepartOffset);
+        if (randomDepartOffsetDist.getMin() < 0) {
+            throw ProcessError(TL("Negative offsets are not supported by option 'random-depart-offset'. Use normc with a lower bound >= 0."));
+        }
+    } else {
+        maxRandomDepartOffset = string2time(randomDepartOffset);
+    }
     myInserter = new MSInsertionControl(*vc, string2time(oc.getString("max-depart-delay")), oc.getBool("eager-insert"), oc.getInt("max-num-vehicles"),
-                                        string2time(oc.getString("random-depart-offset")));
+                                        maxRandomDepartOffset, randomDepartOffsetDist);
     myVehicleControl = vc;
     myDetectorControl = new MSDetectorControl();
     myEdges = nullptr;
