@@ -1,0 +1,13 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vehicle id="ego" depart="0">
+        <route edges="a"/>
+        <stop parkingArea="pa_0" duration="20"/>
+    </vehicle>
+
+    <!-- arrives at the same time and waits beside the parkingArea until the only space is free -->
+    <vehicle id="oncoming" depart="0">
+        <route edges="-a"/>
+        <stop parkingArea="pa_0" duration="20"/>
+    </vehicle>
+</routes>

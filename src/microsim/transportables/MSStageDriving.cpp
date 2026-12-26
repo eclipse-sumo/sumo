@@ -639,7 +639,8 @@ MSStageDriving::canLeaveVehicle(const MSTransportable* t, const SUMOVehicle& veh
                     // accessPos is in the middle of the stop
                     tolerance += (myDestinationStop->getEndLanePosition() - myDestinationStop->getBeginLanePosition()) / 2;
                 }
-                canLeave = stop.isInRange(accessPos, tolerance);
+                // accessPos refers to the edge of the vehicle route but isInRange expects a position on the stop lane
+                canLeave = stop.isInRange(stop.isOpposite ? stop.lane->getOppositePos(accessPos) : accessPos, tolerance);
             }
         }
     }

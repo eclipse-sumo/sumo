@@ -7,6 +7,25 @@ noconflict_parking
 # stopping on the opposite side without other traffic
 noconflict_parkingArea
 
+# stopping on the opposite side, the parkingArea is full and the second
+# vehicle is rerouted to a parkingArea in forward direction
+noconflict_parkingArea_rerouter
+
+# the parkingArea on the opposite side lies behind the previous stop and is ignored
+noconflict_parkingArea_behind
+
+# a vehicle uses the parkingArea in its own direction, later persons leave and enter a vehicle from the opposite side
+noconflict_parkingArea_person
+
+# a vehicle in the other direction blocks the way to the end of the parkingArea, both vehicles park where they meet
+noconflict_parkingArea_oncoming
+
+# a vehicle in the other direction waits beside the parkingArea for the only space
+noconflict_parkingArea_oncoming_full
+
+# several vehicles wait for the only space of the parkingArea
+noconflict_parkingArea_full
+
 # stopping on the opposite side without other traffic,
 # forward edge has 2 lanes
 2lanes_forward

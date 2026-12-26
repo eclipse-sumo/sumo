@@ -1,0 +1,8 @@
+<routes>
+    <route id="r0" edges="a"/>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vehicle id="update" route="r0" depart="0"/>
+    <vehicle id="replace" route="r0" depart="50"/>
+    <vehicle id="cancel" route="r0" depart="100"/>
+    <vehicle id="late" route="r0" depart="150"/>
+</routes>

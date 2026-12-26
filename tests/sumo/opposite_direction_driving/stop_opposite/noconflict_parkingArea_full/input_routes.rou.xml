@@ -1,0 +1,9 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <!-- the vehicles wait on their own side of the road so that the parked vehicle can leave -->
+    <flow id="ego" begin="0" period="3" number="4">
+        <route edges="a"/>
+        <stop parkingArea="pa_0" duration="20"/>
+    </flow>
+</routes>

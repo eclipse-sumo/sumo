@@ -1244,7 +1244,9 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
         }
     }
 
-    const MSLeaderDistanceInfo& followers = getFollowersOnConsecutive(aVehicle, aVehicle->getBackPositionOnLane(), false);
+    // the front of a vehicle on the opposite side faces the vehicles that approach on this lane
+    const double backPos = aVehicle->getLaneChangeModel().isOpposite() ? pos : aVehicle->getBackPositionOnLane();
+    const MSLeaderDistanceInfo& followers = getFollowersOnConsecutive(aVehicle, backPos, false);
     for (int i = 0; i < followers.numSublanes(); ++i) {
         const MSVehicle* follower = followers[i].first;
         if (follower != nullptr) {
@@ -1276,7 +1278,8 @@ MSLane::isInsertionSuccess(MSVehicle* aVehicle,
         return false;
     }
 
-    MSLane* shadowLane = aVehicle->getLaneChangeModel().getShadowLane(this);
+    // a vehicle that parks on the opposite side does not overlap the lane in its own direction
+    MSLane* shadowLane = aVehicle->getLaneChangeModel().isOpposite() ? nullptr : aVehicle->getLaneChangeModel().getShadowLane(this);
 #ifdef DEBUG_INSERTION
     if (DEBUG_COND2(aVehicle) || DEBUG_COND) {
         std::cout << "    shadowLane=" << Named::getIDSecure(shadowLane) << "\n";

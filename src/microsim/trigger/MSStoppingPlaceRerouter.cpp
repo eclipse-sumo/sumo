@@ -65,8 +65,10 @@ MSStoppingPlaceRerouter::rerouteStoppingPlace(MSStoppingPlace* destStoppingPlace
     // get vehicle params
     bool destVisible = false;
     if (destStoppingPlace != nullptr) {
-        destVisible = (&destStoppingPlace->getLane().getEdge() == veh.getEdge());
-        // if the vehicle is on the destination stop edge it is always visible
+        // if the vehicle is on the destination stop edge it is always visible (also from the opposite side)
+        destVisible = (&destStoppingPlace->getLane().getEdge() == veh.getEdge()
+                       || (veh.hasStops() && veh.getNextStop().isOpposite && veh.getNextStop().parkingarea == destStoppingPlace
+                           && *veh.getNextStop().edge == veh.getEdge()));
         for (auto stoppingPlace : stoppingPlaceCandidates) {
             if (stoppingPlace.first == destStoppingPlace && stoppingPlace.second) {
                 destVisible = true;

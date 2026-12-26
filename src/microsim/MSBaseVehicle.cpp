@@ -1338,8 +1338,7 @@ MSBaseVehicle::isStoppedParking() const {
 bool
 MSBaseVehicle::isStoppedInRange(const double pos, const double tolerance, bool checkFuture) const {
     if (isStopped() || (checkFuture && hasStops())) {
-        const MSStop& stop = myStops.front();
-        return stop.pars.startPos - tolerance <= pos && stop.pars.endPos + tolerance >= pos;
+        return myStops.front().isInRange(pos, tolerance);
     }
     return false;
 }
@@ -1379,6 +1378,10 @@ MSBaseVehicle::replaceParkingArea(MSParkingArea* parkingArea, std::string& error
     first.edge = myRoute->end(); // will be patched in replaceRoute
     first.lane = &parkingArea->getLane();
     first.parkingarea = parkingArea;
+    if (first.isOpposite) {
+        stopPar.edge = "";
+        first.isOpposite = false;
+    }
 
     // patch via edges
     std::string newStopEdgeID = parkingArea->getLane().getEdge().getID();
@@ -1452,6 +1455,16 @@ MSBaseVehicle::interpretOppositeStop(SUMOVehicleParameter::Stop& stop) {
         return edge->getOppositeEdge()->getLanes()[oppositeIndex];
     }
     return nullptr;
+}
+
+
+void
+MSBaseVehicle::keepOppositeParkingPos(const MSStop& old, SUMOVehicleParameter::Stop& stop) {
+    if (old.isOpposite && old.parkingarea != nullptr && old.pars.parkingarea == stop.parkingarea) {
+        stop.edge = old.pars.edge;
+        stop.startPos = old.pars.startPos;
+        stop.endPos = old.pars.endPos;
+    }
 }
 
 
@@ -1537,10 +1550,20 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     }
     const MSEdge* stopLaneEdge = &stop.lane->getEdge();
     const MSEdge* stopEdge;
-    if (stopLaneEdge->getOppositeEdge() != nullptr && stopLaneEdge->getOppositeEdge()->getID() == stopPar.edge) {
+    const MSEdge* const oppositeEdge = stopLaneEdge->getOppositeEdge();
+    if (oppositeEdge != nullptr && (oppositeEdge->getID() == stopPar.edge
+                                    || (stop.parkingarea != nullptr && !stop.parkingarea->parkOnRoad() && !MSGlobals::gUseMesoSim
+                                        && std::find(myCurrEdge, myRoute->end(), stopLaneEdge) == myRoute->end()
+                                        && std::find(myCurrEdge, myRoute->end(), oppositeEdge) != myRoute->end()))) {
         // stop lane is on the opposite side
         stopEdge = stopLaneEdge->getOppositeEdge();
         stop.isOpposite = true;
+        if (stop.parkingarea != nullptr) {
+            // like opposite lane stops, store the route edge and positions in driving direction
+            const_cast<SUMOVehicleParameter::Stop&>(stop.pars).edge = stopEdge->getID();
+            const_cast<SUMOVehicleParameter::Stop&>(stop.pars).startPos = stop.lane->getOppositePos(stop.parkingarea->getEndLanePosition());
+            const_cast<SUMOVehicleParameter::Stop&>(stop.pars).endPos = stop.lane->getOppositePos(stop.parkingarea->getBeginLanePosition());
+        }
     } else {
         // if stop is on an internal edge the normal edge before the intersection is used
         stopEdge = stopLaneEdge->getNormalBefore();
@@ -1566,17 +1589,27 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
     MSRouteIterator prevStopEdge = myCurrEdge;
     const MSEdge* prevEdge = (getLane() == nullptr ? getEdge() : &getLane()->getEdge());
     double prevStopPos = getPositionOnLane();
+    // the positions of opposite parkingArea stops are given in driving direction and must be compared on the route edge
+    const bool oppositeParking = stop.isOpposite && stop.parkingarea != nullptr;
+    if (oppositeParking && prevEdge == stopLaneEdge) {
+        // the vehicle is already driving on the opposite side
+        prevEdge = stopEdge;
+        prevStopPos = stop.lane->getOppositePos(prevStopPos);
+    }
+    const MSEdge* const posEdge = oppositeParking ? stopEdge : stopLaneEdge;
     // where to insert the stop
     std::list<MSStop>::iterator iter = myStops.begin();
     if (stopPar.index == STOP_INDEX_END || stopPar.index >= static_cast<int>(myStops.size()) || stopPar.index == STOP_INDEX_REPEAT) {
         iter = myStops.end();
         if (myStops.size() > 0 && myStops.back().edge >= *searchStart) {
             prevStopEdge = myStops.back().edge;
-            prevEdge = &myStops.back().lane->getEdge();
-            prevStopPos = myStops.back().pars.endPos;
+            const MSStop& prevStop = myStops.back();
+            const bool useRouteEdge = prevStop.isOpposite && (oppositeParking || (prevStop.parkingarea != nullptr && !stop.isOpposite));
+            prevEdge = useRouteEdge ? *prevStop.edge : &prevStop.lane->getEdge();
+            prevStopPos = prevStop.pars.endPos;
             stop.edge = std::find(prevStopEdge, myRoute->end(), stopEdge);
             if (prevStopEdge == stop.edge                // laneEdge check is insufficient for looped routes
-                    && prevEdge == &stop.lane->getEdge() // route iterator check insufficient for internal lane stops
+                    && prevEdge == posEdge               // route iterator check insufficient for internal lane stops
                     && (prevStopPos > stop.pars.endPos ||
                         (prevStopPos == stop.pars.endPos && stopPar.index == STOP_INDEX_REPEAT))) {
                 stop.edge = std::find(prevStopEdge + 1, myRoute->end(), stopEdge);
@@ -1635,7 +1668,7 @@ MSBaseVehicle::addStop(const SUMOVehicleParameter::Stop& stopPar, std::string& e
         return false;
     }
 
-    const bool tooClose = (prevStopEdge == stop.edge && prevEdge == &stop.lane->getEdge() &&
+    const bool tooClose = (prevStopEdge == stop.edge && prevEdge == posEdge &&
                            prevStopPos + (iter == myStops.begin() && !instantStopping() ? getBrakeGap() : 0) > stop.pars.endPos + POSITION_EPS);
 
     if (prevStopEdge > stop.edge ||
@@ -2004,6 +2037,7 @@ bool
 MSBaseVehicle::addTraciStop(SUMOVehicleParameter::Stop stop, std::string& errorMsg) {
     //if the stop exists update the duration
     for (std::list<MSStop>::iterator iter = myStops.begin(); iter != myStops.end(); iter++) {
+        keepOppositeParkingPos(*iter, stop);
         if (iter->lane->getID() == stop.lane && fabs(iter->pars.endPos - stop.endPos) < POSITION_EPS) {
             // update existing stop
             if (stop.duration == 0 && stop.until < 0 && !iter->reached) {
@@ -2090,6 +2124,9 @@ MSBaseVehicle::replaceStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, c
         }
     }
 
+    if (!teleport) {
+        keepOppositeParkingPos(replacedStop, stop);
+    }
     if (replacedStop.lane == stopLane && replacedStop.pars.endPos == stop.endPos && !teleport) {
         // only replace stop attributes
         const_cast<SUMOVehicleParameter::Stop&>(replacedStop.pars) = stop;
@@ -2136,6 +2173,7 @@ MSBaseVehicle::replaceStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, c
     replacedStop.initPars(stop);
     replacedStop.edge = myRoute->end(); // will be patched in replaceRoute
     replacedStop.lane = stopLane;
+    replacedStop.isOpposite = false;
     if (MSGlobals::gUseMesoSim) {
         replacedStop.segment = MSGlobals::gMesoNet->getSegmentForEdge(replacedStop.lane->getEdge(), replacedStop.getEndPos(*this));
         if (replacedStop.lane->isInternal()) {
