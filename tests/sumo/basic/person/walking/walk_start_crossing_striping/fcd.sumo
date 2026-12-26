@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T01:03:29.479453+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net3.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="id,x,y,edge"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="striping"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <person id="down" x="113.51" y="95.35" edge=":C_c1"/>
+        <person id="up" x="113.51" y="97.35" edge=":C_c1"/>
+    </timestep>
+    <timestep time="1.00">
+        <person id="down" x="113.51" y="96.54" edge=":C_c1"/>
+        <person id="up" x="113.51" y="98.49" edge=":C_c1"/>
+    </timestep>
+    <timestep time="2.00">
+        <person id="down" x="113.51" y="97.79" edge=":C_c1"/>
+        <person id="up" x="113.51" y="99.87" edge=":C_c1"/>
+    </timestep>
+    <timestep time="3.00">
+        <person id="down" x="113.51" y="99.17" edge=":C_c1"/>
+        <person id="up" x="113.51" y="101.09" edge=":C_c1"/>
+    </timestep>
+    <timestep time="4.00">
+        <person id="down" x="113.51" y="100.49" edge=":C_c1"/>
+        <person id="up" x="113.51" y="102.28" edge=":C_c1"/>
+    </timestep>
+    <timestep time="5.00">
+        <person id="down" x="113.51" y="101.67" edge=":C_c1"/>
+        <person id="up" x="113.51" y="103.51" edge=":C_c1"/>
+    </timestep>
+    <timestep time="6.00">
+        <person id="down" x="113.51" y="102.87" edge=":C_c1"/>
+        <person id="up" x="113.51" y="104.90" edge=":C_c1"/>
+    </timestep>
+    <timestep time="7.00">
+        <person id="down" x="113.51" y="104.14" edge=":C_c1"/>
+        <person id="up" x="113.51" y="106.16" edge=":C_c1"/>
+    </timestep>
+    <timestep time="8.00">
+        <person id="down" x="113.51" y="105.45" edge=":C_c1"/>
+        <person id="up" x="113.51" y="107.39" edge=":C_c1"/>
+    </timestep>
+    <timestep time="9.00">
+        <person id="down" x="113.51" y="106.60" edge=":C_c1"/>
+        <person id="up" x="113.51" y="108.76" edge=":C_w1"/>
+    </timestep>
+    <timestep time="10.00">
+        <person id="down" x="112.95" y="107.90" edge=":C_w1"/>
+        <person id="up" x="113.19" y="110.44" edge=":C_w1"/>
+    </timestep>
+    <timestep time="11.00">
+        <person id="down" x="112.06" y="110.16" edge=":C_w1"/>
+        <person id="up" x="112.86" y="111.64" edge=":C_w1"/>
+    </timestep>
+    <timestep time="12.00">
+        <person id="down" x="111.00" y="110.92" edge=":C_w1"/>
+        <person id="up" x="112.20" y="112.32" edge=":C_w1"/>
+    </timestep>
+    <timestep time="13.00">
+        <person id="down" x="110.08" y="111.58" edge=":C_w1"/>
+        <person id="up" x="111.56" y="112.87" edge=":C_w1"/>
+    </timestep>
+    <timestep time="14.00">
+        <person id="down" x="108.30" y="112.12" edge=":C_w1"/>
+        <person id="up" x="111.59" y="114.15" edge="CN"/>
+    </timestep>
+    <timestep time="15.00">
+        <person id="down" x="107.06" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="115.47" edge="CN"/>
+    </timestep>
+    <timestep time="16.00">
+        <person id="down" x="105.68" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="116.78" edge="CN"/>
+    </timestep>
+    <timestep time="17.00">
+        <person id="down" x="104.50" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="118.12" edge="CN"/>
+    </timestep>
+    <timestep time="18.00">
+        <person id="down" x="103.38" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="119.50" edge="CN"/>
+    </timestep>
+    <timestep time="19.00">
+        <person id="down" x="102.18" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="120.80" edge="CN"/>
+    </timestep>
+    <timestep time="20.00">
+        <person id="down" x="100.83" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="122.15" edge="CN"/>
+    </timestep>
+    <timestep time="21.00">
+        <person id="down" x="99.55" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="123.27" edge="CN"/>
+    </timestep>
+    <timestep time="22.00">
+        <person id="down" x="98.24" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="124.60" edge="CN"/>
+    </timestep>
+    <timestep time="23.00">
+        <person id="down" x="96.89" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="125.83" edge="CN"/>
+    </timestep>
+    <timestep time="24.00">
+        <person id="down" x="95.57" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="126.99" edge="CN"/>
+    </timestep>
+    <timestep time="25.00">
+        <person id="down" x="94.21" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="128.20" edge="CN"/>
+    </timestep>
+    <timestep time="26.00">
+        <person id="down" x="93.02" y="112.12" edge=":C_c0"/>
+        <person id="up" x="111.59" y="129.42" edge="CN"/>
+    </timestep>
+    <timestep time="27.00">
+        <person id="down" x="91.82" y="112.12" edge=":C_w0"/>
+        <person id="up" x="111.59" y="130.55" edge="CN"/>
+    </timestep>
+    <timestep time="28.00">
+        <person id="down" x="90.03" y="111.66" edge=":C_w0"/>
+        <person id="up" x="111.59" y="131.85" edge="CN"/>
+    </timestep>
+    <timestep time="29.00">
+        <person id="down" x="89.01" y="110.93" edge=":C_w0"/>
+        <person id="up" x="111.59" y="133.08" edge="CN"/>
+    </timestep>
+    <timestep time="30.00">
+        <person id="down" x="87.92" y="110.14" edge=":C_w0"/>
+        <person id="up" x="111.59" y="134.21" edge="CN"/>
+    </timestep>
+    <timestep time="31.00">
+        <person id="down" x="87.13" y="107.91" edge=":C_w0"/>
+        <person id="up" x="111.59" y="135.42" edge="CN"/>
+    </timestep>
+    <timestep time="32.00">
+        <person id="down" x="87.13" y="107.69" edge=":C_w0"/>
+        <person id="up" x="111.59" y="136.80" edge="CN"/>
+    </timestep>
+    <timestep time="33.00">
+        <person id="down" x="87.13" y="107.69" edge=":C_w0"/>
+        <person id="up" x="111.59" y="138.03" edge="CN"/>
+    </timestep>
+    <timestep time="34.00">
+        <person id="down" x="87.13" y="107.69" edge=":C_w0"/>
+        <person id="up" x="111.59" y="139.40" edge="CN"/>
+    </timestep>
+    <timestep time="35.00">
+        <person id="down" x="87.13" y="107.69" edge=":C_w0"/>
+        <person id="up" x="111.59" y="140.52" edge="CN"/>
+    </timestep>
+    <timestep time="36.00">
+        <person id="down" x="87.13" y="107.69" edge=":C_w0"/>
+        <person id="up" x="111.59" y="141.81" edge="CN"/>
+    </timestep>
+    <timestep time="37.00">
+        <person id="down" x="87.13" y="107.68" edge=":C_w0"/>
+        <person id="up" x="111.59" y="143.04" edge="CN"/>
+    </timestep>
+    <timestep time="38.00">
+        <person id="down" x="87.13" y="107.68" edge=":C_w0"/>
+        <person id="up" x="111.59" y="144.38" edge="CN"/>
+    </timestep>
+    <timestep time="39.00">
+        <person id="down" x="87.13" y="107.67" edge=":C_w0"/>
+        <person id="up" x="111.59" y="145.75" edge="CN"/>
+    </timestep>
+    <timestep time="40.00">
+        <person id="down" x="87.13" y="107.67" edge=":C_w0"/>
+        <person id="up" x="111.59" y="147.04" edge="CN"/>
+    </timestep>
+    <timestep time="41.00">
+        <person id="down" x="87.13" y="107.67" edge=":C_w0"/>
+        <person id="up" x="111.59" y="148.37" edge="CN"/>
+    </timestep>
+    <timestep time="42.00">
+        <person id="down" x="87.13" y="107.67" edge=":C_w0"/>
+        <person id="up" x="111.59" y="149.64" edge="CN"/>
+    </timestep>
+    <timestep time="43.00">
+        <person id="down" x="87.13" y="107.67" edge=":C_w0"/>
+        <person id="up" x="111.59" y="150.92" edge="CN"/>
+    </timestep>
+    <timestep time="44.00">
+        <person id="down" x="87.13" y="107.67" edge=":C_w0"/>
+        <person id="up" x="111.59" y="152.08" edge="CN"/>
+    </timestep>
+    <timestep time="45.00">
+        <person id="down" x="87.13" y="106.44" edge=":C_c3"/>
+        <person id="up" x="111.59" y="153.35" edge="CN"/>
+    </timestep>
+    <timestep time="46.00">
+        <person id="down" x="87.13" y="105.15" edge=":C_c3"/>
+        <person id="up" x="111.59" y="154.47" edge="CN"/>
+    </timestep>
+    <timestep time="47.00">
+        <person id="down" x="87.13" y="103.77" edge=":C_c3"/>
+        <person id="up" x="111.59" y="155.78" edge="CN"/>
+    </timestep>
+    <timestep time="48.00">
+        <person id="down" x="87.13" y="102.41" edge=":C_c3"/>
+    </timestep>
+    <timestep time="49.00">
+        <person id="down" x="87.13" y="101.19" edge=":C_c3"/>
+    </timestep>
+    <timestep time="50.00">
+        <person id="down" x="87.13" y="100.06" edge=":C_c3"/>
+    </timestep>
+    <timestep time="51.00">
+        <person id="down" x="87.13" y="98.81" edge=":C_c3"/>
+    </timestep>
+    <timestep time="52.00">
+        <person id="down" x="87.13" y="97.54" edge=":C_c3"/>
+    </timestep>
+    <timestep time="53.00">
+        <person id="down" x="87.13" y="96.35" edge=":C_c3"/>
+    </timestep>
+    <timestep time="54.00">
+        <person id="down" x="87.13" y="95.09" edge=":C_c3"/>
+    </timestep>
+    <timestep time="55.00">
+        <person id="down" x="87.13" y="93.94" edge=":C_c3"/>
+    </timestep>
+    <timestep time="56.00">
+        <person id="down" x="87.13" y="92.71" edge=":C_c3"/>
+    </timestep>
+    <timestep time="57.00">
+        <person id="down" x="87.13" y="91.59" edge=":C_w3"/>
+    </timestep>
+    <timestep time="58.00">
+        <person id="down" x="87.71" y="89.62" edge=":C_w3"/>
+    </timestep>
+    <timestep time="59.00">
+        <person id="down" x="88.49" y="88.61" edge=":C_w3"/>
+    </timestep>
+    <timestep time="60.00">
+        <person id="down" x="89.27" y="87.58" edge=":C_w3"/>
+    </timestep>
+    <timestep time="61.00">
+        <person id="down" x="91.13" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="62.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="63.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="64.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="65.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="66.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="67.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="68.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="69.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="70.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="71.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="72.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="73.00">
+        <person id="down" x="92.32" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="74.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="75.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="76.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="77.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="78.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="79.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="80.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="81.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="82.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="83.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="84.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="85.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="86.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="87.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="88.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="89.00">
+        <person id="down" x="92.34" y="86.38" edge=":C_w3"/>
+    </timestep>
+    <timestep time="90.00">
+        <person id="down" x="93.70" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="91.00">
+        <person id="down" x="94.85" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="92.00">
+        <person id="down" x="96.06" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="93.00">
+        <person id="down" x="97.22" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="94.00">
+        <person id="down" x="98.35" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="95.00">
+        <person id="down" x="99.58" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="96.00">
+        <person id="down" x="100.97" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="97.00">
+        <person id="down" x="102.08" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="98.00">
+        <person id="down" x="103.23" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="99.00">
+        <person id="down" x="104.48" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="100.00">
+        <person id="down" x="105.62" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="101.00">
+        <person id="down" x="106.96" y="86.38" edge=":C_c2"/>
+    </timestep>
+    <timestep time="102.00">
+        <person id="down" x="108.25" y="86.38" edge=":C_w2"/>
+    </timestep>
+    <timestep time="103.00">
+        <person id="down" x="108.96" y="86.64" edge=":C_w2"/>
+    </timestep>
+    <timestep time="104.00">
+        <person id="down" x="110.09" y="86.08" edge=":C_w2"/>
+    </timestep>
+    <timestep time="105.00">
+        <person id="down" x="110.22" y="85.59" edge=":C_w2"/>
+    </timestep>
+    <timestep time="106.00">
+        <person id="down" x="109.67" y="84.20" edge="SC"/>
+    </timestep>
+    <timestep time="107.00">
+        <person id="down" x="109.67" y="83.00" edge="SC"/>
+    </timestep>
+    <timestep time="108.00">
+        <person id="down" x="109.67" y="81.86" edge="SC"/>
+    </timestep>
+    <timestep time="109.00">
+        <person id="down" x="109.67" y="80.48" edge="SC"/>
+    </timestep>
+    <timestep time="110.00">
+        <person id="down" x="109.67" y="79.22" edge="SC"/>
+    </timestep>
+    <timestep time="111.00">
+        <person id="down" x="109.67" y="78.09" edge="SC"/>
+    </timestep>
+    <timestep time="112.00">
+        <person id="down" x="109.67" y="76.81" edge="SC"/>
+    </timestep>
+    <timestep time="113.00">
+        <person id="down" x="109.67" y="75.46" edge="SC"/>
+    </timestep>
+    <timestep time="114.00">
+        <person id="down" x="109.67" y="74.30" edge="SC"/>
+    </timestep>
+    <timestep time="115.00">
+        <person id="down" x="109.67" y="73.14" edge="SC"/>
+    </timestep>
+    <timestep time="116.00">
+        <person id="down" x="109.67" y="71.86" edge="SC"/>
+    </timestep>
+    <timestep time="117.00">
+        <person id="down" x="109.67" y="70.75" edge="SC"/>
+    </timestep>
+    <timestep time="118.00">
+        <person id="down" x="109.67" y="69.50" edge="SC"/>
+    </timestep>
+    <timestep time="119.00">
+        <person id="down" x="109.67" y="68.37" edge="SC"/>
+    </timestep>
+    <timestep time="120.00">
+        <person id="down" x="109.67" y="67.20" edge="SC"/>
+    </timestep>
+    <timestep time="121.00">
+        <person id="down" x="109.67" y="65.94" edge="SC"/>
+    </timestep>
+    <timestep time="122.00">
+        <person id="down" x="109.67" y="64.78" edge="SC"/>
+    </timestep>
+    <timestep time="123.00">
+        <person id="down" x="109.67" y="63.49" edge="SC"/>
+    </timestep>
+    <timestep time="124.00">
+        <person id="down" x="109.67" y="62.16" edge="SC"/>
+    </timestep>
+    <timestep time="125.00">
+        <person id="down" x="109.67" y="60.81" edge="SC"/>
+    </timestep>
+    <timestep time="126.00">
+        <person id="down" x="109.67" y="59.54" edge="SC"/>
+    </timestep>
+    <timestep time="127.00">
+        <person id="down" x="109.67" y="58.25" edge="SC"/>
+    </timestep>
+    <timestep time="128.00">
+        <person id="down" x="109.67" y="57.06" edge="SC"/>
+    </timestep>
+    <timestep time="129.00">
+        <person id="down" x="109.67" y="55.79" edge="SC"/>
+    </timestep>
+    <timestep time="130.00">
+        <person id="down" x="109.67" y="54.50" edge="SC"/>
+    </timestep>
+    <timestep time="131.00">
+        <person id="down" x="109.67" y="53.34" edge="SC"/>
+    </timestep>
+    <timestep time="132.00">
+        <person id="down" x="109.67" y="51.99" edge="SC"/>
+    </timestep>
+    <timestep time="133.00">
+        <person id="down" x="109.67" y="50.77" edge="SC"/>
+    </timestep>
+    <timestep time="134.00">
+        <person id="down" x="109.67" y="49.41" edge="SC"/>
+    </timestep>
+    <timestep time="135.00">
+        <person id="down" x="109.67" y="48.24" edge="SC"/>
+    </timestep>
+    <timestep time="136.00">
+        <person id="down" x="109.67" y="46.89" edge="SC"/>
+    </timestep>
+    <timestep time="137.00">
+        <person id="down" x="109.67" y="45.52" edge="SC"/>
+    </timestep>
+    <timestep time="138.00">
+        <person id="down" x="109.67" y="44.20" edge="SC"/>
+    </timestep>
+    <timestep time="139.00">
+        <person id="down" x="109.67" y="42.87" edge="SC"/>
+    </timestep>
+    <timestep time="140.00"/>
+</fcd-export>

@@ -19,6 +19,7 @@ walk_0
 # random depart and arrival positions
 walk_random_pos
 walk_start_crossing
+walk_start_crossing_striping
 
 # Copy of walk_routeDist
 walk_routeDist
