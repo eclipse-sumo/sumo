@@ -1,0 +1,4 @@
+Warning: Non-static traffic light 'C' does not define variable phase length.
+Warning: Non-static traffic light 'C' does not define variable phase length.
+Warning: Unused state in tlLogic 'C', program '0' at tl-index 5
+Warning: Unused state in tlLogic 'C', program '1' at tl-index 5
