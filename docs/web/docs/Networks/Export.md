@@ -57,9 +57,15 @@ Some notes:
     *biking, sidewalk, tram, none* or *driving* according to the
     edge permissions.
   - `link`
-    - The road is always connected to the nodes it is outgoing
+    - The road is connected to the nodes it is outgoing
       (`predecessor`) / incoming
       (`successor`) from/to
+    - At geometry-like nodes (the road continues without intersection)
+      without traffic light or crossings, two roads are linked directly
+      (without junction and connecting road) if they have the same number
+      of lanes, all lanes connect one-to-one, the node has no other
+      connection from the first or to the second road and no space is
+      needed between the two roads
   - `planView`
     - the geometry is given as lines and paramPoly3
   - no road widenings are modeled - if the number of lanes changes,

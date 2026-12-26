@@ -21,6 +21,8 @@
 #include <config.h>
 
 #include <ctime>
+#include <map>
+#include <set>
 #include "NWWriter_OpenDrive.h"
 #include <utils/common/iodevices/OutputDevice_String.h>
 #include <utils/common/MsgHandler.h>
@@ -149,14 +151,46 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         }
     }
 
+    // find pairs of roads which are linked directly (without junction)
+    std::map<const NBEdge*, const NBEdge*> directSuccessors;
+    std::map<const NBEdge*, const NBEdge*> directPredecessors;
+    for (std::map<std::string, NBEdge*>::const_iterator i = ec.begin(); i != ec.end(); ++i) {
+        // assign road ids in the order of the edges
+        getID((*i).first, edgeMap, edgeID);
+        const NBEdge* const succ = getDirectSuccessor((*i).second, straightThresh);
+        if (succ != nullptr) {
+            directSuccessors[(*i).second] = succ;
+            directPredecessors[succ] = (*i).second;
+        }
+    }
+    // there is no junction element if all roads at a node are linked directly
+    std::set<const NBNode*> noJunction;
+    for (const auto& item : directSuccessors) {
+        const NBNode* const n = item.first->getToNode();
+        bool allDirect = true;
+        for (const NBEdge* const in : n->getIncomingEdges()) {
+            allDirect &= in->getConnections().empty() || directSuccessors.count(in) > 0;
+        }
+        if (allDirect) {
+            noJunction.insert(n);
+        }
+    }
+
     // write normal edges (road)
     for (std::map<std::string, NBEdge*>::const_iterator i = ec.begin(); i != ec.end(); ++i) {
         const NBEdge* e = (*i).second;
-        const int fromNodeID = e->getIncomingEdges().size() > 0 ? getID(e->getFromNode()->getID(), nodeMap, nodeID) : INVALID_ID;
+        const int predRoadID = directPredecessors.count(e) > 0 ? getID(directPredecessors[e]->getID(), edgeMap, edgeID) : INVALID_ID;
+        const int succRoadID = directSuccessors.count(e) > 0 ? getID(directSuccessors[e]->getID(), edgeMap, edgeID) : INVALID_ID;
+        int fromNodeID = e->getIncomingEdges().size() > 0 ? getID(e->getFromNode()->getID(), nodeMap, nodeID) : INVALID_ID;
+        if (predRoadID == INVALID_ID && noJunction.count(e->getFromNode()) > 0) {
+            // no road leads to this edge
+            fromNodeID = INVALID_ID;
+        }
         const int toNodeID = e->getConnections().size() > 0 ? getID(e->getToNode()->getID(), nodeMap, nodeID) : INVALID_ID;
         writeNormalEdge(device, e,
                         getID(e->getID(), edgeMap, edgeID),
                         fromNodeID, toNodeID,
+                        predRoadID, succRoadID,
                         origNames, straightThresh,
                         nb.getShapeCont(),
                         signalLanes,
@@ -170,7 +204,8 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
         NBNode* n = (*i).second;
         int connectionID = 0; // unique within a junction
         const int nID = getID(n->getID(), nodeMap, nodeID);
-        if (n->numNormalConnections() > 0) {
+        const bool hasJunction = n->numNormalConnections() > 0 && noJunction.count(n) == 0;
+        if (hasJunction) {
             junctionOSS << "    <junction name=\"" << n->getID() << "\" id=\"" << nID << "\">\n";
         }
         std::vector<NBEdge*> incoming = (*i).second->getIncomingEdges();
@@ -178,6 +213,9 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             std::reverse(incoming.begin(), incoming.end());
         }
         for (NBEdge* inEdge : incoming) {
+            if (directSuccessors.count(inEdge) > 0) {
+                continue;
+            }
             std::string centerMark = "none";
             const int inEdgeID = getID(inEdge->getID(), edgeMap, edgeID);
             // group parallel edges
@@ -225,7 +263,7 @@ NWWriter_OpenDrive::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 parallel.clear();
             }
         }
-        if (n->numNormalConnections() > 0) {
+        if (hasJunction) {
             junctionOSS << "    </junction>\n";
         }
     }
@@ -279,9 +317,52 @@ NWWriter_OpenDrive::getDividerType(const NBEdge* e) {
 }
 
 
+const NBEdge*
+NWWriter_OpenDrive::getDirectSuccessor(const NBEdge* e, const double straightThresh) {
+    const NBNode* const node = e->getToNode();
+    std::vector<NBEdge::Connection> connections = e->getConnections();
+    if (connections.empty() || !node->geometryLike() || node->isTLControlled() || !node->getCrossings().empty()) {
+        return nullptr;
+    }
+    const NBEdge* const succ = connections.front().toEdge;
+    addPedestrianConnection(e, succ, connections);
+    // an OpenDRIVE road can only be linked to a single road
+    const int numLanes = e->getNumLanes();
+    if (e->isTurningDirectionAt(succ) || succ->getNumLanes() != numLanes || (int)connections.size() != numLanes) {
+        return nullptr;
+    }
+    for (int i = 0; i < numLanes; i++) {
+        const NBEdge::Connection& c = connections[i];
+        if (c.toEdge != succ || c.fromLane != i || c.toLane != i) {
+            return nullptr;
+        }
+    }
+    for (const NBEdge* const other : node->getIncomingEdges()) {
+        if (other != e && other->isConnectedTo(succ, true)) {
+            return nullptr;
+        }
+    }
+    // the connecting road may only be omitted if writeInternalEdge would give it
+    // a geometry without length. If the inner borders touch, it computes the
+    // reference line from the outer borders.
+    const int refLane = LHRL ? 0 : numLanes - 1;
+    if (getInnerLaneBorder(e, refLane).back().distanceTo(getInnerLaneBorder(succ, refLane).front()) > NUMERICAL_EPS) {
+        return nullptr;
+    }
+    bool ok = true;
+    const PositionVector outer = NBNode::bezierControlPoints(getOuterLaneBorder(e, refLane), getOuterLaneBorder(succ, refLane),
+                                 false, 25, 25, ok, nullptr, straightThresh, 0, OptionsCont::getOptions().getFloat("junctions.curve-scale"));
+    if (outer.size() != 0) {
+        return nullptr;
+    }
+    return succ;
+}
+
+
 void
 NWWriter_OpenDrive::writeNormalEdge(OutputDevice& device, const NBEdge* e,
                                     int edgeID, int fromNodeID, int toNodeID,
+                                    int predRoadID, int succRoadID,
                                     const bool origNames,
                                     const double straightThresh,
                                     const ShapeContainer& shc,
@@ -324,13 +405,25 @@ NWWriter_OpenDrive::writeNormalEdge(OutputDevice& device, const NBEdge* e,
     device.writeAttr("junction", -1);
     if (fromNodeID != INVALID_ID || toNodeID != INVALID_ID) {
         device.openTag("link");
-        if (fromNodeID != INVALID_ID) {
+        if (predRoadID != INVALID_ID) {
+            device.openTag("predecessor");
+            device.writeAttr("elementType", "road");
+            device.writeAttr("elementId", predRoadID);
+            device.writeAttr("contactPoint", "end");
+            device.closeTag();
+        } else if (fromNodeID != INVALID_ID) {
             device.openTag("predecessor");
             device.writeAttr("elementType", "junction");
             device.writeAttr("elementId", fromNodeID);
             device.closeTag();
         }
-        if (toNodeID != INVALID_ID) {
+        if (succRoadID != INVALID_ID) {
+            device.openTag("successor");
+            device.writeAttr("elementType", "road");
+            device.writeAttr("elementId", succRoadID);
+            device.writeAttr("contactPoint", "start");
+            device.closeTag();
+        } else if (toNodeID != INVALID_ID) {
             device.openTag("successor");
             device.writeAttr("elementType", "junction");
             device.writeAttr("elementId", toNodeID);
@@ -360,14 +453,19 @@ NWWriter_OpenDrive::writeNormalEdge(OutputDevice& device, const NBEdge* e,
             laneType = getLaneType(e->getPermissions(j));
         }
         device << "                    <lane id=\"" << s2x(j, numLanes) << "\" type=\"" << laneType << "\" level=\"true\">\n";
-        device << "                        <link/>\n";
-        // this could be used for geometry-link junctions without u-turn,
-        // predecessor and successors would be lane indices,
-        // road predecessor / successors would be of type 'road' rather than
-        // 'junction'
-        //device << "                            <predecessor id=\"-1\"/>\n";
-        //device << "                            <successor id=\"-1\"/>\n";
-        //device << "                        </link>\n";
+        if (predRoadID == INVALID_ID && succRoadID == INVALID_ID) {
+            device << "                        <link/>\n";
+        } else {
+            // directly linked roads have the same lanes
+            device << "                        <link>\n";
+            if (predRoadID != INVALID_ID) {
+                device << "                            <predecessor id=\"" << s2x(j, numLanes) << "\"/>\n";
+            }
+            if (succRoadID != INVALID_ID) {
+                device << "                            <successor id=\"" << s2x(j, numLanes) << "\"/>\n";
+            }
+            device << "                        </link>\n";
+        }
         device << "                        <width sOffset=\"0\" a=\"" << e->getLaneWidth(j) << "\" b=\"0\" c=\"0\" d=\"0\"/>\n";
         std::string markType = "broken";
         if (LHRL) {
