@@ -23,6 +23,7 @@
 #pragma once
 #include <config.h>
 
+#include <map>
 #include <vector>
 #include <set>
 #include <string>
@@ -212,6 +213,12 @@ public:
         /// @brief Called if the current route of the person shall be hidden
         long onCmdHideCurrentRoute(FXObject*, FXSelector, void*);
 
+        /// @brief Called if the routes of the whole plan shall be shown
+        long onCmdShowAllRoutes(FXObject*, FXSelector, void*);
+
+        /// @brief Called if the routes of the whole plan shall be hidden
+        long onCmdHideAllRoutes(FXObject*, FXSelector, void*);
+
         /// @brief Called if the walkingarea path of the person shall be shown
         long onCmdShowWalkingareaPath(FXObject*, FXSelector, void*);
 
@@ -241,6 +248,8 @@ public:
         VO_SHOW_WALKINGAREA_PATH = 1,
         /// @brief show persons's current route
         VO_SHOW_ROUTE = 2,
+        /// @brief show the routes of all stages of the plan
+        VO_SHOW_ALL_ROUTES = 4,
         /// @brief track person
         VO_TRACKED = 8
     };
@@ -276,6 +285,18 @@ private:
 
     /// @brief draw walking area path
     void drawAction_drawWalkingareaPath(const GUIVisualizationSettings& s) const;
+
+    /// @brief draw the given edges, optionally avoiding sidewalks
+    void drawAction_drawEdges(const GUIVisualizationSettings& s, const ConstMSEdgeVector& edges, const bool skipSidewalks) const;
+
+    /// @brief draw the routes and stops of all stages of the plan
+    void drawAction_drawPlan(const GUIVisualizationSettings& s) const;
+
+    /// @brief draw and label the position of the waiting stage with the given offset to the current stage
+    void drawAction_drawStop(const GUIVisualizationSettings& s, const int offset, std::map<const MSLane*, int>& labels) const;
+
+    /// @brief return the edges which may be used by the riding stage with the given offset to the current stage
+    std::set<ConstMSEdgeVector> getRideEdges(const int offset) const;
 
     /// The mutex used to avoid concurrent updates of the vehicle buffer
     mutable FXMutex myLock;

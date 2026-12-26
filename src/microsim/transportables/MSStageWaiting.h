@@ -56,6 +56,11 @@ public:
 
     SUMOTime getPlannedDuration() const;
 
+    /// @brief return the type of activity
+    const std::string& getActType() const {
+        return myActType;
+    }
+
     SUMOTime getJumpDuration() const {
         return myJumpDuration;
     }

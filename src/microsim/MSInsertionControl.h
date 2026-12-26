@@ -179,6 +179,9 @@ public:
     /// @brief return parameters for the given flow
     const SUMOVehicleParameter* getFlowPars(const std::string& id) const;
 
+    /// @brief return the route ids of the active flows which have one of the given ids or lines
+    std::vector<std::string> getFlowRouteIDs(const std::set<std::string>& idsOrLines) const;
+
     /// @brief Returns the id of a flow which still inserts vehicles on the given route (empty if there is none)
     std::string getFlowUsingRoute(const std::string& routeID) const;
 
