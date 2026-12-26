@@ -282,7 +282,11 @@ avoidance. To achieve this, the “striping”-model divides the lateral
 width of a lane into discrete stripes of fixed width. This width is user
 configurable using the option **--pedestrian.striping.stripe-width** {{DT_FLOAT}} and defaults to 0.65 m and
 doesn't have to match the lateral resolution of the sublane model. These stripes are
-similar to lanes of a multi-lane road. Collision avoidance is thus
+similar to lanes of a multi-lane road. The number of stripes of a lane is
+its width divided by the stripe width, rounded to the nearest integer and at
+least 1. If two or more stripes are together wider than the lane, their lateral
+spacing is reduced so that the outer stripe centers keep a distance of half a
+stripe width from the lane borders. Collision avoidance is thus
 reduced to maintaining sufficient distance within the same stripe.
 Whenever a pedestrian comes too close to another pedestrian within the
 same stripe it moves in the y-direction (laterally) as well as in the
