@@ -320,6 +320,8 @@ InternalTestStep::InternalTestStep(InternalTest* testSystem, const std::string& 
         lockSelection();
     } else if (function == "selectionRectangle") {
         selectionRectangle();
+    } else if (function == "removeRectangle") {
+        removeRectangle();
     } else if (function == "createDataSet") {
         createDataSet();
     } else if (function == "createDataInterval") {
@@ -1577,6 +1579,21 @@ InternalTestStep::selectionRectangle() const {
 
 
 void
+InternalTestStep::removeRectangle() const {
+    if (myArguments.size() != 3 || (myTestSystem->getViewPositions().count(myArguments[1]) == 0) ||
+            (myTestSystem->getViewPositions().count(myArguments[2]) == 0)) {
+        writeError("removeRectangle", 0, "<viewPosition, viewPosition>");
+    } else {
+        // get position
+        const auto& from = myTestSystem->getViewPositions().at(myArguments[1]);
+        const auto& to = myTestSystem->getViewPositions().at(myArguments[2]);
+        // drag and drop in the current mode
+        buildMouseDragDrop(from, 0, 0, to, 0, 0, "alt+shift");
+    }
+}
+
+
+void
 InternalTestStep::createDataSet() const {
     if ((myArguments.size() != 1) || !checkStringArgument(myArguments[0])) {
         writeError("createDataSet", 0, "<dataSetId>");
@@ -2821,6 +2838,8 @@ InternalTestStep::buildMouseClickEvent(FXSelType type, const InternalTest::ViewP
         clickEvent->state = CONTROLMASK;
     } else if (keyModifier == "shift") {
         clickEvent->state = SHIFTMASK;
+    } else if (keyModifier == "alt+shift") {
+        clickEvent->state = ALTMASK | SHIFTMASK;
     } else {
         clickEvent->state = 0;
     }

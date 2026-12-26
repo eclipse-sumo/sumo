@@ -207,3 +207,17 @@ def selectionRectangle(referencePosition, positionA, positionB):
     keyRelease('shift')
     # wait for gl debug
     time.sleep(DELAY_SELECT)
+
+
+def removeRectangle(referencePosition, positionA, positionB):
+    """
+    @brief drag a rectangle holding ALT+SHIFT
+    """
+    keyPress('alt')
+    keyPress('shift')
+    dragDrop(referencePosition, positionA.x, positionA.y, positionB.x, positionB.y)
+    time.sleep(DELAY_KEY)
+    keyRelease('shift')
+    keyRelease('alt')
+    # wait for gl debug
+    time.sleep(DELAY_SELECT)

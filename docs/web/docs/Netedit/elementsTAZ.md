@@ -17,8 +17,10 @@ A [traffic analysis zone (TAZ)](../Demand/Importing_O/D_Matrices.md#describing_t
 
 Click a zone in **TAZ** mode to edit its edges. The **Membership** control changes what happens when you click an edge.
 
-- **Toggle** adds or removes the clicked edge. Set **New source** and **New sink** before adding an edge to give it custom weights.
+- **Toggle** adds or removes the clicked edge. Hold <kbd>Shift</kbd> and drag with the left mouse button to add all edges in the rectangle. Set **New source** and **New sink** before adding an edge to give it custom weights.
 - **Keep** selects an existing member edge for editing. Hold <kbd>Shift</kbd> and drag with the left mouse button to select multiple edges. Enter **Source** and **Sink** weights in **Selection Statistics**.
+
+With both settings, hold <kbd>Alt</kbd> + <kbd>Shift</kbd> and drag with the left mouse button to remove all edges in the rectangle from the zone.
 
 Click **Confirm changes** to apply the edits or **Cancel changes** to discard them. Use [Inspect mode](editModesCommon.md#inspect) to edit zone attributes such as its name and color.
 
