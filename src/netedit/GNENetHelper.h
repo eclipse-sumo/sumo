@@ -1139,6 +1139,64 @@ struct GNENetHelper {
         SavingStatus& operator=(const SavingStatus&) = delete;
     };
 
+    /// @brief class for renaming or removing an E1 detector in the parameters of TLS programs
+    class GNEChange_ReplaceE1InTLS : public GNEChange {
+        FXDECLARE_ABSTRACT(GNEChange_ReplaceE1InTLS)
+
+    public:
+        /// @brief constructor (an empty newID removes the parameters)
+        GNEChange_ReplaceE1InTLS(GNENet* net, const std::string& oldID, const std::string& newID);
+
+        /// @brief destructor
+        ~GNEChange_ReplaceE1InTLS();
+
+        /// @brief undo action
+        void undo();
+
+        /// @brief redo action
+        void redo();
+
+        /// @brief undo name
+        std::string undoName() const;
+
+        /// @brief get Redo name
+        std::string redoName() const;
+
+        /// @brief whether any TLS program references the detector
+        bool trueChange();
+
+    private:
+        /// @brief TLS parameter that references the detector
+        struct Reference {
+            /// @brief TLS definition that holds the parameter
+            NBTrafficLightDefinition* definition;
+
+            /// @brief parameter key (a lane ID or extra-detectors)
+            std::string key;
+
+            /// @brief original parameter value
+            std::string oldValue;
+
+            /// @brief new parameter value (the parameter is removed if it is empty)
+            std::string newValue;
+        };
+
+        /// @brief set all referencing parameters to their new or old values
+        void setParameters(const bool useNewValue);
+
+        /// @brief net
+        GNENet* myNet;
+
+        /// @brief original detector ID
+        const std::string myOldID;
+
+        /// @brief new detector ID (empty if the detector is removed)
+        const std::string myNewID;
+
+        /// @brief all TLS parameters that reference the detector
+        std::vector<Reference> myReferences;
+    };
+
     /// @brief class for GNEChange_ReplaceEdgeInTLS
     class GNEChange_ReplaceEdgeInTLS : public GNEChange {
         FXDECLARE_ABSTRACT(GNEChange_ReplaceEdgeInTLS)
