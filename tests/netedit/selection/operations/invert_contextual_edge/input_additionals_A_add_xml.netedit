@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T09:01:53.262821+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T09:01:56.971440+00:00 by Eclipse SUMO netedit v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -21,9 +21,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <busStop id="bs_1" lane="EdgeExternBot_0" startPos="17.24" endPos="27.24">
         <access lane="-E0_0" pos="19.80"/>
     </busStop>
-    <busStop id="bs_2" lane="EdgeExternBot_0" startPos="147.76" endPos="157.76">
-        <access lane="E1_0" pos="2.80"/>
-    </busStop>
+    <busStop id="bs_2" lane="EdgeExternBot_0" startPos="147.76" endPos="157.76"/>
     <busStop id="bs_3" lane="EdgeExternTop_0" startPos="17.24" endPos="27.24">
         <access lane="-E1_0" pos="19.80"/>
     </busStop>
@@ -31,7 +29,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <inductionLoop id="e1_0" lane="E0_1" pos="2.80" period="300.00" file="e1_0.xml"/>
     <inductionLoop id="e1_1" lane="-E0_1" pos="19.80" period="300.00" file="e1_1.xml"/>
     <inductionLoop id="e1_2" lane="-E1_1" pos="19.80" period="300.00" file="e1_2.xml"/>
-    <inductionLoop id="e1_3" lane="E1_1" pos="2.80" period="300.00" file="e1_3.xml"/>
+    <inductionLoop id="e1_3" lane="E1_0" pos="2.80" period="300.00" file="e1_3.xml"/>
     <!-- Shapes -->
     <poly id="po_0" color="red" fill="1" layer="0.00" shape="-10.000000,10.000000 -15.000000,10.000000 -15.000000,15.000000 -10.000000,15.000000 -10.000000,10.000000"/>
     <poi id="poi_0" lane="-E9_0" pos="9.80"/>
