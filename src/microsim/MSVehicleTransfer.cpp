@@ -27,6 +27,7 @@
 #include "MSNet.h"
 #include "MSLane.h"
 #include "MSEdge.h"
+#include "MSStop.h"
 #include "MSVehicle.h"
 #include "MSParkingArea.h"
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
@@ -130,10 +131,13 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
         if (desc.myParking) {
             MSParkingArea* pa = desc.myVeh->getCurrentParkingArea();
             const double departPos = pa != nullptr ? pa->getInsertionPosition(*desc.myVeh) : desc.myVeh->getPositionOnLane();
+            const double posLat = desc.myVeh->getLateralPositionOnLane();
             // handle parking vehicles
             desc.myVeh->setIdling(true);
-            if (desc.myVeh->getMutableLane()->isInsertionSuccess(desc.myVeh, 0, departPos, desc.myVeh->getLateralPositionOnLane(),
-                    false, MSMoveReminder::NOTIFICATION_PARKING)) {
+            // a vehicle from the opposite side may have halted away from its lot and leaves from there unless it is blocked
+            if ((pa != nullptr && desc.myVeh->getLaneChangeModel().isOpposite()
+                    && desc.myVeh->getMutableLane()->isInsertionSuccess(desc.myVeh, 0, desc.myVeh->getNextStop().entryPos, posLat, false, MSMoveReminder::NOTIFICATION_PARKING))
+                    || desc.myVeh->getMutableLane()->isInsertionSuccess(desc.myVeh, 0, departPos, posLat, false, MSMoveReminder::NOTIFICATION_PARKING)) {
                 MSNet::getInstance()->informVehicleStateListener(desc.myVeh, MSNet::VehicleState::ENDING_PARKING);
                 desc.myVeh->getMutableLane()->removeParking(desc.myVeh);
                 // at this point we are in the lane, blocking traffic & if required we configure the exit manoeuvre

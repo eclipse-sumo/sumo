@@ -38,7 +38,7 @@
 double
 MSStop::getEndPos(const SUMOVehicle& veh) const {
     const double brakePos = veh.getEdge() == getEdge() ? veh.getPositionOnLane() + veh.getBrakeGap() : 0;
-    if ((pars.parametersSet & STOP_END_SET) != 0) {
+    if ((pars.parametersSet & STOP_END_SET) != 0 || (isOpposite && parkingarea != nullptr)) {
         return pars.endPos;
     } else if (busstop != nullptr) {
         return busstop->getLastFreePos(veh, brakePos);
@@ -220,7 +220,9 @@ MSStop::getSpeed() const {
 
 bool
 MSStop::isInRange(const double pos, const double tolerance) const {
-    return pars.startPos - tolerance <= pos && pars.endPos + tolerance >= pos;
+    // the positions of opposite stops are given in driving direction but pos refers to the edge of the stop lane
+    const double stopPos = isOpposite ? lane->getOppositePos(pos) : pos;
+    return pars.startPos - tolerance <= stopPos && pars.endPos + tolerance >= stopPos;
 }
 
 

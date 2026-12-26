@@ -35,6 +35,7 @@
 // class declarations
 // ===========================================================================
 class MSLane;
+class MSVehicle;
 class SUMOVehicle;
 class MSTransportable;
 class MSBaseVehicle;
@@ -158,7 +159,12 @@ public:
     /// @brief Returns the area occupancy
     int getOccupancyIncludingBlocked() const;
 
-    int getOccupancyIncludingReservations(const SUMOVehicle* forVehicle) const;
+    /** @brief Returns the area occupancy including reservations by other vehicles
+     * @param[in] forVehicle The vehicle for which the occupancy is queried
+     * @param[in] includeLocal Whether to count the reservations of vehicles that approach on the lane of the parkingArea.
+     *   They are only updated by vehicles in forward direction and are outdated for vehicles from the opposite side.
+     */
+    int getOccupancyIncludingReservations(const SUMOVehicle* forVehicle, bool includeLocal = true) const;
 
     int getOccupancyIncludingRemoteReservations(const SUMOVehicle* forVehicle) const;
 
@@ -230,6 +236,16 @@ public:
      * @return The last free position of this bus stop
      */
     double getLastFreePosWithReservation(SUMOTime t, const SUMOVehicle& forVehicle, double brakePos);
+
+    /** @brief Returns the position up to which a vehicle from the opposite side may drive
+     *
+     * The vehicle waits upstream of the parkingArea so that parking vehicles can leave, unless there is a free
+     * space that is not needed by other vehicles from the opposite side which are ahead of it.
+     * @param[in] forVehicle The approaching vehicle
+     * @param[in] brakePos The position at which the vehicle can come to a halt
+     * @return The position in driving direction of the vehicle (as brakePos)
+     */
+    double getLastFreePosOpposite(const MSVehicle& forVehicle, double brakePos) const;
 
     /// @brief Returns the position of parked vehicle
     Position getVehiclePosition(const SUMOVehicle& forVehicle) const;

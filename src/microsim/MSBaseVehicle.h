@@ -1037,6 +1037,9 @@ public:
     /// @brief interpret stop lane on opposite side of the road
     static MSLane* interpretOppositeStop(SUMOVehicleParameter::Stop& stop);
 
+    /// @brief copy the positions of an opposite parkingArea stop to new parameters for the same parkingArea
+    static void keepOppositeParkingPos(const MSStop& old, SUMOVehicleParameter::Stop& stop);
+
     /// @name state io
     //@{
     void rememberBlockedParkingArea(const MSStoppingPlace* pa, bool local);

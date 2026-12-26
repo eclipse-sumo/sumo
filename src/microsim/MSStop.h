@@ -91,6 +91,8 @@ public:
     bool startedFromState = false;
     /// @brief whehther the vehicle stopped despite having a waypoing
     bool waypointWithStop = false;
+    /// @brief whether the vehicle waits upstream for a free space in a parkingArea on the opposite side
+    bool waitForSpace = false;
     /// @brief route indices on looped route that were skipped before this stop (after pior stop or depart edge)
     std::vector<int> skips;
     /// @brief the exact position when entering the stop (for state saving)
