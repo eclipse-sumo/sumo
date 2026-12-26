@@ -1,0 +1,6 @@
+<connections>
+    <connection from="WC" to="CS" fromLane="1" toLane="1"/>
+    <connection from="WC" to="CE" fromLane="1" toLane="1"/>
+    <!-- the custom position is behind the opposing stream: EC->CW must still yield -->
+    <connection from="WC" to="CN" fromLane="1" toLane="1" contPos="9"/>
+</connections>
