@@ -100,6 +100,19 @@ if not. Additionally, lane sections that are very short, this means the
 the last one, are removed. We have seen this only in automatically
 generated (scanned) networks.
 
+## Lane Widths
+
+Lane widths are read from the `<width>` records of a lane. A lane without
+`<width>` records may be described by `<border>` records instead. Its width is
+then the distance between its border and the border of the next inner lane
+(the center lane for the lanes `1` and `-1`). The `<width>` records take
+precedence if a lane has both. If the next inner lane has no `<border>`
+records, netconvert warns and ignores the border of the outer lane.
+
+The borders of right lanes are negative. If the outermost border at the start of
+a record has the opposite sign, netconvert inverts the sign of all borders of that
+side of the lane section.
+
 ## Dealing with Speed Changes
 
 OpenDRIVE allows to define changes of the allowed velocity along a lane.
