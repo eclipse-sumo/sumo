@@ -1017,8 +1017,17 @@ MFXListIcon::insertItem(FXint index, MFXListIconItem* item, FXbool notify) {
             currentItem->setFocus(TRUE);
         }
     }
-    // apply filter
-    setFilter(filter, nullptr);
+    if (index == (int)items.size() - 1) {
+        // an appended item does not affect the other filtered items
+        item->show = showItem(item->getText());
+        if (item->show) {
+            itemFiltered.push_back(item);
+        }
+        recalc();
+    } else {
+        // apply filter
+        setFilter(filter, nullptr);
+    }
     return index;
 }
 
