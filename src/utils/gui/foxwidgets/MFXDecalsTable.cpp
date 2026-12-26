@@ -19,6 +19,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/StdDefs.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/images/GUIIconSubSys.h>
 #include <utils/gui/windows/GUIAppEnum.h>
@@ -46,8 +47,9 @@ FXDEFMAP(MFXDecalsTable) MFXDecalsTableMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_DECALSTABLE_CHECKBOX,   MFXDecalsTable::onCmdEditRowCheckBox),
     FXMAPFUNC(SEL_COMMAND,  MID_DECALSTABLE_OPEN,       MFXDecalsTable::onCmdOpenDecal),
     FXMAPFUNC(SEL_COMMAND,  MID_DECALSTABLE_ADD,        MFXDecalsTable::onCmdAddRow),
-    FXMAPFUNC(SEL_UPDATE,   MID_DECALSTABLE_ADD,        MFXDecalsTable::onUpdAddRow),
     FXMAPFUNC(SEL_COMMAND,  MID_DECALSTABLE_REMOVE,     MFXDecalsTable::onCmdRemoveRow),
+    FXMAPFUNC(SEL_COMMAND,  MID_DECALSTABLE_PREVIOUS,   MFXDecalsTable::onCmdPreviousDecals),
+    FXMAPFUNC(SEL_COMMAND,  MID_DECALSTABLE_NEXT,       MFXDecalsTable::onCmdNextDecals),
 };
 
 // Object implementation
@@ -69,8 +71,13 @@ MFXDecalsTable::MFXDecalsTable(GUIDialog_ViewSettings* dialogViewSettingsParent,
     // create vertical frame for rows
     myColumnsFrame = new FXHorizontalFrame(this, GUIDesignAuxiliarFrame);
     // create add button
-    myAddButton = GUIDesigns::buildFXButton(this, "", TL("Add decal"), TL("Add decal."),
+    FXHorizontalFrame* buttonsFrame = new FXHorizontalFrame(this, GUIDesignAuxiliarHorizontalFrame);
+    myAddButton = GUIDesigns::buildFXButton(buttonsFrame, "", TL("Add decal"), TL("Add decal."),
                                             GUIIconSubSys::getIcon(GUIIcon::ADD), this, MID_DECALSTABLE_ADD, GUIDesignButtonIcon);
+    myPreviousButton = GUIDesigns::buildFXButton(buttonsFrame, "", TL("Show previous decals"), TL("Show previous decals."),
+                       GUIIconSubSys::getIcon(GUIIcon::ARROW_LEFT), this, MID_DECALSTABLE_PREVIOUS, GUIDesignButtonIcon);
+    myNextButton = GUIDesigns::buildFXButton(buttonsFrame, "", TL("Show next decals"), TL("Show next decals."),
+                   GUIIconSubSys::getIcon(GUIIcon::ARROW_RIGHT), this, MID_DECALSTABLE_NEXT, GUIDesignButtonIcon);
 }
 
 
@@ -108,12 +115,14 @@ MFXDecalsTable::fillTable() {
     for (int i = 0; i < (FXint)columnsType.size(); i++) {
         myColumns.push_back(new Column(this, i, columnsType.at(i)));
     }
-    // get num decals
-    const int numDecals = decals.size() < MAXROWS ? (int)decals.size() : MAXROWS;
+    // keep the first shown decal within the list, which may have shrunk
+    const int lastFirstDecal = MAX2((int)decals.size() - 1, 0) / MAXROWS * MAXROWS;
+    myFirstDecal = MIN2(myFirstDecal, lastFirstDecal);
+    const int numDecals = MIN2((int)decals.size() - myFirstDecal, MAXROWS);
     // create rows
     for (int i = 0; i < numDecals; i++) {
         // get decal
-        const auto& decal = decals.at(i);
+        const auto& decal = decals.at(myFirstDecal + i);
         // create row
         auto row = new Row(this);
         // fill cells
@@ -142,10 +151,30 @@ MFXDecalsTable::fillTable() {
     myColumns.at(7)->setColumnLabel("rotation", "");
     myColumns.at(8)->setColumnLabel("layer", "");
     myColumns.at(9)->setColumnLabel("sRel", "screen relative");
-    // adjust height (header + rows + add button)
+    // the buttons to change the shown decals are only needed if the table cannot show all decals
+    if ((int)decals.size() > MAXROWS) {
+        myPreviousButton->show();
+        myNextButton->show();
+    } else {
+        myPreviousButton->hide();
+        myNextButton->hide();
+    }
+    if (myFirstDecal > 0) {
+        myPreviousButton->enable();
+    } else {
+        myPreviousButton->disable();
+    }
+    if (myFirstDecal < lastFirstDecal) {
+        myNextButton->enable();
+    } else {
+        myNextButton->disable();
+    }
+    // adjust height (header + rows + buttons)
     setHeight((numDecals + 2) * GUIDesignHeight);
     // call create to create all row's elements
     create();
+    // the index column has no label, its width depends on the shown indices (measurable after create)
+    myColumns.at(0)->setColumnLabel("", "");
 }
 
 
@@ -276,7 +305,7 @@ MFXDecalsTable::onCmdEditRowString(FXObject* sender, FXSelector, void*) {
     for (int rowIndex = 0; rowIndex < (int)myRows.size(); rowIndex++) {
         // continue depending of string
         if (myRows.at(rowIndex)->getCells().at(2)->getTextField() == sender) {
-            decals.at(rowIndex).filename = value;
+            decals.at(myFirstDecal + rowIndex).filename = value;
         }
     }
     // update view
@@ -294,17 +323,17 @@ MFXDecalsTable::onCmdEditRowSpinner(FXObject* sender, FXSelector, void*) {
     // set filename
     for (int rowIndex = 0; rowIndex < (int)myRows.size(); rowIndex++) {
         if (myRows.at(rowIndex)->getCells().at(3)->getSpinner() == sender) {
-            decals.at(rowIndex).centerX = value;
+            decals.at(myFirstDecal + rowIndex).centerX = value;
         } else if (myRows.at(rowIndex)->getCells().at(4)->getSpinner() == sender) {
-            decals.at(rowIndex).centerY = value;
+            decals.at(myFirstDecal + rowIndex).centerY = value;
         } else if (myRows.at(rowIndex)->getCells().at(5)->getSpinner() == sender) {
-            decals.at(rowIndex).width = value;
+            decals.at(myFirstDecal + rowIndex).width = value;
         } else if (myRows.at(rowIndex)->getCells().at(6)->getSpinner() == sender) {
-            decals.at(rowIndex).height = value;
+            decals.at(myFirstDecal + rowIndex).height = value;
         } else if (myRows.at(rowIndex)->getCells().at(7)->getSpinner() == sender) {
-            decals.at(rowIndex).rot = value;
+            decals.at(myFirstDecal + rowIndex).rot = value;
         } else if (myRows.at(rowIndex)->getCells().at(8)->getSpinner() == sender) {
-            decals.at(rowIndex).layer = value;
+            decals.at(myFirstDecal + rowIndex).layer = value;
         }
     }
     // update view
@@ -324,7 +353,7 @@ MFXDecalsTable::onCmdEditRowCheckBox(FXObject* sender, FXSelector, void*) {
     // set filename
     for (int rowIndex = 0; rowIndex < (int)myRows.size(); rowIndex++) {
         if (myRows.at(rowIndex)->getCells().at(9)->getCheckButton() == sender) {
-            decals.at(rowIndex).screenRelative = (checkButton->getCheck() == TRUE) ? true : false;
+            decals.at(myFirstDecal + rowIndex).screenRelative = (checkButton->getCheck() == TRUE) ? true : false;
         }
     }
     // update view
@@ -358,7 +387,7 @@ MFXDecalsTable::onCmdOpenDecal(FXObject* sender, FXSelector, void*) {
                 // set text in filename
                 myRows.at(rowIndex)->getCells().at(2)->getTextField()->setText(opendialog.getFilename());
                 // update filename in decal
-                decals.at(rowIndex).filename = opendialog.getFilename().text();
+                decals.at(myFirstDecal + rowIndex).filename = opendialog.getFilename().text();
                 // update view
                 myDialogViewSettings->getSUMOAbstractView()->update();
                 return 1;
@@ -371,21 +400,14 @@ MFXDecalsTable::onCmdOpenDecal(FXObject* sender, FXSelector, void*) {
 
 long
 MFXDecalsTable::onCmdAddRow(FXObject*, FXSelector, void*) {
+    auto& decals = myDialogViewSettings->getSUMOAbstractView()->getDecals();
     // add a new decal
-    myDialogViewSettings->getSUMOAbstractView()->getDecals().push_back(GUISUMOAbstractView::Decal());
+    decals.push_back(GUISUMOAbstractView::Decal());
+    // show the decals which include the new one
+    myFirstDecal = ((int)decals.size() - 1) / MAXROWS * MAXROWS;
     // refill table
     fillTable();
     return 1;
-}
-
-
-long
-MFXDecalsTable::onUpdAddRow(FXObject* sender, FXSelector, void* ptr) {
-    if (myDialogViewSettings->getSUMOAbstractView()->getDecals().size() < MAXROWS) {
-        return sender->handle(this, FXSEL(SEL_COMMAND, ID_ENABLE), ptr);
-    } else {
-        return sender->handle(this, FXSEL(SEL_COMMAND, ID_DISABLE), ptr);
-    }
 }
 
 
@@ -397,7 +419,7 @@ MFXDecalsTable::onCmdRemoveRow(FXObject* sender, FXSelector, void*) {
     for (int rowIndex = 0; rowIndex < (int)myRows.size(); rowIndex++) {
         if (myRows.at(rowIndex)->getCells().back()->getButton() == sender) {
             // remove row
-            decals.erase(decals.begin() + rowIndex);
+            decals.erase(decals.begin() + myFirstDecal + rowIndex);
             // update view
             myDialogViewSettings->getSUMOAbstractView()->update();
             // refill table
@@ -405,6 +427,23 @@ MFXDecalsTable::onCmdRemoveRow(FXObject* sender, FXSelector, void*) {
             return 1;
         }
     }
+    return 1;
+}
+
+
+long
+MFXDecalsTable::onCmdPreviousDecals(FXObject*, FXSelector, void*) {
+    myFirstDecal = MAX2(myFirstDecal - MAXROWS, 0);
+    fillTable();
+    return 1;
+}
+
+
+long
+MFXDecalsTable::onCmdNextDecals(FXObject*, FXSelector, void*) {
+    // fillTable() limits the index to the last decals
+    myFirstDecal += MAXROWS;
+    fillTable();
     return 1;
 }
 
@@ -590,6 +629,20 @@ MFXDecalsTable::Cell::showIndexLabelBold() {
 
 
 int
+MFXDecalsTable::Cell::getIndexLabelMinWidth() const {
+    // the bold font is the wider one; add frame and padding of the label
+    return myIndexLabelBold->getFont()->getTextWidth(myIndexLabelBold->getText()) + 2 * EXTRAMARGIN;
+}
+
+
+void
+MFXDecalsTable::Cell::setIndexLabelWidth(const int width) {
+    myIndexLabel->setWidth(width);
+    myIndexLabelBold->setWidth(width);
+}
+
+
+int
 MFXDecalsTable::Cell::getCol() const {
     return myCol;
 }
@@ -713,8 +766,13 @@ MFXDecalsTable::Column::adjustColumnWidth() {
         int columnWidth = GUIDesignHeight;
         // adjust depending of label
         if ((myType == 's') || (myType == 'p') || (myType == 'c')) {
-            // calculate top label width
-            columnWidth = myTopLabel->getFont()->getTextWidth(myTopLabel->getText().text(), myTopLabel->getText().length() + EXTRAMARGIN);
+            // calculate top label width with room for additional digits
+            columnWidth = myTopLabel->getFont()->getTextWidth(myTopLabel->getText() + FXString('0', EXTRAMARGIN));
+        } else if (myType == 'i') {
+            // indices with three or more digits need a wider column
+            for (const auto& row : myTable->myRows) {
+                columnWidth = MAX2(columnWidth, row->getCells().at(myIndex)->getIndexLabelMinWidth());
+            }
         }
         // adjust width in all rows
         for (const auto& row : myTable->myRows) {
@@ -724,6 +782,8 @@ MFXDecalsTable::Column::adjustColumnWidth() {
                 row->getCells().at(myIndex)->getButton()->setWidth(columnWidth);
             } else if (row->getCells().at(myIndex)->getSpinner()) {
                 row->getCells().at(myIndex)->getSpinner()->setWidth(columnWidth);
+            } else if (row->getCells().at(myIndex)->getIndexLabel()) {
+                row->getCells().at(myIndex)->setIndexLabelWidth(columnWidth);
             }
         }
         // adjust labels and vertical frames
@@ -774,9 +834,9 @@ MFXDecalsTable::Row::Row(MFXDecalsTable* table) :
             case ('i'): {
                 // create labels for index
                 auto indexLabel = new FXLabel(table->myColumns.at(columnIndex)->getVerticalCellFrame(),
-                                              toString(myTable->myRows.size()).c_str(), nullptr, GUIDesignLabelThickedFixed(30));
+                                              toString(myTable->myFirstDecal + myTable->myRows.size()).c_str(), nullptr, GUIDesignLabelThickedFixed(30));
                 auto indexLabelBold = new FXLabel(table->myColumns.at(columnIndex)->getVerticalCellFrame(),
-                                                  toString(myTable->myRows.size()).c_str(), nullptr, GUIDesignLabelThickedFixed(30));
+                                                  toString(myTable->myFirstDecal + myTable->myRows.size()).c_str(), nullptr, GUIDesignLabelThickedFixed(30));
                 // set fonts
                 indexLabel->setFont(myTable->myIndexFont);
                 indexLabelBold->setFont(myTable->myIndexSelectedFont);
