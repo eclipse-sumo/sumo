@@ -40,6 +40,7 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/div/GUIGlobalViewObjectsHandler.h>
 #include <utils/gui/images/GUITextureSubSys.h>
+#include <utils/gui/windows/GUIPerspectiveChanger.h>
 #include <utils/options/OptionsCont.h>
 
 #include "GNEApplicationWindow.h"
@@ -1989,8 +1990,9 @@ GNEViewNetHelper::SelectingArea::moveRectangleSelection() {
     // only update selection corner 2
     selectionCorner2 = myViewNet->getPositionInformation();
     // update status bar
-    myViewNet->setStatusBarText(TL("Selection width:") + toString(fabs(selectionCorner1.x() - selectionCorner2.x()))
-                                + TL(" height:") + toString(fabs(selectionCorner1.y() - selectionCorner2.y()))
+    const PositionVector shape = getRectangleShape();
+    myViewNet->setStatusBarText(TL("Selection width:") + toString(shape[0].distanceTo2D(shape[3]))
+                                + TL(" height:") + toString(shape[0].distanceTo2D(shape[1]))
                                 + TL(" diagonal:") + toString(selectionCorner1.distanceTo2D(selectionCorner2)));
 }
 
@@ -2008,15 +2010,12 @@ GNEViewNetHelper::SelectingArea::finishRectangleSelection() {
 void
 GNEViewNetHelper::SelectingArea::processRectangleSelection() {
     // shift held down on mouse-down and mouse-up and check that rectangle exist
-    if ((abs(selectionCorner1.x() - selectionCorner2.x()) > 0.01) &&
-            (abs(selectionCorner1.y() - selectionCorner2.y()) > 0.01) &&
+    const PositionVector shape = getRectangleShape();
+    if ((shape[0].distanceTo2D(shape[3]) > 0.01) &&
+            (shape[0].distanceTo2D(shape[1]) > 0.01) &&
             myViewNet->myMouseButtonKeyPressed.shiftKeyPressed()) {
-        // create boundary between two corners
-        Boundary rectangleBoundary;
-        rectangleBoundary.add(selectionCorner1);
-        rectangleBoundary.add(selectionCorner2);
-        // process selection within boundary
-        processBoundarySelection(rectangleBoundary);
+        // process selection within the rectangle
+        processShapeSelection(shape);
     }
 }
 
@@ -2024,15 +2023,12 @@ GNEViewNetHelper::SelectingArea::processRectangleSelection() {
 std::vector<GNEEdge*>
 GNEViewNetHelper::SelectingArea::processEdgeRectangleSelection() {
     // shift held down on mouse-down and mouse-up and check that rectangle exist
-    if ((abs(selectionCorner1.x() - selectionCorner2.x()) > 0.01) &&
-            (abs(selectionCorner1.y() - selectionCorner2.y()) > 0.01) &&
+    const PositionVector shape = getRectangleShape();
+    if ((shape[0].distanceTo2D(shape[3]) > 0.01) &&
+            (shape[0].distanceTo2D(shape[1]) > 0.01) &&
             myViewNet->myMouseButtonKeyPressed.shiftKeyPressed()) {
-        // create boundary between two corners
-        Boundary rectangleBoundary;
-        rectangleBoundary.add(selectionCorner1);
-        rectangleBoundary.add(selectionCorner2);
-        // get all elements in boundary
-        myViewNet->updateObjectsInShape(rectangleBoundary.getShape(false));
+        // get all elements in the rectangle
+        myViewNet->updateObjectsInShape(shape);
         // return all edges
         return myViewNet->getViewObjectsSelector().getEdges();
     } else {
@@ -2050,21 +2046,33 @@ GNEViewNetHelper::SelectingArea::drawRectangleSelection(const RGBColor& color) c
         glLineWidth(2);
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
         glBegin(GL_QUADS);
-        glVertex2d(selectionCorner1.x(), selectionCorner1.y());
-        glVertex2d(selectionCorner1.x(), selectionCorner2.y());
-        glVertex2d(selectionCorner2.x(), selectionCorner2.y());
-        glVertex2d(selectionCorner2.x(), selectionCorner1.y());
+        for (const Position& corner : getRectangleShape()) {
+            glVertex2d(corner.x(), corner.y());
+        }
         glEnd();
         GLHelper::popMatrix();
     }
 }
 
 
+PositionVector
+GNEViewNetHelper::SelectingArea::getRectangleShape() const {
+    // the window is rotated with respect to the network (see screenPos2NetPos)
+    const double rotation = DEG2RAD(myViewNet->getChanger().getRotation());
+    // rotate both corners into window axes, build the rectangle and rotate it back
+    PositionVector corners(selectionCorner1, selectionCorner2);
+    corners.rotate2D(rotation);
+    PositionVector shape = corners.getBoxBoundary().getShape(false);
+    shape.rotate2D(-rotation);
+    return shape;
+}
+
+
 void
-GNEViewNetHelper::SelectingArea::processBoundarySelection(const Boundary& boundary) {
+GNEViewNetHelper::SelectingArea::processShapeSelection(const PositionVector& shape) {
     const bool selEdges = myViewNet->myNetworkViewOptions.selectEdges();
-    // obtain all elements in boundary
-    myViewNet->updateObjectsInShape(boundary.getShape(false));
+    // obtain all elements in shape
+    myViewNet->updateObjectsInShape(shape);
     // filter ACsInBoundary depending of current supermode
     std::vector<GNEAttributeCarrier*> ACsFiltered;
     ACsFiltered.reserve(myViewNet->getViewObjectsSelector().getAttributeCarriers().size());
