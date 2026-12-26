@@ -1,0 +1,12 @@
+<routes>
+    <vType id="t" sigma="0" speedFactor="1" lcOpposite="10" lcSpeedGain="10"/>
+    <vType id="slow" sigma="0" maxSpeed="0.2"/>
+    <!-- L and R block both lanes behind the junction -->
+    <vehicle id="L" type="slow" depart="0" departLane="1" departPos="2"><route edges="cn"/></vehicle>
+    <vehicle id="R" type="slow" depart="0" departLane="0" departPos="2"><route edges="cn"/></vehicle>
+    <!-- A passes the junction on the left lane with 'g' -->
+    <vehicle id="A" type="t" depart="0" departLane="1" departPos="270" departSpeed="13"><route edges="sc cn"/></vehicle>
+    <!-- B passes the junction with 'g' in the other direction. The only other lane is reserved for bicycles, so B may overtake S on the opposite side -->
+    <vehicle id="S" type="slow" depart="25" departLane="1" departPos="2"><route edges="cs"/></vehicle>
+    <vehicle id="B" type="t" depart="25" departLane="1" departPos="270" departSpeed="13"><route edges="nc cs"/></vehicle>
+</routes>

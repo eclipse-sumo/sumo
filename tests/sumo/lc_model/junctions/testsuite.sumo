@@ -1,2 +1,8 @@
 # the lane behind the traffic light is blocked, vehicles should "see" this even in a red phase
 blocker_beyond_tls
+
+# no lane changing on the junction after passing a minor green link
+minor_green
+
+# a vehicle uses the opposite side of the junction only if there is no other usable lane
+minor_green_opposite
