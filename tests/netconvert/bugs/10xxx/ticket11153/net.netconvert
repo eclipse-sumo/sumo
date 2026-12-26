@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T18:33:31.395067+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T18:39:57.459530+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -41,13 +41,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":524_1_0" index="0" speed="13.89" length="27.43" width="3.50" shape="40.53,13.82 33.50,15.89 28.61,19.99 23.71,24.11 16.70,26.23"/>
     </edge>
     <edge id=":524_2" function="internal">
-        <lane id=":524_2_0" index="0" speed="13.05" length="18.57" width="3.50" shape="40.38,10.33 32.20,11.99 26.78,16.10 25.16,19.12"/>
+        <lane id=":524_2_0" index="0" speed="13.05" length="4.51" width="3.50" shape="40.38,10.33 35.95,11.23"/>
     </edge>
     <edge id=":524_3" function="internal">
         <lane id=":524_3_0" index="0" speed="13.89" length="27.46" width="3.50" shape="40.38,10.33 33.34,12.40 28.44,16.50 23.54,20.61 16.52,22.73"/>
     </edge>
     <edge id=":524_8" function="internal">
-        <lane id=":524_8_0" index="0" speed="13.05" length="13.21" width="3.50" shape="25.16,19.12 23.29,22.63 20.88,31.54"/>
+        <lane id=":524_8_0" index="0" speed="13.05" length="27.27" width="3.50" shape="35.95,11.23 32.20,11.99 26.78,16.10 23.29,22.63 20.88,31.54"/>
     </edge>
     <edge id=":524_4" function="internal">
         <lane id=":524_4_0" index="0" speed="13.89" length="28.97" width="3.50" shape="34.90,5.59 33.44,13.25 30.40,19.07 26.97,24.82 24.31,32.27"/>
@@ -94,7 +94,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="731" type="dead_end" x="17.46" y="49.56" incLanes="16_0 16_1" intLanes="" shape="23.73,49.94 16.75,49.52"/>
     <junction id="831" type="dead_end" x="0.00" y="22.45" incLanes="-39_0 -39_1" intLanes="" shape="0.33,28.83 -0.03,21.84"/>
 
-    <junction id=":524_8_0" type="internal" x="25.16" y="19.12" incLanes=":524_2_0 -11_0 -11_1 -8_0" intLanes=":524_1_0 :524_4_0 :524_6_0"/>
+    <junction id=":524_8_0" type="internal" x="35.95" y="11.23" incLanes=":524_2_0 -11_0 -11_1 -8_0" intLanes=":524_1_0 :524_4_0 :524_6_0"/>
 
     <connection from="-11" to="16" fromLane="0" toLane="0" via=":524_4_0" dir="s" state="M"/>
     <connection from="-11" to="-39" fromLane="0" toLane="0" via=":524_5_0" dir="s" state="M"/>
