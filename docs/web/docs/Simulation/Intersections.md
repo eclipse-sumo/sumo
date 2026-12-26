@@ -114,6 +114,12 @@ junctions are built for every stream that has a *green minor* phase
 (dark green). Thus, loading custom traffic light plans during network
 building may influence the building of internal junctions.
 
+A left turn at a signalized intersection which must wait for pedestrians
+on its destination edge also waits before the oncoming straight traffic.
+This does not depend on the traffic light plan. It does not apply to connections
+with a custom `contPos` or if the option **--default.connection.cont-pos** is
+set.
+
 Since version 0.25.0 the user also has the option for [customizing the presence and location of internal junctions](../Networks/PlainXML.md#explicitly_setting_which_edge_lane_is_connected_to_which).
 
 # Speed while passing the Intersection
