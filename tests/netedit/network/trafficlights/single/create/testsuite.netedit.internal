@@ -7,3 +7,9 @@ id
 overlapped
 
 type
+
+undo_reselected
+
+undo_saved
+
+reload_data
