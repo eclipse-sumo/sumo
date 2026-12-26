@@ -1433,6 +1433,24 @@ def getGeoTrackShape(track, posCoords, geoMappings):
     return [coord for _, coord in posCoords]
 
 
+def getElementPosCoords(track):
+    """(pos, lonLat) of all track elements with a geoCoord, used for tracks without a geoMapping"""
+    elements = [e for e in getAllElements(track) if e.pos is not None and e.geoCoord and e.geoCoord[0].coord]
+    # only one element per pos defines the shape because others may be beside the track,
+    # prefer those whose road or river is drawn orthogonal to the shape
+    elements.sort(key=lambda e: (float(e.pos), e.name not in ("levelCrossing", "brigde")))
+    elementAtPos = {}
+    for element in elements:
+        elementAtPos.setdefault(float(element.pos), element)
+    posCoords = []
+    for pos, element in elementAtPos.items():
+        coord = getLonLat(element.geoCoord[0])
+        if not posCoords or coord != posCoords[-1][1]:
+            posCoords.append((pos, coord))
+    # a shape needs two different coordinates
+    return posCoords if len(posCoords) > 1 else []
+
+
 def getTrackEquipment(track):
     if track.trackTopology and track.trackTopology[0].crossSections:
         for crossSection in track.trackTopology[0].crossSections[0].crossSection or []:
@@ -1877,12 +1895,18 @@ def main(options):
                 shape = []  # edge shape
                 posCoords = []  # reference point for computing orthogonal shapes (roads & rivers)
                 if useGeo:
-                    geoMappings = track.trackElements[0].geoMappings[0].geoMapping
-                    for geoMapping in geoMappings:
-                        lonLat = getCoordinate(geoMapping, options.scale, useGeo, trackOffset)
-                        posCoords.append((float(geoMapping.pos), lonLat))
-                    shape = getGeoTrackShape(track, posCoords, geoMappings)
-                    posCoords.sort()
+                    geoMappings = None
+                    if track.trackElements and track.trackElements[0].geoMappings:
+                        geoMappings = track.trackElements[0].geoMappings[0].geoMapping
+                    if geoMappings:
+                        for geoMapping in geoMappings:
+                            lonLat = getCoordinate(geoMapping, options.scale, useGeo, trackOffset)
+                            posCoords.append((float(geoMapping.pos), lonLat))
+                        shape = getGeoTrackShape(track, posCoords, geoMappings)
+                        posCoords.sort()
+                    else:
+                        posCoords = getElementPosCoords(track)
+                        shape = [coord for _, coord in posCoords]
                 elif vis is not None:
                     for te in getAllElements(track):
                         if te.id in nodePositions:
