@@ -96,11 +96,14 @@ public:
     /// @brief called when add row button is pressed
     long onCmdAddRow(FXObject*, FXSelector, void*);
 
-    /// @brief update add row button
-    long onUpdAddRow(FXObject*, FXSelector, void*);
-
     /// @brief called when remove row button is pressed
     long onCmdRemoveRow(FXObject*, FXSelector, void*);
+
+    /// @brief called when previous decals button is pressed
+    long onCmdPreviousDecals(FXObject*, FXSelector, void*);
+
+    /// @brief called when next decals button is pressed
+    long onCmdNextDecals(FXObject*, FXSelector, void*);
 
     /// @}
 
@@ -156,6 +159,12 @@ protected:
 
         /// @brief show label index bold
         void showIndexLabelBold();
+
+        /// @brief get the width needed to show the index
+        int getIndexLabelMinWidth() const;
+
+        /// @brief set width of both index labels
+        void setIndexLabelWidth(const int width);
 
         /// @brief column index
         int getCol() const;
@@ -306,6 +315,15 @@ protected:
 
     /// @brief add button
     FXButton* myAddButton = nullptr;
+
+    /// @brief show previous decals button
+    FXButton* myPreviousButton = nullptr;
+
+    /// @brief show next decals button
+    FXButton* myNextButton = nullptr;
+
+    /// @brief index of the first decal shown in the table (multiple of the table size)
+    int myFirstDecal = 0;
 
     /// @brief current selected row
     int myCurrentSelectedRow = -1;
