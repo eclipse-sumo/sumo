@@ -142,6 +142,7 @@
             <xsd:element name="geometry.remove.min-length" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.remove.width-tolerance" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.remove.max-junction-size" type="floatOptionType" minOccurs="0"/>
+            <xsd:element name="geometry.remove.max-angle" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.max-segment-length" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.min-dist" type="floatOptionType" minOccurs="0"/>
             <xsd:element name="geometry.max-angle" type="floatOptionType" minOccurs="0"/>
