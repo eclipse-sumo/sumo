@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T01:50:46.004837+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T02:20:47.290325+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,12 +46,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="0.00,0.00,296.02,68.11" origBoundary="0.00,0.00,296.02,68.11" projParameter="!"/>
 
     <node id="AJ0" x="0.00" y="31.86" type="dead_end"/>
-    <node id="AJ1" x="40.58" y="31.97" type="priority"/>
+    <node id="AJ1" x="40.58" y="31.97" type="priority" shapeStyle="endpoints"/>
     <node id="AJ2" x="96.02" y="31.86" type="dead_end"/>
     <node id="AJ3" x="39.08" y="68.03" type="dead_end"/>
     <node id="AJ4" x="57.81" y="0.97" type="dead_end"/>
     <node id="BJ0" x="200.00" y="31.86" type="dead_end"/>
-    <node id="BJ1" x="240.58" y="31.97" type="priority"/>
+    <node id="BJ1" x="240.58" y="31.97" type="priority" shapeStyle="minimal"/>
     <node id="BJ2" x="296.02" y="31.86" type="dead_end"/>
     <node id="BJ3" x="239.08" y="68.03" type="dead_end"/>
     <node id="BJ4" x="257.81" y="0.97" type="dead_end"/>

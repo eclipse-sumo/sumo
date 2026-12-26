@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-02-29 13:55:29.425679 by netdiff.py v1_19_0+1092-a49a04372af
+<!-- generated on 2026-12-26 04:15:52.732252 by Eclipse SUMO netdiff.py v1_29_0+0857-dbae05e0eed
 <configuration>
     <source value="source.net.xml"/>
     <dest value="dest.net.xml"/>
@@ -12,6 +12,7 @@
     <!-- Deleted Elements -->
     <!-- Created Elements -->
     <!-- Changed Elements -->
+    <node id="J1" shapeStyle="default"/>
     <node id="gneJ0" radius="-1"/>
     <node id="gneJ1" z="0"/>
 </nodes>
