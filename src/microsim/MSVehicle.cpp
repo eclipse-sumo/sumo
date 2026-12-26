@@ -1761,9 +1761,12 @@ MSVehicle::processNextStop(double currentVelocity) {
             }
         } else {
             if (stop.triggered) {
-                if (getVehicleType().getPersonCapacity() == getPersonNumber()) {
-                    WRITE_WARNINGF(TL("Vehicle '%' ignores triggered stop on lane '%' due to capacity constraints."), getID(), stop.lane->getID());
-                    stop.triggered = false;
+                if (getVehicleType().getPersonCapacity() <= getPersonNumber()) {
+                    // there may be room after unloading. Registering as waiting before that might falsely signal a deadlock
+                    if (myPersonDevice == nullptr || !myPersonDevice->isUnloading()) {
+                        WRITE_WARNINGF(TL("Vehicle '%' ignores triggered stop on lane '%' due to capacity constraints."), getID(), stop.lane->getID());
+                        stop.triggered = false;
+                    }
                 } else if (!myAmRegisteredAsWaiting && stop.duration <= DELTA_T) {
                     // we can only register after waiting for one step. otherwise we might falsely signal a deadlock
                     MSNet::getInstance()->getVehicleControl().registerOneWaiting();
@@ -1776,9 +1779,12 @@ MSVehicle::processNextStop(double currentVelocity) {
                 }
             }
             if (stop.containerTriggered) {
-                if (getVehicleType().getContainerCapacity() == getContainerNumber()) {
-                    WRITE_WARNINGF(TL("Vehicle '%' ignores container triggered stop on lane '%' due to capacity constraints."), getID(), stop.lane->getID());
-                    stop.containerTriggered = false;
+                if (getVehicleType().getContainerCapacity() <= getContainerNumber()) {
+                    // there may be room after unloading. Registering as waiting before that might falsely signal a deadlock
+                    if (myContainerDevice == nullptr || !myContainerDevice->isUnloading()) {
+                        WRITE_WARNINGF(TL("Vehicle '%' ignores container triggered stop on lane '%' due to capacity constraints."), getID(), stop.lane->getID());
+                        stop.containerTriggered = false;
+                    }
                 } else if (stop.containerTriggered && !myAmRegisteredAsWaiting && stop.duration <= DELTA_T) {
                     // we can only register after waiting for one step. otherwise we might falsely signal a deadlock
                     MSNet::getInstance()->getVehicleControl().registerOneWaiting();

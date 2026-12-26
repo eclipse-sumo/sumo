@@ -57,6 +57,7 @@ TraCIServerAPI_VehicleType::processSet(TraCIServer& server, tcpip::Storage& inpu
             && variable != libsumo::VAR_LATALIGNMENT
             && variable != libsumo::VAR_BOARDING_DURATION
             && variable != libsumo::VAR_IMPATIENCE
+            && variable != libsumo::VAR_PERSON_CAPACITY
             && variable != libsumo::VAR_PARAMETER
             && variable != libsumo::COPY
        ) {
@@ -258,6 +259,10 @@ TraCIServerAPI_VehicleType::setVariable(const int cmd, const int variable,
         }
         case libsumo::VAR_BOARDING_DURATION: {
             libsumo::VehicleType::setBoardingDuration(id, StoHelp::readTypedDouble(inputStorage, "Setting boarding duration requires a double."));
+            break;
+        }
+        case libsumo::VAR_PERSON_CAPACITY: {
+            libsumo::VehicleType::setPersonCapacity(id, StoHelp::readTypedInt(inputStorage, "Setting person capacity requires an integer."));
             break;
         }
         case libsumo::VAR_COLOR: {

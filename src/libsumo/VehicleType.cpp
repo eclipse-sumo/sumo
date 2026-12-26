@@ -263,6 +263,15 @@ VehicleType::setBoardingDuration(const std::string& typeID, double boardingDurat
 
 
 void
+VehicleType::setPersonCapacity(const std::string& typeID, int personCapacity)  {
+    if (personCapacity < 0) {
+        throw TraCIException("Person capacity must not be negative.");
+    }
+    getVType(typeID)->setPersonCapacity(personCapacity);
+}
+
+
+void
 VehicleType::setImpatience(const std::string& typeID, double impatience)  {
     getVType(typeID)->setImpatience(impatience);
 }

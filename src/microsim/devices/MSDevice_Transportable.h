@@ -118,6 +118,13 @@ public:
 
     bool anyLeavingAtStop(const MSStop& stop) const;
 
+    /** @brief Return whether transportables still have to leave the stopped vehicle
+     * @note always true while the vehicle is not stopped
+     */
+    bool isUnloading() const {
+        return !myStopped;
+    }
+
     /// @brief transfers transportables that want to continue in the other train part (without boarding/loading delays)
     void transferAtSplitOrJoin(MSBaseVehicle* otherVeh);
 

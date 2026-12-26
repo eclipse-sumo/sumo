@@ -2362,6 +2362,12 @@ Vehicle::setActionStepLength(const std::string& vehID, double actionStepLength, 
 
 
 void
+Vehicle::setPersonCapacity(const std::string& vehID, int personCapacity)  {
+    VehicleType::setPersonCapacity(Helper::getVehicle(vehID)->getSingularType().getID(), personCapacity);
+}
+
+
+void
 Vehicle::setBoardingDuration(const std::string& vehID, double boardingDuration)  {
     try {
         checkTimeBounds(boardingDuration);

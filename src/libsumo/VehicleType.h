@@ -77,6 +77,7 @@ static void setLateralAlignment(const std::string& typeID, const std::string& la
 static void setActionStepLength(const std::string& typeID, double actionStepLength, bool resetActionOffset=true); \
 static void setBoardingDuration(const std::string& typeID, double boardingDuration); \
 static void setImpatience(const std::string& typeID, double impatience); \
+static void setPersonCapacity(const std::string& typeID, int personCapacity); \
 
 // ===========================================================================
 // class declarations

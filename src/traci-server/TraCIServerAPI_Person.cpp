@@ -61,6 +61,7 @@ TraCIServerAPI_Person::processSet(TraCIServer& server, tcpip::Storage& inputStor
             && variable != libsumo::VAR_HEIGHT
             && variable != libsumo::VAR_MINGAP
             && variable != libsumo::VAR_COLOR
+            && variable != libsumo::VAR_PERSON_CAPACITY
        ) {
         return server.writeErrorStatusCmd(libsumo::CMD_SET_PERSON_VARIABLE, "Change Person State: unsupported variable " + toHex(variable, 2) + " specified", outputStorage);
     }

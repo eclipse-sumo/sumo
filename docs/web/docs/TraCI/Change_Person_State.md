@@ -27,6 +27,7 @@ Changes the state of a Person...
 | height (0xbc)  | double  | Sets the height in m for this person.  | [setHeight](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setHeight)  |
 | length (0x44)  | double  | Sets the length in m for the given person.  | [setLength](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setLength)  |
 | min gap (0x4c)  | double  | Sets the offset (gap to front person if halting) for this vehicle.  | [setMinGap](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setMinGap)  |
+| person capacity (0x38)  | int  | Sets the person capacity of the type of this person. Negative values are an error.  | [setPersonCapacity](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setPersonCapacity)  |
 | speed (0x5e)  | double  | Sets the maximum speed in m/s for the named person for subsequent step.  | [setSpeed](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setSpeed)  |
 | type (0x4f)  | string (id)  |  Sets the id of the type for the named person.  | [setType](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setType)  |
 | width (0x4d)  | double  | Sets the width in m for this person.  | [setWidth](https://sumo.dlr.de/pydoc/traci/_person.html#PersonDomain.setWidth)  |
