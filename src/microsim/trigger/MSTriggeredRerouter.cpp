@@ -216,8 +216,11 @@ MSTriggeredRerouter::myStartElement(int element,
         if (routeStr == "") {
             throw ProcessError(TLF("rerouter '%': routeProbReroute has no alternative route id.", getID()));
         }
-        ConstMSRoutePtr route = MSRoute::dictionary(routeStr);
-        if (route == nullptr) {
+        // routes and route distributions share their ids
+        const RandomDistributor<ConstMSRoutePtr>* const routeDist = MSRoute::distDictionary(routeStr);
+        const bool useDist = routeDist != nullptr && routeDist->getOverallProb() > 0;
+        const ConstMSRoutePtr route = useDist ? nullptr : MSRoute::dictionary(routeStr);
+        if (!useDist && route == nullptr) {
             throw ProcessError(TLF("rerouter '%': Alternative route '%' does not exist.", getID(), routeStr));
         }
 
@@ -231,7 +234,14 @@ MSTriggeredRerouter::myStartElement(int element,
             throw ProcessError(TLF("rerouter '%': Attribute 'probability' for alternative route '%' is negative (must not).", getID(), routeStr));
         }
         // add
-        myParsedRerouteInterval.routeProbs.add(route, prob);
+        if (useDist) {
+            // add all members so that every vehicle draws its own route when rerouting
+            for (int i = 0; i < (int)routeDist->getVals().size(); i++) {
+                myParsedRerouteInterval.routeProbs.add(routeDist->getVals()[i], prob * routeDist->getProbs()[i] / routeDist->getOverallProb());
+            }
+        } else {
+            myParsedRerouteInterval.routeProbs.add(route, prob);
+        }
     }
 
     if (element == SUMO_TAG_PARKING_AREA_REROUTE) {
