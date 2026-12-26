@@ -131,8 +131,18 @@ TraCIReservation.__attr_repr__ = _person.Reservation.__attr_repr__
 TraCIReservation.__repr__ = _person.Reservation.__repr__
 
 
+def _toTraCIPhase(phase):
+    result = TraCIPhase(phase.duration, phase.state, phase.minDur, phase.maxDur, phase.next, phase.name)
+    # the NEMA attributes of a sumolib.net.Phase are None if they are unset
+    for attr in ("vehext", "yellow", "red"):
+        value = getattr(phase, attr, None)
+        if value is not None:
+            setattr(result, attr, value)
+    return result
+
+
 def set_phases(self, phases):
-    new_phases = [TraCIPhase(p.duration, p.state, p.minDur, p.maxDur, p.next, p.name) for p in phases]
+    new_phases = [_toTraCIPhase(p) for p in phases]
     TraCILogic_phases_set(self, new_phases)
 
 
@@ -147,7 +157,7 @@ def TraCILogic__init__(self, *args, **kwargs):
 
     # Update phases if provided
     if phases:
-        new_phases = [TraCIPhase(p.duration, p.state, p.minDur, p.maxDur, p.next, p.name) for p in phases]
+        new_phases = [_toTraCIPhase(p) for p in phases]
         phases = new_phases
 
     # Rebuild args including the extracted keyword arguments

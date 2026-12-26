@@ -116,7 +116,8 @@ class TLS:
 
 class Phase:
 
-    def __init__(self, duration, state, minDur=None, maxDur=None, next=tuple(), name="", earlyTarget=""):
+    def __init__(self, duration, state, minDur=None, maxDur=None, next=tuple(), name="", earlyTarget="",
+                 vehext=None, yellow=None, red=None):
         """
         Constructs a traffic light phase
         duration (float): the duration of the phase in seconds
@@ -126,6 +127,9 @@ class Phase:
         next (intList): possible succesor phase (optional)
         name (string): the name of the phase
         earlyTarget (string): early switching to phase with the given index(es)
+        vehext (float): vehicle extension time (only for NEMA)
+        yellow (float): yellow time (only for NEMA)
+        red (float): red clearance time (only for NEMA)
         """
         self.duration = duration
         self.state = state
@@ -135,13 +139,19 @@ class Phase:
         self.next = next
         self.name = name
         self.earlyTarget = earlyTarget
+        self.vehext = vehext
+        self.yellow = yellow
+        self.red = red
 
     def __repr__(self):
         name = (", name='%s'" % self.name) if self.name else ""
         next = (", next='%s'" % str(self.next)) if self.next else ""
         earlyTarget = (", earlyTarget='%s'" % self.earlyTarget) if self.earlyTarget else ""
-        return ("Phase(duration=%s, state='%s', minDur=%s, maxDur=%s%s%s%s)"
-                % (self.duration, self.state, self.minDur, self.maxDur, name, next, earlyTarget))
+        # -1073741824 is the unset value of libsumo.TraCIPhase which shares this method
+        nema = "".join([", %s=%s" % (attr, getattr(self, attr)) for attr in ("vehext", "yellow", "red")
+                        if getattr(self, attr) not in (None, -1073741824.0)])
+        return ("Phase(duration=%s, state='%s', minDur=%s, maxDur=%s%s%s%s%s)"
+                % (self.duration, self.state, self.minDur, self.maxDur, name, next, earlyTarget, nema))
 
 
 class TLSProgram:
@@ -154,8 +164,9 @@ class TLSProgram:
         self._params = {}
         self._conditions = {}
 
-    def addPhase(self, state, duration, minDur=-1, maxDur=-1, next=None, name="", earlyTarget=""):
-        self._phases.append(Phase(duration, state, minDur, maxDur, next, name, earlyTarget))
+    def addPhase(self, state, duration, minDur=-1, maxDur=-1, next=None, name="", earlyTarget="",
+                 vehext=None, yellow=None, red=None):
+        self._phases.append(Phase(duration, state, minDur, maxDur, next, name, earlyTarget, vehext, yellow, red))
 
     def addCondition(self, id, value):
         self._conditions[id] = value
@@ -169,8 +180,10 @@ class TLSProgram:
             name = '' if p.name == '' else ' name="%s"' % p.name
             next = '' if len(p.next) == 0 else ' next="%s"' % ' '.join(map(str, p.next))
             earlyTarget = '' if p.earlyTarget == '' else ' earlyTarget="%s"' % p.earlyTarget
-            ret += '    <phase duration="%s" state="%s"%s%s%s%s%s/>\n' % (
-                p.duration, p.state, minDur, maxDur, name, next, earlyTarget)
+            nema = ''.join([' %s="%s"' % (attr, getattr(p, attr)) for attr in ("vehext", "yellow", "red")
+                            if getattr(p, attr) is not None])
+            ret += '    <phase duration="%s" state="%s"%s%s%s%s%s%s/>\n' % (
+                p.duration, p.state, minDur, maxDur, name, next, earlyTarget, nema)
         for k, v in self._params.items():
             ret += '    <param key="%s" value="%s"/>\n' % (k, v)
         for i, v in self._conditions.items():
@@ -1085,7 +1098,8 @@ class NetReader(handler.ContentHandler):
                 intIfPossible(float(attrs['minDur'])) if 'minDur' in attrs else -1,
                 intIfPossible(float(attrs['maxDur'])) if 'maxDur' in attrs else -1,
                 list(map(int, attrs['next'].split())) if 'next' in attrs else [],
-                attrs['name'] if 'name' in attrs else ""
+                attrs['name'] if 'name' in attrs else "",
+                **{attr: intIfPossible(float(attrs[attr])) for attr in ("vehext", "yellow", "red") if attr in attrs}
             )
         elif name == 'roundabout':
             self._net.addRoundabout(

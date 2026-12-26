@@ -1859,8 +1859,12 @@ TraCIAPI::TrafficLightScope::setProgramLogic(const std::string& tlsID, const lib
     content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
     content.writeInt((int)logic.phases.size());
     for (const std::shared_ptr<libsumo::TraCIPhase>& p : logic.phases) {
+        // the NEMA attributes are only sent if one of them is set
+        const bool withNema = (p->vehext != libsumo::INVALID_DOUBLE_VALUE
+                               || p->yellow != libsumo::INVALID_DOUBLE_VALUE
+                               || p->red != libsumo::INVALID_DOUBLE_VALUE);
         content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
-        content.writeInt(6);
+        content.writeInt(withNema ? 9 : 6);
         content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
         content.writeDouble(p->duration);
         content.writeUnsignedByte(libsumo::TYPE_STRING);
@@ -1877,6 +1881,14 @@ TraCIAPI::TrafficLightScope::setProgramLogic(const std::string& tlsID, const lib
         }
         content.writeUnsignedByte(libsumo::TYPE_STRING);
         content.writeString(p->name);
+        if (withNema) {
+            content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+            content.writeDouble(p->vehext);
+            content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+            content.writeDouble(p->yellow);
+            content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+            content.writeDouble(p->red);
+        }
     }
     content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
     content.writeInt((int)logic.subParameter.size());

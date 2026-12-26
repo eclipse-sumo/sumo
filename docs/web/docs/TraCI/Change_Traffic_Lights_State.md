@@ -78,6 +78,17 @@ For static programs, a non-zero offset shifts the program in the same way as the
 as well as the time of the next switch. For actuated, NEMA and delay-based programs the
 offset is stored and passed to the controller unchanged.
 
+When setting a program, a phase may have three additional elements after the name:
+
+| type + double | type + double | type + double |
+| :-----------: | :-----------: | :-----------: |
+| vehext (seconds) | yellow (seconds) | red (seconds) |
+
+They are the phase attributes of a [NEMA](../Simulation/NEMA.md) program and must be set when creating
+a program of type NEMA. An attribute which is not set has the value `INVALID_DOUBLE_VALUE` (-1073741824).
+Clients send the three elements only if at least one of the attributes is set.
+The server accepts phases with five (without the name), six or nine elements.
+
 !!! note
     For more information about what value should be put in each of the fields mentioned above, see [Tutorials/TraCI4Traffic_Lights#Appendix](../Tutorials/TraCI4Traffic_Lights.md#appendix). Remember that you can check which integer value is associated with particular value type [here](../TraCI/Protocol.md#data_types).
 

@@ -84,9 +84,19 @@ TrafficLight::getAllProgramLogics(const std::string& tlsID) {
         l.offset = STEPS2TIME(logic->getOffset());
         l.subParameter = logic->getParametersMap();
         for (const MSPhaseDefinition* const phase : logic->getPhases()) {
-            l.phases.emplace_back(new TraCIPhase(STEPS2TIME(phase->duration), phase->getState(),
-                                                 STEPS2TIME(phase->minDuration), STEPS2TIME(phase->maxDuration),
-                                                 phase->getNextPhases(), phase->getName()));
+            std::shared_ptr<TraCIPhase> p(new TraCIPhase(STEPS2TIME(phase->duration), phase->getState(),
+                                          STEPS2TIME(phase->minDuration), STEPS2TIME(phase->maxDuration),
+                                          phase->getNextPhases(), phase->getName()));
+            if (phase->vehext != MSPhaseDefinition::UNSPECIFIED_DURATION) {
+                p->vehext = STEPS2TIME(phase->vehext);
+            }
+            if (phase->yellow != MSPhaseDefinition::UNSPECIFIED_DURATION) {
+                p->yellow = STEPS2TIME(phase->yellow);
+            }
+            if (phase->red != MSPhaseDefinition::UNSPECIFIED_DURATION) {
+                p->red = STEPS2TIME(phase->red);
+            }
+            l.phases.emplace_back(p);
         }
         result.emplace_back(l);
     }
@@ -871,6 +881,15 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const TraCILogic& logic)
         sumoPhase->minDuration = TIME2STEPS(phase->minDur);
         sumoPhase->maxDuration = TIME2STEPS(phase->maxDur);
         sumoPhase->nextPhases = phase->next;
+        if (phase->vehext != INVALID_DOUBLE_VALUE) {
+            sumoPhase->vehext = TIME2STEPS(phase->vehext);
+        }
+        if (phase->yellow != INVALID_DOUBLE_VALUE) {
+            sumoPhase->yellow = TIME2STEPS(phase->yellow);
+        }
+        if (phase->red != INVALID_DOUBLE_VALUE) {
+            sumoPhase->red = TIME2STEPS(phase->red);
+        }
         phases.push_back(sumoPhase);
     }
     if (vars.getLogic(logic.programID) == nullptr) {
@@ -911,9 +930,10 @@ TrafficLight::setProgramLogic(const std::string& tlsID, const TraCILogic& logic)
                         logic.subParameter, basePath);
                 break;
             case TrafficLightType::NEMA:
+                // the controller decides when to switch, so it is started like a loaded program
                 tlLogic = new NEMALogic(tlc,
                                         tlsID, logic.programID, TIME2STEPS(logic.offset),
-                                        phases, step, nextSwitch,
+                                        phases, step, now + MAX2(DELTA_T, phases[step]->minDuration),
                                         logic.subParameter, basePath);
                 break;
             case TrafficLightType::DELAYBASED:

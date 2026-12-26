@@ -83,8 +83,8 @@ TraCIServerAPI_TrafficLight::processSet(TraCIServer& server, tcpip::Storage& inp
                 const int numPhases = StoHelp::readCompound(inputStorage, -1, "A compound object is needed for the phases.");
                 for (int j = 0; j < numPhases; ++j) {
                     const int items = StoHelp::readCompound(inputStorage, -1, "A compound object is needed for every phase.");
-                    if (items != 6 && items != 5) {
-                        return server.writeErrorStatusCmd(libsumo::CMD_SET_TL_VARIABLE, "A phase compound object requires 5 or 6 items.", outputStorage);
+                    if (items != 5 && items != 6 && items != 9) {
+                        return server.writeErrorStatusCmd(libsumo::CMD_SET_TL_VARIABLE, "A phase compound object requires 5, 6 or 9 items.", outputStorage);
                     }
                     const double duration = StoHelp::readTypedDouble(inputStorage, "set program: 4.1. parameter (duration) must be a double.");
                     const std::string state = StoHelp::readTypedString(inputStorage, "set program: 4.2. parameter (phase) must be a string.");
@@ -96,10 +96,16 @@ TraCIServerAPI_TrafficLight::processSet(TraCIServer& server, tcpip::Storage& inp
                         next.push_back(StoHelp::readTypedInt(inputStorage, "set program: 4.5. parameter (next) must be a list of int."));
                     }
                     std::string name;
-                    if (items == 6) {
+                    if (items >= 6) {
                         name = StoHelp::readTypedString(inputStorage, "set program: 4.6. parameter (name) must be a string.");
                     }
-                    logic.phases.emplace_back(new libsumo::TraCIPhase(duration, state, minDuration, maxDuration, next, name));
+                    libsumo::TraCIPhase* phase = new libsumo::TraCIPhase(duration, state, minDuration, maxDuration, next, name);
+                    if (items == 9) {
+                        phase->vehext = StoHelp::readTypedDouble(inputStorage, "set program: 4.7. parameter (vehext) must be a double.");
+                        phase->yellow = StoHelp::readTypedDouble(inputStorage, "set program: 4.8. parameter (yellow) must be a double.");
+                        phase->red = StoHelp::readTypedDouble(inputStorage, "set program: 4.9. parameter (red) must be a double.");
+                    }
+                    logic.phases.emplace_back(phase);
                 }
                 const int numParams = StoHelp::readCompound(inputStorage, -1, "set program: 5. parameter (subparams) must be a compound object.");
                 for (int j = 0; j < numParams; ++j) {
