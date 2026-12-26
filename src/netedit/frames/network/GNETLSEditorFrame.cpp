@@ -22,6 +22,8 @@
 #include <config.h>
 
 #include <algorithm>
+#include <map>
+#include <set>
 #include <netbuild/NBLoadedSUMOTLDef.h>
 #include <netbuild/NBOwnTLDef.h>
 #include <netbuild/NBTrafficLightLogic.h>
@@ -31,6 +33,7 @@
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEInternalTest.h>
 #include <netedit/GNEViewParent.h>
+#include <netedit/changes/GNEChange_Attribute.h>
 #include <netedit/changes/GNEChange_TLS.h>
 #include <netedit/dialogs/basic/GNEQuestionBasicDialog.h>
 #include <netedit/dialogs/basic/GNEWarningBasicDialog.h>
@@ -1648,6 +1651,92 @@ GNETLSEditorFrame::TLSPrograms::onCmdDelete(FXObject*, FXSelector, void*) {
 }
 
 
+void
+GNETLSEditorFrame::TLSPrograms::synchronizeLinkIndices(NBOwnTLDef* newDef) {
+    const auto net = myTLSEditorParent->getViewNet()->getNet();
+    const auto undoList = myTLSEditorParent->getViewNet()->getUndoList();
+    // remember the crossing indices because they are overwritten when computing the program
+    std::vector<std::pair<GNECrossing*, std::pair<int, int> > > crossings;
+    for (const NBNode* const node : newDef->getNodes()) {
+        for (GNECrossing* const crossing : net->getAttributeCarriers()->retrieveJunction(node->getID())->getGNECrossings()) {
+            const NBNode::Crossing* const c = crossing->getNBCrossing();
+            crossings.push_back(std::make_pair(crossing, std::make_pair(c->tlLinkIndex, c->tlLinkIndex2)));
+        }
+    }
+    newDef->setParticipantsInformation();
+    newDef->setTLControllingInformation();
+    const NBTrafficLightLogic* const newLogic = newDef->compute(OptionsCont::getOptions());
+    if (newLogic == nullptr) {
+        return;
+    }
+    delete newLogic;
+    std::map<int, int> changed; // new crossing index -> old crossing index
+    for (const auto& item : crossings) {
+        NBNode::Crossing* const c = item.first->getNBCrossing();
+        const int index = c->tlLinkIndex;
+        const int index2 = c->tlLinkIndex2;
+        if (item.second.first >= 0 && index >= 0 && item.second.first != index) {
+            changed[index] = item.second.first;
+            c->customTLIndex = item.second.first;
+            GNEChange_Attribute::changeAttribute(item.first, SUMO_ATTR_TLLINKINDEX, toString(index), undoList, true);
+        }
+        if (item.second.second >= 0 && index2 >= 0 && item.second.second != index2) {
+            changed[index2] = item.second.second;
+            c->customTLIndex2 = item.second.second;
+            GNEChange_Attribute::changeAttribute(item.first, SUMO_ATTR_TLLINKINDEX2, toString(index2), undoList, true);
+        }
+    }
+    const std::set<NBTrafficLightDefinition*> programs = newDef->getNodes().front()->getControllingTLS(); // make a copy!
+    for (NBTrafficLightDefinition* const program : programs) {
+        NBLoadedSUMOTLDef* const loaded = dynamic_cast<NBLoadedSUMOTLDef*>(program);
+        if (loaded == nullptr || loaded->getID() != newDef->getID()) {
+            continue;
+        }
+        NBLoadedSUMOTLDef* const adapted = new NBLoadedSUMOTLDef(*loaded, *loaded->getLogic());
+        NBTrafficLightLogic* const logic = adapted->getLogic();
+        const auto& oldPhases = loaded->getLogic()->getPhases();
+        // let the new index show the states of the old one
+        auto copyStates = [logic, &oldPhases](int from, int to) {
+            if (to >= logic->getNumLinks()) {
+                logic->setStateLength(to + 1);
+            }
+            for (int p = 0; p < (int)oldPhases.size(); p++) {
+                if (from < (int)oldPhases[p].state.size()) {
+                    logic->setPhaseState(p, to, (LinkState)oldPhases[p].state[from]);
+                }
+            }
+        };
+        bool modified = false;
+        for (const NBConnection& link : loaded->getControlledLinks()) {
+            for (const NBConnection& newLink : newDef->getControlledLinks()) {
+                if (link.getFrom() == newLink.getFrom() && link.getFromLane() == newLink.getFromLane()
+                        && link.getTo() == newLink.getTo() && link.getToLane() == newLink.getToLane()
+                        && link.getTLIndex() >= 0 && link.getTLIndex() != newLink.getTLIndex()) {
+                    copyStates(link.getTLIndex(), newLink.getTLIndex());
+                    adapted->addConnection(link.getFrom(), link.getTo(), link.getFromLane(), link.getToLane(),
+                                           newLink.getTLIndex(), link.getTLIndex2(), false);
+                    modified = true;
+                }
+            }
+        }
+        for (const auto& item : changed) {
+            copyStates(item.second, item.first);
+            modified = true;
+        }
+        if (modified) {
+            const std::vector<NBNode*> nodes = loaded->getNodes(); // make a copy!
+            for (const NBNode* const node : nodes) {
+                GNEJunction* const junction = net->getAttributeCarriers()->retrieveJunction(node->getID());
+                undoList->add(new GNEChange_TLS(junction, loaded, false), true);
+                undoList->add(new GNEChange_TLS(junction, adapted, true), true);
+            }
+        } else {
+            delete adapted;
+        }
+    }
+}
+
+
 long
 GNETLSEditorFrame::TLSPrograms::onCmdResetCurrentProgram(FXObject*, FXSelector, void*) {
     // obtain junction and old definitions
@@ -1663,7 +1752,10 @@ GNETLSEditorFrame::TLSPrograms::onCmdResetCurrentProgram(FXObject*, FXSelector, 
     // create new definition, and add it
     NBOwnTLDef* newDef = new NBOwnTLDef(oldDef->getID(), oldDef->getNodes(), oldDef->getOffset(), oldDef->getType());
     newDef->setProgramID(programID);
+    // crossings and other programs still use the old link indices
+    newDef->keepLinkIndices(*oldDef);
     myTLSEditorParent->getViewNet()->getUndoList()->add(new GNEChange_TLS(junction, newDef, true, true), true);
+    synchronizeLinkIndices(newDef);
     // set old index
     // end undo
     myTLSEditorParent->getViewNet()->getUndoList()->end();

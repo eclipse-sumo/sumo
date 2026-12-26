@@ -104,6 +104,9 @@ Editing signal states can be accomplished in either of the following ways:
 
 You can also change the state by editing the phase table directly.
 
+### Link indices after changing the network
+If a loaded program must be computed again (e.g. after adding an edge or a lane), connections (same edges and lane indices) and crossings (same edges) which still exist keep their linkIndex. This also applies when resetting one program of a traffic light or when changing its type or layout. New links get unused indices. Links which shared an index get separate ones if their new signal states differ. If resetting a program separates links, the other programs of the traffic light are adapted and keep their signals. If links were removed, unused indices can remain. They can be removed by [cleaning the states](neteditUsageExamples.md#simplify_tls_program_state_after_changing_connections). To assign new indices to all links, use *Reset connections* on the junction.
+
 ### Joined Traffic Lights
 To edit the program of a joined traffic light, any of its junctions can be clicked in traffic light mode. This will cause connections from all controlled junctions to be highlighted. To create a joined traffic light you need to use inspect mode:
 

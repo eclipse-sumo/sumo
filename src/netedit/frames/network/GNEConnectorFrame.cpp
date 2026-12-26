@@ -277,8 +277,8 @@ GNEConnectorFrame::ConnectionOperations::onCmdClearSelectedConnections(FXObject*
     // clear junction's connection
     const auto selectedJunctions = myConnectorFrameParent->getViewNet()->getNet()->getAttributeCarriers()->getSelectedJunctions();
     for (const auto& junction : selectedJunctions) {
-        junction->setLogicValid(false, myConnectorFrameParent->getViewNet()->getUndoList()); // clear connections
-        junction->setLogicValid(false, myConnectorFrameParent->getViewNet()->getUndoList(), GNEAttributeCarrier::FEATURE_MODIFIED); // prevent re-guessing
+        junction->setLogicValid(false, myConnectorFrameParent->getViewNet()->getUndoList(), GNEAttributeCarrier::FEATURE_GUESSED, false); // clear connections
+        junction->setLogicValid(false, myConnectorFrameParent->getViewNet()->getUndoList(), GNEAttributeCarrier::FEATURE_MODIFIED, false); // prevent re-guessing
     }
     // clear edge's connection
     const auto selectedEdges = myConnectorFrameParent->getViewNet()->getNet()->getAttributeCarriers()->getSelectedEdges();
@@ -304,7 +304,7 @@ GNEConnectorFrame::ConnectionOperations::onCmdResetSelectedConnections(FXObject*
     myConnectorFrameParent->getViewNet()->getUndoList()->begin(GUIIcon::CONNECTION, TL("reset connections from selected lanes"));
     const auto selectedJunctions = myConnectorFrameParent->getViewNet()->getNet()->getAttributeCarriers()->getSelectedJunctions();
     for (const auto& junction : selectedJunctions) {
-        junction->setLogicValid(false, myConnectorFrameParent->getViewNet()->getUndoList());
+        junction->setLogicValid(false, myConnectorFrameParent->getViewNet()->getUndoList(), GNEAttributeCarrier::FEATURE_GUESSED, false);
     }
     myConnectorFrameParent->getViewNet()->getUndoList()->end();
     if (selectedJunctions.size() > 0) {

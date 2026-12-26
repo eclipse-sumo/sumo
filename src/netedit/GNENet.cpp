@@ -2155,7 +2155,7 @@ GNENet::resetJunctionConnections(GNEJunction* junction, GNEUndoList* undoList) {
     // first clear connections
     clearJunctionConnections(junction, undoList);
     // invalidate logic to create new connections in the next recomputing
-    junction->setLogicValid(false, undoList);
+    junction->setLogicValid(false, undoList, GNEAttributeCarrier::FEATURE_GUESSED, false);
     undoList->end();
 }
 

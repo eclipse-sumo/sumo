@@ -22,6 +22,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+#include <map>
+#include <set>
 #include <vector>
 #include <cassert>
 #include <iterator>
@@ -379,7 +382,14 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
     std::vector<NBNode::Crossing*> crossings;
     for (NBNode* const node : myControlledNodes) {
         const std::vector<NBNode::Crossing*>& c = node->getCrossings();
-        node->setCrossingTLIndices(getID(), totalNumLinks, onlyConts);
+        if (keepsLinkIndices()) {
+            // remove the value which was restored by the previous computation
+            for (NBNode::Crossing* const crossing : c) {
+                crossing->tlLinkIndex2 = -1;
+            }
+        }
+        // custom indices refer to the restored numbering and are applied by restoreLinkIndices
+        node->setCrossingTLIndices(getID(), totalNumLinks, onlyConts || keepsLinkIndices());
         totalNumLinks = MAX2(totalNumLinks, maxCrossingIndex(node) + 1);
         copy(c.begin(), c.end(), std::back_inserter(crossings));
     }
@@ -866,12 +876,205 @@ NBOwnTLDef::computeLogicAndConts(int brakingTimeSeconds, bool onlyConts) {
         if (totalDuration > 3 * (greenTime + 2 * brakingTime + leftTurnTime) && !isNEMA && getID() != DummyID) {
             WRITE_WARNINGF(TL("The traffic light '%' has a high cycle time of %."), getID(), time2string(totalDuration));
         }
+        if (keepsLinkIndices() && !onlyConts) {
+            restoreLinkIndices(logic, crossings);
+        }
         logic->closeBuilding();
         return logic;
     } else {
         delete logic;
         return nullptr;
     }
+}
+
+
+void
+NBOwnTLDef::keepLinkIndices(const NBTrafficLightDefinition& previous) {
+    const NBOwnTLDef* const ownDef = dynamic_cast<const NBOwnTLDef*>(&previous);
+    if (ownDef != nullptr && ownDef->keepsLinkIndices()) {
+        // the previous program may not have been computed yet
+        keepLinkIndices(ownDef->myKeptLinks, ownDef->myKeptCrossings);
+        return;
+    }
+    std::vector<NBNode::Crossing> crossings;
+    for (const NBNode* const node : previous.getNodes()) {
+        for (const NBNode::Crossing* const crossing : node->getCrossings()) {
+            crossings.push_back(*crossing);
+        }
+    }
+    keepLinkIndices(previous.getControlledLinks(), crossings);
+}
+
+
+void
+NBOwnTLDef::restoreLinkIndices(NBTrafficLightLogic* logic, const std::vector<NBNode::Crossing*>& crossings) {
+    struct Signal {
+        int index;     // position in the computed program
+        int index2;
+        int newIndex;  // -1 as long as unassigned
+        int newIndex2;
+        bool custom;   // whether the new index was set explicitly
+    };
+    auto sameLink = [](const NBConnection & a, const NBConnection & b) {
+        return a.getFrom() == b.getFrom() && a.getFromLane() == b.getFromLane()
+               && a.getTo() == b.getTo() && a.getToLane() == b.getToLane();
+    };
+    auto sameCrossing = [](const NBNode::Crossing & a, const NBNode::Crossing & b) {
+        return a.node == b.node && std::is_permutation(a.edges.begin(), a.edges.end(), b.edges.begin(), b.edges.end());
+    };
+    std::vector<Signal> signals;
+    // the computed program numbers the links in the order of collectAllLinks, followed by the crossings
+    NBConnectionVector links;
+    collectAllLinks(links);
+    for (const NBConnection& c : links) {
+        Signal s{c.getTLIndex(), c.getTLIndex2(), -1, -1, false};
+        for (const NBConnection& kept : myKeptLinks) {
+            if (sameLink(kept, c)) {
+                s.newIndex = kept.getTLIndex();
+                // a second index is only used by indirect left turns
+                s.newIndex2 = s.index2 >= 0 ? kept.getTLIndex2() : -1;
+                break;
+            }
+        }
+        signals.push_back(s);
+    }
+    for (const NBNode::Crossing* const c : crossings) {
+        Signal s{c->tlLinkIndex, c->tlLinkIndex2, -1, -1, c->customTLIndex != -1};
+        for (const NBNode::Crossing& kept : myKeptCrossings) {
+            if (sameCrossing(kept, *c)) {
+                s.newIndex = kept.tlLinkIndex;
+                s.newIndex2 = kept.tlLinkIndex2;
+                break;
+            }
+        }
+        // indices which were set after the previous program was replaced take precedence
+        if (c->customTLIndex != -1) {
+            s.newIndex = c->customTLIndex;
+        }
+        if (c->customTLIndex2 != -1) {
+            s.newIndex2 = c->customTLIndex2;
+        }
+        signals.push_back(s);
+    }
+    std::set<int> reserved;
+    for (const Signal& s : signals) {
+        reserved.insert(s.newIndex);
+        reserved.insert(s.newIndex2);
+    }
+    // the states over all phases for a position in the computed program
+    auto getStates = [logic](int pos) {
+        std::string result;
+        for (const NBTrafficLightLogic::PhaseDefinition& phase : logic->getPhases()) {
+            result += phase.state[pos];
+        }
+        return result;
+    };
+    // the states for each new index. Links can only share an index if their states are equal
+    std::map<int, std::string> columns;
+    auto fits = [&columns](int index, const std::string & states) {
+        return columns.count(index) == 0 || columns[index] == states;
+    };
+    for (const bool custom : {
+                true, false
+            }) {
+        for (Signal& s : signals) {
+            if (s.newIndex >= 0 && s.custom == custom) {
+                const std::string states = getStates(s.index);
+                if (fits(s.newIndex, states)) {
+                    columns[s.newIndex] = states;
+                } else {
+                    WRITE_WARNINGF(TL("Could not keep link index % of traffic light '%' for all links because their signal states differ."), s.newIndex, getID());
+                    s.newIndex = -1;
+                }
+            }
+        }
+    }
+    int next = 0;
+    auto getFreeIndex = [&]() {
+        while (reserved.count(next) != 0 || columns.count(next) != 0) {
+            next++;
+        }
+        return next;
+    };
+    for (Signal& s : signals) {
+        if (s.newIndex < 0) {
+            s.newIndex = getFreeIndex();
+            columns[s.newIndex] = getStates(s.index);
+        }
+    }
+    for (Signal& s : signals) {
+        const int source = s.index2 >= 0 ? s.index2 : s.index;
+        if (s.newIndex2 >= 0 && !fits(s.newIndex2, getStates(source))) {
+            // the second index of a crossing is optional and shows the same states as the first one
+            s.newIndex2 = s.index2 >= 0 ? -1 : getFreeIndex();
+        }
+        if (s.newIndex2 < 0 && s.index2 >= 0) {
+            // the second index refers to the signal of another link
+            for (const Signal& other : signals) {
+                if (other.index == s.index2) {
+                    s.newIndex2 = other.newIndex;
+                    break;
+                }
+            }
+        }
+        if (s.newIndex2 >= 0) {
+            columns[s.newIndex2] = getStates(source);
+        }
+    }
+    // move the states, unused indices remain red
+    const int numLinks = columns.empty() ? 0 : columns.rbegin()->first + 1;
+    const int numPhases = (int)logic->getPhases().size();
+    logic->setStateLength(numLinks);
+    for (int i = 0; i < numLinks; i++) {
+        const std::string states = columns.count(i) != 0 ? columns[i] : std::string(numPhases, 'r');
+        for (int p = 0; p < numPhases; p++) {
+            logic->setPhaseState(p, i, (LinkState)states[p]);
+        }
+    }
+    // write the indices into the connections and crossings
+    std::map<int, int> newIndices;
+    for (int i = 0; i < (int)links.size(); i++) {
+        newIndices[signals[i].index] = signals[i].newIndex;
+        links[i].setTLIndex(signals[i].newIndex);
+        links[i].setTLIndex2(signals[i].newIndex2);
+    }
+    myControlledLinks = links;
+    setTLControllingInformation();
+    for (int i = 0; i < (int)crossings.size(); i++) {
+        crossings[i]->tlLinkIndex = signals[links.size() + i].newIndex;
+        crossings[i]->tlLinkIndex2 = signals[links.size() + i].newIndex2;
+        // the index differs from the default and must be known when writing the crossing or editing the program
+        crossings[i]->customTLIndex = crossings[i]->tlLinkIndex;
+        crossings[i]->customTLIndex2 = crossings[i]->tlLinkIndex2;
+    }
+    // the right of way at right-on-red signals is looked up by link index
+    ExtraConflicts extraConflicts;
+    for (const std::pair<int, int>& conflict : myExtraConflicts) {
+        extraConflicts.insert(std::make_pair(newIndices[conflict.first], newIndices[conflict.second]));
+    }
+    myExtraConflicts = extraConflicts;
+    // the next computation keeps the indices of the new links as well.
+    // Links which are missing now stay registered because they may return (undo)
+    NBConnectionVector keptLinks = links;
+    for (const NBConnection& kept : myKeptLinks) {
+        if (std::none_of(links.begin(), links.end(), [&](const NBConnection & c) {
+        return sameLink(kept, c);
+        })) {
+            keptLinks.push_back(kept);
+        }
+    }
+    std::vector<NBNode::Crossing> keptCrossings;
+    for (const NBNode::Crossing* const c : crossings) {
+        keptCrossings.push_back(*c);
+    }
+    for (const NBNode::Crossing& kept : myKeptCrossings) {
+        if (std::none_of(crossings.begin(), crossings.end(), [&](const NBNode::Crossing * c) {
+        return sameCrossing(kept, *c);
+        })) {
+            keptCrossings.push_back(kept);
+        }
+    }
+    keepLinkIndices(keptLinks, keptCrossings);
 }
 
 
