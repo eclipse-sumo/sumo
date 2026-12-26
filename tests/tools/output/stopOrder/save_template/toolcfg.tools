@@ -1,6 +1,6 @@
 <configuration>
-    <route-file value="None" type="string" help="Input route file" category="processing"/>
-    <stop-file value="None" type="string" help="Input stop-output file" category="processing"/>
-    <human-readable-time value="False" type="bool" help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds" category="processing"/>
+    <route-file value="None" type="string" help="Input route file" category="input"/>
+    <stop-file value="None" type="string" help="Input stop-output file" category="input"/>
+    <human-readable-time value="False" type="bool" help="Write time values as hour:minute:second or day:hour:minute:second rathern than seconds" category="output"/>
     <verbose value="False" type="bool" help="tell me what you are doing" category="processing"/>
 </configuration>

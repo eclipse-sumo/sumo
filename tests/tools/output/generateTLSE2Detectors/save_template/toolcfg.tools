@@ -1,9 +1,9 @@
 <configuration>
-    <net-file value="None" type="string" help="Network file to work with. Mandatory." category="processing"/>
+    <net-file value="None" type="string" help="Network file to work with. Mandatory." category="input"/>
     <detector-length value="250" type="int" help="Length of the detector in meters (-1 for maximal length)." category="processing"/>
     <distance-to-TLS value="0.1" type="float" help="Distance of the detector to the traffic light in meters. Defaults to 0.1m." category="processing"/>
-    <frequency value="60" type="int" help="Detector's frequency. Defaults to 60." category="processing"/>
-    <output value="e2.add.xml" type="string" help="The name of the file to write the detector definitions into. Defaults to e2.add.xml." category="processing"/>
-    <results-file value="e2output.xml" type="string" help="The name of the file the detectors write their output into. Defaults to e2output.xml." category="processing"/>
+    <frequency value="60" type="int" help="Detector's frequency. Defaults to 60." category="time"/>
+    <output value="e2.add.xml" type="string" help="The name of the file to write the detector definitions into. Defaults to e2.add.xml." category="output"/>
+    <results-file value="e2output.xml" type="string" help="The name of the file the detectors write their output into. Defaults to e2output.xml." category="output"/>
     <tl-coupled value="False" type="bool" help="Couple output frequency to traffic light phase" category="processing"/>
 </configuration>

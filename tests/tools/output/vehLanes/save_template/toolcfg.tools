@@ -1,4 +1,4 @@
 <configuration>
-    <netstate value="None" type="string" help="Netstate Dump File" category="processing" required="true" positional="true"/>
-    <out value="None" type="string" help="Output file" category="processing" required="true" positional="true"/>
+    <netstate value="None" type="string" help="Netstate Dump File" category="input" required="true" positional="true"/>
+    <out value="None" type="string" help="Output file" category="output" required="true" positional="true"/>
 </configuration>
