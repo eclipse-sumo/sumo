@@ -594,6 +594,7 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     edgeData("speed"),
     edgeDataID(""),
     edgeDataScaling(""),
+    edgeDataScalingID(""),
     edgeValueRainBow(false, 0, false, 200, false, 0, false, 1),
     vehicleQuality(0), showBlinker(true),
     drawLaneChangePreference(false),
@@ -1631,6 +1632,13 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
         laneScheme.addColor(10, 1000.);
         laneScheme.setAllowsNegativeValues(true);
         laneScaler.addScheme(laneScheme);
+        laneScheme = GUIScaleScheme(SCHEME_NAME_EDGEDATA_LIVE, TL(SCHEME_NAME_EDGEDATA_LIVE.c_str()), 0.1, TL("missing data"), false, MISSING_DATA, COL_SCHEME_DYNAMIC);
+        laneScheme.addColor(1, 1.);
+        laneScheme.addColor(2, 10.);
+        laneScheme.addColor(5, 100.);
+        laneScheme.addColor(10, 1000.);
+        laneScheme.setAllowsNegativeValues(true);
+        laneScaler.addScheme(laneScheme);
     }
 
     /// add edge coloring schemes
@@ -2123,6 +2131,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.writeAttr("edgeData", edgeData);
     dev.writeAttr("edgeDataID", edgeDataID);
     dev.writeAttr("edgeDataScaling", edgeDataScaling);
+    dev.writeAttr("edgeDataScalingID", edgeDataScalingID);
     edgeValueRainBow.print(dev, "edgeValue");
     dev.lf();
     dev << "               ";
@@ -2506,6 +2515,9 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
         return false;
     }
     if (edgeDataScaling != v2.edgeDataScaling) {
+        return false;
+    }
+    if (edgeDataScalingID != v2.edgeDataScalingID) {
         return false;
     }
     if (edgeValueRainBow != v2.edgeValueRainBow) {

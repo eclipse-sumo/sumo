@@ -1,0 +1,7 @@
+<additional>
+    <laneData id="live" file="/dev/null"/>
+    <route id="r" edges="1fi 1si"/>
+    <vehicle id="v" depart="0" route="r" departPos="50">
+        <stop lane="1fi_0" endPos="50" duration="1000"/>
+    </vehicle>
+</additional>

@@ -774,6 +774,7 @@ Each text can be configured with regard to its size color and background color. 
 | by priority                              |         | By the right-of-way priority using during network building                                                |
 | by average speed                         | m/s     | By the average speed of vehicles on the lane                                                              |
 | by average relative speed                | %       | By the average speed of vehicles on the lane as percentage of the allowed speed                           |
+| by live edgeData                         |         | By the selected attribute value of the selected meanData id being recorded in the current simulation      |
 
 In addition to the lane / edge coloring one can display lane borders,
 link decals, rails, edge names, street names, internal edge names, and
@@ -1172,6 +1173,11 @@ This can be accomplished by using [Traci](TraCI/index.md):
 
 To make use of the loaded data for increasing the visual width of the roads, street scaling must be set to **scale width by
 edgeData** in the visualization settings dialog. After the scaling scheme has been selected, an attribute selection element becomes active which lists all the available edgeData attributes and must be used to pick the desired attribute for scaling.
+
+To scale by data that is collected by the running simulation, select **by live edgeData** instead and choose the id of an `edgeData` (or `laneData`) element and one of its attributes (see [Using Live Data](#using_live_data)).
+The selection is independent of the coloring scheme. It is stored in the view settings attributes `edgeDataScalingID` and `edgeDataScaling`.
+Lanes for which the attribute has no value, such as the speed on a lane without vehicles, are drawn with the scale factor for 'missing data'.
+This scheme is not available in the mesoscopic model.
 
 # Usage Examples
 

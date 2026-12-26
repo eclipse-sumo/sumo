@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
 #include <string>
 #include <utility>
 #include <utils/foxtools/fxheader.h>
@@ -1607,6 +1608,12 @@ GUILane::getScaleValue(const GUIVisualizationSettings& s, int activeScheme, bool
         case 23:
             // by edge data value
             return GUINet::getGUIInstance()->getEdgeData(myEdge, s.edgeDataScaling);
+        case 24: {
+            // by live edge data value
+            const double value = GUINet::getGUIInstance()->getMeanData(this, s.edgeDataScalingID, s.edgeDataScaling);
+            // a lane without samples has no speed (NaN) which would hide the lane
+            return std::isnan(value) ? s.MISSING_DATA : value;
+        }
     }
     return 0;
 }
