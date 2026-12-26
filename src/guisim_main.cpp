@@ -39,6 +39,7 @@
 #include <utils/common/MsgHandler.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/foxtools/MsgHandlerSynchronized.h>
+#include <utils/gui/foxwidgets/MFXTranslator.h>
 #include <utils/xml/XMLSubSys.h>
 #include <gui/GUIApplicationWindow.h>
 #include <utils/gui/windows/GUIAppEnum.h>
@@ -74,6 +75,9 @@ main(int argc, char** argv) {
         }
         // Make application
         FXApp application("SUMO GUI", "sumo-gui");
+        // FXApp::setTranslator does not delete the default translator
+        delete application.getTranslator();
+        application.setTranslator(new MFXTranslator(&application));
         // Open display
         application.init(argc, argv);
         int minor, major;
