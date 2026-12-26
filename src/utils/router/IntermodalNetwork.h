@@ -709,20 +709,26 @@ public:
             return stop.boardingClasses != SVCAll || stop.unboardingClasses != SVCAll;
         });
         PassengerStopPattern stopPattern;
-        if (restricted) {
+        // each stop sequence of a line needs its own ride edges, taxi lines keep a single list
+        if (restricted || pars.line != "taxi") {
             stopPattern.reserve(validStops.size());
             const SUMOTime firstDeparture = validStops.front().until;
             // Through passengers can only switch schedules at stops where transfers are allowed.
             // Identical running times let a chain of ride edges share schedules without overtaking.
             for (const SUMOVehicleParameter::Stop& stop : validStops) {
-                stopPattern.emplace_back(stop.busstop, stop.boardingClasses, stop.unboardingClasses, stop.until - firstDeparture);
+                // unrestricted services share ride edges even if their running times differ
+                const SUMOTime offset = restricted ? stop.until - firstDeparture : 0;
+                stopPattern.emplace_back(stop.busstop, stop.boardingClasses, stop.unboardingClasses, offset);
             }
         }
         typename std::vector<_PTEdge*>& lineEdges = myPTLines[std::make_pair(pars.line, stopPattern)];
         if (lineEdges.empty()) {
             _IntermodalEdge* lastStop = nullptr;
             _PTEdge* previousRide = nullptr;
-            const int pattern = restricted ? myNumericalID : -1;
+            // The router starts a new ride where the pattern number changes.
+            // Only the first unrestricted stop sequence of a line (and every taxi line) has none.
+            const bool numbered = restricted || (pars.line != "taxi" && !myUnrestrictedPTLines.insert(pars.line).second);
+            const int pattern = numbered ? myNumericalID : -1;
             SVCPermissions previousBoarding = SVCAll;
             Position lastPos;
             SUMOTime lastTime = 0;
@@ -730,14 +736,14 @@ public:
                 _IntermodalEdge* currStop = myStopConnections[s.busstop];
                 Position stopPos = E::getStopPosition(s);
                 if (lastStop != nullptr) {
-                    const std::string id = pattern < 0 ? s.busstop : s.busstop + ":" + toString(pattern);
+                    const std::string id = restricted ? s.busstop + ":" + toString(pattern) : s.busstop;
                     _PTEdge* const newEdge = new _PTEdge(id, myNumericalID++, lastStop, currStop, pars.line, lastPos.distanceTo(stopPos), pattern);
                     addEdge(newEdge);
                     newEdge->addSchedule(pars.id, lastTime, pars.repetitionNumber, pars.repetitionOffset, s.until - lastTime);
                     myHavePTSchedules = true;
                     connectPassengerAccess(lastStop, newEdge, previousBoarding);
                     connectPassengerAccess(newEdge, currStop, s.unboardingClasses);
-                    if (pattern >= 0 && previousRide != nullptr) {
+                    if (restricted && previousRide != nullptr) {
                         // Riders who remain aboard bypass passenger access at this stop.
                         previousRide->addSuccessor(newEdge);
                     }
@@ -753,6 +759,7 @@ public:
                 myLoopedLines.insert(pars.line);
             }
         } else {
+            // the stops of taxi lines are not part of the key and may differ here
             if (validStops.size() != lineEdges.size() + 1) {
                 WRITE_WARNINGF("Number of stops for public transport line '%' does not match earlier definitions, ignoring schedule.", pars.line);
                 return;
@@ -954,7 +961,7 @@ private:
         }
     }
 
-    /// @brief Restricted services share a graph when their stops, access rules, and running times match.
+    /// @brief Services share a graph when their stops and access rules match (restricted ones also need equal running times).
     using PassengerStopPattern = std::vector<std::tuple<std::string, SVCPermissions, SVCPermissions, SUMOTime>>;
     std::map<std::pair<std::string, PassengerStopPattern>, std::vector<_PTEdge*> > myPTLines;
 
@@ -966,6 +973,9 @@ private:
 
     /// @brief looped lines need extra checking when building itineraries
     std::set<std::string > myLoopedLines;
+
+    /// @brief lines (except taxi) which already have a stop sequence without access restrictions
+    std::set<std::string> myUnrestrictedPTLines;
 
     int myNumericalID;
     const int myCarWalkTransfer;
