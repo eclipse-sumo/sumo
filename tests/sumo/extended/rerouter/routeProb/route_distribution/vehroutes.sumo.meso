@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T08:56:17.440852+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T08:58:22.343701+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,94 +55,87 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.3" depart="15.00" departSpeed="27.80" speedFactor="1.0000" arrival="41.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="15.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.5" depart="25.00" departSpeed="27.80" speedFactor="1.0000" arrival="51.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="25.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.1" depart="5.00" departSpeed="27.80" speedFactor="1.0000" arrival="55.00">
+    <vehicle id="ego.1" depart="5.00" departSpeed="27.80" speedFactor="1.0000" arrival="31.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="5.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route edges="beg beg2 middle end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.4" depart="20.00" departSpeed="27.80" speedFactor="1.0000" arrival="46.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="20.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 middle end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.6" depart="30.00" departSpeed="27.80" speedFactor="1.0000" arrival="56.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="30.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
     <vehicle id="ego.2" depart="10.00" departSpeed="27.80" speedFactor="1.0000" arrival="60.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="10.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.3" depart="15.00" departSpeed="27.80" speedFactor="1.0000" arrival="65.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="15.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 beg2right right right2end end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.7" depart="35.00" departSpeed="27.80" speedFactor="1.0000" arrival="62.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="35.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.8" depart="40.00" departSpeed="27.80" speedFactor="1.0000" arrival="66.00">
+    <vehicle id="ego.8" depart="40.00" departSpeed="27.80" speedFactor="1.0000" arrival="67.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="40.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.4" depart="20.00" departSpeed="27.80" speedFactor="1.0000" arrival="70.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="20.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.10" depart="50.00" departSpeed="27.80" speedFactor="1.0000" arrival="76.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="50.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.6" depart="30.00" departSpeed="27.80" speedFactor="1.0000" arrival="80.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="30.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.13" depart="65.00" departSpeed="27.80" speedFactor="1.0000" arrival="91.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="65.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.9" depart="45.00" departSpeed="27.80" speedFactor="1.0000" arrival="95.00">
+    <vehicle id="ego.9" depart="45.00" departSpeed="27.80" speedFactor="1.0000" arrival="71.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="45.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.11" depart="55.00" departSpeed="27.80" speedFactor="1.0000" arrival="105.00">
+    <vehicle id="ego.5" depart="25.00" departSpeed="27.80" speedFactor="1.0000" arrival="75.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="25.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.11" depart="55.00" departSpeed="27.80" speedFactor="1.0000" arrival="81.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="55.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.16" depart="80.00" departSpeed="27.80" speedFactor="1.0000" arrival="107.00">
+    <vehicle id="ego.7" depart="35.00" departSpeed="27.80" speedFactor="1.0000" arrival="85.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="80.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="35.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.14" depart="70.00" departSpeed="27.80" speedFactor="1.0000" arrival="96.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="70.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.10" depart="50.00" departSpeed="27.80" speedFactor="1.0000" arrival="100.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="50.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
         </routeDistribution>
     </vehicle>
 
@@ -153,17 +146,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.18" depart="90.00" departSpeed="27.80" speedFactor="1.0000" arrival="116.00">
+    <vehicle id="ego.17" depart="85.00" departSpeed="27.80" speedFactor="1.0000" arrival="112.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="90.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="85.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.14" depart="70.00" departSpeed="27.80" speedFactor="1.0000" arrival="120.00">
+    <vehicle id="ego.13" depart="65.00" departSpeed="27.80" speedFactor="1.0000" arrival="115.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="70.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="65.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 beg2right right right2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.19" depart="95.00" departSpeed="27.80" speedFactor="1.0000" arrival="121.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="95.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
@@ -174,93 +174,86 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.20" depart="100.00" departSpeed="27.80" speedFactor="1.0000" arrival="127.00">
+    <vehicle id="ego.16" depart="80.00" departSpeed="27.80" speedFactor="1.0000" arrival="130.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="100.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="80.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.21" depart="105.00" departSpeed="27.80" speedFactor="1.0000" arrival="132.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="105.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.17" depart="85.00" departSpeed="27.80" speedFactor="1.0000" arrival="135.00">
+    <vehicle id="ego.18" depart="90.00" departSpeed="27.80" speedFactor="1.0000" arrival="140.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="85.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="90.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 beg2right right right2end end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.22" depart="110.00" departSpeed="27.80" speedFactor="1.0000" arrival="137.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="110.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.23" depart="115.00" departSpeed="27.80" speedFactor="1.0000" arrival="141.00">
+    <vehicle id="ego.23" depart="115.00" departSpeed="27.80" speedFactor="1.0000" arrival="142.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="115.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.19" depart="95.00" departSpeed="27.80" speedFactor="1.0000" arrival="145.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="95.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.24" depart="120.00" departSpeed="27.80" speedFactor="1.0000" arrival="147.00">
+    <vehicle id="ego.24" depart="120.00" departSpeed="27.80" speedFactor="1.0000" arrival="146.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="120.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.25" depart="125.00" departSpeed="27.80" speedFactor="1.0000" arrival="151.00">
+    <vehicle id="ego.20" depart="100.00" departSpeed="27.80" speedFactor="1.0000" arrival="150.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="100.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.25" depart="125.00" departSpeed="27.80" speedFactor="1.0000" arrival="152.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="125.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.21" depart="105.00" departSpeed="27.80" speedFactor="1.0000" arrival="155.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="105.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.27" depart="135.00" departSpeed="27.80" speedFactor="1.0000" arrival="161.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="135.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 middle end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.26" depart="130.00" departSpeed="27.80" speedFactor="1.0000" arrival="180.00">
+    <vehicle id="ego.26" depart="130.00" departSpeed="27.80" speedFactor="1.0000" arrival="156.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="130.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.31" depart="155.00" departSpeed="27.80" speedFactor="1.0000" arrival="182.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="155.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.28" depart="140.00" departSpeed="27.80" speedFactor="1.0000" arrival="190.00">
+    <vehicle id="ego.22" depart="110.00" departSpeed="27.80" speedFactor="1.0000" arrival="160.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="140.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="110.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 beg2right right right2end end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.33" depart="165.00" departSpeed="27.80" speedFactor="1.0000" arrival="192.00">
+    <vehicle id="ego.28" depart="140.00" departSpeed="27.80" speedFactor="1.0000" arrival="166.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="165.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="140.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 middle end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.27" depart="135.00" departSpeed="27.80" speedFactor="1.0000" arrival="185.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="135.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2right right right2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.32" depart="160.00" departSpeed="27.80" speedFactor="1.0000" arrival="187.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="160.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
@@ -268,42 +261,49 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <vehicle id="ego.29" depart="145.00" departSpeed="27.80" speedFactor="1.0000" arrival="195.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="145.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.34" depart="170.00" departSpeed="27.80" speedFactor="1.0000" arrival="197.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="170.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
     <vehicle id="ego.30" depart="150.00" departSpeed="27.80" speedFactor="1.0000" arrival="200.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="150.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="ego.31" depart="155.00" departSpeed="27.80" speedFactor="1.0000" arrival="205.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="155.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 beg2right right right2end end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.35" depart="175.00" departSpeed="27.80" speedFactor="1.0000" arrival="202.00">
+    <vehicle id="ego.36" depart="180.00" departSpeed="27.80" speedFactor="1.0000" arrival="207.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="175.00" probability="0" edges="beg beg2 middle end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="180.00" probability="0" edges="beg beg2 middle end"/>
             <route edges="beg beg2 middle end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.32" depart="160.00" departSpeed="27.80" speedFactor="1.0000" arrival="210.00">
+    <vehicle id="ego.33" depart="165.00" departSpeed="27.80" speedFactor="1.0000" arrival="215.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="160.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="165.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="ego.34" depart="170.00" departSpeed="27.80" speedFactor="1.0000" arrival="220.00">
+    <vehicle id="ego.35" depart="175.00" departSpeed="27.80" speedFactor="1.0000" arrival="225.00">
         <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="170.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
-        </routeDistribution>
-    </vehicle>
-
-    <vehicle id="ego.36" depart="180.00" departSpeed="27.80" speedFactor="1.0000" arrival="230.00">
-        <routeDistribution>
-            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="180.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="175.00" probability="0" edges="beg beg2 middle end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
         </routeDistribution>
     </vehicle>
 
@@ -317,14 +317,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <vehicle id="ego.38" depart="190.00" departSpeed="27.80" speedFactor="1.0000" arrival="240.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="190.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
         </routeDistribution>
     </vehicle>
 
     <vehicle id="ego.39" depart="195.00" departSpeed="27.80" speedFactor="1.0000" arrival="245.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="195.00" probability="0" edges="beg beg2 middle end"/>
-            <route edges="beg beg2 beg2right right right2end end"/>
+            <route edges="beg beg2 beg2left left left2end end"/>
         </routeDistribution>
     </vehicle>
 
