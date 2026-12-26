@@ -1,0 +1,8 @@
+<routes>
+    <trip id="car" depart="0" from="in" to="out"/>
+    <!-- drives on the direct edge independent of the routing speeds -->
+    <vehicle id="fixed" depart="200">
+        <route edges="in direct out"/>
+        <param key="has.rerouting.device" value="false"/>
+    </vehicle>
+</routes>

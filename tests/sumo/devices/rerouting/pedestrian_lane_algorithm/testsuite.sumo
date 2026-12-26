@@ -1,0 +1,11 @@
+# routing algorithms which use bounds for the travel time of an edge must find
+# the same routes as dijkstra if the speed of the sidewalk differs from the road
+
+# the slow sidewalks must not limit the maximum speed of the heuristic
+astar
+
+# the fast sidewalks must not reduce the travel time which is subtracted from the landmark distances
+astar_landmarks
+
+# the slow sidewalks must not hide changes of the edge speed
+cch_update_threshold
