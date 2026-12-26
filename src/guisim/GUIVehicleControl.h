@@ -111,6 +111,9 @@ public:
     /// @brief get current absolute and relative mean vehicle speed in the network
     virtual std::pair<double, double> getVehicleMeanSpeeds() const override;
 
+    /// @brief removes all vehicles and types while no other thread reads the vehicles
+    void clearState(const bool reinit) override;
+
     /// @brief lock access to vehicle removal/additions for thread synchronization
     void secureVehicles() override;
 

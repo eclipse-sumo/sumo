@@ -310,6 +310,18 @@ Most network objects can be colored according to their selection status
 (*color by selection*) and selected network elements may be manipulated
 as a group in [netedit](Netedit/index.md).
 
+### Selecting by vehicle class
+
+The *edit menu* has two sub-menus which add all matching objects to the
+selection and switch to coloring *by selection*:
+
+- *Select lanes which allow...* selects all lanes which permit the chosen
+  vehicle class.
+- *Select objects by vehicle class...* selects all vehicles, persons and
+  containers of the chosen vehicle class which are currently in the
+  simulation. Vehicles must be on the road or parking. Objects which are
+  inserted later are not added.
+
 ### Loading a selection automatically
 
 By setting option **--selection-file FILE** a selection file as described above can be given to **sumo-gui** at startup.

@@ -98,6 +98,9 @@ public:
      */
     virtual int getHaltingVehicleNo() const override;
 
+    /// @brief removes all vehicles and types while no other thread reads the vehicles
+    void clearState(const bool reinit) override;
+
     /// @brief lock access to vehicle removal/additions for thread synchronization
     void secureVehicles() override;
 

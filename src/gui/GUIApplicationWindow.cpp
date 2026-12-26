@@ -32,6 +32,7 @@
 #include <guisim/GUILane.h>
 #include <guisim/GUINet.h>
 #include <guisim/GUITrafficLightLogicWrapper.h>
+#include <guisim/GUITransportableControl.h>
 #include <microsim/MSEdgeControl.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSInsertionControl.h>
@@ -113,6 +114,7 @@ FXDEFMAP(GUIApplicationWindow) GUIApplicationWindowMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_SHIFT_S_SAVESUMOCONFIG,             GUIApplicationWindow::onCmdSaveConfig),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_W_CLOSESIMULATION,                  GUIApplicationWindow::onCmdClose),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_E_EDITSELECTION_LOADNETEDITCONFIG,  GUIApplicationWindow::onCmdEditChosen),
+    FXMAPFUNC(SEL_COMMAND,  MID_SELECT_BY_VCLASS,                               GUIApplicationWindow::onCmdSelectByVClass),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_B_EDITBREAKPOINT_OPENDATAELEMENTS,  GUIApplicationWindow::onCmdEditBreakpoints),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_F9_EDIT_VIEWSCHEME,                      GUIApplicationWindow::onCmdEditViewScheme),
     FXMAPFUNC(SEL_COMMAND,  MID_HOTKEY_CTRL_I_EDITVIEWPORT,                     GUIApplicationWindow::onCmdEditViewport),
@@ -420,6 +422,7 @@ GUIApplicationWindow::create() {
     myToolBarDrag7->create();
     myFileMenu->create();
     mySelectByPermissions->create();
+    mySelectByVClass->create();
     myEditMenu->create();
     mySettingsMenu->create();
     myLocatorMenu->create();
@@ -478,6 +481,7 @@ GUIApplicationWindow::~GUIApplicationWindow() {
     delete myFileMenu;
     delete myEditMenu;
     delete mySelectByPermissions;
+    delete mySelectByVClass;
     delete mySettingsMenu;
     delete myLocatorMenu;
     delete myControlMenu;
@@ -559,9 +563,11 @@ GUIApplicationWindow::fillMenuBar() {
                                            nullptr, this, MID_HOTKEY_CTRL_Q_CLOSE);
     // build edit menu
     mySelectByPermissions = new FXMenuPane(this);
+    mySelectByVClass = new FXMenuPane(this);
     std::vector<std::string> vehicleClasses = SumoVehicleClassStrings.getStrings();
     for (const auto& vehicleClass : vehicleClasses) {
         GUIDesigns::buildFXMenuCommand(mySelectByPermissions, vehicleClass, VClassIcons::getVClassIcon(SumoVehicleClassStrings.get(vehicleClass)), this, MID_HOTKEY_CTRL_E_EDITSELECTION_LOADNETEDITCONFIG);
+        GUIDesigns::buildFXMenuCommand(mySelectByVClass, vehicleClass, VClassIcons::getVClassIcon(SumoVehicleClassStrings.get(vehicleClass)), this, MID_SELECT_BY_VCLASS);
     }
     myEditMenu = new FXMenuPane(this);
     GUIDesigns::buildFXMenuTitle(myMenuBar, TL("&Edit"), nullptr, myEditMenu);
@@ -570,6 +576,8 @@ GUIApplicationWindow::fillMenuBar() {
                                            GUIIconSubSys::getIcon(GUIIcon::FLAG), this, MID_HOTKEY_CTRL_E_EDITSELECTION_LOADNETEDITCONFIG);
     mySelectLanesMenuCascade = new FXMenuCascade(myEditMenu, TL("Select lanes which allow..."), GUIIconSubSys::getIcon(GUIIcon::FLAG), mySelectByPermissions);
     mySelectLanesMenuCascade->setHelpText(TL("Opens a menu for selecting a vehicle class by which to selected lanes."));
+    mySelectObjectsMenuCascade = new FXMenuCascade(myEditMenu, TL("Select objects by vehicle class..."), GUIIconSubSys::getIcon(GUIIcon::FLAG), mySelectByVClass);
+    mySelectObjectsMenuCascade->setHelpText(TL("Opens a menu for selecting a vehicle class by which to select vehicles, persons and containers."));
     new FXMenuSeparator(myEditMenu);
     GUIDesigns::buildFXMenuCommandShortcut(myEditMenu,
                                            TL("Set Breakpoint"), "B", TL("Sets a breakpoint at the current simulation step"),
@@ -981,6 +989,62 @@ GUIApplicationWindow::onCmdEditChosen(FXObject* menu, FXSelector, void*) {
         }
         updateChildren();
     }
+    return 1;
+}
+
+
+long
+GUIApplicationWindow::onCmdSelectByVClass(FXObject* menu, FXSelector, void*) {
+    if (!myAmLoading && myRunThread->networkAvailable()) {
+        const SUMOVehicleClass svc = SumoVehicleClassStrings.get(dynamic_cast<FXMenuCommand*>(menu)->getText().text());
+        MSNet* const net = MSNet::getInstance();
+        MSVehicleControl& vehicles = net->getVehicleControl();
+        std::vector<GUITransportableControl*> transportables;
+        if (net->hasPersons()) {
+            transportables.push_back(static_cast<GUITransportableControl*>(&net->getPersonControl()));
+        }
+        if (net->hasContainers()) {
+            transportables.push_back(static_cast<GUITransportableControl*>(&net->getContainerControl()));
+        }
+        // the simulation thread must neither delete objects nor deselect them meanwhile
+        // (it also locks the vehicles first because a deleted vehicle erases its riders)
+        vehicles.secureVehicles();
+        for (GUITransportableControl* const control : transportables) {
+            control->secureTransportables();
+        }
+        // vehicles on the road or parking
+        for (auto it = vehicles.loadedVehBegin(); it != vehicles.loadedVehEnd(); ++it) {
+            const SUMOVehicle* const veh = it->second;
+            if (veh->getVClass() == svc && (veh->isOnRoad() || veh->isParking())) {
+                gSelected.select(dynamic_cast<const GUIGlObject*>(veh)->getGlID(), false);
+            }
+        }
+        // persons and containers which have departed
+        for (GUITransportableControl* const control : transportables) {
+            for (auto it = control->loadedBegin(); it != control->loadedEnd(); ++it) {
+                const MSTransportable* const t = it->second;
+                if (t->getVClass() == svc && t->hasDeparted()) {
+                    gSelected.select(dynamic_cast<const GUIGlObject*>(t)->getGlID(), false);
+                }
+            }
+        }
+        gSelected.notifyChanged();
+        for (GUITransportableControl* const control : transportables) {
+            control->releaseTransportables();
+        }
+        vehicles.releaseVehicles();
+        if (myMDIClient->numChildren() > 0) {
+            GUISUMOViewParent* w = dynamic_cast<GUISUMOViewParent*>(myMDIClient->getActiveChild());
+            if (w != nullptr) {
+                // color by selection
+                GUIVisualizationSettings* const s = w->getView()->editVisualisationSettings();
+                s->vehicleColorer.setSchemeByName(GUIVisualizationSettings::SCHEME_NAME_SELECTION);
+                s->personColorer.setSchemeByName(GUIVisualizationSettings::SCHEME_NAME_SELECTION);
+                s->containerColorer.setSchemeByName(GUIVisualizationSettings::SCHEME_NAME_SELECTION);
+            }
+        }
+    }
+    updateChildren();
     return 1;
 }
 
@@ -1588,11 +1652,13 @@ GUIApplicationWindow::onUpdNeedsNetwork(FXObject* sender, FXSelector, void* ptr)
         sender->handle(this, FXSEL(SEL_COMMAND, ID_ENABLE), ptr);
         // enable certain elements manually
         mySelectLanesMenuCascade->enable();
+        mySelectObjectsMenuCascade->enable();
         myScaleTrafficTooltip->setTipText(TL("Scale number of vehicles in simulation"));
     } else {
         sender->handle(this, FXSEL(SEL_COMMAND, ID_DISABLE), ptr);
         // disable certain elements manually
         mySelectLanesMenuCascade->disable();
+        mySelectObjectsMenuCascade->disable();
         myScaleTrafficTooltip->setTipText("");
     }
     return 1;
