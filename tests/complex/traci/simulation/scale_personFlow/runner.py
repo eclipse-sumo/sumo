@@ -67,3 +67,6 @@ if "--mesosim" not in sys.argv:
     run(1, {20: 2, 40: 0}, reload=30, routes="input_routes.rou.xml")
     # loading the state adds the pending persons to the stop where they start
     run(1, {32: 0}, reload=30, routes="input_additional2.add.xml")
+    run(1, {20: 0, 40: 1}, reload=30, routes="input_routes.rou.xml")
+    # flows q and r are read again after loading the state which already contains q.0, q.2 and r.1
+    run(0.5, {32: 1}, reload=30, routes="input_flows.flows.xml,input_routes3.rou.xml")

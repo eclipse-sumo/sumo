@@ -6,6 +6,16 @@ tripinfo v.0 0.0
 containerinfo c.1 10.0
 personinfo p.1 10.0
 tripinfo v.1 10.0
+containerinfo c.4 40.0
+containerinfo c.4.1 40.0
+personinfo p.4 40.0
+personinfo p.4.1 40.0
+containerinfo c.5 50.0
+containerinfo c.5.1 50.0
+personinfo p.5 50.0
+personinfo p.5.1 50.0
+--scale 0, changes (time: scale) [(20, 1)], reload None
+ Retrying in 1 seconds
 containerinfo c.2 20.0
 personinfo p.2 20.0
 containerinfo c.3 30.0
@@ -14,17 +24,21 @@ containerinfo c.4 40.0
 personinfo p.4 40.0
 containerinfo c.5 50.0
 personinfo p.5 50.0
---scale 0, changes (time: scale) [(20, 1)], reload None
- Retrying in 1 seconds
 --scale 0.5, changes (time: scale) [(20, 2), (40, 0.5)], reload None
  Retrying in 1 seconds
 containerinfo c.0 0.0
 personinfo p.0 0.0
 tripinfo v.0 0.0
 containerinfo c.2 20.0
+containerinfo c.2.1 20.0
 personinfo p.2 20.0
+personinfo p.2.1 20.0
 tripinfo v.1 20.0
 tripinfo v.2 25.0
+containerinfo c.3 30.0
+containerinfo c.3.1 30.0
+personinfo p.3 30.0
+personinfo p.3.1 30.0
 tripinfo v.3 30.0
 tripinfo v.4 35.0
 containerinfo c.4 40.0
