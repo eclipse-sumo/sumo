@@ -1,0 +1,12 @@
+<routes>
+    <vType id="taxi" vClass="taxi">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <vehicle id="taxi0" type="taxi" depart="0">
+        <route edges="AB"/>
+    </vehicle>
+    <!-- the edge has no sidewalk, so the taxi drives a loop to the position behind departPos -->
+    <person id="p0" depart="0" departPos="400">
+        <personTrip from="AB" to="AB" arrivalPos="100" modes="taxi"/>
+    </person>
+</routes>

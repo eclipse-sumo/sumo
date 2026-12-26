@@ -10,6 +10,9 @@ walk_first
 # walk the whole way because assumed taxi waitingtime is too high
 walk_first_longTaxiWait
 
+# taxi drives a loop because departPos lies beyond arrivalPos on the same edge
+departPos_beyond_arrivalPos
+
 # take the taxi as far as possible and then walk
 walk_last
 

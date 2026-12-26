@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,0.00" origBoundary="0.00,0.00,500.00,0.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    </edge>
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="500.00,-1.60 501.20,-0.80 501.60,0.00 501.20,0.80 500.00,1.60"/>
+    </edge>
+
+    <edge id="AB" from="A" to="B" priority="-1">
+        <lane id="AB_0" index="0" disallow="pedestrian" speed="13.89" length="500.00" shape="0.00,-1.60 500.00,-1.60"/>
+    </edge>
+    <edge id="BA" from="B" to="A" priority="-1">
+        <lane id="BA_0" index="0" disallow="pedestrian" speed="13.89" length="500.00" shape="500.00,1.60 0.00,1.60"/>
+    </edge>
+
+    <junction id="A" type="priority" x="0.00" y="0.00" incLanes="BA_0" intLanes=":A_0_0" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="B" type="priority" x="500.00" y="0.00" incLanes="AB_0" intLanes=":B_0_0" shape="500.00,0.00 500.00,-3.20 500.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="AB" to="BA" fromLane="0" toLane="0" via=":B_0_0" dir="t" state="M"/>
+    <connection from="BA" to="AB" fromLane="0" toLane="0" via=":A_0_0" dir="t" state="M"/>
+
+    <connection from=":A_0" to="AB" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":B_0" to="BA" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

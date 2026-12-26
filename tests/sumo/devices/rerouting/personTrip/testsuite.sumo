@@ -43,6 +43,12 @@ car_walk_arrivalpos
 # car and walk possible with departPos > 0
 car_walk_departPos
 
+# departPos beyond arrivalPos in the same section of the start edge
+car_departPos_beyond_arrivalPos
+
+# same on an edge where the person cannot walk
+car_departPos_beyond_arrivalPos_noSidewalk
+
 # public transport and walk possible
 public_walk
 
