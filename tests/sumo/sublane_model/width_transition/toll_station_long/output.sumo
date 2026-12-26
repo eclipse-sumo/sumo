@@ -1,25 +1,25 @@
 Loading net-file from 'net.net.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0607-84350f70265 started with time: 0.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
 Simulation ended at time: 400.00.
 Reason: The final simulation step has been reached.
 Performance:
- Duration: 1.40s
- Real time factor: 285.51
- UPS: 18511.777302
+ Duration: 1.59s
+ Real time factor: 252.366
+ UPS: 16347.003155
 Vehicles:
  Inserted: 92 (Loaded: 22167)
- Running: 64
+ Running: 61
  Waiting: 167
- Teleports: 4 (Collisions: 2, Jam: 4)
+ Teleports: 4 (Collisions: 4, Jam: 4)
  Emergency Braking: 1
-Statistics (avg of 28):
- RouteLength: 329.67
- Speed: 3.82
- Duration: 224.07
- WaitingTime: 178.43
- TimeLoss: 193.44
- DepartDelay: 2.81
-DijkstraRouter answered 9000 queries and explored 4.00 edges on average.
+Statistics (avg of 31):
+ RouteLength: 329.69
+ Speed: 3.54
+ Duration: 235.65
+ WaitingTime: 189.39
+ TimeLoss: 204.75
+ DepartDelay: 2.83
+DijkstraRouter answered 8945 queries and explored 4.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.00ms on average).

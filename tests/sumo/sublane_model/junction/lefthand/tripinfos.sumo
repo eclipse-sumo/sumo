@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-09-25T09:08:14.179143+01:00 by Eclipse SUMO sumo v1_24_0+0959-3b61bb515b8
+<!-- generated on 2026-12-26T09:30:19.090309+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -29,6 +29,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <processing>
         <lateral-resolution value="0.64"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -42,6 +44,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <tripinfo id="ego" depart="25.00" departLane="J018_L04_1" departPos="292.01" departPosLat="-0.75" departSpeed="0.00" departDelay="0.00" arrival="62.00" arrivalLane="-J018_L02_1" arrivalPos="457.88" arrivalPosLat="-0.75" arrivalSpeed="13.32" duration="37.00" routeLength="467.88" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="4.54" rerouteNo="0" devices="tripinfo_ego" vType="car" speedFactor="1.06" vaporized=""/>
-    <tripinfo id="foe2" depart="27.00" departLane="J018_L04_1" departPos="242.01" departPosLat="1.27" departSpeed="14.03" departDelay="0.00" arrival="76.00" arrivalLane="-J018_L03_2" arrivalPos="581.81" arrivalPosLat="-0.11" arrivalSpeed="12.83" duration="49.00" routeLength="641.81" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.16" rerouteNo="0" devices="tripinfo_foe2" vType="car" speedFactor="1.01" vaporized=""/>
-    <tripinfo id="foe" depart="25.00" departLane="J018_L04_1" departPos="242.01" departPosLat="1.27" departSpeed="13.03" departDelay="0.00" arrival="78.00" arrivalLane="-J018_L03_0" arrivalPos="581.81" arrivalPosLat="1.47" arrivalSpeed="12.33" duration="53.00" routeLength="641.81" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.41" rerouteNo="0" devices="tripinfo_foe" vType="car" speedFactor="0.94" vaporized=""/>
+    <tripinfo id="foe2" depart="27.00" departLane="J018_L04_1" departPos="242.01" departPosLat="1.27" departSpeed="14.03" departDelay="0.00" arrival="76.00" arrivalLane="-J018_L03_2" arrivalPos="581.81" arrivalPosLat="-0.11" arrivalSpeed="12.35" duration="49.00" routeLength="641.81" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.24" rerouteNo="0" devices="tripinfo_foe2" vType="car" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="foe" depart="25.00" departLane="J018_L04_1" departPos="242.01" departPosLat="1.27" departSpeed="13.03" departDelay="0.00" arrival="78.00" arrivalLane="-J018_L03_0" arrivalPos="581.81" arrivalPosLat="1.47" arrivalSpeed="12.33" duration="53.00" routeLength="641.81" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="3.36" rerouteNo="0" devices="tripinfo_foe" vType="car" speedFactor="0.94" vaporized=""/>
 </tripinfos>

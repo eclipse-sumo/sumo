@@ -1,5 +1,5 @@
 Warning: Unused states in tlLogic 'C', program '0' in phase 0 after tl-index 19
-Warning: Vehicle 'f_0.12'; junction collision with vehicle 'f_0.13', lane=':C_3_0', gap=-0.49, latGap=-0.65, time=60.00, stage=move.
-Warning: Vehicle 'f_0.71'; junction collision with vehicle 'f_0.81', lane=':C_3_0', gap=-0.60, latGap=-0.30, time=233.00, stage=move.
-Warning: Vehicle 'f_0.93'; collision with vehicle 'f_0.82', lane='CE_0', gap=-2.00, latGap=-0.05, time=250.00, stage=move.
-Warning: Vehicle 'f_0.206'; collision with vehicle 'f_0.209', lane='CE_1', gap=-1.39, latGap=-0.50, time=518.00, stage=move.
+Warning: Vehicle 'f_0.55'; junction collision with vehicle 'f_0.57', lane=':C_3_0', gap=-1.42, latGap=-0.50, time=158.00, stage=move.
+Warning: Vehicle 'f_0.88'; junction collision with vehicle 'f_0.85', lane=':C_3_0', gap=-0.46, latGap=-0.65, time=235.00, stage=move.
+Warning: Vehicle 'f_0.182'; collision with vehicle 'f_0.167', lane='CE_1', gap=-0.40, latGap=-0.05, time=441.00, stage=move.
+Warning: Vehicle 'f_0.227'; junction collision with vehicle 'f_0.225', lane=':C_3_0', gap=-1.17, latGap=-0.05, time=519.00, stage=move.
