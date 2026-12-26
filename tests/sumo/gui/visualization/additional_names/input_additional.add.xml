@@ -1,0 +1,15 @@
+<additional>
+    <busStop id="stop" name="bus stop" lane="3si_0" startPos="40" endPos="60"/>
+    <inductionLoop id="e1" name="e1 loop" lane="3si_0" pos="90" file="NUL"/>
+    <instantInductionLoop id="instant" name="instant loop" lane="3si_0" pos="120" file="NUL"/>
+    <laneAreaDetector id="e2" name="e2 area" lane="3si_0" pos="140" endPos="170" file="NUL"/>
+    <entryExitDetector id="e3" name="e3 entry exit" file="NUL">
+        <detEntry lane="3si_0" pos="190"/>
+        <detExit lane="3si_0" pos="210"/>
+    </entryExitDetector>
+    <rerouter id="rerouter" name="rerouter name" edges="3si">
+        <interval begin="0" end="10">
+            <destProbReroute id="4o" probability="1"/>
+        </interval>
+    </rerouter>
+</additional>

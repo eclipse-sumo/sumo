@@ -34,3 +34,6 @@ paradeOSG
 
 # draw objects at their true z level
 trueZ
+
+# names of detectors and rerouters
+additional_names
