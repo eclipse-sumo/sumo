@@ -60,6 +60,9 @@
         <!-- Initialize a TAZ for every junction to use attributes toJunction and fromJunction -->
         <junction-taz value="false" type="BOOL"/>
 
+        <!-- Load pre-selected elements from FILE -->
+        <selection-file value="" type="FILE"/>
+
     </input>
 
     <output>
@@ -1517,9 +1520,6 @@
 
         <!-- Load a secondary road network for abstract visualization from FILE -->
         <alternative-net-file value="" synonymes="N" type="FILE"/>
-
-        <!-- Load pre-selected elements from FILE -->
-        <selection-file value="" type="FILE"/>
 
         <!-- Restart the simulation after ending (demo mode) -->
         <demo value="false" synonymes="D" type="BOOL"/>
