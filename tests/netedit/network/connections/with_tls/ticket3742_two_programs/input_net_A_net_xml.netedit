@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T16:25:24.792255+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T16:26:10.946607+00:00 by Eclipse SUMO netedit v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -154,24 +154,24 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <tlLogic id="Junction5" type="static" programID="0" offset="0">
-        <phase duration="24" state="GGggrrrrGGgrrr"/>
-        <phase duration="3"  state="yyggrrrryygrrr"/>
-        <phase duration="6"  state="rrGGrrrrrrGrrr"/>
-        <phase duration="3"  state="rryyrrrrrryrrr"/>
-        <phase duration="24" state="rrrrGGGGrrrrrr"/>
-        <phase duration="3"  state="rrrryyyyrrrrrr"/>
-        <phase duration="24" state="GrrrrrrrrrrGGG"/>
-        <phase duration="3"  state="Grrrrrrrrrryyy"/>
+        <phase duration="24" state="GGgrrrGgrrgrGr"/>
+        <phase duration="3"  state="yygrrrygrrgryr"/>
+        <phase duration="6"  state="rrGrrrrGrrGrrr"/>
+        <phase duration="3"  state="rryrrrryrryrrr"/>
+        <phase duration="24" state="rrrGGGrrrrrGrr"/>
+        <phase duration="3"  state="rrryyyrrrrryrr"/>
+        <phase duration="24" state="GrrrrrrrGGrrrG"/>
+        <phase duration="3"  state="Grrrrrrryyrrry"/>
     </tlLogic>
     <tlLogic id="Junction5" type="static" programID="1" offset="0">
-        <phase duration="24" state="GGggrrrrGGgrrr"/>
-        <phase duration="3"  state="yyggrrrryygrrr"/>
-        <phase duration="6"  state="rrGGrrrrrrGrrr"/>
-        <phase duration="3"  state="rryyrrrrrryrrr"/>
-        <phase duration="24" state="rrrrGGGGrrrrrr"/>
-        <phase duration="3"  state="rrrryyyyrrrrrr"/>
-        <phase duration="24" state="GrrrrrrrrrrGGG"/>
-        <phase duration="3"  state="Grrrrrrrrrryyy"/>
+        <phase duration="24" state="GGgrrrGgrrgrGr"/>
+        <phase duration="3"  state="yygrrrygrrgryr"/>
+        <phase duration="6"  state="rrGrrrrGrrGrrr"/>
+        <phase duration="3"  state="rryrrrryrryrrr"/>
+        <phase duration="24" state="rrrGGGrrrrrGrr"/>
+        <phase duration="3"  state="rrryyyrrrrryrr"/>
+        <phase duration="24" state="GrrrrrrrGGrrrG"/>
+        <phase duration="3"  state="Grrrrrrryyrrry"/>
     </tlLogic>
 
     <junction id="J0" type="dead_end" x="0.00" y="25.00" incLanes="E0_0" intLanes="" shape="0.00,25.00 3.00,25.00 0.00,25.00"/>
@@ -205,17 +205,17 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-E0" to="E1" fromLane="0" toLane="0" via=":Junction5_0_0" tl="Junction5" linkIndex="0" dir="r" state="O"/>
     <connection from="-E0" to="E3" fromLane="0" toLane="0" via=":Junction5_1_0" tl="Junction5" linkIndex="1" dir="s" state="O"/>
     <connection from="-E0" to="E2" fromLane="1" toLane="0" via=":Junction5_2_0" tl="Junction5" linkIndex="2" dir="L" state="o"/>
-    <connection from="-E0" to="E4" fromLane="1" toLane="0" via=":Junction5_3_0" tl="Junction5" linkIndex="3" dir="l" state="o"/>
-    <connection from="-E1" to="E2" fromLane="0" toLane="0" via=":Junction5_11_0" tl="Junction5" linkIndex="11" dir="s" state="o"/>
-    <connection from="-E1" to="E4" fromLane="1" toLane="0" via=":Junction5_12_0" tl="Junction5" linkIndex="12" dir="L" state="o"/>
-    <connection from="-E1" to="E0" fromLane="1" toLane="0" via=":Junction5_13_0" tl="Junction5" linkIndex="13" dir="l" state="o"/>
-    <connection from="-E2" to="E4" fromLane="0" toLane="0" via=":Junction5_4_0" tl="Junction5" linkIndex="4" dir="r" state="o"/>
-    <connection from="-E2" to="E0" fromLane="0" toLane="0" via=":Junction5_5_0" tl="Junction5" linkIndex="5" dir="R" state="o"/>
-    <connection from="-E2" to="E1" fromLane="0" toLane="0" via=":Junction5_6_0" tl="Junction5" linkIndex="6" dir="s" state="o"/>
-    <connection from="-E2" to="E3" fromLane="1" toLane="0" via=":Junction5_7_0" tl="Junction5" linkIndex="7" dir="l" state="o"/>
-    <connection from="-E3" to="E4" fromLane="0" toLane="0" via=":Junction5_8_0" tl="Junction5" linkIndex="8" dir="r" state="O"/>
-    <connection from="-E3" to="E0" fromLane="0" toLane="0" via=":Junction5_9_0" tl="Junction5" linkIndex="9" dir="s" state="O"/>
-    <connection from="-E3" to="E1" fromLane="1" toLane="0" via=":Junction5_10_0" tl="Junction5" linkIndex="10" dir="l" state="o"/>
+    <connection from="-E0" to="E4" fromLane="1" toLane="0" via=":Junction5_3_0" tl="Junction5" linkIndex="10" dir="l" state="o"/>
+    <connection from="-E1" to="E2" fromLane="0" toLane="0" via=":Junction5_11_0" tl="Junction5" linkIndex="8" dir="s" state="o"/>
+    <connection from="-E1" to="E4" fromLane="1" toLane="0" via=":Junction5_12_0" tl="Junction5" linkIndex="13" dir="L" state="o"/>
+    <connection from="-E1" to="E0" fromLane="1" toLane="0" via=":Junction5_13_0" tl="Junction5" linkIndex="9" dir="l" state="o"/>
+    <connection from="-E2" to="E4" fromLane="0" toLane="0" via=":Junction5_4_0" tl="Junction5" linkIndex="11" dir="r" state="o"/>
+    <connection from="-E2" to="E0" fromLane="0" toLane="0" via=":Junction5_5_0" tl="Junction5" linkIndex="3" dir="R" state="o"/>
+    <connection from="-E2" to="E1" fromLane="0" toLane="0" via=":Junction5_6_0" tl="Junction5" linkIndex="4" dir="s" state="o"/>
+    <connection from="-E2" to="E3" fromLane="1" toLane="0" via=":Junction5_7_0" tl="Junction5" linkIndex="5" dir="l" state="o"/>
+    <connection from="-E3" to="E4" fromLane="0" toLane="0" via=":Junction5_8_0" tl="Junction5" linkIndex="12" dir="r" state="O"/>
+    <connection from="-E3" to="E0" fromLane="0" toLane="0" via=":Junction5_9_0" tl="Junction5" linkIndex="6" dir="s" state="O"/>
+    <connection from="-E3" to="E1" fromLane="1" toLane="0" via=":Junction5_10_0" tl="Junction5" linkIndex="7" dir="l" state="o"/>
 
     <connection from=":Junction5_0" to="E1" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":Junction5_1" to="E3" fromLane="0" toLane="0" dir="s" state="M"/>

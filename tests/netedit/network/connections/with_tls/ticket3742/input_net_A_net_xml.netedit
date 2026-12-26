@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T12:30:46.131508+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T12:31:19.368896+00:00 by Eclipse SUMO netedit v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -198,12 +198,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <tlLogic id="Junction5" type="static" programID="0" offset="0">
-        <phase duration="27" state="GGgggrrrrrrrrrrGGGgrrrr"/>
-        <phase duration="3"  state="yyyyyrrrrrrrrrryyyyrrrr"/>
-        <phase duration="27" state="rrrrrrrrrrGGGggrrrrGGgg"/>
-        <phase duration="3"  state="rrrrrrrrrrGyyyyrrrryyyy"/>
-        <phase duration="27" state="rrrrrGGGGGGrrrrrrrrrrrr"/>
-        <phase duration="3"  state="rrrrryyyyyyrrrrrrrrrrrr"/>
+        <phase duration="27" state="rGrGGggrrrrrrrGgrrgrrGr"/>
+        <phase duration="3"  state="ryryyyyrrrrrrryyrryrryr"/>
+        <phase duration="27" state="GrGrrrrrrrrGGgrrggrrgrG"/>
+        <phase duration="3"  state="yryrrrrrrrrGyyrryyrryry"/>
+        <phase duration="27" state="rrrrrrrGGGGGrrrrrrrGrrr"/>
+        <phase duration="3"  state="rrrrrrryyyyyrrrrrrryrrr"/>
     </tlLogic>
 
     <junction id="J0" type="dead_end" x="0.00" y="25.00" incLanes="E0_0" intLanes="" shape="0.00,25.00 3.00,25.00 0.00,25.00"/>
@@ -249,29 +249,29 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id=":Junction5_29_0" type="internal" x="-1.85" y="-0.93" incLanes=":Junction5_21_0 -E2_0" intLanes=":Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_4_0 :Junction5_7_0 :Junction5_8_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_12_0 :Junction5_13_0 :Junction5_16_0 :Junction5_17_0 :Junction5_18_0"/>
     <junction id=":Junction5_30_0" type="internal" x="-5.40" y="-0.83" incLanes=":Junction5_22_0 -E2_0" intLanes=":Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_4_0 :Junction5_5_0 :Junction5_6_0 :Junction5_11_0 :Junction5_12_0 :Junction5_17_0 :Junction5_18_0"/>
 
-    <connection from="-E0" to="E1" fromLane="0" toLane="0" via=":Junction5_0_0" tl="Junction5" linkIndex="0" dir="r" state="O"/>
-    <connection from="-E0" to="E3" fromLane="0" toLane="0" via=":Junction5_1_0" tl="Junction5" linkIndex="1" dir="s" state="O"/>
-    <connection from="-E0" to="E5" fromLane="0" toLane="0" via=":Junction5_2_0" tl="Junction5" linkIndex="2" dir="L" state="o"/>
-    <connection from="-E0" to="E2" fromLane="0" toLane="0" via=":Junction5_3_0" tl="Junction5" linkIndex="3" dir="L" state="o"/>
-    <connection from="-E0" to="E4" fromLane="0" toLane="0" via=":Junction5_4_0" tl="Junction5" linkIndex="4" dir="l" state="o"/>
-    <connection from="-E1" to="E5" fromLane="0" toLane="0" via=":Junction5_19_0" tl="Junction5" linkIndex="19" dir="R" state="o"/>
-    <connection from="-E1" to="E2" fromLane="0" toLane="0" via=":Junction5_20_0" tl="Junction5" linkIndex="20" dir="s" state="o"/>
-    <connection from="-E1" to="E4" fromLane="0" toLane="0" via=":Junction5_21_0" tl="Junction5" linkIndex="21" dir="L" state="o"/>
-    <connection from="-E1" to="E0" fromLane="0" toLane="0" via=":Junction5_22_0" tl="Junction5" linkIndex="22" dir="l" state="o"/>
-    <connection from="-E2" to="E4" fromLane="0" toLane="0" via=":Junction5_10_0" tl="Junction5" linkIndex="10" dir="r" state="o"/>
-    <connection from="-E2" to="E0" fromLane="0" toLane="0" via=":Junction5_11_0" tl="Junction5" linkIndex="11" dir="R" state="o"/>
-    <connection from="-E2" to="E1" fromLane="0" toLane="0" via=":Junction5_12_0" tl="Junction5" linkIndex="12" dir="s" state="o"/>
+    <connection from="-E0" to="E1" fromLane="0" toLane="0" via=":Junction5_0_0" tl="Junction5" linkIndex="3" dir="r" state="O"/>
+    <connection from="-E0" to="E3" fromLane="0" toLane="0" via=":Junction5_1_0" tl="Junction5" linkIndex="4" dir="s" state="O"/>
+    <connection from="-E0" to="E5" fromLane="0" toLane="0" via=":Junction5_2_0" tl="Junction5" linkIndex="18" dir="L" state="o"/>
+    <connection from="-E0" to="E2" fromLane="0" toLane="0" via=":Junction5_3_0" tl="Junction5" linkIndex="5" dir="L" state="o"/>
+    <connection from="-E0" to="E4" fromLane="0" toLane="0" via=":Junction5_4_0" tl="Junction5" linkIndex="6" dir="l" state="o"/>
+    <connection from="-E1" to="E5" fromLane="0" toLane="0" via=":Junction5_19_0" tl="Junction5" linkIndex="22" dir="R" state="o"/>
+    <connection from="-E1" to="E2" fromLane="0" toLane="0" via=":Junction5_20_0" tl="Junction5" linkIndex="2" dir="s" state="o"/>
+    <connection from="-E1" to="E4" fromLane="0" toLane="0" via=":Junction5_21_0" tl="Junction5" linkIndex="16" dir="L" state="o"/>
+    <connection from="-E1" to="E0" fromLane="0" toLane="0" via=":Junction5_22_0" tl="Junction5" linkIndex="17" dir="l" state="o"/>
+    <connection from="-E2" to="E4" fromLane="0" toLane="0" via=":Junction5_10_0" tl="Junction5" linkIndex="11" dir="r" state="o"/>
+    <connection from="-E2" to="E0" fromLane="0" toLane="0" via=":Junction5_11_0" tl="Junction5" linkIndex="12" dir="R" state="o"/>
+    <connection from="-E2" to="E1" fromLane="0" toLane="0" via=":Junction5_12_0" tl="Junction5" linkIndex="0" dir="s" state="o"/>
     <connection from="-E2" to="E3" fromLane="0" toLane="0" via=":Junction5_13_0" tl="Junction5" linkIndex="13" dir="L" state="o"/>
-    <connection from="-E2" to="E5" fromLane="0" toLane="0" via=":Junction5_14_0" tl="Junction5" linkIndex="14" dir="l" state="o"/>
-    <connection from="-E3" to="E5" fromLane="0" toLane="0" via=":Junction5_15_0" tl="Junction5" linkIndex="15" dir="r" state="O"/>
-    <connection from="-E3" to="E4" fromLane="0" toLane="0" via=":Junction5_16_0" tl="Junction5" linkIndex="16" dir="R" state="O"/>
-    <connection from="-E3" to="E0" fromLane="0" toLane="0" via=":Junction5_17_0" tl="Junction5" linkIndex="17" dir="s" state="O"/>
-    <connection from="-E3" to="E1" fromLane="0" toLane="0" via=":Junction5_18_0" tl="Junction5" linkIndex="18" dir="l" state="o"/>
-    <connection from="-E4" to="E0" fromLane="0" toLane="0" via=":Junction5_5_0" tl="Junction5" linkIndex="5" dir="r" state="o"/>
-    <connection from="-E4" to="E1" fromLane="0" toLane="0" via=":Junction5_6_0" tl="Junction5" linkIndex="6" dir="R" state="o"/>
-    <connection from="-E4" to="E3" fromLane="0" toLane="0" via=":Junction5_7_0" tl="Junction5" linkIndex="7" dir="L" state="o"/>
-    <connection from="-E4" to="E5" fromLane="0" toLane="0" via=":Junction5_8_0" tl="Junction5" linkIndex="8" dir="l" state="o"/>
-    <connection from="-E4" to="E2" fromLane="0" toLane="0" via=":Junction5_9_0" tl="Junction5" linkIndex="9" dir="l" state="o"/>
+    <connection from="-E2" to="E5" fromLane="0" toLane="0" via=":Junction5_14_0" tl="Junction5" linkIndex="20" dir="l" state="o"/>
+    <connection from="-E3" to="E5" fromLane="0" toLane="0" via=":Junction5_15_0" tl="Junction5" linkIndex="21" dir="r" state="O"/>
+    <connection from="-E3" to="E4" fromLane="0" toLane="0" via=":Junction5_16_0" tl="Junction5" linkIndex="14" dir="R" state="O"/>
+    <connection from="-E3" to="E0" fromLane="0" toLane="0" via=":Junction5_17_0" tl="Junction5" linkIndex="1" dir="s" state="O"/>
+    <connection from="-E3" to="E1" fromLane="0" toLane="0" via=":Junction5_18_0" tl="Junction5" linkIndex="15" dir="l" state="o"/>
+    <connection from="-E4" to="E0" fromLane="0" toLane="0" via=":Junction5_5_0" tl="Junction5" linkIndex="7" dir="r" state="o"/>
+    <connection from="-E4" to="E1" fromLane="0" toLane="0" via=":Junction5_6_0" tl="Junction5" linkIndex="8" dir="R" state="o"/>
+    <connection from="-E4" to="E3" fromLane="0" toLane="0" via=":Junction5_7_0" tl="Junction5" linkIndex="9" dir="L" state="o"/>
+    <connection from="-E4" to="E5" fromLane="0" toLane="0" via=":Junction5_8_0" tl="Junction5" linkIndex="19" dir="l" state="o"/>
+    <connection from="-E4" to="E2" fromLane="0" toLane="0" via=":Junction5_9_0" tl="Junction5" linkIndex="10" dir="l" state="o"/>
 
     <connection from=":Junction5_0" to="E1" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from=":Junction5_1" to="E3" fromLane="0" toLane="0" dir="s" state="M"/>

@@ -1,4 +1,1 @@
-Warning: Custom crossing linkIndex 5 conflicts with vehicular connections at tlLogic 'Junction5'
-Warning: Custom crossing linkIndex 5 conflicts with vehicular connections at tlLogic 'Junction5'
-Warning: Custom crossing linkIndex 5 conflicts with vehicular connections at tlLogic 'Junction5'
-Warning: Custom crossing linkIndex 5 conflicts with vehicular connections at tlLogic 'Junction5'
+Warning: Could not keep link index 5 of traffic light 'Junction5' for all links because their signal states differ.
