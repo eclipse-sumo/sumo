@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-14T07:29:02.079729+01:00 by Eclipse SUMO sumo v1_26_0+0586-69dd46f7418
+<!-- generated on 2026-12-26T04:16:14.982623+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -25,10 +25,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
         <pedestrian.model value="striping"/>
         <pedestrian.striping.dawdling value="0"/>
-    </processing>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -194,49 +199,49 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="p0" angle="19.43" pos="2.75" edge=":C_w1" stage="walking"/>
     </timestep>
     <timestep time="58.00">
-        <person id="p0" angle="93.48" pos="85.82" edge="EC" stage="walking"/>
+        <person id="p0" angle="62.35" pos="3.81" edge=":C_w1" stage="walking"/>
     </timestep>
     <timestep time="59.00">
-        <person id="p0" angle="90.00" pos="84.43" edge="EC" stage="walking"/>
+        <person id="p0" angle="96.93" pos="84.76" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="60.00">
-        <person id="p0" angle="90.00" pos="83.04" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="83.37" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="61.00">
-        <person id="p0" angle="90.00" pos="81.66" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="81.98" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="62.00">
-        <person id="p0" angle="90.00" pos="80.27" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="80.60" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="63.00">
-        <person id="p0" angle="90.00" pos="78.88" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="79.21" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="64.00">
-        <person id="p0" angle="90.00" pos="77.49" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="77.82" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="65.00">
-        <person id="p0" angle="90.00" pos="76.10" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="76.43" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="66.00">
-        <person id="p0" angle="90.00" pos="74.71" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="75.04" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="67.00">
-        <person id="p0" angle="90.00" pos="73.32" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="73.65" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="68.00">
-        <person id="p0" angle="90.00" pos="71.93" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="72.26" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="69.00">
-        <person id="p0" angle="90.00" pos="70.54" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="70.87" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="70.00">
-        <person id="p0" angle="90.00" pos="69.16" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="69.48" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="71.00">
-        <person id="p0" angle="90.00" pos="67.77" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="68.10" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="72.00">
-        <person id="p0" angle="90.00" pos="66.38" edge="EC" stage="walking"/>
+        <person id="p0" angle="90.00" pos="66.71" edge="EC" stage="walking"/>
     </timestep>
     <timestep time="73.00"/>
 </fcd-export>
