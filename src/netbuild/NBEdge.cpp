@@ -4080,6 +4080,14 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
             return false;
         }
     }
+    const double maxAngle = OptionsCont::getOptions().getFloat("geometry.remove.max-angle");
+    if (maxAngle >= 0) {
+        const double angle = fabs(RAD2DEG(GeomHelper::angleDiff(myGeom.angleAt2D(-2), possContinuation->myGeom.angleAt2D(0))));
+        if (angle > maxAngle + NUMERICAL_EPS) {
+            reason = "angle (" + toString(angle) + ") > max-angle (" + toString(maxAngle) + ")";
+            return false;
+        }
+    }
     // the priority, too (?)
     if (getPriority() != possContinuation->getPriority()) {
         reason = "priority";

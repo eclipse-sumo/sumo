@@ -198,6 +198,10 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.addDescription("geometry.remove.max-junction-size", "Processing",
                       "Prevent removal of junctions with a size above FLOAT as defined by custom edge endpoints");
 
+    oc.doRegister("geometry.remove.max-angle", new Option_Float(-1));
+    oc.addDescription("geometry.remove.max-angle", "Processing",
+                      "Prevent removal of junctions where the edge direction changes by more than DEGREES");
+
     oc.doRegister("geometry.max-segment-length", new Option_Float(0));
     oc.addDescription("geometry.max-segment-length", "Processing", TL("splits geometry to restrict segment length"));
 
