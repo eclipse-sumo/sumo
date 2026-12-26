@@ -23,3 +23,6 @@ unknown_vclass
 
 # aggregate some error messages
 aggregate
+
+# invalid arguments for --add-fringe-connectors
+fringe_connectors

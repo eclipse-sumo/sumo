@@ -1,0 +1,15 @@
+<edges>
+    <!-- no lane allows both bus and taxi -->
+    <edge id="AB" from="A" to="B" numLanes="2">
+        <lane index="0" allow="bus coach"/>
+        <lane index="1" allow="passenger taxi delivery"/>
+    </edge>
+    <edge id="BC" from="B" to="C" numLanes="2">
+        <lane index="0" allow="bus coach"/>
+        <lane index="1" allow="passenger taxi delivery"/>
+    </edge>
+    <!-- the road continues for one of the connector classes -->
+    <edge id="CD" from="C" to="D" allow="delivery"/>
+    <!-- the closest entry permits only one of the connector classes -->
+    <edge id="EF" from="E" to="F" allow="coach"/>
+</edges>

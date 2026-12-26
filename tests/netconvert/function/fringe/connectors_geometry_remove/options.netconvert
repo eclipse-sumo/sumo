@@ -1,0 +1,4 @@
+-n input_nodes.nod.xml
+-e input_edges.edg.xml
+--geometry.remove
+-o net.net.xml

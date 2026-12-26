@@ -1,0 +1,4 @@
+-s input_net.net.xml
+-i input_plain.tll.xml
+--add-fringe-connectors taxi
+--plain-output-prefix plain

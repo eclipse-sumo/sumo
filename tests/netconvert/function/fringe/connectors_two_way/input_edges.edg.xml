@@ -1,0 +1,9 @@
+<edges>
+    <!-- the connectors leave the dead ends at a small angle to these roads -->
+    <edge id="AB" from="A" to="B" numLanes="2" priority="3"/>
+    <edge id="BA" from="B" to="A" numLanes="2" priority="3"/>
+    <edge id="BD" from="B" to="D" numLanes="2" priority="3"/>
+    <edge id="DB" from="D" to="B" numLanes="2" priority="3"/>
+    <edge id="BC" from="B" to="C"/>
+    <edge id="CB" from="C" to="B"/>
+</edges>

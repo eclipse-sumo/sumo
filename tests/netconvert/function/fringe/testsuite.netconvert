@@ -1,2 +1,20 @@
 guess
 guess2
+
+# connect dead ends at the fringe
+connectors_grid
+connectors_priority
+connectors_oneway
+connectors_mixed
+connectors_mixed_no_turnarounds
+connectors_classes
+connectors_missing
+connectors_tls
+connectors_two_way
+connectors_right_of_way
+connectors_merge
+connectors_edge_order
+connectors_lefthand
+connectors_walkingareas
+connectors_walkingareas_reload
+connectors_geometry_remove

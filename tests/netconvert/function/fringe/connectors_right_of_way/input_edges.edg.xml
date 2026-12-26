@@ -1,0 +1,17 @@
+<edges>
+    <!-- main road and side road without taxis -->
+    <edge id="WA" from="W" to="A" priority="5" disallow="taxi"/>
+    <edge id="AW" from="A" to="W" priority="5" disallow="taxi"/>
+    <edge id="SA" from="S" to="A" priority="2" disallow="taxi"/>
+    <!-- the connectors from E and N lead to AE and inherit its high priority -->
+    <edge id="AE" from="A" to="E" priority="9"/>
+    <edge id="QN" from="Q" to="N" priority="9"/>
+
+    <!-- the right turn from the left lane of HJ crosses the connector from J to L -->
+    <edge id="HJ" from="H" to="J" numLanes="2" priority="1">
+        <lane index="0" allow="taxi"/>
+        <lane index="1" disallow="taxi"/>
+    </edge>
+    <edge id="JK" from="J" to="K" priority="1" disallow="taxi"/>
+    <edge id="LM" from="L" to="M" priority="1"/>
+</edges>

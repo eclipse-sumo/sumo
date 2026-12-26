@@ -1,0 +1,4 @@
+-n input_nodes.nod.xml
+-e input_edges.edg.xml
+--lefthand --add-fringe-connectors bus
+-o net.net.xml

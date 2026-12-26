@@ -1,0 +1,4 @@
+<connections>
+    <!-- not covered by the loaded phases -->
+    <connection from="AB" to="BD" fromLane="0" toLane="0"/>
+</connections>

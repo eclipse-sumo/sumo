@@ -1,0 +1,8 @@
+<edges>
+    <!-- the connectors at n10 must not change the target lane of e1_10 -->
+    <edge id="e0_10" from="n0" to="n10" numLanes="1" priority="7"/>
+    <edge id="e1_10" from="n1" to="n10" numLanes="1" priority="4"/>
+    <edge id="e4_10" from="n4" to="n10" numLanes="3" priority="6"/>
+    <edge id="e7_10" from="n7" to="n10" numLanes="1" priority="8"/>
+    <edge id="e10_0" from="n10" to="n0" numLanes="2" priority="6" disallow="bus"/>
+</edges>

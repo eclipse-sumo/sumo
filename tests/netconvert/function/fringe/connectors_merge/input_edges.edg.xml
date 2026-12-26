@@ -1,0 +1,6 @@
+<edges>
+    <!-- without connectors, two roads merge at n4 without conflict -->
+    <edge id="e0_4" from="n0" to="n4" numLanes="1" priority="9" disallow="taxi"/>
+    <edge id="e1_4" from="n1" to="n4" numLanes="1" priority="8" disallow="taxi"/>
+    <edge id="e4_9" from="n4" to="n9" numLanes="2" priority="8"/>
+</edges>

@@ -1,0 +1,7 @@
+<edges>
+    <!-- the connectors at n6 must not change the right of way between e5_6 and e12_6 -->
+    <edge id="e5_6" from="n5" to="n6" numLanes="1" priority="7" disallow="bus"/>
+    <edge id="e6_9" from="n6" to="n9" numLanes="1" priority="2" disallow="bus"/>
+    <edge id="e6_12" from="n6" to="n12" numLanes="1" priority="8"/>
+    <edge id="e12_6" from="n12" to="n6" numLanes="1" priority="7"/>
+</edges>

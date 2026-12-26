@@ -86,6 +86,9 @@ rail_signal
 # add another tls program to an existing tls definition
 add_tls_prgram
 
+# load phases for an existing tls that do not cover an additional connection
+add_connection_to_tls_program
+
 # apply option --geometry.remove to a loaded .net.xml
 geometry.remove
 

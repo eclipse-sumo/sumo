@@ -1,0 +1,6 @@
+<edges>
+    <edge id="AB" from="A" to="B" numLanes="2"/>
+    <!-- the road continues for other classes -->
+    <edge id="BC" from="B" to="C" numLanes="2" allow="passenger bus"/>
+    <edge id="BD" from="B" to="D" allow="passenger bus"/>
+</edges>

@@ -1,0 +1,6 @@
+Error: On processing option '--add-fringe-connectors':
+ No option with the name 'add-fringe-connectors' exists.
+Error: The parameter 'bus,taxi' is not allowed in this context.
+ Switch or parameter name expected.
+Error: Could not parse commandline options.
+Quitting (on error).
