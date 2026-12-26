@@ -1831,6 +1831,41 @@ MSBaseVehicle::addStops(const bool ignoreStopErrors, MSRouteIterator* searchStar
 }
 
 
+void
+MSBaseVehicle::checkArrivalPos() const {
+    if (myParameter->arrivalPosProcedure != ArrivalPosDefinition::GIVEN) {
+        return;
+    }
+    const MSRouteIterator arrivalEdge = myParameter->arrivalEdge >= 0
+                                        ? myRoute->begin() + MIN2(myParameter->arrivalEdge, (int)myRoute->getEdges().size() - 1)
+                                        : myRoute->end() - 1;
+    for (auto it = myStops.rbegin(); it != myStops.rend(); ++it) {
+        if (it->edge == arrivalEdge && !it->lane->isInternal()) {
+            // a vehicle may park at any lot of a parkingArea and arrive at an arrivalPos within the area
+            const double pos = it->parkingarea != nullptr ? it->pars.startPos : it->pars.endPos;
+            if (myArrivalPos < pos - POSITION_EPS) {
+                WRITE_WARNINGF(TL("Vehicle '%' has arrivalPos % before its last stop at position % on arrival edge '%'."),
+                               getID(), myArrivalPos, pos, (*arrivalEdge)->getID());
+            }
+            return;
+        }
+    }
+}
+
+
+double
+MSBaseVehicle::getRandomDepartPosBound(const double length) const {
+    if (!myStops.empty()) {
+        const MSStop& stop = myStops.front();
+        if (stop.edge == myCurrEdge && !stop.lane->isInternal()) {
+            // stops on the opposite side also define their position in the direction of the depart edge
+            return MIN2(length, stop.pars.endPos);
+        }
+    }
+    return length;
+}
+
+
 bool
 MSBaseVehicle::haveValidStopEdges(bool silent) const {
     MSRouteIterator start = myCurrEdge;

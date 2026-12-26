@@ -1,0 +1,1 @@
+Warning: Vehicle 'arrivalPosBeforeStop' has arrivalPos 40.00 before its last stop at position 60.00 on arrival edge 'a'.

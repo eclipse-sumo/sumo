@@ -1,1 +1,2 @@
 Warning: stop for vehicle 'departPosPastStop' on lane 'beg_0' is not downstream the current route.
+Warning: Vehicle 'arrivalPosBeforeStop' has arrivalPos 10.00 before its last stop at position 80.00 on arrival edge 'end'.

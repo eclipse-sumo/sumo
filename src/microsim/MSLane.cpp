@@ -708,7 +708,7 @@ MSLane::insertVehicle(MSVehicle& veh) {
             }
             break;
         case DepartPosDefinition::RANDOM:
-            pos = roundDecimal(RandHelper::rand(getLength()), gPrecisionRandom);
+            pos = roundDecimal(RandHelper::rand(veh.getRandomDepartPosBound(getLength())), gPrecisionRandom);
             break;
         case DepartPosDefinition::RANDOM_FREE: {
             for (int i = 0; i < 10; i++) {
