@@ -24,7 +24,9 @@ When walking along an edge, pedestrians use sidewalks where available. A
 sidewalk is a lane which allows only the sumo `vClass` *pedestrian*. When
 crossing a road at an intersection, pedestrians use special lanes of
 type *crossing*. The area that connects sidewalks with crossings is
-modeled by special lanes of the type *walkingarea*. In the following, we
+modeled by special lanes of the type *walkingarea*. Persons with `vClass`
+*wheelchair* use the same lanes as pedestrians unless there is a separate
+lane that allows them but no motor traffic. In the following, we
 describe how to build a simulation network that *contains sidewalks*,
 *crossings* and *walkingareas*.
 
