@@ -1,0 +1,3 @@
+Warning: Meso calibrator 'c1' defined for lane '1si_1' will collect data for all lanes of edge '1si'.
+Error: Type calibration is not supported in meso for calibrator 'c1'.
+Quitting (on error).

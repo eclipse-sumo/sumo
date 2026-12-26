@@ -1,0 +1,2 @@
+--no-step-log --no-duration-log -n net.net.xml -a input_additional.add.xml -r input_routes.rou.xml
+--time-to-teleport 10 --tls.all-off --tripinfo-output tripinfos.xml
