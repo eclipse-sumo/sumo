@@ -812,6 +812,8 @@ public:
     std::string edgeDataID;
     /// @brief key for scaling by edgeData
     std::string edgeDataScaling;
+    /// @brief id for scaling by live edgeData
+    std::string edgeDataScalingID;
 
     /// @brief checks and thresholds for rainbow coloring
     GUIVisualizationRainbowSettings edgeValueRainBow;

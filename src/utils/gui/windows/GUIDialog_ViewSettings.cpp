@@ -641,7 +641,8 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
             tmpSettings.edgeData = myParamKey->getText().text();
         }
     } else if (sender == myScalingParamKey) {
-        if (tmpSettings.getLaneEdgeScaleScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_NUMERICAL) {
+        if (tmpSettings.getLaneEdgeScaleScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_NUMERICAL
+                || tmpSettings.getLaneEdgeScaleScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_LIVE) {
             tmpSettings.edgeDataScaling = myScalingParamKey->getText().text();
         }
     } else if (sender == myVehicleParamKey) {
@@ -670,6 +671,10 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
         tmpSettings.poiTextParam = myPOITextParamKey->getText().text();
     } else if (sender == myMeanDataID) {
         tmpSettings.edgeDataID = myMeanDataID->getText().text();
+    } else if (sender == myScalingMeanDataID) {
+        tmpSettings.edgeDataScalingID = myScalingMeanDataID->getText().text();
+        // the attributes depend on the selected id
+        doRebuildColorMatrices = true;
     }
     tmpSettings.edgeValueRainBow = myEdgeRainbowPanel->getSettings();
     tmpSettings.laneWidthExaggeration = myLaneWidthUpscaleDialer->getValue();
@@ -1498,6 +1503,8 @@ GUIDialog_ViewSettings::rebuildColorMatrices(bool doCreate) {
     myScalingParamKey->clearItems();
     myMeanDataID->clearItems();
     myMeanDataID->hide();
+    myScalingMeanDataID->clearItems();
+    myScalingMeanDataID->hide();
     if (activeSchemeName == GUIVisualizationSettings::SCHEME_NAME_EDGE_PARAM_NUMERICAL) {
         myParamKey->appendItem(mySettings->edgeParam.c_str());
         for (const std::string& attr : myParent->getEdgeLaneParamKeys(true)) {
@@ -1557,6 +1564,29 @@ GUIDialog_ViewSettings::rebuildColorMatrices(bool doCreate) {
             }
         }
         myScalingParamKey->enable();
+    } else if (activeScaleSchemeName == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_LIVE) {
+        if (mySettings->edgeDataScalingID != "") {
+            myScalingMeanDataID->appendIconItem(mySettings->edgeDataScalingID.c_str());
+        }
+        for (const std::string& id : myParent->getMeanDataIDs()) {
+            if (id != mySettings->edgeDataScalingID) {
+                myScalingMeanDataID->appendIconItem(id.c_str());
+            }
+        }
+        if (myScalingMeanDataID->getNumItems() > 0) {
+            if (mySettings->edgeDataScalingID == "") {
+                mySettings->edgeDataScalingID = myScalingMeanDataID->getItemText(0);
+            }
+            myScalingMeanDataID->enable();
+            myScalingMeanDataID->show();
+            myScalingParamKey->appendItem(mySettings->edgeDataScaling.c_str());
+            for (const std::string& attr : myParent->getMeanDataAttrs(mySettings->edgeDataScalingID)) {
+                if (attr != mySettings->edgeDataScaling) {
+                    myScalingParamKey->appendItem(attr.c_str());
+                }
+            }
+            myScalingParamKey->enable();
+        }
     } else {
         myScalingParamKey->disable();
     }
@@ -2000,6 +2030,10 @@ GUIDialog_ViewSettings::buildStreetsFrame(FXTabBook* tabbook) {
             this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
     myLaneScaleInterpolation = new FXCheckButton(matrixScale, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
     myLaneScaleSettingFrame = new FXVerticalFrame(verticalFrameScale, GUIDesignViewSettingsVerticalFrame4);
+    myScalingMeanDataID = new MFXComboBoxIcon(matrixScale, nullptr, false, GUIDesignComboBoxVisibleItems,
+            this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
+    myScalingMeanDataID->disable();
+    myScalingMeanDataID->hide();
     myScalingParamKey = new FXComboBox(matrixScale, 1, this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
     myScalingParamKey->setEditable(true);
     myScalingParamKey->disable();

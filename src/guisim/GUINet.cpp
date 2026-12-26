@@ -649,7 +649,7 @@ GUINet::getEdgeData(const MSEdge* edge, const std::string& attr) {
 double
 GUINet::getMeanData(const MSLane* lane, const std::string& id, const std::string& attr) {
     auto item = myDetectorControl->getMeanData().find(id);
-    if (item != myDetectorControl->getMeanData().end() && !item->second.empty()) {
+    if (item != myDetectorControl->getMeanData().end() && !item->second.empty() && SUMOXMLDefinitions::Attrs.hasString(attr)) {
         SumoXMLAttr a = (SumoXMLAttr)SUMOXMLDefinitions::Attrs.get(attr);
         return item->second.front()->getAttributeValue(lane, a, GUIVisualizationSettings::MISSING_DATA);
     } else {
