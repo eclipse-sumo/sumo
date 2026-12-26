@@ -6,8 +6,5 @@ Warning: Vehicle 'v4' exceeds personCapacity 1 when placing triggered person 'p6
 Warning: Vehicle 'v4' exceeds personCapacity 1 when placing triggered person 'p7', time=200.00
 Warning: Vehicle 'v4' exceeds containerCapacity 1 when placing triggered container 'c6', time=200.00
 Warning: Vehicle 'v4' exceeds containerCapacity 1 when placing triggered container 'c7', time=200.00
-Warning: Person 'p4' aborted waiting for v3 at edge 'middle'.
-Warning: Container 'c4' aborted waiting for v3 at edge 'middle'.
-Warning: 3 total messages of type: Vehicle '%' aborted waiting %.
-Warning: 1 total messages of type: Vehicle '%' ignores container triggered stop on lane '%' due to capacity constraints.
-Warning: 1 total messages of type: Vehicle '%' ignores triggered stop on lane '%' due to capacity constraints.
+Warning: 2 total messages of type: Vehicle '%' ignores container triggered stop on lane '%' due to capacity constraints.
+Warning: 2 total messages of type: Vehicle '%' ignores triggered stop on lane '%' due to capacity constraints.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T13:52:47.213762+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T13:53:01.699709+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -39,7 +39,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
+    <stopinfo id="v1" type="DEFAULT_VEHTYPE" lane="beg_0" pos="50.00" parking="1" started="15.00" ended="17.00" initialPersons="2" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="v2" type="DEFAULT_VEHTYPE" lane="beg_0" pos="50.00" parking="1" started="25.00" ended="27.00" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="2" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
     <stopinfo id="v3" type="DEFAULT_VEHTYPE" lane="beg_0" pos="50.00" parking="0" started="35.00" ended="40.00" initialPersons="2" loadedPersons="0" unloadedPersons="0" initialContainers="2" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
-    <stopinfo id="v3" type="DEFAULT_VEHTYPE" lane="middle_0" pos="80.00" parking="1" started="67.00" ended="77.00" initialPersons="2" loadedPersons="0" unloadedPersons="2" initialContainers="2" loadedContainers="0" unloadedContainers="2" blockedDuration="0.00"/>
+    <stopinfo id="v3" type="DEFAULT_VEHTYPE" lane="middle_0" pos="80.00" parking="1" started="67.00" ended="155.00" initialPersons="2" loadedPersons="1" unloadedPersons="2" initialContainers="2" loadedContainers="1" unloadedContainers="2" blockedDuration="0.00"/>
     <stopinfo id="v4" type="DEFAULT_VEHTYPE" lane="beg_0" pos="50.00" parking="0" started="205.00" ended="210.00" initialPersons="3" loadedPersons="0" unloadedPersons="0" initialContainers="3" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00"/>
+    <stopinfo id="v4" type="DEFAULT_VEHTYPE" lane="middle_0" pos="80.00" parking="1" started="237.00" ended="247.00" initialPersons="3" loadedPersons="0" unloadedPersons="2" initialContainers="3" loadedContainers="0" unloadedContainers="2" blockedDuration="0.00"/>
 </stops>

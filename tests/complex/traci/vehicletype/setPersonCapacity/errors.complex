@@ -1,0 +1,4 @@
+Warning: Vehicle 'bus' ignores triggered stop on lane '3si_0' due to capacity constraints.
+Error: Answered with error to command 0xc5: Person capacity must not be negative.
+Error: Answered with error to command 0xc4: Person capacity must not be negative.
+Error: Answered with error to command 0xce: Person capacity must not be negative.

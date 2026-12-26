@@ -1,15 +1,12 @@
 Warning: Vehicle 'v1' exceeds personCapacity 1 when placing triggered person 'p1', time=10.00
+Warning: Vehicle 'v1' ignores triggered stop on lane 'beg_0' due to capacity constraints.
 Warning: Vehicle 'v2' exceeds containerCapacity 1 when placing triggered container 'c1', time=20.00
+Warning: Vehicle 'v2' ignores container triggered stop on lane 'beg_0' due to capacity constraints.
 Warning: Vehicle 'v3' exceeds personCapacity 1 when placing triggered person 'p3', time=30.00
 Warning: Vehicle 'v3' exceeds containerCapacity 1 when placing triggered container 'c3', time=30.00
-Warning: Vehicle 'v3' ignores triggered stop on lane 'middle_0' due to capacity constraints.
-Warning: Vehicle 'v3' ignores container triggered stop on lane 'middle_0' due to capacity constraints.
 Warning: Vehicle 'v4' exceeds personCapacity 1 when placing triggered person 'p6', time=200.00
 Warning: Vehicle 'v4' exceeds personCapacity 1 when placing triggered person 'p7', time=200.00
 Warning: Vehicle 'v4' exceeds containerCapacity 1 when placing triggered container 'c6', time=200.00
 Warning: Vehicle 'v4' exceeds containerCapacity 1 when placing triggered container 'c7', time=200.00
-Warning: Person 'p4' aborted waiting for v3 at edge 'middle'.
-Warning: Container 'c4' aborted waiting for v3 at edge 'middle'.
-Warning: Vehicle 'v1' aborted waiting for a person that will never come.
-Warning: Vehicle 'v2' aborted waiting for a container that will never come.
-Warning: Vehicle 'v4' aborted waiting for a person that will never come.
+Warning: Vehicle 'v4' ignores triggered stop on lane 'middle_0' due to capacity constraints.
+Warning: Vehicle 'v4' ignores container triggered stop on lane 'middle_0' due to capacity constraints.
