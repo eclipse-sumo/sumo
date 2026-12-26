@@ -1,0 +1,14 @@
+<edges>
+    <edge id="g1" from="A" to="B" numLanes="2"/>
+    <edge id="g4" from="A" to="B" numLanes="2"/>
+    <edge id="o1" from="C" to="D"/>
+    <edge id="o2" from="D" to="C" shape="100,46.8 0,46.8"/>
+    <edge id="r1" from="E" to="F" spreadType="center" allow="rail"/>
+    <edge id="r2" from="F" to="E" spreadType="center" allow="rail"/>
+    <edge id="low" from="G" to="H"/>
+    <edge id="high" from="I" to="J"/>
+    <edge id="v1" from="K" to="L" numLanes="2">
+        <lane index="0" width="2" disallow="all"/>
+    </edge>
+    <edge id="v2" from="K" to="L"/>
+</edges>

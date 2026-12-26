@@ -1,0 +1,19 @@
+<nodes>
+    <!-- duplicate edges -->
+    <node id="A" x="0" y="0"/>
+    <node id="B" x="100" y="0"/>
+    <!-- duplicate edges in opposite directions -->
+    <node id="C" x="0" y="50"/>
+    <node id="D" x="100" y="50"/>
+    <!-- bidirectional rail -->
+    <node id="E" x="0" y="100"/>
+    <node id="F" x="100" y="100"/>
+    <!-- vertically separated edges -->
+    <node id="G" x="0" y="150"/>
+    <node id="H" x="100" y="150"/>
+    <node id="I" x="0" y="150" z="10"/>
+    <node id="J" x="100" y="150" z="10"/>
+    <!-- duplicate edges, one with an additional lane without permissions -->
+    <node id="K" x="0" y="200"/>
+    <node id="L" x="100" y="200"/>
+</nodes>

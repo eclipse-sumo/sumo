@@ -1906,14 +1906,30 @@ NBEdgeCont::remapIDs(bool numericaIDs, bool reservedIDs, bool keptIDs, const std
 }
 
 
+bool
+NBEdgeCont::isSameLine(const PositionVector& line1, const PositionVector& line2, double zThreshold) {
+    if (line1.size() != line2.size()) {
+        return false;
+    }
+    for (int i = 0; i < (int)line1.size(); i++) {
+        if (line1[i].distanceTo2D(line2[i]) > POSITION_EPS || fabs(line1[i].z() - line2[i].z()) >= zThreshold) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 void
 NBEdgeCont::checkOverlap(double threshold, double zThreshold) const {
     for (EdgeCont::const_iterator it = myEdges.begin(); it != myEdges.end(); it++) {
         const NBEdge* e1 = it->second;
         Boundary b1 = e1->getGeometry().getBoxBoundary();
         b1.grow(e1->getTotalWidth());
-        PositionVector outline1 = e1->getCCWBoundaryLine(*e1->getFromNode());
-        outline1.append(e1->getCCWBoundaryLine(*e1->getToNode()));
+        const PositionVector from1 = e1->getCCWBoundaryLine(*e1->getFromNode());
+        const PositionVector to1 = e1->getCCWBoundaryLine(*e1->getToNode());
+        PositionVector outline1 = from1;
+        outline1.append(to1);
         // check is symmetric. only check once per pair
         for (EdgeCont::const_iterator it2 = it; it2 != myEdges.end(); it2++) {
             const NBEdge* e2 = it2->second;
@@ -1923,9 +1939,19 @@ NBEdgeCont::checkOverlap(double threshold, double zThreshold) const {
             Boundary b2 = e2->getGeometry().getBoxBoundary();
             b2.grow(e2->getTotalWidth());
             if (b1.overlapsWith(b2)) {
-                PositionVector outline2 = e2->getCCWBoundaryLine(*e2->getFromNode());
-                outline2.append(e2->getCCWBoundaryLine(*e2->getToNode()));
-                const double overlap = outline1.getOverlapWith(outline2, zThreshold);
+                const PositionVector from2 = e2->getCCWBoundaryLine(*e2->getFromNode());
+                const PositionVector to2 = e2->getCCWBoundaryLine(*e2->getToNode());
+                PositionVector outline2 = from2;
+                outline2.append(to2);
+                double overlap = outline1.getOverlapWith(outline2, zThreshold);
+                // identical outlines have no points inside each other. Bidi edges are superposed on purpose.
+                // The sides are compared separately (swapped for opposite directions) because append() merges close points
+                if (e1->getBidiEdge() != e2
+                        && ((isSameLine(from1, from2, zThreshold) && isSameLine(to1, to2, zThreshold))
+                            || (isSameLine(from1, to2, zThreshold) && isSameLine(to1, from2, zThreshold)))) {
+                    // the outlines omit outer lanes without permissions, so the widths may differ
+                    overlap = MIN2(e1->getTotalWidth(), e2->getTotalWidth());
+                }
                 if (overlap > threshold) {
                     WRITE_WARNINGF(TL("Edge '%' overlaps with edge '%' by %."), e1->getID(), e2->getID(), overlap);
                 }
