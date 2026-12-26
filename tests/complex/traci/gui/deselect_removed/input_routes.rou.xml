@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <container id="c1" depart="0"><stop edge="1fi" duration="5"/></container>
+    <container id="c2" depart="20"><stop edge="1fi" duration="5"/></container>
+    <container id="c3" depart="20"><stop edge="1fi" duration="5"/></container>
+</routes>
