@@ -31,6 +31,12 @@ netedit.changeSupermode("data")
 # change to edgeData
 netedit.changeMode("edgeData")
 
+# enable "Create new dataSet" (not enabled by default because a dataSet was loaded)
+netedit.focusOnFrame()
+netedit.typeKey("tab")
+netedit.typeKey("tab")
+netedit.typeKey("space")
+
 # create dataSet
 netedit.createDataSet("newDataSet")
 

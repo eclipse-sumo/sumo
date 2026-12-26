@@ -26,11 +26,9 @@ def createDataSet(dataSetID):
     """
     # focus current frame
     focusOnFrame()
-    # go to create new dataSet
-    for _ in range(2):
+    # go to new ID ("create new dataSet" is enabled by default without dataSets)
+    for _ in range(3):
         typeKey('tab')
-    # enable create dataSet
-    typeKey('space')
     # create new ID
     updateText(dataSetID)
     # go to create new dataSet button
@@ -49,8 +47,7 @@ def createDataInterval(begin, end):
     for _ in range(5):
         typeKey('tab')
     typeKey('tab')
-    # enable create dataInterval
-    typeKey('space')
+    # "create new interval" is enabled by default if the dataSet has no interval
     # go to create new dataInterval begin
     typeKey('tab')
     # set begin

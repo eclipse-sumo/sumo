@@ -1587,12 +1587,10 @@ InternalTestStep::createDataSet() const {
         std::cout << dataSetId << std::endl;
         // focus frame
         new InternalTestStep(myTestSystem, SEL_COMMAND, MID_HOTKEY_SHIFT_F12_FOCUSUPPERELEMENT, Category::APP, "focus data frame");
-        // jump to select additional argument
-        for (int i = 0; i < 2; i++) {
+        // jump to the new ID ("create new dataSet" is enabled by default without dataSets)
+        for (int i = 0; i < 3; i++) {
             buildPressKeyEvent(Category::APP, "tab", false);
         }
-        // create new dataSet
-        buildPressKeyEvent(Category::APP, "space", true);
         // write additional character by character
         for (const char c : dataSetId) {
             buildPressKeyEvent(Category::APP, {c}, false);
@@ -1622,9 +1620,7 @@ InternalTestStep::createDataInterval() const {
         for (int i = 0; i < 6; i++) {
             buildPressKeyEvent(Category::APP, "tab", false);
         }
-        // create new interval
-        buildPressKeyEvent(Category::APP, "space", true);
-        // go to begin
+        // go to begin ("create new interval" is enabled by default if the dataSet has no interval)
         buildPressKeyEvent(Category::APP, "tab", false);
         // write begin character by character
         for (const char c : begin) {

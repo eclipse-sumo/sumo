@@ -81,6 +81,9 @@ public:
         FOX_CONSTRUCTOR(DataSetSelector)
 
     private:
+        /// @brief show or hide the elements according to the "create new dataSet" check button
+        void showNewDataSetElements();
+
         /// @brief pointer to genericData frame Parent
         GNEGenericDataFrame* myGenericDataFrameParent;
 
@@ -123,6 +126,9 @@ public:
 
         /// @brief refresh interval selector
         void refreshIntervalSelector();
+
+        /// @brief check "create new interval" if the current dataSet has no interval, and refresh
+        void selectDefaultMode();
 
         /// @brief get current select data set ID
         GNEDataInterval* getDataInterval() const;
