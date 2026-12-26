@@ -99,6 +99,9 @@ protected:
     GNEMoveOperation* getEditShapeOperation(const GUIGlObject* obj, const PositionVector originalShape, const bool maintainShapeClosed);
 
 private:
+    /// @brief add the move offset to a position and snap to the active grid (the position or only the offset)
+    static Position addOffsetSnappedToGrid(const GNEViewNet* viewNet, Position pos, const GNEMoveOffset& offset);
+
     /// @brief set move shape
     virtual void setMoveShape(const GNEMoveResult& moveResult) = 0;
 

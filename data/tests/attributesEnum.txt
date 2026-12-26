@@ -1701,7 +1701,7 @@ netedit.attrs.modes.network.showDemandElements 4
 netedit.attrs.modes.network.showSubAdditionals 7
 netedit.attrs.modes.network.spreadVehicle 3
 netedit.attrs.modes.network.twoWayMode 6
-netedit.attrs.move.moveWholePolygon 5
+netedit.attrs.move.moveWholePolygon 6
 netedit.attrs.parkingArea.create.acceptedBadges 10
 netedit.attrs.parkingArea.create.additionalFile 25
 netedit.attrs.parkingArea.create.additionalFileButton 24

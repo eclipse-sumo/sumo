@@ -1732,7 +1732,6 @@ GNEViewNetHelper::MoveSingleElementModul::getMovedElement() const {
 const GNEMoveOffset
 GNEViewNetHelper::MoveSingleElementModul::calculateMoveOffset() const {
     // calculate moveOffset depending of current mouse position and relative clicked position
-    // @note  #3521: Add checkBox to allow moving elements... has to be implemented and used here
     Position moveOffset = (myViewNet->getPositionInformation() - myViewNet->myMoveSingleElement.myRelativeClickedPosition);
     // calculate Z depending of moveElevation
     if (myViewNet->myNetworkViewOptions.menuCheckMoveElevation->shown() && myViewNet->myNetworkViewOptions.menuCheckMoveElevation->amChecked() == TRUE) {
@@ -1850,7 +1849,6 @@ GNEViewNetHelper::MoveMultipleElementModul::isCurrentlyMovingMultipleElements() 
 const GNEMoveOffset
 GNEViewNetHelper::MoveMultipleElementModul::calculateMoveOffset() const {
     // calculate moveOffset depending of current mouse position and relative clicked position
-    // @note  #3521: Add checkBox to allow moving elements... has to be implemented and used here
     Position moveOffset = (myViewNet->getPositionInformation() - myClickedPosition);
     // calculate Z depending of moveElevation
     if (myViewNet->myNetworkViewOptions.menuCheckMoveElevation->shown() && myViewNet->myNetworkViewOptions.menuCheckMoveElevation->amChecked() == TRUE) {

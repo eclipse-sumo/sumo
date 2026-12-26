@@ -142,10 +142,8 @@ GNEMoveElement::moveElement(const GNEViewNet* viewNet, GNEMoveOperation* moveOpe
         // move geometry points
         for (const auto& geometryPointIndex : moveOperation->geometryPointsToMove) {
             if (moveResult.shapeToUpdate[geometryPointIndex] != Position::INVALID) {
-                // add offset
-                moveResult.shapeToUpdate[geometryPointIndex].add(offset.x, offset.y, offset.z);
-                // apply snap to active grid
-                moveResult.shapeToUpdate[geometryPointIndex] = viewNet->snapToActiveGrid(moveResult.shapeToUpdate[geometryPointIndex]);
+                // add offset and apply snap to active grid
+                moveResult.shapeToUpdate[geometryPointIndex] = addOffsetSnappedToGrid(viewNet, moveResult.shapeToUpdate[geometryPointIndex], offset);
             } else {
                 throw ProcessError("trying to move an invalid position");
             }
@@ -156,10 +154,8 @@ GNEMoveElement::moveElement(const GNEViewNet* viewNet, GNEMoveOperation* moveOpe
         // move entire shape
         for (auto& geometryPointIndex : moveResult.shapeToUpdate) {
             if (geometryPointIndex != Position::INVALID) {
-                // add offset
-                geometryPointIndex.add(offset.x, offset.y, offset.z);
-                // apply snap to active grid
-                geometryPointIndex = viewNet->snapToActiveGrid(geometryPointIndex);
+                // add offset and apply snap to active grid
+                geometryPointIndex = addOffsetSnappedToGrid(viewNet, geometryPointIndex, offset);
             } else {
                 throw ProcessError("trying to move an invalid position");
             }
@@ -238,10 +234,8 @@ GNEMoveElement::commitMove(const GNEViewNet* viewNet, GNEMoveOperation* moveOper
             // only move certain geometry points
             for (const auto& geometryPointIndex : moveOperation->geometryPointsToMove) {
                 if (moveResult.shapeToUpdate[geometryPointIndex] != Position::INVALID) {
-                    // add offset
-                    moveResult.shapeToUpdate[geometryPointIndex].add(offset.x, offset.y, offset.z);
-                    // apply snap to active grid
-                    moveResult.shapeToUpdate[geometryPointIndex] = viewNet->snapToActiveGrid(moveResult.shapeToUpdate[geometryPointIndex]);
+                    // add offset and apply snap to active grid
+                    moveResult.shapeToUpdate[geometryPointIndex] = addOffsetSnappedToGrid(viewNet, moveResult.shapeToUpdate[geometryPointIndex], offset);
                 } else {
                     throw ProcessError("trying to move an invalid position");
                 }
@@ -254,10 +248,8 @@ GNEMoveElement::commitMove(const GNEViewNet* viewNet, GNEMoveOperation* moveOper
             // move entire shape
             for (auto& geometryPointIndex : moveResult.shapeToUpdate) {
                 if (geometryPointIndex != Position::INVALID) {
-                    // add offset
-                    geometryPointIndex.add(offset.x, offset.y, offset.z);
-                    // apply snap to active grid
-                    geometryPointIndex = viewNet->snapToActiveGrid(geometryPointIndex);
+                    // add offset and apply snap to active grid
+                    geometryPointIndex = addOffsetSnappedToGrid(viewNet, geometryPointIndex, offset);
                 } else {
                     throw ProcessError("trying to move an invalid position");
                 }
@@ -273,6 +265,19 @@ GNEMoveElement::commitMove(const GNEViewNet* viewNet, GNEMoveOperation* moveOper
     }
     // commit move shape
     moveOperation->moveElement->commitMoveShape(moveResult, undoList);
+}
+
+
+Position
+GNEMoveElement::addOffsetSnappedToGrid(const GNEViewNet* viewNet, Position pos, const GNEMoveOffset& offset) {
+    if (viewNet->getViewParent()->getMoveFrame()->getCommonMoveOptions()->getRelativeToGrid()) {
+        // snap only the offset, so the position keeps its relation to the grid
+        const Position snappedOffset = viewNet->snapToActiveGrid(Position(offset.x, offset.y));
+        pos.add(snappedOffset.x(), snappedOffset.y(), offset.z);
+        return pos;
+    }
+    pos.add(offset.x, offset.y, offset.z);
+    return viewNet->snapToActiveGrid(pos);
 }
 
 
