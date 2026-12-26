@@ -518,6 +518,9 @@ public:
     /// @brief unselect Edge under cursor
     long onCmdRemoveEdgeSelected(FXObject*, FXSelector, void*);
 
+    /// @brief invert selection between the clicked lane and its parent edge
+    long onCmdInvertSelection(FXObject*, FXSelector, void*);
+
     /// @brief delete element under cursor
     long onCmdDelete(FXObject*, FXSelector, void*);
 
