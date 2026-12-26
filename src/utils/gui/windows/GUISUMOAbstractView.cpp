@@ -1477,6 +1477,8 @@ GUISUMOAbstractView::makeSnapshot(const std::string& destFile, const int w, cons
     for (int i = 0; i < 10 && !makeCurrent(); ++i) {
         MFXSingleEventThread::sleep(100);
     }
+    // the event which updates the viewport after resize() is handled only later
+    glViewport(0, 0, getWidth() - 1, getHeight() - 1);
     // draw
     glClearColor(
         myVisualizationSettings->backgroundColor.red() / 255.f,
