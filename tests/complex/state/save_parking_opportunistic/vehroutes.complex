@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T02:29:02.284618+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T07:35:52.592066+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -35,13 +35,13 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="p" depart="0.00" departPos="100.00" arrival="25.00">
+    <person id="p" depart="0.00" departPos="100.00" arrival="26.00">
         <ride from="middle" to="middle" arrivalPos="200.00" lines="v"/>
     </person>
 
-    <vehicle id="v" depart="0.00" arrival="25.00">
+    <vehicle id="v" depart="0.00" arrival="26.00">
         <route edges="middle"/>
-        <stop lane="middle_0" endPos="100.00" triggered="person" parking="opportunistic"/>
+        <stop parkingArea="pa" triggered="person" parking="1"/>
     </vehicle>
 
 </routes>

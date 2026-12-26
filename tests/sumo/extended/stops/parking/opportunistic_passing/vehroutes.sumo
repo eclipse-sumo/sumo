@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T10:09:26.797567+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T10:10:01.517941+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -49,7 +49,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <vehicle id="passing0" type="normal" depart="10.00" departPos="7.00" departSpeed="13.89" speedFactor="1.0000" arrival="93.00">
         <route edges="a"/>
-        <stop lane="a_0" endPos="300.00" duration="5.00" parking="opportunistic"/>
+        <stop lane="a_0" endPos="300.00" duration="5.00" parking="0"/>
     </vehicle>
 
     <vehicle id="parked0.0" type="normal" depart="0.00" departPos="150.00" departSpeed="13.89" speedFactor="1.0000" arrival="94.00">
@@ -69,7 +69,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <vehicle id="passing1" type="slowReaction" depart="10.00" departLane="1" departPos="13.00" departSpeed="13.89" speedFactor="1.0000" arrival="97.00">
         <route edges="a"/>
-        <stop lane="a_1" endPos="300.00" duration="5.00" parking="opportunistic"/>
+        <stop lane="a_1" endPos="300.00" duration="5.00" parking="0"/>
     </vehicle>
 
     <vehicle id="parked0.2" type="normal" depart="4.00" departPos="150.00" departSpeed="13.89" speedFactor="1.0000" arrival="99.00">
@@ -109,7 +109,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <vehicle id="passing2" type="normal" depart="110.00" departPos="45.00" departSpeed="13.89" speedFactor="1.0000" arrival="197.00">
         <route edges="a"/>
-        <stop lane="a_0" endPos="300.00" duration="5.00" parking="opportunistic"/>
+        <stop lane="a_0" endPos="300.00" duration="5.00" parking="0"/>
     </vehicle>
 
 </routes>
