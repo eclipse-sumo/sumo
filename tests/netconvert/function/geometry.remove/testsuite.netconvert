@@ -18,3 +18,9 @@ custom_endpoints_keep
 
 # set option to  remove "large" geometry nodes as defined by custom edge endpoints	
 custom_endpoints_remove
+
+# do not remove geometry nodes where the edge direction changes by more than --geometry.remove.max-angle
+max_angle
+
+# remove geometry nodes where the direction change equals --geometry.remove.max-angle (rounding must not matter)
+max_angle_equal
