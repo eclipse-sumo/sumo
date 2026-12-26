@@ -54,9 +54,8 @@ signalHandler(int signum) {
                 break;
 #ifndef WIN32
             case SIGUSR1:
-                std::cout << "Step #" << SIMSTEP << std::endl;
-                std::cout << MSNet::getInstance()->generateStatistics(string2time(OptionsCont::getOptions().getString("begin")),
-                          SysUtils::getCurrentMillis()) << std::endl;
+                // output and memory allocation are not allowed in a signal handler
+                MSNet::getInstance()->requestStatistics();
                 break;
             case SIGUSR2:
                 //TODO reload sim
