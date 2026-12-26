@@ -451,6 +451,9 @@ NIImporter_SUMO::myStartElement(int element,
         case SUMO_TAG_NET: {
             bool ok;
             myNetworkVersion = StringUtils::toVersion(attrs.get<std::string>(SUMO_ATTR_VERSION, nullptr, ok, false));
+            if (myNetworkVersion != NETWORK_VERSION) {
+                myNetBuilder.setLoadedNetworkVersion(myNetworkVersion);
+            }
             myAmLefthand = attrs.getOpt<bool>(SUMO_ATTR_LEFTHAND, nullptr, ok, false);
             myCornerDetail = attrs.getOpt<int>(SUMO_ATTR_CORNERDETAIL, nullptr, ok, 0);
             myLinkDetail = attrs.getOpt<int>(SUMO_ATTR_LINKDETAIL, nullptr, ok, -1);
