@@ -50,3 +50,6 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# lane widths in the parts that --opendrive.min-width creates, behind a speed change and at a width step (#6184)
+ticket6184
