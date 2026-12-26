@@ -1,2 +1,2 @@
-Warning: 1 total messages of type: Missing green phase in tlLogic '%', program '%' for tl-index %.
+Warning: 1 total messages of type: The vType '%' uses an IDM car-following model without ballistic update, consider setting option --step-method.ballistic (This warning is only issued once).
 Warning: 3 total messages of type: Vehicle '%' performs emergency braking on lane '%' with decel=%, wished=%, severity=%, time=%.

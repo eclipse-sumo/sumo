@@ -1,3 +1,5 @@
+Warning: The vType 'leader' uses an IDM car-following model without ballistic update, consider setting option --step-method.ballistic (This warning is only issued once).
+Warning: The vType 'leader' uses an IDM car-following model without ballistic update, consider setting option --step-method.ballistic (This warning is only issued once).
 /home/micha/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
   warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
 Warning: Teleporting vehicle '7'; collision with vehicle '6', lane='1/1to2/1_0', gap=-0.73, time=5.00, stage=move.

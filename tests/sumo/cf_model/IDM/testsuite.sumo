@@ -61,3 +61,9 @@ ticket14620
 
 # warn about unsafe parameters
 queue_stop_start_high_stepping
+
+# IDM and IDMM without the ballistic update raise a single warning (types of persons and containers raise none)
+warn_euler_update
+
+# IDM and IDMM with the ballistic update raise no warning
+no_warn_ballistic_update
