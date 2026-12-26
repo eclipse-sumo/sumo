@@ -51,9 +51,10 @@ public:
     /** @brief Computes turnaround destinations for all incoming edges of the given nodes (if any)
      * @param[in] node The node for which to compute turnaround destinations
      * @param[in] warn Whether warnings shall be issued
+     * @param[in] onlyFringeConnectors Whether only fringe connectors are assigned and existing turnarounds are kept
      * @note: This is needed by netedit
      */
-    static void computeTurnDirectionsForNode(NBNode* node, bool warn);
+    static void computeTurnDirectionsForNode(NBNode* node, bool warn, bool onlyFringeConnectors = false);
 
     /// @brief compute angle to junction at a point further away
     static double getFarAngleAtNode(const NBEdge* e, const NBNode* n, double dist = 50);

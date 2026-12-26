@@ -355,6 +355,9 @@ public:
     /// @brief unspecified lane friction
     static const double UNSPECIFIED_FRICTION;
 
+    /// @brief parameter that marks edges added by option add-fringe-connectors
+    static const std::string FRINGE_CONNECTOR;
+
     /// @brief unspecified internal junction position
     static const double UNSPECIFIED_CONTPOS;
 

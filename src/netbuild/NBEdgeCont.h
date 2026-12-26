@@ -629,6 +629,30 @@ public:
     int removeEdgesByPermissions(NBDistrictCont& dc);
     int removeLanesByWidth(NBDistrictCont& dc, const double minWidth);
 
+    /** @brief Connects edges leaving the network at a dead end with edges entering at a dead end
+     *
+     * A dead end is a node where a vehicle class cannot continue or can only return.
+     * Each of the given classes is led from the leaving edge to the entering edge with the
+     *  smallest priority difference and then the smallest straight-line distance.
+     * Classes with the same entering edge share one new edge.
+     *
+     * @param[in] permissions The vehicle classes to connect
+     * @param[in] lengthFactor The factor applied to the straight-line distance to obtain the edge length
+     * @return The number of added edges
+     */
+    int addFringeConnectors(SVCPermissions permissions, double lengthFactor);
+
+    /// @brief Hides the fringe connectors so that geometry and other connections are computed as if they did not exist
+    void detachFringeConnectors();
+
+    /// @brief Restores the fringe connectors, and computes their geometry
+    void attachFringeConnectors();
+
+    /** @brief Restores the fringe connectors and connects the leaving edges with them
+     * @param[in, out] tlc The traffic lights container (loaded programs are rebuilt for the new connections)
+     */
+    void connectFringeConnectors(NBTrafficLightLogicCont& tlc);
+
     /// @brief return number of edges split
     int attachRemoved(NBNodeCont& nc, NBDistrictCont& dc, const double maxDist);
 
@@ -738,6 +762,19 @@ private:
         /// @brief whether a failure to set this connection is a warning or an error
         bool warnOnly;
     };
+
+    /// @brief An edge added by addFringeConnectors
+    struct FringeConnector {
+        /// @brief the edge that ends at the dead end
+        NBEdge* exit;
+        /// @brief the lanes of the exit that lead to the connector
+        std::vector<int> exitLanes;
+        /// @brief the added edge
+        NBEdge* connector;
+    };
+
+    /// @brief The fringe connectors that are not yet connected to their exits
+    std::vector<FringeConnector> myFringeConnectors;
 
     struct MinLaneComparatorIdLess {
         bool operator()(const std::pair<NBEdge*, int>& a, const std::pair<NBEdge*, int>& b) const;

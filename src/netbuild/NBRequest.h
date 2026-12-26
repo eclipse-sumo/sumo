@@ -169,6 +169,9 @@ public:
     /// @brief whether there are conflicting streams of traffic for the given link index
     bool hasConflictAtLink(int linkIndex) const;
 
+    /// @brief whether one of the connected edges was added by option add-fringe-connectors
+    static bool usesFringeConnector(const NBEdge* const from, const NBEdge* const to);
+
 private:
     /** sets the information that the edge from1->to1 blocks the edge
         from2->to2 (is higher priorised than this) */

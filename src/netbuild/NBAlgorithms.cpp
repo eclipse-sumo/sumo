@@ -56,17 +56,27 @@ NBTurningDirectionsComputer::computeTurnDirections(NBNodeCont& nc, bool warn) {
 }
 
 void
-NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool warn) {
+NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool warn, bool onlyFringeConnectors) {
     const std::vector<NBEdge*>& incoming = node->getIncomingEdges();
     const std::vector<NBEdge*>& outgoing = node->getOutgoingEdges();
+    std::set<NBEdge*> seen;
     // reset turning directions since this may be called multiple times
     for (std::vector<NBEdge*>::const_iterator k = incoming.begin(); k != incoming.end(); ++k) {
-        (*k)->setTurningDestination(nullptr);
+        if (onlyFringeConnectors && (*k)->getTurnDestination(true) != nullptr) {
+            seen.insert(*k);
+            seen.insert((*k)->getTurnDestination(true));
+        } else {
+            (*k)->setTurningDestination(nullptr);
+        }
     }
     std::vector<Combination> combinations;
     const bool geometryLike = node->geometryLike();
     for (NBEdge* outedge : outgoing) {
         for (NBEdge* e : incoming) {
+            const bool fringeConnector = e->hasParameter(NBEdge::FRINGE_CONNECTOR) || outedge->hasParameter(NBEdge::FRINGE_CONNECTOR);
+            if (onlyFringeConnectors && !fringeConnector) {
+                continue;
+            }
             // @todo: check whether NBHelpers::relAngle is properly defined and whether it should really be used, here
             const double signedAngle = NBHelpers::normRelAngle(e->getAngleAtNode(node), outedge->getAngleAtNode(node));
             if (signedAngle > 0 && signedAngle < 177 && e->getGeometry().back().distanceTo2D(outedge->getGeometry().front()) < POSITION_EPS) {
@@ -126,6 +136,10 @@ NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool war
                 // penalty
                 angle -= 90;
             }
+            if (fringeConnector) {
+                // must not replace the turnaround of another edge
+                angle -= 720;
+            }
             Combination c;
             c.from = e;
             c.to = outedge;
@@ -135,7 +149,6 @@ NBTurningDirectionsComputer::computeTurnDirectionsForNode(NBNode* node, bool war
     }
     // sort combinations so that the ones with the highest angle are at the begin
     std::sort(combinations.begin(), combinations.end(), combination_by_angle_sorter());
-    std::set<NBEdge*> seen;
 #ifdef DEBUG_TURNAROUNDS
     if (DEBUGCOND2(node)) {
         std::cout << "check combinations at " << node->getID() << "\n";
@@ -259,6 +272,7 @@ NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tl
     const double rightBeforeLeftSpeed = oc.getFloat("junctions.right-before-left.speed-threshold");
     for (const auto& nodeIt : nc) {
         NBNode* const n = nodeIt.second;
+        const NBNode::FringeConnectorHider hider(n);
         // the type may already be set from the data
         if (n->myType != SumoXMLNodeType::UNKNOWN && n->myType != SumoXMLNodeType::DEAD_END) {
             n->myTypeWasGuessed = false;
@@ -284,7 +298,7 @@ NBNodeTypeComputer::computeNodeTypes(NBNodeCont& nc, NBTrafficLightLogicCont& tl
         }
 
         // check whether the junction is not a real junction
-        if (n->myIncomingEdges.size() == 1) {
+        if (n->myIncomingEdges.size() <= 1) {
             n->myType = SumoXMLNodeType::PRIORITY;
             continue;
         }
@@ -337,6 +351,7 @@ NBNodeTypeComputer::validateRailCrossings(NBNodeCont& nc, NBTrafficLightLogicCon
     for (std::map<std::string, NBNode*>::const_iterator i = nc.begin(); i != nc.end(); ++i) {
         NBNode* n = (*i).second;
         if (n->myType == SumoXMLNodeType::RAIL_CROSSING) {
+            const NBNode::FringeConnectorHider hider(n);
             // check if it really is a rail crossing
             int numRailway = 0;
             int numNonRailIn = 0;
@@ -407,6 +422,8 @@ NBEdgePriorityComputer::computeEdgePriorities(NBNodeCont& nc) {
             edge->setJunctionPriority(node.second, NBEdge::JunctionPriority::MINOR_ROAD);
         }
         node.second->markBentPriority(false);
+        // fringe connectors remain minor roads and do not influence the other roads
+        const NBNode::FringeConnectorHider hider(node.second);
         // check if the junction is not a real junction
         if (node.second->myIncomingEdges.size() == 1 && node.second->myOutgoingEdges.size() == 1) {
             continue;

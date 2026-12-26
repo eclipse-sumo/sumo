@@ -44,6 +44,7 @@
 #include "NBHelpers.h"
 #include "NBTrafficLightDefinition.h"
 #include "NBOwnTLDef.h"
+#include "NBRequest.h"
 #include "NBTypeCont.h"
 #include "NBEdge.h"
 
@@ -70,6 +71,7 @@ const double NBEdge::UNSPECIFIED_WIDTH = -1;
 const double NBEdge::UNSPECIFIED_OFFSET = 0;
 const double NBEdge::UNSPECIFIED_SPEED = -1;
 const double NBEdge::UNSPECIFIED_FRICTION = 1.;
+const std::string NBEdge::FRINGE_CONNECTOR("fringeConnector");
 const double NBEdge::UNSPECIFIED_CONTPOS = -1;
 const double NBEdge::UNSPECIFIED_VISIBILITY_DISTANCE = -1;
 
@@ -1790,7 +1792,9 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
         }
         averageLength = !isTurn || joinTurns; // legacy behavior
         SVCPermissions conPermissions = getPermissions(con.fromLane) & con.toEdge->getPermissions(con.toLane);
-        const int conShapeFlag = (conPermissions & ~SVC_PEDESTRIAN) != 0 ? 0 : NBNode::SCURVE_IGNORE;
+        // fringe connectors must not influence the shapes of nodes and other connections
+        const bool fringeConnector = NBRequest::usesFringeConnector(this, con.toEdge);
+        const int conShapeFlag = (conPermissions & ~SVC_PEDESTRIAN) != 0 && !fringeConnector ? 0 : NBNode::SCURVE_IGNORE;
         PositionVector shape = n.computeInternalLaneShape(this, con, numPoints, myTo, conShapeFlag);
         std::vector<int> foeInternalLinks;
 
@@ -1820,7 +1824,8 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                     const bool foes = n.foes(this, con.toEdge, i2, k2.toEdge);
                     LinkDirection dir2 = n.getDirection(i2, k2.toEdge);
                     bool needsCont = !isRailway(conPermissions) && (n.needsCont(this, i2, con, k2) || (con.contPos != UNSPECIFIED_CONTPOS && !con.indirectLeft));
-                    const bool avoidIntersectCandidate = !foes && bothLeftTurns(dir, i2, dir2);
+                    const bool avoidIntersectCandidate = !foes && bothLeftTurns(dir, i2, dir2)
+                                                         && (fringeConnector || !NBRequest::usesFringeConnector(i2, k2.toEdge));
                     bool oppositeLeftIntersect = avoidIntersectCandidate && haveIntersection(n, shape, i2, k2, numPoints, width1OppositeLeft, width2);
                     int shapeFlag = 0;
                     SVCPermissions warn = SVCAll & ~(SVC_PEDESTRIAN | SVC_BICYCLE | SVC_DELIVERY | SVC_RAIL_CLASSES);
@@ -1856,7 +1861,9 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
                                 }
                             }
                             // make sure connections further to the left do not get a wider angle
-                            avoidedIntersectingLeftOriginLane = con.fromLane;
+                            if (!fringeConnector) {
+                                avoidedIntersectingLeftOriginLane = con.fromLane;
+                            }
                         }
                     }
                     const bool bothPrio = getJunctionPriority(&n) > 0 && i2->getJunctionPriority(&n) > 0;

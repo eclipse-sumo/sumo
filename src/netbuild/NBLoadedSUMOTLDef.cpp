@@ -134,7 +134,8 @@ NBLoadedSUMOTLDef::setProgramID(const std::string& programID) {
 
 void
 NBLoadedSUMOTLDef::setTLControllingInformation() const {
-    if (myReconstructAddedConnections) {
+    // explicitly loaded phases are not rebuilt and do not cover additional connections
+    if (myReconstructAddedConnections && !myPhasesLoaded) {
         NBOwnTLDef dummy(DummyID, myControlledNodes, 0, getType());
         dummy.setParticipantsInformation();
         dummy.setTLControllingInformation();

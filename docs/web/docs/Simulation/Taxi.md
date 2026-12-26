@@ -176,6 +176,26 @@ By default, vehicles will leave the simulation after reaching the end of their f
 !!! note
     When using "randomCircling", the default value for parameter "device.taxi.end" is 8 hours after vehicle departure.
 
+### Avoiding dead ends
+
+The [netconvert](../netconvert.md) option **--add-fringe-connectors taxi** adds edges that lead idle taxis out of dead ends.
+A dead end is a junction where a vehicle class cannot continue or can only return to the junction it came from. This includes culs-de-sac inside the network.
+For each edge that ends at a dead end, one straight single-lane edge is added. It leads to an edge that starts at another dead end, choosing the smallest difference in [edge priority](../Networks/PlainXML.md#edge_descriptions) and then the smallest distance.
+If several classes are given, this rule is applied to each class. Classes that lead to the same edge share one new edge, and the new edge only permits these classes. An edge can therefore get more than one new edge.
+The new edge uses the speed of the edge it extends. Its ID is that edge ID with the suffix `_connector`. If this ID already exists, a number is appended (`_connector.1`).
+The new edge is marked with the [parameter](GenericParameters.md) `fringeConnector`. If the network is processed again with this option, edges that already lead to a new edge do not get another one for the same class.
+The option **--geometry.remove** does not merge a marked edge with a road. Options that guess lanes, opposite edges or traffic lights and the option **--edges.join** treat the new edges of a loaded network like roads. Use them in the same run as **--add-fringe-connectors**, because they are then applied before the new edges are added.
+With **--numerical-ids**, the new edges are numbered together with the existing edges. The numerical IDs of existing edges can therefore differ from those in a network without the new edges.
+If the road continues for other vehicle classes, their connections are kept.
+At junctions without a traffic light, all connections from and to a new edge yield to the other connections and are ignored when conflicts between the other connections are computed. At junctions with a traffic light, the generated program also controls the connections of the new edges, so that its phases can differ. A traffic light set by **--tls.guess** can be removed again, because the new edges are included when its necessity is rechecked. A junction of type `dead_end` gets another type if a new edge is connected to it.
+Crossings and walkingareas are built as if the new edges did not exist, unless a new edge permits pedestrians.
+A warning is given if there is no suitable edge for a class.
+The new edges do not guarantee that every edge of the network can be reached. A one-way road can be connected to its own start, so that a vehicle class circles there permanently.
+The shapes of junctions and the lengths of existing edges are computed as if the new edges did not exist.
+The length of a new edge is the straight-line distance multiplied by **--add-fringe-connectors.factor** (default 1).
+Vehicles of the given classes may also use these edges as shortcuts when routing. A larger factor makes this less likely.
+If a new edge is connected to a [traffic light](Traffic_Lights.md) that was loaded from a network file, the signal program is rebuilt. If the phases were loaded with **--tllogic-files**, they are kept and the new connections are not controlled by the traffic light.
+
 ### Defining taxi stands
 
 When using idle-algorithm **taxistand**, the following inputs must be provided:

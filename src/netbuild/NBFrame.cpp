@@ -344,6 +344,14 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("fringe.guess.speed-threshold", new Option_Float(50 / 3.6));
     oc.addDescription("fringe.guess.speed-threshold", "Processing", TL("Guess disconnected edges above the given speed as outer fringe"));
 
+    if (!forNetgen) {
+        oc.doRegister("add-fringe-connectors", new Option_StringVector());
+        oc.addDescription("add-fringe-connectors", "Processing", TL("Connect each edge that leaves the network at a dead end to an edge entering at a dead end with a new edge for the vClasses in STR[]"));
+
+        oc.doRegister("add-fringe-connectors.factor", new Option_Float(1));
+        oc.addDescription("add-fringe-connectors.factor", "Processing", TL("Set the length of fringe connectors to their straight-line distance multiplied by FLOAT"));
+    }
+
     oc.doRegister("lefthand", new Option_Bool(false));
     oc.addDescription("lefthand", "Processing", TL("Assumes left-hand traffic on the network"));
 
@@ -883,6 +891,18 @@ NBFrame::checkOptions(OptionsCont& oc) {
             parseVehicleClasses(oc.getStringVector("railway.signal.permit-unsignalized"));
         } catch (InvalidArgument& e) {
             WRITE_ERROR(e.what())
+            ok = false;
+        }
+    }
+    if (oc.exists("add-fringe-connectors")) {
+        try {
+            parseVehicleClasses(oc.getStringVector("add-fringe-connectors"));
+        } catch (InvalidArgument& e) {
+            WRITE_ERROR(e.what())
+            ok = false;
+        }
+        if (oc.getFloat("add-fringe-connectors.factor") <= 0) {
+            WRITE_ERROR(TL("add-fringe-connectors.factor must be positive"));
             ok = false;
         }
     }

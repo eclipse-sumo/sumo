@@ -713,6 +713,40 @@ public:
     /// @brief return all edges that lie clockwise between the given edges
     EdgeVector edgesBetween(const NBEdge* e1, const NBEdge* e2) const;
 
+    /** @class FringeConnectorHider
+     * @brief Removes the fringe connectors from a node during its lifetime
+     *
+     * They are not part of the real road network and must not influence the type
+     *  of the node, the priorities of its roads and its sidewalks
+     */
+    class FringeConnectorHider {
+    public:
+        /** @brief Constructor
+         * @param[in] node The node to modify
+         * @param[in] keep Connectors that permit any of these classes are not removed
+         */
+        explicit FringeConnectorHider(NBNode* node, SVCPermissions keep = 0);
+
+        /// @brief Restores the edges of the node
+        ~FringeConnectorHider();
+
+        /// @brief Keeps the current order of the edges that are not hidden when restoring
+        void keepOrder();
+
+    private:
+        NBNode* const myNode;
+        EdgeVector myIncoming;
+        EdgeVector myOutgoing;
+        EdgeVector myAll;
+
+    private:
+        /// @brief Invalidated copy constructor.
+        FringeConnectorHider(const FringeConnectorHider&) = delete;
+
+        /// @brief Invalidated assignment operator.
+        FringeConnectorHider& operator=(const FringeConnectorHider&) = delete;
+    };
+
     /// @brief return true if the given edges are connected by a crossing
     bool crossingBetween(const NBEdge* e1, const NBEdge* e2) const;
 
@@ -799,6 +833,15 @@ public:
     /// @brief sort all edge containers for this node
     void sortEdges(bool useNodeShape);
 
+    /// @brief whether any edge of this node was added by option add-fringe-connectors
+    bool hasFringeConnector() const;
+
+    /// @brief sort the fringe connectors into the edge containers and keep the order of all other edges
+    void sortFringeConnectors();
+
+    /// @brief sort all edge containers by angle without considering fringe connectors separately
+    void sortEdgesByAngle();
+
     /// @brief return the index of the given connection
     int getConnectionIndex(const NBEdge* from, const NBEdge::Connection& con) const;
 
@@ -864,6 +907,9 @@ public:
 
     /// @brief detects whether a given junction splits or merges lanes while keeping constant road width
     bool isConstantWidthTransition() const;
+
+    /// @brief return the only edge that is not a fringe connector or nullptr if there are none or several
+    static const NBEdge* getSingleEdge(const EdgeVector& edges);
 
     /// @brief return list of unique endpoint coordinates of all edges at this node
     std::vector<std::pair<Position, std::string> > getEndPoints() const;

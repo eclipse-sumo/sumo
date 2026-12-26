@@ -288,6 +288,8 @@ Files](Basics/Using_the_Command_Line_Applications.md#configuration_files).
 | **--opposites.guess.fix-lengths** {{DT_BOOL}} | Ensure that opposite edges have the same length; *default:* **true** |
 | **--fringe.guess** {{DT_BOOL}} | Enable guessing of network fringe nodes; *default:* **false** |
 | **--fringe.guess.speed-threshold** {{DT_FLOAT}} | Guess disconnected edges above the given speed as outer fringe; *default:* **13.8889** |
+| **--add-fringe-connectors** {{DT_STR_LIST}} | Connect each edge that leaves the network at a dead end to an edge entering at a dead end with a new edge for the vClasses in STR[] |
+| **--add-fringe-connectors.factor** {{DT_FLOAT}} | Set the length of fringe connectors to their straight-line distance multiplied by FLOAT; *default:* **1** |
 | **--lefthand** {{DT_BOOL}} | Assumes left-hand traffic on the network; *default:* **false** |
 | **--edges.join** {{DT_BOOL}} | Merges edges which connect the same nodes and are close to each other (recommended for VISSIM import); *default:* **false** |
 | **--speed.offset** {{DT_FLOAT}} | Modifies all edge speeds by adding FLOAT; *default:* **0** |
