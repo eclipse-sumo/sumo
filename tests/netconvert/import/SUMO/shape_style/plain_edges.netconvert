@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T01:50:46.004977+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <plain-output-prefix value="plain"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<edges version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="A-E0" from="AJ1" to="AJ0" priority="-1" numLanes="1" speed="13.89" shape="33.28,33.89 0.00,33.86"/>
+    <edge id="A-E1" from="AJ2" to="AJ1" priority="-1" numLanes="1" speed="13.89" shape="96.02,33.86 50.52,34.54"/>
+    <edge id="A-E2" from="AJ1" to="AJ3" priority="-1" numLanes="1" speed="13.89" shape="42.01,39.10 41.08,68.11"/>
+    <edge id="A-E3" from="AJ4" to="AJ1" priority="-1" numLanes="1" speed="13.89" shape="59.56,1.94 48.15,21.29"/>
+    <edge id="AE0" from="AJ0" to="AJ1" priority="-1" numLanes="1" speed="13.89" shape="0.01,29.86 35.59,29.31"/>
+    <edge id="AE1" from="AJ1" to="AJ2" priority="-1" numLanes="1" speed="13.89" shape="57.64,30.38 96.02,29.86"/>
+    <edge id="AE2" from="AJ3" to="AJ1" priority="-1" numLanes="1" speed="13.89" shape="37.08,67.94 38.02,38.85"/>
+    <edge id="AE3" from="AJ1" to="AJ4" priority="-1" numLanes="1" speed="13.89" shape="42.61,22.96 56.06,0.00"/>
+    <edge id="B-E0" from="BJ1" to="BJ0" priority="-1" numLanes="1" speed="13.89" shape="233.28,33.89 200.00,33.86"/>
+    <edge id="B-E1" from="BJ2" to="BJ1" priority="-1" numLanes="1" speed="13.89" shape="296.02,33.86 250.52,34.54"/>
+    <edge id="B-E2" from="BJ1" to="BJ3" priority="-1" numLanes="1" speed="13.89" shape="242.01,39.10 241.08,68.11"/>
+    <edge id="B-E3" from="BJ4" to="BJ1" priority="-1" numLanes="1" speed="13.89" shape="259.56,1.94 248.15,21.29"/>
+    <edge id="BE0" from="BJ0" to="BJ1" priority="-1" numLanes="1" speed="13.89" shape="200.01,29.86 235.59,29.31"/>
+    <edge id="BE1" from="BJ1" to="BJ2" priority="-1" numLanes="1" speed="13.89" shape="257.64,30.38 296.02,29.86"/>
+    <edge id="BE2" from="BJ3" to="BJ1" priority="-1" numLanes="1" speed="13.89" shape="237.08,67.94 238.02,38.85"/>
+    <edge id="BE3" from="BJ1" to="BJ4" priority="-1" numLanes="1" speed="13.89" shape="242.61,22.96 256.06,0.00"/>
+</edges>
