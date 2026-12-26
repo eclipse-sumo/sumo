@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" vClass="bus"/>
+    <trip id="closed_on_depart" depart="1100.00" from="beg" to="end"/>
+    <trip id="closed_on_depart2" depart="1300.00" from="beg" to="end"/>
+    <trip id="closed_on_depart3" depart="1350.00" from="beg" to="end"/>
+    <flow id="bus" type="bus" line="1" begin="1500.00" period="300" number="3">
+        <route edges="beg beg2left left left2end end"/>
+        <stop busStop="bs_beg" duration="20.00" until="1540.00"/>
+        <stop busStop="bs_end" duration="20.00" until="1700.00"/>
+    </flow>
+    <person id="ride_while_closed" depart="1600.00">
+        <personTrip from="beg" to="end" modes="public"/>
+    </person>
+    <person id="walk_after_closing" depart="2100.00">
+        <personTrip from="beg" to="end"/>
+    </person>
+</routes>

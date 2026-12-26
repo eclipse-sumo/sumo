@@ -1,0 +1,3 @@
+Warning: Routing algorithm CHWrapper does not support dynamic closing of edges
+Warning: Teleporting vehicle 'tripCloseEnroute'; waited too long (wrong lane), lane='middle_0', time=345.00.
+Warning: Vehicle 'tripCloseEnroute' ends teleporting on edge 'end', time=364.00.
