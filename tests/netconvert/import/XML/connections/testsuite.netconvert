@@ -129,3 +129,6 @@ connection_params
 # 
 # (since the desired shape turns back, cutting at the node border requires more precision to avoid cutting of too much)
 custom_turn
+
+# loaded connection that can only be set after joining junctions is kept when the target edge is split (issue #4401)
+delayed_join_tram

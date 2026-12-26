@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:31:26.789571+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <edges.join-tram-dist value="8"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="300.00,200.00" convBoundary="0.00,0.00,920.00,203.00" origBoundary="-300.00,-200.00,620.00,3.00" projParameter="!"/>
+
+    <edge id=":M_0" function="internal">
+        <lane id=":M_0_0" index="0" allow="tram" speed="13.89" length="3.00" shape="510.00,198.40 510.00,201.40"/>
+    </edge>
+    <edge id=":N_0" function="internal">
+        <lane id=":N_0_0" index="0" allow="tram" speed="13.89" length="3.00" shape="900.00,201.40 900.00,198.40"/>
+    </edge>
+    <edge id=":cluster_J1_J2_0" function="internal">
+        <lane id=":cluster_J1_J2_0_0" index="0" allow="tram" speed="5.77" length="5.03" shape="295.30,198.40 296.69,198.22 297.65,197.65 298.22,196.69 298.40,195.30"/>
+    </edge>
+    <edge id=":cluster_J1_J2_1" function="internal">
+        <lane id=":cluster_J1_J2_1_0" index="0" allow="tram" speed="5.00" length="14.70" shape="295.30,198.40 310.00,198.40"/>
+    </edge>
+
+    <edge id="in" from="A" to="cluster_J1_J2" priority="-1" shape="0.00,200.00 300.00,200.00">
+        <lane id="in_0" index="0" allow="tram" speed="13.89" length="295.30" shape="0.00,198.40 295.30,198.40"/>
+    </edge>
+    <edge id="road" from="M" to="N" priority="-1">
+        <lane id="road_0" index="0" speed="13.89" length="390.00" shape="510.00,201.40 900.00,201.40"/>
+    </edge>
+    <edge id="side" from="cluster_J1_J2" to="C" priority="-1" shape="300.00,200.00 300.00,0.00">
+        <lane id="side_0" index="0" allow="tram" speed="13.89" length="195.30" shape="298.40,195.30 298.40,0.00"/>
+    </edge>
+    <edge id="tram" from="N" to="B" priority="-1" shape="900.00,200.00 920.00,200.00">
+        <lane id="tram_0" index="0" allow="tram" speed="13.89" length="20.00" shape="900.00,198.40 920.00,198.40"/>
+    </edge>
+    <edge id="tram#0" from="cluster_J1_J2" to="M" priority="-1" shape="310.00,200.00 510.00,200.00">
+        <lane id="tram#0_0" index="0" allow="tram" speed="13.89" length="200.00" shape="310.00,198.40 510.00,198.40"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,200.00 0.00,196.80"/>
+    <junction id="B" type="dead_end" x="920.00" y="200.00" incLanes="tram_0" intLanes="" shape="920.00,196.80 920.00,200.00"/>
+    <junction id="C" type="dead_end" x="300.00" y="0.00" incLanes="side_0" intLanes="" shape="296.80,0.00 300.00,0.00"/>
+    <junction id="M" type="priority" x="510.00" y="203.00" incLanes="tram#0_0" intLanes=":M_0_0" shape="510.00,203.00 510.00,196.80 510.00,200.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="N" type="priority" x="900.00" y="203.00" incLanes="road_0" intLanes=":N_0_0" shape="900.00,200.00 900.00,199.80 900.00,203.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="cluster_J1_J2" type="priority" x="305.00" y="200.00" incLanes="in_0" intLanes=":cluster_J1_J2_0_0 :cluster_J1_J2_1_0" shape="310.00,200.00 310.00,196.80 306.94,196.76 304.44,196.63 302.50,196.43 301.11,196.13 300.28,195.76 300.00,195.30 296.80,195.30 296.63,196.13 296.42,196.43 296.13,196.63 295.76,196.76 295.30,196.80 295.30,200.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="in" to="side" fromLane="0" toLane="0" via=":cluster_J1_J2_0_0" dir="r" state="M"/>
+    <connection from="in" to="tram#0" fromLane="0" toLane="0" speed="5.00" via=":cluster_J1_J2_1_0" dir="s" state="M"/>
+    <connection from="road" to="tram" fromLane="0" toLane="0" via=":N_0_0" dir="s" state="M"/>
+    <connection from="tram#0" to="road" fromLane="0" toLane="0" via=":M_0_0" dir="s" state="M"/>
+
+    <connection from=":M_0" to="road" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":N_0" to="tram" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":cluster_J1_J2_0" to="side" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":cluster_J1_J2_1" to="tram#0" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

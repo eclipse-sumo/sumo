@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<edges>
+    <edge id="AB" from="A" to="B" numLanes="2" speed="30" priority="10"/>
+    <edge id="BC" from="B" to="C" numLanes="2" speed="30" priority="10"/>
+    <edge id="CD" from="C" to="D" numLanes="2" speed="30" priority="10"/>
+    <edge id="on" from="R" to="B" speed="15" priority="1"/>
+    <edge id="off" from="C" to="S" speed="15" priority="1"/>
+</edges>
