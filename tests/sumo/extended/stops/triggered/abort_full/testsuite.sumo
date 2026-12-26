@@ -9,3 +9,6 @@ early_containers
 
 # containers arrive after the vehicle stops
 late_containers
+
+# triggered departures exceed the person and container capacity before the vehicles reach a triggered stop
+over_capacity
