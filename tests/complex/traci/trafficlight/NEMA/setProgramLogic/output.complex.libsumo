@@ -1,0 +1,28 @@
+NEMA
+Phase(duration=99.0, state='srrrrrrGGrrr', minDur=6.0, maxDur=16.0, name='1', vehext=3.0, yellow=4.0, red=1.0)
+Phase(duration=99.0, state='srrrrrrrrGGG', minDur=10.0, maxDur=67.0, name='2', vehext=3.0, yellow=4.0, red=1.0)
+Phase(duration=99.0, state='GGGGGrrrrrrr', minDur=10.0, maxDur=21.0, name='4', vehext=4.0, yellow=4.5, red=1.5)
+Phase(duration=99.0, state='srrrrGGrrrrr', minDur=10.0, maxDur=88.0, name='6', vehext=3.0, yellow=4.0, red=1.0)
+  <tlLogic id="2881" type="NEMA" programID="NEMA" offset="10">
+    <phase duration="99" state="srrrrrrGGrrr" minDur="6" maxDur="16" name="1" vehext="3" yellow="4" red="1"/>
+    <phase duration="99" state="srrrrrrrrGGG" minDur="10" maxDur="67" name="2" vehext="3" yellow="4" red="1"/>
+    <phase duration="99" state="GGGGGrrrrrrr" minDur="10" maxDur="21" name="4" vehext="4" yellow="4.5" red="1.5"/>
+    <phase duration="99" state="srrrrGGrrrrr" minDur="10" maxDur="88" name="6" vehext="3" yellow="4" red="1"/>
+    <param key="detector-length" value="20"/>
+    <param key="detector-length-leftTurnLane" value="10"/>
+    <param key="total-cycle-length" value="120"/>
+    <param key="ring1" value="0,4,1,2"/>
+    <param key="ring2" value="0,4,0,6"/>
+    <param key="barrierPhases" value="4,4"/>
+    <param key="coordinatePhases" value="2,6"/>
+    <param key="coordinate-mode" value="true"/>
+    <param key="whetherOutputState" value="true"/>
+    <param key="controllerType" value="Type170"/>
+  </tlLogic>
+
+N2
+Phase(duration=99.0, state='srrrrrrGGrrr', minDur=6.0, maxDur=16.0, name='1', vehext=3.0, yellow=4.0, red=1.0)
+Phase(duration=99.0, state='srrrrrrrrGGG', minDur=10.0, maxDur=67.0, name='2', vehext=3.0, yellow=4.0, red=1.0)
+Phase(duration=99.0, state='GGGGGrrrrrrr', minDur=10.0, maxDur=21.0, name='4', vehext=4.0, yellow=4.5, red=1.5)
+Phase(duration=99.0, state='srrrrGGrrrrr', minDur=10.0, maxDur=88.0, name='6', vehext=3.0, yellow=4.0, red=1.0)
+N2

@@ -5,10 +5,10 @@ Phase(duration=99.0, state='srrrrrrrrGGG', minDur=10.0, maxDur=67.0, name='2')
 Phase(duration=99.0, state='GGGGGrrrrrrr', minDur=10.0, maxDur=21.0, name='4')
 Phase(duration=99.0, state='srrrrGGrrrrr', minDur=10.0, maxDur=88.0, name='6')
   <tlLogic id="2881" type="NEMA" programID="NEMA" offset="10">
-    <phase duration="99" state="srrrrrrGGrrr" minDur="6" maxDur="16" name="1"/>
-    <phase duration="99" state="srrrrrrrrGGG" minDur="10" maxDur="67" name="2"/>
-    <phase duration="99" state="GGGGGrrrrrrr" minDur="10" maxDur="21" name="4"/>
-    <phase duration="99" state="srrrrGGrrrrr" minDur="10" maxDur="88" name="6"/>
+    <phase duration="99" state="srrrrrrGGrrr" minDur="6" maxDur="16" name="1" vehext="3" yellow="4" red="1"/>
+    <phase duration="99" state="srrrrrrrrGGG" minDur="10" maxDur="67" name="2" vehext="3" yellow="4" red="1"/>
+    <phase duration="99" state="GGGGGrrrrrrr" minDur="10" maxDur="21" name="4" vehext="4" yellow="4.5" red="1.5"/>
+    <phase duration="99" state="srrrrGGrrrrr" minDur="10" maxDur="88" name="6" vehext="3" yellow="4" red="1"/>
     <param key="detector-length" value="20"/>
     <param key="detector-length-leftTurnLane" value="10"/>
     <param key="total-cycle-length" value="120"/>
@@ -21,3 +21,9 @@ Phase(duration=99.0, state='srrrrGGrrrrr', minDur=10.0, maxDur=88.0, name='6')
     <param key="controllerType" value="Type170"/>
   </tlLogic>
 
+N2
+Phase(duration=99.0, state='srrrrrrGGrrr', minDur=6.0, maxDur=16.0, name='1')
+Phase(duration=99.0, state='srrrrrrrrGGG', minDur=10.0, maxDur=67.0, name='2')
+Phase(duration=99.0, state='GGGGGrrrrrrr', minDur=10.0, maxDur=21.0, name='4')
+Phase(duration=99.0, state='srrrrGGrrrrr', minDur=10.0, maxDur=88.0, name='6')
+N2
