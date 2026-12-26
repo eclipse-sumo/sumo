@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T01:00:17.722359+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T01:00:34.294726+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -143,24 +143,22 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="4167993267" type="priority" x="113.74" y="79.28" incLanes="415852901.81_0 415852901.81_1 415852838_0 415852970.45_0 415852970.45_1 415852908_0" intLanes="" shape="120.85,86.53 121.39,73.18 119.20,72.65 118.46,72.07 117.96,71.27 117.70,70.26 117.68,69.03 111.29,68.58 110.69,70.76 110.08,71.49 109.27,71.97 108.25,72.21 107.03,72.20 106.10,85.15 108.32,85.78 109.06,86.41 109.57,87.26 109.84,88.33 109.88,89.61 116.26,90.02 116.88,87.86 117.53,87.15 118.41,86.70 119.52,86.49">
-        <request index="0"  response="0000000000000" foes="0001000000000"/>
-        <request index="1"  response="0000000000000" foes="1111000000000"/>
-        <request index="2"  response="0000000000000" foes="1111000000000"/>
-        <request index="3"  response="0000111000000" foes="0000111000000"/>
-        <request index="4"  response="0000110000000" foes="0000110000000"/>
-        <request index="5"  response="0000110000000" foes="0000110000000"/>
-        <request index="6"  response="0000000000000" foes="0000000001000"/>
-        <request index="7"  response="0000000000000" foes="0000000111000"/>
-        <request index="8"  response="0000000000000" foes="0000000111000"/>
-        <request index="9"  response="0000000000111" foes="0000000000111"/>
-        <request index="10" response="1100000000110" foes="1100000000110"/>
-        <request index="11" response="0000000000110" foes="0010000000110"/>
-        <request index="12" response="0000000000110" foes="0010000000110"/>
+        <request index="0"  response="00000000000" foes="00100000000"/>
+        <request index="1"  response="00000000000" foes="11100000000"/>
+        <request index="2"  response="00000000000" foes="11100000000"/>
+        <request index="3"  response="00011000000" foes="00011000000"/>
+        <request index="4"  response="00010000000" foes="00010000000"/>
+        <request index="5"  response="00000000000" foes="00000000000"/>
+        <request index="6"  response="00000000000" foes="00000001000"/>
+        <request index="7"  response="00000000000" foes="00000011000"/>
+        <request index="8"  response="00000000111" foes="00000000111"/>
+        <request index="9"  response="00000000110" foes="00000000110"/>
+        <request index="10" response="00000000110" foes="00000000110"/>
     </junction>
     <junction id="4167993268" type="dead_end" x="300.42" y="112.82" incLanes="415852971.170_0 415852971.170_1" intLanes="" shape="301.93,110.00 298.91,115.64"/>
 
     <connection from="415852837" to="415852908" fromLane="0" toLane="0" dir="t" state="M"/>
-    <connection from="415852838" to="415852971" fromLane="0" toLane="0" dir="r" state="m"/>
+    <connection from="415852838" to="415852971" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="415852901" to="415852901.5" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="415852901" to="415852901.5" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="415852901.43" to="415852901.81" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -169,7 +167,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="415852901.5" to="415852901.43" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="415852901.81" to="415852837" fromLane="0" toLane="0" dir="r" state="M"/>
     <connection from="415852901.81" to="415852902" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="415852901.81" to="415852902" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="415852901.81" to="415852902" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="415852901.81" to="415852909" fromLane="1" toLane="0" dir="l" state="m"/>
     <connection from="415852901.81" to="415852971" fromLane="1" toLane="1" dir="t" state="m"/>
     <connection from="415852902" to="415852970" fromLane="1" toLane="1" dir="t" state="M"/>
@@ -179,10 +177,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="415852970" to="415852970.45" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="415852970" to="415852970.45" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="415852970.45" to="415852909" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from="415852970.45" to="415852971" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from="415852970.45" to="415852971" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852970.45" to="415852971" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from="415852970.45" to="415852837" fromLane="1" toLane="0" dir="l" state="m"/>
-    <connection from="415852970.45" to="415852902" fromLane="1" toLane="1" dir="t" state="m"/>
     <connection from="415852971" to="415852971.43" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from="415852971" to="415852971.43" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from="415852971.43" to="415852971.89" fromLane="0" toLane="0" dir="s" state="M"/>

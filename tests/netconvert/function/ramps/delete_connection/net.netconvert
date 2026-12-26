@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T19:55:32.139873+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T01:00:34.462689+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -50,11 +50,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":BC-AddedOnRampNode_0_1" index="1" speed="30.00" length="8.00" shape="596.00,78.40 604.00,78.40"/>
     </edge>
     <edge id=":C_0" function="internal">
-        <lane id=":C_0_0" index="0" speed="4.31" length="6.44" shape="971.38,75.20 972.96,74.62 973.71,73.28 973.52,71.75 972.26,70.63"/>
-    </edge>
-    <edge id=":C_1" function="internal">
-        <lane id=":C_1_0" index="0" speed="30.00" length="16.62" shape="971.38,75.20 988.00,75.20"/>
-        <lane id=":C_1_1" index="1" speed="30.00" length="16.62" shape="971.38,78.40 988.00,78.40"/>
+        <lane id=":C_0_0" index="0" speed="30.00" length="16.62" shape="971.38,75.20 988.00,75.20"/>
+        <lane id=":C_0_1" index="1" speed="30.00" length="16.62" shape="971.38,78.40 988.00,78.40"/>
     </edge>
 
     <edge id="AB" from="A" to="B" priority="10">
@@ -91,10 +88,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="C" type="priority" x="1000.00" y="80.00" incLanes="BC_0 BC_1" intLanes=":C_0_0 :C_1_0 :C_1_1" shape="988.00,80.00 988.00,73.60 984.65,73.47 982.20,73.10 980.22,72.47 978.29,71.60 975.98,70.49 972.86,69.14 971.67,72.11 971.38,73.60 971.38,80.00">
-        <request index="0" response="000" foes="000" cont="0"/>
-        <request index="1" response="000" foes="000" cont="0"/>
-        <request index="2" response="000" foes="000" cont="0"/>
+    <junction id="C" type="priority" x="1000.00" y="80.00" incLanes="BC_0 BC_1" intLanes=":C_0_0 :C_0_1" shape="988.00,80.00 988.00,73.60 984.65,73.47 982.20,73.10 980.22,72.47 978.29,71.60 975.98,70.49 972.86,69.14 971.67,72.11 971.38,73.60 971.38,80.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
     </junction>
     <junction id="D" type="dead_end" x="1500.00" y="80.00" incLanes="CD_0 CD_1" intLanes="" shape="1500.00,73.60 1500.00,80.00"/>
     <junction id="R" type="dead_end" x="200.00" y="0.00" incLanes="" intLanes="" shape="200.00,0.00 200.76,-3.11"/>
@@ -102,9 +98,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <connection from="AB" to="BC-AddedOnRampEdge" fromLane="0" toLane="1" via=":B_1_0" dir="s" state="M"/>
     <connection from="AB" to="BC-AddedOnRampEdge" fromLane="1" toLane="2" via=":B_1_1" dir="s" state="M"/>
-    <connection from="BC" to="off" fromLane="0" toLane="0" via=":C_0_0" dir="r" state="M"/>
-    <connection from="BC" to="CD" fromLane="0" toLane="0" via=":C_1_0" dir="s" state="M"/>
-    <connection from="BC" to="CD" fromLane="1" toLane="1" via=":C_1_1" dir="s" state="M"/>
+    <connection from="BC" to="CD" fromLane="0" toLane="0" via=":C_0_0" dir="s" state="M"/>
+    <connection from="BC" to="CD" fromLane="1" toLane="1" via=":C_0_1" dir="s" state="M"/>
     <connection from="BC-AddedOnRampEdge" to="BC" fromLane="1" toLane="0" via=":BC-AddedOnRampNode_0_0" dir="s" state="M"/>
     <connection from="BC-AddedOnRampEdge" to="BC" fromLane="2" toLane="1" via=":BC-AddedOnRampNode_0_1" dir="s" state="M"/>
     <connection from="on" to="BC-AddedOnRampEdge" fromLane="0" toLane="0" via=":B_0_0" dir="s" state="M"/>
@@ -114,8 +109,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":B_1" to="BC-AddedOnRampEdge" fromLane="1" toLane="2" dir="s" state="M"/>
     <connection from=":BC-AddedOnRampNode_0" to="BC" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":BC-AddedOnRampNode_0" to="BC" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":C_0" to="off" fromLane="0" toLane="0" dir="r" state="M"/>
-    <connection from=":C_1" to="CD" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":C_1" to="CD" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":C_0" to="CD" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_0" to="CD" fromLane="1" toLane="1" dir="s" state="M"/>
 
 </net>
