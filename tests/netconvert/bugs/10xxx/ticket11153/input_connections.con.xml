@@ -1,0 +1,10 @@
+<connections>
+    <connection from="-11" to="16" fromLane="0" toLane="0"/>
+    <connection from="-11" to="-39" fromLane="0" toLane="0"/>
+    <connection from="-11" to="16" fromLane="1" toLane="1"/>
+    <connection from="-11" to="-39" fromLane="1" toLane="1"/>
+    <connection from="-8" to="16" fromLane="0" toLane="0"/>
+    <connection from="-8" to="-39" fromLane="0" toLane="0" visibility="9.00"/>
+    <connection from="-8" to="16" fromLane="1" toLane="1"/>
+    <connection from="-8" to="-39" fromLane="1" toLane="1" visibility="9.00"/>
+</connections>

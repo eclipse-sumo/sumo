@@ -1,0 +1,7 @@
+<nodes>
+    <node id="257" x="78.81" y="4.77" z="0.08" type="dead_end"/>
+    <node id="524" x="14.73" y="14.00" type="priority"/>
+    <node id="594" x="22.02" y="-6.60" type="priority"/>
+    <node id="731" x="2.33" y="42.96" type="priority"/>
+    <node id="831" x="-15.13" y="15.85" type="priority"/>
+</nodes>

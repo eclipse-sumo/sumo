@@ -1,0 +1,7 @@
+<edges>
+    <edge id="-8" from="257" to="524" priority="1" type="driving" numLanes="2" speed="13.89" shape="71.28,2.17 45.83,2.55 40.99,1.48 33.62,1.61 25.17,1.98" width="3.50"/>
+    <edge id="-11" from="594" to="524" priority="1" type="driving" numLanes="2" speed="13.89" shape="14.53,-1.42 14.44,1.45" width="3.50"/>
+    <edge id="16" from="524" to="731" priority="1" type="driving" numLanes="2" speed="13.89" shape="4.04,24.58 2.19,33.31 1.68,41.84" width="3.50"/>
+    <edge id="-39" from="524" to="831" priority="1" type="driving" numLanes="2" speed="13.89" shape="2.78,14.31 -2.25,14.57" width="3.50"/>
+    <roundabout nodes="524" edges="-11 -39"/>
+</edges>

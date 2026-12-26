@@ -56,3 +56,6 @@ ticket12676
 
 # crash involving roundabout deletion
 ticket14930
+
+# internal junction of a right turn lies behind the first crossing
+ticket11153
