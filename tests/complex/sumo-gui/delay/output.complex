@@ -1,2 +1,2 @@
  Retrying in 1 seconds
-simulation respects the delay: False
+simulation respects the delay: True
