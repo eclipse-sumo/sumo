@@ -1,0 +1,5 @@
+<connections>
+    <crossing node="C" edges="EC"/>
+    <crossing node="C" edges="CE"/>
+    <walkingArea node="C" edges="EC CE" speed="0.8"/>
+</connections>

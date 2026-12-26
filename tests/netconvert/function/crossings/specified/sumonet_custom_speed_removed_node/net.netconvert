@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T05:50:29.329609+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="input_net.net.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+        <plain-output-prefix value="plain"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,150.00,0.00" origBoundary="0.00,0.00,150.00,0.00" projParameter="!"/>
+
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" disallow="pedestrian" speed="3.65" length="1.44" shape="101.50,1.60 100.30,0.80"/>
+    </edge>
+    <edge id=":C_2" function="internal">
+        <lane id=":C_2_0" index="0" disallow="pedestrian" speed="3.65" length="3.23" shape="100.30,0.80 99.90,0.00 100.30,-0.80 101.50,-1.60"/>
+    </edge>
+    <edge id=":C_1" function="internal">
+        <lane id=":C_1_0" index="0" disallow="pedestrian" speed="13.89" length="3.00" shape="98.50,-1.60 101.50,-1.60"/>
+    </edge>
+    <edge id=":C_c0" function="crossing" crossingEdges="CE EC">
+        <lane id=":C_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="99.50,-3.20 99.50,3.20" outlineShape="101.50,-3.20 101.50,3.20 97.50,3.20 97.50,-3.20"/>
+    </edge>
+    <edge id=":C_w0" function="walkingarea">
+        <lane id=":C_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.24" width="4.00" shape="101.50,5.20 101.50,3.20 97.50,3.20"/>
+    </edge>
+    <edge id=":C_w1" function="walkingarea">
+        <lane id=":C_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.22" width="4.00" shape="97.50,-3.20 101.50,-3.20 101.50,-5.20 98.50,-5.20 98.50,-3.20"/>
+    </edge>
+    <edge id=":E_0" function="internal">
+        <lane id=":E_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="150.00,-1.60 151.20,-0.80 151.60,0.00 151.20,0.80 150.00,1.60"/>
+    </edge>
+    <edge id=":E_w0" function="walkingarea">
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="150.00,5.20 150.00,-5.20 152.00,-5.20 152.00,5.20"/>
+    </edge>
+
+    <edge id="CE" from="C" to="E" priority="-1">
+        <lane id="CE_0" index="0" allow="pedestrian" speed="13.89" length="48.50" width="2.00" shape="101.50,-4.20 150.00,-4.20"/>
+        <lane id="CE_1" index="1" disallow="pedestrian" speed="13.89" length="48.50" shape="101.50,-1.60 150.00,-1.60"/>
+    </edge>
+    <edge id="EC" from="E" to="C" priority="-1">
+        <lane id="EC_0" index="0" allow="pedestrian" speed="13.89" length="48.50" width="2.00" shape="150.00,4.20 101.50,4.20"/>
+        <lane id="EC_1" index="1" disallow="pedestrian" speed="13.89" length="48.50" shape="150.00,1.60 101.50,1.60"/>
+    </edge>
+    <edge id="Wm" from="W" to="C" priority="-1" shape="0.00,0.00 50.00,0.00 100.00,0.00">
+        <lane id="Wm_0" index="0" allow="pedestrian" speed="13.89" length="98.50" width="2.00" shape="0.00,-4.20 50.00,-4.20 98.50,-4.20"/>
+        <lane id="Wm_1" index="1" disallow="pedestrian" speed="13.89" length="98.50" shape="0.00,-1.60 50.00,-1.60 98.50,-1.60"/>
+    </edge>
+
+    <junction id="C" type="priority" x="100.00" y="0.00" incLanes="EC_0 EC_1 Wm_0 Wm_1 :C_w1_0" intLanes=":C_2_0 :C_1_0 :C_c0_0" shape="101.50,5.20 101.50,-5.20 98.50,-5.20 98.50,0.00">
+        <request index="0" response="010" foes="110" cont="1"/>
+        <request index="1" response="000" foes="101" cont="0"/>
+        <request index="2" response="011" foes="011" cont="0"/>
+    </junction>
+    <junction id="E" type="priority" x="150.00" y="0.00" incLanes="CE_0 CE_1" intLanes=":E_0_0" shape="150.00,0.00 150.00,-5.20 150.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-5.20"/>
+
+    <junction id=":C_2_0" type="internal" x="100.30" y="0.80" incLanes=":C_0_0 Wm_1" intLanes=":C_1_0 :C_c0_0 :C_c0_0"/>
+
+    <connection from="CE" to="EC" fromLane="1" toLane="1" via=":E_0_0" dir="t" state="M"/>
+    <connection from="EC" to="CE" fromLane="1" toLane="1" via=":C_0_0" dir="t" state="m"/>
+    <connection from="Wm" to="CE" fromLane="1" toLane="1" via=":C_1_0" dir="s" state="M"/>
+
+    <connection from=":C_0" to="CE" fromLane="0" toLane="1" via=":C_2_0" dir="t" state="m"/>
+    <connection from=":C_2" to="CE" fromLane="0" toLane="1" dir="t" state="m"/>
+    <connection from=":C_1" to="CE" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":E_0" to="EC" fromLane="0" toLane="1" dir="t" state="M"/>
+
+    <connection from=":C_c0" to=":C_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="EC" to=":C_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_w1" to=":C_c0" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from=":C_w1" to="CE" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="Wm" to=":C_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":E_w0" to="EC" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="CE" to=":E_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+</net>
