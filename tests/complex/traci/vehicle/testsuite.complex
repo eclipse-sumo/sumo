@@ -180,6 +180,9 @@ tripinfoParameters
 # see #19194
 remove_stopped
 
+# add, change and cancel a stop at a parkingArea on the opposite side
+oppositeParkingStop
+
 # distances to positions far outside the network
 getDrivingDistance2D_far
 

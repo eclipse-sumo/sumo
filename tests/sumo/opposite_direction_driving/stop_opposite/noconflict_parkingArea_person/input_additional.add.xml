@@ -1,0 +1,4 @@
+<additional>
+    <parkingArea id="pa_0" lane="-a_0" startPos="60" endPos="80" roadsideCapacity="1"/>
+    <busStop id="bs" lane="a_0" startPos="120" endPos="140"/>
+</additional>
