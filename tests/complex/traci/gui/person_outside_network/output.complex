@@ -1,7 +1,7 @@
  Retrying in 1 seconds
 on the edge visible: True
-outside the network visible: False
-outside the network without remote control visible: False
+outside the network visible: True
+outside the network without remote control visible: True
 back on the edge visible: True
-outside the network again visible: False
+outside the network again visible: True
 outside the network zoomed out visible: False
