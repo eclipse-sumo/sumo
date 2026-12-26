@@ -388,6 +388,7 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
     const bool discard = attrs.getOpt<bool>(SUMO_ATTR_DISCARD, nodeID.c_str(), ok, false, true);
     int tlIndex = attrs.getOpt<int>(SUMO_ATTR_TLLINKINDEX, nullptr, ok, -1);
     int tlIndex2 = attrs.getOpt<int>(SUMO_ATTR_TLLINKINDEX2, nullptr, ok, -1);
+    double speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nodeID.c_str(), ok, NBEdge::UNSPECIFIED_SPEED);
     NBNode* node = myNodeCont.retrieve(nodeID);
     if (node == nullptr) {
         if (!discard && myNodeCont.wasRemoved(nodeID)) {
@@ -446,7 +447,8 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
                         (attrs.hasAttribute(SUMO_ATTR_WIDTH) && width != existing->width)
                         || (attrs.hasAttribute(SUMO_ATTR_TLLINKINDEX) && tlIndex != existing->customTLIndex)
                         || (attrs.hasAttribute(SUMO_ATTR_TLLINKINDEX2) && tlIndex2 != existing->customTLIndex2)
-                        || (attrs.hasAttribute(SUMO_ATTR_PRIORITY) && priority != existing->priority))) {
+                        || (attrs.hasAttribute(SUMO_ATTR_PRIORITY) && priority != existing->priority)
+                        || (attrs.hasAttribute(SUMO_ATTR_SPEED) && speed != existing->customSpeed))) {
                 WRITE_ERRORF(TL("Crossing with edges '%' already exists at node '%'."), toString(edges), node->getID());
                 return;
             } else {
@@ -463,10 +465,14 @@ NIXMLConnectionsHandler::addCrossing(const SUMOSAXAttributes& attrs) {
                 if (!attrs.hasAttribute(SUMO_ATTR_PRIORITY)) {
                     priority = existing->priority;
                 }
+                if (!attrs.hasAttribute(SUMO_ATTR_SPEED)) {
+                    speed = existing->customSpeed;
+                }
                 node->removeCrossing(edges);
             }
         }
         NBNode::Crossing* c = node->addCrossing(edges, width, priority, tlIndex, tlIndex2, customShape);
+        c->customSpeed = speed;
         myLastParameterised = c;
     }
 }
@@ -511,10 +517,11 @@ NIXMLConnectionsHandler::addWalkingArea(const SUMOSAXAttributes& attrs) {
     }
     PositionVector customShape = attrs.getOpt<PositionVector>(SUMO_ATTR_SHAPE, nullptr, ok, PositionVector::EMPTY);
     double customWidth = attrs.getOpt<double>(SUMO_ATTR_WIDTH, nullptr, ok, NBEdge::UNSPECIFIED_WIDTH);
+    const double customSpeed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, NBEdge::UNSPECIFIED_SPEED);
     if (!NBNetBuilder::transformCoordinates(customShape, true, myLocation)) {
         WRITE_ERRORF(TL("Unable to project shape for walkingArea at node '%'."), node->getID());
     }
-    node->addWalkingAreaShape(edges, customShape, customWidth);
+    node->addWalkingAreaShape(edges, customShape, customWidth, customSpeed);
 }
 
 void

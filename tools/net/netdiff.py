@@ -121,6 +121,7 @@ PLAIN_TYPES = [
 TAG_TLL = 'tlLogic'
 TAG_CONNECTION = 'connection'
 TAG_CROSSING = 'crossing'
+TAG_WALKINGAREA = 'walkingArea'
 TAG_ROUNDABOUT = 'roundabout'
 TAG_LANE = 'lane'
 TAG_NEIGH = 'neigh'
@@ -153,6 +154,8 @@ ATTRIBUTE_NAMES = {
 # source but do not appear in dest)
 MISSING_DEFAULT = "_MISSING_DEFAULT_"
 DEFAULT_VALUES = defaultdict(lambda: MISSING_DEFAULT)
+# edges have no default speed so this depends on the tag
+DEFAULT_VALUES[(TAG_CROSSING, 'speed')] = "-1"
 DEFAULT_VALUES['offset'] = "0"
 DEFAULT_VALUES['spreadType'] = "right"
 DEFAULT_VALUES['customShape'] = "false"
@@ -355,7 +358,7 @@ class AttributeStore:
         if sourceValue == destValue:
             return None
         elif destValue is None:
-            destValue = DEFAULT_VALUES[name]
+            destValue = DEFAULT_VALUES[(tag, name) if (tag, name) in DEFAULT_VALUES else name]
             if sourceValue == destValue:
                 return None
         return destValue
@@ -415,8 +418,12 @@ class AttributeStore:
                 comment_end))
         # data loss if two elements with different tags
         # have the same list of attributes and values
-        for value_set in self.idless_deleted.values():
-            self.write_idless(file, value_set, DELETE_ELEMENT)
+        for tag, value_set in self.idless_deleted.items():
+            if tag == TAG_WALKINGAREA:
+                self.write_idless(file, value_set, tag,
+                                  "<!-- resetting walkingAreas not yet supported: ", " -->")
+            else:
+                self.write_idless(file, value_set, DELETE_ELEMENT)
 
     def writeCreated(self, file, whiteList=None, blackList=None):
         self.write_tagids(file, self.filterTags(self.ids_created, whiteList, blackList), True)
@@ -440,10 +447,10 @@ class AttributeStore:
         for tag, value_set in self.idless_copied.items():
             self.write_idless(file, value_set, tag)
 
-    def write_idless(self, file, attr_set, tag):
+    def write_idless(self, file, attr_set, tag, comment_start="", comment_end=""):
         for names, values, children in attr_set:
-            self.write(file, '<%s %s/>\n' %
-                       (tag, self.attr_string(names, values)))
+            self.write(file, '%s<%s %s/>%s\n' %
+                       (comment_start, tag, self.attr_string(names, values), comment_end))
 
     def write_tagids(self, file, tagids, create):
         for tagid in tagids:
