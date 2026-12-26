@@ -703,6 +703,14 @@ public:
      */
     bool processMetaOptions(bool missingOptions);
 
+    /** @brief Returns whether "language" is the only option which was set by the user
+     *
+     * Command line applications treat such a call like a call without options.
+     *
+     * @return Whether "language" is set and all other options have their default value
+     */
+    bool isLanguageOnly() const;
+
     void localizeDescriptions();
 
     /// @brief return the list of subtopics

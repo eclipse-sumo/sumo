@@ -291,6 +291,8 @@ such as *tr* or *de*. If it is explicitly set to the empty string, it will try t
 environment variables as described in the [gettext documentation](https://www.gnu.org/software/gettext/manual/html_node/Locale-Environment-Variables.html).
 If you want to contribute to translations please have a look at the [translation documentation](../Developer/Translating.md).
 
+If **--language** is the only given option, a command line application such as [sumo](../sumo.md) or [netconvert](../netconvert.md) behaves as if it was called without options. It prints its version, its license and a hint to use **--help** in the selected language.
+
 ## Random Number Options
 
 These options configure how the seed of the random number generator is

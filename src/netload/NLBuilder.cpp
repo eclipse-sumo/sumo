@@ -335,7 +335,7 @@ NLBuilder::init(const bool isLibsumo) {
     oc.clear();
     MSFrame::fillOptions();
     OptionsIO::getOptions();
-    if (oc.processMetaOptions(OptionsIO::getArgC() < 2)) {
+    if (oc.processMetaOptions(OptionsIO::getArgC() < 2 || oc.isLanguageOnly())) {
         SystemFrame::close();
         return nullptr;
     }
