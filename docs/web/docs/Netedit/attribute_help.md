@@ -567,6 +567,7 @@ child element of [variableSpeedSign](#variablespeedsign)
 |id|unique string|ID of tripJunctions|
 |fromJunction|unique string|The name of the junction the trip starts at|
 |toJunction|unique string|The name of the junction the trip ends at|
+|viaJunctions|list of unique strings|List of intermediate junction ids which shall be part of the trip|
 |color|color|The RGBA color with which the tripJunctions shall be displayed *default:* **yellow**|
 |type|string|The id of the vehicle type to use for this vehicle *default:* **DEFAULT_VEHTYPE**|
 |departEdge|string|The index of the edge within route the vehicle starts at|
@@ -693,6 +694,7 @@ child element of [variableSpeedSign](#variablespeedsign)
 |id|unique string|ID of flowJunctions|
 |fromJunction|unique string|The name of the junction the flow starts at|
 |toJunction|unique string|The name of the junction the flow ends at|
+|viaJunctions|list of unique strings|List of intermediate junction ids which shall be part of the flow|
 |color|color|The RGBA color with which the flowJunctions shall be displayed *default:* **yellow**|
 |type|string|The id of the vehicle type to use for this vehicle *default:* **DEFAULT_VEHTYPE**|
 |departEdge|string|The index of the edge within route the vehicle starts at|

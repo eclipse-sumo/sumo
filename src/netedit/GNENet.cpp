@@ -448,6 +448,18 @@ GNENet::deleteJunction(GNEJunction* junction, GNEUndoList* undoList) {
     while (junction->getChildDemandElements().size() > 0) {
         deleteDemandElement(junction->getChildDemandElements().front(), undoList);
     }
+    // remove junction from the via junctions of trips and flows
+    const std::vector<SumoXMLTag> junctionVehicles = {GNE_TAG_TRIP_JUNCTIONS, GNE_TAG_FLOW_JUNCTIONS};
+    for (const auto tag : junctionVehicles) {
+        for (const auto& demandElement : myAttributeCarriers->getDemandElements().at(tag)) {
+            auto viaJunctions = GNEAttributeCarrier::parse<std::vector<std::string> >(demandElement.second->getAttribute(SUMO_ATTR_VIAJUNCTIONS));
+            const auto newEnd = std::remove(viaJunctions.begin(), viaJunctions.end(), junction->getID());
+            if (newEnd != viaJunctions.end()) {
+                viaJunctions.erase(newEnd, viaJunctions.end());
+                demandElement.second->setAttribute(SUMO_ATTR_VIAJUNCTIONS, toString(viaJunctions), undoList);
+            }
+        }
+    }
     // delete all crossings vinculated with junction
     while (junction->getGNECrossings().size() > 0) {
         deleteCrossing(junction->getGNECrossings().front(), undoList);

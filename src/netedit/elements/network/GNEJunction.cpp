@@ -28,6 +28,7 @@
 #include <netedit/changes/GNEChange_Connection.h>
 #include <netedit/changes/GNEChange_TLS.h>
 #include <netedit/elements/demand/GNEPlanParents.h>
+#include <netedit/elements/demand/GNEVehicle.h>
 #include <netedit/elements/moving/GNEMoveElementJunction.h>
 #include <netedit/frames/common/GNEDeleteFrame.h>
 #include <netedit/frames/common/GNEMoveFrame.h>
@@ -1960,6 +1961,18 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value) {
             throw InvalidArgument(toString(key) + " cannot be edited");
         }
         case SUMO_ATTR_ID: {
+            // via junctions of trips and flows are stored as IDs, so they have to be renamed too
+            const std::vector<SumoXMLTag> junctionVehicles = {GNE_TAG_TRIP_JUNCTIONS, GNE_TAG_FLOW_JUNCTIONS};
+            for (const auto tag : junctionVehicles) {
+                for (const auto& demandElement : myNet->getAttributeCarriers()->getDemandElements().at(tag)) {
+                    auto& viaJunctions = dynamic_cast<GNEVehicle*>(demandElement.second)->via;
+                    if (std::find(viaJunctions.begin(), viaJunctions.end(), getID()) != viaJunctions.end()) {
+                        std::replace(viaJunctions.begin(), viaJunctions.end(), getID(), value);
+                        // this junction isn't parent of the vehicle, so saving has to be required explicitly
+                        myNet->getSavingStatus()->requireSaveDemandElements();
+                    }
+                }
+            }
             myNet->getAttributeCarriers()->updateJunctionID(this, value);
             break;
         }
