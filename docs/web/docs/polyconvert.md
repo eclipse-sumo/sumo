@@ -35,6 +35,9 @@ polyconvert --visum mynet.net -o converted.poi.xml
 ```
 imports from a VISUM-net file.
 
+District and area polygons from a VISUM-net are written as closed shapes.
+The first point is repeated at the end if necessary.
+
 Furthermore, if you have already projected SHP files, you can directly set the options
 **--shapefile.traditional-axis-mapping** and **--proj-utm** with **true** in order to avoid polygons to
 be projected in polyconvert again.
