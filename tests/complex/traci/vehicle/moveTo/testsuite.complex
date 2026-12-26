@@ -9,3 +9,9 @@ controller_loop
 
 # handle moveTo while overtaking through the opposite direction
 opposite_driving
+
+# positions beyond the start or the end of the given lane
+outside_lane
+
+# a lane that leads to the given lane has no connection from its preceding edge
+outside_lane_added

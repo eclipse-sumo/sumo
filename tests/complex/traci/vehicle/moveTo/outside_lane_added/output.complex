@@ -1,0 +1,21 @@
+ Retrying in 1 seconds
+truck moveTo C_0 -50
+  lane=B_0 pos=50.38
+truck moveTo C_0 -120
+  lane=A_0 pos=84.38
+truck moveTo B_0 -3
+  Position -3.00 relative to lane 'B_0' is not reachable along the route of vehicle 'truck'.
+  lane=A_0 pos=84.38
+truck moveTo C_0 -300
+  Position -300.00 relative to lane 'C_0' is not reachable along the route of vehicle 'truck'.
+  lane=A_0 pos=84.38
+car moveTo C_0 -50
+  lane=B_1 pos=50.38
+car moveTo C_0 -120
+  lane=A_0 pos=84.38
+car moveTo B_0 -3
+  Position -3.00 relative to lane 'B_0' is not reachable along the route of vehicle 'car'.
+  lane=A_0 pos=84.38
+car moveTo C_0 -300
+  Position -300.00 relative to lane 'C_0' is not reachable along the route of vehicle 'car'.
+  lane=A_0 pos=84.38
