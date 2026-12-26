@@ -1457,6 +1457,7 @@ StringBijection<SumoXMLNodeType>::Entry SUMOXMLDefinitions::sumoNodeTypeValues[]
     {"traffic_light",               SumoXMLNodeType::TRAFFIC_LIGHT},
     {"traffic_light_unregulated",   SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION},
     {"traffic_light_right_on_red",  SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED},
+    {"traffic_light_zipper",        SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER},
     {"rail_signal",                 SumoXMLNodeType::RAIL_SIGNAL},
     {"rail_crossing",               SumoXMLNodeType::RAIL_CROSSING},
     {"priority",                    SumoXMLNodeType::PRIORITY},

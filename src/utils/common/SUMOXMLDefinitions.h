@@ -1961,6 +1961,7 @@ enum class SumoXMLNodeType {
     TRAFFIC_LIGHT,
     TRAFFIC_LIGHT_NOJUNCTION, // junction controlled only by traffic light but without other prohibitions,
     TRAFFIC_LIGHT_RIGHT_ON_RED,
+    TRAFFIC_LIGHT_ZIPPER, // traffic light with the right-of-way rules of ZIPPER
     RAIL_SIGNAL,
     RAIL_CROSSING,
     PRIORITY,

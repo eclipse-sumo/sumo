@@ -1,0 +1,6 @@
+<edges>
+    <edge id="WC" from="W" to="C" numLanes="2"/>
+    <edge id="CE" from="C" to="E" numLanes="1"/>
+    <edge id="EC" from="E" to="C" numLanes="1"/>
+    <edge id="CS" from="C" to="S" numLanes="1"/>
+</edges>

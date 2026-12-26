@@ -148,7 +148,7 @@ MSDevice_GLOSA::notifyMove(SUMOTrafficObject& /*tObject*/, double oldPos,
         // The vehicle should then rather opt for the next phase (trade travel time for traffic flow)
         int switchOffset = 0;
 
-        if (myNextTLSLink->haveGreen()) {
+        if (MSPhaseDefinition::isGreen(myNextTLSLink->getState())) {
             currentPhaseGreen = true;
         } else if (myNextTLSLink->haveRed() || myNextTLSLink->haveYellow()) {
             currentPhaseStop = true;
@@ -373,8 +373,8 @@ MSDevice_GLOSA::getTimeToSwitch(const MSLink* tlsLink, int& countOld) {
     for (int i = 1; i < n; i++) {
         const auto& phase = phases[(cur + i) % n];
         const char ls = phase->getState()[tlsLink->getTLIndex()];
-        if (((tlsLink->haveRed() || tlsLink->haveYellow()) && (ls == 'g' || ls == 'G'))
-                || (tlsLink->haveGreen() && ls != 'g' && ls != 'G')) {
+        if (((tlsLink->haveRed() || tlsLink->haveYellow()) && MSPhaseDefinition::isGreen(ls))
+                || (MSPhaseDefinition::isGreen(tlsLink->getState()) && !MSPhaseDefinition::isGreen(ls))) {
             countOld = cur + i;
             break;
         }
@@ -398,11 +398,11 @@ MSDevice_GLOSA::getTimeToNextSwitch(const MSLink* tlsLink, bool& currentPhaseGre
     for (int i = 0; i < n; i++) {
         const auto& phase = phases[(cur + i) % n];
         const char ls = phase->getState()[tlsLink->getTLIndex()];
-        if (currentPhaseGreen && (ls == 'g' || ls == 'G')) {
+        if (currentPhaseGreen && MSPhaseDefinition::isGreen(ls)) {
             countOld = (cur + i) % n;
             break;
         }
-        if (currentPhaseStop && (ls != 'g' && ls != 'G')) {
+        if (currentPhaseStop && !MSPhaseDefinition::isGreen(ls)) {
             countOld = (cur + i) % n;
             break;
         }
@@ -428,7 +428,7 @@ MSDevice_GLOSA::timeGreen(const MSLink* tlsLink) {
     for (int i = 1; i < n; i++) {
         const auto& phase = phases[(cur - i) % n];
         const char ls = phase->getState()[tlsLink->getTLIndex()];
-        if (ls != 'g' && ls != 'G') {
+        if (!MSPhaseDefinition::isGreen(ls)) {
             break;
         }
         result += phase->duration;

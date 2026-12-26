@@ -463,7 +463,7 @@ NBRequest::computeLogic(const bool checkLaneFoes) {
     for (i = myIncoming.begin(); i != myIncoming.end(); i++) {
         int noLanes = (*i)->getNumLanes();
         for (int k = 0; k < noLanes; k++) {
-            pos = computeLaneResponse(*i, k, pos, checkLaneFoes || myJunction->getType() == SumoXMLNodeType::ZIPPER);
+            pos = computeLaneResponse(*i, k, pos, checkLaneFoes || myJunction->isZipper());
         }
     }
     // crossings
@@ -674,7 +674,7 @@ NBRequest::getResponseString(const NBEdge* const from, const NBEdge::Connection&
         idx = getIndex(from, to);
     }
     std::string result;
-    const bool zipper = myJunction->getType() == SumoXMLNodeType::ZIPPER;
+    const bool zipper = myJunction->isZipper();
     // crossings
     auto crossings = myJunction->getCrossings();
     for (std::vector<NBNode::Crossing*>::const_reverse_iterator i = crossings.rbegin(); i != crossings.rend(); i++) {
@@ -1058,7 +1058,8 @@ NBRequest::mustBrake(const NBEdge* const from, const NBEdge* const to, int fromL
     if (linkIndex >= 0 && (int)myResponse.size() > linkIndex) {
         std::string response = getResponse(linkIndex);
         if (!includePedCrossings) {
-            response = response.substr(0, response.size() - myJunction->getCrossings().size());
+            // crossings have the highest indices and come first in the response string
+            response.erase(0, myJunction->getCrossings().size());
         }
         if (response.find_first_of("1") == std::string::npos) {
             return false;
@@ -1111,14 +1112,14 @@ NBRequest::mustBrake(const NBEdge* const from, const NBEdge* const to, int fromL
             const int size = (int) connected.size();
             for (int k = size; k-- > 0;) {
                 if ((*i) == from && fromLane != j
-                        && mergeConflict(from, queryCon, *i, connected[k], myJunction->getType() == SumoXMLNodeType::ZIPPER)) {
+                        && mergeConflict(from, queryCon, *i, connected[k], myJunction->isZipper())) {
                     return true;
                 }
             }
         }
     }
     // maybe we need to brake due to a zipper conflict
-    if (myJunction->getType() == SumoXMLNodeType::ZIPPER) {
+    if (myJunction->isZipper()) {
         for (int idx1 = 0; idx1 < numLinks(); idx1++) {
             //assert(myDone[idx1][idx2]);
             if (myDone[idx1][idx2] && myForbids[idx2][idx1]) {

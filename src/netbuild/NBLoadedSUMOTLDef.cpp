@@ -87,7 +87,39 @@ NBLoadedSUMOTLDef::myCompute(int brakingTimeSeconds) {
     myTLLogic->closeBuilding(false);
     patchIfCrossingsAdded();
     myTLLogic->closeBuilding();
+    for (const NBTrafficLightLogic::PhaseDefinition& phase : myTLLogic->getPhases()) {
+        if (!isValidZipperState(phase.state)) {
+            throw ProcessError(TLF("State 'Z' in tlLogic '%' is only permitted for connections at junctions of type 'traffic_light_zipper'.", getID()));
+        }
+    }
     return new NBTrafficLightLogic(myTLLogic);
+}
+
+
+bool
+NBLoadedSUMOTLDef::isValidZipperState(const std::string& state) const {
+    if (state.find((char)LINKSTATE_ZIPPER) == std::string::npos) {
+        return true;
+    }
+    for (const NBConnection& c : myControlledLinks) {
+        for (const int i : {c.getTLIndex(), c.getTLIndex2()}) {
+            if (i >= 0 && i < (int)state.size() && state[i] == LINKSTATE_ZIPPER
+                    && c.getFrom()->getToNode()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER) {
+                return false;
+            }
+        }
+    }
+    for (const NBNode* const node : myControlledNodes) {
+        for (const NBNode::Crossing* const crossing : node->getCrossings()) {
+            for (const int i : {crossing->tlLinkIndex, crossing->tlLinkIndex2}) {
+                if (i >= 0 && i < (int)state.size() && state[i] == LINKSTATE_ZIPPER) {
+                    return false;
+                }
+            }
+        }
+    }
+    // unused indices (i.e. after removing an edge) have no effect
+    return true;
 }
 
 
@@ -421,7 +453,7 @@ NBLoadedSUMOTLDef::initNeedsContRelation() const {
                         const int i2 = c2.getTLIndex();
                         if (i2 != NBConnection::InvalidTlIndex
                                 && i2 != i1
-                                && (state[i2] == 'G' || state[i2] == 'g')
+                                && (state[i2] == 'G' || state[i2] == 'g' || state[i2] == LINKSTATE_ZIPPER)
                                 && c2.getFrom() != nullptr && c2.getTo() != nullptr) {
                             const bool rightTurnConflict = NBNode::rightTurnConflict(
                                                                c1.getFrom(), c1.getTo(), c1.getFromLane(), c2.getFrom(), c2.getTo(), c2.getFromLane());
@@ -432,7 +464,7 @@ NBLoadedSUMOTLDef::initNeedsContRelation() const {
                                 myNeedsContRelation.insert(StreamPair(c1.getFrom(), c1.getTo(), c2.getFrom(), c2.getTo()));
                             }
                             const bool indirectLeft = c1.getFrom()->getConnection(c1.getFromLane(), c1.getTo(), c1.getToLane()).indirectLeft;
-                            if (isFoes && (state[i1] == 's' || (!hasContRel && state[i2] == 'G' && !indirectLeft))) {
+                            if (isFoes && (state[i1] == 's' || (!hasContRel && (state[i2] == 'G' || state[i2] == LINKSTATE_ZIPPER) && !indirectLeft))) {
                                 myExtraConflicts.insert(std::make_pair(i1, i2));
                                 //std::cout << getID() << " prog=" << getProgramID() << " phase=" << (it - phases.begin()) << " extraConflict i1=" << i1 << " i2=" << i2
                                 //    << " c1=" << c1 << " c2=" << c2 << "\n";
@@ -887,7 +919,7 @@ NBLoadedSUMOTLDef::guessMinMaxDuration() {
                 continue;
             }
             for (int i = 0; i < (int)phase.state.size(); i++) {
-                if (yellowIndices.count(i) != 0 && phase.state[i] == 'G') {
+                if (yellowIndices.count(i) != 0 && (phase.state[i] == 'G' || phase.state[i] == LINKSTATE_ZIPPER)) {
                     needMinMaxDur = true;
                     greenIndices.insert(i);
                 }

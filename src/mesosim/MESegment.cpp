@@ -261,6 +261,7 @@ MESegment::initSegment(const MesoEdgeType& edgeType, const MSEdge& parent, const
                            parent.getToJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT &&
                            parent.getToJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION &&
                            parent.getToJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED &&
+                           parent.getToJunction()->getType() != SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER &&
                            parent.hasMinorLink());
     myMinorPenalty = edgeType.minorPenalty;
     myOvertaking = edgeType.overtaking && myCapacity > myLength;
@@ -278,7 +279,8 @@ MESegment::updateTLSPenalty(const MesoEdgeType& edgeType, bool overridePenalty) 
     myTLSPenalty = !overridePenalty && (edgeType.tlsPenalty > 0 || edgeType.tlsFlowPenalty > 0)
                    && myNextSegment == nullptr && (junctionType == SumoXMLNodeType::TRAFFIC_LIGHT
                            || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_NOJUNCTION
-                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED);
+                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_RIGHT_ON_RED
+                           || junctionType == SumoXMLNodeType::TRAFFIC_LIGHT_ZIPPER);
 }
 
 
