@@ -105,6 +105,9 @@ public:
     /// @brief return list of available POI parameters
     std::vector<std::string> getPOIParamKeys() const override;
 
+    /// @brief call func for all objects of the given type which can be colored by parameter
+    void visitParameterised(GUIGlObjectType objectType, const std::function<void(const Parameterised&)>& func) const override;
+
     /// @brief get draw toggle (used to avoid drawing junctions twice)
     int getDrawingToggle() const;
 

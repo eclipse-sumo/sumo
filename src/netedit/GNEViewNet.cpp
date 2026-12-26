@@ -1333,6 +1333,28 @@ GNEViewNet::getPOIParamKeys() const {
 }
 
 
+void
+GNEViewNet::visitParameterised(GUIGlObjectType objectType, const std::function<void(const Parameterised&)>& func) const {
+    if (objectType == GLO_JUNCTION) {
+        for (const auto& junction : myNet->getAttributeCarriers()->getJunctions()) {
+            func(*junction.second->getNBNode());
+        }
+        return;
+    }
+    std::vector<SumoXMLTag> tags;
+    if (objectType == GLO_POI) {
+        tags = {SUMO_TAG_POI, GNE_TAG_POILANE, GNE_TAG_POIGEO};
+    } else if (objectType == GLO_POLYGON) {
+        tags = {SUMO_TAG_POLY, SUMO_TAG_TAZ, GNE_TAG_JPS_WALKABLEAREA, GNE_TAG_JPS_OBSTACLE};
+    }
+    for (const SumoXMLTag tag : tags) {
+        for (const auto& additional : myNet->getAttributeCarriers()->getAdditionals().at(tag)) {
+            func(*additional.second->getParameters());
+        }
+    }
+}
+
+
 bool
 GNEViewNet::checkSelectEdges() const {
     if ((myNetworkViewOptions.selectEdges() && !myMouseButtonKeyPressed.shiftKeyPressed()) ||

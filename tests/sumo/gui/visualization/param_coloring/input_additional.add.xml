@@ -1,0 +1,14 @@
+<additional>
+    <poly id="poly0" color="grey" fill="1" shape="100,800 200,800 200,900 100,900">
+        <param key="level" value="0"/>
+    </poly>
+    <poly id="poly1" color="grey" fill="1" shape="800,800 900,800 900,900 800,900">
+        <param key="level" value="1"/>
+    </poly>
+    <poi id="poi0" x="150" y="150" color="grey" width="80" height="80">
+        <param key="level" value="0"/>
+    </poi>
+    <poi id="poi1" x="850" y="150" color="grey" width="80" height="80">
+        <param key="level" value="1"/>
+    </poi>
+</additional>

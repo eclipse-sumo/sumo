@@ -217,7 +217,7 @@ GUIJunctionWrapper::drawGL(const GUIVisualizationSettings& s) const {
 
 
 double
-GUIJunctionWrapper::getColorValue(const GUIVisualizationSettings& /* s */, int activeScheme) const {
+GUIJunctionWrapper::getColorValue(const GUIVisualizationSettings& s, int activeScheme) const {
     switch (activeScheme) {
         case 0:
             if (myAmWaterway) {
@@ -272,6 +272,8 @@ GUIJunctionWrapper::getColorValue(const GUIVisualizationSettings& /* s */, int a
             }
         case 3:
             return myJunction.getPosition().z();
+        case 4: // by numerical param value
+            return s.getParameterValue(myJunction, s.junctionParam);
         default:
             assert(false);
             return 0;
