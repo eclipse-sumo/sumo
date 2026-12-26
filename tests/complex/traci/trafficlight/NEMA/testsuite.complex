@@ -18,3 +18,9 @@ reservice_offset
 
 # test timing manipulation in free mode (#18513)
 maxGreens_free
+
+# read a NEMA program and set it under a new programID (#14742)
+setProgramLogic
+
+# set a NEMA program while vehicles are on its detectors (#14742)
+setProgramLogic_running

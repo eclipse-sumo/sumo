@@ -1,0 +1,19 @@
+Error: At NEMA tlLogic '2881', Ring 1 does not add to cycle length.
+Quitting (on error).
+Traceback (most recent call last):
+  File "/home/mark/sumo-goal-20261224/wt/v1/tests/../tests/complex/traci/trafficlight/NEMA/setProgramLogic_running/runner.py", line 45, in <module>
+    traci.trafficlight.setProgramLogic(tlsID, logic)
+  File "/home/mark/sumo-goal-20261224/wt/v1/tools/traci/exceptions.py", line 64, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mark/sumo-goal-20261224/wt/v1/tools/traci/_trafficlight.py", line 448, in setProgramLogic
+    self._setCmd(tc.TL_COMPLETE_PROGRAM_RYG, tlsID, format, *values)
+  File "/home/mark/sumo-goal-20261224/wt/v1/tools/traci/domain.py", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File "/home/mark/sumo-goal-20261224/wt/v1/tools/traci/connection.py", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/mark/sumo-goal-20261224/wt/v1/tools/traci/connection.py", line 139, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+/usr/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 412187 is still running
