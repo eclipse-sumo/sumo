@@ -387,6 +387,16 @@ public:
                               double length, double spacing, double halfWidth,
                               double offset, bool lessDetail);
 
+    /** @brief draw dashes and gaps of equal length along the geometry, starting with a gap
+     *
+     * In contrast to drawCrossTies, the pattern continues across shape points
+     * and no dash exceeds its segment.
+     */
+    static void drawDashes(const PositionVector& geom,
+                           const std::vector<double>& rots,
+                           const std::vector<double>& lengths,
+                           double length, double halfWidth);
+
     /// @bried draw the space between markings (in road color)
     static void drawInverseMarkings(const PositionVector& geom,
                                     const std::vector<double>& rots,
