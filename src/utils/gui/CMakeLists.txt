@@ -129,6 +129,8 @@ set(utils_gui_STAT_SRCS
    foxwidgets/MFXTextFieldSearch.h
    foxwidgets/MFXToggleButtonTooltip.cpp
    foxwidgets/MFXToggleButtonTooltip.h
+   foxwidgets/MFXTranslator.cpp
+   foxwidgets/MFXTranslator.h
    foxwidgets/MFXTreeListDynamic.cpp
    foxwidgets/MFXTreeListDynamic.h
 )

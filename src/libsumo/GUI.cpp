@@ -30,6 +30,7 @@
 #include <utils/gui/windows/GUIPerspectiveChanger.h>
 #include <utils/gui/events/GUIEvent_AddView.h>
 #include <utils/gui/events/GUIEvent_CloseView.h>
+#include <utils/gui/foxwidgets/MFXTranslator.h>
 #include <utils/xml/XMLSubSys.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIRunThread.h>
@@ -326,6 +327,9 @@ GUI::start(const std::vector<std::string>& cmd) {
         OptionsCont::getOptions().processMetaOptions(false);
         // Open display
         myApp = new FXApp("SUMO GUI", "sumo-gui");
+        // FXApp::setTranslator does not delete the default translator
+        delete myApp->getTranslator();
+        myApp->setTranslator(new MFXTranslator(myApp));
         myApp->init(argc, argv);
         int minor, major;
         if (!FXGLVisual::supported(myApp, major, minor)) {
