@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- the through lanes of WC are red, all other links are off -->
+    <tlLogic id="C" type="static" programID="redThrough" offset="0">
+        <phase duration="100" state="OOOOOOOOOOOOOOOOrrrrOO"/>
+        <phase duration="10"  state="OOOOOOOOOOOOOOOOGGGGOO"/>
+        <phase duration="3"   state="OOOOOOOOOOOOOOOOyyyyOO"/>
+    </tlLogic>
+</additional>
