@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:02:42.641965+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <lanechange-output value="lanechanges.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<lanechanges>
+    <change id="slow" type="slow" time="31.00" from="end_1" to="end_0" dir="-1" speed="2.00" pos="0.08" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="follower" type="car" time="35.00" from="end_1" to="end_0" dir="-1" speed="12.40" pos="24.58" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="11.50" followerSecureGap="0.00" followerSpeed="2.00" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="stopper" type="car" time="41.00" from="beg_2" to="beg_1" dir="-1" speed="13.89" pos="113.89" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="stopper" type="car" time="59.00" from="end_0" to="end_1" dir="1" speed="9.79" pos="40.50" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="10.58" origLeaderSecureGap="8.08" origLeaderSpeed="2.00"/>
+    <change id="early" type="car" time="84.00" from="beg_2" to="beg_1" dir="-1" speed="4.93" pos="48.06" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="4.94" origLeaderSecureGap="2.00" origLeaderSpeed="2.00"/>
+    <change id="slowUpstream" type="slow" time="87.00" from="beg_2" to="beg_1" dir="-1" speed="2.00" pos="64.00" reason="keepRight" leaderGap="9.47" leaderSecureGap="0.00" leaderSpeed="12.73" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="slowUpstream" type="slow" time="93.00" from="beg_1" to="beg_0" dir="-1" speed="2.00" pos="76.00" reason="keepRight" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="80.81" origLeaderSecureGap="0.00" origLeaderSpeed="13.89"/>
+    <change id="early" type="car" time="106.00" from="end_0" to="end_1" dir="1" speed="9.42" pos="135.23" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="9.85" origLeaderSecureGap="7.71" origLeaderSpeed="2.00"/>
+    <change id="required" type="car" time="201.00" from="beg_2" to="beg_1" dir="-1" speed="13.89" pos="113.89" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="None" origLeaderSecureGap="None" origLeaderSpeed="None"/>
+    <change id="required" type="car" time="225.00" from="end_0" to="end_1" dir="1" speed="9.42" pos="123.23" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="9.85" origLeaderSecureGap="7.71" origLeaderSpeed="2.00"/>
+    <change id="passStopped" type="car" time="241.00" from="beg_2" to="beg_1" dir="-1" speed="7.60" pos="117.60" reason="strategic|urgent" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="27.40" origLeaderSecureGap="10.70" origLeaderSpeed="0.00"/>
+    <change id="passStopped2" type="noStrategic" time="284.00" from="beg_2" to="beg_1" dir="-1" speed="4.90" pos="142.10" reason="speedGain" leaderGap="None" leaderSecureGap="None" leaderSpeed="None" followerGap="None" followerSecureGap="None" followerSpeed="None" origLeaderGap="2.90" origLeaderSecureGap="0.40" origLeaderSpeed="0.00"/>
+</lanechanges>

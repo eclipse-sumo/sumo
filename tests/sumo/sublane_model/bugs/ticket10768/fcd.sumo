@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:02:08.849567+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="lane,pos,posLat,speed"/>
+        <lanechange-output value="lanechanges.xml"/>
+    </output>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+        <emergencydecel.warning-threshold value="0.5"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.explicit value="passer"/>
+        <device.fcd.begin value="140"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="140.00">
+        <vehicle id="passer" speed="13.89" pos="110.00" lane="beg_2" posLat="0.00"/>
+    </timestep>
+    <timestep time="141.00">
+        <vehicle id="passer" speed="13.89" pos="123.89" lane="beg_2" posLat="0.10"/>
+    </timestep>
+    <timestep time="142.00">
+        <vehicle id="passer" speed="13.89" pos="137.78" lane="beg_2" posLat="0.10"/>
+    </timestep>
+    <timestep time="143.00">
+        <vehicle id="passer" speed="13.89" pos="151.67" lane="beg_2" posLat="0.10"/>
+    </timestep>
+    <timestep time="144.00">
+        <vehicle id="passer" speed="13.89" pos="165.56" lane="beg_2" posLat="0.70"/>
+    </timestep>
+    <timestep time="145.00">
+        <vehicle id="passer" speed="13.89" pos="179.45" lane="beg_2" posLat="0.70"/>
+    </timestep>
+    <timestep time="146.00">
+        <vehicle id="passer" speed="13.89" pos="193.34" lane="beg_2" posLat="0.70"/>
+    </timestep>
+    <timestep time="147.00">
+        <vehicle id="passer" speed="13.89" pos="5.31" lane="end_1" posLat="0.70"/>
+    </timestep>
+    <timestep time="148.00">
+        <vehicle id="passer" speed="13.89" pos="19.20" lane="end_1" posLat="0.70"/>
+    </timestep>
+    <timestep time="149.00">
+        <vehicle id="passer" speed="13.89" pos="33.09" lane="end_1" posLat="0.70"/>
+    </timestep>
+    <timestep time="150.00">
+        <vehicle id="passer" speed="13.89" pos="46.98" lane="end_1" posLat="0.70"/>
+    </timestep>
+    <timestep time="151.00">
+        <vehicle id="passer" speed="13.89" pos="60.87" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="152.00">
+        <vehicle id="passer" speed="13.89" pos="74.76" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="153.00">
+        <vehicle id="passer" speed="13.89" pos="88.65" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="154.00">
+        <vehicle id="passer" speed="13.89" pos="102.54" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="155.00">
+        <vehicle id="passer" speed="13.89" pos="116.43" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="156.00">
+        <vehicle id="passer" speed="13.89" pos="130.32" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="157.00">
+        <vehicle id="passer" speed="13.89" pos="144.21" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="158.00">
+        <vehicle id="passer" speed="13.89" pos="158.10" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="159.00">
+        <vehicle id="passer" speed="13.89" pos="171.99" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="160.00">
+        <vehicle id="passer" speed="13.89" pos="185.88" lane="end_1" posLat="0.00"/>
+    </timestep>
+    <timestep time="161.00"/>
+    <timestep time="162.00"/>
+    <timestep time="163.00"/>
+    <timestep time="164.00"/>
+    <timestep time="165.00"/>
+    <timestep time="166.00"/>
+    <timestep time="167.00"/>
+    <timestep time="168.00"/>
+    <timestep time="169.00"/>
+    <timestep time="170.00"/>
+    <timestep time="171.00"/>
+    <timestep time="172.00"/>
+    <timestep time="173.00"/>
+    <timestep time="174.00"/>
+    <timestep time="175.00"/>
+    <timestep time="176.00"/>
+    <timestep time="177.00"/>
+    <timestep time="178.00"/>
+    <timestep time="179.00"/>
+    <timestep time="180.00"/>
+    <timestep time="181.00"/>
+    <timestep time="182.00"/>
+    <timestep time="183.00"/>
+    <timestep time="184.00"/>
+    <timestep time="185.00"/>
+    <timestep time="186.00"/>
+    <timestep time="187.00"/>
+    <timestep time="188.00"/>
+    <timestep time="189.00"/>
+    <timestep time="190.00"/>
+    <timestep time="191.00"/>
+    <timestep time="192.00"/>
+    <timestep time="193.00"/>
+    <timestep time="194.00"/>
+    <timestep time="195.00"/>
+    <timestep time="196.00"/>
+    <timestep time="197.00"/>
+    <timestep time="198.00"/>
+    <timestep time="199.00"/>
+    <timestep time="200.00"/>
+    <timestep time="201.00"/>
+    <timestep time="202.00"/>
+    <timestep time="203.00"/>
+    <timestep time="204.00"/>
+    <timestep time="205.00"/>
+    <timestep time="206.00"/>
+    <timestep time="207.00"/>
+    <timestep time="208.00"/>
+    <timestep time="209.00"/>
+    <timestep time="210.00"/>
+    <timestep time="211.00"/>
+    <timestep time="212.00"/>
+    <timestep time="213.00"/>
+    <timestep time="214.00"/>
+    <timestep time="215.00"/>
+    <timestep time="216.00"/>
+    <timestep time="217.00"/>
+    <timestep time="218.00"/>
+    <timestep time="219.00"/>
+    <timestep time="220.00"/>
+    <timestep time="221.00"/>
+    <timestep time="222.00"/>
+    <timestep time="223.00"/>
+    <timestep time="224.00"/>
+    <timestep time="225.00"/>
+    <timestep time="226.00"/>
+    <timestep time="227.00"/>
+    <timestep time="228.00"/>
+    <timestep time="229.00"/>
+    <timestep time="230.00"/>
+    <timestep time="231.00"/>
+    <timestep time="232.00"/>
+    <timestep time="233.00"/>
+    <timestep time="234.00"/>
+    <timestep time="235.00"/>
+    <timestep time="236.00"/>
+    <timestep time="237.00"/>
+    <timestep time="238.00"/>
+    <timestep time="239.00"/>
+    <timestep time="240.00"/>
+    <timestep time="241.00"/>
+    <timestep time="242.00"/>
+    <timestep time="243.00"/>
+    <timestep time="244.00"/>
+    <timestep time="245.00"/>
+    <timestep time="246.00"/>
+    <timestep time="247.00"/>
+    <timestep time="248.00"/>
+    <timestep time="249.00"/>
+    <timestep time="250.00"/>
+    <timestep time="251.00"/>
+    <timestep time="252.00"/>
+    <timestep time="253.00"/>
+    <timestep time="254.00"/>
+    <timestep time="255.00"/>
+    <timestep time="256.00"/>
+    <timestep time="257.00"/>
+    <timestep time="258.00"/>
+    <timestep time="259.00"/>
+    <timestep time="260.00"/>
+    <timestep time="261.00"/>
+    <timestep time="262.00"/>
+    <timestep time="263.00"/>
+    <timestep time="264.00"/>
+    <timestep time="265.00"/>
+    <timestep time="266.00"/>
+    <timestep time="267.00"/>
+    <timestep time="268.00"/>
+    <timestep time="269.00"/>
+    <timestep time="270.00"/>
+    <timestep time="271.00"/>
+    <timestep time="272.00"/>
+    <timestep time="273.00"/>
+    <timestep time="274.00"/>
+    <timestep time="275.00"/>
+    <timestep time="276.00"/>
+    <timestep time="277.00"/>
+    <timestep time="278.00"/>
+    <timestep time="279.00"/>
+    <timestep time="280.00"/>
+    <timestep time="281.00"/>
+    <timestep time="282.00"/>
+    <timestep time="283.00"/>
+    <timestep time="284.00"/>
+    <timestep time="285.00"/>
+    <timestep time="286.00"/>
+    <timestep time="287.00"/>
+    <timestep time="288.00"/>
+    <timestep time="289.00"/>
+    <timestep time="290.00"/>
+    <timestep time="291.00"/>
+    <timestep time="292.00"/>
+    <timestep time="293.00"/>
+    <timestep time="294.00"/>
+    <timestep time="295.00"/>
+    <timestep time="296.00"/>
+    <timestep time="297.00"/>
+    <timestep time="298.00"/>
+    <timestep time="299.00"/>
+    <timestep time="300.00"/>
+    <timestep time="301.00"/>
+    <timestep time="302.00"/>
+    <timestep time="303.00"/>
+    <timestep time="304.00"/>
+    <timestep time="305.00"/>
+    <timestep time="306.00"/>
+    <timestep time="307.00"/>
+    <timestep time="308.00"/>
+    <timestep time="309.00"/>
+    <timestep time="310.00"/>
+    <timestep time="311.00"/>
+    <timestep time="312.00"/>
+    <timestep time="313.00"/>
+    <timestep time="314.00"/>
+    <timestep time="315.00"/>
+    <timestep time="316.00"/>
+    <timestep time="317.00"/>
+    <timestep time="318.00"/>
+    <timestep time="319.00"/>
+    <timestep time="320.00"/>
+    <timestep time="321.00"/>
+    <timestep time="322.00"/>
+    <timestep time="323.00"/>
+    <timestep time="324.00"/>
+    <timestep time="325.00"/>
+    <timestep time="326.00"/>
+    <timestep time="327.00"/>
+    <timestep time="328.00"/>
+    <timestep time="329.00"/>
+    <timestep time="330.00"/>
+    <timestep time="331.00"/>
+</fcd-export>

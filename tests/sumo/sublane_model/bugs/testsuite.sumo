@@ -120,3 +120,6 @@ ticket18030
 
 # deadlock after stopping
 ticket18289
+
+# change to a zipper link while the current lane has a major link
+ticket10768

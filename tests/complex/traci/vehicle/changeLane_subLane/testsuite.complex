@@ -24,3 +24,6 @@ changeCurrent
 
 # force changing to a lane that does not continue the route
 lane_deadend
+
+# change from a lane with a major link to a lane with a zipper link within the zipper distance
+zipper

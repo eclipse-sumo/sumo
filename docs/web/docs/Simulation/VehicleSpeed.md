@@ -113,6 +113,7 @@ gap in traffic. This distance models the visibility and may be configured for ea
 
 Vehicles approaching a junction of type 'zipper' automatically determine a vehicle ordering based on their position and speeds.
 The may have to slow down in order to follow their determined leader smoothly. By default, zipper merging behavior starts 100m ahead of the junction and this distance may also be configured using the 'visibility' attribute.
+Within this distance, a vehicle on the edge ahead of the junction does not [change](#lane_changing) from a lane that continues its route over a major link to a lane with a zipper link, unless it needs the other lane for the remainder of its route, it passes a stopped vehicle or its next stop is on the current edge. This also applies on the junction itself. Lane changes requested via TraCI and [sublane](SublaneModel.md) changes which already overlap the target lane are still completed.
 
 Vehicles that pass an intersection may also be subject to [reduced speed limits depending on the turning angle](Intersections.md#speed_while_passing_the_intersection).
 

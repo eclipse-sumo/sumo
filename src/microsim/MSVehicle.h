@@ -1200,6 +1200,15 @@ public:
     /// @brief whether the vehicle may safely move to the given lane with regard to upcoming links
     bool unsafeLinkAhead(const MSLane* lane, double zipperDist) const;
 
+    /** @brief whether changing to the given lane means giving up a major link for a zipper link within the zipper distance
+     *
+     * Vehicles may change if their route or a stopped leader requires it, if they stop before the link, already overlap the target lane or follow a TraCI request.
+     * @param[in] targetLane The lane to change to
+     * @param[in] state The LaneChangeAction flags of the intended change
+     * @param[in] stoppedLeader Whether a stopped vehicle is ahead on the current lane
+     */
+    bool unsafeZipperChange(const MSLane* targetLane, int state, bool stoppedLeader);
+
     /// @brief decide whether the vehicle is passing a minor link or has comitted to do so
     bool passingMinor() const;
 
