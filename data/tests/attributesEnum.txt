@@ -1558,6 +1558,7 @@ netedit.attrs.junction.inspectSelection.keepClear 4
 netedit.attrs.junction.inspectSelection.name 7
 netedit.attrs.junction.inspectSelection.parameters 9
 netedit.attrs.junction.inspectSelection.parametersButton 10
+netedit.attrs.junction.inspectSelection.pos 2
 netedit.attrs.junction.inspectSelection.radius 3
 netedit.attrs.junction.inspectSelection.reset 14
 netedit.attrs.junction.inspectSelection.rightOfWay 5
@@ -1569,6 +1570,7 @@ netedit.attrs.junction.inspectSelectionTLS.keepClear 4
 netedit.attrs.junction.inspectSelectionTLS.name 7
 netedit.attrs.junction.inspectSelectionTLS.parameters 14
 netedit.attrs.junction.inspectSelectionTLS.parametersButton 15
+netedit.attrs.junction.inspectSelectionTLS.pos 2
 netedit.attrs.junction.inspectSelectionTLS.radius 3
 netedit.attrs.junction.inspectSelectionTLS.reset 19
 netedit.attrs.junction.inspectSelectionTLS.rightOfWay 5

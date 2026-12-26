@@ -258,6 +258,7 @@ class attrs:
             reset = 25
 
         class inspectSelection:
+            pos = 2
             type = 2
             radius = 3
             keepClear = 4
@@ -271,6 +272,7 @@ class attrs:
             reset = 14
 
         class inspectSelectionTLS:
+            pos = 2
             type = 2
             radius = 3
             keepClear = 4
