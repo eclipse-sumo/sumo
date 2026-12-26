@@ -22,6 +22,7 @@
 #include <gui/dialogs/GUIDialog_Feedback.h>
 #include <utils/common/StringUtils.h>
 #include <netbuild/NBFrame.h>
+#include <netbuild/NBNetBuilder.h>
 #include <netedit/changes/GNEChange_EdgeType.h>
 #include <netedit/dialogs/basic/GNEQuestionBasicDialog.h>
 #include <netedit/dialogs/fix/GNEFixNetworkElements.h>
@@ -1547,7 +1548,17 @@ GNEApplicationWindow::handleEvent_FileLoaded(GUIEvent* e) {
         if (!OptionsCont::getOptions().isDefault("selection-file")) {
             myViewNet->getViewParent()->getSelectorFrame()->getSelectionOperationModul()->loadFromFile(OptionsCont::getOptions().getString("selection-file"));
         }
-        myNet->getSavingStatus()->networkSaved();
+        // a network of another version is changed by saving it, even without further modifications
+        const MMVersion& loadedVersion = myNet->getNetBuilder()->getLoadedNetworkVersion();
+        if (loadedVersion != NETWORK_VERSION) {
+            const std::string versionMessage = TLF("Network version % differs from the current version %, saving will modify the network",
+                                                   toString(loadedVersion), toString(NETWORK_VERSION));
+            WRITE_WARNING(versionMessage);
+            setStatusBarText(versionMessage);
+            myNet->getSavingStatus()->requireSaveNetwork();
+        } else {
+            myNet->getSavingStatus()->networkSaved();
+        }
     }
     // update app
     update();
