@@ -186,6 +186,9 @@ public:
      */
     GUIGLObjectPopupMenu* getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractView& parent) override;
 
+    /// @brief add the submenu for selecting the reachable parts of the network (GUIEdge uses it in meso)
+    static void buildReachabilityPopupEntry(GUIGLObjectPopupMenu* ret, GUISUMOAbstractView& parent);
+
     /** @brief Returns an own parameter window
      *
      * @param[in] app The application needed to build the parameter window
