@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 16:39:33.399331 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0532-6c43c4d0173
+<!-- generated on 2026-12-26 17:50:59.045220 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0855-88c91211f74
 <configuration>
     <output-basename value="out"/>
     <infile value="input_data.xml"/>
@@ -21,4 +21,3 @@
         <param key="pos" value="150"/>
         <param key="absPos" value="150"/>
     </poi>
-</additional>
