@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T03:34:18.059166+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T03:56:20.234803+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -49,8 +49,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <connection from="EC.2"/>
 
-    <crossing node="C" edges="CE" priority="0" width="4.00" outlineShape="98.00,0.10 98.00,-6.50 102.00,-7.40 102.00,-8.40 98.00,-8.40 98.00,-6.40 102.00,-6.40 102.00,0.00 98.00,0.00"/>
+    <crossing node="C" edges="CE" priority="0" width="4.00" speed="1.00" outlineShape="98.00,0.10 98.00,-6.50 102.00,-7.40 102.00,-8.40 98.00,-8.40 98.00,-6.40 102.00,-6.40 102.00,0.00 98.00,0.00"/>
     <crossing node="C" edges="EC.2" priority="0" width="4.00" outlineShape="98.00,6.50 98.00,-0.10 102.00,0.00 98.00,0.00 102.00,0.00 102.00,6.40"/>
-    <walkingArea node="C" edges="CE.2"/>
-    <walkingArea node="C" edges="CE EC.2"/>
+    <walkingArea node="C" edges="CE.2" speed="0.50"/>
+    <walkingArea node="C" edges="CE EC.2" speed="0.80"/>
 </connections>

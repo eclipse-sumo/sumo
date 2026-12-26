@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T05:50:29.329609+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T05:51:58.108579+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -62,7 +62,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_w0_0" index="0" allow="pedestrian" speed="2.78" length="2.24" width="4.00" shape="101.50,5.20 101.50,3.20 97.50,3.20"/>
     </edge>
     <edge id=":C_w1" function="walkingarea">
-        <lane id=":C_w1_0" index="0" allow="pedestrian" speed="2.78" length="2.22" width="4.00" shape="97.50,-3.20 101.50,-3.20 101.50,-5.20 98.50,-5.20 98.50,-3.20"/>
+        <lane id=":C_w1_0" index="0" allow="pedestrian" speed="0.50" length="2.22" width="4.00" shape="97.50,-3.20 101.50,-3.20 101.50,-5.20 98.50,-5.20 98.50,-3.20"/>
     </edge>
     <edge id=":E_0" function="internal">
         <lane id=":E_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="150.00,-1.60 151.20,-0.80 151.60,0.00 151.20,0.80 150.00,1.60"/>

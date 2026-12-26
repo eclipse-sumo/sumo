@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26 08:03:21.329435 by Eclipse SUMO netdiff.py v1_29_0+0855-4809f653388
+<!-- generated on 2026-12-26 08:04:02.421331 by Eclipse SUMO netdiff.py v1_29_0+0857-f331ca849de
 <configuration>
     <source value="source.net.xml"/>
     <dest value="dest.net.xml"/>
@@ -10,6 +10,11 @@
 
 <connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
     <!-- Deleted Elements -->
+    <!-- resetting walkingAreas not yet supported: <walkingArea edges="CE" node="C" speed="0.50"/> -->
+    <!-- resetting walkingAreas not yet supported: <walkingArea edges="CE EC.2" node="C" speed="0.80"/> -->
     <!-- Created Elements -->
+    <walkingArea edges="CE EC.2" node="C" speed="0.90"/>
     <!-- Changed Elements -->
+    <crossing edges="CE" node="C" speed="-1"/>
+    <crossing edges="EC.2" node="C" speed="1.50"/>
 </connections>
