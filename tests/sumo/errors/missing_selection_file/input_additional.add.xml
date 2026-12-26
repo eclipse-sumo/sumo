@@ -1,0 +1,5 @@
+<additional>
+    <vehicle id="v" depart="0">
+        <route edges="1fi"/>
+    </vehicle>
+</additional>

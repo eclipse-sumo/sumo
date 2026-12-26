@@ -372,6 +372,26 @@ MSNet::~MSNet() {
 }
 
 
+bool
+MSNet::isSelected(const MSTrafficLightLogic* tll) const {
+    return isInSelection("tlLogic", tll->getID());
+}
+
+
+void
+MSNet::loadSelection(const std::string& filename) {
+    std::ifstream strm(filename.c_str());
+    if (!strm.good()) {
+        WRITE_ERRORF(TL("Errors while loading selection: %"), TLF("Could not open '%'.\n", filename));
+        return;
+    }
+    std::string id;
+    while (strm >> id) {
+        mySelection.insert(id);
+    }
+}
+
+
 void
 MSNet::addRestriction(const std::string& id, const SUMOVehicleClass svc, const double speed) {
     myRestrictions[id][svc] = speed;

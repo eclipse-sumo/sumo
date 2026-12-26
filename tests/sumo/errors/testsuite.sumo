@@ -82,3 +82,6 @@ unknown_vClass
 
 # refuse loading
 nan_length
+
+# a missing selection file is reported without aborting
+missing_selection_file

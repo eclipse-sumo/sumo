@@ -34,6 +34,7 @@ Input Options:
   --junction-taz                       Initialize a TAZ for every junction to
                                         use attributes toJunction and
                                         fromJunction
+  --selection-file FILE                Load pre-selected elements from FILE
 
 Output Options:
   --write-license                      Include license info into every output
@@ -1109,7 +1110,6 @@ GUI Only Options:
                                         from FILE
   -N, --alternative-net-file FILE      Load a secondary road network for
                                         abstract visualization from FILE
-  --selection-file FILE                Load pre-selected elements from FILE
   -D, --demo                           Restart the simulation after ending
                                         (demo mode)
   -T, --disable-textures               Do not load background pictures

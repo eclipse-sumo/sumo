@@ -140,6 +140,9 @@ NLBuilder::build() {
         MSGlobals::gUsingInternalLanes = false;
     }
     buildNet();
+    if (myOptions.isSet("selection-file") && !myNet.isGUINet()) {
+        myNet.loadSelection(myOptions.getString("selection-file"));
+    }
     if (myOptions.isSet("alternative-net-file")) {
         for (std::string fname : myOptions.getStringVector("alternative-net-file")) {
             const long before = PROGRESS_BEGIN_TIME_MESSAGE("Loading alternative net from '" + fname + "'");
