@@ -1,2 +1,2 @@
-Error: Invalid Number Format (double) norm(0,10)
+Error: Negative offsets are not supported by option 'random-depart-offset'. Use normc with a lower bound >= 0.
 Quitting (on error).
