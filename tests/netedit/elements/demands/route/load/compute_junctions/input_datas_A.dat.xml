@@ -1,0 +1,7 @@
+<data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/datamode_file.xsd">
+    <interval id="dataSet" begin="0.00" end="3600.00">
+        <edge id="Edge0"/>
+        <edge id="Edge1"/>
+        <edgeRelation from="Edge0" to="Edge2"/>
+    </interval>
+</data>
