@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T13:36:05.422911+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T13:36:48.042972+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -53,19 +53,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <param key="has.rerouting.device" value="false"/>
     </vehicle>
 
-    <vehicle id="car.0" depart="2.00" arrival="97.00">
+    <vehicle id="car.0" depart="2.00" arrival="236.00">
+        <route edges="in d1 d2 out"/>
+    </vehicle>
+
+    <vehicle id="car.1" depart="50.00" arrival="238.00">
+        <route edges="in d1 d2 out"/>
+    </vehicle>
+
+    <vehicle id="car.2" depart="100.00" arrival="185.00">
         <route edges="in direct out"/>
     </vehicle>
 
-    <vehicle id="car.1" depart="50.00" arrival="136.00">
-        <route edges="in direct out"/>
-    </vehicle>
-
-    <vehicle id="car.2" depart="100.00" arrival="186.00">
-        <route edges="in direct out"/>
-    </vehicle>
-
-    <vehicle id="car.3" depart="150.00" arrival="238.00">
+    <vehicle id="car.3" depart="150.00" arrival="240.00">
         <route edges="in direct out"/>
     </vehicle>
 
@@ -73,16 +73,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="in direct out"/>
     </vehicle>
 
-    <vehicle id="car.5" depart="250.00" arrival="336.00">
+    <vehicle id="car.5" depart="250.00" arrival="337.00">
         <route edges="in direct out"/>
     </vehicle>
 
-    <vehicle id="car.6" depart="300.00" arrival="386.00">
-        <route edges="in direct out"/>
+    <vehicle id="car.6" depart="300.00" arrival="365.00">
+        <route edges="in d1 d2 out"/>
     </vehicle>
 
-    <vehicle id="car.7" depart="350.00" arrival="436.00">
-        <route edges="in direct out"/>
+    <vehicle id="car.7" depart="350.00" arrival="415.00">
+        <route edges="in d1 d2 out"/>
     </vehicle>
 
 </routes>
