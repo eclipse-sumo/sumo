@@ -200,7 +200,9 @@ protected:
 
     /// @brief hadle timer resolution on windows
     long myMinWait;
-    long myAccumulatedWait;
+
+    /// @brief time in ms that the simulation still has to wait (negative after oversleeping)
+    double myAccumulatedWait;
 
     /// @brief whether we are running in libsumo
     bool myAmLibsumo;

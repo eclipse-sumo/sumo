@@ -22,6 +22,7 @@
 #include <config.h>
 
 #include <cassert>
+#include <chrono>
 #include <string>
 #include <iostream>
 #include <algorithm>
@@ -39,6 +40,7 @@
 #include <utils/common/SysUtils.h>
 #include <utils/common/MsgRetrievingFunction.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/StdDefs.h>
 #include <utils/common/UtilExceptions.h>
 #include <utils/common/iodevices/OutputDevice.h>
 #include <traci-server/TraCIServer.h>
@@ -100,6 +102,7 @@ GUIRunThread::init(GUINet* net, SUMOTime start, SUMOTime end) {
     mySimStartTime = start;
     mySimEndTime = end;
     myHaveSignaledEnd = false;
+    myAccumulatedWait = 0;
     // register message callbacks
     MsgHandler::getErrorInstance()->addRetriever(myErrorRetriever);
     MsgHandler::getMessageInstance()->addRetriever(myMessageRetriever);
@@ -172,21 +175,23 @@ GUIRunThread::tryStep() {
         makeStep();
         waitForSnapshots(myNet->getCurrentTimeStep() - DELTA_T);
         // wait if wanted (delay is per simulated second)
-        long wait = (long)(mySimDelay * TS);
+        double wait = mySimDelay * TS;
         myLastEndMillis = SysUtils::getCurrentMillis();
         getNet().setSimDuration((int)(myLastEndMillis - beg));
-        wait -= (myLastEndMillis - beg);
+        wait -= (double)(myLastEndMillis - beg);
         if (wait > 0) {
-            myLastBreakMillis = myLastEndMillis;
             myAccumulatedWait += wait;
-            if (myAccumulatedWait > myMinWait) {
-#ifdef WIN32
-                if (mySimDelay < myMinWait) {
-                    myAccumulatedWait /= 2;
-                }
-#endif
-                sleep(myAccumulatedWait);
-                myAccumulatedWait = 0;
+            const long sleepMillis = (long)myAccumulatedWait;
+            if (sleepMillis > myMinWait) {
+                myLastBreakMillis = myLastEndMillis;
+                // subtract before sleeping to keep a reset by resume() during the sleep
+                myAccumulatedWait -= (double)sleepMillis;
+                const auto sleepBegin = std::chrono::steady_clock::now();
+                sleep(sleepMillis);
+                const std::chrono::duration<double, std::milli> slept = std::chrono::steady_clock::now() - sleepBegin;
+                // shorten the following waits by the oversleeping, but by at most one sleep
+                // interval so that a blocked thread is not followed by a burst of steps
+                myAccumulatedWait = MAX2(myAccumulatedWait - (slept.count() - (double)sleepMillis), -(double)sleepMillis);
             }
 #ifndef WIN32
         } else if (myLastEndMillis - myLastBreakMillis > 1000) {
@@ -275,6 +280,7 @@ GUIRunThread::makeStep() {
 
 void
 GUIRunThread::resume() {
+    myAccumulatedWait = 0;
     mySingle = false;
     myHalting = false;
 }
@@ -282,6 +288,7 @@ GUIRunThread::resume() {
 
 void
 GUIRunThread::singleStep() {
+    myAccumulatedWait = 0;
     mySingle = true;
     myHalting = false;
 }
