@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2025-01-28 09:38:17 by Eclipse SUMO netedit Version v1_21_0+2075-66649658779
+<!-- generated on 2026-12-26T10:34:56.008658+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -14,53 +14,47 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
 
     <input>
-        <additional-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\input_additionals_A.add.xml"/>
-        <route-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\input_routes_A.rou.xml"/>
-        <data-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\input_datas_A.dat.xml"/>
-        <meandata-files value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\input_meandatas_A.add.xml"/>
-        <sumo-net-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\input_net_A.net.xml"/>
+        <sumocfg-file value="sumo.sumocfg"/>
+        <additional-files value="input_additionals_A.add.xml"/>
+        <route-files value="input_routes_A.rou.xml"/>
+        <data-files value="input_datas_A.dat.xml"/>
+        <meandata-files value="input_meandatas_A.add.xml"/>
+        <sumo-net-file value="input_net_A.net.xml"/>
     </input>
 
     <output>
         <write-license value="true"/>
-        <output-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\input_net_A.net.xml"/>
+        <output-file value="input_net_A.net.xml"/>
     </output>
 
     <processing>
         <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
         <geometry.max-grade.fix value="false"/>
         <offset.disable-normalization value="true"/>
-        <lefthand value="0"/>
     </processing>
 
     <junctions>
         <no-internal-links value="false"/>
         <no-turnarounds value="true"/>
-        <junctions.corner-detail value="5"/>
-        <junctions.limit-turn-speed value="5.50"/>
-        <rectangular-lane-cut value="0"/>
     </junctions>
-
-    <pedestrian>
-        <walkingareas value="0"/>
-    </pedestrian>
 
     <netedit>
         <ignore-supermode-question value="true"/>
         <force-saving value="true"/>
     </netedit>
 
-    <visualisation>
-        <gui-settings-file value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\gui-settings.xml"/>
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
         <window-size value="1280, 720"/>
         <window-pos value="50,50"/>
         <gui-testing value="true"/>
-        <gui-testing.setting-output value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\guisettingsoutput.xml"/>
-    </visualisation>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
 
     <report>
         <no-warnings value="true"/>
-        <error-log value="C:\Users\alva_pa\.texttest\tmp\netedit.gui.28Jan093716.12120\netedit.gui\network\crossings\bugs\remove_neighbor_junction_16017\log.txt"/>
+        <error-log value="log.txt"/>
     </report>
 
 </neteditConfiguration>
@@ -71,67 +65,67 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <location netOffset="0.00,0.00" convBoundary="-60.00,-30.00,60.00,30.00" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"/>
 
     <edge id=":J1_w0" function="walkingarea">
-        <lane id=":J1_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.00" width="2.00" shape="-30.00,-4.00 -30.00,-6.00 -30.00,6.00 -30.00,4.00"/>
+        <lane id=":J1_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.00" width="2.00" shape="-30.00,-6.00 -30.00,6.00 -32.00,6.00 -32.00,-6.00"/>
     </edge>
     <edge id=":J2_w0" function="walkingarea">
-        <lane id=":J2_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.00" width="2.00" shape="30.00,4.00 30.00,6.00 30.00,-6.00 30.00,-4.00"/>
+        <lane id=":J2_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.00" width="2.00" shape="30.00,6.00 30.00,-6.00 32.00,-6.00 32.00,6.00"/>
     </edge>
     <edge id=":J3_w0" function="walkingarea">
-        <lane id=":J3_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.00" width="2.00" shape="4.00,-25.00 6.00,-25.00 -6.00,-25.00 -4.00,-25.00"/>
+        <lane id=":J3_w0_0" index="0" allow="pedestrian" speed="2.78" length="10.00" width="2.00" shape="6.00,-25.00 -6.00,-25.00 -6.00,-27.00 6.00,-27.00"/>
     </edge>
     <edge id=":Junction5_0" function="internal">
         <lane id=":Junction5_0_0" index="0" allow="bicycle" speed="13.89" length="15.00" width="1.00" shape="7.50,3.50 -7.50,3.50"/>
     </edge>
     <edge id=":Junction5_1" function="internal">
-        <lane id=":Junction5_1_0" index="0" allow="bicycle" speed="8.71" length="8.99" width="1.00" shape="7.50,3.50 2.69,2.81 -0.75,0.75 -0.81,0.64"/>
+        <lane id=":Junction5_1_0" index="0" allow="bicycle" speed="8.74" length="9.16" width="1.00" shape="7.50,3.50 2.58,2.85 -0.85,0.85 -0.96,0.65"/>
     </edge>
     <edge id=":Junction5_2" function="internal">
         <lane id=":Junction5_2_0" index="0" disallow="pedestrian" speed="13.89" length="15.00" width="3.00" shape="7.50,1.50 -7.50,1.50"/>
     </edge>
     <edge id=":Junction5_3" function="internal">
-        <lane id=":Junction5_3_0" index="0" disallow="pedestrian" speed="8.07" length="3.98" width="3.00" shape="7.50,1.50 3.56,0.94"/>
+        <lane id=":Junction5_3_0" index="0" disallow="pedestrian" speed="8.10" length="4.06" width="3.00" shape="7.50,1.50 3.47,0.97"/>
     </edge>
     <edge id=":Junction5_12" function="internal">
-        <lane id=":Junction5_12_0" index="0" allow="bicycle" speed="8.71" length="8.75" width="1.00" shape="-0.81,0.64 -2.81,-2.69 -3.50,-7.50"/>
+        <lane id=":Junction5_12_0" index="0" allow="bicycle" speed="8.74" length="8.71" width="1.00" shape="-0.96,0.65 -2.85,-2.58 -3.50,-7.50"/>
     </edge>
     <edge id=":Junction5_13" function="internal">
-        <lane id=":Junction5_13_0" index="0" disallow="pedestrian" speed="8.07" length="10.54" width="3.00" shape="3.56,0.94 0.75,-0.75 -0.94,-3.56 -1.50,-7.50"/>
+        <lane id=":Junction5_13_0" index="0" disallow="pedestrian" speed="8.10" length="10.55" width="3.00" shape="3.47,0.97 0.67,-0.67 -0.97,-3.47 -1.50,-7.50"/>
     </edge>
     <edge id=":Junction5_4" function="internal">
-        <lane id=":Junction5_4_0" index="0" allow="bicycle" speed="5.34" length="6.45" width="1.00" shape="3.50,-7.50 3.75,-5.75 4.50,-4.50 5.75,-3.75 7.50,-3.50"/>
+        <lane id=":Junction5_4_0" index="0" allow="bicycle" speed="5.35" length="6.50" width="1.00" shape="3.50,-7.50 3.74,-5.71 4.46,-4.46 5.71,-3.74 7.50,-3.50"/>
     </edge>
     <edge id=":Junction5_5" function="internal">
-        <lane id=":Junction5_5_0" index="0" allow="bicycle" speed="8.71" length="13.70" width="1.00" shape="3.50,-7.50 2.81,-2.69 0.75,0.75 -2.69,2.81 -3.50,2.93"/>
+        <lane id=":Junction5_5_0" index="0" allow="bicycle" speed="8.74" length="13.83" width="1.00" shape="3.50,-7.50 2.85,-2.58 0.85,0.85 -2.58,2.85 -3.50,2.97"/>
     </edge>
     <edge id=":Junction5_6" function="internal">
-        <lane id=":Junction5_6_0" index="0" disallow="pedestrian" speed="6.69" length="5.42" width="3.00" shape="1.50,-7.50 1.87,-4.88 3.00,-3.00 3.50,-2.70"/>
+        <lane id=":Junction5_6_0" index="0" disallow="pedestrian" speed="6.71" length="5.51" width="3.00" shape="1.50,-7.50 1.86,-4.82 2.95,-2.95 3.50,-2.62"/>
     </edge>
     <edge id=":Junction5_7" function="internal">
-        <lane id=":Junction5_7_0" index="0" disallow="pedestrian" speed="8.07" length="10.54" width="3.00" shape="1.50,-7.50 0.94,-3.56 -0.75,-0.75 -3.56,0.94"/>
+        <lane id=":Junction5_7_0" index="0" disallow="pedestrian" speed="8.10" length="10.55" width="3.00" shape="1.50,-7.50 0.97,-3.47 -0.67,-0.67 -3.47,0.97"/>
     </edge>
     <edge id=":Junction5_14" function="internal">
-        <lane id=":Junction5_14_0" index="0" allow="bicycle" speed="8.71" length="4.04" width="1.00" shape="-3.50,2.93 -7.50,3.50"/>
+        <lane id=":Junction5_14_0" index="0" allow="bicycle" speed="8.74" length="4.03" width="1.00" shape="-3.50,2.97 -7.50,3.50"/>
     </edge>
     <edge id=":Junction5_15" function="internal">
-        <lane id=":Junction5_15_0" index="0" disallow="pedestrian" speed="6.69" length="4.26" width="3.00" shape="3.50,-2.70 4.87,-1.88 7.50,-1.50"/>
+        <lane id=":Junction5_15_0" index="0" disallow="pedestrian" speed="6.71" length="4.23" width="3.00" shape="3.50,-2.62 4.82,-1.86 7.50,-1.50"/>
     </edge>
     <edge id=":Junction5_16" function="internal">
-        <lane id=":Junction5_16_0" index="0" disallow="pedestrian" speed="8.07" length="3.98" width="3.00" shape="-3.56,0.94 -7.50,1.50"/>
+        <lane id=":Junction5_16_0" index="0" disallow="pedestrian" speed="8.10" length="4.06" width="3.00" shape="-3.47,0.97 -7.50,1.50"/>
     </edge>
     <edge id=":Junction5_8" function="internal">
-        <lane id=":Junction5_8_0" index="0" allow="bicycle" speed="5.34" length="6.45" width="1.00" shape="-7.50,-3.50 -5.75,-3.75 -4.50,-4.50 -3.75,-5.75 -3.50,-7.50"/>
+        <lane id=":Junction5_8_0" index="0" allow="bicycle" speed="5.35" length="6.50" width="1.00" shape="-7.50,-3.50 -5.71,-3.74 -4.46,-4.46 -3.74,-5.71 -3.50,-7.50"/>
     </edge>
     <edge id=":Junction5_9" function="internal">
         <lane id=":Junction5_9_0" index="0" allow="bicycle" speed="13.89" length="15.00" width="1.00" shape="-7.50,-3.50 7.50,-3.50"/>
     </edge>
     <edge id=":Junction5_10" function="internal">
-        <lane id=":Junction5_10_0" index="0" disallow="pedestrian" speed="6.69" length="0.77" width="3.00" shape="-7.50,-1.50 -6.74,-1.61"/>
+        <lane id=":Junction5_10_0" index="0" disallow="pedestrian" speed="6.71" length="0.82" width="3.00" shape="-7.50,-1.50 -6.68,-1.61"/>
     </edge>
     <edge id=":Junction5_11" function="internal">
         <lane id=":Junction5_11_0" index="0" disallow="pedestrian" speed="13.89" length="15.00" width="3.00" shape="-7.50,-1.50 7.50,-1.50"/>
     </edge>
     <edge id=":Junction5_17" function="internal">
-        <lane id=":Junction5_17_0" index="0" disallow="pedestrian" speed="6.69" length="8.91" width="3.00" shape="-6.74,-1.61 -4.87,-1.88 -3.00,-3.00 -1.87,-4.88 -1.50,-7.50"/>
+        <lane id=":Junction5_17_0" index="0" disallow="pedestrian" speed="6.71" length="8.92" width="3.00" shape="-6.68,-1.61 -4.82,-1.86 -2.95,-2.95 -1.86,-4.82 -1.50,-7.50"/>
     </edge>
     <edge id=":Junction5_c0" function="crossing" crossingEdges="E2 -E2">
         <lane id=":Junction5_c0_0" index="0" allow="pedestrian" speed="2.78" length="8.00" width="4.00" shape="5.50,-4.00 5.50,4.00" outlineShape="7.50,-4.10 7.50,4.10 3.50,6.00 7.50,6.00 7.50,4.00 3.50,4.00 3.50,-4.00 4.17,-6.22 4.39,-5.56 4.87,-4.88 5.56,-4.39 6.43,-4.10"/>
@@ -231,12 +225,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
-    <junction id=":Junction5_12_0" type="internal" x="-0.81" y="0.64" incLanes=":Junction5_1_0 -E1_1 -E1_2" intLanes=":Junction5_2_0 :Junction5_5_0 :Junction5_7_0 :Junction5_8_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_c0_0 :Junction5_c1_0"/>
-    <junction id=":Junction5_13_0" type="internal" x="3.56" y="0.94" incLanes=":Junction5_3_0 -E1_1 -E1_2" intLanes=":Junction5_5_0 :Junction5_7_0 :Junction5_8_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_c0_0 :Junction5_c1_0"/>
-    <junction id=":Junction5_14_0" type="internal" x="-3.50" y="2.93" incLanes=":Junction5_5_0" intLanes=":Junction5_0_0 :Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_9_0 :Junction5_11_0 :Junction5_c1_0 :Junction5_c2_0"/>
-    <junction id=":Junction5_15_0" type="internal" x="3.50" y="-2.70" incLanes=":Junction5_6_0" intLanes=":Junction5_5_0 :Junction5_9_0 :Junction5_11_0 :Junction5_c0_0 :Junction5_c1_0"/>
-    <junction id=":Junction5_16_0" type="internal" x="-3.56" y="0.94" incLanes=":Junction5_7_0" intLanes=":Junction5_0_0 :Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_9_0 :Junction5_11_0 :Junction5_c1_0 :Junction5_c2_0"/>
-    <junction id=":Junction5_17_0" type="internal" x="-6.74" y="-1.61" incLanes=":Junction5_10_0 -E1_1" intLanes=":Junction5_1_0 :Junction5_3_0 :Junction5_9_0 :Junction5_c1_0 :Junction5_c2_0"/>
+    <junction id=":Junction5_12_0" type="internal" x="-0.96" y="0.65" incLanes=":Junction5_1_0 -E1_1 -E1_2" intLanes=":Junction5_2_0 :Junction5_5_0 :Junction5_7_0 :Junction5_8_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_c0_0 :Junction5_c1_0"/>
+    <junction id=":Junction5_13_0" type="internal" x="3.47" y="0.97" incLanes=":Junction5_3_0 -E1_1 -E1_2" intLanes=":Junction5_5_0 :Junction5_7_0 :Junction5_8_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_c0_0 :Junction5_c1_0"/>
+    <junction id=":Junction5_14_0" type="internal" x="-3.50" y="2.97" incLanes=":Junction5_5_0" intLanes=":Junction5_0_0 :Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_9_0 :Junction5_11_0 :Junction5_c1_0 :Junction5_c2_0"/>
+    <junction id=":Junction5_15_0" type="internal" x="3.50" y="-2.62" incLanes=":Junction5_6_0" intLanes=":Junction5_5_0 :Junction5_9_0 :Junction5_11_0 :Junction5_c0_0 :Junction5_c1_0"/>
+    <junction id=":Junction5_16_0" type="internal" x="-3.47" y="0.97" incLanes=":Junction5_7_0" intLanes=":Junction5_0_0 :Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_9_0 :Junction5_11_0 :Junction5_c1_0 :Junction5_c2_0"/>
+    <junction id=":Junction5_17_0" type="internal" x="-6.68" y="-1.61" incLanes=":Junction5_10_0 -E1_1" intLanes=":Junction5_1_0 :Junction5_3_0 :Junction5_9_0 :Junction5_c1_0 :Junction5_c2_0"/>
 
     <connection from="-E1" to="E3" fromLane="1" toLane="1" via=":Junction5_8_0" tl="Junction5" linkIndex="8" dir="r" state="o"/>
     <connection from="-E1" to="E2" fromLane="1" toLane="1" via=":Junction5_9_0" tl="Junction5" linkIndex="9" dir="s" state="o"/>

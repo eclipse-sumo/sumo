@@ -5,3 +5,12 @@ delete
 inspect
 
 inspect_selected
+# add an edge to a junction with custom link indices
+ticket3742
+# right-on-red junction with custom link indices
+ticket3742_right_on_red
+# reset one of two programs, then add an edge
+ticket3742_two_programs
+
+# reset one of two programs in which two connections share an index
+ticket3742_reset

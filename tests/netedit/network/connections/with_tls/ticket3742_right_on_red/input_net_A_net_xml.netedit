@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T16:25:24.059821+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+
+    <input>
+        <sumocfg-file value="sumo.sumocfg"/>
+        <additional-files value="input_additionals_A.add.xml"/>
+        <route-files value="input_routes_A.rou.xml"/>
+        <data-files value="input_datas_A.dat.xml"/>
+        <meandata-files value="input_meandatas_A.add.xml"/>
+        <sumo-net-file value="input_net_A.net.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="input_net_A.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <netedit>
+        <ignore-supermode-question value="true"/>
+        <force-saving value="true"/>
+    </netedit>
+
+    <visualization>
+        <gui-settings-file value="input_guisettings.xml"/>
+        <window-size value="1280, 720"/>
+        <window-pos value="50,50"/>
+        <gui-testing value="true"/>
+        <gui-testing.setting-output value="guisettings.xml"/>
+    </visualization>
+
+    <report>
+        <no-warnings value="true"/>
+        <error-log value="log.txt"/>
+    </report>
+
+</neteditConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-60.00,-30.00,60.00,30.00" origBoundary="-10000000000.000000,-10000000000.000000,10000000000.000000,10000000000.000000" projParameter="+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs"/>
+
+    <edge id=":Junction5_0" function="internal">
+        <lane id=":Junction5_0_0" index="0" disallow="pedestrian" speed="7.70" length="13.12" width="3.00" shape="-1.50,11.53 -1.62,7.39 -2.28,4.23 -3.93,2.21 -7.00,1.50"/>
+    </edge>
+    <edge id=":Junction5_1" function="internal">
+        <lane id=":Junction5_1_0" index="0" allow="ship" speed="13.89" length="18.53" width="3.00" shape="-1.50,11.53 -1.50,-7.00"/>
+    </edge>
+    <edge id=":Junction5_2" function="internal">
+        <lane id=":Junction5_2_0" index="0" allow="bus" speed="9.64" length="4.64" width="3.00" shape="-1.50,11.53 -0.89,6.93"/>
+    </edge>
+    <edge id=":Junction5_3" function="internal">
+        <lane id=":Junction5_3_0" index="0" disallow="pedestrian" speed="6.57" length="2.27" shape="-1.50,11.53 -0.86,9.34"/>
+    </edge>
+    <edge id=":Junction5_18" function="internal">
+        <lane id=":Junction5_18_0" index="0" allow="bus" speed="9.64" length="16.52" width="3.00" shape="-0.89,6.93 -0.73,5.70 1.64,1.64 5.70,-0.73 11.53,-1.50"/>
+    </edge>
+    <edge id=":Junction5_19" function="internal">
+        <lane id=":Junction5_19_0" index="0" disallow="pedestrian" speed="6.57" length="12.58" shape="-0.86,9.34 -0.40,7.75 2.33,5.50 5.82,5.12 9.22,6.96"/>
+    </edge>
+    <edge id=":Junction5_4" function="internal">
+        <lane id=":Junction5_4_0" index="0" disallow="pedestrian" speed="4.92" length="7.55" width="3.00" shape="6.96,9.22 5.23,8.28 3.45,8.47 2.06,9.61 1.50,11.53"/>
+    </edge>
+    <edge id=":Junction5_5" function="internal">
+        <lane id=":Junction5_5_0" index="0" speed="13.33" length="16.51" width="3.00" shape="6.96,9.22 3.63,5.94 0.61,3.52 -2.73,2.02 -7.00,1.50"/>
+    </edge>
+    <edge id=":Junction5_6" function="internal">
+        <lane id=":Junction5_6_0" index="0" allow="ship" speed="13.89" length="7.26" width="3.00" shape="6.96,9.22 3.85,5.45 2.62,3.42"/>
+    </edge>
+    <edge id=":Junction5_7" function="internal">
+        <lane id=":Junction5_7_0" index="0" allow="bus" speed="6.59" length="2.48" width="3.00" shape="6.96,9.22 5.78,7.05"/>
+    </edge>
+    <edge id=":Junction5_20" function="internal">
+        <lane id=":Junction5_20_0" index="0" allow="ship" speed="13.89" length="11.31" width="3.00" shape="2.62,3.42 1.14,0.98 -0.77,-3.42 -1.50,-7.00"/>
+    </edge>
+    <edge id=":Junction5_21" function="internal">
+        <lane id=":Junction5_21_0" index="0" allow="bus" speed="6.59" length="12.37" width="3.00" shape="5.78,7.05 5.12,5.82 5.50,2.33 7.75,-0.40 11.53,-1.50"/>
+    </edge>
+    <edge id=":Junction5_8" function="internal">
+        <lane id=":Junction5_8_0" index="0" speed="4.89" length="7.55" shape="11.53,1.50 9.61,2.06 8.47,3.45 8.28,5.23 9.22,6.96"/>
+    </edge>
+    <edge id=":Junction5_9" function="internal">
+        <lane id=":Junction5_9_0" index="0" disallow="pedestrian" speed="8.52" length="16.28" width="3.00" shape="11.53,1.50 7.04,2.09 3.92,3.92 2.09,7.04 1.50,11.53"/>
+    </edge>
+    <edge id=":Junction5_10" function="internal">
+        <lane id=":Junction5_10_0" index="0" speed="13.89" length="18.53" width="3.00" shape="11.53,1.50 -7.00,1.50"/>
+    </edge>
+    <edge id=":Junction5_11" function="internal">
+        <lane id=":Junction5_11_0" index="0" allow="ship" speed="8.59" length="16.57" width="3.00" shape="11.53,1.50 7.30,0.77 3.07,-1.16 -0.19,-3.88 -1.50,-7.00"/>
+    </edge>
+    <edge id=":Junction5_12" function="internal">
+        <lane id=":Junction5_12_0" index="0" allow="ship" speed="13.32" length="16.51" shape="1.50,-7.00 2.02,-2.73 3.52,0.61 5.94,3.63 9.22,6.96"/>
+    </edge>
+    <edge id=":Junction5_13" function="internal">
+        <lane id=":Junction5_13_0" index="0" allow="ship" speed="13.89" length="18.53" width="3.00" shape="1.50,-7.00 1.50,11.53"/>
+    </edge>
+    <edge id=":Junction5_14" function="internal">
+        <lane id=":Junction5_14_0" index="0" allow="ship" speed="7.88" length="3.84" width="3.00" shape="1.50,-7.00 1.00,-3.20"/>
+    </edge>
+    <edge id=":Junction5_22" function="internal">
+        <lane id=":Junction5_22_0" index="0" allow="ship" speed="7.88" length="9.97" width="3.00" shape="1.00,-3.20 -0.55,-0.55 -3.20,1.00 -7.00,1.50"/>
+    </edge>
+    <edge id=":Junction5_15" function="internal">
+        <lane id=":Junction5_15_0" index="0" allow="bus" speed="13.89" length="18.53" width="3.00" shape="-7.00,-1.50 11.53,-1.50"/>
+    </edge>
+    <edge id=":Junction5_16" function="internal">
+        <lane id=":Junction5_16_0" index="0" allow="bus" speed="13.89" length="18.95" shape="-7.00,-1.50 -1.95,-0.97 1.94,0.62 5.42,3.27 9.22,6.96"/>
+    </edge>
+    <edge id=":Junction5_17" function="internal">
+        <lane id=":Junction5_17_0" index="0" allow="bus" speed="8.59" length="4.57" width="3.00" shape="-7.00,-1.50 -3.88,-0.19 -3.12,0.72"/>
+    </edge>
+    <edge id=":Junction5_23" function="internal">
+        <lane id=":Junction5_23_0" index="0" allow="bus" speed="8.59" length="12.00" width="3.00" shape="-3.12,0.72 -1.16,3.07 0.77,7.30 1.50,11.53"/>
+    </edge>
+
+    <edge id="-E0" from="J0" to="Junction5" priority="-1">
+        <lane id="-E0_0" index="0" disallow="pedestrian" speed="13.89" length="13.47" width="3.00" shape="-1.50,25.00 -1.50,11.53"/>
+    </edge>
+    <edge id="-E1" from="J1" to="Junction5" priority="-1">
+        <lane id="-E1_0" index="0" allow="bus" speed="13.89" length="23.00" width="3.00" shape="-30.00,-1.50 -7.00,-1.50"/>
+    </edge>
+    <edge id="-E2" from="J2" to="Junction5" priority="-1">
+        <lane id="-E2_0" index="0" speed="13.89" length="18.47" width="3.00" shape="30.00,1.50 11.53,1.50"/>
+    </edge>
+    <edge id="-E3" from="J3" to="Junction5" priority="-1">
+        <lane id="-E3_0" index="0" allow="ship" speed="13.89" length="18.00" width="3.00" shape="1.50,-25.00 1.50,-7.00"/>
+    </edge>
+    <edge id="-E4" from="J4" to="Junction5" priority="-1">
+        <lane id="-E4_0" index="0" speed="13.89" length="2.70" shape="8.87,11.13 6.96,9.22"/>
+    </edge>
+    <edge id="E0" from="Junction5" to="J0" priority="-1">
+        <lane id="E0_0" index="0" disallow="pedestrian" speed="13.89" length="13.47" width="3.00" shape="1.50,11.53 1.50,25.00"/>
+    </edge>
+    <edge id="E1" from="Junction5" to="J1" priority="-1">
+        <lane id="E1_0" index="0" speed="13.89" length="23.00" width="3.00" shape="-7.00,1.50 -30.00,1.50"/>
+    </edge>
+    <edge id="E2" from="Junction5" to="J2" priority="-1">
+        <lane id="E2_0" index="0" allow="bus" speed="13.89" length="18.47" width="3.00" shape="11.53,-1.50 30.00,-1.50"/>
+    </edge>
+    <edge id="E3" from="Junction5" to="J3" priority="-1">
+        <lane id="E3_0" index="0" allow="ship" speed="13.89" length="18.00" width="3.00" shape="-1.50,-7.00 -1.50,-25.00"/>
+    </edge>
+    <edge id="E4" from="Junction5" to="J4" priority="-1">
+        <lane id="E4_0" index="0" speed="13.89" length="2.70" shape="9.22,6.96 11.13,8.87"/>
+    </edge>
+    <edge id="EdgeExternBot" from="JunctionExtern0" to="JunctionExtern1" priority="-1" length="175.00" shape="-60.00,0.00 -45.00,0.00 -45.00,-25.00 -40.00,-30.00 40.00,-30.00 45.00,-25.00 45.00,0.00 60.00,0.00">
+        <lane id="EdgeExternBot_0" index="0" disallow="pedestrian" speed="13.89" length="175.00" width="3.00" shape="-60.00,-1.50 -46.50,-1.50 -46.50,-25.62 -40.62,-31.50 40.62,-31.50 46.50,-25.62 46.50,-1.50 60.00,-1.50"/>
+    </edge>
+    <edge id="EdgeExternTop" from="JunctionExtern1" to="JunctionExtern0" priority="-1" length="175.00" shape="60.00,0.00 45.00,0.00 45.00,25.00 40.00,30.00 -40.00,30.00 -45.00,25.00 -45.00,0.00 -60.00,0.00">
+        <lane id="EdgeExternTop_0" index="0" disallow="pedestrian" speed="13.89" length="175.00" width="3.00" shape="60.00,1.50 46.50,1.50 46.50,25.62 40.62,31.50 -40.62,31.50 -46.50,25.62 -46.50,1.50 -60.00,1.50"/>
+    </edge>
+
+    <tlLogic id="Junction5" type="static" programID="0" offset="0">
+        <phase duration="24" state="GGggsrrrsrrrGGgrrr"/>
+        <phase duration="3"  state="yyyysrrrsrrryyyrrr"/>
+        <phase duration="24" state="srrrGGggrrrrrrrGGg"/>
+        <phase duration="3"  state="srrryyggrrrrrrryyg"/>
+        <phase duration="6"  state="srrrrrGGsrrrrrrrrG"/>
+        <phase duration="3"  state="srrrrryysrrrrrrrry"/>
+        <phase duration="24" state="srrrsrrrGGGGrrrrrr"/>
+        <phase duration="3"  state="srrrsrrryyyyrrrrrr"/>
+    </tlLogic>
+
+    <junction id="J0" type="dead_end" x="0.00" y="25.00" incLanes="E0_0" intLanes="" shape="0.00,25.00 3.00,25.00 0.00,25.00"/>
+    <junction id="J1" type="dead_end" x="-30.00" y="0.00" incLanes="E1_0" intLanes="" shape="-30.00,0.00 -30.00,3.00 -30.00,0.00"/>
+    <junction id="J2" type="dead_end" x="30.00" y="0.00" incLanes="E2_0" intLanes="" shape="30.00,0.00 30.00,-3.00 30.00,0.00"/>
+    <junction id="J3" type="unregulated" x="0.00" y="-25.00" incLanes="E3_0" intLanes="" shape="0.00,-25.00 -3.00,-25.00 0.00,-25.00"/>
+    <junction id="J4" type="dead_end" x="10.00" y="10.00" incLanes="E4_0" intLanes="" shape="10.00,10.00 12.26,7.74 10.00,10.00"/>
+    <junction id="Junction5" type="traffic_light_right_on_red" x="0.00" y="0.00" incLanes="-E0_0 -E4_0 -E2_0 -E3_0 -E1_0" intLanes=":Junction5_0_0 :Junction5_1_0 :Junction5_18_0 :Junction5_19_0 :Junction5_4_0 :Junction5_5_0 :Junction5_20_0 :Junction5_21_0 :Junction5_8_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_12_0 :Junction5_13_0 :Junction5_22_0 :Junction5_15_0 :Junction5_16_0 :Junction5_23_0" shape="-3.00,11.53 3.00,11.53 3.31,9.62 3.71,9.23 4.26,9.23 4.96,9.60 5.83,10.35 10.35,5.83 9.23,4.26 9.23,3.71 9.62,3.31 10.38,3.08 11.53,3.00 11.53,-3.00 8.92,-3.11 6.79,-3.44 5.13,-4.00 3.95,-4.78 3.24,-5.78 3.00,-7.00 -3.00,-7.00 -3.44,-4.78 -4.00,-4.00 -4.78,-3.44 -5.78,-3.11 -7.00,-3.00 -7.00,3.00 -4.78,3.95 -4.00,5.13 -3.44,6.79 -3.11,8.92">
+        <request index="0"  response="000000010000100000" foes="000100010000100000" cont="0"/>
+        <request index="1"  response="100000000001000000" foes="111100110001100000" cont="0"/>
+        <request index="2"  response="100011000011000000" foes="111011110011100000" cont="1"/>
+        <request index="3"  response="100011000011000000" foes="110011001111100000" cont="1"/>
+        <request index="4"  response="000010001000000000" foes="100010001000000000" cont="0"/>
+        <request index="5"  response="000110010000001111" foes="100110011000001111" cont="0"/>
+        <request index="6"  response="011110010000001110" foes="011110111000001110" cont="1"/>
+        <request index="7"  response="011001010000001100" foes="011001111000001100" cont="1"/>
+        <request index="8"  response="000001000000001000" foes="010001000000001000" cont="0"/>
+        <request index="9"  response="100011000011111000" foes="110011000011111000" cont="0"/>
+        <request index="10" response="100111000011000111" foes="110111000011100111" cont="0"/>
+        <request index="11" response="001111000011000110" foes="011111000011000110" cont="0"/>
+        <request index="12" response="000000000010000000" foes="011000111110001100" cont="0"/>
+        <request index="13" response="100000000001000000" foes="111000111001111100" cont="0"/>
+        <request index="14" response="100000000001000011" foes="111000110001100011" cont="1"/>
+        <request index="15" response="000111000000000110" foes="000111100011000110" cont="0"/>
+        <request index="16" response="000111111100001110" foes="000111111111001110" cont="0"/>
+        <request index="17" response="000110011000111110" foes="000110011000111110" cont="1"/>
+    </junction>
+    <junction id="JunctionExtern0" type="dead_end" x="-60.00" y="0.00" incLanes="EdgeExternTop_0" intLanes="" shape="-60.00,0.00 -60.00,3.00 -60.00,0.00"/>
+    <junction id="JunctionExtern1" type="dead_end" x="60.00" y="0.00" incLanes="EdgeExternBot_0" intLanes="" shape="60.00,0.00 60.00,-3.00 60.00,0.00"/>
+
+    <junction id=":Junction5_18_0" type="internal" x="-0.89" y="6.93" incLanes=":Junction5_2_0 -E3_0" intLanes=":Junction5_5_0 :Junction5_6_0 :Junction5_7_0 :Junction5_10_0 :Junction5_11_0 :Junction5_12_0 :Junction5_13_0 :Junction5_15_0 :Junction5_16_0 :Junction5_17_0"/>
+    <junction id=":Junction5_19_0" type="internal" x="-0.86" y="9.34" incLanes=":Junction5_3_0 -E3_0" intLanes=":Junction5_5_0 :Junction5_6_0 :Junction5_7_0 :Junction5_8_0 :Junction5_9_0 :Junction5_12_0 :Junction5_13_0 :Junction5_16_0 :Junction5_17_0"/>
+    <junction id=":Junction5_20_0" type="internal" x="2.62" y="3.42" incLanes=":Junction5_6_0 -E1_0" intLanes=":Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_13_0 :Junction5_14_0 :Junction5_15_0 :Junction5_16_0"/>
+    <junction id=":Junction5_21_0" type="internal" x="5.78" y="7.05" incLanes=":Junction5_7_0 -E1_0" intLanes=":Junction5_2_0 :Junction5_3_0 :Junction5_9_0 :Junction5_10_0 :Junction5_11_0 :Junction5_12_0 :Junction5_15_0 :Junction5_16_0"/>
+    <junction id=":Junction5_22_0" type="internal" x="1.00" y="-3.20" incLanes=":Junction5_14_0 -E0_0" intLanes=":Junction5_0_0 :Junction5_1_0 :Junction5_5_0 :Junction5_6_0 :Junction5_10_0 :Junction5_11_0 :Junction5_15_0 :Junction5_16_0 :Junction5_17_0"/>
+    <junction id=":Junction5_23_0" type="internal" x="-3.12" y="0.72" incLanes=":Junction5_17_0 -E4_0" intLanes=":Junction5_1_0 :Junction5_2_0 :Junction5_3_0 :Junction5_4_0 :Junction5_5_0 :Junction5_9_0 :Junction5_10_0 :Junction5_13_0 :Junction5_14_0"/>
+
+    <connection from="-E0" to="E1" fromLane="0" toLane="0" via=":Junction5_0_0" tl="Junction5" linkIndex="0" dir="r" state="O"/>
+    <connection from="-E0" to="E3" fromLane="0" toLane="0" via=":Junction5_1_0" tl="Junction5" linkIndex="1" dir="s" state="O"/>
+    <connection from="-E0" to="E2" fromLane="0" toLane="0" via=":Junction5_2_0" tl="Junction5" linkIndex="2" dir="L" state="o"/>
+    <connection from="-E0" to="E4" fromLane="0" toLane="0" via=":Junction5_3_0" tl="Junction5" linkIndex="3" dir="l" state="o"/>
+    <connection from="-E1" to="E2" fromLane="0" toLane="0" via=":Junction5_15_0" tl="Junction5" linkIndex="15" dir="s" state="o"/>
+    <connection from="-E1" to="E4" fromLane="0" toLane="0" via=":Junction5_16_0" tl="Junction5" linkIndex="16" dir="L" state="o"/>
+    <connection from="-E1" to="E0" fromLane="0" toLane="0" via=":Junction5_17_0" tl="Junction5" linkIndex="17" dir="l" state="o"/>
+    <connection from="-E2" to="E4" fromLane="0" toLane="0" via=":Junction5_8_0" tl="Junction5" linkIndex="8" dir="r" state="o"/>
+    <connection from="-E2" to="E0" fromLane="0" toLane="0" via=":Junction5_9_0" tl="Junction5" linkIndex="9" dir="R" state="o"/>
+    <connection from="-E2" to="E1" fromLane="0" toLane="0" via=":Junction5_10_0" tl="Junction5" linkIndex="10" dir="s" state="o"/>
+    <connection from="-E2" to="E3" fromLane="0" toLane="0" via=":Junction5_11_0" tl="Junction5" linkIndex="11" dir="l" state="o"/>
+    <connection from="-E3" to="E4" fromLane="0" toLane="0" via=":Junction5_12_0" tl="Junction5" linkIndex="12" dir="r" state="O"/>
+    <connection from="-E3" to="E0" fromLane="0" toLane="0" via=":Junction5_13_0" tl="Junction5" linkIndex="13" dir="s" state="O"/>
+    <connection from="-E3" to="E1" fromLane="0" toLane="0" via=":Junction5_14_0" tl="Junction5" linkIndex="14" dir="l" state="o"/>
+    <connection from="-E4" to="E0" fromLane="0" toLane="0" via=":Junction5_4_0" tl="Junction5" linkIndex="4" dir="r" state="o"/>
+    <connection from="-E4" to="E1" fromLane="0" toLane="0" via=":Junction5_5_0" tl="Junction5" linkIndex="5" dir="R" state="o"/>
+    <connection from="-E4" to="E3" fromLane="0" toLane="0" via=":Junction5_6_0" tl="Junction5" linkIndex="6" dir="l" state="o"/>
+    <connection from="-E4" to="E2" fromLane="0" toLane="0" via=":Junction5_7_0" tl="Junction5" linkIndex="7" dir="l" state="o"/>
+
+    <connection from=":Junction5_0" to="E1" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":Junction5_1" to="E3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":Junction5_2" to="E2" fromLane="0" toLane="0" via=":Junction5_18_0" dir="L" state="m"/>
+    <connection from=":Junction5_18" to="E2" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":Junction5_3" to="E4" fromLane="0" toLane="0" via=":Junction5_19_0" dir="l" state="m"/>
+    <connection from=":Junction5_19" to="E4" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Junction5_4" to="E0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":Junction5_5" to="E1" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":Junction5_6" to="E3" fromLane="0" toLane="0" via=":Junction5_20_0" dir="l" state="m"/>
+    <connection from=":Junction5_20" to="E3" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Junction5_7" to="E2" fromLane="0" toLane="0" via=":Junction5_21_0" dir="l" state="m"/>
+    <connection from=":Junction5_21" to="E2" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Junction5_8" to="E4" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":Junction5_9" to="E0" fromLane="0" toLane="0" dir="R" state="M"/>
+    <connection from=":Junction5_10" to="E1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":Junction5_11" to="E3" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Junction5_12" to="E4" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":Junction5_13" to="E0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":Junction5_14" to="E1" fromLane="0" toLane="0" via=":Junction5_22_0" dir="l" state="m"/>
+    <connection from=":Junction5_22" to="E1" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":Junction5_15" to="E2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":Junction5_16" to="E4" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":Junction5_17" to="E0" fromLane="0" toLane="0" via=":Junction5_23_0" dir="l" state="m"/>
+    <connection from=":Junction5_23" to="E0" fromLane="0" toLane="0" dir="l" state="M"/>
+
+</net>
