@@ -983,6 +983,18 @@ MSLaneChanger::checkChange(
             }
         }
     }
+    if (blocked == 0 && (state & LCA_WANTS_LANECHANGE) != 0 && MSNet::getInstance()->hasPersons()
+            // the links of an opposite direction lane are not ahead of the vehicle
+            && &targetLane->getEdge() == &myCandi->lane->getEdge()) {
+        // do not change if it is too late to stop for a pedestrian ahead on the target lane
+        const double seen = myCandi->lane->getLength() - vehicle->getPositionOnLane();
+        const double brakeGap = vehicle->getCarFollowModel().brakeGap(vehicle->getSpeed());
+        const double dist = brakeGap + vehicle->getVehicleType().getMinGap();
+        if ((seen < dist || myCandi->lane->isInternal() || vehicle->getPositionOnLane() < vehicle->getVehicleType().getLength())
+                && targetLane->hasCriticalPedestrian(dist, seen, brakeGap, *vehicle)) {
+            state |= blockedByLeader;
+        }
+    }
     if (blocked == 0 && (state & LCA_WANTS_LANECHANGE)) {
         // ensure that merging is safe for any upcoming zipper links after changing
         double targetZipperDist = 0;

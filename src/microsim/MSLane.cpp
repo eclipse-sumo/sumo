@@ -3243,7 +3243,7 @@ MSLane::getCriticalLeader(double dist, double seen, double speed, const MSVehicl
         for (MSLink::LinkLeaders::const_iterator it = linkLeaders.begin(); it != linkLeaders.end(); ++it) {
             const MSVehicle* leader = (*it).vehAndGap.first;
             if (leader != nullptr && leader != result.first) {
-                // XXX ignoring pedestrians here!
+                // pedestrians are checked in hasCriticalPedestrian
                 // XXX ignoring the fact that the link leader may alread by following us
                 // XXX ignoring the fact that we may drive up to the crossing point
                 double tmpSpeed = safeSpeed;
@@ -3286,6 +3286,45 @@ MSLane::getCriticalLeader(double dist, double seen, double speed, const MSVehicl
         }
     } while (seen <= dist || nextLane->isInternal());
     return result;
+}
+
+
+bool
+MSLane::hasCriticalPedestrian(double dist, double seen, double brakeGap, const MSVehicle& veh) const {
+    const std::vector<MSLane*>& bestLaneConts = veh.getBestLanesContinuation(this);
+    auto isCritical = [&](const MSLink* const link, const double linkDist) {
+        for (const MSLink::LinkLeader& ll : link->getLeaderInfo(&veh, linkDist, nullptr, false, true)) {
+            if (ll.vehAndGap.first == nullptr && ll.distToCrossing < brakeGap) {
+                return true;
+            }
+        }
+        return false;
+    };
+    // the back of veh may still be on a crossing behind it
+    const MSLane* const pred = getLogicalPredecessorLane();
+    if (pred != nullptr && pred->isInternal() && veh.getPositionOnLane() < veh.getVehicleType().getLength()
+            && isCritical(pred->getLinkTo(this), -veh.getPositionOnLane())) {
+        return true;
+    }
+    int view = 1;
+    const MSLane* nextLane = this;
+    do {
+        std::vector<MSLink*>::const_iterator link = succLinkSec(veh, view, *nextLane, bestLaneConts);
+        // do not call opened() since it may reject the link because of the pedestrian
+        if (nextLane->isLinkEnd(link) || (*link)->haveRed()) {
+            break;
+        }
+        if (isCritical(*link, seen)) {
+            return true;
+        }
+        const bool nextInternal = (*link)->getViaLane() != nullptr;
+        nextLane = (*link)->getViaLaneOrLane();
+        seen += nextLane->getLength();
+        if (!nextInternal) {
+            view++;
+        }
+    } while (seen <= dist || nextLane->isInternal());
+    return false;
 }
 
 
