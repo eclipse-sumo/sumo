@@ -175,8 +175,9 @@ GUISUMOAbstractView::~GUISUMOAbstractView() {
         makeNonCurrent();
     }
 
-    // remove all elements
-    for (auto& additional : myAdditionallyDrawn) {
+    // remove all elements (iterate over a copy because the objects erase themselves)
+    const std::map<GUIGlObject*, int> additionallyDrawn = myAdditionallyDrawn;
+    for (const auto& additional : additionallyDrawn) {
         additional.first->removeActiveAddVisualisation(this, ~0);
     }
 }
@@ -1997,19 +1998,23 @@ GUISUMOAbstractView::openPopupDialog() {
 // ------------ Additional visualisations
 
 bool
-GUISUMOAbstractView::addAdditionalGLVisualisation(GUIGlObject* const which) {
+GUISUMOAbstractView::addAdditionalGLVisualisation(GUIGlObject* const which, bool redraw) {
+    FXMutexLock locker(myAdditionallyDrawnLock);
     if (myAdditionallyDrawn.find(which) == myAdditionallyDrawn.end()) {
         myAdditionallyDrawn[which] = 1;
     } else {
         myAdditionallyDrawn[which] = myAdditionallyDrawn[which] + 1;
     }
-    update();
+    if (redraw) {
+        update();
+    }
     return true;
 }
 
 
 bool
-GUISUMOAbstractView::removeAdditionalGLVisualisation(GUIGlObject* const which) {
+GUISUMOAbstractView::removeAdditionalGLVisualisation(GUIGlObject* const which, bool redraw) {
+    FXMutexLock locker(myAdditionallyDrawnLock);
     if (myAdditionallyDrawn.find(which) == myAdditionallyDrawn.end()) {
         return false;
     }
@@ -2019,13 +2024,16 @@ GUISUMOAbstractView::removeAdditionalGLVisualisation(GUIGlObject* const which) {
     } else {
         myAdditionallyDrawn[which] = myAdditionallyDrawn[which] - 1;
     }
-    update();
+    if (redraw) {
+        update();
+    }
     return true;
 }
 
 
 bool
 GUISUMOAbstractView::isAdditionalGLVisualisationEnabled(GUIGlObject* const which) const {
+    FXMutexLock locker(myAdditionallyDrawnLock);
     if (myAdditionallyDrawn.find(which) == myAdditionallyDrawn.end()) {
         return false;
     } else {

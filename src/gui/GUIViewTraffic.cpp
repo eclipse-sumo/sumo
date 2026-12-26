@@ -376,9 +376,11 @@ GUIViewTraffic::doPaintGL(int mode, const Boundary& bound) {
     if (myAdditionallyDrawn.size() > 0) {
         glTranslated(0, 0, -.01);
         GUINet::getGUIInstance()->lock();
+        myAdditionallyDrawnLock.lock();
         for (auto i : myAdditionallyDrawn) {
             i.first->drawGLAdditional(this, *myVisualizationSettings);
         }
+        myAdditionallyDrawnLock.unlock();
         GUINet::getGUIInstance()->unlock();
         glTranslated(0, 0, .01);
     }
