@@ -21,3 +21,6 @@ keepRight0_speedGainLookahead5
 
 # neighboring lane permits higher speed and ego should change
 laneSpeed_higher
+
+# a speed gain below the perception threshold does not build up motivation
+gain_below_perception_threshold
