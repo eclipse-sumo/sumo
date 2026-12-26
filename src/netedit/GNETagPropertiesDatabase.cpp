@@ -2807,6 +2807,11 @@ GNETagPropertiesDatabase::fillVehicleElements() {
                                    GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The name of the junction the trip ends at"));
 
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_VIAJUNCTIONS,
+                                   GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE | GNEAttributeProperties::Property::UPDATEGEOMETRY | GNEAttributeProperties::Property::LIST,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("List of intermediate junction ids which shall be part of the trip"));
+
         // add common attributes
         fillCommonVehicleAttributes(myTagProperties[currentTag]);
 
@@ -2947,6 +2952,11 @@ GNETagPropertiesDatabase::fillVehicleElements() {
                                    GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE | GNEAttributeProperties::Property::UPDATEGEOMETRY,
                                    GNEAttributeProperties::Edit::EDITMODE,
                                    TL("The name of the junction the flow ends at"));
+
+        new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_VIAJUNCTIONS,
+                                   GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::UNIQUE | GNEAttributeProperties::Property::UPDATEGEOMETRY | GNEAttributeProperties::Property::LIST,
+                                   GNEAttributeProperties::Edit::EDITMODE,
+                                   TL("List of intermediate junction ids which shall be part of the flow"));
 
         // add common attributes
         fillCommonVehicleAttributes(myTagProperties[currentTag]);
