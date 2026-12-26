@@ -135,6 +135,9 @@ public:
     virtual void drawAction_drawPersonsAndContainers(const GUIVisualizationSettings& s) const;
     /** @brief Draws the vehicle's best lanes */
     virtual void drawBestLanes() const {};
+
+    /// @brief draw the secure gaps to the leaders and followers
+    virtual void drawAction_drawSecureGaps(const GUIVisualizationSettings& /*s*/) const {}
     virtual void drawAction_drawVehicleBlueLight() const {}
 
     /// @name inherited from GUIGlObject
@@ -269,6 +272,12 @@ public:
         long onCmdShowLFLinkItems(FXObject*, FXSelector, void*);
         /// @brief Called if all routes of the vehicle shall be hidden
         long onCmdHideLFLinkItems(FXObject*, FXSelector, void*);
+
+        /// @brief Called if the secure gaps shall be shown
+        long onCmdShowSecureGap(FXObject*, FXSelector, void*);
+
+        /// @brief Called if the secure gaps shall be hidden
+        long onCmdHideSecureGap(FXObject*, FXSelector, void*);
         /// @brief Called to show (select) a vehicles foes
         long onCmdShowFoes(FXObject*, FXSelector, void*);
         /// @brief Called to select all riding persons and containers
@@ -307,7 +316,9 @@ public:
         /// @brief show vehicle's routes without loops
         VO_SHOW_ROUTE_NOLOOP = 1 << 6,
         /// @brief track the vehicle (only needed for cleaning up)
-        VO_TRACK = 1 << 7
+        VO_TRACK = 1 << 7,
+        /// @brief show the secure gaps to the surrounding vehicles
+        VO_SHOW_SECURE_GAP = 1 << 8
     };
 
     /// @brief Enabled visualisations, per view

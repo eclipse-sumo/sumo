@@ -530,6 +530,8 @@ enum {
     MID_SHOW_FOES,
     MID_SHOW_LFLINKITEMS,
     MID_HIDE_LFLINKITEMS,
+    MID_SHOW_SECURE_GAP,
+    MID_HIDE_SECURE_GAP,
     /// @brief select transportables of a vehicle
     MID_SELECT_TRANSPORTED,
     /// @brief toggle stop state of a vehicle or person

@@ -61,6 +61,7 @@
 #include <microsim/traffic_lights/MSDriveWay.h>
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIGlobals.h>
+#include <libsumo/Vehicle.h>
 #include "GUIVehicle.h"
 #include "GUIPerson.h"
 #include "GUIContainer.h"
@@ -649,6 +650,77 @@ GUIVehicle::getColorValue(const GUIVisualizationSettings& s, int activeScheme) c
             return hasDeparted() ? getOdometer() : 0;
     }
     return 0;
+}
+
+
+void
+GUIVehicle::drawAction_drawSecureGaps(const GUIVisualizationSettings& s) const {
+    // vehicles which drive on the opposite side are not covered
+    if (!isOnRoad() || getLaneChangeModel().isOpposite()) {
+        return;
+    }
+    const Position pos = getVisualPosition(s.secondaryShape);
+    GLHelper::pushMatrix();
+    glTranslated(pos.x(), pos.y(), (double)getType() + .2); // draw on top of cars (like the link items)
+    // follow the lane direction, the vehicle angle would turn the markers of other lanes during lane changes
+    const double angle = getLane()->getShape(s.secondaryShape).rotationAtOffset(
+                             getPositionOnLane() * getLane()->getLengthGeometryFactor(s.secondaryShape));
+    glRotated(RAD2DEG(angle + M_PI / 2.), 0, 0, 1);
+    glColor3d(0., 1., 1.);
+    // the search distance of MSVehicle::getFollower, applied to the leader as well
+    const double dist = getCarFollowModel().brakeGap(getLane()->getSpeedLimit() * 2, 4.5, 0);
+    MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+    // lane offsets: -1 is right, 1 is left
+    for (int dir = -1; dir <= 1; dir++) {
+        const MSLane* const lane = getLane()->getParallelLane(dir, false);
+        if (lane == nullptr) {
+            continue;
+        }
+        double x = 0;
+        std::vector<const MSVehicle*> leaders;
+        std::vector<const MSVehicle*> followers;
+        if (dir == 0) {
+            leaders.push_back(getLeader(dist, false).first);
+            followers.push_back(getFollower(dist).first);
+        } else {
+            x = (lane->getCenterOnEdge() - getCenterOnEdge()) * (MSGlobals::gLefthand ? -1 : 1);
+            // see the mode bits of TraCI's getNeighbors
+            const int mode = dir < 0 ? 1 : 0;
+            for (const auto& item : libsumo::Vehicle::getNeighbors(getID(), mode + 2)) {
+                leaders.push_back(static_cast<const MSVehicle*>(vc.getVehicle(item.first)));
+            }
+            for (const auto& item : libsumo::Vehicle::getNeighbors(getID(), mode)) {
+                followers.push_back(static_cast<const MSVehicle*>(vc.getVehicle(item.first)));
+            }
+        }
+        for (const MSVehicle* const leader : leaders) {
+            drawSecureGapMarker(this, leader, x, 0, -1);
+        }
+        for (const MSVehicle* const follower : followers) {
+            drawSecureGapMarker(follower, this, x, getVehicleType().getLength(), 1);
+        }
+    }
+    GLHelper::popMatrix();
+}
+
+
+void
+GUIVehicle::drawSecureGapMarker(const MSVehicle* const follower, const MSVehicle* const leader,
+                                const double x, const double start, const int sign) {
+    // oncoming vehicles have no secure gap
+    if (follower == nullptr || leader == nullptr
+            || follower->getLaneChangeModel().isOpposite() || leader->getLaneChangeModel().isOpposite()) {
+        return;
+    }
+    const double secureGap = follower->getCarFollowModel().getSecureGap(follower, leader,
+                             follower->getSpeed(), leader->getSpeed(), leader->getCarFollowModel().getMaxDecel());
+    const double end = start + sign * MAX2(0.0, secureGap);
+    glBegin(GL_LINES);
+    glVertex2d(x, start);
+    glVertex2d(x, end);
+    glVertex2d(x - .5, end);
+    glVertex2d(x + .5, end);
+    glEnd();
 }
 
 
