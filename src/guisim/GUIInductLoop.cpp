@@ -179,7 +179,7 @@ GUIInductLoop::MyWrapper::getParameterWindow(GUIMainWindow& app,
 
 void
 GUIInductLoop::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
-    if (!myDetector.isVisible()) {
+    if (!isShown() || !myDetector.isVisible()) {
         return;
     }
     GLHelper::pushName(getGlID());

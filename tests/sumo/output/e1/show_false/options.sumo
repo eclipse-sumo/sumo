@@ -1,0 +1,1 @@
+-n net.net.xml -a input_additional.add.xml -r input_routes.rou.xml --xml-validation always --stop-output stopinfos.xml --overhead-wire.solver false --no-step-log

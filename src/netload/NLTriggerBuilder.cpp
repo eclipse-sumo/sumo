@@ -229,6 +229,7 @@ NLTriggerBuilder::parseAndBuildOverheadWireSegment(MSNet& net, const SUMOSAXAttr
 void
 NLTriggerBuilder::parseAndBuildOverheadWireSection(MSNet& net, const SUMOSAXAttributes& attrs) {
     bool ok = true;
+    const bool show = attrs.getOpt<bool>(SUMO_ATTR_SHOW_DETECTOR, nullptr, ok, true);
     std::string substationId = attrs.get<std::string>(SUMO_ATTR_SUBSTATIONID, 0, ok);
     if (!ok) {
         throw ProcessError();
@@ -317,7 +318,7 @@ NLTriggerBuilder::parseAndBuildOverheadWireSection(MSNet& net, const SUMOSAXAttr
                 if (connection != nullptr) {
                     //is connection forbidden?
                     if (!(substation->isForbidden(connection) || substation->isForbidden(lane->getInternalFollowingLane(connection)) || substation->isForbidden(connection->getInternalFollowingLane(*it)))) {
-                        buildInnerOverheadWireSegments(net, connection, lane->getInternalFollowingLane(connection), connection->getInternalFollowingLane(*it));
+                        buildInnerOverheadWireSegments(net, connection, lane->getInternalFollowingLane(connection), connection->getInternalFollowingLane(*it), show);
                     }
                 }
             }
@@ -342,7 +343,7 @@ NLTriggerBuilder::parseAndBuildOverheadWireSection(MSNet& net, const SUMOSAXAttr
                 if (connection != nullptr) {
                     //is connection forbidden?
                     if (!(substation->isForbidden(connection) || substation->isForbidden((*it)->getInternalFollowingLane(connection)) || substation->isForbidden(connection->getInternalFollowingLane(lane)))) {
-                        buildInnerOverheadWireSegments(net, connection, (*it)->getInternalFollowingLane(connection), connection->getInternalFollowingLane(lane));
+                        buildInnerOverheadWireSegments(net, connection, (*it)->getInternalFollowingLane(connection), connection->getInternalFollowingLane(lane), show);
                     }
                 }
             }
@@ -914,7 +915,14 @@ NLTriggerBuilder::buildOverheadWireSegment(MSNet& net, const std::string& id, MS
 }
 
 void
-NLTriggerBuilder::buildInnerOverheadWireSegments(MSNet& net, const MSLane* connection, const MSLane* frontConnection, const MSLane* behindConnection) {
+NLTriggerBuilder::buildInnerOverheadWireSegments(MSNet& net, const MSLane* connection, const MSLane* frontConnection, const MSLane* behindConnection, bool show) {
+    if (!show) {
+        for (const MSLane* const lane : {connection, frontConnection, behindConnection}) {
+            if (lane != nullptr) {
+                hideAdditional(SUMO_TAG_OVERHEAD_WIRE_SEGMENT, "ovrhd_inner_" + lane->getID());
+            }
+        }
+    }
     if (frontConnection == NULL && behindConnection == NULL) {
         buildOverheadWireSegment(net, "ovrhd_inner_" + connection->getID(), const_cast<MSLane*>(connection), 0, connection->getLength(), false);
     } else if (frontConnection != NULL && behindConnection == NULL) {

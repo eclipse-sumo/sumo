@@ -104,6 +104,9 @@ GUIE3Collector::MyWrapper::getParameterWindow(GUIMainWindow& app,
 
 void
 GUIE3Collector::MyWrapper::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
     glTranslated(0, 0, (double)GLO_JUNCTION + 0.4); // do not draw on top of linkRules

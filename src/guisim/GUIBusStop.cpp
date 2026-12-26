@@ -60,6 +60,10 @@ GUIBusStop::GUIBusStop(const std::string& id, SumoXMLTag element, const std::vec
     MSStoppingPlace(id, element, lines, lane, frompos, topos, name, personCapacity, parkingLength, color, angle),
     GUIGlObject_AbstractAdd(GLO_BUS_STOP, id, GUIIconSubSys::getIcon(GUIIcon::BUSSTOP)),
     myEmptyColor(RGBColor::INVISIBLE) {
+    if (element == SUMO_TAG_CONTAINER_STOP) {
+        // the ids of containerStops are independent of the busStop ids
+        myIsShown = myHiddenObjects.count(std::make_pair(GLO_CONTAINER_STOP, id)) == 0;
+    }
 }
 
 
@@ -189,6 +193,9 @@ GUIBusStop::getParameterWindow(GUIMainWindow& app,
 
 void
 GUIBusStop::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     // get colors
     RGBColor color, colorSign;
     if (myElement == SUMO_TAG_CONTAINER_STOP) {

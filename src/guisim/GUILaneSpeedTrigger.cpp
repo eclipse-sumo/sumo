@@ -313,6 +313,9 @@ GUILaneSpeedTrigger::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView&
 
 void
 GUILaneSpeedTrigger::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
     glTranslated(0, 0, getType());

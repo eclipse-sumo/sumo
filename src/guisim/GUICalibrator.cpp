@@ -320,6 +320,9 @@ GUICalibrator::getParameterWindow(GUIMainWindow& app, GUISUMOAbstractView&) {
 
 void
 GUICalibrator::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        return;
+    }
     const double exaggeration = getExaggeration(s);
     GLHelper::pushName(getGlID());
     std::string flow = "-";

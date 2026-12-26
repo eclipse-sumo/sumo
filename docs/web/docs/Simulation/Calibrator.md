@@ -53,6 +53,7 @@ element:
 | jamThreshold    | float | A threshold value to detect and clear unexpected jamming if the mean edge speed drops below FLOAT * speedLimit. Range [0, 1]. Default: 0.5 (0.8 in meso)|
 | output         | file (string) | The output file for writing calibrator information or *NULL*                                                    |
 | vTypes         | string        | space separated list of vehicle type ids to consider (for counting/removal/type-modification), "" means all; default "".          |
+| show           | bool          | Whether [sumo-gui](../sumo-gui.md) draws the calibrator (default *true*); the simulation is not affected |
 
 The `flow` elements which are defined as children of the calibrator definition
 follow the general [format of flow

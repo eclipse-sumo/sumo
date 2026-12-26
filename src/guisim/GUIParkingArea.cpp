@@ -126,6 +126,10 @@ GUIParkingArea::getParameterWindow(GUIMainWindow& app,
 
 void
 GUIParkingArea::drawGL(const GUIVisualizationSettings& s) const {
+    if (!isShown()) {
+        drawParkingVehicles(s);
+        return;
+    }
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
     RGBColor grey(177, 184, 186, 171);
@@ -193,6 +197,11 @@ GUIParkingArea::drawGL(const GUIVisualizationSettings& s) const {
     }
     GLHelper::popName();
     drawName(getCenteringBoundary().getCenter(), s.scale, s.addName, s.angle);
+    drawParkingVehicles(s);
+}
+
+void
+GUIParkingArea::drawParkingVehicles(const GUIVisualizationSettings& s) const {
     if (myCapacity != myRoadSideCapacity) {
         // draw parking vehicles (their lane might not be within drawing range. if it is, they are drawn twice)
         myLane.getVehiclesSecure();
@@ -206,6 +215,7 @@ GUIParkingArea::drawGL(const GUIVisualizationSettings& s) const {
         myLane.releaseVehicles();
     }
 }
+
 
 void
 GUIParkingArea::addLotEntry(double x, double y, double z,
