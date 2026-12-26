@@ -1589,6 +1589,9 @@ public:
         /// @brief return the speed that is implicit in the new remote position
         double implicitSpeedRemote(const MSVehicle* veh, double oldSpeed);
 
+        /// @brief whether the speed of the last moveToXY call shall be kept in the current step (for vehicles with actionStepLength)
+        bool keepsRemoteSpeed(const MSVehicle* veh) const;
+
         /// @brief return the change in longitudinal position that is implicit in the new remote position
         double implicitDeltaPosRemote(const MSVehicle* veh);
 
@@ -1669,6 +1672,12 @@ public:
         int myRemoteEdgeOffset;
         ConstMSEdgeVector myRemoteRoute;
         SUMOTime myLastRemoteAccess;
+
+        /// @brief the values of the moveToXY call before the last one
+        Position myPreviousRemoteXYPos;
+        MSLane* myPreviousRemoteLane;
+        double myPreviousRemotePos;
+        SUMOTime myPreviousRemoteAccess;
 
         /// @name Flags for managing conflicts between the laneChangeModel and TraCI laneTimeLine
         //@{
