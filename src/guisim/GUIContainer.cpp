@@ -220,6 +220,11 @@ GUIContainer::drawGL(const GUIVisualizationSettings& s) const {
         p1 = myPositionInVehicle.pos;
         angle = myPositionInVehicle.angle;
     }
+    if (s.trackedID == getGlID()) {
+        // the tracked container is drawn where the view was centered
+        p1 = s.trackedPosition;
+        angle = s.trackedAngle;
+    }
     glTranslated(p1.x(), p1.y(), getType());
     glRotated(RAD2DEG(angle), 0, 0, 1);
     // set container color

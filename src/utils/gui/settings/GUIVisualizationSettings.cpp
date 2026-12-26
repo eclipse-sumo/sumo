@@ -673,6 +673,8 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     drawForViewObjectsHandler(false),
     drawForRectangleSelection(false),
     forceDrawForRectangleSelection(false),
+    trackedID(0),
+    trackedAngle(0),
     disableDottedContours(false),
     geometryIndices(false, 50, RGBColor(255, 0, 128, 255)),
     secondaryShape(false),

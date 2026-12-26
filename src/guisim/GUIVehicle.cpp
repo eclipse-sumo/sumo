@@ -337,6 +337,9 @@ GUIVehicle::drawAction_drawCarriageClass(const GUIVisualizationSettings& s, doub
         return;
     }
     MSTrainHelper trainHelper(this, scaledLength, isReversed() && s.drawReversed, s.secondaryShape, exaggeration, s.vehicleQuality);
+    // the carriages follow the current vehicle state. Move those of the tracked vehicle to where the view was centered
+    const bool tracked = s.trackedID == getGlID();
+    const Position shift = tracked ? s.trackedPosition - getVisualPosition(s.secondaryShape) : Position(0, 0);
     const int numCarriages = trainHelper.getNumCarriages();
     const int firstPassengerCarriage = trainHelper.getFirstPassengerCarriage();
     const int noPersonsBackCarriages = (getVehicleType().getGuiShape() == SUMOVehicleShape::TRUCK_SEMITRAILER || getVehicleType().getGuiShape() == SUMOVehicleShape::TRUCK_1TRAILER) && numCarriages > 1 ? 1 : 0;
@@ -360,8 +363,8 @@ GUIVehicle::drawAction_drawCarriageClass(const GUIVisualizationSettings& s, doub
     double curCLength = trainHelper.getFirstCarriageLength();
     const std::vector<MSTrainHelper::Carriage*>& carriages = trainHelper.getCarriages();
     for (int i = 0; i < numCarriages; ++i) {
-        front = carriages[i]->front;
-        back = carriages[i]->back;
+        front = carriages[i]->front + shift;
+        back = carriages[i]->back + shift;
         if (front == back) {
             // No place for drawing available.
             continue;
@@ -474,9 +477,9 @@ GUIVehicle::drawAction_drawCarriageClass(const GUIVisualizationSettings& s, doub
     }
     // restore matrix
     GLHelper::pushMatrix();
-    front = getPosition();
+    front = tracked ? s.trackedPosition : getPosition();
     glTranslated(front.x(), front.y(), getType());
-    const double degAngle = RAD2DEG(getAngle() + M_PI / 2.);
+    const double degAngle = RAD2DEG((tracked ? s.trackedAngle : getAngle()) + M_PI / 2.);
     glRotated(degAngle, 0, 0, 1);
     glScaled(exaggeration, trainHelper.getUpscaleLength(), 1);
     if (mySeatPositions.size() == 0) {

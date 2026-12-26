@@ -151,6 +151,9 @@ public:
 protected:
     int doPaintGL(int mode, const Boundary& bound) override;
 
+    /// @brief center on the tracked object and store its pose for the current frame in the given settings
+    void centerTracked(GUIVisualizationSettings& s) override;
+
     GUILane* getLaneUnderCursor() override;
 
 private:

@@ -345,6 +345,15 @@ GUIMEVehicle::getVisualPosition(bool s2, const double offset) const {
 }
 
 
+void
+GUIMEVehicle::getDrawingPose(bool s2, Position& pos, double& angle) const {
+    const MSLane* const lane = getEdge()->getLanes()[MAX2(0, getQueIndex())];
+    const double lanePos = getMesoPosition();
+    pos = lane->geometryPositionAtOffset(lanePos, (double)getMesoPositionOverlap() * 0.5);
+    angle = lane->getShape(s2).rotationAtOffset(lane->interpolateLanePosToGeometryPos(lanePos));
+}
+
+
 std::string
 GUIMEVehicle::getDriveWays() const {
     std::vector<std::string> result;

@@ -76,6 +76,11 @@ public:
 
     Position getVisualPosition(bool s2, const double offset = 0) const override;
 
+    /** @brief Returns the position and angle for drawing the vehicle within its queue
+     * @note the segment positions must be up to date (MESegment::updateMesoPositions)
+     */
+    void getDrawingPose(bool s2, Position& pos, double& angle) const;
+
     /// @brief return exaggeration associated with this GLObject
     double getExaggeration(const GUIVisualizationSettings& s) const override;
 

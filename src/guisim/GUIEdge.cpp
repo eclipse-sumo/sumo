@@ -415,11 +415,10 @@ GUIEdge::drawMesoVehicles(const GUIVisualizationSettings& s) const {
             for (int q = 0; q < segment->numQueues(); ++q) {
                 for (const MEVehicle* mesoVeh : segment->getQueue(q)) {
                     const GUIMEVehicle* const veh = static_cast<const GUIMEVehicle*>(mesoVeh);
-                    const GUILane* const lane = static_cast<GUILane*>((*myLanes)[veh->getQueIndex()]);
                     assert(this == &veh->getSegment()->getEdge());
-                    const double pos = veh->getMesoPosition();
-                    const Position p = lane->geometryPositionAtOffset(pos, (double)veh->getMesoPositionOverlap() * 0.5);
-                    const double angle = lane->getShape(s.secondaryShape).rotationAtOffset(lane->interpolateLanePosToGeometryPos(pos));
+                    Position p;
+                    double angle;
+                    veh->getDrawingPose(s.secondaryShape, p, angle);
                     veh->drawOnPos(s, p, angle);
                 }
             }

@@ -27,6 +27,7 @@
 #include <map>
 #include <utils/common/RGBColor.h>
 #include <utils/common/ToString.h>
+#include <utils/geom/Position.h>
 
 #include "GUIPropertySchemeStorage.h"
 
@@ -1085,6 +1086,13 @@ public:
 
     /// @brief flag to force draw for rectangle selection (see drawForRectangleSelection)
     bool forceDrawForRectangleSelection;
+
+    /// @brief the GL id of the tracked object with a fixed pose (temporary, only set while a view paints)
+    unsigned int trackedID;
+
+    /// @brief the position and angle for drawing the object with id trackedID
+    Position trackedPosition;
+    double trackedAngle;
 
     /// @brief flag for disable dotted contours in netedit
     bool disableDottedContours;
