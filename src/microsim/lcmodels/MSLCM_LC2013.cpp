@@ -1895,6 +1895,19 @@ MSLCM_LC2013::_wantsChange(
                         msgPass.informNeighFollower(new Info(helpSpeed, myLca | LCA_AMBLOCKINGFOLLOWER), &myVehicle);
                     }
                 }
+                if (changeLeftToAvoidOvertakeRight && (blocked & LCA_BLOCKED_BY_LEFT_LEADER) != 0 && (blocked & LCA_BLOCKED_BY_LEFT_FOLLOWER) == 0
+                        // never fall back behind a vehicle on the opposite direction lane
+                        && !isOpposite() && &neighLane.getEdge() == &myVehicle.getLane()->getEdge()
+                        && !hasBidiNeighLeader && !hasJunctionLeader
+                        // passing a congested leader on the right is permitted
+                        && !neighLead.first->congested()
+                        // informLeader would brake for the end of the route
+                        && currentDist - posOnLane > getCarFollowModel().brakeGap(myVehicle.getSpeed())) {
+                    // only the leader which must not be passed on the right prevents the change. Fall back until
+                    // the secure gap exists (merely following that leader approaches this gap asymptotically)
+                    myLeftSpace = currentDist - posOnLane;
+                    informLeader(msgPass, blocked, myLca, neighLead, std::numeric_limits<double>::max());
+                }
                 return ret | req;
             }
         }
