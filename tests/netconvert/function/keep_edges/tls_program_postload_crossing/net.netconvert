@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T08:07:09.753208+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T08:07:25.459117+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -99,15 +99,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <tlLogic id="C" type="actuated" programID="0" offset="0">
-        <phase duration="20" state="rGrrrr"/>
-        <phase duration="8"  state="rrrrrr"/>
-        <phase duration="20" state="Grrrrr"/>
+        <phase duration="20" state="rGrrrr" minDur="5" maxDur="50" name="SN" next="1 3"/>
+        <phase duration="4"  state="rrrrrr" name="clear"/>
+        <phase duration="4"  state="rrrrrr" name="clear"/>
+        <phase duration="20" state="GrrrGr" minDur="5" maxDur="50" name="NE" next="0"/>
     </tlLogic>
     <tlLogic id="C" type="actuated" programID="1" offset="10">
-        <phase duration="30" state="rrGggG"/>
-        <phase duration="4"  state="rryyyy"/>
-        <phase duration="30" state="GGrrrr"/>
-        <phase duration="4"  state="yyrrrr"/>
+        <phase duration="30" state="rrGgrg" minDur="5" maxDur="50" name="EW"/>
+        <phase duration="4"  state="rryyry" name="yellow"/>
+        <phase duration="30" state="GGrrGr" minDur="5" maxDur="50" name="NS"/>
+        <phase duration="4"  state="yyrrrr" name="yellow"/>
     </tlLogic>
 
     <junction id="C" type="traffic_light" x="0.00" y="0.00" incLanes="NC_0 NC_1 SC_0 SC_1 WC_0 WC_1 :C_w1_0" intLanes=":C_0_0 :C_1_0 :C_2_0 :C_3_0 :C_c0_0" shape="-5.20,2.00 5.20,2.00 5.42,0.89 5.70,0.50 6.09,0.22 6.59,0.06 7.20,0.00 7.20,-5.20 6.09,-5.42 5.70,-5.70 5.42,-6.09 5.26,-6.59 5.20,-7.20 0.00,-7.20 -0.80,-6.09 -1.80,-5.70 -3.20,-5.42 -5.00,-5.26 -7.20,-5.20 -7.20,0.00 -6.09,0.22 -5.70,0.50 -5.42,0.89 -5.26,1.39">
@@ -124,7 +125,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <connection from="NC" to="CE" fromLane="1" toLane="1" via=":C_0_0" tl="C" linkIndex="0" dir="l" state="o"/>
     <connection from="SC" to="CN" fromLane="1" toLane="1" via=":C_1_0" tl="C" linkIndex="1" dir="s" state="o"/>
-    <connection from="WC" to="CE" fromLane="1" toLane="1" via=":C_2_0" tl="C" linkIndex="2" linkIndex2="6" dir="s" state="o"/>
+    <connection from="WC" to="CE" fromLane="1" toLane="1" via=":C_2_0" tl="C" linkIndex="2" linkIndex2="5" dir="s" state="o"/>
     <connection from="WC" to="CN" fromLane="1" toLane="1" via=":C_3_0" tl="C" linkIndex="3" dir="l" state="o"/>
 
     <connection from=":C_0" to="CE" fromLane="0" toLane="1" dir="l" state="M"/>

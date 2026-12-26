@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T08:07:09.790305+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T08:07:25.461178+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -136,14 +136,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </edge>
 
     <tlLogic id="C" type="NEMA" programID="0" offset="0">
-        <phase duration="90" state="rrrrrrrrrrrr"/>
-        <phase duration="90" state="rrrrGGggrrrr"/>
-        <phase duration="90" state="rrrrrrGGrrrr"/>
-        <phase duration="90" state="rrrrrrrrrrrr"/>
-        <phase duration="90" state="rrrrrrrrrrGG"/>
-        <phase duration="90" state="GGggrrrrrrrr"/>
-        <phase duration="90" state="rrGGrrrrrrrr"/>
-        <phase duration="90" state="rrrrrrrrGGgg"/>
+        <phase duration="90" state="rrrrrrrrrrrr" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="1"/>
+        <phase duration="90" state="rrrrGGggrrrr" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="2"/>
+        <phase duration="90" state="rrrrrrGGrrrr" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="5"/>
+        <phase duration="90" state="rrrrrrrrrrrr" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="6"/>
+        <phase duration="90" state="rrrrrrrrrrGG" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="3"/>
+        <phase duration="90" state="GGggrrrrrrrr" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="4"/>
+        <phase duration="90" state="rrGGrrrrrrrr" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="7"/>
+        <phase duration="90" state="rrrrrrrrGGgg" minDur="5" maxDur="50" vehext="2" yellow="3" red="2" name="8"/>
         <param key="barrier2Phases" value="2,6"/>
         <param key="barrierPhases" value="4,8"/>
         <param key="ring1" value="1,2,3,4"/>
