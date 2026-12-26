@@ -393,6 +393,9 @@ Choose **Show Stops** from the vehicle context menu to inspect its recorded and 
 ## Starting and Stopping Vehicles
 From the vehicle context menu, the current vehicle can be made to stop (at the earliest possible location with maximum deceleration). If the vehicle is currently stopped it can also be made to abort the current stop.
 
+## Showing Secure Gaps
+Choose **Show Secure Gap** from the vehicle context menu to draw markers for the secure gap (see TraCI [getSecureGap](TraCI/Vehicle_Value_Retrieval.md#securegap_0x1e)) to the leaders and followers on the current and the neighboring lanes of the edge. A marker ahead of the vehicle front shows the secure gap that the vehicle needs to its leader. A marker behind the vehicle back shows the secure gap that the follower needs. The distances do not include the *minGap* of the follower. Opposite-direction lanes are not covered. Secure gaps are not available in [MESO](Simulation/Meso.md).
+
 ## Removing Vehicles
 From the vehicle context menu, the current vehicle can be removed from the simulation.
 
