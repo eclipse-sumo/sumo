@@ -20,3 +20,6 @@ findRoute
 
 # routing modes which the intermodal router does not support are rejected
 findIntermodalRoute_routingMode
+
+# demand scaling of personFlow and containerFlow at departure time (#12253)
+scale_personFlow

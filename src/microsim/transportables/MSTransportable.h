@@ -45,6 +45,7 @@ class MSStoppingPlace;
 class OutputDevice;
 class SUMOVehicleParameter;
 class SUMOVehicle;
+class MSTransportableControl;
 class MSTransportableDevice;
 
 
@@ -453,6 +454,9 @@ private:
     static NumericalID myCurrentNumericalIndex;
 
 private:
+    /// @brief the control which handles this transportable
+    MSTransportableControl& getControl() const;
+
     /// @brief Invalidated copy constructor.
     MSTransportable(const MSTransportable&);
 
