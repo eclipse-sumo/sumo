@@ -762,6 +762,8 @@ GUISUMOAbstractView::displayLegends() {
             key = myVisualizationSettings->edgeParam;
         } else if (scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_LANE_PARAM_NUMERICAL) {
             key = myVisualizationSettings->laneParam;
+        } else if (scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_LANE_SPEED_VCLASS) {
+            key = myVisualizationSettings->speedVClass;
         }
         displayColorLegend(scheme, false, key);
     }
@@ -911,6 +913,8 @@ GUISUMOAbstractView::displayColorLegend(const GUIColorScheme& scheme, bool leftS
         name = "param (" + key + ")";
     } else if (name == GUIVisualizationSettings::SCHEME_NAME_DATA_ATTRIBUTE_NUMERICAL) {
         name = "attribute (" + key + ")";
+    } else if (name == GUIVisualizationSettings::SCHEME_NAME_LANE_SPEED_VCLASS) {
+        name = "allowed speed (" + key + ")";
     } else if (StringUtils::startsWith(name, "by ")) {
         name = name.substr(3);
     }
@@ -2107,6 +2111,7 @@ GUISUMOAbstractView::buildMinMaxRainbow(const GUIVisualizationSettings& s, GUICo
         if (scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_NUMERICAL
                 || scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_EDGE_PARAM_NUMERICAL
                 || scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_LANE_PARAM_NUMERICAL
+                || scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_LANE_SPEED_VCLASS
                 || scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_DATA_ATTRIBUTE_NUMERICAL
                 || scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL
                 || hasMissingData) {

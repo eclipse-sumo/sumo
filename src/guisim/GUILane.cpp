@@ -1534,6 +1534,16 @@ GUILane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
             // by live edge data value
             return GUINet::getGUIInstance()->getMeanData(this, s.edgeDataID, s.edgeData);
         }
+        case 40: {
+            // by allowed speed for a particular vehicle class
+            if (SumoVehicleClassStrings.hasString(s.speedVClass)) {
+                const SUMOVehicleClass svc = SumoVehicleClassStrings.get(s.speedVClass);
+                if (allowsVehicleClass(svc)) {
+                    return getSpeedLimit(svc);
+                }
+            }
+            return GUIVisualizationSettings::MISSING_DATA;
+        }
     }
     return 0;
 }
