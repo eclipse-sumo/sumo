@@ -1,19 +1,14 @@
+Error: Answered with error to command 0xc4: Position -1.00 relative to lane 'WC_1' is not reachable along the route of vehicle 'v9'.
 Warning: Vehicle 'v11' performs emergency stop at the end of lane 'WC_0' because there is no connection to the next edge (decel=0.00, offset=8.05), time=25.00.
-Warning: Vehicle 'v13' performs emergency stop at the end of lane ':E_0_0' for unknown reasons (decel=0.00, offset=254.82), time=29.00.
+Error: Answered with error to command 0xc4: Position -5.00 relative to lane 'CN_0' is not reachable along the route of vehicle 'v12'.
 Warning: Given action step length 5 for vehicle type 'DEFAULT_VEHTYPE@v16' is larger than its parameter tau (=1)! This may lead to collisions. (This warning is only issued once per vehicle type).
 Warning: Action step length '5.00' is used for vehicle type 'DEFAULT_VEHTYPE@v16' but step-method.ballistic was not set. Setting it now to avoid collisions.
-Warning: Vehicle 'v16' performs emergency stop at the end of lane 'WC_1' because of a red traffic light (decel=-2.20, offset=33.30), time=36.00.
 Warning: Given action step length 5 for vehicle type 'DEFAULT_VEHTYPE@v17' is larger than its parameter tau (=1)! This may lead to collisions. (This warning is only issued once per vehicle type).
 Warning: Given action step length 5 for vehicle type 'DEFAULT_VEHTYPE@v18' is larger than its parameter tau (=1)! This may lead to collisions. (This warning is only issued once per vehicle type).
-Warning: Vehicle 'v18' performs emergency stop at the end of lane 'CE_1' because of a red traffic light (decel=-2.20, offset=33.30), time=42.00.
-Warning: Vehicle 'v19' performs emergency stop at the end of lane 'WC_1' because there is no connection to the next edge (decel=0.00, offset=30.00), time=44.00.
 Warning: Vehicle 'v19' aborts stop.
-Warning: Vehicle 'v20' performs emergency stop at the end of lane 'WC_1' because there is no connection to the next edge (decel=0.00, offset=30.00), time=46.00.
-Warning: Vehicle 'v20' skips stop on lane 'WC_0' time=47.00.
-Warning: Vehicle 'v21' performs emergency stop at the end of lane 'CE_1' because there is no connection to the next edge (decel=0.00, offset=21.95), time=48.00.
-Warning: Vehicle 'v21' skips stop on lane 'CE_0' time=49.00.
+Warning: Vehicle 'v20' skips stop on lane 'WC_0' time=46.00.
+Warning: Vehicle 'v21' skips stop on lane 'CE_0' time=48.00.
 Warning: Vehicle 'v22' skips stop on lane 'CE_0' time=50.00.
-Warning: Vehicle 'v22' performs emergency stop at the end of lane 'CE_1' because there is no connection to the next edge (decel=0.00, offset=30.00), time=50.00.
 Warning: Vehicle 'v23' aborts stop.
 Warning: Vehicle 'v24' skips stop on lane 'WC_0' time=56.00.
-Warning: Vehicle 'v25' skips stop on lane 'WC_0' time=58.00.
+Warning: Vehicle 'v25' skips stop on lane 'WC_0' time=59.00.
