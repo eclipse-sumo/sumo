@@ -1,0 +1,12 @@
+<routes>
+    <vType id="t" sigma="0"/>
+    <route id="minor" edges="sc cn nm"/>
+    <!-- A enters the junction on 'g' and must change to the right for edge nm -->
+    <vehicle id="A" type="t" route="minor" depart="0" departLane="1" departPos="80"/>
+    <!-- B approaches with 'G' and turns into the target lane of A -->
+    <vehicle id="B" type="t" depart="0" departPos="40" departSpeed="max">
+        <route edges="ec cn nm"/>
+    </vehicle>
+    <!-- C does the same as A but enters the junction on 'G' -->
+    <vehicle id="C" type="t" route="minor" depart="40" departLane="1" departPos="80"/>
+</routes>
