@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vehicle id="first" depart="0">
+        <route edges="a"/>
+        <stop lane="a_0" endPos="100" triggered="person" parking="opportunistic"/>
+    </vehicle>
+    <person id="p0" depart="0" departPos="100">
+        <ride from="a" to="a" arrivalPos="300" lines="first"/>
+    </person>
+</routes>

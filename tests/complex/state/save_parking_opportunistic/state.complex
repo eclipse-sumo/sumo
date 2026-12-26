@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:29:02.224367+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <save-state.times value="5"/>
+        <save-state.files value="state.xml"/>
+        <save-state.transportables value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="micro" version="v1_29_0+0853-8cea183e440" time="5.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="!v" state="0" edges="middle"/>
+    <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
+    <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
+    <vType id="DEFAULT_VEHTYPE"/>
+    <vehicle id="v" depart="0.00" route="!v" distance="0.00 0" speedFactor="1.0000" state="0 0 0 5.10 0 2.67 4000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="23.58 18.58 7.33" speed="7.33 5.75" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <stop lane="middle_0" endPos="100.00" triggered="person" parking="opportunistic"/>
+    </vehicle>
+    <transportables type="person" state="1 1 0 0 0 0 0 1 0">
+        <person id="p" type="DEFAULT_PEDTYPE" depart="0.00" departPos="100.00" speedFactor="1.0000" state="8 1 0 -1 -1 0">
+            <ride from="middle" to="middle" arrivalPos="190.00" lines="v"/>
+        </person>
+    </transportables>
+    <lane id="middle_0">
+        <vehicles value="v"/>
+    </lane>
+</snapshot>

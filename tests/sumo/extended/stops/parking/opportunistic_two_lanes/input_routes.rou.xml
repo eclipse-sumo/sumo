@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="slow" maxSpeed="5" sigma="0"/>
+    <vType id="normal" sigma="0"/>
+    <route id="route0" edges="a"/>
+    <!-- must return to the stop lane after overtaking the slow vehicles -->
+    <flow id="slow" type="slow" route="route0" begin="0" period="6" number="10" departSpeed="max"/>
+    <vehicle id="overtaking" type="normal" depart="60" route="route0">
+        <stop lane="a_0" endPos="900" duration="10" parking="opportunistic"/>
+    </vehicle>
+    <!-- the parkingArea extends beyond the next stop -->
+    <vehicle id="twoStops" type="normal" depart="200" route="route0">
+        <stop lane="a_0" endPos="100" duration="10" parking="opportunistic"/>
+        <stop lane="a_0" endPos="550" duration="10"/>
+    </vehicle>
+</routes>

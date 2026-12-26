@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:29:02.284618+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+        <load-state value="state.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.write-unfinished value="true"/>
+        <save-state.transportables value="true"/>
+    </output>
+
+    <time>
+        <begin value="5"/>
+        <end value="100"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p" depart="0.00" departPos="100.00" arrival="25.00">
+        <ride from="middle" to="middle" arrivalPos="200.00" lines="v"/>
+    </person>
+
+    <vehicle id="v" depart="0.00" arrival="25.00">
+        <route edges="middle"/>
+        <stop lane="middle_0" endPos="100.00" triggered="person" parking="opportunistic"/>
+    </vehicle>
+
+</routes>
