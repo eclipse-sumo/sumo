@@ -120,6 +120,8 @@ Lane transformed to a sidewalk
 
 A restricted lane can be transformed in a normal lane with the option *revert transformation*, or can be removed with the option *Remove restricted lane*
 
+A lane which no longer permits anything but pedestrians (a sidewalk or a green verge) loses its outgoing connections. This applies to these menu options and to changing *allow* or *disallow* in inspect mode. If the connections were loaded or already computed, the other lanes of the edge keep their connections and do not take over the target lanes. To distribute the target lanes over the remaining lanes, use *Reset connections* of the [junction](#junction) and recompute the junctions (<kbd>F5</kbd>).
+
 ## Junction
 - *Split Junction*: Undo a prior join (i.e. one that was computed with option **--junctions.join**)
 - *Set custom shape*: Allows drawing a custom junction shape via a [Modifiable Poly](#modifiable_poly) (see below). The junction shape determines where the incoming edges end and the outgoing edges start. If the automatic generation of shapes does not give a satisfying result it often helps to draw a custom shape instead. The shape is a polygon defined by a sequence of (x,y,z) geometry points.

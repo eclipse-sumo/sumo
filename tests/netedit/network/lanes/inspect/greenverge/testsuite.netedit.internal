@@ -1,0 +1,4 @@
+disallow_all
+disallow_all_twice
+loaded_allow_pedestrian
+loaded_disallow_all_undo
