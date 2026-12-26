@@ -49,12 +49,18 @@ public:
         /// @brief check if merge geometry points
         bool getMergeGeometryPoints() const;
 
+        /// @brief check if elements are moved relative to the grid
+        bool getRelativeToGrid() const;
+
     private:
         /// @brief checkbox for enable/disable change lanes
         FXCheckButton* myAllowChangeLanes;
 
         /// @brief checkbox for enable/disable merge geometry points
         FXCheckButton* myMergeGeometryPoints;
+
+        /// @brief checkbox for enable/disable moving relative to the grid
+        FXCheckButton* myRelativeToGrid;
     };
 
     // ===========================================================================

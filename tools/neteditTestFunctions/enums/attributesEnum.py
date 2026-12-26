@@ -95,7 +95,7 @@ class attrs:
         overlapped = 5
 
     class move:
-        moveWholePolygon = 5
+        moveWholePolygon = 6
 
     class shape:
         size = 200
