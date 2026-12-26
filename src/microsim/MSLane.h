@@ -1299,10 +1299,8 @@ public:
         return myParkingVehicles;
     }
 
-    /// @brief whether this lane is selected in the GUI
-    virtual bool isSelected() const {
-        return false;
-    }
+    /// @brief whether this lane is selected
+    virtual bool isSelected() const;
 
     /// @brief retrieve bidirectional lane or nullptr
     MSLane* getBidiLane() const;

@@ -30,6 +30,7 @@
 #include <typeinfo>
 #include <vector>
 #include <map>
+#include <set>
 #include <mutex>
 #include <atomic>
 #include <string>
@@ -618,9 +619,18 @@ public:
     /// @brief write electrical substation output
     void writeSubstationOutput() const;
 
-    /// @brief return wheter the given logic (or rather its wrapper) is selected in the GUI
-    virtual bool isSelected(const MSTrafficLightLogic*) const {
-        return false;
+    /// @brief return whether the given logic (or rather its wrapper) is selected
+    virtual bool isSelected(const MSTrafficLightLogic* tll) const;
+
+    /// @brief load the typed ids of selected objects (sumo-gui uses its own selection storage)
+    void loadSelection(const std::string& filename);
+
+    /** @brief whether the object was listed in the loaded selection file
+     * @param[in] type The object type as written in selection files (i.e. "vehicle")
+     * @param[in] id The id of the object
+     */
+    static bool isInSelection(const std::string& type, const std::string& id) {
+        return myInstance != nullptr && !myInstance->mySelection.empty() && myInstance->mySelection.count(type + ":" + id) != 0;
     }
     /// @brief update view after simulation.loadState
     virtual void updateGUI() const { }
@@ -901,6 +911,9 @@ protected:
     void postMoveStep();
 
 protected:
+    /// @brief The typed ids of the objects listed in the selection file
+    std::set<std::string> mySelection;
+
     /// @brief Unique instance of MSNet
     static MSNet* myInstance;
 

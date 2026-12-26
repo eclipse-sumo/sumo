@@ -400,10 +400,8 @@ public:
         return false;
     }
 
-    /// @brief whether this transportable is selected in the GUI
-    virtual bool isSelected() const override {
-        return false;
-    }
+    /// @brief whether this transportable is selected
+    virtual bool isSelected() const override;
 
     /// @brief return routing mode (configures router choice but also handling of transient permission changes)
     virtual int getRoutingMode() const override;

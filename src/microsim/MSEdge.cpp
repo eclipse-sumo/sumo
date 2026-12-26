@@ -1877,4 +1877,10 @@ MSEdge::getMinLength() const {
 }
 
 
+bool
+MSEdge::isSelected() const {
+    return MSNet::isInSelection("edge", getID());
+}
+
+
 /****************************************************************************/

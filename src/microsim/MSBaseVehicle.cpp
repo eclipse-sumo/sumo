@@ -3020,4 +3020,10 @@ MSBaseVehicle::traceMoveReminder(const std::string& type, MSMoveReminder* rem, d
 #endif
 
 
+bool
+MSBaseVehicle::isSelected() const {
+    return MSNet::isInSelection("vehicle", getID());
+}
+
+
 /****************************************************************************/

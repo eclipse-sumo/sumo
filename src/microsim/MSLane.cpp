@@ -4890,4 +4890,11 @@ MSLane::hasUnsafeLink() const {
     return false;
 }
 
+
+bool
+MSLane::isSelected() const {
+    return MSNet::isInSelection("lane", getID());
+}
+
+
 /****************************************************************************/
