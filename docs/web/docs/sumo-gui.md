@@ -461,6 +461,18 @@ follows:
 - <span style="color:#FF00FF; background:#FF00FF">FOO</span> suspicious dead-end,
   there are outgoing edges but the vehicle may not continue anywhere
 
+With the view setting *Realistic stop line colors* (tab *Streets*, attribute
+`realisticLinkRules` in a gui-settings file), rail signals are drawn like
+real signals: they show red by default and only switch to green once a train has
+committed to driving into the section beyond. The setting does not change the
+simulation, TraCI values or outputs, which keep a rail signal green while no
+train approaches it (see [rail signal behavior](Simulation/Railways.md#rail_signal_behavior)).
+If the signal runs another program, for example after its state was set via TraCI,
+the state of that program is drawn.
+In the [mesoscopic model](Simulation/Meso.md), trains announce their approach
+only with option **--meso-junction-control**. Without it, rail signals stay red
+with this setting.
+
 !!! note
     If a vehicle is braking in the simulation, the responsible foe vehicle (if any) can also be identified directly by taking the following steps:
 

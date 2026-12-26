@@ -420,7 +420,15 @@ GUILane::drawLinkRule(const GUIVisualizationSettings& s, const GUINet& net, cons
                 GLHelper::pushName(getGlID());
                 break;
         }
-        GLHelper::setColor(GUIVisualizationSettings::getLinkColor(link->getState(), s.realisticLinkRules));
+        LinkState state = link->getState();
+        if (s.realisticLinkRules && link->haveGreen() && link->getTLLogic() != nullptr
+                && link->getTLLogic()->getLogicType() == TrafficLightType::RAIL_SIGNAL
+                && link->getApproaching().empty()) {
+            // the simulation keeps a rail signal green while no train approaches it, real signals show red then
+            // (empty() only reads the size of the map which is safe while the simulation thread modifies it)
+            state = LINKSTATE_TL_RED;
+        }
+        GLHelper::setColor(GUIVisualizationSettings::getLinkColor(state, s.realisticLinkRules));
         if (!(drawAsRailway(s) || drawAsWaterway(s)) || link->getState() != LINKSTATE_MAJOR) {
             // the white bar should be the default for most railway
             // links and looks ugly so we do not draw it
@@ -435,7 +443,7 @@ GUILane::drawLinkRule(const GUIVisualizationSettings& s, const GUINet& net, cons
             glVertex2d(x2 - myHalfLaneWidth, 0.5);
             glVertex2d(x2 - myHalfLaneWidth, 0.0);
             glEnd();
-            if (s.gaming && link->haveGreen()) {
+            if (s.gaming && link->haveGreen() && state != LINKSTATE_TL_RED) {
                 const MSLane* lane = link->getLane();
                 // exaggerate green signals for railway game
                 if (isRailway(lane->getPermissions())) {
