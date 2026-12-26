@@ -1,15 +1,9 @@
 Warning: Reducing period to 1 for calibrator 'c'
+Warning: Missing parameter 'device.toc.manualType' for vehicle 'v.0'.
 Warning: Ignoring vehicle type 'car' when routing person 'p.0' because it is not allowed on the start edge.
-Warning: Ignoring vehicle type 'car' when routing person 'p.1' because it is not allowed on the start edge.
-Warning: Ignoring vehicle type 'car' when routing person 'p.3' because it is not allowed on the start edge.
-Warning: Vehicle 'c.0.0' is not allowed to depart on any lane of edge 'beg'.
-Warning: Vehicle 'c.0.0' is not allowed to depart on any lane of edge 'beg'.
-Warning: Vehicle 'c.0.0' is not allowed to depart on any lane of edge 'beg'.
-Warning: Vehicle 'c.0.0' is not allowed to depart on any lane of edge 'beg'.
+Warning: Ignoring vehicle type 'car' when routing person 'p.2' because it is not allowed on the start edge.
 Warning: Vehicle 'c.0.0' is not allowed to depart on any lane of edge 'beg'.
 Warning: Vehicle 'c.0.1' is not allowed to depart on any lane of edge 'beg'.
+Warning: Vehicle 'c.0.2' is not allowed to depart on any lane of edge 'beg'.
 Warning: Vehicle 'c.0.3' is not allowed to depart on any lane of edge 'beg'.
-Warning: Vehicle 'c.0.4' is not allowed to depart on any lane of edge 'beg'.
-Warning: Vehicle 'c.0.4' is not allowed to depart on any lane of edge 'beg'.
 Warning: Missing parameter 'device.toc.manualType' for vehicle 'v.2'.
-Warning: Missing parameter 'device.toc.manualType' for vehicle 'v.3'.

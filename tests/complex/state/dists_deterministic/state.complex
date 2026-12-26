@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T15:49:37.575664+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T18:13:43.428807+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -29,8 +29,8 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="micro" version="v1_29_0+0853-8cea183e440" time="100.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
-    <rngState default="0" routeHandler="157" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
+<snapshot type="micro" version="v1.29.0-0000000000" time="100.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <rngState default="0" routeHandler="47" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
         <rngLane index="2" state="0"/>
@@ -53,7 +53,7 @@
         <rngLane index="19" state="0"/>
         <rngLane index="20" state="0"/>
         <rngLane index="21" state="0"/>
-        <rngLane index="22" state="10"/>
+        <rngLane index="22" state="12"/>
         <rngLane index="23" state="5"/>
         <rngLane index="24" state="0"/>
         <rngLane index="25" state="0"/>
@@ -63,8 +63,8 @@
         <rngLane index="29" state="0"/>
         <rngLane index="30" state="0"/>
         <rngLane index="31" state="0"/>
-        <rngLane index="32" state="57"/>
-        <rngLane index="33" state="24"/>
+        <rngLane index="32" state="61"/>
+        <rngLane index="33" state="21"/>
         <rngLane index="34" state="0"/>
         <rngLane index="35" state="0"/>
         <rngLane index="36" state="0"/>
@@ -77,8 +77,8 @@
         <rngLane index="43" state="0"/>
         <rngLane index="44" state="0"/>
         <rngLane index="45" state="0"/>
-        <rngLane index="46" state="213"/>
-        <rngLane index="47" state="60"/>
+        <rngLane index="46" state="223"/>
+        <rngLane index="47" state="69"/>
         <rngLane index="48" state="0"/>
         <rngLane index="49" state="0"/>
         <rngLane index="50" state="0"/>
@@ -98,7 +98,7 @@
     </rngState>
     <edgeControl lanes="WC_1 WC_0"/>
     <route id="r" state="1" edges="WC CE"/>
-    <delay number="3" begin="14" end="11" depart="0.00" time="327.00" speedFactor="1.19" decel="4.50"/>
+    <delay number="3" begin="14" end="11" depart="0.00" time="341.00" speedFactor="1.20" decel="4.50"/>
     <vType id="a" sigma="0"/>
     <vType id="b" sigma="0"/>
     <vType id="half" scale="0.50" sigma="0"/>
@@ -107,25 +107,25 @@
         <param key="device.toc.manualType" value="manual"/>
         <param key="has.toc.device" value="true"/>
     </vType>
-    <vTypeDistribution id="addDist" vTypes="a b" probabilities="0.50 0.50"/>
-    <vTypeDistribution id="routeDist" vTypes="half a" probabilities="0.33 0.67"/>
-    <vehicle id="add.4" type="b" depart="80.00" route="r" distance="0.00 0" speedFactor="0.8769" state="2146 80000 0 5.10 9000 11.95 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="90.95 85.95 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 9000" lcStateBase="9216.00" lcState2="0 0 0 42231218 0">
+    <vTypeDistribution id="addDist" vTypes="a b" probabilities="0.50000000000000000 0.50000000000000000" deterministic="4" state="-2.00000000000000000 2.00000000000000000"/>
+    <vTypeDistribution id="routeDist" vTypes="half a" probabilities="0.33339999999999997 0.66659999999999997" deterministic="3" state="-0.50000000000000000 0.50000000000000000"/>
+    <vehicle id="add.4" type="a" depart="80.00" route="r" distance="0.00 0" speedFactor="0.9912" state="2146 80000 0 5.10 9000 12.76 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="90.95 85.95 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 9000" lcStateBase="9216.00" lcState2="0 0 0 45312128 0">
         <device id="vehroute_add.4" state="0 0.00 0.00 5.10 -1.00 0"/>
     </vehicle>
-    <vehicle id="toc.4" type="manual" depart="85.00" route="r" distance="0.00 0" speedFactor="1.1884" state="2146 85000 0 5.10 4000 8.80 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="90.95 85.95 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 4000" lcStateBase="10240.00" lcState2="0 0 0 47623018 0">
-        <device id="vehroute_toc.4" state="0 0.00 0.00 5.10 -1.00 0"/>
-    </vehicle>
-    <vehicle id="route.3" type="half" depart="90.00" route="r" distance="0.00 0" speedFactor="0.9960" state="2146 90000 0 5.10 0 3.34 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="83.45 78.45 4.00" speed="4.00 8.50" angle="90.00" posLat="0.00" waitingTime="100000 0" lcStateBase="0.00" lcState2="0 0 0 123045316 0">
+    <vehicle id="route.3" type="a" depart="82.00" route="r" distance="0.00 0" speedFactor="0.9268" state="2146 82000 0 5.10 6000 10.33 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="90.95 85.95 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 6000" lcStateBase="10240.00" lcState2="0 0 0 36677839 0">
         <device id="vehroute_route.3" state="0 0.00 0.00 5.10 -1.00 0"/>
+    </vehicle>
+    <vehicle id="toc.4" type="manual" depart="85.00" route="r" distance="0.00 0" speedFactor="0.8784" state="2146 85000 0 5.10 4000 7.58 99000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="83.45 78.45 0.00" speed="0.00 0.00" angle="90.00" posLat="0.00" waitingTime="100000 1 0 4000" lcStateBase="0.00" lcState2="0 0 0 67127666 0">
+        <device id="vehroute_toc.4" state="0 0.00 0.00 5.10 -1.00 0"/>
     </vehicle>
     <flowState id="add" type="addDist" begin="0.00" end="200.00" number="10" next="100.00" route="r" done="5" index="5"/>
     <flowState id="toc" type="manual" begin="5.00" end="205.00" number="10" next="100.00" route="r" done="5" index="5"/>
-    <flowState id="route" type="routeDist" begin="10.00" end="210.00" number="10" next="120.00" route="r" done="4" index="4"/>
+    <flowState id="route" type="routeDist" begin="10.00" end="210.00" number="10" next="96.00" route="r" done="4" index="4"/>
     <lane id="WC_0">
-        <vehicles value="route.3 add.4"/>
+        <vehicles value="toc.4 add.4"/>
     </lane>
     <lane id="WC_1">
-        <vehicles value="toc.4"/>
+        <vehicles value="route.3"/>
     </lane>
     <tlLogic id="C" programID="0" phase="0" duration="10000" until="123000" cycleTime="10000" active="1"/>
 </snapshot>

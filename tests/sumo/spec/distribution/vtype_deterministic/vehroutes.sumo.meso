@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-25T15:48:45.039778+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-25T15:49:02.661423+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,7 +47,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="v0" type="b" depart="0.00" arrival="36.00">
+    <vehicle id="v0" type="a" depart="0.00" arrival="36.00">
         <route edges="beg end"/>
     </vehicle>
 
@@ -55,7 +55,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg end"/>
     </vehicle>
 
-    <vehicle id="v2" type="a" depart="2.00" arrival="38.00">
+    <vehicle id="v2" type="b" depart="2.00" arrival="38.00">
         <route edges="beg end"/>
     </vehicle>
 
@@ -87,11 +87,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg end"/>
     </vehicle>
 
-    <vehicle id="flow.5" type="a" depart="55.00" arrival="91.00">
+    <vehicle id="flow.5" type="b" depart="55.00" arrival="91.00">
         <route edges="beg end"/>
     </vehicle>
 
-    <vehicle id="flow.6" type="b" depart="65.00" arrival="101.00">
+    <vehicle id="flow.6" type="a" depart="65.00" arrival="101.00">
         <route edges="beg end"/>
     </vehicle>
 
@@ -99,15 +99,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg end"/>
     </vehicle>
 
-    <vehicle id="flow.8" type="a" depart="85.00" arrival="121.00">
+    <vehicle id="flow.8" type="b" depart="85.00" arrival="121.00">
         <route edges="beg end"/>
     </vehicle>
 
-    <vehicle id="flow.9" type="b" depart="95.00" arrival="131.00">
+    <vehicle id="flow.9" type="a" depart="95.00" arrival="131.00">
         <route edges="beg end"/>
     </vehicle>
 
-    <person id="persons.0" type="q" depart="0.00" arrival="540.00">
+    <person id="persons.0" type="p" depart="0.00" arrival="540.00">
         <walk edges="beg end"/>
     </person>
 
@@ -119,11 +119,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <walk edges="beg end"/>
     </person>
 
-    <person id="persons.3" type="p" depart="30.00" arrival="570.00">
+    <person id="persons.3" type="q" depart="30.00" arrival="570.00">
         <walk edges="beg end"/>
     </person>
 
-    <person id="persons.4" type="q" depart="40.00" arrival="580.00">
+    <person id="persons.4" type="p" depart="40.00" arrival="580.00">
         <walk edges="beg end"/>
     </person>
 
