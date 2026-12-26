@@ -23,3 +23,6 @@ unknown_vclass
 
 # aggregate some error messages
 aggregate
+
+# warn about edges with identical geometry (#5779)
+duplicate_edges

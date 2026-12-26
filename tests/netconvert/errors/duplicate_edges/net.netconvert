@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T10:00:27.278354+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.check-overlap value="0.5"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,200.00" origBoundary="0.00,0.00,100.00,200.00" projParameter="!"/>
+
+    <edge id="g1" from="A" to="B" priority="-1">
+        <lane id="g1_0" index="0" speed="13.89" length="100.00" shape="0.00,-4.80 100.00,-4.80"/>
+        <lane id="g1_1" index="1" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="g4" from="A" to="B" priority="-1">
+        <lane id="g4_0" index="0" speed="13.89" length="100.00" shape="0.00,-4.80 100.00,-4.80"/>
+        <lane id="g4_1" index="1" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="high" from="I" to="J" priority="-1">
+        <lane id="high_0" index="0" speed="13.89" length="100.00" shape="0.00,148.40,10.00 100.00,148.40,10.00"/>
+    </edge>
+    <edge id="low" from="G" to="H" priority="-1">
+        <lane id="low_0" index="0" speed="13.89" length="100.00" shape="0.00,148.40 100.00,148.40"/>
+    </edge>
+    <edge id="o1" from="C" to="D" priority="-1">
+        <lane id="o1_0" index="0" speed="13.89" length="100.00" shape="0.00,48.40 100.00,48.40"/>
+    </edge>
+    <edge id="o2" from="D" to="C" priority="-1" shape="100.00,46.80 0.00,46.80">
+        <lane id="o2_0" index="0" speed="13.89" length="100.00" shape="100.00,48.40 0.00,48.40"/>
+    </edge>
+    <edge id="r1" from="E" to="F" priority="-1" spreadType="center" bidi="r2">
+        <lane id="r1_0" index="0" allow="rail" speed="13.89" length="100.00" shape="0.00,100.00 100.00,100.00"/>
+    </edge>
+    <edge id="r2" from="F" to="E" priority="-1" spreadType="center" bidi="r1">
+        <lane id="r2_0" index="0" allow="rail" speed="13.89" length="100.00" shape="100.00,100.00 0.00,100.00"/>
+    </edge>
+    <edge id="v1" from="K" to="L" priority="-1">
+        <lane id="v1_0" index="0" disallow="all" speed="13.89" length="100.00" width="2.00" shape="0.00,195.80 100.00,195.80"/>
+        <lane id="v1_1" index="1" speed="13.89" length="100.00" shape="0.00,198.40 100.00,198.40"/>
+    </edge>
+    <edge id="v2" from="K" to="L" priority="-1">
+        <lane id="v2_0" index="0" speed="13.89" length="100.00" shape="0.00,198.40 100.00,198.40"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40 0.00,0.00 0.00,-6.40"/>
+    <junction id="B" type="dead_end" x="100.00" y="0.00" incLanes="g1_0 g1_1 g4_0 g4_1" intLanes="" shape="100.00,-6.40 100.00,0.00 100.00,-6.40 100.00,0.00"/>
+    <junction id="C" type="dead_end" x="0.00" y="50.00" incLanes="o2_0" intLanes="" shape="0.00,50.00 0.00,46.80 0.00,50.00 0.00,46.80"/>
+    <junction id="D" type="dead_end" x="100.00" y="50.00" incLanes="o1_0" intLanes="" shape="100.00,46.80 100.00,50.00 100.00,46.80 100.00,50.00"/>
+    <junction id="E" type="dead_end" x="0.00" y="100.00" incLanes="r2_0" intLanes="" shape="0.00,101.60 0.00,98.40 0.00,101.60 0.00,98.40"/>
+    <junction id="F" type="dead_end" x="100.00" y="100.00" incLanes="r1_0" intLanes="" shape="100.00,98.40 100.00,101.60 100.00,98.40 100.00,101.60"/>
+    <junction id="G" type="dead_end" x="0.00" y="150.00" incLanes="" intLanes="" shape="0.00,150.00 0.00,146.80"/>
+    <junction id="H" type="dead_end" x="100.00" y="150.00" incLanes="low_0" intLanes="" shape="100.00,146.80 100.00,150.00"/>
+    <junction id="I" type="dead_end" x="0.00" y="150.00" z="10.00" incLanes="" intLanes="" shape="0.00,150.00,10.00 0.00,146.80,10.00"/>
+    <junction id="J" type="dead_end" x="100.00" y="150.00" z="10.00" incLanes="high_0" intLanes="" shape="100.00,146.80,10.00 100.00,150.00,10.00"/>
+    <junction id="K" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,200.00 0.00,196.80 0.00,200.00 0.00,196.80"/>
+    <junction id="L" type="dead_end" x="100.00" y="200.00" incLanes="v1_0 v1_1 v2_0" intLanes="" shape="100.00,196.80 100.00,200.00 100.00,196.80 100.00,200.00"/>
+
+</net>
