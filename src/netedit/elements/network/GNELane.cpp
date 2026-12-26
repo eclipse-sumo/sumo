@@ -36,7 +36,6 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/globjects/GUIGLObjectPopupMenu.h>
-#include <utils/gui/images/GUITextureSubSys.h>
 #include <utils/gui/images/VClassIcons.h>
 #include <utils/gui/windows/GUIAppEnum.h>
 
@@ -323,16 +322,10 @@ GNELane::updateGeometry() {
             connection->updateGeometry();
         }
     }
-    // if lane has enought length for show textures of restricted lanes
-    if ((getLaneShapeLength() > 4)) {
-        // if lane is restricted
-        if (isRestricted(SVC_PEDESTRIAN) || isRestricted(SVC_BICYCLE) || isRestricted(SVC_BUS)) {
-            // get values for position and rotation of icons
-            for (int i = 2; i < getLaneShapeLength() - 1; i += 15) {
-                myLaneRestrictedTexturePositions.push_back(myLaneGeometry.getShape().positionAtOffset(i));
-                myLaneRestrictedTextureRotations.push_back(myLaneGeometry.getShape().rotationDegreeAtOffset(i));
-            }
-        }
+    // compute icons of restricted lanes
+    if (isRestricted(SVC_PEDESTRIAN) || isRestricted(SVC_BICYCLE) || isRestricted(SVC_BUS)) {
+        GUIGeometry::computeLaneIconGeometry(myLaneGeometry.getShape(), 0,
+                                             myLaneRestrictedTexturePositions, myLaneRestrictedTextureRotations);
     }
 }
 
@@ -1825,30 +1818,9 @@ void
 GNELane::drawTextures(const GUIVisualizationSettings& s) const {
     // check all conditions for drawing textures
     if (!s.disableLaneIcons && (myLaneRestrictedTexturePositions.size() > 0)) {
-        // Declare default width of icon (3)
-        const double iconWidth = myDrawingConstants->getDrawingWidth() * 0.6;
-        // Draw list of icons
-        for (int i = 0; i < (int)myLaneRestrictedTexturePositions.size(); i++) {
-            // Push draw matrix 2
-            GLHelper::pushMatrix();
-            // Set white color
-            glColor3d(1, 1, 1);
-            // Translate matrix 2
-            glTranslated(myLaneRestrictedTexturePositions.at(i).x(), myLaneRestrictedTexturePositions.at(i).y(), 0.1);
-            // Rotate matrix 2
-            glRotated(myLaneRestrictedTextureRotations.at(i), 0, 0, -1);
-            glRotated(90, 0, 0, 1);
-            // draw texture box depending of type of restriction
-            if (isRestricted(SVC_PEDESTRIAN)) {
-                GUITexturesHelper::drawTexturedBox(GUITextureSubSys::getTexture(GUITexture::LANE_PEDESTRIAN), iconWidth);
-            } else if (isRestricted(SVC_BICYCLE)) {
-                GUITexturesHelper::drawTexturedBox(GUITextureSubSys::getTexture(GUITexture::LANE_BIKE), iconWidth);
-            } else if (isRestricted(SVC_BUS)) {
-                GUITexturesHelper::drawTexturedBox(GUITextureSubSys::getTexture(GUITexture::LANE_BUS), iconWidth);
-            }
-            // Pop draw matrix 2
-            GLHelper::popMatrix();
-        }
+        GUIGeometry::drawLaneIcons(getParentEdges().front()->getNBEdge()->getPermissions(myIndex),
+                                   myLaneRestrictedTexturePositions, myLaneRestrictedTextureRotations,
+                                   myDrawingConstants->getDrawingWidth() * 0.6);
     }
 }
 
