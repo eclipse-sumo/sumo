@@ -1,0 +1,11 @@
+Step #1000
+Performance:
+ Duration: 0.00s
+ TraCI-Duration: 0.00s
+ Real time factor: 1000
+ UPS: 1000.000000
+Vehicles:
+ Inserted: 1
+ Running: 1
+ Waiting: 0
+ Retrying in 1 seconds

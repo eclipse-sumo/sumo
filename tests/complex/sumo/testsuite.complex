@@ -79,3 +79,6 @@ fcd_replay
 
 # pedestrians turning around at a dead end stay inside the walkingarea
 walkingarea_deadend
+
+# sumo prints its status on SIGUSR1
+signal_status
