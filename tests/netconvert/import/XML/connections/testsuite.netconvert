@@ -25,6 +25,9 @@ cross3l_lane2lane_conns
 # Test for invalid lane index
 cross3l_lane2lane_invalid
 
+# --ignore-errors also covers an invalid connection that is added after network building
+cross3l_lane2lane_invalid_ignored
+
 # Test for multiple used target lane
 cross3l_lane2lane_multi
 
