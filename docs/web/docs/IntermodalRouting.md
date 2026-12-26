@@ -92,6 +92,7 @@ into account:
   pedestrian interactions
 - Walking against the direction of traffic may be discouraged on edges that are shared with vehicles. This can be configured with option **--persontrip.walk-opposite-factor**  (default 1.0).
 - Public transport uses the time to the next train departure (waiting time) and the difference of the *until*-times between successive stops
+- A buffer time before boarding a ride at a stop may be set with option **--persontrip.rideReserve** {{DT_TIME}} (default *0*) or with the `personTrip` attribute `rideReserve`, which takes precedence. A ride is only used if it departs at least this long after the person reaches the stop. This applies to the first ride, to changing between lines and to taxi pickup at a stop, but not to staying aboard a line. If a person that already waits at a stop is rerouted, the time spent waiting counts towards the buffer. The buffer only affects route choice: in the simulation, a person still boards the first suitable vehicle. It has no effect in the fare based routing mode of TraCI.
 - [Accessing a stop from another part of the network](Simulation/Public_Transport.md#access_lanes) takes
   time in direct proportion to the straight-line distance with a
   configurable factor ([netconvert](netconvert.md) option **--railway.access-factor** {{DT_FLOAT}}). The distance can be customized in the access definition.

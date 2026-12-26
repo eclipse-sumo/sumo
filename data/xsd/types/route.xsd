@@ -992,6 +992,7 @@
                     <xsd:attribute name="departPosLat" type="departPosLatType"/>
                     <xsd:attribute name="arrivalPos" type="arrivalPosType"/>
                     <xsd:attribute name="walkFactor" type="positiveFloatType"/>
+                    <xsd:attribute name="rideReserve" type="timeType"/>
                     <xsd:attribute name="costs" type="xsd:string"/>
                     <xsd:attribute name="group" type="xsd:string" use="optional"/>
                     <xsd:attribute name="lines" type="xsd:string" use="optional"/>

@@ -48,7 +48,7 @@ public:
     MSStageTrip(const MSEdge* origin, MSStoppingPlace* fromStop,
                 const MSEdge* destination, MSStoppingPlace* toStop,
                 const SUMOTime duration, const SVCPermissions modeSet,
-                const std::string& vTypes, const double speed, const double walkFactor,
+                const std::string& vTypes, const double speed, const double walkFactor, const double rideReserve,
                 const std::string& group,
                 const double departPosLat, const bool hasArrivalPos, const double arrivalPos);
 
@@ -87,7 +87,8 @@ public:
     std::vector<SUMOVehicle*> getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin);
 
     const std::string reroute(const SUMOTime time, MSTransportableRouter& router, MSTransportable* const transportable,
-                              MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages);
+                              MSStage* previous, const MSEdge* origin, const MSEdge* destination, std::vector<MSStage*>& stages,
+                              const SUMOTime waited = 0);
 
     /// logs end of the step
     const std::string setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now, const bool vehicleArrived);
@@ -154,6 +155,9 @@ private:
 
     /// @brief The factor to apply to walking durations
     const double myWalkFactor;
+
+    /// @brief buffer time before boarding a ride (s)
+    const double myRideReserve;
 
     /// @brief The depart position
     double myDepartPos;

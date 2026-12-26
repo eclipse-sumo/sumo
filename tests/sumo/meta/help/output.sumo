@@ -590,6 +590,8 @@ Persons Options:
                                         boarding at individual stops
   --persontrip.walkfactor FLOAT        Use FLOAT as a factor on pedestrian
                                         maximum speed during intermodal routing
+  --persontrip.rideReserve TIME        Buffer time before boarding a ride at a
+                                        stop during intermodal routing
   --persontrip.walk-opposite-factor FLOAT  Use FLOAT as a factor on walking
                                         speed against vehicle traffic direction
   --persontrip.transfer.car-walk STR[]  Where are mode changes from car to
