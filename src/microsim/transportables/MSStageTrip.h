@@ -173,6 +173,12 @@ private:
     /// @brief personal vehicle to add to simulation after parallel routing completes
     SUMOVehicle* myVehicleToAdd = nullptr;
 
+    /// @brief ids of deterministic distributions and the types taken from them while routing (in the order of the candidate vehicles)
+    std::vector<std::pair<std::string, MSVehicleType*> > myReservedVTypes;
+
+    /// @brief takes the types for the candidate vehicles from deterministic distributions (called from the main thread before routing)
+    void reserveVTypes(MSVehicleControl& vehControl);
+
 private:
     /// @brief Invalidated copy constructor.
     MSStageTrip(const MSStageTrip&);

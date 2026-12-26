@@ -1,0 +1,11 @@
+<additional>
+    <vType id="a" sigma="0"/>
+    <vType id="b" sigma="0"/>
+    <vType id="half" sigma="0" scale="0.5"/>
+    <vType id="manual" sigma="0">
+        <param key="has.toc.device" value="true"/>
+        <param key="device.toc.manualType" value="manual"/>
+        <param key="device.toc.automatedType" value="addDist"/>
+    </vType>
+    <vTypeDistribution id="addDist" deterministic="4" vTypes="a b" probabilities="0.5 0.5"/>
+</additional>

@@ -288,6 +288,10 @@ MSRouteHandler::openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) {
     myCurrentVTypeDistributionID = attrs.get<std::string>(SUMO_ATTR_ID, nullptr, ok);
     if (ok) {
         myCurrentVTypeDistribution = new RandomDistributor<MSVehicleType*>();
+        myCurrentVTypeSequenceLength = attrs.getOpt<int>(SUMO_ATTR_DETERMINISTIC, myCurrentVTypeDistributionID.c_str(), ok, -1);
+        if (myAmLoadingState) {
+            myCurrentVTypeSequenceState = attrs.getOpt<std::vector<double> >(SUMO_ATTR_STATE, myCurrentVTypeDistributionID.c_str(), ok, std::vector<double>());
+        }
         if (attrs.hasAttribute(SUMO_ATTR_VTYPES)) {
             std::vector<double> probs;
             if (attrs.hasAttribute(SUMO_ATTR_PROBS)) {
@@ -332,6 +336,10 @@ void
 MSRouteHandler::closeVehicleTypeDistribution() {
     if (myCurrentVTypeDistribution != nullptr) {
         if (MSGlobals::gStateLoaded && MSNet::getInstance()->getVehicleControl().hasVTypeDistribution(myCurrentVTypeDistributionID)) {
+            if (myAmLoadingState) {
+                // the distribution was defined in an additional file, restore its position
+                MSNet::getInstance()->getVehicleControl().setVTypeSequenceState(myCurrentVTypeDistributionID, myCurrentVTypeSequenceState);
+            }
             myCurrentVTypeDistribution = nullptr;
             delete myCurrentVTypeDistribution;
             return;
@@ -343,6 +351,12 @@ MSRouteHandler::closeVehicleTypeDistribution() {
         if (!MSNet::getInstance()->getVehicleControl().addVTypeDistribution(myCurrentVTypeDistributionID, myCurrentVTypeDistribution)) {
             delete myCurrentVTypeDistribution;
             throw ProcessError(TLF("Another vehicle type (or distribution) with the id '%' exists.", myCurrentVTypeDistributionID));
+        }
+        if (myCurrentVTypeSequenceLength > 0) {
+            MSNet::getInstance()->getVehicleControl().setVTypeSequence(myCurrentVTypeDistributionID, myCurrentVTypeSequenceLength);
+            if (myAmLoadingState) {
+                MSNet::getInstance()->getVehicleControl().setVTypeSequenceState(myCurrentVTypeDistributionID, myCurrentVTypeSequenceState);
+            }
         }
         myCurrentVTypeDistribution = nullptr;
     }
@@ -719,19 +733,23 @@ MSRouteHandler::closeVehicle() {
 
     // try to build the vehicle
     SUMOVehicle* vehicle = nullptr;
+    const double scale = vehControl.getScale() * vehControl.getVTypeScale(myVehicleParameter->vtypeid, vtype);
     if (vehControl.getVehicle(myVehicleParameter->id) == nullptr) {
         MSVehicleControl::VehicleDefinitionSource source = (myAmLoadingState) ? MSVehicleControl::VehicleDefinitionSource::STATE : MSVehicleControl::VehicleDefinitionSource::ROUTEFILE;
         std::unique_ptr<SUMOVehicleParameter> originalParameters;
         if (!myAmLoadingState && vehControl.hasVTypeDistribution(myVehicleParameter->vtypeid)
-                && vehControl.getScale() * vtype->getParameter().scale > 1) {
+                && scale > 1) {
             originalParameters.reset(new SUMOVehicleParameter(*myVehicleParameter));
         }
+        const std::string vtypeid = myVehicleParameter->vtypeid;
         try {
             vehicle = vehControl.buildVehicle(myVehicleParameter, route, vtype, !MSGlobals::gCheckRoutes, source, !myAmLoadingState);
         } catch (const ProcessError& e) {
             myVehicleParameter = nullptr;
             if (!MSGlobals::gCheckRoutes) {
                 WRITE_WARNING(e.what());
+                // a deterministic distribution must not offer the same type again
+                vehControl.advanceVTypeSequence(vtypeid, vtype);
                 vehControl.deleteVehicle(vehicle, true);
                 myVehicleParameter = nullptr;
                 vehicle = nullptr;
@@ -742,7 +760,7 @@ MSRouteHandler::closeVehicle() {
         }
         const SUMOTime origDepart = myVehicleParameter->depart;
         // maybe we do not want this vehicle to be inserted due to scaling
-        int quota = myAmLoadingState ? 1 : vehControl.getQuota(vehControl.getScale() * vtype->getParameter().scale);
+        int quota = myAmLoadingState ? 1 : vehControl.getQuota(scale);
         if (quota > 0) {
             registerLastDepart();
             myVehicleParameter->depart += MSNet::getInstance()->getInsertionControl().computeRandomDepartOffset();
@@ -797,7 +815,7 @@ MSRouteHandler::closeVehicle() {
             std::string veh_id = myVehicleParameter->id;
             deleteActivePlanAndVehicleParameter();
             std::string scaleWarning = "";
-            if (vehControl.getScale() * vtype->getParameter().scale > 1 && veh_id.find(myScaleSuffix) != std::string::npos) {
+            if (scale > 1 && veh_id.find(myScaleSuffix) != std::string::npos) {
                 scaleWarning = "\n   (Possibly duplicate id due to using option --scale. Set option --scale-suffix to prevent this)";
             }
             throw ProcessError("Another vehicle with the id '" + veh_id + "' exists." + scaleWarning);
@@ -966,9 +984,9 @@ MSRouteHandler::addFlowTransportable(SUMOTime depart, MSVehicleType* type, const
         int numCreated = 0;
         MSNet* const net = MSNet::getInstance();
         MSTransportableControl& tc = myActiveType == ObjectTypeEnum::PERSON ? net->getPersonControl() : net->getContainerControl();
-        const MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
+        MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
         //MSTransportableControl& pc = net->getPersonControl();
-        const int quota = vc.getQuota(vc.getScale() * type->getParameter().scale, tc.getLoadedNumber());
+        const int quota = vc.getQuota(vc.getScale() * vc.getVTypeScale(myVehicleParameter->vtypeid, type), tc.getLoadedNumber());
         if (quota == 0) {
             tc.addDiscarded();
         }
@@ -1001,6 +1019,9 @@ MSRouteHandler::addFlowTransportable(SUMOTime depart, MSVehicleType* type, const
                 return numCreated;
             }
             myVehicleParameter->depart = depart += net->getInsertionControl().computeRandomDepartOffset();
+            if (j > 0 && vc.hasVTypeSequence(myVehicleParameter->vtypeid)) {
+                type = vc.getVType(myVehicleParameter->vtypeid);
+            }
             MSTransportable* transportable = myActiveType == ObjectTypeEnum::PERSON ?
                                              tc.buildPerson(myVehicleParameter, type, myActiveTransportablePlan, &myParsingRNG) :
                                              tc.buildContainer(myVehicleParameter, type, myActiveTransportablePlan);

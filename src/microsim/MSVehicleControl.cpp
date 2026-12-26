@@ -21,6 +21,9 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <limits>
+#include <numeric>
+
 #include "MSVehicleControl.h"
 #include "MSVehicle.h"
 #include "MSLane.h"
@@ -253,7 +256,15 @@ MSVehicleControl::saveState(OutputDevice& out) {
     for (const auto& item : myVTypeDistDict) {
         out.openTag(SUMO_TAG_VTYPE_DISTRIBUTION).writeAttr(SUMO_ATTR_ID, item.first);
         out.writeAttr(SUMO_ATTR_VTYPES, item.second->getVals());
-        out.writeAttr(SUMO_ATTR_PROBS, item.second->getProbs());
+        const auto seq = myVTypeSequences.find(item.first);
+        if (seq == myVTypeSequences.end()) {
+            out.writeAttr(SUMO_ATTR_PROBS, item.second->getProbs());
+        } else {
+            // rounding with save-state.precision could change the counts per period
+            out.writeAttr(SUMO_ATTR_PROBS, toString(item.second->getProbs(), std::numeric_limits<double>::max_digits10));
+            out.writeAttr(SUMO_ATTR_DETERMINISTIC, std::accumulate(seq->second.counts.begin(), seq->second.counts.end(), 0));
+            out.writeAttr(SUMO_ATTR_STATE, toString(seq->second.credit, std::numeric_limits<double>::max_digits10));
+        }
         out.closeTag();
     }
     std::vector<SUMOVehicle*> sortedVehs;
@@ -278,6 +289,7 @@ MSVehicleControl::clearState(const bool reinit) {
         delete item.second;
     }
     myVTypeDistDict.clear();
+    myVTypeSequences.clear();
     // delete vehicle types
     for (const auto& item : myVTypeDict) {
         delete item.second;
@@ -315,6 +327,7 @@ MSVehicleControl::addVehicle(const std::string& id, SUMOVehicle* v) {
         if (v->getVClass() != SVC_TAXI && pars.line != "" && pars.repetitionNumber < 0) {
             myPTVehicles.push_back(v);
         }
+        advanceVTypeSequence(pars.vtypeid, &v->getVehicleType());
         return true;
     }
     return false;
@@ -456,12 +469,129 @@ MSVehicleControl::getVType(const std::string& id, SumoRNG* rng, bool readOnly) {
         if (it2 == myVTypeDistDict.end()) {
             return nullptr;
         }
+        const auto seq = myVTypeSequences.find(id);
+        if (seq != myVTypeSequences.end()) {
+            return it2->second->getVals()[getNextVTypeIndex(*it2->second, seq->second)];
+        }
         return it2->second->get(rng);
     }
     if (!readOnly && myReplaceableDefaultVTypes.erase(id) > 0) {
         it->second->check();
     }
     return it->second;
+}
+
+
+void
+MSVehicleControl::setVTypeSequence(const std::string& id, const int n) {
+    const RandomDistributor<MSVehicleType*>& dist = *myVTypeDistDict.at(id);
+    // integer counts per period (largest remainder method)
+    std::vector<int> counts;
+    std::vector<std::pair<double, int> > remainders;
+    int rest = n;
+    for (const double prob : dist.getProbs()) {
+        const double share = prob / dist.getOverallProb() * n;
+        remainders.emplace_back((int)share - share, (int)counts.size());
+        counts.push_back((int)share);
+        rest -= counts.back();
+    }
+    // the negated remainders sort the largest one first and ties by member order
+    std::sort(remainders.begin(), remainders.end());
+    for (int i = 0; i < rest; i++) {
+        counts[remainders[i].second]++;
+    }
+    for (int i = 0; i < (int)counts.size(); i++) {
+        if (counts[i] == 0 && dist.getProbs()[i] > 0) {
+            WRITE_WARNINGF(TL("Type '%' is never assigned because deterministic=% is too small for its probability in vTypeDistribution '%'."),
+                           dist.getVals()[i]->getID(), n, id);
+        }
+    }
+    myVTypeSequences[id] = VTypeSequence{counts, std::vector<double>(counts.size(), 0.)};
+}
+
+
+void
+MSVehicleControl::setVTypeSequenceState(const std::string& id, const std::vector<double>& credit) {
+    const auto it = myVTypeSequences.find(id);
+    if (it != myVTypeSequences.end() && it->second.credit.size() == credit.size()) {
+        it->second.credit = credit;
+    }
+}
+
+
+std::vector<double>
+MSVehicleControl::getVTypeWeights(const RandomDistributor<MSVehicleType*>& dist, const VTypeSequence& seq) {
+    std::vector<double> weights;
+    for (int i = 0; i < (int)seq.counts.size(); i++) {
+        weights.push_back(seq.counts[i] * dist.getVals()[i]->getParameter().scale);
+    }
+    if (std::accumulate(weights.begin(), weights.end(), 0.) <= 0) {
+        // only objects that are not subject to scaling may still be assigned (i.e. by TraCI)
+        weights.assign(seq.counts.begin(), seq.counts.end());
+    }
+    return weights;
+}
+
+
+int
+MSVehicleControl::getNextVTypeIndex(const RandomDistributor<MSVehicleType*>& dist, const VTypeSequence& seq) {
+    const std::vector<double> weights = getVTypeWeights(dist, seq);
+    int best = -1;
+    for (int i = 0; i < (int)weights.size(); i++) {
+        if (weights[i] > 0 && (best < 0 || seq.credit[i] + weights[i] > seq.credit[best] + weights[best])) {
+            best = i;
+        }
+    }
+    return best;
+}
+
+
+void
+MSVehicleControl::advanceVTypeSequence(const std::string& id, const MSVehicleType* type, const bool undo) {
+    const auto it = myVTypeSequences.find(id);
+    if (it != myVTypeSequences.end()) {
+        // smooth weighted round-robin
+        const RandomDistributor<MSVehicleType*>& dist = *myVTypeDistDict.at(id);
+        const std::vector<double> weights = getVTypeWeights(dist, it->second);
+        const double sum = std::accumulate(weights.begin(), weights.end(), 0.);
+        const int sign = undo ? -1 : 1;
+        for (int i = 0; i < (int)weights.size(); i++) {
+            // the object may already have a singular copy of the type
+            const bool assigned = dist.getVals()[i]->getID() == type->getOriginalID();
+            it->second.credit[i] += sign * (assigned ? weights[i] - sum : weights[i]);
+        }
+    }
+}
+
+
+double
+MSVehicleControl::getVTypeScale(const std::string& id, const MSVehicleType* type) const {
+    const auto it = myVTypeSequences.find(id);
+    if (it == myVTypeSequences.end()) {
+        return type->getParameter().scale;
+    }
+    const std::vector<MSVehicleType*>& types = myVTypeDistDict.at(id)->getVals();
+    const std::vector<int>& counts = it->second.counts;
+    double sum = 0;
+    for (int i = 0; i < (int)counts.size(); i++) {
+        sum += counts[i] * types[i]->getParameter().scale;
+    }
+    return sum / std::accumulate(counts.begin(), counts.end(), 0);
+}
+
+
+MSVehicleType*
+MSVehicleControl::assignVType(const std::string& id) {
+    MSVehicleType* const type = getVType(id);
+    advanceVTypeSequence(id, type);
+    return type;
+}
+
+
+MSVehicleType*
+MSVehicleControl::drawVType(const std::string& id, SumoRNG* rng) {
+    const auto it = myVTypeDistDict.find(id);
+    return it != myVTypeDistDict.end() ? it->second->get(rng) : getVType(id, rng);
 }
 
 

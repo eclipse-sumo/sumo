@@ -553,6 +553,7 @@ Person::setType(const std::string& personID, const std::string& typeID) {
         throw TraCIException("The vehicle type '" + typeID + "' is not known.");
     }
     getPerson(personID)->replaceVehicleType(vehicleType);
+    MSNet::getInstance()->getVehicleControl().advanceVTypeSequence(typeID, vehicleType);
 }
 
 
@@ -577,6 +578,7 @@ Person::add(const std::string& personID, const std::string& edgeID, double pos, 
     if (!vehicleType) {
         throw TraCIException("Invalid type '" + typeID + "' for person '" + personID + "'");
     }
+    vehicleParams.vtypeid = typeID;
 
     const MSEdge* edge = MSEdge::dictionary(edgeID);
     if (!edge) {

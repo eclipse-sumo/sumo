@@ -1155,6 +1155,38 @@ Previously defined vehicle type distributions can be referenced as well.
 </routes>
 ```
 
+### Deterministic distributions
+
+By default, each vehicle draws its type randomly, so the shares of the types only approximate their probabilities.
+With attribute `deterministic="N"` (a positive integer), [sumo](sumo.md) assigns the types in a fixed sequence with a period of N assignments.
+
+```xml
+<routes>
+    <vTypeDistribution id="typedist1" deterministic="10">
+        <vType id="type1" probability="0.7"/>
+        <vType id="type2" probability="0.3"/>
+    </vTypeDistribution>
+    <flow id="f" type="typedist1" begin="0" end="100" number="10" from="beg" to="end"/>
+</routes>
+```
+
+Any N consecutive assignments contain each type in proportion to its probability (here 7 times `type1` and 3 times `type2`).
+If the probabilities do not give whole numbers, the types with the largest remainders get one more assignment.
+If N is too small to assign a type at least once, sumo writes a warning and never assigns this type.
+The sequence spreads the types evenly over the period and does not depend on **--seed**.
+
+- Vehicles, persons and containers use up the sequence in the order in which sumo creates them. All elements that reference the distribution share one sequence.
+- This includes the vehicles of [person trips](Specification/Persons.md#persontrips) (attribute `vTypes`, or a distribution that replaces a default type such as `DEFAULT_VEHTYPE`). A trip also uses up these types if it does not use the vehicle, for example because the type is not allowed on the start edge or because walking is faster.
+- Objects which are removed by scaling do not use up the sequence, so the shares of the types also hold with option **--scale**.
+- The attribute `scale` of a type changes its share, and the number of all objects with this distribution is scaled with the mean scale of its types. In the example above, 100 vehicles with `scale="0.5"` for `type2` become 70 vehicles of `type1` and 15 vehicles of `type2`. A type with `scale="0"` is not assigned unless this holds for all types.
+- A vehicle that cannot be created also uses up its type. Examples are a call of `vehicle.add` via TraCI that fails although the vehicle id is unused, and a vehicle that sumo skips with option **--ignore-route-errors**.
+- Assigning the distribution via TraCI (`setType`) or a [calibrator](Simulation/Calibrator.md) also uses up one element. If a calibrator cannot insert a vehicle, the next attempt uses the same type, unless this type is not allowed on the edge. Queries (e.g. `vehicletype.getLength`) return the next type without using it up.
+- A calibrator which [maps the types between two distributions](Simulation/Calibrator.md#mapping_between_vtypedistributions) selects the new type by its position in the distribution. This neither follows nor uses up the sequence.
+- The [ToC device](ToC_Device.md), parameter `device.container.loadedType` and a calibrator which restores the original type still draw randomly from the distribution.
+- The position in the sequence is part of a [saved simulation state](Simulation/SaveAndLoad.md).
+- A distribution which references other distributions in `vTypes` uses its own attribute only.
+- The routers ([duarouter](duarouter.md), ...) ignore the attribute and draw types randomly.
+
 ## Route Distributions
 
 ```xml

@@ -465,6 +465,8 @@ MSCalibrator::execute(SUMOTime currentTime) {
             } catch (const ProcessError& e) {
                 if (!MSGlobals::gCheckRoutes) {
                     WRITE_WARNING(e.what());
+                    // a deterministic distribution must not offer the same type again
+                    vc.advanceVTypeSequence(pars->vtypeid, vtype);
                     vehicle = nullptr;
                     break;
                 } else {
@@ -502,6 +504,10 @@ MSCalibrator::execute(SUMOTime currentTime) {
                     std::cout << "F ";
                 }
 #endif
+                if ((vehicle->getRouteValidity(false) & (MSBaseVehicle::ROUTE_START_INVALID_LANE | MSBaseVehicle::ROUTE_START_INVALID_PERMISSIONS)) != 0) {
+                    // a deterministic distribution must not offer the same type again
+                    vc.advanceVTypeSequence(pars->vtypeid, vtype);
+                }
                 MSNet::getInstance()->getVehicleControl().deleteVehicle(vehicle, true);
                 break;
             }
@@ -599,7 +605,7 @@ MSCalibrator::updateMeanData() {
 
 
 bool
-MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification /* reason */, const MSLane* /* enteredLane */) {
+MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification reason, const MSLane* /* enteredLane */) {
     if (myParent == nullptr) {
         return false;
     }
@@ -648,8 +654,11 @@ MSCalibrator::VehicleRemover::notifyEnter(SUMOTrafficObject& veh, Notification /
                     veh.replaceVehicleType(newDist->getVals()[distIndex]);
                 }
             }
-            if (!matchDistribution) {
-                MSVehicleType* vehicleType = MSNet::getInstance()->getVehicleControl().getVType(typeID);
+            // a lane change must not take a second type from a deterministic distribution
+            const bool keepType = reason == NOTIFICATION_LANE_CHANGE && vc.hasVTypeSequence(typeID)
+                                  && std::find(newDist->getVals().begin(), newDist->getVals().end(), &veh.getVehicleType()) != newDist->getVals().end();
+            if (!matchDistribution && !keepType) {
+                MSVehicleType* vehicleType = MSNet::getInstance()->getVehicleControl().assignVType(typeID);
                 if (vehicleType == nullptr) {
                     throw ProcessError("Unknown vehicle type '" + typeID + "' in calibrator '" + myParent->getID() + "'");
                 }
@@ -665,7 +674,7 @@ bool
 MSCalibrator::VehicleRemover::notifyLeave(SUMOTrafficObject& veh, double /* lastPos */, Notification reason, const MSLane* /* enteredLane */) {
     if (myUndoCalibration && reason != NOTIFICATION_LANE_CHANGE) {
         // TODO check for distributions
-        veh.replaceVehicleType(MSNet::getInstance()->getVehicleControl().getVType(veh.getParameter().vtypeid));
+        veh.replaceVehicleType(MSNet::getInstance()->getVehicleControl().drawVType(veh.getParameter().vtypeid));
     }
     return true;
 }

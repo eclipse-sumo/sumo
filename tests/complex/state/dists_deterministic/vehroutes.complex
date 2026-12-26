@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T15:49:41.511783+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <vehroute-output value="vehroutes.xml"/>
+        <save-state.times value="100"/>
+        <save-state.files value="state.xml"/>
+        <save-state.rng value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="add.0" type="a" depart="0.00" arrival="54.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.0" type="manual" depart="5.00" arrival="55.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.1" type="b" depart="20.00" arrival="56.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.0" type="a" depart="10.00" arrival="57.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.1" type="a" depart="34.00" arrival="58.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.1" type="manual" depart="25.00" arrival="59.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.2" type="a" depart="40.00" arrival="60.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.2" type="manual" depart="45.00" arrival="64.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.2" type="half" depart="58.00" arrival="78.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.3" type="b" depart="60.00" arrival="80.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.3" type="manual" depart="65.00" arrival="82.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.4" type="a" depart="80.00" arrival="145.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.3" type="a" depart="82.00" arrival="145.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.5" type="b" depart="100.00" arrival="146.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.4" type="manual" depart="85.00" arrival="147.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.5" type="manual" depart="105.00" arrival="148.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.4" type="a" depart="107.00" arrival="148.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.6" type="a" depart="120.00" arrival="150.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.6" type="manual" depart="125.00" arrival="150.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.5" type="a" depart="130.00" arrival="151.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.7" type="b" depart="140.00" arrival="157.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.7" type="manual" depart="145.00" arrival="161.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.6" type="a" depart="154.00" arrival="169.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.8" type="manual" depart="165.00" arrival="234.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.8" type="a" depart="160.00" arrival="235.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="add.9" type="b" depart="180.00" arrival="235.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="route.7" type="half" depart="178.00" arrival="238.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+    <vehicle id="toc.9" type="manual" depart="185.00" arrival="240.00">
+        <route edges="WC CE"/>
+    </vehicle>
+
+</routes>

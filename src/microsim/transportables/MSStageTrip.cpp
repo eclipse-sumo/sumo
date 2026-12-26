@@ -120,6 +120,28 @@ MSStageTrip::getEdgePos(SUMOTime /* now */) const {
 }
 
 
+void
+MSStageTrip::reserveVTypes(MSVehicleControl& vehControl) {
+    if (myReservedVTypes.empty()) {
+        std::vector<std::string> ids = StringTokenizer(myVTypes).getVector();
+        if (ids.empty()) {
+            // the default types may be distributions as well
+            if ((myModeSet & SVC_PASSENGER) != 0) {
+                ids.push_back(DEFAULT_VTYPE_ID);
+            }
+            if ((myModeSet & SVC_BICYCLE) != 0) {
+                ids.push_back(DEFAULT_BIKETYPE_ID);
+            }
+        }
+        for (const std::string& id : ids) {
+            if (vehControl.hasVTypeSequence(id)) {
+                myReservedVTypes.emplace_back(id, vehControl.assignVType(id));
+            }
+        }
+    }
+}
+
+
 std::vector<SUMOVehicle*>
 MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transportable, const MSEdge* origin) {
     std::vector<SUMOVehicleParameter*> pars;
@@ -153,6 +175,7 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
     }
     ConstMSRoutePtr const routeDummy = std::make_shared<MSRoute>(transportable->getID() + "_0", ConstMSEdgeVector({ origin }), false, nullptr, StopParVector());
     std::vector<SUMOVehicle*> result;
+    auto reserved = myReservedVTypes.begin();
     for (SUMOVehicleParameter* vehPar : pars) {
         const bool isTaxi = vehPar->line == "taxi" && (myModeSet & SVC_TAXI) != 0;
         if (myDepartPos != 0) {
@@ -165,7 +188,13 @@ MSStageTrip::getVehicles(MSVehicleControl& vehControl, MSTransportable* transpor
         vehPar->parametersSet |= VEHPARS_ARRIVALSPEED_SET;
         vehPar->arrivalSpeedProcedure = ArrivalSpeedDefinition::GIVEN;
         vehPar->arrivalSpeed = 0;
-        MSVehicleType* type = vehControl.getVType(vehPar->vtypeid);
+        MSVehicleType* type = nullptr;
+        if (!isTaxi && reserved != myReservedVTypes.end() && reserved->first == vehPar->vtypeid) {
+            type = reserved->second;
+            reserved++;
+        } else {
+            type = vehControl.getVType(vehPar->vtypeid);
+        }
         if (type->getVehicleClass() != SVC_IGNORING && (origin->getPermissions() & type->getVehicleClass()) == 0 && !isTaxi) {
             WRITE_WARNINGF(TL("Ignoring vehicle type '%' when routing person '%' because it is not allowed on the start edge."), type->getID(), transportable->getID());
             delete vehPar;
@@ -385,10 +414,14 @@ MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now
             // TODO we should probably use the rng of the lane here
             myDepartPos = RandHelper::rand(myOrigin->getLength());
         }
+        reserveVTypes(net->getVehicleControl());
         MSStageWaiting start(myOrigin, myOriginStop, -1, transportable->getParameter().depart, myDepartPos, "start", true);
         result = reroute(transportable->getParameter().depart, net->getIntermodalRouter(0), transportable, &start, myOrigin, myDestination, stages);
     }
+    myReservedVTypes.clear();
     if (myVehicleToAdd != nullptr) {
+        // the type was already taken from its distribution before routing and adding the vehicle takes it again
+        net->getVehicleControl().advanceVTypeSequence(myVehicleToAdd->getParameter().vtypeid, &myVehicleToAdd->getVehicleType(), true);
         net->getVehicleControl().addVehicle(myVehicleToAdd->getID(), myVehicleToAdd);
         myVehicleToAdd = nullptr;
     }
@@ -403,6 +436,7 @@ MSStageTrip::setArrived(MSNet* net, MSTransportable* transportable, SUMOTime now
 bool
 MSStageTrip::proceed(MSNet* net, MSTransportable* transportable, SUMOTime now, MSStage* previous) {
     myDepartPos = previous->getArrivalPos();
+    reserveVTypes(net->getVehicleControl());
 #ifndef THREAD_POOL
 #ifdef HAVE_FOX
     MFXWorkerThread::Pool& threadPool = MSNet::getInstance()->getEdgeControl().getThreadPool();

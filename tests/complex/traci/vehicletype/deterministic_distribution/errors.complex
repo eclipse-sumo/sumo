@@ -1,0 +1,4 @@
+Error: Answered with error to command 0xc4: Departure speed for vehicle 'mixed0' is too high for the vehicle type 'slow'.
+Error: Answered with error to command 0xc4: Departure speed for vehicle 'mixed2' is too high for the vehicle type 'slow'.
+Error: Answered with error to command 0xc4: Could not build dummy route for vehicle class: 'rail'
+Error: Answered with error to command 0xc4: Could not build dummy route for vehicle class: 'rail'
