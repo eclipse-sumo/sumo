@@ -1003,6 +1003,7 @@ MSVehicle::MSVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     myActionStep(true),
     myLastActionTime(0),
     myLane(nullptr),
+    myTeleportLane(nullptr),
     myLaneChangeModel(nullptr),
     myLastBestLanesEdge(nullptr),
     myLastBestLanesInternalLane(nullptr),
@@ -5665,6 +5666,7 @@ MSVehicle::enterLaneAtMove(MSLane* enteredLane, bool onTeleporting) {
         myState.myPos = 0;
         myCachedPosition = Position::INVALID;
         activateReminders(MSMoveReminder::NOTIFICATION_TELEPORT, enteredLane);
+        myTeleportLane = enteredLane;
     }
     // update via
     if (myParameter->via.size() > 0 &&  myLane->getEdge().getID() == myParameter->via.front()) {
@@ -5859,6 +5861,14 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
     assert(myState.myPos >= 0);
     assert(myState.mySpeed >= 0);
     myLane = enteredLane;
+    // a teleporting vehicle may be inserted on another lane than the one it has the reminders of
+    const bool changedLane = (notification == MSMoveReminder::NOTIFICATION_TELEPORT
+                              && myTeleportLane != nullptr && myTeleportLane != enteredLane);
+    if (changedLane) {
+        // must be done before setting myAmOnNet (there is no partial occupation to reset)
+        leaveLane(MSMoveReminder::NOTIFICATION_LANE_CHANGE, enteredLane);
+    }
+    myTeleportLane = nullptr;
     myAmOnNet = true;
     // schedule action for the next timestep
     myLastActionTime = MSNet::getInstance()->getCurrentTimeStep() + DELTA_T;
@@ -5866,7 +5876,7 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
         if (notification == MSMoveReminder::NOTIFICATION_PARKING && myInfluencer != nullptr) {
             drawOutsideNetwork(false);
         }
-        // set and activate the new lane's reminders, teleports already did that at enterLaneAtMove
+        // set and activate the new lane's reminders, teleports did that at enterLaneAtMove (see below)
         for (std::vector< MSMoveReminder* >::const_iterator rem = enteredLane->getMoveReminders().begin(); rem != enteredLane->getMoveReminders().end(); ++rem) {
             addReminder(*rem);
         }
@@ -5875,6 +5885,12 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
         myLastBestLanesEdge = nullptr;
         myLastBestLanesInternalLane = nullptr;
         myLaneChangeModel->resetState();
+        if (changedLane) {
+            for (MSMoveReminder* const rem : enteredLane->getMoveReminders()) {
+                addReminder(rem);
+            }
+            activateReminders(MSMoveReminder::NOTIFICATION_LANE_CHANGE, enteredLane);
+        }
         while (!myStops.empty() && myStops.front().edge == myCurrEdge && &myStops.front().lane->getEdge() == &myLane->getEdge()
                 && myStops.front().pars.endPos < pos) {
             WRITE_WARNINGF(TL("Vehicle '%' skips stop on lane '%' time=%."), getID(), myStops.front().lane->getID(),

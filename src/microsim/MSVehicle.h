@@ -1903,6 +1903,9 @@ protected:
     /// The lane the vehicle is on
     MSLane* myLane;
 
+    /// @brief The lane whose move reminders were registered while teleporting (nullptr otherwise)
+    const MSLane* myTeleportLane;
+
     MSAbstractLaneChangeModel* myLaneChangeModel;
 
     const MSEdge* myLastBestLanesEdge;
