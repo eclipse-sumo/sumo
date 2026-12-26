@@ -1,0 +1,7 @@
+<additional>
+    <rerouter id="rerouter" name="" edges="3si">
+        <interval begin="0" end="10">
+            <destProbReroute id="4o" probability="1"/>
+        </interval>
+    </rerouter>
+</additional>
