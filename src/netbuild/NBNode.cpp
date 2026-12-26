@@ -1003,10 +1003,57 @@ NBNode::computeInternalLaneShape(const NBEdge* fromE, const NBEdge::Connection& 
             std::cout << "computeInternalLaneShape node " << getID() << " fromE=" << fromE->getID() << " toE=" << con.toEdge->getID() << "\n";
         }
 #endif
+        const bool isTurnaround = fromE->getTurnDestination() == con.toEdge;
         ret = computeSmoothShape(fromShape, toShape,
-                                 numPoints, fromE->getTurnDestination() == con.toEdge,
+                                 numPoints, isTurnaround,
                                  extrapolateBeg, extrapolateEnd, recordError,
                                  shapeFlag | HOBBY_CURVE);
+        if (!isTurnaround && dir != LinkDirection::TURN && !con.indirectLeft && ret.size() >= 2 && getShape().size() > 2
+                && OptionsCont::getOptions().getFloat("junctions.curve-scale") > 0
+                && fromShape.size() >= 2 && toShape.size() >= 2
+                && fromShape[-2].distanceTo2D(fromShape.back()) > NUMERICAL_EPS && toShape[0].distanceTo2D(toShape[1]) > NUMERICAL_EPS
+                && fromShape.back().distanceTo2D(toShape.front()) > NUMERICAL_EPS) {
+            const double startAngle = fromShape.angleAt2D(-2);
+            const double endAngle = toShape.angleAt2D(0);
+            const auto pointsBackward = [&](const PositionVector& shape) {
+                return shape.size() >= 2
+                       && ((shape[0].distanceTo2D(shape[1]) > NUMERICAL_EPS
+                            && fabs(GeomHelper::angleDiff(startAngle, shape.angleAt2D(0))) > M_PI / 2 + NUMERICAL_EPS)
+                           || (shape[-2].distanceTo2D(shape.back()) > NUMERICAL_EPS
+                               && fabs(GeomHelper::angleDiff(shape.angleAt2D(-2), endAngle)) > M_PI / 2 + NUMERICAL_EPS));
+            };
+            if (pointsBackward(ret)) {
+                // Keep the existing Hobby curve unless the legacy quadratic has the same reversal.
+                bool ok = true;
+                PositionVector legacy = bezierControlPoints(fromShape, toShape, isTurnaround,
+                                              extrapolateBeg, extrapolateEnd, ok, nullptr, DEG2RAD(5), shapeFlag);
+                if (legacy.size() == 3 && pointsBackward(legacy.bezier(numPoints))) {
+                    const Position& beg = fromShape.back();
+                    const Position& end = toShape.front();
+                    const double length = MIN2(10.0, beg.distanceTo2D(end) / 2);
+                    PositionVector controls;
+                    controls.push_back(beg);
+                    controls.push_back(Position(beg.x() + length * cos(startAngle), beg.y() + length * sin(startAngle), beg.z()));
+                    controls.push_back(Position(end.x() - length * cos(endAngle), end.y() - length * sin(endAngle), end.z()));
+                    controls.push_back(end);
+                    PositionVector replacement = controls.bezier(numPoints);
+                    if (replacement.size() > 2 && replacement.front() == beg && replacement.back() == end
+                            && !pointsBackward(replacement)
+                            && std::all_of(replacement.begin() + 1, replacement.end() - 1,
+                                           [this](const Position& point) { return getShape().around(point); })) {
+                        PositionVector border = getShape();
+                        border.closePolygon();
+                        const double maxOffset = replacement.length2D() - POSITION_EPS;
+                        const auto crossings = replacement.intersectsAtLengths2D(border);
+                        if (std::none_of(crossings.begin(), crossings.end(), [maxOffset](double offset) {
+                            return offset > POSITION_EPS && offset < maxOffset;
+                        })) {
+                            ret = replacement.smoothedZFront();
+                        }
+                    }
+                }
+            }
+        }
     }
     const NBEdge::Lane& lane = fromE->getLaneStruct(con.fromLane);
     if (lane.endOffset > 0) {
