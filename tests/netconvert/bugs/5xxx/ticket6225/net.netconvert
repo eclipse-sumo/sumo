@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T17:59:11.502673+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T17:59:30.515092+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -53,13 +53,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_1_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="98.40,107.20 98.40,92.80"/>
     </edge>
     <edge id=":C_2" function="internal">
-        <lane id=":C_2_0" index="0" disallow="pedestrian" speed="7.80" length="9.14" shape="98.40,107.20 99.19,104.07 101.24,101.24 103.20,99.83"/>
+        <lane id=":C_2_0" index="0" disallow="pedestrian" speed="7.80" length="4.21" shape="98.40,107.20 99.19,104.07 99.77,103.28"/>
     </edge>
     <edge id=":C_12" function="internal">
         <lane id=":C_12_0" index="0" disallow="pedestrian" speed="6.53" length="4.26" shape="96.80,102.80 95.31,101.93 92.80,101.60"/>
     </edge>
     <edge id=":C_13" function="internal">
-        <lane id=":C_13_0" index="0" disallow="pedestrian" speed="7.80" length="4.30" shape="103.20,99.83 104.07,99.19 107.20,98.40"/>
+        <lane id=":C_13_0" index="0" disallow="pedestrian" speed="7.80" length="9.23" shape="99.77,103.28 101.24,101.24 104.07,99.19 107.20,98.40"/>
     </edge>
     <edge id=":C_3" function="internal">
         <lane id=":C_3_0" index="0" disallow="pedestrian" speed="6.53" length="4.84" shape="107.20,101.60 104.69,101.93 102.95,102.95 102.80,103.20"/>
@@ -68,13 +68,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_4_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="107.20,101.60 92.80,101.60"/>
     </edge>
     <edge id=":C_5" function="internal">
-        <lane id=":C_5_0" index="0" disallow="pedestrian" speed="7.80" length="9.14" shape="107.20,101.60 104.07,100.81 101.24,98.76 99.83,96.80"/>
+        <lane id=":C_5_0" index="0" disallow="pedestrian" speed="7.80" length="4.21" shape="107.20,101.60 104.07,100.81 103.28,100.23"/>
     </edge>
     <edge id=":C_14" function="internal">
         <lane id=":C_14_0" index="0" disallow="pedestrian" speed="6.53" length="4.26" shape="102.80,103.20 101.93,104.69 101.60,107.20"/>
     </edge>
     <edge id=":C_15" function="internal">
-        <lane id=":C_15_0" index="0" disallow="pedestrian" speed="7.80" length="4.30" shape="99.83,96.80 99.19,95.93 98.40,92.80"/>
+        <lane id=":C_15_0" index="0" disallow="pedestrian" speed="7.80" length="9.23" shape="103.28,100.23 101.24,98.76 99.19,95.93 98.40,92.80"/>
     </edge>
     <edge id=":C_6" function="internal">
         <lane id=":C_6_0" index="0" disallow="pedestrian" speed="6.53" length="4.84" shape="101.60,92.80 101.93,95.31 102.95,97.05 103.20,97.20"/>
@@ -83,13 +83,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":C_7_0" index="0" disallow="pedestrian" speed="13.89" length="14.40" shape="101.60,92.80 101.60,107.20"/>
     </edge>
     <edge id=":C_8" function="internal">
-        <lane id=":C_8_0" index="0" disallow="pedestrian" speed="7.80" length="9.14" shape="101.60,92.80 100.81,95.93 98.76,98.76 96.80,100.17"/>
+        <lane id=":C_8_0" index="0" disallow="pedestrian" speed="7.80" length="4.21" shape="101.60,92.80 100.81,95.93 100.23,96.72"/>
     </edge>
     <edge id=":C_16" function="internal">
         <lane id=":C_16_0" index="0" disallow="pedestrian" speed="6.53" length="4.26" shape="103.20,97.20 104.69,98.07 107.20,98.40"/>
     </edge>
     <edge id=":C_17" function="internal">
-        <lane id=":C_17_0" index="0" disallow="pedestrian" speed="7.80" length="4.30" shape="96.80,100.17 95.93,100.81 92.80,101.60"/>
+        <lane id=":C_17_0" index="0" disallow="pedestrian" speed="7.80" length="9.23" shape="100.23,96.72 98.76,98.76 95.93,100.81 92.80,101.60"/>
     </edge>
     <edge id=":C_9" function="internal">
         <lane id=":C_9_0" index="0" disallow="pedestrian" speed="6.53" length="4.84" shape="92.80,98.40 95.31,98.07 97.05,97.05 97.20,96.80"/>
@@ -193,16 +193,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id="C" type="traffic_light" x="100.00" y="100.00" incLanes="NC_0 NC_1 EC_0 EC_1 SC_0 SC_1 WC_0 WC_1 :C_w1_0 :C_w2_0 :C_w3_0 :C_w0_0" intLanes=":C_12_0 :C_1_0 :C_13_0 :C_14_0 :C_4_0 :C_15_0 :C_16_0 :C_7_0 :C_17_0 :C_18_0 :C_10_0 :C_19_0 :C_c0_0 :C_c1_0 :C_c2_0 :C_c3_0" shape="94.80,107.20 105.20,107.20 105.42,106.09 105.70,105.70 106.09,105.42 106.59,105.26 107.20,105.20 107.20,94.80 106.09,94.58 105.70,94.30 105.42,93.91 105.26,93.41 105.20,92.80 94.80,92.80 94.58,93.91 94.30,94.30 93.91,94.58 93.41,94.74 92.80,94.80 92.80,105.20 93.91,105.42 94.30,105.70 94.58,106.09 94.74,106.59">
         <request index="0"  response="1001000100000000" foes="1001000100010000" cont="1"/>
-        <request index="1"  response="0101101100100000" foes="0101111100110000" cont="0"/>
+        <request index="1"  response="0101101000100000" foes="0101111100110000" cont="0"/>
         <request index="2"  response="0011100011100000" foes="0011110011110000" cont="1"/>
         <request index="3"  response="0011100010000000" foes="0011100010000000" cont="1"/>
         <request index="4"  response="1010100110000111" foes="1010100110000111" cont="0"/>
         <request index="5"  response="0110011110000110" foes="0110011110000110" cont="1"/>
         <request index="6"  response="0110000000000100" foes="0110010000000100" cont="1"/>
-        <request index="7"  response="0101100000101100" foes="0101110000111100" cont="0"/>
+        <request index="7"  response="0101100000101000" foes="0101110000111100" cont="0"/>
         <request index="8"  response="1100100000100011" foes="1100110000110011" cont="1"/>
         <request index="9"  response="1100000000100010" foes="1100000000100010" cont="1"/>
-        <request index="10" response="1010000111100110" foes="1010000111100110" cont="0"/>
+        <request index="10" response="1010000111000110" foes="1010000111100110" cont="0"/>
         <request index="11" response="1001000110011110" foes="1001000110011110" cont="1"/>
         <request index="12" response="0000000000000000" foes="0000100010001111" cont="0"/>
         <request index="13" response="0000000000000000" foes="0000010001111100" cont="0"/>
@@ -215,11 +215,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="W" type="dead_end" x="0.00" y="100.00" incLanes="CW_0 CW_1" intLanes="" shape="0.00,100.00 0.00,105.20 0.00,100.00"/>
 
     <junction id=":C_12_0" type="internal" x="96.80" y="102.80" incLanes=":C_0_0" intLanes=":C_4_0 :C_8_0 :C_c0_0 :C_c3_0"/>
-    <junction id=":C_13_0" type="internal" x="103.20" y="99.83" incLanes=":C_2_0" intLanes=":C_4_0 :C_5_0 :C_6_0 :C_7_0 :C_10_0 :C_11_0 :C_c0_0 :C_c1_0"/>
+    <junction id=":C_13_0" type="internal" x="99.77" y="103.28" incLanes=":C_2_0 SC_1" intLanes=":C_4_0 :C_5_0 :C_6_0 :C_7_0 :C_10_0 :C_11_0 :C_c0_0 :C_c1_0"/>
     <junction id=":C_14_0" type="internal" x="102.80" y="103.20" incLanes=":C_3_0" intLanes=":C_7_0 :C_11_0 :C_c0_0 :C_c1_0"/>
-    <junction id=":C_15_0" type="internal" x="99.83" y="96.80" incLanes=":C_5_0" intLanes=":C_1_0 :C_2_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_c1_0 :C_c2_0"/>
+    <junction id=":C_15_0" type="internal" x="103.28" y="100.23" incLanes=":C_5_0 WC_1" intLanes=":C_1_0 :C_2_0 :C_7_0 :C_8_0 :C_9_0 :C_10_0 :C_c1_0 :C_c2_0"/>
     <junction id=":C_16_0" type="internal" x="103.20" y="97.20" incLanes=":C_6_0" intLanes=":C_2_0 :C_10_0 :C_c1_0 :C_c2_0"/>
-    <junction id=":C_17_0" type="internal" x="96.80" y="100.17" incLanes=":C_8_0" intLanes=":C_0_0 :C_1_0 :C_4_0 :C_5_0 :C_10_0 :C_11_0 :C_c2_0 :C_c3_0"/>
+    <junction id=":C_17_0" type="internal" x="100.23" y="96.72" incLanes=":C_8_0 NC_1" intLanes=":C_0_0 :C_1_0 :C_4_0 :C_5_0 :C_10_0 :C_11_0 :C_c2_0 :C_c3_0"/>
     <junction id=":C_18_0" type="internal" x="97.20" y="96.80" incLanes=":C_9_0" intLanes=":C_1_0 :C_5_0 :C_c2_0 :C_c3_0"/>
     <junction id=":C_19_0" type="internal" x="100.09" y="103.09" incLanes=":C_11_0 EC_1 NC_1 SC_1" intLanes=":C_1_0 :C_2_0 :C_3_0 :C_4_0 :C_7_0 :C_8_0 :C_c0_0 :C_c3_0"/>
 

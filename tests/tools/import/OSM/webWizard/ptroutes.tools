@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22 20:34:39.509676 by Eclipse SUMO osmWebWizard.py v1_29_0+0815-fdf86e83dbf9
+<!-- generated on 2026-12-26 20:29:18.755303 by Eclipse SUMO osmWebWizard.py v1_29_0+0857-d085324523f
 <configuration>
-    <net-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm.net.xml.gz"/>
-    <ptlines-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm_ptlines.xml"/>
-    <ptstops-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm_stops.add.xml"/>
-    <output-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/osm_pt.rou.xml"/>
-    <stopinfos-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/stopinfos.xml"/>
-    <routes-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/vehroutes.xml"/>
-    <trips-file value="/home/micha/.texttest/tmp/dynamic_gui.22Dec203315.1148804/tools/import/OSM/webWizard/test/trips.trips.xml"/>
+    <net-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/osm.net.xml.gz"/>
+    <ptlines-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/osm_ptlines.xml"/>
+    <ptstops-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/osm_stops.add.xml"/>
+    <output-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/osm_pt.rou.xml"/>
+    <stopinfos-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/stopinfos.xml"/>
+    <routes-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/vehroutes.xml"/>
+    <trips-file value="/home/mark/sumo-goal-20261224/tmp/tmpyq2gi7w9/w/tools.26Dec202911.626918/tools/import/OSM/webWizard/test/trips.trips.xml"/>
     <end value="900.0"/>
     <min-stops value="0"/>
     <extend-to-fringe value="True"/>
@@ -55,8 +55,8 @@
         <stop busStop="-3869306766" duration="20" until="304.0"/> <!-- U Französische Straße -->
         <stop busStop="3869306772" duration="20" until="373.0"/> <!-- Unter den Linden/Friedrichstraße -->
         <stop busStop="3869306764" duration="20" until="455.0"/> <!-- S+U Friedrichstraße -->
-        <stop busStop="3869306762" duration="20" until="592.0"/> <!-- Friedrichstraße/Reinhardtstraße -->
-        <stop busStop="3869306759" duration="20" until="652.0"/> <!-- Deutsches Theater -->
+        <stop busStop="3869306762" duration="20" until="590.0"/> <!-- Friedrichstraße/Reinhardtstraße -->
+        <stop busStop="3869306759" duration="20" until="650.0"/> <!-- Deutsches Theater -->
     </route>
     <route id="pt_bus_147:1" edges="-176043807#3 -176043807#0 -176043806#1 -176043806#0 -437325051#1 -437325051#0 -111251382#2 541295978 389705415#1 -541295974 6228081 -222328410 -465376254 -4402228 190447768#1 195411602#1 465376240 195411604 11483007 -169999355 -461526153 -194069450#1 -194069450#0 171423001#0 171423001#1 171423001#2 35557143#0 35557143#1 389101365#0 389101365#1 66071366#0 66071366#1 66071366#2 23755950#0 23755950#1 4611696#1 4611696#4 4611696#5 8008608 -120675240#1 -120675240#0 -43156728#4 -43156728#2 -43156728#1 -43156728#0 -52328295#1 -328426193#1" >
         <stop busStop="-3869306760" duration="20" until="62.0"/> <!-- Deutsches Theater -->
@@ -72,7 +72,7 @@
         <stop busStop="-3869306761" duration="20" until="117.0"/> <!-- Friedrichstraße/Reinhardtstraße -->
         <stop busStop="-3869306765" duration="20" until="226.0"/> <!-- S+U Friedrichstraße -->
         <stop busStop="-3869306770" duration="20" until="327.0"/> <!-- Unter den Linden/Friedrichstraße -->
-        <stop busStop="3869306767" duration="20" until="395.0"/> <!-- U Französische Straße -->
+        <stop busStop="3869306767" duration="20" until="396.0"/> <!-- U Französische Straße -->
         <stop busStop="3869306774" duration="20" until="505.0"/> <!-- Werderscher Markt -->
         <stop busStop="-3867910422" duration="20" until="613.0"/> <!-- Neumannsgasse -->
     </route>
@@ -81,8 +81,8 @@
         <stop busStop="-3869306773" duration="20" until="219.0"/> <!-- Werderscher Markt -->
         <stop busStop="-3869306766" duration="20" until="300.0"/> <!-- U Französische Straße -->
         <stop busStop="3869306772" duration="20" until="395.0"/> <!-- Unter den Linden/Friedrichstraße -->
-        <stop busStop="3869306764" duration="20" until="491.0"/> <!-- S+U Friedrichstraße -->
-        <stop busStop="3869306762" duration="20" until="564.0"/> <!-- Friedrichstraße/Reinhardtstraße -->
+        <stop busStop="3869306764" duration="20" until="490.0"/> <!-- S+U Friedrichstraße -->
+        <stop busStop="3869306762" duration="20" until="563.0"/> <!-- Friedrichstraße/Reinhardtstraße -->
         <stop busStop="3869306759" duration="20" until="624.0"/> <!-- Deutsches Theater -->
     </route>
     <route id="pt_bus_200:0" color="149,39,110" edges="24914141#0 24914141#2 24914141#3 24914141#4 24914141#6 318282850#0 318282850#2 112128419#1 112128419#2 415280722 195401013#2 195401013#3 24914992#1 171826985#0 171826985#1 171826985#3 24913519#1 24913519#2 541763975 202156995#0 202156995#1 4067932#1 339201219 541763974 61584187#0 61584187#1 61584187#2 61584187#3 61584187#4 54048863 15971197 4611699 169195795#0 169195795#1 169195795#2 169195795#5 169195795#6 169195795#7 169195795#8 169195795#10 340498988 188386313#0 188386313#1 155186522 24913267#0 24913267#3 326116286#0 4402014#0 4402014#3 326116285#0 326116285#2" >
@@ -162,7 +162,7 @@
         <stop busStop="4163212867" duration="20" until="47.0"/> <!-- S+U Alexanderplatz/Memhardstraße -->
         <stop busStop="3867910441" duration="20" until="277.0"/> <!-- U Weinmeisterstraße/Gipsstraße -->
         <stop busStop="3867910427" duration="20" until="356.0"/> <!-- S Hackescher Markt -->
-        <stop busStop="2915590925" duration="20" until="451.0"/> <!-- Spandauer Straße/Marienkirche -->
+        <stop busStop="2915590925" duration="20" until="449.0"/> <!-- Spandauer Straße/Marienkirche -->
         <stop busStop="3867910424" duration="20" until="652.0"/> <!-- Nikolaiviertel -->
         <stop busStop="3352479219" duration="20" until="724.0"/> <!-- Fischerinsel -->
     </route>
@@ -172,7 +172,7 @@
         <stop busStop="3867910438" duration="20" until="339.0"/> <!-- Spandauer Straße/Marienkirche -->
         <stop busStop="-3867910426" duration="20" until="428.0"/> <!-- S Hackescher Markt -->
         <stop busStop="3867910439" duration="20" until="552.0"/> <!-- U Weinmeisterstraße -->
-        <stop busStop="270727260" duration="20" until="717.0"/> <!-- S+U Alexanderplatz/Memhardstraße -->
+        <stop busStop="270727260" duration="20" until="716.0"/> <!-- S+U Alexanderplatz/Memhardstraße -->
     </route>
     <route id="pt_bus_N5:0" edges="47016365#0 301241483#2 301241681#0 301241681#1 301241681#2 301241681#5 301241681#6 246052428 301167584#0 112128419#1 112128419#2 415280722 195401013#2 195401013#3 24914992#1 171826985#0 171826985#1 171826985#3 4773465#1 4773465#2 4773465#3 490365295#1 -156364570#3 -156364570#1 -156364570#0 -77348147 -387892378 -478396988" >
         <stop busStop="3907105049" duration="20" until="60.0"/> <!-- U Alexanderplatz -->

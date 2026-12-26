@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-22T20:27:27.058066+01:00 by Eclipse SUMO netconvert v1_29_0+0813-545470ef46c5
+<!-- generated on 2026-12-26T14:09:46.782345+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -197,7 +197,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":127_1_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="13.89" length="24.29" shape="356.55,110.21 356.68,116.81 357.70,122.20 359.05,127.58 360.20,134.13"/>
     </edge>
     <edge id=":127_2" function="internal">
-        <lane id=":127_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.82" length="13.75" shape="356.55,110.21 355.41,114.58 352.76,117.14 348.70,118.22 347.35,118.20"/>
+        <lane id=":127_2_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.82" length="4.37" shape="356.55,110.21 355.45,114.44"/>
     </edge>
     <edge id=":127_3" function="internal">
         <lane id=":127_3_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="3.65" length="4.67" shape="356.55,110.21 355.68,111.36 354.85,111.70 354.08,111.25 353.36,110.00"/>
@@ -206,7 +206,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":127_16_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.00" length="4.00" shape="364.93,115.36 368.93,115.24"/>
     </edge>
     <edge id=":127_17" function="internal">
-        <lane id=":127_17_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.82" length="4.01" shape="347.35,118.20 343.33,118.16"/>
+        <lane id=":127_17_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="8.82" length="13.40" shape="355.45,114.44 355.41,114.58 352.76,117.14 348.70,118.22 343.33,118.16"/>
     </edge>
     <edge id=":127_4" function="internal">
         <lane id=":127_4_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" speed="7.51" length="8.05" shape="343.61,114.97 347.53,115.11 350.53,114.56 351.37,113.88"/>
@@ -756,7 +756,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="6"  response="100001111111000000110" foes="100001111111000000110" cont="0"/>
         <request index="7"  response="100000000000100000100" foes="100000000000100000100" cont="0"/>
         <request index="8"  response="100000000000000000100" foes="100000000000010000100" cont="1"/>
-        <request index="9"  response="010000000000000010100" foes="010000000000001111100" cont="0"/>
+        <request index="9"  response="010000000000000010000" foes="010000000000001111100" cont="0"/>
         <request index="10" response="001000000000000000001" foes="001000000000001100011" cont="1"/>
         <request index="11" response="000000101000000000000" foes="000001111000001000010" cont="1"/>
         <request index="12" response="000100000100000000000" foes="000100000100001000010" cont="0"/>
@@ -779,7 +779,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id=":126_10_0" type="internal" x="491.07" y="142.52" incLanes=":126_1_0" intLanes=":126_7_0 :126_8_0 :126_c0_0 :126_c1_0"/>
     <junction id=":126_11_0" type="internal" x="483.54" y="142.03" incLanes=":126_8_0" intLanes=":126_0_0 :126_1_0 :126_2_0 :126_5_0 :126_9_0 :126_c0_0"/>
     <junction id=":127_16_0" type="internal" x="364.93" y="115.36" incLanes=":127_0_0" intLanes=":127_5_0 :127_10_0 :127_c2_0 :127_c3_0"/>
-    <junction id=":127_17_0" type="internal" x="347.35" y="118.20" incLanes=":127_2_0" intLanes=":127_5_0 :127_6_0 :127_7_0 :127_8_0 :127_9_0 :127_c3_0 :127_c4_0"/>
+    <junction id=":127_17_0" type="internal" x="355.45" y="114.44" incLanes=":127_2_0 31_1" intLanes=":127_5_0 :127_6_0 :127_7_0 :127_8_0 :127_9_0 :127_c3_0 :127_c4_0"/>
     <junction id=":127_18_0" type="internal" x="351.37" y="113.88" incLanes=":127_4_0" intLanes=":127_3_0 :127_9_0 :127_c3_0 :127_c4_0"/>
     <junction id=":127_19_0" type="internal" x="347.17" y="120.25" incLanes=":127_8_0" intLanes=":127_2_0 :127_7_0 :127_c4_0"/>
     <junction id=":127_20_0" type="internal" x="364.95" y="115.68" incLanes=":127_10_0" intLanes=":127_0_0 :127_1_0 :127_5_0 :127_6_0 :127_c2_0"/>
