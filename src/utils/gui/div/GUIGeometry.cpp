@@ -21,6 +21,7 @@
 #include <utils/gui/div/GLHelper.h>
 #include <utils/gui/globjects/GLIncludes.h>
 #include <utils/gui/globjects/GUIGlObjectTypes.h>
+#include <utils/gui/images/GUITextureSubSys.h>
 #include <utils/gui/div/GUIGlobalViewObjectsHandler.h>
 
 #include "GUIGeometry.h"
@@ -178,6 +179,43 @@ GUIGeometry::updateSinglePosGeometry(const Position& position, const double rota
     // set position and rotation
     myShape.push_back(position);
     myShapeRotations.push_back(rotation);
+}
+
+
+void
+GUIGeometry::computeLaneIconGeometry(const PositionVector& shape, const double lateralOffset,
+                                     std::vector<Position>& positions, std::vector<double>& rotations) {
+    const double length = shape.length();
+    // short lanes have no icons
+    if (length > 4) {
+        for (int i = 2; i < length - 1; i += 15) {
+            positions.push_back(shape.positionAtOffset(i, lateralOffset));
+            rotations.push_back(shape.rotationDegreeAtOffset(i));
+        }
+    }
+}
+
+
+void
+GUIGeometry::drawLaneIcons(const SVCPermissions permissions, const std::vector<Position>& positions,
+                           const std::vector<double>& rotations, const double size) {
+    for (int i = 0; i < (int)positions.size(); i++) {
+        GLHelper::pushMatrix();
+        // white keeps the texture colors
+        glColor3d(1, 1, 1);
+        glTranslated(positions[i].x(), positions[i].y(), 0.1);
+        glRotated(rotations[i], 0, 0, -1);
+        glRotated(90, 0, 0, 1);
+        // draw texture box depending of type of restriction
+        if (permissions == SVC_PEDESTRIAN) {
+            GUITexturesHelper::drawTexturedBox(GUITextureSubSys::getTexture(GUITexture::LANE_PEDESTRIAN), size);
+        } else if (permissions == SVC_BICYCLE) {
+            GUITexturesHelper::drawTexturedBox(GUITextureSubSys::getTexture(GUITexture::LANE_BIKE), size);
+        } else if (permissions == SVC_BUS) {
+            GUITexturesHelper::drawTexturedBox(GUITextureSubSys::getTexture(GUITexture::LANE_BUS), size);
+        }
+        GLHelper::popMatrix();
+    }
 }
 
 

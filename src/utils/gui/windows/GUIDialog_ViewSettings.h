@@ -377,6 +377,7 @@ protected:
     FXCheckButton* mySecondaryShape = nullptr;
     FXCheckButton* myHideMacroConnectors = nullptr;
     FXCheckButton* myShowLaneDirection = nullptr;
+    FXCheckButton* myShowLaneIcons = nullptr;
     FXCheckButton* myShowSublanes = nullptr;
     FXCheckButton* mySpreadSuperposed = nullptr;
     FXCheckButton* myDisableHideByZoom = nullptr;
