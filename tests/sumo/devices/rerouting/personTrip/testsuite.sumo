@@ -89,6 +89,9 @@ prefer_walking2
 # public transport via bustops with non matching stops for the same line
 busstop_unmatched
 
+# two stop sequences under one line ID, both can be used
+line_different_stops
+
 # the desired trip is connected for some vClasses but not for the given one
 no_valid_connection
 
