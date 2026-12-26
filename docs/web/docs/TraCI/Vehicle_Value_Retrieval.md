@@ -160,8 +160,8 @@ Some further messages require additional parameters.
 | stopSpeed (0x1d) | compound, [see below](#stopspeed_0x1d) | double | Return the safe speed for stopping at gap computed by the carFollowModel of vehicle | [getStopSpeed](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopSpeed) |
 | junction foes (0x37) | complex | Returns the list of foes within a certain distance of the ego vehicle. | [getJunctionFoes](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getJunctionFoes) |
 | stop parameters (0x55) | string | Returns the attribute by the given name for the stop of the given index (0 is the next stop, -1 is the previous stop etc) for the specified vehicle. If customParam is set to True (1), the user defined custom parameter will returned instead. | [getStopParameter](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopParameter) |
-| stop delay (0x1f) | int (optional), [see below](#stop_delays) | double | Returns the estimated departure delay in s at an upcoming stop with an 'until' value, otherwise -1. | [getStopDelay](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopDelay) |
-| stop arrival delay (0x22) | int (optional), [see below](#stop_delays) | double | Returns the estimated arrival delay in s at an upcoming stop with an 'arrival' value, otherwise INVALID_DOUBLE_VALUE. | [getStopArrivalDelay](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopArrivalDelay) |
+| stop delay (0x1f) | int (optional), [see below](#stop_delays_0x1f_0x22) | double | Returns the estimated departure delay in s at an upcoming stop with an 'until' value, otherwise -1. | [getStopDelay](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopDelay) |
+| stop arrival delay (0x22) | int (optional), [see below](#stop_delays_0x1f_0x22) | double | Returns the estimated arrival delay in s at an upcoming stop with an 'arrival' value, otherwise INVALID_DOUBLE_VALUE. | [getStopArrivalDelay](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.getStopArrivalDelay) |
 
 The request message contents are as following:
 
@@ -284,7 +284,7 @@ from the given speed.
 The stopIndex must be in range [-numberOfPassedStops, numberORemainingStops - 1].
 The customParam is interpreted as a boolean and determines whether an attribute values or a user defined parameter is returned.
 
-### stop delays (0x1f, 0x22)<a name="stop_delays"></a>
+### stop delays (0x1f, 0x22)
 
 The optional *int* selects the upcoming stop. It defaults to 0, the next stop. The values are -1 and INVALID_DOUBLE_VALUE if there is no upcoming stop with that index.
 For later stops the estimates are chained: the arrival is the estimated departure from the previous stop plus the travel time, and the departure is the arrival plus `duration` but not earlier than `until`. Waypoints ignore `duration`. The time of a `jump` that follows an earlier upcoming stop is included. With option **--use-stop-ended** the `ended` time determines the departure. An `onDemand` stop is assumed to be served. Delays due to traffic lights and other vehicles are not included.
