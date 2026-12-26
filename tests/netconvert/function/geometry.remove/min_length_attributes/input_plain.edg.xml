@@ -1,0 +1,16 @@
+<edges>
+    <!-- the short edge comes first in one direction and second in the other -->
+    <edge id="short" from="a" to="b" numLanes="2" priority="1" type="t.short"/>
+    <edge id="long" from="b" to="c" numLanes="2" priority="5" type="t.long" routingType="r.long">
+        <lane index="0" allow="bus"/>
+        <lane index="1" prefer="taxi" changeLeft="bus" changeRight="taxi" friction="0.5"/>
+    </edge>
+    <edge id="-long" from="c" to="b" numLanes="2" priority="5" type="t.long" routingType="r.long">
+        <lane index="0" allow="bus"/>
+        <lane index="1" prefer="taxi" changeLeft="bus" changeRight="taxi" friction="0.5"/>
+    </edge>
+    <edge id="-short" from="b" to="a" numLanes="2" priority="1" type="t.short"/>
+    <!-- both edges exceed min-length: the first edge keeps defining the attributes -->
+    <edge id="first" from="d" to="e" numLanes="1" type="t.first"/>
+    <edge id="second" from="e" to="f" numLanes="1" type="t.second" friction="0.5"/>
+</edges>

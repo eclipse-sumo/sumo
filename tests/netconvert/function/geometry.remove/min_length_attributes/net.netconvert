@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T17:56:36.620502+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <geometry.remove.min-length value="20"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,500.00,100.00" origBoundary="0.00,0.00,500.00,100.00" projParameter="!"/>
+
+    <edge id="-long" from="c" to="a" priority="5" type="t.long" routingType="r.long" shape="500.00,0.00 10.00,0.00 0.00,0.00">
+        <lane id="-long_0" index="0" allow="bus" speed="13.89" length="500.00" shape="500.00,4.80 10.00,4.80 0.00,4.80"/>
+        <lane id="-long_1" index="1" prefer="taxi" speed="13.89" friction="0.50" length="500.00" shape="500.00,1.60 10.00,1.60 0.00,1.60" changeLeft="bus" changeRight="taxi"/>
+    </edge>
+    <edge id="first" from="d" to="f" priority="-1" type="t.first" shape="0.00,100.00 30.00,100.00 500.00,100.00">
+        <lane id="first_0" index="0" speed="13.89" length="500.00" shape="0.00,98.40 30.00,98.40 500.00,98.40"/>
+    </edge>
+    <edge id="short" from="a" to="c" priority="1" type="t.short" shape="0.00,0.00 10.00,0.00 500.00,0.00">
+        <lane id="short_0" index="0" speed="13.89" length="500.00" shape="0.00,-4.80 10.00,-4.80 500.00,-4.80"/>
+        <lane id="short_1" index="1" speed="13.89" length="500.00" shape="0.00,-1.60 10.00,-1.60 500.00,-1.60"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="-long_0 -long_1" intLanes="" shape="0.00,0.00 0.00,6.40 0.00,0.00"/>
+    <junction id="c" type="dead_end" x="500.00" y="0.00" incLanes="short_0 short_1" intLanes="" shape="500.00,0.00 500.00,-6.40 500.00,0.00"/>
+    <junction id="d" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+    <junction id="f" type="dead_end" x="500.00" y="100.00" incLanes="first_0" intLanes="" shape="500.00,96.80 500.00,100.00"/>
+
+</net>

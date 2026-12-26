@@ -7,6 +7,9 @@ exclude
 # removing geometry should work after merging
 after_merge
 
+# joined edges take the lane and edge attributes of the longer segment
+min_length_attributes
+
 # handle overlapping edges running in the same direction
 overlapping_same_dir
 
