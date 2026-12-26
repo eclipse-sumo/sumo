@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T02:38:02.517581+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="1133.81,639.69,1390.21,997.09" origBoundary="1133.81,639.69,1390.21,997.09" projParameter="!"/>
+
+    <edge id=":1356_0" function="internal">
+        <lane id=":1356_0_0" index="0" allow="passenger" speed="6.93" length="5.85" shape="1223.34,766.94 1225.38,768.53 1227.46,768.88 1228.55,768.52"/>
+    </edge>
+    <edge id=":1356_1" function="internal">
+        <lane id=":1356_1_0" index="0" allow="passenger" speed="9.10" length="6.21" shape="1223.34,766.94 1223.93,767.45 1225.62,768.95 1227.38,770.40 1228.18,770.78"/>
+    </edge>
+    <edge id=":1356_2" function="internal">
+        <lane id=":1356_2_0" index="0" allow="passenger" speed="6.93" length="4.09" shape="1228.55,768.52 1229.65,768.15 1232.06,766.49"/>
+    </edge>
+    <edge id=":1356_c0" function="crossing" crossingEdges="1415">
+        <lane id=":1356_c0_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="1229.69,768.72 1226.49,768.86" outlineShape="1229.78,770.72 1226.58,770.85 1226.18,769.80 1225.27,769.72 1226.40,766.86 1229.60,766.72 1232.62,768.06 1231.86,768.56 1231.12,769.09 1230.44,769.64 1229.95,770.19"/>
+    </edge>
+    <edge id=":1356_c1" function="crossing" crossingEdges="1425">
+        <lane id=":1356_c1_0" index="0" allow="pedestrian" speed="2.78" length="3.20" width="4.00" shape="1229.50,766.51 1231.52,769.00" outlineShape="1231.05,765.25 1233.07,767.73 1232.56,768.10 1231.86,768.56 1231.12,769.09 1230.44,769.64 1229.95,770.19 1227.36,767.06 1228.52,766.79 1229.74,766.19"/>
+    </edge>
+    <edge id=":1356_c2" function="crossing" crossingEdges="-1357 1357">
+        <lane id=":1356_c2_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="1221.15,771.66 1225.87,767.33" outlineShape="1219.80,770.18 1224.52,765.86 1224.59,765.79 1225.38,766.59 1226.34,766.99 1227.39,767.06 1228.52,766.79 1227.22,768.81 1222.50,773.13 1226.14,769.79 1225.27,769.72 1223.99,770.18 1222.54,770.72 1221.09,770.87"/>
+    </edge>
+    <edge id=":1356_w0" function="walkingarea">
+        <lane id=":1356_w0_0" index="0" allow="pedestrian" speed="2.78" length="1.98" width="4.00" shape="1229.78,770.72 1231.77,770.63 1233.07,767.73 1232.56,768.10 1231.86,768.56 1231.12,769.09 1230.44,769.64 1229.95,770.19"/>
+    </edge>
+    <edge id=":1356_w1" function="walkingarea">
+        <lane id=":1356_w1_0" index="0" allow="pedestrian" speed="2.78" length="3.87" width="4.00" shape="1231.05,765.25 1229.79,763.70 1225.99,764.51 1224.52,765.86 1225.38,766.59 1226.34,766.99 1227.39,767.06 1228.52,766.79 1229.74,766.19"/>
+    </edge>
+    <edge id=":1356_w2" function="walkingarea">
+        <lane id=":1356_w2_0" index="0" allow="pedestrian" speed="2.78" length="5.32" width="4.00" shape="1219.80,770.18 1218.32,771.53 1226.58,770.85 1226.18,769.80 1225.27,769.72 1223.99,770.18 1222.54,770.72 1221.09,770.87"/>
+    </edge>
+    <edge id=":879_w0" function="walkingarea">
+        <lane id=":879_w0_0" index="0" allow="pedestrian" speed="2.78" length="8.40" width="2.00" shape="1137.65,668.02 1129.97,675.04 1128.62,673.57 1136.29,666.54"/>
+    </edge>
+
+    <edge id="-1357" from="1356" to="879" priority="-1">
+        <lane id="-1357_0" index="0" allow="pedestrian" speed="13.89" length="130.83" width="2.00" shape="1219.06,770.86 1130.71,674.37"/>
+        <lane id="-1357_1" index="1" allow="passenger" speed="13.89" length="130.83" shape="1220.98,769.10 1132.63,672.61"/>
+    </edge>
+    <edge id="1357" from="879" to="1356" priority="-1">
+        <lane id="1357_0" index="0" allow="pedestrian" speed="13.89" length="130.83" width="2.00" shape="1136.91,668.69 1225.25,765.18"/>
+        <lane id="1357_1" index="1" allow="passenger" speed="13.89" length="130.83" shape="1134.99,670.45 1223.34,766.94"/>
+    </edge>
+    <edge id="1415" from="1356" to="522" priority="-1">
+        <lane id="1415_0" index="0" allow="pedestrian" speed="13.89" length="226.45" width="2.00" shape="1230.77,770.67 1240.62,996.91"/>
+        <lane id="1415_1" index="1" allow="passenger" speed="13.89" length="226.45" shape="1228.18,770.78 1238.02,997.02"/>
+    </edge>
+    <edge id="1425" from="1356" to="1424" priority="-1">
+        <lane id="1425_0" index="0" allow="pedestrian" speed="13.89" length="202.70" width="2.00" shape="1230.42,764.48 1387.56,636.43"/>
+        <lane id="1425_1" index="1" allow="passenger" speed="13.89" length="202.70" shape="1232.06,766.49 1389.20,638.45"/>
+    </edge>
+
+    <junction id="1356" type="priority" x="1226.67" y="772.95" incLanes="1357_0 1357_1 :1356_w0_0 :1356_w1_0 :1356_w2_0" intLanes=":1356_2_0 :1356_1_0 :1356_c0_0 :1356_c1_0 :1356_c2_0" shape="1226.58,770.85 1231.77,770.63 1231.88,769.52 1232.06,769.02 1232.32,768.55 1232.65,768.12 1233.07,767.73 1229.79,763.70 1228.21,764.73 1227.54,764.96 1226.95,765.00 1226.43,764.85 1225.99,764.51 1218.32,771.53">
+        <request index="0" response="01000" foes="11000" cont="1"/>
+        <request index="1" response="00000" foes="10100" cont="0"/>
+        <request index="2" response="00010" foes="00010" cont="0"/>
+        <request index="3" response="00000" foes="00001" cont="0"/>
+        <request index="4" response="00011" foes="00011" cont="0"/>
+    </junction>
+    <junction id="1424" type="dead_end" x="1390.21" y="639.69" incLanes="1425_0 1425_1" intLanes="" shape="1386.93,635.66 1390.21,639.69"/>
+    <junction id="522" type="dead_end" x="1236.42" y="997.09" incLanes="1415_0 1415_1" intLanes="" shape="1241.62,996.86 1236.42,997.09"/>
+    <junction id="879" type="dead_end" x="1133.81" y="671.53" incLanes="-1357_0 -1357_1" intLanes="" shape="1133.81,671.53 1129.97,675.04 1133.81,671.53"/>
+
+    <junction id=":1356_2_0" type="internal" x="1228.55" y="768.52" incLanes=":1356_0_0" intLanes=":1356_c1_0 :1356_c2_0"/>
+
+    <connection from="1357" to="1425" fromLane="1" toLane="1" via=":1356_0_0" dir="r" state="m"/>
+    <connection from="1357" to="1415" fromLane="1" toLane="1" via=":1356_1_0" dir="s" state="M"/>
+
+    <connection from=":1356_0" to="1425" fromLane="0" toLane="1" via=":1356_2_0" dir="r" state="m"/>
+    <connection from=":1356_2" to="1425" fromLane="0" toLane="1" dir="r" state="m"/>
+    <connection from=":1356_1" to="1415" fromLane="0" toLane="1" dir="s" state="M"/>
+
+    <connection from=":1356_c0" to=":1356_w2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1356_c1" to=":1356_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1356_c2" to=":1356_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1356_w0" to=":1356_c0" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from=":1356_w0" to="1415" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1356_w1" to=":1356_c1" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from=":1356_w1" to="1425" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="1357" to=":1356_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1356_w2" to=":1356_c2" fromLane="0" toLane="0" dir="s" state="m"/>
+    <connection from=":1356_w2" to="-1357" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":879_w0" to="1357" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="-1357" to=":879_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+</net>

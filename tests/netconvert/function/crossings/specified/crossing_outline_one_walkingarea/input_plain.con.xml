@@ -1,0 +1,7 @@
+<connections>
+    <connection from="1357" to="1425" fromLane="1" toLane="1"/>
+    <connection from="1357" to="1415" fromLane="1" toLane="1"/>
+    <crossing node="1356" edges="1415" width="4"/>
+    <crossing node="1356" edges="1425" width="4"/>
+    <crossing node="1356" edges="-1357 1357" width="4"/>
+</connections>
