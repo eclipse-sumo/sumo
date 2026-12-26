@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2023-01-13 15:52:08 by Eclipse SUMO sumo Version v1_15_0+1634-5becbab
+<!-- generated on 2026-12-26T04:16:18.175702+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="net.net.xml"/>
@@ -25,22 +25,27 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="striping"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="striping"/>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
         <no-step-log value="true"/>
     </report>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
     <timestep time="0.00">
         <person id="p_0" x="104.70" y="96.48" angle="270.00" pos="0.00" edge="CE"/>
-        <person id="p_1" x="97.50" y="94.56" angle="90.00" pos="47.50" edge="WC"/>
+        <person id="p_1" x="97.50" y="94.12" angle="90.00" pos="47.50" edge="WC"/>
     </timestep>
     <timestep time="1.00">
         <person id="p_0" x="103.98" y="95.85" angle="270.00" pos="1.43" edge=":C_w0"/>
@@ -64,11 +69,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="6.00">
         <person id="p_1" x="103.28" y="92.42" angle="90.00" pos="0.08" edge=":C_w0"/>
-        <person id="p_0" x="99.24" y="95.49" angle="270.00" pos="1.57" edge=":C_w1"/>
+        <person id="p_0" x="99.24" y="96.05" angle="270.00" pos="1.57" edge=":C_w1"/>
     </timestep>
     <timestep time="7.00">
         <person id="p_1" x="103.96" y="93.20" angle="90.00" pos="1.34" edge=":C_w0"/>
-        <person id="p_0" x="98.80" y="96.34" angle="270.00" pos="0.30" edge=":C_w1"/>
+        <person id="p_0" x="98.80" y="96.98" angle="270.00" pos="0.30" edge=":C_w1"/>
     </timestep>
     <timestep time="8.00">
         <person id="p_1" x="104.65" y="93.92" angle="90.00" pos="2.58" edge=":C_w0"/>
