@@ -31,16 +31,19 @@ import traci  # noqa
 if not hasattr(signal, "SIGUSR1"):
     # sumo handles SIGUSR1 only on POSIX systems. There is nothing to test
     # elsewhere, so print the expected output.
-    print("Step #2000\nVehicles:\n Inserted: 1\n Running: 1\n Waiting: 0\n")
+    print("Step #2000\nPerformance:\nVehicles:\n Inserted: 1\n Running: 1\n Waiting: 0")
+    print("Step #2000\n")
     sys.exit()
 
-port = sumolib.miscutils.getFreeSocketPort()
-sumo = subprocess.Popen([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-r", "input_routes.rou.xml",
-                         "--no-step-log", "--remote-port", str(port)])
-traci.init(port, proc=sumo)
-traci.simulationStep()
-# sumo now waits for the next command. It prints the status when it starts the next step.
-sumo.send_signal(signal.SIGUSR1)
-traci.simulationStep()
-traci.simulationStep()
-traci.close()
+# the second run has no statistics to report
+for options in [], ["--no-duration-log"]:
+    port = sumolib.miscutils.getFreeSocketPort()
+    sumo = subprocess.Popen([sumolib.checkBinary("sumo"), "-n", "input_net.net.xml", "-r", "input_routes.rou.xml",
+                             "--no-step-log", "--remote-port", str(port)] + options)
+    traci.init(port, proc=sumo)
+    traci.simulationStep()
+    # sumo now waits for the next command. It prints the status when it starts the next step.
+    sumo.send_signal(signal.SIGUSR1)
+    traci.simulationStep()
+    traci.simulationStep()
+    traci.close()
