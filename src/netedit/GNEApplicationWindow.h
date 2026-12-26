@@ -79,6 +79,9 @@ public:
     /// @brief set text of the statusBar
     void setStatusBarText(const std::string& statusBarText);
 
+    /// @brief clear the statusBar if it still shows the given text
+    void clearStatusBarText(const std::string& statusBarText);
+
     /// @brief called if the user selects Processing->compute junctions with volatile options
     long computeJunctionWithVolatileOptions(FXObject* sender, FXSelector sel, void* ptr);
 

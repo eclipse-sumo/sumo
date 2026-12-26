@@ -33,6 +33,7 @@
 #include <utils/gui/div/GUIDesigns.h>
 #include <utils/gui/images/POIIcons.h>
 #include <utils/gui/images/VClassIcons.h>
+#include <utils/xml/NamespaceIDs.h>
 
 #include "GNEAttributesEditorRow.h"
 
@@ -107,6 +108,8 @@ bool
 GNEAttributesEditorRow::showAttributeRow(GNEAttributesEditorType* attributeTable, const GNEAttributeProperties* attrProperty, const bool forceDisable) {
     // update parent table
     myAttributeTable = attributeTable;
+    // the row is filled with the current value, therefore the message about the rejected value is obsolete
+    clearInvalidValueMessage(myAttributeTable);
     if (myAttributeTable->myEditedACs.empty()) {
         return false;
     } else {
@@ -207,6 +210,7 @@ GNEAttributesEditorRow::showAttributeRow(GNEAttributesEditorType* attributeTable
 
 bool
 GNEAttributesEditorRow::hideAttributeRow() {
+    clearInvalidValueMessage(myAttributeTable);
     hide();
     return false;
 }
@@ -496,6 +500,7 @@ GNEAttributesEditorRow::onCmdSetAttribute(FXObject* obj, FXSelector, void*) {
         const std::string newValue = myValueComboBox->getText().text();
         // check if the new comboBox value is valid
         if (editedAC->isValid(attribute, newValue)) {
+            clearInvalidValueMessage(myAttributeTable);
             myValueComboBox->setTextColor(GUIDesignTextColorBlack);
             myValueComboBox->setBackColor(GUIDesignBackgroundColorWhite);
             myValueComboBox->killFocus();
@@ -506,6 +511,7 @@ GNEAttributesEditorRow::onCmdSetAttribute(FXObject* obj, FXSelector, void*) {
             if (newValue.empty()) {
                 myValueComboBox->setBackColor(GUIDesignBackgroundColorRed);
             }
+            showInvalidValueMessage(newValue);
         }
     } else if (obj == myValueTextField) {
         // first check if set default value
@@ -538,6 +544,7 @@ GNEAttributesEditorRow::onCmdSetAttribute(FXObject* obj, FXSelector, void*) {
         const std::string newValue = myValueTextField->getText().text();
         // check if the new textField value is valid
         if (editedAC->isValid(attribute, newValue)) {
+            clearInvalidValueMessage(myAttributeTable);
             myValueTextField->setTextColor(GUIDesignTextColorBlack);
             myValueTextField->setBackColor(GUIDesignBackgroundColorWhite);
             myValueTextField->killFocus();
@@ -550,6 +557,7 @@ GNEAttributesEditorRow::onCmdSetAttribute(FXObject* obj, FXSelector, void*) {
             if (newValue.empty()) {
                 myValueTextField->setBackColor(GUIDesignBackgroundColorRed);
             }
+            showInvalidValueMessage(newValue);
         }
     }
     return 1;
@@ -565,6 +573,61 @@ GNEAttributesEditorRow::onCmdToggleEnableAttribute(FXObject*, FXSelector, void*)
 
 GNEAttributesEditorRow::GNEAttributesEditorRow() :
     myAttributeTable(nullptr) {
+}
+
+
+void
+GNEAttributesEditorRow::showInvalidValueMessage(const std::string& value) {
+    myInvalidValueMessage = TLF("Invalid value '%' in attribute %", value, myAttrProperty->getAttrStr());
+    if ((myAttrProperty->getAttr() == SUMO_ATTR_ID) && isExistingID(value)) {
+        myInvalidValueMessage += std::string(": ") + TL("an element with this ID already exists");
+    }
+    myAttributeTable->getFrameParent()->getViewNet()->setStatusBarText(myInvalidValueMessage);
+}
+
+
+void
+GNEAttributesEditorRow::clearInvalidValueMessage(const GNEAttributesEditorType* attributeTable) {
+    if ((attributeTable == myAttributeTable) && !myInvalidValueMessage.empty()) {
+        myAttributeTable->getFrameParent()->getViewNet()->clearStatusBarText(myInvalidValueMessage);
+        myInvalidValueMessage.clear();
+    }
+}
+
+
+bool
+GNEAttributesEditorRow::isExistingID(const std::string& id) const {
+    const auto ACs = myAttributeTable->getFrameParent()->getViewNet()->getNet()->getAttributeCarriers();
+    const auto tagProperty = myAttrProperty->getTagPropertyParent();
+    const auto tag = tagProperty->getTag();
+    if (tag == SUMO_TAG_JUNCTION) {
+        return ACs->retrieveJunction(id, false) != nullptr;
+    } else if (tag == SUMO_TAG_EDGE) {
+        return ACs->retrieveEdge(id, false) != nullptr;
+    } else if (tag == SUMO_TAG_TYPE) {
+        return ACs->retrieveEdgeType(id, false) != nullptr;
+    } else if (tag == SUMO_TAG_DATASET) {
+        return ACs->retrieveDataSet(id, false) != nullptr;
+    } else if (tagProperty->isMeanData()) {
+        return ACs->retrieveMeanData(tag, id, false) != nullptr;
+    }
+    // some additional and demand elements share their ID namespace with other tags
+    std::vector<SumoXMLTag> tags = {tag};
+    for (const auto& idNamespace : {
+                NamespaceIDs::busStops, NamespaceIDs::calibrators, NamespaceIDs::polygons, NamespaceIDs::POIs,
+                NamespaceIDs::types, NamespaceIDs::routes, NamespaceIDs::vehicles, NamespaceIDs::persons, NamespaceIDs::containers
+            }) {
+        if (std::find(idNamespace.begin(), idNamespace.end(), tag) != idNamespace.end()) {
+            tags = idNamespace;
+        }
+    }
+    if (tagProperty->isAdditionalElement()) {
+        return ACs->retrieveAdditionals(tags, id, false) != nullptr;
+    } else if (tagProperty->isDemandElement()) {
+        return ACs->retrieveDemandElements(tags, id, false) != nullptr;
+    } else {
+        return false;
+    }
 }
 
 

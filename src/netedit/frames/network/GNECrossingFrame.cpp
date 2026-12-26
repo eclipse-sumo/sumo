@@ -229,6 +229,7 @@ GNECrossingFrame::CrossingParameters::enableCrossingParameters(bool hasTLS) {
     myCrossingWidth->enable();
     myHelpCrossingAttribute->enable();
     // set values of parameters
+    myCrossingWidth->setText(crossingTagProperties->getDefaultStringValue(SUMO_ATTR_WIDTH).c_str());
     onCmdSetAttribute(nullptr, 0, nullptr);
     // Crossings placed in junctinos with TLS always has priority
     if (hasTLS) {
@@ -236,13 +237,12 @@ GNECrossingFrame::CrossingParameters::enableCrossingParameters(bool hasTLS) {
     } else {
         myCrossingPriorityCheckButton->setCheck(crossingTagProperties->getDefaultBoolValue(SUMO_ATTR_PRIORITY));
     }
-    myCrossingWidth->setText(crossingTagProperties->getDefaultStringValue(SUMO_ATTR_WIDTH).c_str());
-    myCrossingWidth->setTextColor(GUIDesignTextColorBlack);
 }
 
 
 void
 GNECrossingFrame::CrossingParameters::disableCrossingParameters() {
+    clearInvalidValueMessage();
     // clear all values of parameters
     myCrossingEdges->setText("");
     myCrossingPriorityCheckButton->setCheck(false);
@@ -370,6 +370,8 @@ GNECrossingFrame::CrossingParameters::onCmdSetAttribute(FXObject*, FXSelector, v
             }
         }
     }
+    // message for the status bar if one of the text fields is invalid
+    std::string invalidMessage;
     // change color of textfield dependig of myCurrentParametersValid
     if (myCurrentParametersValid) {
         myCrossingEdges->setTextColor(GUIDesignTextColorBlack);
@@ -377,6 +379,7 @@ GNECrossingFrame::CrossingParameters::onCmdSetAttribute(FXObject*, FXSelector, v
     } else {
         myCrossingEdges->setTextColor(GUIDesignTextColorRed);
         myCurrentParametersValid = false;
+        invalidMessage = TLF("Invalid value '%' in attribute %", myCrossingEdges->getText().text(), toString(SUMO_ATTR_EDGES));
     }
     // Update edge colors
     if (currentJunction) {
@@ -431,11 +434,28 @@ GNECrossingFrame::CrossingParameters::onCmdSetAttribute(FXObject*, FXSelector, v
     } else {
         myCrossingWidth->setTextColor(GUIDesignTextColorRed);
         myCurrentParametersValid = false;
+        invalidMessage = TLF("Invalid value '%' in attribute %", myCrossingWidth->getText().text(), toString(SUMO_ATTR_WIDTH));
+    }
+    // show or clear the message in the status bar
+    if (invalidMessage.empty()) {
+        clearInvalidValueMessage();
+    } else {
+        myCrossingFrameParent->getViewNet()->setStatusBarText(invalidMessage);
+        myInvalidValueMessage = invalidMessage;
     }
 
     // Enable or disable create crossing button depending of the current parameters
     myCrossingFrameParent->myCreateCrossing->setCreateCrossingButton(myCurrentParametersValid);
     return 0;
+}
+
+
+void
+GNECrossingFrame::CrossingParameters::clearInvalidValueMessage() {
+    if (!myInvalidValueMessage.empty()) {
+        myCrossingFrameParent->getViewNet()->clearStatusBarText(myInvalidValueMessage);
+        myInvalidValueMessage.clear();
+    }
 }
 
 
