@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-09T15:19:39.951848+01:00 by Eclipse SUMO sumo v1_26_0+1034-8d7c6592743
+<!-- generated on 2026-12-26T01:04:47.677764+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -25,9 +25,14 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -47,7 +52,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <walk edges=":C_c1 SC"/>
     </person>
 
-    <person id="up" depart="0.00" departPos="5.00" color="red" arrival="36.00">
+    <person id="up" depart="0.00" departPos="5.00" color="red" arrival="40.00">
         <walk edges=":C_c1 CN"/>
     </person>
 

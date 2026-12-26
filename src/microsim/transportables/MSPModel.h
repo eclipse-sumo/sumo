@@ -152,6 +152,11 @@ public:
      * returns UNDEFINED_DIRECTION if the route cannot be traversed
      */
     static int canTraverse(int dir, const ConstMSEdgeVector& route, int& passedEdges);
+
+    /** @brief return the direction on a crossing that leads towards the next route edge
+     * @return FORWARD or BACKWARD if the walkingarea at that end is or connects to next, UNDEFINED_DIRECTION otherwise
+     */
+    static int getCrossingDirection(const MSEdge* crossing, const MSEdge* next);
 };
 
 
