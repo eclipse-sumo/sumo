@@ -1518,6 +1518,8 @@ MSPModel_Striping::PState::PState(MSPerson* person, MSStageMoving* stage, const 
         // start on an intersection
         if (route.front()->isWalkingArea()) {
             myWalkingAreaPath = getArbitraryPath(route.front());
+        } else if (route.front()->isCrossing() && getCrossingDirection(route.front(), route[1]) == BACKWARD) {
+            myDir = BACKWARD;
         }
     } else {
         int passedFwd = 0;

@@ -72,4 +72,23 @@ MSPModel::canTraverse(int dir, const ConstMSEdgeVector& route, int& passedEdges)
 }
 
 
+int
+MSPModel::getCrossingDirection(const MSEdge* crossing, const MSEdge* next) {
+    assert(crossing->isCrossing());
+    const int dirs[] = {FORWARD, BACKWARD};
+    for (const int dir : dirs) {
+        for (const MSEdge* const walkingArea : dir == FORWARD ? crossing->getSuccessors() : crossing->getPredecessors()) {
+            const MSEdgeVector& succs = walkingArea->getSuccessors();
+            const MSEdgeVector& preds = walkingArea->getPredecessors();
+            if (walkingArea == next
+                    || std::find(succs.begin(), succs.end(), next) != succs.end()
+                    || std::find(preds.begin(), preds.end(), next) != preds.end()) {
+                return dir;
+            }
+        }
+    }
+    return UNDEFINED_DIRECTION;
+}
+
+
 /****************************************************************************/
