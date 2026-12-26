@@ -962,7 +962,11 @@ MSLaneChanger::checkChange(
         // while changing on an intersection, it is not sufficient to abort the
         // search with a leader on the current lane because all linkLeaders must
         // be considered as well
-        const double seen = myCandi->lane->getLength() - vehicle->getPositionOnLane();
+        // a vehicle returning from the opposite side is mirrored on the target lane
+        const double targetPos = vehicle->getLaneChangeModel().isOpposite()
+                                 ? myCandi->lane->getOppositePos(vehicle->getPositionOnLane())
+                                 : vehicle->getPositionOnLane();
+        const double seen = myCandi->lane->getLength() - targetPos;
         const double speed = vehicle->getSpeed();
         const double dist = vehicle->getCarFollowModel().brakeGap(speed) + vehicle->getVehicleType().getMinGap();
         if (seen < dist || myCandi->lane->isInternal()) {
@@ -1497,8 +1501,8 @@ MSLaneChanger::changeOpposite(MSVehicle* vehicle, std::pair<MSVehicle*, double> 
             oncomingOpposite = getOncomingOppositeVehicle(vehicle, overtaken, searchDist);
         } else {
             double searchDist = OPPOSITE_OVERTAKING_ONCOMING_LOOKAHEAD;
-            oncoming = oncomingLane->getOppositeLeader(vehicle, searchDist, true);
-            oncoming = getOncomingVehicle(oncomingLane, oncoming, searchDist, vMax, overtaken.first);
+            oncoming = oncomingLane->getOppositeLeader(vehicle, searchDist, true, MSLane::MinorLinkMode::FOLLOW_ONCOMING);
+            oncoming = getOncomingVehicle(oncomingLane, oncoming, searchDist, vMax, overtaken.first, MSLane::MinorLinkMode::FOLLOW_ONCOMING);
             oncomingOpposite = getOncomingOppositeVehicle(vehicle, overtaken, searchDist);
         }
         if (oncoming.first != nullptr && (oncoming.first->isStopped()
@@ -2158,9 +2162,14 @@ MSLaneChanger::computeSurplusGap(const MSVehicle* vehicle, const MSLane* opposit
                                  && oncomingVeh->getLaneChangeModel().getShadowLane() != opposite))) {
         // conservative: assume that the oncoming vehicle accelerates to its maximum speed
         // unless it has been standing (then assume it is trying to let us pass
-        // to avoid deadlock)
+        // to avoid deadlock). A vehicle on a junction may accelerate once it has left the junction
         oncomingSpeed = (oncomingVeh->isStopped() || oncomingVeh->getWaitingSeconds() >= OPPOSITE_OVERTAKING_DEADLOCK_WAIT
                          ? 0 : oncomingVeh->getLane()->getVehicleMaxSpeed(oncomingVeh));
+        if (oncomingSpeed > 0 && oncomingVeh->getLane()->isInternal()) {
+            // when returning from the opposite side, the argument opposite is the lane in the forward direction
+            const MSLane* const oncomingLane = vehicle->getLaneChangeModel().isOpposite() == oncomingOpposite ? opposite : vehicle->getLane();
+            oncomingSpeed = MAX2(oncomingSpeed, oncomingLane->getVehicleMaxSpeed(oncomingVeh));
+        }
         const double safetyGap = ((oncomingSpeed + vehicle->getLane()->getVehicleMaxSpeed(vehicle))
                                   * vehicle->getCarFollowModel().getHeadwayTime()
                                   * OPPOSITE_OVERTAKING_SAFETYGAP_HEADWAY_FACTOR);
