@@ -643,6 +643,7 @@ The parameter `carriageImages` accepts a comma-separated list of image file name
 By default, railway tracks are shown in [sumo-gui](../sumo-gui.md) in a distinct style:
 
 - tracks and crossties are rendered instead of filled shapes when zoomed in (configurable with visualization setting *show rails*)
+- when zoomed out, tracks are drawn with alternating parts in lane color (black by default) and white, as on classic maps (also controlled by *show rails*). Tracks that are narrower than one pixel stay solid
 - turning arrows are not shown
 - the [white bar that indicates right of way](../sumo-gui.md#right_of_way) is not drawn
 - junction shapes are not shown and the internal edges that make up a railway switch are always visible (can be changed setting junction coloring to any scheme other than *uniform*)
