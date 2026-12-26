@@ -812,6 +812,8 @@ public:
     std::string edgeDataID;
     /// @brief key for scaling by edgeData
     std::string edgeDataScaling;
+    /// @brief vehicle class for coloring by allowed speed
+    std::string speedVClass;
 
     /// @brief checks and thresholds for rainbow coloring
     GUIVisualizationRainbowSettings edgeValueRainBow;
@@ -1117,6 +1119,7 @@ public:
     static const std::string SCHEME_NAME_TYPE;
     static const std::string SCHEME_NAME_PERMISSION_CODE;
     static const std::string SCHEME_NAME_EDGEDATA_LIVE;
+    static const std::string SCHEME_NAME_LANE_SPEED_VCLASS;
 
     static const double MISSING_DATA;
     static RGBColor COL_MISSING_DATA;

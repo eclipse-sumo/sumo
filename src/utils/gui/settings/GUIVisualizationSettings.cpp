@@ -204,6 +204,7 @@ const std::string GUIVisualizationSettings::SCHEME_NAME_SELECTION(TL("by selecti
 const std::string GUIVisualizationSettings::SCHEME_NAME_TYPE(TL("by type"));
 const std::string GUIVisualizationSettings::SCHEME_NAME_PERMISSION_CODE(TL("by permission code"));
 const std::string GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_LIVE(TL("by live edgeData"));
+const std::string GUIVisualizationSettings::SCHEME_NAME_LANE_SPEED_VCLASS(TL("by allowed speed for vClass (lanewise)"));
 
 const double GUIVisualizationSettings::MISSING_DATA(std::numeric_limits<double>::max());
 RGBColor GUIVisualizationSettings::COL_MISSING_DATA(225, 225, 225);
@@ -594,6 +595,7 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     edgeData("speed"),
     edgeDataID(""),
     edgeDataScaling(""),
+    speedVClass("passenger"),
     edgeValueRainBow(false, 0, false, 200, false, 0, false, 1),
     vehicleQuality(0), showBlinker(true),
     drawLaneChangePreference(false),
@@ -1207,6 +1209,14 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     laneColorer.addScheme(scheme);
     scheme = GUIColorScheme(SCHEME_NAME_EDGEDATA_LIVE, TL(SCHEME_NAME_EDGEDATA_LIVE.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA, COL_SCHEME_DYNAMIC);
     scheme.setAllowsNegativeValues(true);
+    laneColorer.addScheme(scheme);
+    scheme = GUIColorScheme(SCHEME_NAME_LANE_SPEED_VCLASS, TL(SCHEME_NAME_LANE_SPEED_VCLASS.c_str()), RGBColor::RED);
+    scheme.addColor(RGBColor::YELLOW, 30. / 3.6);
+    scheme.addColor(RGBColor::GREEN, 55. / 3.6);
+    scheme.addColor(RGBColor::CYAN, 80. / 3.6);
+    scheme.addColor(RGBColor::BLUE, 120. / 3.6);
+    scheme.addColor(RGBColor::MAGENTA, 150. / 3.6);
+    scheme.addColor(COL_MISSING_DATA, MISSING_DATA, TL("missing data"));
     laneColorer.addScheme(scheme);
 
     /// add vehicle coloring schemes
@@ -2123,6 +2133,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.writeAttr("edgeData", edgeData);
     dev.writeAttr("edgeDataID", edgeDataID);
     dev.writeAttr("edgeDataScaling", edgeDataScaling);
+    dev.writeAttr("speedVClass", speedVClass);
     edgeValueRainBow.print(dev, "edgeValue");
     dev.lf();
     dev << "               ";
@@ -2506,6 +2517,9 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
         return false;
     }
     if (edgeDataScaling != v2.edgeDataScaling) {
+        return false;
+    }
+    if (speedVClass != v2.speedVClass) {
         return false;
     }
     if (edgeValueRainBow != v2.edgeValueRainBow) {
