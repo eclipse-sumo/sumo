@@ -199,6 +199,11 @@ public:
     tcpip::Storage& getWrapperStorage();
     /// @}
 
+    bool hasParameter(tcpip::Storage& paramData) const {
+        // the input storage may hold further commands after the current one
+        return paramData.valid_pos() && (&paramData != &myInputStorage || (int)paramData.position() < myCommandEnd);
+    }
+
 
 private:
     /** @brief Constructor
@@ -299,6 +304,9 @@ private:
 
     /// @brief The storage to read from
     tcpip::Storage myInputStorage;
+
+    /// @brief The position in myInputStorage where the current command ends
+    int myCommandEnd = 0;
 
     /// @brief The storage to write to
     tcpip::Storage myOutputStorage;

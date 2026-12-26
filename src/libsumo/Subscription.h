@@ -156,6 +156,10 @@ public:
     SubscriptionHandler handle;
     virtual void setContext(const std::string* const /* refID */) {}
     virtual void clear() {}
+    /// @brief whether the request holds a(nother) parameter, needed for optional parameters
+    virtual bool hasParameter(tcpip::Storage& paramData) const {
+        return paramData.valid_pos();
+    }
     virtual bool wrapConnectionVector(const std::string& objID, const int variable, const std::vector<TraCIConnection>& value) = 0;
     virtual bool wrapDouble(const std::string& objID, const int variable, const double value) = 0;
     virtual bool wrapInt(const std::string& objID, const int variable, const int value) = 0;

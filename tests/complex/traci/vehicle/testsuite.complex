@@ -83,6 +83,9 @@ stopDelay_waypoint
 # test estimated public transport stop delay along a path with varying speeds
 stopDelay2
 
+# test estimated delays for later stops
+stopDelay_nextStopIndex
+
 # compare getFollowSpeed and actual speed
 getFollowSpeed
 

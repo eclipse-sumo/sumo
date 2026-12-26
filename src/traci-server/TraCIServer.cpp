@@ -1122,6 +1122,7 @@ int
 TraCIServer::dispatchCommand() {
     int commandStart, commandLength;
     int commandId = readCommandID(commandStart, commandLength);
+    myCommandEnd = commandStart + commandLength;
 #ifdef DEBUG_MULTI_CLIENTS
     std::cout << "       dispatchCommand() called for client " << myCurrentSocket->second->socket
               << ", commandId = " << commandId << std::endl;
@@ -1661,7 +1662,12 @@ TraCIServer::addObjectVariableSubscription(const int commandId, const bool hasCo
         const int varID = myInputStorage.readUnsignedByte();
         variables.push_back(varID);
         parameters.push_back(std::make_shared<tcpip::Storage>());
-        if ((myParameterized.count(std::make_pair(0, varID)) > 0) || (myParameterized.count(std::make_pair(commandId, varID)) > 0)) {
+        // the stop index of the stop delays is optional (no vehicle variable has the id TYPE_INTEGER)
+        const bool hasStopIndex = (commandId == libsumo::CMD_SUBSCRIBE_VEHICLE_VARIABLE || domain == libsumo::CMD_GET_VEHICLE_VARIABLE)
+                                  && (varID == libsumo::VAR_STOP_DELAY || varID == libsumo::VAR_STOP_ARRIVALDELAY)
+                                  && hasParameter(myInputStorage)
+                                  && *(myInputStorage.begin() + myInputStorage.position()) == libsumo::TYPE_INTEGER;
+        if (hasStopIndex || (myParameterized.count(std::make_pair(0, varID)) > 0) || (myParameterized.count(std::make_pair(commandId, varID)) > 0)) {
             if (!myInputStorage.valid_pos()) {
                 writeStatusCmd(commandId, libsumo::RTYPE_ERR, "Missing parameter for subscription " + toHex(commandId, 2));
                 return false;
