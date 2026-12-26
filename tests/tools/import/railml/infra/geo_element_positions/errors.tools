@@ -1,8 +1,2 @@
-Traceback (most recent call last):
-  File "sumo/tools/import/railml/railml_importInfrastructure.py", line 2430, in <module>
-    if not main(get_options()):
-           ^^^^^^^^^^^^^^^^^^^
-  File "sumo/tools/import/railml/railml_importInfrastructure.py", line 1880, in main
-    geoMappings = track.trackElements[0].geoMappings[0].geoMapping
-                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
-TypeError: 'NoneType' object is not subscriptable
+Ignoring track siding with invalid shape in file input_data.xml.
+Ignoring track stub with invalid shape in file input_data.xml.
