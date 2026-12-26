@@ -1,0 +1,8 @@
+<viewsettings>
+    <scheme name="standard">
+        <edges showLaneIcons="1"/>
+    </scheme>
+    <viewport x="30" y="-6" zoom="180"/>
+    <delay value="0"/>
+    <snapshot file="out.png" time="5"/>
+</viewsettings>
