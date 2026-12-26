@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T18:04:33.763495+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T18:04:53.550418+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -81,10 +81,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":3_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="0.10" shape="427.10,659.99 427.10,659.99"/>
         <lane id=":3_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="0.10" shape="427.18,663.19 427.18,663.19"/>
     </edge>
-    <edge id=":4_0" function="internal">
-        <lane id=":4_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="0.10" shape="633.02,654.34 633.02,654.34"/>
-        <lane id=":4_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="0.10" shape="633.10,657.54 633.10,657.54"/>
-    </edge>
     <edge id=":5_0" function="internal">
         <lane id=":5_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="30.83" length="17.39" shape="839.11,648.70 843.81,648.22 847.58,647.15 851.24,645.64 855.65,643.78"/>
     </edge>
@@ -120,17 +116,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="100#1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.00" shape="221.18,665.64 427.10,659.99"/>
         <lane id="100#1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.00" shape="221.26,668.84 427.18,663.19"/>
     </edge>
-    <edge id="101#0" from="3" to="4" priority="14" type="highway.motorway" spreadType="center">
-        <lane id="101#0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.00" shape="427.10,659.99 633.02,654.34"/>
-        <lane id="101#0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.00" shape="427.18,663.19 633.10,657.54"/>
+    <edge id="101#0" from="3" to="5" priority="14" type="highway.motorway" spreadType="center" shape="427.14,661.59 633.06,655.94 838.99,650.30">
+        <lane id="101#0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="412.17" shape="427.10,659.99 633.02,654.34 839.11,648.70"/>
+        <lane id="101#0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="412.17" shape="427.18,663.19 633.10,657.54 839.20,651.89"/>
     </edge>
-    <edge id="101#1" from="4" to="5" priority="14" type="highway.motorway" spreadType="center">
-        <lane id="101#1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.17" shape="633.02,654.34 839.11,648.70"/>
-        <lane id="101#1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.17" shape="633.10,657.54 839.20,651.89"/>
-    </edge>
-    <edge id="101#2" from="5" to="6" priority="14" type="highway.motorway" spreadType="center">
-        <lane id="101#2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="188.38" shape="856.55,648.22 1044.87,643.07"/>
-        <lane id="101#2_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="188.38" shape="856.64,651.42 1044.95,646.27"/>
+    <edge id="101#1" from="5" to="6" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="101#1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="188.38" shape="856.55,648.22 1044.87,643.07"/>
+        <lane id="101#1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="188.38" shape="856.64,651.42 1044.95,646.27"/>
     </edge>
     <edge id="102#0" from="6" to="7" priority="14" type="highway.motorway" spreadType="center">
         <lane id="102#0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="39.44" length="206.00" shape="1044.87,643.07 1250.79,637.46"/>
@@ -170,21 +162,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="8"  state="yy"/>
         <phase duration="5"  state="rr"/>
     </tlLogic>
-    <tlLogic id="3" type="static" programID="0" offset="0">
-        <phase duration="77" state="GG"/>
-        <phase duration="8"  state="yy"/>
-        <phase duration="5"  state="rr"/>
-    </tlLogic>
-    <tlLogic id="4" type="static" programID="0" offset="0">
-        <phase duration="77" state="GG"/>
-        <phase duration="8"  state="yy"/>
-        <phase duration="5"  state="rr"/>
-    </tlLogic>
-    <tlLogic id="5" type="static" programID="0" offset="0">
-        <phase duration="77" state="GGG"/>
-        <phase duration="8"  state="yyy"/>
-        <phase duration="5"  state="rrr"/>
-    </tlLogic>
     <tlLogic id="7" type="static" programID="0" offset="0">
         <phase duration="77" state="GG"/>
         <phase duration="8"  state="yy"/>
@@ -220,20 +197,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="3" type="traffic_light" x="427.14" y="661.59" incLanes="100#1_0 100#1_1" intLanes=":3_0_0 :3_0_1" shape="427.23,664.79 427.05,658.39 427.23,664.79">
+    <junction id="3" type="priority" x="427.14" y="661.59" incLanes="100#1_0 100#1_1" intLanes=":3_0_0 :3_0_1" shape="427.23,664.79 427.05,658.39 427.23,664.79">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="4" type="traffic_light" x="633.06" y="655.94" incLanes="101#0_0 101#0_1" intLanes=":4_0_0 :4_0_1" shape="633.15,659.14 632.97,652.74 633.15,659.14">
-        <request index="0" response="00" foes="00" cont="0"/>
-        <request index="1" response="00" foes="00" cont="0"/>
-    </junction>
-    <junction id="5" type="traffic_light" x="838.99" y="650.30" incLanes="101#1_0 101#1_1" intLanes=":5_0_0 :5_1_0 :5_1_1" shape="856.68,653.02 856.51,646.62 856.24,645.27 855.07,642.29 851.76,643.69 849.32,644.84 847.28,645.75 845.20,646.43 842.61,646.87 839.07,647.10 839.24,653.49">
+    <junction id="5" type="priority" x="838.99" y="650.30" incLanes="101#0_0 101#0_1" intLanes=":5_0_0 :5_1_0 :5_1_1" shape="856.68,653.02 856.51,646.62 856.24,645.27 855.07,642.29 851.76,643.69 849.32,644.84 847.28,645.75 845.20,646.43 842.61,646.87 839.07,647.10 839.24,653.49">
         <request index="0" response="000" foes="000" cont="0"/>
         <request index="1" response="000" foes="000" cont="0"/>
         <request index="2" response="000" foes="000" cont="0"/>
     </junction>
-    <junction id="6" type="priority" x="1044.91" y="644.67" incLanes="101#2_0 101#2_1" intLanes=":6_0_0 :6_0_1" shape="1045.00,647.87 1044.82,641.47 1045.00,647.87">
+    <junction id="6" type="priority" x="1044.91" y="644.67" incLanes="101#1_0 101#1_1" intLanes=":6_0_0 :6_0_1" shape="1045.00,647.87 1044.82,641.47 1045.00,647.87">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
@@ -255,15 +228,13 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from="-105#1" to="105#1" fromLane="1" toLane="1" via=":12_5_0" tl="12" linkIndex="5" dir="t" state="o"/>
     <connection from="100#0" to="100#1" fromLane="0" toLane="0" via=":2_0_0" tl="2" linkIndex="0" dir="s" state="O"/>
     <connection from="100#0" to="100#1" fromLane="1" toLane="1" via=":2_0_1" tl="2" linkIndex="1" dir="s" state="O"/>
-    <connection from="100#1" to="101#0" fromLane="0" toLane="0" via=":3_0_0" tl="3" linkIndex="0" dir="s" state="O"/>
-    <connection from="100#1" to="101#0" fromLane="1" toLane="1" via=":3_0_1" tl="3" linkIndex="1" dir="s" state="O"/>
-    <connection from="101#0" to="101#1" fromLane="0" toLane="0" via=":4_0_0" tl="4" linkIndex="0" dir="s" state="O"/>
-    <connection from="101#0" to="101#1" fromLane="1" toLane="1" via=":4_0_1" tl="4" linkIndex="1" dir="s" state="O"/>
-    <connection from="101#1" to="103#0" fromLane="0" toLane="0" via=":5_0_0" tl="5" linkIndex="0" dir="R" state="O"/>
-    <connection from="101#1" to="101#2" fromLane="0" toLane="0" via=":5_1_0" tl="5" linkIndex="1" dir="s" state="O"/>
-    <connection from="101#1" to="101#2" fromLane="1" toLane="1" via=":5_1_1" tl="5" linkIndex="2" dir="s" state="O"/>
-    <connection from="101#2" to="102#0" fromLane="0" toLane="0" via=":6_0_0" dir="s" state="M"/>
-    <connection from="101#2" to="102#0" fromLane="1" toLane="1" via=":6_0_1" dir="s" state="M"/>
+    <connection from="100#1" to="101#0" fromLane="0" toLane="0" via=":3_0_0" dir="s" state="M"/>
+    <connection from="100#1" to="101#0" fromLane="1" toLane="1" via=":3_0_1" dir="s" state="M"/>
+    <connection from="101#0" to="103#0" fromLane="0" toLane="0" via=":5_0_0" dir="R" state="M"/>
+    <connection from="101#0" to="101#1" fromLane="0" toLane="0" via=":5_1_0" dir="s" state="M"/>
+    <connection from="101#0" to="101#1" fromLane="1" toLane="1" via=":5_1_1" dir="s" state="M"/>
+    <connection from="101#1" to="102#0" fromLane="0" toLane="0" via=":6_0_0" dir="s" state="M"/>
+    <connection from="101#1" to="102#0" fromLane="1" toLane="1" via=":6_0_1" dir="s" state="M"/>
     <connection from="102#0" to="102#1" fromLane="0" toLane="0" via=":7_0_0" tl="7" linkIndex="0" dir="s" state="O"/>
     <connection from="102#0" to="102#1" fromLane="1" toLane="1" via=":7_0_1" tl="7" linkIndex="1" dir="s" state="O"/>
     <connection from="103#0" to="103#1" fromLane="0" toLane="0" via=":9_0_0" tl="9" linkIndex="0" dir="s" state="O"/>
@@ -292,11 +263,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <connection from=":2_0" to="100#1" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":3_0" to="101#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":3_0" to="101#0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":4_0" to="101#1" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":4_0" to="101#1" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":5_0" to="103#0" fromLane="0" toLane="0" dir="R" state="M"/>
-    <connection from=":5_1" to="101#2" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":5_1" to="101#2" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":5_1" to="101#1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":5_1" to="101#1" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":6_0" to="102#0" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":6_0" to="102#0" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":7_0" to="102#1" fromLane="0" toLane="0" dir="s" state="M"/>
