@@ -90,6 +90,7 @@
 |rightOfWay|discrete string|How to compute right of way rules at this node *default:* **default**|
 |fringe|discrete string|Whether this junction is at the fringe of the network *default:* **default**|
 |roundabout|discrete string|Whether this junction may be considered when guessing roundabouts *default:* **default**|
+|shapeStyle|discrete string|How to compute the shape of this junction *default:* **default**|
 |name|string|Optional name for junction|
 |tlType|discrete string|An optional type for the traffic light algorithm|
 |tlLayout|discrete string|An optional layout for the traffic light plan *default:* **default**|

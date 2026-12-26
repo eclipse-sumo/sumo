@@ -46,7 +46,7 @@
     </edge>
 
     <junction id="J0" type="dead_end" x="0.00" y="-20.00" incLanes="" intLanes="" shape="-0.00,-20.00 -0.64,-23.13"/>
-    <junction id="J1" type="dead_end" x="100.00" y="-20.00" incLanes="E0_0" intLanes="" shape="100.57,-23.15 100.00,-20.00"/>
+    <junction id="J1" type="dead_end" x="100.00" y="-20.00" incLanes="E0_0" intLanes="" shape="100.57,-23.15 100.00,-20.00" shapeStyle="minimal"/>
     <junction id="gneJ0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,1.60 0.00,-1.60" radius="4.00"/>
     <junction id="gneJ1" type="dead_end" x="100.00" y="0.00" z="3.00" incLanes="gneE0_0" intLanes="" shape="100.00,-1.60,3.00 100.00,1.60,3.00"/>
 

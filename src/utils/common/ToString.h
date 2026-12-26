@@ -166,6 +166,12 @@ inline std::string toString<RoundaboutType>(const RoundaboutType& roundaboutType
 }
 
 template <>
+inline std::string toString<JunctionShapeStyle>(const JunctionShapeStyle& shapeStyle, std::streamsize accuracy) {
+    UNUSED_PARAMETER(accuracy);
+    return SUMOXMLDefinitions::JunctionShapeStyleValues.getString(shapeStyle);
+}
+
+template <>
 inline std::string toString<PersonMode>(const PersonMode& personMode, std::streamsize accuracy) {
     UNUSED_PARAMETER(accuracy);
     return SUMOXMLDefinitions::PersonModeValues.getString(personMode);

@@ -314,6 +314,11 @@ public:
         return myRoundaboutType;
     }
 
+    /// @brief Returns the shape computation style
+    inline JunctionShapeStyle getShapeStyle() const {
+        return myShapeStyle;
+    }
+
     /// @brief Returns intersection name
     inline const std::string& getName() const {
         return myName;
@@ -593,6 +598,11 @@ public:
     /// @brief set roundabout type
     void setRoundaboutType(RoundaboutType roundaboutType) {
         myRoundaboutType = roundaboutType;
+    }
+
+    /// @brief set the shape computation style
+    void setShapeStyle(JunctionShapeStyle shapeStyle) {
+        myShapeStyle = shapeStyle;
     }
 
     /// @brief set intersection name
@@ -1001,6 +1011,9 @@ private:
 
     /// @brief roundabout type of this node
     RoundaboutType myRoundaboutType;
+
+    /// @brief how to compute the shape of this node
+    JunctionShapeStyle myShapeStyle;
 
     /// @brief The intersection name (or whatever arbitrary string you wish to attach)
     std::string myName;

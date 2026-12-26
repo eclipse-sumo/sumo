@@ -625,6 +625,13 @@ GNETagPropertiesDatabase::fillNetworkElements() {
                 SUMOXMLDefinitions::FringeTypeValues.getString(FringeType::DEFAULT));
         roundabout->setDiscreteValues(SUMOXMLDefinitions::RoundaboutTypeValues.getStrings());
 
+        auto shapeStyle = new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_SHAPE_STYLE,
+                GNEAttributeProperties::Property::STRING | GNEAttributeProperties::Property::DISCRETE | GNEAttributeProperties::Property::DEFAULTVALUE,
+                GNEAttributeProperties::Edit::CREATEMODE | GNEAttributeProperties::Edit::EDITMODE,
+                TL("How to compute the shape of this junction"),
+                SUMOXMLDefinitions::JunctionShapeStyleValues.getString(JunctionShapeStyle::DEFAULT));
+        shapeStyle->setDiscreteValues(SUMOXMLDefinitions::JunctionShapeStyleValues.getStrings());
+
         fillNameAttribute(myTagProperties[currentTag]);
 
         auto tlType = new GNEAttributeProperties(myTagProperties[currentTag], SUMO_ATTR_TLTYPE,

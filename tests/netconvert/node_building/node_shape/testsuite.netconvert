@@ -43,6 +43,10 @@ minimal-shape
 
 # build junctions based on (custom) edge endpoints
 endpoint-shape
+
+# set the shape computation for single junctions with attribute shapeStyle (#14377)
+shape_style
+shape_style_global
 on_ramp
 
 # see #14866

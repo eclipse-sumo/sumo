@@ -1,0 +1,17 @@
+<nodes>
+    <node id="AJ0" x="0.00" y="31.86" type="priority"/>
+    <node id="AJ1" x="40.58" y="31.97" type="priority" shapeStyle="endpoints"/>
+    <node id="AJ2" x="96.02" y="31.86" type="priority"/>
+    <node id="AJ3" x="39.08" y="68.03" type="priority"/>
+    <node id="AJ4" x="57.81" y="0.97" type="priority"/>
+    <node id="BJ0" x="200.00" y="31.86" type="priority"/>
+    <node id="BJ1" x="240.58" y="31.97" type="priority" shapeStyle="minimal"/>
+    <node id="BJ2" x="296.02" y="31.86" type="priority"/>
+    <node id="BJ3" x="239.08" y="68.03" type="priority"/>
+    <node id="BJ4" x="257.81" y="0.97" type="priority"/>
+    <node id="CJ0" x="400.00" y="31.86" type="priority"/>
+    <node id="CJ1" x="440.58" y="31.97" type="priority"/>
+    <node id="CJ2" x="496.02" y="31.86" type="priority"/>
+    <node id="CJ3" x="439.08" y="68.03" type="priority"/>
+    <node id="CJ4" x="457.81" y="0.97" type="priority"/>
+</nodes>
