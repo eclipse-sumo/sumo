@@ -381,7 +381,12 @@ MSVehicle::Influencer::Influencer() :
     myRespectJunctionPriority(true),
     myEmergencyBrakeRedLight(true),
     myRespectJunctionLeaderPriority(true),
+    myRemoteLane(nullptr),
+    myRemotePos(0),
     myLastRemoteAccess(-TIME2STEPS(20)),
+    myPreviousRemoteLane(nullptr),
+    myPreviousRemotePos(0),
+    myPreviousRemoteAccess(-TIME2STEPS(20)),
     myStrategicLC(LC_NOCONFLICT),
     myCooperativeLC(LC_NOCONFLICT),
     mySpeedGainLC(LC_NOCONFLICT),
@@ -817,6 +822,12 @@ MSVehicle::Influencer::setLaneChangeMode(int value) {
 
 void
 MSVehicle::Influencer::setRemoteControlled(Position xyPos, MSLane* l, double pos, double posLat, double angle, int edgeOffset, const ConstMSEdgeVector& route, SUMOTime t) {
+    if (t != myLastRemoteAccess) {
+        myPreviousRemoteXYPos = myRemoteXYPos;
+        myPreviousRemoteLane = myRemoteLane;
+        myPreviousRemotePos = myRemotePos;
+        myPreviousRemoteAccess = myLastRemoteAccess;
+    }
     myRemoteXYPos = xyPos;
     myRemoteLane = l;
     myRemotePos = pos;
@@ -939,26 +950,54 @@ MSVehicle::Influencer::implicitSpeedRemote(const MSVehicle* veh, double oldSpeed
     if (veh->getPosition() == Position::INVALID) {
         return oldSpeed;
     }
-    double dist = veh->getPosition().distanceTo2D(myRemoteXYPos);
+    // With an actionStepLength, a moveToXY call is an action step. If the previous
+    // call is at most actionStepLength ago, the speed refers to its position.
+    const SUMOTime sincePrevious = MSNet::getInstance()->getCurrentTimeStep() - myPreviousRemoteAccess;
+    const bool usePrevious = veh->getActionStepLength() > DELTA_T && myPreviousRemoteAccess >= 0
+                             && sincePrevious <= veh->getActionStepLength();
+    double dist = (usePrevious ? myPreviousRemoteXYPos : veh->getPosition()).distanceTo2D(myRemoteXYPos);
     if (myRemoteLane != nullptr) {
         // if the vehicles is frequently placed on a new edge, the route may
         // consist only of a single edge. In this case the new edge may not be
         // on the route so distAlongRoute will be double::max.
         // In this case we still want a sensible speed value
-        const double distAlongRoute = veh->getDistanceToPosition(myRemotePos, myRemoteLane);
+        double distAlongRoute = std::numeric_limits<double>::max();
+        if (!usePrevious) {
+            distAlongRoute = veh->getDistanceToPosition(myRemotePos, myRemoteLane);
+        } else if (myPreviousRemoteLane != nullptr) {
+            distAlongRoute = veh->getRoute().getDistanceBetween(myPreviousRemotePos, myRemotePos, myPreviousRemoteLane, myRemoteLane);
+        }
         if (distAlongRoute != std::numeric_limits<double>::max()) {
             dist = distAlongRoute;
         }
     }
     //std::cout << SIMTIME << " veh=" << veh->getID() << " oldPos=" << veh->getPosition() << " traciPos=" << myRemoteXYPos << " dist=" << dist << "\n";
-    const double minSpeed = myConsiderMaxDeceleration ?
-                            veh->getCarFollowModel().minNextSpeedEmergency(oldSpeed, veh) : 0;
+    double minSpeed = myConsiderMaxDeceleration ?
+                      veh->getCarFollowModel().minNextSpeedEmergency(oldSpeed, veh) : 0;
+    if (usePrevious) {
+        // the speed was kept since the previous call so the deceleration limit applies to all of that time
+        minSpeed = MAX2(0., oldSpeed - (oldSpeed - minSpeed) * STEPS2TIME(sincePrevious) / TS);
+    }
     const double maxSpeed = (myRemoteLane != nullptr
                              ? myRemoteLane->getVehicleMaxSpeed(veh)
                              : (veh->getLane() != nullptr
                                 ? veh->getLane()->getVehicleMaxSpeed(veh)
                                 : veh->getMaxSpeed()));
-    return MIN2(maxSpeed, MAX2(minSpeed, DIST2SPEED(dist)));
+    return MIN2(maxSpeed, MAX2(minSpeed, usePrevious ? dist / STEPS2TIME(sincePrevious) : DIST2SPEED(dist)));
+}
+
+
+bool
+MSVehicle::Influencer::keepsRemoteSpeed(const MSVehicle* veh) const {
+    const SUMOTime actionStepLength = veh->getActionStepLength();
+    const SUMOTime sinceLast = MSNet::getInstance()->getCurrentTimeStep() - myLastRemoteAccess;
+    if (actionStepLength <= DELTA_T || myLastRemoteAccess < 0 || sinceLast <= 0 || sinceLast >= actionStepLength) {
+        return false;
+    }
+    // If the call put the vehicle on another lane, the next step is an action step.
+    // A vehicle that is not moved periodically must react to its new surroundings then.
+    const bool periodic = myPreviousRemoteAccess >= 0 && myLastRemoteAccess - myPreviousRemoteAccess <= actionStepLength;
+    return periodic || veh->getLastActionTime() == myLastRemoteAccess;
 }
 
 
@@ -4760,6 +4799,11 @@ MSVehicle::executeMove() {
         vNext = MAX2(vNext, 0.);
     } else {
         // (Leo) Ballistic: negative vNext can be used to indicate a stop within next step.
+    }
+
+    // keep the speed of the last moveToXY call until the next one is due (instead of continuing with the implied acceleration)
+    if (myInfluencer != nullptr && !isStopped() && myInfluencer->keepsRemoteSpeed(this)) {
+        vNext = getSpeed();
     }
 
     // Check for speed advices from the traci client
