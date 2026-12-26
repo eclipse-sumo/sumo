@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T18:26:52.602685+00:00 by Eclipse SUMO netedit v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T18:39:54.070620+00:00 by Eclipse SUMO netedit v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -15,6 +15,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
     <!-- Calibrators -->
-    <calibrator id="calibrator02" edge="Edge1" pos="18.00" period="100.00" output="calibrator02.txt"/>
+    <calibrator id="calibrator01" edge="Edge0" pos="500.00" friendlyPos="1" period="100.00" output="calibrator01.txt"/>
+    <calibrator id="calibrator02" edge="Edge1" pos="18.00" friendlyPos="1" period="100.00" output="calibrator02.txt"/>
     <calibrator id="calibrator03" edge="Edge2" pos="18.00" period="100.00" output="calibrator03.txt"/>
 </additional>
