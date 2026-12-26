@@ -3,3 +3,6 @@ stateReplay
 
 # testing replay of fcd data
 fcdReplay
+
+# a tracked vehicle does not flicker while the simulation is running
+tracked_vehicle
