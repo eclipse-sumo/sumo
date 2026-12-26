@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-26T20:51:48.432538+00:00 by Eclipse SUMO duarouter v1_29_0+0853-8cea183e440
+<!-- generated on 2026-12-26T20:39:19.590499+00:00 by Eclipse SUMO duarouter v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -25,7 +25,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
-        <routing-algorithm value="CH"/>
+        <routing-threads value="2"/>
+        <routing-algorithm value="CCH"/>
     </processing>
 
     <time>
@@ -42,24 +43,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vehicle id="closed_on_depart" depart="1100.00">
-        <routeDistribution last="0">
-            <route cost="107.91" probability="1.00000000" edges="beg middle end"/>
-        </routeDistribution>
+        <route edges="beg beg2left left left2end end"/>
     </vehicle>
-    <vehicle id="closed_on_depart2" depart="1300.00">
-        <routeDistribution last="0">
-            <route cost="107.91" probability="1.00000000" edges="beg middle end"/>
-        </routeDistribution>
+    <vehicle id="opened_en_route" depart="1990.00">
+        <route edges="beg beg2left left left2end end"/>
     </vehicle>
-    <vehicle id="closed_on_depart3" depart="1350.00">
-        <routeDistribution last="0">
-            <route cost="107.91" probability="1.00000000" edges="beg middle end"/>
-        </routeDistribution>
+    <vehicle id="opened_on_depart" depart="2100.00">
+        <route edges="beg beg2left left left2end end"/>
     </vehicle>
-    <person id="ride_while_closed" depart="1600.00">
-        <personTrip from="beg" to="end" modes="public" walkFactor="0.75" costs="105.60 294.40 153.60"/>
-    </person>
-    <person id="walk_after_closing" depart="2100.00">
-        <personTrip from="beg" to="end" walkFactor="0.75" costs="1680.00"/>
+    <person id="walk_after_closing" depart="2200.00">
+        <walk edges="beg middle end"/>
     </person>
 </routes>
