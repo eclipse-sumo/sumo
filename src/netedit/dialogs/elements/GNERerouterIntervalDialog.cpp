@@ -272,7 +272,8 @@ long
 GNERerouterIntervalDialog::ParkingAreaReroutesList::openElementDialog(const size_t rowIndex) {
 // open attribute carrier dialog
     GNEAttributeCarrierDialog(myEditedElements.at(rowIndex)->getParentAdditionals().back(), myElementDialogParent);
-    return 1;
+    // the ID of the parkingArea may have changed
+    return updateList();
 }
 
 /****************************************************************************/

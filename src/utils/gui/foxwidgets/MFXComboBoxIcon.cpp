@@ -446,6 +446,11 @@ long
 MFXComboBoxIcon::onTextCommand(FXObject*, FXSelector, void* ptr) {
     // reset background colors
     myTextFieldIcon->setBackColor(GUIDesignBackgroundColorWhite);
+    // prefer an exact match because items can differ only in upper and lower case
+    const FXint exactMatch = findItem(myTextFieldIcon->getText());
+    if (exactMatch >= 0) {
+        return setCurrentItem(exactMatch, TRUE);
+    }
     // check if item exist
     for (int i = 0; i < myList->getNumItems(); i++) {
         const auto itemText = myList->tolowerString(myList->getItem(i)->getText());

@@ -19,10 +19,13 @@
 /****************************************************************************/
 
 #include <netedit/dialogs/GNEVClassesDialog.h>
+#include <netedit/elements/additional/GNEAdditional.h>
 #include <netedit/GNEApplicationWindow.h>
 #include <netedit/GNENet.h>
+#include <netedit/GNENetHelper.h>
 #include <netedit/GNETagProperties.h>
 #include <netedit/GNEViewParent.h>
+#include <utils/gui/foxwidgets/MFXComboBoxIcon.h>
 #include <utils/gui/foxwidgets/MFXTextFieldIcon.h>
 #include <utils/gui/div/GUIDesigns.h>
 
@@ -144,13 +147,22 @@ GNEElementTable::Row::Row(GNEElementTable* elementTable, const size_t rowIndex,
     for (const auto& attrProperty : AC->getTagProperty()->getAttributeProperties()) {
         // check if this attribute can be edited in dialog
         if (attrProperty->isDialogEditor()) {
-            // create text field targeting the GNEElementTable
-            auto textField = new MFXTextFieldIcon(textFieldsFrame, toolTip, GUIIcon::EMPTY,
-                                                  this, MID_GNE_ELEMENTTABLE_EDIT, GUIDesignTextField);
-            // set value from attribute carrier
-            textField->setText(AC->getAttribute(attrProperty->getAttr()).c_str());
-            // add in AttributeTextFields vector
-            myAttributeTextFields.push_back(std::make_pair(attrProperty->getAttr(), textField));
+            if ((attrProperty->getAttr() == SUMO_ATTR_PARKING) && (AC->getTagProperty()->getTag() == SUMO_TAG_PARKING_AREA_REROUTE)) {
+                // create combo box targeting the GNEElementTable
+                myParkingAreaComboBox = new MFXComboBoxIcon(textFieldsFrame, toolTip, true, GUIDesignComboBoxVisibleItems,
+                        this, MID_GNE_ELEMENTTABLE_EDIT, GUIDesignComboBox);
+                updateParkingAreaComboBox();
+                // add placeholder to keep the column index
+                myAttributeTextFields.push_back(std::make_pair(SUMO_ATTR_PARKING, nullptr));
+            } else {
+                // create text field targeting the GNEElementTable
+                auto textField = new MFXTextFieldIcon(textFieldsFrame, toolTip, GUIIcon::EMPTY,
+                                                      this, MID_GNE_ELEMENTTABLE_EDIT, GUIDesignTextField);
+                // set value from attribute carrier
+                textField->setText(AC->getAttribute(attrProperty->getAttr()).c_str());
+                // add in AttributeTextFields vector
+                myAttributeTextFields.push_back(std::make_pair(attrProperty->getAttr(), textField));
+            }
         }
     }
     // create remove button targeting the GNEDialog
@@ -185,7 +197,13 @@ GNEElementTable::Row::enableRow() {
     myIndexLabel->enable();
     // enable all text fields
     for (const auto& attributeTextField : myAttributeTextFields) {
-        attributeTextField.second->enable();
+        if (attributeTextField.second) {
+            attributeTextField.second->enable();
+        }
+    }
+    // enable parkingArea combo box if it exists
+    if (myParkingAreaComboBox) {
+        myParkingAreaComboBox->enable();
     }
     // enable remove button
     myRemoveButton->enable();
@@ -202,7 +220,13 @@ GNEElementTable::Row::disableRow() {
     myIndexLabel->disable();
     // disable all text fields
     for (const auto& attributeTextField : myAttributeTextFields) {
-        attributeTextField.second->disable();
+        if (attributeTextField.second) {
+            attributeTextField.second->disable();
+        }
+    }
+    // disable parkingArea combo box if it exists
+    if (myParkingAreaComboBox) {
+        myParkingAreaComboBox->disable();
     }
     // disable remove button
     myRemoveButton->disable();
@@ -219,12 +243,18 @@ GNEElementTable::Row::updateRow(GNEAttributeCarrier* AC) {
     myAC = AC;
     // update text fields
     for (const auto& attributeTextField : myAttributeTextFields) {
-        // get value from attribute carrier
-        const std::string value = myAC->getAttribute(attributeTextField.first);
-        // set text in text field
-        attributeTextField.second->setText(value.c_str());
-        // set valid color
-        attributeTextField.second->setTextColor(GUIDesignTextColorBlack);
+        if (attributeTextField.second) {
+            // get value from attribute carrier
+            const std::string value = myAC->getAttribute(attributeTextField.first);
+            // set text in text field
+            attributeTextField.second->setText(value.c_str());
+            // set valid color
+            attributeTextField.second->setTextColor(GUIDesignTextColorBlack);
+        }
+    }
+    // update parkingArea combo box if it exists
+    if (myParkingAreaComboBox) {
+        updateParkingAreaComboBox();
     }
 }
 
@@ -233,8 +263,9 @@ std::string
 GNEElementTable::Row::getValue(const size_t column) const {
     // check index
     if (column < myAttributeTextFields.size()) {
-        // return text from text field
-        return myAttributeTextFields.at(column).second->getText().text();
+        // return text from text field or combo box
+        const auto textField = myAttributeTextFields.at(column).second;
+        return textField ? textField->getText().text() : myParkingAreaComboBox->getText().text();
     } else {
         throw ProcessError("Column ndex out of bounds in GNEElementTable::Row::getValue");
     }
@@ -246,39 +277,67 @@ GNEElementTable::Row::isValid() const {
     // iterate over all text fields
     for (const auto& attributeTextField : myAttributeTextFields) {
         // check if text fields colors are valid
-        if ((attributeTextField.second->getTextColor() == GUIDesignTextColorRed) ||
-                (attributeTextField.second->getBackColor() == GUIDesignBackgroundColorRed)) {
+        if (attributeTextField.second && ((attributeTextField.second->getTextColor() == GUIDesignTextColorRed) ||
+                                          (attributeTextField.second->getBackColor() == GUIDesignBackgroundColorRed))) {
             return false;
         }
     }
-    return true;
+    // the combo box has a red text color if its value is invalid
+    return !myParkingAreaComboBox || (myParkingAreaComboBox->getTextColor() != GUIDesignTextColorRed);
+}
+
+
+void
+GNEElementTable::Row::updateParkingAreaComboBox() {
+    // fill it with the sorted IDs of all parkingAreas (an ID can change while the dialog is open)
+    std::set<std::string> parkingAreaIDs;
+    for (const auto& parkingArea : myAC->getNet()->getAttributeCarriers()->getAdditionals().at(SUMO_TAG_PARKING_AREA)) {
+        parkingAreaIDs.insert(parkingArea.second->getID());
+    }
+    myParkingAreaComboBox->clearItems();
+    for (const auto& parkingAreaID : parkingAreaIDs) {
+        myParkingAreaComboBox->appendIconItem(parkingAreaID.c_str());
+    }
+    // restore the colors of a valid value and select the current parkingArea
+    myParkingAreaComboBox->setTextColor(GUIDesignTextColorBlack);
+    myParkingAreaComboBox->setBackColor(GUIDesignBackgroundColorWhite);
+    myParkingAreaComboBox->setCurrentItem(myParkingAreaComboBox->findItem(myAC->getAttribute(SUMO_ATTR_PARKING).c_str()));
 }
 
 
 long
 GNEElementTable::Row::onCmdEditRow(FXObject* sender, FXSelector, void*) {
+    // validate and apply the value of a text field or a combo box
+    const auto editAttribute = [this](const SumoXMLAttr attr, auto * widget) {
+        // get value
+        const std::string value = widget->getText().text();
+        // check if the value is valid
+        if (!myAC->isValid(attr, value)) {
+            // set red color
+            widget->setTextColor(GUIDesignTextColorRed);
+            // set background red
+            if (value.empty()) {
+                widget->setBackColor(GUIDesignBackgroundColorRed);
+            }
+        } else {
+            // set value in GNEAttributeCarrier using undo-redo
+            myAC->setAttribute(attr, value, myAC->getNet()->getUndoList());
+            // restore black color and kill focus
+            widget->setTextColor(GUIDesignTextColorBlack);
+            widget->setBackColor(GUIDesignBackgroundColorWhite);
+            widget->killFocus();
+        }
+    };
+    // check if sender is the parkingArea combo box
+    if (sender == myParkingAreaComboBox) {
+        editAttribute(SUMO_ATTR_PARKING, myParkingAreaComboBox);
+        return 1;
+    }
     // iterate over all text fields
     for (const auto& attributeTextField : myAttributeTextFields) {
         // check if sender is the text field
         if (attributeTextField.second == sender) {
-            // get value
-            const std::string value = attributeTextField.second->getText().text();
-            // check if the value is valid
-            if (!myAC->isValid(attributeTextField.first, value)) {
-                // set red color
-                attributeTextField.second->setTextColor(GUIDesignTextColorRed);
-                // set background red
-                if (value.empty()) {
-                    attributeTextField.second->setBackColor(GUIDesignBackgroundColorRed);
-                }
-            } else {
-                // set value in GNEAttributeCarrier using undo-redo
-                myAC->setAttribute(attributeTextField.first, value, myAC->getNet()->getUndoList());
-                // restore black color and kill focus
-                attributeTextField.second->setTextColor(GUIDesignTextColorBlack);
-                attributeTextField.second->setBackColor(GUIDesignBackgroundColorWhite);
-                attributeTextField.second->killFocus();
-            }
+            editAttribute(attributeTextField.first, attributeTextField.second);
             // stop after found text field
             return 1;
         }
