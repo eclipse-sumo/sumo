@@ -732,6 +732,12 @@ public:
      */
     double getSpeedLimit(SUMOVehicleClass svc) const;
 
+    /** @brief Returns the speed limit of the fastest lane
+     * @note the A* router needs an upper bound for the speed of all vehicle classes
+     * @return The largest speed limit of all lanes
+     */
+    double getFastestLaneSpeed() const;
+
     /// @brief return shape.length() / myLength
     double getLengthGeometryFactor() const;
 
@@ -749,7 +755,9 @@ public:
 
     /** @brief Returns the maximum speed the vehicle may use on this edge
      *
-     * @caution Only the first lane is considered
+     * @caution Only the first lane which permits the vehicle class is considered
+     *  (always the first lane if there is no such lane or if the mesoscopic
+     *  model does not use separate queues for the lanes of this edge)
      * @return The maximum velocity on this edge for the given vehicle
      */
     double getVehicleMaxSpeed(const SUMOTrafficObject* const veh) const;

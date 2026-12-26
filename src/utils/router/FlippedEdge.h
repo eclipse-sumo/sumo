@@ -165,6 +165,11 @@ public:
         return this->getOriginalEdge()->getSpeedLimit();
     }
 
+    /// @brief Returns the speed limit of the fastest lane (only used by AStar)
+    double getFastestLaneSpeed() const {
+        return this->getOriginalEdge()->getFastestLaneSpeed();
+    }
+
     /** @brief Returns a lower bound on shape.length() / myLength
      * @note The bound is sufficient for the astar air-distance heuristic
      * @return A lower bound on shape.length() / myLength

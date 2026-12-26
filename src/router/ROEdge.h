@@ -241,6 +241,11 @@ public:
         return mySpeed;
     }
 
+    /// @brief Returns the speed limit of the fastest lane (only used by AStar)
+    double getFastestLaneSpeed() const {
+        return mySpeed;
+    }
+
     /// @brief return a lower bound on shape.length() / myLength that is
     // sufficient for the astar air-distance heuristic
     double getLengthGeometryFactor() const;
