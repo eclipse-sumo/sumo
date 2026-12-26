@@ -1120,6 +1120,12 @@ public:
     /// @brief replace in current connections of edge
     void replaceInConnections(NBEdge* which, const std::vector<NBEdge::Connection>& origConns);
 
+    /** @brief replace the target edge of delayed connection removals after splitting that edge
+     *
+     * This must not be used when joining edges or junctions because it would remove other connections
+     */
+    void replaceInConnectionsToDelete(const NBEdge* which, NBEdge* by);
+
     /// @brief copy connections from antoher edge
     void copyConnectionsFrom(NBEdge* src);
 

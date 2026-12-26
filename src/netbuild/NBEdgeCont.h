@@ -639,6 +639,9 @@ private:
     /// @brief remove roundabout edges
     void removeRoundaboutEdges(const EdgeSet& toRemove, std::set<EdgeSet>& roundabouts);
 
+    /// @brief replace a split edge by the respective part in the connections to recheck
+    void replaceInPostProcessConnections(const NBEdge* edge, const NBEdge* one, const NBEdge* two);
+
     /// @brief The network builder; used to obtain type information
     NBTypeCont& myTypeCont;
 
