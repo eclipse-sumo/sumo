@@ -27,7 +27,6 @@ import sumolib  # noqa
 import traci  # noqa
 
 
-
 def distance(function, *args):
     try:
         return "%.2f" % function(*args)
