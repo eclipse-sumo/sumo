@@ -1,8 +1,9 @@
 # RoutingKit
 
 This directory contains the minimal subset of [RoutingKit](https://github.com/RoutingKit/RoutingKit) needed for the customizable contraction hierarchy.
+For version and license information see the LICENSE file and docs/web/docs/Libraries_Licenses.md.
 
-RoutingKit is a C++ library that provides advanced route planning functionality. 
+RoutingKit is a C++ library that provides advanced route planning functionality.
 It was developed at [KIT](https://www.kit.edu) in the [group of Prof. Dorothea Wagner](https://i11www.iti.kit.edu/).
 
 
