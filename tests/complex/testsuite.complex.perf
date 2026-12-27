@@ -1,3 +1,6 @@
+# whether broken networks are handled correctly
+broken_nets
+
 # checking whether all applications can handle different route file input
 routes
 

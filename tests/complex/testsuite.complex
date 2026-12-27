@@ -1,6 +1,3 @@
-# whether broken networks are handled correctly
-broken_nets
-
 # complex sumo tests
 sumo
 
