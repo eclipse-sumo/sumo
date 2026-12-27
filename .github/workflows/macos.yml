@@ -72,8 +72,7 @@ jobs:
         HOMEBREW_NO_AUTO_UPDATE: 1
         SKIP_BREW_UPDATE: 1
       run: |
-        touch install.marker
-        sumo/build_config/install_dependencies.sh
+        SUDO=sudo sumo/build_config/install_dependencies.sh
 
     - name: Building SUMO
       run: |

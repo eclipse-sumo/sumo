@@ -19,6 +19,7 @@
 # on macOS and some standard Linux distros. It tries not to ask any questions and messes
 # directly with your system so it is most useful in an isolated environment (container / CI).
 # On Debian and Ubuntu, arguments add packages to the initial APT install.
+# Commands which modify the system are prefixed with $SUDO, so set SUDO="sudo" if you are not root.
 
 FOX_VERSION=1.6.59
 JUPEDSIM_VERSION=1.4.3
@@ -50,52 +51,54 @@ case "$ID" in
             retry brew update
             retry brew bundle --file=$SCRIPT_DIR/Brewfile --no-upgrade
         fi
-        SUDO=sudo
         ;;
     ubuntu|debian)
-        export DEBIAN_FRONTEND=noninteractive
+        # sudo resets the environment, so the frontend is passed explicitly
+        APT_GET="$SUDO env DEBIAN_FRONTEND=noninteractive apt-get"
         # a normal install takes a few minutes; downloaded packages are kept, so a retry resumes
         RETRY_TIMEOUT=${RETRY_TIMEOUT:-600}
-        retry apt-get -qq update
+        retry $APT_GET -qq update
         build_requirements=$(cat "$SCRIPT_DIR/build_req_deb.txt")
         if [[ "${SKIP_JAVA:-}" == "1" ]]; then
             build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
         fi
-        retry apt-get -y install curl $build_requirements "$@"
-        apt-get install -y libboost-process-dev || true
+        retry $APT_GET -y install curl $build_requirements "$@"
+        $APT_GET install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
-        retry apt-get -y install ./apache-arrow-apt-source-latest-*.deb
+        retry $APT_GET -y install ./apache-arrow-apt-source-latest-*.deb
         rm ./apache-arrow-apt-source-latest-*.deb
-        retry apt-get -qq update
+        retry $APT_GET -qq update
         PARQUET_VERSION=$(apt-cache policy libparquet-dev | grep -o '23[0-9.-]*' | head -1)
-        retry apt-get -y install libarrow-dev=$PARQUET_VERSION libparquet-dev=$PARQUET_VERSION
+        retry $APT_GET -y install libarrow-dev=$PARQUET_VERSION libparquet-dev=$PARQUET_VERSION
         ;;
     centos)
         if [[ "$VERSION_ID" == "7" ]]; then
             # this is only tested with quay.io/pypa/manylinux2014_x86_64 and will probably not work with vanilla CentOS
             # GDAL cannot be added because the build fails with dependency problems with sqlite3
-            retry yum install -y epel-release
+            retry $SUDO yum install -y epel-release
             retry yum-config-manager --add-repo=https://download.opensuse.org/repositories/science:/dlr/CentOS_7/
-            retry yum install -y --nogpgcheck ccache libxerces-c-devel proj-devel fox16-devel bzip2-devel gl2ps-devel swig3 eigen3-devel geos-devel
-            retry yum install -y https://packages.apache.org/artifactory/arrow/centos/7/apache-arrow-release-latest.rpm
-            retry yum install -y arrow-devel parquet-devel # For Apache Parquet
+            retry $SUDO yum install -y --nogpgcheck ccache libxerces-c-devel proj-devel fox16-devel bzip2-devel gl2ps-devel swig3 eigen3-devel geos-devel
+            retry $SUDO yum install -y https://packages.apache.org/artifactory/arrow/centos/7/apache-arrow-release-latest.rpm
+            retry $SUDO yum install -y arrow-devel parquet-devel # For Apache Parquet
         else
             echo "CentOS version other than 7 detected: $VERSION_ID"
         fi
         ;;
     almalinux)
         # this is only tested with quay.io/pypa/manylinux_2_28_x86_64 and will probably not work with vanilla almalinux
-        retry dnf install -y epel-release
-        retry dnf -y update
-        retry dnf install -y ccache xerces-c-devel proj-devel bzip2-devel gl2ps-devel swig gdal-devel eigen3-devel geos-devel
+        retry $SUDO dnf install -y epel-release
+        retry $SUDO dnf -y update
+        retry $SUDO dnf install -y ccache xerces-c-devel proj-devel bzip2-devel gl2ps-devel swig gdal-devel eigen3-devel geos-devel
         # fox dependencies
-        retry dnf install -y libX11-devel libXft-devel libXcursor-devel libXrandr-devel libXinerama-devel mesa-libGL-devel mesa-libGLU-devel freetype-devel fontconfig-devel libjpeg-turbo-devel libpng-devel libtiff-devel
+        retry $SUDO dnf install -y libX11-devel libXft-devel libXcursor-devel libXrandr-devel libXinerama-devel mesa-libGL-devel mesa-libGLU-devel freetype-devel fontconfig-devel libjpeg-turbo-devel libpng-devel libtiff-devel
         # installing arrow / parquet
-        retry dnf install -y https://packages.apache.org/artifactory/arrow/almalinux/$(echo $VERSION_ID | cut -f1 -d.)/apache-arrow-release-latest.rpm
+        retry $SUDO dnf install -y https://packages.apache.org/artifactory/arrow/almalinux/$(echo $VERSION_ID | cut -f1 -d.)/apache-arrow-release-latest.rpm
         PARQUET_VERSION=$(dnf --showduplicates list parquet-devel | grep -o '23[0-9.-]*el[0-9]*' | tail -1)
-        retry dnf install -y arrow-devel-$PARQUET_VERSION parquet-devel-$PARQUET_VERSION
-        cd /opt
+        retry $SUDO dnf install -y arrow-devel-$PARQUET_VERSION parquet-devel-$PARQUET_VERSION
+        START_DIR=$PWD
+        FOX_BUILD_DIR=$(mktemp -d)
+        cd "$FOX_BUILD_DIR"
         # building fox from source
         if curl -LOs http://fox-toolkit.org/ftp/fox-$FOX_VERSION.tar.gz; then  # NOSONAR: S5332 fox does not provide https
             tar xf fox-$FOX_VERSION.tar.gz
@@ -110,9 +113,9 @@ case "$ID" in
         # libtool and the FOX makefiles honour CC / CXX, so ccache can be used as a compiler prefix
         ./configure --disable-static --enable-shared CC="ccache ${CC:-gcc}" CXX="ccache ${CXX:-g++}"
         make -j$(nproc)
-        make install
-        cd ..
-        rm -rf fox-$FOX_VERSION
+        $SUDO make install
+        cd "$START_DIR"
+        rm -rf "$FOX_BUILD_DIR"
         ;;
     *)
         echo "Unknown or unsupported OS: $ID"
