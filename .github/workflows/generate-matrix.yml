@@ -33,7 +33,7 @@ jobs:
           # pull requests only test the earliest, the reference and the latest Python, one macOS and no manylinux2014
           pr = os.environ.get('EVENT_NAME') == 'pull_request'
           if pr:
-              python_versions = ["3.10", "3.12", "3.15"]
+              python_versions = ["3.10", "3.14", "3.15"]
 
           include_build = []
           include_test = []
@@ -47,7 +47,7 @@ jobs:
                       continue
                   for py in python_versions:
                       include_test.append({"os": osys, "manylinux": ml, "python_version": py, "shard": "python"})
-                      if py == "3.12":
+                      if py == "3.14":
                           # the binaries do not depend on the Python version, so they are tested once, in a parallel job
                           include_test.append({"os": osys, "manylinux": ml, "python_version": py, "shard": "binaries"})
 
