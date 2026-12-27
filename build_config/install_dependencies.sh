@@ -64,11 +64,13 @@ case "$ID" in
         fi
         retry $APT_GET -y install curl $build_requirements "$@"
         $APT_GET install -y libboost-process-dev || true
-        # Adding parquet support libraries
-        retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
-        retry $APT_GET -y install ./apache-arrow-apt-source-latest-*.deb
-        rm ./apache-arrow-apt-source-latest-*.deb
-        retry $APT_GET -qq update
+        # Adding parquet support libraries, the Apache repository is only needed if the distro does not ship version 23 (e.g. Ubuntu 26.04 does)
+        if ! apt-cache policy libparquet-dev | grep -qE 'Candidate: 23[0-9.]*'; then
+            retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
+            retry $APT_GET -y install ./apache-arrow-apt-source-latest-*.deb
+            rm ./apache-arrow-apt-source-latest-*.deb
+            retry $APT_GET -qq update
+        fi
         PARQUET_VERSION=$(apt-cache policy libparquet-dev | grep -o '23[0-9.-]*' | head -1)
         retry $APT_GET -y install libarrow-dev=$PARQUET_VERSION libparquet-dev=$PARQUET_VERSION
         ;;
