@@ -73,7 +73,12 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version: '3.12'
+        python-version: '3.14'
+        cache: pip
+        cache-dependency-path: |
+          tools/req_ci.txt
+          tools/requirements.txt
+          docs/web/requirements.txt
 
     - name: Setup Python dependencies
       # the pipdeptree below is just for debugging but often comes handy so keep it enabled
@@ -192,7 +197,11 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
-        python-version: '3.12'
+        python-version: '3.14'
+        cache: pip
+        cache-dependency-path: |
+          tools/req_ci.txt
+          tools/requirements.txt
 
     - name: Setup Python dependencies
       run: |
