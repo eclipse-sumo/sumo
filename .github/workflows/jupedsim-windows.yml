@@ -99,6 +99,8 @@ jobs:
       if: matrix.build_config == 'Release'
       run: |
         python -m pip install -r sumo/tools/req_ci.txt texttest
+        # ortools caps protobuf below the version needed by the jupedsim gencode, protobuf 7 still runs older gencode
+        python -m pip install -U --no-deps protobuf
         cd jupedsim
         python -m pip install -U --no-deps .
         cd ..
