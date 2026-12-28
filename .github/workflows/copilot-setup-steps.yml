@@ -32,7 +32,7 @@ jobs:
           "$HOME/.venvs/sumo-copilot/bin/python" -m pip install texttest==4.5.0
 
       - name: Restore and save compiler cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.ccache
           key: copilot-sumo-ccache-${{ runner.os }}-${{ runner.arch }}-${{ github.sha }}
