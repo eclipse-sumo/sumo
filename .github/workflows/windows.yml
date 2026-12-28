@@ -206,11 +206,21 @@ jobs:
         if ("${{ github.event_name }}" -ne "pull_request" -and "${{ matrix.shard }}" -eq "tools") {
             $apps += ",traci"
         }
-        $env:TEXTTEST_CI_APPS = "-a $apps"
-        if ($env:GITHUB_EVENT_NAME -eq "pull_request" -and "${{ matrix.shard }}" -eq "complex") {
-          $env:TEXTTEST_CI_APPS += " -f `"$pwd\tests\filter_files\exclude_broken_nets.txt`""
+        $failed = $false
+        # Keep TextTest queue discovery within one application (texttest/texttest#173).
+        foreach ($app in ($apps -split ",")) {
+          $env:TEXTTEST_CI_APPS = "-a $app"
+          if ($env:GITHUB_EVENT_NAME -eq "pull_request" -and "${{ matrix.shard }}" -eq "complex") {
+            $env:TEXTTEST_CI_APPS += " -f `"$pwd\tests\filter_files\exclude_broken_nets.txt`""
+          }
+          tests\runCiTests.bat texttest.exe
+          if ($LASTEXITCODE -ne 0) {
+            $failed = $true
+          }
         }
-        tests\runCiTests.bat texttest.exe
+        if ($failed) {
+          exit 1
+        }
 
     - name: Compressing test results
       if: failure()
