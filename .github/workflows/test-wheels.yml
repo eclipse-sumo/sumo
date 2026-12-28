@@ -110,9 +110,12 @@ jobs:
           $TEXTTEST_CALL -a activitygen,duarouter,jtrrouter,marouter,od2trips,polyconvert
           $TEXTTEST_CALL -a netconvert,netgen
           $TEXTTEST_CALL -a sumo,traci
-          if [[ "$OS" != "macos" ]]; then
-            $TEXTTEST_CALL -a sumo.gui,netedit.internal
+          if [[ "$OS" == "macos" ]]; then
+            tools/build_config/start_xquartz.sh
+            export DISPLAY=:0
+            export LIBGL_ALWAYS_INDIRECT=1
           fi
+          $TEXTTEST_CALL -a sumo.gui,netedit.internal
         else
           $TEXTTEST_CALL -a complex,tools
         fi
