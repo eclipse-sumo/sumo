@@ -42,7 +42,7 @@ retry() {
     exit 1
 }
 
-SCRIPT_DIR=$(dirname $0)
+SCRIPT_DIR=$(dirname "$0")
 case "$ID" in
     macOS)
         # with SKIP_BREW_UPDATE homebrew is only updated if the installation fails without it
@@ -57,12 +57,11 @@ case "$ID" in
         # a normal install takes a few minutes; downloaded packages are kept, so a retry resumes
         RETRY_TIMEOUT=${RETRY_TIMEOUT:-600}
         retry apt-get -qq update
-        build_requirements=$(cat "$SCRIPT_DIR/build_req_deb.txt")
+        build_requirements=$("$SCRIPT_DIR/list_debian_dependencies.sh" build) || exit $?
         if [[ "${SKIP_JAVA:-}" == "1" ]]; then
             build_requirements=$(grep -vxE 'default-jdk|maven' <<< "$build_requirements")
         fi
         retry apt-get -y install curl $build_requirements "$@"
-        apt-get install -y libboost-process-dev || true
         # Adding parquet support libraries
         retry curl -fLOs https://packages.apache.org/artifactory/arrow/$(lsb_release --id --short | tr 'A-Z' 'a-z')/apache-arrow-apt-source-latest-$(lsb_release --codename --short).deb
         retry apt-get -y install ./apache-arrow-apt-source-latest-*.deb
