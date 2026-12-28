@@ -15,8 +15,10 @@
 # @author  Michael Behrisch
 # @date    2026-12-28
 
-# This script starts XQuartz on a headless macOS CI runner. Callers need to set
+# This script installs XQuartz (if missing) and starts it on a headless macOS CI runner. Callers need to set
 # DISPLAY=:0 and LIBGL_ALWAYS_INDIRECT=1 afterwards.
+
+[[ -x /opt/X11/bin/xdpyinfo ]] || brew install --cask xquartz || exit 1
 
 # indirect GLX is the only mode that works on the headless runner (direct rendering fails with GLXBadFBConfig)
 defaults write org.xquartz.X11 enable_iglx -bool true
