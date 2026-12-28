@@ -99,7 +99,7 @@ jobs:
       run: |
         python3 -m venv dmgenv
         dmgenv/bin/python3 -m pip install dmgbuild delocate
-        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --all
+        dmgenv/bin/python3 sumo/tools/build_config/buildMacOSInstaller.py --all --build-dir sumo/cmake-build
 
     - name: Uploading macOS installer pkg
       if: (github.ref == 'refs/heads/main' && matrix.os == 'macos-15') || github.event_name == 'workflow_dispatch'
