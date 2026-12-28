@@ -2228,7 +2228,7 @@ class Tabman(Attrsman):
         self._ids = []
 
     def add_col(self, attrconf):
-        # print 'add_col',attrconf.attrname,attrconf.is_index()
+        #print ('add_col',attrconf.attrname,attrconf.is_index())
         attrname = attrconf.attrname
         if not self.has_attrname(attrname):
             Attrsman.add(self, attrconf)  # insert in common attrs database

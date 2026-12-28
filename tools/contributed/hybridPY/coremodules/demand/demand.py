@@ -926,9 +926,19 @@ class Tripscaler(Process):
                                               groupnames=['options'],
                                               name='Trip scale',
                                               perm='rw',
-                                              info="Scling of trips, must be greater than one, no trips will be deleted.",
+                                              info="""Scale factor of trips; for scale factor greater than 1, trips will be generated while spreading depart times.
+                                               For scale factor less then 1 the approbriate nuymber of trips will be deleted.""",
                                               ))
 
+
+        self.n_trips_target = attrsman.add(cm.AttrConf('n_trips_target', kwargs.get('n_trips_target', -1),
+                                              groupnames=['options'],
+                                              name='Target numer of trips',
+                                              perm='rw',
+                                              info="""Target numer of trips, if positiv. If negative then the scale factor will be used.""",
+                                              ))
+
+        
         self.time_delta_max = attrsman.add(cm.AttrConf('time_delta_max', kwargs.get('time_delta_max', 14.0),
                                                        groupnames=['options'],
                                                        name='Max. time spread',
@@ -938,6 +948,9 @@ class Tripscaler(Process):
                                                        ))
 
     def do(self):
+        if self.n_trips_target > 0:
+            self.scale = float(self.n_trips_target) / len(self.parent.trips)
+            
         self.parent.trips.scale_trips(self.scale, self.time_delta_max)
         return True
 

@@ -1757,26 +1757,45 @@ class TripsBase(DemandobjMixin, am.ArrayObjman):
                                )
 
     def scale_trips(self, scale, time_delta):
-        """Scale current trips by scale factor greater than one."""
+        """Scale current trips by scale factor."""
         ids_trip = self.get_ids()
         n_trips = len(self)
+        print('scale_trips scale',scale)
 
-        n_trips_required = int(n_trips*scale) - n_trips
-
-        ids_source = ids_trip[np.random.randint(n_trips, size=n_trips_required)]
-
-        return self.make_trips(ids_vtype=self.ids_vtype[ids_source], is_generate_ids=True,
-                               times_depart=self.times_depart[ids_source] +
-                               np.random.uniform(low=-time_delta, high=time_delta, size=n_trips_required),
-                               ids_edge_depart=self.ids_edge_depart[ids_source],
-                               ids_edge_arrival=self.ids_edge_arrival[ids_source],
-                               inds_lane_depart=self.inds_lane_depart[ids_source],
-                               positions_depart=self.positions_depart[ids_source],
-                               speeds_depart=self.speeds_depart[ids_source],
-                               inds_lane_arrival=self.inds_lane_arrival[ids_source],
-                               positions_arrival=self.positions_arrival[ids_source],
-                               speeds_arrival=self.speeds_arrival[ids_source],
-                               )
+        if scale > 1:
+            n_trips_required = int(n_trips*scale+0.5) - n_trips
+    
+            ids_source = ids_trip[np.random.randint(n_trips, size=n_trips_required)]
+    
+            return self.make_trips(ids_vtype=self.ids_vtype[ids_source], is_generate_ids=True,
+                                   times_depart=self.times_depart[ids_source] +
+                                   np.random.uniform(low=-time_delta, high=time_delta, size=n_trips_required),
+                                   ids_edge_depart=self.ids_edge_depart[ids_source],
+                                   ids_edge_arrival=self.ids_edge_arrival[ids_source],
+                                   inds_lane_depart=self.inds_lane_depart[ids_source],
+                                   positions_depart=self.positions_depart[ids_source],
+                                   speeds_depart=self.speeds_depart[ids_source],
+                                   inds_lane_arrival=self.inds_lane_arrival[ids_source],
+                                   positions_arrival=self.positions_arrival[ids_source],
+                                   speeds_arrival=self.speeds_arrival[ids_source],
+                                   )
+        else:
+            n_trips_delete = n_trips - int((n_trips)*scale+0.5)
+            stepsize = float(n_trips)/(n_trips_delete)
+            inds = np.array(np.arange(0,n_trips,stepsize)+0.5, dtype = np.int32)
+            
+            # avoids last index picking just one over the array size
+            if inds[-1] == len(self):
+                inds[-1] -=1
+                
+            ids_trips_delete = self.get_ids()[inds]
+            #print ('  n_trips',n_trips,'n_trips_delete',n_trips_delete,'stepsize',stepsize)
+            #print ('  inds',inds)
+            #print ('  ids_trips_delete',ids_trips_delete)
+            self.get_routes().del_rows(self.ids_route_current[ids_trips_delete[self.ids_route_current[ids_trips_delete] != -1]] )
+            #print ('  ids_trips_delete_routes',ids_trips_delete[self.ids_route_current[ids_trips_delete] != -1] )
+            self.del_rows(ids_trips_delete)
+            return self.get_ids() # return ids of remaining trips
 
     def set_routes_sumo(self, ids_veh_sumo, ids_edges_sumo):
         """

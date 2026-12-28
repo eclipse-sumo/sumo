@@ -1608,8 +1608,10 @@ class EdgeresultsEvolution(Edgeresults):
         # print 'get_ind_interval',t,self.time_start_recording.get_value(),self.time_interval.get_value()
         return int((1.0*t - self.time_start_recording.get_value())/self.time_interval.get_value()+0.5)
 
-    def add_edgevalue(self, id_edge, attrname, t, attrval):
-        """Set or add, if existant, attribute value at a given time t to result attribute attrname"""
+    def add_edgevalue(self, id_edge, attrname, t, attrval, is_cumulate = False):
+        """Set or add, if existant, attribute value at a given time t to result attribute attrname
+        If is_cumulate is True then  attrval is accumulated with existing value
+        """
         # print 'add_edgevalue id_edge',id_edge, attrname
 
         if self.ids_edge.has_index(id_edge):
@@ -1618,8 +1620,12 @@ class EdgeresultsEvolution(Edgeresults):
             id_edgeres = self.add_row(ids_edge=id_edge, )
 
         # print '  id_edgeres',id_edgeres,'ind',self.get_ind_interval(t),'attrval',attrval
-        getattr(self, attrname)[id_edgeres][self.get_ind_interval(t)] = attrval
-
+        
+        if is_cumulate:
+            # here we add the value, accumulating multiple samples
+            getattr(self, attrname)[id_edgeres][self.get_ind_interval(t)] += attrval
+        else:
+            getattr(self, attrname)[id_edgeres][self.get_ind_interval(t)] = attrval
     def get_timeinterval(self, ind_int):
         """
         Returns begin time and end time in seconds of interval with index  ind_int

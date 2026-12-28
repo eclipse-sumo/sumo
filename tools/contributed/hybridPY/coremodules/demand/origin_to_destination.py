@@ -357,7 +357,7 @@ class OdTrips(am.ArrayObjman):
         #print('_make_zoneedges_by_mode_nx for id_mode',id_mode)
         nxgraph = nxt.NxGraph(self.get_net(), id_mode = id_mode)
             
-        ids_edge_connected,ids_edge_from,ids_edge_to = nxgraph.get_edges_connected_ascendents_decendents()
+        ids_edge_connected,ids_edge_from,ids_edge_to = nxgraph.get_edges_connected_ascendents_decendents(is_plot = False)
         
         ids_edge_origin_net = set(ids_edge_connected+ids_edge_from)
         ids_edge_destination_net = set(ids_edge_connected+ids_edge_to)
@@ -385,7 +385,6 @@ class OdTrips(am.ArrayObjman):
     def generate_trips(self, demand, time_start, time_end, id_mode_primary,
                        id_mode_fallback = -1,
                        pos_depart_default=db.OPTIONMAP_POS_DEPARTURE['random_free'],
-                       #pos_arrival_default = db.OPTIONMAP_POS_ARRIVAL['max'],
                        pos_arrival_default=db.OPTIONMAP_POS_ARRIVAL['random'],
                        speed_depart_default=0.0,
                        speed_arrival_default=0.0,
@@ -393,8 +392,6 @@ class OdTrips(am.ArrayObjman):
                        ind_lane_depart_default=db.OPTIONMAP_LANE_DEPART['allowed'],
                        # pedestrians always arrive on lane 0
                        ind_lane_arrival_default=db.OPTIONMAP_LANE_ARRIVAL['current'],
-                       n_trials_connect=5,
-                       is_make_route=True,
                        priority_max = 10,
                        speed_max = 14.0,
                        n_edges_min_length = 1,
@@ -451,7 +448,7 @@ class OdTrips(am.ArrayObjman):
                                     np.array(self.tripnumbers[ids_od]+random.rand(len(ids_od)), dtype = np.int32),
                                     ):
 
-            print('  generate',tripnumber,' trips from id_orig',id_orig,'to id_dest',id_dest, 'id_mode_primary',id_mode_primary)
+            print('  generate',tripnumber,' trips from id_orig',id_orig,'to id_dest',id_dest)#, 'id_mode_primary',id_mode_primary)
             
             ids_edge_orig, weights_orig = self.get_zone_edgeinfo(id_mode_primary, id_orig, n_edges_min_length, n_edges_max_length, priority_max, speed_max, is_origin = True)
             ids_edge_dest, weights_dest = self.get_zone_edgeinfo(id_mode_primary, id_dest, n_edges_min_length, n_edges_max_length, priority_max, speed_max, is_origin = False)
@@ -462,14 +459,14 @@ class OdTrips(am.ArrayObjman):
             print ('    n_edges_orig',n_edges_orig,len(weights_orig),'n_edges_dest',n_edges_dest,len(weights_dest))
             
             ## debug
-            if 0:
+            if id_dest == 80:
                 print('      -----')
-                for id_edge_orig, weight_orig in zip(ids_edge_orig, weights_orig):
-                    print('      id_edge_orig',id_edge_orig,'weight_orig', weight_orig)
+                for id_edge_orig,id_edge_orig_sumo, weight_orig in zip(ids_edge_orig,edges.ids_sumo[ids_edge_orig], weights_orig):
+                    print('      id_edge_orig',id_edge_orig,id_edge_orig_sumo,'weight_orig', weight_orig)
                 
                 print('      -----')
-                for id_edge_dest, weight_dest in zip(ids_edge_dest, weights_dest):
-                    print('      id_edge_dest',id_edge_dest,'weight_dest', weight_dest)
+                for id_edge_dest,id_edge_dest_sumo, weight_dest in zip(ids_edge_dest,edges.ids_sumo[ids_edge_dest], weights_dest):
+                    print('      id_edge_dest',id_edge_dest,id_edge_dest_sumo,'weight_dest', weight_dest)
                 
             ##    
                 
@@ -494,6 +491,10 @@ class OdTrips(am.ArrayObjman):
                                               speed_arrival = speed_arrival_default,
                                               #route=route,
                                               )
+                    ## debug
+                    if trips.ids_edge_arrival[id_trip] == 20795:
+                        print ('  WARNING: id_trip',id_trip,'has id_edge_arrival',trips.ids_edge_arrival[id_trip])
+                        print ('    ids_edge_dest',ids_edge_dest)
                                               
                     n_trips_generated += 1
             else:
@@ -570,7 +571,7 @@ class OdTrips(am.ArrayObjman):
 
                 self.add_row(ids_orig=id_zone_orig,
                              ids_dest=id_zone_dest,
-                             tripnumbers=n_trips_scale_fin)  # prima c'era (tripnumbers = scale*tripnumber)
+                             tripnumbers=n_trips_scale_fin)  
             else:
                 if not ((zones.ids_sumo.has_index(name_orig)) & (zones.ids_sumo.has_index(name_dest))):
                     print('  WARNING: zone named %s or %s not known' % (
@@ -991,20 +992,9 @@ class OdTripgenerator(db.TripoptionMixin, CmlMixin, Process):
                                               Dependent on the  will take some time.""",
                                                              ))
 
-        self.is_make_route = attrsman.add(am.AttrConf('is_make_route', True,
-                                                      groupnames=['options'],
-                                                      perm='rw',
-                                                      name='Make also routes',
-                                                      info="""Perform also a shortes distance routing between edge of origin and edge of destination.""",
-                                                      ))
+        
 
-        self.n_trials_connect = attrsman.add(am.AttrConf('n_trials_connect', 5,
-                                                         groupnames=['options'],
-                                                         perm='rw',
-                                                         name='Connect trials',
-                                                         info="""Number of triels to connect randomly chosen  
-                                              origin- and destination edges with valid routes.""",
-                                                         ))
+        
 
         modechoices = odintervals.parent.parent.net.modes.names.get_indexmap()
         modechoices['No fallback'] = -1
@@ -1071,8 +1061,8 @@ class OdTripgenerator(db.TripoptionMixin, CmlMixin, Process):
             speed_arrival_default=self.speed_arrival,
             ind_lane_depart_default=self.ind_lane_depart,
             ind_lane_arrival_default=self.ind_lane_arrival,
-            n_trials_connect=self.n_trials_connect,
-            is_make_route=self.is_make_route,
+            #n_trials_connect=self.n_trials_connect,
+            #is_make_route=self.is_make_route,
             priority_max=self.priority_max,
             speed_max=self.speed_max,
             n_edges_min_length=self.n_edges_min_length,

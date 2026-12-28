@@ -2972,7 +2972,7 @@ class Nodes(am.ArrayObjman):
         ident = 'nodes'
         self._init_objman(ident=ident, parent=parent, name='Nodes',
                           xmltag=('nodes', 'node', 'ids_sumo'),
-                          version=0.2,
+                          version=0.3,
                           **kwargs)
         self._init_attributes()
 
@@ -3039,6 +3039,7 @@ class Nodes(am.ArrayObjman):
                                       "traffic_light_right_on_red": 9,
                                       "rail_crossing": 10,
                                       "dead_end": 11,
+                                      "left_before_right": 12,
                                   },
                                   dtype=np.int32,
                                   perm='rw',
@@ -3088,7 +3089,12 @@ class Nodes(am.ArrayObjman):
 
             self.types_tl.set_perm('r')
 
-        self.set_version(0.2)
+        if self.get_version() < 0.3:
+            self.types.choices["left_before_right"] = 12
+                
+                
+                      
+        self.set_version(0.3)
 
     def set_edges(self, edges):
 

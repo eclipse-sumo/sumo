@@ -1150,13 +1150,13 @@ class Arrayman(Tabman):
             self.plugin.exec_events_ids(EVTSETITEM, [id])
 
     def del_rows(self, ids_del):
-        print('\n\ndel_rows', self.ident, len(ids_del), 'rows')
+        # print('\n\ndel_rows', self.ident, len(ids_del), 'rows')
         # remaining index
         if self.plugin:
             self.plugin.exec_events_ids(EVTDELITEM, ids_del)
 
         inds_remain = np.ones(len(self), dtype=np.bool_)
-        print('  len(inds_remain)', len(inds_remain), 'len(self)', len(self))
+        #print('  len(inds_remain)', len(inds_remain), 'len(self)', len(self))
         inds_remain[self._inds[ids_del]] = False
         inds_remain = np.flatnonzero(inds_remain)
         for colconfig in self._colconfigs:

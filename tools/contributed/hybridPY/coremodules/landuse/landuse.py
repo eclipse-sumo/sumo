@@ -1235,7 +1235,79 @@ class Zones(am.ArrayObjman):
             modeconst_mix=modeconst_mix,
             weights=weights, fstar=fstar,
             is_bidir=True)
-
+    
+    def get_fringeedges_in(self, id_zone):
+        """
+        Returns a list of edge IDs which are entering the zone,
+        that is the from node is outside and the to-node is inside the zone.
+        """
+        edges = self.get_edges()
+        nodes = edges.ids_fromnode.get_linktab()
+        ids_edge = edges.get_ids()
+        if len(self.shapes[id_zone])>=3:
+            # must have at least 3 vertices to be an area
+            
+            inds_within = np.zeros(len(ids_edge), dtype = np.bool_)
+            ind = 0
+            #print '  self.shapes[id_zone]',self.shapes[id_zone]
+            
+            if not IS_SHAPELY:
+                polygon = np.array(self.shapes[id_zone])[:,:2]
+                #print '  polygon',type(polygon)
+                
+                for coord_fromnode, coord_tonode in zip(nodes.coords[edges.ids_fromnode[ids_edge]],nodes.coords[edges.ids_tonode[ids_edge]] ):
+                    inds_within[ind] = (not is_point_within_polygon(coord_fromnode,polygon)) & (is_point_within_polygon(coord_tonode,polygon))
+                        
+                    ind +=1
+            else:
+                polygon = Polygon(np.array(self.shapes[id_zone])[:,:2])
+                
+                for coord_fromnode, coord_tonode in zip(nodes.coords[edges.ids_fromnode[ids_edge]],nodes.coords[edges.ids_tonode[ids_edge]] ):
+                    inds_within[ind] = (not Point(coord_fromnode[:2]).within(polygon)) & Point(coord_tonode[:2]).within(polygon)
+                        
+                    ind +=1
+           
+                
+            print('  found',len(ids_edge[inds_within]),'fringe incoming edges',edges.ids_sumo[ids_edge[inds_within]])
+            
+            return ids_edge[inds_within]
+    
+    def get_fringeedges_out(self, id_zone):
+        """
+        Returns a list of edge IDs which are exiting the zone,
+        that is the from node is inside and the to-node is outside the zone.
+        """
+        edges = self.get_edges()
+        nodes = edges.ids_fromnode.get_linktab()
+        ids_edge = edges.get_ids()
+        if len(self.shapes[id_zone])>=3:
+            # must have at least 3 vertices to be an area
+            
+            inds_within = np.zeros(len(ids_edge), dtype = np.bool_)
+            ind = 0
+            #print '  self.shapes[id_zone]',self.shapes[id_zone]
+            
+            if not IS_SHAPELY:
+                polygon = np.array(self.shapes[id_zone])[:,:2]
+                #print '  polygon',type(polygon)
+                
+                for coord_fromnode, coord_tonode in zip(nodes.coords[edges.ids_fromnode[ids_edge]],nodes.coords[edges.ids_tonode[ids_edge]] ):
+                    inds_within[ind] =  is_point_within_polygon(coord_fromnode,polygon) & (not is_point_within_polygon(coord_tonode,polygon))
+                        
+                    ind +=1
+            else:
+                polygon = Polygon(np.array(self.shapes[id_zone])[:,:2])
+                
+                for coord_fromnode, coord_tonode in zip(nodes.coords[edges.ids_fromnode[ids_edge]],nodes.coords[edges.ids_tonode[ids_edge]] ):
+                    inds_within[ind] = (Point(coord_fromnode[:2]).within(polygon)) & (not Point(coord_tonode[:2]).within(polygon))
+                        
+                    ind +=1
+           
+                
+            print('  found',len(ids_edge[inds_within]),'fringe exiting edges',edges.ids_sumo[ids_edge[inds_within]])
+            
+            return ids_edge[inds_within]
+            
     def get_egdeprobs(self, id_zone, n_edges_min_length, n_edges_max_length, priority_max, speed_max, is_normalize=True, is_dict=False):
         """
         OBSOLETE!!!
@@ -2916,24 +2988,27 @@ class Parking(am.ArrayObjman):
         Check if edge can have on-road parking.
         Returns lane ID if parking is possible and -1 otherwise.
         """
+        
         edges = self.edges.get_value()
         lanes = self.lanes.get_value()
         id_mode_ped = edges.parent.modes.get_id_mode('pedestrian')
         # check access
         ids_lane = edges.ids_lanes[id_edge]
         edgelength = edges.lengths[id_edge]
-
+        print('get_parkinglane_from_edge id_edge',id_edge,'id_mode',id_mode,'suff. lanes',len(ids_lane) >= 2)
+        
         if (len(ids_lane) >= 2):
+            print('    ped access',lanes.get_accesslevel([ids_lane[0]], id_mode_ped) > -1,'veh access',lanes.get_accesslevel([ids_lane[1]], id_mode) > -1,'alt access', lanes.get_accesslevel([ids_lane[1]], id_mode_fallback) > -1)
             if (lanes.get_accesslevel([ids_lane[0]], id_mode_ped) > -1) & ((lanes.get_accesslevel([ids_lane[1]], id_mode) > -1) | (lanes.get_accesslevel([ids_lane[1]], id_mode_fallback) > -1)):
                 # check size
                 # laneindex =
                 # print 'get_parkinglane_from_edge',id_edge, id_mode,priority_max,length_min
-                # print '   check',(edges.priorities[id_edge]<=priority_max),(edges.lengths[id_edge]>length_min),(edges.widths_sidewalk[id_edge]>-1)
-
+                print ('  check speed',edges.speeds_max[id_edge] <= speed_max,'priority',edges.priorities[id_edge]<=priority_max,'length',(edges.lengths[id_edge]>length_min),'sidewalk',(edges.widths_sidewalk[id_edge]>0))
+                #print ('   =',(edges.speeds_max[id_edge] <= speed_max) & (edges.priorities[id_edge] <= priority_max) & (edgelength > length_min) & (edges.widths_sidewalk[id_edge] > 0))
                 if (edges.speeds_max[id_edge] <= speed_max) & (edges.priorities[id_edge] <= priority_max) & (edgelength > length_min) & (edges.widths_sidewalk[id_edge] > 0):
 
                     laneindex = 1
-                    # print '  found',laneindex,edges.nums_lanes[id_edge]-laneindex > n_freelanes_min
+                    print ('  found',laneindex,edges.nums_lanes[id_edge]-laneindex > n_freelanes_min)
                     if (len(ids_lane)-laneindex >= n_freelanes_min):
                         return ids_lane[laneindex]
                     else:
@@ -3002,9 +3077,8 @@ class Parking(am.ArrayObjman):
             print('  id_edge,', id_edge, id_edge in ids_zoneedge, id_edge in ids_edge_near_facilities, is_eligible)
             if is_eligible:
                 # check if edge is suitable...
-                # print '  id_edge,length,n_lanes,',id_edge
                 id_lane = self.get_parkinglane_from_edge(id_edge, id_mode, id_mode_fallback, length_min, **kwargs)
-
+                #print('   id_lane',id_lane)
                 is_eligible = id_lane >= 0
                 if not is_clear:
                     if id_lane not in ids_lane_current:
@@ -3012,14 +3086,14 @@ class Parking(am.ArrayObjman):
 
                 if is_eligible:
                     n_spaces = int((edges.lengths[id_edge]-2*length_noparking)/length_lot)
-                    # print '    create',id_edge,lanes.indexes[id_lane],edges.lengths[id_edge],n_spaces
+                    print ('    create on id_lane',id_lane,'index',lanes.indexes[id_lane],n_spaces,'parking lots.')
                     # print '  delta',lanes.shapes[id_lane][0]-lanes.shapes[id_lane][-1]
                     pos_offset = length_noparking
                     pos = pos_offset
                     if n_spaces > 0:
                         for i in range(n_spaces):
                             # id_park = self.suggest_id()
-                            # print '    pos=',pos,pos/edges.lengths[id_edge]
+                            #print ('    pos=',pos,pos/edges.lengths[id_edge])
 
                             # print '    vertices',get_vec_on_polyline_from_pos(lanes.shapes[id_lane],pos, length_lot, angle = angle)
                             n_parking += 1
@@ -3034,6 +3108,8 @@ class Parking(am.ArrayObjman):
                             # print '    created id_park,pos', id_park,pos#,get_coord_on_polyline_from_pos(lanes.shapes[id_lane],pos),lanes.shapes[id_lane]
                             ids_parking.append(id_park)
                             pos = pos_offset+(i+1)*length_lot
+                else:
+                    print ('    failed.')
 
         print('  created %d parking spaces' % n_parking)
         return ids_parking
@@ -4648,14 +4724,14 @@ class ParkingGenerator(Process):
         #                            info = "This would place parking only if t this edge.",
         #                            ))
 
-        self.priority_max = attrsman.add(cm.AttrConf('priority_max', kwargs.get('priority_max', 7),
+        self.priority_max = attrsman.add(cm.AttrConf('priority_max', kwargs.get('priority_max', 12),
                                                      groupnames=['options'],
                                                      perm='rw',
                                                      name='Max. priority',
                                                      info="""Maximum edge priority where parkings will be created.""",
                                                      ))
 
-        self.speed_max = attrsman.add(cm.AttrConf('speed_max', kwargs.get('speed_max', 13.89),
+        self.speed_max = attrsman.add(cm.AttrConf('speed_max', kwargs.get('speed_max', 14.0),
                                                   groupnames=['options'],
                                                   perm='rw',
                                                   name='Max. speed',

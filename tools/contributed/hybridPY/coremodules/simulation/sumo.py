@@ -98,6 +98,7 @@ def write_netconfig(filename_netconfig, filename_net,
                     filepath_output_fcd=None,
                     filepath_output_summary=None,
                     freq=60,
+                    time_junction_block = -1,
                     is_exclude_emptyedges=False,
                     is_exclude_emptylanes=False,
                     is_ignore_route_errors=True,
@@ -202,7 +203,8 @@ def write_netconfig(filename_netconfig, filename_net,
     simfile.write('<seed value="%s"/>\n' % seed)
     simfile.write('<threads value="%s"/>\n' % n_thread)
     simfile.write('<step-length value="%s"/>\n' % time_step)
-
+    if time_junction_block !=-1:
+            simfile.write('<ignore-junction-blocker value="%s"/>\n' % time_junction_block)
     simfile.write('<ignore-route-errors value="%s"/>\n' % is_ignore_route_errors)
 
     simfile.write('<ride.stop-tolerance value="%.2f"/>\n' % tolerancy_boarding)
@@ -1012,6 +1014,16 @@ class Sumo(CmlMixin, Process):
                                                              info='Excludes internal links, this means no conficts between vehicles inside junctions.',
                                                              cml=optionprefix+'--no-internal-links',
                                                              ))
+                                                             
+        self.time_junction_block = attrsman.add(cm.AttrConf('time_junction_block', kwargs.get('time_junction_block', 5),
+                                             name='junction block time',
+                                             perm='rw',
+                                             groupnames=['options', 'misc']+prefixgroups,
+                                             info='Ignore vehicles which block the junction after they have been standing for this time. -1 blocked vehicles are never ignored.',
+                                             unit = 's',
+                                             cml=optionprefix+'--ignore-junction-blocker',
+                                             ))
+                                             
 
         self.n_thread = attrsman.add(cm.AttrConf('n_thread', kwargs.get('n_thread', 1),
                                                  name=optionprefix_nice+'Number of threads',
@@ -1200,6 +1212,7 @@ class Sumo(CmlMixin, Process):
                 freq=self.time_sample,
                 # is_exclude_emptyedges = self.is_exclude_emptyedges,
                 # is_exclude_emptylanes =self.is_exclude_emptylanes,
+                time_junction_block = self.time_junction_block,
                 seed=self.seed,
                 n_thread=self.n_thread,
                 filepath_gui=filepath_gui,

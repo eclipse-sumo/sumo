@@ -179,24 +179,29 @@ class Detectorflows(cm.BaseObjman):
     def add_flows_to_edgeresultsevolution(self, edgeresults):
         print('add_flows_to_edgeresultsevolution')
         attrname_detectorflows = 'detectorflows'
-        if not edgeresults.has_attrname(attrname_detectorflows):
-            # add detector result attributes
+        
+        # definr detector result attributes
 
-            attrinfos = OrderedDict([
-                (attrname_detectorflows,  {'name': 'Detector flows',
-                                    # 'symbol':'F_{MA}',
-                                           'unit': None,
-                                           'default': 0,
-                                           'info': 'Flows measured by detectors.',
-                                           'xmltag': 'detectorFlows',
-                                           'groupnames': ['Detector flows']
-                                           }),
-                # more result attributes can be added ex. heavy duty flows
-            ])
+        attrinfos = OrderedDict([
+                                (attrname_detectorflows,  {'name': 'Detector flows',
+                                                            # 'symbol':'F_{MA}',
+                                                           'unit': None,
+                                                           'default': 0,
+                                                           'info': 'Flows measured by detectors.',
+                                                           'xmltag': 'detectorFlows',
+                                                           'groupnames': ['Detector flows']
+                                                           }),
+                                # more result attributes can be added ex. heavy duty flows
+                                ])
 
-            for attrname, kwargs in attrinfos.items():
-                edgeresults.add_resultattr(attrname, **kwargs)
-
+        # delete previous result columns related to detectorflows
+        for attrname in attrinfos.keys():
+            edgeresults.delete(attrname)
+        
+        # add (again) related columns
+        for attrname, kwargs in attrinfos.items():
+            edgeresults.add_resultattr(attrname, **kwargs)
+                
         # add flow measurements
         detectors = self.detectors
         flowmeasurements = self.flowmeasurements
@@ -250,31 +255,38 @@ class Detectorflows(cm.BaseObjman):
                         ids_lane = detectors.ids_lanes[id_detector]
                         if ids_lane is not None:  # happens if no lanes could be matched
                             if len(ids_lane) > 0:
+                                # here we acumulate multiple samples
                                 edgeresults.add_edgevalue(
-                                    net.lanes.ids_edge[ids_lane[0]], attrname_detectorflows, period, flow)
+                                    net.lanes.ids_edge[ids_lane[0]], attrname_detectorflows, period, flow, is_cumulate = True)
 
     def add_flows_to_edgeresults(self, edgeresults):
-        if not edgeresults.has_attrname('detectorflows'):
-            # add detector result attributes
+        print('add_flows_to_edgeresults')
+        #print ('   get_group edgeresults._groups=',edgeresults.has_attrname('Detector flows'),edgeresults._groups.keys())
+        
+        #if not edgeresults.has_attrname('Detector flows'):
+        #print('  add detector result attributes')
 
-            attrinfos = OrderedDict([
-                ('detectorflows',  {'name': 'Detector flows',
-                                    # 'symbol':'F_{MA}',
-                                    'unit': None,
-                                    'default': 0,
-                                    'info': 'Flows measured by detectors.',
-                                    'xmltag': 'detectorFlows',
-                                    'groupnames': ['detectorflows']
-                                    }),
-                # more result attributes can be added ex. heavy duty flows
-            ])
-
-            for attrname, kwargs in attrinfos.items():
-                edgeresults.add_resultattr(attrname, **kwargs)
-
-        # reset Detector flow attributes
-        for attrconf in edgeresults.get_group('Detector flows'):
-            attrconf.detectorflows.reset()
+        # define new edgeresult columns
+        attrinfos = OrderedDict([
+                                ('detectorflows',  {'name': 'Detector flows',
+                                                    # 'symbol':'F_{MA}',
+                                                    'unit': None,
+                                                    'default': 0,
+                                                    'info': 'Flows measured by detectors.',
+                                                    'xmltag': 'detectorFlows',
+                                                    'groupnames': ['Detector flows']
+                                                    }),
+                                # more result attributes can be added ex. heavy duty flows
+                                ])
+        
+        # delete previous result columns related to detectorflows
+        for attrname in attrinfos.keys():
+            edgeresults.delete(attrname)
+        
+        # add (again) related columns
+        for attrname, kwargs in attrinfos.items():
+            edgeresults.add_resultattr(attrname, **kwargs)
+             
 
         # add flow measurements
         detectors = self.detectors
@@ -302,7 +314,9 @@ class Detectorflows(cm.BaseObjman):
                             if edgeresults.ids_edge.has_index(id_edge):
                                 id_edgeres = edgeresults.ids_edge.get_id_from_index(id_edge)
                                 # corrected: not += flow
-                                edgeresults.detectorflows[id_edgeres] = max(flow, edgeresults.detectorflows[id_edgeres])
+                                #edgeresults.detectorflows[id_edgeres] = max(flow, edgeresults.detectorflows[id_edgeres])
+                                # but multiple detectors per edge should accumulate counts
+                                edgeresults.detectorflows[id_edgeres] = flow + edgeresults.detectorflows[id_edgeres]
 
                             else:
                                 edgeresults.add_row(ids_edge=id_edge,
@@ -1602,7 +1616,7 @@ class FlowsFromCsvImporter(Process):
         demand = flows.parent.parent
 
         scenario = demand.parent
-
+        zones = scenario.landuse.zones
         self._init_common(ident, name=name,
                           parent=flows,
                           logger=logger,
@@ -1655,6 +1669,20 @@ class FlowsFromCsvImporter(Process):
                                                         name='Share of heavy duty vehicles',
                                                         info='Estimated share of heavy duty vehicles of measured flows.',
                                                         ))
+                                                        
+        ids_zone = zones.get_ids()
+        zonechoices = {}
+        for id_zone, name_zone in zip(ids_zone, zones.ids_sumo[ids_zone]):
+            zonechoices[name_zone] = id_zone
+        # print '  zonechoices',zonechoices
+        # make for each possible pattern a field for prob
+      
+        self.ids_zone_mask = attrsman.add(cm.ListConf('ids_zone_mask', kwargs.get('ids_zone_mask', []),
+                             groupnames=['options'],
+                             choices=zonechoices,
+                             name='Filter with zones',
+                             info="""Mask with zones. Only detectors inside enabeled zones are imported. If no zones are selected then all detectors covering the network are imported.""",
+                             ))
 
         self.filepaths = attrsman.add(cm.AttrConf('filepaths', kwargs.get('filepaths', scenario.get_rootfilepath()+'.csv'),
                                                   groupnames=['options'],  # this will make it show up in the dialog
@@ -1753,9 +1781,12 @@ class FlowsFromCsvImporter(Process):
         return True
 
     def import_detectors(self, filepath, detectors):
-        print('try import_detectors from', filepath)
+        print('import_detectors from', filepath)
 
         net = self.parent.parent.parent.get_net()
+        scenario = net.parent
+        zones = scenario.landuse.zones
+        
         proj_sumo = pyproj.Proj(net.get_projparams())
         netoffset_sumo = net.get_offset()
         ids_sumo_detector = detectors.ids_sumo
@@ -1779,17 +1810,31 @@ class FlowsFromCsvImporter(Process):
             # print ('    cols=',len(cols),ind_col_max+1)
             if len(cols) >= ind_col_max+1:
                 id_sumo_detector = u'%s' % cols[ind_detector].strip()
-                # print ('    id_sumo_detector *%s*'%id_sumo_detector,'in database',ids_sumo_detector.has_index(id_sumo_detector))
+                print ('    id_sumo_detector *%s*'%id_sumo_detector,'in database',ids_sumo_detector.has_index(id_sumo_detector),'check zones',len(self.ids_zone_mask)>0)
                 if id_sumo_detector not in ids_sumo_detector:
-                    id_detector = detectors.add_row(ids_sumo=id_sumo_detector)
-                    if ind_angle >= 0:
-                        detectors.directions[id_detector] = float(cols[ind_angle])
-                        x, y = proj_sumo(float(cols[ind_lon]), float(cols[ind_lat]), inverse=False)
-
-                        detectors.coords[id_detector] = (x + netoffset_sumo[0], y + netoffset_sumo[1], 0.0)
+                    # detector not yet in database
+                    x, y = proj_sumo(float(cols[ind_lon]), float(cols[ind_lat]), inverse=False)
+                    coord = (x + netoffset_sumo[0], y + netoffset_sumo[1], 0.0)
+                    if len(self.ids_zone_mask)>0:
+                        is_in_zones = False
+                        for id_zone, shape in zip(self.ids_zone_mask, zones.shapes[self.ids_zone_mask]):
+                            if is_point_in_polygon(coord, shape):
+                                is_in_zones = True
+                                break
+                    else:
+                        # no zones selected, import all detectors
+                        is_in_zones = True
+                        
+                    if is_in_zones:
+                        # add detector
+                        id_detector = detectors.add_row(ids_sumo=id_sumo_detector)
+                        if (ind_angle >= 0) & (len(cols[ind_angle].strip())>0):
+                            detectors.directions[id_detector] = float(cols[ind_angle].strip())
+                        
+                        detectors.coords[id_detector] = coord
                         detectors.names[id_detector] = u'%s' % cols[ind_name]  # .encode('UTF-8')
-
-                        # print ('   ind_lon',ind_lon,cols[ind_lon],'ind_lat',ind_lat,cols[ind_lat],'ind_lat',ind_lat,cols[ind_lat] )
+    
+                        print ('      added. ind_lon',ind_lon,'lon',cols[ind_lon],'ind_lat',ind_lat,'lat',cols[ind_lat],'coord', detectors.coords[id_detector])
 
     def import_file(self, filepath, flows, ids_detectors_sumo):
         print('import detector flow file', filepath)

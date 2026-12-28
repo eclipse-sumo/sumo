@@ -172,6 +172,12 @@ class XYEdgeresultsPlotter(PlotoptionsMixin, Process):
                                                        name='Edge attribute Y',
                                                        info='The edge related attribute to be plotted on y-axis.',
                                                        ))
+                                                       
+        self.value_min = attrsman.add(cm.AttrConf('value_min', kwargs.get('value_min', 0.001),
+                                                        groupnames=['options',],
+                                                        name='minimum Value',
+                                                        info='Values below this minimum value are ignored on both axes.',
+                                                        ))
 
         self.is_show_unitline = attrsman.add(cm.AttrConf('is_show_unitline', kwargs.get('is_show_unitline', False),
                                                          groupnames=['options',],
@@ -196,7 +202,7 @@ class XYEdgeresultsPlotter(PlotoptionsMixin, Process):
 
         plt.close("all")
         fig, ax = init_plot_fig_ax()
-        if (self.edgeattrname_x != "") & (self.edgeattrname_x != ""):
+        if (self.edgeattrname_x != "") & (self.edgeattrname_y != ""):
             resultattrconf_x = getattr(self.parent.edgeresults, self.edgeattrname_x)
             resultattrconf_y = getattr(self.parent.edgeresults, self.edgeattrname_y)
         else:
@@ -213,10 +219,8 @@ class XYEdgeresultsPlotter(PlotoptionsMixin, Process):
     def plot_xy(self, ax, x, y, resultattrconf_x, resultattrconf_y, title=None):
         print('plot_xy', resultattrconf_y.attrname, 'vs', resultattrconf_x.attrname)
 
-        eps = 10.0**-10
-        # ids_res = self.get_ids()
-
-        inds = np.flatnonzero((x > eps) & (y > eps))
+        # only take values if both are above the set minimum value
+        inds = np.flatnonzero((x > self.value_min) & (y > self.value_min))
 
         val_max = max(np.max(x), np.max(y))
         # print('  val_max',val_max)
@@ -246,7 +250,7 @@ class XYEdgeresultsPlotter(PlotoptionsMixin, Process):
             offset = my - (m*mx)
 
             x_linreg = np.array([np.min(x[inds]), np.max(x[inds])], dtype=np.float32)
-            print(' m', m, 'offset', offset)
+            print(' m=', m, 'offset=', offset,'R^2=',R2)
             # print ' x_linreg',offset * x_linreg
             if self.is_linreg_label:
                 label = r'$%.3f+%.3fx$, $R^2=%.3f$' % (offset, m, R2)
@@ -273,7 +277,7 @@ class XYEdgeresultsPlotter(PlotoptionsMixin, Process):
                     )
 
         if self.is_show_ids_edge:
-            inds_diff = np.flatnonzero((np.abs(x-y) > self.counts_diff_err) & ((x > eps) & (y > eps)))
+            inds_diff = np.flatnonzero((np.abs(x-y) > self.counts_diff_err) & ((x > self.value_min) & (y > self.value_min)))
             edges = self.get_scenario().net.edges
             # print '  inds_diff',inds_diff
             # print '  inds',inds

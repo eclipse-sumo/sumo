@@ -39,7 +39,14 @@ import importlib
 importlib.reload(sys)
 # sys.setdefaultencoding('utf8')
 
-
+# for debugging:
+try:
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    IS_MPL = True
+except:
+    IS_MPL = False
+    
 try:
     import networkx as nx
     IS_NX = True
@@ -131,7 +138,7 @@ def get_loop(digraph, ids_node, ids_nodepairs=[], n_node_max=4):
 
         return get_loop(digraph, ids_node, ids_nodepairs, n_node_max)
 
-def extract_connected_ascendents_decendents_subgraphs_fast(G):
+def extract_connected_ascendents_decendents_subgraphs_fast(G, is_plot = False):
     """
     Returns G1_edges, G2_edges, G3_edges  
 
@@ -139,7 +146,7 @@ def extract_connected_ascendents_decendents_subgraphs_fast(G):
     G2: edges that can eventually reach G1
     G3: edges that are eventually reachable from G1
     """
-
+    
     if not G.is_directed():
         raise ValueError("G must be directed")
 
@@ -179,15 +186,132 @@ def extract_connected_ascendents_decendents_subgraphs_fast(G):
     for scc_id in downstream_sccs:
         G3_edges.update(scc_to_edges[scc_id])
 
+    if is_plot & IS_MPL:
+        draw_subgraphs(G, G.edge_subgraph(G1_edges).copy(), G.edge_subgraph(G3_edges).copy(), G.edge_subgraph(G3_edges).copy(), pos=None)
 
     return G1_edges, G2_edges, G3_edges 
 
+def draw_subgraphs(G, G1, G2, G3, pos=None):
+    """
+    Draw the complete graph with edges colored by subgraph.
+
+    G1: blue
+    G2: green
+    G3: red
+    Remaining edges: gray
+
+    Edge IDs are displayed next to each edge.
+
+    pos: Optional dictionary {node: (x, y)}.
+         If omitted, a spring layout is generated.
+    """
+
+    if pos is None:
+        pos = nx.spring_layout(G, seed=42)
+
+    fig, ax = plt.subplots(figsize=(14, 8))
+
+    # Determine edge groups
+    edges1 = set(G1.edges())
+    edges2 = set(G2.edges())
+    edges3 = set(G3.edges())
+
+    other_edges = (
+        set(G.edges()) - edges1 - edges2 - edges3
+    )
+
+    # Draw nodes
+    nx.draw_networkx_nodes(
+        G, pos,
+        node_color="white",
+        edgecolors="black",
+        node_size=750,
+        linewidths=1.5,
+        ax=ax
+    )
+
+    nx.draw_networkx_labels(
+        G, pos,
+        font_size=11,
+        font_weight="bold",
+        ax=ax
+    )
+
+    # Draw colored edges
+    groups = [
+        (edges1, "blue"),
+        (edges2, "green"),
+        (edges3, "red"),
+        (other_edges, "gray")
+    ]
+
+    for edges, color in groups:
+        nx.draw_networkx_edges(
+            G, pos,
+            edgelist=list(edges),
+            edge_color=color,
+            width=2.5,
+            arrows=True,
+            arrowsize=22,
+            node_size=750,
+            connectionstyle="arc3,rad=0.08",
+            ax=ax
+        )
+
+    # Draw integer edge IDs
+    edge_labels = {
+        (u, v): data["id_edge"]
+        for u, v, data in G.edges(data=True)
+    }
+
+    nx.draw_networkx_edge_labels(
+        G, pos,
+        edge_labels=edge_labels,
+        font_size=10,
+        font_weight="bold",
+        rotate=False,
+        label_pos=0.5,
+        bbox=dict(
+            facecolor="white",
+            edgecolor="none",
+            alpha=0.8
+        ),
+        ax=ax
+    )
+
+    # Legend
+    legend_elements = [
+        Line2D([0], [0], color="blue", lw=3,
+               label="G1: strongly connected"),
+        Line2D([0], [0], color="green", lw=3,
+               label="G2: can reach G1"),
+        Line2D([0], [0], color="red", lw=3,
+               label="G3: reachable from G1"),
+        Line2D([0], [0], color="gray", lw=3,
+               label="Other edges")
+    ]
+
+    ax.legend(
+        handles=legend_elements,
+        loc="upper left",
+        fontsize=10
+    )
+
+    ax.set_title(
+        "Directed road network: G1 / G2 / G3",
+        fontsize=15
+    )
+
+    ax.set_axis_off()
+    plt.tight_layout()
+    plt.show()
+    
 
 class NxGraph:
 
     
     
-    def __init__(self, net, id_mode = 0, modename = None):
+    def __init__(self, net, id_mode = 0, modename = None, is_node_positions = True):
         """
         Takes the SUMO network and generates a networkx DiGraph for a given mode.
         id_mode = 0 means that vehicle can use all edges of the graph
@@ -223,7 +347,11 @@ class NxGraph:
             else:
                 id_fromnode_graf = id_fromnode
             
-            self._digraph.add_edge(id_fromnode_graf, id_tonode_graf)
+            if is_node_positions:
+                self._digraph.add_node(id_fromnode_graf, pos=net.nodes.coords[id_fromnode][:2])
+                self._digraph.add_node(id_tonode_graf, pos=net.nodes.coords[id_tonode][:2])
+                
+            self._digraph.add_edge(id_fromnode_graf, id_tonode_graf, id_edge = id_edge)
             self._nodepair_to_edge[(id_fromnode_graf, id_tonode_graf)] = id_edge
         
         
@@ -231,8 +359,8 @@ class NxGraph:
         return self._digraph 
 
         
-    def get_edges_connected_ascendents_decendents(self):
-        nodepairs_connected, nodepairs_from, nodepairs_to = extract_connected_ascendents_decendents_subgraphs_fast(self._digraph)
+    def get_edges_connected_ascendents_decendents(self, is_plot = False):
+        nodepairs_connected, nodepairs_from, nodepairs_to = extract_connected_ascendents_decendents_subgraphs_fast(self._digraph, is_plot = is_plot)
         return  self._get_edges_from_nodepairs(nodepairs_connected),\
                 self._get_edges_from_nodepairs(nodepairs_from),\
                 self._get_edges_from_nodepairs(nodepairs_to)
