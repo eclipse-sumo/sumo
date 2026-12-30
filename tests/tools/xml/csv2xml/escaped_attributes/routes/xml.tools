@@ -1,0 +1,5 @@
+<routes>
+    <vehicle depart="0" id="bus&1">
+        <route edges="A&B C"/>
+    </vehicle>
+</routes>
