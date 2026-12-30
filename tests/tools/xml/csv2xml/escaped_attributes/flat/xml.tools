@@ -1,3 +1,3 @@
 <data>
-    <record edge_from="a" edge_id="e1" edge_name="Smith & Sons <"West">" edge_to="b"/>
+    <record edge_from="a" edge_id="e1" edge_name="Smith &amp; Sons &lt;&quot;West&quot;&gt;" edge_to="b"/>
 </data>
