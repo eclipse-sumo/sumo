@@ -1,0 +1,23 @@
+Loading net-file from 'net.net.xml' ... done (0ms).
+Loading route-files incrementally from 'input_routes.rou.xml'
+Loading done.
+Simulation version v1_29_0+0866-e210c52af71 started with time: 0.00.
+Simulation ended at time: 376.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.01s
+ Real time factor: 34181.8
+ UPS: 1293000.000000
+Vehicles:
+ Inserted: 300
+ Running: 0
+ Waiting: 0
+ Teleports: 1 (Collisions: 1)
+ Emergency Braking: 55
+Statistics (avg of 300):
+ RouteLength: 994.90
+ Speed: 21.18
+ Duration: 47.41
+ WaitingTime: 0.01
+ TimeLoss: 11.14
+ DepartDelay: 10.55
