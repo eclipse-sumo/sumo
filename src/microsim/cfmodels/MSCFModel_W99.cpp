@@ -123,7 +123,7 @@ MSCFModel_W99::followSpeed(const MSVehicle* const veh, double speed, double gap2
                     accel = MIN2(leaderAccel + dv * dv / (cc0 - dx), 0.0);
                     status = 0;
                 } else {
-                    accel = MIN2(leaderAccel + 0.5 * (dv - sdvo), 0.0);
+                    accel = MIN2(accel, MIN2(leaderAccel + 0.5 * (dv - sdvo), 0.0));
                     status = 1;
                 }
             }
@@ -202,6 +202,13 @@ double
 MSCFModel_W99::interactionGap(const MSVehicle* const, double vL) const {
     UNUSED_PARAMETER(vL);
     return INTERACTION_GAP;
+}
+
+
+double
+MSCFModel_W99::getSecureGap(const MSVehicle* const veh, const MSVehicle* const pred, const double speed, const double leaderSpeed, const double leaderMaxDecel) const {
+    const double sdxcGap = myCC1 * speed;
+    return MAX2(sdxcGap, MSCFModel::getSecureGap(veh, pred, speed, leaderSpeed, leaderMaxDecel));
 }
 
 
