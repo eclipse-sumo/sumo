@@ -98,3 +98,6 @@ transport_default_ANY
 # specify the persons that may enter
 permitted
 errors
+
+# stop with scheduled arrival and until times (#10179)
+stop_arrival_delay

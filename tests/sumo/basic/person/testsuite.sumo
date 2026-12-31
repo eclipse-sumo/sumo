@@ -55,3 +55,6 @@ stop_stoppingPlace
 # person is inserted to the appointed position of a edge, not next to the edge. 
 person_inserted_departPos
 errors
+
+# stop with scheduled arrival and until times (#10179)
+stop_arrival_delay
