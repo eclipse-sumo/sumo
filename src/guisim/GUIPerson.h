@@ -168,6 +168,15 @@ public:
     /// @brief get remaining duration of current stop or -1
     double getStopDuration() const;
 
+    /// @brief Returns the stop (departure) delay in seconds (-1 if undefined)
+    double getStopDelay() const override;
+
+    /// @brief Returns the stop arrival delay in seconds (INVALID_DOUBLE if undefined)
+    double getStopArrivalDelay() const override;
+
+    /// @brief Returns the stop arrival delay formatted for the parameter window ("-" if undefined)
+    std::string getStopArrivalDelayString() const;
+
     /// @brief get stage arrival position
     double getStageArrivalPos() const;
 

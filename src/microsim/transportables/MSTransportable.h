@@ -218,6 +218,12 @@ public:
     /// @brief the time this transportable spent waiting in seconds
     virtual double getWaitingSeconds() const;
 
+    /// @brief Returns the stop (departure) delay in seconds (-1 if undefined)
+    virtual double getStopDelay() const;
+
+    /// @brief Returns the stop arrival delay in seconds (INVALID_DOUBLE if undefined)
+    virtual double getStopArrivalDelay() const;
+
     /// @brief the current speed of the transportable
     virtual double getSpeed() const override;
 

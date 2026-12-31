@@ -218,6 +218,47 @@ MSTransportable::getWaitingSeconds() const {
 }
 
 double
+MSTransportable::getStopDelay() const {
+    if (hasArrived()) {
+        return -1;
+    }
+    for (auto it = myStep; it != myPlan->end(); ++it) {
+        if ((*it)->getStageType() == MSStageType::WAITING) {
+            const MSStageWaiting* const stop = static_cast<const MSStageWaiting*>(*it);
+            if (stop->getUntil() < 0) {
+                return -1;
+            }
+            if (it == myStep) {
+                return STEPS2TIME(stop->getStopEnd() - stop->getUntil());
+            }
+            const SUMOTime estimatedDepart = MSNet::getInstance()->getCurrentTimeStep() + MAX2((SUMOTime)0, stop->getPlannedDuration());
+            return MAX2(0.0, STEPS2TIME(estimatedDepart - stop->getUntil()));
+        }
+    }
+    return -1;
+}
+
+double
+MSTransportable::getStopArrivalDelay() const {
+    if (hasArrived()) {
+        return INVALID_DOUBLE;
+    }
+    for (auto it = myStep; it != myPlan->end(); ++it) {
+        if ((*it)->getStageType() == MSStageType::WAITING) {
+            const MSStageWaiting* const stop = static_cast<const MSStageWaiting*>(*it);
+            if (stop->getPlannedArrival() < 0) {
+                return INVALID_DOUBLE;
+            }
+            if (it == myStep) {
+                return stop->getDeparted() >= 0 ? STEPS2TIME(stop->getDeparted() - stop->getPlannedArrival()) : INVALID_DOUBLE;
+            }
+            return MAX2(0.0, STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep() - stop->getPlannedArrival()));
+        }
+    }
+    return INVALID_DOUBLE;
+}
+
+double
 MSTransportable::getSpeed() const {
     return (*myStep)->getSpeed();
 }

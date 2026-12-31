@@ -144,6 +144,8 @@
             <xsd:attribute name="arrival" use="required" type="timeTypeWithErrorValue"/>
             <xsd:attribute name="arrivalPos" use="required" type="nonNegativeFloatTypeWithErrorValue"/>
             <xsd:attribute name="actType" use="required" type="xsd:string"/>
+            <xsd:attribute name="delay" use="optional" type="signedTimeType"/>
+            <xsd:attribute name="arrivalDelay" use="optional" type="signedTimeType"/>
         </xsd:complexType>
     </xsd:element>
 

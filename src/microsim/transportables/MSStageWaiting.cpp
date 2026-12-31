@@ -38,7 +38,7 @@
 * ----------------------------------------------------------------------- */
 MSStageWaiting::MSStageWaiting(const MSEdge* destination, MSStoppingPlace* toStop,
                                SUMOTime duration, SUMOTime until, double pos, const std::string& actType,
-                               const bool initial, SUMOTime jumpDuration) :
+                               const bool initial, SUMOTime jumpDuration, SUMOTime arrival) :
     MSStage(initial ? MSStageType::WAITING_FOR_DEPART : MSStageType::WAITING,
             destination,
             toStop,
@@ -47,6 +47,7 @@ MSStageWaiting::MSStageWaiting(const MSEdge* destination, MSStoppingPlace* toSto
                 SUMO_ATTR_DEPARTPOS, "stopping at " + destination->getID())),
     myWaitingDuration(duration),
     myWaitingUntil(until),
+    myWaitingArrival(arrival),
     myStopWaitPos(Position::INVALID),
     myActType(actType),
     myJumpDuration(jumpDuration),
@@ -59,7 +60,7 @@ MSStageWaiting::~MSStageWaiting() {}
 MSStage*
 MSStageWaiting::clone() const {
     MSStage* const clon = new MSStageWaiting(myDestination, myDestinationStop, myWaitingDuration, myWaitingUntil, myArrivalPos,
-            myActType, myType == MSStageType::WAITING_FOR_DEPART);
+            myActType, myType == MSStageType::WAITING_FOR_DEPART, myJumpDuration, myWaitingArrival);
     clon->setParameters(*this);
     return clon;
 }
@@ -126,6 +127,12 @@ MSStageWaiting::tripInfoOutput(OutputDevice& os, const MSTransportable* const) c
         os.writeAttr("arrival", time2string(myArrived));
         os.writeAttr("arrivalPos", toString(myArrivalPos));
         os.writeAttr("actType", myActType == "" ? "waiting" : myActType);
+        if (myWaitingUntil >= 0) {
+            os.writeAttr(SUMO_ATTR_DELAY, myArrived >= 0 ? time2string(myArrived - myWaitingUntil) : "-1");
+        }
+        if (myWaitingArrival >= 0) {
+            os.writeAttr(SUMO_ATTR_ARRIVALDELAY, myDeparted >= 0 ? time2string(myDeparted - myWaitingArrival) : "-1");
+        }
         os.closeTag();
     }
 }
@@ -145,6 +152,9 @@ MSStageWaiting::routeOutput(const bool /* isPerson */, OutputDevice& os, const b
             // lane index is arbitrary
             os.writeAttr(SUMO_ATTR_LANE, getDestination()->getID() + "_0");
             os.writeAttr(SUMO_ATTR_ENDPOS, getArrivalPos());
+        }
+        if (myWaitingArrival >= 0) {
+            os.writeAttr(SUMO_ATTR_ARRIVAL, time2string(myWaitingArrival));
         }
         if (myWaitingDuration >= 0) {
             os.writeAttr(SUMO_ATTR_DURATION, time2string(myWaitingDuration));
@@ -193,6 +203,9 @@ MSStageWaiting::getStageDescription(const bool isPerson) const {
 std::string
 MSStageWaiting::getStageSummary(const bool /* isPerson */) const {
     std::string timeInfo;
+    if (myWaitingArrival >= 0) {
+        timeInfo += " arrival " + time2string(myWaitingArrival);
+    }
     if (myWaitingUntil >= 0) {
         timeInfo += " until " + time2string(myWaitingUntil);
     }
@@ -218,6 +231,7 @@ void
 MSStageWaiting::loadState(MSTransportable* transportable, std::istringstream& state) {
     state >> myDeparted;
     const SUMOTime until = MAX3(myDeparted, myDeparted + myWaitingDuration, myWaitingUntil);
+    myStopEndTime = until;
     if (myDestinationStop != nullptr) {
         myDestinationStop->addTransportable(transportable);
         myStopWaitPos = myDestinationStop->getWaitPosition(transportable);
