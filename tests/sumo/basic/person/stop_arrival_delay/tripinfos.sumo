@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-31T17:11:29.876671+00:00 by Eclipse SUMO sumo v1_29_0+0866-e210c52af71
+<!-- generated on 2026-12-31T17:25:11.489951+00:00 by Eclipse SUMO sumo v1_29_0+0868-001015b3d0c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,12 +48,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <personinfo id="p_late" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="74.00" waitingTime="0.00" timeLoss="4.00" traveltime="54.00">
         <walk depart="0.00" departPos="0.00" arrival="12.00" arrivalPos="250.00" duration="12.00" routeLength="750.00" timeLoss="2.00" maxSpeed="74.99" waitingTime="0.00"/>
-        <stop duration="20.00" arrival="32.00" arrivalPos="250.00" actType="work"/>
+        <stop duration="20.00" arrival="32.00" arrivalPos="250.00" actType="work" delay="7.00" arrivalDelay="2.00"/>
         <walk depart="32.00" departPos="250.00" arrival="74.00" arrivalPos="250.00" duration="42.00" routeLength="500.00" timeLoss="2.00" maxSpeed="12.50" waitingTime="0.00"/>
     </personinfo>
     <personinfo id="p_early" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="92.00" waitingTime="0.00" timeLoss="4.00" traveltime="54.00">
         <walk depart="0.00" departPos="0.00" arrival="12.00" arrivalPos="250.00" duration="12.00" routeLength="750.00" timeLoss="2.00" maxSpeed="74.99" waitingTime="0.00"/>
-        <stop duration="38.00" arrival="50.00" arrivalPos="250.00" actType="work"/>
+        <stop duration="38.00" arrival="50.00" arrivalPos="250.00" actType="work" delay="0.00" arrivalDelay="-8.00"/>
         <walk depart="50.00" departPos="250.00" arrival="92.00" arrivalPos="250.00" duration="42.00" routeLength="500.00" timeLoss="2.00" maxSpeed="12.50" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>
