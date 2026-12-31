@@ -1,3 +1,1 @@
-Warning: 1 total messages of type: Teleporting vehicle 'v.59'; collision with vehicle 'v.56', lane='%', gap=%%, time=%, stage=%.
-Warning: 55 total messages of type: Vehicle '%' performs emergency braking on lane '%' with decel=%, wished=%, severity=%, time=%.
-Warning: 1 total messages of type: Vehicle '%' teleports beyond arrival edge '%', time=%.
+Warning: 70 total messages of type: Vehicle '%' performs emergency braking on lane '%' with decel=%, wished=%, severity=%, time=%.
