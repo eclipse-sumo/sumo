@@ -71,6 +71,11 @@ jobs:
         save: ${{ github.ref == 'refs/heads/main' }}
         evict-old-files: job
 
+    - name: Installing clang
+      # not part of the dependency image because only the clang builds need it
+      if: matrix.compiler == 'clang'
+      run: apt-get -qq update && apt-get -y install clang
+
     - name: Configuring SUMO
       run: |
         mkdir -p sumo/cmake-build
@@ -103,10 +108,7 @@ jobs:
         sonar-scanner -Dsonar.token=${{ secrets.SONAR_TOKEN }} -Dsonar.cfamily.compile-commands=cmake-build/bw-output/compile_commands.json
 
     - name: Building and Installing SUMO
-      run: |
-        cd sumo/cmake-build
-        make -j4
-        make install
+      run: cmake --build sumo/cmake-build -j4 --target install
 
     - name: Building Examples
       if: matrix.build_type == 'full'
@@ -114,8 +116,7 @@ jobs:
 
     - name: Packaging build for test jobs
       if: matrix.build_type == 'full'
-      run: |
-        tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst --exclude=sumo/.git --exclude=sumo/cmake-build sumo
+      run: tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst --exclude=sumo/.git --exclude=sumo/cmake-build sumo
 
     - name: Uploading build for test jobs
       if: matrix.build_type == 'full'
@@ -156,8 +157,7 @@ jobs:
         skip-decompress: true
 
     - name: Unpacking build
-      run: |
-        tar -I zstd -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
+      run: tar -I zstd -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
 
     - name: Setting up Python environment
       run: |
