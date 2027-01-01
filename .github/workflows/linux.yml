@@ -160,7 +160,12 @@ jobs:
 
     - name: Unpacking build
       run: |
-        tar -I zstd -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
+        archive_excludes=()
+        # The tools-traci style checks and other Netedit tests use these fixtures.
+        case "${{ matrix.shard }}" in
+          complex|extra) archive_excludes+=(--exclude=sumo/tests/netedit) ;;
+        esac
+        tar -I zstd "${archive_excludes[@]}" -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
         sudo tar -xPf jupedsim.tar
         sudo ldconfig
 
