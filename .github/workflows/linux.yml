@@ -108,7 +108,7 @@ jobs:
       run: |
         cd sumo/cmake-build
         make -j4
-        sudo make install
+        sudo cmake --install .
 
     - name: Building Examples
       if: matrix.build_type == 'full'
