@@ -407,6 +407,8 @@ When 'parking.probability.weight' is set to a positive value, a random number be
 Parameter Name         | Default value | Description                                                              |
 | -------------------- | ------------- | ------------------------------------------------------------------------ |
 | parking.anywhere     | -1            | permit using any free parkingArea along the way after doing unsuccessful parkingAreaReroute x times (-1 disables this behavior) |
+| parking.speedFactor  | 1.0           | multiply the vehicle's speedFactor by this value while cruising for parking (active when `parking.anywhere` threshold is reached and the rerouted target is within `parking.speedFactor.maxDist`; reset upon parking) |
+| parking.speedFactor.maxDist | 500    | maximum road distance (in m) to the rerouted parkingArea for which `parking.speedFactor` is applied (`-1` disables the distance limit) |
 | parking.ignoreDest   | 0             | When rerouting is triggered, any alternative may be used regardless of visibility and occupancy of the current destination |
 | parking.frustration  | 100           | increases the preference for visibly free parkingAreas over time (after x unsuccessful parkingAreaReroutes, targets with unknown occupancy will assumed to be *almost* full)                                 |
 | parking.knowledge    | 0             | Let driver "guess" the exact occupancy of invisible parkingAreas with probability x                   |

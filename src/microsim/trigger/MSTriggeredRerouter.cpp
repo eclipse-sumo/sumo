@@ -980,7 +980,25 @@ MSTriggeredRerouter::rerouteParkingArea(const MSTriggeredRerouter::RerouteInterv
         }
     }
     StoppingPlaceParamMap_t addInput = {};
-    return dynamic_cast<MSParkingArea*>(rerouteStoppingPlace(destStoppingPlace, parks, rerouteDef->parkProbs.getProbs(), veh, newDestination, newRoute, addInput, rerouteDef->getClosed()));
+    MSParkingArea* newParkingArea = dynamic_cast<MSParkingArea*>(rerouteStoppingPlace(destStoppingPlace, parks, rerouteDef->parkProbs.getProbs(), veh, newDestination, newRoute, addInput, rerouteDef->getClosed()));
+    if (newParkingArea != nullptr) {
+        const double parkingSpeedFactor = getWeight(veh, "speedFactor", 1.0);
+        if (parkingSpeedFactor <= 0.) {
+            WRITE_WARNINGF(TL("Ignoring invalid parking.speedFactor value '%' for vehicle '%' (must be > 0)."), toString(parkingSpeedFactor), veh.getID());
+            veh.setParkingSpeedFactor(1.0);
+        } else if (parkingSpeedFactor != 1.0) {
+            const int stopAnywhere = (int)getWeight(veh, "anywhere", -1);
+            const bool searchActive = stopAnywhere >= 0 && getNumberStoppingPlaceReroutes(veh) >= stopAnywhere;
+            const double maxDist = getWeight(veh, "speedFactor.maxDist", 500.0);
+            const auto distIt = addInput.find("distanceto");
+            const double distToTarget = distIt != addInput.end()
+                                        ? distIt->second
+                                        : MAX2(0., newParkingArea->getBeginLanePosition() - veh.getPositionOnLane());
+            const bool withinDist = maxDist < 0. || distToTarget <= maxDist;
+            veh.setParkingSpeedFactor((searchActive && withinDist) ? parkingSpeedFactor : 1.0);
+        }
+    }
+    return newParkingArea;
 }
 
 

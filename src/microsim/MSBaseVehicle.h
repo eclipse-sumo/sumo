@@ -599,11 +599,11 @@ public:
      * @return Speed limit factor
      */
     inline double getChosenSpeedFactor() const {
-        return myChosenSpeedFactor;
+        return myChosenSpeedFactor * myParkingSpeedFactor;
     }
 
     inline double getDesiredMaxSpeed() const {
-        return myType->getDesiredMaxSpeed() * myChosenSpeedFactor;
+        return myType->getDesiredMaxSpeed() * myChosenSpeedFactor * myParkingSpeedFactor;
     }
 
     /** @brief Returns the precomputed factor by which the driver wants to be faster than the speed limit
@@ -611,6 +611,16 @@ public:
      */
     inline void setChosenSpeedFactor(const double factor) {
         myChosenSpeedFactor = factor;
+    }
+
+    /// @brief Returns the speed factor multiplier applied while cruising for parking
+    inline double getParkingSpeedFactor() const {
+        return myParkingSpeedFactor;
+    }
+
+    /// @brief Sets the speed factor multiplier applied while cruising for parking
+    inline void setParkingSpeedFactor(double factor) {
+        myParkingSpeedFactor = factor;
     }
 
     /// @brief Returns a device of the given type if it exists, nullptr otherwise
@@ -1188,6 +1198,8 @@ protected:
     StoppingPlaceMemory* myParkingMemory = nullptr;
     StoppingPlaceMemory* myChargingMemory = nullptr;
     int myNumberParkingReroutes = 0;
+    /// @brief speed factor multiplier applied while cruising for parking
+    double myParkingSpeedFactor = 1.0;
 
     /// @brief Whether this vehicle is registered as waiting for a person or container (for deadlock-recognition)
     bool myAmRegisteredAsWaiting = false;
