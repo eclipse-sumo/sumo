@@ -18,6 +18,11 @@ on:
     - cron:  '5 0 * * *'   # nightly run on the current ubuntu
     - cron:  '20 20 * * 1'   # weekly run on the previous LTS (ubuntu 24.04)
 
+# container jobs default to sh, the steps need bash
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}
   cancel-in-progress: true
