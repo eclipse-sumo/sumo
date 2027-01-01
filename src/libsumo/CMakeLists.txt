@@ -184,14 +184,20 @@ if (SWIG_FOUND)
             SWIG_ADD_LIBRARY(libsumojni LANGUAGE java SOURCES libsumo.i)
             target_link_libraries(libsumojni ${sumo_link_libraries})
             if (MVN_EXECUTABLE)
-                ADD_CUSTOM_COMMAND(TARGET libsumojni POST_BUILD
+                add_custom_target(libsumo-jar
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/traci/rebuildConstants.py -o java/Constants.java -j org.eclipse.sumo.libsumo.Constants
                     COMMAND ${CMAKE_COMMAND} -E ${remove_command} src/main/java/org/eclipse/sumo/libsumo
                     COMMAND ${CMAKE_COMMAND} -E make_directory src/main/java/org/eclipse/sumo/libsumo
                     COMMAND ${CMAKE_COMMAND} -E copy_directory java src/main/java/org/eclipse/sumo/libsumo
                     COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/build_config/pom.py libsumo $<TARGET_FILE_DIR:libsumojni>
-                    COMMAND ${MVN_COMMAND_PREFIX} ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
+                    COMMAND ${CMAKE_COMMAND} "-DMAVEN_LOCK_FILE=${CMAKE_BINARY_DIR}/maven-packaging.lock" "-DMAVEN_JAVA_HOME=${JAVA_HOME}"
+                        -P "${CMAKE_SOURCE_DIR}/build_config/cmake_modules/RunMaven.cmake" --
+                        ${MVN_EXECUTABLE} ${MVN_REPO} ${MVN_OPTS} --batch-mode package source:jar
+                    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+                    VERBATIM
                 )
+                add_dependencies(libsumo-jar libsumojni)
+                set_target_properties(libsumo-jar PROPERTIES EXCLUDE_FROM_DEFAULT_BUILD TRUE FOLDER "java")
             else()
                 message(WARNING "Could not build libsumo jar, maven was not found.")
             endif()

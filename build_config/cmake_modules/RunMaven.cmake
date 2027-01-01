@@ -1,0 +1,25 @@
+# Eclipse SUMO, Simulation of Urban MObility; see https://eclipse.dev/sumo
+# SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+
+# Run the command after -- while holding the build's Maven lock.
+set(maven_command)
+set(collect_args FALSE)
+math(EXPR last_arg "${CMAKE_ARGC} - 1")
+foreach(index RANGE 1 ${last_arg})
+    if (collect_args)
+        list(APPEND maven_command "${CMAKE_ARGV${index}}")
+    elseif (CMAKE_ARGV${index} STREQUAL "--")
+        set(collect_args TRUE)
+    endif()
+endforeach()
+if (NOT maven_command)
+    message(FATAL_ERROR "Expected a Maven command after --")
+endif()
+if (NOT DEFINED ENV{JAVA_HOME} AND MAVEN_JAVA_HOME)
+    set(ENV{JAVA_HOME} "${MAVEN_JAVA_HOME}")
+endif()
+file(LOCK "${MAVEN_LOCK_FILE}" GUARD PROCESS)
+execute_process(COMMAND ${maven_command} RESULT_VARIABLE maven_result)
+if (NOT maven_result STREQUAL "0")
+    message(FATAL_ERROR "Maven packaging failed (${maven_result})")
+endif()
