@@ -275,6 +275,8 @@ conversions or to test tutorials where first the network is generated
 and afterwards simulation is performed. They are also used for testing
 the traci python client (runner.py is a traci script in this case).
 
+The `netconvert/opendrive_roundtrip` case can also validate the exported file before reimport. Set `OPENDRIVE_SCHEMA` to the path of `opendrive_16_core.xsd`, keep its sibling XSD files in the same directory, and run `texttest -a complex -ts netconvert/opendrive_roundtrip -con` with lxml installed. Linux CI uses the [ASAM OpenDRIVE 1.6.1 schema](https://github.com/asam-ev/qc-opendrive/tree/7d9e4188a57b34c4a1bc9791120421e24f2717cd/qc_opendrive/schema/1.6.1).
+
 ## Interactive GUI Tests
 
 These tests are currently only active for [netedit](../Netedit/index.md)
