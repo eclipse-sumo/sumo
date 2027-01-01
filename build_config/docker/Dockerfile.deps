@@ -1,0 +1,40 @@
+# Build environment with all SUMO dependencies (install_dependencies.sh) and JuPedSim preinstalled.
+# The base image decides which package manager path of install_dependencies.sh is used.
+# The build context is the repository root:
+# Ubuntu:                   docker build -f build_config/docker/Dockerfile.deps --build-arg base_image=ubuntu:26.04 . -t sumo-deps-ubuntu
+# manylinux_2_28 (x64):     docker build -f build_config/docker/Dockerfile.deps --build-arg base_image=quay.io/pypa/manylinux_2_28_x86_64 . -t sumo-deps-manylinux_2_28
+# manylinux_2_28 (arm64):   docker build -f build_config/docker/Dockerfile.deps --build-arg base_image=quay.io/pypa/manylinux_2_28_aarch64 . -t sumo-deps-manylinux_2_28
+
+# if you build the image for arm on x64, you need to run the following instructions once:
+# sudo apt-get install qemu binfmt-support qemu-user-static
+# docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+# then add --platform=linux/arm64/v8 to the build command.
+
+ARG base_image=quay.io/pypa/manylinux_2_28_x86_64
+FROM ${base_image}
+ARG base_image
+LABEL description="Dockerfile for a container with the SUMO dependencies based on ${base_image}"
+
+# make pipx-installed tools (patchelf) available without changing the PATH
+ENV PIPX_BIN_DIR=/usr/local/bin
+
+COPY build_config/install_dependencies.sh build_config/build_req_deb.txt build_config/tools_req_deb.txt /opt/sumo-deps/
+
+# the apt based images are minimal and need a few tools before the script can run and for the CI jobs using the image
+# libunwind-dev is needed to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
+# the packages for the python tools are only installed on apt based images, the others use pip
+RUN set -eux; \
+    if command -v apt-get >/dev/null; then \
+        export DEBIAN_FRONTEND=noninteractive; \
+        apt-get -qq update; \
+        apt-get -y install --no-install-recommends ca-certificates curl git lsb-release pipx procps python3-venv unzip zstd; \
+    fi; \
+    cd /tmp; \
+    /opt/sumo-deps/install_dependencies.sh libunwind-dev; \
+    if command -v apt-get >/dev/null; then \
+        apt-get -y install $(cat /opt/sumo-deps/tools_req_deb.txt); \
+        apt-get clean; \
+        rm -rf /var/lib/apt/lists/*; \
+    fi; \
+    rm -rf /opt/sumo-deps; \
+    ldconfig

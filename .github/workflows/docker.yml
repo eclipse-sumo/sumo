@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/docker.yml'
       - 'build_config/docker/Dockerfile.ubuntu.git'
+      - 'build_config/docker/Dockerfile.deps'
+      - 'build_config/install_dependencies.sh'
+      - 'build_config/build_req_deb.txt'
+      - 'build_config/tools_req_deb.txt'
     branches:
       - 'main'
     tags:
@@ -15,7 +19,6 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   build:
@@ -23,13 +26,33 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        image: [sumo, deps-ubuntu-26.04, deps-ubuntu-24.04, deps-manylinux]
+        platform: [linux/amd64, linux/arm64]
         include:
           - platform: linux/amd64
             pair: linux-amd64
             runs-on: ubuntu-latest
+            arch: x86_64
           - platform: linux/arm64
             pair: linux-arm64
             runs-on: ubuntu-24.04-arm
+            arch: aarch64
+          - image: sumo
+            image_name: ${{ github.repository }}
+            file: build_config/docker/Dockerfile.ubuntu.git
+          - image: deps-ubuntu-26.04
+            image_name: ${{ github.repository }}-deps-ubuntu-26.04
+            file: build_config/docker/Dockerfile.deps
+            base_image: ubuntu:26.04
+          - image: deps-ubuntu-24.04
+            image_name: ${{ github.repository }}-deps-ubuntu-24.04
+            file: build_config/docker/Dockerfile.deps
+            base_image: ubuntu:24.04
+          - image: deps-manylinux
+            image_name: ${{ github.repository }}-deps-manylinux_2_28
+            file: build_config/docker/Dockerfile.deps
+            # the manylinux images are specific to the architecture
+            base_image: quay.io/pypa/manylinux_2_28
     runs-on: ${{ matrix.runs-on }}
     permissions:
       contents: read
@@ -53,17 +76,18 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ matrix.image_name }}
 
       - name: Build and push by digest
         id: build
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: build_config/docker/Dockerfile.ubuntu.git
+          file: ${{ matrix.file }}
           platforms: ${{ matrix.platform }}
+          build-args: base_image=${{ matrix.image == 'deps-manylinux' && format('{0}_{1}', matrix.base_image, matrix.arch) || matrix.base_image }}
           labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,name=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ matrix.image_name }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -74,13 +98,25 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v7
         with:
-          name: digests-${{ matrix.pair }}
+          name: digests-${{ matrix.image }}-${{ matrix.pair }}
           path: /tmp/digests/*
           if-no-files-found: error
           retention-days: 1
 
   merge:
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: sumo
+            image_name: ${{ github.repository }}
+          - image: deps-ubuntu-26.04
+            image_name: ${{ github.repository }}-deps-ubuntu-26.04
+          - image: deps-ubuntu-24.04
+            image_name: ${{ github.repository }}-deps-ubuntu-24.04
+          - image: deps-manylinux
+            image_name: ${{ github.repository }}-deps-manylinux_2_28
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -90,7 +126,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: /tmp/digests
-          pattern: digests-*
+          pattern: digests-${{ matrix.image }}-*
           merge-multiple: true
 
       - name: Set up Docker Buildx
@@ -107,19 +143,19 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ matrix.image_name }}
 
       - name: Create manifest list and push
         working-directory: /tmp/digests
         run: |
           docker buildx imagetools create \
             $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
-            $(printf '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@sha256:%s ' *)
+            $(printf '${{ env.REGISTRY }}/${{ matrix.image_name }}@sha256:%s ' *)
         env:
           DOCKER_METADATA_OUTPUT_JSON: ${{ steps.meta.outputs.json }}
 
       - name: Inspect image
-        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
+        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ matrix.image_name }}:${{ steps.meta.outputs.version }}
 
   smoke-test:
     needs: merge
@@ -127,6 +163,20 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm]
+        image: [sumo, deps-ubuntu-26.04, deps-ubuntu-24.04, deps-manylinux]
+        include:
+          - image: sumo
+            image_name: ${{ github.repository }}
+            command: sumo --version
+          - image: deps-ubuntu-26.04
+            image_name: ${{ github.repository }}-deps-ubuntu-26.04
+            command: bash -c "cmake --version && find /usr/local -name 'libjupedsim*' | grep -q ."
+          - image: deps-ubuntu-24.04
+            image_name: ${{ github.repository }}-deps-ubuntu-24.04
+            command: bash -c "cmake --version && find /usr/local -name 'libjupedsim*' | grep -q ."
+          - image: deps-manylinux
+            image_name: ${{ github.repository }}-deps-manylinux_2_28
+            command: bash -c "cmake --version && find /usr/local -name 'libjupedsim*' | grep -q ."
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -134,5 +184,5 @@ jobs:
       - run: |
           docker run --rm \
             -v "${{ github.workspace }}:/work" -w /work \
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main \
-            sumo --version
+            ${{ env.REGISTRY }}/${{ matrix.image_name }}:main \
+            ${{ matrix.command }}

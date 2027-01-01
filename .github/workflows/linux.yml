@@ -26,6 +26,8 @@ jobs:
   build:
     if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: ${{ matrix.os }}
+    # the dependencies are preinstalled in the images built by docker.yml
+    container: ghcr.io/${{ github.repository }}-deps-ubuntu-${{ matrix.os == 'ubuntu-24.04' && '24.04' || '26.04' }}:main
     # the nightly Sonar build takes up to 150 min, everything else less than 70 min
     timeout-minutes: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 180 || 100 }}
     strategy:
@@ -64,15 +66,6 @@ jobs:
         save: ${{ github.ref == 'refs/heads/main' }}
         evict-old-files: job
 
-    - name: Installing dependencies
-      env:
-        # CHECK_OPTIONAL_LIBS=OFF disables JuPedSim in minimal builds.
-        SKIP_JUPEDSIM: ${{ matrix.build_type == 'minimal' && '1' || '' }}
-      run: |
-        touch jupedsim.marker
-        # libunwind-dev is needed to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
-        SUDO=sudo SKIP_JUPEDSIM="$SKIP_JUPEDSIM" sumo/build_config/install_dependencies.sh libunwind-dev
-
     - name: Configuring SUMO
       run: |
         mkdir -p sumo/cmake-build
@@ -108,7 +101,7 @@ jobs:
       run: |
         cd sumo/cmake-build
         make -j4
-        sudo make install
+        make install
 
     - name: Building Examples
       if: matrix.build_type == 'full'
@@ -117,10 +110,7 @@ jobs:
     - name: Packaging build for test jobs
       if: matrix.build_type == 'full'
       run: |
-        # jupedsim was installed into /usr/local by the dependency script
-        find /usr/local \( -type f -o -type l \) -newer jupedsim.marker > jupedsim-files.txt
-        tar -cPf jupedsim.tar -T jupedsim-files.txt
-        tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst --exclude=sumo/.git --exclude=sumo/cmake-build sumo jupedsim.tar
+        tar -I zstd -cf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst --exclude=sumo/.git --exclude=sumo/cmake-build sumo
 
     - name: Uploading build for test jobs
       if: matrix.build_type == 'full'
@@ -132,6 +122,8 @@ jobs:
   test:
     needs: build
     runs-on: ${{ matrix.os }}
+    # the dependencies are preinstalled in the images built by docker.yml
+    container: ghcr.io/${{ github.repository }}-deps-ubuntu-${{ matrix.os == 'ubuntu-24.04' && '24.04' || '26.04' }}:main
     timeout-minutes: 100
     strategy:
       fail-fast: false
@@ -161,17 +153,9 @@ jobs:
     - name: Unpacking build
       run: |
         tar -I zstd -xf ${{ matrix.os }}-${{ matrix.compiler }}-build.tar.zst
-        sudo tar -xPf jupedsim.tar
-        sudo ldconfig
 
-    - name: Installing dependencies
-      env:
-        # Only the complex shard compiles Java test clients.
-        SKIP_JAVA: ${{ contains(fromJSON('["tools-traci","other","extra"]'), matrix.shard) && '1' || '' }}
+    - name: Setting up Python environment
       run: |
-        # jupedsim comes from the build artifact
-        SUDO=sudo SKIP_JUPEDSIM=1 SKIP_JAVA="$SKIP_JAVA" sumo/build_config/install_dependencies.sh libunwind-dev
-        sudo apt-get install $(cat sumo/build_config/tools_req_deb.txt)
         python3 -m venv testenv --system-site-packages
         source testenv/bin/activate
         python3 -m pip install -r sumo/tools/req_ci.txt texttest pipdeptree
@@ -199,7 +183,7 @@ jobs:
 
     - name: Compressing test results
       if: failure()
-      run: 7z a -bso0 -bsp0 texttesttmp-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.shard }}.zip ~/.texttest/tmp
+      run: python3 -m zipfile -c texttesttmp-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.shard }}.zip ~/.texttest/tmp
 
     - name: Uploading test results
       if: failure()

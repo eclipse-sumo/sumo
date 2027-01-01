@@ -37,7 +37,7 @@ The following Dockerfiles provide build environments:
 | Dockerfile                 | Description                                                                                                                                 |
 |----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | `Dockerfile.jenkins-build` | Environment for building SUMO on Jenkins. Installs all packages required to build SUMO, but does not contain any SUMO binaries.             |
-| `Dockerfile.manylinux`     | Build environment for creating [manylinux](https://github.com/pypa/manylinux) python wheels, adapted with additional preinstalled packages. |
+| `Dockerfile.deps`          | Environment with all SUMO dependencies and JuPedSim preinstalled (via `install_dependencies.sh`) on top of a base image given by `--build-arg base_image=`, e.g. Ubuntu or [manylinux](https://github.com/pypa/manylinux). Built for CI and pushed to the container registry. |
 
 ### Available Images in the registry
 

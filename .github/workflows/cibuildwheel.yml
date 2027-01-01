@@ -128,8 +128,10 @@ jobs:
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
-          CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
-          CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
+          # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
+          CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
+          CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
+          CIBW_BEFORE_ALL_LINUX: "true"
 
       - name: Preparing wheel sumo-data
         run: |
@@ -146,8 +148,10 @@ jobs:
         env:
           # sumo-data only contains data files, so there is no need to build JuPedSim
           CIBW_ENVIRONMENT_LINUX: SKIP_JUPEDSIM=1
-          CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
-          CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
+          # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
+          CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
+          CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
+          CIBW_BEFORE_ALL_LINUX: "true"
 
       - name: Retagging linux wheel sumo-data
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
@@ -164,8 +168,10 @@ jobs:
           CIBW_ENVIRONMENT_WINDOWS: >-
             CMAKE_GENERATOR=Ninja PATH="D:\\a\\sumo\\sumo\\bin;$PATH"
             ${{ steps.ccache.outcome == 'failure' && 'SKBUILD_CMAKE_ARGS=-DCCACHE_SUPPORT=OFF' || '' }}
-          CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.manylinux }}
-          CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.manylinux }}
+          # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
+          CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
+          CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
+          CIBW_BEFORE_ALL_LINUX: "true"
           # CIBW_REPAIR_WHEEL_COMMAND: ""  # disable repair process to inspect the wheel
           # CIBW_BUILD_VERBOSITY: 2
 
