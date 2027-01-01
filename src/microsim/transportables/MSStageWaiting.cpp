@@ -127,7 +127,8 @@ MSStageWaiting::tripInfoOutput(OutputDevice& os, const MSTransportable* const) c
         os.writeAttr("arrival", time2string(myArrived));
         os.writeAttr("arrivalPos", toString(myArrivalPos));
         os.writeAttr("actType", myActType == "" ? "waiting" : myActType);
-        if (myWaitingUntil >= 0) {
+        // TraCI and internally created waiting stages use until=0 to mark an unset value
+        if (myWaitingUntil > 0) {
             os.writeAttr(SUMO_ATTR_DELAY, myArrived >= 0 ? time2string(myArrived - myWaitingUntil) : "-1");
         }
         if (myWaitingArrival >= 0) {

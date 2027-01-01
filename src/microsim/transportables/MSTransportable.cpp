@@ -225,7 +225,8 @@ MSTransportable::getStopDelay() const {
     for (auto it = myStep; it != myPlan->end(); ++it) {
         if ((*it)->getStageType() == MSStageType::WAITING) {
             const MSStageWaiting* const stop = static_cast<const MSStageWaiting*>(*it);
-            if (stop->getUntil() < 0) {
+            // TraCI and internally created waiting stages use until=0 to mark an unset value
+            if (stop->getUntil() <= 0) {
                 return -1;
             }
             if (it == myStep) {
