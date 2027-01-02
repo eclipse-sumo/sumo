@@ -956,6 +956,7 @@ protected:
 
 protected:
     std::map<int, TraCIScopeWrapper*> myDomains;
+    std::string myFilterContextID;
     /// @brief The socket
     tcpip::Socket* mySocket;
     /// @brief The reusable output storage

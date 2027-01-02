@@ -199,7 +199,7 @@ documentation](https://sumo.dlr.de/pydoc/traci/_vehicle.html#VehicleDomain.addSu
 for detailed specifications.
 
 !!! caution
-    The filter only takes effect in subsequent simulation steps. The vehicle values returned directly after issuing the subscription are not affected.
+    Adding a filter clears the cached results for that reference vehicle. An immediate call to `getContextSubscriptionResults` returns an empty mapping. Call `simulationStep()` to populate it with observations that satisfy the filter. Other vehicles retain their cached observations.
 
 ## Adding a StepListener
 
