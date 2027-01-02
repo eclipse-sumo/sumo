@@ -1388,6 +1388,9 @@ GNEViewNet::doPaintGL(int mode, const Boundary& drawingBoundary) {
     myViewParent->getWireFrame()->getConsecutiveLaneSelector()->drawTemporalConsecutiveLanePath();
     // draw temporal trip/flow route
     myViewParent->getVehicleFrame()->getPathCreator()->drawTemporalRoute(*myVisualizationSettings);
+    if (myViewParent->getInspectorFrame()->getViaPathCreator()->isEditingVia()) {
+        myViewParent->getInspectorFrame()->getViaPathCreator()->drawTemporalRoute(*myVisualizationSettings);
+    }
     // draw temporal person plan route
     myViewParent->getPersonFrame()->getPlanCreator()->drawTemporalRoute(*myVisualizationSettings);
     myViewParent->getPersonPlanFrame()->getPlanCreator()->drawTemporalRoute(*myVisualizationSettings);
@@ -1726,7 +1729,9 @@ GNEViewNet::abortOperation(bool clearSelection) {
         }
     } else if (myEditModes.isCurrentSupermodeDemand()) {
         // abort operation depending of current mode
-        if (myEditModes.demandEditMode == DemandEditMode::DEMAND_SELECT) {
+        if (myEditModes.demandEditMode == DemandEditMode::DEMAND_INSPECT) {
+            myViewParent->getInspectorFrame()->getViaPathCreator()->abortPathCreation();
+        } else if (myEditModes.demandEditMode == DemandEditMode::DEMAND_SELECT) {
             mySelectingArea.selectingUsingRectangle = false;
             // check if current selection has to be cleaned
             if (clearSelection) {
@@ -1884,7 +1889,9 @@ GNEViewNet::hotkeyEnter() {
             myViewParent->getWireFrame()->createPath(false);
         }
     } else if (myEditModes.isCurrentSupermodeDemand()) {
-        if (myEditModes.demandEditMode == DemandEditMode::DEMAND_ROUTE) {
+        if (myEditModes.demandEditMode == DemandEditMode::DEMAND_INSPECT) {
+            myViewParent->getInspectorFrame()->createPath(false);
+        } else if (myEditModes.demandEditMode == DemandEditMode::DEMAND_ROUTE) {
             myViewParent->getRouteFrame()->getPathCreator()->createPath(false);
         } else if (myEditModes.demandEditMode == DemandEditMode::DEMAND_VEHICLE) {
             myViewParent->getVehicleFrame()->getPathCreator()->onCmdCreatePath(nullptr, 0, nullptr);
@@ -1915,7 +1922,9 @@ GNEViewNet::hotkeyBackSpace() {
             myViewParent->getAdditionalFrame()->getConsecutiveLaneSelector()->removeLastElement();
         }
     } else if (myEditModes.isCurrentSupermodeDemand()) {
-        if (myEditModes.demandEditMode == DemandEditMode::DEMAND_ROUTE) {
+        if (myEditModes.demandEditMode == DemandEditMode::DEMAND_INSPECT) {
+            myViewParent->getInspectorFrame()->getViaPathCreator()->removeLastElement();
+        } else if (myEditModes.demandEditMode == DemandEditMode::DEMAND_ROUTE) {
             myViewParent->getRouteFrame()->getPathCreator()->removeLastElement();
         } else if (myEditModes.demandEditMode == DemandEditMode::DEMAND_VEHICLE) {
             myViewParent->getVehicleFrame()->getPathCreator()->removeLastElement();
@@ -6287,6 +6296,14 @@ GNEViewNet::processLeftButtonPressDemand(void* eventData) {
     // decide what to do based on mode
     switch (myEditModes.demandEditMode) {
         case DemandEditMode::DEMAND_INSPECT: {
+            const auto viaCreator = myViewParent->getInspectorFrame()->getViaPathCreator();
+            if (viaCreator->isEditingVia()) {
+                if (const auto lane = myViewObjectsSelector.getLaneFront()) {
+                    viaCreator->addEdge(lane->getParentEdge(), false, false);
+                }
+                processClick(eventData);
+                break;
+            }
             // filter locked elements
             myViewObjectsSelector.filterLockedElements();
             // inspect clicked elements

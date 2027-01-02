@@ -33,6 +33,7 @@ class GNEAttributesEditor;
 class GNEEdgeTemplate;
 class GNEElementTree;
 class GNEOverlappedInspection;
+class GNEPathCreator;
 
 // ===========================================================================
 // class definitions
@@ -155,6 +156,15 @@ public:
     /// @brief get AttributesEditor
     GNEAttributesEditor* getAttributesEditor() const;
 
+    /// @brief start changing the via edges of the inspected trip or flow
+    void startViaSelection();
+
+    /// @brief get the picker for route via edges
+    GNEPathCreator* getViaPathCreator() const;
+
+    /// @brief apply the selected intermediate edges
+    bool createPath(bool useLastRoute) override;
+
     /// @brief get template editor
     TemplateEditor* getTemplateEditor() const;
 
@@ -187,6 +197,13 @@ private:
 
     /// @brief Attributes editor
     GNEAttributesEditor* myAttributesEditor = nullptr;
+
+    /// @brief path creator for selecting the via edges of a trip or flow
+    GNEPathCreator* myViaPathCreator = nullptr;
+
+    /// @brief inspected object and via value when the current picking operation began
+    const GNEAttributeCarrier* myViaEditedElement = nullptr;
+    std::string myViaOriginalValue;
 
     /// @brief Template editor
     TemplateEditor* myTemplateEditor = nullptr;
