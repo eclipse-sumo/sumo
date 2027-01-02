@@ -1,0 +1,9 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+    <vType id="slow" sigma="0" speedDev="0" maxSpeed="7"/>
+
+    <route id="r" edges="we ce"/>
+
+    <vehicle id="slow" type="slow" route="r" depart="0" departLane="0" departPos="496" departSpeed="max"/>
+    <vehicle id="ego" type="car" route="r" depart="0" departLane="0" departPos="462" departSpeed="max"/>
+</routes>

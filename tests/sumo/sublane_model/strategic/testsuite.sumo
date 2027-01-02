@@ -6,3 +6,6 @@ overtake_stopped_bike_on_the_left
 
 # Copy of overtake_stopped_on_the_left
 stop_queued
+
+# do not change towards a red light if the current lane ends behind the light and it is too late for braking (#3431)
+red_neighbor_lane_short_edge

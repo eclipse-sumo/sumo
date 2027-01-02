@@ -1,0 +1,11 @@
+<additional>
+    <!-- lane 1 stays green -->
+    <tlLogic id="C" type="static" programID="1" offset="0">
+        <phase duration="10" state="GG"/>
+        <phase duration="3" state="yG"/>
+        <phase duration="27" state="rG"/>
+        <phase duration="5" state="GG"/>
+        <phase duration="3" state="yG"/>
+        <phase duration="60" state="rG"/>
+    </tlLogic>
+</additional>

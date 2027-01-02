@@ -1,0 +1,8 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0"/>
+
+    <!-- edge ex can only be reached from the left lane of the short edge ce -->
+    <route id="r" edges="we ce ex"/>
+
+    <vehicle id="ego" type="car" route="r" depart="0" departLane="0" departPos="460" departSpeed="max"/>
+</routes>

@@ -748,6 +748,17 @@ MSLaneChangerSublane::checkChangeSublane(
         }
     }
 
+    if (laneOffset != 0 && (blocked & LCA_BLOCKED) == 0 && (wish & LCA_WANTS_LANECHANGE) != 0) {
+        // the traffic light of the target lane becomes relevant when the vehicle center crosses the lane border
+        const double borderDist = 0.5 * vehicle->getLane()->getWidth() - laneOffset * vehicle->getLateralPositionOnLane();
+        // latDist is covered immediately, the remaining distance takes additional simulation steps
+        const double remainingDist = MAX2(0., borderDist - laneOffset * latDist);
+        const double maneuverTime = TS * ceil(remainingDist / MAX2(NUMERICAL_EPS, SPEED2DIST(vehicle->getVehicleType().getMaxSpeedLat())));
+        if (laneOffset * maneuverDist > borderDist && unsafeSignalAhead(vehicle, &neighLane, maneuverTime)) {
+            blocked |= laneOffset == -1 ? LCA_BLOCKED_BY_RIGHT_LEADER : LCA_BLOCKED_BY_LEFT_LEADER;
+        }
+    }
+
     int state = blocked | wish;
 
     // XXX

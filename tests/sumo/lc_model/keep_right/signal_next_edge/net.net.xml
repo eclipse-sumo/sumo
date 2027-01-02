@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T14:05:12.281975+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="f.nod.xml"/>
+        <edge-files value="f.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="fast.net.xml"/>
+    </output>
+
+    <building_defaults>
+        <default.junctions.radius value="0"/>
+    </building_defaults>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,1000.00,0.00" origBoundary="0.00,0.00,1000.00,0.00" projParameter="!"/>
+
+    <edge id=":C_0" function="internal">
+        <lane id=":C_0_0" index="0" speed="30.00" length="0.10" shape="500.00,-4.80 500.00,-4.80"/>
+        <lane id=":C_0_1" index="1" speed="30.00" length="0.10" shape="500.00,-1.60 500.00,-1.60"/>
+    </edge>
+    <edge id=":X_0" function="internal">
+        <lane id=":X_0_0" index="0" speed="30.00" length="0.10" shape="460.00,-4.80 460.00,-4.80"/>
+        <lane id=":X_0_1" index="1" speed="30.00" length="0.10" shape="460.00,-1.60 460.00,-1.60"/>
+    </edge>
+
+    <edge id="ce" from="C" to="E" priority="-1">
+        <lane id="ce_0" index="0" speed="30.00" length="500.00" shape="500.00,-4.80 1000.00,-4.80"/>
+        <lane id="ce_1" index="1" speed="30.00" length="500.00" shape="500.00,-1.60 1000.00,-1.60"/>
+    </edge>
+    <edge id="we" from="W" to="X" priority="-1">
+        <lane id="we_0" index="0" speed="30.00" length="460.00" shape="0.00,-4.80 460.00,-4.80"/>
+        <lane id="we_1" index="1" speed="30.00" length="460.00" shape="0.00,-1.60 460.00,-1.60"/>
+    </edge>
+    <edge id="xc" from="X" to="C" priority="-1">
+        <lane id="xc_0" index="0" speed="30.00" length="40.00" shape="460.00,-4.80 500.00,-4.80"/>
+        <lane id="xc_1" index="1" speed="30.00" length="40.00" shape="460.00,-1.60 500.00,-1.60"/>
+    </edge>
+
+    <tlLogic id="C" type="static" programID="0" offset="0">
+        <phase duration="79" state="GG"/>
+        <phase duration="6"  state="yy"/>
+        <phase duration="5"  state="rr"/>
+    </tlLogic>
+
+    <junction id="C" type="traffic_light" x="500.00" y="0.00" incLanes="xc_0 xc_1" intLanes=":C_0_0 :C_0_1" shape="500.00,0.00 500.00,-6.40 500.00,0.00" radius="0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="E" type="dead_end" x="1000.00" y="0.00" incLanes="ce_0 ce_1" intLanes="" shape="1000.00,-6.40 1000.00,0.00"/>
+    <junction id="W" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="X" type="priority" x="460.00" y="0.00" incLanes="we_0 we_1" intLanes=":X_0_0 :X_0_1" shape="460.00,0.00 460.00,-6.40 460.00,0.00" radius="0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="we" to="xc" fromLane="0" toLane="0" via=":X_0_0" dir="s" state="M"/>
+    <connection from="we" to="xc" fromLane="1" toLane="1" via=":X_0_1" dir="s" state="M"/>
+    <connection from="xc" to="ce" fromLane="0" toLane="0" via=":C_0_0" tl="C" linkIndex="0" dir="s" state="O"/>
+    <connection from="xc" to="ce" fromLane="1" toLane="1" via=":C_0_1" tl="C" linkIndex="1" dir="s" state="O"/>
+
+    <connection from=":C_0" to="ce" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":C_0" to="ce" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":X_0" to="xc" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":X_0" to="xc" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>

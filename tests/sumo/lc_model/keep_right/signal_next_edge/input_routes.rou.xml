@@ -1,0 +1,10 @@
+<routes>
+    <vType id="car" sigma="0" speedDev="0" lcKeepRight="3"/>
+
+    <route id="r" edges="we xc ce"/>
+
+    <!-- wants to change to the right while the right lane has a yellow light at the end of the next edge -->
+    <vehicle id="yellow" type="car" route="r" depart="0" departLane="1" departPos="80" departSpeed="max"/>
+    <!-- same situation with a red light -->
+    <vehicle id="red" type="car" route="r" depart="40" departLane="1" departPos="80" departSpeed="max"/>
+</routes>
