@@ -1323,7 +1323,7 @@ GUILane::setMultiColor(const GUIVisualizationSettings& s, const GUIColorer& c, R
         case 24: // color by inclination  at segment start
             for (int ii = 1; ii < (int)shape.size(); ++ii) {
                 const double inc = myEdge->getGrade()
-                    ? myEdge->getGrade().value() 
+                    ? myEdge->getGrade().value() / 100
                     : (shape[ii].z() - shape[ii - 1].z()) / MAX2(POSITION_EPS, shape[ii].distanceTo2D(shape[ii - 1]));
                 shapeColors.push_back(c.getScheme().getColor(inc));
             }
@@ -1447,8 +1447,8 @@ GUILane::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
             return getShape(s.secondaryShape)[0].z();
         }
         case 23: {
-            // color by grade (explicit or computed from z)
-            return (myEdge->getGrade()) ? myEdge->getGrade().value() : (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
+            // color by grade (explicit value in percent or ratio computed from z)
+            return (myEdge->getGrade()) ? myEdge->getGrade().value() / 100 : (getShape(s.secondaryShape)[-1].z() - getShape(s.secondaryShape)[0].z()) / getLength();
         }
         case 25: {
             // color by average speed
