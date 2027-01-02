@@ -1323,8 +1323,8 @@ GUILane::setMultiColor(const GUIVisualizationSettings& s, const GUIColorer& c, R
         case 24: // color by inclination  at segment start
             for (int ii = 1; ii < (int)shape.size(); ++ii) {
                 const double inc = myEdge->getGrade()
-                    ? myEdge->getGrade().value() 
-                    : (shape[ii].z() - shape[ii - 1].z()) / MAX2(POSITION_EPS, shape[ii].distanceTo2D(shape[ii - 1]));
+                    ? myEdge->getGrade().value()
+                    : shape.getSegmentGrade(ii - 1);
                 shapeColors.push_back(c.getScheme().getColor(inc));
             }
             col = c.getScheme().getColor(getColorValue(s, 23));

@@ -702,3 +702,26 @@ TEST_F(PositionVectorTest, test_method_simplified2) {
     EXPECT_DOUBLE_EQ(8., result4[1].y());
     EXPECT_DOUBLE_EQ(4., result4.back().y());
 }
+
+TEST_F(PositionVectorTest, segmentElevationRanges) {
+    // Ignoring the middle vertices would give equal endpoint heights and a zero grade.
+    const PositionVector hill(std::vector<Position>{Position(0, 0, 0), Position(10, 0, 5),
+                                                    Position(12, 0, -1), Position(16, 0, 0)});
+    EXPECT_EQ(std::make_pair(-1., 5.), hill.getSegmentElevationRange(false));
+    EXPECT_EQ(std::make_pair(-3., 0.5), hill.getSegmentElevationRange(true));
+
+    // A lane is colored by the height at the start of each drawn segment.
+    const PositionVector rise(std::vector<Position>{Position(0, 0, 2), Position(2, 0, 12)});
+    EXPECT_EQ(std::make_pair(2., 2.), rise.getSegmentElevationRange(false));
+    EXPECT_EQ(std::make_pair(5., 5.), rise.getSegmentElevationRange(true));
+}
+
+TEST_F(PositionVectorTest, segmentElevationRangeBoundaries) {
+    const double infinity = std::numeric_limits<double>::infinity();
+    const PositionVector point(std::vector<Position>{Position(0, 0, 2)});
+    EXPECT_EQ(std::make_pair(infinity, -infinity), point.getSegmentElevationRange(false));
+    EXPECT_EQ(std::make_pair(infinity, -infinity), PositionVector().getSegmentElevationRange(true));
+
+    const PositionVector vertical(std::vector<Position>{Position(0, 0, 2), Position(0, 0, 0)});
+    EXPECT_DOUBLE_EQ(-2. / POSITION_EPS, vertical.getSegmentGrade(0));
+}

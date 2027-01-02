@@ -451,6 +451,12 @@ public:
      */
     double getMaxGrade(double& maxJump) const;
 
+    /// @brief Return the signed rise over horizontal length of the given segment.
+    double getSegmentGrade(int index) const;
+
+    /// @brief Range of grades or starting heights over all segments (an empty range for fewer than two points).
+    std::pair<double, double> getSegmentElevationRange(bool grades) const;
+
     /// @brief return minimum z-coordinate
     double getMinZ() const;
 
