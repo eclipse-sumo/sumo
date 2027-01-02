@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2022-02-11 11:28:55 by Eclipse SUMO sumo Version v1_12_0+0490-00f3a0f
+<!-- generated on 2026-12-25T00:54:37.054379+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -11,7 +11,7 @@ Public License 2.0 are satisfied: GNU General Public License, version 2
 or later which is available at
 https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
 SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="net.net.xml"/>
@@ -29,8 +29,9 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </time>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
-        <pedestrian.model value="nonInteracting"/>
     </processing>
 
     <routing>
@@ -43,7 +44,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <report>
         <xml-validation value="never"/>
-        <xml-validation.routes value="never"/>
         <duration-log.disable value="true"/>
         <no-step-log value="true"/>
     </report>
@@ -52,7 +52,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <mesosim value="true"/>
     </mesoscopic>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <weights xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
@@ -185,7 +185,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="280.00" end="300.00">
         <edge id="beg" traveltime="29.82" traveltimeBike="29.82"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="24.49" traveltimeBike="24.49"/>
+        <edge id="end" traveltime="24.48" traveltimeBike="24.48"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.52" traveltimeBike="179.52"/>
@@ -194,7 +194,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="300.00" end="320.00">
         <edge id="beg" traveltime="22.44" traveltimeBike="22.44"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="38.42" traveltimeBike="38.42"/>
+        <edge id="end" traveltime="38.39" traveltimeBike="38.39"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.76" traveltimeBike="179.76"/>
@@ -203,7 +203,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="320.00" end="340.00">
         <edge id="beg" traveltime="19.97" traveltimeBike="19.97"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="53.49" traveltimeBike="53.49"/>
+        <edge id="end" traveltime="53.45" traveltimeBike="53.45"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.88" traveltimeBike="179.88"/>
@@ -212,7 +212,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="340.00" end="360.00">
         <edge id="beg" traveltime="18.92" traveltimeBike="18.92"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="67.10" traveltimeBike="67.10"/>
+        <edge id="end" traveltime="67.07" traveltimeBike="67.07"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.94" traveltimeBike="179.94"/>
@@ -221,7 +221,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="360.00" end="380.00">
         <edge id="beg" traveltime="18.44" traveltimeBike="18.44"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="76.88" traveltimeBike="76.88"/>
+        <edge id="end" traveltime="76.86" traveltimeBike="76.86"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.97" traveltimeBike="179.97"/>
@@ -230,7 +230,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="380.00" end="400.00">
         <edge id="beg" traveltime="18.21" traveltimeBike="18.21"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="82.93" traveltimeBike="82.93"/>
+        <edge id="end" traveltime="82.91" traveltimeBike="82.91"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.98" traveltimeBike="179.98"/>
@@ -239,7 +239,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <interval id="device.rerouting" begin="400.00" end="420.00">
         <edge id="beg" traveltime="18.10" traveltimeBike="18.10"/>
         <edge id="beg2left" traveltime="17.94" traveltimeBike="17.94"/>
-        <edge id="end" traveltime="86.32" traveltimeBike="86.32"/>
+        <edge id="end" traveltime="86.31" traveltimeBike="86.31"/>
         <edge id="left" traveltime="35.88" traveltimeBike="35.88"/>
         <edge id="left2end" traveltime="17.94" traveltimeBike="17.94"/>
         <edge id="middle" traveltime="179.99" traveltimeBike="179.99"/>

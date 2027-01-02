@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-22T11:33:06.023074+01:00 by Eclipse SUMO sumo v1_27_0+0010-ad0de344202
+<!-- generated on 2026-12-25T00:54:35.720376+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -61,7 +61,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <link linkIndex="0" from="a_0" to=":gneJ8_0_0">
             <driveWay id="gneJ8.0">
                 <entry id="WE0" time="56.00" reason="junction"/>
-                <entry id="WE1" time="63.00" reason="junction"/>
+                <entry id="WE1" time="68.00" reason="junction"/>
                 <exit id="WE0" time="182.00" reason="arrived"/>
                 <exit id="WE1" time="188.00" reason="arrived"/>
             </driveWay>
@@ -79,7 +79,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
             <entry id="WE0" time="1.00" reason="departed"/>
             <entry id="WE1" time="20.00" reason="departed"/>
             <exit id="WE0" time="56.00" reason="junction"/>
-            <exit id="WE1" time="63.00" reason="junction"/>
+            <exit id="WE1" time="68.00" reason="junction"/>
         </driveWay>
     </departJunction>
 </railsignal-vehicle-output>

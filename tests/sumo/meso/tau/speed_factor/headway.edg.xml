@@ -1,0 +1,6 @@
+<edges>
+    <edge id="a" from="entSlow" to="midSlow" speed="20"/>
+    <edge id="b" from="midSlow" to="endSlow" speed="20"/>
+    <edge id="c" from="entNormal" to="midNormal" speed="20"/>
+    <edge id="d" from="midNormal" to="endNormal" speed="20"/>
+</edges>

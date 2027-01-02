@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-09-22T10:48:25.405190+01:00 by Eclipse SUMO sumo v1_27_1+0680-d01f9b57dc9
+<!-- generated on 2026-12-25T00:54:29.449566+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,10 +47,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
-    <interval begin="0.00" end="900.00" id="beg2_0" sampledSeconds="3495.61" density="40.24" laneDensity="20.12" occupancy="10.06" waitingTime="0.00" timeLoss="760.97" speed="28.04" speedRelative="0.78" departed="15" arrived="0" entered="1002" left="1014" flow="4062.55" distance="98025.36"/>
-    <interval begin="0.00" end="900.00" id="beg2_1" sampledSeconds="3495.61" density="40.24" laneDensity="20.12" occupancy="10.06" waitingTime="0.00" timeLoss="760.97" speed="28.04" speedRelative="0.78" departed="15" arrived="0" entered="1002" left="1014" flow="4062.55" distance="98025.36"/>
-    <interval begin="900.00" end="1800.00" id="beg2_0" sampledSeconds="5847.36" density="67.32" laneDensity="33.66" occupancy="16.83" waitingTime="0.00" timeLoss="2557.32" speed="20.05" speedRelative="0.56" departed="105" arrived="0" entered="1111" left="1214" flow="4859.57" distance="117256.77"/>
-    <interval begin="900.00" end="1800.00" id="beg2_1" sampledSeconds="5847.36" density="67.32" laneDensity="33.66" occupancy="16.83" waitingTime="0.00" timeLoss="2557.32" speed="20.05" speedRelative="0.56" departed="105" arrived="0" entered="1111" left="1214" flow="4859.57" distance="117256.77"/>
-    <interval begin="1800.00" end="2432.00" id="beg2_0" sampledSeconds="2176.32" density="35.68" laneDensity="17.84" occupancy="8.92" waitingTime="0.00" timeLoss="332.94" speed="30.22" speedRelative="0.84" departed="0" arrived="0" entered="679" left="684" flow="3881.79" distance="65772.84"/>
-    <interval begin="1800.00" end="2432.00" id="beg2_1" sampledSeconds="2176.32" density="35.68" laneDensity="17.84" occupancy="8.92" waitingTime="0.00" timeLoss="332.94" speed="30.22" speedRelative="0.84" departed="0" arrived="0" entered="679" left="684" flow="3881.79" distance="65772.84"/>
+    <interval begin="0.00" end="900.00" id="beg2_0" sampledSeconds="3877.07" density="44.63" laneDensity="22.32" occupancy="11.16" waitingTime="0.00" timeLoss="1328.48" speed="23.49" speedRelative="0.65" departed="29" arrived="0" entered="917" left="941" flow="3774.12" distance="91065.76"/>
+    <interval begin="0.00" end="900.00" id="beg2_1" sampledSeconds="3877.07" density="44.63" laneDensity="22.32" occupancy="11.16" waitingTime="0.00" timeLoss="1328.48" speed="23.49" speedRelative="0.65" departed="29" arrived="0" entered="917" left="941" flow="3774.12" distance="91065.76"/>
+    <interval begin="900.00" end="1800.00" id="beg2_0" sampledSeconds="6768.04" density="77.91" laneDensity="38.96" occupancy="19.48" waitingTime="0.00" timeLoss="3511.52" speed="17.13" speedRelative="0.48" departed="117" arrived="0" entered="1085" left="1202" flow="4806.05" distance="115965.34"/>
+    <interval begin="900.00" end="1800.00" id="beg2_1" sampledSeconds="6768.04" density="77.91" laneDensity="38.96" occupancy="19.48" waitingTime="0.00" timeLoss="3511.52" speed="17.13" speedRelative="0.48" departed="117" arrived="0" entered="1085" left="1202" flow="4806.05" distance="115965.34"/>
+    <interval begin="1800.00" end="2473.00" id="beg2_0" sampledSeconds="2470.77" density="38.04" laneDensity="19.02" occupancy="9.51" waitingTime="0.00" timeLoss="455.45" speed="29.18" speedRelative="0.81" departed="0" arrived="0" entered="744" left="749" flow="3995.62" distance="72093.54"/>
+    <interval begin="1800.00" end="2473.00" id="beg2_1" sampledSeconds="2470.77" density="38.04" laneDensity="19.02" occupancy="9.51" waitingTime="0.00" timeLoss="455.45" speed="29.18" speedRelative="0.81" departed="0" arrived="0" entered="744" left="749" flow="3995.62" distance="72093.54"/>
 </detector>

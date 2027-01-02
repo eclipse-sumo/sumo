@@ -553,15 +553,15 @@ public:
     }
 
     /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
-    inline SUMOTime getMinTauWithVehLength(double lengthWithGap, double vehicleTau) const {
-        return (SUMOTime)((double)myTau_ff * vehicleTau + lengthWithGap * myTau_length);
+    inline SUMOTime getMinTauWithVehLength(int qIdx, const MEVehicle& veh) const {
+        return tauWithVehLength(myTau_ff, veh, qIdx);
     }
 
     /// @brief like getMinTauWithVehLength but using the jam-state dependent net time gap of the given queue (as in getMeanSpeed)
-    inline SUMOTime getTauWithVehLength(int qIdx, double lengthWithGap, double vehicleTau) const {
+    inline SUMOTime getTauWithVehLength(int qIdx, const MEVehicle& veh) const {
         assert(qIdx >= 0 && qIdx < (int)myQueues.size());
         const SUMOTime tau = myQueues[qIdx].getOccupancy() < myJamThreshold ? myTau_ff : myTau_jf;
-        return tauWithVehLength(tau, lengthWithGap, vehicleTau);
+        return tauWithVehLength(tau, veh, qIdx);
     }
 
 protected:
@@ -590,10 +590,13 @@ protected:
     /// @brief whether the given link may be passed because the option meso-junction-control.limited is set
     bool limitedControlOverride(const MSLink* link) const;
 
-    /// @brief convert net time gap (leader back to follower front) to gross time gap (leader front to follower front)
+    /// @brief Gross time gap at the nominal segment speed, used for calibration.
     inline SUMOTime tauWithVehLength(SUMOTime tau, double lengthWithGap, double vehicleTau) const {
         return (SUMOTime)((double)tau * vehicleTau + lengthWithGap * myTau_length);
     }
+
+    /// @brief Gross time gap at the vehicle's free-flow speed for the given queue.
+    SUMOTime tauWithVehLength(SUMOTime tau, const MEVehicle& veh, int qIdx) const;
 
     SUMOTime getTauJJ(double nextQueueSize, double nextQueueCapacity, double nextJamThreshold) const;
 

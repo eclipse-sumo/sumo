@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-24T14:47:15.240157+01:00 by Eclipse SUMO sumo v1_26_0+1377-d88e2a935fc
+<!-- generated on 2026-12-25T00:54:40.363062+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -132,7 +132,7 @@
         <vehicle id="trip_1" x="101.07" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="95.87" edge="A2B2" slope="0.00"/>
     </timestep>
     <timestep time="31.00">
-        <vehicle id="trip_1" x="101.07" y="195.80" angle="90.00" type="taxi" speed="6.94" pos="95.87" edge="A2B2" slope="0.00"/>
+        <vehicle id="trip_1" x="101.07" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="95.87" edge="A2B2" slope="0.00"/>
     </timestep>
     <timestep time="32.00">
         <vehicle id="trip_1" x="101.07" y="195.80" angle="90.00" type="taxi" speed="6.94" pos="95.87" edge="A2B2" slope="0.00"/>
@@ -237,7 +237,7 @@
         <vehicle id="trip_1" x="307.20" y="195.80" angle="90.00" type="taxi" speed="14.31" pos="0.00" edge="B2C2" slope="0.00"/>
     </timestep>
     <timestep time="66.00">
-        <vehicle id="trip_1" x="402.40" y="195.80" angle="90.00" type="taxi" speed="14.31" pos="95.20" edge="B2C2" slope="0.00"/>
+        <vehicle id="trip_1" x="307.20" y="195.80" angle="90.00" type="taxi" speed="14.31" pos="0.00" edge="B2C2" slope="0.00"/>
     </timestep>
     <timestep time="67.00">
         <vehicle id="trip_1" x="402.40" y="195.80" angle="90.00" type="taxi" speed="14.31" pos="95.20" edge="B2C2" slope="0.00"/>
@@ -303,6 +303,24 @@
         <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
     </timestep>
     <timestep time="88.00">
+        <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
+    </timestep>
+    <timestep time="89.00">
+        <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
+    </timestep>
+    <timestep time="90.00">
+        <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
+    </timestep>
+    <timestep time="91.00">
+        <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
+    </timestep>
+    <timestep time="92.00">
+        <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
+    </timestep>
+    <timestep time="93.00">
+        <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
+    </timestep>
+    <timestep time="94.00">
         <vehicle id="trip_1" x="497.60" y="195.80" angle="90.00" type="taxi" speed="0.00" pos="190.40" edge="B2C2" slope="0.00"/>
     </timestep>
 </fcd-export>

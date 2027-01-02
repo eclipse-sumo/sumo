@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-19T23:52:09.492564+01:00 by Eclipse SUMO sumo v1_26_0+1258-523db8d80fa
+<!-- generated on 2026-12-25T00:54:40.363461+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -38,6 +38,6 @@
 -->
 
 <stops xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/stopinfo_file.xsd">
-    <stopinfo id="trip_1" type="taxi" edge="A2B2" pos="95.87" parking="1" started="6.70" ended="31.00" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="idling"/>
-    <stopinfo id="trip_1" type="taxi" edge="A2B2" pos="95.87" parking="1" started="-0.00" ended="31.00" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup p0 (0)"/>
+    <stopinfo id="trip_1" type="taxi" edge="A2B2" pos="95.87" parking="1" started="6.70" ended="32.00" initialPersons="0" loadedPersons="0" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="idling"/>
+    <stopinfo id="trip_1" type="taxi" edge="A2B2" pos="95.87" parking="1" started="-0.00" ended="32.00" initialPersons="0" loadedPersons="1" unloadedPersons="0" initialContainers="0" loadedContainers="0" unloadedContainers="0" blockedDuration="0.00" actType="pickup p0 (0)"/>
 </stops>

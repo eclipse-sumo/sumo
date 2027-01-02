@@ -117,15 +117,15 @@
     </vType>
     <vehicle id="WE.64" depart="256.000" route="WE" distance="579.200000000 0" speedFactor="0.972900000" state="2208 256000 1 0 2 0 300397 293254 9223372036854774807 0 0 0 572 300397"/>
     <vehicle id="WE.65" depart="260.000" route="WE" distance="579.200000000 0" speedFactor="0.940100000" state="2208 260000 1 0 2 0 305951 298558 9223372036854774807 0 0 0 568 305951"/>
-    <vehicle id="WE.66" depart="264.000" route="WE" distance="579.200000000 0" speedFactor="1.055700000" state="2208 264000 1 0 1 0 299392 292024 9223372036854774807 0 0 0 578 299392"/>
+    <vehicle id="WE.66" depart="264.000" route="WE" distance="579.200000000 0" speedFactor="1.055700000" state="2208 264000 1 0 1 0 299410 292059 9223372036854774807 0 0 0 578 299410"/>
     <vehicle id="WE.67" depart="268.000" route="WE" distance="579.200000000 0" speedFactor="0.955100000" state="2208 268000 1 0 1 0 305953 298676 9223372036854774807 0 0 0 565 305953"/>
     <vehicle id="WE.68" depart="272.000" route="WE" distance="579.200000000 0" speedFactor="0.984900000" state="2208 272000 1 0 0 0 301744 294688 9223372036854774807 0 0 0 579 301744"/>
     <vehicle id="WE.69" depart="276.000" route="WE" distance="579.200000000 0" speedFactor="1.032500000" state="2208 276000 1 0 0 0 304374 297643 9223372036854774807 0 0 0 576 304374"/>
     <vehicle id="WE.70" depart="280.000" route="WE" distance="0.000000000 0" speedFactor="0.981900000" state="2208 280000 0 0 2 0 301234 294156 9223372036854774807 0 0 0 575 301234"/>
     <vehicle id="SN.7" depart="280.000" route="SN" distance="0.000000000 0" speedFactor="1.007300000" state="2208 280000 0 0 2 0 300697 293798 9223372036854774807 0 0 0 570 300697"/>
-    <vehicle id="bSN.4" type="busType" depart="280.000" route="SN" distance="0.000000000 0" speedFactor="1.000000000" state="2210 280000 0 0 2 0 302416 295466 9223372036854774807 0 0 0 573 302416">
-        <device id="tripinfo_bSN.4" state="SC_0 12.483296694 -0.000000000 783 0 0 0 -1 -1000 NONE -1.000000000 0.000000000 -1.000000000 1566"/>
-        <rem id="tripinfo_bSN.4" time="295466" pos="193.066666667"/>
+    <vehicle id="bSN.4" type="busType" depart="280.000" route="SN" distance="0.000000000 0" speedFactor="1.000000000" state="2210 280000 0 0 2 0 302413 295463 9223372036854774807 0 0 0 573 302413">
+        <device id="tripinfo_bSN.4" state="SC_0 12.484911192 -0.000000000 781 0 0 0 -1 -1000 NONE -1.000000000 0.000000000 -1.000000000 1563"/>
+        <rem id="tripinfo_bSN.4" time="295463" pos="193.066666667"/>
     </vehicle>
     <vehicle id="WE.71" depart="284.000" route="WE" distance="0.000000000 0" speedFactor="1.086900000" state="2208 284000 0 0 2 0 303182 296788 9223372036854774807 0 0 0 571 303182"/>
     <vehicle id="WE.72" depart="288.000" route="WE" distance="0.000000000 0" speedFactor="1.034500000" state="2208 288000 0 0 1 0 301436 294718 9223372036854774807 0 0 0 577 301436"/>
@@ -135,47 +135,47 @@
     <flowState id="SN" begin="0.000" end="1000.000" period="40" next="320.000000000" route="SN" done="8" index="8"/>
     <flowState id="bSN" type="busType" begin="0.000" end="1000.000" period="70" next="350.000000000" route="SN" done="5" index="5"/>
     <segment id=":C_7:0">
-        <vehicles time="266103" blockTime="264465" value=""/>
+        <vehicles time="266154" blockTime="264516" value=""/>
     </segment>
     <segment id=":C_10:0">
-        <vehicles time="299312" blockTime="297861" value=""/>
+        <vehicles time="299295" blockTime="297844" value=""/>
     </segment>
     <segment id="CE:0">
-        <vehicles time="299510" blockTime="298476" value="WE.69 WE.68"/>
+        <vehicles time="299523" blockTime="298468" value="WE.69 WE.68"/>
     </segment>
     <segment id="CE:1">
-        <vehicles time="299392" blockTime="299509" value="WE.67 WE.66"/>
+        <vehicles time="299410" blockTime="299522" value="WE.67 WE.66"/>
     </segment>
     <segment id="CE:2">
-        <vehicles time="294228" blockTime="299391" value="WE.65 WE.64"/>
+        <vehicles time="294228" blockTime="299409" value="WE.65 WE.64"/>
     </segment>
     <segment id="CN:0">
-        <vehicles time="272867" blockTime="265267" value=""/>
+        <vehicles time="272893" blockTime="265293" value=""/>
     </segment>
     <segment id="CN:1">
-        <vehicles time="280466" blockTime="272866" value=""/>
+        <vehicles time="280492" blockTime="272892" value=""/>
     </segment>
     <segment id="CN:2">
-        <vehicles time="287231" blockTime="280465" value=""/>
+        <vehicles time="287231" blockTime="280491" value=""/>
     </segment>
     <segment id="SC:0">
-        <vehicles time="288819" blockTime="-9223372036854775808" value=""/>
+        <vehicles time="288818" blockTime="-9223372036854775808" value=""/>
     </segment>
     <segment id="SC:1">
-        <vehicles time="296552" blockTime="288818" value=""/>
+        <vehicles time="296549" blockTime="288817" value=""/>
     </segment>
     <segment id="SC:2">
-        <vehicles time="264466" blockTime="297638" value="bSN.4 SN.7"/>
+        <vehicles time="264517" blockTime="297635" value="bSN.4 SN.7"/>
         <vehicles time="-1" blockTime="-9223372036854775808" value=""/>
     </segment>
     <segment id="WC:0">
-        <vehicles time="299797" blockTime="-9223372036854775808" value="WE.74"/>
+        <vehicles time="299798" blockTime="-9223372036854775808" value="WE.74"/>
     </segment>
     <segment id="WC:1">
-        <vehicles time="297622" blockTime="299796" value="WE.73 WE.72"/>
+        <vehicles time="297601" blockTime="299797" value="WE.73 WE.72"/>
     </segment>
     <segment id="WC:2">
-        <vehicles time="297862" blockTime="298456" value="WE.71 WE.70"/>
+        <vehicles time="297845" blockTime="298413" value="WE.71 WE.70"/>
         <vehicles time="-1" blockTime="-9223372036854775808" value=""/>
     </segment>
     <tlLogic id="C" programID="0" phase="0" duration="30000" until="303000" cycleTime="30000" active="0"/>
@@ -184,9 +184,9 @@
     <inductionLoop id="C_P1_D0.1" time="-3600.000000000" next="" last="" headway="-1000"/>
     <inductionLoop id="C_P1_D1.0" time="-3600.000000000" next="" last="" headway="-1000"/>
     <inductionLoop id="C_P1_D1.1" time="-3600.000000000" next="" last="" headway="-1000"/>
-    <inductionLoop id="C_P1_D2.0" time="-3600.000000000" next="299018 300725" last="261466" headway="1669"/>
-    <inductionLoop id="C_P1_D2.1" time="-3600.000000000" next="" last="" headway="1669"/>
-    <inductionLoop id="C_P1_D3.0" time="-3600.000000000" next="299511 301626" last="296531" headway="1669"/>
-    <inductionLoop id="C_P1_D3.1" time="-3600.000000000" next="" last="" headway="1669"/>
-    <inductionLoop id="dBus" time="-3600.000000000" next="295936" last="225234" headway="1669"/>
+    <inductionLoop id="C_P1_D2.0" time="-3600.000000000" next="299018 300722" last="261466" headway="1720"/>
+    <inductionLoop id="C_P1_D2.1" time="-3600.000000000" next="" last="" headway="1720"/>
+    <inductionLoop id="C_P1_D3.0" time="-3600.000000000" next="299511 301626" last="296540" headway="1652"/>
+    <inductionLoop id="C_P1_D3.1" time="-3600.000000000" next="" last="" headway="1652"/>
+    <inductionLoop id="dBus" time="-3600.000000000" next="295933" last="225234" headway="1720"/>
 </snapshot>

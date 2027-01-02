@@ -1,14 +1,14 @@
-Loading net-file from 'net2.net.xml' ... done (0ms).
-Loading additional-files from 'input_additional.add.xml' ... done (0ms).
+Loading net-file from 'net2.net.xml' ... done (2ms).
+Loading additional-files from 'input_additional.add.xml' ... done (1ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0680-d01f9b57dc9 started with time: 0.00.
-Simulation ended at time: 26258.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 26489.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 4.52s
- Real time factor: 5815.73
- UPS: 208479.069767
+ Duration: 12.39s
+ Real time factor: 2138.45
+ UPS: 75931.460402
 Vehicles:
  Inserted: 834
  Running: 0
@@ -16,17 +16,17 @@ Vehicles:
  Teleports: 170 (Jam: 170)
 Statistics (avg of 413):
  RouteLength: 199.42
- Speed: 0.44
- Duration: 1096.81
- WaitingTime: 0.00
- TimeLoss: 1081.94
- DepartDelay: 11164.46
+ Speed: 0.42
+ Duration: 1091.25
+ WaitingTime: 0.02
+ TimeLoss: 1076.39
+ DepartDelay: 11015.24
 Bike Statistics (avg of 421):
  RouteLength: 155.42
- Speed: 0.23
- Duration: 1159.86
- WaitingTime: 121.15
- TimeLoss: 1131.38
- DepartDelay: 10668.98
-DijkstraRouter answered 38831 queries and explored 3.41 edges on average.
-DijkstraRouter spent 0.01s answering queries (0.00ms on average).
+ Speed: 0.22
+ Duration: 1163.61
+ WaitingTime: 121.16
+ TimeLoss: 1135.12
+ DepartDelay: 10695.08
+DijkstraRouter answered 43143 queries and explored 3.40 edges on average.
+DijkstraRouter spent 0.05s answering queries (0.00ms on average).

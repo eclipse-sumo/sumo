@@ -1,6 +1,6 @@
 Warning: Teleporting vehicle 'tram9'; waited too long, from edge 'Tdepot_0':0, time=1902.07.
 Warning: Vehicle 'tram9' teleports beyond arrival edge 'Tdepot_1', time=1905.92.
-Warning: Teleporting vehicle 'tram1'; waited too long, from edge 'Tdepot_0':1, time=2218.49.
-Warning: Vehicle 'tram1' teleports beyond arrival edge 'Tdepot_1', time=2222.34.
-Warning: Teleporting vehicle 'tram6'; waited too long, from edge 'Tdepot_0':1, time=2729.62.
-Warning: Vehicle 'tram6' teleports beyond arrival edge 'Tdepot_1', time=2733.47.
+Warning: Teleporting vehicle 'tram1'; waited too long, from edge 'Tdepot_0':1, time=2218.71.
+Warning: Vehicle 'tram1' teleports beyond arrival edge 'Tdepot_1', time=2222.56.
+Warning: Teleporting vehicle 'tram6'; waited too long, from edge 'Tdepot_0':1, time=2729.83.
+Warning: Vehicle 'tram6' teleports beyond arrival edge 'Tdepot_1', time=2733.69.

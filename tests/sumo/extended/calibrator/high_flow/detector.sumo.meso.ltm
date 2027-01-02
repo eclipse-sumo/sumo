@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-24T07:59:47.353241+01:00 by Eclipse SUMO sumo v1_28_0+0782-18a99cddeeb
+<!-- generated on 2026-12-25T00:54:47.718140+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -47,8 +47,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <calibratorstats xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/calibratorstats_file.xsd">
-    <interval begin="0.00" end="1800.00" id="calibtest" nVehContrib="1250" removed="0" inserted="1250" cleared="0" flow="2500.00" aspiredFlow="2500.00" speed="28.58" aspiredSpeed="27.80"/>
-    <interval begin="1800.00" end="3600.00" id="calibtest" nVehContrib="1046" removed="0" inserted="1046" cleared="0" flow="2092.00" aspiredFlow="2500.00" speed="14.76" aspiredSpeed="15.00"/>
-    <interval begin="3600.00" end="5400.00" id="calibtest" nVehContrib="899" removed="0" inserted="899" cleared="0" flow="1798.00" aspiredFlow="2500.00" speed="10.18" aspiredSpeed="10.00"/>
-    <interval begin="5400.00" end="7200.00" id="calibtest" nVehContrib="669" removed="0" inserted="669" cleared="0" flow="1338.00" aspiredFlow="2500.00" speed="5.23" aspiredSpeed="5.00"/>
+    <interval begin="0.00" end="1800.00" id="calibtest" nVehContrib="1250" removed="0" inserted="1250" cleared="0" flow="2500.00" aspiredFlow="2500.00" speed="29.62" aspiredSpeed="27.80"/>
+    <interval begin="1800.00" end="3600.00" id="calibtest" nVehContrib="1093" removed="0" inserted="1093" cleared="0" flow="2186.00" aspiredFlow="2500.00" speed="15.69" aspiredSpeed="15.00"/>
+    <interval begin="3600.00" end="5400.00" id="calibtest" nVehContrib="956" removed="0" inserted="956" cleared="0" flow="1912.00" aspiredFlow="2500.00" speed="10.50" aspiredSpeed="10.00"/>
+    <interval begin="5400.00" end="7200.00" id="calibtest" nVehContrib="652" removed="0" inserted="652" cleared="0" flow="1304.00" aspiredFlow="2500.00" speed="4.97" aspiredSpeed="5.00"/>
 </calibratorstats>

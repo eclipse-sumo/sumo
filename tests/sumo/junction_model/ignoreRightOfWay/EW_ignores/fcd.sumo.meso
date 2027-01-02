@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-24T14:47:00.532036+01:00 by Eclipse SUMO sumo v1_26_0+1377-d88e2a935fc
+<!-- generated on 2026-12-25T00:54:32.066285+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -315,7 +315,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="30.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.10" x="104.95" y="108.05" angle="0.00" type="foeType" speed="11.90" pos="0.00" edge="CN" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="0.00" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.13" x="101.65" y="0.00" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="0.00" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge="SC" slope="0.00"/>
@@ -327,7 +327,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="31.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.10" x="104.95" y="108.05" angle="0.00" type="foeType" speed="11.90" pos="0.00" edge="CN" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="0.00" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge=":C_10" slope="0.00"/>
         <vehicle id="foe.13" x="101.65" y="0.00" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge="SC" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="0.00" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge="SC" slope="0.00"/>
@@ -338,7 +338,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="32.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.10" x="104.95" y="108.05" angle="0.00" type="foeType" speed="11.90" pos="0.00" edge="CN" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="108.05" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.13" x="104.95" y="0.00" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge=":C_10" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="0.00" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge="SC" slope="0.00"/>
@@ -349,7 +349,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="33.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.10" x="104.95" y="108.05" angle="0.00" type="foeType" speed="11.90" pos="0.00" edge="CN" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="108.05" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.13" x="104.95" y="108.05" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="0.00" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge="SC" slope="0.00"/>
@@ -360,7 +360,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="34.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.10" x="104.95" y="108.05" angle="0.00" type="foeType" speed="11.90" pos="0.00" edge="CN" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="108.05" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.13" x="104.95" y="108.05" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="0.00" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge="SC" slope="0.00"/>
@@ -372,7 +372,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <timestep time="35.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
         <vehicle id="foe.10" x="104.95" y="108.05" angle="0.00" type="foeType" speed="11.90" pos="0.00" edge="CN" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="108.05" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.13" x="104.95" y="108.05" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="0.00" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge=":C_10" slope="0.00"/>
@@ -382,7 +382,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </timestep>
     <timestep time="36.00">
         <vehicle id="ego" x="200.00" y="101.65" angle="270.00" type="egoType" speed="0.00" pos="0.00" edge="EC" slope="0.00"/>
-        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.34" pos="0.00" edge="CN" slope="0.00"/>
+        <vehicle id="foe.11" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.30" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.12" x="104.95" y="108.05" angle="0.00" type="foeType" speed="14.54" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.13" x="104.95" y="108.05" angle="0.00" type="foeType" speed="15.60" pos="0.00" edge="CN" slope="0.00"/>
         <vehicle id="foe.14" x="104.95" y="108.05" angle="0.00" type="foeType" speed="13.77" pos="0.00" edge="CN" slope="0.00"/>

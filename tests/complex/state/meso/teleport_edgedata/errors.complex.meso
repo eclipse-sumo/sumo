@@ -1,5 +1,5 @@
-Warning: Teleporting vehicle 't2'; waited too long, from edge '1/1to2/1':2, time=71.13.
-Warning: Vehicle 't2' teleports beyond arrival edge '2/1to3/1', time=111.13.
-Warning: Teleporting vehicle 'c'; waited too long, from edge '1/1to2/1':2, time=101.03.
-Warning: Vehicle 'c' ends teleporting on edge '3/1to4/1':0, time=141.03.
-Warning: Vehicle 'c' ends teleporting on edge '3/1to4/1':0, time=141.03.
+Warning: Teleporting vehicle 't2'; waited too long, from edge '1/1to2/1':2, time=70.04.
+Warning: Vehicle 't2' teleports beyond arrival edge '2/1to3/1', time=110.04.
+Warning: Teleporting vehicle 'c'; waited too long, from edge '1/1to2/1':2, time=99.94.
+Warning: Vehicle 'c' ends teleporting on edge '3/1to4/1':0, time=139.94.
+Warning: Vehicle 'c' ends teleporting on edge '3/1to4/1':0, time=139.94.

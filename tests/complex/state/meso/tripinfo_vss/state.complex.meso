@@ -41,9 +41,9 @@
         <rem id="tripinfo_v0" time="12000" pos="79.45"/>
     </vehicle>
     <segment id="beg:0">
-        <vehicles time="15234" blockTime="-9223372036854775808" value=""/>
+        <vehicles time="14809" blockTime="-9223372036854775808" value=""/>
     </segment>
     <segment id="middle:0">
-        <vehicles time="-1" blockTime="8272" value="v0"/>
+        <vehicles time="-1" blockTime="8242" value="v0"/>
     </segment>
 </snapshot>

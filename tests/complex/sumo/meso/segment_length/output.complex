@@ -1,10 +1,10 @@
 Success.
 Success.
-Durations int.net.xml: count 19, min 314.03 (10), max 338.95 (140), mean 328.73, Q1 323.88, median 326.09, Q3 338.95
-Durations with junction control int.net.xml: count 19, min 314.74 (10), max 443.47 (140), mean 380.80, Q1 338.83, median 359.83, Q3 443.47
-Deviation int.net.xml meso vs. micro: 0.2549787918259069
-Deviation int.net.xml meso jc vs. micro: 0.13697045169355263
-Durations noint.net.xml: count 19, min 309.98 (100), max 311.75 (70), mean 310.85, Q1 310.48, median 311.11, Q3 311.23
-Durations with junction control noint.net.xml: count 19, min 311.62 (10), max 455.11 (150), mean 384.07, Q1 337.94, median 381.51, Q3 455.11
-Deviation noint.net.xml meso vs. micro: 0.2562151556480751
-Deviation noint.net.xml meso jc vs. micro: 0.08102087103481194
+Durations int.net.xml: count 19, min 313.82 (20), max 335.71 (110), mean 328.64, Q1 327.73, median 329.38, Q3 332.30
+Durations with junction control int.net.xml: count 19, min 313.64 (10), max 430.04 (140), mean 376.30, Q1 335.85, median 366.61, Q3 430.04
+Deviation int.net.xml meso vs. micro: 0.25518753369690195
+Deviation int.net.xml meso jc vs. micro: 0.14718210402263482
+Durations noint.net.xml: count 19, min 310.22 (40), max 318.23 (150), mean 312.96, Q1 310.69, median 311.33, Q3 318.23
+Durations with junction control noint.net.xml: count 19, min 310.75 (10), max 443.78 (150), mean 380.34, Q1 334.90, median 389.91, Q3 443.78
+Deviation noint.net.xml meso vs. micro: 0.25115512922713074
+Deviation noint.net.xml meso jc vs. micro: 0.08995084797630432

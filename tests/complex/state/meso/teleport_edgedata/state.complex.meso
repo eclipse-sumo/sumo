@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-19T08:38:59.364438+01:00 by Eclipse SUMO sumo v1_28_0+1717-571b908e759
+<!-- generated on 2026-12-25T01:09:58.287592+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -38,7 +38,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="meso" version="v1_28_0+1717-571b908e759" count="18" time="120.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="meso" version="v1.29.0-0000000000" count="18" time="120.000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <rngState default="0" routeHandler="6" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
@@ -107,37 +107,37 @@
     </rngState>
     <route id="!c" state="0" edges="0/1to1/1 1/1to2/1 2/1to3/1 3/1to4/1"/>
     <route id="!t1" state="0" edges="1/1to2/1 2/1to3/1"/>
-    <delay number="2" begin="3" end="1" depart="10.000000000" time="62.000000000" speedFactor="1.060000000" decel="4.500000000"/>
+    <delay number="2" begin="3" end="1" depart="10.000000000" time="61.000000000" speedFactor="1.060000000" decel="4.500000000"/>
     <vType id="car" sigma="0"/>
     <vType id="truck" length="190.000000000" sigma="0"/>
     <vehicle id="t1" type="truck" depart="0.000" departPos="last" route="!t1" distance="0.000000000 0" speedFactor="1.060000000" state="10 0 0 0 3 0 1037736 28302 9223372036854774807 1 0 0 7 1037736">
         <stop lane="1/1to2/1_0" endPos="390.000000000" duration="1000.000" parking="0" started="28.302"/>
         <rem id="meandata_ed|1/1to2/1" time="119000" pos="308.985035178"/>
     </vehicle>
-    <vehicle id="c" type="car" depart="0.000" route="!c" distance="800.000000000 0" speedFactor="1.010400000" state="2 0 2 0 -1 0 141030 71132 81029 0 0 0 17 81029"/>
+    <vehicle id="c" type="car" depart="0.000" route="!c" distance="800.000000000 0" speedFactor="1.010400000" state="2 0 2 0 -1 0 139940 70042 79939 0 0 0 17 79939"/>
     <segment id="0/1to1/1:0">
-        <vehicles time="11777" blockTime="-9223372036854775808" value=""/>
+        <vehicles time="11769" blockTime="-9223372036854775808" value=""/>
     </segment>
     <segment id="0/1to1/1:1">
-        <vehicles time="21674" blockTime="11776" value=""/>
+        <vehicles time="21666" blockTime="11768" value=""/>
     </segment>
     <segment id="0/1to1/1:2">
-        <vehicles time="31571" blockTime="21673" value=""/>
+        <vehicles time="31563" blockTime="21665" value=""/>
     </segment>
     <segment id="0/1to1/1:3">
-        <vehicles time="41468" blockTime="31570" value=""/>
+        <vehicles time="41460" blockTime="31562" value=""/>
     </segment>
     <segment id="1/1to2/1:0">
-        <vehicles time="52074" blockTime="41467" value=""/>
+        <vehicles time="52241" blockTime="41459" value=""/>
     </segment>
     <segment id="1/1to2/1:1">
-        <vehicles time="73012" blockTime="52073" value=""/>
+        <vehicles time="71914" blockTime="52240" value=""/>
     </segment>
     <segment id="1/1to2/1:2">
-        <vehicles time="101030" blockTime="73011" value=""/>
+        <vehicles time="99940" blockTime="71913" value=""/>
     </segment>
     <segment id="1/1to2/1:3">
-        <vehicles time="-1" blockTime="48681" value="t1"/>
+        <vehicles time="-1" blockTime="47591" value="t1"/>
     </segment>
     <tlLogic id="0/0" programID="0" phase="2" duration="18000" until="133000" cycleTime="52000" active="1"/>
     <tlLogic id="0/1" programID="0" phase="3" duration="3000" until="120000" cycleTime="43000" active="1"/>

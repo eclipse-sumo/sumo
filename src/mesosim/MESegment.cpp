@@ -380,7 +380,7 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
             for (std::vector<MEVehicle*>::const_reverse_iterator i = q.getVehicles().rbegin(); i != q.getVehicles().rend(); ++i) {
                 const SUMOTime exitTime = MAX2(earliestExitTime, (*i)->getEventTime());
                 (*i)->updateDetectorForWriting(&data, currentTime, exitTime);
-                earliestExitTime = exitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
+                earliestExitTime = exitTime + getMinTauWithVehLength((*i)->getQueIndex(), **i);
             }
         }
     } else {
@@ -388,7 +388,7 @@ MESegment::prepareDetectorForWriting(MSMoveReminder& data, int queueIndex) {
         for (std::vector<MEVehicle*>::const_reverse_iterator i = myQueues[queueIndex].getVehicles().rbegin(); i != myQueues[queueIndex].getVehicles().rend(); ++i) {
             const SUMOTime exitTime = MAX2(earliestExitTime, (*i)->getEventTime());
             (*i)->updateDetectorForWriting(&data, currentTime, exitTime);
-            earliestExitTime = exitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
+            earliestExitTime = exitTime + getMinTauWithVehLength(queueIndex, **i);
         }
     }
 }
@@ -522,7 +522,7 @@ MESegment::getMeanSpeed(bool useCached) const {
             count += q.size();
             for (std::vector<MEVehicle*>::const_reverse_iterator veh = q.getVehicles().rbegin(); veh != q.getVehicles().rend(); ++veh) {
                 v += (*veh)->getConservativeSpeed(earliestExitTime); // earliestExitTime is updated!
-                earliestExitTime += tauWithVehLength(tau, (*veh)->getVehicleType().getLengthWithGap(), (*veh)->getVehicleType().getCarFollowModel().getHeadwayTime());
+                earliestExitTime += tauWithVehLength(tau, **veh, (*veh)->getQueIndex());
             }
         }
         if (count == 0) {
@@ -566,7 +566,7 @@ MESegment::updateMesoPositions() const {
             double maxPos = segmentOffset + segLength - getMinDistanceToEnd(qIdx, lengthAhead, SIMSTEP);
             const double oldPos = MAX2(0., veh->getMesoPosition());
             if (i > 0) {
-                earliestExitTime += getMinTauWithVehLength(vehLength, veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+                earliestExitTime += getMinTauWithVehLength(qIdx, *veh);
                 maxPos = MIN2(maxPos, prevPos - vehLength / lanesCovered);
             }
             lengthAhead += vehLength;
@@ -729,7 +729,7 @@ MESegment::computeHeadway(Queue& /*q*/, const Queue& qNext, const MESegment* con
                           ? (nextFree ? myTau_ff : myTau_fj)
                           : (nextFree ? myTau_jf : getTauJJ((double)qNext.size(), next->myQueueCapacity, next->myJamThreshold)));
     assert(tau >= 0);
-    SUMOTime headway = tauWithVehLength(tau, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime());
+    SUMOTime headway = tauWithVehLength(tau, *veh, veh->getQueIndex());
     if (myTLSPenalty) {
         const MSLink* const tllink = getLink(veh, true);
         if (tllink != nullptr && tllink->isTLSControlled()) {
@@ -823,6 +823,22 @@ MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
 }
 
 
+SUMOTime
+MESegment::tauWithVehLength(SUMOTime tau, const MEVehicle& veh, int qIdx) const {
+    const MSVehicleType& type = veh.getVehicleType();
+    const double vehTau = type.getCarFollowModel().getHeadwayTime();
+    // on junctions the speed limit of the internal lane applies (getVehicleMaxSpeed uses the incoming edge)
+    const double speed = myEdge.getLanes()[qIdx]->getVehicleMaxSpeed(&veh);
+    if (speed < MESO_MIN_SPEED) {
+        // a closed lane has no free-flow speed and must not cause a gap that outlasts the closing
+        return tauWithVehLength(tau, type.getLengthWithGap(), vehTau);
+    }
+    const double laneScale = myQueueCapacity / myLength;
+    const double tauLength = (double)TIME2STEPS(1) / speed / laneScale;
+    return (SUMOTime)((double)tau * vehTau + type.getLengthWithGap() * tauLength);
+}
+
+
 void
 MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isDepart, const bool isTeleport, const bool newEdge) {
     const double speed = isDepart ? -1 : MAX2(veh->getSpeed(), MESO_MIN_SPEED); // on the previous segment
@@ -879,7 +895,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
                 }
                 cars.insert(cars.begin() + 1, veh);
             } else {
-                tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
+                tleave = MAX2(leaderOut + getMinTauWithVehLength(qIdx, *cars[0]), tleave);
                 cars.insert(cars.begin(), veh);
             }
         }
@@ -889,7 +905,7 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         if (!isDepart && !isTeleport) {
             // departs and teleports could take place anywhere on the edge so they should not block regular flow
             // the -1 facilitates interleaving of multiple streams
-            q.setEntryBlockTime(time + tauWithVehLength(myTau_ff, veh->getVehicleType().getLengthWithGap(), veh->getVehicleType().getCarFollowModel().getHeadwayTime()) - 1);
+            q.setEntryBlockTime(time + getMinTauWithVehLength(qIdx, *veh) - 1);
         }
         q.setOccupancy(MIN2(myQueueCapacity, q.getOccupancy() + veh->getVehicleType().getLengthWithGap()));
         veh->setEventTime(tleave);
@@ -938,6 +954,7 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
     SUMOTime oldEarliestExitTime = currentTime;
     const SUMOTime oldExit = MAX2(oldEarliestExitTime, v->getEventTime());
     v->updateDetectors(currentTime, oldExit, false);
+    // the lane already has the new speed. The old event times include the gaps at the old speed so the nominal gap suffices here
     oldEarliestExitTime = oldExit + tauWithVehLength(myTau_ff, v->getVehicleType().getLengthWithGap(), v->getVehicleType().getCarFollowModel().getHeadwayTime());
     SUMOTime newEvent = MAX2(newArrival(v, newSpeed, currentTime), blockTime);
     if (v->getEventTime() != newEvent) {
@@ -948,8 +965,8 @@ MESegment::setSpeedForQueue(double newSpeed, SUMOTime currentTime, SUMOTime bloc
     for (std::vector<MEVehicle*>::const_reverse_iterator i = vehs.rbegin() + 1; i != vehs.rend(); ++i) {
         const SUMOTime oldExitTime = MAX2(oldEarliestExitTime, (*i)->getEventTime());
         (*i)->updateDetectors(currentTime, oldExitTime, false);
-        const SUMOTime minTau = tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
-        oldEarliestExitTime = oldExitTime + minTau;
+        const SUMOTime minTau = getMinTauWithVehLength((*i)->getQueIndex(), **i);
+        oldEarliestExitTime = oldExitTime + tauWithVehLength(myTau_ff, (*i)->getVehicleType().getLengthWithGap(), (*i)->getVehicleType().getCarFollowModel().getHeadwayTime());
         newEvent = MAX2(newArrival(*i, newSpeed, currentTime), newEvent + minTau);
         (*i)->setEventTime(newEvent);
     }
