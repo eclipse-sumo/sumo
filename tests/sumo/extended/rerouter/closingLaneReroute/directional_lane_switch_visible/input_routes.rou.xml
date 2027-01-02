@@ -4,7 +4,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vType id="t0" speedDev="0.5"/>
+    <vType id="t0" speedFactor="normc(1,0.5,0.2,2)"/>
     <!-- Vehicles, persons and containers (sorted by depart) -->
     <flow id="f_0" type="t0" begin="0.00" departSpeed="max" from="E0" to="E2" end="200.00" vehsPerHour="800.00"/>
     <flow id="f_1" type="t0" begin="0.00" departSpeed="max" from="-E2" to="-E0" end="200.00" vehsPerHour="800.00"/>

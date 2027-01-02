@@ -1,6 +1,6 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <vType id="t0" decel="6" speedFactor="2"/>
-    <vType id="t1" speedDev="0.1" carFollowModel="ACC" collisionAvoidanceOverride="20" speedFactor="2"/>
+    <vType id="t1" carFollowModel="ACC" collisionAvoidanceOverride="20" speedFactor="normc(2,0.1,0.2,2)"/>
     <route id="r0" edges="0"/>
     <vehicle id="first" type="t0" depart="0" route="r0" departSpeed="max">
         <stop lane="0_0" endPos="-100" duration="60"/>

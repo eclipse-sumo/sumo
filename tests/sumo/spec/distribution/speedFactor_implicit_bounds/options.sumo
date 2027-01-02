@@ -1,0 +1,2 @@
+--net-file net.net.xml --route-files input_routes.rou.xml --no-step-log --no-duration-log
+--default.speeddev 0.1 --begin 0 --end 2 --save-state.times 1 --save-state.files state.xml
