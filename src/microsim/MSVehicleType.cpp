@@ -58,6 +58,7 @@
 // static members
 // ===========================================================================
 int MSVehicleType::myNextIndex = 0;
+bool MSVehicleType::myWarnedIDMEulerUpdateOnce = false;
 
 
 // ===========================================================================
@@ -478,6 +479,14 @@ MSVehicleType::check() {
         }
         WRITE_WARNINGF("Action step length '%' is used for vehicle type '%' but step-method.ballistic was not set." + warning2
                        , STEPS2TIME(myParameter.actionStepLength), getID())
+    }
+    if (!myWarnedIDMEulerUpdateOnce
+            && (getVehicleClass() & (SVC_PEDESTRIAN | SVC_WHEELCHAIR | SVC_CONTAINER)) == 0
+            && (getCarFollowModel().getModelID() == SUMO_TAG_CF_IDM || getCarFollowModel().getModelID() == SUMO_TAG_CF_IDMM)
+            && MSGlobals::gSemiImplicitEulerUpdate
+            && !MSGlobals::gUseMesoSim) {
+        myWarnedIDMEulerUpdateOnce = true;
+        WRITE_WARNINGF(TL("The vType '%' uses an IDM car-following model without ballistic update, consider setting option --step-method.ballistic (This warning is only issued once)."), getID());
     }
     if (!myWarnedStepLengthTauOnce && TS > getCarFollowModel().getHeadwayTime()
             && !MSGlobals::gUseMesoSim) {
