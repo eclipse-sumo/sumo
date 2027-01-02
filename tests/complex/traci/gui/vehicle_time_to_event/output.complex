@@ -1,0 +1,6 @@
+micro 55 False ['positive']
+micro 95 True ['positive']
+micro 125 True ['positive']
+meso 55 False ['positive']
+meso 95 True ['negative']
+meso 125 True ['below-20']

@@ -667,6 +667,7 @@ value/range
 | by angle                       | \-      | Color by heading angle of the vehicle                                                                                                                                       |
 | by time since departure | s | Elapsed simulation time since the vehicle departed |
 | by distance travelled | m | Distance travelled since departure, as reported by the vehicle odometer |
+| by time-to-event | s | [Mesoscopic](Simulation/Meso.md) simulation only: time until the vehicle is planned to leave its current segment. The value becomes negative while the vehicle is blocked or queued beyond that time. It stays close to 0 while the vehicle waits at a stop without a planned end (`triggered`). Always 0 for microscopic vehicles |
 
 ### Toggles
 
