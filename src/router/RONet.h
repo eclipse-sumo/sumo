@@ -483,11 +483,18 @@ public:
         return !myProhibitions.empty() || !myLaneProhibitions.empty();
     }
 
+    bool hasLaneProhibitions() const {
+        return !myLaneProhibitions.empty();
+    }
+
     const Prohibitions& getProhibitions() const {
         return myProhibitions;
     }
 
     void updateLaneProhibitions(SUMOTime begin);
+
+    /// @brief build the intermodal network with the original permissions of closed lanes unless it exists
+    void createIntermodalNet(ROIntermodalRouter& router) const;
 
     void addProhibition(const ROEdge* edge, const RouterProhibition& prohibition);
     void addLaneProhibition(const ROLane* lane, const RouterProhibition& prohibition);
@@ -533,6 +540,9 @@ private:
     void checkFlows(SUMOTime time, MsgHandler* errorHandler);
 
     void createBulkRouteRequests(const RORouterProvider& provider, const SUMOTime time, const bool removeLoops);
+
+    /// @brief set permissions of a lane and invalidate the cached successors that depend on it
+    static void setLanePermissions(const ROLane* lane, SVCPermissions permissions);
 
 private:
     /// @brief Unique instance of RONet

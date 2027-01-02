@@ -13,5 +13,8 @@ trip_closedAlready_CH
 # use routing algorithm CHWrapper
 trip_closeEnroute_CHWrapper
 
+# CHWrapper whose hierarchy is not rebuilt after the closure starts
+trip_closeEnroute_CHWrapper_noAdaptation
+
 # use routing algorithm astar with mode 8
 trip_closeEnroute_ignoreMode_astar

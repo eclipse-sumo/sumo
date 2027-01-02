@@ -1,2 +1,11 @@
 # close the straight-connection lane, forcing a left turn and detour
 one_straight
+
+# start with a closed lane and route in several threads. A person walks on the lane after it opened
+routing_threads
+
+# persons depart before the first vehicle applies the closure and use the closed lane
+routing_threads_person
+
+# the first person departs while the lane is closed and uses a bus that is loaded after the closure started
+person
