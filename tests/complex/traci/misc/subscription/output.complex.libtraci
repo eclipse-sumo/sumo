@@ -363,6 +363,7 @@ Subscribing to simulation.ID_COUNT.
 Could not add subscription. Get Simulation Variable: unsupported variable 0x01 specified
 Subscribing to simulation.TRACI_ID_LIST.
 Could not add subscription. Get Simulation Variable: unsupported variable 0x00 specified
+Subscribing to simulation.VAR_LAST_STEP_WARNINGS.
 Subscribing to simulation.VAR_LOADED_VEHICLES_IDS.
 Subscribing to simulation.VAR_LOADED_VEHICLES_NUMBER.
 Subscribing to simulation.VAR_MIN_EXPECTED_VEHICLES.
@@ -955,6 +956,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
       37: (),
       38: 0,
       39: (),
+      43: (),
       50: '-1',
       62: ('3o_0', ''),
       102: 2.0,

@@ -1358,6 +1358,9 @@ TRACI_CONST int CMD_SAVE_SIMSTATE = 0x95;
 // triggers saving simulation state (set: simulation)
 TRACI_CONST int CMD_LOAD_SIMSTATE = 0x96;
 
+// warnings emitted since the most recent simulation step began (get: simulation)
+TRACI_CONST int VAR_LAST_STEP_WARNINGS = 0x2b;
+
 // retrieve detail data for each collision
 TRACI_CONST int VAR_COLLISIONS = 0x23;
 

@@ -18,5 +18,7 @@ convertRoad
 # Tests the simulation API
 findRoute
 
+# Retrieve warnings during loading, client commands and simulation steps
+warnings
 # routing modes which the intermodal router does not support are rejected
 findIntermodalRoute_routingMode

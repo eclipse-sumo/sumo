@@ -427,6 +427,14 @@ class SimulationDomain(Domain):
         """
         return self._getUniversal(tc.VAR_COLLIDING_VEHICLES_NUMBER)
 
+    def getLastStepWarnings(self):
+        """Return warnings since the most recent simulation step began, in emission order.
+
+        Repeated reads preserve the warnings. Before the first step, the
+        result contains warnings emitted while loading the controlled network.
+        """
+        return self._getUniversal(tc.VAR_LAST_STEP_WARNINGS)
+
     def getCollidingVehiclesIDList(self):
         """getCollidingVehiclesIDList() -> tuple(string)
         Return Ids of vehicles involved in a collision (typically 2 per

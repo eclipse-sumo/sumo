@@ -1427,6 +1427,11 @@ TraCIAPI::SimulationScope::getEndingTeleportNumber() const {
 }
 
 std::vector<std::string>
+TraCIAPI::SimulationScope::getLastStepWarnings() const {
+    return getStringVector(libsumo::VAR_LAST_STEP_WARNINGS, "");
+}
+
+std::vector<std::string>
 TraCIAPI::SimulationScope::getEndingTeleportIDList() const {
     return getStringVector(libsumo::VAR_TELEPORT_ENDING_VEHICLES_IDS, "");
 }
