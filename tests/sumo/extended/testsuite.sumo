@@ -46,3 +46,6 @@ bidiEdge
 
 # test for using option --max-num-vehicles
 max_num_vehicles
+
+# counting vehicles in depots
+depot

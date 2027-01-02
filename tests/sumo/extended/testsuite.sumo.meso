@@ -21,3 +21,6 @@ stops
 
 # saving and loading simulation state
 state
+
+# counting vehicles in depots
+depot

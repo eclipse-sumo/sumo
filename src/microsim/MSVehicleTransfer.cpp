@@ -31,6 +31,7 @@
 #include "MSParkingArea.h"
 #include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/devices/MSDevice_Taxi.h>
+#include <microsim/trigger/MSDepot.h>
 #include "MSVehicleControl.h"
 #include "MSInsertionControl.h"
 #include "MSVehicleTransfer.h"
@@ -63,7 +64,7 @@ MSVehicleTransfer::add(const SUMOTime t, MSVehicle* veh) {
     } else {
         veh->getLaneChangeModel().endLaneChangeManeuver(MSMoveReminder::NOTIFICATION_TELEPORT);
         MSNet::getInstance()->informVehicleStateListener(veh, MSNet::VehicleState::STARTING_TELEPORT);
-        if (veh->succEdge(1) == nullptr) {
+        if (veh->succEdge(1) == nullptr || MSDepot::isOnArrivalEdge(*veh)) {
             WRITE_WARNINGF(TL("Vehicle '%' teleports beyond arrival edge '%', time=%."), veh->getID(), veh->getEdge()->getID(), time2string(t));
             veh->onRemovalFromNet(MSMoveReminder::NOTIFICATION_TELEPORT_ARRIVED);
             MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(veh);
@@ -185,13 +186,17 @@ MSVehicleTransfer::checkInsertions(SUMOTime time) {
                     // initialize proceed time (delayed to avoid lane-order dependency in executeMove)
                     desc.myProceedTime = time + TIME2STEPS(e->getCurrentTravelTime(TeleportMinSpeed));
                 } else if (desc.myProceedTime < time) {
-                    if (desc.myVeh->succEdge(1) == nullptr) {
-                        if (desc.myVeh->getDevice(typeid(MSDevice_Taxi)) != nullptr) {
-                            // never teleport a taxi beyond the end of it's route
+                    if (desc.myVeh->succEdge(1) == nullptr || MSDepot::isOnArrivalEdge(*desc.myVeh)) {
+                        if (desc.myVeh->getDevice(typeid(MSDevice_Taxi)) != nullptr
+                                || (MSDepot::hasDepots() && !MSDepot::canArrive(e, *desc.myVeh))) {
+                            // never teleport a taxi or depot-blocked vehicle beyond the end of its route
                             desc.myProceedTime = time + TIME2STEPS(e->getCurrentTravelTime(TeleportMinSpeed));
                         } else {
                             WRITE_WARNINGF(TL("Vehicle '%' teleports beyond arrival edge '%', time=%."), desc.myVeh->getID(), e->getID(), time2string(time));
                             desc.myVeh->leaveLane(MSMoveReminder::NOTIFICATION_TELEPORT_CONTINUATION_ARRIVED);
+                            if (MSDepot::hasDepots()) {
+                                MSDepot::notifyArrive(e, *desc.myVeh, time);
+                            }
                             MSNet::getInstance()->getVehicleControl().scheduleVehicleRemoval(desc.myVeh);
                             i = vehInfos.erase(i);
                         }

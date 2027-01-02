@@ -25,6 +25,7 @@
                 <xsd:element name="tlLogic" type="tlStateType" minOccurs="0"/>
                 <xsd:element name="wautSwitch" type="wautSwitchStateType" minOccurs="0"/>
                 <xsd:element name="inductionLoop" type="inductionLoopStateType" minOccurs="0"/>
+                <xsd:element name="depot" type="depotStateType" minOccurs="0"/>
                 <xsd:element name="driveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="subDriveWay" type="driveWayStateType" minOccurs="0"/>
                 <xsd:element name="routingEngine" type="routingEngineType" minOccurs="0"/>
@@ -285,6 +286,11 @@
         <xsd:attribute name="last" type="xsd:string" use="optional"/>
         <xsd:attribute name="headway" type="xsd:integer" use="optional"/>
         <xsd:attribute name="state" type="xsd:string" use="optional"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="depotStateType">
+        <xsd:attribute name="id" type="idType" use="required"/>
+        <xsd:attribute name="count" type="xsd:integer" use="required"/>
     </xsd:complexType>
 
     <xsd:complexType name="driveWayStateType">
