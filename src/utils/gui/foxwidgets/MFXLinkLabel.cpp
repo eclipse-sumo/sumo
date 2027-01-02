@@ -42,7 +42,9 @@ MFXLinkLabel::fxexecute(FXString link) {
 #else
     FXString ext = FXPath::extension(link);
     FXString list;
-    if (comparecase(link.section(':', 0), "http") == 0 ||
+    if (FXStat::isDirectory(link)) {
+        list = "xdg-open\topen";
+    } else if (comparecase(link.section(':', 0), "http") == 0 ||
             comparecase(link.section(':', 0), "https") == 0 ||
             comparecase(link.section(':', 0), "ftp") == 0 ||
             comparecase(ext, "htm") == 0 || comparecase(ext, "html") == 0 ||
@@ -60,9 +62,10 @@ MFXLinkLabel::fxexecute(FXString link) {
         software = list.section("\t", index);
         while (!software.empty()) {
             software = FXPath::search(path, software);
-            if (software.length())
-                return system(FXString().format("%s \"%s\" >/dev/null 2>&1 & ",
-                                                software.text(), link.text()).text()) > 0 ? 0 : 1;
+            if (software.length()) {
+                const FXString command = FXPath::enquote(software) + " " + FXPath::enquote(link) + " >/dev/null 2>&1 &";
+                return system(command.text()) > 0 ? 0 : 1;
+            }
             index++;
             software = list.section("\t", index);
         }

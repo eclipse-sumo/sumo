@@ -2188,8 +2188,9 @@ GNEApplicationWindowHelper::HelpMenuCommands::HelpMenuCommands(GNEApplicationWin
 void
 GNEApplicationWindowHelper::HelpMenuCommands::buildHelpMenuCommands(FXMenuPane* helpMenu) {
     // build windows menu commands
-    GUIDesigns::buildFXMenuCommandShortcut(helpMenu, TL("Online Documentation"), "F1", TL("Open Online documentation."),
+    GUIDesigns::buildFXMenuCommandShortcut(helpMenu, TL("Online Documentation (dev)"), "F1", TL("Open the development version of the SUMO manual."),
                                            nullptr, myApplicationWindow, MID_HOTKEY_F1_ONLINEDOCUMENTATION);
+    myApplicationWindow->buildOfflineDocumentationMenu(helpMenu);
     new FXMenuSeparator(helpMenu);
     GUIDesigns::buildFXMenuCommandShortcut(helpMenu, TL("Changelog"), "", TL("Open Changelog."),
                                            nullptr, myApplicationWindow, MID_CHANGELOG);
