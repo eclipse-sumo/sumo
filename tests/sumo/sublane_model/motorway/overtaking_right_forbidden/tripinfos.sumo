@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-13T15:58:36.321648+01:00 by Eclipse SUMO sumo v1_26_0+1609-f998d592298
+<!-- generated on 2026-12-26T01:07:13.545267+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -46,6 +46,6 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
-    <tripinfo id="slow" depart="0.00" departLane="beg_1" departPos="200.00" departPosLat="0.00" departSpeed="25.20" departDelay="0.00" arrival="112.50" arrivalLane="beg_1" arrivalPos="2996.00" arrivalPosLat="0.00" arrivalSpeed="24.93" duration="112.50" routeLength="2796.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.42" rerouteNo="1" devices="tripinfo_slow routing_slow" vType="slow" speedFactor="0.70" vaporized=""/>
-    <tripinfo id="ego" depart="0.00" departLane="beg_0" departPos="5.10" departPosLat="0.00" departSpeed="36.00" departDelay="0.00" arrival="114.00" arrivalLane="beg_1" arrivalPos="2996.00" arrivalPosLat="0.00" arrivalSpeed="27.26" duration="114.00" routeLength="2990.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="30.69" rerouteNo="1" devices="tripinfo_ego routing_ego" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="ego" depart="0.00" departLane="beg_0" departPos="5.10" departPosLat="0.00" departSpeed="36.00" departDelay="0.00" arrival="86.00" arrivalLane="beg_1" arrivalPos="2996.00" arrivalPosLat="0.00" arrivalSpeed="35.37" duration="86.00" routeLength="2990.90" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="2.87" rerouteNo="1" devices="tripinfo_ego routing_ego" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
+    <tripinfo id="slow" depart="0.00" departLane="beg_1" departPos="200.00" departPosLat="0.00" departSpeed="25.20" departDelay="0.00" arrival="112.50" arrivalLane="beg_1" arrivalPos="2996.00" arrivalPosLat="0.00" arrivalSpeed="25.15" duration="112.50" routeLength="2796.00" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="1.41" rerouteNo="1" devices="tripinfo_slow routing_slow" vType="slow" speedFactor="0.70" vaporized=""/>
 </tripinfos>

@@ -292,7 +292,8 @@ protected:
                              double roundaboutBonus,
                              double latLaneDist,
                              bool checkOpposite,
-                             double& latDist
+                             double& latDist,
+                             double& maxSpeedRightOfLeader
                             );
 
 

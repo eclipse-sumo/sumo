@@ -1287,6 +1287,9 @@ MSLCM_SL2015::_wantsChangeSublane(
     currentDist += roundaboutBonus;
     neighDist += roundaboutBonus;
 
+    // the speed to assume for the sublanes on which this vehicle would overtake a left leader on the right
+    double maxSpeedRightOfLeader = std::numeric_limits<double>::max();
+
     ret = checkStrategicChange(ret,
                                neighLane,
                                laneOffset,
@@ -1301,7 +1304,8 @@ MSLCM_SL2015::_wantsChangeSublane(
                                roundaboutBonus,
                                latLaneDist,
                                checkOpposite,
-                               latDist);
+                               latDist,
+                               maxSpeedRightOfLeader);
 
 
     if ((ret & LCA_STAY) != 0 && latDist == 0) {
@@ -1524,7 +1528,7 @@ MSLCM_SL2015::_wantsChangeSublane(
 #endif
         rightmostOnEdge--;
     }
-    defaultNextSpeed = MIN2(defaultNextSpeed, myExpectedSublaneSpeeds[rightmostOnEdge]);
+    defaultNextSpeed = MIN3(defaultNextSpeed, myExpectedSublaneSpeeds[rightmostOnEdge], maxSpeedRightOfLeader);
 #ifdef DEBUG_WANTSCHANGE
     if (gDebugFlag2) {
         std::cout << "   adapted to current sublane=" << rightmostOnEdge << " defaultNextSpeed=" << defaultNextSpeed << "\n";
@@ -1585,6 +1589,9 @@ MSLCM_SL2015::_wantsChangeSublane(
                 }
 #endif
                 ++j;
+            }
+            if (sublaneSides[i] < neighLane.getRightSideOnEdge()) {
+                vMin = MIN2(vMin, maxSpeedRightOfLeader);
             }
             // check whether the vehicle is between lanes
             if (laneOffset != 0 && overlap(sublaneSides[i], sublaneSides[i] + vehWidth, laneBoundary, laneBoundary)) {
@@ -1859,11 +1866,18 @@ MSLCM_SL2015::_wantsChangeSublane(
             if (!cancelRequest(ret + getLCA(ret, latDist), laneOffset)) {
                 int blockedFully = 0;
                 maneuverDist = latDist;
+                std::vector<CLeaderDist> collectLeadBlockers;
                 blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
                                         leaders, followers, blockers,
                                         neighLeaders, neighFollowers, neighBlockers,
-                                        nullptr, nullptr, false, 0, &blockedFully);
+                                        &collectLeadBlockers, nullptr, false, 0, &blockedFully);
                 //commitManoeuvre(blocked, blockedFully, leaders, neighLeaders, neighLane);
+                const bool onlyLeadersBlock = (blocked & LCA_BLOCKED_BY_LEADER) != 0
+                                              && (blocked & (LCA_BLOCKED_BY_LEFT_FOLLOWER | LCA_BLOCKED_BY_RIGHT_FOLLOWER)) == 0;
+                if (maxSpeedRightOfLeader != std::numeric_limits<double>::max() && onlyLeadersBlock) {
+                    // fall behind the leader which must not be passed on the right, otherwise the gap stays too small for changing
+                    informLeaders(blocked, myLca, collectLeadBlockers, std::numeric_limits<double>::max());
+                }
                 return ret;
             } else {
                 latDist = 0;
@@ -2903,7 +2917,8 @@ MSLCM_SL2015::checkStrategicChange(int ret,
                                    double roundaboutBonus,
                                    double latLaneDist,
                                    bool checkOpposite,
-                                   double& latDist
+                                   double& latDist,
+                                   double& maxSpeedRightOfLeader
                                   ) {
     const bool right = (laneOffset == -1);
     const bool left = (laneOffset == 1);
@@ -3015,6 +3030,10 @@ MSLCM_SL2015::checkStrategicChange(int ret,
             double vSafe = 0.;
             if (canOvertakeRight(nv, cld.second, myVehicle.getLane()->getVehicleMaxSpeed(&myVehicle) - neighLane.getVehicleMaxSpeed(nv), HELP_OVERTAKE, vSafe, deltaV)) {
                 addLCSpeedAdvice(vSafe, LCA_MLEFT);
+                if (!nv->congested() && !isOpposite() && &myVehicle.getLane()->getEdge() == &neighLane.getEdge()) {
+                    // staying to the right of the leader cannot be faster than following it
+                    maxSpeedRightOfLeader = MAX2(vSafe, nv->getSpeed());
+                }
                 if (vSafe < myVehicle.getSpeed()) {
                     mySpeedGainProbabilityRight += myVehicle.getActionStepLengthSecs() * myChangeProbThresholdLeft / 3;
                 }
