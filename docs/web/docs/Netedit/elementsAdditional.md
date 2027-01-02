@@ -185,6 +185,8 @@ open rerouter dialog. One click over '+' button open a dialog for adding a new i
 ![](../images/GNERerouterDialog2.png)
 In interval dialog can be specified the four types of actions, as well as the begin and end of interval.
 
+The parkingArea of a [parkingAreaReroute](../Simulation/Rerouter.md#rerouting_to_an_alternative_parking_area) is selected from a list of all parkingAreas in the network.
+
 ![](../images/GNERerouterDialog3.png)
 If values of actions are invalid, a warning icon appears in every row. This can be applicable in begin and end of interval.
 
