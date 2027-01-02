@@ -1,0 +1,14 @@
+<tlLogics>
+    <tlLogic id="j" type="static" programID="0" offset="0">
+        <phase duration="15" state="rGr"/>
+        <phase duration="1" state="ryr"/>
+        <phase duration="23" state="rrG"/>
+        <phase duration="1" state="rry"/>
+        <phase duration="14" state="Grr"/>
+        <phase duration="1" state="yrr"/>
+        <phase duration="100" state="rrr"/>
+    </tlLogic>
+    <connection from="bIn" to="bOut" fromLane="0" toLane="0" tl="j" linkIndex="0"/>
+    <connection from="south" to="north" fromLane="0" toLane="0" tl="j" linkIndex="1"/>
+    <connection from="west" to="east" fromLane="0" toLane="0" tl="j" linkIndex="2"/>
+</tlLogics>

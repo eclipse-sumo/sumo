@@ -1,0 +1,2 @@
+[run_dependent_text]
+tripinfos:<tripinfo id="([^"]+)".*/>{REPLACE <tripinfo id="\1"/>}

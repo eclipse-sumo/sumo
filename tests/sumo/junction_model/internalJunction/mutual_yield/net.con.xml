@@ -1,0 +1,5 @@
+<connections>
+<connection from="west" to="east" fromLane="0" toLane="0" keepClear="false" />
+<connection from="south" to="north" fromLane="0" toLane="0" keepClear="false" contPos="30" />
+<connection from="bIn" to="bOut" fromLane="0" toLane="0" keepClear="false" contPos="18.25" />
+</connections>
