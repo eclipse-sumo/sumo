@@ -36,6 +36,8 @@ albeit subject to some blocking constraints.
 
 ## [sumo](../sumo.md)-option **--no-internal-links**
 
+Microscopic simulation estimates the time that vehicles occupy a junction while jumping across it. A yielding vehicle checks recently passed conflicting movements to other roads up to the midpoint of their estimated crossing time. The same check applies to networks built without internal links.
+
 When set to **true**, lanes within intersections are ignored. This
 option is not needed when the network does not contain them in the first
 place. Note, that route lengths will be wrong when ignoring internal

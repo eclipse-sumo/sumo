@@ -197,6 +197,7 @@
     </lane>
     <lane id="4/1to3/1_0">
         <vehicles value="0.24 0.23 0.22 0.21 0.20 0.19 0.18 0.17 0.16 0.15 0.14 0.13 0.12 0.11 0.10 0.9 0.8 0.7 0.6 0.5 0.4 0.3"/>
+        <link to="3/1to2/1_0" state="50211 3.9999999999999085 &quot;0.2&quot; &quot;DEFAULT_VEHTYPE&quot; "/>
     </lane>
     <tlLogic id="0/0" programID="0" phase="2" duration="16000" until="65000" cycleTime="50000" active="1"/>
     <tlLogic id="0/1" programID="0" phase="4" duration="7000" until="74000" cycleTime="50000" active="1"/>

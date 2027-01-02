@@ -143,6 +143,7 @@
     </vehicle>
     <lane id="0/1to1/1_0">
         <vehicles value="v.1"/>
+        <link to="1/1to2/1_0" state="65173 1.7881109775641026 &quot;v.0&quot; &quot;DEFAULT_VEHTYPE&quot; "/>
     </lane>
     <lane id="1/1to2/1_0">
         <vehicles value="v.0"/>
