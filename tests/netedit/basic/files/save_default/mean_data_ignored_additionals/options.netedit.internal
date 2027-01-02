@@ -1,0 +1,1 @@
+-Q -c netedit_A.netecfg --sumocfg-file sumo_A.sumocfg --ignore.additionalelements --test-file "test.py" --gui-testing --window-size 1280,720 --window-pos 50,50
