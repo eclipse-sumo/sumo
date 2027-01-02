@@ -24,7 +24,6 @@ from __future__ import print_function
 import os
 import sys
 from collections import defaultdict
-from lxml import etree as ET
 
 if 'SUMO_HOME' in os.environ:
     tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
@@ -80,6 +79,8 @@ def write(fname, values, root):
 
 def main():
     options = get_options()
+
+    from lxml import etree as ET
 
     oldValues = defaultdict(dict)  # elem->attr->value
     differences = defaultdict(dict)  # elem->attr->difference
