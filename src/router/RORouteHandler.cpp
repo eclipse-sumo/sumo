@@ -721,10 +721,9 @@ RORouteHandler::closePerson() {
             person->getPlan().push_back(item);
         }
         myActivePlan->clear();
-        if (myNet.addPerson(person)) {
-            checkLastDepart();
-            registerLastDepart();
-        }
+        myNet.addPerson(person, myErrorOutput);
+        checkLastDepart();
+        registerLastDepart();
     } else {
         myNet.routeSkipped();
     }
@@ -810,10 +809,9 @@ RORouteHandler::addFlowPerson(const std::string& typeID, SUMOTime depart, const 
     for (ROPerson::PlanItem* item : *myActivePlan) {
         person->getPlan().push_back(item->clone());
     }
-    if (myNet.addPerson(person)) {
-        if (i == 0) {
-            registerLastDepart();
-        }
+    myNet.addPerson(person, myErrorOutput);
+    if (i == 0) {
+        registerLastDepart();
     }
 }
 
@@ -822,7 +820,7 @@ void
 RORouteHandler::closeContainer() {
     myActiveContainerPlan->closeTag();
     if (myActiveContainerPlanSize > 0) {
-        myNet.addContainer(myVehicleParameter->depart, myActiveContainerPlan->getString());
+        myNet.addContainer(*myVehicleParameter, myActiveContainerPlan->getString(), SUMO_TAG_CONTAINER, myErrorOutput);
         checkLastDepart();
         registerLastDepart();
     } else {
@@ -839,7 +837,7 @@ RORouteHandler::closeContainer() {
 void RORouteHandler::closeContainerFlow() {
     myActiveContainerPlan->closeTag();
     if (myActiveContainerPlanSize > 0) {
-        myNet.addContainer(myVehicleParameter->depart, myActiveContainerPlan->getString());
+        myNet.addContainer(*myVehicleParameter, myActiveContainerPlan->getString(), SUMO_TAG_CONTAINERFLOW, myErrorOutput);
         checkLastDepart();
         registerLastDepart();
     } else {
