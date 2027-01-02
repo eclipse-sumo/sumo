@@ -217,6 +217,8 @@ GUIMEVehicle::getColorValue(const GUIVisualizationSettings& /* s */, int activeS
             return 0; // timeLossSeconds
         case 29:
             return 0; // getSpeedLat
+        case 36:
+            return getNaviDegree();
         case 37: // time since departure
             return hasDeparted() ? STEPS2TIME(SIMSTEP - getDeparture()) : 0;
         case 38: // distance travelled
