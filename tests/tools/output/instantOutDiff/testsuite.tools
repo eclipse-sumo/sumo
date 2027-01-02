@@ -3,3 +3,6 @@ basic
 # filter detectors by id
 filter
 missing
+
+# Compare detector results with an importable sumolib and SUMO_HOME unset
+without_sumo_home
