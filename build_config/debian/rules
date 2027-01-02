@@ -47,6 +47,9 @@ override_dh_auto_install:
 	find . -name "*.pyc" -delete
 	find . -type d -name "__pycache__" -delete
 
+override_dh_install-indep:
+	dh_install -Xtools/libsumo -Xtools/libtraci
+
 # By default, dh_compress compresses files that Debian policy mandates
 # should be compressed. Examples and tutorials are more user-friendly
 # if they remain uncompressed.
