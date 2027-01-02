@@ -61,6 +61,12 @@ public:
 
     std::string getID() const;
 
+    /// @brief Returns the exported ID if one was generated for this stop.
+    const std::string& getOutputID(const Map& stopIDs) const;
+
+    /// @brief Keeps the selected export ID parameter when importing or copying stops.
+    void copyOutputIDParameter(const Parameterised& source);
+
     SumoXMLTag getElement() const {
         return myTag;
     }
@@ -83,7 +89,7 @@ public:
         return myAreaID;
     }
 
-    void write(OutputDevice& device);
+    void write(OutputDevice& device, const Map& stopIDs = {});
 
     void reshiftPosition(const double offsetX, const double offsetY);
 

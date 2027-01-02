@@ -21,3 +21,6 @@ plain_roundtrip
 
 # explicit scalar grade on edges
 edge_grade
+
+# Exercise alternative public transport stop IDs
+pt_stop_output_ids

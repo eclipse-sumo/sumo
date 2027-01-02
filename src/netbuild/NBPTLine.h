@@ -61,7 +61,7 @@ public:
     }
 
     const std::vector<std::shared_ptr<NBPTStop> >& getStops();
-    void write(OutputDevice& device);
+    void write(OutputDevice& device, const std::map<std::string, std::string>& stopIDs = {});
     void addWayNode(long long int way, long long int node);
 
     void setNumOfStops(int numStops, int missingBefore, int missingAfter);

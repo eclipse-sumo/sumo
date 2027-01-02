@@ -150,6 +150,7 @@ NBPTStopCont::generateBidiStops(NBEdgeCont& ec) {
                 toAdd.push_back(bidiStop);
                 stop->setBidiStop(bidiStop);
                 bidiStop->setBidiStop(stop);
+                bidiStop->copyOutputIDParameter(*stop);
             } else {
                 // should not happen
                 assert(false);
@@ -208,6 +209,7 @@ NBPTStopCont::getReverseStop(std::shared_ptr<NBPTStop> pStop, const NBEdgeCont& 
             for (const std::string& line : pStop->getLines()) {
                 result->addLine(line);
             }
+            result->copyOutputIDParameter(*pStop);
             return result;
         } else {
             return myPTStops[reverseID];
