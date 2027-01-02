@@ -285,8 +285,10 @@ void
 GUIPerson::drawGL(const GUIVisualizationSettings& s) const {
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
-    Position p1 = getGUIPosition(&s);
-    double angle = getGUIAngle();
+    // the tracked person is drawn where the view was centered
+    const bool tracked = s.trackedID == getGlID();
+    Position p1 = tracked ? s.trackedPosition : getGUIPosition(&s);
+    double angle = tracked ? s.trackedAngle : getGUIAngle();
     glTranslated(p1.x(), p1.y(), getType());
     // set person color
     setColor(s);

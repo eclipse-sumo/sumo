@@ -309,6 +309,12 @@ GUISUMOAbstractView::doPaintGL(int /*mode*/, const Boundary& /*boundary*/) {
 
 
 void
+GUISUMOAbstractView::centerTracked(GUIVisualizationSettings& /*s*/) {
+    centerTo(getTrackedID(), false);
+}
+
+
+void
 GUISUMOAbstractView::doInit() {
 }
 
@@ -343,8 +349,10 @@ GUISUMOAbstractView::paintGL() {
 
     const long start = SysUtils::getCurrentMillis();
 
+    // TraCI may switch to another scheme while the frame is drawn
+    GUIVisualizationSettings* const settings = myVisualizationSettings;
     if (getTrackedID() != GUIGlObject::INVALID_ID) {
-        centerTo(getTrackedID(), false);
+        centerTracked(*settings);
     }
     // draw
     glClearColor(
@@ -365,6 +373,8 @@ GUISUMOAbstractView::paintGL() {
 
     Boundary bound = applyGLTransform();
     doPaintGL(GL_RENDER, bound);
+    // the fixed pose of the tracked object is only valid for this frame
+    settings->trackedID = GUIGlObject::INVALID_ID;
     GLHelper::checkCounterMatrix();
     GLHelper::checkCounterName();
     displayLegends();

@@ -486,6 +486,9 @@ protected:
     /// @brief paint GL
     virtual int doPaintGL(int /*mode*/, const Boundary& /*boundary*/);
 
+    /// @brief center the view on the tracked object before drawing a frame with the given settings
+    virtual void centerTracked(GUIVisualizationSettings& s);
+
     /// @brief doInit
     virtual void doInit();
 

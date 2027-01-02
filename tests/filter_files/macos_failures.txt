@@ -1,5 +1,6 @@
 -tp appdata=activitygen
 appdata=complex
+sumo-gui/tracked_vehicle
 state/rngState
 fmi/vehicle_moveToXY
 fmi/vehicle_getParameterWithKey

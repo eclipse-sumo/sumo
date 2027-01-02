@@ -35,11 +35,14 @@
 #include <gui/GUIApplicationWindow.h>
 #include <gui/GUIGlobals.h>
 #include <guisim/GUIEdge.h>
+#include <guisim/GUIContainer.h>
 #include <guisim/GUILane.h>
 #include <guisim/GUINet.h>
+#include <guisim/GUIPerson.h>
 #include <guisim/GUITriggeredRerouter.h>
 #include <guisim/GUIVehicle.h>
 #include <guisim/GUIVehicleControl.h>
+#include <mesosim/MESegment.h>
 #include <mesogui/GUIMEVehicle.h>
 #include <mesogui/GUIMEVehicleControl.h>
 #include <microsim/MSEdge.h>
@@ -393,6 +396,59 @@ GUIViewTraffic::doPaintGL(int mode, const Boundary& bound) {
     sm.getColorer(myVisualizationSettings->laneEdgeMode)->drawLegend();
     */
     return hits2;
+}
+
+
+void
+GUIViewTraffic::centerTracked(GUIVisualizationSettings& s) {
+    // The simulation may move the object while the frame is drawn. Its pose is
+    // therefore read once and used for centering as well as for drawing.
+    const GUIGlID id = myTrackedID;
+    const bool s2 = s.secondaryShape;
+    Position pos = Position::INVALID;
+    double angle = 0;
+    GUIGlObject* const o = GUIGlObjectStorage::gIDStorage.getObjectBlocking(id);
+    if (GUIMEVehicle* const meso = dynamic_cast<GUIMEVehicle*>(o)) {
+        GUIMEVehicleControl* const vehicleControl = GUINet::getGUIInstance()->getGUIMEVehicleControl();
+        vehicleControl->secureVehicles();
+        const MSEdge* const edge = meso->getEdge();
+        edge->lock();
+        MESegment* const segment = meso->getSegment();
+        // parking vehicles and vehicles which left the network are not drawn on a segment
+        if (!MESegment::isInvalid(segment) && meso->getQueIndex() >= 0) {
+            segment->updateMesoPositions();
+            meso->getDrawingPose(s2, pos, angle);
+        }
+        edge->unlock();
+        vehicleControl->releaseVehicles();
+    } else if (const GUIVehicle* const veh = dynamic_cast<const GUIVehicle*>(o)) {
+        pos = veh->getVisualPosition(s2);
+        if (pos != Position::INVALID) {
+            angle = veh->getVisualAngle(s2);
+        }
+    } else if (const GUIPerson* const person = dynamic_cast<const GUIPerson*>(o)) {
+        // riding persons are placed by the drawing of their vehicle
+        if (!person->hasArrived() && (person->getCurrentStageType() != MSStageType::DRIVING || person->isWaiting4Vehicle())) {
+            pos = person->getGUIPosition(&s);
+            angle = person->getGUIAngle();
+        }
+    } else if (const GUIContainer* const container = dynamic_cast<const GUIContainer*>(o)) {
+        if (!container->hasArrived() && (container->getCurrentStageType() != MSStageType::DRIVING || container->isWaiting4Vehicle())) {
+            pos = container->getPosition();
+            angle = container->getAngle();
+        }
+    }
+    if (o != nullptr) {
+        GUIGlObjectStorage::gIDStorage.unblockObject(id);
+    }
+    if (pos == Position::INVALID) {
+        GUISUMOAbstractView::centerTracked(s);
+        return;
+    }
+    s.trackedID = id;
+    s.trackedPosition = pos;
+    s.trackedAngle = angle;
+    centerToPos(pos, false);
 }
 
 

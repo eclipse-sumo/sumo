@@ -1,0 +1,5 @@
+<routes>
+    <vType id="red" maxSpeed="4" speedDev="0" sigma="0" color="255,0,0"/>
+    <route id="r" edges="2o"/>
+    <vehicle id="v" type="red" route="r" depart="0" departPos="100" departSpeed="max"/>
+</routes>

@@ -471,10 +471,13 @@ GUIBaseVehicle::getOptionalName() const {
 
 
 void
-GUIBaseVehicle::drawOnPos(const GUIVisualizationSettings& s, const Position& pos, const double angle) const {
+GUIBaseVehicle::drawOnPos(const GUIVisualizationSettings& s, const Position& pos, const double currentAngle) const {
     GLHelper::pushName(getGlID());
     GLHelper::pushMatrix();
-    Position p1 = pos;
+    // the tracked vehicle is drawn where the view was centered
+    const bool tracked = s.trackedID == getGlID();
+    Position p1 = tracked ? s.trackedPosition : pos;
+    const double angle = tracked ? s.trackedAngle : currentAngle;
     const double degAngle = RAD2DEG(angle + M_PI / 2.);
     const double length = getVType().getLength();
     if (s.trueZ) {
