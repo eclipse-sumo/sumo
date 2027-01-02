@@ -1,0 +1,11 @@
+<routes>
+    <route id="shared" edges="0 missing1 1 2 missing2 3 4 5 6 7 8"/>
+    <vehicle id="named" depart="0" route="shared" departEdge="3" arrivalEdge="8"/>
+    <vehicle id="embedded" depart="1" departEdge="4" arrivalEdge="8">
+        <route edges="0 1 missing 3 4 5 6 7 8"/>
+    </vehicle>
+    <vehicle id="unreachableInterval" depart="2" departEdge="1" arrivalEdge="2">
+        <route edges="0 missing1 missing2 1 2 3 4 5 6 7 8"/>
+    </vehicle>
+    <flow id="copies" route="shared" begin="3" end="5" number="2" departEdge="2" arrivalEdge="9"/>
+</routes>

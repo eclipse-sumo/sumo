@@ -23,6 +23,7 @@
 #pragma once
 #include <config.h>
 
+#include <memory>
 #include <string>
 #include <utils/common/Named.h>
 #include <utils/common/RGBColor.h>
@@ -198,6 +199,17 @@ public:
     /// @brief return edges that shall be written in the route definition
     ConstROEdgeVector getNormalEdges() const;
 
+    /// @brief Original positions of edges discarded while parsing this route
+    const std::shared_ptr<const std::vector<int>>& getDiscardedEdgeIndices() const {
+        return myDiscardedEdgeIndices;
+    }
+
+    /// @brief Record the positions of discarded edges
+    void setDiscardedEdgeIndices(std::shared_ptr<const std::vector<int>> indices);
+
+    /// @brief Map vehicle indices to the retained edges. Return false if the selected interval is empty.
+    bool remapDiscardedEdgeIndices(SUMOVehicleParameter& parameters) const;
+
 private:
     /// @brief The costs of the route
     double myCosts;
@@ -210,6 +222,9 @@ private:
 
     /// @brief The color of the route
     const RGBColor* myColor;
+
+    /// @brief Sorted positions of discarded edges, shared by copies of a loaded route
+    std::shared_ptr<const std::vector<int>> myDiscardedEdgeIndices;
 
     /// @brief List of the stops on the parsed route
     StopParVector myStops;

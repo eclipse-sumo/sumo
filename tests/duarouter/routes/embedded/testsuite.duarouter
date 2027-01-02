@@ -70,3 +70,6 @@ repeat_cycletime
 
 # Tests for false user input
 errors
+
+# remap indices after discarding an edge in each repetition
+discarded_repeat

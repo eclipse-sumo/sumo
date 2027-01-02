@@ -349,6 +349,7 @@ RORouteHandler::closeVehicleTypeDistribution() {
 void
 RORouteHandler::openRoute(const SUMOSAXAttributes& attrs) {
     myActiveRoute.clear();
+    myDiscardedEdgeIndices.clear();
     myInsertStopEdgesAt = -1;
     // check whether the id is really necessary
     std::string rid;
@@ -375,7 +376,8 @@ RORouteHandler::openRoute(const SUMOSAXAttributes& attrs) {
     }
     bool ok = true;
     if (attrs.hasAttribute(SUMO_ATTR_EDGES)) {
-        parseEdges(attrs.get<std::string>(SUMO_ATTR_EDGES, myActiveRouteID.c_str(), ok), myActiveRoute, rid, ok);
+        parseEdges(attrs.get<std::string>(SUMO_ATTR_EDGES, myActiveRouteID.c_str(), ok),
+                   myActiveRoute, rid, ok, &myDiscardedEdgeIndices);
     }
     myActiveRouteRefID = attrs.getOpt<std::string>(SUMO_ATTR_REFID, myActiveRouteID.c_str(), ok, "");
     if (myActiveRouteRefID != "" && myNet.getRouteDef(myActiveRouteRefID) == nullptr) {
@@ -431,6 +433,8 @@ RORouteHandler::openTrip(const SUMOSAXAttributes& /*attrs*/) {
 
 void
 RORouteHandler::closeRoute(const bool mayBeDisconnected) {
+    std::vector<int> discardedEdgeIndices = std::move(myDiscardedEdgeIndices);
+    myDiscardedEdgeIndices.clear();
     const bool mustReroute = myActiveRoute.size() == 0 && myActiveRouteStops.size() != 0;
     if (mustReroute) {
         // implicit route from stops
@@ -461,6 +465,7 @@ RORouteHandler::closeRoute(const bool mayBeDisconnected) {
         myActiveRouteStops.clear();
         return;
     }
+    const int parsedEdgeCount = (int)(myActiveRoute.size() + discardedEdgeIndices.size());
     if (!mayBeDisconnected && OptionsCont::getOptions().exists("no-internal-links") && !OptionsCont::getOptions().getBool("no-internal-links")) {
         // fix internal edges which did not get parsed
         const ROEdge* last = nullptr;
@@ -479,11 +484,15 @@ RORouteHandler::closeRoute(const bool mayBeDisconnected) {
         myActiveRoute = fullRoute;
     }
     if (myActiveRouteRepeat > 0) {
+        const std::vector<int> discardedInCycle = discardedEdgeIndices;
         // duplicate route
         ConstROEdgeVector tmpEdges = myActiveRoute;
         auto tmpStops = myActiveRouteStops;
         for (int i = 0; i < myActiveRouteRepeat; i++) {
             myActiveRoute.insert(myActiveRoute.begin(), tmpEdges.begin(), tmpEdges.end());
+            for (int index : discardedInCycle) {
+                discardedEdgeIndices.push_back(index + (i + 1) * parsedEdgeCount);
+            }
             for (SUMOVehicleParameter::Stop stop : tmpStops) {
                 if (stop.until > 0) {
                     if (myActiveRoutePeriod <= 0) {
@@ -502,6 +511,9 @@ RORouteHandler::closeRoute(const bool mayBeDisconnected) {
     std::shared_ptr<RORoute> route = std::make_shared<RORoute>(myActiveRouteID, myCurrentCosts, myActiveRouteProbability, myActiveRoute,
                                      myActiveRouteColor, myActiveRouteStops);
     myActiveRoute.clear();
+    if (!discardedEdgeIndices.empty()) {
+        route->setDiscardedEdgeIndices(std::make_shared<const std::vector<int>>(std::move(discardedEdgeIndices)));
+    }
     if (myCurrentAlternatives == nullptr) {
         if (myNet.getRouteDef(myActiveRouteID) != nullptr) {
             if (myVehicleParameter != nullptr) {
@@ -1135,12 +1147,16 @@ RORouteHandler::addTranship(const SUMOSAXAttributes& /*attrs*/) {
 
 void
 RORouteHandler::parseEdges(const std::string& desc, ConstROEdgeVector& into,
-                           const std::string& rid, bool& ok) {
-    for (StringTokenizer st(desc); st.hasNext();) {
+                           const std::string& rid, bool& ok, std::vector<int>* discardedIndices) {
+    int index = 0;
+    for (StringTokenizer st(desc); st.hasNext(); index++) {
         const std::string id = st.next();
         const ROEdge* edge = myNet.getEdge(id);
         if (edge == nullptr) {
             myErrorOutput->inform("The edge '" + id + "' within the route " + rid + " is not known.");
+            if (discardedIndices != nullptr) {
+                discardedIndices->push_back(index);
+            }
             ok = false;
         } else {
             into.push_back(edge);

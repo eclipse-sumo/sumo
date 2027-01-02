@@ -1,0 +1,7 @@
+Warning: The edge 'missing1' within the route 'shared' is not known.
+Warning: The edge 'missing2' within the route 'shared' is not known.
+Warning: The edge 'missing' within the route for vehicle 'embedded' is not known.
+Warning: The edge 'missing1' within the route for vehicle 'unreachableInterval' is not known.
+Warning: The edge 'missing2' within the route for vehicle 'unreachableInterval' is not known.
+Warning: Repaired route of vehicle 'embedded'.
+Warning: No valid route remains between departEdge and arrivalEdge for vehicle 'unreachableInterval'.
