@@ -23,7 +23,6 @@ from __future__ import print_function
 from __future__ import absolute_import
 import os
 import sys
-from lxml import etree as ET
 
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
@@ -53,6 +52,8 @@ def traverseNodes(parent):
 
 
 def main(options):
+    from lxml import etree as ET
+
     # parse tree
     tree = ET.parse(options.file)
     # iterate over all XML elements

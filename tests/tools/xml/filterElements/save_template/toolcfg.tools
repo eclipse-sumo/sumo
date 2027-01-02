@@ -1,0 +1,11 @@
+<configuration>
+    <file value="None" type="data_file" help="define the XML input file" category="input" required="true"/>
+    <output value="None" type="data_file" help="define the XML output file" category="output"/>
+    <tag value="None" type="string" help="tag to edit" category="processing"/>
+    <attribute value="None" type="string" help="attribute to edit" category="processing"/>
+    <remove-values value="None" type="string" help="comma-separated list of values to filter by (deletes all occurences of tag if not specified)" category="processing"/>
+    <keep-values value="None" type="string" help="comma-separated list of values to keep (deletes all non-matching elements" category="processing"/>
+    <remove-interval value="None" type="string" help="comma-separated begin and end values of interval to filter by (deletes all occurences of tag if not specified)" category="processing"/>
+    <keep-interval value="None" type="string" help="comma-separated begin an end values of interval to keep (deletes all non-matching elements" category="processing"/>
+    <remove-parent value="False" type="bool" help="removes the parent element if a child tag matches" category="processing"/>
+</configuration>
