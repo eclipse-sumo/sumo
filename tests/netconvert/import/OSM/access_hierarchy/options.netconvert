@@ -1,0 +1,4 @@
+--osm-files osm.xml
+--osm.lane-access
+--osm.bike-access
+--no-internal-links
