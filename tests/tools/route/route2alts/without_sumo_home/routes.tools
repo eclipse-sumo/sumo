@@ -1,0 +1,20 @@
+<routes>
+    <vehicle id="0" depart="0">
+        <routeDistribution last="0">
+            <route cost="1" probability="0.3333333333333333" edges="a b d"/>
+            <route cost="1" probability="0.6666666666666666" edges="a c d"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="1" depart="1">
+        <routeDistribution last="0">
+            <route cost="1" probability="0.6666666666666666" edges="a c d"/>
+            <route cost="1" probability="0.3333333333333333" edges="a b d"/>
+        </routeDistribution>
+    </vehicle>
+    <vehicle id="2" depart="2">
+        <routeDistribution last="0">
+            <route cost="1" probability="0.6666666666666666" edges="a c d"/>
+            <route cost="1" probability="0.3333333333333333" edges="a b d"/>
+        </routeDistribution>
+    </vehicle>
+</routes>

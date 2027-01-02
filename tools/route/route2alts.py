@@ -29,11 +29,9 @@ import os
 from xml.sax import make_parser, handler
 
 if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(os.path.join(tools))
-    from sumolib.options import ArgumentParser
-else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+
+from sumolib.options import ArgumentParser  # noqa
 
 
 def get_options(args=None):
