@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+  <infrastructure id="infra">
+    <tracks>
+      <track id="t1" mainDir="up">
+        <trackTopology>
+          <trackBegin id="b1" pos="0" absPos="0"/>
+          <trackEnd id="e1" pos="200" absPos="200">
+            <connection id="c12_a" ref="c12_b"/>
+          </trackEnd>
+        </trackTopology>
+        <trackElements>
+          <gradientChanges>
+            <gradientChange id="g1" pos="0" slope="20"/>
+            <gradientChange id="g2" pos="100" slope="-10"/>
+          </gradientChanges>
+        </trackElements>
+      </track>
+      <track id="t2" mainDir="up">
+        <trackTopology>
+          <trackBegin id="b2" pos="0" absPos="200">
+            <connection id="c12_b" ref="c12_a"/>
+          </trackBegin>
+          <trackEnd id="e2" pos="100" absPos="300"/>
+        </trackTopology>
+      </track>
+    </tracks>
+  </infrastructure>
+</railml>

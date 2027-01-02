@@ -1,0 +1,11 @@
+discard_file:additional
+discard_file:pois
+discard_file:net
+
+[collate_file]
+edges:out.edg.xml
+nodes:out.nod.xml
+
+[run_dependent_text]
+edges:<!-- generated on{[->]}-->
+nodes:<!-- generated on{[->]}-->
