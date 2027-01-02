@@ -99,7 +99,7 @@ public:
     bool conflictLaneOccupied(bool store = true, const SUMOVehicle* ego = nullptr) const;
 
     /// @brief whether any of myFoes is occupied (vehicles that are the target of a join must be ignored)
-    bool foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector& occupied) const;
+    bool foeDriveWayOccupied(bool store, const SUMOVehicle* ego, MSEdgeVector& occupied, bool insertion = false) const;
 
     /// @brief whether insertion on this driveway would cause deadlock in an approached siding
     bool sidingDeadlock(const SUMOVehicle* veh) const;
@@ -161,7 +161,7 @@ public:
     /// @brief whether the give route matches this driveway
     bool match(MSRouteIterator firstIt, MSRouteIterator endIt) const;
 
-    void addDWDeadlock(const std::vector<const MSDriveWay*>& deadlockFoes);
+    void addDWDeadlock(const std::vector<const MSDriveWay*>& deadlockFoes, bool insertionOnly);
 
     bool isDepartDriveway() const {
         return myOrigin == nullptr;
@@ -387,7 +387,11 @@ private:
     std::vector<VehicleEvent> myVehicleEvents;
     std::vector<MSDriveWay*> myFoes;
     std::map<const MSDriveWay*, std::vector<Siding>, ComparatorNumericalIdLess> mySidings;
-    std::vector<std::set <const MSDriveWay*, ComparatorNumericalIdLess> > myDeadlocks;
+    struct DeadlockCheck {
+        std::set<const MSDriveWay*, ComparatorNumericalIdLess> foes;
+        bool insertionOnly;
+    };
+    std::vector<DeadlockCheck> myDeadlocks;
 
     /* @brief shortened versions of this driveway to be used as foes instead of the long original
      * (ends as soon as the train has left a particular conflict section)

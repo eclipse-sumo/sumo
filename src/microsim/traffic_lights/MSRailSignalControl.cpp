@@ -341,11 +341,13 @@ MSRailSignalControl::findDeadlockFoes(const MSDriveWay* dw, const Deadlock& dl, 
         std::cout << "        add deadlock check dlFoes=" << toString(deadlockFoes) << "\n";;
 #endif
         for (const MSDriveWay* dldw : deadlockFoes) {
+            bool insertionOnly = false;
             if (!dldw->isDepartDriveway()) {
                 const MSRailSignal* rs = dynamic_cast<const MSRailSignal*>(dldw->getOrigin()->getTLLogic());
                 if (std::find(dl.signals.begin(), dl.signals.end(), rs) != dl.signals.end()) {
-                    // moving into dldw frees up another part of the deadlock
-                    continue;
+                    // A train passing this signal frees another block in the cycle.
+                    // A train inserted here does not free a block.
+                    insertionOnly = true;
                 }
             }
             std::vector<const MSDriveWay*> df(deadlockFoes);
@@ -353,7 +355,7 @@ MSRailSignalControl::findDeadlockFoes(const MSDriveWay* dw, const Deadlock& dl, 
 #ifdef DEBUG_BUILD_DEADLOCK_CHECK
             std::cout << "           dldw=" << dldw->getID() << " df=" << toString(df) << "\n";
 #endif
-            const_cast<MSDriveWay*>(dldw)->addDWDeadlock(df);
+            const_cast<MSDriveWay*>(dldw)->addDWDeadlock(df, insertionOnly);
         }
     }
 }
@@ -361,7 +363,7 @@ MSRailSignalControl::findDeadlockFoes(const MSDriveWay* dw, const Deadlock& dl, 
 
 void
 MSRailSignalControl::findDeadlockFoesFromRoutes(const MSDriveWay* dw, const Deadlock& dl, int signalIndex, std::vector<const MSDriveWay*> deadlockFoes) {
-    // the loaded edges must match the end of the driveway route
+    // A saved route can start inside a driveway or continue beyond its stored route.
     const ConstMSEdgeVector& de = dl.edges[signalIndex];
     const size_t n = de.size();
 #ifdef DEBUG_BUILD_DEADLOCK_CHECK
@@ -370,8 +372,9 @@ MSRailSignalControl::findDeadlockFoesFromRoutes(const MSDriveWay* dw, const Dead
         << "\n        dwe=" << toString(ConstMSEdgeVector(dw->getRoute().end() - MIN2(n, dw->getRoute().size()), dw->getRoute().end()))
         << "\n";
 #endif
-    if (dw->getRoute().size() >= n && std::equal(de.begin(), de.end(),
-                dw->getRoute().end() - n, dw->getRoute().end())) {
+    const auto& route = dw->getRoute();
+    const bool matchesSuffix = route.size() >= n && std::equal(de.begin(), de.end(), route.end() - n);
+    if (matchesSuffix || dw->match(de.begin(), de.end())) {
         deadlockFoes.push_back(dw);
         if (deadlockFoes.size() < dl.signals.size()) {
             signalIndex = (signalIndex + 1) % dl.signals.size();
