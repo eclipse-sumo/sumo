@@ -314,18 +314,51 @@ MSMeanData::MeanDataValueTracker::addTo(MSMeanData::MeanDataValues& val) const {
 }
 
 
+bool
+MSMeanData::MeanDataValueTracker::notifyMove(SUMOTrafficObject& veh, double oldPos, double newPos, double newSpeed) {
+    if (MeanDataValues::notifyMove(veh, oldPos, newPos, newSpeed)) {
+        return true;
+    }
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
+#endif
+    myTrackedData.erase(&veh);
+    return false;
+}
+
+
 void
 MSMeanData::MeanDataValueTracker::notifyMoveInternal(const SUMOTrafficObject& veh, const double frontOnLane, const double timeOnLane, const double meanSpeedFrontOnLane, const double meanSpeedVehicleOnLane, const double travelledDistanceFrontOnLane, const double travelledDistanceVehicleOnLane, const double meanLengthOnLane) {
-    myTrackedData[&veh]->myValues->notifyMoveInternal(veh, frontOnLane, timeOnLane, meanSpeedFrontOnLane, meanSpeedVehicleOnLane, travelledDistanceFrontOnLane, travelledDistanceVehicleOnLane, meanLengthOnLane);
+    const auto tracked = myTrackedData.find(&veh);
+    if (tracked != myTrackedData.end()) {
+        tracked->second->myValues->notifyMoveInternal(veh, frontOnLane, timeOnLane, meanSpeedFrontOnLane, meanSpeedVehicleOnLane, travelledDistanceFrontOnLane, travelledDistanceVehicleOnLane, meanLengthOnLane);
+    }
 }
 
 
 bool
-MSMeanData::MeanDataValueTracker::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
-    if (myParent == nullptr || reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
-        myTrackedData[&veh]->myNumVehicleLeft++;
+MSMeanData::MeanDataValueTracker::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
+#endif
+    const auto tracked = myTrackedData.find(&veh);
+    if (tracked == myTrackedData.end()) {
+        return false;
     }
-    return myTrackedData[&veh]->myValues->notifyLeave(veh, lastPos, reason);
+    const bool segmentChange = reason == MSMoveReminder::NOTIFICATION_SEGMENT;
+    const bool laneChangeOnEdge = myLane == nullptr && reason == MSMoveReminder::NOTIFICATION_LANE_CHANGE
+                                  && enteredLane != nullptr && veh.getLane() != nullptr
+                                  && &enteredLane->getEdge() == &veh.getLane()->getEdge();
+    const bool stayOnEdge = segmentChange || laneChangeOnEdge;
+    if (!stayOnEdge && (myLane == nullptr || veh.getLane() == myLane)) {
+        tracked->second->myNumVehicleLeft++;
+    }
+    const bool keep = tracked->second->myValues->notifyLeave(veh, lastPos, reason);
+    // A replacement reminder can continue the same edge's tracking entry.
+    if (!stayOnEdge && !keep) {
+        myTrackedData.erase(tracked);
+    }
+    return keep;
 }
 
 
@@ -336,20 +369,35 @@ MSMeanData::MeanDataValueTracker::notifyEnter(SUMOTrafficObject& veh, MSMoveRemi
 #else
     UNUSED_PARAMETER(enteredLane);
 #endif
+#ifdef HAVE_FOX
+    ScopedLocker<> lock(myNotificationMutex, MSGlobals::gNumSimThreads > 1);
+#endif
+    const auto tracked = myTrackedData.find(&veh);
     if (reason == MSMoveReminder::NOTIFICATION_SEGMENT) {
-        return true;
+        return tracked != myTrackedData.end();
     }
-    if (myParent->vehicleApplies(veh) && myTrackedData.find(&veh) == myTrackedData.end()) {
-        myTrackedData[&veh] = myCurrentData.back();
-        myTrackedData[&veh]->myNumVehicleEntered++;
-        if (!myTrackedData[&veh]->myValues->notifyEnter(veh, reason)) {
-            myTrackedData[&veh]->myNumVehicleLeft++;
-            myTrackedData.erase(&veh);
-            return false;
+    if (tracked != myTrackedData.end()) {
+        if (myLane == nullptr && reason == MSMoveReminder::NOTIFICATION_LANE_CHANGE) {
+            if (tracked->second->myValues->notifyEnter(veh, reason)) {
+                return true;
+            }
+            tracked->second->myNumVehicleLeft++;
         }
-        return true;
+        // An existing edge reminder is notified again when the vehicle enters another lane.
+        myTrackedData.erase(tracked);
+        return false;
     }
-    return false;
+    if (!myParent->vehicleApplies(veh)) {
+        return false;
+    }
+    const auto& entry = myCurrentData.back();
+    entry->myNumVehicleEntered++;
+    if (!entry->myValues->notifyEnter(veh, reason)) {
+        entry->myNumVehicleLeft++;
+        return false;
+    }
+    myTrackedData.emplace(&veh, entry);
+    return true;
 }
 
 
