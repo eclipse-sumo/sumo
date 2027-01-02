@@ -123,11 +123,14 @@ GNEGenericDataFrame::DataSetSelector::refreshDataSetSelector(const GNEDataSet* c
     } else if (myGenericDataFrameParent->getIntervalSelector()) {
         myGenericDataFrameParent->getIntervalSelector()->disableContents();
     }
+    // create a new dataSet by default if there is none
+    myNewDataSetCheckButton->setCheck(myDataSetsComboBox->getNumItems() == 0);
+    showNewDataSetElements();
     // recalc frame
     recalc();
     // refresh interval selector
     if (myGenericDataFrameParent->myIntervalSelector) {
-        myGenericDataFrameParent->myIntervalSelector->refreshIntervalSelector();
+        myGenericDataFrameParent->myIntervalSelector->selectDefaultMode();
     }
 }
 
@@ -163,8 +166,6 @@ GNEGenericDataFrame::DataSetSelector::onCmdCreateDataSet(FXObject*, FXSelector, 
         dataHandler.buildDataSet(dataSetID);
         // refresh tag selector
         refreshDataSetSelector(myGenericDataFrameParent->getViewNet()->getNet()->getAttributeCarriers()->retrieveDataSet(dataSetID));
-        // change check button
-        myNewDataSetCheckButton->setCheck(FALSE, TRUE);
     }
     return 1;
 }
@@ -180,13 +181,24 @@ GNEGenericDataFrame::DataSetSelector::onCmdSetNewDataSetID(FXObject*, FXSelector
 long
 GNEGenericDataFrame::DataSetSelector::onCmdSelectDataSet(FXObject*, FXSelector, void*) {
     // update interval modul
-    myGenericDataFrameParent->myIntervalSelector->refreshIntervalSelector();
+    myGenericDataFrameParent->myIntervalSelector->selectDefaultMode();
     return 1;
 }
 
 
 long
 GNEGenericDataFrame::DataSetSelector::onCmdSelectCheckButton(FXObject*, FXSelector, void*) {
+    showNewDataSetElements();
+    // update interval modul
+    myGenericDataFrameParent->myIntervalSelector->refreshIntervalSelector();
+    // set focus in text field ID
+    myNewDataSetIDTextField->setFocus();
+    return 1;
+}
+
+
+void
+GNEGenericDataFrame::DataSetSelector::showNewDataSetElements() {
     if (myNewDataSetCheckButton->getCheck() == TRUE) {
         // enable textfield and label
         myHorizontalFrameNewID->show();
@@ -200,11 +212,6 @@ GNEGenericDataFrame::DataSetSelector::onCmdSelectCheckButton(FXObject*, FXSelect
         // enable comboBox
         myDataSetsComboBox->show();
     }
-    // update interval modul
-    myGenericDataFrameParent->myIntervalSelector->refreshIntervalSelector();
-    // set focus in text field ID
-    myNewDataSetIDTextField->setFocus();
-    return 1;
 }
 
 // ---------------------------------------------------------------------------
@@ -269,6 +276,16 @@ GNEGenericDataFrame::IntervalSelector::disableContents() const {
     myEndTextField->disable();
     myCreateIntervalButton->disable();
     myIntervalsTreelist->disable();
+}
+
+
+void
+GNEGenericDataFrame::IntervalSelector::selectDefaultMode() {
+    // create a new interval by default if the current dataSet has none
+    const GNEDataSet* dataSet = myGenericDataFrameParent->myDataSetSelector->getDataSet();
+    myNewIntervalCheckButton->setCheck((dataSet != nullptr) && dataSet->getDataIntervalChildren().empty());
+    // show or hide the elements and refresh the interval tree
+    onCmdSelectCheckButton(nullptr, 0, nullptr);
 }
 
 

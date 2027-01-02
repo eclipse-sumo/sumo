@@ -12,6 +12,8 @@ Data mode overview
 
 Edge datas are defined within a general set (DataSet), and within a certain time interval
 
+The data frame preselects "Create new dataSet" if no data set exists. It preselects "Create new interval" if the current data set has no interval.
+
 ![](../images/DataMode2.png)Defining a new data set
 
 ![](../images/DataMode3.png)Defining a data interval
