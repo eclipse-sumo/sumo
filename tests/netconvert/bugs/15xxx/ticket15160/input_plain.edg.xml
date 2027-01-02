@@ -1,0 +1,9 @@
+<edges>
+    <edge id="even_in" from="even0" to="even1" numLanes="2" speed="20" />
+    <edge id="even_out" from="even1" to="even2" numLanes="4" speed="20" />
+    <edge id="odd_in" from="odd0" to="odd1" numLanes="2" speed="20" />
+    <edge id="odd_out" from="odd1" to="odd2" numLanes="5" speed="20" />
+    <edge id="drop_in" from="drop0" to="drop1" numLanes="2" speed="20" />
+    <edge id="drop_out" from="drop1" to="drop2" numLanes="4" speed="20" />
+    <edge id="drop_next" from="drop2" to="drop3" numLanes="1" speed="20" />
+</edges>
