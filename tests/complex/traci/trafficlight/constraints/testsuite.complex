@@ -22,5 +22,8 @@ updateConstraints
 # adding a constraint
 addConstraint
 
+# Track rail signal passage when TraCI moves across lanes
+moveTo_passed_signals
+
 # tests for automatic deadlock-avoidance after swapConstraints
 swap
