@@ -753,6 +753,8 @@ Report Options:
                                         network inputs ("never", "local", "auto"
                                         or "always")
   -W, --no-warnings                    Disables output of warnings
+  --filter-warnings STR[]              Suppress warnings containing any of the
+                                        given case-sensitive substrings
   --aggregate-warnings INT             Aggregate warnings of the same type
                                         whenever more than INT occur
   --create-folders                     Create missing output directories

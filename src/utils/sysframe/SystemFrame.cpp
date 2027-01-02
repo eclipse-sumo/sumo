@@ -99,6 +99,9 @@ SystemFrame::addReportOptions(OptionsCont& oc) {
     oc.addSynonyme("no-warnings", "suppress-warnings", true);
     oc.addDescription("no-warnings", "Report", TL("Disables output of warnings"));
 
+    oc.doRegister("filter-warnings", new Option_StringVector());
+    oc.addDescription("filter-warnings", "Report", TL("Suppress warnings containing any of the given case-sensitive substrings"));
+
     oc.doRegister("aggregate-warnings", new Option_Integer(-1));
     oc.addDescription("aggregate-warnings", "Report", TL("Aggregate warnings of the same type whenever more than INT occur"));
 
@@ -223,6 +226,7 @@ SystemFrame::initOutputOptions() {
     OutputDevice::getDevice("stdout");
     OutputDevice::getDevice("stderr");
     OptionsCont& oc = OptionsCont::getOptions();
+    MsgHandler::getWarningInstance()->setWarningFilters(oc.getStringVector("filter-warnings"));
     MsgHandler::getWarningInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
     MsgHandler::getErrorInstance()->setAggregationThreshold(oc.getInt("aggregate-warnings"));
     if (oc.getBool("no-warnings")) {

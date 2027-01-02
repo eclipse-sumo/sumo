@@ -1,0 +1,4 @@
+Warning: Ignoring self-looped edge 'keep_first' at junction 'start'
+Warning: Ignoring self-looped edge 'keep_second' at junction 'start'
+Warning: Ignoring self-looped edge 'keep_DROP_ALPHA' at junction 'start'
+Error: Edge's 'drop_alpha_error' from-node 'unknown' is not known.

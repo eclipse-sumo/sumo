@@ -1,0 +1,9 @@
+<edges>
+    <edge id="road" from="start" to="end"/>
+    <edge id="drop_alpha" from="start" to="start"/>
+    <edge id="keep_first" from="start" to="start"/>
+    <edge id="drop_beta" from="start" to="start"/>
+    <edge id="keep_second" from="start" to="start"/>
+    <edge id="keep_DROP_ALPHA" from="start" to="start"/>
+    <edge id="drop_alpha_error" from="unknown" to="end"/>
+</edges>

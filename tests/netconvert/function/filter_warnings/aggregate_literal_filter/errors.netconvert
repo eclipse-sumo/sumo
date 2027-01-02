@@ -1,0 +1,3 @@
+Warning: Ignoring self-looped edge 'drop_alpha' at junction 'start'
+Error: Edge's 'drop_alpha_error' from-node 'unknown' is not known.
+Warning: 5 total messages of type: Ignoring self-looped edge '%' at junction '%'
