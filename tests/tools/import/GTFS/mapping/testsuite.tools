@@ -83,6 +83,9 @@ detour_remove
 # warn about large detour (#17567)
 detour_edgeNotFound
 
+# retry detours caused by imported stops while retaining fixed stops
+detour_retry
+
 # see #18240
 detour_edgeNotFound_cached
 
