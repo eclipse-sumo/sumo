@@ -39,6 +39,9 @@ recoverable_errors
 # import elevation data
 elevation
 
+# import numeric inclines as signed edge grades
+incline
+
 # check for working around a xerces transcoding bug
 xerces_bug_1947
 
