@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T01:00:34.365763+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+        <connection-files value="input_connections.con.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <processing>
+        <geometry.split value="true"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,100.00" convBoundary="0.00,0.00,400.00,150.00" origBoundary="0.00,-100.00,400.00,50.00" projParameter="!"/>
+
+    <edge id=":cluster_J1_J2_0" function="internal">
+        <lane id=":cluster_J1_J2_0_0" index="0" speed="9.52" length="13.25" shape="195.30,96.98 197.09,95.23 198.01,92.46 198.35,88.86 198.40,84.65"/>
+    </edge>
+    <edge id=":cluster_J1_J2_1" function="internal">
+        <lane id=":cluster_J1_J2_1_0" index="0" speed="5.00" length="16.62" shape="196.74,99.84 201.40,97.55 205.58,95.83 209.24,95.11 212.33,95.80"/>
+    </edge>
+    <edge id=":in.111_0" function="internal">
+        <lane id=":in.111_0_0" index="0" speed="4.10" length="1.50" shape="99.28,144.28 99.67,144.43 100.00,144.49 100.33,144.43 100.72,144.28"/>
+        <lane id=":in.111_0_1" index="1" speed="6.45" length="4.51" shape="97.85,147.14 99.00,147.61 100.00,147.77 101.00,147.61 102.15,147.14"/>
+    </edge>
+    <edge id=":out.102_0" function="internal">
+        <lane id=":out.102_0_0" index="0" speed="4.08" length="1.57" shape="299.38,144.16 299.77,144.35 300.12,144.41 300.47,144.36 300.87,144.20"/>
+        <lane id=":out.102_0_1" index="1" speed="6.41" length="4.72" shape="297.83,146.96 299.01,147.51 300.05,147.70 301.10,147.55 302.30,147.06"/>
+    </edge>
+
+    <edge id="in" from="A" to="in.111" priority="-1">
+        <lane id="in_0" index="0" speed="13.89" length="108.60" shape="2.15,95.71 99.28,144.28"/>
+        <lane id="in_1" index="1" speed="13.89" length="108.60" shape="0.72,98.57 97.85,147.14"/>
+    </edge>
+    <edge id="in.111" from="in.111" to="cluster_J1_J2" priority="-1" shape="100.00,150.00 200.00,100.00">
+        <lane id="in.111_0" index="0" speed="13.89" length="105.75" shape="100.72,144.28 195.30,96.98"/>
+        <lane id="in.111_1" index="1" speed="13.89" length="105.75" shape="102.15,147.14 196.74,99.84"/>
+    </edge>
+    <edge id="out" from="cluster_J1_J2" to="out.102" priority="-1" shape="210.00,100.00 300.00,150.00">
+        <lane id="out_0" index="0" speed="13.89" length="99.58" shape="212.33,95.80 299.38,144.16"/>
+        <lane id="out_1" index="1" speed="13.89" length="99.58" shape="210.78,98.60 297.83,146.96"/>
+    </edge>
+    <edge id="out.102" from="out.102" to="B" priority="-1">
+        <lane id="out.102_0" index="0" speed="13.89" length="108.43" shape="300.87,144.20 397.85,95.71"/>
+        <lane id="out.102_1" index="1" speed="13.89" length="108.43" shape="302.30,147.06 399.28,98.57"/>
+    </edge>
+    <edge id="side" from="cluster_J1_J2" to="C" priority="-1" shape="200.00,100.00 200.00,0.00">
+        <lane id="side_0" index="0" speed="13.89" length="84.65" shape="198.40,84.65 198.40,0.00"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="-0.00,100.00 2.86,94.28"/>
+    <junction id="B" type="dead_end" x="400.00" y="100.00" incLanes="out.102_0 out.102_1" intLanes="" shape="397.14,94.28 400.00,100.00"/>
+    <junction id="C" type="dead_end" x="200.00" y="0.00" incLanes="side_0" intLanes="" shape="196.80,0.00 200.00,0.00"/>
+    <junction id="cluster_J1_J2" type="priority" x="205.00" y="100.00" incLanes="in.111_0 in.111_1" intLanes=":cluster_J1_J2_0_0 :cluster_J1_J2_1_0" shape="210.00,100.00 213.11,94.41 209.10,92.11 205.83,90.08 203.28,88.33 201.46,86.83 200.36,85.61 200.00,84.65 196.80,84.65 196.74,87.67 196.55,90.21 196.25,92.27 195.82,93.85 195.26,94.94 194.59,95.55 197.45,101.27 199.97,100.15 202.32,99.40 204.49,99.00 206.50,98.97 208.34,99.30">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="in.111" type="priority" x="100.00" y="150.00" incLanes="in_0 in_1" intLanes=":in.111_0_0 :in.111_0_1" shape="102.86,148.57 100.00,142.84 97.14,148.57 99.05,149.20 100.00,149.28 100.95,149.20 101.91,148.97">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="out.102" type="priority" x="300.00" y="150.00" incLanes="out_0 out_1" intLanes=":out.102_0_0 :out.102_0_1" shape="303.02,148.49 300.16,142.77 297.05,148.36 299.02,149.10 300.02,149.21 301.01,149.15 302.01,148.91">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="in" to="in.111" fromLane="0" toLane="0" via=":in.111_0_0" dir="r" state="M"/>
+    <connection from="in" to="in.111" fromLane="1" toLane="1" via=":in.111_0_1" dir="r" state="M"/>
+    <connection from="in.111" to="side" fromLane="0" toLane="0" via=":cluster_J1_J2_0_0" dir="r" state="M"/>
+    <connection from="in.111" to="out" fromLane="1" toLane="0" speed="5.00" via=":cluster_J1_J2_1_0" dir="l" state="M"/>
+    <connection from="out" to="out.102" fromLane="0" toLane="0" via=":out.102_0_0" dir="r" state="M"/>
+    <connection from="out" to="out.102" fromLane="1" toLane="1" via=":out.102_0_1" dir="r" state="M"/>
+
+    <connection from=":cluster_J1_J2_0" to="side" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":cluster_J1_J2_1" to="out" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":in.111_0" to="in.111" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":in.111_0" to="in.111" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from=":out.102_0" to="out.102" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":out.102_0" to="out.102" fromLane="1" toLane="1" dir="r" state="M"/>
+
+</net>

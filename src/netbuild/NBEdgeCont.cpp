@@ -704,6 +704,10 @@ NBEdgeCont::splitAt(NBDistrictCont& dc,
     }
     // replace information about this edge within the nodes
     edge->myFrom->replaceOutgoing(edge, one, 0);
+    for (NBEdge* const incoming : edge->myFrom->getIncomingEdges()) {
+        incoming->replaceInConnectionsToDelete(edge, one);
+    }
+    replaceInPostProcessConnections(edge, one, two);
     edge->myTo->replaceIncoming(edge, two, 0);
     // patch tls
     for (NBTrafficLightDefinition* const tld : edge->myFrom->getControllingTLS()) {
@@ -1158,6 +1162,33 @@ NBEdgeCont::hasPostProcessConnection(const std::string& from, const std::string&
         return false;
     }
 }
+
+void
+NBEdgeCont::replaceInPostProcessConnections(const NBEdge* edge, const NBEdge* one, const NBEdge* two) {
+    // lane indices do not carry over if lanes were added or removed
+    const std::string id = edge->getID();
+    if (two->getID() != id && two->getNumLanes() == edge->getNumLanes()) {
+        const auto it = myConnections.find(id);
+        if (it != myConnections.end()) {
+            const std::vector<PostProcessConnection> outgoing = it->second;
+            myConnections.erase(it);
+            for (PostProcessConnection ppc : outgoing) {
+                ppc.from = two->getID();
+                myConnections[two->getID()].push_back(ppc);
+            }
+        }
+    }
+    if (one->getID() != id && one->getNumLanes() == edge->getNumLanes()) {
+        for (auto& item : myConnections) {
+            for (PostProcessConnection& ppc : item.second) {
+                if (ppc.to == id) {
+                    ppc.to = one->getID();
+                }
+            }
+        }
+    }
+}
+
 
 void
 NBEdgeCont::recheckPostProcessConnections() {

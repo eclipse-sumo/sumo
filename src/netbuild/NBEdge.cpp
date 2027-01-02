@@ -1607,6 +1607,18 @@ NBEdge::replaceInConnections(NBEdge* which, NBEdge* by, int laneOff) {
     }
 }
 
+
+void
+NBEdge::replaceInConnectionsToDelete(const NBEdge* which, NBEdge* by) {
+    for (Connection& c : myConnectionsToDelete) {
+        // lane indices do not carry over if lanes were added or removed
+        if (c.toEdge == which && (c.toLane < 0 || which->getNumLanes() == by->getNumLanes())) {
+            c.toEdge = by;
+        }
+    }
+}
+
+
 void
 NBEdge::replaceInConnections(NBEdge* which, const std::vector<NBEdge::Connection>& origConns) {
     std::map<int, int> laneMap;
@@ -1699,6 +1711,20 @@ void
 NBEdge::copyConnectionsFrom(NBEdge* src) {
     myStep = src->myStep;
     myConnections = src->myConnections;
+    // lane indices do not carry over if lanes were added or removed
+    const bool sameLanes = getNumLanes() == src->getNumLanes();
+    for (const Connection& c : src->myConnectionsToDelete) {
+        if (c.fromLane < 0 || sameLanes) {
+            myConnectionsToDelete.push_back(c);
+        }
+    }
+    if (sameLanes) {
+        for (int i = 0; i < getNumLanes(); i++) {
+            myLanes[i].connectionsDone = src->myLanes[i].connectionsDone;
+            myLanes[i].turnSigns = src->myLanes[i].turnSigns;
+        }
+        myTurnSignTarget = src->myTurnSignTarget;
+    }
 }
 
 

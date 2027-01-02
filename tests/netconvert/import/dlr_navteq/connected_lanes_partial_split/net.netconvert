@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T01:00:34.294726+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <dlr-navteq-prefix value="elmar"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <processing>
+        <construction-date value="2016-01-01"/>
+        <geometry.split value="true"/>
+    </processing>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-399534.03,-5809646.09" convBoundary="0.00,0.00,300.42,169.95" origBoundary="1352237.090000,5242780.520000,1352677.530000,5242933.050000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <edge id="415852837" from="4167993267" to="1560223943" priority="-3" spreadType="center" shape="115.34,79.35 109.52,170.05">
+        <lane id="415852837_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="92.58" shape="114.66,89.92 109.52,170.05"/>
+    </edge>
+    <edge id="415852838" from="1560223615" to="4167993267" priority="-3" spreadType="center" shape="120.99,0.11 115.33,79.43">
+        <lane id="415852838_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="81.20" shape="120.99,0.11 116.08,68.92"/>
+    </edge>
+    <edge id="415852901" from="1392924660" to="415852901.5" priority="-3" spreadType="center">
+        <lane id="415852901_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="5.99" shape="250.45,107.15 244.82,105.60"/>
+        <lane id="415852901_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="5.99" shape="251.31,104.07 245.67,102.51"/>
+    </edge>
+    <edge id="415852901.43" from="415852901.43" to="415852901.81" priority="-3" spreadType="center">
+        <lane id="415852901.43_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="38.20" shape="208.48,97.48 171.11,90.70"/>
+        <lane id="415852901.43_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="38.20" shape="209.05,94.33 171.68,87.55"/>
+    </edge>
+    <edge id="415852901.5" from="415852901.5" to="415852901.43" priority="-3" spreadType="center">
+        <lane id="415852901.5_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="37.12" shape="244.63,105.55 208.65,97.52"/>
+        <lane id="415852901.5_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="37.12" shape="245.33,102.43 209.35,94.39"/>
+    </edge>
+    <edge id="415852901.81" from="415852901.81" to="4167993267" priority="-3" spreadType="center" shape="171.29,89.11 113.20,82.43">
+        <lane id="415852901.81_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="58.93" shape="171.00,90.69 120.91,84.93"/>
+        <lane id="415852901.81_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="58.93" shape="171.37,87.51 121.04,81.72"/>
+    </edge>
+    <edge id="415852902" from="4167993267" to="4167993266" priority="-3" spreadType="center" shape="113.60,82.48 -0.23,74.34">
+        <lane id="415852902_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="117.91" shape="106.21,83.56 -0.34,75.94"/>
+        <lane id="415852902_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="117.91" shape="106.44,80.36 -0.12,72.74"/>
+    </edge>
+    <edge id="415852908" from="1560223943" to="4167993267" priority="-3" spreadType="center" shape="106.33,169.85 112.15,79.15">
+        <lane id="415852908_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="92.57" shape="106.33,169.85 111.47,89.72"/>
+    </edge>
+    <edge id="415852909" from="4167993267" to="1560223615" priority="-3" spreadType="center" shape="112.14,79.20 117.80,-0.11">
+        <lane id="415852909_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="81.21" shape="112.89,68.69 117.80,-0.11"/>
+    </edge>
+    <edge id="415852970" from="4167993266" to="415852970.45" priority="-3" spreadType="center" shape="-0.12,67.95 45.67,69.50">
+        <lane id="415852970_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="48.78" shape="0.16,66.36 45.72,67.90"/>
+        <lane id="415852970_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="48.78" shape="0.05,69.56 45.62,71.10"/>
+    </edge>
+    <edge id="415852970.45" from="415852970.45" to="4167993267" priority="-3" spreadType="center" shape="45.67,69.50 114.20,76.11">
+        <lane id="415852970.45_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="69.37" shape="45.82,67.91 106.91,73.80"/>
+        <lane id="415852970.45_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="69.37" shape="45.52,71.09 106.68,76.99"/>
+    </edge>
+    <edge id="415852971" from="4167993267" to="415852971.43" priority="-3" spreadType="center" shape="113.63,76.08 156.82,77.76">
+        <lane id="415852971_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="43.65" shape="121.32,74.78 156.70,76.15"/>
+        <lane id="415852971_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="43.65" shape="121.19,77.98 156.58,79.35"/>
+    </edge>
+    <edge id="415852971.170" from="415852971.170" to="4167993268" priority="-3" spreadType="center">
+        <lane id="415852971.170_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="21.64" shape="282.50,101.38 301.18,111.41"/>
+        <lane id="415852971.170_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="21.64" shape="280.99,104.20 299.66,114.23"/>
+    </edge>
+    <edge id="415852971.43" from="415852971.43" to="415852971.89" priority="-3" spreadType="center">
+        <lane id="415852971.43_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="45.98" shape="157.24,76.20 202.40,83.03"/>
+        <lane id="415852971.43_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="45.98" shape="156.76,79.37 201.93,86.19"/>
+    </edge>
+    <edge id="415852971.89" from="415852971.89" to="415852971.170" priority="-3" spreadType="center">
+        <lane id="415852971.89_0" index="0" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="81.09" shape="202.75,83.10 281.29,100.92"/>
+        <lane id="415852971.89_1" index="1" allow="emergency pedestrian passenger hov taxi bus coach delivery truck trailer motorcycle bicycle" speed="13.89" length="81.09" shape="202.04,86.22 280.58,104.04"/>
+    </edge>
+
+    <junction id="1392924660" type="dead_end" x="250.88" y="105.61" incLanes="" intLanes="" shape="251.73,102.52 250.03,108.70"/>
+    <junction id="1560223615" type="priority" x="119.40" y="0.00" incLanes="415852909_0" intLanes="" shape="119.39,-0.00 116.20,-0.23 119.40,-0.00">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="1560223943" type="priority" x="107.92" y="169.95" incLanes="415852837_0" intLanes="" shape="107.93,169.95 111.12,170.16 107.92,169.95">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="415852901.43" type="priority" x="208.88" y="95.93" incLanes="415852901.5_0 415852901.5_1" intLanes="" shape="208.30,99.08 209.69,92.83 209.33,92.76 208.19,99.06">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="415852901.5" type="priority" x="245.11" y="104.02" incLanes="415852901_0 415852901_1" intLanes="" shape="244.39,107.14 246.09,100.97 245.67,100.87 244.28,107.11">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="415852901.81" type="priority" x="171.29" y="89.11" incLanes="415852901.43_0 415852901.43_1" intLanes="" shape="170.82,92.28 171.96,85.98 171.55,85.92">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="415852970.45" type="priority" x="45.67" y="69.50" incLanes="415852970_0 415852970_1" intLanes="" shape="45.46,72.69 46.08,66.32 45.68,66.30">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="415852971.170" type="priority" x="281.36" y="102.58" incLanes="415852971.89_0 415852971.89_1" intLanes="" shape="280.23,105.60 283.26,99.97 282.69,99.67 282.48,99.58 282.27,99.51 282.00,99.45 281.64,99.36">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="415852971.43" type="priority" x="156.82" y="77.76" incLanes="415852971_0 415852971_1" intLanes="" shape="156.52,80.95 157.47,74.62 157.21,74.58 157.12,74.57 157.03,74.57 156.77,74.56">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="415852971.89" type="priority" x="202.28" y="84.63" incLanes="415852971.43_0 415852971.43_1" intLanes="" shape="201.69,87.78 203.10,81.54 202.64,81.45">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="4167993266" type="priority" x="0.00" y="71.15" incLanes="415852902_0 415852902_1" intLanes="" shape="-0.00,71.16 0.22,64.76 -0.46,77.53">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="4167993267" type="priority" x="113.74" y="79.28" incLanes="415852901.81_0 415852901.81_1 415852838_0 415852970.45_0 415852970.45_1 415852908_0" intLanes="" shape="120.85,86.53 121.39,73.18 119.20,72.65 118.46,72.07 117.96,71.27 117.70,70.26 117.68,69.03 111.29,68.58 110.69,70.76 110.08,71.49 109.27,71.97 108.25,72.21 107.03,72.20 106.10,85.15 108.32,85.78 109.06,86.41 109.57,87.26 109.84,88.33 109.88,89.61 116.26,90.02 116.88,87.86 117.53,87.15 118.41,86.70 119.52,86.49">
+        <request index="0"  response="00000000000" foes="00100000000"/>
+        <request index="1"  response="00000000000" foes="11100000000"/>
+        <request index="2"  response="00000000000" foes="11100000000"/>
+        <request index="3"  response="00011000000" foes="00011000000"/>
+        <request index="4"  response="00010000000" foes="00010000000"/>
+        <request index="5"  response="00000000000" foes="00000000000"/>
+        <request index="6"  response="00000000000" foes="00000001000"/>
+        <request index="7"  response="00000000000" foes="00000011000"/>
+        <request index="8"  response="00000000111" foes="00000000111"/>
+        <request index="9"  response="00000000110" foes="00000000110"/>
+        <request index="10" response="00000000110" foes="00000000110"/>
+    </junction>
+    <junction id="4167993268" type="dead_end" x="300.42" y="112.82" incLanes="415852971.170_0 415852971.170_1" intLanes="" shape="301.93,110.00 298.91,115.64"/>
+
+    <connection from="415852837" to="415852908" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="415852838" to="415852971" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="415852901" to="415852901.5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852901" to="415852901.5" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852901.43" to="415852901.81" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852901.43" to="415852901.81" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852901.5" to="415852901.43" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852901.5" to="415852901.43" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852901.81" to="415852837" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="415852901.81" to="415852902" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852901.81" to="415852902" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852901.81" to="415852909" fromLane="1" toLane="0" dir="l" state="m"/>
+    <connection from="415852901.81" to="415852971" fromLane="1" toLane="1" dir="t" state="m"/>
+    <connection from="415852902" to="415852970" fromLane="1" toLane="1" dir="t" state="M"/>
+    <connection from="415852908" to="415852902" fromLane="0" toLane="0" dir="r" state="m"/>
+    <connection from="415852908" to="415852902" fromLane="0" toLane="1" dir="r" state="m"/>
+    <connection from="415852909" to="415852838" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from="415852970" to="415852970.45" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852970" to="415852970.45" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852970.45" to="415852909" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from="415852970.45" to="415852971" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from="415852970.45" to="415852837" fromLane="1" toLane="0" dir="l" state="m"/>
+    <connection from="415852971" to="415852971.43" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852971" to="415852971.43" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852971.43" to="415852971.89" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852971.43" to="415852971.89" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="415852971.89" to="415852971.170" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="415852971.89" to="415852971.170" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>

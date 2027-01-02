@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<nodes>
+    <node id="A" x="-300" y="0"/>
+    <node id="J1" x="0" y="0"/>
+    <node id="J2" x="10" y="0"/>
+    <node id="M" x="210" y="3"/>
+    <node id="N" x="600" y="3"/>
+    <node id="B" x="620" y="0"/>
+    <node id="C" x="0" y="-200"/>
+    <join nodes="J1 J2"/>
+</nodes>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<connections>
+    <delete from="AC" to="CB" fromLane="1" toLane="1"/>
+    <delete from="CB" to="BD"/>
+</connections>

@@ -3,3 +3,12 @@
 
 # test splitting geometry when the geometry points are spaced very closely
 high_resolution
+
+# loaded <delete> connections are kept when the source or the target edge is split (issue #4401)
+delete_connection
+
+# loaded connections that can only be set after joining junctions are kept when the source edge is split (issue #4401)
+delayed_connection
+
+# OSM turn:lanes are kept when the edge is split (issue #4401)
+turn_lanes
