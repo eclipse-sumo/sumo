@@ -113,8 +113,8 @@ public:
     static double getFollowSpeed(const std::string& vehID, double speed, double gap, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "");
     static double getSecureGap(const std::string& vehID, double speed, double leaderSpeed, double leaderMaxDecel, const std::string& leaderID = "");
     static double getStopSpeed(const std::string& vehID, double speed, double gap);
-    static double getStopDelay(const std::string& vehID);
-    static double getStopArrivalDelay(const std::string& vehID);
+    static double getStopDelay(const std::string& vehID, int nextStopIndex = 0);
+    static double getStopArrivalDelay(const std::string& vehID, int nextStopIndex = 0);
     static double getTimeLoss(const std::string& vehID);
     static std::vector<std::string> getTaxiFleet(int taxiState = 0);
 

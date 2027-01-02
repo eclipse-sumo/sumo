@@ -1,0 +1,11 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0" speedDev="0"/>
+    <trip id="v0" depart="0" to="SC">
+        <stop lane="SC_0" endPos="50" duration="10" arrival="4" until="12"/>
+        <stop lane="CN_0" endPos="70" duration="10" arrival="20" until="32"/>
+        <stop lane="NC_0" endPos="20" speed="5" duration="30"/>
+        <stop lane="NC_0" endPos="80" duration="5" arrival="40" until="50" jump="10"/>
+        <stop lane="CS_0" endPos="60" duration="5" arrival="60" until="80" ended="110"/>
+        <stop lane=":S_0_0" endPos="4" duration="5" arrival="115" until="120"/>
+    </trip>
+</routes>

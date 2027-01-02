@@ -556,13 +556,23 @@ Vehicle::getStopSpeed(const std::string& vehID, const double speed, double gap) 
 }
 
 double
-Vehicle::getStopDelay(const std::string& vehID) {
-    return Dom::getDouble(libsumo::VAR_STOP_DELAY, vehID);
+Vehicle::getStopDelay(const std::string& vehID, int nextStopIndex) {
+    tcpip::Storage content;
+    if (nextStopIndex != 0) {
+        // the parameter is optional, omitting it keeps older servers usable
+        StoHelp::writeTypedInt(content, nextStopIndex);
+    }
+    return Dom::getDouble(libsumo::VAR_STOP_DELAY, vehID, &content);
 }
 
 double
-Vehicle::getStopArrivalDelay(const std::string& vehID) {
-    return Dom::getDouble(libsumo::VAR_STOP_ARRIVALDELAY, vehID);
+Vehicle::getStopArrivalDelay(const std::string& vehID, int nextStopIndex) {
+    tcpip::Storage content;
+    if (nextStopIndex != 0) {
+        // the parameter is optional, omitting it keeps older servers usable
+        StoHelp::writeTypedInt(content, nextStopIndex);
+    }
+    return Dom::getDouble(libsumo::VAR_STOP_ARRIVALDELAY, vehID, &content);
 }
 
 double

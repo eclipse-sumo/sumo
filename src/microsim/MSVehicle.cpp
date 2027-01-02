@@ -8285,127 +8285,180 @@ MSVehicle::estimateTimeToNextStop() const {
             lane = getEdge()->getLanes()[0];
         }
         const MSStop& stop = myStops.front();
-        auto it = myCurrEdge + 1;
-        // drive to end of current edge
-        double dist = (lane->getLength() - getPositionOnLane());
-        double travelTime = lane->getEdge().getMinimumTravelTime(this) * dist / lane->getLength();
-        // drive until stop edge
-        while (it != myRoute->end() && it < stop.edge) {
-            travelTime += (*it)->getMinimumTravelTime(this);
-            dist += (*it)->getLength();
-            it++;
-        }
-        // drive up to the stop position
-        const double stopEdgeDist = stop.pars.endPos - (lane == stop.lane ? lane->getLength() : 0);
-        dist += stopEdgeDist;
-        travelTime += stop.lane->getEdge().getMinimumTravelTime(this) * (stopEdgeDist / stop.lane->getLength());
-        // estimate time loss due to acceleration and deceleration
-        // maximum speed is limited by available distance:
-        const double a = getCarFollowModel().getMaxAccel();
-        const double b = getCarFollowModel().getMaxDecel();
-        const double c = getSpeed();
-        const double d = dist;
-        const double len = getVehicleType().getLength();
-        const double vs = MIN2(MAX2(stop.getSpeed(), 0.0), stop.lane->getVehicleMaxSpeed(this));
-        // distAccel = (v - c)^2 / (2a)
-        // distDecel = (v + vs)*(v - vs) / 2b = (v^2 - vs^2) / (2b)
-        // distAccel + distDecel < d
-        const double maxVD = MAX2(c, ((sqrt(MAX2(0.0, pow(2 * c * b, 2) + (4 * ((b * ((a * (2 * d * (b + a) + (vs * vs) - (c * c))) - (b * (c * c))))
-                                            + pow((a * vs), 2))))) * 0.5) + (c * b)) / (b + a));
-        it = myCurrEdge;
-        double v0 = c;
-        bool v0Stable = getAcceleration() == 0 && v0 > 0;
-        double timeLossAccel = 0;
-        double timeLossDecel = 0;
-        double timeLossLength = 0;
-        while (it != myRoute->end() && it <= stop.edge) {
-            double v = MIN2(maxVD, (*it)->getVehicleMaxSpeed(this));
-            double edgeLength = (it == stop.edge ? stop.pars.endPos : (*it)->getLength()) - (it == myCurrEdge ? getPositionOnLane() : 0);
-            if (edgeLength <= len && v0Stable && v0 < v) {
-                const double lengthDist = MIN2(len, edgeLength);
-                const double dTL = lengthDist / v0 - lengthDist / v;
-                //std::cout << "   e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " el=" << edgeLength << " lDist=" << lengthDist << " newTLL=" << dTL<< "\n";
-                timeLossLength += dTL;
-            }
-            if (edgeLength > len) {
-                const double dv = v - v0;
-                if (dv > 0) {
-                    // timeLossAccel = timeAccel - timeMaxspeed = dv / a - distAccel / v
-                    const double dTA = dv / a - dv * (v + v0) / (2 * a * v);
-                    //std::cout << "   e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLA=" << dTA << "\n";
-                    timeLossAccel += dTA;
-                    // time loss from vehicle length
-                } else if (dv < 0) {
-                    // timeLossDecel = timeDecel - timeMaxspeed = dv / b - distDecel / v
-                    const double dTD = -dv / b + dv * (v + v0) / (2 * b * v0);
-                    //std::cout << "   e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLD=" << dTD << "\n";
-                    timeLossDecel += dTD;
-                }
-                v0 = v;
-                v0Stable = true;
-            }
-            it++;
-        }
-        // final deceleration to stop (may also be acceleration or deceleration to waypoint speed)
-        double v = vs;
-        const double dv = v - v0;
-        if (dv > 0) {
-            // timeLossAccel = timeAccel - timeMaxspeed = dv / a - distAccel / v
-            const double dTA = dv / a - dv * (v + v0) / (2 * a * v);
-            //std::cout << "  final e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLA=" << dTA << "\n";
-            timeLossAccel += dTA;
-            // time loss from vehicle length
-        } else if (dv < 0) {
-            // timeLossDecel = timeDecel - timeMaxspeed = dv / b - distDecel / v
-            const double dTD = -dv / b + dv * (v + v0) / (2 * b * v0);
-            //std::cout << "  final  e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLD=" << dTD << "\n";
-            timeLossDecel += dTD;
-        }
-        const double result = travelTime + timeLossAccel + timeLossDecel + timeLossLength;
-        //std::cout << SIMTIME << " v=" << c << " a=" << a << " b=" << b << " maxVD=" << maxVD << " tt=" << travelTime
-        //    << " ta=" << timeLossAccel << " td=" << timeLossDecel << " tl=" << timeLossLength << " res=" << result << "\n";
-        return {MAX2(0.0, result), dist};
+        return estimateTimeToStop(stop, myCurrEdge, lane, getPositionOnLane(), getSpeed(), getAcceleration() == 0, lane == stop.lane);
     } else {
         return {INVALID_DOUBLE, INVALID_DOUBLE};
     }
 }
 
 
-double
-MSVehicle::getStopDelay() const {
-    if (hasStops() && myStops.front().pars.until >= 0) {
-        const MSStop& stop = myStops.front();
-        SUMOTime estimatedDepart = MSNet::getInstance()->getCurrentTimeStep() - DELTA_T;
-        if (stop.reached) {
-            return STEPS2TIME(estimatedDepart + stop.duration - stop.pars.until);
-        }
-        if (stop.pars.duration > 0) {
-            estimatedDepart += stop.pars.duration;
-        }
-        estimatedDepart += TIME2STEPS(estimateTimeToNextStop().first);
-        const double result = MAX2(0.0, STEPS2TIME(estimatedDepart - stop.pars.until));
-        return result;
-    } else {
-        // vehicles cannot drive before 'until' so stop delay can never be
-        // negative and we can use -1 to signal "undefined"
-        return -1;
+std::pair<double, double>
+MSVehicle::estimateTimeToStop(const MSStop& stop, MSRouteIterator start, const MSLane* lane, double pos,
+                              double speed, bool steadySpeed, bool onStopLane) const {
+    auto it = start + 1;
+    // drive to end of current edge
+    double dist = (lane->getLength() - pos);
+    double travelTime = lane->getEdge().getMinimumTravelTime(this) * dist / lane->getLength();
+    // drive until stop edge
+    while (it != myRoute->end() && it < stop.edge) {
+        travelTime += (*it)->getMinimumTravelTime(this);
+        dist += (*it)->getLength();
+        it++;
     }
+    // drive up to the stop position
+    const double stopEdgeDist = stop.pars.endPos - (onStopLane ? lane->getLength() : 0);
+    dist += stopEdgeDist;
+    travelTime += stop.lane->getEdge().getMinimumTravelTime(this) * (stopEdgeDist / stop.lane->getLength());
+    // estimate time loss due to acceleration and deceleration
+    // maximum speed is limited by available distance:
+    const double a = getCarFollowModel().getMaxAccel();
+    const double b = getCarFollowModel().getMaxDecel();
+    const double c = speed;
+    const double d = dist;
+    const double len = getVehicleType().getLength();
+    const double vs = MIN2(MAX2(stop.getSpeed(), 0.0), stop.lane->getVehicleMaxSpeed(this));
+    // distAccel = (v - c)^2 / (2a)
+    // distDecel = (v + vs)*(v - vs) / 2b = (v^2 - vs^2) / (2b)
+    // distAccel + distDecel < d
+    const double maxVD = MAX2(c, ((sqrt(MAX2(0.0, pow(2 * c * b, 2) + (4 * ((b * ((a * (2 * d * (b + a) + (vs * vs) - (c * c))) - (b * (c * c))))
+                                        + pow((a * vs), 2))))) * 0.5) + (c * b)) / (b + a));
+    it = start;
+    double v0 = c;
+    bool v0Stable = steadySpeed && v0 > 0;
+    double timeLossAccel = 0;
+    double timeLossDecel = 0;
+    double timeLossLength = 0;
+    while (it != myRoute->end() && it <= stop.edge) {
+        double v = MIN2(maxVD, (*it)->getVehicleMaxSpeed(this));
+        double edgeLength = (it == stop.edge ? stop.pars.endPos : (*it)->getLength()) - (it == start ? pos : 0);
+        if (edgeLength <= len && v0Stable && v0 < v) {
+            const double lengthDist = MIN2(len, edgeLength);
+            const double dTL = lengthDist / v0 - lengthDist / v;
+            //std::cout << "   e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " el=" << edgeLength << " lDist=" << lengthDist << " newTLL=" << dTL<< "\n";
+            timeLossLength += dTL;
+        }
+        if (edgeLength > len) {
+            const double dv = v - v0;
+            if (dv > 0) {
+                // timeLossAccel = timeAccel - timeMaxspeed = dv / a - distAccel / v
+                const double dTA = dv / a - dv * (v + v0) / (2 * a * v);
+                //std::cout << "   e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLA=" << dTA << "\n";
+                timeLossAccel += dTA;
+                // time loss from vehicle length
+            } else if (dv < 0) {
+                // timeLossDecel = timeDecel - timeMaxspeed = dv / b - distDecel / v
+                const double dTD = -dv / b + dv * (v + v0) / (2 * b * v0);
+                //std::cout << "   e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLD=" << dTD << "\n";
+                timeLossDecel += dTD;
+            }
+            v0 = v;
+            v0Stable = true;
+        }
+        it++;
+    }
+    // final deceleration to stop (may also be acceleration or deceleration to waypoint speed)
+    double v = vs;
+    const double dv = v - v0;
+    if (dv > 0) {
+        // timeLossAccel = timeAccel - timeMaxspeed = dv / a - distAccel / v
+        const double dTA = dv / a - dv * (v + v0) / (2 * a * v);
+        //std::cout << "  final e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLA=" << dTA << "\n";
+        timeLossAccel += dTA;
+        // time loss from vehicle length
+    } else if (dv < 0) {
+        // timeLossDecel = timeDecel - timeMaxspeed = dv / b - distDecel / v
+        const double dTD = -dv / b + dv * (v + v0) / (2 * b * v0);
+        //std::cout << "  final  e=" << (*it)->getID() << " v0=" << v0 << " v=" << v << " newTLD=" << dTD << "\n";
+        timeLossDecel += dTD;
+    }
+    const double result = travelTime + timeLossAccel + timeLossDecel + timeLossLength;
+    //std::cout << SIMTIME << " v=" << c << " a=" << a << " b=" << b << " maxVD=" << maxVD << " tt=" << travelTime
+    //    << " ta=" << timeLossAccel << " td=" << timeLossDecel << " tl=" << timeLossLength << " res=" << result << "\n";
+    return {MAX2(0.0, result), dist};
+}
+
+
+std::pair<double, SUMOTime>
+MSVehicle::estimateStopTimes(int nextStopIndex) const {
+    const SUMOTime now = MSNet::getInstance()->getCurrentTimeStep();
+    auto estimateDeparture = [](const MSStop& stop, SUMOTime arrival) {
+        // waypoints ignore the duration (see processNextStop)
+        return arrival + MAX2(stop.getSpeed() > 0 ? stop.getUntil() - arrival : stop.getMinDuration(arrival), (SUMOTime)0);
+    };
+    auto it = myStops.begin();
+    double arrival = STEPS2TIME(now);
+    SUMOTime departure;
+    if (it->reached) {
+        // a triggered stop may already exceed its duration
+        departure = now - DELTA_T + MAX2(it->duration, (SUMOTime)0);
+    } else {
+        arrival += estimateTimeToNextStop().first;
+        departure = estimateDeparture(*it, TIME2STEPS(arrival));
+    }
+    // chain the estimates for the later stops
+    for (int i = 0; i < nextStopIndex; i++) {
+        const MSStop& from = *it;
+        const MSStop& to = *++it;
+        // the route edge of a stop on an internal lane is the normal edge before the junction
+        const bool sameEdge = from.edge == to.edge && (!to.lane->isInternal() || &from.lane->getEdge() == &to.lane->getEdge());
+        if (from.pars.jump >= 0 && from.edge != to.edge && !from.lane->isInternal()) {
+            // the vehicle re-enters the network at the start of the next edge
+            const MSRouteIterator start = from.edge + 1;
+            const bool onStopLane = start == to.edge && !to.lane->isInternal();
+            const MSLane* const lane = onStopLane ? to.lane : (*start)->getLanes()[0];
+            departure = MAX2(departure + from.pars.jump, from.pars.jumpUntil);
+            arrival = STEPS2TIME(departure) + estimateTimeToStop(to, start, lane, 0, lane->getVehicleMaxSpeed(this), true, onStopLane).first;
+        } else {
+            const double speed = MIN2(MAX2(from.getSpeed(), 0.0), from.lane->getVehicleMaxSpeed(this));
+            arrival = STEPS2TIME(departure) + estimateTimeToStop(to, from.edge, sameEdge ? to.lane : from.lane,
+                      from.pars.endPos, speed, true, sameEdge).first;
+        }
+        departure = estimateDeparture(to, TIME2STEPS(arrival));
+    }
+    return {arrival, departure};
 }
 
 
 double
-MSVehicle::getStopArrivalDelay() const {
-    if (hasStops() && myStops.front().pars.arrival >= 0) {
-        const MSStop& stop = myStops.front();
-        if (stop.reached) {
-            return STEPS2TIME(stop.pars.started - stop.pars.arrival);
-        } else {
-            return STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep()) + estimateTimeToNextStop().first - STEPS2TIME(stop.pars.arrival);
+MSVehicle::getStopDelay(int nextStopIndex) const {
+    if (nextStopIndex >= 0 && nextStopIndex < (int)myStops.size()) {
+        const MSStop& stop = *std::next(myStops.begin(), nextStopIndex);
+        if (stop.pars.until >= 0) {
+            if (nextStopIndex > 0) {
+                return MAX2(0.0, STEPS2TIME(estimateStopTimes(nextStopIndex).second - stop.pars.until));
+            }
+            SUMOTime estimatedDepart = MSNet::getInstance()->getCurrentTimeStep() - DELTA_T;
+            if (stop.reached) {
+                return STEPS2TIME(estimatedDepart + stop.duration - stop.pars.until);
+            }
+            if (stop.pars.duration > 0) {
+                estimatedDepart += stop.pars.duration;
+            }
+            estimatedDepart += TIME2STEPS(estimateTimeToNextStop().first);
+            return MAX2(0.0, STEPS2TIME(estimatedDepart - stop.pars.until));
         }
-    } else {
-        // vehicles can arrive earlier than planned so arrival delay can be negative
-        return INVALID_DOUBLE;
     }
+    // vehicles cannot drive before 'until' so stop delay can never be
+    // negative and we can use -1 to signal "undefined"
+    return -1;
+}
+
+
+double
+MSVehicle::getStopArrivalDelay(int nextStopIndex) const {
+    if (nextStopIndex >= 0 && nextStopIndex < (int)myStops.size()) {
+        const MSStop& stop = *std::next(myStops.begin(), nextStopIndex);
+        if (stop.pars.arrival >= 0) {
+            if (stop.reached) {
+                return STEPS2TIME(stop.pars.started - stop.pars.arrival);
+            }
+            const double arrival = nextStopIndex > 0 ? estimateStopTimes(nextStopIndex).first
+                                   : STEPS2TIME(MSNet::getInstance()->getCurrentTimeStep()) + estimateTimeToNextStop().first;
+            return arrival - STEPS2TIME(stop.pars.arrival);
+        }
+    }
+    // vehicles can arrive earlier than planned so arrival delay can be negative
+    return INVALID_DOUBLE;
 }
 
 

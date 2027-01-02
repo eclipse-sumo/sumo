@@ -965,8 +965,8 @@ Vehicle::getStopSpeed(const std::string& vehID, const double speed, double gap) 
 }
 
 double
-Vehicle::getStopDelay(const std::string& vehID) {
-    return Helper::getVehicle(vehID)->getStopDelay();
+Vehicle::getStopDelay(const std::string& vehID, int nextStopIndex) {
+    return Helper::getVehicle(vehID)->getStopDelay(nextStopIndex);
 }
 
 
@@ -977,8 +977,8 @@ Vehicle::getImpatience(const std::string& vehID) {
 
 
 double
-Vehicle::getStopArrivalDelay(const std::string& vehID) {
-    double result = Helper::getVehicle(vehID)->getStopArrivalDelay();
+Vehicle::getStopArrivalDelay(const std::string& vehID, int nextStopIndex) {
+    double result = Helper::getVehicle(vehID)->getStopArrivalDelay(nextStopIndex);
     if (result == INVALID_DOUBLE) {
         return INVALID_DOUBLE_VALUE;
     } else {
@@ -3029,11 +3029,11 @@ Vehicle::handleVariable(const std::string& objID, const int variable, VariableWr
         case VAR_LASTACTIONTIME:
             return wrapper->wrapDouble(objID, variable, getLastActionTime(objID));
         case VAR_STOP_DELAY:
-            return wrapper->wrapDouble(objID, variable, getStopDelay(objID));
+            return wrapper->wrapDouble(objID, variable, getStopDelay(objID, wrapper->hasParameter(*paramData) ? StoHelp::readTypedInt(*paramData) : 0));
         case VAR_IMPATIENCE:
             return wrapper->wrapDouble(objID, variable, getImpatience(objID));
         case VAR_STOP_ARRIVALDELAY:
-            return wrapper->wrapDouble(objID, variable, getStopArrivalDelay(objID));
+            return wrapper->wrapDouble(objID, variable, getStopArrivalDelay(objID, wrapper->hasParameter(*paramData) ? StoHelp::readTypedInt(*paramData) : 0));
         case VAR_TIMELOSS:
             return wrapper->wrapDouble(objID, variable, getTimeLoss(objID));
         case VAR_MINGAP_LAT:

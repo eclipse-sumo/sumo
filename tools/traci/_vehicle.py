@@ -733,20 +733,26 @@ class VehicleDomain(VTypeDomain):
         """
         return self._getUniversal(tc.VAR_STOP_SPEED, vehID, "tdd", 2, speed, gap)
 
-    def getStopDelay(self, vehID):
-        """getStopDelay(string) -> double
-        Returns the expected depart delay at the next stop (if that stop defines the
-        until-attribute) in seconds. Returns -1 if the next stop is not applicable
+    def getStopDelay(self, vehID, nextStopIndex=0):
+        """getStopDelay(string, int) -> double
+        Returns the expected depart delay at the upcoming stop with the given index
+        (0 is the next stop) in seconds, if that stop defines the until-attribute.
+        Returns -1 if the stop is not applicable
         """
-        return self._getUniversal(tc.VAR_STOP_DELAY, vehID)
+        if nextStopIndex == 0:
+            return self._getUniversal(tc.VAR_STOP_DELAY, vehID)
+        return self._getUniversal(tc.VAR_STOP_DELAY, vehID, "i", nextStopIndex)
 
-    def getStopArrivalDelay(self, vehID):
-        """getStopArrivalDelay(string) -> double
-        Returns the expected arrival delay at the next stop (if that stop defines the
-        arrival-attribute) in seconds. The returned value may be negative to
-        indicate early arrival.  Returns INVALID_DOUBLE if the next stop is not applicable
+    def getStopArrivalDelay(self, vehID, nextStopIndex=0):
+        """getStopArrivalDelay(string, int) -> double
+        Returns the expected arrival delay at the upcoming stop with the given index
+        (0 is the next stop) in seconds, if that stop defines the arrival-attribute.
+        The returned value may be negative to indicate early arrival.
+        Returns INVALID_DOUBLE if the stop is not applicable
         """
-        return self._getUniversal(tc.VAR_STOP_ARRIVALDELAY, vehID)
+        if nextStopIndex == 0:
+            return self._getUniversal(tc.VAR_STOP_ARRIVALDELAY, vehID)
+        return self._getUniversal(tc.VAR_STOP_ARRIVALDELAY, vehID, "i", nextStopIndex)
 
     def getTimeLoss(self, vehID):
         """getTimeLoss(string) -> double
