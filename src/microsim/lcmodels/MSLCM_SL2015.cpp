@@ -1535,6 +1535,16 @@ MSLCM_SL2015::_wantsChangeSublane(
     double maxGainRight = -std::numeric_limits<double>::max();
     double maxGainLeft = -std::numeric_limits<double>::max();
     double latDistNice = std::numeric_limits<double>::max();
+    // do not overtake a driving vehicle with an active bluelight device
+    bool blueLightLeader = false;
+    for (int i = 0; i < leaders.numSublanes(); ++i) {
+        const MSVehicle* const leader = leaders[i].first;
+        blueLightLeader |= leader != nullptr && leader->getLaneChangeModel().hasBlueLight() && !leader->isStopped();
+    }
+    if (blueLightLeader) {
+        mySpeedGainProbabilityRight = MIN2(mySpeedGainProbabilityRight, 0.);
+        mySpeedGainProbabilityLeft = MIN2(mySpeedGainProbabilityLeft, 0.);
+    }
 
     const int iMin = MIN2(myVehicle.getLane()->getRightmostSublane(), neighLane.getRightmostSublane());
     double leftMax = MAX2(
@@ -1607,6 +1617,9 @@ MSLCM_SL2015::_wantsChangeSublane(
                 // penalize overtaking on the left if the lane is used in both
                 // directions
                 relativeGain *= 0.5;
+            }
+            if (blueLightLeader) {
+                relativeGain = MIN2(relativeGain, 0.);
             }
             // @note only consider change if it is compatible with the current direction (same sign or laneOffset == 0)
             if (relativeGain > maxGain && currentLatDist * laneOffset >= 0) {

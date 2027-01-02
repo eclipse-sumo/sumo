@@ -29,6 +29,11 @@ The device activates the following features:
 - once the vehicle is jammed (waitingTime > 1s) it will perform lane changing without regard to strategic considerations (it will use any lane that allows it to advance along the road).
 - if the vehicle is at an intersection but in the wrong turning lane, it will enter the intersection anyway (performing a silent teleport to the closest internal lane that allows it to continue its route).
 
+Other vehicles do not change lanes to gain speed while their leader has a blue light device, so they do not overtake it for that reason.
+A leader that is halting at a [stop](../Definition_of_Vehicles%2C_Vehicle_Types%2C_and_Routes.md#stops_and_waypoints) may be passed as before.
+Strategic, cooperative, keep-right and TraCI lane changes remain possible.
+This applies to the lane change models LC2013 and SL2015.
+
 If the simulation is running with the sublane model (**--lateral-resolution** is set to a value > 0), other traffic participants are forced to form a virtual middle lane (rescue lane) to let the emergency vehicle pass.
 The following behaviors are activated for surrounding traffic ahead of the device-equipped vehicle:
 

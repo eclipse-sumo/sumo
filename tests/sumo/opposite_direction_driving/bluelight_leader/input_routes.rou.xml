@@ -1,0 +1,9 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="ego" sigma="0"/>
+    <vType id="ev" sigma="0" vClass="emergency" maxSpeed="1"/>
+
+    <route id="r0" edges="VODUGES_beg"/>
+
+    <vehicle id="ev"  type="ev"  route="r0" depart="0" departPos="40" departSpeed="max"/>
+    <vehicle id="ego" type="ego" route="r0" depart="0" departSpeed="max"/>
+</routes>

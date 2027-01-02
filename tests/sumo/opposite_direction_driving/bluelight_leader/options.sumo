@@ -1,0 +1,5 @@
+--no-step-log --net-file=net.net.xml --routes=input_routes.rou.xml
+--device.bluelight.explicit ev
+--device.bluelight.reactiondist 0
+--lanechange-output lanechanges.xml
+--tripinfo-output tripinfos.xml

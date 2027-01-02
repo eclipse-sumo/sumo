@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="r0" edges="beg"/>
+
+    <!-- emergency vehicle on the right lane -->
+    <vehicle id="ev0"  type="ev"             route="r0" depart="0"   departLane="0" departPos="100" departSpeed="max" arrivalPos="600"/>
+    <vehicle id="ego0" type="ego"            route="r0" depart="0"   departLane="0" departSpeed="max" arrivalPos="600"/>
+    <!-- emergency vehicle on the left lane -->
+    <vehicle id="ev1"  type="ev"             route="r0" depart="100" departLane="1" departPos="100" departSpeed="max" arrivalPos="600"/>
+    <vehicle id="ego1" type="egoNoKeepRight" route="r0" depart="100" departLane="1" departSpeed="max" arrivalPos="600"/>
+    <!-- slow vehicle without bluelight device -->
+    <vehicle id="slow" type="slow"           route="r0" depart="200" departLane="0" departPos="100" departSpeed="max" arrivalPos="600"/>
+    <vehicle id="ego2" type="ego"            route="r0" depart="200" departLane="0" departSpeed="max" arrivalPos="600"/>
+</routes>

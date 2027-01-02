@@ -21,3 +21,6 @@ keepRight0_speedGainLookahead5
 
 # neighboring lane permits higher speed and ego should change
 laneSpeed_higher
+
+# do not overtake a leader with an active bluelight device
+bluelight_leader
