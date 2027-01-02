@@ -112,6 +112,26 @@ section is composed by the original lane section's
 `s`-value plus the speed change's
 `sOffset`-value.
 
+## Lane changing permissions
+
+The `<roadMark>` elements of the lanes determine the attributes `changeLeft` and `changeRight`
+of the imported lanes. A forbidden change is only permitted for the vehicle class *authority*.
+
+| road mark | effect |
+|---|---|
+| `solid`, `solid solid` | no changes across this border |
+| `solid broken`, `broken solid` | no changes from the side of the solid line |
+| any other type | no restriction |
+
+- An explicit attribute `laneChange` (`increase`, `decrease`, `both`, `none`) overrides the type.
+- A lane has its road mark at its outer border. The road mark of the center lane (`id="0"`) restricts overtaking into the oncoming lanes of the same road.
+- If lanes between two imported lanes are not imported (e.g. a median), all road marks in between are regarded.
+- A side without a further imported lane, such as the edge of the road, sets no attribute.
+- Only the road mark at the lowest `s`-value of an imported edge is used. For lanes with positive ids this is the end of the edge in driving direction. Edges are not split where the road mark changes.
+- Road marks of roads within junctions are not used.
+
+The option **--ignore-change-restrictions all** removes all restrictions.
+
 ## Handling of geometry
 
 Geometry in OpenDRIVE takes the form of parametric curves (arcs, spirals and splines). These are all sampled with a configurable precision (**--opendrive.curve-resolution** {{DT_FLOAT}}) to produce polylines in the .net.xml. Junction shapes are not encoded in OpenDRIVE. They are generated based on points where the shapes of normal roads and connecting roads meet.

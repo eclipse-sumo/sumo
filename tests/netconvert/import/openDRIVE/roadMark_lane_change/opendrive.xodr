@@ -1,0 +1,117 @@
+<?xml version="1.0" standalone="yes"?>
+<OpenDRIVE>
+    <header revMajor="1" revMinor="6" name="" version="1.00" north="0" south="0" east="0" west="0"/>
+    <road name="" length="100" id="1" junction="-1">
+        <planView>
+            <geometry s="0" x="0" y="0" hdg="0" length="100">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0">
+                <left>
+                    <lane id="2" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="broken solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0" type="solid solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid broken" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.12"/>
+                        <roadMark sOffset="25" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </right>
+            </laneSection>
+            <laneSection s="50">
+                <left>
+                    <lane id="2" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="1" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.12" laneChange="decrease"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12" laneChange="both"/>
+                    </lane>
+                    <lane id="-2" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.12" laneChange="increase"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+    <!-- the lanes 1 and -2 are not imported, the road mark of lane -2 has no sOffset -->
+    <road name="" length="100" id="2" junction="-1">
+        <planView>
+            <geometry s="0" x="0" y="50" hdg="0" length="100">
+                <line/>
+            </geometry>
+        </planView>
+        <lanes>
+            <laneSection s="0">
+                <left>
+                    <lane id="2" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="1" type="none" level="false">
+                        <width sOffset="0" a="1" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </left>
+                <center>
+                    <lane id="0" type="none" level="false">
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </center>
+                <right>
+                    <lane id="-1" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="broken" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="-2" type="none" level="false">
+                        <width sOffset="0" a="1" b="0" c="0" d="0"/>
+                        <roadMark type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                    <lane id="-3" type="driving" level="false">
+                        <width sOffset="0" a="3.5" b="0" c="0" d="0"/>
+                        <roadMark sOffset="0" type="solid" weight="standard" color="standard" width="0.12"/>
+                    </lane>
+                </right>
+            </laneSection>
+        </lanes>
+    </road>
+</OpenDRIVE>
