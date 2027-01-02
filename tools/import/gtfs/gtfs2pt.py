@@ -29,11 +29,8 @@ import sys
 import random
 import subprocess
 import collections
-import rtree
-import pandas as pd
 from collections import namedtuple
 from xml.sax.saxutils import escape
-pd.options.mode.chained_assignment = None  # default='warn'
 
 sys.path += [os.path.join(os.environ["SUMO_HOME"], "tools"),
              os.path.join(os.environ['SUMO_HOME'], 'tools', 'route')]
@@ -43,9 +40,7 @@ from sumolib.miscutils import euclidean, getBaseName, flattenPath, PRACTICAL_INF
 from sumolib.miscutils import benchmark  # noqa
 
 import gtfs2fcd  # noqa
-import gtfs2osm  # noqa
-import gtfsutils  # noqa
-from gtfsutils import OSM2SUMO_MODES, GTFS2OSM_MODES, SUMO_DECEL  # noqa
+from gtfsmodes import OSM2SUMO_MODES, GTFS2OSM_MODES, SUMO_DECEL  # noqa
 
 
 def get_options(args=None):
@@ -331,7 +326,9 @@ def traceMap(options, net, modePreferences, veh2mode, fixedStops, stopLookup, ra
     tripOrigins = tripOrigins or {}
     stopOrigins = stopOrigins or {}
     if options.poiOut is not None:
-        poiAliases = gtfsutils.getOutputIDMap(
+        from gtfsutils import getOutputIDMap
+
+        poiAliases = getOutputIDMap(
             {tid for byMode in geoRoutes.values() for tid in byMode}, tripOrigins)
         colorgen = sumolib.miscutils.Colorgen(('random', 1, 1))
         outf = open(options.poiOut, 'w')
@@ -449,6 +446,8 @@ def estimateTime(net, decel, time, edges):
 
 
 def map_stops(options, net, routes, rout, fixedStops, stopLookup, geoRoutes, tripOrigins, stopOrigins):
+    import gtfsutils
+
     MappedStop = namedtuple("MappedStop", ["id", "arrival", "until", "name", "block", "isParking"])
     stops = collections.defaultdict(list)
     stopDesc = collections.defaultdict(list)  # laneID -> [(typ, id, start, end, stopName, childs)]
@@ -701,13 +700,15 @@ def filter_trips(options, routes, stops, begin, end, vehicles, tripOrigins):
 def getTripAliases(stops, writtenRoutes, vehDeparts, tripOrigins, joinBlocks):
     if not tripOrigins:
         return {}
+    from gtfsutils import getOutputIDMap
+
     tripIDs = {vehicleID.rsplit('.', 1)[0] for _, vehs in vehDeparts for _, vehicleID, _, _, _, _ in vehs}
     if joinBlocks:
         for routeID in writtenRoutes:
             blocks = {stop.block for stop in stops[routeID]}
             if len(blocks) > 1:
                 tripIDs.update(blocks)
-    return gtfsutils.getOutputIDMap(tripIDs, tripOrigins)
+    return getOutputIDMap(tripIDs, tripOrigins)
 
 
 def writeVehicles(options, outf, vehDeparts, routeAliases, tripAliases):
@@ -725,6 +726,8 @@ def writeVehicles(options, outf, vehDeparts, routeAliases, tripAliases):
 
 class StopLookup:
     def __init__(self, fnames, net):
+        import rtree
+
         self._candidates = []
         self._net = net
         self._rtree = rtree.index.Index()
@@ -761,6 +764,10 @@ def removeDoubleHypen(string):
 
 
 def main(options):
+    import pandas as pd
+    import gtfsutils
+
+    pd.options.mode.chained_assignment = None  # default='warn'
     legacy_osm_routes = options.osm_routes and not options.stops
     noIntNet = options.network if legacy_osm_routes else ensureNoInternal(options)
 
@@ -779,6 +786,8 @@ def main(options):
             fixedStops[stop.id] = stop
     if legacy_osm_routes:
         # Import PT from GTFS and OSM routes
+        import gtfs2osm
+
         gtfs2osm.process(options, orignet)
     else:
         veh2mode = {}
