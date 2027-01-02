@@ -22,6 +22,7 @@
 #include <signal.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/foxtools/MsgHandlerSynchronized.h>
+#include <utils/gui/foxwidgets/MFXTranslator.h>
 #include <utils/gui/settings/GUICompleteSchemeStorage.h>
 #include <utils/options/OptionsIO.h>
 #include <utils/xml/XMLSubSys.h>
@@ -80,6 +81,9 @@ main(int argc, char** argv) {
             } else {
                 // create FX application
                 FXApp application("SUMO netedit", "netedit");
+                // FXApp::setTranslator does not delete the default translator
+                delete application.getTranslator();
+                application.setTranslator(new MFXTranslator(&application));
                 // Open display
                 application.init(argc, argv);
                 int minor, major;
