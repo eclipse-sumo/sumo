@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <inductionLoop id="e1_0b" lane="A0B0_0" pos="80.00" period="300.00" file="e1_0b.xml"/>
+    <inductionLoop id="e1_0a" lane="A0B0_0" pos="20.00" period="300.00" file="e1_0a.xml"/>
+    <inductionLoop id="e1_1" lane="B0C0_0" pos="50.00" period="300.00" file="e1_1.xml"/>
+    <inductionLoop id="e1_2" lane="C0D0_0" pos="50.00" period="300.00" file="e1_2.xml"/>
+    <inductionLoop id="e1_3" lane="D0E0_0" pos="50.00" period="300.00" file="e1_3.xml"/>
+</additional>

@@ -5,6 +5,9 @@ messstrecke
 # Tests detector types computation on an abstract net
 tri
 
+# Tests detector types with uncovered incoming edges and chained detectors (#13020)
+uncovered_inflows
+
 # user errors
 errors
 
