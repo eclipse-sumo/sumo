@@ -1,2 +1,5 @@
 100vehs
 param
+vtype_output
+vtype_inline
+ignore_vtype

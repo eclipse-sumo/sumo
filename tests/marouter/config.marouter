@@ -9,15 +9,18 @@ copy_test_path:input_od_o.fma
 copy_test_path:input_od.xml
 copy_test_path:input_trips.trips.xml
 copy_test_path:input_routes.rou.xml
+copy_test_path:input_additional.add.xml
 
 [collate_file]
 cfg:config.cfg
 routes:routes.rou.xml
+vtypes:vtypes.rou.xml
 aggregated:aggregated.xml
 log:log.txt
 
 [run_dependent_text]
 routes:<!--{[->]}-->
+vtypes:<!--{[->]}-->
 aggregated:<!--{[->]}-->
 
 [floating_point_tolerance]

@@ -141,6 +141,32 @@ computeAllPairs(RONet& net, OptionsCont& oc) {
 }
 
 
+void
+writeUsedVType(RONet& net, OutputDevice* const typeTarget, const std::string& typeID) {
+    if (typeTarget == nullptr) {
+        return;
+    }
+    const std::string& resolvedID = typeID == "" ? DEFAULT_VTYPE_ID : typeID;
+    const RandomDistributor<SUMOVTypeParameter*>* const dist = net.getVTypeDistribution(resolvedID);
+    if (dist != nullptr) {
+        for (const SUMOVTypeParameter* const type : dist->getVals()) {
+            if (!type->saved) {
+                type->write(*typeTarget);
+                type->saved = true;
+            }
+        }
+        return;
+    }
+    if (net.knowsVType(resolvedID)) {
+        const SUMOVTypeParameter* const type = net.getVehicleTypeSecure(resolvedID);
+        if (type != nullptr && !type->saved) {
+            type->write(*typeTarget);
+            type->saved = true;
+        }
+    }
+}
+
+
 /**
  * Computes the routes saving them
  */
@@ -266,12 +292,28 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
         }
         // update path costs and output
         OutputDevice* dev = net.getRouteOutput();
-        if (dev != nullptr) {
+        OutputDevice* typeOut = net.getTypesOutput();
+        if (dev != nullptr || typeOut != nullptr) {
+            const bool ignoreType = oc.getBool("ignore-vehicle-type");
+            OutputDevice* const typeTarget = typeOut != nullptr ? typeOut : dev;
             std::vector<std::string> tazParamKeys;
             if (oc.isSet("taz-param")) {
                 tazParamKeys = oc.getStringVector("taz-param");
             }
-            std::map<SUMOTime, std::string> sortedOut;
+            std::map<SUMOTime, std::vector<std::pair<std::string, std::string> > > sortedOut;
+            auto flushSorted = [&]() {
+                for (const auto& desc : sortedOut) {
+                    for (const auto& entry : desc.second) {
+                        if (!ignoreType) {
+                            writeUsedVType(net, typeTarget, entry.first);
+                        }
+                        if (dev != nullptr) {
+                            dev->writePreformattedTag(entry.second);
+                        }
+                    }
+                }
+                sortedOut.clear();
+            };
             SUMOTime lastEnd = -1;
             int num = 0;
             for (const ODCell* const c : matrix.getCells()) {
@@ -280,10 +322,7 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                     continue;
                 }
                 if (lastEnd >= 0 && lastEnd <= c->begin) {
-                    for (std::map<SUMOTime, std::string>::const_iterator desc = sortedOut.begin(); desc != sortedOut.end(); ++desc) {
-                        dev->writePreformattedTag(desc->second);
-                    }
-                    sortedOut.clear();
+                    flushSorted();
                 }
                 if (c->departures.empty()) {
                     const SUMOTime b = MAX2(begin, c->begin);
@@ -293,7 +332,7 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                     od.openTag(SUMO_TAG_FLOW).writeAttr(SUMO_ATTR_ID, oc.getString("prefix") + toString(num++));
                     od.writeAttr(SUMO_ATTR_BEGIN, time2string(b)).writeAttr(SUMO_ATTR_END, time2string(e));
                     od.writeAttr(SUMO_ATTR_NUMBER, numVehs);
-                    matrix.writeDefaultAttrs(od, oc.getBool("ignore-vehicle-type"), c);
+                    matrix.writeDefaultAttrs(od, ignoreType, c);
                     od.openTag(SUMO_TAG_ROUTE_DISTRIBUTION);
                     for (const std::shared_ptr<RORoute>& r : c->pathsVector) {
                         r->setCosts(router->recomputeCosts(r->getEdgeVector(), &defaultVehicle, begin));
@@ -301,9 +340,8 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                     }
                     od.closeTag();
                     od.closeTag();
-                    sortedOut[c->begin] += od.getString();
+                    sortedOut[c->begin].emplace_back(c->vehicleType, od.getString());
                 } else {
-                    const bool ignoreType = oc.getBool("ignore-vehicle-type");
                     for (auto deps : c->departures) {
                         if (deps.first >= end || deps.first < begin) {
                             continue;
@@ -312,7 +350,13 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                         for (const SUMOVehicleParameter& veh : deps.second) {
                             OutputDevice_String od(1);
 
-                            veh.write(od, OptionsCont::getOptions(), SUMO_TAG_VEHICLE, ignoreType || veh.vtypeid == DEFAULT_VTYPE_ID ? "" : veh.vtypeid);
+                            if (ignoreType) {
+                                SUMOVehicleParameter vehCopy = veh;
+                                vehCopy.parametersSet &= ~VEHPARS_VTYPE_SET;
+                                vehCopy.write(od, OptionsCont::getOptions(), SUMO_TAG_VEHICLE, "");
+                            } else {
+                                veh.write(od, OptionsCont::getOptions(), SUMO_TAG_VEHICLE, veh.vtypeid == DEFAULT_VTYPE_ID ? "" : veh.vtypeid);
+                            }
                             od.openTag(SUMO_TAG_ROUTE_DISTRIBUTION);
                             for (const std::shared_ptr<RORoute>& r : c->pathsVector) {
                                 r->setCosts(router->recomputeCosts(r->getEdgeVector(), &defaultVehicle, begin));
@@ -326,7 +370,7 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                                 }
                             }
                             od.closeTag();
-                            sortedOut[deps.first] += od.getString();
+                            sortedOut[deps.first].emplace_back(veh.vtypeid, od.getString());
                         }
                     }
                 }
@@ -334,9 +378,7 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                     lastEnd = c->end;
                 }
             }
-            for (std::map<SUMOTime, std::string>::const_iterator desc = sortedOut.begin(); desc != sortedOut.end(); ++desc) {
-                dev->writePreformattedTag(desc->second);
-            }
+            flushSorted();
             haveOutput = true;
         }
         if (!haveOutput) {
@@ -400,8 +442,15 @@ main(int argc, char** argv) {
         districts.makeDistricts(net->getDistricts());
         // load the matrix
         ODMatrix matrix(districts, oc.getFloat("scale"));
+        ROMARouteHandler handler(matrix, *net);
+        if (oc.isSet("additional-files")) {
+            for (const std::string& file : oc.getStringVector("additional-files")) {
+                if (!XMLSubSys::runParser(handler, file) && !oc.getBool("ignore-errors")) {
+                    throw ProcessError(TL("Loading failed."));
+                }
+            }
+        }
         matrix.loadMatrix(oc);
-        ROMARouteHandler handler(matrix);
         matrix.loadRoutes(oc, handler);
         if (matrix.getNumLoaded() == matrix.getNumDiscarded()) {
             throw ProcessError(TL("No valid vehicles loaded."));
