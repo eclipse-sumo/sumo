@@ -148,3 +148,6 @@ subDriveWay_short
 # 
 # Even after corrected matching, there is still a deadlock because train t4 which enters last never passes a switch or signal and therefore doesnt "see" any conflicts.
 driveWayShort_badMatch
+
+# Preserve a protected route prefix during periodic rerouting
+periodic_rerouting

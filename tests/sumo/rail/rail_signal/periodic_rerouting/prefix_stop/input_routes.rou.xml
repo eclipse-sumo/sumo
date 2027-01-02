@@ -1,0 +1,7 @@
+<routes>
+    <vType id="train" vClass="rail" length="35"/>
+    <vehicle id="train" type="train" depart="0" departSpeed="max">
+        <route edges="source beforeChoice beforeSlow afterSafe afterSlow sink"/>
+        <stop lane="beforeSlow_0" endPos="100" duration="2"/>
+    </vehicle>
+</routes>
