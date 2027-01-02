@@ -1,2 +1,5 @@
 # missing the bus and rerouting
 missed_bus
+
+# missing the bus and rerouting without personTrip using person modes attribute
+missed_bus_no_trip

@@ -56,7 +56,7 @@ SUMOVehicleParameter::SUMOVehicleParameter()
       repetitionProbability(-1),
       poissonRate(0),
       repetitionEnd(-1),
-      line(), fromTaz(), toTaz(), personNumber(0), containerNumber(0),
+      line(), fromTaz(), toTaz(), modes(0), personNumber(0), containerNumber(0),
       speedFactor(-1),
       calibratorSpeed(-1),
       insertionChecks((int)InsertionCheck::ALL),
@@ -323,6 +323,28 @@ SUMOVehicleParameter::write(OutputDevice& dev, const OptionsCont& oc, const Sumo
     // parking access rights
     if (wasSet(VEHPARS_PARKING_BADGES_SET)) {
         dev.writeNonEmptyAttr(SUMO_ATTR_PARKING_BADGES, joinToString(parkingBadges, " "));
+    }
+    // modes and vTypes (transportables only)
+    if (modes != 0) {
+        std::vector<std::string> allowedModes;
+        if ((modes & SVC_BUS) != 0) {
+            allowedModes.push_back("public");
+        }
+        if ((modes & SVC_PASSENGER) != 0) {
+            allowedModes.push_back("car");
+        }
+        if ((modes & SVC_TAXI) != 0) {
+            allowedModes.push_back("taxi");
+        }
+        if ((modes & SVC_BICYCLE) != 0) {
+            allowedModes.push_back("bicycle");
+        }
+        if (!allowedModes.empty()) {
+            dev.writeAttr(SUMO_ATTR_MODES, allowedModes);
+        }
+    }
+    if (!vTypes.empty()) {
+        dev.writeAttr(SUMO_ATTR_VTYPES, vTypes);
     }
 }
 

@@ -1217,24 +1217,21 @@ RORouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
     const ROPerson::PlanItem* const lastStage = myActivePlan->empty() ? nullptr : myActivePlan->back();
     parseWalkPositions(attrs, myVehicleParameter->id, from, to, departPos, arrivalPos, busStopID, lastStage, ok);
 
-    const std::string modes = attrs.getOpt<std::string>(SUMO_ATTR_MODES, id, ok, "");
-    const std::string group = attrs.getOpt<std::string>(SUMO_ATTR_GROUP, id, ok, "");
+    const bool isWalk = !myElementStack.empty() && myElementStack.back() == SUMO_TAG_WALK;
     SVCPermissions modeSet = 0;
-    for (StringTokenizer st(modes); st.hasNext();) {
-        const std::string mode = st.next();
-        if (mode == "car") {
-            modeSet |= SVC_PASSENGER;
-        } else if (mode == "taxi") {
-            modeSet |= SVC_TAXI;
-        } else if (mode == "bicycle") {
-            modeSet |= SVC_BICYCLE;
-        } else if (mode == "public") {
-            modeSet |= SVC_BUS;
+    if (!isWalk) {
+        if (attrs.hasAttribute(SUMO_ATTR_MODES)) {
+            const std::string modes = attrs.getOpt<std::string>(SUMO_ATTR_MODES, id, ok, "");
+            std::string errorMsg;
+            if (!SUMOVehicleParameter::parsePersonModes(modes, "person", id, modeSet, errorMsg)) {
+                throw InvalidArgument(errorMsg);
+            }
         } else {
-            throw InvalidArgument("Unknown person mode '" + mode + "'.");
+            modeSet = myVehicleParameter->modes;
         }
     }
-    const std::string types = attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, "");
+    const std::string group = attrs.getOpt<std::string>(SUMO_ATTR_GROUP, id, ok, "");
+    const std::string types = isWalk ? "" : attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, myVehicleParameter->vTypes);
     double walkFactor = attrs.getOpt<double>(SUMO_ATTR_WALKFACTOR, id, ok, OptionsCont::getOptions().getFloat("persontrip.walkfactor"));
     if (ok) {
         const std::string originStopID = myActivePlan->empty() ?  "" : myActivePlan->back()->getStopDest();

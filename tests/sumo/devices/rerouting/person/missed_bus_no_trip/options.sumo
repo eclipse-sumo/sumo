@@ -1,0 +1,4 @@
+--net-file=net.net.xml --additional input_additional.add.xml
+--route-files=input_routes.rou.xml --tripinfo-output tripinfos.xml
+--vehroute-output vehroutes.xml
+--persontrip.walkfactor 2 --person-device.rerouting.probability 1 --person-device.rerouting.period 50

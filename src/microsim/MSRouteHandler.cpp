@@ -1624,20 +1624,23 @@ MSRouteHandler::addPersonTrip(const SUMOSAXAttributes& attrs) {
             return;
         }
 
+        const bool isWalk = !myElementStack.empty() && myElementStack.back() == SUMO_TAG_WALK;
         SVCPermissions modeSet = 0;
-        if (attrs.hasAttribute(SUMO_ATTR_MODES)) {
-            const std::string modes = attrs.getOpt<std::string>(SUMO_ATTR_MODES, id, ok, "");
-            std::string errorMsg;
-            // try to parse person modes
-            if (!SUMOVehicleParameter::parsePersonModes(modes, "person", id, modeSet, errorMsg)) {
-                throw InvalidArgument(errorMsg);
+        if (!isWalk) {
+            if (attrs.hasAttribute(SUMO_ATTR_MODES)) {
+                const std::string modes = attrs.getOpt<std::string>(SUMO_ATTR_MODES, id, ok, "");
+                std::string errorMsg;
+                // try to parse person modes
+                if (!SUMOVehicleParameter::parsePersonModes(modes, "person", id, modeSet, errorMsg)) {
+                    throw InvalidArgument(errorMsg);
+                }
+            } else {
+                modeSet = myVehicleParameter->modes;
             }
-        } else {
-            modeSet = myVehicleParameter->modes;
         }
         const std::string group = attrs.getOpt<std::string>(SUMO_ATTR_GROUP, id, ok, OptionsCont::getOptions().getString("persontrip.default.group"));
         MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
-        const std::string types = attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, myVehicleParameter->vTypes);
+        const std::string types = isWalk ? "" : attrs.getOpt<std::string>(SUMO_ATTR_VTYPES, id, ok, myVehicleParameter->vTypes);
         for (StringTokenizer st(types); st.hasNext();) {
             const std::string vtypeid = st.next();
             const MSVehicleType* const vType = vehControl.getVType(vtypeid);

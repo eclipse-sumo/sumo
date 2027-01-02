@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T21:01:06.924333+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.skip-ptlines value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="p_override" depart="0.00" modes="public" arrival="101.00">
+        <ride from="beg" to="end" arrivalPos="250.00" lines="p_override_0"/>
+    </person>
+
+    <vehicle id="p_override_0" depart="triggered" arrivalPos="250.00" arrivalSpeed="0.00" arrival="101.00">
+        <routeDistribution>
+            <route replacedOnEdge="" reason="person:p_override" replacedAtTime="0.00" probability="0" edges="beg"/>
+            <route edges="beg middle end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <person id="p_vtypes" depart="0.00" vTypes="myCar" arrival="126.00">
+        <ride from="beg" to="end" arrivalPos="250.00" lines="p_vtypes_0"/>
+    </person>
+
+    <vehicle id="p_vtypes_0" type="myCar" depart="triggered" arrivalPos="250.00" arrivalSpeed="0.00" arrival="126.00">
+        <routeDistribution>
+            <route replacedOnEdge="" reason="person:p_vtypes" replacedAtTime="0.00" probability="0" edges="beg"/>
+            <route edges="beg middle end"/>
+        </routeDistribution>
+    </vehicle>
+
+    <person id="p_default" depart="0.00" modes="public" arrival="515.00">
+        <walk edges="beg" busStop="beg_0"/>
+        <ride from="beg" to="left" busStop="left_0" intended="bus.1" depart="310.00"/>
+        <ride from="left" to="end" busStop="end_0" intended="bus2.1" depart="370.00"/>
+        <walk edges="end"/>
+    </person>
+
+    <person id="p_walk" depart="0.00" modes="public" arrival="1260.00">
+        <walk edges="beg middle end"/>
+    </person>
+
+</routes>
