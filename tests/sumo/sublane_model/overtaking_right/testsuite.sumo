@@ -10,6 +10,9 @@ overtaking_right_road_speed
 # overtaking on the right forbidden on german motorways (unless congested) but the driver is configured to ignore it
 overtaking_right_forbidden_violate
 
+# the slower leader on the left returns to the right lane. The ego vehicle overtakes it on the left
+overtaking_right_forbidden_leader_returns
+
 # overtaking on the right forbidden on german motorways (unless congested).
 # The ego vehicle is approaching very fast and cannot avoid overtaking but should at least slow down
 overtaking_right_forbidden_to_fast_to_stop
