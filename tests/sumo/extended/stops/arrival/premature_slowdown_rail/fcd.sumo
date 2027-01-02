@@ -95,58 +95,58 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="t_0" speed="16.50" arrivalDelay="-58.28"/>
     </timestep>
     <timestep time="18.00">
-        <vehicle id="t_0" speed="16.50" arrivalDelay="-58.34"/>
+        <vehicle id="t_0" speed="16.50" arrivalDelay="-54.27"/>
     </timestep>
     <timestep time="19.00">
-        <vehicle id="t_0" speed="16.50" arrivalDelay="-58.38"/>
+        <vehicle id="t_0" speed="16.50" arrivalDelay="-54.26"/>
     </timestep>
     <timestep time="20.00">
-        <vehicle id="t_0" speed="16.24" arrivalDelay="-58.13"/>
+        <vehicle id="t_0" speed="16.24" arrivalDelay="-57.77"/>
     </timestep>
     <timestep time="21.00">
-        <vehicle id="t_0" speed="15.24" arrivalDelay="-58.09"/>
+        <vehicle id="t_0" speed="15.24" arrivalDelay="-57.64"/>
     </timestep>
     <timestep time="22.00">
-        <vehicle id="t_0" speed="14.24" arrivalDelay="-58.02"/>
+        <vehicle id="t_0" speed="14.24" arrivalDelay="-57.51"/>
     </timestep>
     <timestep time="23.00">
-        <vehicle id="t_0" speed="13.24" arrivalDelay="-57.92"/>
+        <vehicle id="t_0" speed="13.24" arrivalDelay="-57.37"/>
     </timestep>
     <timestep time="24.00">
-        <vehicle id="t_0" speed="12.24" arrivalDelay="-57.79"/>
+        <vehicle id="t_0" speed="12.24" arrivalDelay="-57.23"/>
     </timestep>
     <timestep time="25.00">
-        <vehicle id="t_0" speed="11.24" arrivalDelay="-57.63"/>
+        <vehicle id="t_0" speed="11.24" arrivalDelay="-57.08"/>
     </timestep>
     <timestep time="26.00">
-        <vehicle id="t_0" speed="10.24" arrivalDelay="-57.44"/>
+        <vehicle id="t_0" speed="10.24" arrivalDelay="-56.93"/>
     </timestep>
     <timestep time="27.00">
-        <vehicle id="t_0" speed="9.24" arrivalDelay="-57.22"/>
+        <vehicle id="t_0" speed="9.24" arrivalDelay="-56.77"/>
     </timestep>
     <timestep time="28.00">
-        <vehicle id="t_0" speed="8.24" arrivalDelay="-56.97"/>
+        <vehicle id="t_0" speed="8.24" arrivalDelay="-56.60"/>
     </timestep>
     <timestep time="29.00">
-        <vehicle id="t_0" speed="7.24" arrivalDelay="-56.69"/>
+        <vehicle id="t_0" speed="7.24" arrivalDelay="-56.42"/>
     </timestep>
     <timestep time="30.00">
-        <vehicle id="t_0" speed="6.24" arrivalDelay="-56.38"/>
+        <vehicle id="t_0" speed="6.24" arrivalDelay="-56.22"/>
     </timestep>
     <timestep time="31.00">
-        <vehicle id="t_0" speed="5.24" arrivalDelay="-56.04"/>
+        <vehicle id="t_0" speed="5.24" arrivalDelay="-56.01"/>
     </timestep>
     <timestep time="32.00">
-        <vehicle id="t_0" speed="4.24" arrivalDelay="-55.67"/>
+        <vehicle id="t_0" speed="4.24" arrivalDelay="-55.77"/>
     </timestep>
     <timestep time="33.00">
-        <vehicle id="t_0" speed="3.24" arrivalDelay="-55.27"/>
+        <vehicle id="t_0" speed="3.24" arrivalDelay="-55.51"/>
     </timestep>
     <timestep time="34.00">
-        <vehicle id="t_0" speed="2.24" arrivalDelay="-54.83"/>
+        <vehicle id="t_0" speed="2.24" arrivalDelay="-55.19"/>
     </timestep>
     <timestep time="35.00">
-        <vehicle id="t_0" speed="1.24" arrivalDelay="-54.37"/>
+        <vehicle id="t_0" speed="1.24" arrivalDelay="-54.79"/>
     </timestep>
     <timestep time="36.00">
         <vehicle id="t_0" speed="0.24" arrivalDelay="-53.88"/>
@@ -1058,154 +1058,154 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="t_0" speed="28.40" arrivalDelay="-2.55"/>
     </timestep>
     <timestep time="339.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.41"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.43"/>
     </timestep>
     <timestep time="340.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.27"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.31"/>
     </timestep>
     <timestep time="341.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.13"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.19"/>
     </timestep>
     <timestep time="342.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.99"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-2.08"/>
     </timestep>
     <timestep time="343.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.85"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.97"/>
     </timestep>
     <timestep time="344.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.71"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.87"/>
     </timestep>
     <timestep time="345.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.57"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.77"/>
     </timestep>
     <timestep time="346.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.43"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.68"/>
     </timestep>
     <timestep time="347.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.29"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.60"/>
     </timestep>
     <timestep time="348.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.15"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.51"/>
     </timestep>
     <timestep time="349.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.01"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.44"/>
     </timestep>
     <timestep time="350.00">
-        <vehicle id="t_0" speed="28.40" arrivalDelay="-0.88"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.37"/>
     </timestep>
     <timestep time="351.00">
-        <vehicle id="t_0" speed="28.90" arrivalDelay="-1.02"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.30"/>
     </timestep>
     <timestep time="352.00">
-        <vehicle id="t_0" speed="28.35" arrivalDelay="-0.58"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.25"/>
     </timestep>
     <timestep time="353.00">
-        <vehicle id="t_0" speed="28.85" arrivalDelay="-0.72"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.19"/>
     </timestep>
     <timestep time="354.00">
-        <vehicle id="t_0" speed="29.34" arrivalDelay="-0.84"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.15"/>
     </timestep>
     <timestep time="355.00">
-        <vehicle id="t_0" speed="29.82" arrivalDelay="-1.05"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.11"/>
     </timestep>
     <timestep time="356.00">
-        <vehicle id="t_0" speed="28.75" arrivalDelay="-1.32"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.07"/>
     </timestep>
     <timestep time="357.00">
-        <vehicle id="t_0" speed="27.68" arrivalDelay="-1.55"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.04"/>
     </timestep>
     <timestep time="358.00">
-        <vehicle id="t_0" speed="27.68" arrivalDelay="-1.96"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.02"/>
     </timestep>
     <timestep time="359.00">
-        <vehicle id="t_0" speed="27.68" arrivalDelay="-2.36"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.01"/>
     </timestep>
     <timestep time="360.00">
-        <vehicle id="t_0" speed="27.68" arrivalDelay="-2.75"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-1.00"/>
     </timestep>
     <timestep time="361.00">
-        <vehicle id="t_0" speed="27.68" arrivalDelay="-3.12"/>
+        <vehicle id="t_0" speed="28.40" arrivalDelay="-5.38"/>
     </timestep>
     <timestep time="362.00">
-        <vehicle id="t_0" speed="27.50" arrivalDelay="-3.21"/>
+        <vehicle id="t_0" speed="27.50" arrivalDelay="-5.72"/>
     </timestep>
     <timestep time="363.00">
-        <vehicle id="t_0" speed="26.50" arrivalDelay="-3.51"/>
+        <vehicle id="t_0" speed="26.50" arrivalDelay="-5.63"/>
     </timestep>
     <timestep time="364.00">
-        <vehicle id="t_0" speed="25.50" arrivalDelay="-3.78"/>
+        <vehicle id="t_0" speed="25.50" arrivalDelay="-5.53"/>
     </timestep>
     <timestep time="365.00">
-        <vehicle id="t_0" speed="24.50" arrivalDelay="-4.03"/>
+        <vehicle id="t_0" speed="24.50" arrivalDelay="-5.43"/>
     </timestep>
     <timestep time="366.00">
-        <vehicle id="t_0" speed="23.50" arrivalDelay="-4.24"/>
+        <vehicle id="t_0" speed="23.50" arrivalDelay="-5.32"/>
     </timestep>
     <timestep time="367.00">
-        <vehicle id="t_0" speed="22.50" arrivalDelay="-4.42"/>
+        <vehicle id="t_0" speed="22.50" arrivalDelay="-5.22"/>
     </timestep>
     <timestep time="368.00">
-        <vehicle id="t_0" speed="21.50" arrivalDelay="-4.57"/>
+        <vehicle id="t_0" speed="21.50" arrivalDelay="-5.11"/>
     </timestep>
     <timestep time="369.00">
-        <vehicle id="t_0" speed="20.50" arrivalDelay="-4.69"/>
+        <vehicle id="t_0" speed="20.50" arrivalDelay="-5.00"/>
     </timestep>
     <timestep time="370.00">
-        <vehicle id="t_0" speed="19.50" arrivalDelay="-4.78"/>
+        <vehicle id="t_0" speed="19.50" arrivalDelay="-4.89"/>
     </timestep>
     <timestep time="371.00">
-        <vehicle id="t_0" speed="18.50" arrivalDelay="-4.84"/>
+        <vehicle id="t_0" speed="18.50" arrivalDelay="-4.77"/>
     </timestep>
     <timestep time="372.00">
-        <vehicle id="t_0" speed="17.50" arrivalDelay="-4.87"/>
+        <vehicle id="t_0" speed="17.50" arrivalDelay="-4.66"/>
     </timestep>
     <timestep time="373.00">
-        <vehicle id="t_0" speed="16.50" arrivalDelay="-4.87"/>
+        <vehicle id="t_0" speed="16.50" arrivalDelay="-4.53"/>
     </timestep>
     <timestep time="374.00">
-        <vehicle id="t_0" speed="15.50" arrivalDelay="-4.84"/>
+        <vehicle id="t_0" speed="15.50" arrivalDelay="-4.41"/>
     </timestep>
     <timestep time="375.00">
-        <vehicle id="t_0" speed="14.50" arrivalDelay="-4.78"/>
+        <vehicle id="t_0" speed="14.50" arrivalDelay="-4.28"/>
     </timestep>
     <timestep time="376.00">
-        <vehicle id="t_0" speed="13.50" arrivalDelay="-4.69"/>
+        <vehicle id="t_0" speed="13.50" arrivalDelay="-4.14"/>
     </timestep>
     <timestep time="377.00">
-        <vehicle id="t_0" speed="12.50" arrivalDelay="-4.57"/>
+        <vehicle id="t_0" speed="12.50" arrivalDelay="-4.00"/>
     </timestep>
     <timestep time="378.00">
-        <vehicle id="t_0" speed="11.50" arrivalDelay="-4.42"/>
+        <vehicle id="t_0" speed="11.50" arrivalDelay="-3.86"/>
     </timestep>
     <timestep time="379.00">
-        <vehicle id="t_0" speed="10.50" arrivalDelay="-4.24"/>
+        <vehicle id="t_0" speed="10.50" arrivalDelay="-3.70"/>
     </timestep>
     <timestep time="380.00">
-        <vehicle id="t_0" speed="9.50" arrivalDelay="-4.02"/>
+        <vehicle id="t_0" speed="9.50" arrivalDelay="-3.54"/>
     </timestep>
     <timestep time="381.00">
-        <vehicle id="t_0" speed="8.50" arrivalDelay="-3.78"/>
+        <vehicle id="t_0" speed="8.50" arrivalDelay="-3.37"/>
     </timestep>
     <timestep time="382.00">
-        <vehicle id="t_0" speed="7.50" arrivalDelay="-3.51"/>
+        <vehicle id="t_0" speed="7.50" arrivalDelay="-3.19"/>
     </timestep>
     <timestep time="383.00">
-        <vehicle id="t_0" speed="6.50" arrivalDelay="-3.21"/>
+        <vehicle id="t_0" speed="6.50" arrivalDelay="-3.00"/>
     </timestep>
     <timestep time="384.00">
-        <vehicle id="t_0" speed="5.50" arrivalDelay="-2.87"/>
+        <vehicle id="t_0" speed="5.50" arrivalDelay="-2.79"/>
     </timestep>
     <timestep time="385.00">
-        <vehicle id="t_0" speed="4.50" arrivalDelay="-2.51"/>
+        <vehicle id="t_0" speed="4.50" arrivalDelay="-2.56"/>
     </timestep>
     <timestep time="386.00">
-        <vehicle id="t_0" speed="3.50" arrivalDelay="-2.11"/>
+        <vehicle id="t_0" speed="3.50" arrivalDelay="-2.30"/>
     </timestep>
     <timestep time="387.00">
-        <vehicle id="t_0" speed="2.50" arrivalDelay="-1.69"/>
+        <vehicle id="t_0" speed="2.50" arrivalDelay="-2.00"/>
     </timestep>
     <timestep time="388.00">
-        <vehicle id="t_0" speed="1.50" arrivalDelay="-1.24"/>
+        <vehicle id="t_0" speed="1.50" arrivalDelay="-1.62"/>
     </timestep>
     <timestep time="389.00">
         <vehicle id="t_0" speed="0.50" arrivalDelay="-0.75"/>
@@ -1883,229 +1883,229 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <vehicle id="t_0" speed="23.93" arrivalDelay="-9.08"/>
     </timestep>
     <timestep time="614.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.80"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.82"/>
     </timestep>
     <timestep time="615.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.53"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.55"/>
     </timestep>
     <timestep time="616.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.25"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.29"/>
     </timestep>
     <timestep time="617.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.98"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-8.03"/>
     </timestep>
     <timestep time="618.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.70"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.78"/>
     </timestep>
     <timestep time="619.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.43"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.53"/>
     </timestep>
     <timestep time="620.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.15"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.28"/>
     </timestep>
     <timestep time="621.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.88"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-7.04"/>
     </timestep>
     <timestep time="622.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.60"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.80"/>
     </timestep>
     <timestep time="623.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.33"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.57"/>
     </timestep>
     <timestep time="624.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.06"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.33"/>
     </timestep>
     <timestep time="625.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.78"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-6.11"/>
     </timestep>
     <timestep time="626.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.51"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.88"/>
     </timestep>
     <timestep time="627.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.23"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.66"/>
     </timestep>
     <timestep time="628.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.96"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.45"/>
     </timestep>
     <timestep time="629.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.68"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.23"/>
     </timestep>
     <timestep time="630.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.41"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-5.03"/>
     </timestep>
     <timestep time="631.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.13"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.82"/>
     </timestep>
     <timestep time="632.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.86"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.62"/>
     </timestep>
     <timestep time="633.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.58"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.43"/>
     </timestep>
     <timestep time="634.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.31"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.24"/>
     </timestep>
     <timestep time="635.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.03"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-4.05"/>
     </timestep>
     <timestep time="636.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.76"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.87"/>
     </timestep>
     <timestep time="637.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.48"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.69"/>
     </timestep>
     <timestep time="638.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.21"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.52"/>
     </timestep>
     <timestep time="639.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.93"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.35"/>
     </timestep>
     <timestep time="640.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.66"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.19"/>
     </timestep>
     <timestep time="641.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.38"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-3.03"/>
     </timestep>
     <timestep time="642.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.11"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.88"/>
     </timestep>
     <timestep time="643.00">
-        <vehicle id="t_0" speed="23.93" arrivalDelay="-0.84"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.73"/>
     </timestep>
     <timestep time="644.00">
-        <vehicle id="t_0" speed="24.56" arrivalDelay="-1.24"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.59"/>
     </timestep>
     <timestep time="645.00">
-        <vehicle id="t_0" speed="23.90" arrivalDelay="-0.27"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.45"/>
     </timestep>
     <timestep time="646.00">
-        <vehicle id="t_0" speed="24.53" arrivalDelay="-0.68"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.32"/>
     </timestep>
     <timestep time="647.00">
-        <vehicle id="t_0" speed="25.13" arrivalDelay="-1.04"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.19"/>
     </timestep>
     <timestep time="648.00">
-        <vehicle id="t_0" speed="24.07" arrivalDelay="0.07"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-2.07"/>
     </timestep>
     <timestep time="649.00">
-        <vehicle id="t_0" speed="24.69" arrivalDelay="-0.40"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.95"/>
     </timestep>
     <timestep time="650.00">
-        <vehicle id="t_0" speed="25.29" arrivalDelay="-0.87"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.84"/>
     </timestep>
     <timestep time="651.00">
-        <vehicle id="t_0" speed="25.87" arrivalDelay="-1.35"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.74"/>
     </timestep>
     <timestep time="652.00">
-        <vehicle id="t_0" speed="24.81" arrivalDelay="-1.35"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.64"/>
     </timestep>
     <timestep time="653.00">
-        <vehicle id="t_0" speed="23.75" arrivalDelay="-1.29"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.55"/>
     </timestep>
     <timestep time="654.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-1.41"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.47"/>
     </timestep>
     <timestep time="655.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-1.65"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.39"/>
     </timestep>
     <timestep time="656.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-1.89"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.32"/>
     </timestep>
     <timestep time="657.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-2.15"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.25"/>
     </timestep>
     <timestep time="658.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-2.40"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.20"/>
     </timestep>
     <timestep time="659.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-2.66"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.15"/>
     </timestep>
     <timestep time="660.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-2.93"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.10"/>
     </timestep>
     <timestep time="661.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-3.20"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.07"/>
     </timestep>
     <timestep time="662.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-3.48"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.04"/>
     </timestep>
     <timestep time="663.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-3.75"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.02"/>
     </timestep>
     <timestep time="664.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-4.02"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.00"/>
     </timestep>
     <timestep time="665.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-4.27"/>
+        <vehicle id="t_0" speed="23.93" arrivalDelay="-1.00"/>
     </timestep>
     <timestep time="666.00">
-        <vehicle id="t_0" speed="23.35" arrivalDelay="-4.31"/>
+        <vehicle id="t_0" speed="23.50" arrivalDelay="-5.32"/>
     </timestep>
     <timestep time="667.00">
-        <vehicle id="t_0" speed="22.50" arrivalDelay="-4.42"/>
+        <vehicle id="t_0" speed="22.50" arrivalDelay="-5.22"/>
     </timestep>
     <timestep time="668.00">
-        <vehicle id="t_0" speed="21.50" arrivalDelay="-4.57"/>
+        <vehicle id="t_0" speed="21.50" arrivalDelay="-5.11"/>
     </timestep>
     <timestep time="669.00">
-        <vehicle id="t_0" speed="20.50" arrivalDelay="-4.69"/>
+        <vehicle id="t_0" speed="20.50" arrivalDelay="-5.00"/>
     </timestep>
     <timestep time="670.00">
-        <vehicle id="t_0" speed="19.50" arrivalDelay="-4.78"/>
+        <vehicle id="t_0" speed="19.50" arrivalDelay="-4.89"/>
     </timestep>
     <timestep time="671.00">
-        <vehicle id="t_0" speed="18.50" arrivalDelay="-4.84"/>
+        <vehicle id="t_0" speed="18.50" arrivalDelay="-4.77"/>
     </timestep>
     <timestep time="672.00">
-        <vehicle id="t_0" speed="17.50" arrivalDelay="-4.87"/>
+        <vehicle id="t_0" speed="17.50" arrivalDelay="-4.65"/>
     </timestep>
     <timestep time="673.00">
-        <vehicle id="t_0" speed="16.50" arrivalDelay="-4.87"/>
+        <vehicle id="t_0" speed="16.50" arrivalDelay="-4.53"/>
     </timestep>
     <timestep time="674.00">
-        <vehicle id="t_0" speed="15.50" arrivalDelay="-4.84"/>
+        <vehicle id="t_0" speed="15.50" arrivalDelay="-4.41"/>
     </timestep>
     <timestep time="675.00">
-        <vehicle id="t_0" speed="14.50" arrivalDelay="-4.78"/>
+        <vehicle id="t_0" speed="14.50" arrivalDelay="-4.27"/>
     </timestep>
     <timestep time="676.00">
-        <vehicle id="t_0" speed="13.50" arrivalDelay="-4.69"/>
+        <vehicle id="t_0" speed="13.50" arrivalDelay="-4.14"/>
     </timestep>
     <timestep time="677.00">
-        <vehicle id="t_0" speed="12.50" arrivalDelay="-4.57"/>
+        <vehicle id="t_0" speed="12.50" arrivalDelay="-4.00"/>
     </timestep>
     <timestep time="678.00">
-        <vehicle id="t_0" speed="11.50" arrivalDelay="-4.42"/>
+        <vehicle id="t_0" speed="11.50" arrivalDelay="-3.85"/>
     </timestep>
     <timestep time="679.00">
-        <vehicle id="t_0" speed="10.50" arrivalDelay="-4.24"/>
+        <vehicle id="t_0" speed="10.50" arrivalDelay="-3.70"/>
     </timestep>
     <timestep time="680.00">
-        <vehicle id="t_0" speed="9.50" arrivalDelay="-4.02"/>
+        <vehicle id="t_0" speed="9.50" arrivalDelay="-3.54"/>
     </timestep>
     <timestep time="681.00">
-        <vehicle id="t_0" speed="8.50" arrivalDelay="-3.78"/>
+        <vehicle id="t_0" speed="8.50" arrivalDelay="-3.37"/>
     </timestep>
     <timestep time="682.00">
-        <vehicle id="t_0" speed="7.50" arrivalDelay="-3.51"/>
+        <vehicle id="t_0" speed="7.50" arrivalDelay="-3.19"/>
     </timestep>
     <timestep time="683.00">
-        <vehicle id="t_0" speed="6.50" arrivalDelay="-3.21"/>
+        <vehicle id="t_0" speed="6.50" arrivalDelay="-3.00"/>
     </timestep>
     <timestep time="684.00">
-        <vehicle id="t_0" speed="5.50" arrivalDelay="-2.87"/>
+        <vehicle id="t_0" speed="5.50" arrivalDelay="-2.79"/>
     </timestep>
     <timestep time="685.00">
-        <vehicle id="t_0" speed="4.50" arrivalDelay="-2.51"/>
+        <vehicle id="t_0" speed="4.50" arrivalDelay="-2.56"/>
     </timestep>
     <timestep time="686.00">
-        <vehicle id="t_0" speed="3.50" arrivalDelay="-2.12"/>
+        <vehicle id="t_0" speed="3.50" arrivalDelay="-2.30"/>
     </timestep>
     <timestep time="687.00">
-        <vehicle id="t_0" speed="2.50" arrivalDelay="-1.69"/>
+        <vehicle id="t_0" speed="2.50" arrivalDelay="-2.00"/>
     </timestep>
     <timestep time="688.00">
-        <vehicle id="t_0" speed="1.50" arrivalDelay="-1.24"/>
+        <vehicle id="t_0" speed="1.50" arrivalDelay="-1.62"/>
     </timestep>
     <timestep time="689.00">
         <vehicle id="t_0" speed="0.50" arrivalDelay="-0.75"/>
