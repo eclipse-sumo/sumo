@@ -5,6 +5,7 @@ on:
     paths-ignore:  # but ignore documentation and markdown files
       - 'docs/**'
       - '**/*.md'
+      - 'tests/netedit/**'
     branches:
       - '**'
     tags:
