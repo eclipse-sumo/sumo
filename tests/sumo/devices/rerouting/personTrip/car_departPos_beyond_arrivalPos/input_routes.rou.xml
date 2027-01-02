@@ -1,0 +1,21 @@
+<routes>
+    <!-- the bus stop separates both positions, so the car drives a loop -->
+    <person id="loop" depart="0" departPos="950">
+        <personTrip from="A0B0" to="A0B0" arrivalPos="20" modes="car"/>
+    </person>
+    <!-- departPos lies beyond arrivalPos in the same section of the edge -->
+    <person id="car" depart="200" departPos="950">
+        <personTrip from="A0B0" to="A0B0" arrivalPos="945" modes="car"/>
+    </person>
+    <person id="bicycle" depart="200" departPos="950">
+        <personTrip from="A0B0" to="A0B0" arrivalPos="945" modes="bicycle"/>
+    </person>
+    <!-- arrivalPos at the position where the bus stop splits the edge: walking is faster than the loop -->
+    <person id="split" depart="400" departPos="150">
+        <personTrip from="A0B0" to="A0B0" arrivalPos="50" modes="car"/>
+    </person>
+    <!-- the destination is the bus stop behind departPos, so the car drives a loop -->
+    <person id="stop" depart="600" departPos="950">
+        <personTrip from="A0B0" busStop="bs0" modes="car"/>
+    </person>
+</routes>

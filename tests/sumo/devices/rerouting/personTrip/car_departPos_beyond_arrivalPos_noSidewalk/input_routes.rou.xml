@@ -1,0 +1,13 @@
+<routes>
+    <!-- departPos lies beyond arrivalPos in the same section of the edge -->
+    <person id="inside" depart="0" departPos="400">
+        <personTrip from="AB" to="AB" arrivalPos="100" modes="car"/>
+    </person>
+    <person id="edgeEnd" depart="100" departPos="500">
+        <personTrip from="AB" to="AB" arrivalPos="100" modes="car"/>
+    </person>
+    <!-- the parking area separates both positions -->
+    <person id="split" depart="200" departPos="400">
+        <personTrip from="AB" to="AB" arrivalPos="20" modes="car"/>
+    </person>
+</routes>

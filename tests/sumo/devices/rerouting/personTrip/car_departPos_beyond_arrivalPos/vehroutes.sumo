@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T18:52:03.271705+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.route-length value="true"/>
+        <vehroute-output.skip-ptlines value="true"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <persontrip.transfer.car-walk value="ptStops"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="loop" depart="0.00" departPos="950.00" arrival="87.00">
+        <ride from="A0B0" to="A0B0" arrivalPos="20.00" lines="loop_0" routeLength="1050.55"/>
+    </person>
+
+    <vehicle id="loop_0" depart="triggered" departPos="950.00" arrivalPos="20.00" arrivalSpeed="0.00" arrival="87.00" routeLength="1050.55">
+        <routeDistribution>
+            <route replacedOnEdge="" reason="person:loop" replacedAtTime="0.00" probability="0" edges="A0B0" routeLength="35.60"/>
+            <route edges="A0B0 B0A0 A0B0"/>
+        </routeDistribution>
+    </vehicle>
+
+    <person id="bicycle" depart="200.00" departPos="950.00" arrival="204.00">
+        <walk edges="A0B0" arrivalPos="945.00" routeLength="5.00"/>
+    </person>
+
+    <person id="car" depart="200.00" departPos="950.00" arrival="205.00">
+        <walk edges="A0B0" arrivalPos="945.00" routeLength="5.00"/>
+    </person>
+
+    <person id="split" depart="400.00" departPos="150.00" arrival="480.00">
+        <walk edges="A0B0" arrivalPos="50.00" routeLength="100.00"/>
+    </person>
+
+    <person id="stop" depart="600.00" departPos="950.00" arrival="691.00">
+        <ride from="A0B0" to="A0B0" busStop="bs0" lines="stop_0" routeLength="1080.55"/>
+    </person>
+
+    <vehicle id="stop_0" depart="triggered" departPos="950.00" arrivalPos="50.00" arrivalSpeed="0.00" arrival="691.00" routeLength="1080.55">
+        <routeDistribution>
+            <route replacedOnEdge="" reason="person:stop" replacedAtTime="600.00" probability="0" edges="A0B0" routeLength="35.60"/>
+            <route edges="A0B0 B0A0 A0B0"/>
+        </routeDistribution>
+    </vehicle>
+
+</routes>

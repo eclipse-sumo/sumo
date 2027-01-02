@@ -1,0 +1,6 @@
+Warning: No connection between edge 'AB' and edge 'AB' found with vClass passenger.
+Warning: Person 'inside' could not find sidewalk on edge 'AB', time=0.00.
+Warning: No connection between edge 'AB' and edge 'AB' found with vClass passenger.
+Warning: Person 'edgeEnd' could not find sidewalk on edge 'AB', time=100.00.
+Warning: No connection between edge 'AB' and edge 'AB' found with vClass passenger.
+Warning: Person 'split' could not find sidewalk on edge 'AB', time=200.00.
