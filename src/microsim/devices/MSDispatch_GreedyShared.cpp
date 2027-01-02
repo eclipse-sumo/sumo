@@ -23,6 +23,7 @@
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
 #include <microsim/transportables/MSTransportable.h>
+#include <utils/common/StdDefs.h>
 #include "MSRoutingEngine.h"
 #include "MSDispatch_GreedyShared.h"
 
@@ -54,7 +55,7 @@ MSDispatch_GreedyShared::dispatch(MSDevice_Taxi* taxi, std::vector<Reservation*>
     double absLoss2 = 0;
     double relLoss2 = 0;
     double directTime = -1; // only computed once for res
-    double directTime2 = -1;
+    const bool reuseDropOffCosts = gWeightsRandomFactor == 1.;
     for (auto it2 = resIt + 1; it2 != reservations.end(); it2++) {
         res2 = *it2;
         const bool isPerson2 = (*res2->persons.begin())->isPerson();
@@ -64,7 +65,6 @@ MSDispatch_GreedyShared::dispatch(MSDevice_Taxi* taxi, std::vector<Reservation*>
             continue;
         }
         // res picks up res2 on the way
-        directTime2 = -1; // reset for new candidate
         const SUMOTime startPickup = MAX2(now, res->pickupTime);
         const double detourTime = computeDetourTime(startPickup, res2->pickupTime, taxi,
                                   res->from, res->fromPos, res2->from, res2->fromPos, res->to, res->toPos, router, directTime);
@@ -79,18 +79,21 @@ MSDispatch_GreedyShared::dispatch(MSDevice_Taxi* taxi, std::vector<Reservation*>
 #endif
         if (absLossPickup < myAbsoluteLossThreshold && relLossPickup < myRelativeLossThreshold) {
             const SUMOTime startDropOff = MAX2(now, res2->pickupTime);
-            double directTimeTmp = -1; // direct time from picking up res2 to dropping of res
+            double timeToPrimaryDropOff = -1;
+            double timeToSharedDropOff = -1;
             // case 1: res2 is dropped off before res (more detour for res)
-            double detourTime2 = computeDetourTime(startDropOff, startDropOff, taxi,
-                                                   res2->from, res2->fromPos, res2->to, res2->toPos, res->to, res->toPos, router, directTimeTmp);
-            const double absLoss_c1 = absLossPickup + (detourTime2 - directTimeTmp);
+            const double detourTime2 = computeDetourTime(startDropOff, startDropOff, taxi,
+                                       res2->from, res2->fromPos, res2->to, res2->toPos, res->to, res->toPos, router,
+                                       timeToPrimaryDropOff, reuseDropOffCosts ? &timeToSharedDropOff : nullptr);
+            const double absLoss_c1 = absLossPickup + (detourTime2 - timeToPrimaryDropOff);
             const double relLoss_c1 = absLoss_c1 / directTime;
 
             // case 2: res2 is dropped off after res (detour for res2)
-            double detourTime3 = computeDetourTime(startDropOff, startDropOff, taxi,
-                                                   res2->from, res2->fromPos, res->to, res->toPos, res2->to, res2->toPos, router, directTime2);
-            const double absLoss_c2 = detourTime3 - directTime2;
-            const double relLoss_c2 = absLoss_c2 / directTime2;
+            const double detourTime3 = computeDetourTime(startDropOff, startDropOff, taxi,
+                                       res2->from, res2->fromPos, res->to, res->toPos, res2->to, res2->toPos, router,
+                                       timeToSharedDropOff, reuseDropOffCosts ? &timeToPrimaryDropOff : nullptr);
+            const double absLoss_c2 = detourTime3 - timeToSharedDropOff;
+            const double relLoss_c2 = absLoss_c2 / timeToSharedDropOff;
 
             if (absLoss_c2 <= absLoss_c1 && absLoss_c2 < myAbsoluteLossThreshold && relLoss_c2 < myRelativeLossThreshold) {
                 shareCase = 2;
