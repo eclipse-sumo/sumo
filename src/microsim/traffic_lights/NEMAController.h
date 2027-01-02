@@ -21,6 +21,7 @@
 #pragma once
 #include <config.h>
 
+#include <iosfwd>
 #include <utility>
 #include <vector>
 #include <bitset>
@@ -130,6 +131,10 @@ public:
 
     void activateProgram() override;
     void deactivateProgram() override;
+
+    void saveState(OutputDevice& out) const override;
+    void loadNEMAState(MSTLLogicControl& tlcontrol, const std::string& savedState, SUMOTime snapshotTime,
+                       int step, SUMOTime spentDuration, SUMOTime nextSwitch, bool active);
 
     bool showDetectors() const {
         return myShowDetectors;
@@ -742,6 +747,9 @@ public:
     /// @brief Clear My Detectors. Called on all phases at every step
     void clearMyDetectors(void);
 
+    void saveState(std::ostream& out) const;
+    bool loadState(std::istream& in, SUMOTime timeShift);
+
     // Need-to-know Phase Settings
     int phaseName;
     bool isAtBarrier;
@@ -914,7 +922,7 @@ private:
     bool transitionActive;
 
     /// @brief pointer to save the last transition
-    PhaseTransitionLogic* lastTransitionDecision;
+    PhaseTransitionLogic* lastTransitionDecision = nullptr;
 
 };
 

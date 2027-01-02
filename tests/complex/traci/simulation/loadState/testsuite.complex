@@ -22,6 +22,9 @@ subscription
 # do not break when restoring online program
 tlProgramOnline
 
+# restore the active NEMA rings and their transitions
+nema_checkpoint
+
 # route files must be rewound when loading state to ensure that all vehicles will be present
 reset_routeFiles
 

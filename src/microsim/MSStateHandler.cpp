@@ -34,6 +34,7 @@
 #include <utils/xml/XMLSubSys.h>
 #include <utils/vehicle/SUMOVehicleParserHelper.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
+#include <microsim/traffic_lights/NEMAController.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSDriveWay.h>
@@ -489,6 +490,12 @@ MSStateHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) {
                     return;
                 } else {
                     throw ProcessError("Unknown program '" + programID + "' for traffic light '" + tlID + "'");
+                }
+            }
+            if (attrs.hasAttribute(SUMO_ATTR_STATE)) {
+                if (NEMALogic* nema = dynamic_cast<NEMALogic*>(tl)) {
+                    nema->loadNEMAState(tlc, attrs.getString(SUMO_ATTR_STATE), myTime, phase, spentDuration, nextSwitch, active);
+                    break;
                 }
             }
             if (phase >= tl->getPhaseNumber()) {
