@@ -447,8 +447,7 @@ MSDevice_Vehroutes::writeOutput(const bool hasArrived) const {
     od.closeTag();
     od.lf();
     if (mySorted && routeOut.isXML()) {
-        // numerical id reflects loading order
-        writeSortedOutput(&myRouteInfos, tmp.depart, myHolder.getNumericalID(), stringOut.getString());
+        writeSortedOutput(&myRouteInfos, tmp.depart, myHolder, stringOut.getString());
     }
 }
 
@@ -550,11 +549,13 @@ MSDevice_Vehroutes::registerTransportableDepart(SUMOTime depart) {
 
 
 void
-MSDevice_Vehroutes::writeSortedOutput(MSDevice_Vehroutes::SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject::NumericalID id, const std::string& xmlOutput) {
+MSDevice_Vehroutes::writeSortedOutput(MSDevice_Vehroutes::SortedRouteInfo* routeInfo, SUMOTime depart, const SUMOTrafficObject& trafficObject, const std::string& xmlOutput) {
     if (routeInfo->routeOut == myRouteInfos.routeOut) {
         routeInfo = &myRouteInfos;
     }
-    routeInfo->routeXML[depart][id] = xmlOutput;
+    // Vehicles and transportables use independent numerical ID counters.
+    const SortedRouteInfo::RouteOrder order{trafficObject.getNumericalID(), !trafficObject.isVehicle()};
+    routeInfo->routeXML[depart][order] = xmlOutput;
     routeInfo->departureCounts[depart]--;
     std::map<const SUMOTime, int>::iterator it = routeInfo->departureCounts.begin();
     while (it != routeInfo->departureCounts.end() && it->second == 0) {
