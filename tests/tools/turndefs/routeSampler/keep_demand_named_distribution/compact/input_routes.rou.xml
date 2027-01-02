@@ -1,0 +1,9 @@
+<routes>
+    <vType id="custom" vClass="passenger"/>
+    <route id="long" edges="beg end"/>
+    <route id="short" edges="beg"/>
+    <routeDistribution id="commute" routes="long short" probabilities="3 1.0"/>
+    <vehicle id="vehicle" depart="0" route="commute" type="custom" departLane="best">
+        <param key="purpose" value="visit"/>
+    </vehicle>
+</routes>
