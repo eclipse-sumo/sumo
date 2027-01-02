@@ -32,3 +32,5 @@ actuated_conditions
 
 # Overwrite signal program with TraCI-generated phases twice
 setLogic_repeated
+
+right_on_red_disjoint
