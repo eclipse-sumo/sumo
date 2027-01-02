@@ -141,6 +141,10 @@ private:
         double myCurrentBeginPos;
         double myCurrentEndPos;
         MoveToNextEdge* myCommand;
+
+    private:
+        /// @brief the maximum speed reduced by the road friction on the current edge
+        double getWalkingSpeed(const MSStageMoving& stage) const;
     };
 
 
@@ -155,6 +159,8 @@ private:
         Position getPosition(const MSStageMoving& stage, SUMOTime now) const;
         /// @brief return the direction in which the container heading to
         double getAngle(const MSStageMoving& stage, SUMOTime now) const;
+        /// @brief return the tranship speed of the container
+        double getSpeed(const MSStageMoving& stage) const;
         /// @brief compute tranship time on edge and update state members
         SUMOTime computeDuration(const MSEdge* prev, const MSStageMoving& stage, SUMOTime currentTime);
 

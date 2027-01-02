@@ -67,6 +67,11 @@ public:
     /// @brief magic value to encode randomized lateral offset for persons when starting a walk
     static const double RANDOM_POS_LAT;
 
+    /** @brief Returns the factor on the walking speed which results from the friction on the given lane
+     * @note Always positive because the walking speed is used as a divisor
+     */
+    static double getFrictionFactor(const MSLane* lane);
+
     virtual ~MSPModel() {};
 
     /// @brief register the given person as a pedestrian

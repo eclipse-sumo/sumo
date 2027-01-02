@@ -251,6 +251,16 @@ option **--pedestrian.model** {{DT_STR}} with the available parameters being *no
 model and the rest of the simulation was designed with the aim of having
 a high degree of freedom when implementing new models.
 
+## Road friction
+
+The walking speed is multiplied by the [friction coefficient](Friction.md) of the lane that the person is on.
+The default friction is 1. A friction of 0.5 halves the walking speed. Values above 1 increase it.
+On a lane with friction 0 persons walk at one thousandth of their speed.
+This also applies to walks with attribute *speed* or *duration*, so these take longer than specified on lanes with a friction below 1.
+The models *striping* and *nonInteracting* apply the friction. The model *nonInteracting* computes the walking time when a person enters an edge, so a change of friction affects the movement from the next edge on while the reported speed changes immediately.
+Crossings and walkingareas of a network built by netconvert have friction 1, also if the adjacent edges define another value.
+The JuPedSim model and the [intermodal router](../IntermodalRouting.md) ignore it.
+
 ## Model *nonInteracting*
 
 This is a very basic walking model. Pedestrians walk bidirectionally

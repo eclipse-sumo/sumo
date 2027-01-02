@@ -1,1 +1,4 @@
 nonInteracting
+
+# road friction reduces the walking speed
+friction
