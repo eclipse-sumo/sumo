@@ -21,3 +21,6 @@ change_speedFactor
 
 # original type had speedDev 0 but new type has not
 change_speedFactor_origDev0
+
+# a vehicle that teleports onto the calibrator lane gets the new type (see #10385)
+calibrate_type_teleport
