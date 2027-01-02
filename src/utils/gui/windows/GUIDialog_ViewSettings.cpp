@@ -1043,7 +1043,7 @@ GUIDialog_ViewSettings::saveDecals(OutputDevice& dev) const {
             dev.writeAttr(SUMO_ATTR_WIDTH, decal.width);
             dev.writeAttr(SUMO_ATTR_HEIGHT, decal.height);
             dev.writeAttr("altitude", decal.altitude);
-            dev.writeAttr("rotation", decal.rot);
+            dev.writeAttr(isLight ? "rotation" : "angle", decal.rot);
             dev.writeAttr("tilt", decal.tilt);
             dev.writeAttr("roll", decal.roll);
             dev.writeAttr(SUMO_ATTR_LAYER, decal.layer);

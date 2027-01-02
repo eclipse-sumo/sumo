@@ -440,7 +440,11 @@ GUISettingsHandler::myStartElement(int element, const SUMOSAXAttributes& attrs) 
             d.width = attrs.getOpt<double>(SUMO_ATTR_WIDTH, nullptr, ok, d.width);
             d.height = attrs.getOpt<double>(SUMO_ATTR_HEIGHT, nullptr, ok, d.height);
             d.altitude = StringUtils::toDouble(attrs.getStringSecure("altitude", "0"));
-            d.rot = StringUtils::toDouble(attrs.getStringSecure("rotation", toString(d.rot)));
+            if (attrs.hasAttribute(SUMO_ATTR_ANGLE)) {
+                d.rot = attrs.getOpt<double>(SUMO_ATTR_ANGLE, nullptr, ok, d.rot);
+            } else {
+                d.rot = StringUtils::toDouble(attrs.getStringSecure("rotation", toString(d.rot)));
+            }
             d.tilt = StringUtils::toDouble(attrs.getStringSecure("tilt", toString(d.tilt)));
             d.roll = StringUtils::toDouble(attrs.getStringSecure("roll", toString(d.roll)));
             d.layer = attrs.getOpt<double>(SUMO_ATTR_LAYER, nullptr, ok, d.layer);
