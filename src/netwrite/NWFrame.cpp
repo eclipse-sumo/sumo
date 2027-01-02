@@ -25,6 +25,7 @@
 #include <utils/options/Option.h>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/Parameterised.h>
 #include <utils/sysframe/SystemFrame.h>
 #include <utils/common/SysUtils.h>
 #include <utils/common/iodevices/OutputDevice.h>
@@ -111,6 +112,9 @@ NWFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("output.removed-nodes", new Option_Bool(false));
     oc.addDescription("output.removed-nodes", "Output", TL("Writes IDs of nodes remove with --geometry.remove into edge param"));
 
+    oc.doRegister("add-params", new Option_String());
+    oc.addDescription("add-params", "Output", TL("Add generic network parameters as KEY=VAL pairs separated by the pipe character"));
+
     oc.doRegister("street-sign-output", new Option_FileName());
     oc.addDescription("street-sign-output", "Output", TL("Writes street signs as POIs to FILE"));
 
@@ -193,6 +197,10 @@ NWFrame::checkOptions(OptionsCont& oc) {
     }
     if (oc.isDefault("prefix.edge")) {
         oc.setDefault("prefix.edge", oc.getString("prefix"));
+    }
+    if (oc.isSet("add-params") && !Parameterised::areParametersValid(oc.getString("add-params"), true)) {
+        WRITE_ERRORF(TL("Invalid value '%' for option 'add-params'."), oc.getString("add-params"));
+        ok = false;
     }
 
     return ok;

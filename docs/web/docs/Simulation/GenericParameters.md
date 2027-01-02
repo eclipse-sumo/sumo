@@ -11,6 +11,7 @@ key/value pairs also affect the simulation.
 The following objects support the definition of custom parameters in
 their XML definitions:
 
+- Network
 - Edge
 - Lane
 - Person

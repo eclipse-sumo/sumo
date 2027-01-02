@@ -91,6 +91,7 @@ NLHandler::myStartElement(int element,
     try {
         switch (element) {
             case SUMO_TAG_NET: {
+                myCurrentIsBroken = false;
                 bool ok;
                 MSGlobals::gLefthand = attrs.getOpt<bool>(SUMO_ATTR_LEFTHAND, nullptr, ok, false);
                 myHaveJunctionHigherSpeeds = attrs.getOpt<bool>(SUMO_ATTR_HIGHER_SPEED, nullptr, ok, false);
@@ -697,7 +698,9 @@ NLHandler::addParam(const SUMOSAXAttributes& attrs) {
     const std::string key = attrs.get<std::string>(SUMO_ATTR_KEY, nullptr, ok);
     // circumventing empty string test
     const std::string val = attrs.hasAttribute(SUMO_ATTR_VALUE) ? attrs.getString(SUMO_ATTR_VALUE) : "";
-    if (myLastParameterised.size() > 0 && myLastParameterised.back() != nullptr) {
+    if (ok && myElementStack.size() >= 2 && myElementStack[myElementStack.size() - 2] == SUMO_TAG_NET) {
+        myNet.setParameter(key, val);
+    } else if (myLastParameterised.size() > 0 && myLastParameterised.back() != nullptr) {
         myLastParameterised.back()->setParameter(key, val);
     }
     // set

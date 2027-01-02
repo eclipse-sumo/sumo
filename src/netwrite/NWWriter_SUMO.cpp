@@ -127,6 +127,12 @@ NWWriter_SUMO::writeNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     // write network offsets and projection
     GeoConvHelper::writeLocation(device);
 
+    // write network parameters
+    if (!nb.getParametersMap().empty()) {
+        XMLHelpers::writeParams(device, nb);
+        device.lf();
+    }
+
     // write edge types and restrictions
     std::set<std::string> usedTypes = ec.getUsedTypes();
     nb.getTypeCont().writeEdgeTypes(device, usedTypes);

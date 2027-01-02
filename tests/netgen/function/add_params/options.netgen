@@ -1,0 +1,1 @@
+--no-internal-links --grid --grid.number=2 --grid.length=100 --add-params "bbox=0,0,100,100|scenario=grid" --output=net.net.xml

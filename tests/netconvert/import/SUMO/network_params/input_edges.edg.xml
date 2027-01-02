@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="e1" from="A" to="B" numLanes="1" speed="13.89">
+        <lane index="0">
+            <param key="laneOnly" value="l1"/>
+        </lane>
+        <param key="edgeOnly" value="e1val"/>
+    </edge>
+    <edge id="e2" from="B" to="A" numLanes="1" speed="13.89"/>
+</edges>

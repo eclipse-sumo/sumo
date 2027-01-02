@@ -1,0 +1,13 @@
+sumolib.params [('bbox', '1,2,3,4'), ('drop', 'no'), ('keep', 'yes')]
+sumolib.bbox 1,2,3,4
+sumolib.edgeOnly None
+sumolib.nodeOnly None
+sumolib.tlsOnly None
+ Retrying in 1 seconds
+traci.bbox '1,2,3,4'
+traci.keep 'yes'
+traci.drop 'no'
+traci.edgeOnly ''
+traci.laneOnly ''
+traci.nodeOnly ''
+traci.tlsOnly ''
