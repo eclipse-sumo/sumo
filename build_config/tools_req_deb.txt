@@ -20,5 +20,6 @@ python3-scipy
 python3-shapely
 python3-termcolor
 python3-xmltodict
+rsync
 scrot
 tkdiff
