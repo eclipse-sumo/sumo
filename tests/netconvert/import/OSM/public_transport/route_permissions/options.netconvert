@@ -1,0 +1,3 @@
+--osm-files osm.xml -o net.net.xml
+--keep-edges.by-vclass bus --remove-edges.by-vclass bus
+--no-internal-links --osm.lane-access
