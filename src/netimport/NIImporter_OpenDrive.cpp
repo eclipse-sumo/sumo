@@ -3027,7 +3027,7 @@ NIImporter_OpenDrive::splitMinWidths(OpenDriveEdge* e, const NBTypeCont& tc, dou
                 std::cout << "first section...\n";
             }
 #endif
-            recomputeWidths(newSections.back(), sec.sOrig, splitPositions.front(), sec.sOrig, sectionEnd);
+            recomputeWidths(newSections.back(), sec.s, splitPositions.front(), sec.sOrig, sectionEnd);
             for (std::vector<double>::iterator it = splitPositions.begin(); it != splitPositions.end(); ++it) {
                 OpenDriveLaneSection secNew = sec;
                 secNew.s = *it;
@@ -3187,6 +3187,16 @@ NIImporter_OpenDrive::recomputeWidths(std::vector<OpenDriveLane>& lanes, double 
             for (std::vector<OpenDriveWidth>::iterator it_w = l.widthData.begin(); it_w != l.widthData.end(); ++it_w) {
                 double sEnd = (it_w + 1) != l.widthData.end() ? (*(it_w + 1)).s : sectionEnd - sectionStart;
                 double sEndAbs = sEnd + sectionStart;
+                if (sPrevAbs >= end && it_w != l.widthData.begin()) {
+                    // the entry starts behind the part (split by an attribute change)
+                    break;
+                }
+                if (sEndAbs <= start && sEndAbs < end && (it_w + 1) != l.widthData.end()) {
+                    // the entry ends before the part
+                    sPrev = sEnd;
+                    sPrevAbs = sEndAbs;
+                    continue;
+                }
 #ifdef DEBUG_VARIABLE_WIDTHS
                 if (gDebugFlag1) std::cout
                             << " sPrev=" << sPrev << " sPrevAbs=" << sPrevAbs
