@@ -1,0 +1,18 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <route id="r0" edges="a"/>
+
+    <vehicle id="arrivalPosBehindStop" route="r0" depart="0" departPos="0" arrivalPos="100">
+        <stop lane="a_1" duration="3" endPos="60"/>
+    </vehicle>
+
+    <vehicle id="arrivalPosBeforeStop" route="r0" depart="60" departPos="0" arrivalPos="40">
+        <stop lane="a_1" duration="3" endPos="60"/>
+    </vehicle>
+
+    <vehicle id="departPosRandom" route="r0" depart="120" departPos="random">
+        <stop lane="a_1" duration="3" endPos="60"/>
+    </vehicle>
+
+</routes>

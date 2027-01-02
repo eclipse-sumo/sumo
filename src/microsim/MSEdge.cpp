@@ -956,6 +956,8 @@ MSEdge::insertVehicle(SUMOVehicle& v, SUMOTime time, const bool checkOnly, const
                 }
                 break;
             case DepartPosDefinition::RANDOM:
+                pos = RandHelper::rand(static_cast<MEVehicle&>(v).getRandomDepartPosBound(getLength()));
+                break;
             case DepartPosDefinition::RANDOM_FREE:
                 pos = RandHelper::rand(getLength());
                 break;
