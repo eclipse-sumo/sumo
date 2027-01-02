@@ -1048,6 +1048,7 @@ NBEdgeCont::joinSameNodeConnectingEdges(NBDistrictCont& dc,
                 newEdge->setPermissions(lanes[j].permissions, laneIndex);
                 newEdge->setLaneWidth(laneIndex, lanes[j].width);
                 newEdge->setEndOffset(laneIndex, lanes[j].endOffset);
+                newEdge->setStopLinePosition(laneIndex, lanes[j].stopLinePos);
                 laneIndex++;
             }
         }
