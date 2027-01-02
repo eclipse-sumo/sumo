@@ -142,6 +142,8 @@
         <xsd:attribute name="lcState2" type="xsd:string" use="optional"/>
         <xsd:attribute name="lcStateBase" type="xsd:string" use="optional"/>
         <xsd:attribute name="entryPos" type="floatType"/>
+        <xsd:attribute name="furtherLanes" type="xsd:string"/>
+        <xsd:attribute name="furtherLanesPosLat" type="xsd:string"/>
     </xsd:complexType>
 
     <xsd:complexType name="deviceType">

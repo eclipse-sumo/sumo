@@ -27,6 +27,8 @@
 #include <version.h>
 #endif
 
+#include <mutex>
+
 #include <fxkeys.h>
 
 #include <guisim/GUILane.h>
@@ -1410,8 +1412,20 @@ GUIApplicationWindow::onCmdSaveState(FXObject*, FXSelector, void*) {
     if (!opendialog.execute() || !MFXUtils::userPermitsOverwritingWhenFileExists(this, opendialog.getFilename())) {
         return 1;
     }
+    if (myAmLoading || !myRunThread->networkAvailable()) {
+        return 1;
+    }
     const std::string file = MFXUtils::assureExtension(opendialog).text();
-    MSStateHandler::saveState(file, MSNet::getInstance()->getCurrentTimeStep(), false);
+    GUINet& net = myRunThread->getNet();
+    {
+        std::unique_lock<GUINet> lock(net, std::try_to_lock);
+        if (!lock) {
+            FXMessageBox::information(this, MBOX_OK, TL("Save Simulation State"), "%s",
+                                      TL("The simulation is busy. Try again after the current step."));
+            return 1;
+        }
+        MSStateHandler::saveState(file, net.getCurrentTimeStep(), false);
+    }
     setStatusBarText(TLF("Simulation state saved to '%'.", file));
     return 1;
 }

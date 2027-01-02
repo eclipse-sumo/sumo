@@ -1,0 +1,7 @@
+<routes>
+    <vType id="long" length="30" speedFactor="1" sigma="0"/>
+    <route id="through" edges="in out"/>
+    <vehicle id="front" type="long" route="through" depart="0" departLane="1" departPos="75" departSpeed="8">
+        <stop lane="out_0" endPos="5" duration="30"/>
+    </vehicle>
+</routes>

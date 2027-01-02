@@ -1,0 +1,8 @@
+--no-step-log --no-duration-log -n net.net.xml -r input_routes.rou.xml -e 12
+--save-state.times 10 --save-state.files state.xml
+--fcd-output fcd.xml --fcd-output.attributes angle --device.fcd.begin 10
+:
+--no-step-log --no-duration-log -n net.net.xml -e 12 --load-state state.xml
+--fcd-output fcd2.xml --fcd-output.attributes angle --device.fcd.begin 10
+--compare fcd
+tests/complex/state/runner.py

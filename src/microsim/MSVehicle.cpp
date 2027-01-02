@@ -1043,13 +1043,16 @@ MSVehicle::~MSVehicle() {
 
 void
 MSVehicle::cleanupFurtherLanes() {
-    for (MSLane* further : myFurtherLanes) {
-        further->resetPartialOccupation(this);
-        if (further->getBidiLane() != nullptr
-                && (!isRailway(getVClass()) || (further->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
-            further->getBidiLane()->resetPartialOccupation(this);
+    if (!myHasSavedFurtherLanes) {
+        for (MSLane* further : myFurtherLanes) {
+            further->resetPartialOccupation(this);
+            if (further->getBidiLane() != nullptr
+                    && (!isRailway(getVClass()) || (further->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
+                further->getBidiLane()->resetPartialOccupation(this);
+            }
         }
     }
+    myHasSavedFurtherLanes = false;
     if (myLaneChangeModel != nullptr) {
         removeApproachingInformation(myLFLinkLanes);
         myLaneChangeModel->cleanupShadowLane();
@@ -5843,7 +5846,9 @@ MSVehicle::computeFurtherLanes(MSLane* enteredLane, double pos, bool collision) 
 
 void
 MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, double posLat, MSMoveReminder::Notification notification) {
-    myState = State(pos, speed, posLat, pos - getVehicleType().getLength(), hasDeparted() ? myState.myPreviousSpeed : speed);
+    const bool restoreFurtherLanes = notification == MSMoveReminder::NOTIFICATION_LOAD_STATE && myHasSavedFurtherLanes;
+    const double backPos = restoreFurtherLanes ? myState.myBackPos : pos - getVehicleType().getLength();
+    myState = State(pos, speed, posLat, backPos, hasDeparted() ? myState.myPreviousSpeed : speed);
     if (myDeparture == NOT_YET_DEPARTED) {
         onDepart();
     }
@@ -5886,7 +5891,22 @@ MSVehicle::enterLaneAtInsertion(MSLane* enteredLane, double pos, double speed, d
         myTimeSinceStartup = getCarFollowModel().getStartupDelay() + DELTA_T;
         myStopSpeed = std::numeric_limits<double>::max();
     }
-    computeFurtherLanes(enteredLane, pos);
+    if (restoreFurtherLanes) {
+        for (MSLane* further : myFurtherLanes) {
+            further->setPartialOccupation(this);
+            if (further->getBidiLane() != nullptr
+                    && (!isRailway(getVClass()) || (further->getPermissions() & ~SVC_RAIL_CLASSES) != 0)) {
+                further->getBidiLane()->setPartialOccupation(this);
+            }
+        }
+    } else {
+        if (myHasSavedFurtherLanes) {
+            myFurtherLanes.clear();
+            myFurtherLanesPosLat.clear();
+        }
+        computeFurtherLanes(enteredLane, pos);
+    }
+    myHasSavedFurtherLanes = false;
     if (MSGlobals::gLateralResolution > 0) {
         myLaneChangeModel->updateShadowLane();
         myLaneChangeModel->updateTargetLane();
@@ -7900,6 +7920,14 @@ MSVehicle::saveState(OutputDevice& out) {
     out.writeAttr(SUMO_ATTR_ANGLE, GeomHelper::naviDegree(myAngle));
     out.writeAttr(SUMO_ATTR_POSITION_LAT, myState.myPosLat);
     out.writeAttr(SUMO_ATTR_WAITINGTIME, myWaitingTimeCollector.getState());
+    // A vehicle ending an opposite-direction maneuver may retain a lane for computing its angle only.
+    if (isOnRoad() && (!myFurtherLanes.empty() || myState.myPos < getLength())
+            && std::all_of(myFurtherLanes.begin(), myFurtherLanes.end(), [this](const MSLane* lane) {
+                return lane->hasPartialOccupation(this);
+            })) {
+        out.writeAttr("furtherLanes", toString(myFurtherLanes), false, true);
+        out.writeAttr("furtherLanesPosLat", myFurtherLanesPosLat);
+    }
     if (isStopped() && myStops.front().entryPos != getPositionOnLane()) {
         out.writeAttr(SUMO_ATTR_ENTRYPOS, myStops.front().entryPos);
     }
@@ -8031,6 +8059,29 @@ MSVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
         }
     }
     myLaneChangeModel->loadState(attrs);
+    if (attrs.hasAttribute("furtherLanes") || attrs.hasAttribute("furtherLanesPosLat")) {
+        std::istringstream lanes(attrs.getStringSecure("furtherLanes", ""));
+        std::istringstream lateralPositions(attrs.getStringSecure("furtherLanesPosLat", ""));
+        std::vector<MSLane*> furtherLanes;
+        std::vector<double> furtherLanesPosLat;
+        std::string laneID;
+        while (lanes >> laneID) {
+            MSLane* lane = MSLane::dictionary(laneID);
+            double posLat;
+            if (lane == nullptr || !(lateralPositions >> posLat) || !std::isfinite(posLat)) {
+                throw ProcessError(TLF("Invalid partial lane occupation for vehicle '%' in saved state.", getID()));
+            }
+            furtherLanes.push_back(lane);
+            furtherLanesPosLat.push_back(posLat);
+        }
+        std::string extra;
+        if (lateralPositions >> extra) {
+            throw ProcessError(TLF("Invalid partial lane occupation for vehicle '%' in saved state.", getID()));
+        }
+        myFurtherLanes = std::move(furtherLanes);
+        myFurtherLanesPosLat = std::move(furtherLanesPosLat);
+        myHasSavedFurtherLanes = true;
+    }
     // no need to reset myCachedPosition here since state loading happens directly after creation
 }
 

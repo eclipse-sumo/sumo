@@ -101,7 +101,7 @@
     <route id="r1" state="1" edges="0/1to1/1 1/1to2/1"/>
     <delay number="2" begin="10" end="0" depart="45.000000" time="0.000000" speedFactor="1.060000" decel="0.900000"/>
     <vType id="DEFAULT_VEHTYPE" length="200.000000" maxSpeed="138.888889" mass="384000.000000" carFollowModel="Rail" curveResistance="1"/>
-    <vehicle id="v.0" depart="0.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="1.060000" state="2256 0 1 200.100000 0 25.465209 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="47.251369 247.251369 10.600000" speed="10.600000 10.346262" angle="90.000000" posLat="0.000000" waitingTime="100000 1 7000 28000" lcStateBase="0.000000" lcState2="0 0 0 0 0">
+    <vehicle id="v.0" depart="0.000" departSpeed="avg" route="r1" distance="400.000000 0" speedFactor="1.060000" state="2256 0 1 200.100000 0 25.465209 49000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="47.251369 247.251369 10.600000" speed="10.600000 10.346262" angle="90.000000" posLat="0.000000" waitingTime="100000 1 7000 28000" furtherLanes="0/1to1/1_0" furtherLanesPosLat="0.000000" lcStateBase="0.000000" lcState2="0 0 0 0 0">
         <device id="tripinfo_v.0" state="0/1to1/1_0 0.000000 10.000000 199.900000 22000 0 1 0 -1 -1000 NONE -1.000000 0.000000 -1.000000"/>
         <cfmVars id="Rail" state="16 127.2 0 137.8 0 148.4 0 158.811 0 168.314 0 176.908 0 184.596 0 191.376 0 197.25 0 199.9 0 201.688 0 205.238 0 210.525 0 217.522 0 226.205 0 236.551 0 "/>
     </vehicle>

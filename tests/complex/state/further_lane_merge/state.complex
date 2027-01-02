@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T18:35:27.293455+00:00 by Eclipse SUMO sumo v1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="angle"/>
+        <save-state.times value="10"/>
+        <save-state.files value="state.xml"/>
+    </output>
+
+    <time>
+        <end value="12"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <fcd_device>
+        <device.fcd.begin value="10"/>
+    </fcd_device>
+
+</sumoConfiguration>
+-->
+
+<snapshot type="micro" version="v1.28.0" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+    <route id="through" state="1" edges="in out"/>
+    <delay number="1" begin="1" end="0" depart="0.00" time="0.00" speedFactor="1.06" decel="4.50"/>
+    <vType id="long" length="30.00" speedFactor="normc(1.00,0.10,0.20,2.00)" sigma="0"/>
+    <vehicle id="front" type="long" depart="0.00" departLane="1" departPos="75.00" departSpeed="8.00" route="through" distance="100.00 0" speedFactor="1.0600" state="2078 0 1 75.00 0 0.64 9000 1 26000 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="5.00 75.00 0.00" speed="0.00 0.00" angle="86.86" posLat="0.00" waitingTime="100000 0" furtherLanes="in_1" furtherLanesPosLat="0.00" lcStateBase="0.00" lcState2="0 0 0 0 0">
+        <stop lane="out_0" endPos="5.00" duration="26.00" started="5.00"/>
+    </vehicle>
+    <lane id="out_0">
+        <vehicles value="front"/>
+    </lane>
+</snapshot>

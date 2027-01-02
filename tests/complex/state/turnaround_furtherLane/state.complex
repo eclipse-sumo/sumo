@@ -35,7 +35,7 @@
     <route id="!uturn" state="0" edges="WC CW"/>
     <delay number="1" begin="1" end="0" depart="0.000000000" time="0.000000000" speedFactor="1.000000000" decel="4.500000000"/>
     <vType id="long" length="15.000000000" maxSpeed="3.000000000" speedFactor="normc(1.000000000,0.000000000)" sigma="0"/>
-    <vehicle id="uturn" type="long" depart="49.000" departLane="1" route="!uturn" distance="96.770000000 0" speedFactor="1.000000000" state="6 49000 1 15.100000000 0 0.133333333 77000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="1.930000000 83.700000000 3.000000000" speed="3.000000000 3.000000000" angle="62.428601990" posLat="0.000000000" waitingTime="100000 0" lcStateBase="0.000000000" lcState2="0 0 -4000000 30000000 0"/>
+    <vehicle id="uturn" type="long" depart="49.000" departLane="1" route="!uturn" distance="96.770000000 0" speedFactor="1.000000000" state="6 49000 1 15.100000000 0 0.133333333 77000 0 0 0 9223372036854774807 9223372036854774807 9223372036854774807" pos="1.930000000 83.700000000 3.000000000" speed="3.000000000 3.000000000" angle="62.428601990" posLat="0.000000000" waitingTime="100000 0" furtherLanes=":C_27_0 :C_19_0 WC_1" furtherLanesPosLat="0.000000000 0.000000000 0.000000000" lcStateBase="0.000000000" lcState2="0 0 -4000000 30000000 0"/>
     <lane id=":C_27_0">
         <link to="CW_1">
             <approaching id="uturn" arrivalTime="76357" arrivalSpeed="3.000000000" departSpeed="3.000000000" request="1" arrivalSpeedBraking="3.000000000" waitingTime="0" distance="1.070000000"/>

@@ -27,6 +27,7 @@
 #pragma once
 #include <config.h>
 
+#include <algorithm>
 #include <memory>
 #include <vector>
 #include <map>
@@ -472,6 +473,11 @@ public:
      */
     int getPartialVehicleNumber() const {
         return (int)myPartialVehicles.size();
+    }
+
+    /// @brief Whether the vehicle is registered as partially occupying this lane.
+    bool hasPartialOccupation(const MSVehicle* vehicle) const {
+        return std::find(myPartialVehicles.begin(), myPartialVehicles.end(), vehicle) != myPartialVehicles.end();
     }
 
 
