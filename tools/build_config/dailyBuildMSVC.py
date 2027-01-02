@@ -123,6 +123,17 @@ def generateCMake(generator, platform, checkOptionalLibs, python):
     return buildDir
 
 
+def copyLogHistory(logs, destination):
+    backupSuffix = ".[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(destination)) as workDir:
+        archive = os.path.join(workDir, os.path.basename(destination))
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipf:
+            for log in logs:
+                for backup in sorted(glob.glob(glob.escape(log) + backupSuffix)):
+                    zipf.write(backup, os.path.basename(backup))
+        os.replace(archive, destination)
+
+
 def copyResults(files, dirs, dest):
     for f in files:
         shutil.copy(f, dest)
@@ -254,6 +265,8 @@ def main(options, platform="x64"):
         with open(prefix + "Dstatus.log", 'w') as log:
             status.printStatus(makeAllLog, testDebugLog, env["SMTP_SERVER"], log, testLog=testDebugLog)
         copyResults((testDebugLog, log.name), [env["SUMO_REPORT"]] if options.tests else [], options.remoteDir)
+    copyLogHistory((makeLog, makeAllLog, testLog, testDebugLog),
+                   os.path.join(options.remoteDir, env["FILEPREFIX"] + "-log-history.zip"))
 
 
 if __name__ == "__main__":
