@@ -222,7 +222,7 @@ public:
     static void setLine(const std::string& vehID, const std::string& line);
     static void setVia(const std::string& vehID, const std::vector<std::string>& edgeList);
     static void highlight(const std::string& vehID, const libsumo::TraCIColor& col = libsumo::TraCIColor(255, 0, 0, 255), double size = -1, const int alphaMax = -1, const double duration = -1, const int type = 0);
-    static void dispatchTaxi(const std::string& vehID,  const std::vector<std::string>& reservations);
+    static void dispatchTaxi(const std::string& vehID, const std::vector<std::string>& reservations, bool replace = false);
     /// @}
 
     LIBSUMO_VEHICLE_TYPE_SETTER
