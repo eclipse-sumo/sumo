@@ -249,9 +249,11 @@ parser.add_argument("--write-time", action="store_true", dest="writetime",
 parser.add_argument("-v", "--verbose", action="store_true", dest="verbose",
                     default=False, help="tell me what you are doing")
 options = parser.parse_args()
-if not options.detfile or not options.routefile or not options.emitfile:
-    parser.print_help()
-    sys.exit()
+missingOptions = [name for name, value in (("--detector-file", options.detfile),
+                                           ("--routes", options.routefile),
+                                           ("--emitters", options.emitfile)) if not value]
+if missingOptions:
+    sys.exit("Missing required options: " + ", ".join(missingOptions))
 parser = make_parser()
 if options.verbose:
     print("Reading detectors")
