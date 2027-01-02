@@ -1,0 +1,3 @@
+--opendrive opendrive.xodr
+--opendrive.import-all-lanes
+--no-turnarounds

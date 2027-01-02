@@ -100,6 +100,15 @@ if not. Additionally, lane sections that are very short, this means the
 the last one, are removed. We have seen this only in automatically
 generated (scanned) networks.
 
+## Forbidden Connections
+
+A lane link between two lanes that have no permitted vehicle class in
+common is not imported, for instance a link from a `driving` lane to a
+`border` lane which was kept with option **--opendrive.import-all-lanes**.
+Links between two closed lanes, such as two `border` lanes, are skipped as well.
+netconvert writes a warning for each such link. If none of the links of a road
+can be imported, netconvert computes the connections of this road itself.
+
 ## Dealing with Speed Changes
 
 OpenDRIVE allows to define changes of the allowed velocity along a lane.

@@ -592,7 +592,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                                 std::cout << "addCon1 from=" << prevRight->getID() << "_" << (*k).first << " to=" << currRight->getID() << "_" << (*k).second << "\n";
                             }
 #endif
-                            prevRight->addLane2LaneConnection((*k).first, currRight, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            if (!isForbiddenConnection(prevRight, (*k).first, currRight, (*k).second)) {
+                                prevRight->addLane2LaneConnection((*k).first, currRight, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            }
                         }
                     }
                     prevRight = currRight;
@@ -650,7 +652,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                                 std::cout << "addCon2 from=" << currLeft->getID() << "_" << (*k).first << " to=" << prevLeft->getID() << "_" << (*k).second << "\n";
                             }
 #endif
-                            currLeft->addLane2LaneConnection((*k).first, prevLeft, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            if (!isForbiddenConnection(currLeft, (*k).first, prevLeft, (*k).second)) {
+                                currLeft->addLane2LaneConnection((*k).first, prevLeft, (*k).second, NBEdge::Lane2LaneInfoType::VALIDATED);
+                            }
                         }
                     }
                     prevLeft = currLeft;
@@ -757,6 +761,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             std::cout << "addCon3 from=" << from->getID() << "_" << fromLane << " to=" << to->getID() << "_" << toLane << "\n";
         }
 #endif
+        if (isForbiddenConnection(from, fromLane, to, toLane)) {
+            continue;
+        }
         from->addLane2LaneConnection(fromLane, to, toLane, NBEdge::Lane2LaneInfoType::USER, false, false,
                                      KEEPCLEAR_UNSPECIFIED,
                                      NBEdge::UNSPECIFIED_CONTPOS,
@@ -978,6 +985,18 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     for (std::map<std::string, OpenDriveEdge*>::iterator i = edges.begin(); i != edges.end(); ++i) {
         delete (*i).second;
     }
+}
+
+
+bool
+NIImporter_OpenDrive::isForbiddenConnection(const NBEdge* from, int fromLane, const NBEdge* to, int toLane) {
+    // invalid lane indices are reported when adding the connection
+    if (fromLane < from->getNumLanes() && toLane < to->getNumLanes()
+            && (from->getPermissions(fromLane) & to->getPermissions(toLane)) == 0) {
+        WRITE_WARNINGF(TL("Ignoring forbidden connection from lane '%' to lane '%'."), from->getLaneID(fromLane), to->getLaneID(toLane));
+        return true;
+    }
+    return false;
 }
 
 

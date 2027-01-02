@@ -1,0 +1,6 @@
+Warning: Ignoring forbidden connection from lane '-1#0_0' to lane '-1#1_0'.
+Warning: Ignoring forbidden connection from lane '1#1_0' to lane '1#0_0'.
+Warning: Ignoring forbidden connection from lane '-1#1_0' to lane '-2_0'.
+Warning: Ignoring forbidden connection from lane '2_0' to lane '1#1_0'.
+Warning: Lane '-2_0' is not connected from any incoming edge at junction '2.1'.
+Warning: Lane '1#0_0' is not connected from any incoming edge at junction '1#1'.
