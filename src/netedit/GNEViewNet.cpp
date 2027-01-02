@@ -1913,6 +1913,10 @@ GNEViewNet::hotkeyBackSpace() {
     if (myEditModes.isCurrentSupermodeNetwork()) {
         if (myEditModes.networkEditMode == NetworkEditMode::NETWORK_ADDITIONAL) {
             myViewParent->getAdditionalFrame()->getConsecutiveLaneSelector()->removeLastElement();
+        } else if (myEditModes.networkEditMode == NetworkEditMode::NETWORK_SHAPE) {
+            myViewParent->getShapeFrame()->getDrawingShapeModule()->removeLastPoint();
+        } else if (myEditModes.networkEditMode == NetworkEditMode::NETWORK_TAZ) {
+            myViewParent->getTAZFrame()->getDrawingShapeModule()->removeLastPoint();
         }
     } else if (myEditModes.isCurrentSupermodeDemand()) {
         if (myEditModes.demandEditMode == DemandEditMode::DEMAND_ROUTE) {
