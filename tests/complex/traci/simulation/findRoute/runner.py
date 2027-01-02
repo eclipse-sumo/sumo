@@ -42,4 +42,16 @@ print("findRoute", traci.simulation.findRoute("A0B0", "C0D0", arrivalPos=10))
 print("findRoute", traci.simulation.findRoute("A0B0", "C0D0", departPos=50, arrivalPos=-50))
 print("findRoute", traci.simulation.findRoute("A0B0", "A0B0"))
 print("findRoute", traci.simulation.findRoute("A0B0", "A0B0", departPos=80, arrivalPos=20))
+
+# The U-turn at A0 has two internal connectors.
+for first, last in [("A1A0", ":A0_1"), ("A1A0", ":A0_4"), (":A0_1", ":A0_4"), (":A0_4", "A0A1")]:
+    route = traci.simulation.findRoute(first, last, departPos=-1, arrivalPos=0.5)
+    print("partial route", route.edges, round(route.length, 2), round(route.travelTime, 3))
+
+# A trip can end before a blocked successor. It cannot cross a blocked connector.
+traci.lane.setDisallowed("A0A1_0", ["passenger"])
+print("before closure", traci.simulation.findRoute("A1A0", ":A0_4").edges)
+print("blocked reverse", traci.simulation.findRoute(":A0_4", ":A0_1").edges)
+traci.lane.setDisallowed(":A0_1_0", ["passenger"])
+print("blocked connector", traci.simulation.findRoute("A1A0", ":A0_4").edges)
 traci.close()

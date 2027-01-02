@@ -6,3 +6,10 @@ findRoute Stage(type=3, edges=('A0B0', 'B0C0', 'C0D0'), travelTime=15.2267818574
 findRoute Stage(type=3, edges=('A0B0', 'B0C0', 'C0D0'), travelTime=13.938084953203743, cost=13.938084953203743, length=193.60000000000002, depart=INVALID, departPos=50.0, arrivalPos=42.099999999999994)
 findRoute Stage(type=3, edges=('A0B0',), travelTime=6.630669546436285, cost=6.630669546436285, length=92.1, depart=INVALID, departPos=0.0, arrivalPos=92.1)
 findRoute Stage(type=3, edges=('A0B0', 'B0A0', 'A0B0'), travelTime=29.614830813534915, cost=29.614830813534915, length=133.54999999999998, depart=INVALID, departPos=80.0, arrivalPos=20.0)
+partial route ('A1A0', ':A0_1') 1.5 1.048
+partial route ('A1A0', ':A0_1', ':A0_4') 4.16 6.543
+partial route (':A0_1', ':A0_4') 1.5 3.231
+partial route (':A0_4', 'A0A1') 1.5 2.596
+before closure ('A1A0', ':A0_1', ':A0_4')
+blocked reverse ()
+blocked connector ()
