@@ -1,0 +1,26 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <inductionLoop id="unlimited" lane="SC_0" pos="15" file="detector.xml" nextEdges="EC CN"/>
+    <inductionLoop id="exact" lane="SC_0" pos="15" file="detector.xml" nextEdges="EC CN">
+        <param key="nextEdges.maxGap" value="0"/>
+    </inductionLoop>
+    <inductionLoop id="one" lane="SC_0" pos="15" file="detector.xml" nextEdges="EC CN">
+        <param key="nextEdges.maxGap" value="1"/>
+    </inductionLoop>
+    <inductionLoop id="two" lane="SC_0" pos="15" file="detector.xml" nextEdges="EC CN">
+        <param key="nextEdges.maxGap" value="2"/>
+    </inductionLoop>
+    <inductionLoop id="repeatedEdge" lane="SC_0" pos="15" file="detector.xml" nextEdges="EC EC">
+        <param key="nextEdges.maxGap" value="3"/>
+    </inductionLoop>
+    <instantInductionLoop id="instant" lane="SC_0" pos="15" file="detector2.xml" nextEdges="EC CN">
+        <param key="nextEdges.maxGap" value="0"/>
+    </instantInductionLoop>
+    <laneAreaDetector id="laneArea" lane="SC_0" pos="15" length="12" file="detector3.xml" nextEdges="EC CN">
+        <param key="nextEdges.maxGap" value="0"/>
+    </laneAreaDetector>
+    <entryExitDetector id="entryExit" file="detector4.xml" nextEdges="EC CN">
+        <detEntry lane="SC_0" pos="15"/>
+        <detExit lane="SC_0" pos="25"/>
+        <param key="nextEdges.maxGap" value="0"/>
+    </entryExitDetector>
+</additional>
