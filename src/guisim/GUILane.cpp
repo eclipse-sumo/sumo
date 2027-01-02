@@ -471,6 +471,22 @@ GUILane::drawArrows(const GUIVisualizationSettings& s, const RGBColor& color) co
         if (state == LINKSTATE_DEADEND || dir == LinkDirection::NODIR) {
             continue;
         }
+        // Parallel reverse edges may share one matched turnaround. Recognize the
+        // other direct reverse road links when drawing the lane arrows.
+        if ((dir == LinkDirection::LEFT || dir == LinkDirection::RIGHT) && !link->isIndirect()
+                && myEdge->isNormal() && myEdge->getFromJunction() != myEdge->getToJunction()) {
+            const MSLane* target = link->getLane();
+            if (target != nullptr && target->getEdge().isNormal()
+                    && myEdge->getFromJunction() == target->getEdge().getToJunction()
+                    && (getPermissions() & target->getPermissions()
+                        & (SVC_ROAD_CLASSES & ~(SVC_PEDESTRIAN | SVC_WHEELCHAIR))) != 0) {
+                const double turnAngle = fabs(GeomHelper::angleDiff(
+                    myShape.angleAt2D(-2), target->getShape().angleAt2D(0)));
+                if (turnAngle >= DEG2RAD(170.)) {
+                    dir = MSGlobals::gLefthand ? LinkDirection::TURN_LEFTHAND : LinkDirection::TURN;
+                }
+            }
+        }
         switch (dir) {
             case LinkDirection::STRAIGHT:
                 GLHelper::drawBoxLine(Position(0, 4), 0, 2, .05);
