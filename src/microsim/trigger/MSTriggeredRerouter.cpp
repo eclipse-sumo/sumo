@@ -56,6 +56,7 @@
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/transportables/MSPerson.h>
+#include <microsim/transportables/MSStageWalking.h>
 #include <microsim/devices/MSDevice_Routing.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include "MSTriggeredRerouter.h"
@@ -781,6 +782,47 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
         } else {
             // person rerouting here
             MSPerson& person = static_cast<MSPerson&>(tObject);
+            const MSStage* const current = person.getCurrentStage();
+            if ((!closed.empty() || !rerouteDef->closedLanesAffected.empty())
+                    && !destUnreachable && !rerouteDef->isVia && rerouteDef->edgeProbs.getOverallProb() == 0
+                    && current->getStageType() == MSStageType::WALKING && person.getNumRemainingStages() > 1
+                    && person.getStageType(1) == MSStageType::DRIVING) {
+                const auto* walk = static_cast<const MSStageWalking*>(current);
+                const auto& route = walk->getRoute();
+                const ConstMSEdgeVector::const_iterator remaining = walk->getRouteStep();
+                Prohibitions walkingClosures = prohibited;
+                for (const MSEdge* edge : rerouteDef->closedLanesAffected) {
+                    if (getSidewalk<MSEdge, MSLane>(edge) == nullptr) {
+                        walkingClosures[edge] = RouterProhibition();
+                    }
+                }
+                const MSEdge* from = person.getEdge();
+                const MSEdge* to = walk->getDestination();
+                const bool walkBlocked = std::any_of(walkingClosures.begin(), walkingClosures.end(), [&](const auto& closure) {
+                    return (closure.second.permissions & SVC_PEDESTRIAN) == 0
+                           && std::find(remaining, route.end(), closure.first) != route.end();
+                });
+                if (walkBlocked && getSidewalk<MSEdge, MSLane>(from) != nullptr && getSidewalk<MSEdge, MSLane>(to) != nullptr) {
+                    ConstMSEdgeVector detour;
+                    const double departPos = person.getEdgePos();
+                    // Try the same boarding point first, using current permissions even on a cached router.
+                    auto& walkingRouter = MSNet::getInstance()->getPedestrianRouter(person.getRNGIndex(), walkingClosures);
+                    // A failed attempt will fall back to the regular reroute and its diagnostics.
+                    walkingRouter.compute(from, to, departPos, walk->getArrivalPos(),
+                                          walk->getMaxSpeed(&person), now, nullptr, person.getVTypeParameter(), detour, true);
+                    walkingRouter.prohibit({});
+                    detour.erase(std::remove_if(detour.begin(), detour.end(), [](const MSEdge* edge) {
+                        return edge->isCrossing() || edge->isWalkingArea() || edge->isInternal();
+                    }), detour.end());
+                    if (!detour.empty()) {
+                        if (detour.front() != from) {
+                            detour.insert(detour.begin(), from);
+                        }
+                        person.replaceWalk(detour, departPos, 0, 1);
+                        return false;
+                    }
+                }
+            }
             MSTransportableRouter& router = hasReroutingDevice
                                             ? MSRoutingEngine::getIntermodalRouterTT(tObject.getRNGIndex(), prohibited)
                                             : MSNet::getInstance()->getIntermodalRouter(tObject.getRNGIndex(), 0, prohibited);
