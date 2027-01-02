@@ -115,6 +115,9 @@ ticket17386
 ticket17483
 ticket17502
 
+# Deadlock with a partially overlapping IDM truck and a close follower
+ticket17474
+
 # crash
 ticket18030
 

@@ -1,0 +1,6 @@
+--no-step-log
+--net-file $SUMO_HOME/tests/sumo/sublane_model/bugs/ticket17483/net.net.xml
+--route-files input_routes.rou.xml
+--lateral-resolution 0.8 --step-length 0.5 --end 60
+--time-to-teleport -1
+--tripinfo-output tripinfos.xml --tripinfo-output.write-unfinished
