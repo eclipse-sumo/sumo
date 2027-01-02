@@ -85,3 +85,9 @@ opposite_driving
 
 # Validate finite angles and normalize large angles for vehicles and persons
 angle_validation
+
+# handle moveToXY and moveTo during continuous lane changing (#8381)
+continuous_lanechange
+
+# shadow lane of a vehicle that is placed with a lateral offset (keepRoute=2)
+shadow_lane
