@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="2.0:FR-NETEX-2.4">
+  <PublicationTimestamp>2026-05-01T00:00:00Z</PublicationTimestamp>
+  <ParticipantRef>FR:Participant:DEMO</ParticipantRef>
+  <dataObjects>
+    <SiteFrame id="FR:SiteFrame:ARRET" version="2.0:FR-NETEX-2.4">
+      <TypeOfFrameRef ref="FR:TypeOfFrame:NETEX_ARRET"/>
+      <stopPlaces>
+        <StopPlace id="FR:StopPlace:GareOuest" version="1">
+          <Name>Gare Ouest</Name>
+          <quays>
+            <Quay id="FR:Quay:Ouest_Out" version="1">
+              <Centroid>
+                <Location>
+                  <Longitude>10.508417</Longitude>
+                  <Latitude>52.255642</Latitude>
+                </Location>
+              </Centroid>
+            </Quay>
+            <Quay id="FR:Quay:Ouest_In" version="1">
+              <Centroid>
+                <Location>
+                  <Longitude>10.508437</Longitude>
+                  <Latitude>52.256120</Latitude>
+                </Location>
+              </Centroid>
+            </Quay>
+          </quays>
+        </StopPlace>
+        <StopPlace id="FR:StopPlace:GareEst" version="1">
+          <Name>Gare Est</Name>
+          <quays>
+            <Quay id="FR:Quay:Est_Out" version="1">
+              <Centroid>
+                <Location>
+                  <Longitude>10.511346</Longitude>
+                  <Latitude>52.255605</Latitude>
+                </Location>
+              </Centroid>
+            </Quay>
+            <Quay id="FR:Quay:Est_In" version="1">
+              <Centroid>
+                <Location>
+                  <Longitude>10.511366</Longitude>
+                  <Latitude>52.256083</Latitude>
+                </Location>
+              </Centroid>
+            </Quay>
+          </quays>
+        </StopPlace>
+      </stopPlaces>
+      <scheduledStopPoints>
+        <ScheduledStopPoint id="FR:SSP:Ouest_Out" version="1">
+          <Name>Gare Ouest</Name>
+          <StopPlaceRef ref="FR:StopPlace:GareOuest"/>
+          <QuayRef ref="FR:Quay:Ouest_Out"/>
+        </ScheduledStopPoint>
+        <ScheduledStopPoint id="FR:SSP:Est_Out" version="1">
+          <Name>Gare Est</Name>
+          <StopPlaceRef ref="FR:StopPlace:GareEst"/>
+          <QuayRef ref="FR:Quay:Est_Out"/>
+        </ScheduledStopPoint>
+        <ScheduledStopPoint id="FR:SSP:Est_In" version="1">
+          <Name>Gare Est</Name>
+          <StopPlaceRef ref="FR:StopPlace:GareEst"/>
+          <QuayRef ref="FR:Quay:Est_In"/>
+        </ScheduledStopPoint>
+        <ScheduledStopPoint id="FR:SSP:Ouest_In" version="1">
+          <Name>Gare Ouest</Name>
+          <StopPlaceRef ref="FR:StopPlace:GareOuest"/>
+          <QuayRef ref="FR:Quay:Ouest_In"/>
+        </ScheduledStopPoint>
+      </scheduledStopPoints>
+    </SiteFrame>
+    <ServiceFrame id="FR:ServiceFrame:LIGNE" version="2.0:FR-NETEX-2.4">
+      <TypeOfFrameRef ref="FR:TypeOfFrame:NETEX_LIGNE"/>
+      <lines>
+        <Line id="FR:Line:C1" version="1">
+          <Name>Chrono 1</Name>
+          <TransportMode>bus</TransportMode>
+          <PublicCode>C1</PublicCode>
+        </Line>
+      </lines>
+      <routes>
+        <Route id="FR:Route:C1_Out" version="1">
+          <Name>Vers Gare Est</Name>
+          <LineRef ref="FR:Line:C1"/>
+        </Route>
+        <Route id="FR:Route:C1_In" version="1">
+          <Name>Vers Gare Ouest</Name>
+          <LineRef ref="FR:Line:C1"/>
+        </Route>
+      </routes>
+      <journeyPatterns>
+        <ServiceJourneyPattern id="FR:SJP:Out" version="1">
+          <RouteRef ref="FR:Route:C1_Out"/>
+          <pointsInSequence>
+            <StopPointInJourneyPattern id="FR:SPIJP:O1" version="1" order="1">
+              <ScheduledStopPointRef ref="FR:SSP:Ouest_Out"/>
+            </StopPointInJourneyPattern>
+            <StopPointInJourneyPattern id="FR:SPIJP:O2" version="1" order="2">
+              <ScheduledStopPointRef ref="FR:SSP:Est_Out"/>
+            </StopPointInJourneyPattern>
+          </pointsInSequence>
+        </ServiceJourneyPattern>
+        <ServiceJourneyPattern id="FR:SJP:In" version="1">
+          <RouteRef ref="FR:Route:C1_In"/>
+          <pointsInSequence>
+            <StopPointInJourneyPattern id="FR:SPIJP:I1" version="1" order="1">
+              <ScheduledStopPointRef ref="FR:SSP:Est_In"/>
+            </StopPointInJourneyPattern>
+            <StopPointInJourneyPattern id="FR:SPIJP:I2" version="1" order="2">
+              <ScheduledStopPointRef ref="FR:SSP:Ouest_In"/>
+            </StopPointInJourneyPattern>
+          </pointsInSequence>
+        </ServiceJourneyPattern>
+      </journeyPatterns>
+    </ServiceFrame>
+    <ServiceCalendarFrame id="FR:ServiceCalendarFrame:CAL" version="2.0:FR-NETEX-2.4">
+      <dayTypes>
+        <DayType id="FR:DayType:WorkingDays" version="1">
+          <properties>
+            <PropertyOfDay>
+              <DaysOfWeek>Monday Tuesday Wednesday Thursday Friday</DaysOfWeek>
+            </PropertyOfDay>
+          </properties>
+        </DayType>
+        <DayType id="FR:DayType:Holiday" version="1"/>
+      </dayTypes>
+      <operatingPeriods>
+        <OperatingPeriod id="FR:OP:May" version="1">
+          <FromDate>2026-05-01T00:00:00</FromDate>
+          <ToDate>2026-05-31T23:59:59</ToDate>
+        </OperatingPeriod>
+      </operatingPeriods>
+      <dayTypeAssignments>
+        <DayTypeAssignment id="FR:DTA:1" version="1" order="1">
+          <OperatingPeriodRef ref="FR:OP:May"/>
+          <DayTypeRef ref="FR:DayType:WorkingDays"/>
+          <isAvailable>true</isAvailable>
+        </DayTypeAssignment>
+        <DayTypeAssignment id="FR:DTA:2" version="1" order="2">
+          <Date>2026-05-08</Date>
+          <DayTypeRef ref="FR:DayType:WorkingDays"/>
+          <isAvailable>false</isAvailable>
+        </DayTypeAssignment>
+        <DayTypeAssignment id="FR:DTA:3" version="1" order="1">
+          <Date>2026-05-08</Date>
+          <DayTypeRef ref="FR:DayType:Holiday"/>
+          <isAvailable>true</isAvailable>
+        </DayTypeAssignment>
+      </dayTypeAssignments>
+    </ServiceCalendarFrame>
+    <TimetableFrame id="FR:TimetableFrame:HORAIRES" version="2.0:FR-NETEX-2.4">
+      <TypeOfFrameRef ref="FR:TypeOfFrame:NETEX_HORAIRES"/>
+      <serviceJourneys>
+        <ServiceJourney id="FR:SJ:ExcludedWorkday" version="1">
+          <dayTypes>
+            <DayTypeRef ref="FR:DayType:WorkingDays"/>
+          </dayTypes>
+          <ServiceJourneyPatternRef ref="FR:SJP:Out"/>
+          <passingTimes>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="FR:SPIJP:O1"/>
+              <DepartureTime>08:00:00</DepartureTime>
+            </TimetabledPassingTime>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="FR:SPIJP:O2"/>
+              <ArrivalTime>08:04:00</ArrivalTime>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+        <ServiceJourney id="FR:SJ:HolidayOut" version="1">
+          <dayTypes>
+            <DayTypeRef ref="FR:DayType:Holiday"/>
+          </dayTypes>
+          <ServiceJourneyPatternRef ref="FR:SJP:Out"/>
+          <passingTimes>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="FR:SPIJP:O1"/>
+              <DepartureTime>09:00:00</DepartureTime>
+            </TimetabledPassingTime>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="FR:SPIJP:O2"/>
+              <ArrivalTime>09:04:00</ArrivalTime>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+        <ServiceJourney id="FR:SJ:HolidayIn" version="1">
+          <dayTypes>
+            <DayTypeRef ref="FR:DayType:Holiday"/>
+          </dayTypes>
+          <ServiceJourneyPatternRef ref="FR:SJP:In"/>
+          <passingTimes>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="FR:SPIJP:I1"/>
+              <DepartureTime>09:15:00</DepartureTime>
+            </TimetabledPassingTime>
+            <TimetabledPassingTime>
+              <StopPointInJourneyPatternRef ref="FR:SPIJP:I2"/>
+              <ArrivalTime>09:19:00</ArrivalTime>
+            </TimetabledPassingTime>
+          </passingTimes>
+        </ServiceJourney>
+      </serviceJourneys>
+    </TimetableFrame>
+  </dataObjects>
+</PublicationDelivery>

@@ -1,0 +1,2 @@
+Warning: 'timetable.xml' does not conform to schema 'input_schema.xsd' (1 error(s), use --no-validate to disable):
+  line 2: Element '{http://www.netex.org.uk/netex}PublicationDelivery', attribute 'version': [facet 'enumeration'] The value '1.0' is not an element of the set {'1.1'}.

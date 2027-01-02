@@ -1,0 +1,1 @@
+-n net.net.xml --netex stops.xml,timetable.xml --schema input_schema.xsd --vtype-output vehtypes.xml tools/import/netex/netex2pt.py

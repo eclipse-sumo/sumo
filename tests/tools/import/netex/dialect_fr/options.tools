@@ -1,0 +1,1 @@
+-n net.net.xml --netex netex.xml --netex-dialect FR --date 20260508 --vtype-output vehtypes.xml --sort tools/import/netex/netex2pt.py

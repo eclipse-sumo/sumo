@@ -672,7 +672,7 @@ def filter_gtfs(options, routes, trips_on_day, shapes, stops, stop_times, veh_ca
     return gtfs_data, trip_list, filtered_stops, shapes, shapes_dict
 
 
-def write_vtypes(options, seen=None):
+def write_vtypes(options, seen=None, param_prefix="gtfs"):
     if options.vtype_output:
         with sumolib.openz(options.vtype_output, mode='w') as vout:
             sumolib.xml.writeHeader(vout, root="additional", options=options)
@@ -681,8 +681,8 @@ def write_vtypes(options, seen=None):
                     cap_attr = ' personCapacity="%s"' % cap if cap else ''
                     if cat_name:
                         vout.write(u'    <vType id="%s" vClass="%s"%s>\n' % (vtype_id, sumo_class, cap_attr))
-                        vout.write(u'        <param key="gtfs.vehicle_category_name" value=%s/>\n' %
-                                   sumolib.xml.quoteattr(str(cat_name), True))
+                        vout.write(u'        <param key="%s.vehicle_category_name" value=%s/>\n' %
+                                   (param_prefix, sumolib.xml.quoteattr(str(cat_name), True)))
                         vout.write(u'    </vType>\n')
                     else:
                         vout.write(u'    <vType id="%s" vClass="%s"%s/>\n' % (vtype_id, sumo_class, cap_attr))
@@ -842,12 +842,16 @@ def loadGTFS(options, idOrigins=None):
         normalize_vehicle_categories_df(full_data_merged)
     else:
         full_data_merged = get_merged_data(options, idOrigins)
+    return finalize_merged_data(options, full_data_merged)
+
+
+def finalize_merged_data(options, full_data_merged):
     if options.joinBlocks and not full_data_merged.empty:
         full_data_merged = joinBlocks(full_data_merged)
     if options.coupling == "remove" and not full_data_merged.empty:
         full_data_merged = coupling.remove_coupled(full_data_merged)
     if options.mergedCSVOutput:
-        full_data_merged.sort_values(by=['trip_id', 'stop_sequence'], inplace=True)
+        full_data_merged = full_data_merged.sort_values(by=['trip_id', 'stop_sequence'])
         full_data_merged.to_csv(options.mergedCSVOutput, sep=";", index=False)
 
     return full_data_merged

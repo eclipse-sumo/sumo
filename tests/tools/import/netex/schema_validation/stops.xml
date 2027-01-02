@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" version="1.1">
+  <PublicationTimestamp>2026-05-01T00:00:00Z</PublicationTimestamp>
+  <ParticipantRef>DEMO</ParticipantRef>
+  <dataObjects>
+    <ServiceFrame id="SF:Stops" version="1">
+      <scheduledStopPoints>
+        <ScheduledStopPoint id="SSP:A" version="1">
+          <Name>Stop A</Name>
+          <Location>
+            <Longitude>10.508417</Longitude>
+            <Latitude>52.255642</Latitude>
+          </Location>
+        </ScheduledStopPoint>
+        <ScheduledStopPoint id="SSP:B" version="1">
+          <Name>Stop B</Name>
+          <Location>
+            <Longitude>10.511346</Longitude>
+            <Latitude>52.255605</Latitude>
+          </Location>
+        </ScheduledStopPoint>
+      </scheduledStopPoints>
+    </ServiceFrame>
+  </dataObjects>
+</PublicationDelivery>

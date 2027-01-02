@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:44.430884 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <merged-csv-output value="out.csv"/>
+    <date value="20260504"/>
+    <vtype-output value="vehtypes.xml"/>
+    <write-terminals value="True"/>
+    <netex value="netex.xml"/>
+    <use-netex-stopids value="True"/>
+    <network value="net.net.xml"/>
+    <write-arrival value="True"/>
+    <sort value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="netex_CEN:Quay:West_1" lane="beg_0" startPos="85.22" endPos="98.22" friendlyPos="true" name="West Station">
+        <param key="fareSymbol" value=""/>
+        <param key="fareZone" value="ZoneA"/>
+        <param key="startFare" value=""/>
+    </busStop>
+    <busStop id="netex_CEN:Quay:East_1" lane="beg.196_0" startPos="88.85" endPos="101.85" friendlyPos="true" name="East Station">
+        <param key="fareSymbol" value=""/>
+        <param key="fareZone" value="ZoneB"/>
+        <param key="startFare" value=""/>
+    </busStop>
+</additional>

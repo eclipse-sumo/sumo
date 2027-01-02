@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14 22:57:42.829530 by Eclipse SUMO netex2pt.py v1_29_0+0377-d8d25e5cabc2
+<configuration>
+    <merged-csv-output value="out.csv"/>
+    <date value="20260504"/>
+    <vtype-output value="vehtypes.xml"/>
+    <write-terminals value="True"/>
+    <netex value="netex.xml"/>
+    <use-netex-stopids value="True"/>
+    <network value="net.net.xml"/>
+    <write-arrival value="True"/>
+    <sort value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <vType id="CEN:VT:CityBus" vClass="bus" personCapacity="85">
+        <param key="netex.vehicle_category_name" value="Electric City Bus"/>
+    </vType>
+</additional>
