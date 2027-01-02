@@ -290,6 +290,7 @@ The attributes used within a viaProbReroute are:
 A "routeProbReroute" forces the rerouter to assign a new route to
 vehicles which pass one of the edges defined in the edges-attribute of
 the rerouter's declaration. In this case, the id of a complete route
+or of a [route distribution](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#route_distributions)
 must be supplied instead of a new destination:
 
 ```xml
@@ -308,8 +309,12 @@ The attributes used within such definitions are:
 
 | Attribute Name | Value Type  | Description            |
 | -------------- | ----------- | ---------------------------------------------------------------------------------------------- |
-| **id**         | id (string) | The id of a new route to assign; the id must be the id of a previously loaded route                                                                          |
+| **id**         | id (string) | The id of a new route or route distribution to assign; it must have been loaded before the rerouter                          |
 | probability    | float       | The probability with which a vehicle will use the given edge as destination; (default 1). The probabilities are automatically normalized for all entries |
+
+If the id names a route distribution, every rerouted vehicle draws its own
+route from it. The probability of the entry is split among the routes of the
+distribution according to their probabilities within the distribution.
 
 ### Repeated public transport routes
 
