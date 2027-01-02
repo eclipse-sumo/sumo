@@ -1195,54 +1195,63 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                 cn.all = c.all;
                 cn.origID = c.toEdge;
                 cn.origLane = c.toLane;
-                if (myImportInternalShapes) {
-                    OpenDriveXMLTag lanesDir;
+                if (myImportInternalShapes && !dest->laneSections.empty()) {
+                    const int laneID = in != 0 ? in : (c.toCP == OPENDRIVE_CP_END ? 1 : -1);
+                    const OpenDriveXMLTag lanesDir = laneID > 0 ? OPENDRIVE_TAG_LEFT : OPENDRIVE_TAG_RIGHT;
+                    const int offsetFactor = laneID > 0 ? -1 : 1;
                     cn.shape = dest->geom;
-                    // determine which lane of dest belongs to this connection
-                    int referenceLane = 0;
-                    int offsetFactor = 1;
-                    if (c.toCP == OPENDRIVE_CP_END) {
-                        offsetFactor = -1;
-                        lanesDir = OPENDRIVE_TAG_LEFT;
-                        for (const auto& destLane : dest->laneSections.front().lanesByDir[lanesDir]) {
-                            if (destLane.successor == c.fromLane) {
-                                referenceLane = destLane.id;
-                                break;
+                    // track the lane of dest belonging to this connection across all lane sections
+                    const int numSections = (int)dest->laneSections.size();
+                    auto traceLane = [&](int startIndex, int startLane, int step) {
+                        std::vector<int> result(numSections, startLane);
+                        for (int k = startIndex; k + step >= 0 && k + step < numSections; k += step) {
+                            int nextLane = result[k];
+                            for (const OpenDriveLane& destLane : dest->laneSections[k].lanesByDir[lanesDir]) {
+                                const int link = step > 0 ? destLane.successor : destLane.predecessor;
+                                if (destLane.id == result[k] && link != UNSET_CONNECTION) {
+                                    nextLane = link;
+                                    break;
+                                }
                             }
+                            result[k + step] = nextLane;
                         }
-                    } else {
-                        lanesDir = OPENDRIVE_TAG_RIGHT;
-                        for (const auto& destLane : dest->laneSections.front().lanesByDir[lanesDir]) {
-                            if (destLane.predecessor == c.fromLane) {
-                                referenceLane = destLane.id;
-                                break;
-                            }
+                        return result;
+                    };
+                    const std::vector<int> targetLanes = traceLane(0, in, 1);
+                    const int entryIndex = c.toCP == OPENDRIVE_CP_END ? numSections - 1 : 0;
+                    int entryReferenceLane = targetLanes[entryIndex];
+                    for (const OpenDriveLane& destLane : dest->laneSections[entryIndex].lanesByDir[lanesDir]) {
+                        const int incomingLink = c.toCP == OPENDRIVE_CP_END ? destLane.successor : destLane.predecessor;
+                        if (incomingLink == c.fromLane && abs(destLane.id) < abs(entryReferenceLane)) {
+                            entryReferenceLane = destLane.id;
                         }
                     }
+                    const std::vector<int> referenceLanes = entryReferenceLane == targetLanes[entryIndex]
+                                                            ? targetLanes
+                                                            : traceLane(entryIndex, entryReferenceLane, entryIndex == 0 ? 1 : -1);
                     // compute offsets
-                    //if (cn.fromEdge == "1014000" && dest->id == "3001022") {
-                    //    std::cout << "computeOffsets\n";
-                    //}
                     std::vector<double> offsets(dest->geom.size(), 0);
                     if (dest->laneOffsets.size() > 0) {
                         offsets = dest->laneOffsets;
                     }
+                    std::vector<double> shapeS(cn.shape.size(), 0);
+                    for (int i = 1; i < (int)cn.shape.size(); i++) {
+                        shapeS[i] = shapeS[i - 1] + cn.shape[i - 1].distanceTo2D(cn.shape[i]);
+                    }
 #ifdef DEBUG_INTERNALSHAPES
                     std::string destPred;
 #endif
-                    double s = 0;
                     int iShape = 0;
-                    for (int laneSectionIndex = 0; laneSectionIndex < (int)dest->laneSections.size(); laneSectionIndex++) {
+                    for (int laneSectionIndex = 0; laneSectionIndex < numSections; laneSectionIndex++) {
                         OpenDriveLaneSection& laneSection = dest->laneSections[laneSectionIndex];
-                        const double nextS = laneSectionIndex + 1 < (int)dest->laneSections.size() ? dest->laneSections[laneSectionIndex + 1].s : std::numeric_limits<double>::max();
-                        double sStart = s; // distance offset a the start of the current lane section
-                        double finalS = s; // final distance value after processing this segment
-                        int finalI = iShape;
+                        const double nextS = laneSectionIndex + 1 < numSections ? dest->laneSections[laneSectionIndex + 1].s : std::numeric_limits<double>::max();
+                        int iEnd = iShape;
+                        while (iEnd < (int)cn.shape.size() && shapeS[iEnd] < nextS) {
+                            iEnd++;
+                        }
+                        const int targetLane = targetLanes[laneSectionIndex];
+                        const int referenceLane = referenceLanes[laneSectionIndex];
                         for (const OpenDriveLane& destLane : laneSection.lanesByDir[lanesDir]) {
-                            // each lane of the current segment repeats the same section of shape points and distance offsets
-                            double sectionS = 0;
-                            int i = iShape; // shape index at the start of the current lane section
-                            s = sStart;
 #ifdef DEBUG_INTERNALSHAPES
                             destPred += "  lane=" + toString(destLane.id)
                                         + " pred=" + toString(destLane.predecessor)
@@ -1251,19 +1260,14 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                                         + " wEnd=" + (destLane.widthData.empty() ? "?" : toString(destLane.widthData.front().computeAt(cn.shape.length2D())))
                                         + " width=" + toString(destLane.width) + "\n";
 #endif
-                            if (abs(destLane.id) <= abs(referenceLane) || abs(destLane.id) == abs(c.toLane)) {
+                            if (abs(destLane.id) <= abs(targetLane)) {
                                 const double multiplier = offsetFactor * (destLane.id == referenceLane ? 0.5 : 1);
 #ifdef DEBUG_INTERNALSHAPES
                                 destPred += "     multiplier=" + toString(multiplier) + "\n";
 #endif
                                 int widthDataIndex = 0;
-                                while (s < nextS && i < (int)cn.shape.size()) {
-                                    if (i > 0) {
-                                        const double dist = cn.shape[i - 1].distanceTo2D(cn.shape[i]);
-                                        s += dist;
-                                        sectionS += dist;
-
-                                    }
+                                for (int i = iShape; i < iEnd; i++) {
+                                    const double sectionS = MAX2(0.0, shapeS[i] - laneSection.s);
                                     while (widthDataIndex + 1 < (int)destLane.widthData.size()
                                             && sectionS >= destLane.widthData[widthDataIndex + 1].s) {
                                         widthDataIndex++;
@@ -1289,31 +1293,11 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                                         }
                                     }
                                     offsets[i] += width * multiplier;
-                                    //if (cn.fromEdge == "1014000" && dest->id == "3001022") {
-                                    //    std::cout << " i=" << i << " s=" << s << " lane=" << destLane.id << " rlane=" << referenceLane /*<< " nextS=" << nextS << */ << " lsIndex=" << laneSectionIndex << " wI=" << widthDataIndex << " wSize=" << destLane.widthData.size() << " m=" << multiplier << " o=" << offsets[i] << "\n";
-                                    //}
-                                    i++;
                                 }
-                                finalS = s;
-                                finalI = i;
-                            } else if (finalS == s) {
-                                // update finalS without changing offsets
-                                while (s < nextS && i < (int)cn.shape.size()) {
-                                    if (i > 0) {
-                                        const double dist = cn.shape[i - 1].distanceTo2D(cn.shape[i]);
-                                        s += dist;
-                                        finalS += dist;
-
-                                    }
-                                    i++;
-                                }
-                                finalI = i;
-
                             }
                         }
                         // advance values for the next lane section
-                        iShape = finalI;
-                        s = finalS;
+                        iShape = iEnd;
                     }
                     try {
                         cn.shape.move2sideCustom(offsets);
@@ -1325,7 +1309,7 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                     std::cout << "internalShape "
                               << c.getDescription()
                               << " dest=" << dest->id
-                              << " refLane=" << referenceLane
+                              << " refLane=" << entryReferenceLane
                               << "\n destPred=" << destPred
                               << "\n offsets=" << offsets
                               << "\n shape=" << dest->geom

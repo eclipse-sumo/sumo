@@ -6,3 +6,6 @@
 
 # parallel internal lane sections shifted at the same time
 shifted
+
+# reverse internal lanes across multiple lane sections (ticket #5539)
+reverse_internal_shapes
