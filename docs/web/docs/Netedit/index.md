@@ -217,6 +217,7 @@ Netedit is used to create and edit a variety of different objects. Each object m
 - [Demand elements](elementsDemand.md)
 
 A short description of all [element attributes](attribute_help.md) is available.
+The **Help** button in an attribute editor lists the allowed choices or numeric bounds for each attribute that declares them. The **Default option** column shows the command-line option that supplies a configurable numeric default.
 
 # [Popup-Menu functions](neteditPopupFunctions.md)
 
