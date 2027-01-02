@@ -30,10 +30,8 @@ except ImportError:
     from time import clock as perf_counter
 
 if 'SUMO_HOME' in os.environ:
-    tools = os.path.join(os.environ['SUMO_HOME'], 'tools')
-    sys.path.append(tools)
-else:
-    sys.exit("please declare environment variable 'SUMO_HOME'")
+    sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
+
 import traci  # noqa
 findRoute = traci.simulation.findRoute
 
