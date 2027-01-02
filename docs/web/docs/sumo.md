@@ -142,6 +142,7 @@ configuration:
 | **--vehroute-output.dua** {{DT_BOOL}} | Write the output in the duarouter alternatives style; *default:* **false** |
 | **--vehroute-output.cost** {{DT_BOOL}} | Write costs for all routes; *default:* **false** |
 | **--vehroute-output.intended-depart** {{DT_BOOL}} | Write the output with the intended instead of the real departure time; *default:* **false** |
+| **--vehroute-output.actual-triggered-depart** {{DT_BOOL}} | Write actual departure times for triggered vehicles and transportables; *default:* **false** |
 | **--vehroute-output.route-length** {{DT_BOOL}} | Include total route length in the output; *default:* **false** |
 | **--vehroute-output.write-unfinished** {{DT_BOOL}} | Write vehroute output for vehicles which have not arrived at simulation end; *default:* **false** |
 | **--vehroute-output.skip-ptlines** {{DT_BOOL}} | Skip vehroute output for public transport vehicles; *default:* **false** |

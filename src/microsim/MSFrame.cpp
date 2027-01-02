@@ -278,6 +278,9 @@ MSFrame::fillOptions() {
     oc.addSynonyme("vehroute-output.intended-depart", "vehroutes.intended-depart");
     oc.addDescription("vehroute-output.intended-depart", "Output", TL("Write the output with the intended instead of the real departure time"));
 
+    oc.doRegister("vehroute-output.actual-triggered-depart", new Option_Bool(false));
+    oc.addDescription("vehroute-output.actual-triggered-depart", "Output", TL("Write actual departure times for triggered vehicles and transportables"));
+
     oc.doRegister("vehroute-output.route-length", new Option_Bool(false));
     oc.addSynonyme("vehroute-output.route-length", "vehroutes.route-length");
     oc.addDescription("vehroute-output.route-length", "Output", TL("Include total route length in the output"));

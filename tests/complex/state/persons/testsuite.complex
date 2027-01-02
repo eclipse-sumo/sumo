@@ -40,6 +40,9 @@ ride_carTriggered
 # test riding person
 ride_carTriggered2
 
+# preserve the actual time for a delayed triggered rider across a checkpoint
+triggered_departure_time
+
 # test stopping person	
 stop
 

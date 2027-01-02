@@ -34,3 +34,6 @@ with_person_sorted_end_early
 
 # see #18511
 forbidden_ignore_sorted_intended
+
+# Record the actual departure times of triggered vehicles and persons.
+actual_triggered_departure
