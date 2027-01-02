@@ -68,6 +68,7 @@ GUIEdge::GUIEdge(const std::string& id, int numericalID,
                  double distance) :
     MSEdge(id, numericalID, function, streetName, edgeType, routingType, priority, distance),
     GUIGlObject(GLO_EDGE, id, GUIIconSubSys::getIcon(GUIIcon::EDGE)),
+    myDrawFunction(function),
     myLock(true)
 {}
 
@@ -273,7 +274,7 @@ GUIEdge::getOptionalName() const {
 
 void
 GUIEdge::drawGL(const GUIVisualizationSettings& s) const {
-    if (s.hideConnectors && myFunction == SumoXMLEdgeFunc::CONNECTOR) {
+    if (s.hideConnectors && myDrawFunction == SumoXMLEdgeFunc::CONNECTOR) {
         return;
     }
     GLHelper::pushName(getGlID());
@@ -293,16 +294,16 @@ GUIEdge::drawGL(const GUIVisualizationSettings& s) const {
     // (optionally) draw the name and/or the street name
     GUILane* lane2 = dynamic_cast<GUILane*>((*myLanes).back());
     const GUIGlObject* selCheck = gSelected.isSelected(this) ? (GUIGlObject*)this : (GUIGlObject*)anySelectedLane();
-    const bool drawEdgeName = s.edgeName.show(selCheck) && myFunction == SumoXMLEdgeFunc::NORMAL;
-    const bool drawInternalEdgeName = s.internalEdgeName.show(selCheck) && myFunction == SumoXMLEdgeFunc::INTERNAL;
-    const bool drawCwaEdgeName = s.cwaEdgeName.show(selCheck) && (myFunction == SumoXMLEdgeFunc::CROSSING || myFunction == SumoXMLEdgeFunc::WALKINGAREA);
+    const bool drawEdgeName = s.edgeName.show(selCheck) && myDrawFunction == SumoXMLEdgeFunc::NORMAL;
+    const bool drawInternalEdgeName = s.internalEdgeName.show(selCheck) && myDrawFunction == SumoXMLEdgeFunc::INTERNAL;
+    const bool isCwaEdge = myDrawFunction == SumoXMLEdgeFunc::CROSSING || myDrawFunction == SumoXMLEdgeFunc::WALKINGAREA;
+    const bool drawCwaEdgeName = s.cwaEdgeName.show(selCheck) && isCwaEdge;
     const bool drawStreetName = s.streetName.show(selCheck) && myStreetName != "";
-    const bool drawEdgeValue = s.edgeValue.show(selCheck) && (myFunction == SumoXMLEdgeFunc::NORMAL
-                               || (myFunction == SumoXMLEdgeFunc::INTERNAL && !s.drawJunctionShape)
-                               || ((myFunction == SumoXMLEdgeFunc::CROSSING || myFunction == SumoXMLEdgeFunc::WALKINGAREA) && s.drawCrossingsAndWalkingareas));
-    const bool drawEdgeScaleValue = s.edgeScaleValue.show(selCheck) && (myFunction == SumoXMLEdgeFunc::NORMAL
-                                    || (myFunction == SumoXMLEdgeFunc::INTERNAL && !s.drawJunctionShape)
-                                    || ((myFunction == SumoXMLEdgeFunc::CROSSING || myFunction == SumoXMLEdgeFunc::WALKINGAREA) && s.drawCrossingsAndWalkingareas));
+    const bool showEdgeMetrics = myDrawFunction == SumoXMLEdgeFunc::NORMAL
+                                 || (myDrawFunction == SumoXMLEdgeFunc::INTERNAL && !s.drawJunctionShape)
+                                 || (isCwaEdge && s.drawCrossingsAndWalkingareas);
+    const bool drawEdgeValue = s.edgeValue.show(selCheck) && showEdgeMetrics;
+    const bool drawEdgeScaleValue = s.edgeScaleValue.show(selCheck) && showEdgeMetrics;
     if (drawEdgeName || drawInternalEdgeName || drawCwaEdgeName || drawStreetName || drawEdgeValue || drawEdgeScaleValue) {
         GUILane* lane1 = dynamic_cast<GUILane*>((*myLanes)[0]);
         if (lane1 != nullptr && lane2 != nullptr) {
@@ -530,7 +531,7 @@ GUIEdge::getColorValue(const GUIVisualizationSettings& s, int activeScheme) cons
         case 1:
             return gSelected.isSelected(getType(), getGlID());
         case 2:
-            return (double)getFunction();
+            return (double)myDrawFunction;
         case 3:
             return getAllowedSpeed();
         case 4:

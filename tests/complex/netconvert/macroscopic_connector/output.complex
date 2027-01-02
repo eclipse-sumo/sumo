@@ -1,0 +1,5 @@
+Connector survives plain XML import and both round trips.
+sumolib retains the connector when connector loading is enabled.
+Both routed vehicles retain the connector.
+Microscopic vehicles arrive without teleporting.
+Mesoscopic vehicles arrive without teleporting.

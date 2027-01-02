@@ -71,7 +71,7 @@ net = sumolib.net.readNet('myNet.net.xml')
 - `withFoes` (bool): import right-of-way information (default `True`)
 - `withInternal` (bool): import internal edges and lanes (default `False`)
 - `withPedestrianConnections` (bool): import connections between sidewalks and crossings (default `False`; implies `withInternal=True`)
-- `withMacroConnectors` (bool): import mesoscopic/macro connector edges (default `False`)
+- `withMacroConnectors` (bool): include macroscopic connector edges and their connections (default `False`). Enable this option to route across these edges.
 - `lxml` (bool): use `lxml.etree.iterparse` when installed for faster parsing, or set to `False` to force `xml.sax` (default `True`)
 - `maxcache` (int): LRU cache size for optimal path routing queries, or `0` to disable caching (default `1000`)
 

@@ -1142,9 +1142,9 @@ public:
 
     /// @name Setting/getting special types
     /// @{
-    /// @brief Marks this edge as a macroscopic connector
-    void setAsMacroscopicConnector() {
-        myAmMacroscopicConnector = true;
+    /// @brief Sets whether this edge is a macroscopic connector
+    void setAsMacroscopicConnector(bool isConnector = true) {
+        myAmMacroscopicConnector = isConnector;
     }
 
     /** @brief Returns whether this edge was marked as a macroscopic connector

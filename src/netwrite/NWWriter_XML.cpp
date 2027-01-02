@@ -213,6 +213,9 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     cdevice.writeXMLHeader("connections", "connections_file.xsd", attrs);
     const bool writeNames = oc.getBool("output.street-names");
     const bool writeLanes = oc.getBool("plain-output.lanes");
+    const bool functionColumn = !edevice.isXML() && std::any_of(ec.begin(), ec.end(), [](const auto& item) {
+        return item.second->isMacroscopicConnector();
+    });
     // Tabular output derives columns from the first edge.
     const bool gradeColumn = !edevice.isXML() && std::any_of(ec.begin(), ec.end(), [](const auto& item) {
         return item.second->getGrade().has_value();
@@ -236,6 +239,11 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
         edevice.writeOptionalAttr(SUMO_ATTR_TYPE, e->getTypeID(), e->getTypeID() == "");
         edevice.writeOptionalAttr(SUMO_ATTR_ROUTINGTYPE, e->getRoutingType(), e->getRoutingType() == "");
         NWWriter_SUMO::writeCurvature(edevice, *e);
+        const bool connector = e->isMacroscopicConnector();
+        if (connector || functionColumn) {
+            const auto function = connector ? SumoXMLEdgeFunc::CONNECTOR : SumoXMLEdgeFunc::NORMAL;
+            edevice.writeAttr(SUMO_ATTR_FUNCTION, function);
+        }
         edevice.writeAttr(SUMO_ATTR_NUMLANES, e->getNumLanes());
         edevice.writeOptionalAttr(SUMO_ATTR_SPEED, e->getSpeed(), e->hasLaneSpecificSpeed());
         edevice.writeOptionalAttr(SUMO_ATTR_FRICTION, e->getFriction(), e->getFriction() == NBEdge::UNSPECIFIED_FRICTION || e->hasLaneSpecificFriction());

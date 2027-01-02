@@ -1,0 +1,5 @@
+<edges>
+    <edge id="west" from="a" to="b" speed="20"/>
+    <edge id="hop" from="b" to="c" speed="20" length="0.1" allow="passenger" function="connector"/>
+    <edge id="east" from="c" to="d" speed="20"/>
+</edges>

@@ -124,7 +124,12 @@ MSEdge::initialize(const std::vector<MSLane*>* lanes) {
     assert(lanes != 0);
     myLanes = std::shared_ptr<const std::vector<MSLane*> >(lanes);
     if (myFunction == SumoXMLEdgeFunc::CONNECTOR) {
-        myCombinedPermissions = SVCAll;
+        if (lanes->empty()) {
+            myCombinedPermissions = SVCAll;
+        } else {
+            // Macroscopic road connectors have lanes and operate as ordinary roads.
+            myFunction = SumoXMLEdgeFunc::NORMAL;
+        }
     }
     for (MSLane* const lane : *lanes) {
         lane->setRightSideOnEdge(myWidth, (int)mySublaneSides.size());

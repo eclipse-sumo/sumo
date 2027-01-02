@@ -1,0 +1,4 @@
+<additional>
+    <taz id="start" edges="west"/>
+    <taz id="finish" edges="east"/>
+</additional>

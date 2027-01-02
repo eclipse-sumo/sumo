@@ -168,6 +168,7 @@ NIImporter_SUMO::_loadNetwork(OptionsCont& oc) {
                                ed->priority, NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET,
                                ed->shape, ed->lsf, ed->streetName, "", true); // always use tryIgnoreNodePositions to keep original shape
         e->setLoadedLength(ed->length);
+        e->setAsMacroscopicConnector(ed->func == SumoXMLEdgeFunc::CONNECTOR);
         e->updateParameters(ed->getParametersMap());
         e->setDistance(ed->distance);
         e->setGrade(ed->grade);
@@ -917,7 +918,7 @@ NIImporter_SUMO::addConnection(const SUMOSAXAttributes& attrs) {
         if (from->func == SumoXMLEdgeFunc::WALKINGAREA) {
             std::map<std::string, WalkingAreaParsedCustomShape>::iterator it = myWACustomShapes.find(fromID);
             if (it != myWACustomShapes.end()) {
-                if (to->func == SumoXMLEdgeFunc::NORMAL) {
+                if (to->func == SumoXMLEdgeFunc::NORMAL || to->func == SumoXMLEdgeFunc::CONNECTOR) {
                     // add target sidewalk as reference
                     it->second.toEdges.push_back(conn.toEdgeID);
                 } else if (to->func == SumoXMLEdgeFunc::CROSSING) {
@@ -932,7 +933,7 @@ NIImporter_SUMO::addConnection(const SUMOSAXAttributes& attrs) {
         } else if (to->func == SumoXMLEdgeFunc::WALKINGAREA) {
             std::map<std::string, WalkingAreaParsedCustomShape>::iterator it = myWACustomShapes.find(conn.toEdgeID);
             if (it != myWACustomShapes.end()) {
-                if (from->func == SumoXMLEdgeFunc::NORMAL) {
+                if (from->func == SumoXMLEdgeFunc::NORMAL || from->func == SumoXMLEdgeFunc::CONNECTOR) {
                     // add origin sidewalk as reference
                     it->second.fromEdges.push_back(fromID);
                 } else if (from->func == SumoXMLEdgeFunc::CROSSING) {
