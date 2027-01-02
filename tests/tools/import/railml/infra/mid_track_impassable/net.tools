@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-22T18:41:23.721355+00:00 by Eclipse SUMO netconvert v1_29_0+0792-6202600af
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="out.tmp.net.xml"/>
+        <connection-files value="out.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="out.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <building_defaults>
+        <default.spreadtype value="center"/>
+    </building_defaults>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.limit-turn-speed value="-1"/>
+    </junctions>
+
+    <report>
+        <no-warnings value="true"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" spreadType="center" junctionCornerDetail="5" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-20.00,2000.00,20.00" origBoundary="0.00,-20.00,2000.00,20.00" projParameter="!"/>
+
+    <edge id=":sw1_0" function="internal" bidi=":sw1_1">
+        <lane id=":sw1_0_0" index="0" allow="rail" speed="13.89" length="83.06" shape="1581.53,0.00 1498.47,0.00"/>
+    </edge>
+    <edge id=":sw1_1" function="internal" bidi=":sw1_0">
+        <lane id=":sw1_1_0" index="0" allow="rail" speed="13.89" length="83.06" shape="1498.47,0.00 1581.53,0.00"/>
+    </edge>
+    <edge id=":tbA_0" function="internal">
+        <lane id=":tbA_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,0.00 0.00,0.00"/>
+    </edge>
+    <edge id=":tbX_0" function="internal">
+        <lane id=":tbX_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="0.00,20.00 0.00,20.00"/>
+    </edge>
+    <edge id=":teA_0" function="internal">
+        <lane id=":teA_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="2000.00,0.00 2000.00,0.00"/>
+    </edge>
+    <edge id=":teB_0" function="internal">
+        <lane id=":teB_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="2000.00,20.00 2000.00,20.00"/>
+    </edge>
+    <edge id=":teX_0" function="internal">
+        <lane id=":teX_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="1000.00,20.00 1000.00,20.00"/>
+    </edge>
+    <edge id=":teY_0" function="internal">
+        <lane id=":teY_0_0" index="0" allow="rail" speed="13.89" length="0.63" shape="999.37,-20.63 999.34,-20.00"/>
+    </edge>
+    <edge id=":x1_0" function="internal" bidi=":x1_1">
+        <lane id=":x1_0_0" index="0" allow="rail" speed="13.89" length="3.00" shape="501.50,0.00 498.50,0.00"/>
+    </edge>
+    <edge id=":x1_1" function="internal" bidi=":x1_0">
+        <lane id=":x1_1_0" index="0" allow="rail" speed="13.89" length="3.00" shape="498.50,0.00 501.50,0.00"/>
+    </edge>
+    <edge id=":x1_2" function="internal" bidi=":x1_3">
+        <lane id=":x1_2_0" index="0" allow="rail" speed="13.89" length="3.00" shape="498.50,20.00 501.50,20.00"/>
+    </edge>
+    <edge id=":x1_3" function="internal" bidi=":x1_2">
+        <lane id=":x1_3_0" index="0" allow="rail" speed="13.89" length="3.00" shape="501.50,20.00 498.50,20.00"/>
+    </edge>
+    <edge id=":x3_0" function="internal" bidi=":x3_3">
+        <lane id=":x3_0_0" index="0" allow="rail" speed="13.89" length="60.30" shape="994.59,0.00 934.29,0.00"/>
+    </edge>
+    <edge id=":x3_1" function="internal">
+        <lane id=":x3_1_0" index="0" allow="rail" speed="13.89" length="4.93" shape="994.64,-20.00 996.09,-20.04 997.76,-20.14 999.09,-20.29 999.51,-20.49"/>
+    </edge>
+    <edge id=":x3_2" function="internal">
+        <lane id=":x3_2_0" index="0" allow="rail" speed="13.89" length="43.97" shape="518.74,-20.00 562.71,-20.00"/>
+    </edge>
+    <edge id=":x3_3" function="internal" bidi=":x3_0">
+        <lane id=":x3_3_0" index="0" allow="rail" speed="13.89" length="60.30" shape="934.29,0.00 994.59,0.00"/>
+    </edge>
+
+    <edge id="-A" from="teA" to="sw1" priority="-1" type="mainTrack" routingType="2" length="458.42" bidi="A.1500" distance="-2000.00">
+        <lane id="-A_0" index="0" allow="rail" speed="13.89" length="458.42" shape="2000.00,0.00 1581.53,0.00"/>
+    </edge>
+    <edge id="-A.1000" from="x3" to="x1" priority="-1" type="mainTrack" routingType="2" length="468.35" bidi="A.500" distance="-1000.00">
+        <lane id="-A.1000_0" index="0" allow="rail" speed="13.89" length="468.35" shape="934.29,0.00 501.50,0.00"/>
+    </edge>
+    <edge id="-A.1500" from="x1" to="tbA" priority="-1" type="mainTrack" routingType="2" length="498.45" bidi="A" distance="-500.00">
+        <lane id="-A.1500_0" index="0" allow="rail" speed="13.89" length="498.45" shape="498.50,0.00 0.00,0.00"/>
+    </edge>
+    <edge id="-A.500" from="sw1" to="x3" priority="-1" type="mainTrack" routingType="2" length="428.32" bidi="A.1000" distance="-1500.00">
+        <lane id="-A.500_0" index="0" allow="rail" speed="13.89" length="428.32" shape="1498.47,0.00 994.59,0.00"/>
+    </edge>
+    <edge id="-B" from="teB" to="sw1" priority="-1" type="None" routingType="2" length="500.00" bidi="B" distance="-2000.00">
+        <lane id="-B_0" index="0" allow="rail" speed="13.89" length="500.00" shape="2000.00,20.00 1581.47,3.26"/>
+    </edge>
+    <edge id="-X" from="teX" to="x1" priority="-1" type="None" routingType="2" length="498.45" shape="1000.00,20.00 500.00,20.00" bidi="X.500" distance="-1000.00">
+        <lane id="-X_0" index="0" allow="rail" speed="13.89" length="498.45" shape="1000.00,20.00 501.50,20.00"/>
+    </edge>
+    <edge id="-X.500" from="x1" to="tbX" priority="-1" type="None" routingType="2" length="498.45" shape="500.00,20.00 0.00,20.00" bidi="X" distance="-500.00">
+        <lane id="-X.500_0" index="0" allow="rail" speed="13.89" length="498.45" shape="498.50,20.00 0.00,20.00"/>
+    </edge>
+    <edge id="-Y" from="teY" to="x3" priority="-1" type="None" routingType="2" length="477.70" shape="1000.00,-20.00 500.00,-20.00" distance="-1000.00">
+        <lane id="-Y_0" index="0" allow="rail" speed="13.89" length="477.70" shape="999.34,-20.00 518.74,-20.00"/>
+    </edge>
+    <edge id="-Y.500" from="x3" to="tbY" priority="-1" type="None" routingType="2" length="478.02" shape="500.00,-20.00 0.00,-20.00" distance="-500.00">
+        <lane id="-Y.500_0" index="0" allow="rail" speed="13.89" length="478.02" shape="562.71,-20.00 0.00,-20.00"/>
+    </edge>
+    <edge id="A" from="tbA" to="x1" priority="-1" type="mainTrack" routingType="2" length="498.45" bidi="-A.1500">
+        <lane id="A_0" index="0" allow="rail" speed="13.89" length="498.45" shape="0.00,0.00 498.50,0.00"/>
+    </edge>
+    <edge id="A.1000" from="x3" to="sw1" priority="-1" type="mainTrack" routingType="2" length="428.32" bidi="-A.500">
+        <lane id="A.1000_0" index="0" allow="rail" speed="13.89" length="428.32" shape="994.59,0.00 1498.47,0.00"/>
+    </edge>
+    <edge id="A.1500" from="sw1" to="teA" priority="-1" type="mainTrack" routingType="2" length="458.42" bidi="-A">
+        <lane id="A.1500_0" index="0" allow="rail" speed="13.89" length="458.42" shape="1581.53,0.00 2000.00,0.00"/>
+    </edge>
+    <edge id="A.500" from="x1" to="x3" priority="-1" type="mainTrack" routingType="2" length="468.35" bidi="-A.1000">
+        <lane id="A.500_0" index="0" allow="rail" speed="13.89" length="468.35" shape="501.50,0.00 934.29,0.00"/>
+    </edge>
+    <edge id="B" from="sw1" to="teB" priority="-1" type="None" routingType="2" length="500.00" bidi="-B" distance="1500.00">
+        <lane id="B_0" index="0" allow="rail" speed="13.89" length="500.00" shape="1581.47,3.26 2000.00,20.00"/>
+    </edge>
+    <edge id="X" from="tbX" to="x1" priority="-1" type="None" routingType="2" length="498.45" shape="0.00,20.00 500.00,20.00" bidi="-X.500">
+        <lane id="X_0" index="0" allow="rail" speed="13.89" length="498.45" shape="0.00,20.00 498.50,20.00"/>
+    </edge>
+    <edge id="X.500" from="x1" to="teX" priority="-1" type="None" routingType="2" length="498.45" shape="500.00,20.00 1000.00,20.00" bidi="-X">
+        <lane id="X.500_0" index="0" allow="rail" speed="13.89" length="498.45" shape="501.50,20.00 1000.00,20.00"/>
+    </edge>
+    <edge id="Y" from="tbY" to="x3" priority="-1" type="None" routingType="2" length="497.53" shape="0.00,-20.00 500.00,-20.00 1000.00,-20.00">
+        <lane id="Y_0" index="0" allow="rail" speed="13.89" length="497.53" shape="0.00,-20.00 500.00,-20.00 994.64,-20.00"/>
+    </edge>
+    <edge id="Y.500" from="x3" to="teY" priority="-1" type="None" routingType="2" length="497.22" shape="1000.10,-19.90 1000.00,-20.00">
+        <lane id="Y.500_0" index="0" allow="rail" speed="13.89" length="497.22" shape="999.51,-20.49 999.37,-20.63"/>
+    </edge>
+
+    <junction id="sw1" type="priority" x="1500.00" y="0.00" incLanes="-B_0 -A_0 A.1000_0" intLanes=":sw1_0_0 :sw1_1_0" shape="1581.40,4.86 1581.53,1.66 1581.53,-1.60 1498.47,-1.60 1498.47,1.60" name="Switch &quot;A&quot;">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="tbA" type="priority" x="0.00" y="0.00" incLanes="-A.1500_0" intLanes=":tbA_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="tbX" type="priority" x="0.00" y="20.00" incLanes="-X.500_0" intLanes=":tbX_0_0" shape="0.00,21.60 0.00,18.40 0.00,21.60 0.00,18.40">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="tbY" type="dead_end" x="0.00" y="-20.00" incLanes="-Y.500_0" intLanes="" shape="0.00,-18.40 0.00,-21.60 0.00,-18.40 0.00,-21.60"/>
+    <junction id="teA" type="priority" x="2000.00" y="0.00" incLanes="A.1500_0" intLanes=":teA_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="teB" type="priority" x="2000.00" y="20.00" incLanes="B_0" intLanes=":teB_0_0" shape="2000.06,18.40 1999.94,21.60 2000.06,18.40 1999.94,21.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="teX" type="priority" x="1000.00" y="20.00" incLanes="X.500_0" intLanes=":teX_0_0" shape="1000.00,18.40 1000.00,21.60 1000.00,18.40 1000.00,21.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="teY" type="priority" x="1000.00" y="-20.00" incLanes="Y.500_0" intLanes=":teY_0_0" shape="999.34,-18.40 1001.60,-20.66 999.34,-21.60">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="x1" type="priority" x="500.00" y="0.00" incLanes="-A.1000_0 A_0 X_0 -X_0" intLanes=":x1_0_0 :x1_1_0 :x1_2_0 :x1_3_0" shape="501.50,21.60 501.50,-1.60 498.50,-1.60 498.50,21.60" name="Other track crossing">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0000" foes="0000" cont="0"/>
+    </junction>
+    <junction id="x3" type="priority" x="1000.00" y="0.00" incLanes="-A.500_0 Y_0 -Y_0 A.500_0" intLanes=":x3_0_0 :x3_1_0 :x3_2_0 :x3_3_0" shape="994.59,1.60 994.59,-1.60 994.64,-21.60 994.64,-18.40 997.34,-18.52 999.28,-18.88 1000.48,-19.48 1000.92,-20.32 1000.60,-21.40 999.54,-22.72 997.28,-20.46 966.23,-14.17 875.51,-12.07 755.26,-12.80 635.62,-15.01 546.74,-17.32 518.74,-18.40 518.74,-21.60 532.98,-21.60 964.02,1.60" name="Crossing &amp; junction">
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="0000" foes="0000" cont="0"/>
+        <request index="3" response="0000" foes="0000" cont="0"/>
+    </junction>
+
+    <connection from="-A" to="-A.500" fromLane="0" toLane="0" via=":sw1_0_0" dir="s" state="M"/>
+    <connection from="-A.1000" to="-A.1500" fromLane="0" toLane="0" via=":x1_0_0" dir="s" state="M"/>
+    <connection from="-A.1500" to="A" fromLane="0" toLane="0" speed="0.10" via=":tbA_0_0" dir="t" state="M"/>
+    <connection from="-A.500" to="-A.1000" fromLane="0" toLane="0" via=":x3_0_0" dir="s" state="M"/>
+    <connection from="-X" to="-X.500" fromLane="0" toLane="0" via=":x1_3_0" dir="s" state="M"/>
+    <connection from="-X.500" to="X" fromLane="0" toLane="0" speed="0.10" via=":tbX_0_0" dir="t" state="M"/>
+    <connection from="-Y" to="-Y.500" fromLane="0" toLane="0" via=":x3_2_0" dir="s" state="M"/>
+    <connection from="A" to="A.500" fromLane="0" toLane="0" via=":x1_1_0" dir="s" state="M"/>
+    <connection from="A.1000" to="A.1500" fromLane="0" toLane="0" via=":sw1_1_0" dir="s" state="M"/>
+    <connection from="A.1500" to="-A" fromLane="0" toLane="0" speed="0.10" via=":teA_0_0" dir="t" state="M"/>
+    <connection from="A.500" to="A.1000" fromLane="0" toLane="0" via=":x3_3_0" dir="s" state="M"/>
+    <connection from="B" to="-B" fromLane="0" toLane="0" speed="0.10" via=":teB_0_0" dir="t" state="M"/>
+    <connection from="X" to="X.500" fromLane="0" toLane="0" via=":x1_2_0" dir="s" state="M"/>
+    <connection from="X.500" to="-X" fromLane="0" toLane="0" speed="0.10" via=":teX_0_0" dir="t" state="M"/>
+    <connection from="Y" to="Y.500" fromLane="0" toLane="0" via=":x3_1_0" dir="r" state="M"/>
+    <connection from="Y.500" to="-Y" fromLane="0" toLane="0" via=":teY_0_0" dir="r" state="M"/>
+
+    <connection from=":sw1_0" to="-A.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":sw1_1" to="A.1500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":tbA_0" to="A" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":tbX_0" to="X" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":teA_0" to="-A" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":teB_0" to="-B" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":teX_0" to="-X" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":teY_0" to="-Y" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":x1_0" to="-A.1500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":x1_1" to="A.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":x1_2" to="X.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":x1_3" to="-X.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":x3_0" to="-A.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":x3_1" to="Y.500" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":x3_2" to="-Y.500" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":x3_3" to="A.1000" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

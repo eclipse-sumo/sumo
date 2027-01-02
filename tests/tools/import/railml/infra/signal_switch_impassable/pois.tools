@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-22 18:29:17.694551 by Eclipse SUMO railml_importInfrastructure.py v1.28.0
+<configuration>
+    <output-basename value="out"/>
+    <infile value="input.railml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poi id="S" x="100.0" y="0.0" type="switch" color="128,128,128" width="1" height="1" layer="11.4"/>
+    <poi id="Sdown" x="100.0" y="0.7" type="signal:main" color="255,128,128" width="1" height="1" layer="10.4">
+        <param key="name" value="signal"/>
+        <param key="dir" value="down"/>
+    </poi>
+</additional>
