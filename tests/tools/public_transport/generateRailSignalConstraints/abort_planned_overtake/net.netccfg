@@ -1,0 +1,7 @@
+<configuration>
+    <node-files value="input_nodes.nod.xml"/>
+    <edge-files value="input_edges.edg.xml"/>
+    <no-turnarounds value="true"/>
+    <no-internal-links value="true"/>
+    <output-file value="net.net.xml"/>
+</configuration>

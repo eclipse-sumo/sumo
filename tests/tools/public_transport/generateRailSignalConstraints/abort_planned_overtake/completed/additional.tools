@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12 22:04:52.002173 by Eclipse SUMO generateRailSignalConstraints.py v1_29_0+0317-06ae89a6fd1f
+<configuration>
+    <net-file value="net.net.xml"/>
+    <additional-file value="input_additional.add.xml"/>
+    <route-file value="input_routes.rou.xml"/>
+    <output-file value="out.add.xml"/>
+    <abort-unordered value="True"/>
+    <write-inactive value="True"/>
+    <comment.all value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <railSignalConstraints id="aSignal">
+        <predecessor tripId="A" tl="bSignal" foes="B"/>   <!-- switch=onward busStop=next arrival=00:05:10 foeArrival=00:04:40  -->
+    </railSignalConstraints>
+</additional>

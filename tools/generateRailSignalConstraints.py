@@ -100,6 +100,12 @@ participate in constraint generation. If the stop where overtaking took place
 doesn't have a 'started' value (which implies that the original schedule is
 inconsistent), then this stop is also marked as invalid.
 
+When the stops use different platform IDs of the form platform@station and the
+trains share an onward edge before their next stops, a planned overtake can be
+aborted. If the train expected to leave second has already departed ahead of
+the planned overtaking train, the latter's subsequent schedule-based
+constraints are invalidated.
+
 If two vehicles have a 'parking'-stop with the same 'until' time at the same
 location, their stops will also be marked as invalid since the simulation cannot
 enforce an order in this case (and local desired order is ambiguous).
@@ -145,6 +151,7 @@ from __future__ import print_function
 import os
 import sys
 import subprocess
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from operator import itemgetter
 import copy
@@ -616,6 +623,46 @@ def countPassingTrainsToOtherStops(options, signal, currentStop, begin, end, sig
     return count
 
 
+def findAbortedOvertakes(vehicleStopRoutes):
+    """Find planned overtakes reversed by observed departures from different platforms."""
+    stationStops = defaultdict(list)
+    for stopRoute in vehicleStopRoutes.values():
+        for i, (_, stop) in enumerate(stopRoute[:-1]):
+            platform, separator, station = stop.busStop.rpartition("@")
+            # RailML names platforms as platform@station. A raw lane or edge ID may contain @ too.
+            if (not (platform and separator and station) or stop.lane is not None or stop.edge is not None
+                    or not (stop.hasAttribute("arrival") and stop.hasAttribute("until"))):
+                continue
+            arrival = parseTime(stop.arrival)
+            until = parseTime(stop.until)
+            if arrival is not None and until is not None and 0 <= arrival <= until:
+                ended = parseTime(stop.ended) if stop.hasAttribute("ended") else None
+                if ended is not None and ended < 0:
+                    ended = None  # Stop output uses -1 for unfinished stops.
+                nextEdges = set(stopRoute[i + 1][0])
+                stationStops[station].append((stop, i, arrival, until, ended, nextEdges))
+
+    aborted = {}
+    for stops in stationStops.values():
+        departures = sorted((s for s in stops if s[4] is not None), key=itemgetter(4))
+        if not departures:
+            continue
+        stops.sort(key=itemgetter(2))
+        arrivals = [entry[2] for entry in stops]
+        for other, _, otherArrival, otherUntil, otherEnded, otherNextEdges in departures:
+            # Only trains scheduled to arrive while this train was stopped could overtake it.
+            begin = bisect_right(arrivals, otherArrival)
+            end = bisect_left(arrivals, otherUntil)
+            for index in range(begin, end):
+                stop, i, _, until, ended, nextEdges = stops[index]
+                key = (stop.vehID, i)
+                if (key not in aborted and stop.vehID != other.vehID and stop.busStop != other.busStop
+                        and until < otherUntil and (ended is None or otherEnded < ended)
+                        and not nextEdges.isdisjoint(otherNextEdges)):
+                    aborted[key] = other
+    return aborted
+
+
 def markOvertaken(options, vehicleStopRoutes, stopRoutes):
     """
     mark stops that should not participate in constraint generation
@@ -623,6 +670,7 @@ def markOvertaken(options, vehicleStopRoutes, stopRoutes):
     arrival/until timing or started/ended timing),
     all subsequent stops of that vehicle should no longer be used for constraint generation.
     """
+    abortedOvertakes = findAbortedOvertakes(vehicleStopRoutes)
     for vehicle, stopRoute in vehicleStopRoutes.items():
         # Count number of stops after having been overtaken
         overtaken = 0
@@ -700,6 +748,12 @@ def markOvertaken(options, vehicleStopRoutes, stopRoutes):
                             ),
                                 file=sys.stderr)
                         break
+
+            other = abortedOvertakes.get((vehicle, i))
+            if not overtaken and other is not None:
+                overtaken = 2 if started is None else 1
+                print("Vehicle %s did not complete its planned overtake of %s at stops %s and %s (index %s)" % (
+                    vehicle, other.vehID, stop.busStop, other.busStop, i), file=sys.stderr)
 
             if not overtaken:
                 if ended is not None and until - ended > options.prematureThreshold:

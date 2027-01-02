@@ -1,0 +1,8 @@
+<nodes>
+    <node id="a0" x="0" y="20" type="dead_end"/>
+    <node id="b0" x="0" y="-20" type="dead_end"/>
+    <node id="aSignal" x="120" y="20" type="rail_signal"/>
+    <node id="bSignal" x="120" y="-20" type="rail_signal"/>
+    <node id="join" x="230" y="0" type="priority"/>
+    <node id="end" x="450" y="0" type="dead_end"/>
+</nodes>
