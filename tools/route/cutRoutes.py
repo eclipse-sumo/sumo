@@ -30,7 +30,8 @@ import copy
 import itertools
 import io
 
-from collections import defaultdict
+from bisect import bisect_left
+from collections import defaultdict, namedtuple
 import sort_routes
 
 if 'SUMO_HOME' in os.environ:
@@ -127,6 +128,99 @@ extrapolated based on edge-lengths and maximum speeds multiplied with --speed-fa
     return options
 
 
+PrivateRoute = namedtuple("PrivateRoute", ("edges", "first", "last", "exitTimes"))
+PrivatePart = namedtuple("PrivatePart", ("vehicleID", "first", "last", "depart"))
+
+
+def getPrivateVehicleID(ride, ptRoutes):
+    if not ride.lines or (ptRoutes and ride.lines in ptRoutes):
+        return None
+    if ride.intended:
+        return ride.intended
+    lines = ride.lines.split()
+    if len(lines) == 1 and lines[0] != "ANY":
+        return lines[0]
+    return None
+
+
+def readCutDemand(routeFiles, privateRideIDs, ptRoutes):
+    def deferred(person):
+        return any(getPrivateVehicleID(ride, ptRoutes) in privateRideIDs for ride in (person.ride or []))
+
+    def initialDemand(routeFile):
+        for moving in parse(routeFile, ("vehicle", "person", "flow"), {"walk": ("edges", "busStop", "trainStop")}):
+            if privateRideIDs and moving.name == "person" and deferred(moving):
+                pendingFiles.add(routeFile)
+            else:
+                yield moving
+
+    pendingFiles = set()
+    for routeFile in routeFiles:
+        print("Parsing routes from %s" % routeFile)
+        yield initialDemand(routeFile)
+    # Resolve retained vehicle parts before cutting the private rides that use them.
+    for routeFile in routeFiles:
+        if routeFile in pendingFiles:
+            yield (p for p in parse(routeFile, "person", {"walk": ("edges", "busStop", "trainStop")}) if deferred(p))
+
+
+def getPlanDestination(stage, busStopEdges):
+    if stage.trainStop:
+        return busStopEdges.get(stage.trainStop)
+    if stage.busStop:
+        return busStopEdges.get(stage.busStop)
+    if stage.edges:
+        return stage.edges.split()[-1]
+    if stage.lane:
+        return sumolib._laneID2edgeID(stage.lane)
+    return stage.to or stage.edge
+
+
+def getPrivateRoute(edges, moving, exitTimes):
+    first = int(moving.departEdge) if moving.departEdge is not None else 0
+    last = int(moving.arrivalEdge) if moving.arrivalEdge is not None else len(edges) - 1
+    times = [parseTime(t) for t in exitTimes.split()] if exitTimes else []
+    if len(times) != len(edges) or any(t is None or t < 0 for t in times) or times != sorted(times):
+        times = []
+    return PrivateRoute(edges, first, last, times)
+
+
+def findRideEdge(route, edge, time, first):
+    time = parseTime(time) if time is not None else None
+    if time is not None and route.exitTimes:
+        index = bisect_left(route.exitTimes, time, first, route.last + 1)
+        if index <= route.last and route.edges[index] == edge:
+            return index
+    return route.edges.index(edge, first, route.last + 1)
+
+
+def clipPrivateRide(ride, fromEdge, toEdge, privateVehicle):
+    if privateVehicle is None:
+        return None
+    route, parts = privateVehicle
+    try:
+        first = findRideEdge(route, fromEdge, ride.depart, route.first) if fromEdge else route.first
+        last = findRideEdge(route, toEdge, ride.arrival, first)
+    except ValueError:
+        return None
+    for part in parts:
+        if part.last < first or part.first > last:
+            continue
+        cutFrom = part.first > first
+        cutTo = part.last < last
+        ride.setAttribute("from", route.edges[max(first, part.first)])
+        ride.setAttribute("to", route.edges[min(last, part.last)])
+        ride.setAttribute("lines", part.vehicleID)
+        if ride.intended:
+            ride.setAttribute("intended", part.vehicleID)
+        if cutTo:
+            ride.setAttribute("busStop", None)
+            ride.setAttribute("trainStop", None)
+            ride.setAttribute("arrivalPos", None)
+        return part, cutFrom, cutTo
+    return None
+
+
 def hasMinLength(fromIndex, toIndex, edges, orig_net, options):
     if toIndex - fromIndex + 1 < options.min_length:
         return False
@@ -139,7 +233,7 @@ def hasMinLength(fromIndex, toIndex, edges, orig_net, options):
 
 
 def _cutEdgeList(areaEdges, oldDepart, exitTimes, edges, orig_net, options, stats, disconnected_action,
-                 startIdx=None, endIdx=None):
+                 startIdx=None, endIdx=None, keptRanges=None):
     startIdx = 0 if startIdx is None else int(startIdx)
     endIdx = len(edges) - 1 if endIdx is None else int(endIdx)
     firstIndex = getFirstIndex(areaEdges, edges[startIdx:endIdx + 1])
@@ -184,6 +278,8 @@ def _cutEdgeList(areaEdges, oldDepart, exitTimes, edges, orig_net, options, stat
             else:
                 newDepart = parseTime(oldDepart)
         result.append((newDepart, edges[fromIndex:toIndex + 1]))
+        if keptRanges is not None:
+            keptRanges.append((fromIndex, toIndex))
         stats.num_returned += 1
     return result
 
@@ -194,18 +290,20 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
     standaloneRoutes = {}  # routeID -> routeObject
     standaloneRoutesDepart = {}  # routeID -> time or 'discard' or None
     vehicleTypes = {}
+    privateRideIDs = set()
+    privateVehicles = {}
+    privateNamedRoutes = {}
     if options.additional_input:
         for addFile in options.additional_input.split(","):
             parse_standalone_routes(addFile, standaloneRoutes, vehicleTypes)
     for routeFile in options.routeFiles:
-        parse_standalone_routes(routeFile, standaloneRoutes, vehicleTypes)
+        parse_standalone_routes(routeFile, standaloneRoutes, vehicleTypes,
+                                None if collectPT else privateRideIDs, ptRoutes)
     for _, t in sorted(vehicleTypes.items()):
         yield -1, t
 
-    for routeFile in options.routeFiles:
-        print("Parsing routes from %s" % routeFile)
-        for moving in parse(routeFile, (u'vehicle', u'person', u'flow'),
-                            {u"walk": (u"edges", u"busStop", u"trainStop")}):
+    for demand in readCutDemand(options.routeFiles, privateRideIDs, ptRoutes):
+        for moving in demand:
             if options.verbose and stats.total() > 0 and stats.total() % 100000 == 0:
                 print("%s items read" % stats.total())
             old_route = None
@@ -217,11 +315,20 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                 newPlan = []
                 isDiscoBefore = True
                 isDiscoAfter = False
+                previousDestination = None
+                firstPrivateRide = False
+                boardAtDeparture = False
                 params = []
                 for planItem in moving.getChildList():
+                    vehicleID = getPrivateVehicleID(planItem, ptRoutes) if planItem.name == "ride" else None
                     if planItem.name == "param":
                         params.append(planItem)
                         continue
+                    fromEdge = planItem.attr_from or previousDestination
+                    if privateRideIDs:
+                        destination = getPlanDestination(planItem, busStopEdges)
+                        if destination is not None:
+                            previousDestination = destination
                     if planItem.name == "walk":
                         disco = "keep" if options.disconnected_action == "keep.walk" else options.disconnected_action
                         routeParts = _cutEdgeList(areaEdges, oldDepart, None,
@@ -252,6 +359,23 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                                 isDiscoAfter = True
                         else:
                             planItem = None
+                    elif vehicleID in privateVehicles:
+                        clipped = clipPrivateRide(planItem, fromEdge, destination, privateVehicles[vehicleID])
+                        if clipped is None:
+                            planItem = None
+                        else:
+                            part, cutFrom, cutTo = clipped
+                            remaining.update((planItem.attr_from, planItem.to))
+                            isDiscoBefore = isDiscoBefore or cutFrom
+                            isDiscoAfter = cutTo
+                            if not newPlan:
+                                firstPrivateRide = True
+                                boardAtDeparture = cutFrom or oldDepart == "triggered"
+                                if boardAtDeparture:
+                                    newDepart = part.depart
+                                    planItem.setAttribute("depart", "%.2f" % newDepart)
+                                elif planItem.depart is not None:
+                                    newDepart = parseTime(planItem.depart)
                     elif planItem.name == "ride":
                         # "busStop" / "trainStop" overrides "to"
                         toEdge = busStopEdges.get(planItem.busStop) if planItem.busStop else planItem.to
@@ -312,7 +436,9 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                 cut_stops(moving, busStopEdges, remaining)
                 if newDepart is None:
                     newDepart = parseTime(moving.depart)
-                if newPlan[0].name == "ride" and newPlan[0].lines == newPlan[0].intended:
+                if firstPrivateRide:
+                    moving.depart = "triggered" if boardAtDeparture else "%.2f" % newDepart
+                elif newPlan[0].name == "ride" and newPlan[0].lines == newPlan[0].intended:
                     moving.depart = "triggered"
                 else:
                     moving.depart = "%.2f" % newDepart
@@ -324,6 +450,9 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                 else:
                     stats.num_flows += 1
                     oldDepart = parseTime(moving.begin)
+                trackVehicle = moving.name == "vehicle" and moving.id in privateRideIDs
+                if trackVehicle:
+                    privateVehicles[moving.id] = None
                 if moving.routeDistribution is not None:
                     old_route = moving.addChild("route", {"edges": moving.routeDistribution[0].route[-1].edges})
                     moving.removeChild(moving.routeDistribution[0])
@@ -351,6 +480,9 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                         cut_stops(moving, busStopEdges, set(standaloneRoutes[moving.route].edges.split()))
                         moving.departEdge = None  # the cut already removed the unused edges
                         moving.arrivalEdge = None  # the cut already removed the unused edges
+                        if trackVehicle:
+                            sourceRoute, first, last = privateNamedRoutes[moving.route]
+                            privateVehicles[moving.id] = (sourceRoute, [PrivatePart(moving.id, first, last, newDepart)])
                         yield newDepart, moving
                         continue
                     else:
@@ -359,45 +491,69 @@ def cut_routes(aEdges, orig_net, options, busStopEdges=None, ptRoutes=None, oldP
                     old_route.exitTimes = None
                 if collectPT and moving.line and moving.line not in oldPTRoutes:
                     oldPTRoutes[moving.line] = old_route.edges.split()
+                sourceEdges = old_route.edges.split()
+                trackRanges = trackVehicle or (routeRef is not None and privateRideIDs)
+                keptRanges = [] if trackRanges else None
                 routeParts = _cutEdgeList(areaEdges, oldDepart, old_route.exitTimes,
-                                          old_route.edges.split(), orig_net, options,
-                                          stats, options.disconnected_action, moving.departEdge, moving.arrivalEdge)
+                                          sourceEdges, orig_net, options, stats, options.disconnected_action,
+                                          moving.departEdge, moving.arrivalEdge, keptRanges=keptRanges)
+                if keptRanges:
+                    sourceRoute = getPrivateRoute(sourceEdges, moving, old_route.exitTimes)
+                    if trackVehicle:
+                        privateParts = []
+                        privateVehicles[moving.id] = (sourceRoute, privateParts)
+                    if routeRef:
+                        privateNamedRoutes[moving.route] = (sourceRoute, *keptRanges[-1])
                 if options.verbose and routeParts and old_route.exitTimes is None and orig_net is None:
                     print("Could not reconstruct new departure time for %s '%s'. Using old departure time." %
                           (moving.name, moving.id))
-                old_route.exitTimes = None
+                splitNamedRoute = routeRef is not None and routeParts and len(routeParts) > 1
+                if not splitNamedRoute:
+                    old_route.exitTimes = None
                 if routeRef and not routeParts:
                     standaloneRoutesDepart[moving.route] = 'discard'
+                if routeParts and len(routeParts) > 1 and routeRef is None:
+                    # Declare the attributes before copying the vehicle for each part.
+                    moving.setAttribute("departLane", moving.departLane)
+                    moving.setAttribute("departSpeed", moving.departSpeed)
                 for ix_part, (newDepart, remaining) in enumerate(routeParts or []):
-                    departShift = cut_stops(moving, busStopEdges, remaining)
+                    # Each disconnected piece needs its own route and stop list.
+                    result = copy.deepcopy(moving) if len(routeParts) > 1 else moving
+                    if result is not moving:
+                        result.id = moving.id + "_part" + str(ix_part)
+                    departShift = cut_stops(result, busStopEdges, remaining)
                     if routeRef:
-                        departShift = cut_stops(routeRef, busStopEdges, remaining,
+                        cutRoute = copy.deepcopy(routeRef) if splitNamedRoute else routeRef
+                        departShift = cut_stops(cutRoute, busStopEdges, remaining,
                                                 newDepart - oldDepart, options.defaultStopDuration, True)
-                        standaloneRoutesDepart[moving.route] = departShift
                         newDepart = oldDepart + departShift
-                        routeRef.edges = " ".join(remaining)
-                        yield -1, routeRef
+                        cutRoute.edges = " ".join(remaining)
+                        if splitNamedRoute:
+                            cutRoute.id = None
+                            cutRoute.exitTimes = None
+                            result.setAttribute("route", None)
+                            result.setChildList([cutRoute] + result.getChildList())
+                        else:
+                            standaloneRoutesDepart[moving.route] = departShift
+                            yield -1, cutRoute
                     else:
-                        if ix_part > 0 or old_route.edges.split()[0] != remaining[0]:
-                            moving.setAttribute("departLane", options.defaultDepartLane)
-                            moving.setAttribute("departSpeed", options.defaultDepartSpeed)
+                        if ix_part > 0 or sourceEdges[0] != remaining[0]:
+                            result.setAttribute("departLane", options.defaultDepartLane)
+                            result.setAttribute("departSpeed", options.defaultDepartSpeed)
                         newDepart = max(newDepart, departShift)
-                        old_route.edges = " ".join(remaining)
-                    if moving.name == 'vehicle':
-                        moving.depart = "%.2f" % newDepart
+                        result.route[0].edges = " ".join(remaining)
+                    if result.name == 'vehicle':
+                        result.depart = "%.2f" % newDepart
                     else:
-                        moving.begin = "%.2f" % newDepart
-                        if moving.end:
-                            moving.end = "%.2f" % (newDepart - oldDepart + parseTime(moving.end))
-                    moving.departEdge = None  # the cut already removed the unused edges
-                    moving.arrivalEdge = None  # the cut already removed the unused edges
-                    if len(routeParts) > 1:
-                        # return copies of the vehicle for each route part
-                        yield_mov = copy.deepcopy(moving)
-                        yield_mov.id = moving.id + "_part" + str(ix_part)
-                        yield newDepart, yield_mov
-                    else:
-                        yield newDepart, moving
+                        result.begin = "%.2f" % newDepart
+                        if result.end:
+                            result.end = "%.2f" % (newDepart - oldDepart + parseTime(result.end))
+                    result.departEdge = None  # the cut already removed the unused edges
+                    result.arrivalEdge = None  # the cut already removed the unused edges
+                    if trackVehicle:
+                        first, last = keptRanges[ix_part]
+                        privateParts.append(PrivatePart(result.id, first, last, newDepart))
+                    yield newDepart, result
 
     if stats.teleportFactorSum > 0:
         teleports = " (avg teleportFactor %s)" % (
@@ -484,17 +640,18 @@ def missingEdges(areaEdges, edges, missingEdgeOccurrences):
     return route_intervals
 
 
-def write_trip(file, vehicle):
-    edges = vehicle.route[0].edges.split()
+def write_trip(file, vehicle, route):
+    edges = route.edges.split()
     file.write(u'    <trip depart="%s" id="%s" from="%s" to="%s" type="%s"' %
                (vehicle.depart, vehicle.id, edges[0], edges[-1], vehicle.type))
     if vehicle.departLane:
         file.write(u' departLane="%s"' % vehicle.departLane)
     if vehicle.departSpeed:
         file.write(u' departSpeed="%s"' % vehicle.departSpeed)
-    if vehicle.stop:
+    stops = (route.stop or []) + (vehicle.stop or [])
+    if stops:
         file.write(u'>\n')
-        for stop in vehicle.stop:
+        for stop in stops:
             file.write(stop.toXML(u'        '))
         file.write(u'    </trip>\n')
     else:
@@ -505,9 +662,14 @@ def write_route(file, vehicle):
     file.write(vehicle.toXML(u'    '))
 
 
-def parse_standalone_routes(file, into, typesMap):
-    for element in parse(file, ('vType', 'route')):
-        if element.id is not None:
+def parse_standalone_routes(file, into, typesMap, privateRideIDs=None, ptRoutes=None):
+    tags = ('vType', 'route') if privateRideIDs is None else ('vType', 'route', 'ride')
+    for element in parse(file, tags, {"ride": ("lines", "intended")}):
+        if element.name == "ride":
+            vehicleID = getPrivateVehicleID(element, ptRoutes)
+            if vehicleID:
+                privateRideIDs.add(vehicleID)
+        elif element.id is not None:
             if element.name == 'vType':
                 typesMap[element.id] = element
             else:
@@ -569,10 +731,14 @@ def main(options):
     def write_to_file(vehicles, f):
         writeHeader(f, os.path.basename(__file__), 'routes', options=options)
         numRefs = defaultdict(int)
+        namedRoutes = {}
         for _, v in vehicles:
+            if options.trips and v.name == "route":
+                namedRoutes[v.id] = v
             if options.trips and v.name == "vehicle":
+                route = v.getChild("route")[0] if v.hasChild("route") else namedRoutes[v.route]
                 numRefs["trip"] += 1
-                write_trip(f, v)
+                write_trip(f, v, route)
             else:
                 numRefs[v.name] += 1
                 write_route(f, v)

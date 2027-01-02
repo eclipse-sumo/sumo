@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 08:53:16.315454 by Eclipse SUMO cutRoutes.py v1_28_0+1054-d1b1754cb77c
+<configuration>
+    <routes-output value="out.rou.xml"/>
+    <disconnected-action value="keep"/>
+    <network value="input_net.net.xml"/>
+    <routeFiles value="input_routes.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle type="DEFAULT_VEHTYPE" id="shared_part0" depart="5.00">
+        <route edges="beg2left"/>
+    </vehicle>
+    <vehicle type="DEFAULT_VEHTYPE" id="shared_part1" depart="5.00">
+        <route edges="left2end end"/>
+    </vehicle>
+    <person id="sharedRider" depart="triggered">
+        <ride from="left2end" to="end" lines="shared_part1" intended="shared_part1" depart="5.00"/>
+    </person>
+    <vehicle type="DEFAULT_VEHTYPE" id="inline_part0" depart="26.00" departLane="best" departSpeed="max">
+        <route edges="beg2left"/>
+    </vehicle>
+    <vehicle type="DEFAULT_VEHTYPE" id="inline_part1" depart="138.00" departLane="best" departSpeed="max">
+        <route edges="left2end end"/>
+    </vehicle>
+    <person id="inlineRider" depart="triggered">
+        <ride from="left2end" to="end" lines="inline_part1" intended="inline_part1" depart="138.00"/>
+    </person>
+</routes>

@@ -94,29 +94,33 @@ class RouteHandler(handler.ContentHandler):
     def __init__(self, elements_with_depart):
         self.elements_with_depart = elements_with_depart
         self._depart = None
+        self._depth = 0
 
     def setDocumentLocator(self, locator):
         self.locator = locator
 
     def startElement(self, name, attrs):
-        if name in DEPART_ATTRS.keys():
-            startString = attrs[DEPART_ATTRS[name]]
-            if startString == "triggered":
-                self._depart = -1
-            else:
-                self._depart = parseTime(startString)
+        self._depth += 1
+        if self._depth == 2:
+            departAttr = DEPART_ATTRS.get(name)
+            if name in ("route", "routeDistribution", "vType", "vTypeDistribution"):
+                self._depart = float("-inf")
+            elif departAttr is not None:
+                startString = attrs[departAttr]
+                self._depart = -1 if startString == "triggered" else parseTime(startString)
             self._start_line = self.locator.getLineNumber()
-        if name == "ride" and self._depart == -1 and "depart" in attrs:
+        if self._depth == 3 and name == "ride" and self._depart == -1 and "depart" in attrs:
             # this is at least the attempt to put triggered persons behind their vehicle
             # it probably works only for vehroute output
             self._depart = parseTime(attrs["depart"])
 
     def endElement(self, name):
-        if name in DEPART_ATTRS.keys():
+        if self._depth == 2 and self._depart is not None:
             end_line = self.locator.getLineNumber()
             self.elements_with_depart.append(
                 (self._depart, self._start_line, end_line))
             self._depart = None
+        self._depth -= 1
 
 
 def create_line_index(file, verbose):
