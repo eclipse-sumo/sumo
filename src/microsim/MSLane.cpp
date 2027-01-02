@@ -1749,7 +1749,11 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
         for (AnyVehicleIterator veh = anyVehiclesBegin(); veh != end; ++veh) {
             const MSVehicle* const collider = *veh;
             //std::cout << "   collider " << collider->getID() << "\n";
+#if defined(DEBUG_JUNCTION_COLLISIONS) || defined(DEBUG_PEDESTRIAN_COLLISIONS)
             PositionVector colliderBoundary = collider->getBoundingBox(myCheckJunctionCollisionMinGap);
+#else
+            PositionVector colliderBoundary;
+#endif
             for (const MSLane* const foeLane : foeLanes) {
 #ifdef DEBUG_JUNCTION_COLLISIONS
                 if (DEBUG_COND) {
@@ -1784,9 +1788,11 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
                         }
                     }
 
+                    if (colliderBoundary.empty()) {
+                        colliderBoundary = collider->getBoundingBox(myCheckJunctionCollisionMinGap);
+                    }
                     if (colliderBoundary.overlapsWith(victim->getBoundingBox())) {
                         // make a detailed check
-                        PositionVector boundingPoly = collider->getBoundingPoly();
                         if (collider->getBoundingPoly(myCheckJunctionCollisionMinGap).overlapsWith(victim->getBoundingPoly())) {
                             // junction leader is the victim (collider must still be on junction)
                             assert(isInternal());
@@ -1960,7 +1966,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
 
 
 void
-MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const PositionVector& colliderBoundary, const MSLane* foeLane,
+MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, PositionVector& colliderBoundary, const MSLane* foeLane,
         SUMOTime timestep, std::vector<IntermodalCollision>& intermodalCollisions) {
     if (myIntermodalCollisionAction != COLLISION_ACTION_NONE && foeLane->getEdge().getPersons().size() > 0 && foeLane->hasPedestrians()) {
 #ifdef DEBUG_PEDESTRIAN_COLLISIONS
@@ -1983,8 +1989,12 @@ MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const Posit
             if ((*it_p)->isJammed()) {
                 continue;
             }
-            if (colliderBoundary.overlapsWith((*it_p)->getBoundingBox())
-                    && collider->getBoundingPoly().overlapsWith((*it_p)->getBoundingBox())) {
+            if (colliderBoundary.empty()) {
+                colliderBoundary = collider->getBoundingBox(myCheckJunctionCollisionMinGap);
+            }
+            const PositionVector pedestrianBoundary = (*it_p)->getBoundingBox();
+            if (colliderBoundary.overlapsWith(pedestrianBoundary)
+                    && collider->getBoundingPoly().overlapsWith(pedestrianBoundary)) {
                 std::string collisionType = "junctionPedestrian";
                 if (foeLane->isCrossing()) {
                     collisionType = "crossing";
