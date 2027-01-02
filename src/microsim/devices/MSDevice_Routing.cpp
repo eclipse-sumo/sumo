@@ -191,6 +191,8 @@ MSDevice_Routing::MSDevice_Routing(SUMOVehicle& holder, const std::string& id,
     if (myPreInsertionPeriod > 0 || holder.getParameter().wasSet(VEHPARS_FORCE_REROUTE)) {
         // we do always a pre insertion reroute for trips to fill the best lanes of the vehicle with somehow meaningful values (especially for deaprtLane="best")
         myRerouteCommand = new WrappingCommand<MSDevice_Routing>(this, &MSDevice_Routing::preInsertionReroute);
+        // events of equal priority have no defined order, so reroute in order of vehicle creation
+        myRerouteCommand->priority = -(int)holder.getNumericalID();
         // if we don't update the edge weights, we might as well reroute now and hopefully use our threads better
         const SUMOTime execTime = MSRoutingEngine::hasEdgeUpdates() ? holder.getParameter().depart : -1;
         MSNet::getInstance()->getInsertionEvents()->addEvent(myRerouteCommand, execTime);
@@ -445,6 +447,7 @@ MSDevice_Routing::loadState(const SUMOSAXAttributes& attrs) {
         if (myPreInsertionPeriod > 0 && (source->isTazConnector() || myHolder.getParameter().departLaneProcedure == DepartLaneDefinition::BEST_FREE)) {
             // repeated pre-insertion rerouting continues with its original phase
             myRerouteCommand = new WrappingCommand<MSDevice_Routing>(this, &MSDevice_Routing::preInsertionReroute);
+            myRerouteCommand->priority = -(int)myHolder.getNumericalID();
             MSNet::getInstance()->getInsertionEvents()->addEvent(myRerouteCommand, myLastRouting + myPreInsertionPeriod);
         }
     }

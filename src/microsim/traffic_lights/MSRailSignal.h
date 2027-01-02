@@ -68,10 +68,6 @@ public:
     /// @brief Destructor
     ~MSRailSignal();
 
-    inline int getNumericalID() const {
-        return myNumericalID;
-    }
-
     /**@brief Sets a parameter and updates internal constants */
     void setParameter(const std::string& key, const std::string& value) override;
 
@@ -315,8 +311,6 @@ public:
 
 protected:
 
-    const int myNumericalID;
-
     std::string getNewDrivewayID();
 
     /* The driveways for each link
@@ -378,8 +372,6 @@ protected:
 
     /// @brief running number of driveways created for this signal
     int myDriveWayIndex;
-
-    static int myRSIndex;
 
 protected:
     /// @brief update vehicle lists for traci calls

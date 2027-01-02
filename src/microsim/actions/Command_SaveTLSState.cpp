@@ -38,6 +38,8 @@ Command_SaveTLSState::Command_SaveTLSState(const MSTLLogicControl::TLSLogicVaria
     myLogics(logics),
     mySaveDetectors(saveDetectors),
     mySaveConditions(saveConditions) {
+    // events of equal priority have no defined order, so write in order of the logics
+    priority = -myLogics.getActive()->getNumericalID();
     MSNet::getInstance()->getEndOfTimestepEvents()->addEvent(this);
 }
 

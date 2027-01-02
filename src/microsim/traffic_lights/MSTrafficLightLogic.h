@@ -210,6 +210,12 @@ public:
     }
 
 
+    /// @brief Returns the running number of this logic (in order of construction)
+    int getNumericalID() const {
+        return myNumericalID;
+    }
+
+
     /** @brief Returns the list of links that are controlled by the signals at the given position
      * @param[in] i The index of the signal
      * @return The links controlled by the signal at the given index
@@ -525,6 +531,9 @@ protected:
 
 
 protected:
+    /// @brief The running number of this logic
+    const int myNumericalID;
+
     /// @brief The id of the logic
     const std::string myProgramID;
 
@@ -568,6 +577,9 @@ protected:
     bool myAmActive;
 
 private:
+    /// @brief the number of logics created so far
+    static int myNumLogics;
+
     /// @brief invalidated copy constructor
     MSTrafficLightLogic(const MSTrafficLightLogic& s);
 
