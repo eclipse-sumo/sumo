@@ -134,6 +134,8 @@ Getting output for each junction can be streamlined by setting edgeData attribut
   information about battery state for electric vehicles
 - [collision output](Collisions.md):
   information about collisions among vehicles and between vehicles and pedestrians
+- [teleport output](Teleports.md):
+  locations and causes of vehicle teleports
 
 ## simulation(network)-based information
 
