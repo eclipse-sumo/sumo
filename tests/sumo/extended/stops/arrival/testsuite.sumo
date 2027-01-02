@@ -27,3 +27,6 @@ premature_useStarted_later
 
 # rail vehicle should have smooth trajectory
 premature_slowdown_rail
+
+# hold a scheduled approach speed between driver actions
+premature_slowdown_rail_action_step
