@@ -224,6 +224,16 @@ MSRoutingEngine::getEffort(const MSEdge* const e, const SUMOVehicle* const v, do
 
 
 double
+MSRoutingEngine::getSmoothedEffort(const MSEdge* const e, const SUMOVehicle* const v, double) {
+    const int id = e->getNumericalID();
+    if (id < (int)myEdgeSpeeds.size()) {
+        return e->getLength() / MAX2(myEdgeSpeeds[id], NUMERICAL_EPS);
+    }
+    return e->getMinimumTravelTime(v);
+}
+
+
+double
 MSRoutingEngine::getEffortBike(const MSEdge* const e, const SUMOVehicle* const v, double) {
     const int id = e->getNumericalID();
     if (id < (int)myEdgeBikeSpeeds.size()) {
@@ -393,7 +403,7 @@ MSRoutingEngine::buildCCHLive() {
     ensureCCHGraph();
     const OptionsCont& oc = OptionsCont::getOptions();
     myCCHLive = new MSCCHMetricFamily(
-        myCCHGraph, myEffortFunc, &MSRoutingEngine::getEffort,
+        myCCHGraph, myEffortFunc, &MSRoutingEngine::getSmoothedEffort,
         oc.getFloat("device.rerouting.cch-update-threshold.factor"),
         STEPS2TIME(string2time(oc.getString("device.rerouting.cch-update-threshold.constant"))),
         &MSRoutingEngine::buildCCHRefVehicle,

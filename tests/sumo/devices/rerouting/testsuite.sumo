@@ -52,3 +52,9 @@ single_edge
 
 # testing the person rerouting device
 person
+
+# slow pedestrian lanes do not count for the routing speed of an edge
+pedestrian_lane
+
+# slow pedestrian lanes with routing algorithms other than dijkstra
+pedestrian_lane_algorithm

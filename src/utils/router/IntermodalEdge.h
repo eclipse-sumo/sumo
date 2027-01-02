@@ -225,8 +225,8 @@ public:
     }
 
     // only used by AStar
-    inline double getSpeedLimit() const {
-        return myEdge != nullptr ? myEdge->getSpeedLimit() : 200. / 3.6;
+    inline double getFastestLaneSpeed() const {
+        return myEdge != nullptr ? myEdge->getFastestLaneSpeed() : 200. / 3.6;
     }
 
     // only used by AStar

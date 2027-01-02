@@ -219,6 +219,11 @@ public:
     static double getEffort(const MSEdge* const e, const SUMOVehicle* const v, double t);
     static double getEffortBike(const MSEdge* const e, const SUMOVehicle* const v, double t);
     static double getEffortExtra(const MSEdge* const e, const SUMOVehicle* const v, double t);
+    /** @brief Returns the travel time for the smoothed speed of the edge without the limit by the minimum travel time
+     * @note the minimum travel time depends on the lane of the vehicle class, so
+     *  the vehicle-independent update threshold of CCH must not apply a limit
+     */
+    static double getSmoothedEffort(const MSEdge* const e, const SUMOVehicle* const v, double t);
     static SUMOAbstractRouter<MSEdge, SUMOVehicle>::Operation myEffortFunc;
 
     /// @brief return current travel speed assumption

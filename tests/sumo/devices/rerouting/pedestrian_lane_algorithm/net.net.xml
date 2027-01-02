@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T12:21:06.118803+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="b.nod.xml"/>
+        <edge-files value="b.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="bni.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="100.00,0.00" convBoundary="0.00,0.00,700.00,300.00" origBoundary="-100.00,0.00,600.00,300.00" projParameter="!"/>
+
+    <edge id="d1" from="b" to="m" priority="-1">
+        <lane id="d1_0" index="0" allow="pedestrian" speed="2.00" length="307.48" shape="103.29,5.31 9.44,286.86"/>
+        <lane id="d1_1" index="1" disallow="pedestrian" speed="20.00" length="307.48" shape="100.25,4.30 6.40,285.85"/>
+    </edge>
+    <edge id="d2" from="m" to="c" priority="-1">
+        <lane id="d2_0" index="0" allow="pedestrian" speed="2.00" length="662.08" shape="11.67,288.80 585.06,2.10"/>
+        <lane id="d2_1" index="1" disallow="pedestrian" speed="20.00" length="662.08" shape="13.10,291.66 586.49,4.96"/>
+    </edge>
+    <edge id="direct" from="b" to="c" priority="-1">
+        <lane id="direct_0" index="0" allow="pedestrian" speed="2.00" length="500.00" shape="110.75,-4.80 584.19,-4.80"/>
+        <lane id="direct_1" index="1" disallow="pedestrian" speed="8.00" length="500.00" shape="110.75,-1.60 584.19,-1.60"/>
+    </edge>
+    <edge id="in" from="a" to="b" priority="-1">
+        <lane id="in_0" index="0" allow="pedestrian" speed="2.00" length="100.00" shape="0.00,-4.80 96.00,-4.80"/>
+        <lane id="in_1" index="1" disallow="pedestrian" speed="20.00" length="100.00" shape="0.00,-1.60 96.00,-1.60"/>
+    </edge>
+    <edge id="out" from="c" to="z" priority="-1">
+        <lane id="out_0" index="0" allow="pedestrian" speed="2.00" length="100.00" shape="601.50,-4.80 700.00,-4.80"/>
+        <lane id="out_1" index="1" disallow="pedestrian" speed="20.00" length="100.00" shape="601.50,-1.60 700.00,-1.60"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="b" type="priority" x="100.00" y="0.00" incLanes="in_0 in_1" intLanes="" shape="110.75,0.00 110.75,-6.40 96.00,-6.40 96.00,0.00 98.08,0.42 98.68,0.95 98.99,1.69 99.01,2.64 98.74,3.79 104.81,5.82 106.33,2.59 107.26,1.45 108.31,0.65 109.47,0.16">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="c" type="priority" x="600.00" y="0.00" incLanes="direct_0 direct_1 d2_0 d2_1" intLanes="" shape="601.50,0.00 601.50,-6.40 584.19,-6.40 584.19,0.00 584.35,0.67 587.21,6.40 590.16,4.71 592.29,3.18 594.04,1.88 595.87,0.88 598.21,0.23">
+        <request index="0" response="10" foes="10"/>
+        <request index="1" response="00" foes="01"/>
+    </junction>
+    <junction id="m" type="priority" x="0.00" y="300.00" incLanes="d1_0 d1_1" intLanes="" shape="13.82,293.09 10.96,287.37 4.89,285.34 3.78,289.63 3.71,292.72 4.68,294.61 6.69,295.30 9.73,294.79">
+        <request index="0" response="0" foes="0"/>
+    </junction>
+    <junction id="z" type="dead_end" x="700.00" y="0.00" incLanes="out_0 out_1" intLanes="" shape="700.00,-6.40 700.00,0.00"/>
+
+    <connection from="d1" to="d2" fromLane="1" toLane="1" dir="r" state="M"/>
+    <connection from="d2" to="out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="direct" to="out" fromLane="1" toLane="1" dir="s" state="m"/>
+    <connection from="in" to="direct" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="in" to="d1" fromLane="1" toLane="1" dir="l" state="M"/>
+
+</net>

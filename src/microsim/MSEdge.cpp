@@ -891,7 +891,7 @@ MSEdge::validateDepartSpeed(SUMOVehicle& v) const {
         // departSpeed could have been rounded down in the output
         double vMax = getVehicleMaxSpeed(&v) + SPEED_EPS;
         if (pars.departSpeed > vMax) {
-            // check departLane (getVehicleMaxSpeed checks lane 0)
+            // check departLane (getVehicleMaxSpeed checks only one lane)
             MSLane* departLane = MSGlobals::gMesoNet ? getDepartLaneMeso(v) : getDepartLane(dynamic_cast<MSVehicle&>(v));
             if (departLane != nullptr) {
                 vMax = departLane->getVehicleMaxSpeed(&v);
@@ -1124,7 +1124,12 @@ MSEdge::getMeanSpeed() const {
             return getLength() / myEmptyTraveltime; // may include tls-penalty
         }
     } else {
+        // sidewalks must not slow down an edge which also has other lanes
+        const bool skipSidewalks = getPermissions() != SVC_PEDESTRIAN;
         for (const MSLane* const lane : *myLanes) {
+            if (skipSidewalks && lane->getPermissions() == SVC_PEDESTRIAN) {
+                continue;
+            }
             int numVehs = lane->getVehicleNumber();
             if (numVehs == 0) {
                 // take speed limit but with lowest possible weight
@@ -1331,6 +1336,16 @@ MSEdge::getSpeedLimit(SUMOVehicleClass svc) const {
 
 
 double
+MSEdge::getFastestLaneSpeed() const {
+    double result = myLanes->empty() ? 1 : 0;
+    for (const MSLane* const lane : *myLanes) {
+        result = MAX2(result, lane->getSpeedLimit());
+    }
+    return result;
+}
+
+
+double
 MSEdge::getLengthGeometryFactor() const {
     return myLanes->empty() ? 1 : getLanes()[0]->getLengthGeometryFactor();
 }
@@ -1338,7 +1353,19 @@ MSEdge::getLengthGeometryFactor() const {
 double
 MSEdge::getVehicleMaxSpeed(const SUMOTrafficObject* const veh) const {
     // @note lanes might have different maximum speeds in theory
-    return myLanes->empty() ? 1 : getLanes()[0]->getVehicleMaxSpeed(veh);
+    if (myLanes->empty()) {
+        return 1;
+    }
+    if (MSGlobals::gUseMesoSim) {
+        const MESegment* const segment = MSGlobals::gMesoNet->getSegmentForEdge(*this);
+        if (segment == nullptr || segment->numQueues() == 1) {
+            // all vehicles in a single queue drive with the speed of the first lane
+            return getLanes()[0]->getVehicleMaxSpeed(veh);
+        }
+    }
+    // use the first lane which the vehicle may use (i.e. not the sidewalk)
+    const std::vector<MSLane*>* const allowed = allowedLanes(veh->getVClass());
+    return (allowed == nullptr ? myLanes.get() : allowed)->front()->getVehicleMaxSpeed(veh);
 }
 
 

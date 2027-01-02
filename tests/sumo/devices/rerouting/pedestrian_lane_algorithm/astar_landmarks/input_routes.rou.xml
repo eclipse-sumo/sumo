@@ -1,0 +1,4 @@
+<routes>
+    <vType id="car" speedDev="0"/>
+    <trip id="car" type="car" depart="0" from="2221" to="2122"/>
+</routes>

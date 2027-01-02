@@ -103,7 +103,7 @@ public:
         this->myEdgeInfos.reserve(edges.size());
         for (const E* const edge : edges) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edge));
-            myMaxSpeed = MAX2(myMaxSpeed, edge->getSpeedLimit() * MAX2(1.0, edge->getLengthGeometryFactor()));
+            myMaxSpeed = MAX2(myMaxSpeed, edge->getFastestLaneSpeed() * MAX2(1.0, edge->getLengthGeometryFactor()));
         }
     }
 
@@ -115,7 +115,7 @@ public:
         this->myEdgeInfos.reserve(edgeInfos.size());
         for (const auto& edgeInfo : edgeInfos) {
             this->myEdgeInfos.push_back(typename SUMOAbstractRouter<E, V>::EdgeInfo(edgeInfo.edge));
-            myMaxSpeed = MAX2(myMaxSpeed, edgeInfo.edge->getSpeedLimit() * edgeInfo.edge->getLengthGeometryFactor());
+            myMaxSpeed = MAX2(myMaxSpeed, edgeInfo.edge->getFastestLaneSpeed() * edgeInfo.edge->getLengthGeometryFactor());
         }
     }
 
@@ -223,7 +223,7 @@ public:
             // this is calculated from the end of minEdge so it possibly includes via efforts to the followers
             const double heuristic_remaining = (myLookupTable == nullptr ? minEdge->getDistanceTo(to) / speed :
                                                 myLookupTable->lowerBound(minEdge, to, speed, vehicle->getChosenSpeedFactor(),
-                                                        minEdge->getMinimumTravelTime(nullptr), to->getMinimumTravelTime(nullptr)));
+                                                        getLookupEffort(minEdge, vehicle), getLookupEffort(to, vehicle)));
             if (heuristic_remaining == UNREACHABLE) {
                 continue;
             }
@@ -283,6 +283,17 @@ public:
 
 
 protected:
+    /** @brief Returns the travel time of an edge which the landmark bounds must subtract
+     *
+     * The table was computed for a vehicle with speedFactor 1. A value below the
+     *  travel time of that vehicle makes the bound too large. The speed without a
+     *  vehicle may belong to another lane (i.e. a fast sidewalk), so the lane of
+     *  the vehicle is considered as well.
+     */
+    static double getLookupEffort(const E* const edge, const V* const vehicle) {
+        return MAX2(edge->getMinimumTravelTime(nullptr), edge->getMinimumTravelTime(vehicle) * vehicle->getChosenSpeedFactor());
+    }
+
     EdgeInfoComparator myComparator;
 
     /// @brief the lookup table for travel time heuristics

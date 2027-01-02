@@ -63,6 +63,10 @@ average as described below. Since updating the weights of all edges in
 each simulation step means a major slowdown for the simulation this
 interval may be altered using the ".adaptation-interval" option.
 
+The travel speed of an edge is the average over its lanes. In the
+microscopic model, lanes which only permit pedestrians (sidewalks) are not
+included if the edge also has other lanes.
+
 !!! note
     these weights are also used when using [TraCI](../TraCI/index.md) functions *vehicle.rerouteTraveltime* and *vehicle.changeTarget* if the routing mode was set to *ROUTING_MODE_AGGREGATED* using *vehicle.setRoutingMode*. Likewise, the function *simulation.findRoute* can be switched to using these weights by setting the argument routingMode=*ROUTING_MODE_AGGREGATED*.
 
