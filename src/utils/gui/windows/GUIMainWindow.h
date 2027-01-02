@@ -315,6 +315,9 @@ protected:
     /// @brief perform initial window positioning and sizing according to user options / previous call
     void setWindowSizeAndPos();
 
+    /// @brief Load mapping services for the geographic context menu
+    void loadOnlineMaps(const std::string& onlineMaps);
+
     /// @brief record window position and size in registry
     void storeWindowSizeAndPos();
 

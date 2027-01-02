@@ -658,12 +658,10 @@ GNEApplicationWindow::create() {
     // adjust cartesian and geo frame
     myCartesianFrame->setWidth(textWidth);
     myGeoFrame->setWidth(textWidth);
-    // fill online maps
-    if (myOnlineMaps.empty()) {
-        myOnlineMaps["GeoHack"] = "https://geohack.toolforge.org/geohack.php?params=%lat;%lon_scale:1000";
-        myOnlineMaps["Google Maps"] = "https://www.google.com/maps/search/?api=1&query=%lat,%lon&zoom=19";
-        myOnlineMaps["OSM"] = "https://www.openstreetmap.org/?mlat=%lat&mlon=%lon&zoom=18&layers=M";
-    }
+    FXRegistry sumoGUI("SUMO GUI", "sumo-gui");
+    sumoGUI.read();
+    const char* sharedMaps = sumoGUI.readStringEntry("gui", "onlineMaps", "");
+    loadOnlineMaps(getApp()->reg().readStringEntry("gui", "onlineMaps", sharedMaps));
     // show application windows
     show(PLACEMENT_DEFAULT);
     // check if maximice
