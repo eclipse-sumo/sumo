@@ -1472,7 +1472,7 @@ MSRouteHandler::addStop(const SUMOSAXAttributes& attrs) {
                 pos = myActiveTransportablePlan->back()->unspecifiedArrivalPos() ?
                       MSStage::ARRIVALPOS_UNSPECIFIED : myActiveTransportablePlan->back()->getArrivalPos();
             }
-            myActiveTransportablePlan->push_back(new MSStageWaiting(edge, toStop, stop.duration, stop.until, pos, actType, false, stop.jump));
+            myActiveTransportablePlan->push_back(new MSStageWaiting(edge, toStop, stop.duration, stop.until, pos, actType, false, stop.jump, stop.arrival));
             result = myActiveTransportablePlan->back();
 
         } else if (myVehicleParameter != nullptr) {

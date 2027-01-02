@@ -184,6 +184,8 @@ The attributes within the stages have the following meaning:
 | `arrivalPos`  | m                    | The arrival position on the destination edge for this stage                                                                      |
 | `duration`    | (simulation) seconds | For walking and stopping, this is time spent in that stage. For a riding stage, this **only** is the time spent inside the vehicle.  (-1 if the stage did not start or the person did not enter the vehicle)    |
 | `actType`     | string               | The activity description of a stop                                                                                               |
+| `delay`       | (simulation) seconds | The difference between actual stop end time and planned `until` time (only written if the stop defined `until` with a positive value; -1 if unfinished) |
+| `arrivalDelay` | (simulation) seconds | The difference between actual stop start time and planned `arrival` time (only written if the stop defined `arrival`; -1 if not reached) |
 | `waitingTime` | (simulation) seconds | The time spent waiting for a vehicle                                                                                             |
 | `routeLength` | m | the distance traveled in that stage|
 | `timeLoss` | s | the time lost due to traveling at speed below the maximum speed in that stage. For a `<ride>` this is the timeLoss of the vehicle during the ride|

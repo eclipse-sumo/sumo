@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-04-22T13:38:44.195848+01:00 by Eclipse SUMO sumo v1_26_0+1328-df373da80cc
+<!-- generated on 2026-12-31T17:25:18.239971+00:00 by Eclipse SUMO sumo v1_29_0+0868-001015b3d0c
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -49,7 +49,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <ride waitingTime="286.00" vehicle="trip_0" depart="286.00" arrival="321.00" arrivalPos="190.40" duration="35.00" routeLength="704.00" timeLoss="0.00"/>
     </personinfo>
     <personinfo id="p0" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.00" duration="-1" waitingTime="22.00" timeLoss="-1" traveltime="-1">
-        <stop duration="300.00" arrival="300.00" arrivalPos="0.00" actType="waiting"/>
+        <stop duration="300.00" arrival="300.00" arrivalPos="0.00" actType="waiting" delay="0.00"/>
         <ride waitingTime="22.00" vehicle="NULL" depart="-1" arrival="-1" arrivalPos="-1" duration="-1" routeLength="-1" timeLoss="-1"/>
     </personinfo>
     <tripinfo id="trip_0" depart="0.00" departLane="A0B0_1" departPos="0.00" departSpeed="13.89" departDelay="0.00" arrival="-1.00" arrivalLane="" arrivalPos="-1.00" arrivalSpeed="-1.00" duration="322.00" routeLength="1941.77" waitingTime="0.00" waitingCount="0" stopTime="62.00" timeLoss="0.00" rerouteNo="4" devices="tripinfo_trip_0 routing_trip_0 taxi_trip_0 person_trip_0" vType="taxi" speedFactor="1.00" vaporized="">

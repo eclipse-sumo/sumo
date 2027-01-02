@@ -51,6 +51,8 @@
             <xsd:attribute name="entryTime" type="timeType" use="optional"/>
             <xsd:attribute name="eventTime" type="timeType" use="optional"/>
             <xsd:attribute name="blockTime" type="timeTypeWithErrorValue" use="optional"/>
+            <xsd:attribute name="delay" type="floatType" use="optional"/>
+            <xsd:attribute name="arrivalDelay" type="floatType" use="optional"/>
         </xsd:complexType>
     </xsd:element>
     <xsd:complexType name="transportableType">
@@ -69,5 +71,7 @@
         <xsd:attribute name="edge" type="xsd:string" use="optional"/>
         <xsd:attribute name="slope" type="floatType" use="optional"/>
         <xsd:attribute name="vehicle" type="xsd:string" use="optional"/>
+        <xsd:attribute name="delay" type="floatType" use="optional"/>
+        <xsd:attribute name="arrivalDelay" type="floatType" use="optional"/>
     </xsd:complexType>
 </xsd:schema>

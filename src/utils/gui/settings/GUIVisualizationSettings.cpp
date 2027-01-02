@@ -1463,6 +1463,25 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     personColorer.addScheme(scheme);
     personColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
     personColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme("by stop delay", TL("by stop delay"), RGBColor::GREY, "", false, -1, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::BLUE, 0.);
+    scheme.addColor(RGBColor::CYAN, 10.);
+    scheme.addColor(RGBColor::GREEN, 60.);
+    scheme.addColor(RGBColor::YELLOW, 120.);
+    scheme.addColor(RGBColor::ORANGE, 300.);
+    scheme.addColor(RGBColor::RED, 900.);
+    scheme.setAllowsNegativeValues(true);
+    personColorer.addScheme(scheme);
+    scheme = GUIColorScheme("by stop arrival delay", TL("by stop arrival delay"), RGBColor::GREY, "", false, INVALID_DOUBLE, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::MAGENTA, -10.);
+    scheme.addColor(RGBColor::BLUE, 0.);
+    scheme.addColor(RGBColor::CYAN, 10.);
+    scheme.addColor(RGBColor::GREEN, 60.);
+    scheme.addColor(RGBColor::YELLOW, 120.);
+    scheme.addColor(RGBColor::ORANGE, 300.);
+    scheme.addColor(RGBColor::RED, 900.);
+    scheme.setAllowsNegativeValues(true);
+    personColorer.addScheme(scheme);
 
     /// add container coloring schemes
     containerColorer.addScheme(GUIColorScheme("given container/type color", TL("given container/type color"), RGBColor::YELLOW, "", true));
@@ -1492,6 +1511,25 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     containerColorer.addScheme(scheme);
     containerColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
     containerColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme("by stop delay", TL("by stop delay"), RGBColor::GREY, "", false, -1, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::BLUE, 0.);
+    scheme.addColor(RGBColor::CYAN, 10.);
+    scheme.addColor(RGBColor::GREEN, 60.);
+    scheme.addColor(RGBColor::YELLOW, 120.);
+    scheme.addColor(RGBColor::ORANGE, 300.);
+    scheme.addColor(RGBColor::RED, 900.);
+    scheme.setAllowsNegativeValues(true);
+    containerColorer.addScheme(scheme);
+    scheme = GUIColorScheme("by stop arrival delay", TL("by stop arrival delay"), RGBColor::GREY, "", false, INVALID_DOUBLE, COL_SCHEME_DYNAMIC);
+    scheme.addColor(RGBColor::MAGENTA, -10.);
+    scheme.addColor(RGBColor::BLUE, 0.);
+    scheme.addColor(RGBColor::CYAN, 10.);
+    scheme.addColor(RGBColor::GREEN, 60.);
+    scheme.addColor(RGBColor::YELLOW, 120.);
+    scheme.addColor(RGBColor::ORANGE, 300.);
+    scheme.addColor(RGBColor::RED, 900.);
+    scheme.setAllowsNegativeValues(true);
+    containerColorer.addScheme(scheme);
 
     /// add junction coloring schemes
     scheme = GUIColorScheme("uniform", TL("uniform"), RGBColor::BLACK, "", true);

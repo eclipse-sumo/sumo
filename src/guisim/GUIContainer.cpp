@@ -173,6 +173,8 @@ GUIContainer::getParameterWindow(GUIMainWindow& app,
     ret->mkItem(TL("speed factor"), false, getChosenSpeedFactor());
     ret->mkItem(TL("angle [degree]"), true, new FunctionBinding<GUIContainer, double>(this, &GUIContainer::getAngle));
     ret->mkItem(TL("waiting time [s]"), true, new FunctionBinding<GUIContainer, double>(this, &GUIContainer::getWaitingSeconds));
+    ret->mkItem(TL("stop delay [s]"), true, new FunctionBinding<GUIContainer, double>(this, &GUIContainer::getStopDelay));
+    ret->mkItem(TL("stop arrival delay [s]"), true, new FunctionBindingString<GUIContainer>(this, &GUIContainer::getStopArrivalDelayString));
     ret->mkItem(TL("desired depart [s]"), false, time2string(getParameter().depart));
     // close building
     ret->closeBuilding(&getParameter());
@@ -368,6 +370,10 @@ GUIContainer::getColorValue(const GUIVisualizationSettings& /* s */, int activeS
             return getWaitingSeconds();
         case 7:
             return gSelected.isSelected(GLO_CONTAINER, getGlID());
+        case 10:
+            return getStopDelay();
+        case 11:
+            return getStopArrivalDelay();
     }
     return 0;
 }
@@ -416,6 +422,27 @@ double
 GUIContainer::getSpeed() const {
     FXMutexLock locker(myLock);
     return MSTransportable::getSpeed();
+}
+
+
+double
+GUIContainer::getStopDelay() const {
+    FXMutexLock locker(myLock);
+    return MSTransportable::getStopDelay();
+}
+
+
+double
+GUIContainer::getStopArrivalDelay() const {
+    FXMutexLock locker(myLock);
+    return MSTransportable::getStopArrivalDelay();
+}
+
+
+std::string
+GUIContainer::getStopArrivalDelayString() const {
+    const double delay = getStopArrivalDelay();
+    return delay == INVALID_DOUBLE ? "-" : toString(delay);
 }
 
 

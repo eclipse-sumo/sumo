@@ -42,7 +42,8 @@ class MSStageWaiting : public MSStage {
 public:
     /// constructor
     MSStageWaiting(const MSEdge* destination, MSStoppingPlace* toStop, SUMOTime duration, SUMOTime until,
-                   double pos, const std::string& actType, const bool initial, SUMOTime jumpDuration = -1);
+                   double pos, const std::string& actType, const bool initial, SUMOTime jumpDuration = -1,
+                   SUMOTime arrival = -1);
 
     /// destructor
     virtual ~MSStageWaiting();
@@ -55,6 +56,10 @@ public:
     SUMOTime getUntil() const;
 
     SUMOTime getPlannedDuration() const;
+
+    SUMOTime getPlannedArrival() const {
+        return myWaitingArrival;
+    }
 
     SUMOTime getJumpDuration() const {
         return myJumpDuration;
@@ -113,6 +118,9 @@ private:
 
     /// the time until the person is waiting
     SUMOTime myWaitingUntil;
+
+    /// @brief the planned arrival time at the stop
+    SUMOTime myWaitingArrival;
 
     /// @brief waiting position at stopping place
     Position myStopWaitPos;

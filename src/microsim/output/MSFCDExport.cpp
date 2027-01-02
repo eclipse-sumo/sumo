@@ -345,6 +345,22 @@ MSFCDExport::writeTransportable(OutputDevice& of, const MSEdge* const e, const M
     of.writeOptionalAttr(SUMO_ATTR_SLOPE, slope ? *slope : e->getLanes()[0]->getShape().slopeDegreeAtOffset(p->getEdgePos()), mask);
     of.writeOptionalAttr(SUMO_ATTR_VEHICLE, v == nullptr ? "" : v->getID(), mask);
     of.writeOptionalAttr(SUMO_ATTR_STAGE, p->getCurrentStageDescription(), mask);
+    of.writeFuncAttr(SUMO_ATTR_ARRIVALDELAY, [ = ]() {
+        const double arrivalDelay = p->getStopArrivalDelay();
+        if (arrivalDelay == INVALID_DOUBLE) {
+            // no upcoming stop also means that there is no delay
+            return 0.;
+        }
+        return arrivalDelay;
+    }, mask);
+    of.writeFuncAttr(SUMO_ATTR_DELAY, [ = ]() {
+        const double delay = p->getStopDelay();
+        if (delay < 0) {
+            // no upcoming stop also means that there is no delay
+            return 0.;
+        }
+        return delay;
+    }, mask);
     of.writeOptionalAttr(SUMO_ATTR_TAG, toString(tag), mask);
     of.closeTag();
 }

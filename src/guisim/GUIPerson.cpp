@@ -243,6 +243,8 @@ GUIPerson::getParameterWindow(GUIMainWindow& app,
     ret->mkItem(TL("waiting time [s]"), true, new FunctionBinding<GUIPerson, double>(this, &GUIPerson::getWaitingSeconds));
     ret->mkItem(TL("vehicle [id]"), true, new FunctionBindingString<GUIPerson>(this, &GUIPerson::getVehicleID));
     ret->mkItem(TL("stop duration [s]"), true, new FunctionBinding<GUIPerson, double>(this, &GUIPerson::getStopDuration));
+    ret->mkItem(TL("stop delay [s]"), true, new FunctionBinding<GUIPerson, double>(this, &GUIPerson::getStopDelay));
+    ret->mkItem(TL("stop arrival delay [s]"), true, new FunctionBindingString<GUIPerson>(this, &GUIPerson::getStopArrivalDelayString));
     ret->mkItem(TL("desired depart [s]"), false, time2string(getParameter().depart));
     // close building
     ret->closeBuilding(&getParameter());
@@ -317,7 +319,9 @@ GUIPerson::drawGL(const GUIVisualizationSettings& s) const {
     if (s.personValue.show(this)) {
         Position p2 = p1 + Position(0, 0.6 * s.personName.scaledSize(s.scale));
         const double value = getColorValue(s, s.personColorer.getActive());
-        GLHelper::drawTextSettings(s.personValue, toString(value), p2, s.scale, s.angle, GLO_MAX - getType());
+        if (value != s.MISSING_DATA) {
+            GLHelper::drawTextSettings(s.personValue, toString(value), p2, s.scale, s.angle, GLO_MAX - getType());
+        }
     }
     GLHelper::popName();
 }
@@ -457,6 +461,10 @@ GUIPerson::getColorValue(const GUIVisualizationSettings& /* s */, int activeSche
             return isJammed() ? 1 : 0;
         case 8:
             return gSelected.isSelected(GLO_PERSON, getGlID());
+        case 11:
+            return getStopDelay();
+        case 12:
+            return getStopArrivalDelay();
     }
     return 0;
 }
@@ -667,6 +675,27 @@ GUIPerson::getStopDuration() const {
     } else {
         return -1;
     }
+}
+
+
+double
+GUIPerson::getStopDelay() const {
+    FXMutexLock locker(myLock);
+    return MSTransportable::getStopDelay();
+}
+
+
+double
+GUIPerson::getStopArrivalDelay() const {
+    FXMutexLock locker(myLock);
+    return MSTransportable::getStopArrivalDelay();
+}
+
+
+std::string
+GUIPerson::getStopArrivalDelayString() const {
+    const double delay = getStopArrivalDelay();
+    return delay == INVALID_DOUBLE ? "-" : toString(delay);
 }
 
 
