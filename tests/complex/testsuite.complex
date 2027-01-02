@@ -41,3 +41,6 @@ fmi
 
 # tests involving sumo-gui
 sumo-gui
+
+# Version header generation in Git worktrees
+build_version_worktree
