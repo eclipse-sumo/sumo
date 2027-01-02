@@ -49,7 +49,7 @@ def parse_args():
     ap.add_argument("--max-macos-jobs", type=int, default=50, help="concurrent job limit for macOS runners")
     ap.add_argument("--no-rebase", action="store_true", help="do not rebase the pull request before approving")
     ap.add_argument("--rebase-wait", type=int, default=60,
-                    help="seconds to wait for the new runs after rebasing")
+                    help="total seconds to wait for the rebased head and its new runs")
     ap.add_argument("--threshold", type=float, default=0.8,
                     help="stop approving if running and queued jobs (including the estimate for the "
                          "approved runs) exceed this fraction of a limit")
@@ -157,22 +157,23 @@ def rebase(options, pr, runs):
         return []
     if options.verbose:
         print("  rebased PR #%s, waiting for the new runs." % pr["number"])
-    for _ in range(options.rebase_wait // 5):
-        time.sleep(5)
-        new_sha = request(options, "/repos/%s/pulls/%s" % (options.repo, pr["number"]))["head"]["sha"]
+    deadline = time.monotonic() + options.rebase_wait
+    new_sha = sha
+    new_runs = []
+    while True:
+        if new_sha == sha:
+            new_sha = request(options, "/repos/%s/pulls/%s" % (options.repo, pr["number"]))["head"]["sha"]
         if new_sha != sha:
-            # the runs are created one by one, so wait until there are as many as before
-            new_runs = []
-            for _ in range(options.rebase_wait // 5):
-                new_runs = waiting_runs(options, new_sha)
-                if len(new_runs) >= len(runs):
-                    break
-                time.sleep(5)
-            if new_runs:
-                if len(new_runs) < len(runs):
-                    print("  only %s of %s runs appeared." % (len(new_runs), len(runs)), file=sys.stderr)
+            new_runs = waiting_runs(options, new_sha)
+            if len(new_runs) >= len(runs):
                 return new_runs
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
             break
+        time.sleep(min(5, remaining))
+    if new_runs:
+        print("  only %s of %s runs appeared." % (len(new_runs), len(runs)), file=sys.stderr)
+        return new_runs
     print("  no runs waiting for the rebased PR #%s." % pr["number"], file=sys.stderr)
     return []
 
