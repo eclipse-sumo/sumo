@@ -1,0 +1,40 @@
+-------------------------------------------------------------------------------
+['duarouter', '-c', '000/iteration_000_input_trips.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['sumo', '-c', '000/iteration_000.sumocfg']
+Loading net-file from '000/../input_net.net.xml' ... done (1ms).
+Loading additional-files from '000/../edgedata.add.xml' ... done (2ms).
+Loading route-files incrementally from '000/input_trips_000.rou.xml.gz'
+Loading done.
+Simulation version v1.28.0 started with time: 0.00.
+Simulation ended at time: 240.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.01s
+ Real time factor: 24000
+ UPS: 135000.000000
+Vehicles:
+ Inserted: 10
+ Running: 0
+ Waiting: 0
+-------------------------------------------------------------------------------
+['duarouter', '-c', '001/iteration_001_input_trips_000.duarcfg']
+Success.
+-------------------------------------------------------------------------------
+['sumo', '-c', '001/iteration_001.sumocfg']
+Loading net-file from '001/../input_net.net.xml' ... done (0ms).
+Loading additional-files from '001/../edgedata.add.xml' ... done (0ms).
+Loading route-files incrementally from '001/input_trips_001.rou.xml.gz'
+Loading done.
+Simulation version v1.28.0 started with time: 0.00.
+Simulation ended at time: 239.00.
+Reason: All vehicles have left the simulation.
+Performance:
+ Duration: 0.01s
+ Real time factor: 26555.6
+ UPS: 147333.333333
+Vehicles:
+ Inserted: 10
+ Running: 0
+ Waiting: 0

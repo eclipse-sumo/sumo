@@ -29,9 +29,11 @@ import os
 import sys
 import subprocess
 import argparse
+import math
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from collections import defaultdict
+from statistics import pvariance
 
 from costMemory import CostMemory
 
@@ -143,6 +145,9 @@ def initOptions():
                            type=int, default=10, help="Number of iterations to use for convergence calculation")
     argParser.add_argument("--max-convergence-deviation", dest="convDev",
                            type=float, help="Maximum relative standard deviation in travel times")
+    argParser.add_argument("--variance-threshold", type=float,
+                           help="Stop after an iteration when the mean variance of alternative route costs "
+                                "is at or below this threshold")
     argParser.add_argument("-D", "--districts", help="use districts as sources and targets", metavar="FILE")
     argParser.add_argument("-x", "--vehroute-file",  dest="routefile",
                            choices=['None', 'routesonly', 'detailed'],
@@ -530,6 +535,27 @@ def generateEdgedataAddFile(EDGEDATA_ADD, options):
     fd.close()
 
 
+def iterAlternativeCosts(alternative_files):
+    for path in alternative_files:
+        for vehicle in sumolib.xml.parse(path, 'vehicle'):
+            if not vehicle.routeDistribution or not vehicle.routeDistribution[0].route:
+                continue
+            distribution = vehicle.routeDistribution[0]
+            costs = [float(route.cost) for route in distribution.route if route.cost is not None]
+            if costs and all(math.isfinite(cost) for cost in costs):
+                yield vehicle.id, distribution.last, costs
+
+
+def meanAlternativeCostVariance(alternative_files):
+    total = 0.
+    count = 0
+    for _, _, costs in iterAlternativeCosts(alternative_files):
+        if len(costs) > 1:
+            total += pvariance(costs)
+            count += 1
+    return total / count if count else None
+
+
 def main(args=None):
     argParser = initOptions()
 
@@ -544,6 +570,9 @@ def main(args=None):
     if (not options.trips and not options.routes and not options.flows) or (options.trips and options.routes):
         argParser.error(
             "Either --trips, --flows, or --routes have to be given!")
+    if options.variance_threshold is not None and (not math.isfinite(options.variance_threshold)
+                                                    or options.variance_threshold < 0):
+        argParser.error("--variance-threshold must be a finite nonnegative number")
     duaBinary = sumolib.checkBinary("duarouter", options.path)
     sumoBinary = sumolib.checkBinary("sumo", options.path)
     if options.marginal_cost and not options.logit:
@@ -625,7 +654,8 @@ def main(args=None):
             router_demands = ["%03i/%s_%03i.rou.alt%s" % (step-1, get_basename(f), step-1, routesSuffix)
                               for f in input_demands]
 
-        if not (options.skipFirstRouting and step == options.firstStep):
+        ranRouter = not (options.skipFirstRouting and step == options.firstStep)
+        if ranRouter:
             # call duarouter
             for router_input, output in zip(router_demands, simulation_demands):
                 print(">> Running router on %s" % router_input)
@@ -704,6 +734,16 @@ def main(args=None):
                 min(avgTT.count(), options.convIt), relStdDev))
             if avgTT.count() >= options.convIt and relStdDev < options.convDev:
                 converged = True
+
+        if options.variance_threshold is not None and ranRouter:
+            alternatives = [name[:-len(routesSuffix)] + ".alt" + routesSuffix for name in simulation_demands]
+            if all(os.path.isfile(path) for path in alternatives):
+                variance = meanAlternativeCostVariance(alternatives)
+                if variance is not None:
+                    print("< mean alternative route cost variance: %.5f" % variance)
+                    if variance <= options.variance_threshold:
+                        print("< alternative route cost variance threshold reached")
+                        converged = True
 
         print("< Step %s ended (duration: %s)" %
               (step, datetime.now() - btimeA))
