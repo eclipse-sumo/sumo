@@ -13,6 +13,8 @@ the name of the file the output will be written to. Any other file with
 this name will be overwritten, the destination folder must exist. Using the option **--queue-output.period** {{DT_TIME}}, the times
 the queue lengths will be written can be restricted to the given period. Then, the other time steps will be skipped.
 
+Use **--queue-output.max-period** {{DT_TIME}} to write the first sampled time at which each lane reaches its greatest **queueing_length** in a fixed interval. Mesoscopic output tracks each lane and segment pair independently. Intervals start at the simulation begin time. The final interval may be shorter. **--queue-output.period** sets the sampling interval. An empty interval produces one empty timestep at its first sample unless **--queue-output.skip-empty** is enabled. To write edge statistics, use **--queue-output.aggregation** separately.
+
 The speed below which a vehicle is counted as queued can be configured with the option **--queue-output.speed-threshold** {{DT_FLOAT}} (default 1.39 m/s, i.e. 5 km/h).
 
 By default a (possibly empty) record is written for every time step (or interval). With the option **--queue-output.skip-empty** time steps / intervals that contain no queue are omitted.

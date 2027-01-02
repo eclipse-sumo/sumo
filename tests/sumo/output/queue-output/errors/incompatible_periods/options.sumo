@@ -1,0 +1,1 @@
+--net-file net.net.xml --queue-output rawdump.xml --queue-output.max-period 10 --queue-output.aggregation 5 --end 0 --no-step-log --no-duration-log
