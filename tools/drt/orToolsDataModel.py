@@ -25,7 +25,6 @@ import sys
 import typing
 from dataclasses import dataclass
 from enum import Enum
-import numpy as np
 import math
 
 # SUMO modules
@@ -335,6 +334,7 @@ def get_demand_of_node_object(node_object: NodeObject, node: int) -> int | None:
 def get_cost_matrix(node_objects: list[NodeObject], cost_type: CostType):
     """Get cost matrix between edges.
     Index in cost matrix is the same as the node index of the constraint solver."""
+    import numpy as np
 
     # get vehicle type of one vehicle (we suppose all vehicles are of the same type)
     type_vehicle, id_vehicle = next(((x.get_type_ID(), x.id_vehicle)

@@ -1,0 +1,14 @@
+<configuration>
+    <sumo-config value="None" type="file" help="sumo config file to run" category="input" required="true"/>
+    <end value="None" type="time" help="time step to end simulation at" category="processing"/>
+    <interval value="30" type="time" help="dispatching interval in s" category="processing"/>
+    <nogui value="False" type="bool" help="run the commandline version of sumo" category="processing"/>
+    <verbose value="False" type="bool" help="print debug information" category="processing"/>
+    <time-limit value="10" type="time" help="time limit for solver in s" category="processing"/>
+    <cost-type value="distance" type="string" help="type of costs to minimize (distance or time)" category="processing"/>
+    <drf value="1.5" type="float" help="direct route factor to calculate maximum cost for a single dropoff-pickup route (set to -1, if you do not need it)" category="processing"/>
+    <fix-allocation value="False" type="bool" help="if true: after first solution the allocation of reservations to vehiclesdoes not change anymore" category="processing"/>
+    <waiting-time value="900" type="time" help="maximum waiting time to serve a request in s" category="processing"/>
+    <penalty-factor value="dynamic" type="string" help="factor on penalty for rejecting requests, must be 'dynamic' or an integer (e.g. 100000)" category="processing"/>
+    <trace-file value="None" type="file" help="log file for TraCI debugging" category="processing"/>
+</configuration>
