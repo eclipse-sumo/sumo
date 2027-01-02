@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2022-12-11 20:56:58 by Eclipse SUMO sumo Version v1_15_0+0944-c751163
-<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+<!-- generated on 2026-12-15T03:28:58.573687+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="input_net.net.xml"/>
@@ -14,6 +14,8 @@
 
     <processing>
         <lateral-resolution value="0.8"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
     </processing>
 
     <report>
@@ -21,10 +23,10 @@
     </report>
 
     <traci_server>
-        <remote-port value="34391"/>
+        <remote-port value="42673"/>
     </traci_server>
 
-</configuration>
+</sumoConfiguration>
 -->
 
 <fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
@@ -62,10 +64,10 @@
         <vehicle id="v0" x="103.70" y="-0.10" angle="94.06" type="DEFAULT_VEHTYPE" speed="14.08" pos="103.70" lane="gneE0_0" slope="0.00"/>
     </timestep>
     <timestep time="11.00">
-        <vehicle id="v0" x="118.04" y="-0.90" angle="93.20" type="DEFAULT_VEHTYPE" speed="14.33" pos="118.04" lane="gneE0_0" slope="0.00"/>
+        <vehicle id="v0" x="118.04" y="-1.10" angle="93.99" type="DEFAULT_VEHTYPE" speed="14.33" pos="118.04" lane="gneE0_0" slope="0.00"/>
     </timestep>
     <timestep time="12.00">
-        <vehicle id="v0" x="131.75" y="-1.60" angle="92.92" type="DEFAULT_VEHTYPE" speed="13.71" pos="131.75" lane="gneE0_0" slope="0.00"/>
+        <vehicle id="v0" x="131.75" y="-1.60" angle="92.09" type="DEFAULT_VEHTYPE" speed="13.71" pos="131.75" lane="gneE0_0" slope="0.00"/>
     </timestep>
     <timestep time="13.00">
         <vehicle id="v0" x="146.37" y="-1.60" angle="90.00" type="DEFAULT_VEHTYPE" speed="14.62" pos="146.37" lane="gneE0_0" slope="0.00"/>

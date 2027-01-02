@@ -12,12 +12,12 @@ t=7.0 laneIndex=1
   C=(('right', 'sublane'), ('left', 'TraCI'))
   L=(('left', 'TraCI'), ('left', 'TraCI'))
 t=8.0 laneIndex=1
-  R=(('left', 'TraCI'), ('left', 'TraCI'))
-  C=(('left', 'TraCI'), ('left', 'TraCI'))
-  L=(('left', 'TraCI'), ('left', 'TraCI'))
+  R=((), ('stay', 'TraCI'))
+  C=(('left', 'sublane'), ('left', 'TraCI'))
+  L=((), ('stay', 'TraCI'))
 t=9.0 laneIndex=1
   R=((), ('stay', 'TraCI'))
-  C=((), ('stay', 'TraCI'))
+  C=(('left', 'sublane'), ('stay', 'TraCI'))
   L=((), ('stay', 'TraCI'))
 t=10.0 laneIndex=1
   R=(('left', 'sublane'), ())
@@ -29,15 +29,15 @@ t=11.0 laneIndex=0
   L=(('left', 'sublane'), ('right', 'TraCI', 'urgent'))
 t=12.0 laneIndex=0
   R=((), ())
-  C=(('right', 'TraCI'), ('right', 'TraCI'))
-  L=(('right', 'TraCI'), ('right', 'TraCI'))
+  C=(('right', 'sublane'), ('right', 'TraCI'))
+  L=((), ('stay', 'TraCI'))
 t=13.0 laneIndex=0
   R=((), ())
-  C=((), ('stay', 'TraCI'))
+  C=(('right', 'sublane'), ('stay', 'TraCI'))
   L=((), ('stay', 'TraCI'))
 t=14.0 laneIndex=0
   R=((), ())
-  C=((), ('stay', 'TraCI'))
+  C=(('right', 'sublane'), ('stay', 'TraCI'))
   L=((), ('stay', 'TraCI'))
 t=15.0 laneIndex=0
   R=((), ())
@@ -48,8 +48,8 @@ t=16.0 laneIndex=1
   C=(('right', 'sublane'), ('left', 'TraCI', 'urgent'))
   L=(('left', 'sublane'), ('left', 'TraCI', 'urgent', 'sublane'))
 t=17.0 laneIndex=1
-  R=(('left', 'TraCI', 'sublane'), ('left', 'TraCI', 'sublane'))
-  C=(('left', 'TraCI', 'sublane'), ('left', 'TraCI', 'sublane'))
+  R=(('left', 'sublane'), ('left', 'TraCI'))
+  C=(('left', 'sublane'), ('left', 'TraCI'))
   L=(('left', 'TraCI'), ('left', 'TraCI'))
 t=18.0 laneIndex=1
   R=(('left', 'sublane'), ('left', 'TraCI', 'urgent'))
@@ -64,16 +64,16 @@ t=20.0 laneIndex=2
   C=(('right', 'sublane'), ('left', 'TraCI'))
   L=(('left', 'TraCI'), ('left', 'TraCI'))
 t=21.0 laneIndex=2
-  R=(('left', 'TraCI'), ('left', 'TraCI'))
-  C=(('left', 'TraCI'), ('left', 'TraCI'))
+  R=((), ('stay', 'TraCI'))
+  C=(('left', 'sublane'), ('left', 'TraCI'))
   L=((), ())
 t=22.0 laneIndex=2
   R=((), ('stay', 'TraCI'))
-  C=((), ('stay', 'TraCI'))
+  C=(('left', 'sublane'), ('stay', 'TraCI'))
   L=((), ())
 t=23.0 laneIndex=2
   R=((), ('stay', 'TraCI'))
-  C=((), ('stay', 'TraCI'))
+  C=(('left', 'sublane'), ('stay', 'TraCI'))
   L=((), ())
 t=24.0 laneIndex=2
   R=(('left', 'sublane'), ())

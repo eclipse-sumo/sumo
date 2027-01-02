@@ -1461,6 +1461,16 @@ public:
          */
         void setSublaneChange(double latDist);
 
+        /** @brief Continues an ongoing TraCI lateral maneuver
+         * @param[in] latDist The remaining lateral distance for changing
+         */
+        void continueSublaneChange(double latDist);
+
+        /** @brief Reduces remaining lane-change lateral distance when sublane alignment advances in the same direction
+         * @param[in] movedLatDist The lateral distance travelled in the current step
+         */
+        void reduceLaneChangeLatDist(double movedLatDist);
+
         /// @brief return the current speed mode
         int getSpeedMode() const;
 
@@ -1608,8 +1618,13 @@ public:
             return myLatDist;
         }
 
+        bool isLatDistFromLaneChange() const {
+            return myLatDistFromLaneChange;
+        }
+
         void resetLatDist() {
             myLatDist = 0.;
+            myLatDistFromLaneChange = false;
         }
 
         bool ignoreOverlap() const {
@@ -1636,6 +1651,9 @@ public:
 
         /// @brief The requested lateral change
         double myLatDist;
+
+        /// @brief Whether myLatDist continues a changeLane request rather than an explicit changeSublane request
+        bool myLatDistFromLaneChange;
 
         /// @brief Whether influencing the speed has already started
         bool mySpeedAdaptationStarted;

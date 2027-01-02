@@ -2012,7 +2012,7 @@ MSLCM_SL2015::_wantsChangeSublane(
             ret |= LCA_SUBLANE;
             // include prior motivation when sublane-change is part of finishing an ongoing maneuver in the same direction
             if (getPreviousManeuverDist() * latDist > 0) {
-                int priorReason = (myPreviousState & LCA_CHANGE_REASONS & ~LCA_SUBLANE);
+                int priorReason = (myPreviousState & LCA_CHANGE_REASONS & ~(LCA_SUBLANE | LCA_TRACI));
                 ret |= priorReason;
 #ifdef DEBUG_WANTSCHANGE
                 if (gDebugFlag2 && priorReason != 0) std::cout << "   including prior reason " << toString((LaneChangeAction)priorReason)
@@ -3146,7 +3146,7 @@ MSLCM_SL2015::checkStrategicChange(int ret,
     getCanceledState(laneOffset) |= ret;
     int retTraCI = myVehicle.influenceChangeDecision(ret);
     if ((retTraCI & LCA_TRACI) != 0) {
-        if ((retTraCI & LCA_STAY) != 0) {
+        if ((retTraCI & LCA_STAY) != 0 && laneOffset != 0) {
             ret = retTraCI;
             latDist = 0;
         } else if (((retTraCI & LCA_RIGHT) != 0 && laneOffset < 0)
@@ -3308,7 +3308,7 @@ MSLCM_SL2015::keepLatGap(int state,
     double surplusGapRight = oldCenter - halfWidth;
     double surplusGapLeft = getLeftBorder(laneOffset != 0) - oldCenter - halfWidth;
     const bool stayInLane = (laneOffset == 0
-                             || ((traciState & LCA_STRATEGIC) != 0
+                             || ((traciState & (LCA_STRATEGIC | LCA_TRACI)) != 0
                                  && (traciState & LCA_STAY) != 0
                                  // permit wide vehicles to stay on the road
                                  && (surplusGapLeft >= 0 && surplusGapRight >= 0)));
@@ -3420,20 +3420,30 @@ MSLCM_SL2015::keepLatGap(int state,
     }
     // take into account overriding traci sublane-request
     if (myVehicle.hasInfluencer() && myVehicle.getInfluencer().getLatDist() != 0) {
-        // @note: the influence is reset in MSAbstractLaneChangeModel::setOwnState at the end of the lane-changing code for this vehicle
-        latDist = myVehicle.getInfluencer().getLatDist();
-        maneuverDist = myVehicle.getInfluencer().getLatDist();
-        if (latDist < 0) {
-            mySafeLatDistRight = MAX2(-latDist, mySafeLatDistRight);
+        const double traciLatDist = myVehicle.getInfluencer().getLatDist();
+        const bool fromLaneChange = myVehicle.getInfluencer().isLatDistFromLaneChange();
+        if (fromLaneChange && laneOffset != 0 && (traciState & LCA_STAY) != 0) {
+            // already on target lane; do not override neighbor-lane decision with intra-lane completion
+        } else if (fromLaneChange && (state & LCA_SUBLANE) != 0
+                   && latDist * traciLatDist > 0
+                   && fabs(maneuverDist) >= fabs(traciLatDist) - NUMERICAL_EPS) {
+            // sublane alignment already completes lane entry smoothly in the same direction
         } else {
-            mySafeLatDistLeft = MAX2(latDist, mySafeLatDistLeft);
-        }
-        state |= LCA_TRACI;
+            // @note: the influence is reset in MSAbstractLaneChangeModel::setOwnState at the end of the lane-changing code for this vehicle
+            latDist = traciLatDist;
+            maneuverDist = traciLatDist;
+            if (latDist < 0) {
+                mySafeLatDistRight = MAX2(-latDist, mySafeLatDistRight);
+            } else {
+                mySafeLatDistLeft = MAX2(latDist, mySafeLatDistLeft);
+            }
+            state |= LCA_TRACI;
 #ifdef DEBUG_KEEP_LATGAP
-        if (gDebugFlag2) {
-            std::cout << "     traci influenced latDist=" << latDist << "\n";
-        }
+            if (gDebugFlag2) {
+                std::cout << "     traci influenced latDist=" << latDist << "\n";
+            }
 #endif
+        }
     }
     // if we cannot move in the desired direction, consider the maneuver blocked anyway
     const bool nonSublaneChange = (state & (LCA_STRATEGIC | LCA_COOPERATIVE | LCA_SPEEDGAIN | LCA_KEEPRIGHT)) != 0;
