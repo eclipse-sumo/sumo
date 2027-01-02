@@ -739,12 +739,60 @@ TrafficLight::findConstraintsDeadLocks(const std::string& foeId, const std::stri
         std::cout << "  deadlockId=" << foeId2 << " " << constraintsOnTripId[foeId2].getString() << " " << constrainedByFoeId[foeId2].getString() << "\n";
     }
 #endif
-    if (foeIds2.size() > 0) {
-        TraCISignalConstraint c = constrainedByFoeId[foeIds2.front()];
-        if (c.type == MSRailSignalConstraint::ConstraintType::INSERTION_PREDECESSOR) {
-            // avoid swapping insertion constraint
-            c = constraintsOnTripId[foeIds2.front()];
+    const auto* foe = dynamic_cast<const MSRailSignal*>(Helper::getTLS(foeSignal).getDefault());
+    const auto hasSwappedPredecessor = [&]() {
+        const auto& constraints = foe->getConstraints();
+        const auto swapped = constraints.find(foeId);
+        if (swapped == constraints.end()) {
+            return false;
         }
+        return std::any_of(swapped->second.begin(), swapped->second.end(), [&](const MSRailSignalConstraint* constraint) {
+            const auto* pc = dynamic_cast<const MSRailSignalConstraint_Predecessor*>(constraint);
+            return pc != nullptr && pc->getType() == MSRailSignalConstraint::PREDECESSOR && !pc->cleared()
+                   && pc->myFoeSignal->getID() == tlsID && pc->myTripId == tripId;
+        });
+    };
+    const auto findClosingPredecessor = [&]() -> TraCISignalConstraint {
+        // Longer cycles must form a closed chain of explicit signal passages.
+        // The same trip can pass multiple signals, so match both IDs at each step.
+        if (!hasSwappedPredecessor()) {
+            return {};
+        }
+
+        const auto* start = dynamic_cast<const MSRailSignal*>(Helper::getTLS(tlsID).getDefault());
+        using Passage = std::pair<const MSRailSignal*, std::string>;
+        std::vector<Passage> pending{{start, tripId}};
+        std::set<std::pair<std::string, std::string>> seen{{tlsID, tripId}};
+        for (size_t i = 0; i < pending.size(); ++i) {
+            const Passage passage = pending[i];
+            const auto& constraints = passage.first->getConstraints();
+            const auto waiting = constraints.find(passage.second);
+            if (waiting == constraints.end()) {
+                continue;
+            }
+            for (MSRailSignalConstraint* constraint : waiting->second) {
+                auto* pc = dynamic_cast<MSRailSignalConstraint_Predecessor*>(constraint);
+                if (pc == nullptr || pc->getType() != MSRailSignalConstraint::PREDECESSOR || pc->cleared()) {
+                    continue;
+                }
+                if (pc->myFoeSignal == foe && pc->myTripId == foeId) {
+                    // Reverse the last dependency, so the initial foe keeps waiting.
+                    return buildConstraint(passage.first->getID(), passage.second, pc);
+                }
+                if (seen.emplace(pc->myFoeSignal->getID(), pc->myTripId).second) {
+                    pending.emplace_back(pc->myFoeSignal, pc->myTripId);
+                }
+            }
+        }
+        return {};
+    };
+
+    TraCISignalConstraint c = foeIds2.empty() ? findClosingPredecessor() : constrainedByFoeId[foeIds2.front()];
+    if (!foeIds2.empty() && c.type == MSRailSignalConstraint::ConstraintType::INSERTION_PREDECESSOR) {
+        // avoid swapping insertion constraint
+        c = constraintsOnTripId[foeIds2.front()];
+    }
+    if (!c.signalId.empty()) {
         TraCISignalConstraint nc; // constraint after swap
         nc.tripId = c.foeId;
         nc.foeId = c.tripId;
@@ -760,8 +808,8 @@ TrafficLight::findConstraintsDeadLocks(const std::string& foeId, const std::stri
         // let foe wait for foe2
         const std::vector<TraCISignalConstraint>& result2 = swapConstraints(c.signalId, c.tripId, c.foeSignal, c.foeId);
         result.insert(result.end(), result2.begin(), result2.end());
-        if (foeIds2.size() > 1) {
-            // calling swapConstraints once may result in further swaps so we have to recheck for remaining deadlocks anew
+        if (foeIds2.size() > 1 || !findClosingPredecessor().signalId.empty()) {
+            // The original dependency may still close a cycle through a different path.
             const std::vector<TraCISignalConstraint>& result3 = findConstraintsDeadLocks(foeId, tripId, foeSignal, tlsID);
             result.insert(result.end(), result3.begin(), result3.end());
         }

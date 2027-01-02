@@ -1,0 +1,15 @@
+<nodes>
+    <node id="start_A" x="0" y="0"/>
+    <node id="A" x="200" y="0" type="rail_signal"/>
+    <node id="end_A" x="400" y="0"/>
+    <node id="start_D" x="0" y="40"/>
+    <node id="D" x="200" y="40" type="rail_signal"/>
+    <node id="D2" x="400" y="40" type="rail_signal"/>
+    <node id="end_D" x="600" y="40"/>
+    <node id="start_C" x="0" y="80"/>
+    <node id="C" x="200" y="80" type="rail_signal"/>
+    <node id="end_C" x="400" y="80"/>
+    <node id="start_H" x="0" y="120"/>
+    <node id="H" x="200" y="120" type="rail_signal"/>
+    <node id="end_H" x="400" y="120"/>
+</nodes>

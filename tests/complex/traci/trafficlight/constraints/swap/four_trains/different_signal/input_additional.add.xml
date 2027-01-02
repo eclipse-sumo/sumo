@@ -1,0 +1,12 @@
+<additional>
+    <railSignalConstraints id="A">
+        <predecessor tripId="t0" tl="H" foes="t3" limit="3"/>
+        <predecessor tripId="t0" tl="D" foes="t1" limit="3"/>
+    </railSignalConstraints>
+    <railSignalConstraints id="D2">
+        <predecessor tripId="t1" tl="C" foes="t2" limit="3"/>
+    </railSignalConstraints>
+    <railSignalConstraints id="C">
+        <predecessor tripId="t2" tl="H" foes="t3" limit="3"/>
+    </railSignalConstraints>
+</additional>

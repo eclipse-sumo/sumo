@@ -1,0 +1,15 @@
+<routes>
+    <vType id="train" length="50" vClass="rail"/>
+    <vehicle id="t0" type="train" depart="0">
+        <route edges="before_A after_A"/>
+    </vehicle>
+    <vehicle id="t1" type="train" depart="0">
+        <route edges="before_D after_D after_D2"/>
+    </vehicle>
+    <vehicle id="t2" type="train" depart="0">
+        <route edges="before_C after_C"/>
+    </vehicle>
+    <vehicle id="t3" type="train" depart="0">
+        <route edges="before_H after_H"/>
+    </vehicle>
+</routes>
