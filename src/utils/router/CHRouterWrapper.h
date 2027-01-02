@@ -26,6 +26,8 @@
 #include <functional>
 #include <vector>
 #include <set>
+#include <tuple>
+#include <memory>
 #include <limits>
 #include <algorithm>
 #include <iterator>
@@ -35,6 +37,7 @@
 #include <utils/router/SUMOAbstractRouter.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include "CHRouter.h"
+#include "DijkstraRouter.h"
 
 #ifdef HAVE_FOX
 #include <utils/foxtools/MFXWorkerThread.h>
@@ -64,14 +67,16 @@ public:
     /** @brief Constructor
      */
     CHRouterWrapper(const std::vector<E*>& edges, const bool ignoreErrors, typename SUMOAbstractRouter<E, V>::Operation operation,
-                    const SUMOTime begin, const SUMOTime end, const SUMOTime weightPeriod, bool havePermissions, const int numThreads) :
-        SUMOAbstractRouter<E, V>("CHRouterWrapper", ignoreErrors, operation, nullptr, havePermissions, false),
+                    const SUMOTime begin, const SUMOTime end, const SUMOTime weightPeriod, bool havePermissions, const int numThreads,
+                    const bool haveRestrictions = false, const bool ignoreVClass = false, const bool separateSpeedFactors = false) :
+        SUMOAbstractRouter<E, V>("CHRouterWrapper", ignoreErrors, operation, nullptr, havePermissions, haveRestrictions),
         myEdges(edges),
         myIgnoreErrors(ignoreErrors),
         myBegin(begin),
         myEnd(end),
         myWeightPeriod(weightPeriod),
-        myMaxNumInstances(numThreads) {
+        myMaxNumInstances(numThreads),
+        myIgnoreVClass(ignoreVClass), mySeparateSpeedFactors(separateSpeedFactors) {
     }
 
     ~CHRouterWrapper() {
@@ -91,7 +96,8 @@ public:
     }
 
     virtual SUMOAbstractRouter<E, V>* clone() override {
-        CHRouterWrapper<E, V>* clone = new CHRouterWrapper<E, V>(myEdges, myIgnoreErrors, this->myOperation, myBegin, myEnd, myWeightPeriod, this->myHavePermissions, myMaxNumInstances);
+        CHRouterWrapper<E, V>* clone = new CHRouterWrapper<E, V>(myEdges, myIgnoreErrors, this->myOperation, myBegin, myEnd, myWeightPeriod,
+                this->myHavePermissions, myMaxNumInstances, this->myHaveRestrictions, myIgnoreVClass, mySeparateSpeedFactors);
         for (const auto& item : myRouters) {
             clone->myRouters[item.first] = static_cast<CHRouterType*>(item.second->clone());
         }
@@ -104,19 +110,36 @@ public:
         for (auto item : myRouters) {
             item.second->setMsgHandler(errorMsgHandler);
         }
+        if (myFallback != nullptr) {
+            myFallback->setMsgHandler(errorMsgHandler);
+        }
     }
 
 
     bool compute(const E* from, const E* to, const V* const vehicle,
                  SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
-        const std::pair<const SUMOVehicleClass, const double> svc = std::make_pair(vehicle->getVClass(), vehicle->getMaxSpeed());
-        if (myRouters.count(svc) == 0) {
-            // create new router for the given permissions and maximum speed
-            // XXX a new router may also be needed if vehicles differ in speed factor
-            myRouters[svc] = new CHRouterType(myEdges, myIgnoreErrors, this->myOperation, svc.first, myWeightPeriod, false, false);
-            myRouters[svc]->setMsgHandler(this->myErrorMsgHandler);
+        const SUMOVehicleClass vClass = myIgnoreVClass || vehicle == nullptr ? SVC_IGNORING : vehicle->getVClass();
+        const double maxSpeed = vehicle == nullptr ? std::numeric_limits<double>::max() : vehicle->getMaxSpeed();
+        const double speedFactor = mySeparateSpeedFactors && vehicle != nullptr ? vehicle->getChosenSpeedFactor() : 1.0;
+        const RouterKey key(vClass, maxSpeed, speedFactor);
+        const auto existing = myRouters.find(key);
+        if (existing != myRouters.end()) {
+            return existing->second->compute(from, to, vehicle, msTime, into, silent);
         }
-        return myRouters[svc]->compute(from, to, vehicle, msTime, into, silent);
+        // An individual speed factor may belong to a single vehicle. Avoid building a full hierarchy for it.
+        if (mySeparateSpeedFactors && (myRouters.size() >= MAX_SPEED_HIERARCHIES
+                || (vehicle != nullptr && vehicle->getParameter().wasSet(VEHPARS_SPEEDFACTOR_SET)))) {
+            if (myFallback == nullptr) {
+                myFallback = std::make_unique<DijkstraRouter<E, V>>(myEdges, myIgnoreErrors, this->myOperation,
+                             nullptr, false, nullptr, this->myHavePermissions, this->myHaveRestrictions);
+                myFallback->setMsgHandler(this->myErrorMsgHandler);
+            }
+            return myFallback->compute(from, to, vehicle, msTime, into, silent);
+        }
+        CHRouterType*& router = myRouters[key];
+        router = new CHRouterType(myEdges, myIgnoreErrors, this->myOperation, vClass, myWeightPeriod, false, this->myHaveRestrictions);
+        router->setMsgHandler(this->myErrorMsgHandler);
+        return router->compute(from, to, vehicle, msTime, into, silent);
     }
 
 
@@ -124,9 +147,14 @@ private:
     typedef CHRouter<E, V> CHRouterType;
 
 private:
-    typedef std::map<std::pair<const SUMOVehicleClass, const double>, CHRouterType*> RouterMap;
+    typedef std::tuple<const SUMOVehicleClass, const double, const double> RouterKey;
+    typedef std::map<RouterKey, CHRouterType*> RouterMap;
+
+    /// @brief Maximum hierarchy count per duarouter instance with speed-specific routing.
+    static constexpr size_t MAX_SPEED_HIERARCHIES = 8;
 
     RouterMap myRouters;
+    std::unique_ptr<DijkstraRouter<E, V>> myFallback;
 
     /// @brief all edges with numerical ids
     const std::vector<E*>& myEdges;
@@ -137,4 +165,6 @@ private:
     const SUMOTime myEnd;
     const SUMOTime myWeightPeriod;
     const int myMaxNumInstances;
+    const bool myIgnoreVClass;
+    const bool mySeparateSpeedFactors;
 };
