@@ -1,0 +1,6 @@
+<additionals>
+    <poi id="a0" color="red" layer="202.00" x="-20.00" y="10.00"/>
+    <poi id="a1" color="blue" layer="202.00" x="-20.00" y="10.00"/>
+    <poi id="b0" color="red" layer="202.00" x="16.00" y="0.00"/>
+    <poi id="b1" color="blue" layer="202.00" x="16.00" y="0.00"/>
+</additionals>

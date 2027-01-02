@@ -120,6 +120,12 @@ public:
     /// @brief open select dialog at cursor
     void openSelectDialogAtCursor(const std::vector<GUIGlObject*>& GLObjects);
 
+    /// @brief whether delete mode is active and at least one of the given elements isn't locked
+    bool canDeleteGLObjects(const std::vector<GUIGlObject*>& GLObjects) const override;
+
+    /// @brief delete all the given elements that aren't locked in a single undo step
+    void deleteGLObjects(const std::vector<GUIGlObject*>& GLObjects) override;
+
     // save visualization settings
     void saveVisualizationSettings() const;
 

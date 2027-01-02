@@ -91,6 +91,8 @@ The Delete mode is used to remove an element of your network. The following is p
 - Delete crossings
 - Delete additionals
 
+If several elements overlap at the clicked position, a left click shows the list "Delete element" and a right click shows the list "Overlapped objects". Both lists end with the entry "Delete all", which deletes all listed elements that are not locked. Elements that are protected by the options under "Protect Elements" are kept, as in the deletion of a single element. A single undo restores all elements deleted with "Delete all".
+
 The delete frame own a list of elements that is filled automatically with the childs of the current element under the cursor. This list of child elements can be marked using Control + left-Click, and every child can be centered, inspected or removed individually with a right click over an element.
 
 ![](../images/GNEDeleteFrame1.png)

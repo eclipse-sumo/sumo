@@ -93,6 +93,13 @@ GUICursorDialog::onCmdSetFrontElement(FXObject* obj, FXSelector, void*) {
 
 long
 GUICursorDialog::onCmdDeleteElement(FXObject* obj, FXSelector, void*) {
+    if (obj == myDeleteAllMenuCommand) {
+        std::vector<GUIGlObject*> objects;
+        for (const auto& GLObject : myMenuCommandGLObjects) {
+            objects.push_back(GLObject.second);
+        }
+        myView->deleteGLObjects(objects);
+    }
     // search element in myGLObjects
     for (const auto& GLObject : myMenuCommandGLObjects) {
         if (GLObject.first == obj) {
@@ -233,6 +240,12 @@ GUICursorDialog::buildDialogElements(GUISUMOAbstractView* view, const FXString t
         new FXMenuSeparator(this);
         myMoveDownMenuCommand = GUIDesigns::buildFXMenuCommand(this, "Next", GUIIconSubSys::getIcon(GUIIcon::ARROW_DOWN), this, MID_CURSORDIALOG_MOVEDOWN);
         updateList();
+    }
+    // in delete mode, offer to remove all listed elements at once
+    if ((myType == GUIGLObjectPopupMenu::PopupType::DELETE_ELEMENT) ||
+            ((myType == GUIGLObjectPopupMenu::PopupType::PROPERTIES) && view->canDeleteGLObjects(objects))) {
+        new FXMenuSeparator(this);
+        myDeleteAllMenuCommand = GUIDesigns::buildFXMenuCommand(this, TL("Delete all"), GUIIconSubSys::getIcon(GUIIcon::MODEDELETE), this, MID_CURSORDIALOG_DELETEELEMENT);
     }
 }
 
