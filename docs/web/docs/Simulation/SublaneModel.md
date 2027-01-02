@@ -142,7 +142,8 @@ lcPushy. default: 0 (no effect) range -1 to 1. Impatience acts as a
 multiplier. At -1 the multiplier is 0.5 and at 1 the multiplier is
 1.5
 - **lcTimeToImpatience**: Time to reach maximum impatience (of 1).
-Impatience grows whenever a lane-change maneuver is blocked.
+Impatience grows whenever a lane-change maneuver is blocked. default:
+infinity. The values 0 and infinity disable impatience growth.
 - **lcAccelLat**: maximum lateral acceleration per second. Together
 with *maxSpeedLat* this constrains lateral movement speed.
 - **latAlignment**: preferred lateral alignment within a lane.

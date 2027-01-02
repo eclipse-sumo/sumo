@@ -120,3 +120,6 @@ ticket18030
 
 # deadlock after stopping
 ticket18289
+
+# lcTimeToImpatience=0 disables the growth of impatience
+ticket5865
