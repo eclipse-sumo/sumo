@@ -829,10 +829,8 @@ public:
     bool insertStop(int nextStopIndex, SUMOVehicleParameter::Stop stop, const std::string& info, bool teleport, std::string& errorMsg);
 
 
-    /// @brief whether this vehicle is selected in the GUI
-    virtual bool isSelected() const {
-        return false;
-    }
+    /// @brief whether this vehicle is selected
+    virtual bool isSelected() const;
 
     virtual void updateBestLanes(bool forceRebuild = false, const MSLane* startLane = 0) {
         UNUSED_PARAMETER(forceRebuild);

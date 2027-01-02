@@ -69,6 +69,7 @@ configuration:
 | **--load-state.offset** {{DT_TIME}} | Shifts all times loaded from a saved state by the given offset; *default:* **0** |
 | **--load-state.remove-vehicles** {{DT_STR_LIST}} | Removes vehicles with the given IDs from the loaded state |
 | **--junction-taz** {{DT_BOOL}} | Initialize a TAZ for every junction to use attributes toJunction and fromJunction; *default:* **false** |
+| **--selection-file** {{DT_FILE}} | Load pre-selected elements from FILE |
 
 ### Output
 
@@ -651,7 +652,6 @@ configuration:
 | **-B** {{DT_STR_LIST}}<br> **--breakpoints** {{DT_STR_LIST}} | Use TIME[] as times when the simulation should halt |
 | **-m** {{DT_FILE}}<br> **--edgedata-files** {{DT_FILE}} | Load edge/lane weights for visualization from FILE |
 | **-N** {{DT_FILE}}<br> **--alternative-net-file** {{DT_FILE}} | Load a secondary road network for abstract visualization from FILE |
-| **--selection-file** {{DT_FILE}} | Load pre-selected elements from FILE |
 | **-D** {{DT_BOOL}}<br> **--demo** {{DT_BOOL}} | Restart the simulation after ending (demo mode); *default:* **false** |
 | **-T** {{DT_BOOL}}<br> **--disable-textures** {{DT_BOOL}} | Do not load background pictures; *default:* **false** |
 | **--registry-viewport** {{DT_BOOL}} | Load current viewport from registry; *default:* **false** |

@@ -809,10 +809,8 @@ public:
     /// @brief return whether this edge prohibits changing for the given vClass when starting on the given lane index
     bool hasChangeProhibitions(SUMOVehicleClass svc, int index) const;
 
-    /// @brief whether this lane is selected in the GUI
-    virtual bool isSelected() const {
-        return false;
-    }
+    /// @brief whether this edge is selected
+    virtual bool isSelected() const;
 
     /// @brief grant exclusive access to the mesoscopic state
     virtual void lock() const {}

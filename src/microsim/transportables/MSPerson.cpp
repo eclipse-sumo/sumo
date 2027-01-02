@@ -394,4 +394,10 @@ MSPerson::Influencer::postProcessRemoteControl(MSPerson* p) {
 }
 
 
+bool
+MSPerson::isSelected() const {
+    return MSNet::isInSelection("person", getID());
+}
+
+
 /****************************************************************************/

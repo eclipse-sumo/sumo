@@ -26,6 +26,7 @@
         <load-state.offset value="0" type="TIME" help="Shifts all times loaded from a saved state by the given offset"/>
         <load-state.remove-vehicles value="" type="STR[]" help="Removes vehicles with the given IDs from the loaded state"/>
         <junction-taz value="false" type="BOOL" help="Initialize a TAZ for every junction to use attributes toJunction and fromJunction"/>
+        <selection-file value="" type="FILE" help="Load pre-selected elements from FILE"/>
     </input>
 
     <output>
@@ -564,7 +565,6 @@
         <breakpoints value="" synonymes="B" type="STR[]" help="Use TIME[] as times when the simulation should halt"/>
         <edgedata-files value="" synonymes="data-files m" type="FILE" help="Load edge/lane weights for visualization from FILE"/>
         <alternative-net-file value="" synonymes="N" type="FILE" help="Load a secondary road network for abstract visualization from FILE"/>
-        <selection-file value="" type="FILE" help="Load pre-selected elements from FILE"/>
         <demo value="false" synonymes="D" type="BOOL" help="Restart the simulation after ending (demo mode)"/>
         <disable-textures value="false" synonymes="T" type="BOOL" help="Do not load background pictures"/>
         <registry-viewport value="false" type="BOOL" help="Load current viewport from registry"/>

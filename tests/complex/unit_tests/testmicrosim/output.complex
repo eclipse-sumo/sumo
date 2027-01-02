@@ -1,5 +1,5 @@
 Running main() from ./googletest/src/gtest_main.cc
-[==========] Running 7 tests from 3 test suites.
+[==========] Running 8 tests from 4 test suites.
 [----------] Global test environment set-up.
 [----------] 1 test from MSEventControl
 [ RUN      ] MSEventControl.test_method_execute
@@ -24,6 +24,11 @@ Running main() from ./googletest/src/gtest_main.cc
 [       OK ] MSCFModel_IDMTest.test_method_getSecureGap (0 ms)
 [----------] 2 tests from MSCFModel_IDMTest (2 ms total)
 
+[----------] 1 test from MSNet
+[ RUN      ] MSNet.test_loadSelection
+[       OK ] MSNet.test_loadSelection (0 ms)
+[----------] 1 test from MSNet (0 ms total)
+
 [----------] Global test environment tear-down
-[==========] 7 tests from 3 test suites ran. (2 ms total)
-[  PASSED  ] 7 tests.
+[==========] 8 tests from 4 test suites ran. (2 ms total)
+[  PASSED  ] 8 tests.

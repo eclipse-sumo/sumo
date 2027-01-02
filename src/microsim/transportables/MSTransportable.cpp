@@ -741,4 +741,10 @@ MSTransportable::loadState(const std::string& state) {
 }
 
 
+bool
+MSTransportable::isSelected() const {
+    return MSNet::isInSelection(isPerson() ? "person" : "container", getID());
+}
+
+
 /****************************************************************************/

@@ -154,10 +154,8 @@ public:
     /// @brief returns the next edge ptr if this person is walking and the pedestrian model allows it
     const MSEdge* getNextEdgePtr() const;
 
-    /// @brief whether this person is selected in the GUI
-    virtual bool isSelected() const {
-        return false;
-    }
+    /// @brief whether this person is selected
+    virtual bool isSelected() const;
 
     inline double getChosenSpeedFactor() const {
         return myChosenSpeedFactor;

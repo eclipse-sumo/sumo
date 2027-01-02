@@ -316,6 +316,8 @@ By setting option **--selection-file FILE** a selection file as described above 
 Any objects that are loaded at the start of the simulation will be selected immediately.
 Any persons, vehicles or containers that were not loaded will be selected once they are loaded at a later simulation time.
 
+[sumo](sumo.md) accepts the option too. There, the listed edges, lanes, vehicles, persons, containers and traffic lights count as selected for debugging code that calls *isSelected()*. Such code may print additional messages for these objects.
+
 ## Locating Objects
 
 All simulation objects can be located based on their ID by using the

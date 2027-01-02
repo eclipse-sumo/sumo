@@ -113,6 +113,9 @@ MSFrame::fillOptions() {
     oc.doRegister("junction-taz", new Option_Bool(false));
     oc.addDescription("junction-taz", "Input", TL("Initialize a TAZ for every junction to use attributes toJunction and fromJunction"));
 
+    oc.doRegister("selection-file", new Option_FileName());
+    oc.addDescription("selection-file", "Input", TL("Load pre-selected elements from FILE"));
+
     // need to do this here to be able to check for network and route input options
     SystemFrame::addReportOptions(oc);
 
@@ -862,9 +865,6 @@ MSFrame::fillOptions() {
 
     oc.doRegister("alternative-net-file", 'N', new Option_FileName());
     oc.addDescription("alternative-net-file", "GUI Only", TL("Load a secondary road network for abstract visualization from FILE"));
-
-    oc.doRegister("selection-file", new Option_FileName());
-    oc.addDescription("selection-file", "GUI Only", TL("Load pre-selected elements from FILE"));
 
     oc.doRegister("demo", 'D', new Option_Bool(false));
     oc.addDescription("demo", "GUI Only", TL("Restart the simulation after ending (demo mode)"));
