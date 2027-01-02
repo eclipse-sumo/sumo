@@ -1,0 +1,9 @@
+copy_test_path:assets
+detect_file_changes_by_checksum:true
+
+[collate_file]
+shape_add_xml:assets/nested/shapes.add.xml
+
+[run_dependent_text]
+shape_add_xml:<!-- generated{[->]}-->
+shape_add_xml:\\{REPLACE /}

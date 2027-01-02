@@ -101,7 +101,7 @@ GNEGeneralHandler::beginTag(SumoXMLTag tag, const SUMOSAXAttributes& attrs) {
         case SUMO_TAG_INTERVAL:
             if (myQueue.size() > 0) {
                 // try to parse additional or demand element depending of last inserted tag
-                if (myQueue.back().isAdditional() && myAdditionalHandler.beginParseAttributes(tag, attrs)) {
+                if (myQueue.back().isAdditional() && myAdditionalHandler.beginParseAttributes(tag, attrs, getFileName())) {
                     myQueue.push_back(TagType(tag, TagType::Type::ADDITIONAL));
                 } else if (myQueue.back().isDemand() && myDemandHandler.beginParseAttributes(tag, attrs)) {
                     myQueue.push_back(TagType(tag, TagType::Type::DEMAND));
@@ -115,7 +115,7 @@ GNEGeneralHandler::beginTag(SumoXMLTag tag, const SUMOSAXAttributes& attrs) {
         case SUMO_TAG_FLOW:
             if (myQueue.size() > 0) {
                 // try to parse additional or demand element depending of last inserted tag
-                if (myQueue.back().isAdditional() && myAdditionalHandler.beginParseAttributes(tag, attrs)) {
+                if (myQueue.back().isAdditional() && myAdditionalHandler.beginParseAttributes(tag, attrs, getFileName())) {
                     myQueue.push_back(TagType(tag, TagType::Type::ADDITIONAL));
                 } else if (myDemandHandler.beginParseAttributes(tag, attrs)) {
                     myQueue.push_back(TagType(tag, TagType::Type::DEMAND));
@@ -128,7 +128,7 @@ GNEGeneralHandler::beginTag(SumoXMLTag tag, const SUMOSAXAttributes& attrs) {
             break;
         default:
             // try to parse additional or demand element
-            if (myAdditionalHandler.beginParseAttributes(tag, attrs)) {
+            if (myAdditionalHandler.beginParseAttributes(tag, attrs, getFileName())) {
                 myQueue.push_back(TagType(tag, TagType::Type::ADDITIONAL));
             } else if (myDemandHandler.beginParseAttributes(tag, attrs)) {
                 myQueue.push_back(TagType(tag, TagType::Type::DEMAND));

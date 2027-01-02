@@ -31,6 +31,7 @@
 #else
 #include <unistd.h>
 #endif
+#include <filesystem>
 #include <fstream>
 #include <sys/stat.h>
 #include "FileHelpers.h"
@@ -257,6 +258,31 @@ FileHelpers::fixRelative(const std::string& filename, const std::string& basePat
         filePathSplit.insert(filePathSplit.begin(), "..");
     }
     return joinToString(filePathSplit, "/");
+}
+
+
+std::string
+FileHelpers::fixRelativeFileReference(const std::string& filename, const std::string& basePath, const bool force) {
+    if (filename.empty() || basePath.empty()) {
+        return filename;
+    }
+    const std::string relative = fixRelative(filename, basePath, force);
+    if (isAbsolute(relative)) {
+        return relative;
+    }
+    const auto image = std::filesystem::u8path(filename);
+    std::error_code error;
+    if (std::filesystem::equivalent(image, std::filesystem::u8path(getConfigurationRelative(basePath, relative)), error)) {
+        return relative;
+    }
+    // A directory symlink can change the meaning of a preceding component followed by "..".
+    const std::string directory = getFilePath(basePath);
+    const auto resolved = std::filesystem::relative(image, std::filesystem::u8path(directory.empty() ? "." : directory), error);
+    if (error || resolved.empty()) {
+        return relative;
+    }
+    const auto utf8 = resolved.generic_u8string();
+    return std::string(utf8.begin(), utf8.end());
 }
 
 

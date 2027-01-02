@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <poly id="poly" shape="-8,-8 8,-8 8,8 -8,8 -8,-8" fill="true" color="white" imgFile="../../berlin_icon.ico"/>
+    <poi id="poi" x="23" y="18" width="9" height="9" color="white" imgFile="../../berlin_icon.ico"/>
+    <include href="deeper/images.add.xml"/>
+</additional>
