@@ -1272,7 +1272,7 @@ RouteHandler::parseStopParameters(SUMOVehicleParameter::Stop& stop, const SUMOSA
         errorSuffix = " on lane '" + stop.lane + "'" + errorSuffix;
     }
     // speed for counting as stopped
-    stop.speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, 0);
+    stop.readSpeed(attrs, ok);
     if (stop.speed < 0) {
         return writeError("Speed cannot be negative for stop" + errorSuffix);
     }
