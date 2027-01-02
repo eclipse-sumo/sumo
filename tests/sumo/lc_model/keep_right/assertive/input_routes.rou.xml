@@ -1,0 +1,13 @@
+<routes>
+    <vType id="fast" sigma="0" lcAssertive="5" lcKeepRight="10" lcKeepRightAcceptanceTime="1"/>
+    <vType id="slow" sigma="0" maxSpeed="12" lcKeepRight="0" lcSpeedGain="0"/>
+    <vType id="slower" sigma="0" maxSpeed="9" lcKeepRight="0" lcSpeedGain="0"/>
+    <route id="r" edges="beg"/>
+    <!-- keep right in front of the overtaken vehicle -->
+    <vehicle id="overtaken" type="slow" route="r" depart="0" departPos="8" departLane="0" departSpeed="max"/>
+    <vehicle id="ego" type="fast" route="r" depart="0" departPos="5.1" departLane="1" departSpeed="max"/>
+    <!-- keep right behind a slow leader once the vehicle alongside has fallen back -->
+    <vehicle id="leader" type="slow" route="r" depart="30" departPos="58.5" departLane="0" departSpeed="max"/>
+    <vehicle id="alongside" type="slower" route="r" depart="30" departPos="33" departLane="0" departSpeed="max"/>
+    <vehicle id="ego2" type="fast" route="r" depart="30" departPos="30" departLane="1" departSpeed="max"/>
+</routes>

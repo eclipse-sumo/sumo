@@ -2082,8 +2082,9 @@ MSLCM_LC2013::computeSpeedLat(double latDist, double& maneuverDist, bool urgent)
 
 
 double
-MSLCM_LC2013::getSafetyFactor() const {
-    return 1 / myAssertive;
+MSLCM_LC2013::getSafetyFactor(const bool keepRight) const {
+    // lcAssertive > 1 does not apply to keep-right changes because they are never urgent
+    return 1 / (keepRight ? MIN2(1.0, myAssertive) : myAssertive);
 }
 
 double

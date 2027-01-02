@@ -77,7 +77,7 @@ Side collisions can be caused by
 - *lcImpatience* (growing impatience permits lower lateral gaps when using the sublane model)
 
 Unsafe changing can be caused by configuring a lower gap acceptance with parameter
-- *lcAssertive* (the acceptable gap is computed by dividing the safe gap by lcAssertive)
+- *lcAssertive* (the acceptable gap is computed by dividing the safe gap by lcAssertive, values above 1 do not apply to keep-right changes)
 
 ### Collisions at Intersections
 Collisions at intersections may be caused by any of the following:

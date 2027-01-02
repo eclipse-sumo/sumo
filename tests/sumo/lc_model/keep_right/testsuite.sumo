@@ -19,3 +19,6 @@ fast_follower_acceptanceTime
 medium_traffic
 # keepRight must work with lcSpeedGain=0 (#17793)
 speedGain0
+
+# lcAssertive > 1 must not apply to keepRight changes (#4842)
+assertive

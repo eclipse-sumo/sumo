@@ -107,7 +107,7 @@ public:
 
     void resetState() override;
 
-    double getSafetyFactor() const override;
+    double getSafetyFactor(const bool keepRight = false) const override;
 
     double getOppositeSafetyFactor() const override;
 
@@ -260,13 +260,15 @@ protected:
                       std::vector<CLeaderDist>* collectFollowBlockers = 0,
                       bool keepLatGapManeuver = false,
                       double gapFactor = 0,
-                      int* retBlockedFully = 0);
+                      int* retBlockedFully = 0,
+                      const bool keepRight = false);
 
     /// @brief check whether any of the vehicles overlaps with ego
     int checkBlockingVehicles(const MSVehicle* ego, const MSLeaderDistanceInfo& vehicles,
                               int laneOffset, double latDist, double foeOffset, bool leaders,
                               double& safeLatGapRight, double& safeLatGapLeft,
-                              std::vector<CLeaderDist>* collectBlockers = 0) const;
+                              std::vector<CLeaderDist>* collectBlockers = 0,
+                              const bool keepRight = false) const;
 
     /// @brief return whether the given intervals overlap
     static bool overlap(double right, double left, double right2, double left2);

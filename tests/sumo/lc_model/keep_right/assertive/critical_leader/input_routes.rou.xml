@@ -1,0 +1,15 @@
+<routes>
+    <vType id="fast" sigma="0" lcAssertive="5" lcKeepRight="10" lcKeepRightAcceptanceTime="1"/>
+    <vType id="leaving" sigma="0" speedFactor="2" maxSpeed="22" lcKeepRight="0" lcSpeedGain="0"/>
+    <vType id="slow" sigma="0" maxSpeed="3" lcKeepRight="0" lcSpeedGain="0"/>
+    <vehicle id="ego" type="fast" depart="0" departPos="48" departLane="1" departSpeed="max" insertionChecks="none">
+        <route edges="beg end"/>
+    </vehicle>
+    <!-- the direct leader on the right lane leaves before reaching the slow vehicle -->
+    <vehicle id="leaving" type="leaving" depart="0" departPos="38" departLane="0" departSpeed="max" insertionChecks="none">
+        <route edges="beg off"/>
+    </vehicle>
+    <vehicle id="slow" type="slow" depart="0" departPos="6" departLane="0" departSpeed="max" insertionChecks="none">
+        <route edges="end"/>
+    </vehicle>
+</routes>

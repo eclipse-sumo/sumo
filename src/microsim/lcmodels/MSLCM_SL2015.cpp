@@ -1791,7 +1791,8 @@ MSLCM_SL2015::_wantsChangeSublane(
                     maneuverDist = latLaneDist;
                     blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
                                             leaders, followers, blockers,
-                                            neighLeaders, neighFollowers, neighBlockers);
+                                            neighLeaders, neighFollowers, neighBlockers,
+                                            nullptr, nullptr, false, 0, nullptr, true);
                     return ret;
                 } else {
                     ret &= ~LCA_KEEPRIGHT;
@@ -2023,7 +2024,8 @@ MSLCM_SL2015::_wantsChangeSublane(
                 maneuverDist = latDist;
                 blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset,
                                         leaders, followers, blockers,
-                                        neighLeaders, neighFollowers, neighBlockers);
+                                        neighLeaders, neighFollowers, neighBlockers,
+                                        nullptr, nullptr, false, 0, nullptr, (ret & LCA_KEEPRIGHT) != 0);
                 return ret;
             } else {
                 ret &= ~LCA_SUBLANE;
@@ -2391,7 +2393,8 @@ MSLCM_SL2015::checkBlocking(const MSLane& neighLane, double& latDist, double man
                             std::vector<CLeaderDist>* collectFollowBlockers,
                             bool keepLatGapManeuver,
                             double gapFactor,
-                            int* retBlockedFully) {
+                            int* retBlockedFully,
+                            const bool keepRight) {
     // truncate latDist according to maxSpeedLat
     const double maxDist = SPEED2DIST(getMaxSpeedLat2());
     latDist = MAX2(MIN2(latDist, maxDist), -maxDist);
@@ -2455,26 +2458,26 @@ MSLCM_SL2015::checkBlocking(const MSLane& neighLane, double& latDist, double man
 
     int blocked = 0;
     blocked |= checkBlockingVehicles(&myVehicle, leaders, laneOffset, latDist, myVehicle.getLane()->getRightSideOnEdge(), true,
-                                     mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers);
+                                     mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers, keepRight);
     blocked |= checkBlockingVehicles(&myVehicle, followers, laneOffset, latDist, myVehicle.getLane()->getRightSideOnEdge(), false,
-                                     mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers);
+                                     mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers, keepRight);
     if (laneOffset != 0) {
         blocked |= checkBlockingVehicles(&myVehicle, neighLeaders, laneOffset, latDist, neighRight, true,
-                                         mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers);
+                                         mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers, keepRight);
         blocked |= checkBlockingVehicles(&myVehicle, neighFollowers, laneOffset, latDist, neighRight, false,
-                                         mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers);
+                                         mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers, keepRight);
     }
 
     int blockedFully = 0;
     blockedFully |= checkBlockingVehicles(&myVehicle, leaders, laneOffset, maneuverDist, myVehicle.getLane()->getRightSideOnEdge(), true,
-                                          mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers);
+                                          mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers, keepRight);
     blockedFully |= checkBlockingVehicles(&myVehicle, followers, laneOffset, maneuverDist, myVehicle.getLane()->getRightSideOnEdge(), false,
-                                          mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers);
+                                          mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers, keepRight);
     if (laneOffset != 0) {
         blockedFully |= checkBlockingVehicles(&myVehicle, neighLeaders, laneOffset, maneuverDist, neighRight, true,
-                                              mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers);
+                                              mySafeLatDistRight, mySafeLatDistLeft, collectLeadBlockers, keepRight);
         blockedFully |= checkBlockingVehicles(&myVehicle, neighFollowers, laneOffset, maneuverDist, neighRight, false,
-                                              mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers);
+                                              mySafeLatDistRight, mySafeLatDistLeft, collectFollowBlockers, keepRight);
     }
     if (retBlockedFully != nullptr) {
         *retBlockedFully = blockedFully;
@@ -2526,7 +2529,8 @@ MSLCM_SL2015::checkBlockingVehicles(
     const MSVehicle* ego, const MSLeaderDistanceInfo& vehicles,
     int laneOffset, double latDist, double foeOffset, bool leaders,
     double& safeLatGapRight, double& safeLatGapLeft,
-    std::vector<CLeaderDist>* collectBlockers) const {
+    std::vector<CLeaderDist>* collectBlockers,
+    const bool keepRight) const {
     // determine borders where safety/no-overlap conditions must hold
     const LaneChangeAction blockType = (laneOffset == 0
                                         ? (leaders ? LCA_BLOCKED_BY_LEADER : LCA_BLOCKED_BY_FOLLOWER)
@@ -2644,7 +2648,7 @@ MSLCM_SL2015::checkBlockingVehicles(
 #endif
 
                     // @note for euler-update, a different value for secureGap2 may be obtained when applying safetyFactor to followerDecel rather than secureGap
-                    const double secureGap2 = expectedSecureGap * getSafetyFactor();
+                    const double secureGap2 = expectedSecureGap * getSafetyFactor(keepRight);
                     if (expectedGap < secureGap2) {
                         // Foe is a blocker. Update lateral safe gaps accordingly.
                         if (foeRight > leftVehSide) {
@@ -2656,7 +2660,7 @@ MSLCM_SL2015::checkBlockingVehicles(
 #ifdef DEBUG_BLOCKING
                         if (gDebugFlag2) {
                             std::cout << "    blocked by " << vehDist.first->getID() << " gap=" << vehDist.second << " expectedGap=" << expectedGap
-                                      << " expectedSecureGap=" << expectedSecureGap << " secGap2=" << secureGap2 << " safetyFactor=" << getSafetyFactor()
+                                      << " expectedSecureGap=" << expectedSecureGap << " secGap2=" << secureGap2 << " safetyFactor=" << getSafetyFactor(keepRight)
                                       << " safeLatGapLeft=" << safeLatGapLeft << " safeLatGapRight=" << safeLatGapRight
                                       << "\n";
                         }
@@ -2668,7 +2672,7 @@ MSLCM_SL2015::checkBlockingVehicles(
 #ifdef DEBUG_BLOCKING
                     } else if (gDebugFlag2 && expectedGap < expectedSecureGap) {
                         std::cout << "    ignore blocker " << vehDist.first->getID() << " gap=" << vehDist.second << " expectedGap=" << expectedGap
-                                  << " expectedSecureGap=" << expectedSecureGap << " secGap2=" << secureGap2 << " safetyFactor=" << getSafetyFactor() << "\n";
+                                  << " expectedSecureGap=" << expectedSecureGap << " secGap2=" << secureGap2 << " safetyFactor=" << getSafetyFactor(keepRight) << "\n";
 #endif
                     }
                     if (collectBlockers != nullptr) {
@@ -3468,7 +3472,8 @@ MSLCM_SL2015::keepLatGap(int state,
             std::cout << "     latDistUpdated=" << latDist << " oldLatDist=" << oldLatDist << "\n";
         }
 #endif
-        blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset, leaders, followers, blockers, neighLeaders, neighFollowers, neighBlockers, nullptr, nullptr, nonSublaneChange);
+        blocked = checkBlocking(neighLane, latDist, maneuverDist, laneOffset, leaders, followers, blockers, neighLeaders, neighFollowers, neighBlockers, nullptr, nullptr, nonSublaneChange,
+                                0, nullptr, (state & LCA_KEEPRIGHT) != 0);
     }
     if (fabs(latDist) > NUMERICAL_EPS * myVehicle.getActionStepLengthSecs()) {
         state = (state & ~LCA_STAY);
@@ -3945,8 +3950,9 @@ MSLCM_SL2015::commitFollowSpeed(double speed, double latDist, double secondsToLe
 }
 
 double
-MSLCM_SL2015::getSafetyFactor() const {
-    return 1 / ((1 + 0.5 * myImpatience) * myAssertive);
+MSLCM_SL2015::getSafetyFactor(const bool keepRight) const {
+    // lcAssertive > 1 does not apply to keep-right changes because they are never urgent
+    return 1 / ((1 + 0.5 * myImpatience) * (keepRight ? MIN2(1.0, myAssertive) : myAssertive));
 }
 
 double

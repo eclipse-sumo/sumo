@@ -1,0 +1,4 @@
+--no-step-log --no-duration-log --net-file=net.net.xml -r=input_routes.rou.xml
+-e 10
+--lateral-resolution 0.64
+ --fcd-output fcd.xml --fcd-output.attributes pos,lane,posLat

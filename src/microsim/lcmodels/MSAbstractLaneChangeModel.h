@@ -363,8 +363,11 @@ public:
      * resets custom variables of each child implementation */
     virtual void resetState() {};
 
-    /// @brief return factor for modifying the safety constraints of the car-following model
-    virtual double getSafetyFactor() const {
+    /** @brief return factor for modifying the safety constraints of the car-following model
+     * @param[in] keepRight Whether the constraints of a keep-right change are checked
+     */
+    virtual double getSafetyFactor(const bool keepRight = false) const {
+        UNUSED_PARAMETER(keepRight);
         return 1.0;
     }
 

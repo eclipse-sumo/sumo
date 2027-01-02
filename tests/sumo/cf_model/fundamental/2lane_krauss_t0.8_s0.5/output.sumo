@@ -6,17 +6,17 @@ Simulation version v1_27_1+0583-505f6c31ec2 started with time: 0.00.
 Simulation ended at time: 1800.00.
 Reason: The final simulation step has been reached.
 Performance:
- Duration: 8.35s
- Real time factor: 215.466
- UPS: 144891.548959
+ Duration: 20.38s
+ Real time factor: 88.3219
+ UPS: 59140.088322
 Vehicles:
- Inserted: 2047 (Loaded: 3328)
- Running: 906
- Waiting: 173
-Statistics (avg of 1141):
- RouteLength: 19993.99
- Speed: 27.31
- Duration: 743.86
- WaitingTime: 1.37
- TimeLoss: 180.92
- DepartDelay: 155.64
+ Inserted: 2050 (Loaded: 3328)
+ Running: 876
+ Waiting: 163
+Statistics (avg of 1174):
+ RouteLength: 19994.01
+ Speed: 27.51
+ Duration: 739.43
+ WaitingTime: 1.43
+ TimeLoss: 180.22
+ DepartDelay: 162.72
