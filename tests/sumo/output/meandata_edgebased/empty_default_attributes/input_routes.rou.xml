@@ -1,0 +1,5 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="car" depart="0" departSpeed="max" arrivalPos="60">
+        <route edges="beg"/>
+    </vehicle>
+</routes>
