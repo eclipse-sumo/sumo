@@ -113,10 +113,29 @@ def init(port=8813, numRetries=tc.DEFAULT_NUM_RETRIES, host="localhost", label="
     label. This method is not thread-safe. It accesses the connection
     pool concurrently.
     """
+    return _init(port, numRetries, host, label, proc, doSwitch, traceFile, traceGetters)
+
+
+def _init(port, numRetries, host, label, proc, doSwitch, traceFile, traceGetters):
     con = connect(port, numRetries, host, proc, 1, traceFile, traceGetters, label)
+    version = con.getVersion()
+    clientVersion = getClientVersion()
+    if clientVersion != version[0]:
+        try:
+            warnings.warn("TraCI client protocol version %s differs from protocol version %s reported by %s."
+                          % (clientVersion, version[0], version[1]), stacklevel=3)
+        except UserWarning:
+            try:
+                con.close(wait=False)
+            except (socket.error, FatalTraCIError, TraCIException):
+                # An incompatible server may reject the close command.
+                pass
+            if proc is not None:
+                proc.wait()
+            raise
     if doSwitch:
         switch(label)
-    return con.getVersion()
+    return version
 
 
 def start(cmd, port=None, numRetries=tc.DEFAULT_NUM_RETRIES, label="default", verbose=False,
@@ -144,7 +163,7 @@ def start(cmd, port=None, numRetries=tc.DEFAULT_NUM_RETRIES, label="default", ve
             print("Calling " + ' '.join(cmd2))
         sumoProcess = subprocess.Popen(cmd2, stdout=stdout)
         try:
-            result = init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters)
+            result = _init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters)
             if traceFile is not None:
                 connection.get(label)._traceFile.write("import traci\n")
                 connection.get(label)._traceFile.write("traci.start(%s, port=%s, label=%s)\n" % (
@@ -235,6 +254,14 @@ def removeStepListener(listenerID):
     Returns True if the listener was removed successfully, False if it wasn't registered.
     """
     return connection.check().removeStepListener(listenerID)
+
+
+def getClientVersion():
+    """getClientVersion() -> int
+
+    Returns the TraCI protocol version implemented by the Python client.
+    """
+    return tc.TRACI_VERSION
 
 
 def getVersion():

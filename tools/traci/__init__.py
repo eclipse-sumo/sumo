@@ -60,3 +60,6 @@ else:
         else:
             warnings.warn("Could not import libtraci, falling back to pure python traci (%s)." % e)
         from .main import *  # noqa
+
+if 'getClientVersion' in globals():
+    __all__.append('getClientVersion')

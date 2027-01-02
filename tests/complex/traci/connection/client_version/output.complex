@@ -1,0 +1,3 @@
+Matching protocol versions have no warning
+Differing protocol versions produce a warning at startup
+A raised startup warning cleans up the new connection and process
