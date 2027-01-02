@@ -1,0 +1,5 @@
+[collate_file]
+districts:districts.xml.gz
+
+[collate_script]
+districts:$SUMO_HOME/tests/unzip.py
