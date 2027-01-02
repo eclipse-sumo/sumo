@@ -1161,7 +1161,9 @@ NBEdgeCont::hasPostProcessConnection(const std::string& from, const std::string&
 
 void
 NBEdgeCont::recheckPostProcessConnections() {
-    const bool warnOnly = OptionsCont::getOptions().exists("ignore-errors.connections") && OptionsCont::getOptions().getBool("ignore-errors.connections");
+    const OptionsCont& oc = OptionsCont::getOptions();
+    const bool warnOnly = (oc.exists("ignore-errors.connections") && oc.getBool("ignore-errors.connections"))
+                          || (oc.exists("ignore-errors") && oc.getBool("ignore-errors"));
     for (const auto& item : myConnections) {
         for (std::vector<PostProcessConnection>::const_iterator i = item.second.begin(); i != item.second.end(); ++i) {
             NBEdge* from = retrievePossiblySplit((*i).from, true);
