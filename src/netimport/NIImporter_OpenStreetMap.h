@@ -99,6 +99,7 @@ protected:
             :
             id(_id), lon(_lon), lat(_lat), ele(0.),
             tlsControlled(false),
+            crossingAbsent(false),
             pedestrianCrossing(false),
             railwayCrossing(false),
             railwaySignal(SIGNAL_NONE),
@@ -119,6 +120,8 @@ protected:
         double ele;
         /// @brief Whether this is a tls controlled junction
         bool tlsControlled;
+        /// @brief Whether crossing=no overrides pedestrian crossing tags
+        bool crossingAbsent;
         /// @brief Whether this is a pedestrian crossing
         bool pedestrianCrossing;
         /// @brief Whether this is a railway crossing
