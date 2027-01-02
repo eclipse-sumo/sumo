@@ -1,3 +1,6 @@
+# Detector positions from VISSIM link geometry
+vissim_detector_geometry
+
 visum
 
 # vissim_parseRoutes.py

@@ -1,0 +1,16 @@
+<network version="6">
+    <links>
+        <link no="1">
+            <geometry>
+                <points3D>
+                    <point3D x="975.728543" y="-32.879254" z="0" />
+                    <point3D x="1023.709374" y="-32.778454" z="0" />
+                </points3D>
+            </geometry>
+            <lanes>
+                <lane width="3.50" />
+            </lanes>
+        </link>
+    </links>
+    <dataCollectionPoint no="1" name="loop" lane="1 1" pos="2" />
+</network>
