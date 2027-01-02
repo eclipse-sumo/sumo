@@ -242,6 +242,7 @@ MSNet::MSNet(MSVehicleControl* vc, MSEventControl* beginOfTimestepEvents,
     myStateLoaderTime = myStep - 1,
     myMaxTeleports = oc.getInt("max-num-teleports");
     myLogExecutionTime = !oc.getBool("no-duration-log");
+    myLogEventHandling = oc.isSet("statistic-output");
     myLogStepNumber = !oc.getBool("no-step-log");
     myLogStepPeriod = oc.getInt("step-log.period");
     myInserter = new MSInsertionControl(*vc, string2time(oc.getString("max-depart-delay")), oc.getBool("eager-insert"), oc.getInt("max-num-vehicles"),
@@ -653,6 +654,7 @@ MSNet::writeStatistics(const SUMOTime start, const long now) const {
     od.writeAttr("clockEnd", time2string(now));
     od.writeAttr("clockDuration", time2string(duration));
     od.writeAttr("traciDuration", time2string(myTraCIMillis));
+    od.writeAttr("eventHandlingDuration", std::chrono::duration<double>(myEventHandlingDuration).count());
     od.writeAttr("realTimeFactor", duration != 0 ? (double)(myStep - start) / (double)duration : -1);
     od.writeAttr("vehicleUpdatesPerSecond", duration != 0 ? (double)myVehiclesMoved / ((double)duration / 1000) : -1);
     od.writeAttr("personUpdatesPerSecond", duration != 0 ? (double)myPersonsMoved / ((double)duration / 1000) : -1);
@@ -860,10 +862,21 @@ MSNet::simulationStep(const bool onlyMove) {
             myPeriodicStateFiles.erase(myPeriodicStateFiles.begin());
         }
     }
-    myBeginOfTimestepEvents->execute(myStep);
-    if (MSRailSignalControl::hasInstance()) {
-        MSRailSignalControl::getInstance().updateSignals(myStep);
-    }
+    const auto timeEventHandling = [this](const auto& handle) {
+        if (!myLogEventHandling) {
+            handle();
+            return;
+        }
+        const auto start = std::chrono::steady_clock::now();
+        handle();
+        myEventHandlingDuration += std::chrono::steady_clock::now() - start;
+    };
+    timeEventHandling([this]() {
+        myBeginOfTimestepEvents->execute(myStep);
+        if (MSRailSignalControl::hasInstance()) {
+            MSRailSignalControl::getInstance().updateSignals(myStep);
+        }
+    });
 #ifdef HAVE_FOX
     MSRoutingEngine::waitForAll();
 #endif
@@ -871,7 +884,9 @@ MSNet::simulationStep(const bool onlyMove) {
         myEdges->detectCollisions(myStep, STAGE_EVENTS);
     }
     // check whether the tls programs need to be switched
-    myLogics->check2Switch(myStep);
+    timeEventHandling([this]() {
+        myLogics->check2Switch(myStep);
+    });
 
     if (MSGlobals::gUseMesoSim) {
         MSGlobals::gMesoNet->simulate(myStep);
@@ -926,7 +941,9 @@ MSNet::simulationStep(const bool onlyMove) {
     }
     // insert vehicles
     myInserter->determineCandidates(myStep);
-    myInsertionEvents->execute(myStep);
+    timeEventHandling([this]() {
+        myInsertionEvents->execute(myStep);
+    });
 #ifdef HAVE_FOX
     MSRoutingEngine::waitForAll();
 #endif
@@ -938,7 +955,9 @@ MSNet::simulationStep(const bool onlyMove) {
     MSVehicleTransfer::getInstance()->checkInsertions(myStep);
 
     // execute endOfTimestepEvents
-    myEndOfTimestepEvents->execute(myStep);
+    timeEventHandling([this]() {
+        myEndOfTimestepEvents->execute(myStep);
+    });
 
     if (myLogExecutionTime) {
         myTraCIStepDuration -= SysUtils::getCurrentMillis();
