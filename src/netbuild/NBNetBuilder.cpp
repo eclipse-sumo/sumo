@@ -665,6 +665,9 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
 
     // remove guessed traffic lights at junctions without conflicts (requires computeLogics2)
     myNodeCont.recheckGuessedTLS(myTLLCont);
+    if (oc.getFloat("tls.warn-speed") >= 0) {
+        myEdgeCont.checkSignalApproachSpeeds(oc.getFloat("tls.warn-speed"));
+    }
 
     // compute keepClear status (requires computeLogics2)
     myNodeCont.computeKeepClear();

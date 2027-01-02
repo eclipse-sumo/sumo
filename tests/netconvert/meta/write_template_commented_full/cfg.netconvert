@@ -495,6 +495,9 @@
         <!-- Turns on TLS guessing -->
         <tls.guess value="false" synonymes="guess-tls" deprecated="guess-tls" type="BOOL"/>
 
+        <!-- Warn about signalized approaches with a lane speed limit above FLOAT m/s (negative disables the warning) -->
+        <tls.warn-speed value="-1" type="FLOAT"/>
+
         <!-- Sets minimum value for the sum of all incoming lane speeds when guessing TLS -->
         <tls.guess.threshold value="69.4444" type="FLOAT"/>
 
