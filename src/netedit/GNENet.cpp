@@ -3036,8 +3036,8 @@ GNENet::computeAndUpdate(OptionsCont& neteditOptions, bool volatileOptions) {
     // update rtree if necessary
     if (!neteditOptions.getBool("offset.disable-normalization")) {
         for (const auto& edge : myAttributeCarriers->getEdges()) {
-            // refresh edge geometry
-            edge.second->updateGeometry();
+            // refresh edge geometry (demand elements are either updated below or removed)
+            edge.second->updateNetworkGeometry();
         }
     }
     // Clear current inspected ACs in inspectorFrame if a previous net was loaded
@@ -3106,11 +3106,12 @@ GNENet::computeAndUpdate(OptionsCont& neteditOptions, bool volatileOptions) {
             // rebuild walking areas
             junction.second->rebuildGNEWalkingAreas();
         }
-        // iterate over all edges of net
+        // update geometry of all edges. Demand elements and generic datas over several edges are updated only once
+        std::vector<GNEEdge*> edges;
         for (const auto& edge : myAttributeCarriers->getEdges()) {
-            // update geometry
-            edge.second->updateGeometry();
+            edges.push_back(edge.second);
         }
+        GNEEdge::updateGeometries(edges);
     }
     // net recomputed, then return false;
     myNeedRecompute = false;

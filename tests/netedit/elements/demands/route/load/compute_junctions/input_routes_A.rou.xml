@@ -1,0 +1,17 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="route_0" edges="Edge0 Edge1 Edge2" color="blue"/>
+    <route id="route_1" edges="Edge3 Edge4 Edge5"/>
+    <vehicle id="vehicle_route" depart="0.00" route="route_0"/>
+    <vehicle id="vehicle_embedded" depart="1.00">
+        <route edges="Edge0 Edge1 Edge2"/>
+        <stop busStop="busStopA" duration="20.00"/>
+    </vehicle>
+    <trip id="trip" depart="2.00" from="Edge0" to="Edge2"/>
+    <flow id="flow" begin="3.00" from="Edge3" to="Edge5" end="3600.00" vehsPerHour="100.00"/>
+    <person id="person" depart="4.00">
+        <walk edges="Edge0 Edge1 Edge2"/>
+    </person>
+    <person id="person_ride" depart="5.00">
+        <ride from="Edge3" to="Edge5" lines="ANY"/>
+    </person>
+</routes>

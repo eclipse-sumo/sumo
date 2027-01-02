@@ -105,6 +105,12 @@ public:
     /// @brief update pre-computed geometry information
     void updateGeometry() override;
 
+    /// @brief update geometry of lanes, connections and additionals (but not of demand elements and generic datas)
+    void updateNetworkGeometry();
+
+    /// @brief update geometry of the given edges, computing every path only once
+    static void updateGeometries(const std::vector<GNEEdge*>& edges);
+
     /// @brief Returns position of hierarchical element in view
     Position getPositionInView() const;
 
