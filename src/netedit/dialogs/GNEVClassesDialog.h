@@ -134,6 +134,9 @@ protected:
     /// @brief FOX need this
     FOX_CONSTRUCTOR(GNEVClassesDialog)
 
+    /// @brief Whether the dialog edits a lane-change permission list.
+    const bool myLaneChangePermissions = false;
+
     /// @brief original vClasses (used for reset)
     const std::string myOriginalVClasses;
 

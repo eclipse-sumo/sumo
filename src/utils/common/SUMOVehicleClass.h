@@ -322,6 +322,9 @@ private:
  */
 extern const std::string& getVehicleClassNames(SVCPermissions permissions, bool expand = false);
 
+/// @brief Returns the lane-change permission list, including "ignoring" for an empty mask.
+extern const std::string& getLaneChangeClassNames(SVCPermissions permissions);
+
 /// @brief returns the number of (non-grouping) vehicle classes
 extern int getNumVehicleClasses();
 

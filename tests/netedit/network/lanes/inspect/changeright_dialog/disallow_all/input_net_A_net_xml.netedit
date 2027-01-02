@@ -93,7 +93,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-E2_0" index="0" speed="13.89" length="60.00" shape="30.00,-18.40 -30.00,-18.40"/>
     </edge>
     <edge id="E0" from="J0" to="J1" priority="-1">
-        <lane id="E0_0" index="0" disallow="pedestrian" speed="13.89" length="60.00" shape="-30.00,-1.60 30.00,-1.60"/>
+        <lane id="E0_0" index="0" disallow="pedestrian" speed="13.89" length="60.00" shape="-30.00,-1.60 30.00,-1.60" changeRight="ignoring"/>
     </edge>
     <edge id="E1" from="J2" to="J3" priority="-1">
         <lane id="E1_0" index="0" speed="13.89" length="60.00" shape="-30.00,18.40 30.00,18.40"/>
