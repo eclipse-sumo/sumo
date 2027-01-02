@@ -1,0 +1,32 @@
+<routes>
+    <route id="shared" edges="start main end">
+        <stop busStop="outside" until="100"/>
+        <stop edge="end" endPos="60" until="250"/>
+    </route>
+    <vehicle id="inline" depart="0">
+        <route edges="start main end"/>
+        <stop lane="start_0" endPos="40" until="100"/>
+    </vehicle>
+    <vehicle id="shared" depart="200" route="shared"/>
+    <vehicle id="child" depart="400">
+        <route edges="start main end">
+            <stop lane="start_0" endPos="40" until="500"/>
+        </route>
+    </vehicle>
+    <vehicle id="shared-next" depart="600" route="shared">
+        <stop edge="main" endPos="-20" until="900"/>
+    </vehicle>
+    <vehicle id="observed" depart="1000">
+        <route edges="start main end" exitTimes="1101 1107 1117"/>
+        <stop lane="start_0" endPos="40" until="1100"/>
+    </vehicle>
+    <vehicle id="missing-exit" depart="1200">
+        <route edges="start main end" exitTimes="1301 -1 1317"/>
+        <stop lane="start_0" endPos="40" until="1300"/>
+    </vehicle>
+    <vehicle id="repeated-edge" depart="1300">
+        <route edges="start main detour main end"/>
+        <stop lane="main_0" endPos="80" until="1400"/>
+        <stop lane="main_0" endPos="20" until="2100"/>
+    </vehicle>
+</routes>
