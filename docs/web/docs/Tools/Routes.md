@@ -447,6 +447,8 @@ edges in a given network (a route)
 python tools/route/tracemapper.py -n <net-file> -t <trace-file> -o <route-output-file>
 ```
 
+Separate multiple trace files with commas in **-t**. With multiple inputs, the tool writes one set of files per trace in the working directory and uses the input name before its first dot as the output prefix. When prefixes match regardless of case, the second and later files receive numeric suffixes. For example, `trace.txt` and `trace.more.txt` produce `trace.tc.xml` and `trace.2.tc.xml`. The same prefix applies to optional POI and polygon outputs.
+
 The input contains the coordinates for every vehicle in a single line.
 Example:
 
