@@ -2527,6 +2527,7 @@ GNENet::writeAdditionalFileElements(OutputDevice& device, const FileBucket* file
     // rerouters
     writeRerouterComment(device, fileBucket);
     writeAdditionalByType(device, fileBucket, {SUMO_TAG_REROUTER});
+    writeAdditionalByType(device, fileBucket, {SUMO_TAG_RESTRICTION});
     // MeanDataEdges
     writeMeanDataEdgeComment(device, fileBucket);
     writeMeanDatas(device, fileBucket, SUMO_TAG_MEANDATA_EDGE);

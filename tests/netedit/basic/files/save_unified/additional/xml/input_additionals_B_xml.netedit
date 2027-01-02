@@ -20,4 +20,41 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <containerStop id="ct_1" lane="Edge1_0" startPos="10.00" endPos="20.00"/>
     <chargingStation id="cs_0" lane="Edge0_1" startPos="28.51" endPos="38.51"/>
     <chargingStation id="cs_1" lane="Edge2_1" startPos="22.85" endPos="32.85"/>
+    <type id="c">
+        <restriction vClass="truck" speed="10.00"/>
+        <restriction vClass="bus" speed="8.25"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="11.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="12.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="13.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="14.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="15.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="16.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="17.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="18.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="19.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="20.00"/>
+    </type>
+    <type id="c">
+        <restriction vClass="truck" speed="21.00"/>
+    </type>
 </additional>

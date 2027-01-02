@@ -101,6 +101,7 @@ StringBijection<GUIGlObjectType>::Entry GUIGlObject::GUIGlObjectTypeNamesInitial
     {"wire",                    GLO_WIRE},
     {"overheadWireSegment",     GLO_OVERHEAD_WIRE_SEGMENT},
     {"tractionsubstation",      GLO_TRACTIONSUBSTATION},
+    {"speedRestriction",        GLO_SPEED_RESTRICTION},
     {"additionalLast",          GLO_ADDITIONALELEMENT_LAST},
     //
     {"laneArrows",              GLO_LANEARROWS},
