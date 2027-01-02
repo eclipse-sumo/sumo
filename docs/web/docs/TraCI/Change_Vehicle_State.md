@@ -661,11 +661,18 @@ step.
 
 ## Vehicle insertion
 
-When a vehicle is added using method *add* it is not
-immediately inserted into the network. Only after the next call to
-*simulationStep* does the simulation try to insert it (and this may fail
-when in conflict with other traffic). The result of *getIDList* only
-contains vehicles that have been inserted into the network which means
-the vehicle will not be listed immediately. You can force a vehicle to
-be inserted instantly by calling the function *vehicle.moveTo* or
-*vehicle.moveToXY* after adding it to the simulation.
+With the default departure value `now`, *add* schedules a vehicle for insertion
+during the next *simulationStep*. If traffic blocks the departure, SUMO
+can retry the insertion on a later step. *getIDList* lists the vehicle once
+SUMO inserts it.
+
+Set `depart="immediate"` to attempt insertion once at the current simulation
+time. SUMO uses the normal insertion checks and reports a command error if
+it cannot insert the vehicle. In that case the vehicle ID is available for
+another call and no departure is pending. A successful insertion appears
+in *getIDList* and in *simulation.getDepartedIDList* before the next step.
+This departure value requires a resolved route. Use a scheduled departure
+for a trip or TAZ route that SUMO needs to resolve before insertion.
+
+The *vehicle.moveTo* and *vehicle.moveToXY* commands also support forced
+placement after *add*.

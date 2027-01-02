@@ -24,3 +24,6 @@ attributes
 
 # check optional arguments of vehicle.add
 optionalArgs
+
+# check synchronous insertion and rejection without pending departures
+immediate
