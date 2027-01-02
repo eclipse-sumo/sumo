@@ -551,7 +551,9 @@ RORouteHandler::openRouteDistribution(const SUMOSAXAttributes& attrs) {
         return;
     }
     // build the alternative cont
-    myCurrentAlternatives = new RORouteDef(id, index, myTryRepair, false);
+    // Legacy assignment output uses a named distribution with a last-used index.
+    const bool sampleDistribution = myVehicleParameter == nullptr && !attrs.hasAttribute(SUMO_ATTR_LAST);
+    myCurrentAlternatives = new RORouteDef(id, index, myTryRepair, false, sampleDistribution);
     if (attrs.hasAttribute(SUMO_ATTR_ROUTES)) {
         ok = true;
         StringTokenizer st(attrs.get<std::string>(SUMO_ATTR_ROUTES, id.c_str(), ok));
