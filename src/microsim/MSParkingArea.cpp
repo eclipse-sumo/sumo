@@ -29,9 +29,11 @@
 #include <microsim/MSEventControl.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSEdge.h>
+#include <microsim/MSStop.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/MSVehicleType.h>
 #include "MSLane.h"
+#include <microsim/lcmodels/MSAbstractLaneChangeModel.h>
 #include <microsim/transportables/MSTransportable.h>
 #include "MSParkingArea.h"
 #include "MSGlobals.h"
@@ -582,6 +584,54 @@ MSParkingArea::getLastFreePosWithReservation(SUMOTime t, const SUMOVehicle& forV
 
 
 double
+MSParkingArea::getLastFreePosOpposite(const MSVehicle& forVehicle, double brakePos) const {
+    int required = getOccupancyIncludingBlocked();
+    double maxLength = myMaxVehLength;
+    const MSEdge* const stopLaneEdge = &myLane.getEdge();
+    const MSEdge* const vehEdge = forVehicle.getEdge();
+    const bool onStopEdge = vehEdge == stopLaneEdge->getOppositeEdge();
+    const double pos = forVehicle.getLaneChangeModel().getForwardPos();
+    ConstMSEdgeVector edges({stopLaneEdge, stopLaneEdge->getOppositeEdge()});
+    if (!onStopEdge) {
+        edges.push_back(vehEdge);
+        if (vehEdge->getOppositeEdge() != nullptr) {
+            edges.push_back(vehEdge->getOppositeEdge());
+        }
+    }
+    for (int i = 0; i < (int)edges.size(); i++) {
+        // vehicles on the edge of the parkingArea are always ahead of a vehicle on another edge
+        const bool comparePos = onStopEdge || i > 1;
+        for (const MSLane* const lane : edges[i]->getLanes()) {
+            const MSLane::AnyVehicleIterator end = lane->anyVehiclesEnd();
+            for (MSLane::AnyVehicleIterator it = lane->anyVehiclesBegin(); it != end; ++it) {
+                const MSVehicle* const veh = *it;
+                // ignore partial occupators which are found on their own lane
+                if (veh != &forVehicle && veh->getLane() == lane && veh->hasStops() && veh->getNextStop().isOpposite
+                        && veh->getNextStop().parkingarea == this && !veh->getNextStop().reached) {
+                    const double vehPos = veh->getLaneChangeModel().getForwardPos();
+                    if (!comparePos || vehPos > pos || (vehPos == pos && veh->getNumericalID() < forVehicle.getNumericalID())) {
+                        required++;
+                        maxLength = MAX2(maxLength, veh->getVehicleType().getLength());
+                    }
+                }
+            }
+        }
+    }
+    if (required >= getCapacity()) {
+        double waitPos = myLane.getOppositePos(myEndPos) - maxLength - forVehicle.getVehicleType().getMinGap() - POSITION_EPS;
+        if (myNumAlternatives > 0) {
+            // ensure that the vehicle reaches the rerouter lane
+            waitPos = MAX2(waitPos, POSITION_EPS);
+        }
+        if (brakePos <= waitPos + POSITION_EPS) {
+            return waitPos;
+        }
+    }
+    return myLane.getOppositePos(myBegPos);
+}
+
+
+double
 MSParkingArea::getWidth() const {
     return myWidth;
 }
@@ -623,8 +673,8 @@ MSParkingArea::getOccupancyIncludingBlocked() const {
 }
 
 int
-MSParkingArea::getOccupancyIncludingReservations(const SUMOVehicle* forVehicle) const {
-    const bool reservedLocal = myReservedVehicles.count(forVehicle) != 0;
+MSParkingArea::getOccupancyIncludingReservations(const SUMOVehicle* forVehicle, bool includeLocal) const {
+    const bool reservedLocal = !includeLocal || myReservedVehicles.count(forVehicle) != 0;
     const bool reservedRemote = myRemoteReservedVehicles.count(forVehicle) != 0;
     return ((int)myEndPositions.size()
         + (reservedLocal ? 0 : myReservations)

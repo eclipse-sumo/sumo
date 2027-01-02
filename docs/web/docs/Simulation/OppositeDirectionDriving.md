@@ -51,6 +51,8 @@ to additional checks in regard to
 
 Vehicles may also stop on the opposite side by defining a `<stop>` with a lane index that lies to the left of the leftmost forward direction lane (i.e. index 3  if the forward edge has lane indices 0,1,2).
 
+A `<stop>` may also reference a `parkingArea` on the opposite side of a route edge. The vehicle halts beside the parkingArea, parks and returns to the forward direction. If the lane of the parkingArea belongs to an edge of the remaining route, the vehicle drives there instead. A `<trip>` is always routed to the edge of the parkingArea. If the parkingArea is full when the vehicle arrives, the vehicle waits on its own side of the road upstream of the parkingArea. A [rerouter](Rerouter.md) can assign an alternative to a waiting vehicle if it includes the route edge. ParkingAreas with `onRoad="true"` and the [mesoscopic simulation](Meso.md) do not support this.
+
 # Limitations
 
 - Visibility of oncoming traffic and the preceding vehicles due to

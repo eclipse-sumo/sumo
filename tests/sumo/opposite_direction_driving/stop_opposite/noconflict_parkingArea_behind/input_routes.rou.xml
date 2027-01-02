@@ -1,0 +1,8 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <route id="r0" edges="a"/>
+    <vehicle id="ego" route="r0" depart="0">
+        <stop parkingArea="pa_1" duration="10"/>
+        <stop parkingArea="pa_0" duration="10"/>
+    </vehicle>
+</routes>

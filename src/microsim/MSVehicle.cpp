@@ -1844,7 +1844,8 @@ MSVehicle::processNextStop(double currentVelocity) {
         // is the next stop on the current lane?
         if (stop.edge == myCurrEdge) {
             // get the stopping position
-            bool useStoppingPlace = stop.busstop != nullptr || stop.containerstop != nullptr || stop.parkingarea != nullptr;
+            // like at opposite lane stops, an opposite-direction vehicle may halt anywhere beside the parkingArea
+            bool useStoppingPlace = stop.busstop != nullptr || stop.containerstop != nullptr || (stop.parkingarea != nullptr && !stop.isOpposite);
             bool fitsOnStoppingPlace = true;
             if (!stop.skipOnDemand) {  // no need to check available space if we skip it anyway
                 if (stop.busstop != nullptr) {
@@ -1855,7 +1856,10 @@ MSVehicle::processNextStop(double currentVelocity) {
                 }
                 // if the stop is a parking area we check if there is a free position on the area
                 if (stop.parkingarea != nullptr) {
-                    fitsOnStoppingPlace &= myState.myPos > stop.parkingarea->getBeginLanePosition();
+                    // the position of an opposite-direction vehicle counts from the start of the parkingArea lane
+                    fitsOnStoppingPlace &= stop.isOpposite
+                                           ? myState.myPos < stop.parkingarea->getEndLanePosition()
+                                           : myState.myPos > stop.parkingarea->getBeginLanePosition();
                     if (stop.parkingarea->getOccupancy() >= stop.parkingarea->getCapacity()) {
                         fitsOnStoppingPlace = false;
                         // trigger potential parkingZoneReroute
@@ -1869,7 +1873,7 @@ MSVehicle::processNextStop(double currentVelocity) {
                             // rerouted, keep driving
                             return currentVelocity;
                         }
-                    } else if (stop.parkingarea->getOccupancyIncludingReservations(this) >= stop.parkingarea->getCapacity()) {
+                    } else if (stop.parkingarea->getOccupancyIncludingReservations(this, !stop.isOpposite) >= stop.parkingarea->getCapacity()) {
                         fitsOnStoppingPlace = false;
                     } else if (stop.parkingarea->parkOnRoad() && stop.parkingarea->getLotIndex(this) < 0) {
                         fitsOnStoppingPlace = false;
@@ -2600,10 +2604,15 @@ MSVehicle::planMoveInternal(const SUMOTime t, MSLeaderInfo ahead, DriveItemVecto
                 // we are approaching a stop on the edge; must not drive further
                 bool isWaypoint = stop.getSpeed() > 0;
                 double endPos = stop.getEndPos(*this) + NUMERICAL_EPS;
-                if (stop.parkingarea != nullptr) {
+                if (stop.parkingarea != nullptr && !(stop.isOpposite && isWaypoint)) {
                     // leave enough space so parking vehicles can exit
                     const double brakePos = getBrakeGap() + lane->getLength() - seen;
-                    endPos = stop.parkingarea->getLastFreePosWithReservation(t, *this, brakePos);
+                    if (stop.isOpposite) {
+                        endPos = stop.parkingarea->getLastFreePosOpposite(*this, brakePos) + NUMERICAL_EPS;
+                        const_cast<MSStop&>(stop).waitForSpace = endPos < stop.pars.endPos;
+                    } else {
+                        endPos = stop.parkingarea->getLastFreePosWithReservation(t, *this, brakePos);
+                    }
                 } else if (isWaypoint && !stop.reached) {
                     endPos = stop.pars.startPos;
                 }

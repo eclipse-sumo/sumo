@@ -1,0 +1,31 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+
+    <!-- uses the parkingArea in its own direction and leaves before the other vehicle arrives -->
+    <vehicle id="own" depart="0">
+        <route edges="-a"/>
+        <stop parkingArea="pa_0" duration="10"/>
+    </vehicle>
+
+    <person id="second" depart="0">
+        <stop parkingArea="pa_0" duration="1"/>
+        <ride to="a" lines="ego"/>
+    </person>
+
+    <!-- "first" leaves this vehicle at the parkingArea and "second" enters it there -->
+    <vehicle id="ego" depart="50">
+        <route edges="a"/>
+        <stop parkingArea="pa_0" triggered="person"/>
+    </vehicle>
+
+    <person id="first" depart="triggered">
+        <ride from="a" parkingArea="pa_0" lines="ego"/>
+        <walk edges="-a" arrivalPos="100"/>
+    </person>
+
+    <!-- also leaves there, the destination is on the other side of the road -->
+    <person id="third" depart="triggered">
+        <ride from="a" busStop="bs" lines="ego"/>
+    </person>
+
+</routes>

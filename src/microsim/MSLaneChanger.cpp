@@ -1168,7 +1168,8 @@ MSLaneChanger::hasOppositeStop(MSVehicle* vehicle) {
     if (vehicle->hasStops()) {
         const MSStop& stop = vehicle->getNextStop();
         if (stop.isOpposite && vehicle->nextStopDist() < OPPOSITE_OVERTAKING_MAX_LOOKAHEAD) {
-            return true;
+            // stay on the forward side while waiting for a free space in the parkingArea
+            return !stop.waitForSpace;
         }
     }
     return false;
