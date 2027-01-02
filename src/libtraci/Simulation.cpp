@@ -131,8 +131,7 @@ Simulation::step(const double time) {
 
 void
 Simulation::executeMove() {
-    std::unique_lock<std::mutex> lock{ libtraci::Connection::getActive().getMutex() };
-    Connection::getActive().doCommand(libsumo::CMD_EXECUTEMOVE);
+    Connection::getActive().executeMove();
 }
 
 

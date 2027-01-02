@@ -30,6 +30,7 @@
 #include <iomanip>
 #include <thread>
 #include <mutex>
+#include <optional>
 #include <foreign/tcpip/socket.h>
 #include <libsumo/Subscription.h>
 
@@ -95,6 +96,9 @@ public:
      */
     void simulationStep(double time);
 
+    /// @brief Executes movement and refreshes subscription results when supported.
+    void executeMove();
+
 
     /** @brief Sends a SetOrder command
      */
@@ -133,6 +137,9 @@ public:
     void readVariables(tcpip::Storage& inMsg, const std::string& objectID, int variableCount, libsumo::SubscriptionResults& into);
 
 private:
+    /// @brief Replace cached results with the received ordinary and context subscriptions.
+    void readSubscriptions(tcpip::Storage& inMsg);
+
     /** @brief Validates the result state of a command
      * @param[in] inMsg The buffer to read the message from
      * @param[in] command The original command id
@@ -187,6 +194,7 @@ private:
 
     std::map<int, libsumo::SubscriptionResults> mySubscriptionResults;
     std::map<int, libsumo::ContextSubscriptionResults> myContextSubscriptionResults;
+    std::optional<bool> mySupportsSubscriptionSnapshot;
 
     static Connection* myActive;
     static std::map<const std::string, Connection*> myConnections;
