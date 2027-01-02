@@ -1,0 +1,39 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="train" length="50.00" vClass="rail"/>
+    <vType id="v10" length="50.00" vClass="rail" maxSpeed="10.00" decel="10.00"/>
+    <vType id="v5" length="50.00" vClass="rail" maxSpeed="5.00" decel="10.00"/>
+
+    <!-- Wave 1: arrivalTime (both can brake, t0 arrives earlier) -->
+    <trip id="t0" type="train" depart="0.00" departPos="200.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t1" type="train" depart="2.00" departPos="200.05" departSpeed="max" from="d" to="c"/>
+
+    <!-- Wave 2: arrivalSpeedBraking (t2 cannot brake in time, t3 can) -->
+    <trip id="t2" type="train" depart="200.00" departPos="350.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t3" type="train" depart="200.00" departPos="320.05" departSpeed="max" from="d" to="c"/>
+
+    <!-- Wave 3: waitingTime (t4 waits longer behind blocker than t5) -->
+    <trip id="blocker" type="train" depart="400.00" departSpeed="max" from="c" to="c">
+        <stop lane="c_0" duration="40"/>
+    </trip>
+    <trip id="t4" type="train" depart="400.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t5" type="train" depart="415.00" departSpeed="max" from="d" to="c"/>
+
+    <!-- Wave 4: numericalID tie-break (identical approach and waitingTime) -->
+    <trip id="blocker2" type="train" depart="650.00" departSpeed="max" from="c" to="c">
+        <stop lane="c_0" duration="40"/>
+    </trip>
+    <trip id="t6" type="train" depart="650.00" departPos="300.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t7" type="train" depart="650.00" departPos="300.05" departSpeed="max" from="d" to="c"/>
+
+    <!-- Wave 5: predecessor constraint (t8 arrives earlier but yields to t9) -->
+    <trip id="t8" type="train" depart="900.00" departPos="250.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t9" type="train" depart="915.00" departPos="250.05" departSpeed="max" from="d" to="c"/>
+
+    <!-- Wave 6: speed tie-break (same arrivalTime, t10 faster than t11) -->
+    <trip id="t10" type="v10" depart="1100.00" departPos="300.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t11" type="v5" depart="1100.00" departPos="350.05" departSpeed="max" from="d" to="c"/>
+
+    <!-- Wave 7: unresolved conflict at simulation end -->
+    <trip id="t12" type="train" depart="1300.00" departPos="280.00" departSpeed="max" from="a" to="c"/>
+    <trip id="t13" type="train" depart="1300.00" departPos="250.05" departSpeed="max" from="d" to="c"/>
+</routes>

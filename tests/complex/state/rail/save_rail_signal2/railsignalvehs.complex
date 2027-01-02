@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2024-12-01 22:22:38 by Eclipse SUMO sumo Version v1_21_0+1093-f807130dc4a
+<!-- generated on 2026-12-15T01:14:53.136638+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -16,6 +16,8 @@
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
     </processing>
 
@@ -32,6 +34,7 @@
     <railSignal id="A">
         <link linkIndex="0" from="a_0" to=":A_2_0">
             <driveWay id="A.0">
+                <conflict id="train" time="2.00" foe="train2" foeDriveWay="B.0" delay="1.09" reason="arrivalSpeedBraking"/>
                 <entry id="train" time="9.00" reason="junction"/>
                 <exit id="train" time="31.00" reason="arrived"/>
             </driveWay>
@@ -44,6 +47,7 @@
     <railSignal id="B">
         <link linkIndex="0" from="-d2_0" to=":B_0_0">
             <driveWay id="B.0">
+                <conflict id="train2" time="3.00" foe="train" foeDriveWay="A.0" delay="14.11" reason="arrivalTime"/>
                 <entry id="train2" time="26.00" reason="junction"/>
                 <exit id="train2" time="53.00" reason="arrived"/>
             </driveWay>

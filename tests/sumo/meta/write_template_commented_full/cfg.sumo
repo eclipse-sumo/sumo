@@ -297,7 +297,7 @@
         <!-- Save railsignal-blocks into FILE -->
         <railsignal-block-output value="" type="FILE"/>
 
-        <!-- Record entry and exit times of vehicles for railsignal blocks into FILE -->
+        <!-- Record entry, exit, and conflict events of vehicles for railsignal blocks into FILE -->
         <railsignal-vehicle-output value="" type="FILE"/>
 
         <!-- Save bluetooth visibilities into FILE (in conjunction with device.btreceiver and device.btsender) -->

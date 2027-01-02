@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T01:14:34.268168+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <railsignal-block-output value="railsignal_blocks.xml"/>
+        <railsignal-vehicle-output value="railsignal_vehicles.xml"/>
+    </output>
+
+    <time>
+        <end value="1340"/>
+    </time>
+
+    <processing>
+        <time-to-teleport.railsignal-deadlock value="200"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<railsignal-vehicle-output>
+    <railSignal id="A">
+        <link linkIndex="0" from="a_0" to="b_0">
+            <driveWay id="A.0">
+                <conflict id="t0" time="3.00" foe="t1" foeDriveWay="D.0" delay="0.60" reason="arrivalSpeedBraking"/>
+                <entry id="t0" time="15.00" reason="junction"/>
+                <exit id="t0" time="51.00" reason="arrived"/>
+                <entry id="t2" time="204.00" reason="junction"/>
+                <exit id="t2" time="240.00" reason="arrived"/>
+                <entry id="t4" time="474.00" reason="junction"/>
+                <exit id="t4" time="535.00" reason="arrived"/>
+                <entry id="t6" time="724.00" reason="junction"/>
+                <exit id="t6" time="785.00" reason="arrived"/>
+                <conflict id="t8" time="901.00" foe="t9" foeSignal="D" delay="56.20" reason="predecessor"/>
+                <entry id="t8" time="968.00" reason="junction"/>
+                <exit id="t8" time="1029.00" reason="arrived"/>
+                <entry id="t10" time="1111.00" reason="junction"/>
+                <exit id="t10" time="1160.00" reason="arrived"/>
+                <entry id="t12" time="1309.00" reason="junction"/>
+            </driveWay>
+        </link>
+    </railSignal>
+    <railSignal id="D">
+        <link linkIndex="0" from="d_0" to="e_0">
+            <driveWay id="D.0">
+                <conflict id="t1" time="4.00" foe="t0" foeDriveWay="A.0" delay="37.60" reason="arrivalTime"/>
+                <entry id="t1" time="54.00" reason="junction"/>
+                <exit id="t1" time="118.00" reason="arrived"/>
+                <conflict id="t3" time="201.00" foe="t2" foeDriveWay="A.0" delay="36.24" reason="arrivalSpeedBraking"/>
+                <entry id="t3" time="243.00" reason="junction"/>
+                <exit id="t3" time="307.00" reason="arrived"/>
+                <conflict id="t5" time="472.00" foe="t4" foeDriveWay="A.0" delay="66.00" reason="waitingTime"/>
+                <entry id="t5" time="538.00" reason="junction"/>
+                <exit id="t5" time="602.00" reason="arrived"/>
+                <conflict id="t7" time="722.00" foe="t6" foeDriveWay="A.0" delay="66.00" reason="numericalID"/>
+                <entry id="t7" time="788.00" reason="junction"/>
+                <exit id="t7" time="852.00" reason="arrived"/>
+                <entry id="t9" time="926.00" reason="junction"/>
+                <exit id="t9" time="965.00" reason="arrived"/>
+                <conflict id="t11" time="1101.00" foe="t10" foeDriveWay="A.0" delay="52.00" reason="speed"/>
+                <entry id="t11" time="1163.00" reason="junction"/>
+                <exit id="t11" time="1278.00" reason="arrived"/>
+                <conflict id="t13" time="1301.00" foe="t12" foeDriveWay="A.0" delay="28.20" reason="distance"/>
+            </driveWay>
+        </link>
+    </railSignal>
+    <departJunction id="gneJ1">
+        <driveWay id="gneJ1.d0">
+            <entry id="t0" time="0.00" reason="departed"/>
+            <exit id="t0" time="18.00" reason="junction"/>
+            <entry id="t2" time="200.00" reason="departed"/>
+            <exit id="t2" time="208.00" reason="junction"/>
+            <entry id="t4" time="400.00" reason="departed"/>
+            <exit id="t4" time="491.00" reason="junction"/>
+            <entry id="t6" time="650.00" reason="departed"/>
+            <exit id="t6" time="741.00" reason="junction"/>
+            <entry id="t8" time="900.00" reason="departed"/>
+            <exit id="t8" time="985.00" reason="junction"/>
+            <entry id="t10" time="1100.00" reason="departed"/>
+            <exit id="t10" time="1115.00" reason="junction"/>
+            <entry id="t12" time="1300.00" reason="departed"/>
+            <exit id="t12" time="1313.00" reason="junction"/>
+        </driveWay>
+    </departJunction>
+    <departJunction id="gneJ3">
+        <driveWay id="gneJ3.d0">
+            <entry id="blocker" time="400.00" reason="departed"/>
+            <exit id="blocker" time="471.00" reason="arrived"/>
+            <entry id="t4" time="499.00" reason="junction"/>
+            <exit id="t4" time="535.00" reason="arrived"/>
+            <entry id="t5" time="569.00" reason="junction"/>
+            <exit id="t5" time="602.00" reason="arrived"/>
+            <entry id="blocker2" time="650.00" reason="departed"/>
+            <exit id="blocker2" time="721.00" reason="arrived"/>
+            <entry id="t6" time="749.00" reason="junction"/>
+            <exit id="t6" time="785.00" reason="arrived"/>
+            <entry id="t7" time="819.00" reason="junction"/>
+            <exit id="t7" time="852.00" reason="arrived"/>
+            <entry id="t9" time="936.00" reason="junction"/>
+            <exit id="t9" time="965.00" reason="arrived"/>
+            <entry id="t8" time="993.00" reason="junction"/>
+            <exit id="t8" time="1029.00" reason="arrived"/>
+            <entry id="t10" time="1121.00" reason="junction"/>
+            <exit id="t10" time="1160.00" reason="arrived"/>
+            <entry id="t11" time="1198.00" reason="junction"/>
+            <exit id="t11" time="1278.00" reason="arrived"/>
+            <entry id="t12" time="1316.00" reason="junction"/>
+        </driveWay>
+    </departJunction>
+    <departJunction id="gneJ5">
+        <driveWay id="gneJ5.d0">
+            <entry id="t1" time="2.00" reason="departed"/>
+            <exit id="t1" time="71.00" reason="junction"/>
+            <entry id="t3" time="200.00" reason="departed"/>
+            <exit id="t3" time="260.00" reason="junction"/>
+            <entry id="t5" time="415.00" reason="departed"/>
+            <exit id="t5" time="555.00" reason="junction"/>
+            <entry id="t7" time="650.00" reason="departed"/>
+            <exit id="t7" time="805.00" reason="junction"/>
+            <entry id="t9" time="915.00" reason="departed"/>
+            <exit id="t9" time="930.00" reason="junction"/>
+            <entry id="t11" time="1100.00" reason="departed"/>
+            <exit id="t11" time="1180.00" reason="junction"/>
+            <entry id="t13" time="1300.00" reason="departed"/>
+        </driveWay>
+    </departJunction>
+</railsignal-vehicle-output>
