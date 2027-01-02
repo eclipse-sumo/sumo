@@ -823,7 +823,12 @@ if (PROJ_DATA_DIR)
             PATTERN "*.txt" EXCLUDE)
 endif ()
 install(CODE "
-    execute_process(COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/build_config/version.py --pep440 \$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}tools/sumolib/version.py)
+    execute_process(COMMAND \"${Python_EXECUTABLE}\" \"${CMAKE_CURRENT_SOURCE_DIR}/tools/build_config/version.py\" --pep440
+                    \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}tools/sumolib/version.py\"
+                    RESULT_VARIABLE _sumo_version_result)
+    if (NOT _sumo_version_result STREQUAL \"0\")
+        message(FATAL_ERROR \"Could not set the installed sumolib version (status \${_sumo_version_result})\")
+    endif ()
 " COMPONENT tools)
 if (NOT WIN32)
     install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink ../../bin \$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DATA_PATH}bin)" COMPONENT runtime)
