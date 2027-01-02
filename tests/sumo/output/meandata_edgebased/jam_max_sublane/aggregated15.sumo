@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-24T23:40:54.716512+01:00 by Eclipse SUMO sumo v1_28_0+0824-dcae2a50ffe
+<!-- generated on 2026-12-25T03:07:28.295658+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -48,7 +48,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="120.00" end="135.00" id="dump_15">
         <edge id="CN" sampledSeconds="3915.00" traveltime="100000.00" overlapTraveltime="100000.00" density="2838.50" overlapDensity="2838.50" laneDensity="1419.25" occupancy="212.89" waitingTime="3840.00" timeLoss="3839.99" speed="0.00" speedRelative="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" flow="0.17" distance="0.07"/>
-        <edge id="SC" sampledSeconds="1664.72" traveltime="61.14" overlapTraveltime="61.98" density="1193.31" overlapDensity="1206.98" laneDensity="596.66" occupancy="89.19" waitingTime="39.00" timeLoss="1212.96" speed="1.51" speedRelative="0.11" departed="41" arrived="0" entered="0" left="23" laneChangedFrom="0" laneChangedTo="0" flow="6460.82" distance="2475.30"/>
+        <edge id="SC" sampledSeconds="1664.79" traveltime="61.14" overlapTraveltime="61.98" density="1193.31" overlapDensity="1207.03" laneDensity="596.66" occupancy="89.19" waitingTime="39.00" timeLoss="1212.99" speed="1.51" speedRelative="0.11" departed="41" arrived="0" entered="0" left="23" laneChangedFrom="0" laneChangedTo="0" flow="6460.82" distance="2475.30"/>
     </interval>
     <interval begin="135.00" end="150.00" id="dump_15">
         <edge id="CN" sampledSeconds="3915.00" traveltime="100000.00" overlapTraveltime="100000.00" density="2838.50" overlapDensity="2838.50" laneDensity="1419.25" occupancy="212.89" waitingTime="3840.00" timeLoss="3840.00" speed="0.00" speedRelative="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" flow="0.00" distance="0.00"/>

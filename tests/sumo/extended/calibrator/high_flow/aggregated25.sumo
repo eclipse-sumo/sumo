@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-25T12:37:40.015268+01:00 by Eclipse SUMO sumo v1_27_1+0469-e17aa8a62df
+<!-- generated on 2026-12-25T03:07:28.342303+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -67,7 +67,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="right2end" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
     </interval>
     <interval begin="3600.00" end="5400.00" id="expect_1250_vehs_7200">
-        <edge id="beg" sampledSeconds="50867.29" traveltime="50.18" overlapTraveltime="50.59" density="56.05" overlapDensity="56.52" laneDensity="56.05" occupancy="27.88" waitingTime="0.00" timeLoss="8771.81" speed="9.98" speedRelative="1.00" departed="1046" arrived="0" entered="0" left="1034" laneChangedFrom="0" laneChangedTo="0" flow="2010.38" distance="502595.43"/>
+        <edge id="beg" sampledSeconds="50867.50" traveltime="50.18" overlapTraveltime="50.59" density="56.05" overlapDensity="56.52" laneDensity="56.05" occupancy="27.88" waitingTime="0.00" timeLoss="8771.89" speed="9.98" speedRelative="1.00" departed="1046" arrived="0" entered="0" left="1034" laneChangedFrom="0" laneChangedTo="0" flow="2010.38" distance="502595.43"/>
         <edge id="beg2left" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
         <edge id="beg2right" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
         <edge id="end" sampledSeconds="18170.34" traveltime="17.37" overlapTraveltime="17.54" density="19.99" overlapDensity="20.19" laneDensity="19.99" occupancy="9.99" waitingTime="0.00" timeLoss="2318.17" speed="28.78" speedRelative="1.04" departed="0" arrived="0" entered="1037" left="1037" laneChangedFrom="0" laneChangedTo="0" flow="2071.30" distance="517825.86"/>
@@ -79,7 +79,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="right2end" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
     </interval>
     <interval begin="5400.00" end="7200.00" id="expect_1250_vehs_10800">
-        <edge id="beg" sampledSeconds="71925.31" traveltime="101.34" overlapTraveltime="102.05" density="79.31" overlapDensity="79.92" laneDensity="79.31" occupancy="39.44" waitingTime="6.00" timeLoss="13180.78" speed="4.95" speedRelative="0.99" departed="761" arrived="0" entered="0" left="751" laneChangedFrom="0" laneChangedTo="0" flow="1408.65" distance="352163.66"/>
+        <edge id="beg" sampledSeconds="71925.57" traveltime="101.34" overlapTraveltime="102.05" density="79.31" overlapDensity="79.92" laneDensity="79.31" occupancy="39.44" waitingTime="6.00" timeLoss="13180.95" speed="4.95" speedRelative="0.99" departed="761" arrived="0" entered="0" left="751" laneChangedFrom="0" laneChangedTo="0" flow="1408.65" distance="352163.66"/>
         <edge id="beg2left" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
         <edge id="beg2right" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
         <edge id="end" sampledSeconds="12901.81" traveltime="16.84" overlapTraveltime="17.01" density="14.19" overlapDensity="14.34" laneDensity="14.19" occupancy="7.10" waitingTime="0.00" timeLoss="1343.80" speed="29.69" speedRelative="1.07" departed="0" arrived="0" entered="758" left="761" laneChangedFrom="0" laneChangedTo="0" flow="1517.13" distance="379281.84"/>
