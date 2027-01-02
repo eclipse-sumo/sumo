@@ -52,3 +52,6 @@ departEdge
 # keeping params but removing emtpy plans
 param
 pt
+
+# Keep triggered passengers with their clipped vehicle.
+triggered_persons
