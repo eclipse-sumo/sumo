@@ -6,14 +6,14 @@ title: ArcView
 ArcView databases ("shapefiles"). To convert such databases, at least
 three files are needed: a file with the extension ".dbf", one with the
 extension ".shp" and one with the extension ".shx". Additionally, having
-a projection file with the extension ".proj" is of benefit. The option
+a projection file with the extension ".prj" is of benefit. The option
 to load a shape-file into [netconvert](../../netconvert.md) in order
 to convert it into a SUMO-network is named **--shapefile-prefix** {{DT_FILE}}. Because shape-file
 descriptions use more than a single file, one has to supply the file
 name without extension, only. So, the following call to
 [netconvert](../../netconvert.md) should be used to import the road
 network stored in "my_shape_files.shp", "my_shape_files.shx",
-"my_shape_files.proj", and "my_shape_files.dbf":
+"my_shape_files.prj", and "my_shape_files.dbf":
 
 ```
 netconvert --shapefile-prefix my_shape_files
@@ -81,11 +81,7 @@ If the edge length is not specified, the length is computed based on the provide
 !!! note
     One can insert own attributes into the database using a GIS. This means, one can also insert own fields for the number of lanes, priority, or allowed speed, naming them as described above.
 
-ArcView-networks are encoded using geocoordinates which have to be
-converted to the cartesian coordinates system used by SUMO. To describe
-how to convert the coordinates, one should know in which UTM-zone your
-network is located. Use projection
-options to set the correct one.
+NETCONVERT projects geographic coordinates into the Cartesian coordinate system used by SUMO. For a shapefile without a known coordinate system, NETCONVERT treats the coordinates as already projected if most points in the first road geometry fall outside valid longitude or latitude ranges. This also applies with `--shapefile.guess-projection`. Use `--proj !` to import Cartesian coordinates that lie within those ranges.
 
 !!! caution
     Road geometries must be encoded with type 'linestring'
