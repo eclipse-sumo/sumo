@@ -1,0 +1,6 @@
+<edges>
+    <edge id="A" from="n0" to="n1"/>
+    <edge id="B" from="n1" to="n2"/>
+    <edge id="C" from="n1" to="n3"/>
+    <edge id="D" from="n3" to="n4"/>
+</edges>
