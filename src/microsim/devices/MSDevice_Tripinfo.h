@@ -194,7 +194,7 @@ public:
     /// @brief try to retrieve the given parameter from the global statistics. Throw exception for unsupported key
     static std::string getGlobalParameter(const std::string& prefixedKey);
 
-    void recordMesoParkingTimeLoss(SUMOTime waitingTime);
+    void recordMesoParkingWaitingTime(SUMOTime waitingTime);
 
 private:
     /** @brief Constructor
@@ -269,9 +269,6 @@ private:
 
     /// @brief The reason for vehicle arrival
     MSMoveReminder::Notification myArrivalReason;
-
-    /// @brief The time loss when compared to the desired and allowed speed
-    SUMOTime myMesoTimeLoss;
 
     /// @brief The route length
     double myRouteLength;

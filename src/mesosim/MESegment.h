@@ -343,6 +343,9 @@ public:
     /// @brief Maximum vehicle speed for the given queue, accounting for internal junction segments.
     double getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const;
 
+    /// @brief Returns the minimal travel time across this segment at desired speed, or SUMOTime_MIN if desired speed is 0
+    SUMOTime getMinimalTravelTime(const MEVehicle& veh, int queueIndex) const;
+
     /// @brief reset myLastMeanSpeedUpdate
     void resetCachedSpeeds();
 
@@ -574,6 +577,9 @@ protected:
     /** @brief compute the new arrival time when switching speed
      */
     SUMOTime newArrival(const MEVehicle* const v, double newSpeed, SUMOTime currentTime);
+
+    /// @brief update accumulated time loss and minimal exit time when switching segment speed
+    void updateMinimalEventTimeForSpeedChange(MEVehicle* v, SUMOTime currentTime) const;
 
     /// @brief whether a leader in any queue is blocked
     bool hasBlockedLeader() const;

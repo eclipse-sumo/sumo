@@ -1,15 +1,15 @@
-Loading net-file from 'net.net.xml' ... done (4ms).
+Loading net-file from 'net.net.xml' ... done (10ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading route-files incrementally from 'input_routes2.rou.xml'
 Loading done.
-Simulation version v1_28_0+0168-6edec047c3b started with time: 0.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 0.00.
 Simulation ended at time: 135.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.08s
- Real time factor: 1666.67
- UPS: 3333.333333
- UPS-Persons: 8851.851852
+ Duration: 0.03s
+ Real time factor: 4354.84
+ UPS: 8709.677419
+ UPS-Persons: 23129.032258
 Vehicles:
  Inserted: 2
  Running: 2
@@ -22,7 +22,7 @@ Statistics (avg of 2):
  Speed: 21.98
  Duration: 135.00
  WaitingTime: 0.00
- TimeLoss: 1.00
+ TimeLoss: 0.00
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 6 rides):
@@ -31,18 +31,18 @@ Ride Statistics (avg of 6 rides):
  Duration: 68.17
  Taxi: 6
 DijkstraRouter answered 12 queries and explored 23.00 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.08ms on average).
-Loading net-file from 'net.net.xml' ... done (4ms).
-Loading state from 'state.xml' ... done (180ms).
+DijkstraRouter spent 0.00s answering queries (0.33ms on average).
+Loading net-file from 'net.net.xml' ... done (45ms).
+Loading state from 'state.xml' ... done (38ms).
 Loading done.
-Simulation version v1_28_0+0168-6edec047c3b started with time: 60.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 60.00.
 Simulation ended at time: 135.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.39s
- Real time factor: 191.816
- UPS: 383.631714
- UPS-Persons: 913.043478
+ Duration: 0.12s
+ Real time factor: 614.754
+ UPS: 1229.508197
+ UPS-Persons: 2926.229508
 Vehicles:
  Inserted: 2
  Running: 2
@@ -55,7 +55,7 @@ Statistics (avg of 2):
  Speed: 21.98
  Duration: 135.00
  WaitingTime: 0.00
- TimeLoss: 1.00
+ TimeLoss: 0.00
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 6 rides):

@@ -63,6 +63,8 @@ MEVehicle::MEVehicle(SUMOVehicleParameter* pars, ConstMSRoutePtr route,
     myLastEntryTime(SUMOTime_MIN),
     myBlockTime(SUMOTime_MAX),
     myUnqueuedEventTime(SUMOTime_MIN),
+    myTimeLoss(0),
+    myMinimalEventTime(SUMOTime_MIN),
     myWasJammed(false),
     myInfluencer(nullptr) {
 }
@@ -336,6 +338,9 @@ MEVehicle::resumeFromStopping() {
             if (isLeader) {
                 MSGlobals::gMesoNet->removeLeaderCar(this);
                 myEventTime = now + 1;
+                if (myMinimalEventTime != SUMOTime_MIN) {
+                    myMinimalEventTime = MIN2(myMinimalEventTime, myEventTime);
+                }
                 MSGlobals::gMesoNet->addLeaderCar(this, nullptr);
             }
         }
@@ -390,14 +395,63 @@ MEVehicle::processStop() {
         resumeFromStopping();
         hadStop = true;
     }
-    if (getWaitingTime() > 0) {
+    recordParkingWaitingTime();
+    mySegment->getEdge().removeWaiting(this);
+}
+
+
+void
+MEVehicle::recordParkingWaitingTime() {
+    if (myQueIndex == MESegment::PARKING_QUEUE && getWaitingTime() > 0) {
         // entry back onto the road was blocked for some time
+        const SUMOTime waitTime = getWaitingTime();
+        myTimeLoss += waitTime;
+        myBlockTime = SUMOTime_MAX;
         MSDevice_Tripinfo* tripinfoDevice = static_cast<MSDevice_Tripinfo*>(getDevice(typeid(MSDevice_Tripinfo)));
         if (tripinfoDevice != nullptr) {
-            tripinfoDevice->recordMesoParkingTimeLoss(getWaitingTime());
+            tripinfoDevice->recordMesoParkingWaitingTime(waitTime);
         }
     }
-    mySegment->getEdge().removeWaiting(this);
+}
+
+
+void
+MEVehicle::updateTimeLoss(SUMOTime now) {
+    myTimeLoss += getCurrentSegmentTimeLoss(now);
+}
+
+
+SUMOTime
+MEVehicle::getCurrentSegmentTimeLoss(SUMOTime now) const {
+    if (MESegment::isInvalid(mySegment)) {
+        return 0;
+    }
+    if (myQueIndex == MESegment::PARKING_QUEUE) {
+        if (myBlockTime == SUMOTime_MAX) {
+            return 0;
+        }
+        return MAX2(SUMOTime(0), MIN2(now, myEventTime) - myBlockTime);
+    }
+    if (myMinimalEventTime == SUMOTime_MIN) {
+        return 0;
+    }
+    if (myBlockTime != SUMOTime_MAX && now >= myBlockTime) {
+        return MAX2(SUMOTime(0), MIN2(now, myEventTime) - myMinimalEventTime);
+    }
+    const SUMOTime segLoss = MAX2(SUMOTime(0), myEventTime - myMinimalEventTime);
+    if (segLoss == 0 || now <= myLastEntryTime) {
+        return 0;
+    }
+    if (now >= myEventTime) {
+        return segLoss;
+    }
+    return (SUMOTime)((double)segLoss * (double)(now - myLastEntryTime) / (double)(myEventTime - myLastEntryTime));
+}
+
+
+SUMOTime
+MEVehicle::getTimeLoss() const {
+    return myTimeLoss + getCurrentSegmentTimeLoss(SIMSTEP);
 }
 
 
@@ -614,6 +668,8 @@ MEVehicle::saveState(OutputDevice& out) {
     internals.push_back(myWasJammed);
     internals.push_back(myEventIndex);
     internals.push_back(myUnqueuedEventTime);
+    internals.push_back(myTimeLoss);
+    internals.push_back(myMinimalEventTime);
     out.writeAttr(SUMO_ATTR_STATE, toString(internals));
     // save past stops
     for (SUMOVehicleParameter::Stop stop : myPastStops) {
@@ -668,6 +724,13 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     bis >> myWasJammed;
     bis >> myEventIndex;
     bis >> myUnqueuedEventTime;
+    if (!(bis >> myTimeLoss)) {
+        myTimeLoss = 0;
+    }
+    const bool hasMinimalEventTime = static_cast<bool>(bis >> myMinimalEventTime);
+    if (!hasMinimalEventTime) {
+        myMinimalEventTime = SUMOTime_MIN;
+    }
     myDepartPos /= 1000.; // was stored as mm
 
     if (attrs.hasAttribute(SUMO_ATTR_ARRIVALPOS_RANDOMIZED)) {
@@ -727,6 +790,20 @@ MEVehicle::loadState(const SUMOSAXAttributes& attrs, const SUMOTime offset) {
     }
     if (myUnqueuedEventTime != SUMOTime_MIN) {
         myUnqueuedEventTime -= offset;
+    }
+    if (hasMinimalEventTime) {
+        if (myMinimalEventTime != SUMOTime_MIN) {
+            myMinimalEventTime -= offset;
+        }
+    } else if (hasDeparted() && !MESegment::isInvalid(mySegment) && myQueIndex != MESegment::PARKING_QUEUE) {
+        if (stopped) {
+            myMinimalEventTime = myUnqueuedEventTime != SUMOTime_MIN ? myUnqueuedEventTime : myEventTime;
+        } else {
+            const SUMOTime minTT = mySegment->getMinimalTravelTime(*this, myQueIndex);
+            if (minTT != SUMOTime_MIN) {
+                myMinimalEventTime = myLastEntryTime + minTT;
+            }
+        }
     }
     std::istringstream dis(attrs.getString(SUMO_ATTR_DISTANCE));
     dis >> myOdometer >> myNumberReroutes;

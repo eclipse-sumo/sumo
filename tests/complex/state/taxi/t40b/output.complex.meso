@@ -2,14 +2,14 @@ Loading net-file from 'net.net.xml' ... done (5ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading route-files incrementally from 'input_routes2.rou.xml'
 Loading done.
-Simulation version v1_28_0+0650-0f76b5efaf1 started with time: 0.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 0.00.
 Simulation ended at time: 1691.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.10s
- Real time factor: 16910
- UPS: 33820.000000
- UPS-Persons: 157770.000000
+ Duration: 0.02s
+ Real time factor: 80523.8
+ UPS: 161047.619048
+ UPS-Persons: 751285.714286
 Vehicles:
  Inserted: 2
  Running: 2
@@ -22,7 +22,7 @@ Statistics (avg of 2):
  Speed: 13.79
  Duration: 1691.00
  WaitingTime: 0.00
- TimeLoss: 233.00
+ TimeLoss: 0.00
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 20 rides):
@@ -31,18 +31,18 @@ Ride Statistics (avg of 20 rides):
  Duration: 60.45
  Taxi: 20
 DijkstraRouter answered 92 queries and explored 27.21 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
-Loading net-file from 'net.net.xml' ... done (163ms).
-Loading state from 'state.xml' ... done (35ms).
+DijkstraRouter spent 0.00s answering queries (0.01ms on average).
+Loading net-file from 'net.net.xml' ... done (7ms).
+Loading state from 'state.xml' ... done (95ms).
 Loading done.
-Simulation version v1_28_0+0650-0f76b5efaf1 started with time: 40.00.
+Simulation version v1_29_0+0375-7ac04d8c1429 started with time: 40.00.
 Simulation ended at time: 1691.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.19s
- Real time factor: 8689.47
- UPS: 17378.947368
- UPS-Persons: 82510.526316
+ Duration: 0.15s
+ Real time factor: 10933.8
+ UPS: 21867.549669
+ UPS-Persons: 103821.192053
 Vehicles:
  Inserted: 2
  Running: 2
@@ -55,7 +55,7 @@ Statistics (avg of 2):
  Speed: 13.79
  Duration: 1691.00
  WaitingTime: 0.00
- TimeLoss: 233.00
+ TimeLoss: 0.00
  DepartDelay: 0.00
  DepartDelayWaiting: 0.00
 Ride Statistics (avg of 20 rides):
@@ -64,4 +64,4 @@ Ride Statistics (avg of 20 rides):
  Duration: 60.45
  Taxi: 20
 DijkstraRouter answered 84 queries and explored 28.04 edges on average.
-DijkstraRouter spent 0.00s answering queries (0.00ms on average).
+DijkstraRouter spent 0.00s answering queries (0.02ms on average).

@@ -1,0 +1,13 @@
+ Retrying in 1 seconds
+t=2.0 veh=v_tls edge=E0 timeLoss=0.00
+t=10.0 veh=v_tls edge=E0 timeLoss=4.60
+t=15.0 veh=v_tls edge=E0 timeLoss=9.60
+t=22.0 veh=v_slow edge=E0 timeLoss=0.00
+t=22.0 veh=v_tls edge=E1 timeLoss=14.60
+t=35.0 veh=v_follow edge=E0 timeLoss=11.11
+t=35.0 veh=v_slow edge=E0 timeLoss=0.00
+t=50.0 veh=v_follow edge=E0 timeLoss=23.93
+t=50.0 veh=v_slow edge=E0 timeLoss=0.00
+t=62.0 veh=v_follow edge=E1 timeLoss=31.77
+t=75.0 veh=v_stop edge=E0 timeLoss=0.00
+t=92.0 veh=v_stop edge=E1 timeLoss=0.00
