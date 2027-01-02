@@ -26,6 +26,7 @@
 #include <string>
 #include <vector>
 #include <limits>
+#include <optional>
 #include <microsim/MSMoveReminder.h>
 #include <microsim/output/MSDetectorFileOutput.h>
 #include <utils/common/Named.h>
@@ -376,6 +377,10 @@ public:
     /** @brief Remove all vehicles before quick-loading state */
     virtual void clearState(SUMOTime step);
 
+    void saveState(OutputDevice& out) const override;
+
+    void loadState(const SUMOSAXAttributes& attrs, SUMOTime offset) override;
+
 protected:
     void notifyMovePerson(MSTransportable* p, MSMoveReminder* rem, double detPos, int dir, double pos);
 
@@ -414,7 +419,7 @@ protected:
         /// @brief The vehicle's entry time
         double entryTime;
         /// @brief The time the vehicle's front was crossing the leave line
-        double frontLeaveTime;
+        std::optional<double> frontLeaveTime;
         /// @brief The time the vehicle's back was crossing the leave line
         double backLeaveTime;
         /// @brief The sum of registered speeds the vehicle has/had inside the area
