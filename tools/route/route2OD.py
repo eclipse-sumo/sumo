@@ -257,6 +257,9 @@ def main(options):
             print("Wrote %s OD-pairs (%s distinct) in %s intervals (%s vehicles total)" % (
                 numOD, len(distinctOD), len(intervals), numVehicles))
 
+        return True
+    return False
+
 
 if __name__ == "__main__":
     if not main(get_options()):

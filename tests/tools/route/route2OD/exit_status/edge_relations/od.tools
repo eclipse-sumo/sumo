@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03 21:46:10.254391 by Eclipse SUMO route2OD.py v1_29_0+0008-90cfccec6b09
+<configuration>
+    <route-file value="input_routes.rou.xml"/>
+    <output-file value="od.xml"/>
+    <edge-relations value="True"/>
+</configuration>
+-->
+
+<data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/datamode_file.xsd">
+    <interval id="DEFAULT_VEHTYPE" begin="0" end="6.0">
+        <edgeRelation from="a" to="b" count="1"/>
+    </interval>
+</data>
