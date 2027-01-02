@@ -1,0 +1,1 @@
+-n three_split.net.xml -t input.poly.xml -o out.rou.xml --direction --fill-gaps 2000
