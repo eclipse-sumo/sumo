@@ -84,6 +84,40 @@
 #include <version.h>
 #endif
 
+namespace {
+
+class OSMImportOptionsDialog : public GNEDialog {
+public:
+    enum class Mode {
+        MINIMAL,
+        RECOMMENDED,
+        CUSTOM
+    };
+
+    explicit OSMImportOptionsDialog(GNEApplicationWindow* applicationWindow) :
+        GNEDialog(applicationWindow, TL("OpenStreetMap import options"), GUIIcon::OPTIONS,
+                  DialogType::QUESTION, Buttons::ACCEPT_CANCEL, OpenType::MODAL, ResizeMode::STATIC) {
+        myMode = new FXComboBox(getContentFrame(), 28, nullptr, 0, GUIDesignComboBoxStatic);
+        myMode->appendItem(TL("Minimal options"));
+        myMode->appendItem(TL("Recommended options"));
+        myMode->appendItem(TL("Custom options"));
+        myMode->setNumVisible(3);
+        myMode->setCurrentItem(static_cast<int>(Mode::RECOMMENDED));
+        openDialog();
+    }
+
+    Mode getMode() const {
+        return static_cast<Mode>(myMode->getCurrentItem());
+    }
+
+    void runInternalTest(const InternalTestStep::DialogArgument*) override {}
+
+private:
+    FXComboBox* myMode = nullptr;
+};
+
+}
+
 // ===========================================================================
 // FOX-declarations
 // ===========================================================================
@@ -829,14 +863,13 @@ GNEApplicationWindow::onCmdOpenNetwork(FXObject*, FXSelector, void*) {
 
 long
 GNEApplicationWindow::onCmdOpenForeign(FXObject*, FXSelector, void*) {
-    // get OSM file dilaog
     const GNEFileDialog OSMFileDialog(this, TL("OpenStreetMap file"),
                                       SUMOXMLDefinitions::OSMFileExtensions.getStrings(),
                                       GNEFileDialog::OpenMode::LOAD_SINGLE,
                                       GNEFileDialog::ConfigType::NETEDIT,
                                       myFileBucketHandler->getConfigDirectory());
     // continue depending of dialog
-    if ((OSMFileDialog.getResult() == GNEDialog::Result::ACCEPT) && (onCmdClose(0, 0, 0) == 1)) {
+    if (OSMFileDialog.getResult() == GNEDialog::Result::ACCEPT) {
         loadOSM(OSMFileDialog.getFilename());
     }
     return 1;
@@ -1986,38 +2019,56 @@ GNEApplicationWindow::loadConfiguration(const std::string& configurationFile) {
 
 void
 GNEApplicationWindow::loadOSM(const std::string& OSMFile) {
-    auto& neteditOptions = OptionsCont::getOptions();
-    // store size, position and viewport
-    storeWindowSizeAndPos();
-    gSchemeStorage.saveViewport(0, 0, -1, 0); // recenter view
-    // set flag
-    myAmLoading = true;
-    // fill (reset) all options
-    myLoadThread->fillOptions(neteditOptions);
-    // set default options defined in GNELoadThread::setDefaultOptions(...)
-    myLoadThread->setDefaultOptions(neteditOptions);
-    // recommended osm options
-    // https://sumo.dlr.de/wiki/Networks/Import/OpenStreetMap#Recommended_NETCONVERT_Options
-    neteditOptions.set("osm-files", OSMFile);
-    neteditOptions.set("geometry.remove", "true");
-    neteditOptions.set("ramps.guess", "true");
-    neteditOptions.set("junctions.join", "true");
-    neteditOptions.set("tls.guess-signals", "true");
-    neteditOptions.set("tls.discard-simple", "true");
-    // open netedit options dialog
-    const GNENeteditOptionsDialog neteditOptionsDialog(this, neteditOptions, myOriginalNeteditOptions);
-    // open wizard dialog
-    if (neteditOptionsDialog.getResult() == GNEDialog::Result::ACCEPT) {
-        // needed to set projection parameters
-        NIFrame::checkOptions(neteditOptions);
-        // set file to load
-        neteditOptions.resetWritable();
-        neteditOptions.set("configuration-file", OSMFile);
-        // set status bar
-        setStatusBarText(TLF("Loading OSM file '%'.", OSMFile));
-        // load config
-        myLoadThread->loadNetworkOrConfig();
+    const OSMImportOptionsDialog importDialog(this);
+    if (importDialog.getResult() != GNEDialog::Result::ACCEPT) {
+        return;
     }
+    const auto mode = importDialog.getMode();
+
+    OptionsCont importOptions;
+    GNELoadThread::fillOptions(importOptions);
+    GNELoadThread::setDefaultOptions(importOptions);
+    importOptions.set("osm-files", OSMFile);
+    if (mode != OSMImportOptionsDialog::Mode::MINIMAL) {
+        // Keep this preset aligned with the recommended OpenStreetMap import options.
+        importOptions.set("geometry.remove", "true");
+        importOptions.set("ramps.guess", "true");
+        importOptions.set("junctions.join", "true");
+        importOptions.set("tls.guess-signals", "true");
+        importOptions.set("tls.discard-simple", "true");
+        importOptions.set("tls.join", "true");
+        importOptions.set("tls.default-type", "actuated");
+    }
+    if (mode == OSMImportOptionsDialog::Mode::CUSTOM) {
+        const GNENeteditOptionsDialog optionsDialog(this, importOptions, myOriginalNeteditOptions);
+        if (optionsDialog.getResult() != GNEDialog::Result::ACCEPT) {
+            return;
+        }
+        if (importOptions.getString("osm-files").empty()) {
+            importOptions.resetWritable("osm-files");
+            importOptions.set("osm-files", OSMFile);
+        }
+    }
+    if (onCmdClose(nullptr, 0, nullptr) != 1) {
+        return;
+    }
+
+    auto& neteditOptions = OptionsCont::getOptions();
+    GNELoadThread::fillOptions(neteditOptions);
+    GNELoadThread::setDefaultOptions(neteditOptions);
+    neteditOptions.resetWritable();
+    for (const auto& [name, option] : importOptions) {
+        if (option->isSet() && !option->isDefault()) {
+            neteditOptions.set(name, option->getValueString());
+        }
+    }
+
+    storeWindowSizeAndPos();
+    gSchemeStorage.saveViewport(0, 0, -1, 0);
+    myAmLoading = true;
+    neteditOptions.set("configuration-file", OSMFile);
+    setStatusBarText(TLF("Loading OSM file '%'.", OSMFile));
+    myLoadThread->loadNetworkOrConfig();
 }
 
 void
