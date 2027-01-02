@@ -44,6 +44,8 @@ The options related to this routing are:
 | **--device.rerouting.with-taz**                  | false          | Use [traffic assignment zones (TAZ/districts)](../Demand/Importing_O/D_Matrices.md#describing_the_taz) as routing end points                        |
 | **--device.rerouting.init-with-loaded-weights**  | false          | Use option **--weight-files** for initializing the edge weights at simulation start           |
 | **--device.rerouting.mode**  | 0          | configure handling of [temporary obstructions](../Simulation/Routing.md#handling_of_temporary_obstructions)    |
+| **--device.rerouting.penalty.factor** {{DT_STR}} | 1 | Penalize interior edges of previous routes by this factor or distribution when rerouting |
+| **--device.rerouting.penalty.decay** {{DT_FLOAT}} | 0.5 | Exponential decay factor in [0, 1] applied to prior route penalties on each rerouting step |
 
 
 
@@ -131,6 +133,8 @@ The following parameters are supported as child elements of a `<vType>`, `<vehic
 - device.rerouting.probability
 - device.rerouting.deterministic
 - device.rerouting.mode
+- device.rerouting.penalty.factor
+- device.rerouting.penalty.decay
 - has.rerouting.device
 
 
@@ -143,6 +147,8 @@ The device can be accessed using the TraCI function
 
 - device.rerouting.period (returns individual rerouting period in
   seconds)
+- device.rerouting.penalty.factor (returns individual path penalty factor)
+- device.rerouting.penalty.decay (returns individual path penalty decay factor)
 - device.rerouting.edge:EDGE_ID (returns assumed travel time for
   rerouting where EDGE_ID is the id of a network edge)
 - has.rerouting.device (returns "true" or "false" depending on whether
@@ -152,6 +158,8 @@ The device can be accessed using the TraCI function
 
 - device.rerouting.period (double literal, set rerouting period in
   seconds)
+- device.rerouting.penalty.factor (double literal >= 1, set path penalty factor)
+- device.rerouting.penalty.decay (double literal in [0, 1], set path penalty decay factor)
 - device.rerouting.edge:EDGE_ID (double literal, set assumed travel
   time for rerouting for all vehicles (where EDGE_ID is the id if a
   network edge). This value is overwritten at the next update interval
@@ -179,6 +187,10 @@ steps. The route generated this way may be longer than the fastest route
 by the given factor (in the worst case). This randomness is a good way
 to achieve a reasonable route distribution in grid networks an in other
 cases where many similar route alternatives are available.
+
+# Path Penalties
+
+Setting **--device.rerouting.penalty.factor** above 1 penalizes the interior edges of a vehicle's previous routes during rerouting. This mechanism encourages alternative routes to diverge across multiple edges while bounding travel time increases by the configured factor. The parameter accepts a constant value or a parameterized distribution such as `normc(mean,dev,min,max)` on the command line, a `<vType>`, or a `<vehicle>`. Individual vehicles can therefore use distinct divergence bounds within the same fleet. Before each reroute, stored per-edge excess penalties are multiplied by **--device.rerouting.penalty.decay** (default 0.5). The interior edges of the current remaining route then receive excess penalty `factor - 1`, scaling their travel time by `1 + excess` up to `factor`. A decay factor of 0 retains only the immediately preceding route penalty, and a decay factor of 1 retains all prior route penalties without decay.
 
 # Parallelization
 

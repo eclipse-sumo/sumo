@@ -24,6 +24,7 @@
 #include <config.h>
 
 #include "MSRoutingEngine.h"
+#include "MSDevice_Routing.h"
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSJunction.h>
@@ -85,6 +86,7 @@ double MSRoutingEngine::myMinEdgePriority(std::numeric_limits<double>::max());
 double MSRoutingEngine::myEdgePriorityRange(0);
 bool MSRoutingEngine::myDynamicRandomness(false);
 bool MSRoutingEngine::myHaveExtras(false);
+bool MSRoutingEngine::myHavePathPenalties(false);
 
 SUMOAbstractRouter<MSEdge, SUMOVehicle>::Operation MSRoutingEngine::myEffortFunc = &MSRoutingEngine::getEffort;
 #ifdef HAVE_FOX
@@ -180,6 +182,7 @@ MSRoutingEngine::initWeightConstants(const OptionsCont& oc) {
     }
     myDynamicRandomness = oc.getBool("weights.random-factor.dynamic");
     myHaveExtras = gRoutingPreferences || myPriorityFactor != 0 || gWeightsRandomFactor != 1;
+    myHavePathPenalties = false;
 }
 
 
@@ -214,12 +217,25 @@ MSRoutingEngine::_initEdgeWeights(std::vector<double>& edgeSpeeds, std::vector<s
 
 
 double
-MSRoutingEngine::getEffort(const MSEdge* const e, const SUMOVehicle* const v, double) {
+MSRoutingEngine::getEffortBase(const MSEdge* const e, const SUMOVehicle* const v) {
     const int id = e->getNumericalID();
     if (id < (int)myEdgeSpeeds.size()) {
         return MAX2(e->getLength() / MAX2(myEdgeSpeeds[id], NUMERICAL_EPS), e->getMinimumTravelTime(v));
     }
     return e->getMinimumTravelTime(v);
+}
+
+
+double
+MSRoutingEngine::getEffort(const MSEdge* const e, const SUMOVehicle* const v, double) {
+    double effort = getEffortBase(e, v);
+    if (myHavePathPenalties && v != nullptr) {
+        const MSDevice_Routing* const routingDevice = static_cast<const MSDevice_Routing*>(v->getDevice(typeid(MSDevice_Routing)));
+        if (routingDevice != nullptr) {
+            effort *= routingDevice->getEdgePenalty(e);
+        }
+    }
+    return effort;
 }
 
 
@@ -236,9 +252,15 @@ MSRoutingEngine::getEffortBike(const MSEdge* const e, const SUMOVehicle* const v
 double
 MSRoutingEngine::getEffortExtra(const MSEdge* const e, const SUMOVehicle* const v, double t) {
     double effort = (!myBikeSpeeds || v == nullptr || v->getVClass() != SVC_BICYCLE
-                     ? getEffort(e, v, t)
+                     ? getEffortBase(e, v)
                      : getEffortBike(e, v, t));
     applyExtras(e, v, SIMSTEP, effort);
+    if (myHavePathPenalties && v != nullptr) {
+        const MSDevice_Routing* const routingDevice = static_cast<const MSDevice_Routing*>(v->getDevice(typeid(MSDevice_Routing)));
+        if (routingDevice != nullptr) {
+            effort *= routingDevice->getEdgePenalty(e);
+        }
+    }
     return effort;
 }
 
@@ -408,7 +430,7 @@ MSRoutingEngine::getLoadedCCH() {
     const OptionsCont& oc = OptionsCont::getOptions();
     if (myCCHLive == nullptr && oc.getString("routing-algorithm") == "CCH") {
         // restored before the first routing: fill with the effort initRouter will choose
-        myEffortFunc = ((myHaveExtras || oc.getBool("device.rerouting.bike-speeds")) ? &MSRoutingEngine::getEffortExtra : &MSRoutingEngine::getEffort);
+        myEffortFunc = ((myHaveExtras || oc.getBool("device.rerouting.bike-speeds") || myHavePathPenalties) ? &MSRoutingEngine::getEffortExtra : &MSRoutingEngine::getEffort);
         buildCCHLive();
     }
     return myCCHLive;
@@ -494,6 +516,12 @@ MSRoutingEngine::getPublishedCCHMetric(SUMOVehicleClass /* vClass */, SUMOTime /
     // than on another type's metric.
     if (veh == nullptr || myCCHLive == nullptr) {
         return nullptr;
+    }
+    if (myHavePathPenalties) {
+        const MSDevice_Routing* const routingDevice = static_cast<const MSDevice_Routing*>(veh->getDevice(typeid(MSDevice_Routing)));
+        if (routingDevice != nullptr && routingDevice->hasEdgePenalties()) {
+            return nullptr;
+        }
     }
     const MSVehicleType* type = &veh->getVehicleType();
     if (type->isVehicleSpecific()) {
@@ -629,7 +657,7 @@ MSRoutingEngine::initRouter(SUMOVehicle* vehicle) {
     const std::string routingAlgorithm = oc.getString("routing-algorithm");
     const bool hasPermissions = MSNet::getInstance()->hasPermissions();
     myBikeSpeeds = oc.getBool("device.rerouting.bike-speeds");
-    myEffortFunc = ((myHaveExtras || myBikeSpeeds) ? &MSRoutingEngine::getEffortExtra : &MSRoutingEngine::getEffort);
+    myEffortFunc = ((myHaveExtras || myBikeSpeeds || myHavePathPenalties) ? &MSRoutingEngine::getEffortExtra : &MSRoutingEngine::getEffort);
 
     SUMOAbstractRouter<MSEdge, SUMOVehicle>* router = nullptr;
     if (routingAlgorithm == "dijkstra") {
@@ -889,6 +917,7 @@ MSRoutingEngine::cleanup() {
         myCachedRoutes.clear();
     }
     myAdaptationStepsIndex = 0;
+    myHavePathPenalties = false;
     cleanupCCH();
 #ifdef HAVE_FOX
     if (MSGlobals::gNumThreads > 1) {
@@ -1054,10 +1083,15 @@ MSRoutingEngine::RoutingTask::run(MFXWorkerThread* context) {
     const MSEdge* source = *myVehicle.getRoute().begin();
     const MSEdge* dest = myVehicle.getRoute().getLastEdge();
     if (source->isTazConnector() && dest->isTazConnector()) {
-        const std::pair<const MSEdge*, const MSEdge*> key = std::make_pair(source, dest);
-        FXMutexLock lock(myRouteCacheMutex);
-        if (MSRoutingEngine::myCachedRoutes.find(key) == MSRoutingEngine::myCachedRoutes.end()) {
-            MSRoutingEngine::myCachedRoutes[key] = myVehicle.getRoutePtr();
+        const MSDevice_Routing* const routingDevice = myHavePathPenalties
+                ? static_cast<const MSDevice_Routing*>(myVehicle.getDevice(typeid(MSDevice_Routing)))
+                : nullptr;
+        if (routingDevice == nullptr || !routingDevice->hasEdgePenalties()) {
+            const std::pair<const MSEdge*, const MSEdge*> key = std::make_pair(source, dest);
+            FXMutexLock lock(myRouteCacheMutex);
+            if (MSRoutingEngine::myCachedRoutes.find(key) == MSRoutingEngine::myCachedRoutes.end()) {
+                MSRoutingEngine::myCachedRoutes[key] = myVehicle.getRoutePtr();
+            }
         }
     }
 }
