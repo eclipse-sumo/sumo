@@ -149,6 +149,11 @@ class positions:
                     x = 498
                     y = 236
 
+                # upper side of the center junction shape
+                class centerShapeTop:
+                    x = 500
+                    y = 174
+
                 class up:
                     x = 495
                     y = 23

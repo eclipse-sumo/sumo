@@ -44,8 +44,13 @@ GNEMoveOperation*
 GNEMoveElementJunction::getMoveOperation() {
     // edit depending if shape is being edited
     if (myJunction->isShapeEdited()) {
-        // calculate move shape operation
-        return getEditShapeOperation(myJunction, myJunction->getNBNode()->getShape(), false);
+        if (myJunction->getNet()->getViewParent()->getMoveFrame()->getNetworkMoveOptions()->getMoveWholePolygons()) {
+            // move entire shape
+            return new GNEMoveOperation(this, myJunction->getNBNode()->getShape());
+        } else {
+            // calculate move shape operation
+            return getEditShapeOperation(myJunction, myJunction->getNBNode()->getShape(), false);
+        }
     } else {
         // return move junction position
         return new GNEMoveOperation(this, myJunction->getNBNode()->getPosition());

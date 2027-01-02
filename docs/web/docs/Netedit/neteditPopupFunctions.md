@@ -152,7 +152,7 @@ Crossing after editing their shape
 - *Remove geometry point*: Remove the closest geometry point from the shape
 - The new shape is confirmed with the *<Enter\>* key and discarded with *<Esc\>*.
 
-The green polygon outline allows adding and moving geometry points by left-clicking anywhere on the outline and dragging. Shift-clicking a geometry point deletes it.
+The green polygon outline allows adding and moving geometry points by left-clicking anywhere on the outline and dragging. Shift-clicking a geometry point deletes it. While a junction shape is edited, *Move whole polygons* can be checked in the move mode frame. Dragging the junction then moves the whole shape.
 
 ## Additionals
 
