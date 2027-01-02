@@ -48,6 +48,7 @@ public:
     static libsumo::TraCIPositionVector getShape(const std::string& junctionID);
     static const std::vector<std::string> getIncomingEdges(const std::string& junctionID);
     static const std::vector<std::string> getOutgoingEdges(const std::string& junctionID);
+    static std::vector<libsumo::TraCIApproachingData> getApproaching(const std::string& laneID, const std::string& targetLaneID);
 
     LIBSUMO_ID_PARAMETER_API
     LIBSUMO_SUBSCRIPTION_API

@@ -361,6 +361,21 @@ TraCIServer::wrapJunctionFoeVector(const std::string& /* objID */, const int /* 
 
 
 bool
+TraCIServer::wrapApproachingDataVector(const std::string& /* objID */, const int /* variable */, const std::vector<libsumo::TraCIApproachingData>& value) {
+    StoHelp::writeCompound(myWrapperStorage, 1 + (int)value.size() * 5);
+    StoHelp::writeTypedInt(myWrapperStorage, (int)value.size());
+    for (const auto& a : value) {
+        StoHelp::writeTypedString(myWrapperStorage, a.id);
+        StoHelp::writeTypedUnsignedByte(myWrapperStorage, a.willPass);
+        StoHelp::writeTypedDouble(myWrapperStorage, a.dist);
+        StoHelp::writeTypedDouble(myWrapperStorage, a.arrivalTime);
+        StoHelp::writeTypedDouble(myWrapperStorage, a.leavingTime);
+    }
+    return true;
+}
+
+
+bool
 TraCIServer::wrapNextStopDataVector(const std::string& /* objID */, const int variable, const std::vector<libsumo::TraCINextStopData>& value) {
     StoHelp::writeCompound(myWrapperStorage, 1 + (int)value.size() * 4);
     StoHelp::writeTypedInt(myWrapperStorage, (int)value.size());
@@ -499,6 +514,7 @@ TraCIServer::TraCIServer(const SUMOTime begin, const int port, const int numClie
     myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_LANE_VARIABLE, libsumo::VAR_ANGLE));
     myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_LANE_VARIABLE, libsumo::LANE_CHANGES));
     myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_LANE_VARIABLE, libsumo::VAR_FOES));
+    myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_JUNCTION_VARIABLE, libsumo::VAR_APPROACHING));
     myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE, libsumo::DISTANCE_REQUEST));
     myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE, libsumo::VAR_EDGES));
     myParameterized.insert(std::make_pair(libsumo::CMD_SUBSCRIBE_PERSON_VARIABLE, libsumo::VAR_STAGE));

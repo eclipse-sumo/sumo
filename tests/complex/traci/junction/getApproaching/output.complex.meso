@@ -1,0 +1,94 @@
+ Retrying in 1 seconds
+step 1.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 2.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 3.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 4.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 5.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 6.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 7.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 8.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  first willPass=True distance=-1073741824.00 arrivalTime=7.37 leavingTime=8.61
+step 9.0
+ first road=E0 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  second willPass=True distance=-1073741824.00 arrivalTime=9.04 leavingTime=10.35
+step 10.0
+ first road=E1 pos=0.00
+ second road=E0 pos=0.00
+ approaching
+  second willPass=True distance=-1073741824.00 arrivalTime=9.04 leavingTime=10.35
+step 11.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 12.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 13.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 14.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 15.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 16.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 17.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 18.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 19.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+step 20.0
+ first road=E1 pos=0.00
+ second road=E1 pos=0.00
+ approaching
+Lane 'unknown' is not known
+Lane 'unknown' is not known
+No connection from lane 'E0_0' to lane '-E0_0'

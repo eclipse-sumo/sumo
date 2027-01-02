@@ -941,6 +941,9 @@ TRACI_CONST int LANE_DISALLOWED = 0x35;
 // list of allowed vehicle classes for lane changes (get&set: lanes)
 TRACI_CONST int LANE_CHANGES = 0x3c;
 
+// approaching vehicles of a link (get: junction)
+TRACI_CONST int VAR_APPROACHING = 0x3f;
+
 // list of foe lanes (get: lane, vehicle)
 TRACI_CONST int VAR_FOES = 0x37;
 

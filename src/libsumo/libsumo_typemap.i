@@ -209,6 +209,20 @@ static PyObject* parseConnectionList(const std::vector<libsumo::TraCIConnection>
     return result;
 }
 
+static PyObject* parseApproachingList(const std::vector<libsumo::TraCIApproachingData>& approaching) {
+    PyObject* result = PyTuple_New(approaching.size());
+    int index = 0;
+    for (auto iter = approaching.begin(); iter != approaching.end(); ++iter) {
+        PyTuple_SetItem(result, index++, Py_BuildValue("(sNddd)",
+                                                       iter->id.c_str(),
+                                                       PyBool_FromLong(iter->willPass),
+                                                       iter->dist,
+                                                       iter->arrivalTime,
+                                                       iter->leavingTime));
+    }
+    return result;
+}
+
 static PyObject* parseSubscriptionMap(const std::map<int, std::shared_ptr<libsumo::TraCIResult> >& subMap) {
     PyObject* result = PyDict_New();
     for (auto iter = subMap.begin(); iter != subMap.end(); ++iter) {
@@ -274,6 +288,12 @@ static PyObject* parseSubscriptionMap(const std::map<int, std::shared_ptr<libsum
             const libsumo::TraCIConnectionVectorWrapped* const theConnectionList = dynamic_cast<const libsumo::TraCIConnectionVectorWrapped*>(traciVal);
             if (theConnectionList != nullptr) {
                 pyVal = parseConnectionList(theConnectionList->value);
+            }
+        }
+        if (pyVal == nullptr) {
+            const libsumo::TraCIApproachingDataVectorWrapped* const theApproachingList = dynamic_cast<const libsumo::TraCIApproachingDataVectorWrapped*>(traciVal);
+            if (theApproachingList != nullptr) {
+                pyVal = parseApproachingList(theApproachingList->value);
             }
         }
         if (pyVal == nullptr) {
@@ -424,6 +444,10 @@ static PyObject* parseSubscriptionMap(const std::map<int, std::shared_ptr<libsum
                                                         PyBool_FromLong(iter->egoResponse),
                                                         PyBool_FromLong(iter->foeResponse)));
     }
+};
+
+%typemap(out) std::vector<libsumo::TraCIApproachingData> {
+    $result = parseApproachingList($1);
 };
 
 %typemap(out) std::vector<std::pair<std::string, double> > {
@@ -583,6 +607,8 @@ SUBSCRIBE_HELPER(RouteProbe)
 %shared_ptr(libsumo::TraCISignalConstraintVectorWrapped)
 %shared_ptr(libsumo::TraCIJunctionFoe)
 %shared_ptr(libsumo::TraCIJunctionFoeVectorWrapped)
+%shared_ptr(libsumo::TraCIApproachingData)
+%shared_ptr(libsumo::TraCIApproachingDataVectorWrapped)
 #endif
 
 // replacing vector instances of standard types, see https://stackoverflow.com/questions/8469138
@@ -713,6 +739,7 @@ SELF_NULL_CHECKER(TraCIReservation)
 SELF_NULL_CHECKER(TraCICollision)
 SELF_NULL_CHECKER(TraCISignalConstraint)
 SELF_NULL_CHECKER(TraCIJunctionFoe)
+SELF_NULL_CHECKER(TraCIApproachingData)
 #endif
 
 // %feature("compactdefaultargs") libsumo::Simulation::findRoute;

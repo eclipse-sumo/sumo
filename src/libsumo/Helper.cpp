@@ -2133,6 +2133,15 @@ Helper::SubscriptionWrapper::wrapJunctionFoeVector(const std::string& objID, con
 
 
 bool
+Helper::SubscriptionWrapper::wrapApproachingDataVector(const std::string& objID, const int variable, const std::vector<libsumo::TraCIApproachingData>& value) {
+    auto sl = std::make_shared<TraCIApproachingDataVectorWrapped>();
+    sl->value = value;
+    (*myActiveResults)[objID][variable] = sl;
+    return true;
+}
+
+
+bool
 Helper::SubscriptionWrapper::wrapNextStopDataVector(const std::string& objID, const int variable, const std::vector<libsumo::TraCINextStopData>& value) {
     auto sl = std::make_shared<TraCINextStopDataVectorWrapped>();
     sl->value = value;

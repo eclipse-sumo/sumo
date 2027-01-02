@@ -60,6 +60,7 @@
 %template(TraCIBestLanesDataVector) std::vector<libsumo::TraCIBestLanesData>;
 %template(TraCIConnectionVector) std::vector<libsumo::TraCIConnection>;
 %template(TraCIJunctionFoeVector) std::vector<libsumo::TraCIJunctionFoe>;
+%template(TraCIApproachingDataVector) std::vector<libsumo::TraCIApproachingData>;
 %template(TraCILinkVector) std::vector<libsumo::TraCILink>;
 %template(TraCILinkVectorVector) std::vector< std::vector<libsumo::TraCILink> >;
 %template(TraCINextTLSVector) std::vector<libsumo::TraCINextTLSData>;

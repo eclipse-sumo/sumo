@@ -73,6 +73,19 @@ Junction::getOutgoingEdges(const std::string& junctionID) {
 }
 
 
+std::vector<libsumo::TraCIApproachingData>
+Junction::getApproaching(const std::string& laneID, const std::string& targetLaneID) {
+    std::vector<libsumo::TraCIApproachingData> result;
+    tcpip::Storage content;
+    StoHelp::writeTypedString(content, targetLaneID);
+    std::unique_lock<std::mutex> lock{ libtraci::Connection::getActive().getMutex() };
+    tcpip::Storage& ret = Dom::get(libsumo::VAR_APPROACHING, laneID, &content);
+    ret.readInt(); // components
+    StoHelp::readApproachingDataVector(ret, result);
+    return result;
+}
+
+
 LIBTRACI_PARAMETER_IMPLEMENTATION(Junction, JUNCTION)
 LIBTRACI_SUBSCRIPTION_IMPLEMENTATION(Junction, JUNCTION)
 
