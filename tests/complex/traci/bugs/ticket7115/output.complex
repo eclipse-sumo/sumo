@@ -1,0 +1,7 @@
+ Retrying in 1 seconds
+poi {66: (1.0, 1.0)}
+poly {79: 'test'}
+all poi results {}
+all poly results {}
+poi count 0
+poly count 0
