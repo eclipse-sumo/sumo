@@ -66,24 +66,29 @@ MSDevice_Vehroutes::SortedRouteInfo MSDevice_Vehroutes::myRouteInfos;
 void
 MSDevice_Vehroutes::init() {
     const OptionsCont& oc = OptionsCont::getOptions();
-    if (oc.isSet("vehroute-output")) {
+    mySaveExits = oc.getBool("vehroute-output.exit-times");
+    myLastRouteOnly = oc.getBool("vehroute-output.last-route");
+    myDUAStyle = oc.getBool("vehroute-output.dua");
+    myWriteCosts = oc.getBool("vehroute-output.cost");
+    mySorted = false;
+    myIntendedDepart = oc.getBool("vehroute-output.intended-depart");
+    myRouteLength = oc.getBool("vehroute-output.route-length");
+    mySkipPTLines = oc.getBool("vehroute-output.skip-ptlines");
+    myIncludeIncomplete = oc.getBool("vehroute-output.incomplete");
+    myWriteStopPriorEdges = oc.getBool("vehroute-output.stop-edges");
+    myWriteInternal = oc.getBool("vehroute-output.internal");
+    myRouteInfos.routeOut = nullptr;
+    const bool writeVehRoutes = oc.isSet("vehroute-output");
+    if (writeVehRoutes || mySaveExits) {
+        MSNet::getInstance()->addVehicleStateListener(&myStateListener);
+    }
+    if (writeVehRoutes) {
         OptionsCont::createDeviceByOption("vehroute-output", "routes", "routes_file.xsd");
         OutputDevice& od = OptionsCont::getDeviceByOption("vehroute-output");
         if (!od.isXML()) {
             WRITE_WARNING("Vehroute output does not fully support tabular formats. Sorting and stop output will not work.");
         }
-        mySaveExits = oc.getBool("vehroute-output.exit-times");
-        myLastRouteOnly = oc.getBool("vehroute-output.last-route");
-        myDUAStyle = oc.getBool("vehroute-output.dua");
-        myWriteCosts = oc.getBool("vehroute-output.cost");
         mySorted = myDUAStyle || oc.getBool("vehroute-output.sorted");
-        myIntendedDepart = oc.getBool("vehroute-output.intended-depart");
-        myRouteLength = oc.getBool("vehroute-output.route-length");
-        mySkipPTLines = oc.getBool("vehroute-output.skip-ptlines");
-        myIncludeIncomplete = oc.getBool("vehroute-output.incomplete");
-        myWriteStopPriorEdges = oc.getBool("vehroute-output.stop-edges");
-        myWriteInternal = oc.getBool("vehroute-output.internal");
-        MSNet::getInstance()->addVehicleStateListener(&myStateListener);
         myRouteInfos.routeOut = &od;
     }
 }
@@ -105,7 +110,7 @@ MSDevice_Vehroutes::buildVehicleDevices(SUMOVehicle& v, std::vector<MSVehicleDev
         return nullptr;
     }
     OptionsCont& oc = OptionsCont::getOptions();
-    if (equippedByDefaultAssignmentOptions(oc, "vehroute", v, oc.isSet("vehroute-output"))) {
+    if (equippedByDefaultAssignmentOptions(oc, "vehroute", v, oc.isSet("vehroute-output") || mySaveExits)) {
         if (myLastRouteOnly) {
             maxRoutes = 0;
         }
@@ -336,7 +341,25 @@ MSDevice_Vehroutes::writeXMLRoute(OutputDevice& os, int index) const {
 
 void
 MSDevice_Vehroutes::generateOutput(OutputDevice* /*tripinfoOut*/) const {
-    writeOutput(true);
+    if (OptionsCont::getOptions().isSet("vehroute-output")) {
+        writeOutput(true);
+    }
+}
+
+
+std::string
+MSDevice_Vehroutes::getParameter(const std::string& key) const {
+    if (key == "exitTimes") {
+        if (!mySaveExits) {
+            return "";
+        }
+        std::vector<std::string> exits;
+        for (SUMOTime t : myExits) {
+            exits.push_back(toString(STEPS2TIME(t)));
+        }
+        return joinToString(exits, " ");
+    }
+    throw InvalidArgument("Parameter '" + key + "' is not supported for device of type '" + deviceName() + "'");
 }
 
 
@@ -485,6 +508,9 @@ MSDevice_Vehroutes::addRoute(const std::string& info) {
 
 void
 MSDevice_Vehroutes::writePendingOutput(const bool includeUnfinished) {
+    if (!OptionsCont::getOptions().isSet("vehroute-output")) {
+        return;
+    }
     MSNet* const net = MSNet::getInstance();
 
     if (!includeUnfinished) {
