@@ -856,6 +856,9 @@ public:
     /// @brief Set whether parking related information should be shown
     bool showParkingInfo;
 
+    /// @brief Whether to hide vehicles parked off-road
+    bool hideParkedVehicles;
+
     /// @brief Set whether the charging search related information should be shown
     bool showChargingInfo;
 
