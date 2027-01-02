@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T05:56:28.411649+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <connection-files value="input_connections.con.xml"/>
+        <type-files value="/dev/shm/codex-sumo-net-7584/source/data/typemap/osmNetconvert.typ.xml,/dev/shm/codex-sumo-net-7584/source/data/typemap/osmNetconvertPedestrians.typ.xml,/dev/shm/codex-sumo-net-7584/source/data/typemap/osmNetconvertBicycle.typ.xml"/>
+        <osm-files value="osm.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <projection>
+        <proj.utm value="true"/>
+    </projection>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <formats>
+        <osm.bike-access value="true"/>
+        <osm.sidewalks value="true"/>
+    </formats>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-362705.58,-5762920.91" convBoundary="0.00,0.00,137.34,5.90" origBoundary="13.000000,52.000000,13.002000,52.000000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="cycleway.lane|highway.primary" priority="12" numLanes="2" speed="27.78" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" oneway="0" sidewalkWidth="3.00" bikeLaneWidth="1.25"/>
+
+    <edge id=":2_0" function="internal">
+        <lane id=":2_0_0" index="0" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="0.10" shape="68.65,2.41 68.65,2.41"/>
+    </edge>
+
+    <edge id="10" from="1" to="2" priority="12" type="cycleway.lane|highway.primary" spreadType="center" shape="0.00,3.78 68.64,1.89">
+        <lane id="10_0" index="0" allow="pedestrian" speed="27.78" length="68.67" width="3.00" shape="-0.11,-0.04 68.53,-1.93"/>
+        <lane id="10_1" index="1" allow="bicycle" speed="27.78" length="68.67" width="1.25" shape="-0.05,2.08 68.59,0.19"/>
+        <lane id="10_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="0.01,4.30 68.65,2.41"/>
+        <lane id="10_3" index="3" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="0.10,7.50 68.74,5.61"/>
+    </edge>
+    <edge id="20" from="2" to="3" priority="12" type="cycleway.lane|highway.primary" spreadType="center" shape="68.64,1.89 137.28,0.00">
+        <lane id="20_0" index="0" allow="pedestrian" speed="27.78" length="68.67" width="3.00" shape="68.53,-1.93 137.18,-3.82"/>
+        <lane id="20_1" index="1" allow="bicycle" speed="27.78" length="68.67" width="1.25" shape="68.59,0.19 137.23,-1.70"/>
+        <lane id="20_2" index="2" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="68.65,2.41 137.30,0.52"/>
+        <lane id="20_3" index="3" disallow="pedestrian bicycle tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="27.78" length="68.67" shape="68.74,5.61 137.38,3.72"/>
+    </edge>
+
+    <junction id="1" type="dead_end" x="0.06" y="5.90" incLanes="" intLanes="" shape="0.15,9.10 -0.14,-1.54"/>
+    <junction id="2" type="priority" x="68.70" y="4.01" incLanes="10_0 10_1 10_2 10_3" intLanes=":2_0_0" shape="68.79,7.21 68.49,-3.43 68.79,7.21">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="3" type="dead_end" x="137.34" y="2.12" incLanes="20_0 20_1 20_2 20_3" intLanes="" shape="137.14,-5.32 137.43,5.32"/>
+
+    <connection from="10" to="20" fromLane="2" toLane="2" pass="1" via=":2_0_0" dir="s" state="M"/>
+
+    <connection from=":2_0" to="20" fromLane="0" toLane="2" dir="s" state="M"/>
+
+</net>

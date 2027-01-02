@@ -247,9 +247,11 @@ NIXMLConnectionsHandler::parseLaneInfo(const SUMOSAXAttributes& attributes, NBEd
                                        int* fromLane, int* toLane) {
     if (attributes.hasAttribute(SUMO_ATTR_LANE)) {
         return parseDeprecatedLaneDefinition(attributes, fromEdge, toEdge, fromLane, toLane);
-    } else {
-        return parseLaneDefinition(attributes, fromLane, toLane);
     }
+    bool ok = true;
+    *fromLane = parseLaneReference(attributes, SUMO_ATTR_FROM_LANE, *fromEdge, ok);
+    *toLane = parseLaneReference(attributes, SUMO_ATTR_TO_LANE, *toEdge, ok);
+    return ok;
 }
 
 
@@ -280,14 +282,40 @@ NIXMLConnectionsHandler::parseDeprecatedLaneDefinition(const SUMOSAXAttributes& 
 }
 
 
-inline bool
-NIXMLConnectionsHandler::parseLaneDefinition(const SUMOSAXAttributes& attributes,
-        int* fromLane,
-        int* toLane) {
-    bool ok = true;
-    *fromLane = attributes.get<int>(SUMO_ATTR_FROM_LANE, nullptr, ok);
-    *toLane = attributes.get<int>(SUMO_ATTR_TO_LANE, nullptr, ok);
-    return ok;
+int
+NIXMLConnectionsHandler::parseLaneReference(const SUMOSAXAttributes& attrs, SumoXMLAttr attr, const NBEdge& edge, bool& ok) {
+    bool numeric = true;
+    const int index = attrs.get<int>(attr, nullptr, numeric, false);
+    if (numeric) {
+        return index;
+    }
+    const std::string reference = attrs.getStringSecure(attr, "");
+    const size_t separator = reference.find(':');
+    if (separator == std::string::npos) {
+        return attrs.get<int>(attr, nullptr, ok);
+    }
+    const std::string vehicleClass = reference.substr(0, separator);
+    const std::string relativeIndex = reference.substr(separator + 1);
+    if (!SumoVehicleClassStrings.hasString(vehicleClass)
+            || relativeIndex.find_first_not_of("0123456789") != std::string::npos
+            || !StringUtils::isInt(relativeIndex)) {
+        myErrorMsgHandler->informf(TL("Invalid lane selector '%' for '%' on edge '%'."),
+                                  reference, toString(attr), edge.getID());
+        ok = false;
+        return -1;
+    }
+
+    const SUMOVehicleClass permissions = getVehicleClassID(vehicleClass);
+    int remaining = StringUtils::toInt(relativeIndex);
+    for (int lane = 0; lane < edge.getNumLanes(); ++lane) {
+        if ((edge.getPermissions(lane) & permissions) != 0 && remaining-- == 0) {
+            return lane;
+        }
+    }
+    myErrorMsgHandler->informf(TL("No lane matches '%' for '%' on edge '%'."),
+                              reference, toString(attr), edge.getID());
+    ok = false;
+    return -1;
 }
 
 void
