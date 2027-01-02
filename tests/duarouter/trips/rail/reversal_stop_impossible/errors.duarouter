@@ -1,4 +1,4 @@
 Warning: No connection between edge 'a' and edge '-f' found.
-Error: Mandatory edge '-f' not reachable by vehicle 't0'.
+Error: Train 't0' cannot reach the stop on edge '-f'. Its only incoming connection reverses on edge 'f' (50.09 m), which is shorter than the train (120.00 m).
 Error: The vehicle 't0' has no valid route.
 Quitting (on error).
