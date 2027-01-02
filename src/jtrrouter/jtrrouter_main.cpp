@@ -164,7 +164,7 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
                                           oc.getBool("allow-loops"),
                                           oc.getBool("discount-sources"));
     RORouteDef::setUsingJTRR();
-    RORouterProvider provider(router, new PedestrianRouter<ROEdge, ROLane, RONode, ROVehicle>(),
+    RORouterProvider provider(router, nullptr,
                               new ROIntermodalRouter(RONet::adaptIntermodalRouter, 0, 0, "dijkstra"), nullptr);
     const SUMOTime end = oc.isDefault("end") ? SUMOTime_MAX : string2time(oc.getString("end"));
     loader.processRoutes(string2time(oc.getString("begin")), end,
