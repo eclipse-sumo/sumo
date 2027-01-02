@@ -1,0 +1,5 @@
+<routes>
+    <vType id="car" vClass="passenger" speedFactor="1"/>
+    <route id="through" edges="a b c"/>
+    <vehicle id="restricted" type="car" route="through" depart="0" departLane="best" departSpeed="max"/>
+</routes>

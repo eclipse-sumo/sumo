@@ -24,6 +24,7 @@
 #include <queue>
 #include <map>
 #include <utils/common/SUMOTime.h>
+#include <utils/common/SUMOVehicleClass.h>
 #include <microsim/MSMoveReminder.h>
 
 
@@ -33,6 +34,7 @@
 class MESegment;
 class MEVehicle;
 class MSEdge;
+class MSLane;
 class MSLink;
 class MSVehicleControl;
 class OptionsCont;
@@ -96,12 +98,28 @@ public:
      */
     MESegment* getSegmentForEdge(const MSEdge& e, double pos = 0);
 
+    /// @brief Invalidate lane queue plans when lane permissions change.
+    void invalidateLaneQueuePlans() {
+        ++myLaneQueuePlanVersion;
+    }
+
+    void updateLaneChangePermissions(const MSLane& lane);
+
+    bool hasLaneChangeRestrictions(SUMOVehicleClass vClass) const {
+        return (myRestrictedLaneChangeClasses & vClass) != 0;
+    }
+
+    int getLaneQueuePlanVersion() const {
+        return myLaneQueuePlanVersion;
+    }
+
     /** @brief change to the next segment
      * this handles combinations of the following cases:
      * (ending / continuing route) and (leaving segment / finishing teleport)
      */
     SUMOTime changeSegment(MEVehicle* veh, SUMOTime leaveTime, MESegment* const toSegment,
-                           MSMoveReminder::Notification reason, const bool ignoreLink = false) const;
+                           MSMoveReminder::Notification reason, const bool ignoreLink = false,
+                           const MSLane* entryLane = nullptr) const;
 
     /** @brief Remove all vehicles before quick-loading state */
     void clearState();
@@ -136,7 +154,7 @@ private:
      * @return The vehicle's next segment
      * @todo Recheck the "quick and dirty" stuff (@see MESegment::saveState, @see MESegment::loadState)
      */
-    MESegment* nextSegment(MESegment* s, MEVehicle* v);
+    MESegment* nextSegment(MESegment* s, MEVehicle* v, const MSLane*& entryLane, bool& blockedByLanePlan);
 
 
     /** @brief teleports a vehicle or continues a teleport
@@ -146,6 +164,9 @@ private:
     void teleportVehicle(MEVehicle* veh, MESegment* const toSegment, bool disconnected);
 
 private:
+
+    SVCPermissions myRestrictedLaneChangeClasses = 0;
+    int myLaneQueuePlanVersion = 1;
 
     struct LeaderEvent {
         LeaderEvent(MEVehicle* v);

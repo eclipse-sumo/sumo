@@ -205,9 +205,12 @@ public:
      * @param[in] entryTime The time at which the vehicle wants to enter
      * @param[out] qIdx The index of the queue the vehicle should choose
      * @param[in] init whether the check is done at insertion time
+     * @param[in] teleporting whether to allow entry from a nonadjacent lane
+     * @param[in] entryLane the lane reached along a planned junction connection
      * @return the earliest time a vehicle may be added to this segment
      */
-    SUMOTime hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init = false) const;
+    SUMOTime hasSpaceFor(const MEVehicle* const veh, const SUMOTime entryTime, int& qIdx, const bool init = false,
+                         const bool teleporting = false, const MSLane* entryLane = nullptr) const;
 
     /// @brief update entry blockTime for all queues
     virtual void updateEntryBlockTime(SUMOTime /*time*/) {}
@@ -372,9 +375,12 @@ public:
      * @param[in] tlsPenalty Whether the link should be returned for computing tlsPenalty
      * @return The link to use or 0 without junction control
      */
-    MSLink* getLink(const MEVehicle* veh, bool tlsPenalty = false) const {
-        return myJunctionControl || tlsPenalty ? findLink(veh) : nullptr;
+    MSLink* getLink(const MEVehicle* veh, bool tlsPenalty = false, int queueIndex = -1) const {
+        return myJunctionControl || tlsPenalty ? findLink(veh, queueIndex) : nullptr;
     }
+
+    /// @brief Find a connection from the selected queue into a feasible lane of the next normal edge.
+    MSLink* getLinkToLanePlan(const MEVehicle& veh, int queueIndex, const MSEdge& next, const std::vector<bool>& lanePlan) const;
 
     /** @brief Returns whether the vehicle may use the next link
      *
@@ -540,7 +546,7 @@ public:
      * @param[in] veh The vehicle in question
      * @return The time penalty
      */
-    SUMOTime getLinkPenalty(const MEVehicle* veh) const;
+    SUMOTime getLinkPenalty(const MEVehicle* veh, int queueIndex = -1) const;
 
     /// @brief called when permissions change due to Rerouter or TraCI
     void updatePermissions();
@@ -602,6 +608,8 @@ protected:
 
     /// @brief check jam-avoidance constraints during insertion
     virtual bool hasSpaceForInsertion(const Queue& q, int qIdx, double newOccupancy, SUMOTime entryTime) const;
+
+    std::vector<bool> getIncomingQueues(const MEVehicle& veh) const;
 
     /// @brief whether space vacated by vehicles that left the given queue has not yet reached the upstream end
     virtual bool hasTravelingGaps(int /*qIdx*/, SUMOTime /*time*/) const {
@@ -714,5 +722,5 @@ private:
     MESegment(const std::string& id);
 
     /// @brief Select the connection to the next route edge.
-    MSLink* findLink(const MEVehicle* veh) const;
+    MSLink* findLink(const MEVehicle* veh, int queueIndex) const;
 };
