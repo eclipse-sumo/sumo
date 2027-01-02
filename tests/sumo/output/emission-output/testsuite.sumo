@@ -16,6 +16,9 @@ one_vehicle_waiting
 # one vehicle is moving and stopping for some time (parked)
 one_vehicle_parking
 
+# a vehicle emits again as soon as it returns to the lane after parking
+one_vehicle_parking_reentry
+
 # one vehicle is moving and stopping for some time (parked on road)
 one_vehicle_parking_onRoad
 
