@@ -26,6 +26,7 @@
 #include <string>
 #include <map>
 #include <set>
+#include <vector>
 #ifdef HAVE_FOX
 #include <utils/foxtools/fxheader.h>
 #include <utils/foxtools/MFXSynchQue.h>
@@ -72,6 +73,9 @@ class MSVehicleControl {
 public:
     /// @brief Definition of the internal vehicles map iterator
     typedef std::map<std::string, SUMOVehicle*>::const_iterator constVehIt;
+
+    /// @brief Vehicles grouped by departure time (SUMOTime_MIN for triggered/split vehicles)
+    typedef std::map<SUMOTime, std::vector<SUMOVehicle*> > LineVehicleMap;
 
     /// @brief possible origins of a vehicle definition
     enum VehicleDefinitionSource {
@@ -207,6 +211,12 @@ public:
 
     /// @brief register / unregister depart-triggered vehicles with edges
     void handleTriggeredDepart(SUMOVehicle* v, bool add);
+
+    /// @brief return active vehicles for the given line grouped by departure time
+    const LineVehicleMap& getLineVehicles(const std::string& line) const;
+
+    /// @brief update a vehicle's line and maintain the line lookup index
+    void changeVehicleLine(SUMOVehicle* veh, const std::string& newLine);
 
     /// @name Setting vehicle statistics
     /// @{
@@ -715,8 +725,20 @@ private:
     /// @brief The maximum minGap value encountered in the simulation
     double myMaxMinGap;
 
+    /// @brief compute index key for a vehicle in myLineVehicles
+    static SUMOTime getLineDepartKey(const SUMOVehicleParameter& pars);
+
+    /// @brief insert a vehicle into myLineVehicles if it has a non-empty line
+    void addLineVehicle(SUMOVehicle* v);
+
+    /// @brief remove a vehicle from myLineVehicles if it has a non-empty line
+    void removeLineVehicle(SUMOVehicle* v);
+
     /// @brief List of vehicles which belong to public transport
     std::vector<SUMOVehicle*> myPTVehicles;
+
+    /// @brief Index of active vehicles by line and departure time
+    std::map<std::string, LineVehicleMap> myLineVehicles;
 
     /// @brief List of vehicles which are going to be removed
 #ifdef HAVE_FOX

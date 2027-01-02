@@ -88,6 +88,9 @@ MSInsertionControl::addFlow(SUMOVehicleParameter* const pars, int index) {
     }
     myFlows.emplace_back(flow);
     myFlowIDs.insert(std::make_pair(pars->id, flow.index));
+    if (pars->line != "") {
+        myLineFlows[pars->line].push_back(pars);
+    }
     return true;
 }
 
@@ -303,6 +306,19 @@ MSInsertionControl::determineCandidates(SUMOTime time) {
             vtype = nullptr;
         }
         if (time >= pars->repetitionEnd || pars->repetitionsDone >= scaledRepetitions) {
+            if (pars->line != "") {
+                auto lineIt = myLineFlows.find(pars->line);
+                if (lineIt != myLineFlows.end()) {
+                    auto& vec = lineIt->second;
+                    auto fIt = std::find(vec.begin(), vec.end(), pars);
+                    if (fIt != vec.end()) {
+                        vec.erase(fIt);
+                    }
+                    if (vec.empty()) {
+                        myLineFlows.erase(lineIt);
+                    }
+                }
+            }
             i = myFlows.erase(i);
             MSRoute::checkDist(pars->routeid);
             delete pars;
@@ -427,6 +443,7 @@ MSInsertionControl::clearState() {
     }
     myFlows.clear();
     myFlowIDs.clear();
+    myLineFlows.clear();
     myAllVeh.clearState();
     myPendingEmits.clear();
     myEmitCandidates.clear();
@@ -465,6 +482,13 @@ MSInsertionControl::getFlowPars(const std::string& id) const {
         }
     }
     return nullptr;
+}
+
+const std::vector<const SUMOVehicleParameter*>&
+MSInsertionControl::getLineFlowPars(const std::string& line) const {
+    static const std::vector<const SUMOVehicleParameter*> empty;
+    const auto it = myLineFlows.find(line);
+    return it != myLineFlows.end() ? it->second : empty;
 }
 
 SUMOVehicle*

@@ -2440,7 +2440,7 @@ Vehicle::setSpeedFactor(const std::string& vehID, double factor) {
 
 void
 Vehicle::setLine(const std::string& vehID, const std::string& line) {
-    Helper::getVehicle(vehID)->getParameter().line = line;
+    MSNet::getInstance()->getVehicleControl().changeVehicleLine(Helper::getVehicle(vehID), line);
 }
 
 

@@ -266,17 +266,17 @@ The time spent in an access stage is equal to the "length" attribute of the acce
 It is possible to start the person simulation simultaneously with the start of a vehicle simulation within that vehicle. I.e. the person starts with a ride within the vehicle, when the vehicle is inserted to the simulation. This is possible for a `person` definition and a `personFlow`. In both cases the vehicle must already be loaded in the input file.
 
 !!! note
-    The starting vehicle must already be loaded in the input file
+    The starting vehicle or flow must already be loaded when the person or personFlow is parsed. Depending on route file ordering and `--route-steps`, loading vehicle routes via `--additional-files` ensures that matching vehicles and lines are known during loading.
 
 ## Starting a person in a vehicle
 To start the simulation of a person while riding in a vehicle, the `depart` attribute of the person must be set to `triggered`.
 Additionally the first stage of the plan must be a `ride`. The `from` attribute is not necessary, since the vehicle start position is already defined and used.
-The vehicle is indicated by using only the vehicle ID for the `lines` attribute of the ride. Alternatively, the lines attribute may hold the id of a flow. In this case, most recent vehicle belonging to that flow will receive the person.
+The vehicle is indicated by setting the `lines` attribute of the ride to a single vehicle ID, flow ID, or vehicle `line`. When referencing a flow ID, the most recent vehicle belonging to that flow receives the person. When referencing a `line`, SUMO selects the most recently departed compatible vehicle with remaining capacity and falls back to the most recently departed compatible vehicle if all candidates are full.
 
 ## Starting multiple persons in a vehicle
 To start the simulation of multiple persons with the same plan while riding in a vehicle, `personFlow` can be used. This works by setting the attribute `begin="triggered"`.
 Additionally the first stage of the plan must be a `ride`. The `from` attribute is not necessary, since the vehicle start position is already defined and used.
-The vehicle is indicated by using only the vehicle ID for the `lines` attribute of the ride. Alternatively, the lines attribute may hold the id of a flow. In this case, most recent vehicle belonging to that flow will receive the person.
+The vehicle is indicated by setting the `lines` attribute of the ride to a single vehicle ID, flow ID, or vehicle `line`. When referencing a flow ID, the most recent vehicle belonging to that flow receives the person. When referencing a `line`, SUMO selects the most recently departed compatible vehicle with remaining capacity and falls back to the most recently departed compatible vehicle if all candidates are full.
 If the personFlow is defined with attribute `number`, then all persons will be inserted into the same vehicle.
 If the personFlow is defined with attribute `period`, then the persons will be created with the indicated period and be put in the vehicle at a later time (and possibly different vehicles if a flow id was used in `lines`).
 
