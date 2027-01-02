@@ -3,6 +3,9 @@ loadState
 # Tests the simulation API
 simulation
 
+# Test version retrieval through the simulation domain
+getVersion
+
 # test collision retrieval
 collisions
 

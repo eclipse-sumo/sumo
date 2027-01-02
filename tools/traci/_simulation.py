@@ -245,6 +245,15 @@ class SimulationDomain(Domain):
                         tc.CMD_SUBSCRIBE_SIM_CONTEXT, tc.RESPONSE_SUBSCRIBE_SIM_CONTEXT,
                         _RETURN_VALUE_FUNC)
 
+    def getVersion(self):
+        """getVersion() -> tuple
+
+        Returns the TraCI API version number and the server's SUMO version string.
+        """
+        if self._connection is None:
+            raise FatalTraCIError("Not connected.")
+        return self._connection.getVersion()
+
     @staticmethod
     def walkingStage(edges, arrivalPos, destStop="", description=""):
         return Stage(2, "", "", destStop, edges, 0, 0, 0, "", 0, 0, arrivalPos, description)
