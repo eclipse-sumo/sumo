@@ -1356,6 +1356,15 @@
         <!-- The &apos;tripinfo&apos; devices are set deterministic using a fraction of 1000 -->
         <device.tripinfo.deterministic value="false" type="BOOL"/>
 
+        <!-- The probability for a person to have a &apos;tripinfo&apos; device -->
+        <person-device.tripinfo.probability value="-1" type="FLOAT"/>
+
+        <!-- Assign a &apos;tripinfo&apos; device to named persons -->
+        <person-device.tripinfo.explicit value="" synonymes="person-device.tripinfo.knownveh" deprecated="person-device.tripinfo.knownveh" type="STR[]"/>
+
+        <!-- The &apos;tripinfo&apos; devices are set deterministic using a fraction of 1000 -->
+        <person-device.tripinfo.deterministic value="false" type="BOOL"/>
+
     </tripinfo_device>
 
     <vehroutes_device>

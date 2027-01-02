@@ -22,6 +22,7 @@
 
 #include <set>
 #include <cassert>
+#include <optional>
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/WrappingCommand.h>
@@ -44,6 +45,7 @@ class MSNet;
 class MSStoppingPlace;
 class OutputDevice;
 class SUMOVehicleParameter;
+class SUMOSAXAttributes;
 class SUMOVehicle;
 class MSTransportableDevice;
 
@@ -419,7 +421,7 @@ public:
 
     /** @brief Reconstructs the current state
      */
-    void loadState(const std::string& state);
+    void loadState(const SUMOSAXAttributes& attrs);
 
 protected:
     /// the plan of the transportable
@@ -447,6 +449,8 @@ private:
     const NumericalID myNumericalID;
 
     const long long int myRandomSeed;
+
+    std::optional<bool> myTripinfoSelection;
 
     WrappingCommand<MSTransportable>* myAbortCommand;
 

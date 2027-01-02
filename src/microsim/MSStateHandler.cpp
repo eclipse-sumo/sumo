@@ -530,7 +530,7 @@ MSStateHandler::myEndElement(int element) {
         case SUMO_TAG_CONTAINER: {
             MSTransportableControl& tc = (element == SUMO_TAG_PERSON ? MSNet::getInstance()->getPersonControl() : MSNet::getInstance()->getContainerControl());
             MSTransportable* transportable = tc.get(myAttrs->getString(SUMO_ATTR_ID));
-            transportable->loadState(myAttrs->getString(SUMO_ATTR_STATE));
+            transportable->loadState(*myAttrs);
             tc.fixLoadCount(transportable);
             delete myAttrs;
             myAttrs = nullptr;

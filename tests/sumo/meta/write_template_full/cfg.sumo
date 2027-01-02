@@ -496,6 +496,9 @@
         <device.tripinfo.probability value="-1" type="FLOAT" help="The probability for a vehicle to have a &apos;tripinfo&apos; device"/>
         <device.tripinfo.explicit value="" synonymes="device.tripinfo.knownveh" deprecated="device.tripinfo.knownveh" type="STR[]" help="Assign a &apos;tripinfo&apos; device to named vehicles"/>
         <device.tripinfo.deterministic value="false" type="BOOL" help="The &apos;tripinfo&apos; devices are set deterministic using a fraction of 1000"/>
+        <person-device.tripinfo.probability value="-1" type="FLOAT" help="The probability for a person to have a &apos;tripinfo&apos; device"/>
+        <person-device.tripinfo.explicit value="" synonymes="person-device.tripinfo.knownveh" deprecated="person-device.tripinfo.knownveh" type="STR[]" help="Assign a &apos;tripinfo&apos; device to named persons"/>
+        <person-device.tripinfo.deterministic value="false" type="BOOL" help="The &apos;tripinfo&apos; devices are set deterministic using a fraction of 1000"/>
     </tripinfo_device>
 
     <vehroutes_device>

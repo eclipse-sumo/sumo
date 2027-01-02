@@ -20,10 +20,13 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cstdint>
+#include <limits>
 #include <utils/options/OptionsCont.h>
 #include <utils/common/StringUtils.h>
 #include <microsim/MSVehicle.h>
 #include <microsim/transportables/MSTransportable.h>
+#include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/MSVehicleControl.h>
 #include <microsim/MSEdge.h>
 
@@ -57,7 +60,6 @@
 // static member variables
 // ===========================================================================
 const std::string MSDevice::LOADSTATE_DEVICENAMES("LOADSTATE_DEVICENAMES");
-std::map<std::string, std::set<std::string> > MSDevice::myExplicitIDs;
 std::map<std::string, MSDevice::DefaultAssignment> MSDevice::myDefaultAssignments[2];
 SumoRNG MSDevice::myEquipmentRNG("deviceEquipment");
 
@@ -92,6 +94,7 @@ MSDevice::insertOptions(OptionsCont& oc) {
     MSDevice_Taxi::insertOptions(oc);
     MSDevice_GLOSA::insertOptions(oc);
     MSDevice_Tripinfo::insertOptions(oc);
+    insertDefaultAssignmentOptions("tripinfo", "Tripinfo Device", oc, true);
     MSDevice_Vehroutes::insertOptions(oc);
     MSDevice_Friction::insertOptions(oc);
     MSDevice_FCDReplay::insertOptions(oc);
@@ -164,16 +167,37 @@ MSDevice::getDefaultAssignment(const OptionsCont& oc, const std::string& deviceN
     auto it = cache.find(deviceName);
     if (it == cache.end()) {
         DefaultAssignment d;
-        d.prefix = (isPerson ? "person-device." : "device.") + deviceName;
+        const std::string prefix = (isPerson ? "person-device." : "device.") + deviceName;
         d.parameterKey = "has." + deviceName + ".device";
-        d.probabilityKey = d.prefix + ".probability";
-        d.deterministic = oc.exists(d.prefix + ".deterministic") && oc.getBool(d.prefix + ".deterministic");
+        d.probabilityKey = prefix + ".probability";
+        d.deterministic = oc.exists(prefix + ".deterministic") && oc.getBool(prefix + ".deterministic");
         d.numberGiven = d.deterministic || (oc.exists(d.probabilityKey) && oc.getFloat(d.probabilityKey) >= 0.);
         d.probability = d.numberGiven ? oc.getFloat(d.probabilityKey) : 0;
-        d.nameGiven = oc.exists(d.prefix + ".explicit") && oc.isSet(d.prefix + ".explicit");
-        it = cache.emplace(deviceName, d).first;
+        d.nameGiven = oc.exists(prefix + ".explicit") && oc.isSet(prefix + ".explicit");
+        if (d.nameGiven) {
+            const std::vector<std::string> idList = oc.getStringVector(prefix + ".explicit");
+            d.explicitIDs.insert(idList.begin(), idList.end());
+        }
+        it = cache.emplace(deviceName, std::move(d)).first;
     }
     return it->second;
+}
+
+
+std::optional<bool>
+MSDevice::getPersonTripinfoAssignment(MSTransportable& person) {
+    const OptionsCont& oc = OptionsCont::getOptions();
+    const DefaultAssignment& defaults = getDefaultAssignment(oc, "tripinfo", true);
+    const SUMOVTypeParameter& type = person.getVehicleType().getParameter();
+    if (!defaults.nameGiven && !defaults.numberGiven
+            && !person.getParameter().hasParameter(defaults.parameterKey)
+            && !type.hasParameter(defaults.parameterKey) && !type.hasParameter(defaults.probabilityKey)) {
+        return std::nullopt;
+    }
+    // Use the seeded person hash so tripinfo assignment does not change other device draws.
+    const double sample = static_cast<double>(person.getRandomSeed()) / (std::numeric_limits<std::uint32_t>::max() + 1.);
+    const int loadedPersons = MSNet::getInstance()->getPersonControl().getLoadedNumber();
+    return equippedByDefaultAssignmentOptions(oc, "tripinfo", person, true, true, loadedPersons, sample);
 }
 
 
