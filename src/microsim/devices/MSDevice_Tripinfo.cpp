@@ -23,6 +23,7 @@
 #include <config.h>
 
 #include <microsim/MSGlobals.h>
+#include <utils/common/MsgHandler.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
@@ -43,6 +44,7 @@
 // static members
 // ===========================================================================
 std::set<const MSDevice_Tripinfo*, ComparatorNumericalIdLess> MSDevice_Tripinfo::myPendingOutput;
+std::set<std::string> MSDevice_Tripinfo::myOutputAttributes;
 
 int MSDevice_Tripinfo::myVehicleCount(0);
 int MSDevice_Tripinfo::myUndepartedVehicleCount(0);
@@ -86,6 +88,29 @@ void
 MSDevice_Tripinfo::insertOptions(OptionsCont& oc) {
     oc.addOptionSubTopic("Tripinfo Device");
     insertDefaultAssignmentOptions("tripinfo", "Tripinfo Device", oc);
+}
+
+
+bool
+MSDevice_Tripinfo::checkOptions(const OptionsCont& oc) {
+    static const std::set<std::string> supported = {
+        "id", "depart", "departLane", "departPos", "departPosLat", "departSpeed", "departDelay",
+        "arrival", "arrivalLane", "arrivalPos", "arrivalPosLat", "arrivalSpeed", "duration", "routeLength",
+        "waitingTime", "waitingCount", "stopTime", "timeLoss", "rerouteNo", "devices", "vType", "speedFactor",
+        "vaporized", "type", "traveltime"
+    };
+    myOutputAttributes.clear();
+    for (const std::string& name : oc.getStringVector("tripinfo-output.attributes")) {
+        if (name == "all") {
+            myOutputAttributes = supported;
+        } else if (supported.count(name) != 0) {
+            myOutputAttributes.insert(name);
+        } else {
+            WRITE_ERRORF(TL("Unknown tripinfo-output attribute '%'."), name);
+            return false;
+        }
+    }
+    return true;
 }
 
 
@@ -344,37 +369,38 @@ MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
     // write
     OutputDevice& os = *tripinfoOut;
     os.openTag("tripinfo").writeAttr("id", myHolder.getID());
-    os.writeAttr("depart", myHolder.hasDeparted() ? time2string(myHolder.getDeparture()) : "-1");
-    os.writeAttr("departLane", myDepartLane);
-    os.writeAttr("departPos", myHolder.getDepartPos());
+    const auto write = MSDevice_Tripinfo::getAttributeWriter(os);
+    write("depart", myHolder.hasDeparted() ? time2string(myHolder.getDeparture()) : "-1");
+    write("departLane", myDepartLane);
+    write("departPos", myHolder.getDepartPos());
     if (MSGlobals::gLateralResolution > 0) {
-        os.writeAttr("departPosLat", myDepartPosLat);
+        write("departPosLat", myDepartPosLat);
     }
-    os.writeAttr("departSpeed", myDepartSpeed);
+    write("departSpeed", myDepartSpeed);
     SUMOTime departDelay = myHolder.getDepartDelay();
     const SUMOVehicleParameter& param = myHolder.getParameter();
     if (!myHolder.hasDeparted()) {
         assert(param.depart <= SIMSTEP || param.departProcedure != DepartDefinition::GIVEN);
         departDelay = SIMSTEP - param.depart;
     }
-    os.writeAttr("departDelay", time2string(departDelay));
-    os.writeAttr("arrival", time2string(myArrivalTime));
-    os.writeAttr("arrivalLane", myArrivalLane);
-    os.writeAttr("arrivalPos", myArrivalPos);
+    write("departDelay", time2string(departDelay));
+    write("arrival", time2string(myArrivalTime));
+    write("arrivalLane", myArrivalLane);
+    write("arrivalPos", myArrivalPos);
     if (MSGlobals::gLateralResolution > 0) {
-        os.writeAttr("arrivalPosLat", myArrivalPosLat);
+        write("arrivalPosLat", myArrivalPosLat);
     }
-    os.writeAttr("arrivalSpeed", myArrivalSpeed);
-    os.writeAttr("duration", time2string(duration));
-    os.writeAttr("routeLength", routeLength);
-    os.writeAttr(SUMO_ATTR_WAITINGTIME, time2string(myWaitingTime));
-    os.writeAttr(SUMO_ATTR_WAITINGCOUNT, myWaitingCount);
-    os.writeAttr(SUMO_ATTR_STOPTIME, time2string(myStoppingTime));
-    os.writeAttr(SUMO_ATTR_TIMELOSS, time2string(timeLoss));
-    os.writeAttr("rerouteNo", myHolder.getNumberReroutes());
-    os.writeAttr("devices", toString(myHolder.getDevices()));
-    os.writeAttr("vType", myHolder.getVehicleType().getID());
-    os.writeAttr("speedFactor", myHolder.getChosenSpeedFactor());
+    write("arrivalSpeed", myArrivalSpeed);
+    write("duration", time2string(duration));
+    write("routeLength", routeLength);
+    write("waitingTime", time2string(myWaitingTime));
+    write("waitingCount", myWaitingCount);
+    write("stopTime", time2string(myStoppingTime));
+    write("timeLoss", time2string(timeLoss));
+    write("rerouteNo", myHolder.getNumberReroutes());
+    write("devices", toString(myHolder.getDevices()));
+    write("vType", myHolder.getVehicleType().getID());
+    write("speedFactor", myHolder.getChosenSpeedFactor());
     std::string vaporized;
     switch (myArrivalReason) {
         case MSMoveReminder::NOTIFICATION_VAPORIZED_CALIBRATOR:
@@ -405,7 +431,7 @@ MSDevice_Tripinfo::generateOutput(OutputDevice* tripinfoOut) const {
             }
             break;
     }
-    os.writeAttr("vaporized", vaporized);
+    write("vaporized", vaporized);
     // cannot close tag because emission device output might follow
 }
 

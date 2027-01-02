@@ -54,3 +54,6 @@ timeLoss_stop
 
 # Testing error cases
 errors
+
+# Select attributes for vehicles, persons and containers
+attributes

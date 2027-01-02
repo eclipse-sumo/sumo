@@ -1,6 +1,9 @@
 # The file can not be opened
 file_false
 
+# Reject an attribute that does not occur in trip records
+unknown_attribute
+
 
 
 

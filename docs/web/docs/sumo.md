@@ -132,6 +132,7 @@ configuration:
 | **--summary-output.period** {{DT_TIME}} | Save summary-output with the given period; *default:* **-1** |
 | **--person-summary-output** {{DT_FILE}} | Save aggregated person counts into FILE |
 | **--tripinfo-output** {{DT_FILE}} | Save single vehicle trip info into FILE |
+| **--tripinfo-output.attributes** {{DT_STR_LIST}} | List attributes to write on tripinfo, personinfo and containerinfo records |
 | **--tripinfo-output.write-unfinished** {{DT_BOOL}} | Write tripinfo output for vehicles which have not arrived at simulation end; *default:* **false** |
 | **--tripinfo-output.write-undeparted** {{DT_BOOL}} | Write tripinfo output for vehicles which have not departed at simulation end because of depart delay; *default:* **false** |
 | **--personinfo-output** {{DT_FILE}} | Save personinfo and containerinfo to separate FILE |

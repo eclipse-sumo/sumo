@@ -241,6 +241,9 @@ MSFrame::fillOptions() {
     oc.addSynonyme("tripinfo-output", "tripinfo");
     oc.addDescription("tripinfo-output", "Output", TL("Save single vehicle trip info into FILE"));
 
+    oc.doRegister("tripinfo-output.attributes", new Option_StringVector());
+    oc.addDescription("tripinfo-output.attributes", "Output", TL("List attributes to write on tripinfo, personinfo and containerinfo records"));
+
     oc.doRegister("tripinfo-output.write-unfinished", new Option_Bool(false));
     oc.addDescription("tripinfo-output.write-unfinished", "Output", TL("Write tripinfo output for vehicles which have not arrived at simulation end"));
 

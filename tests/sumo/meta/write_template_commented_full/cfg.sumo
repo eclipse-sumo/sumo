@@ -237,6 +237,9 @@
         <!-- Save single vehicle trip info into FILE -->
         <tripinfo-output value="" synonymes="tripinfo" type="FILE"/>
 
+        <!-- List attributes to write on tripinfo, personinfo and containerinfo records -->
+        <tripinfo-output.attributes value="" type="STR[]"/>
+
         <!-- Write tripinfo output for vehicles which have not arrived at simulation end -->
         <tripinfo-output.write-unfinished value="false" type="BOOL"/>
 
