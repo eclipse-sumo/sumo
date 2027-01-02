@@ -427,6 +427,8 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
     with sumolib.openz(options.route_output, mode='w') as output_file:
         sumolib.xml.writeHeader(output_file, root="routes", options=options)
         shapes_written = set()
+        sort_output = getattr(options, 'sort', False)
+        sorted_vehicles = []
 
         for day, row, main_shape, line_trip, first_edge, last_edge in vehicles:
             stop_list = gtfs_data.take(stop_rows.get(row.trip_id, ())).sort_values("stop_sequence")
@@ -448,18 +450,21 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
 
             # determine departure from first valid stop
             depart = None
+            depart_sec = 0
             for stop in stops:
                 if stop.stop_item_id:
-                    depart = ft(parseTime(str(stop.arrival_fixed.days + day) +
-                                ":" + str(stop.arrival_fixed).split(' ')[2]))
+                    depart_sec = parseTime(str(stop.arrival_fixed.days + day) +
+                                           ":" + str(stop.arrival_fixed).split(' ')[2])
+                    depart = ft(depart_sec)
                     break
 
             out_trip = trip_ids.get(row.trip_id, row.trip_id)
             out_route = route_ids.get(row.route_id, row.route_id)
             out_line_trip = trip_ids.get(line_trip, line_trip)
+            vehicle_output = io.StringIO() if sort_output else output_file
             veh_attr = ("%s.%s" % (out_trip, day), out_shape, "%s_%s" % (out_route, out_line_trip),
                         depart, first_edge, last_edge, vtype_out, pt_color)
-            output_file.write(u'    <vehicle id="%s" route="%s" line="%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
+            vehicle_output.write(u'    <vehicle id="%s" route="%s" line="%s" depart="%s" departEdge="%s" arrivalEdge="%s" type="%s"%s>\n' % veh_attr)  # noqa
             params = [("gtfs.route_name", row.route_short_name)]
             if row.trip_headsign:
                 params.append(("gtfs.trip_headsign", row.trip_headsign))
@@ -475,7 +480,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                            ("gtfs.destination_stop", lastStop.stop_name),
                            ("gtfs.destination_arrrival", ft(lastArrival))]
             for k, v in params:
-                output_file.write(u'        <param key="%s" value=%s/>\n' % (
+                vehicle_output.write(u'        <param key="%s" value=%s/>\n' % (
                     k, sumolib.xml.quoteattr(str(v), True)))
 
             check_seq = -1
@@ -496,7 +501,7 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                                     ":" + str(stop.departure_fixed).split(' ')[2])),
                                  stop.stop_sequence, last_sequence,
                                  sumolib.xml.quoteattr(stop.stop_name, True))
-                    output_file.write(u'        <stop busStop="%s" arrival="%s" duration="%s" until="%s"/><!--stopSequence="%s/%s" %s-->\n' % stop_attr)  # noqa
+                    vehicle_output.write(u'        <stop busStop="%s" arrival="%s" duration="%s" until="%s"/><!--stopSequence="%s/%s" %s-->\n' % stop_attr)  # noqa
                 elif stop_index < check_seq:
                     # stop not downstream
                     sequence_errors.append((out_stop_id, sumolib.xml.quoteattr(stop.stop_name, True),
@@ -504,7 +509,11 @@ def write_gtfs_osm_outputs(options, map_routes, map_stops, missing_stops, missin
                                             sumolib.xml.quoteattr(str(row.trip_headsign), True), row.direction_id,
                                             out_trip))
 
-            output_file.write(u'    </vehicle>\n')
+            vehicle_output.write(u'    </vehicle>\n')
+            if sort_output:
+                sorted_vehicles.append((depart_sec, veh_attr[0], vehicle_output.getvalue()))
+        for _, _, vehicle_xml in sorted(sorted_vehicles, key=lambda vehicle: (vehicle[0], vehicle[1])):
+            output_file.write(vehicle_xml)
         output_file.write(u'</routes>\n')
     if vtypes is not None:
         gtfsutils.write_vtypes(options, vtypes or None)
