@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T04:13:36.338763+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="n.nod.xml"/>
+        <edge-files value="n.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/home/mark/sumo-goal-20261224/wt/i1/tests/sumo/pedestrian_model/striping/narrow_sidewalk/net.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,20.00,0.00" origBoundary="0.00,0.00,20.00,0.00" projParameter="!"/>
+
+    <edge id="ab" from="a" to="b" priority="-1">
+        <lane id="ab_0" index="0" allow="pedestrian" speed="13.89" length="20.00" width="1.80" shape="0.00,-0.90 20.00,-0.90"/>
+    </edge>
+
+    <junction id="a" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-1.80"/>
+    <junction id="b" type="dead_end" x="20.00" y="0.00" incLanes="ab_0" intLanes="" shape="20.00,-1.80 20.00,0.00"/>
+
+</net>

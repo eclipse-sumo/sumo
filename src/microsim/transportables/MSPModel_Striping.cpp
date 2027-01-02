@@ -204,7 +204,18 @@ MSPModel_Striping::loadState(MSTransportable* transportable, MSStageMoving* stag
 
 int
 MSPModel_Striping::numStripes(const MSLane* lane) {
-    return MAX2(1, (int)floor(lane->getWidth() / stripeWidth));
+    return MAX2(1, (int)floor(lane->getWidth() / stripeWidth + 0.5));
+}
+
+
+double
+MSPModel_Striping::stripeScale(const MSLane* lane) {
+    const int stripes = numStripes(lane);
+    if (stripes > 1 && stripes * stripeWidth > lane->getWidth() + NUMERICAL_EPS) {
+        // squeeze the stripes such that the outer ones stay within the lane
+        return (lane->getWidth() - stripeWidth) / ((stripes - 1) * stripeWidth);
+    }
+    return 1.;
 }
 
 
@@ -741,10 +752,9 @@ MSPModel_Striping::getNextLaneObstacles(NextLanesObstacles& nextLanesObs, const
             transformToCurrentLanePositions(obs, currentDir, nextDir, currentLength, nextLength);
             // complex transformation into the coordinate system of the current lane
             // (pedestrians on next lane may walk at arbitrary angles relative to the current lane)
-            double lateral_offset = (lane->getWidth() - stripeWidth) * 0.5;
-            if ((stripes - nextStripes) % 2 != 0) {
-                lateral_offset += 0.5 * stripeWidth;
-            }
+            const double lateral_offset = (lane->getWidth() - stripeWidth) * 0.5;
+            // the shift by half a stripe belongs to the stripe coordinates and must not be scaled
+            const double stripeShift = (stripes - nextStripes) % 2 != 0 ? 0.5 * stripeWidth : 0.;
             nextDir = currentDir;
             // transform pedestrians into the current coordinate system
             for (int ii = 0; ii < (int)pedestrians.size(); ++ii) {
@@ -757,7 +767,7 @@ MSPModel_Striping::getNextLaneObstacles(NextLanesObstacles& nextLanesObs, const
                 if (relPos == Position::INVALID) {
                     WRITE_WARNINGF("Could not map position % onto lane '%'", pPos, lane->getID());
                 }
-                const double newY = relPos.y() + lateral_offset;
+                const double newY = (relPos.y() + lateral_offset) / stripeScale(lane) + stripeShift;
                 //if (p.getPerson()->getID() == "ped200") std::cout << "    ped=" << p.getPerson()->getID() << "  relX=" << relPos.x() << " relY=" << newY << " latOff=" << lateral_offset << " s=" << p.stripe(newY) << " os=" << p.otherStripe(newY) << "\n";
                 if ((currentDir == FORWARD && relPos.x() >= lane->getLength()) || (currentDir == BACKWARD && relPos.x() < 0)) {
                     addCloserObstacle(obs, relPos.x(), p.stripe(newY), stripes, p.getPerson()->getID(), p.getPerson()->getVehicleType().getWidth(), currentDir, OBSTACLE_PED);
@@ -871,6 +881,7 @@ MSPModel_Striping::moveInDirection(SUMOTime currentTime, std::set<MSPerson*>& ch
                 }
             }
             const double usableWidth = (numStripes(lane) - 1) * stripeWidth;
+            const double scale = stripeScale(lane);
             for (std::set<const WalkingAreaPath*, walkingarea_path_sorter>::iterator it = paths.begin(); it != paths.end(); ++it) {
                 const WalkingAreaPath* path = *it;
                 Pedestrians toDelete;
@@ -899,7 +910,7 @@ MSPModel_Striping::moveInDirection(SUMOTime currentTime, std::set<MSPerson*>& ch
                         }
                     } else {
                         const Position relPos = path->shape.transformToVectorCoordinates(p->getPosition(*p->getStage(), -1));
-                        const double newY = relPos.y() + lateral_offset;
+                        const double newY = (relPos.y() + lateral_offset) / scale;
                         if (relPos != Position::INVALID && newY >= minY && newY <= maxY) {
                             PState* tp = new PState(*p);
                             tp->reset(relPos.x(), newY);
@@ -948,8 +959,8 @@ MSPModel_Striping::moveInDirection(SUMOTime currentTime, std::set<MSPerson*>& ch
                             // when a vehicles moves towards them
                             relCorners.growWidth(SAFETY_GAP / 2);
                             const double xWidth = relCorners.getWidth();
-                            const double vehYmin = MAX2(minY - lateral_offset, relCorners.ymin());
-                            const double vehYmax = MIN2(maxY - lateral_offset, relCorners.ymax());
+                            const double vehYmin = MAX2(minY * scale - lateral_offset, relCorners.ymin());
+                            const double vehYmax = MIN2(maxY * scale - lateral_offset, relCorners.ymax());
                             const double xCenter = relCorners.getCenter().x();
                             Position yMinPos(xCenter, vehYmin);
                             Position yMaxPos(xCenter, vehYmax);
@@ -968,7 +979,7 @@ MSPModel_Striping::moveInDirection(SUMOTime currentTime, std::set<MSPerson*>& ch
                             if (addFront && addBack) {
                                 // add in-between positions
                                 const double yDist = vehYmax - vehYmin;
-                                for (double dist = stripeWidth; dist < yDist; dist += stripeWidth) {
+                                for (double dist = stripeWidth * scale; dist < yDist; dist += stripeWidth * scale) {
                                     const double relDist = dist / yDist;
                                     Position between = (yMinPos * relDist) + (yMaxPos * (1 - relDist));
                                     if (path == debugPath) {
@@ -999,8 +1010,9 @@ bool
 MSPModel_Striping::addVehicleFoe(const MSVehicle* veh, const MSLane* walkingarea, const Position& relPos, double xWidth, double yWidth, double lateral_offset,
                                  double minY, double maxY, Pedestrians& toDelete, Pedestrians& transformedPeds) {
     if (relPos != Position::INVALID) {
-        const double newY = relPos.y() + lateral_offset;
-        if (newY >= minY && newY <= maxY) {
+        const double newY = (relPos.y() + lateral_offset) / stripeScale(walkingarea);
+        // the caller clips vehicles to [minY, maxY], do not lose these positions due to rounding
+        if (newY >= minY - NUMERICAL_EPS && newY <= maxY + NUMERICAL_EPS) {
             PState* tp = new PStateVehicle(veh, walkingarea, relPos.x(), newY, xWidth, yWidth);
             //std::cout << SIMTIME << " addVehicleFoe=" << veh->getID() << " rx=" << relPos.x() << " ry=" << newY << " s=" << tp->stripe() << " o=" << tp->otherStripe() << "\n";
             toDelete.push_back(tp);
@@ -1269,7 +1281,8 @@ MSPModel_Striping::addCrossingVehs(const MSLane* crossing, int stripes, double l
                     vehYmax += minGapToVehicle;
 
                 }
-                for (int s = MAX2(0, PState::stripe(vehYmin)); s < MIN2(PState::stripe(vehYmax), stripes); ++s) {
+                const double scale = stripeScale(crossing);
+                for (int s = MAX2(0, PState::stripe(vehYmin / scale)); s < MIN2(PState::stripe(vehYmax / scale), stripes); ++s) {
                     if ((dir == FORWARD && obs[s].xBack > vo.xBack)
                             || (dir == BACKWARD && obs[s].xFwd < vo.xFwd)) {
                         if (!prio && veh->getSpeed() > SUMO_const_haltingSpeed) {
@@ -1352,13 +1365,14 @@ MSPModel_Striping::getVehicleObstacles(const MSLane* lane, int dir, PState* ped)
     double pRelY = -1.;
     double pWidth = 0.;
     std::string pID;
+    const double scale = stripeScale(lane);
     bool debug = DEBUGCOND2(lane);
     if (ped != nullptr) {
         current = ped->stripe();
         minX = ped->getMinX();
         maxX = ped->getMaxX();
         pRelY = ped->getPosLat();
-        pWidth = ped->getPerson()->getVehicleType().getWidth();
+        pWidth = ped->getPerson()->getVehicleType().getWidth() / scale;
         pID = ped->getPerson()->getID();
         debug = DEBUGCOND(*ped);
     } else if (dir == BACKWARD) {
@@ -1425,8 +1439,8 @@ MSPModel_Striping::getVehicleObstacles(const MSLane* lane, int dir, PState* ped)
             // relY increases from left to right (the other way around from vehicles)
             // XXX lateral offset for partial vehicles
             const double posLat = veh->getLateralPositionOnLane() * (bidi ? -1 : 1);
-            const double vehYmax = 0.5 * (lane->getWidth() + veh->getVehicleType().getWidth() - stripeWidth) - posLat;
-            const double vehYmin = vehYmax - veh->getVehicleType().getWidth();
+            const double vehYmax = (0.5 * (lane->getWidth() + veh->getVehicleType().getWidth() - stripeWidth) - posLat) / scale;
+            const double vehYmin = vehYmax - veh->getVehicleType().getWidth() / scale;
             for (int s = MAX2(0, PState::stripe(vehYmin)); s < MIN2(PState::stripe(vehYmax) + 1, stripes); ++s) {
                 Obstacle prior = vehObs[s];
                 vehObs[s] = vo;
@@ -1571,7 +1585,7 @@ MSPModel_Striping::PState::PState(MSPerson* person, MSStageMoving* stage, const 
         myPosLat = RandHelper::rand() * stripeWidth * (numStripes(lane) - 1);
     } else {
         // vehicle to striping coordinate system
-        myPosLat = posLatConversion(myPosLat, lane->getWidth());
+        myPosLat = posLatConversion(myPosLat, lane->getWidth()) / stripeScale(lane);
     }
     if DEBUGCOND(*this) {
         std::cout << "  added new pedestrian " << myPerson->getID() << " on " << lane->getID() << " myEdgePos=" << myEdgePos << " myPosLat=" << myPosLat << " dir=" << myDir << " route=" << toString(myStage->getRoute()) << "\n";
@@ -2225,10 +2239,11 @@ MSPModel_Striping::PState::getAngle(const MSStageMoving&, SUMOTime) const {
     const PositionVector& shp = myWalkingAreaPath == nullptr ? myLane->getShape() : myWalkingAreaPath->shape;
     double geomX = myWalkingAreaPath == nullptr ? myLane->interpolateLanePosToGeometryPos(myEdgePos) : myEdgePos;
     double angle = shp.rotationAtOffset(geomX) + (myDir == MSPModel::BACKWARD ? M_PI : 0);
+    const double speedLat = mySpeedLat * stripeScale(myLane);
     if (myDir == MSPModel::BACKWARD) {
-        angle += atan2(mySpeedLat, MAX2(mySpeed, NUMERICAL_EPS));
+        angle += atan2(speedLat, MAX2(mySpeed, NUMERICAL_EPS));
     } else { // myDir == MSPModel::FORWARD
-        angle -= atan2(mySpeedLat, MAX2(mySpeed, NUMERICAL_EPS));
+        angle -= atan2(speedLat, MAX2(mySpeed, NUMERICAL_EPS));
     }
     if (angle > M_PI) {
         angle -= 2 * M_PI;
@@ -2384,12 +2399,12 @@ MSPModel_Striping::PState::moveToXY(MSPerson* p, Position pos, MSLane* lane, dou
                 myRemoteXYPos = pos;
             } else {
                 myEdgePos = relPos.x();
-                myPosLat = lateral_offset + relPos.y();
+                myPosLat = (lateral_offset + relPos.y()) / stripeScale(lane);
             }
         } else {
             myWalkingAreaPath = nullptr;
             myEdgePos = lanePos;
-            myPosLat = lateral_offset - lanePosLat;
+            myPosLat = (lateral_offset - lanePosLat) / stripeScale(lane);
             lane->requireCollisionCheck();
         }
         // guess direction

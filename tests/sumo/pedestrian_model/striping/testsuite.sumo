@@ -59,3 +59,6 @@ improper_walk_via_bus_stop_access
 
 # use network speed on crossings and walkingareas
 crossing_speed
+
+# lanes where the number of stripes is rounded up
+narrow_sidewalk

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-14T07:29:02.322026+01:00 by Eclipse SUMO sumo v1_26_0+0586-69dd46f7418
+<!-- generated on 2026-12-26T04:16:15.439760+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -25,10 +25,15 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     </output>
 
     <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
         <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
         <pedestrian.model value="striping"/>
         <pedestrian.striping.dawdling value="0"/>
-    </processing>
+    </persons>
 
     <report>
         <xml-validation value="never"/>
@@ -310,10 +315,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <person id="p0" angle="117.63" pos="0.93" edge=":C_w2" stage="walking"/>
     </timestep>
     <timestep time="90.00">
-        <person id="p0" angle="117.63" pos="2.32" edge=":C_w2" stage="walking"/>
+        <person id="p0" angle="95.83" pos="2.32" edge=":C_w2" stage="walking"/>
     </timestep>
     <timestep time="91.00">
-        <person id="p0" angle="180.00" pos="3.71" edge=":C_w2" stage="walking"/>
+        <person id="p0" angle="176.52" pos="3.71" edge=":C_w2" stage="walking"/>
     </timestep>
     <timestep time="92.00">
         <person id="p0" angle="180.00" pos="84.92" edge="SC" stage="walking"/>

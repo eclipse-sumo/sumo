@@ -1,3 +1,8 @@
+Warning: Vehicle 'WE.5' collision with person 'pedSN.1', lane=':C_0_0', time=22.00, stage=move.
+Warning: Vehicle 'WE.9' collision with person 'pedSN.7', lane=':C_0_0', time=38.00, stage=move.
 Warning: Vehicle 'WE.11' collision with person 'pedSN.11', lane=':C_0_0', time=47.00, stage=move.
-Warning: Vehicle 'WE.24' collision with person 'pedSN.26', lane=':C_0_0', time=84.00, stage=move.
-Warning: Vehicle 'WE.28' collision with person 'pedSN.29', lane=':C_0_0', time=92.00, stage=move.
+Warning: Vehicle 'WE.16' collision with person 'pedSN.15', lane=':C_0_0', time=57.00, stage=move.
+Warning: Vehicle 'WE.21' collision with person 'pedSN.23', lane=':C_0_0', time=77.00, stage=move.
+Warning: Vehicle 'WE.24' collision with person 'pedSN.25', lane=':C_0_0', time=82.00, stage=move.
+Warning: Vehicle 'WE.26' collision with person 'pedSN.28', lane=':C_0_0', time=89.00, stage=move.
+Warning: Vehicle 'WE.32' collision with person 'pedSN.33', lane=':C_0_0', time=102.00, stage=move.

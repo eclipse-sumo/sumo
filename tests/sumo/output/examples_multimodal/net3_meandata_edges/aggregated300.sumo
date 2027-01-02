@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-25T12:37:33.657720+01:00 by Eclipse SUMO sumo v1_27_1+0469-e17aa8a62df
+<!-- generated on 2026-12-26T04:22:57.192749+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -55,7 +55,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <edge id="CS" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" laneChangedFrom="0" laneChangedTo="0" distance="0.00"/>
         <edge id="CW" sampledSeconds="102.00" traveltime="34.00" overlapTraveltime="34.08" density="7.59" overlapDensity="7.59" laneDensity="2.53" occupancy="0.00" waitingTime="0.00" timeLoss="0.00" speed="2.53" speedRelative="0.18" departed="0" arrived="3" entered="3" left="0" laneChangedFrom="0" laneChangedTo="0" flow="69.23" distance="258.45"/>
         <edge id="EC" sampledSeconds="34.00" traveltime="34.00" overlapTraveltime="34.08" density="2.53" overlapDensity="2.53" laneDensity="0.84" occupancy="0.00" waitingTime="0.00" timeLoss="0.00" speed="2.53" speedRelative="0.18" departed="0" arrived="1" entered="1" left="0" laneChangedFrom="0" laneChangedTo="0" flow="23.08" distance="86.15"/>
-        <edge id="NC" sampledSeconds="35.00" traveltime="35.00" overlapTraveltime="35.09" density="2.58" overlapDensity="2.58" laneDensity="0.86" occupancy="0.00" waitingTime="0.00" timeLoss="0.00" speed="2.48" speedRelative="0.18" departed="0" arrived="1" entered="1" left="0" laneChangedFrom="0" laneChangedTo="0" flow="23.08" distance="86.90"/>
+        <edge id="NC" sampledSeconds="34.00" traveltime="34.00" overlapTraveltime="34.08" density="2.51" overlapDensity="2.51" laneDensity="0.84" occupancy="0.00" waitingTime="0.00" timeLoss="0.00" speed="2.56" speedRelative="0.18" departed="0" arrived="1" entered="1" left="0" laneChangedFrom="0" laneChangedTo="0" flow="23.08" distance="86.90"/>
         <edge id="SC" sampledSeconds="171.00" traveltime="42.75" overlapTraveltime="42.86" density="12.84" overlapDensity="12.84" laneDensity="4.28" occupancy="0.00" waitingTime="0.00" timeLoss="0.00" speed="2.00" speedRelative="0.14" departed="0" arrived="3" entered="1" left="1" laneChangedFrom="0" laneChangedTo="0" flow="92.31" distance="341.60"/>
         <edge id="WC" sampledSeconds="70.00" traveltime="70.00" overlapTraveltime="70.17" density="5.21" overlapDensity="5.21" laneDensity="1.74" occupancy="0.00" waitingTime="0.00" timeLoss="0.00" speed="1.23" speedRelative="0.09" departed="0" arrived="0" entered="0" left="1" laneChangedFrom="0" laneChangedTo="0" flow="23.08" distance="86.15"/>
     </interval>

@@ -162,6 +162,7 @@ public:
     // to the left boundary of the lane minus a half stripe width, where right is positive.
     // The vehicle uses the distance to the center of the lane (and left is positive).
     // The function happens to be self inverse so it can be used to convert in both directions.
+    // Striping positions must be multiplied with stripeScale() before and divided by it after the conversion.
     inline static double posLatConversion(const double posLat, const double laneWidth) {
         return .5 * (laneWidth - stripeWidth) - posLat;
     }
@@ -345,7 +346,7 @@ protected:
 
         /// @brief return the lateral offset to the lane center
         double getLatOffset() const {
-            return posLatConversion(myPosLat, myLane->getWidth());
+            return posLatConversion(myPosLat * stripeScale(myLane), myLane->getWidth());
         }
 
         inline double getPosLat() const {
@@ -461,6 +462,9 @@ private:
 
     /// @brief return the maximum number of pedestrians walking side by side
     static int numStripes(const MSLane* lane);
+
+    /// @brief the factor from stripe positions to lateral distances (less than 1 if the stripes are wider than the lane)
+    static double stripeScale(const MSLane* lane);
 
     static Obstacles getNeighboringObstacles(const Pedestrians& pedestrians, int egoIndex, int stripes);
 

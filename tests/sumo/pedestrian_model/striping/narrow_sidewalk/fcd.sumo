@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26T04:16:19.023673+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="x,y,angle"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="striping"/>
+    </persons>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <person id="fwd.0" x="0.00" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="19.00" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="1.00">
+        <person id="center" x="0.00" y="-0.90" angle="90.00"/>
+        <person id="fwd.1" x="0.00" y="-1.48" angle="90.00"/>
+        <person id="fwd.2" x="0.00" y="-1.48" angle="90.00"/>
+        <person id="fwd.0" x="1.14" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="17.81" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="19.00" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="19.00" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="2.00">
+        <person id="fwd.2" x="0.75" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="1.23" y="-1.48" angle="90.00"/>
+        <person id="center" x="1.25" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="2.52" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="16.63" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="17.68" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="18.30" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="3.00">
+        <person id="fwd.2" x="1.83" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="2.43" y="-1.48" angle="90.00"/>
+        <person id="center" x="2.64" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="3.70" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="15.36" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="16.45" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="16.99" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="4.00">
+        <person id="fwd.2" x="3.03" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="3.73" y="-1.48" angle="90.00"/>
+        <person id="center" x="3.79" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="5.07" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="13.99" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="15.20" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="15.75" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="5.00">
+        <person id="fwd.2" x="4.17" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="4.89" y="-1.48" angle="90.00"/>
+        <person id="center" x="4.91" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="6.28" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="12.71" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="13.96" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="14.50" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="6.00">
+        <person id="fwd.2" x="5.52" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="6.06" y="-1.48" angle="90.00"/>
+        <person id="center" x="6.22" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="7.66" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="11.59" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="12.58" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="13.30" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="7.00">
+        <person id="fwd.2" x="6.79" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="7.42" y="-1.48" angle="90.00"/>
+        <person id="center" x="7.57" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="8.96" y="-1.48" angle="90.00"/>
+        <person id="bwd.0" x="10.46" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="11.27" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="11.97" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="8.00">
+        <person id="fwd.2" x="7.96" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="8.74" y="-1.48" angle="90.00"/>
+        <person id="center" x="8.80" y="-0.90" angle="90.00"/>
+        <person id="bwd.0" x="9.10" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="10.06" y="-0.32" angle="270.00"/>
+        <person id="fwd.0" x="10.30" y="-1.48" angle="90.00"/>
+        <person id="bwd.2" x="10.78" y="-0.32" angle="270.00"/>
+    </timestep>
+    <timestep time="9.00">
+        <person id="bwd.0" x="7.80" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="8.81" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="9.08" y="-1.48" angle="90.00"/>
+        <person id="bwd.2" x="9.55" y="-0.32" angle="270.00"/>
+        <person id="fwd.1" x="9.87" y="-1.48" angle="90.00"/>
+        <person id="center" x="10.00" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="11.53" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="10.00">
+        <person id="bwd.0" x="6.45" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="7.43" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="8.24" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="10.29" y="-1.48" angle="90.00"/>
+        <person id="center" x="11.12" y="-0.90" angle="90.00"/>
+        <person id="fwd.1" x="11.21" y="-1.48" angle="90.00"/>
+        <person id="fwd.0" x="12.87" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="11.00">
+        <person id="bwd.0" x="5.34" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="6.13" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="6.95" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="11.63" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="12.34" y="-1.48" angle="90.00"/>
+        <person id="center" x="12.49" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="14.11" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="12.00">
+        <person id="bwd.0" x="3.96" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="4.76" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="5.76" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="12.97" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="13.67" y="-1.48" angle="90.00"/>
+        <person id="center" x="13.72" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="15.47" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="13.00">
+        <person id="bwd.0" x="2.69" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="3.55" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="4.48" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="14.17" y="-1.48" angle="90.00"/>
+        <person id="fwd.1" x="15.00" y="-1.48" angle="90.00"/>
+        <person id="center" x="15.03" y="-0.90" angle="90.00"/>
+        <person id="fwd.0" x="16.76" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="14.00">
+        <person id="bwd.0" x="1.40" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="2.43" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="3.10" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="15.44" y="-1.48" angle="90.00"/>
+        <person id="center" x="16.19" y="-0.90" angle="90.00"/>
+        <person id="fwd.1" x="16.22" y="-1.48" angle="90.00"/>
+        <person id="fwd.0" x="18.01" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="15.00">
+        <person id="bwd.0" x="0.27" y="-0.32" angle="270.00"/>
+        <person id="bwd.1" x="1.18" y="-0.32" angle="270.00"/>
+        <person id="bwd.2" x="1.82" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="16.65" y="-1.48" angle="90.00"/>
+        <person id="center" x="17.34" y="-0.90" angle="90.00"/>
+        <person id="fwd.1" x="17.58" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="16.00">
+        <person id="bwd.2" x="0.60" y="-0.32" angle="270.00"/>
+        <person id="fwd.2" x="17.80" y="-1.48" angle="90.00"/>
+        <person id="center" x="18.60" y="-0.90" angle="90.00"/>
+        <person id="fwd.1" x="18.78" y="-1.48" angle="90.00"/>
+    </timestep>
+    <timestep time="17.00"/>
+</fcd-export>
