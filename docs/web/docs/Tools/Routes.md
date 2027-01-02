@@ -443,6 +443,8 @@ python tools/route/tracegenerator.py -n <net-file> -r <route-file> -o <output-tr
 This script maps a list of (geo) coordinates to a consecutive list of
 edges in a given network (a route)
 
+Set **--retry-delta** to a value greater than **--delta** to retry a disconnected or incomplete mapping once with a wider search radius. The wider match must form a connected route and retain all previously mapped points. If the first route is connected, the retry must also map more points. A complete connected match keeps its original radius.
+
 ```
 python tools/route/tracemapper.py -n <net-file> -t <trace-file> -o <route-output-file>
 ```
