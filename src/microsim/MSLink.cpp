@@ -1812,8 +1812,8 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
                 continue;
             }
             // check whether foe is blocked and might need to change before leaving the junction
-            const bool foeStrategicBlocked = (leader->getLaneChangeModel().isStrategicBlocked() &&
-                                              leader->getCarFollowModel().brakeGap(leader->getSpeed()) <= foeLane->getLength() - leaderBack);
+            const bool foeStrategicBlocked = (ego != nullptr && leader->getLaneChangeModel().isStrategicBlocked()
+                                              && leader->getCarFollowModel().brakeGap(leader->getSpeed()) <= foeLane->getLength() - leaderBack);
             const bool sameInternalEdge = &myInternalLaneBefore->getEdge() == &foeExitLink->getInternalLaneBefore()->getEdge();
 
             const bool foeLaneIsBidi = myInternalLaneBefore->getBidiLane() == foeLane;
@@ -1949,10 +1949,12 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
                     }
                     gap = distToCrossing - ego->getVehicleType().getMinGap() - leaderBackDist2 - foeCrossingWidth;
                 }
-                // if the foe is already moving off the intersection, we may
-                // advance up to the crossing point unless we have the same target or same source
-                // (for sameSource, the crossing point indicates the point of divergence)
-                const bool stopAsap = ((leader->isFrontOnLane(foeLane) ? cannotIgnore : (sameTarget || sameSource))
+                // If only the foe's rear is on the junction, advancing to the crossing
+                // point may block the lateral space it needs for a strategic lane change.
+                // For sameSource, the crossing point indicates the point of divergence.
+                const bool frontOnLane = leader->isFrontOnLane(foeLane);
+                const bool blockedCrossing = !frontOnLane && !sameTarget && !sameSource && foeStrategicBlocked;
+                const bool stopAsap = ((frontOnLane ? cannotIgnore : (sameTarget || sameSource || blockedCrossing))
                                        || (ego != nullptr && ego->getVehicleType().getParameter().getJMParam(SUMO_ATTR_JM_ADVANCE, 1.0) == 0.0));
                 if (gDebugFlag1) {
                     std::cout << " leader=" << leader->getID() << " contLane=" << contLane << " cannotIgnore=" << cannotIgnore << " stopAsap=" << stopAsap << " gap=" << gap << "\n";
@@ -1963,7 +1965,8 @@ MSLink::getLeaderInfo(const MSVehicle* ego, double dist, std::vector<const MSPer
                 const int llFlags = ((fromLeft ? LL_FROM_LEFT : 0) |
                                      (inTheWay ? LL_IN_THE_WAY : 0) |
                                      (sameSource ? LL_SAME_SOURCE : 0) |
-                                     (sameTarget ? LL_SAME_TARGET : 0));
+                                     (sameTarget ? LL_SAME_TARGET : 0) |
+                                     (blockedCrossing ? LL_BLOCKED_CROSSING : 0));
                 result.emplace_back(leader, gap, stopAsap ? -1 : distToCrossing, llFlags, leader->getLatOffset(foeLane));
             }
 
