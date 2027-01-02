@@ -166,6 +166,10 @@ Output Options:
   --vehroute-output FILE               Save single vehicle route info into FILE
   --vehroute-output.exit-times         Write the exit times for all edges
   --vehroute-output.last-route         Write the last route only
+  --vehroute-output.separate-vclass STR[]  Write separate route files for the
+                                        given vehicle classes
+  --vehroute-output.separate-type STR[]  Write separate route files for the
+                                        given vehicle types
   --vehroute-output.sorted             Sorts the output by departure time
   --vehroute-output.dua                Write the output in the duarouter
                                         alternatives style

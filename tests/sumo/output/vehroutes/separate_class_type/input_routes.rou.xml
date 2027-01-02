@@ -1,0 +1,9 @@
+<routes>
+    <vType id="bike" vClass="bicycle" maxSpeed="8"/>
+    <vType id="cargo" vClass="bicycle" maxSpeed="6"/>
+    <route id="r" edges="4/1to3/1"/>
+    <vehicle id="car" depart="0" route="r"/>
+    <person id="walker" depart="0"><stop lane="4/1to3/1_0" duration="2"/></person>
+    <vehicle id="bike" type="bike" depart="1" route="r"/>
+    <vehicle id="delivery" type="cargo" depart="2" route="r"/>
+</routes>
