@@ -154,11 +154,12 @@ public:
      * @param[in] programID The id of the currently loaded program
      * @param[in] type The type of the tls
      * @param[in] offset The offset to start with
+     * @param[in] hasOffset Whether the element specifies an offset
      * @todo Why is the type not verified?
      * @todo Recheck, describe usage of detectorOffset (where does the information come from?)
      */
     void initTrafficLightLogic(const std::string& id, const std::string& programID,
-                               TrafficLightType type, SUMOTime offset);
+                               TrafficLightType type, SUMOTime offset, bool hasOffset);
 
     /** @brief Adds a phase to the currently built traffic lights logic
      *
@@ -302,6 +303,9 @@ protected:
 
     /// @brief The switch offset within the tls
     SUMOTime myOffset;
+
+    /// @brief Whether the current tlLogic specifies an offset
+    bool myHasOffset;
 
     /// @brief The current logic type
     TrafficLightType myLogicType;
