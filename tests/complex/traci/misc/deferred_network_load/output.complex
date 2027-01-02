@@ -1,0 +1,4 @@
+Connected before loading a network: True
+input_net.net.xml lanes: 20 time: 1.0
+input_net2.net.xml lanes: 48 time: 1.0
+Closed a connection without loading a network

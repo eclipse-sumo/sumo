@@ -59,3 +59,6 @@ reload_subscriptions
 
 # verify client command packing without a running simulation
 serialization
+
+# Start the server before choosing a network
+deferred_network_load
