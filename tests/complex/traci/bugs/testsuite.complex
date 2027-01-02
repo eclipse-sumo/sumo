@@ -91,6 +91,9 @@ ticket5674
 # stop with duraiton=0 and until >= 0 should not trigger removal 
 ticket5712
 
+# setRoute(findRoute(getRoadID(), ...)) while on junction
+ticket5829
+
 # changing vehicle type parameters should still trigger vtype specific rerouter
 ticket5831
 
