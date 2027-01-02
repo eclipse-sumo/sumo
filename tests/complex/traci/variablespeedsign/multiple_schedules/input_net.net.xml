@@ -1,0 +1,11 @@
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00"
+              origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+    <edge id="road" from="a" to="b" priority="-1">
+        <lane id="road_0" index="0" speed="20" friction="0.8" length="100" shape="0,-8 100,-8"/>
+        <lane id="road_1" index="1" speed="25" friction="0.9" length="100" shape="0,-5 100,-5"/>
+        <lane id="road_2" index="2" speed="30" friction="1.0" length="100" shape="0,-2 100,-2"/>
+    </edge>
+    <junction id="a" type="dead_end" x="0" y="0" incLanes="" intLanes="" shape="0,-10 0,0"/>
+    <junction id="b" type="dead_end" x="100" y="0" incLanes="road_0 road_1 road_2" intLanes="" shape="100,-10 100,0"/>
+</net>

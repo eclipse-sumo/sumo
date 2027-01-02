@@ -134,8 +134,11 @@ NLTriggerBuilder::parseAndBuildLaneSpeedTrigger(MSNet& net, const SUMOSAXAttribu
     }
     try {
         MSLaneSpeedTrigger* trigger = buildLaneSpeedTrigger(net, id, lanes, file);
-        if (file == "") {
-            trigger->registerParent(SUMO_TAG_VSS, myHandler);
+        if (file.empty()) {
+            if (myLaneSpeedTriggerLoader == nullptr) {
+                myLaneSpeedTriggerLoader = std::make_unique<MSLaneSpeedTriggerLoader>();
+            }
+            myLaneSpeedTriggerLoader->attach(*trigger, *myHandler);
         }
     } catch (ProcessError& e) {
         throw InvalidArgument(e.what());
