@@ -33,6 +33,7 @@
 #include <microsim/MSEdge.h>
 #include <microsim/MSGlobals.h>
 #include <mesosim/MELoop.h>
+#include <utils/common/TLSPenalty.h>
 #include <mesosim/MESegment.h>
 #include "MSTLLogicControl.h"
 #include "MSTrafficLightLogic.h"
@@ -501,45 +502,19 @@ void MSTrafficLightLogic::initMesoTLSPenalties() {
     const int numLinks = (int)myLinks.size();
     // warning already given if not all states are used
     assert(numLinks <= (int)phases.front()->getState().size());
-    SUMOTime duration = 0;
-    std::vector<double> firstRedDuration(numLinks, 0);
-    std::vector<double> redDuration(numLinks, 0);
-    std::vector<double> totalRedDuration(numLinks, 0);
-    std::vector<double> penalty(numLinks, 0);
-    const std::string& firstState = phases.front()->getState();
-    for (int i = 0; i < (int)phases.size(); ++i) {
-        const std::string& state = phases[i]->getState();
-        duration += phases[i]->duration;
-        // warn about transitions from green to red without intermediate yellow
-        for (int j = 0; j < numLinks; ++j) {
-            double& red = redDuration[j];
-            if ((LinkState)state[j] == LINKSTATE_TL_RED
-                    || (LinkState)state[j] == LINKSTATE_TL_REDYELLOW) {
-                red += STEPS2TIME(phases[i]->duration);
-                totalRedDuration[j] += STEPS2TIME(phases[i]->duration);
-            } else if (red > 0) {
-                if (firstRedDuration[j] == 0 && ((LinkState)firstState[j] == LINKSTATE_TL_RED
-                                                 || (LinkState)firstState[j] == LINKSTATE_TL_REDYELLOW)) {
-                    // red since the first phase: store for handling wrap-around
-                    firstRedDuration[j] = red;
-                } else {
-                    // vehicle may arive in any second or the red duration
-                    // compute the sum over [0,red]
-                    penalty[j] += 0.5 * (red * red + red);
-                }
-                red = 0;
-            }
-        }
+    std::vector<TLSPenaltyPhase> phaseStates;
+    phaseStates.reserve(phases.size());
+    for (const MSPhaseDefinition* const phase : phases) {
+        phaseStates.push_back({phase->duration, phase->getState()});
     }
-    // final phase and wrap-around to first phase
-    for (int j = 0; j < numLinks; ++j) {
-        double red = redDuration[j] + firstRedDuration[j];
-        if (red) {
-            penalty[j] += 0.5 * (red * red + red);
-        }
+    const TLSPenaltyData penaltyData = computeTLSPenalties(phaseStates, numLinks);
+    if (penaltyData.durationSeconds <= 0) {
+        return;
     }
+    const std::vector<double>& totalRedDuration = penaltyData.totalRedDuration;
+    const std::vector<double>& penalty = penaltyData.penaltySum;
     double tlsPenalty = MSGlobals::gTLSPenalty;
-    const double durationSeconds = STEPS2TIME(duration);
+    const double durationSeconds = penaltyData.durationSeconds;
     std::set<const MSJunction*> controlledJunctions;
     std::set<MSEdge*> controlledViaEdges;
     std::set<const MSEdge*> shortEdges;;

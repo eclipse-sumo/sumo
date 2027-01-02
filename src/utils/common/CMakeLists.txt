@@ -42,6 +42,8 @@ set(utils_common_STAT_SRCS
    SUMOXMLDefinitions.h
    SysUtils.cpp
    SysUtils.h
+   TLSPenalty.cpp
+   TLSPenalty.h
    ToString.h
    UtilExceptions.cpp
    UtilExceptions.h
