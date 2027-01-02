@@ -15,6 +15,15 @@ jobs:
   build-and-internal-link-check:
     if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     runs-on: ubuntu-latest
+    env:
+      SUMO_DOCS_MIRROR: >-
+        ${{ github.repository == 'eclipse-sumo/sumo' &&
+            github.ref == 'refs/heads/main' &&
+            (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
+            vars.SOURCEFORGE_DOCS_USER != '' && 'sourceforge' || '' }}
+    concurrency:
+      group: docs-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref || github.run_id }}
+      cancel-in-progress: false
 
     steps:
     - name: Cloning repository
@@ -37,3 +46,30 @@ jobs:
       run: |
         cd docs/web/
         mkdocs build --strict
+
+    - name: Publishing the documentation mirror to SourceForge
+      if: env.SUMO_DOCS_MIRROR == 'sourceforge'
+      env:
+        SOURCEFORGE_DOCS_USER: ${{ vars.SOURCEFORGE_DOCS_USER }}
+        SOURCEFORGE_DOCS_SSH_KEY: ${{ secrets.SOURCEFORGE_DOCS_SSH_KEY }}
+        SOURCEFORGE_DOCS_KNOWN_HOSTS: ${{ secrets.SOURCEFORGE_DOCS_KNOWN_HOSTS }}
+      run: |
+        set -eu
+        : "${SOURCEFORGE_DOCS_SSH_KEY:?Set the SourceForge mirror SSH key}"
+        : "${SOURCEFORGE_DOCS_KNOWN_HOSTS:?Set the verified SourceForge host keys}"
+        if [[ ! "$SOURCEFORGE_DOCS_USER" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]]; then
+          echo "Set SOURCEFORGE_DOCS_USER to a SourceForge username." >&2
+          exit 1
+        fi
+        site="$GITHUB_WORKSPACE/docs/web/site"
+        test -s "$site/index.html"
+        umask 077
+        credentials="$(mktemp -d)"
+        trap 'rm -rf -- "$credentials"' EXIT
+        cd "$credentials"
+        printf '%s\n' "$SOURCEFORGE_DOCS_SSH_KEY" > identity
+        printf '%s\n' "$SOURCEFORGE_DOCS_KNOWN_HOSTS" > known_hosts
+        unset SOURCEFORGE_DOCS_SSH_KEY SOURCEFORGE_DOCS_KNOWN_HOSTS
+        rsync --archive --no-owner --no-group --delay-updates \
+          -e 'ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=known_hosts -i identity' \
+          -- "$site/" "$SOURCEFORGE_DOCS_USER@web.sourceforge.net:/home/project-web/sumo/htdocs/docs/"
