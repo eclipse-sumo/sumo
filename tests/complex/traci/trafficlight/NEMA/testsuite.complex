@@ -10,6 +10,9 @@ splits_invalid
 # test timing manipulation
 maxGreens
 
+# update timing between the two coordinated phase entries
+maxGreens_staggered
+
 # retrieve requested phases
 phaseCalls
 
