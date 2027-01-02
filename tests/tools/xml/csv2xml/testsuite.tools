@@ -27,3 +27,6 @@ plain_edges_noroot
 
 # load csv without type or schema
 flat
+
+# attribute values containing XML special characters
+escaped_attributes

@@ -1,0 +1,3 @@
+<edges>
+    <edge from="a" id="e1" name="Smith &amp; Sons &lt;&quot;West&quot;&gt;" to="b"/>
+</edges>

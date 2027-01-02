@@ -31,7 +31,7 @@ from collections import OrderedDict
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
-from sumolib.xml import xsd  # noqa
+from sumolib.xml import quoteattr, xsd  # noqa
 
 
 def get_options(args=None):
@@ -59,9 +59,13 @@ def get_options(args=None):
     return options
 
 
+def formatAttr(name, value):
+    return '%s=%s' % (name, quoteattr(str(value)))
+
+
 def row2xml(row, tag, close="/>\n", depth=1):
-    attrString = ' '.join(['%s="%s"' % (a[len(tag) + 1:], v)
-                           for a, v in row.items() if v != "" and a.startswith(tag + "_")])
+    attrString = ' '.join(formatAttr(a[len(tag) + 1:], v)
+                          for a, v in row.items() if v != "" and a.startswith(tag + "_"))
     return (u'%s<%s %s%s' % ((depth * '    '), tag, attrString, close))
 
 
@@ -70,9 +74,9 @@ def row2vehicle_and_route(row, tag):
         return row2xml(row, tag)
     else:
         edges = row.get("route_edges", "MISSING_VALUE")
-        attrs = ' '.join(['%s="%s"' % (a[len(tag) + 1:], v)
-                          for a, v in sorted(row.items()) if v != "" and a != "route_edges"])
-        return (u'    <%s %s>\n        <route edges="%s"/>\n    </%s>\n' % (tag, attrs, edges, tag))
+        attrs = ' '.join(formatAttr(a[len(tag) + 1:], v)
+                         for a, v in sorted(row.items()) if v != "" and a != "route_edges")
+        return (u'    <%s %s>\n        <route %s/>\n    </%s>\n' % (tag, attrs, formatAttr("edges", edges), tag))
 
 
 def write_xml(toptag, tag, options, printer=row2xml):
@@ -128,9 +132,11 @@ def openElement(out, row, ele, tagStack, depth, used):
     # Collect only the attributes that actually have a value for this row;
     # attribute values are looked up per-position via tagStack/depth so
     # that qualified columns win over ambiguous short-form ones.
-    attrs = ['%s="%s"' % (attr.name, getAttrValue(row, tagStack, depth, ele.name, attr.name))
-             for attr in ele.attributes
-             if getAttrValue(row, tagStack, depth, ele.name, attr.name) != ""]
+    attrs = []
+    for attr in ele.attributes:
+        value = getAttrValue(row, tagStack, depth, ele.name, attr.name)
+        if value != "":
+            attrs.append(formatAttr(attr.name, value))
     out.write(u'%s<%s %s' % ((depth * '    '), ele.name, ' '.join(attrs)))
     # Record which short-form keys this element consumed, then push it onto
     # the stack as the currently open element at this depth.
@@ -234,8 +240,8 @@ def writeFlatXml(options):
             if not fields:
                 fields = raw
             else:
-                outputf.write('    <record %s/>\n' % (
-                    ' '.join(['%s="%s"' % av for av in zip(fields, raw)])))
+                attrs = ' '.join(formatAttr(name, value) for name, value in zip(fields, raw))
+                outputf.write('    <record %s/>\n' % attrs)
         outputf.write('</data>\n')
         inputf.close()
 
