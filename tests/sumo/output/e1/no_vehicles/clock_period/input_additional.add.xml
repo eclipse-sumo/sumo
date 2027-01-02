@@ -1,0 +1,4 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <inductionLoop id="period" lane="3/1to2/1_0" pos="200" period="00:00:01.50" file="detector.xml"/>
+    <inductionLoop id="freq" lane="4/1to3/1_0" pos="200" freq="0:00:00:03" file="detector.xml"/>
+</additional>

@@ -1,0 +1,1 @@
+--no-step-log --no-duration-log -n net.net.xml -a input_additional.add.xml --xml-validation always --step-length 0.5 -e 3

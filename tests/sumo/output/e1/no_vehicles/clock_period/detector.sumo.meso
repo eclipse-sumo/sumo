@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e1meso_file.xsd">
+    <interval begin="0.00" end="1.50" id="period" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+    <interval begin="1.50" end="3.00" id="period" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+    <interval begin="0.00" end="3.00" id="freq" sampledSeconds="0.00" departed="0" arrived="0" entered="0" left="0" distance="0.00"/>
+</detector>
