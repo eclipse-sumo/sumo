@@ -10,8 +10,10 @@
 # docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # then add --platform=linux/arm64/v8 to the build command.
 
+# the optional arch argument (x86_64 or aarch64) is appended to the base image name for the architecture specific manylinux images
 ARG base_image=quay.io/pypa/manylinux_2_28_x86_64
-FROM ${base_image}
+ARG arch=
+FROM ${base_image}${arch}
 ARG base_image
 LABEL description="Dockerfile for a container with the SUMO dependencies based on ${base_image}"
 

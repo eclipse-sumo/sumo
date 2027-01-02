@@ -1,3 +1,5 @@
+# Builds the multi-arch sumo image and pushes it to the container registry.
+# docker-deps.yml calls this workflow to build the dependency images, the inputs then override the sumo defaults.
 name: docker
 
 on:
@@ -10,36 +12,49 @@ on:
     tags:
       - '*'
   workflow_dispatch:
-  # the sumo image uses the same dependencies as the deps image, so rebuild it after the deps images (nightly, on changes)
-  workflow_run:
-    workflows: [docker-deps]
-    types: [completed]
-    branches: [main]
+  schedule:
+    - cron:  '30 0 * * *'
+  workflow_call:
+    inputs:
+      name:
+        description: short unique name, used for the digest artifacts
+        type: string
+        required: true
+      image_name:
+        description: image name in the registry without the registry host
+        type: string
+        required: true
+      file:
+        description: Dockerfile to build
+        type: string
+        required: true
+      build_args:
+        description: build arguments, one per line
+        type: string
+        default: ''
+      pass_arch:
+        description: pass the architecture as arch build argument (for the architecture specific manylinux images)
+        type: boolean
+        default: false
 
 env:
   REGISTRY: ghcr.io
+  # the defaults are used if the workflow is not called from another workflow
+  NAME: ${{ inputs.name || 'sumo' }}
+  IMAGE_NAME: ${{ inputs.image_name || github.repository }}
+  DOCKERFILE: ${{ inputs.file || 'build_config/docker/Dockerfile.ubuntu.git' }}
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'schedule' || github.repository == 'eclipse-sumo/sumo'
     strategy:
       fail-fast: false
       matrix:
-        platform: [linux/amd64, linux/arm64]
-        include:
-          - platform: linux/amd64
-            pair: linux-amd64
-            runs-on: ubuntu-26.04
-            arch: x86_64
-          - platform: linux/arm64
-            pair: linux-arm64
-            runs-on: ubuntu-26.04-arm
-            arch: aarch64
-    runs-on: ${{ matrix.runs-on }}
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'x86_64' && 'ubuntu-26.04' || 'ubuntu-26.04-arm' }}
     permissions:
       contents: read
       packages: write
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -58,18 +73,20 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ github.repository }}
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
       - name: Build and push by digest
         id: build
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: build_config/docker/Dockerfile.ubuntu.git
-          platforms: ${{ matrix.platform }}
-          build-args: deps_image=${{ env.REGISTRY }}/${{ github.repository }}-deps-ubuntu-26.04:main
+          file: ${{ env.DOCKERFILE }}
+          platforms: ${{ matrix.arch == 'x86_64' && 'linux/amd64' || 'linux/arm64' }}
+          build-args: |
+            ${{ inputs.build_args }}
+            ${{ inputs.pass_arch && format('arch={0}', matrix.arch) || '' }}
           labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,name=${{ env.REGISTRY }}/${{ github.repository }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -80,7 +97,7 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v7
         with:
-          name: digests-sumo-${{ matrix.pair }}
+          name: digests-${{ env.NAME }}-${{ matrix.arch }}
           path: /tmp/digests/*
           if-no-files-found: error
           retention-days: 1
@@ -96,7 +113,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: /tmp/digests
-          pattern: digests-sumo-*
+          pattern: digests-${{ env.NAME }}-*
           merge-multiple: true
 
       - name: Set up Docker Buildx
@@ -113,31 +130,28 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ github.repository }}
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
       - name: Create manifest list and push
         working-directory: /tmp/digests
         run: |
           docker buildx imagetools create \
             $(jq -cr '.tags | map("-t " + .) | join(" ")' <<< "$DOCKER_METADATA_OUTPUT_JSON") \
-            $(printf '${{ env.REGISTRY }}/${{ github.repository }}@sha256:%s ' *)
+            $(printf '${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@sha256:%s ' *)
         env:
           DOCKER_METADATA_OUTPUT_JSON: ${{ steps.meta.outputs.json }}
 
       - name: Inspect image
-        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ github.repository }}:${{ steps.meta.outputs.version }}
+        run: docker buildx imagetools inspect ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.version }}
 
   smoke-test:
+    # only the sumo image contains an executable to test
+    if: ${{ !inputs.name }}
     needs: merge
     strategy:
       matrix:
         os: [ubuntu-26.04, ubuntu-26.04-arm]
     runs-on: ${{ matrix.os }}
-
     steps:
-      - uses: actions/checkout@v7
-      - run: |
-          docker run --rm \
-            -v "${{ github.workspace }}:/work" -w /work \
-            ${{ env.REGISTRY }}/${{ github.repository }}:main \
-            sumo --version
+      - name: Run the image
+        run: docker run --rm ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:main sumo --version
