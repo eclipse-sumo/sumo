@@ -94,6 +94,10 @@ jobs:
         cmake -B sumo/build-${{ matrix.build_config }} -GNinja -DCMAKE_BUILD_TYPE=${{ matrix.build_config }} -DJUPEDSIM_CUSTOMDIR=jupedsim-install-${{ matrix.build_config }} -DCCACHE_SUPPORT=${{ steps.ccache.outcome == 'success' && 'ON' || 'OFF' }} sumo
         cmake --build sumo/build-${{ matrix.build_config }} --target sumo
 
+    - name: Preparing Matplotlib source cache
+      if: matrix.build_config == 'Release'
+      uses: ./sumo/.github/actions/cache-matplotlib-qhull
+
     - name: Running sumo.extra tests
       # Tests in Debug hit a timeout
       if: matrix.build_config == 'Release'

@@ -66,6 +66,10 @@ jobs:
         python -m pip install wheel  # need to do this separately because the texttest install wants it
         python -m pip install texttest
 
+    - name: Preparing Matplotlib source cache
+      if: matrix.os == 'windows-latest' && matrix.python_version == '3.12'
+      uses: ./.github/actions/cache-matplotlib-qhull
+
     - name: Installing dependencies (windows)
       if: matrix.os == 'windows-latest'
       # texttest has a hard time finding dependencies
