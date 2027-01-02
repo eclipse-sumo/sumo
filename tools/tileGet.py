@@ -20,6 +20,7 @@ from __future__ import absolute_import
 from __future__ import print_function
 from __future__ import division
 import math
+import tempfile
 import os
 import sys
 import json
@@ -87,12 +88,12 @@ def getZoomWidthHeight(south, west, north, east, maxTileSize):
     return center, zoom, width, height
 
 
-def gdalCmd(*args):
+def gdalCmd(*args, cwd=None):
     """Run a GDAL command line tool, raising on failure."""
     env = dict(os.environ)
     if os.name == "nt" and "SUMO_HOME" in env:
         env["PROJ_DATA"] = os.path.join(env["SUMO_HOME"], "data", "proj")
-    subprocess.check_call([str(a) for a in args], stdout=subprocess.DEVNULL, env=env)
+    subprocess.check_call([str(a) for a in args], stdout=subprocess.DEVNULL, env=env, cwd=cwd)
 
 
 def getGeoTransform(filename):
@@ -129,37 +130,39 @@ def reprojectTiles(options, tile_list, zoom, net, decals):
     """Merge downloaded tiles and reproject from EPSG:3857 to the network projection."""
     R = 6378137.0  # Web Mercator radius
     tile_size_m = 2 * math.pi * R / (2 ** zoom)
-    # Assign EPSG:3857 bounds to each tile and write a georeferenced copy
-    tif_paths = []
-    for x, y, filename in tile_list:
-        x_min = -math.pi * R + x * tile_size_m
-        y_max = math.pi * R - y * tile_size_m
-        tpath = os.path.join(options.output_dir, "%s_%d_%d.tif" % (options.prefix, x, y))
-        gdalCmd("gdal_translate", "-a_srs", "EPSG:3857", "-a_ullr",
-                x_min, y_max, x_min + tile_size_m, y_max - tile_size_m, filename, tpath)
-        tif_paths.append(tpath)
-    vrt_path = os.path.join(options.output_dir, options.prefix + ".vrt")
-    gdalCmd("gdalbuildvrt", vrt_path, *tif_paths)
-    warped_path = os.path.join(options.output_dir, options.prefix + "_warped.tif")
+    with tempfile.TemporaryDirectory(dir=options.output_dir) as work_dir:
+        # Assign EPSG:3857 bounds without copying the source tile pixels.
+        manifest = os.path.join(work_dir, "tiles.txt")
+        with open(manifest, "w", encoding="utf-8") as sources:
+            for x, y, filename in tile_list:
+                x_min = -math.pi * R + x * tile_size_m
+                y_max = math.pi * R - y * tile_size_m
+                tile_path = "%d_%d.vrt" % (x, y)
+                gdalCmd("gdal_translate", "-of", "VRT", "-a_srs", "EPSG:3857", "-a_ullr",
+                        x_min, y_max, x_min + tile_size_m, y_max - tile_size_m, filename, os.path.join(work_dir, tile_path))
+                sources.write(tile_path + "\n")
+        gdalCmd("gdalbuildvrt", "-input_file_list", "tiles.txt", "mosaic.vrt", cwd=work_dir)
+        vrt_path = os.path.join(work_dir, "mosaic.vrt")
+        warped_path = os.path.join(work_dir, "warped.tif")
 
-    # Compute the tight valid extent before warping so gdalwarp receives it as -te,
-    # eliminating black rotation triangles.
-    xmin, ymin, xmax, ymax = _srcExtentInNetCRS(tile_list, zoom, net)
-    if options.crop_margin:
-        m = list(map(float, options.crop_margin.split(",")))
-        if len(m) == 1:
-            m = 4 * m
-        xmin += m[0]
-        ymin += m[1]
-        xmax -= m[2]
-        ymax -= m[3]
-    gdalCmd("gdalwarp", "-t_srs", net._location["projParameter"], "-r", "bilinear",
-            "-te", xmin, ymin, xmax, ymax, vrt_path, warped_path)
+        # Compute the tight valid extent before warping so gdalwarp receives it as -te,
+        # eliminating black rotation triangles.
+        xmin, ymin, xmax, ymax = _srcExtentInNetCRS(tile_list, zoom, net)
+        if options.crop_margin:
+            m = list(map(float, options.crop_margin.split(",")))
+            if len(m) == 1:
+                m = 4 * m
+            xmin += m[0]
+            ymin += m[1]
+            xmax -= m[2]
+            ymax -= m[3]
+        gdalCmd("gdalwarp", "-t_srs", net._location["projParameter"], "-r", "bilinear",
+                "-te", xmin, ymin, xmax, ymax, vrt_path, warped_path)
 
-    out_path = os.path.join(options.output_dir, options.prefix + ".jpg")
-    gt, xsize, ysize = getGeoTransform(warped_path)
-    w, h = gt[1] * xsize, -gt[5] * ysize
-    gdalCmd("gdal_translate", "-of", "JPEG", warped_path, out_path)
+        out_path = os.path.join(options.output_dir, options.prefix + ".jpg")
+        gt, xsize, ysize = getGeoTransform(warped_path)
+        w, h = gt[1] * xsize, -gt[5] * ysize
+        gdalCmd("gdal_translate", "-of", "JPEG", warped_path, out_path)
     if options.background_factor != 1.0 and HAVE_PIL:
         img = Image.open(out_path)
         for Enhancer in (ImageEnhance.Color, ImageEnhance.Brightness, ImageEnhance.Contrast):
@@ -169,10 +172,6 @@ def reprojectTiles(options, tile_list, zoom, net, decals):
     center_y = gt[3] - h / 2 + net.getLocationOffset()[1]
     print('    <decal file="%s" centerX="%s" centerY="%s" width="%s" height="%s" layer="%d"/>' %
           (os.path.basename(out_path), center_x, center_y, w, h, options.layer), file=decals)
-    for tpath in tif_paths:
-        os.unlink(tpath)
-    os.unlink(vrt_path)
-    os.unlink(warped_path)
     for x, y, filename in tile_list:
         os.unlink(filename)
 
