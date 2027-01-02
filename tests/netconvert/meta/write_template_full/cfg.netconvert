@@ -53,6 +53,7 @@
         <output-file value="" synonymes="o output sumo-output" type="FILE" help="The generated net will be written to FILE"/>
         <plain-output-prefix value="" synonymes="p plain plain-output" type="FILE" help="Prefix of files to write plain xml nodes, edges and connections to"/>
         <plain-output.lanes value="false" type="BOOL" help="Write all lanes and their attributes even when they are not customized"/>
+        <plain-output.omit-defaults value="false" type="BOOL" help="Omit edge attributes which equal the value defined by the edge type"/>
         <junctions.join-output value="" type="FILE" help="Writes information about joined junctions to FILE (can be loaded as additional node-file to reproduce joins"/>
         <prefix value="" type="STR" help="Defines a prefix for edge and junction IDs"/>
         <prefix.junction value="" type="STR" help="Defines a prefix for junction IDs"/>

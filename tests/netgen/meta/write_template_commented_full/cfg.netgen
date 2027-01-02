@@ -177,6 +177,9 @@
         <!-- Write all lanes and their attributes even when they are not customized -->
         <plain-output.lanes value="false" type="BOOL"/>
 
+        <!-- Omit edge attributes which equal the value defined by the edge type -->
+        <plain-output.omit-defaults value="false" type="BOOL"/>
+
         <!-- Writes information about joined junctions to FILE (can be loaded as additional node-file to reproduce joins -->
         <junctions.join-output value="" type="FILE"/>
 

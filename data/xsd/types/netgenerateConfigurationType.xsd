@@ -92,6 +92,7 @@
             <xsd:element name="output-file" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="plain-output-prefix" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="plain-output.lanes" type="boolOptionType" minOccurs="0"/>
+            <xsd:element name="plain-output.omit-defaults" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="junctions.join-output" type="fileOptionType" minOccurs="0"/>
             <xsd:element name="prefix" type="strOptionType" minOccurs="0"/>
             <xsd:element name="prefix.junction" type="strOptionType" minOccurs="0"/>

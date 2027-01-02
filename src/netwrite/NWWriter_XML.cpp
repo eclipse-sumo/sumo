@@ -213,6 +213,21 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     cdevice.writeXMLHeader("connections", "connections_file.xsd", attrs);
     const bool writeNames = oc.getBool("output.street-names");
     const bool writeLanes = oc.getBool("plain-output.lanes");
+    bool omitDefaults = oc.getBool("plain-output.omit-defaults");
+    if (omitDefaults) {
+        // the written configuration still loads these inputs before the edge file. An edge which is already loaded
+        // does not receive the values of its type, so a missing attribute could lead to a different network
+        for (const std::string name : {
+                    "osm-files", "visum-file", "vissim-file", "shapefile-prefix", "dlr-navteq-prefix",
+                    "matsim-files", "itsumo-files", "opendrive-files", "robocup-dir"
+                }) {
+            if (oc.exists(name) && oc.isSet(name)) {
+                WRITE_WARNINGF(TL("Ignoring option '%' because of option '%'. Build the network first and load it with option '%'."), "plain-output.omit-defaults", name, "sumo-net-file");
+                omitDefaults = false;
+                break;
+            }
+        }
+    }
     // Tabular output derives columns from the first edge.
     const bool gradeColumn = !edevice.isXML() && std::any_of(ec.begin(), ec.end(), [](const auto& item) {
         return item.second->getGrade().has_value();
@@ -226,18 +241,28 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
     for (std::map<std::string, NBEdge*>::const_iterator i = ec.begin(); i != ec.end(); ++i) {
         // write the edge itself to the edges-files
         NBEdge* e = (*i).second;
+        // the type file only holds the attributes which were set for the type, the others must remain in the edge.
+        // Speed and width are compared with the output precision because the type holds the unrounded value
+        const std::string& typeID = e->getTypeID();
+        const bool useType = omitDefaults && tc.knows(typeID);
+        const auto inType = [&](const SumoXMLAttr attr) {
+            return useType && tc.wasSetEdgeTypeAttribute(typeID, attr);
+        };
         edevice.openTag(SUMO_TAG_EDGE);
         edevice.writeAttr(SUMO_ATTR_ID, e->getID());
         edevice.writeAttr(SUMO_ATTR_FROM, e->getFromNode()->getID());
         edevice.writeAttr(SUMO_ATTR_TO, e->getToNode()->getID());
         edevice.writeOptionalAttr(SUMO_ATTR_NAME, StringUtils::escapeXML(e->getStreetName()), !writeNames || e->getStreetName() == "");
-        edevice.writeAttr(SUMO_ATTR_PRIORITY, e->getPriority());
+        edevice.writeOptionalAttr(SUMO_ATTR_PRIORITY, e->getPriority(), inType(SUMO_ATTR_PRIORITY) && e->getPriority() == tc.getEdgeTypePriority(typeID));
         // write the type if given
         edevice.writeOptionalAttr(SUMO_ATTR_TYPE, e->getTypeID(), e->getTypeID() == "");
         edevice.writeOptionalAttr(SUMO_ATTR_ROUTINGTYPE, e->getRoutingType(), e->getRoutingType() == "");
         NWWriter_SUMO::writeCurvature(edevice, *e);
-        edevice.writeAttr(SUMO_ATTR_NUMLANES, e->getNumLanes());
-        edevice.writeOptionalAttr(SUMO_ATTR_SPEED, e->getSpeed(), e->hasLaneSpecificSpeed());
+        // the type file also holds the number of lanes if the type has more than one
+        const bool omitNumLanes = useType && (inType(SUMO_ATTR_NUMLANES) || tc.getEdgeTypeNumLanes(typeID) > 1) && e->getNumLanes() == tc.getEdgeTypeNumLanes(typeID);
+        edevice.writeOptionalAttr(SUMO_ATTR_NUMLANES, e->getNumLanes(), omitNumLanes);
+        const bool omitSpeed = inType(SUMO_ATTR_SPEED) && toString(e->getSpeed()) == toString(tc.getEdgeTypeSpeed(typeID));
+        edevice.writeOptionalAttr(SUMO_ATTR_SPEED, e->getSpeed(), e->hasLaneSpecificSpeed() || omitSpeed);
         edevice.writeOptionalAttr(SUMO_ATTR_FRICTION, e->getFriction(), e->getFriction() == NBEdge::UNSPECIFIED_FRICTION || e->hasLaneSpecificFriction());
         // write non-default geometry
         NWWriter_SUMO::writeShape(edevice, gch, e->getGeometry(), SUMO_ATTR_SHAPE, useGeo, geoAccuracy, !e->hasDefaultGeometry());
@@ -245,16 +270,21 @@ NWWriter_XML::writeEdgesAndConnections(const OptionsCont& oc, const std::string&
             edevice.writeOptionalAttr(SUMO_ATTR_GRADE, grade.value_or(0.), !grade);
         }
         // write the spread type if not default ("right")
-        edevice.writeOptionalAttr(SUMO_ATTR_SPREADTYPE, toString(e->getLaneSpreadFunction()), e->getLaneSpreadFunction() == defaultSpread);
+        // (the type file does not hold the value "right")
+        const LaneSpreadFunction spread = e->getLaneSpreadFunction();
+        const bool omitSpread = inType(SUMO_ATTR_SPREADTYPE) && spread != LaneSpreadFunction::RIGHT && spread == tc.getEdgeTypeSpreadType(typeID);
+        edevice.writeOptionalAttr(SUMO_ATTR_SPREADTYPE, toString(spread), spread == defaultSpread || omitSpread);
         // write the length if it was specified
         edevice.writeOptionalAttr(SUMO_ATTR_LENGTH, e->getLoadedLength(), !e->hasLoadedLength());
         // some attributes can be set by edge default or per lane. Write as default if possible (efficiency)
-        edevice.writeOptionalAttr(SUMO_ATTR_WIDTH, e->getLaneWidth(), e->getLaneWidth() == NBEdge::UNSPECIFIED_WIDTH || e->hasLaneSpecificWidth());
+        const bool omitWidth = inType(SUMO_ATTR_WIDTH) && toString(e->getLaneWidth()) == toString(tc.getEdgeTypeWidth(typeID));
+        edevice.writeOptionalAttr(SUMO_ATTR_WIDTH, e->getLaneWidth(), e->getLaneWidth() == NBEdge::UNSPECIFIED_WIDTH || e->hasLaneSpecificWidth() || omitWidth);
         edevice.writeOptionalAttr(SUMO_ATTR_ENDOFFSET, e->getEndOffset(), e->getEndOffset() == NBEdge::UNSPECIFIED_OFFSET || e->hasLaneSpecificEndOffset());
         // full permissions are not the default when reading the edge again if its type restricts them
         const bool typeRestricts = e->getTypeID() != "" && tc.knows(e->getTypeID()) && tc.getEdgeTypePermissions(e->getTypeID()) != SVCAll;
+        const bool omitPermissions = (inType(SUMO_ATTR_ALLOW) || inType(SUMO_ATTR_DISALLOW)) && e->getPermissions(0) == tc.getEdgeTypePermissions(typeID);
         // SVC_UNSPECIFIED is here a shortcut for do not write
-        writePermissions(edevice, e->hasLaneSpecificPermissions() ? SVC_UNSPECIFIED : e->getPermissions(0), typeRestricts);
+        writePermissions(edevice, e->hasLaneSpecificPermissions() || omitPermissions ? SVC_UNSPECIFIED : e->getPermissions(0), typeRestricts);
         if (!e->hasLaneSpecificStopOffsets() && e->getEdgeStopOffset().isDefined()) {
             NWWriter_SUMO::writeStopOffsets(edevice, e->getEdgeStopOffset());
         }

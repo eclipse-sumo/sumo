@@ -1,0 +1,16 @@
+Success.
+<edge id="-10860201" from="2" to="1" priority="17" type="highway.secondary|railway.tram" numLanes="2" speed="27.78">
+<edge id="10860201" from="1" to="2" priority="17" type="highway.secondary|railway.tram" numLanes="2" speed="27.78">
+<edge id="10860202" from="2" to="3" priority="17" type="railway.tram" numLanes="1" speed="13.89" spreadType="center" allow="tram"/>
+<edge id="10860203" from="2" to="4" priority="17" type="railway.tram" numLanes="1" speed="13.89" spreadType="center" allow="tram"/>
+Success.
+<edge id="-10860201" from="2" to="1" type="highway.secondary|railway.tram" numLanes="2">
+<edge id="10860201" from="1" to="2" type="highway.secondary|railway.tram" numLanes="2">
+<edge id="10860202" from="2" to="3" type="railway.tram" spreadType="center"/>
+<edge id="10860203" from="2" to="4" type="railway.tram" spreadType="center"/>
+Success.
+Success.
+-10860201 highway.secondary|railway.tram [10.0, 10.0]
+10860201 highway.secondary|railway.tram [10.0, 10.0]
+10860202 railway.tram [10.0]
+10860203 railway.tram [10.0]

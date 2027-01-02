@@ -825,6 +825,22 @@ Doing this, the generated net is similar to the one generated using the
 settings described above (example
 "{{SUMO}}/docs/examples/netconvert/types/cross_notypes/" ).
 
+## Omitting type values in written edge files
+
+By default, [netconvert](../netconvert.md) writes the attributes of every edge explicitly when using option **--plain-output-prefix**.
+With the option **--plain-output.omit-defaults**, the attributes `priority`, `numLanes`, `speed`, `width`, `spreadType`, `allow` and `disallow` are omitted from the edge file if the written type file defines the same value.
+Changing a value in the type file then changes all edges of this type which do not define the attribute themselves.
+Values which are written for single lanes (e.g. the speed with option **--plain-output.lanes**) do not change:
+
+```
+netconvert --sumo-net-file my.net.xml --plain-output-prefix plain --plain-output.omit-defaults
+# modify plain.typ.xml
+netconvert -c plain.netccfg -o modified.net.xml
+```
+
+The option is ignored with a warning if the network is imported from another format (i.e. with **--osm-files**).
+In this case, build the *.net.xml* file first and then load it with **--sumo-net-file** as shown above.
+
 ## vehicle-class specific speed limits
 
 Using `<type>` definitions it is possible to implement vClass specific speed
