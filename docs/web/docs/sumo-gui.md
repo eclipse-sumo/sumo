@@ -626,6 +626,8 @@ value/range
 !!! note
     When using an `imgFile` as the shape, it is necessary to select the vehicles to show as "raster images" in the *View Settings* menu.
 
+Open `docs/examples/sumo/visualization/parade/test.sumocfg` in **sumo-gui** and start the simulation to see both techniques. The scooter uses the built-in shape for `vClass="scooter"`. The tractor uses `vClass="custom1"` and a vehicle image. Its `length` and `width` set the size of the image in meters. The parade selects *raster images* and falls back to each vehicle's built-in shape when its type has no image.
+
 ### Vehicle coloring schemes
 
 | Name                           | Measure | Description         |
