@@ -532,6 +532,8 @@ enum {
     MID_HIDE_LFLINKITEMS,
     /// @brief select transportables of a vehicle
     MID_SELECT_TRANSPORTED,
+    /// @brief select all vehicles, persons and containers of a vehicle class
+    MID_SELECT_BY_VCLASS,
     /// @brief toggle stop state of a vehicle or person
     MID_TOGGLE_STOP,
     /// @brief remove a vehicle or person

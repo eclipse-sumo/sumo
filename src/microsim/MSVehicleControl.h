@@ -524,7 +524,7 @@ public:
     void saveState(OutputDevice& out);
 
     /** @brief Remove all vehicles before quick-loading state */
-    void clearState(const bool reinit);
+    virtual void clearState(const bool reinit);
     /// @}
 
     /// @brief discount vehicles that were removed during state loading

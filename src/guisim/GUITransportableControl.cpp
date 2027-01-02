@@ -58,9 +58,10 @@ GUITransportableControl::buildContainer(const SUMOVehicleParameter* pars, MSVehi
 
 void
 GUITransportableControl::insertIDs(std::vector<GUIGlID>& into) {
+    FXMutexLock locker(myLock);
     into.reserve(myTransportables.size());
     for (std::map<std::string, MSTransportable*>::const_iterator it = myTransportables.begin(); it != myTransportables.end(); ++it) {
-        if (it->second->getCurrentStageType() != MSStageType::WAITING_FOR_DEPART) {
+        if (it->second->hasDeparted()) {
             if (myIsPerson) {
                 into.push_back(static_cast<const GUIPerson*>(it->second)->getGlID());
             } else {
@@ -68,6 +69,39 @@ GUITransportableControl::insertIDs(std::vector<GUIGlID>& into) {
             }
         }
     }
+}
+
+
+bool
+GUITransportableControl::add(MSTransportable* transportable) {
+    FXMutexLock locker(myLock);
+    return MSTransportableControl::add(transportable);
+}
+
+
+void
+GUITransportableControl::erase(MSTransportable* transportable) {
+    FXMutexLock locker(myLock);
+    MSTransportableControl::erase(transportable);
+}
+
+
+void
+GUITransportableControl::clearState() {
+    FXMutexLock locker(myLock);
+    MSTransportableControl::clearState();
+}
+
+
+void
+GUITransportableControl::secureTransportables() {
+    myLock.lock();
+}
+
+
+void
+GUITransportableControl::releaseTransportables() {
+    myLock.unlock();
 }
 
 

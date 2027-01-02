@@ -70,7 +70,7 @@ public:
      * @param[in] transportable The transportable to add
      * @return Whether the transportable could be added (none with the same id existed before)
      */
-    bool add(MSTransportable* transportable);
+    virtual bool add(MSTransportable* transportable);
 
 
     /** @brief Returns the named transportable, if existing
@@ -320,7 +320,7 @@ public:
     void loadState(const std::string& state);
 
     /// @brief Resets transportables when quick-loading state
-    void clearState();
+    virtual void clearState();
 
     const MSDevice_Vehroutes::SortedRouteInfo& getRouteInfo() {
         return myRouteInfos;

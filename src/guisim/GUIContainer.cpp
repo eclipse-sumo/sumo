@@ -128,6 +128,7 @@ GUIContainer::GUIContainer(const SUMOVehicleParameter* pars, MSVehicleType* vtyp
 
 
 GUIContainer::~GUIContainer() {
+    gSelected.deselect(GLO_CONTAINER, getGlID());
 }
 
 

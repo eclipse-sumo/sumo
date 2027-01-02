@@ -98,6 +98,13 @@ GUIVehicleControl::insertVehicleIDs(std::vector<GUIGlID>& into, bool listParking
 
 
 void
+GUIVehicleControl::clearState(const bool reinit) {
+    FXMutexLock locker(myLock);
+    MSVehicleControl::clearState(reinit);
+}
+
+
+void
 GUIVehicleControl::secureVehicles() {
     myLock.lock();
 }

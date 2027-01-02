@@ -18,3 +18,6 @@ vehicle_trip_colors
 
 # Draw POI and polygon names independently from IDs
 shape_names
+
+# Deselect containers when they are removed so that later containers are not selected
+deselect_removed
