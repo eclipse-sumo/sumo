@@ -1040,7 +1040,7 @@ GUISUMOAbstractView::centerTo(GUIGlID id, bool applyZoom, double zoomDist) {
     GUIGlObject* o = GUIGlObjectStorage::gIDStorage.getObjectBlocking(id);
     if (o != nullptr && dynamic_cast<GUIGlObject*>(o) != nullptr) {
         const Boundary& b = o->getCenteringBoundary();
-        if (b.getCenter() != Position::INVALID) {
+        if (b.isInitialised() && b.getCenter() != Position::INVALID) {
             if (applyZoom && zoomDist < 0) {
                 myChanger->setViewport(b);
                 update(); // only update when centering onto an object once
