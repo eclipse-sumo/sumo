@@ -242,7 +242,11 @@ InductionLoop::getMEDetector(const std::string& id) {
 
 std::string
 InductionLoop::getParameter(const std::string& loopID, const std::string& param) {
-    return getDetector(loopID)->getParameter(param, "");
+    MSInductLoop* il = getDetector(loopID);
+    if (!MSGlobals::gUseMesoSim && param == "nVehContrib") {
+        return toString(il->getLastStepContribution());
+    }
+    return il->getParameter(param, "");
 }
 
 
