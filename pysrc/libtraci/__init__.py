@@ -27,7 +27,7 @@ from traci.step import StepManager, StepListener  # noqa
 from .libtraci import vehicle, simulation, person, trafficlight, gui  # noqa
 from .libtraci import *  # noqa
 from .libtraci import TraCIStage, TraCINextStopData, TraCIReservation, TraCILogic, TraCIPhase, TraCIException  # noqa
-from .libtraci import TraCICollision, TraCISignalConstraint  # noqa
+from .libtraci import TraCICollision, TraCISignalConstraint, TraCISimulationSummary  # noqa
 from ._libtraci import TraCILogic_phases_get, TraCILogic_phases_set, TraCILogic_swiginit, new_TraCILogic  # noqa
 
 DOMAINS = [
@@ -71,6 +71,7 @@ TraCIStage.__repr__ = _simulation.Stage.__repr__
 TraCIStage.toXML = _simulation.Stage.toXML
 TraCICollision.__attr_repr__ = _simulation.Collision.__attr_repr__
 TraCICollision.__repr__ = _simulation.Collision.__repr__
+TraCISimulationSummary.__repr__ = _simulation.SimulationSummary.__repr__
 
 TraCINextStopData.__attr_repr__ = _vehicle.StopData.__attr_repr__
 TraCINextStopData.__repr__ = _vehicle.StopData.__repr__

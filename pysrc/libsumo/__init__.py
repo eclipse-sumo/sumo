@@ -63,7 +63,7 @@ from traci import connection, constants, exceptions, _vehicle, _person, _traffic
 from traci.step import StepManager, StepListener  # noqa
 from .libsumo import vehicle, simulation, person, trafficlight, edge  # noqa
 from .libsumo import TraCIStage, TraCINextStopData, TraCIReservation, TraCILogic, TraCIPhase, TraCIException  # noqa
-from .libsumo import TraCICollision, TraCISignalConstraint  # noqa
+from .libsumo import TraCICollision, TraCISignalConstraint, TraCISimulationSummary  # noqa
 from ._libsumo import TraCILogic_phases_get, TraCILogic_phases_set, TraCILogic_swiginit, new_TraCILogic  # noqa
 from .libsumo import *  # noqa
 
@@ -123,6 +123,7 @@ TraCIStage.__repr__ = _simulation.Stage.__repr__
 TraCIStage.toXML = _simulation.Stage.toXML
 TraCICollision.__attr_repr__ = _simulation.Collision.__attr_repr__
 TraCICollision.__repr__ = _simulation.Collision.__repr__
+TraCISimulationSummary.__repr__ = _simulation.SimulationSummary.__repr__
 
 TraCINextStopData.__attr_repr__ = _vehicle.StopData.__attr_repr__
 TraCINextStopData.__repr__ = _vehicle.StopData.__repr__
