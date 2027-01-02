@@ -104,7 +104,22 @@ private:
         const EdgeVector& all,
         std::map<NBEdge*, std::set<NBEdge*, ComparatorIdLess> >& same,
         GeomsMap& geomsCCW,
-        GeomsMap& geomsCW);
+        GeomsMap& geomsCW,
+        std::map<NBEdge*, NBEdge*>& outerCCW,
+        std::map<NBEdge*, NBEdge*>& outerCW);
+
+    /// @brief ensure curving internal lanes between neighboring arms fit inside the junction
+    void ensureCurvingLanesContained(
+        const EdgeVector& newAll,
+        std::map<NBEdge*, std::set<NBEdge*, ComparatorIdLess> >& same,
+        GeomsMap& geomsCCW,
+        GeomsMap& geomsCW,
+        const std::map<NBEdge*, NBEdge*>& outerCCW,
+        const std::map<NBEdge*, NBEdge*>& outerCW,
+        std::map<NBEdge*, double>& distances,
+        std::map<NBEdge*, double>& distances2,
+        bool useEndpoints,
+        double advanceStopLine) const;
 
     /** @brief Compute smoothed corner shape
      * @param[in] begShape
@@ -154,6 +169,9 @@ private:
 
     /// @brief compute with of rightmost lanes that exlude the given permissions
     static double getExtraWidth(const NBEdge* e, SVCPermissions exclude);
+
+    /// @brief compute offset from an outer edge boundary to the target lane center and its half-width
+    static std::pair<double, double> getLaneOffsetFromBoundary(const NBEdge* e, bool boundaryIsRight, bool useRightmostLane, SVCPermissions perms);
 
     /// @brief compute the width of the divider space for divided roads
     static double divisionWidth(const NBEdge* e, std::set<NBEdge*, ComparatorIdLess> same, const Position& p, const Position& p2);

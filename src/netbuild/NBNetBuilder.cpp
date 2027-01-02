@@ -441,6 +441,19 @@ NBNetBuilder::compute(OptionsCont& oc, const std::set<std::string>& explicitTurn
     NBNodesEdgesSorter::sortNodesEdges(myNodeCont);
     PROGRESS_TIME_MESSAGE(before);
     myEdgeCont.computeLaneShapes();
+    // the shapes of roundabout nodes must contain the curving internal lanes
+    if (oc.getBool("roundabouts.guess")) {
+        // preliminary, repeated once the edge priorities are known
+        myEdgeCont.guessRoundabouts();
+    }
+    for (const auto& item : myNodeCont) {
+        item.second->setKeepCurvesInside(false);
+    }
+    for (const EdgeSet& roundabout : myEdgeCont.getRoundabouts()) {
+        for (const NBEdge* const edge : roundabout) {
+            edge->getToNode()->setKeepCurvesInside(true);
+        }
+    }
     //
     before = PROGRESS_BEGIN_TIME_MESSAGE(TL("Computing node shapes"));
     if (oc.exists("geometry.junction-mismatch-threshold")) {

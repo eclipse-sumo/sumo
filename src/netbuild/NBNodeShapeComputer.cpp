@@ -166,7 +166,9 @@ NBNodeShapeComputer::computeNodeShapeDefault(bool simpleContinuation) {
     // check which edges are parallel
     joinSameDirectionEdges(usedEdges, same, useEndpoints);
     // compute unique direction list
-    EdgeVector newAll = computeUniqueDirectionList(usedEdges, same, geomsCCW, geomsCW);
+    std::map<NBEdge*, NBEdge*> outerCCW;
+    std::map<NBEdge*, NBEdge*> outerCW;
+    EdgeVector newAll = computeUniqueDirectionList(usedEdges, same, geomsCCW, geomsCW, outerCCW, outerCW);
     // if we have only two "directions", let's not compute the geometry using this method
     if (newAll.size() < 2) {
         return PositionVector();
@@ -457,6 +459,10 @@ NBNodeShapeComputer::computeNodeShapeDefault(bool simpleContinuation) {
         }
     }
 
+
+    if (!simpleContinuation && newAll.size() >= 3 && myNode.keepsCurvesInside()) {
+        ensureCurvingLanesContained(newAll, same, geomsCCW, geomsCW, outerCCW, outerCW, distances, distances2, useEndpoints, advanceStopLine);
+    }
 
     // build
     PositionVector ret;
@@ -846,7 +852,9 @@ NBNodeShapeComputer::computeUniqueDirectionList(
     const EdgeVector& all,
     std::map<NBEdge*, std::set<NBEdge*, ComparatorIdLess> >& same,
     GeomsMap& geomsCCW,
-    GeomsMap& geomsCW) {
+    GeomsMap& geomsCW,
+    std::map<NBEdge*, NBEdge*>& outerCCW,
+    std::map<NBEdge*, NBEdge*>& outerCW) {
     // store relationships
     EdgeVector newAll = all;
     for (NBEdge* e1 : all) {
@@ -892,6 +900,8 @@ NBNodeShapeComputer::computeUniqueDirectionList(
                 }
             }
         }
+        outerCW[e1] = *bestCW;
+        outerCCW[e1] = *bestCCW;
         if (bestCW != e1It) {
             geomsCW[e1] = geomsCW[*bestCW];
             computeSameEnd(geomsCW[e1], geomsCCW[e1]);
@@ -1144,6 +1154,196 @@ NBNodeShapeComputer::getExtraWidth(const NBEdge* e, SVCPermissions exclude) {
         lane++;
     }
     return result;
+}
+
+
+void
+NBNodeShapeComputer::ensureCurvingLanesContained(
+    const EdgeVector& newAll,
+    std::map<NBEdge*, std::set<NBEdge*, ComparatorIdLess> >& same,
+    GeomsMap& geomsCCW,
+    GeomsMap& geomsCW,
+    const std::map<NBEdge*, NBEdge*>& outerCCW,
+    const std::map<NBEdge*, NBEdge*>& outerCW,
+    std::map<NBEdge*, double>& distances,
+    std::map<NBEdge*, double>& distances2,
+    bool useEndpoints,
+    double advanceStopLine) const {
+    std::map<NBEdge*, double> minDist;
+    std::map<NBEdge*, double> minDist2;
+    for (EdgeVector::const_iterator i = newAll.begin(); i != newAll.end(); ++i) {
+        if (useEndpoints && !(*i)->hasDefaultGeometryEndpointAtNode(&myNode)) {
+            continue;
+        }
+        EdgeVector::const_iterator cwi = i;
+        EdgeVector::const_iterator ccwi = i;
+        double ccad;
+        double cad;
+        initNeighbors(newAll, i, geomsCW, geomsCCW, cwi, ccwi, cad, ccad);
+        if (cad <= M_PI / 2 || ccad <= M_PI / 2 || cad >= M_PI || ccad >= M_PI) {
+            continue;
+        }
+        NBEdge* cwOuter = outerCCW.at(*cwi);
+        NBEdge* ccwOuter = outerCW.at(*ccwi);
+        const bool cwIncoming = cwOuter->getToNode() == &myNode;
+        const bool ccwIncoming = ccwOuter->getToNode() == &myNode;
+        if (cwIncoming == ccwIncoming) {
+            continue;
+        }
+        const SVCPermissions sharedPerms = cwOuter->getPermissions() & ccwOuter->getPermissions() & SVC_LARGE_TURN;
+        if (sharedPerms == 0) {
+            continue;
+        }
+        const PositionVector& cwBound = geomsCCW[*cwi];
+        const PositionVector& ccwBound = geomsCW[*ccwi];
+        double offCW = distances[*cwi];
+        double offCCW = distances2.count(*ccwi) != 0 ? distances2[*ccwi] : distances[*ccwi];
+        if (!(*cwi)->hasDefaultGeometryEndpointAtNode(&myNode)) {
+            offCW = MAX2(EXT - advanceStopLine, offCW);
+        }
+        if (!(*ccwi)->hasDefaultGeometryEndpointAtNode(&myNode)) {
+            offCCW = MAX2(EXT - advanceStopLine, offCCW);
+        }
+        const Position pCW = cwBound.positionAtOffset2D(offCW);
+        const Position pCCW = ccwBound.positionAtOffset2D(offCCW);
+        PositionVector begShape = cwBound.reverse();
+        const double begSplit = begShape.nearest_offset_to_point2D(pCW, false);
+        const double endSplit = ccwBound.nearest_offset_to_point2D(pCCW, false);
+        if (begSplit <= POSITION_EPS || begSplit >= begShape.length2D() - POSITION_EPS
+                || endSplit <= POSITION_EPS || endSplit >= ccwBound.length2D() - POSITION_EPS) {
+            continue;
+        }
+        begShape = begShape.splitAt(begSplit, true).first;
+        PositionVector endShape = ccwBound.splitAt(endSplit, true).second;
+        if (begShape.size() < 2 || endShape.size() < 2) {
+            continue;
+        }
+        const double turnAngle = GeomHelper::angleDiff(begShape.angleAt2D(-2), endShape.angleAt2D(0));
+        if (turnAngle < DEG2RAD(20) || turnAngle >= DEG2RAD(135)) {
+            continue;
+        }
+        // if cwOuter continues straight into arm *i, only its leftmost lane turns left onto ccwOuter
+        bool useRightmostLane = cwIncoming;
+        if (cwIncoming) {
+            if ((*i)->getFromNode() == &myNode
+                    && ((*i)->getPermissions() & sharedPerms) != 0
+                    && myNode.getDirection(cwOuter, *i) == LinkDirection::STRAIGHT) {
+                useRightmostLane = false;
+            } else {
+                for (NBEdge* const s : same[*i]) {
+                    if (s->getFromNode() == &myNode
+                            && (s->getPermissions() & sharedPerms) != 0
+                            && myNode.getDirection(cwOuter, s) == LinkDirection::STRAIGHT) {
+                        useRightmostLane = false;
+                        break;
+                    }
+                }
+            }
+        }
+        const auto cwLaneOff = getLaneOffsetFromBoundary(cwOuter, cwIncoming, useRightmostLane, sharedPerms);
+        const auto ccwLaneOff = getLaneOffsetFromBoundary(ccwOuter, !ccwIncoming, useRightmostLane, sharedPerms);
+        if (cwLaneOff.second <= 0 || ccwLaneOff.second <= 0) {
+            continue;
+        }
+        try {
+            begShape.move2side(-cwLaneOff.first);
+            endShape.move2side(-ccwLaneOff.first);
+        } catch (InvalidArgument&) {
+            continue;
+        }
+        if (begShape.size() < 2 || endShape.size() < 2) {
+            continue;
+        }
+        PositionVector curve = myNode.computeSmoothShape(
+                                   begShape, endShape, 9, false,
+                                   5. * cwOuter->getNumLanes(), 5. * ccwOuter->getNumLanes(),
+                                   nullptr, NBNode::AVOID_WIDE_LEFT_TURN | NBNode::HOBBY_CURVE);
+        if (curve.size() < 2) {
+            continue;
+        }
+        try {
+            curve.move2side(MAX2(cwLaneOff.second, ccwLaneOff.second));
+        } catch (InvalidArgument&) {
+            continue;
+        }
+        const PositionVector& currCCW = geomsCCW[*i];
+        const PositionVector& currCW = geomsCW[*i];
+        double currOff = distances[*i];
+        double currOff2 = distances2.count(*i) != 0 ? distances2[*i] : currOff;
+        if (!(*i)->hasDefaultGeometryEndpointAtNode(&myNode)) {
+            currOff = MAX2(EXT - advanceStopLine, currOff);
+            currOff2 = MAX2(EXT - advanceStopLine, currOff2);
+        }
+        const double ccwLen = currCCW.length2D();
+        const double cwLen = currCW.length2D();
+        if (currOff >= ccwLen - POSITION_EPS || currOff2 >= cwLen - POSITION_EPS) {
+            continue;
+        }
+        PositionVector edgeStrip = currCCW.getSubpart2D(MAX2(0.0, currOff), ccwLen);
+        edgeStrip.append(currCW.getSubpart2D(MAX2(0.0, currOff2), cwLen).reverse());
+        edgeStrip.closePolygon();
+        double maxOff = currOff;
+        double maxOff2 = currOff2;
+        for (const Position& q : curve) {
+            if (edgeStrip.around(q)) {
+                maxOff = MAX2(maxOff, currCCW.nearest_offset_to_point2D(q, false));
+                maxOff2 = MAX2(maxOff2, currCW.nearest_offset_to_point2D(q, false));
+            }
+        }
+        for (double l : currCCW.intersectsAtLengths2D(curve)) {
+            if (l > currOff && l < ccwLen - POSITION_EPS) {
+                maxOff = MAX2(maxOff, l);
+            }
+        }
+        for (double l : currCW.intersectsAtLengths2D(curve)) {
+            if (l > currOff2 && l < cwLen - POSITION_EPS) {
+                maxOff2 = MAX2(maxOff2, l);
+            }
+        }
+        if (maxOff > currOff + NUMERICAL_EPS || maxOff2 > currOff2 + NUMERICAL_EPS) {
+            if (distances2.count(*i) != 0) {
+                minDist[*i] = maxOff;
+                minDist2[*i] = maxOff2;
+            } else {
+                minDist[*i] = MAX2(maxOff, maxOff2);
+            }
+        }
+    }
+    for (const auto& item : minDist) {
+        distances[item.first] = MAX2(distances[item.first], item.second);
+    }
+    for (const auto& item : minDist2) {
+        distances2[item.first] = MAX2(distances2[item.first], item.second);
+    }
+}
+
+
+std::pair<double, double>
+NBNodeShapeComputer::getLaneOffsetFromBoundary(const NBEdge* e, bool boundaryIsRight, bool useRightmostLane, SVCPermissions perms) {
+    const int n = e->getNumLanes();
+    int targetLane = -1;
+    for (int k = 0; k < n; k++) {
+        const int lane = useRightmostLane ? k : (n - 1 - k);
+        if ((e->getPermissions(lane) & perms) != 0) {
+            targetLane = lane;
+            break;
+        }
+    }
+    if (targetLane < 0) {
+        return std::make_pair(0., 0.);
+    }
+    double offset = 0;
+    if (boundaryIsRight) {
+        for (int j = 0; j < targetLane; j++) {
+            offset += e->getLaneWidth(j);
+        }
+    } else {
+        for (int j = targetLane + 1; j < n; j++) {
+            offset += e->getLaneWidth(j);
+        }
+    }
+    const double halfWidth = e->getLaneWidth(targetLane) / 2.;
+    return std::make_pair(offset + halfWidth, halfWidth);
 }
 
 

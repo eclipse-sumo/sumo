@@ -737,6 +737,18 @@ public:
     /// @brief return whether this node is part of a roundabout
     bool isRoundabout() const;
 
+    /** @brief set whether the node shape must contain the curving internal lanes
+     * @note isRoundabout() is only valid after the node shapes were computed
+     */
+    void setKeepCurvesInside(bool value) {
+        myKeepCurvesInside = value;
+    }
+
+    /// @brief return whether the node shape must contain the curving internal lanes
+    bool keepsCurvesInside() const {
+        return myKeepCurvesInside;
+    }
+
     /// @brief add a pedestrian crossing to this node
     NBNode::Crossing* addCrossing(EdgeVector edges, double width, bool priority, int tlIndex = -1, int tlIndex2 = -1,
                                   const PositionVector& customShape = PositionVector::EMPTY, bool fromSumoNet = false, const Parameterised* params = nullptr);
@@ -1001,6 +1013,9 @@ private:
 
     /// @brief roundabout type of this node
     RoundaboutType myRoundaboutType;
+
+    /// @brief whether the node shape must contain the curving internal lanes (set for roundabout nodes)
+    bool myKeepCurvesInside;
 
     /// @brief The intersection name (or whatever arbitrary string you wish to attach)
     std::string myName;
