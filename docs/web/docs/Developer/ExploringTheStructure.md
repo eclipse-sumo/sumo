@@ -34,3 +34,18 @@ You can navigate to the references items and explore the structure of one or mor
 ![DevDoxygenFunctionInfo](../images/DevDoxygenFunctionInfo.png)
 
 ## List of variables
+
+# Static library dependencies
+
+From the repository root, generate a graph of CMake targets using an existing build directory. This example uses a build directory named `build`.
+
+```sh
+cmake --graphviz=build/link-dependencies.dot build
+```
+
+Two cycles involve the `microsim` static library.
+
+- `microsim` and `netload` link to each other. In `MSNet.cpp`, `quickReload` and `loadState` use `NLBuilder::buildRouteLoaderControl`. In `NLBuilder.cpp`, the loader calls `MSNet::closeBuilding` to finish installing the network.
+- `microsim` and `traciserver` link to each other. `MSNet` asks `TraCIServer` to process commands during a simulation step. `TraCIServer` reads the time step from `MSNet` to decide which clients can send commands.
+
+CMake can repeat the static libraries in a cycle on the link line so that linkers that scan archives in order can resolve references from a later archive. To inspect the link line while diagnosing a failed executable link, rebuild the affected target with `--verbose`. For the `sumo` target, run `cmake --build build --target sumo --verbose`. [CMake static library cycles](https://cmake.org/cmake/help/latest/command/target_link_libraries.html#cyclic-dependencies-of-static-libraries)
