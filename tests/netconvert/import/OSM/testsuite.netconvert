@@ -5,6 +5,7 @@ railway
 public_transport
 maxspeed
 turn_lanes
+turn_lanes_spreadtype
 
 # creating opposite-direction edge due to sidewalk information
 sidewalks

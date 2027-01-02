@@ -1,0 +1,5 @@
+# use the signed lane assignments with right spread
+right
+
+# retain the signed lane assignments with road-center spread
+roadCenter
