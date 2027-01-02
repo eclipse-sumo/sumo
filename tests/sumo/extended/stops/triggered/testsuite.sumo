@@ -17,6 +17,7 @@ triggered_duration_abort
 simple_stop_expecting0
 simple_stop_expecting1
 simple_stop_expecting2
+simple_stop_expecting_wildcard
 
 # wait for 2 persons but also wait at least 250s
 simple_stop_expecting2_duration

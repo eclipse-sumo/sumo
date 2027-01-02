@@ -1,0 +1,13 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- a and b are already on board when the second stop begins and must not count for "*2" -->
+    <vType id="DEFAULT_VEHTYPE" personCapacity="6"/>
+    <vehicle id="v" depart="0">
+        <route edges="beg middle end"/>
+        <stop lane="middle_0" endPos="50" expected="a b"/>
+        <stop lane="end_0" endPos="50" expected="*2"/>
+    </vehicle>
+    <person id="a" depart="5" departPos="50"><ride from="middle" to="end" arrivalPos="90" lines="v"/></person>
+    <person id="b" depart="5" departPos="50"><ride from="middle" to="end" arrivalPos="90" lines="v"/></person>
+    <person id="c" depart="100" departPos="50"><ride from="end" to="end" arrivalPos="90" lines="v"/></person>
+    <person id="d" depart="150" departPos="50"><ride from="end" to="end" arrivalPos="90" lines="v"/></person>
+</routes>

@@ -20,6 +20,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <utils/common/StringUtils.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <mesosim/MESegment.h>
 #include <mesosim/MELoop.h>
@@ -159,7 +160,18 @@ MSStop::initPars(const SUMOVehicleParameter::Stop& stopPar) {
     triggered = stopPar.triggered;
     containerTriggered = stopPar.containerTriggered;
     joinTriggered = stopPar.joinTriggered || stopPar.join != "";
-    numExpectedPerson = (int)stopPar.awaitedPersons.size();
+    numExpectedPerson = 0;
+    numExpectedUnnamedPerson = 0;
+    for (const std::string& id : stopPar.awaitedPersons) {
+        // a token of the form *<NUMBER> stands for NUMBER persons with arbitrary ids
+        if (id.size() > 1 && id[0] == '*' && id.find_first_not_of("0123456789", 1) == std::string::npos) {
+            const int num = StringUtils::toInt(id.substr(1));
+            numExpectedUnnamedPerson += num;
+            numExpectedPerson += num;
+        } else {
+            numExpectedPerson++;
+        }
+    }
     numExpectedContainer = (int)stopPar.awaitedContainers.size();
 }
 

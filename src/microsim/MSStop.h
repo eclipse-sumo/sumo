@@ -75,6 +75,8 @@ public:
     bool reached = false;
     /// @brief The number of still expected persons
     int numExpectedPerson = 0;
+    /// @brief The number of still expected persons which are not listed by id (part of numExpectedPerson)
+    int numExpectedUnnamedPerson = 0;
     /// @brief The number of still expected containers
     int numExpectedContainer = 0;
     /// @brief The time at which the vehicle is able to board another person

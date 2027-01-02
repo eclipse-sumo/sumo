@@ -6881,7 +6881,17 @@ MSVehicle::addTransportable(MSTransportable* transportable) {
     if (myStops.size() > 0 && myStops.front().reached) {
         if (transportable->isPerson()) {
             if (myStops.front().triggered && myStops.front().numExpectedPerson > 0) {
-                myStops.front().numExpectedPerson -= (int)myStops.front().pars.awaitedPersons.count(transportable->getID());
+                MSStop& stop = myStops.front();
+                if (stop.pars.awaitedPersons.count(transportable->getID()) > 0) {
+                    stop.numExpectedPerson--;
+                } else if (stop.numExpectedUnnamedPerson > 0) {
+                    // persons restored from a saved state may have boarded before this stop
+                    const SUMOTime departed = transportable->getCurrentStage()->getDeparted();
+                    if (!stop.startedFromState || departed < 0 || departed >= stop.pars.started) {
+                        stop.numExpectedUnnamedPerson--;
+                        stop.numExpectedPerson--;
+                    }
+                }
             }
         } else {
             if (myStops.front().pars.containerTriggered && myStops.front().numExpectedContainer > 0) {
