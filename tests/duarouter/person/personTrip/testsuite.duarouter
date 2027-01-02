@@ -173,6 +173,10 @@ walk_no_connections
 walk_strange_network
 intermodal_train_bus_walk
 
+# personTrip between TAZs with stopping places on TAZ edges
+taz_stops
+taz_rail_stop
+
 # walking from one access-stop to another access-stop
 # 
 stop_access_stop

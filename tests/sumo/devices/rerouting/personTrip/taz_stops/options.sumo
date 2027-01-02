@@ -1,0 +1,8 @@
+--net-file=$SUMO_HOME/tests/duarouter/person/personTrip/taz/input_net.net.xml
+--additional-files=$SUMO_HOME/tests/duarouter/person/personTrip/taz_stops/input_additional.add.xml
+--route-files=input_routes.rou.xml
+--pedestrian.model nonInteracting
+--vehroute-output vehroutes.xml
+--vehroute-output.cost
+--vehroute-output.skip-ptlines
+--no-duration-log

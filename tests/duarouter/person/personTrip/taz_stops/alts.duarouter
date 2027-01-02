@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-06T20:42:37.871462+00:00 by Eclipse SUMO duarouter v1_29_0+0074-6ecfa7b9691c
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="/dev/shm/agy/worktrees/w-3672/tests/duarouter/person/personTrip/taz/input_net.net.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <write-license value="true"/>
+        <write-costs value="true"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <person id="pt_taz" depart="0.00">
+        <personTrip from="A0-source" to="C2-sink" modes="public" walkFactor="0.75" costs="9.60 50.40 5.28"/>
+    </person>
+    <vehicle id="car_taz_0" depart="triggered">
+        <routeDistribution last="0">
+            <route cost="0.00" probability="1.00000000" edges="A0toA1 A1toB1 B1toC1 C1toC2"/>
+        </routeDistribution>
+    </vehicle>
+    <person id="car_taz" depart="0.00">
+        <personTrip from="A0-source" to="C2-sink" modes="car" walkFactor="0.75" costs="30.94"/>
+    </person>
+    <person id="sink_depart_pt" depart="0.00">
+        <personTrip from="A0_sink-source" to="C2-sink" modes="public" walkFactor="0.75" costs="78.72 41.28 5.28"/>
+    </person>
+</routes>
