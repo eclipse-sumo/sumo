@@ -23,6 +23,9 @@ timetable_stop_types
 timetable_stop_types_waypoints
 connection_groups
 
+# Associate directional edge curvature with radius changes
+curvature
+
 # block posts become stops only with -w
 waypoints
 no_waypoints
@@ -141,5 +144,7 @@ speed_changes_disabled
 # Keep roads at the elevation of the generated rail crossing
 geo_level_crossing
 
+# Reverse the signed curvature when a surveyed crossing needs an extra bidi edge
+curvature_crossing
 # A geographic level crossing can share an elevated split with another track
 geo_level_crossing_shared_split

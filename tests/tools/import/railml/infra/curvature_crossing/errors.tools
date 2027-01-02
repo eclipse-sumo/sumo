@@ -1,0 +1,5 @@
+Warning: Could not add bidi-edge 'rail.100'.
+Warning: Could not add bidi-edge '-rail'.
+Warning: Could not add bidi-edge '-rail.100'.
+Warning: Ambiguity in turnarounds computation at junction 'curvatureAt150'.
+Warning: Ambiguity in turnarounds computation at junction 'raisedCrossing'.
