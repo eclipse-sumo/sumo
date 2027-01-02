@@ -6,3 +6,5 @@ cross1ltl
 
 #Test with cross3ltl
 cross3ltl
+
+gzip_output
