@@ -1,0 +1,13 @@
+<netconvertConfiguration>
+    <input>
+        <node-files value="parallel.nod.xml"/>
+        <edge-files value="parallel.edg.xml"/>
+    </input>
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+    <processing>
+        <no-internal-links value="true"/>
+        <junctions.limit-turn-speed value="0"/>
+    </processing>
+</netconvertConfiguration>

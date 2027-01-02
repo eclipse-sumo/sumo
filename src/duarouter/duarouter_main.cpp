@@ -21,6 +21,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+
 #ifdef HAVE_VERSION_H
 #include <version.h>
 #endif
@@ -96,6 +98,29 @@ initNet(RONet& net, ROLoader& loader, OptionsCont& oc) {
 }
 
 
+namespace {
+
+double laneCountFactor = 0;
+DijkstraRouter<ROEdge, ROVehicle>::Operation laneCountBaseWeight = nullptr;
+
+
+double
+getLaneCountEffort(const ROEdge* edge, const ROVehicle* vehicle, double time) {
+    const double weight = laneCountBaseWeight(edge, vehicle, time);
+    if (!edge->isNormal() || vehicle == nullptr) {
+        return weight;
+    }
+    const auto& lanes = edge->getLanes();
+    const SUMOVehicleClass vClass = vehicle->getVClass();
+    const auto usableLanes = std::count_if(lanes.begin(), lanes.end(), [vClass](const ROLane* lane) {
+        return vClass == SVC_IGNORING || (lane->getPermissions() & vClass) == vClass;
+    });
+    return weight * (1 + laneCountFactor / MAX2(1.0, static_cast<double>(usableLanes)));
+}
+
+} // namespace
+
+
 /**
  * Computes the routes saving them
  */
@@ -131,7 +156,14 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
 
     if (measure == "traveltime") {
         if (routingAlgorithm == "dijkstra") {
-            router = new DijkstraRouter<ROEdge, ROVehicle>(ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op, nullptr, false, nullptr, net.hasPermissions(), oc.isSet("restriction-params"));
+            laneCountFactor = oc.getFloat("weights.lane-factor");
+            laneCountBaseWeight = laneCountFactor > 0 ? op : nullptr;
+            if (laneCountBaseWeight != nullptr) {
+                op = &getLaneCountEffort;
+            }
+            // Keep the travel-time lookup clock independent of the lane-count cost.
+            router = new DijkstraRouter<ROEdge, ROVehicle>(ROEdge::getAllEdges(), oc.getBool("ignore-errors"), op,
+                    laneCountBaseWeight, false, nullptr, net.hasPermissions(), oc.isSet("restriction-params"));
         } else if (routingAlgorithm == "astar") {
             typedef AStarRouter<ROEdge, ROVehicle, ROMapMatcher> AStar;
             std::shared_ptr<const AStar::LookupTable> lookup;
