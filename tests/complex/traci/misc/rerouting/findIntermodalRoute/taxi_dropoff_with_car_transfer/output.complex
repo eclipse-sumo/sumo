@@ -1,0 +1,6 @@
+Private vehicle transfer at parkingAreas
+taxi [(('A0B0',), 'busStopC', 894.8), (('A0B0', 'B0B1', 'B1A1'), 'busStopB', 894.8), (('B1A1', 'A1B1'), '', 100.0)]
+car [(('A0B0', 'B0B1', 'B1A1', 'A1B1'), '', 100.0)]
+Private vehicle transfer at ptStops
+taxi [(('A0B0',), 'busStopC', 894.8), (('A0B0', 'B0B1', 'B1A1'), 'busStopB', 894.8), (('B1A1', 'A1B1'), '', 100.0)]
+car [(('A0B0', 'B0B1', 'B1A1', 'A1B1'), '', 100.0)]
