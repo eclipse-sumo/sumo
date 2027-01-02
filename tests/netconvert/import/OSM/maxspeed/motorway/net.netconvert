@@ -142,19 +142,19 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id=":205498368_w1_0" index="0" allow="pedestrian" speed="2.78" length="8.95" width="3.00" shape="742.23,1234.75 742.66,1231.78 735.15,1227.12 734.47,1230.05 736.27,1230.70 737.45,1231.58 738.33,1232.54 739.21,1233.47 740.40,1234.25"/>
     </edge>
     <edge id=":2398589370_0" function="internal">
-        <lane id=":2398589370_0_0" index="0" allow="bicycle" speed="5.77" length="6.68" width="2.00" shape="366.85,1139.88 365.36,1139.75 364.26,1140.50 363.38,1141.95 362.54,1143.93"/>
+        <lane id=":2398589370_0_0" index="0" allow="bicycle" speed="5.49" length="5.96" width="2.00" shape="366.85,1139.88 365.42,1139.70 364.38,1140.29 363.58,1141.50 362.83,1143.21"/>
     </edge>
     <edge id=":2398589370_1" function="internal">
         <lane id=":2398589370_1_0" index="0" allow="bicycle" speed="5.56" length="6.25" width="2.00" shape="366.85,1139.88 365.12,1139.12 363.95,1138.20 363.43,1137.02 363.65,1135.45"/>
     </edge>
     <edge id=":2398589370_2" function="internal">
-        <lane id=":2398589370_2_0" index="0" allow="pedestrian bicycle" speed="5.56" length="8.37" width="2.00" shape="365.54,1136.12 362.54,1143.93"/>
+        <lane id=":2398589370_2_0" index="0" allow="pedestrian bicycle" speed="5.56" length="7.59" width="2.00" shape="365.54,1136.12 362.83,1143.21"/>
     </edge>
     <edge id=":2398589370_3" function="internal">
-        <lane id=":2398589370_3_0" index="0" allow="pedestrian bicycle" speed="5.56" length="8.28" width="2.00" shape="360.69,1143.18 363.65,1135.45"/>
+        <lane id=":2398589370_3_0" index="0" allow="pedestrian bicycle" speed="5.56" length="7.50" width="2.00" shape="360.98,1142.46 363.65,1135.45"/>
     </edge>
     <edge id=":2398589370_w0" function="walkingarea">
-        <lane id=":2398589370_w0_0" index="0" allow="pedestrian" speed="2.78" length="6.07" width="3.00" shape="366.49,1136.45 364.60,1135.79 362.71,1135.12 359.76,1142.81 361.61,1143.56 363.47,1144.31 365.28,1144.20 366.31,1141.38"/>
+        <lane id=":2398589370_w0_0" index="0" allow="pedestrian" speed="2.78" length="5.68" width="3.00" shape="366.49,1136.45 364.60,1135.79 362.71,1135.12 360.05,1142.09 361.90,1142.83 363.76,1143.58 365.28,1144.20 366.31,1141.38"/>
     </edge>
     <edge id=":2398589374_0" function="internal">
         <lane id=":2398589374_0_0" index="0" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship container cable_car subway aircraft wheelchair scooter drone" speed="19.44" length="8.20" shape="436.63,1156.79 438.78,1157.39 440.64,1157.54 442.50,1157.68 444.66,1158.25"/>
@@ -539,7 +539,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="-225900993_0" index="0" allow="pedestrian bicycle" speed="5.56" length="1144.93" width="2.00" shape="1994.91,1456.85 1991.41,1448.04 1920.82,1434.44 1710.46,1396.18 1498.30,1359.81 1492.44,1356.55 1482.63,1355.00 1475.59,1355.91 1187.46,1306.51 874.48,1247.88"/>
     </edge>
     <edge id="-231469974#0" from="2398589370" to="4372106700" priority="1" type="highway.path">
-        <lane id="-231469974#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="0.20" width="2.00" shape="362.54,1143.93 362.46,1144.12"/>
+        <lane id="-231469974#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="0.20" width="2.00" shape="362.83,1143.21 362.76,1143.39"/>
     </edge>
     <edge id="-231469974#1" from="52678960" to="2398589370" priority="1" type="highway.path">
         <lane id="-231469974#1_0" index="0" allow="pedestrian bicycle" speed="5.56" length="4.44" width="2.00" shape="367.01,1131.93 365.54,1136.12"/>
@@ -656,7 +656,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="225900993_0" index="0" allow="pedestrian bicycle" speed="5.56" length="1147.13" width="2.00" shape="874.85,1245.92 1187.82,1304.55 1475.63,1353.89 1482.65,1352.98 1493.10,1354.63 1498.98,1357.89 1710.80,1394.22 1921.18,1432.48 1992.87,1446.28 1996.77,1456.11"/>
     </edge>
     <edge id="231469974#0" from="4372106700" to="2398589370" priority="1" type="highway.path">
-        <lane id="231469974#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="0.20" width="2.00" shape="360.61,1143.37 360.69,1143.18"/>
+        <lane id="231469974#0_0" index="0" allow="pedestrian bicycle" speed="5.56" length="0.20" width="2.00" shape="360.90,1142.65 360.98,1142.46"/>
     </edge>
     <edge id="231469974#1" from="2398589370" to="52678960" priority="1" type="highway.path">
         <lane id="231469974#1_0" index="0" allow="pedestrian bicycle" speed="5.56" length="4.44" width="2.00" shape="363.65,1135.45 365.12,1131.27"/>
