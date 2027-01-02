@@ -60,6 +60,9 @@ speed_redundant
 # colocated speed changes use the highest vMax per direction
 speed_duplicate
 
+# An ignored zero speed cannot hide a valid limit at the same position
+speed_duplicate_zero
+
 # speed changes without a direction are skipped with a warning
 speed_change_direction
 
