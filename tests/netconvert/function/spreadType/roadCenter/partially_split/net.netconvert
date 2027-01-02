@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-01T16:25:03.064485+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,100.00,0.00" origBoundary="0.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <edge id=":BA.30_0" function="internal">
+        <lane id=":BA.30_0_0" index="0" speed="13.89" length="0.10" shape="70.00,3.20 70.00,3.20"/>
+    </edge>
+    <edge id=":BA.60_0" function="internal">
+        <lane id=":BA.60_0_0" index="0" speed="13.89" length="0.10" shape="40.00,3.20 40.00,3.20"/>
+    </edge>
+
+    <edge id="AB" from="A" to="B" priority="-1" spreadType="roadCenter">
+        <lane id="AB_0" index="0" speed="13.89" length="100.00" shape="0.00,-3.20 100.00,-3.20"/>
+        <lane id="AB_1" index="1" speed="13.89" length="100.00" shape="0.00,0.00 100.00,0.00"/>
+    </edge>
+    <edge id="BA" from="B" to="BA.30" priority="-1" spreadType="roadCenter">
+        <lane id="BA_0" index="0" speed="13.89" length="30.00" shape="100.00,3.20 70.00,3.20"/>
+    </edge>
+    <edge id="BA.30" from="BA.30" to="BA.60" priority="-1" spreadType="roadCenter">
+        <lane id="BA.30_0" index="0" speed="13.89" length="30.00" shape="70.00,3.20 40.00,3.20"/>
+    </edge>
+    <edge id="BA.60" from="BA.60" to="A" priority="-1" spreadType="roadCenter">
+        <lane id="BA.60_0" index="0" speed="13.89" length="40.00" shape="40.00,3.20 0.00,3.20"/>
+    </edge>
+
+    <junction id="A" type="dead_end" x="0.00" y="0.00" incLanes="BA.60_0" intLanes="" shape="0.00,1.60 0.00,4.80 0.00,1.60"/>
+    <junction id="B" type="dead_end" x="100.00" y="0.00" incLanes="AB_0 AB_1" intLanes="" shape="100.00,1.60 100.00,-4.80 100.00,1.60"/>
+    <junction id="BA.30" type="priority" x="70.00" y="0.00" incLanes="BA_0" intLanes=":BA.30_0_0" shape="70.00,4.80 70.00,1.60 70.00,4.80">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="BA.60" type="priority" x="40.00" y="0.00" incLanes="BA.30_0" intLanes=":BA.60_0_0" shape="40.00,4.80 40.00,1.60 40.00,4.80">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="BA" to="BA.30" fromLane="0" toLane="0" via=":BA.30_0_0" dir="s" state="M"/>
+    <connection from="BA.30" to="BA.60" fromLane="0" toLane="0" via=":BA.60_0_0" dir="s" state="M"/>
+
+    <connection from=":BA.30_0" to="BA.30" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":BA.60_0" to="BA.60" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

@@ -1,0 +1,7 @@
+<edges>
+    <edge id="AB" from="A" to="B" numLanes="2" spreadType="roadCenter"/>
+    <edge id="BA" from="B" to="A" spreadType="roadCenter">
+        <split pos="30"/>
+        <split pos="60"/>
+    </edge>
+</edges>

@@ -2303,6 +2303,12 @@ NBEdge::updateChangeRestrictions(SVCPermissions ignoring) {
 
 void
 NBEdge::computeLaneShapes() {
+    computeLaneShapes(0);
+}
+
+
+void
+NBEdge::computeLaneShapes(double splitRoadCenterOffset) {
     // vissim needs this
     if (myFrom == myTo) {
         return;
@@ -2334,7 +2340,7 @@ NBEdge::computeLaneShapes() {
     }
 
     for (int i = 0; i < (int)myLanes.size(); ++i) {
-        offsets[i] += offset;
+        offsets[i] += offset + splitRoadCenterOffset;
     }
 
     // build the shape of each lane
