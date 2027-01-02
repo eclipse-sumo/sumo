@@ -1,0 +1,12 @@
+LC2013 0 True False approach_0
+LC2013 5 True False approach_0
+LC2013 30 True False approach_1
+LC2013 30 False False approach_0
+LC2013 30 True True approach_0
+SL2015 0 True False approach_0
+SL2015 5 True False approach_0
+SL2015 30 True False approach_1
+SL2015 30 False False approach_0
+SL2015 30 True True approach_0
+input_net2.net.xml approach_1 downstream_1
+reordered.net.xml approach_1 downstream_1

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-03T16:46:29.743638+00:00 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="weave.nod.xml"/>
+        <edge-files value="weave.edg.xml"/>
+        <connection-files value="weave.con.xml"/>
+    </input>
+
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,2320.00,0.00" origBoundary="0.00,0.00,2320.00,0.00" projParameter="!"/>
+
+    <edge id=":merge_0" function="internal">
+        <lane id=":merge_0_0" index="0" speed="25.00" length="0.10" shape="1120.00,-4.80 1120.00,-4.80"/>
+        <lane id=":merge_0_1" index="1" speed="25.00" length="0.10" shape="1120.00,-1.60 1120.00,-1.60"/>
+    </edge>
+    <edge id=":weave_0" function="internal">
+        <lane id=":weave_0_0" index="0" speed="25.00" length="0.10" shape="1000.00,-4.80 1000.00,-4.80"/>
+        <lane id=":weave_0_1" index="1" speed="25.00" length="0.10" shape="1000.00,-1.60 1000.00,-1.60"/>
+    </edge>
+
+    <edge id="approach" from="start" to="weave" priority="-1">
+        <lane id="approach_0" index="0" speed="25.00" length="1000.00" shape="0.00,-4.80 1000.00,-4.80"/>
+        <lane id="approach_1" index="1" speed="25.00" length="1000.00" shape="0.00,-1.60 1000.00,-1.60"/>
+    </edge>
+    <edge id="downstream" from="merge" to="end" priority="-1">
+        <lane id="downstream_0" index="0" speed="25.00" length="1200.00" shape="1120.00,-4.80 2320.00,-4.80"/>
+        <lane id="downstream_1" index="1" speed="25.00" length="1200.00" shape="1120.00,-1.60 2320.00,-1.60"/>
+    </edge>
+    <edge id="middle" from="weave" to="merge" priority="-1">
+        <lane id="middle_0" index="0" speed="25.00" length="120.00" shape="1000.00,-4.80 1120.00,-4.80"/>
+        <lane id="middle_1" index="1" speed="25.00" length="120.00" shape="1000.00,-1.60 1120.00,-1.60"/>
+    </edge>
+
+    <junction id="end" type="dead_end" x="2320.00" y="0.00" incLanes="downstream_0 downstream_1" intLanes="" shape="2320.00,-6.40 2320.00,0.00"/>
+    <junction id="merge" type="priority" x="1120.00" y="0.00" incLanes="middle_0 middle_1" intLanes=":merge_0_0 :merge_0_1" shape="1120.00,0.00 1120.00,-6.40 1120.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="start" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
+    <junction id="weave" type="priority" x="1000.00" y="0.00" incLanes="approach_0 approach_1" intLanes=":weave_0_0 :weave_0_1" shape="1000.00,0.00 1000.00,-6.40 1000.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="approach" to="middle" fromLane="0" toLane="0" via=":weave_0_0" dir="s" state="M"/>
+    <connection from="approach" to="middle" fromLane="1" toLane="1" via=":weave_0_1" dir="s" state="M"/>
+    <connection from="middle" to="downstream" fromLane="0" toLane="0" via=":merge_0_0" dir="s" state="M"/>
+    <connection from="middle" to="downstream" fromLane="1" toLane="1" via=":merge_0_1" dir="s" state="M"/>
+
+    <connection from=":merge_0" to="downstream" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":merge_0" to="downstream" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":weave_0" to="middle" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":weave_0" to="middle" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>
