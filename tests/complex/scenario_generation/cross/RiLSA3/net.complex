@@ -179,14 +179,14 @@
         <phase duration="3"  state="rrrrryrrrrry"/>
     </tlLogic>
 
-    <junction id="0/1" type="priority" x="0.00" y="500.00" incLanes="1/1_to_0/1.-100_0 1/1_to_0/1.-100_1" intLanes=":0/1_0_0" shape="0.00,500.00 0.00,506.40 0.00,500.00">
+    <junction id="0/1" type="priority" x="0.00" y="500.00" incLanes="1/1_to_0/1.-100_0 1/1_to_0/1.-100_1" intLanes=":0/1_0_0" shape="0.00,500.00 0.00,496.80 0.00,506.40">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="0/1_to_1/1.-100" type="priority" x="400.00" y="500.00" incLanes="0/1_to_1/1_0" intLanes=":0/1_to_1/1.-100_0_0 :0/1_to_1/1.-100_0_1" shape="404.00,500.00 404.00,493.60 400.97,494.43 399.03,495.97 397.79,496.56 396.00,496.80 396.00,500.00">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="1/0" type="priority" x="500.00" y="0.00" incLanes="1/1_to_1/0.-100_0 1/1_to_1/0.-100_1" intLanes=":1/0_0_0" shape="500.00,0.00 493.60,0.00 500.00,0.00">
+    <junction id="1/0" type="priority" x="500.00" y="0.00" incLanes="1/1_to_1/0.-100_0 1/1_to_1/0.-100_1" intLanes=":1/0_0_0" shape="500.00,0.00 509.60,0.00 493.60,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="1/1" type="traffic_light" x="500.00" y="500.00" incLanes="1/2_to_1/1.-100_0 1/2_to_1/1.-100_1 2/1_to_1/1.-100_0 2/1_to_1/1.-100_1 1/0_to_1/1_0 1/0_to_1/1_1 1/0_to_1/1_2 0/1_to_1/1.-100_0 0/1_to_1/1.-100_1" intLanes=":1/1_0_0 :1/1_1_0 :1/1_12_0 :1/1_3_0 :1/1_4_0 :1/1_13_0 :1/1_6_0 :1/1_7_0 :1/1_14_0 :1/1_9_0 :1/1_10_0 :1/1_15_0" shape="493.60,510.40 503.20,510.40 504.36,508.18 505.80,507.40 507.82,506.84 510.42,506.51 513.60,506.40 513.60,496.80 511.38,496.00 510.60,495.00 510.04,493.60 509.71,491.80 509.60,489.60 496.80,489.60 496.00,491.82 495.00,492.60 493.60,493.16 491.80,493.49 489.60,493.60 489.60,503.20 491.82,504.00 492.60,505.00 493.16,506.40 493.49,508.20">
@@ -219,14 +219,14 @@
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="1/2" type="priority" x="500.00" y="1000.00" incLanes="1/1_to_1/2.-100_0 1/1_to_1/2.-100_1" intLanes=":1/2_0_0" shape="500.00,1000.00 506.40,1000.00 500.00,1000.00">
+    <junction id="1/2" type="priority" x="500.00" y="1000.00" incLanes="1/1_to_1/2.-100_0 1/1_to_1/2.-100_1" intLanes=":1/2_0_0" shape="500.00,1000.00 496.80,1000.00 506.40,1000.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="1/2_to_1/1.-100" type="priority" x="500.00" y="600.00" incLanes="1/2_to_1/1_0" intLanes=":1/2_to_1/1.-100_0_0 :1/2_to_1/1.-100_0_1" shape="496.80,604.00 500.00,604.00 500.00,596.00 493.60,596.00 494.43,599.03 495.97,600.97 496.56,602.21">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="2/1" type="priority" x="1000.00" y="500.00" incLanes="1/1_to_2/1.-100_0 1/1_to_2/1.-100_1" intLanes=":2/1_0_0" shape="1000.00,500.00 1000.00,493.60 1000.00,500.00">
+    <junction id="2/1" type="priority" x="1000.00" y="500.00" incLanes="1/1_to_2/1.-100_0 1/1_to_2/1.-100_1" intLanes=":2/1_0_0" shape="1000.00,500.00 1000.00,503.20 1000.00,493.60">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="2/1_to_1/1.-100" type="priority" x="600.00" y="500.00" incLanes="2/1_to_1/1_0" intLanes=":2/1_to_1/1.-100_0_0 :2/1_to_1/1.-100_0_1" shape="604.00,503.20 604.00,500.00 596.00,500.00 596.00,506.40 599.03,505.57 600.97,504.03 602.21,503.44">

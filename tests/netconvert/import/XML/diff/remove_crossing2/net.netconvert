@@ -83,12 +83,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="10" state="rr"/>
     </tlLogic>
 
-    <junction id="J1" type="dead_end" x="-64.49" y="-9.96" incLanes="-E0_0 -E0_1" intLanes="" shape="-64.49,-9.96 -64.45,-4.76 -64.49,-9.96"/>
+    <junction id="J1" type="dead_end" x="-64.49" y="-9.96" incLanes="-E0_0 -E0_1" intLanes="" shape="-64.49,-9.96 -64.53,-15.16 -64.45,-4.76"/>
     <junction id="J2" type="traffic_light" x="0.54" y="-10.51" incLanes="-E1_0 -E1_1 E0_0 E0_1" intLanes=":J2_0_0 :J2_1_0" shape="0.79,-5.31 0.58,-15.71 0.35,-15.71 0.44,-5.31">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
-    <junction id="J3" type="dead_end" x="80.25" y="-12.14" incLanes="E1_0 E1_1" intLanes="" shape="80.25,-12.14 80.14,-17.34 80.25,-12.14"/>
+    <junction id="J3" type="dead_end" x="80.25" y="-12.14" incLanes="E1_0 E1_1" intLanes="" shape="80.25,-12.14 80.36,-6.94 80.14,-17.34"/>
 
     <connection from="-E1" to="-E0" fromLane="1" toLane="1" via=":J2_0_0" tl="J2" linkIndex="0" dir="s" state="O"/>
     <connection from="E0" to="E1" fromLane="1" toLane="1" via=":J2_1_0" tl="J2" linkIndex="1" dir="s" state="O"/>

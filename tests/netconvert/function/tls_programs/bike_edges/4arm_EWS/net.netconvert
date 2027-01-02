@@ -203,20 +203,20 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="rrrrrryyrryyrrrrrrrrrryy"/>
     </tlLogic>
 
-    <junction id="E" type="priority" x="200.00" y="100.00" incLanes="CE_0 CE_1" intLanes=":E_0_0" shape="200.00,98.40 200.00,92.00 200.00,98.40">
+    <junction id="E" type="priority" x="200.00" y="100.00" incLanes="CE_0 CE_1" intLanes=":E_0_0" shape="200.00,98.40 200.00,108.00 200.00,92.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="J0" type="dead_end" x="114.24" y="3.64" incLanes="" intLanes="" shape="114.24,3.64 117.44,3.69"/>
     <junction id="J3" type="dead_end" x="192.30" y="113.98" incLanes="" intLanes="" shape="192.30,113.98 192.30,117.18"/>
     <junction id="J4" type="dead_end" x="1.39" y="114.71" incLanes="E2_0" intLanes="" shape="1.42,117.91 1.39,114.71"/>
     <junction id="J7" type="dead_end" x="87.57" y="1.49" incLanes="E3_0" intLanes="" shape="84.37,1.49 87.57,1.49"/>
-    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="CN_0 CN_1" intLanes=":N_0_0" shape="101.60,200.00 108.00,200.00 101.60,200.00">
+    <junction id="N" type="priority" x="100.00" y="200.00" incLanes="CN_0 CN_1" intLanes=":N_0_0" shape="101.60,200.00 92.00,200.00 108.00,200.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="S" type="priority" x="100.00" y="0.00" incLanes="CS_0 CS_1" intLanes=":S_0_0" shape="98.40,0.00 92.00,0.00 98.40,0.00">
+    <junction id="S" type="priority" x="100.00" y="0.00" incLanes="CS_0 CS_1" intLanes=":S_0_0" shape="98.40,0.00 108.00,0.00 92.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="W" type="priority" x="0.00" y="100.00" incLanes="CW_0 CW_1" intLanes=":W_0_0" shape="0.00,101.60 0.00,108.00 0.00,101.60">
+    <junction id="W" type="priority" x="0.00" y="100.00" incLanes="CW_0 CW_1" intLanes=":W_0_0" shape="0.00,101.60 0.00,92.00 0.00,108.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="clusterC_J1_J2_J5_#1more" type="traffic_light" x="100.18" y="100.18" incLanes="NC_0 NC_1 NC_2 E1_0 EC_0 EC_1 EC_2 E0_0 SC_0 SC_1 SC_2 WC_0 WC_1 WC_2" intLanes=":clusterC_J1_J2_J5_#1more_0_0 :clusterC_J1_J2_J5_#1more_1_0 :clusterC_J1_J2_J5_#1more_1_1 :clusterC_J1_J2_J5_#1more_24_0 :clusterC_J1_J2_J5_#1more_25_0 :clusterC_J1_J2_J5_#1more_5_0 :clusterC_J1_J2_J5_#1more_26_0 :clusterC_J1_J2_J5_#1more_7_0 :clusterC_J1_J2_J5_#1more_8_0 :clusterC_J1_J2_J5_#1more_8_1 :clusterC_J1_J2_J5_#1more_27_0 :clusterC_J1_J2_J5_#1more_28_0 :clusterC_J1_J2_J5_#1more_29_0 :clusterC_J1_J2_J5_#1more_30_0 :clusterC_J1_J2_J5_#1more_14_0 :clusterC_J1_J2_J5_#1more_15_0 :clusterC_J1_J2_J5_#1more_15_1 :clusterC_J1_J2_J5_#1more_31_0 :clusterC_J1_J2_J5_#1more_32_0 :clusterC_J1_J2_J5_#1more_19_0 :clusterC_J1_J2_J5_#1more_20_0 :clusterC_J1_J2_J5_#1more_20_1 :clusterC_J1_J2_J5_#1more_33_0 :clusterC_J1_J2_J5_#1more_34_0" shape="92.00,121.14 108.00,121.14 109.34,118.92 111.02,118.14 113.37,117.58 116.40,117.25 120.09,117.14 120.09,92.00 117.88,91.37 117.11,90.59 116.57,89.49 116.26,88.08 116.18,86.35 84.33,86.34 83.88,89.48 83.33,90.58 82.55,91.37 81.55,91.84 80.33,92.00 80.54,117.23 84.05,117.31 86.91,117.62 89.14,118.15 90.73,118.92 91.68,119.91">

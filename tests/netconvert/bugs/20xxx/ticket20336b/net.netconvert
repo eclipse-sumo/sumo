@@ -160,7 +160,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <phase duration="3"  state="yyyrrrrrrrrr"/>
     </tlLogic>
 
-    <junction id="A" type="priority" x="0.00" y="0.00" incLanes="BA_0 BA_1" intLanes=":A_0_0" shape="0.00,0.00 0.00,5.20 0.00,0.00">
+    <junction id="A" type="priority" x="0.00" y="0.00" incLanes="BA_0 BA_1" intLanes=":A_0_0" shape="0.00,0.00 0.00,-5.20 0.00,5.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="B" type="traffic_light" x="200.00" y="0.00" incLanes="SB_0 SB_1 CB_0 CB_1 AB_0 AB_1 :B_w1_0 :B_w2_0 :B_w0_0" intLanes=":B_9_0 :B_10_0 :B_2_0 :B_11_0 :B_4_0 :B_12_0 :B_6_0 :B_13_0 :B_14_0 :B_c0_0 :B_c1_0 :B_c2_0" shape="194.80,7.20 205.20,7.20 205.42,6.09 205.70,5.70 206.09,5.42 206.59,5.26 207.20,5.20 207.20,-5.20 192.80,-5.20 192.80,5.20 193.91,5.42 194.30,5.70 194.58,6.09 194.74,6.59">
@@ -177,10 +177,10 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="10" response="000000000000" foes="000001111010" cont="0"/>
         <request index="11" response="000000000000" foes="000111010001" cont="0"/>
     </junction>
-    <junction id="C" type="priority" x="400.00" y="0.00" incLanes="BC_0 BC_1" intLanes=":C_0_0" shape="400.00,0.00 400.00,-5.20 400.00,0.00">
+    <junction id="C" type="priority" x="400.00" y="0.00" incLanes="BC_0 BC_1" intLanes=":C_0_0" shape="400.00,0.00 400.00,5.20 400.00,-5.20">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="S" type="priority" x="200.00" y="200.00" incLanes="BS_0 BS_1" intLanes=":S_0_0" shape="200.00,200.00 205.20,200.00 200.00,200.00">
+    <junction id="S" type="priority" x="200.00" y="200.00" incLanes="BS_0 BS_1" intLanes=":S_0_0" shape="200.00,200.00 194.80,200.00 205.20,200.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 

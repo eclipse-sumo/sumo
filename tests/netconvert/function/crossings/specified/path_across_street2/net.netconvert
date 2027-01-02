@@ -188,7 +188,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="100" cont="0"/>
         <request index="2" response="011" foes="011" cont="0"/>
     </junction>
-    <junction id="J3" type="dead_end" x="600.00" y="100.00" incLanes="E2_0 E2_1" intLanes="" shape="600.00,100.00 600.00,94.80 600.00,100.00"/>
+    <junction id="J3" type="dead_end" x="600.00" y="100.00" incLanes="E2_0 E2_1" intLanes="" shape="600.00,100.00 600.00,105.20 600.00,94.80"/>
     <junction id="J4" type="dead_end" x="400.00" y="200.00" incLanes="" intLanes="" shape="400.00,200.00 396.80,200.00"/>
     <junction id="J5" type="dead_end" x="400.00" y="0.00" incLanes="E4_0" intLanes="" shape="396.80,0.00 400.00,0.00"/>
     <junction id="J6" type="priority" x="200.00" y="100.00" incLanes="E8_0 -E5_0 -E5_1 :J6_w1_0" intLanes=":J6_0_0 :J6_c0_0" shape="196.80,110.20 200.00,110.20 200.56,107.42 201.25,106.45 202.22,105.76 203.47,105.34 205.00,105.20 205.00,94.80 202.05,95.19 200.00,96.15 196.80,98.65 194.75,99.61 191.80,100.00 191.80,105.20 194.58,105.76 195.55,106.45 196.24,107.42 196.66,108.67" radius="5.00">

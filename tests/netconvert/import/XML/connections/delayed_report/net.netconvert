@@ -176,7 +176,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <junction id="42716127" type="dead_end" x="0.00" y="345.87" incLanes="7152684_0 7152684_1" intLanes="" shape="-1.19,348.84 1.19,342.90"/>
     <junction id="42719485" type="dead_end" x="793.35" y="522.74" incLanes="7152680_0 7152680_1" intLanes="" shape="793.69,519.56 793.01,525.92"/>
     <junction id="42720124" type="dead_end" x="773.89" y="542.08" incLanes="" intLanes="" shape="773.89,542.08 773.14,548.44"/>
-    <junction id="42722822" type="priority" x="139.98" y="615.19" incLanes="7152669_0 7152669_1" intLanes=":42722822_0_0" shape="140.04,615.19 133.65,615.66 146.35,614.70">
+    <junction id="42722822" type="priority" x="139.98" y="615.19" incLanes="7152669_0 7152669_1" intLanes=":42722822_0_0" shape="140.04,615.19 133.65,615.66 146.35,614.70 139.97,615.19">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="7152678.-165" type="priority" x="360.23" y="464.60" incLanes="7152678_0 7152678_1" intLanes=":7152678.-165_0_0 :7152678.-165_0_1 :7152678.-165_0_2 :7152678.-165_0_3" shape="362.37,471.84 364.09,465.67 362.27,464.67 361.44,463.21 360.75,459.82 359.91,458.36 358.10,457.36 354.66,469.69">

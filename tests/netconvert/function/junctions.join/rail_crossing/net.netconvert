@@ -78,8 +78,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
     <junction id="E1" type="dead_end" x="200.00" y="50.00" incLanes="gneE3_0" intLanes="" shape="200.00,48.40 200.00,51.60"/>
     <junction id="E2" type="dead_end" x="200.00" y="40.00" incLanes="gneE1_0" intLanes="" shape="200.00,38.40 200.00,41.60"/>
-    <junction id="N" type="dead_end" x="100.00" y="90.00" incLanes="gneE6_0" intLanes="" shape="100.00,90.00 103.20,90.00 100.00,90.00"/>
-    <junction id="S" type="dead_end" x="100.00" y="0.00" incLanes="-gneE4_0" intLanes="" shape="100.00,0.00 96.80,0.00 100.00,0.00"/>
+    <junction id="N" type="dead_end" x="100.00" y="90.00" incLanes="gneE6_0" intLanes="" shape="100.00,90.00 96.80,90.00 103.20,90.00"/>
+    <junction id="S" type="dead_end" x="100.00" y="0.00" incLanes="-gneE4_0" intLanes="" shape="100.00,0.00 103.20,0.00 96.80,0.00"/>
     <junction id="W1" type="dead_end" x="0.00" y="50.00" incLanes="" intLanes="" shape="0.00,51.60 0.00,48.40"/>
     <junction id="W2" type="dead_end" x="0.00" y="40.00" incLanes="" intLanes="" shape="0.00,41.60 0.00,38.40"/>
     <junction id="cluster_C1_C2" type="priority" x="100.00" y="45.00" incLanes="-gneE6_0 gneE4_0 gneE0_0 gneE2_0" intLanes=":cluster_C1_C2_0_0 :cluster_C1_C2_1_0 :cluster_C1_C2_2_0 :cluster_C1_C2_3_0" shape="96.80,53.10 103.20,53.10 103.37,52.27 103.57,51.97 103.87,51.77 104.24,51.64 104.70,51.60 104.70,38.40 103.87,38.23 103.57,38.02 103.37,37.73 103.24,37.36 103.20,36.90 96.80,36.90 96.63,37.73 96.43,38.03 96.13,38.23 95.76,38.36 95.30,38.40 95.30,51.60 96.13,51.77 96.43,51.98 96.63,52.27 96.76,52.64">

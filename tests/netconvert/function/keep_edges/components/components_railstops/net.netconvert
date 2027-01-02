@@ -127,7 +127,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="0" response="00" foes="00"/>
         <request index="1" response="00" foes="00"/>
     </junction>
-    <junction id="gneJ13" type="priority" x="0.00" y="0.00" incLanes="gneE10_0" intLanes="" shape="0.00,0.00 -1.83,2.63 -0.00,0.00">
+    <junction id="gneJ13" type="priority" x="0.00" y="0.00" incLanes="gneE10_0" intLanes="" shape="-0.00,0.00 1.83,-2.63 -1.83,2.63">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="gneJ39" type="dead_end" x="911.16" y="1049.71" incLanes="" intLanes="" shape="911.16,1049.71 912.35,1046.74"/>

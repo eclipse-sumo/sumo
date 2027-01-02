@@ -78,7 +78,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <lane id="5_0" index="0" allow="passenger bus" speed="13.89" length="100.00" shape="500.00,0.00 404.00,0.00"/>
     </edge>
 
-    <junction id="1" type="priority" x="0.00" y="0.00" incLanes="-1_0 -1_1" intLanes="" shape="0.00,0.00 0.00,6.40 0.00,0.00">
+    <junction id="1" type="priority" x="0.00" y="0.00" incLanes="-1_0 -1_1" intLanes="" shape="0.00,0.00 0.00,-6.40 0.00,6.40">
         <request index="0" response="0" foes="0"/>
     </junction>
     <junction id="2" type="priority" x="200.00" y="0.00" incLanes="3_0 -2_0 -2_1 1_0 1_1" intLanes="" shape="196.80,10.40 203.20,10.40 203.64,8.18 204.20,7.40 204.98,6.84 205.98,6.51 207.20,6.40 207.20,-6.40 192.80,-6.40 192.80,6.40 195.02,6.84 195.80,7.40 196.36,8.18 196.69,9.18">
@@ -99,11 +99,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="1" response="000" foes="100"/>
         <request index="2" response="011" foes="011"/>
     </junction>
-    <junction id="4" type="priority" x="200.00" y="200.00" incLanes="-3_0" intLanes="" shape="200.00,200.00 203.20,200.00 200.00,200.00">
+    <junction id="4" type="priority" x="200.00" y="200.00" incLanes="-3_0" intLanes="" shape="200.00,200.00 196.80,200.00 203.20,200.00">
         <request index="0" response="0" foes="0"/>
     </junction>
-    <junction id="5" type="dead_end" x="0.00" y="100.00" incLanes="-4_0" intLanes="" shape="0.00,100.00 0.00,103.20 0.00,100.00"/>
-    <junction id="6" type="dead_end" x="200.00" y="100.00" incLanes="4_0" intLanes="" shape="200.00,100.00 200.00,96.80 200.00,100.00"/>
+    <junction id="5" type="dead_end" x="0.00" y="100.00" incLanes="-4_0" intLanes="" shape="0.00,100.00 0.00,96.80 0.00,103.20"/>
+    <junction id="6" type="dead_end" x="200.00" y="100.00" incLanes="4_0" intLanes="" shape="200.00,100.00 200.00,103.20 200.00,96.80"/>
     <junction id="9" type="dead_end" x="500.00" y="0.00" incLanes="" intLanes="" shape="500.00,-1.60 500.00,1.60"/>
 
     <connection from="-1" to="1" fromLane="1" toLane="1" dir="t" state="M"/>

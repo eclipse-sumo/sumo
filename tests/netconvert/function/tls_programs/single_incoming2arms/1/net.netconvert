@@ -86,7 +86,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <request index="4" response="00100" foes="00100" cont="0"/>
     </junction>
     <junction id="15031877" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 3.51,-5.35"/>
-    <junction id="15034045" type="priority" x="226.00" y="168.00" incLanes="152850000_0" intLanes=":15034045_0_0" shape="226.00,168.00 228.69,169.73 226.00,168.00">
+    <junction id="15034045" type="priority" x="226.00" y="168.00" incLanes="152850000_0" intLanes=":15034045_0_0" shape="226.00,168.00 223.31,166.27 228.69,169.73">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
 
