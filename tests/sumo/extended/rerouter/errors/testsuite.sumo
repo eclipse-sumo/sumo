@@ -3,3 +3,8 @@ closing_until_mode8_trip
 
 # see #17709
 vClass_invalid
+
+# rerouter with both, neither and unknown lanes
+lanes_and_edges
+lanes_unknown
+lanes_missing

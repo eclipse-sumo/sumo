@@ -86,10 +86,11 @@ protected:
      * @param[in] net The net the rerouter belongs to
      * @param[in] id The id of the rerouter
      * @param[in] edges The edges the rerouter is placed at
+     * @param[in] lanes The lanes the rerouter is restricted to (empty means all lanes of the edges)
      * @param[in] prob The probability the rerouter reroutes vehicles with
      */
     MSTriggeredRerouter* buildRerouter(MSNet& net,
-                                       const std::string& id, MSEdgeVector& edges,
+                                       const std::string& id, MSEdgeVector& edges, const std::vector<MSLane*>& lanes,
                                        double prob, bool off, bool optional, SUMOTime timeThreshold,
                                        const std::string& vTypes, const Position& pos, const double radius) override;
 

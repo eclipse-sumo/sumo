@@ -1,0 +1,17 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <rerouter id="atEntry" lanes="WC_1">
+        <interval begin="0" end="1000">
+            <destProbReroute id="CN"/>
+        </interval>
+    </rerouter>
+    <rerouter id="inRadius" lanes="EC_1" pos="70" radius="30">
+        <interval begin="0" end="1000">
+            <destProbReroute id="CS"/>
+        </interval>
+    </rerouter>
+    <rerouter id="onSidewalk" lanes="SC_0">
+        <interval begin="0" end="1000">
+            <destProbReroute id="CW"/>
+        </interval>
+    </rerouter>
+</additional>

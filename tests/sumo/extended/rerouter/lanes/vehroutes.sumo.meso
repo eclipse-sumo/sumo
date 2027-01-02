@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T02:32:37.891195+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net2.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+    </output>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="otherLane" depart="0.00" departLane="0" arrival="14.00">
+        <routeDistribution>
+            <route replacedOnEdge="WC" reason="atEntry" replacedAtTime="0.00" probability="0" edges="WC CE"/>
+            <route edges="WC CN"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="depart" depart="10.00" departLane="1" arrival="24.00">
+        <routeDistribution>
+            <route replacedOnEdge="WC" reason="atEntry" replacedAtTime="10.00" probability="0" edges="WC CE"/>
+            <route edges="WC CN"/>
+        </routeDistribution>
+    </vehicle>
+
+    <vehicle id="change" depart="20.00" departLane="0" arrival="35.00">
+        <routeDistribution>
+            <route replacedOnEdge="WC" reason="atEntry" replacedAtTime="20.00" probability="0" edges="WC CE"/>
+            <route edges="WC CN"/>
+        </routeDistribution>
+        <stop lane="WC_1" endPos="50.00" duration="1.00"/>
+    </vehicle>
+
+    <vehicle id="inRadius" depart="30.00" departLane="1" arrival="45.00">
+        <route edges="EC CW"/>
+    </vehicle>
+
+    <vehicle id="leave" depart="40.00" departLane="1" arrival="56.00">
+        <route edges="EC CW"/>
+        <stop lane="EC_0" endPos="80.00" duration="1.00"/>
+    </vehicle>
+
+    <person id="walkOtherLane" depart="50.00" arrival="152.00">
+        <walk edges="WC CW CE"/>
+        <walk edges="WC CW CN"/>
+    </person>
+
+    <person id="walkListedLane" depart="50.00" arrival="152.00">
+        <walk edges="SC CS CN"/>
+        <walk edges="SC CS CW"/>
+    </person>
+
+</routes>

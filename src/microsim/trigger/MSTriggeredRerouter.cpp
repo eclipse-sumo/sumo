@@ -86,12 +86,13 @@ std::map<std::string, MSTriggeredRerouter*> MSTriggeredRerouter::myInstances;
 // method definitions
 // ===========================================================================
 MSTriggeredRerouter::MSTriggeredRerouter(const std::string& id,
-        const MSEdgeVector& edges, double prob, bool off, bool optional,
+        const MSEdgeVector& edges, const std::vector<MSLane*>& lanes, double prob, bool off, bool optional,
         SUMOTime timeThreshold, const std::string& vTypes, const Position& pos, const double radius) :
     Named(id),
     MSMoveReminder(id),
     MSStoppingPlaceRerouter("parking"),
     myEdges(edges),
+    myAmOnLanes(!lanes.empty()),
     myProbability(prob),
     myUserProbability(prob),
     myAmInUserMode(false),
@@ -108,7 +109,10 @@ MSTriggeredRerouter::MSTriggeredRerouter(const std::string& id,
             MSGlobals::gMesoNet->getSegmentForEdge(*e)->addDetector(this);
         }
         for (MSLane* const lane : e->getLanes()) {
-            lane->addMoveReminder(this);
+            // the mesoscopic model uses the whole edge, for vehicles and persons alike
+            if (lanes.empty() || MSGlobals::gUseMesoSim || std::find(lanes.begin(), lanes.end(), lane) != lanes.end()) {
+                lane->addMoveReminder(this);
+            }
         }
     }
     if (off) {
@@ -375,6 +379,13 @@ MSTriggeredRerouter::myEndElement(int element) {
 // ------------ loading end
 
 
+bool
+MSTriggeredRerouter::isTriggerLane(const MSLane* lane) const {
+    const std::vector<MSMoveReminder*>& reminders = lane->getMoveReminders();
+    return std::find(reminders.begin(), reminders.end(), this) != reminders.end();
+}
+
+
 SUMOTime
 MSTriggeredRerouter::setPermissions(const SUMOTime currentTime) {
     bool updateVehicles = false;
@@ -495,7 +506,8 @@ MSTriggeredRerouter::notifyMove(SUMOTrafficObject& veh, double /*oldPos*/,
 bool
 MSTriggeredRerouter::notifyLeave(SUMOTrafficObject& /*veh*/, double /*lastPos*/,
                                  MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
-    return reason == NOTIFICATION_LANE_CHANGE;
+    // a rerouter on lanes is added again when the vehicle enters one of its lanes
+    return reason == NOTIFICATION_LANE_CHANGE && !myAmOnLanes;
 }
 
 
@@ -520,7 +532,7 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
     if (myTimeThreshold > 0 && MAX2(tObject.getWaitingTime(), tObject.getWaitingTime(true)) < myTimeThreshold) {
         return true; // waiting time may be reached later
     }
-    if (reason == NOTIFICATION_LANE_CHANGE) {
+    if (reason == NOTIFICATION_LANE_CHANGE && !myAmOnLanes) {
         return false;
     }
     // if we have a closingLaneReroute it may still affect the network topology (i.e. by closing a turning lane).

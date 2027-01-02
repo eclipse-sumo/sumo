@@ -52,10 +52,11 @@ public:
     /** @brief Constructor
      * @param[in] id The id of the rerouter
      * @param[in] edges The edges the rerouter is placed at
+     * @param[in] lanes The lanes the rerouter is restricted to (empty means all lanes of the edges)
      * @param[in] prob The probability to reroute vehicles
      * @param[in] off Whether the rerouter is off (not working) initially
      */
-    GUITriggeredRerouter(const std::string& id, const MSEdgeVector& edges, double prob,
+    GUITriggeredRerouter(const std::string& id, const MSEdgeVector& edges, const std::vector<MSLane*>& lanes, double prob,
                          bool off, bool optional, SUMOTime timeThreshold,
                          const std::string& vTypes, const Position& pos, const double radius,
                          SUMORTree& rtree);
