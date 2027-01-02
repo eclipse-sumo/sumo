@@ -1,0 +1,11 @@
+# default lane change model
+instant
+
+# --lanechange.duration
+continuous
+
+# --lateral-resolution
+sublane
+
+# no overtaking through the opposite direction internal lane
+opposite

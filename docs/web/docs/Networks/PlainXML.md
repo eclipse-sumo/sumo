@@ -207,6 +207,7 @@ error and will yield in a program stop:
 - `zipper`: This junction connects edges
   where the number of lanes decreases and traffic needs to merge
   [zipper-style (late merging)](https://en.wikipedia.org/wiki/Merge_%28traffic%29).
+  Vehicles cannot change to another lane while they are on the junction.
 - `rail_crossing`: This junction models a
   rail road crossing. It will allow trains to pass unimpeded and will
   restrict vehicles via traffic signals when a train is approaching.

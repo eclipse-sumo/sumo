@@ -1,4 +1,6 @@
-Warning: Vehicle 'v.7834'; side collision with vehicle 'v.5056', lane='1_0', gap=-7.07, latGap=-0.15, time=197.00, stage=laneChange.
-Warning: Vehicle 'v.5556'; side collision with vehicle 'v.4889', lane='1_1', gap=-3.39, latGap=-0.15, time=240.00, stage=laneChange.
-Warning: Teleporting vehicle 'v.2556'; waited too long (jam), lane='2_2', time=370.00.
-Warning: Vehicle 'v.2556' ends teleporting on edge '2.9', time=370.00.
+Warning: Teleporting vehicle 'v.223'; waited too long (jam), lane=':J1_0_2', time=327.00.
+Warning: Vehicle 'v.223' ends teleporting on edge '3', time=337.00.
+Warning: Teleporting vehicle 'v.3556'; waited too long (jam), lane=':0_0_2', time=398.00.
+Warning: Vehicle 'v.3556' ends teleporting on edge '2', time=398.00.
+Warning: Teleporting vehicle 'v.3223'; waited too long (jam), lane=':0_0_2', time=399.00.
+Warning: Vehicle 'v.3223' ends teleporting on edge '2', time=399.00.
