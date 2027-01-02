@@ -1761,7 +1761,7 @@ MSVehicle::processNextStop(double currentVelocity) {
             }
         } else {
             if (stop.triggered) {
-                if (getVehicleType().getPersonCapacity() == getPersonNumber()) {
+                if (getVehicleType().getPersonCapacity() <= getPersonNumber()) {
                     WRITE_WARNINGF(TL("Vehicle '%' ignores triggered stop on lane '%' due to capacity constraints."), getID(), stop.lane->getID());
                     stop.triggered = false;
                 } else if (!myAmRegisteredAsWaiting && stop.duration <= DELTA_T) {
@@ -1776,7 +1776,7 @@ MSVehicle::processNextStop(double currentVelocity) {
                 }
             }
             if (stop.containerTriggered) {
-                if (getVehicleType().getContainerCapacity() == getContainerNumber()) {
+                if (getVehicleType().getContainerCapacity() <= getContainerNumber()) {
                     WRITE_WARNINGF(TL("Vehicle '%' ignores container triggered stop on lane '%' due to capacity constraints."), getID(), stop.lane->getID());
                     stop.containerTriggered = false;
                 } else if (stop.containerTriggered && !myAmRegisteredAsWaiting && stop.duration <= DELTA_T) {
@@ -1963,9 +1963,24 @@ MSVehicle::processNextStop(double currentVelocity) {
                         MSNet::getInstance()->getInsertionControl().add(splitVeh);
                         splitVeh->getRoute().getEdges()[0]->removeWaiting(splitVeh);
                         MSNet::getInstance()->getVehicleControl().unregisterOneWaiting();
-                        const double newLength = MAX2(myType->getLength() - splitVeh->getVehicleType().getLength(),
-                                                      myType->getParameter().locomotiveLength);
-                        getSingularType().setLength(newLength);
+                        const MSVehicleType& splitType = splitVeh->getVehicleType();
+                        MSVehicleType& singularType = getSingularType();
+                        const double newLength = MAX2(singularType.getLength() - splitType.getLength(),
+                                                      singularType.getParameter().locomotiveLength);
+                        singularType.setLength(newLength);
+                        if (singularType.getPersonCapacity() > splitType.getPersonCapacity()
+                                || singularType.wasSet(VTYPEPARS_PERSON_CAPACITY)
+                                || splitType.wasSet(VTYPEPARS_PERSON_CAPACITY)) {
+                            singularType.setPersonCapacity(MAX2(0, singularType.getPersonCapacity() - splitType.getPersonCapacity()));
+                        }
+                        if (singularType.getContainerCapacity() > splitType.getContainerCapacity()
+                                || singularType.wasSet(VTYPEPARS_CONTAINER_CAPACITY)
+                                || splitType.wasSet(VTYPEPARS_CONTAINER_CAPACITY)) {
+                            singularType.setContainerCapacity(MAX2(0, singularType.getContainerCapacity() - splitType.getContainerCapacity()));
+                        }
+                        if (singularType.getMass() - splitType.getMass() > NUMERICAL_EPS) {
+                            singularType.setMass(singularType.getMass() - splitType.getMass());
+                        }
                         // handle transportables that want to continue in the split part
                         if (myPersonDevice != nullptr) {
                             myPersonDevice->transferAtSplitOrJoin(splitVeh);
@@ -2054,8 +2069,7 @@ MSVehicle::joinTrainPart(MSVehicle* veh) {
     double gap = getBackPositionOnLane() - veh->getPositionOnLane();
     if (isStopped() && myStops.begin()->duration <= DELTA_T && myStops.begin()->joinTriggered && backLane == veh->getLane()
             && gap >= 0 && gap <= getVehicleType().getMinGap() + 1) {
-        const double newLength = myType->getLength() + veh->getVehicleType().getLength();
-        getSingularType().setLength(newLength);
+        adaptTypeOnJoin(veh->getVehicleType());
         myStops.begin()->joinTriggered = false;
         if (myAmRegisteredAsWaiting) {
             MSNet::getInstance()->getVehicleControl().unregisterOneWaiting();
@@ -2106,8 +2120,7 @@ MSVehicle::joinTrainPartFront(MSVehicle* veh) {
             }
         }
 
-        const double newLength = myType->getLength() + veh->getVehicleType().getLength();
-        getSingularType().setLength(newLength);
+        adaptTypeOnJoin(veh->getVehicleType());
         // lane will be advanced just as for regular movement
         myState.myPos = skippedLaneLengths + veh->getPositionOnLane();
         myStops.begin()->joinTriggered = false;
@@ -2120,6 +2133,17 @@ MSVehicle::joinTrainPartFront(MSVehicle* veh) {
         return false;
     }
 }
+
+
+void
+MSVehicle::adaptTypeOnJoin(const MSVehicleType& otherType) {
+    MSVehicleType& singularType = getSingularType();
+    singularType.setLength(singularType.getLength() + otherType.getLength());
+    singularType.setPersonCapacity(singularType.getPersonCapacity() + otherType.getPersonCapacity());
+    singularType.setContainerCapacity(singularType.getContainerCapacity() + otherType.getContainerCapacity());
+    singularType.setMass(singularType.getMass() + otherType.getMass());
+}
+
 
 double
 MSVehicle::getBrakeGap(bool delayed) const {

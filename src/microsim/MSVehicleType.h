@@ -540,6 +540,18 @@ public:
     void setMass(double mass);
 
 
+    /** @brief Set a new value for this type's person capacity
+     * @param[in] capacity The new person capacity of this type
+     */
+    void setPersonCapacity(int capacity);
+
+
+    /** @brief Set a new value for this type's container capacity
+     * @param[in] capacity The new container capacity of this type
+     */
+    void setContainerCapacity(int capacity);
+
+
     /** @brief Set a new value for this type's color
      * @param[in] color The new color of this type
      */
