@@ -10,3 +10,6 @@ removeInterval
 
 # remove parent elements if a child element matches the attribute value
 removeValues_parents
+
+# filter trips with installed or source-tree sumolib
+without_sumo_home
