@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="a_in" from="a0" to="case_a" numLanes="2" speed="13.89">
+        <lane index="0" allow="passenger"/>
+        <lane index="1" allow="passenger tram"/>
+    </edge>
+    <edge id="a_out" from="case_a" to="a1" numLanes="3" speed="13.89">
+        <lane index="0" allow="passenger tram"/>
+        <lane index="1" allow="passenger"/>
+        <lane index="2" allow="passenger"/>
+    </edge>
+
+    <edge id="b_in_right" from="b0" to="case_b" numLanes="1" speed="13.89" allow="passenger tram"/>
+    <edge id="b_in_left" from="b1" to="case_b" numLanes="1" speed="13.89" allow="passenger"/>
+    <edge id="b_out" from="case_b" to="b2" numLanes="2" speed="13.89">
+        <lane index="0" allow="passenger"/>
+        <lane index="1" allow="passenger tram"/>
+    </edge>
+
+    <edge id="c_in" from="c0" to="case_c" numLanes="2" speed="13.89">
+        <lane index="0" allow="passenger"/>
+        <lane index="1" allow="passenger tram"/>
+    </edge>
+    <edge id="c_out_right" from="case_c" to="c1" numLanes="1" speed="13.89" allow="passenger tram"/>
+    <edge id="c_out_left" from="case_c" to="c2" numLanes="1" speed="13.89" allow="passenger"/>
+
+    <edge id="c2_in" from="c2_0" to="case_c2" numLanes="2" speed="13.89">
+        <lane index="0" allow="passenger tram"/>
+        <lane index="1" allow="passenger"/>
+    </edge>
+    <edge id="c2_out_right" from="case_c2" to="c2_1" numLanes="1" speed="13.89" allow="passenger"/>
+    <edge id="c2_out_left" from="case_c2" to="c2_2" numLanes="1" speed="13.89" allow="passenger tram"/>
+
+    <edge id="d_in" from="d0" to="case_d" numLanes="3" speed="13.89">
+        <lane index="0" allow="passenger tram"/>
+        <lane index="1" allow="passenger"/>
+        <lane index="2" allow="passenger"/>
+    </edge>
+    <edge id="d_out" from="case_d" to="d1" numLanes="2" speed="13.89">
+        <lane index="0" allow="passenger"/>
+        <lane index="1" allow="passenger tram"/>
+    </edge>
+</edges>

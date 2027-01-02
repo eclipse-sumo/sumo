@@ -47,6 +47,9 @@ ticket12767
 
 # missing connection to merged tram
 ticket12768
+
+# missing vclass connections in lane-to-lane special cases
+ticket12768b
 ticket13542
 ticket13542b
 
