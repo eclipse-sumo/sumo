@@ -16,6 +16,12 @@ split_departPosDefault_legacy
 # split a train into a long rear part and a short front part
 split_longTrain
 
+# the part to split off is longer than the train which is split
+split_tooLong
+
+# as split_tooLong but only warn (--ignore-route-errors)
+split_tooLong_ignoreRouteErrors
+
 # join two train parts into a single train
 join
 
