@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-12T19:24:06.572534+00:00 by Eclipse SUMO sumo v1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <time>
+        <end value="120"/>
+    </time>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="120.00" id="tracked_edges">
+        <edge id="4/1to3/1" speed="6.67" speedRelative="0.67" speedMeanByVehicle="7.50"/>
+    </interval>
+    <interval begin="0.00" end="120.00" id="tracked_lanes">
+        <edge id="4/1to3/1" speed="6.67" speedRelative="0.67" speedMeanByVehicle="7.50"/>
+    </interval>
+    <interval begin="0.00" end="120.00" id="sampled_edges">
+        <edge id="4/1to3/1" speed="6.67" speedRelative="0.67"/>
+    </interval>
+    <interval begin="0.00" end="120.00" id="sampled_lanes">
+        <edge id="4/1to3/1" speed="6.67" speedRelative="0.67"/>
+    </interval>
+    <interval begin="0.00" end="120.00" id="slow_only">
+        <edge id="4/1to3/1" speed="5.00" speedRelative="0.50"/>
+    </interval>
+    <interval begin="0.00" end="120.00" id="fast_only">
+        <edge id="4/1to3/1" speed="10.00" speedRelative="1.00"/>
+    </interval>
+</meandata>

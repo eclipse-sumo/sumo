@@ -41,6 +41,7 @@
         <xsd:attribute name="arrived" use="optional" type="xsd:integer"/>
         <xsd:attribute name="entered" use="optional" type="nonNegativeFloatType"/>
         <xsd:attribute name="left" use="optional" type="xsd:integer"/>
+        <xsd:attribute name="speedMeanByVehicle" use="optional" type="nonNegativeFloatType"/>
         <xsd:attribute name="laneChangedFrom" use="optional" type="xsd:integer"/>
         <xsd:attribute name="laneChangedTo" use="optional" type="xsd:integer"/>
         <xsd:attribute name="vaporized" use="optional" type="xsd:integer"/>

@@ -1,0 +1,14 @@
+<additional>
+    <edgeData id="tracked_edges" file="aggregated.xml" period="120" trackVehicles="true"
+              edges="4/1to3/1" excludeEmpty="true" writeAttributes="speed speedRelative speedMeanByVehicle"/>
+    <laneData id="tracked_lanes" file="aggregated.xml" period="120" trackVehicles="true"
+              edges="4/1to3/1" excludeEmpty="true" writeAttributes="speed speedRelative speedMeanByVehicle"/>
+    <edgeData id="sampled_edges" file="aggregated.xml" period="120"
+              edges="4/1to3/1" excludeEmpty="true" writeAttributes="speed speedRelative"/>
+    <laneData id="sampled_lanes" file="aggregated.xml" period="120"
+              edges="4/1to3/1" excludeEmpty="true" writeAttributes="speed speedRelative"/>
+    <edgeData id="slow_only" file="aggregated.xml" period="120" vTypes="slow"
+              edges="4/1to3/1" excludeEmpty="true" writeAttributes="speed speedRelative"/>
+    <edgeData id="fast_only" file="aggregated.xml" period="120" vTypes="fast"
+              edges="4/1to3/1" excludeEmpty="true" writeAttributes="speed speedRelative"/>
+</additional>

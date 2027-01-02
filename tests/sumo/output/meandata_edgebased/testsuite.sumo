@@ -43,6 +43,9 @@ begin_end
 # two vehicles with different speed, tracked
 tracking
 
+# compare tracked and time-weighted speeds for unequal residence times
+vehicle_mean_speed
+
 # Testing error cases
 errors
 
