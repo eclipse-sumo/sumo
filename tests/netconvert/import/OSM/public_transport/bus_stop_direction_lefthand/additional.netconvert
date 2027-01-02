@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop id="-4014639411" name="Hallesche Allee" lane="-412820207_0" startPos="8.30" endPos="33.30" friendlyPos="true"/>
+</additional>

@@ -28,6 +28,7 @@ public:
     NBPTPlatform(Position position, double d);
 public:
     const Position& getPos() const;
+    void mirrorX();
     void reshiftPosition(const double offsetX, const double offsetY);
     double getLength() const;
 private:

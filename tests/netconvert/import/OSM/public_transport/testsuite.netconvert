@@ -20,6 +20,9 @@ bus_stop_direction_single_stop_pos_two_platforms
 # 
 bus_stop_direction_single_stop_pos_single_platform
 
+# choose the platform-side direction with left-hand traffic
+bus_stop_direction_lefthand
+
 # direction of bus stops imported (guessed) correctly
 bus_stop_direction
 
