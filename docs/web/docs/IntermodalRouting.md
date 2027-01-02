@@ -60,7 +60,7 @@ An example for a bus line and a person that may uses this line are given below:
 </routes>
 ```
 !!! note
-    A vehicle/flow/trip must define the `line` attribute to be considered as public transport. Every vehicle with a line attribute is considered public transport and may be used for routing regardless of its capacity.
+    A vehicle/flow/trip must define the `line` attribute to be considered as public transport. Every vehicle with a line attribute is considered public transport and may be used for routing regardless of its capacity. Vehicles with the same `line` value may serve different stops (e.g. a short-turning service). Each stop sequence is routed separately and the route of a person starts a new ride where it changes from one sequence to another. By default, a person boards the first vehicle that stops at the destination of the ride, even if its `line` differs from the planned one. If persons must not board a slower service (e.g. a local instead of an express), use different `line` values and set option **--persontrip.ride-public-line**.
 
 # Switching between modes
 

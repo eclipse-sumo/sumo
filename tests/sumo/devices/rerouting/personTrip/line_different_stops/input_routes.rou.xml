@@ -1,0 +1,14 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <flow id="bus_C" from="beg" to="end" line="S8" begin="0" end="600" period="300">
+        <stop busStop="beg_0" until="10"/>
+        <stop busStop="mid_0" until="60"/>
+    </flow>
+    <flow id="bus_D" from="beg" to="end" line="S8" begin="0" end="600" period="300">
+        <stop busStop="beg_0" until="30"/>
+        <stop busStop="end_0" until="140"/>
+    </flow>
+    <person id="p0" depart="0">
+        <personTrip from="beg" to="end" modes="public"/>
+    </person>
+</routes>
