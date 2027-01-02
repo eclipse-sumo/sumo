@@ -575,6 +575,8 @@ TraCIServer::TraCIServer(const SUMOTime begin, const int port, const int numClie
         }
         // set myCurrentSocket != mySockets.end() to indicate that this is the first step in processCommands()
         myCurrentSocket = mySockets.begin();
+    } catch (std::invalid_argument& e) {
+        throw ProcessError(e.what());
     } catch (tcpip::SocketException& e) {
         throw ProcessError(e.what());
     }
@@ -708,6 +710,7 @@ TraCIServer::checkClientOrdering() {
         }
         ++myCurrentSocket;
     }
+    myInputStorage.reset();
 }
 
 
@@ -841,7 +844,7 @@ TraCIServer::processCommands(const SUMOTime step, const bool afterMove) {
 #endif
             // Iterate over clients and process communication for the ones with target time == myTargetTime
             myCurrentSocket = mySockets.begin();
-            while (myCurrentSocket != mySockets.end()) {
+            while (myCurrentSocket != mySockets.end() && !myDoCloseConnection) {
 #ifdef DEBUG_MULTI_CLIENTS
                 std::cout << "  current socket: " << myCurrentSocket->second->socket
                           << " with target time=" << myCurrentSocket->second->targetTime
@@ -858,7 +861,7 @@ TraCIServer::processCommands(const SUMOTime step, const bool afterMove) {
                     continue;
                 }
                 finalCmd = 0;
-                while (finalCmd == 0) {
+                while (finalCmd == 0 && !myDoCloseConnection) {
                     if (!myInputStorage.valid_pos()) {
                         // have read request completely, send response if adequate
                         if (myOutputStorage.size() > 0) {
@@ -879,6 +882,13 @@ TraCIServer::processCommands(const SUMOTime step, const bool afterMove) {
                         if (cmd == libsumo::CMD_SIMSTEP || cmd == libsumo::CMD_LOAD || cmd == libsumo::CMD_EXECUTEMOVE || cmd == libsumo::CMD_CLOSE) {
                             finalCmd = cmd;
                         }
+                    }
+                    if (myDoCloseConnection) {
+                        if (myOutputStorage.size() > 0 && myCurrentSocket != mySockets.end()) {
+                            myCurrentSocket->second->socket->sendExact(myOutputStorage);
+                        }
+                        myOutputStorage.reset();
+                        myInputStorage.reset();
                     }
                 }
             }
@@ -1158,7 +1168,7 @@ TraCIServer::dispatchCommand() {
                     myCurrentSocket = mySockets.end();
                     myOutputStorage.reset();
                 } catch (libsumo::TraCIException& e) {
-                    return writeErrorStatusCmd(libsumo::CMD_LOAD, e.what(), myOutputStorage);
+                    writeErrorStatusCmd(libsumo::CMD_LOAD, e.what(), myOutputStorage);
                 }
                 break;
             }
@@ -1217,10 +1227,12 @@ TraCIServer::dispatchCommand() {
                           << ", order index is " << order << std::endl;
 #endif
                 if (order > libsumo::MAX_ORDER) {
-                    return writeErrorStatusCmd(libsumo::CMD_SETORDER, "A set order command needs an int argument below " + toString(libsumo::MAX_ORDER) + ".", myOutputStorage);
+                    writeErrorStatusCmd(libsumo::CMD_SETORDER, "A set order command needs an int argument below " + toString(libsumo::MAX_ORDER) + ".", myOutputStorage);
+                    break;
                 }
                 if (mySockets.count(order) > 0 || mySocketReorderRequests.count(order) > 0) {
-                    return writeErrorStatusCmd(libsumo::CMD_SETORDER, "Order '" + toString(order) + "' is already taken.", myOutputStorage);
+                    writeErrorStatusCmd(libsumo::CMD_SETORDER, "Order '" + toString(order) + "' is already taken.", myOutputStorage);
+                    break;
                 }
                 // memorize reorder request (will only take effect in the next step)
                 mySocketReorderRequests[order] = myCurrentSocket->second;

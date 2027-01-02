@@ -1,0 +1,5 @@
+Error: Answered with error to command 0x00: Wrong position in requestMessage after dispatching command 0. Expected command length was 6 but 2 Bytes were read.
+Error: Requested command not implemented (0xfe): Command not implemented in sumo
+Error: Answered with error to command 0xfe: Wrong position in requestMessage after dispatching command 254. Expected command length was 10 but 2 Bytes were read.
+Error: Answered with error to command 0x01: A load command needs a list of string arguments.
+Error: Answered with error to command 0x00: Wrong position in requestMessage after dispatching command 0. Expected command length was 6 but 2 Bytes were read.

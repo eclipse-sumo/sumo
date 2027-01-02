@@ -1,0 +1,8 @@
+unread_trailing_bytes: got_err=True
+unread_trailing_bytes: closed_cleanly rc=0
+truncated_command_followup: got_err=True closed_by_server=True
+truncated_command_followup: closed_cleanly rc=0
+pipelined_load_error_then_close: got_load_err=True
+pipelined_load_error_then_close: closed_cleanly rc=0
+multiclient_malformed_close: got_err=True
+multiclient_malformed_close: closed_cleanly rc=0
