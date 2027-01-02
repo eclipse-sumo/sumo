@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6">
+    <node id="1" lon="8.001" lat="49.0" />
+    <node id="2" lon="8.002" lat="49.0" />
+    <node id="3" lon="8.003" lat="49.0" />
+    <node id="4" lon="8.001" lat="49.002" />
+    <node id="5" lon="8.002" lat="49.002" />
+    <node id="6" lon="8.001" lat="49.003" />
+    <node id="7" lon="8.002" lat="49.003" />
+    <node id="8" lon="8.001" lat="49.004" />
+    <node id="9" lon="8.002" lat="49.004" />
+    <node id="10" lon="8.001" lat="49.005" />
+    <node id="11" lon="8.002" lat="49.005" />
+    <node id="12" lon="8.001" lat="49.006" />
+    <node id="13" lon="8.002" lat="49.006" />
+    <node id="14" lon="8.002" lat="49.001" />
+    <node id="15" lon="8.001" lat="49.008" />
+    <node id="16" lon="8.002" lat="49.008" />
+    <node id="17" lon="8.003" lat="49.008" />
+    <way id="100">
+        <nd ref="1" />
+        <nd ref="2" />
+        <nd ref="3" />
+        <tag k="highway" v="residential" />
+        <tag k="trolley_wire" v="yes" />
+        <tag k="trolley_wire:backward" v="no" />
+    </way>
+    <way id="200">
+        <nd ref="4" />
+        <nd ref="5" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="-1" />
+        <tag k="trolley_wire:backward" v="yes" />
+    </way>
+    <way id="300">
+        <nd ref="6" />
+        <nd ref="7" />
+        <tag k="railway" v="tram" />
+        <tag k="electrified" v="contact_line" />
+    </way>
+    <way id="400">
+        <nd ref="8" />
+        <nd ref="9" />
+        <tag k="railway" v="rail" />
+        <tag k="electrified" v="rail" />
+    </way>
+    <way id="500">
+        <nd ref="10" />
+        <nd ref="11" />
+        <tag k="highway" v="residential" />
+        <tag k="lanes" v="4" />
+        <tag k="trolley_wire" v="yes" />
+    </way>
+    <way id="600">
+        <nd ref="12" />
+        <nd ref="13" />
+        <tag k="highway" v="footway" />
+        <tag k="trolley_wire" v="yes" />
+    </way>
+    <way id="700">
+        <nd ref="2" />
+        <nd ref="14" />
+        <tag k="highway" v="residential" />
+    </way>
+    <way id="800">
+        <nd ref="15" />
+        <nd ref="16" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+        <tag k="trolley_wire" v="yes" />
+    </way>
+    <way id="801">
+        <nd ref="16" />
+        <nd ref="17" />
+        <tag k="highway" v="residential" />
+        <tag k="oneway" v="yes" />
+    </way>
+</osm>

@@ -99,3 +99,14 @@ python tools/osmCheck.py --osm-files <osm-file> [--csv-output out.csv] [--json-o
 
 Checks are grouped into `lanes`, `lane-tags`, `turn-lanes`, `plausibility`, and `neighbors` (selectable via **--checks**), with configurable lane, speed, and width bounds. Flagged warnings use `edge '<way_id>'` references compatible with `tools/osmMapReview.py`, and **--selection-output** writes a [netedit](../../Netedit/index.md) selection file.
 
+# osmOverheadWires.py
+
+This tool exports lane-aligned overhead wire segments from `electrified=contact_line` on railway ways and from `trolley_wire=yes` on road ways. The direction-specific `trolley_wire:forward` and `trolley_wire:backward` tags take precedence over the general tag.
+
+```console
+netconvert --osm-files region.osm.xml --output.original-names -o region.net.xml
+python tools/import/osm/osmOverheadWires.py --osm-file region.osm.xml --net-file region.net.xml -o wires.add.xml
+```
+
+Each output segment covers the full length of a single compatible lane matched to its original OSM way. Build the network without merging ways that have different wire tags. Review the warnings for edges with multiple compatible lanes or ambiguous source IDs. Connect the exported segments to your substations and circuits before simulating charging. [SUMO overhead wire model](../../Models/ElectricHybrid.md#overhead_wire_infrastructure)
+
