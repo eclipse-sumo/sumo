@@ -94,6 +94,7 @@
 #include <microsim/transportables/MSPerson.h>
 #include <microsim/traffic_lights/MSTrafficLightLogic.h>
 #include <microsim/transportables/MSTransportableControl.h>
+#include <microsim/transportables/MSStageTrip.h>
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
 #include <microsim/traffic_lights/MSRailSignalControl.h>
@@ -905,6 +906,9 @@ MSNet::simulationStep(const bool onlyMove) {
 
     // persons
     if (myPersonControl != nullptr && myPersonControl->hasTransportables()) {
+        // State listeners can change the network between departures.
+        const MSStageTrip::WalkingDepartureBatch routingBatch(MSGlobals::gNumThreads == 1
+                && myVehicleStateListeners.empty() && myTransportableStateListeners.empty());
         myPersonControl->checkWaiting(this, myStep);
     }
     // containers

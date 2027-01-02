@@ -44,6 +44,18 @@ class OutputDevice;
 */
 class MSStageTrip : public MSStage {
 public:
+    /// @brief Reuse identical walking requests during one serial departure pass
+    class WalkingDepartureBatch {
+    public:
+        explicit WalkingDepartureBatch(bool enabled);
+        ~WalkingDepartureBatch();
+        WalkingDepartureBatch(const WalkingDepartureBatch&) = delete;
+        WalkingDepartureBatch& operator=(const WalkingDepartureBatch&) = delete;
+
+    private:
+        const bool myPreviousEnabled;
+    };
+
     /// constructor
     MSStageTrip(const MSEdge* origin, MSStoppingPlace* fromStop,
                 const MSEdge* destination, MSStoppingPlace* toStop,
