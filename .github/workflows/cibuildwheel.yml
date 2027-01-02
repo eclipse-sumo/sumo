@@ -146,8 +146,6 @@ jobs:
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         uses: pypa/cibuildwheel@v4.4.0
         env:
-          # sumo-data only contains data files, so there is no need to build JuPedSim
-          CIBW_ENVIRONMENT_LINUX: SKIP_JUPEDSIM=1
           # the image built by docker.yml already contains the dependencies, so before-all has nothing to do
           CIBW_MANYLINUX_X86_64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main
           CIBW_MANYLINUX_AARCH64_IMAGE: ghcr.io/${{ github.repository }}-deps-${{ matrix.manylinux }}:main

@@ -35,6 +35,9 @@ jobs:
     container: ghcr.io/${{ github.repository }}-deps-ubuntu-${{ matrix.os == 'ubuntu-24.04' && '24.04' || '26.04' }}:main
     # the nightly Sonar build takes up to 150 min, everything else less than 70 min
     timeout-minutes: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 180 || 100 }}
+    env:
+      # the SonarQube analysis only runs in the scheduled or manual full gcc build
+      SONAR: ${{ matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc' }}
     strategy:
       # Allow all other matrix-jobs to continue running, even if one of the jobs fails
       fail-fast: false
@@ -58,13 +61,14 @@ jobs:
       with:
         path: sumo
         fetch-depth: 0
-        # filter: tree:0  # no tree filter because sonar needs to do a git blame
+        # no tree filter for sonar because it needs to do a git blame
+        filter: ${{ env.SONAR != 'true' && 'tree:0' || '' }}
         # fetching the ref on tag runs to work around actions/checkout#1467
         ref: ${{ github.ref }}
 
     - name: ccache
       # the SonarQube build wrapper needs an uncached build
-      if: ${{ !(matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc') }}
+      if: env.SONAR != 'true'
       uses: hendrikmuhs/ccache-action@v1.2
       with:
         key: ${{ matrix.os }}-${{ matrix.build_type }}-${{ matrix.compiler }}
@@ -90,13 +94,13 @@ jobs:
       run: cmake --build sumo/cmake-build --target traas
 
     - name: Setting up SonarQube
-      if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc'
+      if: env.SONAR == 'true'
       uses: warchant/setup-sonar-scanner@v10
       # with:
         # version: 6.0.0.4432
 
     - name: Building SUMO with SonarQube wrapper
-      if: matrix.os == 'ubuntu-latest' && matrix.build_type == 'full' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && matrix.compiler == 'gcc'
+      if: env.SONAR == 'true'
       run: |
         cd sumo/cmake-build
         curl -L -O https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip

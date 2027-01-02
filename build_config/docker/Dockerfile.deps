@@ -20,19 +20,16 @@ ENV PIPX_BIN_DIR=/usr/local/bin
 
 COPY build_config/install_dependencies.sh build_config/build_req_deb.txt build_config/tools_req_deb.txt /opt/sumo-deps/
 
-# the apt based images are minimal and need a few tools before the script can run and for the CI jobs using the image
-# libunwind-dev is needed to work around https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
-# the packages for the python tools are only installed on apt based images, the others use pip
+# On apt based images the script installs its arguments in addition to the build requirements. They are needed by the
+# CI jobs using the image (the script itself also needs lsb-release) except libunwind-dev which works around
+# https://bugs.launchpad.net/ubuntu/+source/google-glog/+bug/1991919
+# zstd is used by linux.yml to pack and unpack the build artifact, unzip for the Sonar build wrapper.
+# The packages for the python tools are only installed on apt based images, the others use pip.
 RUN set -eux; \
-    if command -v apt-get >/dev/null; then \
-        export DEBIAN_FRONTEND=noninteractive; \
-        apt-get -qq update; \
-        apt-get -y install --no-install-recommends ca-certificates curl git lsb-release pipx procps python3-venv unzip zstd; \
-    fi; \
     cd /tmp; \
-    /opt/sumo-deps/install_dependencies.sh libunwind-dev; \
+    /opt/sumo-deps/install_dependencies.sh libunwind-dev ca-certificates lsb-release procps python3-venv unzip zstd; \
     if command -v apt-get >/dev/null; then \
-        apt-get -y install $(cat /opt/sumo-deps/tools_req_deb.txt); \
+        DEBIAN_FRONTEND=noninteractive apt-get -y install $(cat /opt/sumo-deps/tools_req_deb.txt); \
         apt-get clean; \
         rm -rf /var/lib/apt/lists/*; \
     fi; \
