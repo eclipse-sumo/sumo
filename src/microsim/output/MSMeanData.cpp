@@ -257,8 +257,9 @@ MSMeanData::MeanDataValues::notifyMove(SUMOTrafficObject& veh, double oldPos, do
 
 
 bool
-MSMeanData::MeanDataValues::notifyLeave(SUMOTrafficObject& /*veh*/, double /*lastPos*/, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
+MSMeanData::MeanDataValues::notifyLeave(SUMOTrafficObject& veh, double /*lastPos*/, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
     if (MSGlobals::gUseMesoSim) {
+        removeFromVehicleUpdateValues(veh);
         return false; // reminder is re-added on every segment (@recheck for performance)
     }
     return reason == MSMoveReminder::NOTIFICATION_JUNCTION;
@@ -288,7 +289,7 @@ MSMeanData::MeanDataValues::getSamples() const {
 MSMeanData::MeanDataValueTracker::MeanDataValueTracker(MSLane* const lane,
         const double length,
         const MSMeanData* const parent)
-    : MSMeanData::MeanDataValues(lane, length, true, parent) {
+    : MSMeanData::MeanDataValues(lane, length, !MSGlobals::gUseMesoSim, parent) {
     myCurrentData.push_back(std::make_shared<TrackerEntry>(parent->createValuesSubData(lane, length, false)));
 }
 
@@ -316,16 +317,34 @@ MSMeanData::MeanDataValueTracker::addTo(MSMeanData::MeanDataValues& val) const {
 
 void
 MSMeanData::MeanDataValueTracker::notifyMoveInternal(const SUMOTrafficObject& veh, const double frontOnLane, const double timeOnLane, const double meanSpeedFrontOnLane, const double meanSpeedVehicleOnLane, const double travelledDistanceFrontOnLane, const double travelledDistanceVehicleOnLane, const double meanLengthOnLane) {
-    myTrackedData[&veh]->myValues->notifyMoveInternal(veh, frontOnLane, timeOnLane, meanSpeedFrontOnLane, meanSpeedVehicleOnLane, travelledDistanceFrontOnLane, travelledDistanceVehicleOnLane, meanLengthOnLane);
+    auto it = myTrackedData.find(&veh);
+    if (it != myTrackedData.end()) {
+        it->second->myValues->notifyMoveInternal(veh, frontOnLane, timeOnLane, meanSpeedFrontOnLane, meanSpeedVehicleOnLane, travelledDistanceFrontOnLane, travelledDistanceVehicleOnLane, meanLengthOnLane);
+    }
 }
 
 
 bool
-MSMeanData::MeanDataValueTracker::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason, const MSLane* /* enteredLane */) {
-    if (myParent == nullptr || reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
-        myTrackedData[&veh]->myNumVehicleLeft++;
+MSMeanData::MeanDataValueTracker::notifyLeave(SUMOTrafficObject& veh, double lastPos, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
+    if (MSGlobals::gUseMesoSim) {
+        removeFromVehicleUpdateValues(veh);
     }
-    return myTrackedData[&veh]->myValues->notifyLeave(veh, lastPos, reason);
+    auto it = myTrackedData.find(&veh);
+    if (it == myTrackedData.end()) {
+        return false;
+    }
+    if (MSGlobals::gUseMesoSim && reason == MSMoveReminder::NOTIFICATION_SEGMENT && getLane() != nullptr && enteredLane != nullptr && enteredLane != getLane()) {
+        reason = MSMoveReminder::NOTIFICATION_LANE_CHANGE;
+    }
+    if (myParent == nullptr || reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
+        it->second->myNumVehicleLeft++;
+    }
+    const bool keep = it->second->myValues->notifyLeave(veh, lastPos, reason, enteredLane);
+    if (MSGlobals::gUseMesoSim && !keep && reason != MSMoveReminder::NOTIFICATION_SEGMENT) {
+        // in microsim, erasing would let edgeData count a vehicle again after each lane change
+        myTrackedData.erase(it);
+    }
+    return keep;
 }
 
 
@@ -333,16 +352,14 @@ bool
 MSMeanData::MeanDataValueTracker::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* enteredLane) {
 #ifdef DEBUG_NOTIFY_ENTER
     std::cout << "\n" << SIMTIME << " MSMeanData::MeanDataValueTracker: veh '" << veh.getID() << "' enters lane '" << enteredLane->getID() << "'" << std::endl;
-#else
-    UNUSED_PARAMETER(enteredLane);
 #endif
     if (reason == MSMoveReminder::NOTIFICATION_SEGMENT) {
-        return true;
+        return myTrackedData.find(&veh) != myTrackedData.end();
     }
     if (myParent->vehicleApplies(veh) && myTrackedData.find(&veh) == myTrackedData.end()) {
         myTrackedData[&veh] = myCurrentData.back();
         myTrackedData[&veh]->myNumVehicleEntered++;
-        if (!myTrackedData[&veh]->myValues->notifyEnter(veh, reason)) {
+        if (!myTrackedData[&veh]->myValues->notifyEnter(veh, reason, enteredLane)) {
             myTrackedData[&veh]->myNumVehicleLeft++;
             myTrackedData.erase(&veh);
             return false;
@@ -457,7 +474,11 @@ MSMeanData::init() {
             MeanDataValues* data;
             if (!myAmEdgeBased) {
                 for (MSLane* const lane : lanes) {
-                    data = createValues(lane, lanes[0]->getLength(), false);
+                    if (myTrackVehicles) {
+                        data = new MeanDataValueTracker(lane, lanes[0]->getLength(), this);
+                    } else {
+                        data = createValues(lane, lanes[0]->getLength(), false);
+                    }
                     myMeasures.back().push_back(data);
                     MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
                     while (s != nullptr) {
@@ -538,16 +559,19 @@ void
 MSMeanData::resetOnly(SUMOTime stopTime) {
     UNUSED_PARAMETER(stopTime);
     if (MSGlobals::gUseMesoSim) {
-        MSEdgeVector::iterator edge = myEdges.begin();
-        for (std::vector<std::vector<MeanDataValues*> >::const_iterator i = myMeasures.begin(); i != myMeasures.end(); ++i, ++edge) {
-            MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(**edge);
-            for (MeanDataValues* data : *i) {
+        MSEdgeVector::const_iterator edge = myEdges.begin();
+        for (const std::vector<MeanDataValues*>& edgeValues : myMeasures) {
+            int idx = 0;
+            for (MeanDataValues* const data : edgeValues) {
+                MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(**edge);
                 while (s != nullptr) {
-                    s->prepareDetectorForWriting(*data);
+                    s->prepareDetectorForWriting(*data, myAmEdgeBased ? -1 : idx);
                     s = s->getNextSegment();
                 }
                 data->reset();
+                idx++;
             }
+            ++edge;
         }
         return;
     }
@@ -596,12 +620,14 @@ MSMeanData::writeAggregated(OutputDevice& dev, SUMOTime startTime, SUMOTime stop
             std::vector<MeanDataValues*>& edgeValues = myMeasures[i];
             MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
             while (s != nullptr) {
+                int idx = 0;
                 for (MeanDataValues* meanData : edgeValues) {
-                    s->prepareDetectorForWriting(*meanData);
+                    s->prepareDetectorForWriting(*meanData, myAmEdgeBased ? -1 : idx);
                     meanData->addTo(*sumData);
                     if (!MSNet::getInstance()->skipFinalReset()) {
                         meanData->reset();
                     }
+                    idx++;
                 }
                 s = s->getNextSegment();
             }
@@ -653,9 +679,11 @@ MSMeanData::writeAggregatedTAZ(OutputDevice& dev, SUMOTime startTime, SUMOTime s
                 if (MSGlobals::gUseMesoSim) {
                     MESegment* s = MSGlobals::gMesoNet->getSegmentForEdge(*edge);
                     while (s != nullptr) {
+                        int idx = 0;
                         for (MeanDataValues* meanData : edgeValues) {
-                            s->prepareDetectorForWriting(*meanData);
+                            s->prepareDetectorForWriting(*meanData, myAmEdgeBased ? -1 : idx);
                             meanData->addTo(*sumData);
+                            idx++;
                         }
                         s = s->getNextSegment();
                     }
