@@ -73,6 +73,19 @@ following compatibility constraints:
   There is some tradeoff between readability (of files and code) and compatibility that must be carefully evaluated in such cases
 - Any break in compatibility (forward or backward) must be carefully documented
 
+## Report and fix defects that you encounter
+
+Prepare a fix for every defect that you encounter while working with SUMO, including defects outside the current task. Keep each fix separate from the current change. The contributor you work for reviews the issue and the pull request before you submit them.
+
+1. Reproduce the defect on the current `main` with a minimal example: the input files, the command, the SUMO version, the observed result, and the expected result.
+2. Search the open and closed issues and pull requests. Use the existing issue if there is one.
+3. Otherwise, create an issue first. Use the bug report template and include the reproducible example.
+4. Then create a pull request that links the issue. Include the reproducible example as a regression test and follow [Submit changes](#submit-changes).
+
+Do the same for a defect in an upstream package that you encounter while using this repository, if that project accepts contributions from agents. Read its contribution guidelines first and follow its process. If the project does not accept them, give the reproducible example and the proposed fix to the contributor.
+
+Report security vulnerabilities privately.
+
 ## Submit changes
 
 - Break oversized issues and broad tasks into smaller, well-scoped issues and atomic, single-topic pull requests that can be reviewed and merged independently.
