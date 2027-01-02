@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-04 12:09:28.601892 by Eclipse SUMO tlsCycleAdaptation.py v1_29_0+0032-d9d39da9678e
+<configuration>
+    <net-file value="net.net.xml"/>
+    <output-file value="out.add.xml"/>
+    <route-files value="routes.rou.xml"/>
+    <begin value="0.0"/>
+    <write-critical-flows value="True"/>
+    <program value="newProg"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="1036849914" type="static" programID="newProg" offset="0">
+        <phase duration="12" state="GGrrrrrrGGGG"/>
+        <phase duration="4" state="GGrrrrrryyyy"/>
+        <phase duration="4" state="GGGGGGggrrrr"/>
+        <phase duration="4" state="GGyyyyyyrrrr"/>
+    </tlLogic>
+</additional>
