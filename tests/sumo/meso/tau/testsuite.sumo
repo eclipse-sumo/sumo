@@ -10,5 +10,8 @@ tau_jf
 # changing tau_jj
 tau_jj
 
+# jam headway when a few long vehicles occupy the downstream segment
+long_vehicles
+
 # changing tau by using a different cf model parameter
 vehicle_tau

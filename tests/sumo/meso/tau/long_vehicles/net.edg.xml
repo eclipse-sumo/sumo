@@ -1,0 +1,4 @@
+<edges>
+    <edge id="upstream" from="n0" to="n1" speed="20"/>
+    <edge id="blocked" from="n1" to="n2" speed="20"/>
+</edges>
