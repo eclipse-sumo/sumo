@@ -27,3 +27,6 @@ very_long
 
 # do not try to overtake when stopped vehicle blocks the intended stop position (#12320)
 stop_same_pos
+
+# Overtake a closer moving leader before the scheduled stop
+overtake_moving_before_stop

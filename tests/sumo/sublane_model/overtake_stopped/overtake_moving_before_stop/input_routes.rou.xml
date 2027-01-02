@@ -1,0 +1,12 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="slow" sigma="0" width="0.5" maxSpeed="2" speedFactor="1" lcStrategic="-1" lcSpeedGain="0" lcKeepRight="0"/>
+    <route id="1" edges="beg beg2"/>
+    <vehicle depart="0" id="stopped" route="1" departPos="-10" arrivalPos="10">
+        <stop lane="beg_0" endPos="-10" duration="500"/>
+    </vehicle>
+    <vehicle depart="0" id="moving" type="slow" route="1" departPos="2860" departSpeed="2" departPosLat="-0.5" arrivalPos="10"/>
+    <vehicle depart="0" id="ego" route="1" departPos="-150" arrivalLane="0" arrivalPos="10">
+        <stop lane="beg_0" endPos="-20" duration="1"/>
+    </vehicle>
+</routes>
