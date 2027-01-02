@@ -1,5 +1,11 @@
 # Invalid parameters
 invalid_parameters
+missing_arguments
+invalid_distance
+nonfinite_distance
+zero_distance
+missing_network
+partly_unknown_edges
 
 # Test for cross3l with 100m
 cross3l_100m

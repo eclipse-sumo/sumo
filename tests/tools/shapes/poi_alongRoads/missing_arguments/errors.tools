@@ -1,0 +1,1 @@
+Usage: poi_alongRoads.py <NET> <EDGE_ID>[,<EDGE_ID>]* <DISTANCE>
