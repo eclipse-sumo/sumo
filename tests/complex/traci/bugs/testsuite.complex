@@ -163,3 +163,9 @@ ticket16721
 
 # a context subscription to the id list (or count) must only return the vehicles in the context
 ticket3473
+
+# invalid lateral position when starting maneuver before lane merge
+ticket12663
+
+# invalid lateral position when starting continuous lane change before lane merge
+ticket12663_continuous

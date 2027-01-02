@@ -1,0 +1,9 @@
+<routes>
+    <vType id="car" maxSpeed="10" maxSpeedLat="1.0" sigma="0"/>
+    <route id="r0" edges="beg end"/>
+    <vehicle id="v_sub_left" type="car" route="r0" depart="0" departLane="0" departPos="160" departSpeed="max"/>
+    <vehicle id="v_sub_right" type="car" route="r0" depart="10" departLane="1" departPos="160" departSpeed="max"/>
+    <vehicle id="v_sub_default" type="car" route="r0" depart="20" departLane="1" departPos="160" departSpeed="max"/>
+    <vehicle id="v_lane_left" type="car" route="r0" depart="30" departLane="0" departPos="160" departSpeed="max"/>
+    <vehicle id="v_post_mid" type="car" route="r0" depart="40" departLane="0" departPos="160" departSpeed="max"/>
+</routes>

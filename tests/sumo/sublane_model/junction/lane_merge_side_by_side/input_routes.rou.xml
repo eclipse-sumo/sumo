@@ -1,0 +1,7 @@
+<routes>
+    <vType id="left" latAlignment="1.4" sigma="0" speedDev="0" minGapLat="0.1"/>
+    <vType id="right" latAlignment="-0.7" sigma="0" speedDev="0" minGapLat="0.1"/>
+    <route id="r0" edges="beg end"/>
+    <vehicle id="left" type="left" route="r0" depart="0" departLane="0" departPos="170" departPosLat="1.4" departSpeed="max"/>
+    <vehicle id="right" type="right" route="r0" depart="0" departLane="0" departPos="170" departPosLat="-0.7" departSpeed="max"/>
+</routes>
