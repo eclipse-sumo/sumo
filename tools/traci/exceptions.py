@@ -88,3 +88,8 @@ class FatalTraCIError(Exception):
 
     def __init__(self, desc):
         Exception.__init__(self, desc)
+
+
+class TraCITimeoutError(FatalTraCIError):
+
+    """A request exceeded its deadline and the connection was closed."""
