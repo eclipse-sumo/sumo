@@ -1,0 +1,11 @@
+<additional>
+    <poi id="detector" color="red" x="51.00" y="498.35" width="5" height="5">
+        <param key="plot_flow" value="0,1 60,3"/>
+        <param key="plot_speed" value="0,13.9 30,8.3 90,11.1"/>
+        <param key="plot_bad" value="0,1 60"/>
+        <param key="flow" value="0,1 60,3"/>
+    </poi>
+    <e1Detector id="loop" lane="1fi_0" pos="30" period="60" file="NUL">
+        <param key="plot_flow" value="0,1 60,3"/>
+    </e1Detector>
+</additional>

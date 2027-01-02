@@ -286,6 +286,18 @@ By activating the 'Multiplot'-checkbox, any additional attribute plots will be a
 
 When moving the mouse over a plot window, plot point closest to the mouse cursor is highlighted and its *x* and *y* values are printed in blue along the plot axes.
 
+### Plotting static value lists
+
+A [Generic Parameter](Simulation/GenericParameters.md) whose key starts with `plot_` can be plotted if its value is a list of points `x1,y1 x2,y2 ...`, for instance
+
+```xml
+<poi id="detector" x="51" y="498">
+    <param key="plot_flow" value="0,1200 3600,900 7200,1500"/>
+</poi>
+```
+
+The points are connected in the given order and their *x* values are shown as plain numbers. Parameters with a malformed value are not plottable. The option **--precision** sets the number of decimals in the plot and in the saved file (default *2*). With 'Multiplot', several static lists share the *x* axis of one window. Static lists and attributes which change over time are never combined in the same window.
+
 ## Selecting Objects
 
 **sumo-gui** allows for the selection of arbitrary

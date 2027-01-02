@@ -52,12 +52,14 @@ public:
      * @param[in] parentWindow The parent window (the table the popup belongs to)
      * @param[in] o The object represented by the table
      * @param[in] varName The name of the value
-     * @param[in] src The value source
+     * @param[in] src The value source (nullptr for a static list)
+     * @param[in] points The points of a static list
      */
     GUIParam_PopupMenuInterface(GUIMainWindow& app,
                                 GUIParameterTableWindow& parentWindow,
                                 GUIGlObject& o, const std::string& varName,
-                                ValueSource<double>* src);
+                                ValueSource<double>* src,
+                                const std::vector<std::pair<double, double> >& points);
 
 
     /// @brief Destructor
@@ -91,6 +93,9 @@ protected:
 
     /// @brief The source of the value
     ValueSource<double>* mySource;
+
+    /// @brief The points of a static list
+    const std::vector<std::pair<double, double> > myPoints;
 
 protected:
     FOX_CONSTRUCTOR(GUIParam_PopupMenuInterface)
