@@ -212,10 +212,10 @@ HelpersPHEMlight5::getCoastingDecel(const SUMOEmissionClass c, const double v, c
 }
 
 
-double
-HelpersPHEMlight5::compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v, const double a, const double slope, const EnergyParams* param) const {
+HelpersPHEMlight5::EmissionInput
+HelpersPHEMlight5::prepareEmissionInput(SUMOEmissionClass c, double v, double a, double slope, const EnergyParams* param) const {
     if (param != nullptr && param->isEngineOff()) {
-        return 0.;
+        return {};
     }
     const double corrSpeed = MAX2(0.0, v);
     assert(myCEPs.count(c) == 1);
@@ -229,10 +229,17 @@ HelpersPHEMlight5::compute(const SUMOEmissionClass c, const PollutantsInterface:
 
     if (!isBEV && corrAcc < getCoastingDecel(c, corrSpeed, corrAcc, slope, param) &&
             corrSpeed > PHEMlightdllV5::Constants::ZERO_SPEED_ACCURACY) {
-        return 0.;
+        return {};
     }
     // TODO: this is probably only needed for non-heavy vehicles, so if execution speed becomes an issue this could be optimized out
     const double drivingPower = calcPower(currCep, PHEMlightdllV5::Constants::NORMALIZING_SPEED, PHEMlightdllV5::Constants::NORMALIZING_ACCELARATION, 0, param);
+    return {currCep, corrSpeed, power, drivingPower, ratedPower, isBEV};
+}
+
+
+double
+HelpersPHEMlight5::computeEmission(const EmissionInput& input, PollutantsInterface::EmissionType e, const EnergyParams* param) const {
+    const auto [currCep, corrSpeed, power, drivingPower, ratedPower, isBEV] = input;
     switch (e) {
         case PollutantsInterface::CO:
             return getEmission(currCep, "CO", power, corrSpeed, drivingPower, ratedPower) / SECONDS_PER_HOUR * 1000.;
@@ -267,6 +274,30 @@ HelpersPHEMlight5::compute(const SUMOEmissionClass c, const PollutantsInterface:
     }
     // should never get here
     return 0.;
+}
+
+
+double
+HelpersPHEMlight5::compute(const SUMOEmissionClass c, const PollutantsInterface::EmissionType e, const double v, const double a, const double slope, const EnergyParams* param) const {
+    const EmissionInput input = prepareEmissionInput(c, v, a, slope, param);
+    return input.cep == nullptr ? 0. : computeEmission(input, e, param);
+}
+
+
+PollutantsInterface::Emissions
+HelpersPHEMlight5::computeAll(SUMOEmissionClass c, double v, double a, double slope, const EnergyParams* param) const {
+    const EmissionInput input = prepareEmissionInput(c, v, a, slope, param);
+    if (input.cep == nullptr) {
+        return {};
+    }
+    return PollutantsInterface::Emissions(
+        computeEmission(input, PollutantsInterface::CO2, param),
+        computeEmission(input, PollutantsInterface::CO, param),
+        computeEmission(input, PollutantsInterface::HC, param),
+        computeEmission(input, PollutantsInterface::FUEL, param),
+        computeEmission(input, PollutantsInterface::NO_X, param),
+        computeEmission(input, PollutantsInterface::PM_X, param),
+        computeEmission(input, PollutantsInterface::ELEC, param));
 }
 
 

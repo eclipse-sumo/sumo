@@ -360,6 +360,9 @@ PollutantsInterface::compute(const SUMOEmissionClass c, const EmissionType e, co
 PollutantsInterface::Emissions
 PollutantsInterface::computeAll(const SUMOEmissionClass c, const double v, const double a, const double slope, const EnergyParams* param) {
     const Helper* const h = myHelpers[c >> 16];
+    if (h == &myPHEMlight5Helper) {
+        return myPHEMlight5Helper.computeAll(c, v, a, slope, param);
+    }
     return Emissions(h->compute(c, CO2, v, a, slope, param), h->compute(c, CO, v, a, slope, param), h->compute(c, HC, v, a, slope, param),
                      h->compute(c, FUEL, v, a, slope, param), h->compute(c, NO_X, v, a, slope, param), h->compute(c, PM_X, v, a, slope, param),
                      h->compute(c, ELEC, v, a, slope, param));
