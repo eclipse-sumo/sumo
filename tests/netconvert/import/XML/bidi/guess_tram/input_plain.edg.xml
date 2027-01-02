@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="AB" from="A" to="B" allow="tram" spreadType="center"/>
+    <edge id="BD" from="B" to="D" allow="tram" spreadType="center"/>
+    <edge id="BC" from="B" to="C" allow="tram" spreadType="center"/>
+    <edge id="CB" from="C" to="B" allow="tram" spreadType="center"/>
+</edges>

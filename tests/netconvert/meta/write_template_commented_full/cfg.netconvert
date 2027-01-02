@@ -372,6 +372,9 @@
         <!-- Ensure that opposite edges have the same length -->
         <opposites.guess.fix-lengths value="true" type="BOOL"/>
 
+        <!-- Mark opposite edges with overlapping geometry as bidirectional -->
+        <bidi.guess value="false" type="BOOL"/>
+
         <!-- Enable guessing of network fringe nodes -->
         <fringe.guess value="false" type="BOOL"/>
 

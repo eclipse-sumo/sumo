@@ -338,6 +338,11 @@ NBFrame::fillOptions(OptionsCont& oc, bool forNetgen) {
     oc.doRegister("opposites.guess.fix-lengths", new Option_Bool(true));
     oc.addDescription("opposites.guess.fix-lengths", "Processing", TL("Ensure that opposite edges have the same length"));
 
+    if (!forNetgen) {
+        oc.doRegister("bidi.guess", new Option_Bool(false));
+        oc.addDescription("bidi.guess", "Processing", TL("Mark opposite edges with overlapping geometry as bidirectional"));
+    }
+
     oc.doRegister("fringe.guess", new Option_Bool(false));
     oc.addDescription("fringe.guess", "Processing", TL("Enable guessing of network fringe nodes"));
 

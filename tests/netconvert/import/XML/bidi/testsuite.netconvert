@@ -27,3 +27,15 @@ TWLT_end
 TWLT_side
 
 prio_tls
+
+# guess bidi for opposite edges with identical center geometry
+guess_center
+
+# guess bidi where only the inner lanes overlap
+guess_TWLT
+
+# guess bidi where the inner lanes overlap only after they were cut at the junctions
+guess_curved
+
+# guess bidi must not change tracks which are bidi without the option
+guess_tram

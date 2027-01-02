@@ -460,6 +460,11 @@ public:
     /// @brief Sets opposite lane information for geometrically close edges
     void guessOpposites();
 
+    /** @brief Marks opposite edges with overlapping geometry as bidi edges
+     * @note requires computed turning directions
+     */
+    void guessBidiEdges();
+
     /** @brief Rechecks whether the lane spread is proper
      *
      * @todo Recheck usage; check whether this is really needed and whether it works at all
