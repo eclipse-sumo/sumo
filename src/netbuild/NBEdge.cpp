@@ -2813,7 +2813,13 @@ NBEdge::applyTurnSigns() {
         while (signedDirs.size() < targets.size() && checkMore) {
             checkMore = false;
             //std::cout << getID() << " sumoDirs=" << joinToString(sumoDirs, ",") << " signedDirs=" << joinToString(signedDirs, ",") << "\n";
-            if (sumoDirs.back() != signedDirs.back()) {
+            const LinkDirection sumoBack = sumoDirs.back();
+            const LinkDirection signBack = signedDirs.back();
+            if (sumoBack > signBack
+                    && !(sumoBack == LinkDirection::LEFT && signBack == LinkDirection::PARTLEFT
+                         && std::find(sumoDirs.begin(), sumoDirs.end(), LinkDirection::PARTLEFT) == sumoDirs.end())
+                    && !(sumoBack == LinkDirection::PARTRIGHT && signBack == LinkDirection::RIGHT
+                         && std::find(sumoDirs.begin(), sumoDirs.end(), LinkDirection::RIGHT) == sumoDirs.end())) {
                 targets.pop_back();
                 sumoDirs.pop_back();
                 checkMore = true;
@@ -2823,7 +2829,13 @@ NBEdge::applyTurnSigns() {
         checkMore = true;
         while (signedDirs.size() < targets.size() && checkMore) {
             checkMore = false;
-            if (sumoDirs.front() != signedDirs.front()) {
+            const LinkDirection sumoFront = sumoDirs.front();
+            const LinkDirection signFront = signedDirs.front();
+            if (sumoFront < signFront
+                    && !(sumoFront == LinkDirection::RIGHT && signFront == LinkDirection::PARTRIGHT
+                         && std::find(sumoDirs.begin(), sumoDirs.end(), LinkDirection::PARTRIGHT) == sumoDirs.end())
+                    && !(sumoFront == LinkDirection::PARTLEFT && signFront == LinkDirection::LEFT
+                         && std::find(sumoDirs.begin(), sumoDirs.end(), LinkDirection::LEFT) == sumoDirs.end())) {
                 targets.erase(targets.begin());
                 sumoDirs.erase(sumoDirs.begin());
                 checkMore = true;
