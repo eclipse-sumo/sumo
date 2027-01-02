@@ -25,7 +25,7 @@ length 2.0
 MinGap 2.22
 width 1.11
 waiting time 0.0
-stage Stage(type=2, edges=('2fi', '2si', '1o'), travelTime=INVALID, cost=INVALID, length=731.59, depart=0.0, departPos=238.5, arrivalPos=486.54, description=walking)
+stage Stage(type=2, edges=('2fi', '2si', '1o'), travelTime=INVALID, cost=INVALID, length=7.317073170731703, depart=0.0, departPos=238.5, arrivalPos=486.54, description=walking)
 remainingStages 1
 edges ('2fi', '2si', '1o')
 vehicle 
@@ -119,12 +119,12 @@ recovering from exception after asking for invalid stage index
 222.0 person=tripTest2 edge=2fi pos=21.0423991228
 223.0 person=tripTest2 edge=2fi pos=22.4230051299
 remaining stages for 'p3' (before replacement of current stage
-  0: Stage(type=2, edges=('1fi', '1si'), travelTime=INVALID, cost=INVALID, length=20.0, depart=224.0, departPos=238.5, arrivalPos=10.0, description=walking)
+  0: Stage(type=2, edges=('1fi', '1si'), travelTime=INVALID, cost=INVALID, length=12.439024390243903, depart=224.0, departPos=238.5, arrivalPos=10.0, description=walking)
 remaining stages for 'p3' (after replacement
-  0: Stage(type=2, edges=('1fi', '1o'), travelTime=INVALID, cost=INVALID, length=486.55, depart=234.0, departPos=10.0, arrivalPos=10.0, description=walking)
+  0: Stage(type=2, edges=('1fi', '1o'), travelTime=INVALID, cost=INVALID, length=0.0, depart=234.0, departPos=10.0, arrivalPos=10.0, description=walking)
 remaining stages for 'p3' (before replacement of next stage
-  0: Stage(type=2, edges=('1fi', '1o'), travelTime=INVALID, cost=INVALID, length=486.55, depart=234.0, departPos=10.0, arrivalPos=10.0, description=walking)
+  0: Stage(type=2, edges=('1fi', '1o'), travelTime=INVALID, cost=INVALID, length=0.0, depart=234.0, departPos=10.0, arrivalPos=10.0, description=walking)
   1: Stage(type=2, edges=('1o', '3o'), travelTime=INVALID, cost=INVALID, length=20.0, depart=INVALID, departPos=10.0, arrivalPos=10.0, description=walking)
 remaining stages for 'p3' (after replacement
-  0: Stage(type=2, edges=('1fi', '1o'), travelTime=INVALID, cost=INVALID, length=486.55, depart=234.0, departPos=10.0, arrivalPos=10.0, description=walking)
+  0: Stage(type=2, edges=('1fi', '1o'), travelTime=INVALID, cost=INVALID, length=0.0, depart=234.0, departPos=10.0, arrivalPos=10.0, description=walking)
   1: Stage(type=2, edges=('1o', '4o'), travelTime=INVALID, cost=INVALID, length=20.0, depart=INVALID, departPos=10.0, arrivalPos=10.0, description=walking)

@@ -76,10 +76,8 @@ public:
     /// sets the walking speed (ignored in other stages)
     void setSpeed(double speed);
 
-    /// @brief get travel distance in this stage
-    double getDistance() const {
-        return walkDistance();
-    }
+    /// @brief Get the walking distance, or the distance covered so far for an active stage
+    double getDistance() const;
 
     /// @brief return index of current edge within route
     int getRoutePosition() const;
@@ -159,6 +157,12 @@ private:
     /// @brief compute total walking distance
     double walkDistance(bool partial = false) const;
 
+    /// @brief Length of the current lane or walking area path
+    double getCurrentPathLength() const;
+
+    /// @brief Distance from the entry position to the given position on the current path
+    double getDistanceOnCurrentPath(double position, double length, int direction) const;
+
     /* @brief compute average speed if the total walking duration is given
         * @note Must be called when the previous stage changes myDepartPos from the default*/
     double computeAverageSpeed() const;
@@ -178,6 +182,9 @@ private:
 
     /// @brief distance walked on non-normal edges (i.e. walkingareas)
     double myInternalDistance;
+
+    /// @brief Distance covered before entering the current path
+    double myCompletedDistance = 0.;
 
     static bool myWarnedInvalidTripinfo;
 

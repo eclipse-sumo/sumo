@@ -52,6 +52,7 @@ setSpeedFactor
 # see #15527
 setSpeedFactor2
 getWalkingDistance
+walking_stage_progress
 
 # Reject invalid stage replacement indices without changing the plan
 replaceStage_invalid_index

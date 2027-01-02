@@ -231,6 +231,11 @@ public:
         return 0;
     }
 
+    /// @brief Distance walked on this path, or its full traveled length when completed
+    virtual double getPathDistance(SUMOTime /* now */, bool /* completed */) const {
+        return -1.;
+    }
+
     /** @brief Saves the current state into the given stream
      */
     virtual void saveState(std::ostringstream& out) {

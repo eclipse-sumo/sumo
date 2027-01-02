@@ -115,7 +115,7 @@
         <person id="walk_route" type="DEFAULT_PEDTYPE" depart="10.00" speedFactor="0.9383" state="0 0 -1">
             <walk edges="2/1to1/1 3/1to2/1"/>
         </person>
-        <person id="walk_route_id" type="DEFAULT_PEDTYPE" depart="0.00" speedFactor="1.0600" state="0 1 0 0 0 -1 0 272698">
+        <person id="walk_route_id" type="DEFAULT_PEDTYPE" depart="0.00" speedFactor="1.0600" state="0 1 0 0 0 progress 0 0 -1 0 272698">
             <walk edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" started="0.00" ended="-1"/>
         </person>
     </transportables>
