@@ -175,7 +175,7 @@ GUIPerson::GUIPerson(const SUMOVehicleParameter* pars, MSVehicleType* vtype, MST
 
 
 GUIPerson::~GUIPerson() {
-    myLock.lock();
+    ScopedLocker<> locker(myLock);
     for (std::map<GUISUMOAbstractView*, int>::iterator i = myAdditionalVisualizations.begin(); i != myAdditionalVisualizations.end(); ++i) {
         if (i->first->getTrackedID() == getGlID()) {
             i->first->stopTrack();
@@ -183,7 +183,6 @@ GUIPerson::~GUIPerson() {
         while (i->first->removeAdditionalGLVisualisation(this));
     }
     gSelected.deselect(GLO_PERSON, getGlID());
-    myLock.unlock();
 }
 
 

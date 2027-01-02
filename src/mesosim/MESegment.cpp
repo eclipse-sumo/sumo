@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/StdDefs.h>
 #include <microsim/MSGlobals.h>
 #include <microsim/MSEdge.h>
@@ -605,11 +606,10 @@ MESegment::removeCar(MEVehicle* v, SUMOTime leaveTime, const MSMoveReminder::Not
     }
     Queue& q = myQueues[v->getQueIndex()];
     myNumVehicles--;
-    myEdge.lock();
+    ScopedLocker<const MSEdge, true> lock(myEdge);
     MEVehicle* nextLeader = q.remove(v);
     v->invalidateMesoPosition();
     invalidateMesoPositions();
-    myEdge.unlock();
     return nextLeader;
 }
 
@@ -691,12 +691,12 @@ MESegment::isOpen(const MEVehicle* veh) const {
     }
     const MSLink* link = getLink(veh);
     const bool open = (link == nullptr
-            || link->havePriority()
-            || limitedControlOverride(link)
-            || link->opened(veh->getEventTime(), veh->getSpeed(), veh->estimateLeaveSpeed(link),
-                veh->getVehicleType().getLengthWithGap(), veh->getImpatience(),
-                veh->getVehicleType().getCarFollowModel().getMaxDecel(), veh->getWaitingTime(),
-                0, nullptr, false, veh));
+                       || link->havePriority()
+                       || limitedControlOverride(link)
+                       || link->opened(veh->getEventTime(), veh->getSpeed(), veh->estimateLeaveSpeed(link),
+                                       veh->getVehicleType().getLengthWithGap(), veh->getImpatience(),
+                                       veh->getVehicleType().getCarFollowModel().getMaxDecel(), veh->getWaitingTime(),
+                                       0, nullptr, false, veh));
     if (open) {
         return PROCEED_YES;
     } else {
@@ -818,7 +818,7 @@ MESegment::getVehicleMaxSpeed(const MEVehicle& veh, int queueIndex) const {
     const auto& routeLanes = veh.getEdge()->getLanes();
     // The route edge is still the incoming edge until the vehicle leaves the junction.
     const MSLane* const lane = queueIndex < (int)routeLanes.size()
-            ? routeLanes[queueIndex] : myEdge.getLanes()[queueIndex];
+                               ? routeLanes[queueIndex] : myEdge.getLanes()[queueIndex];
     return lane->getVehicleMaxSpeed(&veh);
 }
 
@@ -861,30 +861,31 @@ MESegment::receive(MEVehicle* veh, const int qIdx, SUMOTime time, const bool isD
         veh->setSegment(this, PARKING_QUEUE);
         myEdge.getLanes()[0]->addParking(veh);  // TODO for GUI only
     } else {
-        myEdge.lock();
-        if (cars.empty()) {
-            cars.push_back(veh);
-            newLeader = veh;
-        } else {
-            SUMOTime leaderOut = cars[0]->getEventTime();
-            if (!isDepart && leaderOut > tleave && overtake(veh)) {
-                if (cars.size() == 1) {
-                    // the overtaken car is no longer the leader and must not block foes
-                    MSLink* const link = getLink(cars[0]);
-                    if (link != nullptr) {
-                        link->removeApproaching(cars[0]);
-                    }
-                    MSGlobals::gMesoNet->removeLeaderCar(cars[0]);
-                    newLeader = veh;
-                }
-                cars.insert(cars.begin() + 1, veh);
+        {
+            ScopedLocker<const MSEdge, true> lock(myEdge);
+            if (cars.empty()) {
+                cars.push_back(veh);
+                newLeader = veh;
             } else {
-                tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
-                cars.insert(cars.begin(), veh);
+                SUMOTime leaderOut = cars[0]->getEventTime();
+                if (!isDepart && leaderOut > tleave && overtake(veh)) {
+                    if (cars.size() == 1) {
+                        // the overtaken car is no longer the leader and must not block foes
+                        MSLink* const link = getLink(cars[0]);
+                        if (link != nullptr) {
+                            link->removeApproaching(cars[0]);
+                        }
+                        MSGlobals::gMesoNet->removeLeaderCar(cars[0]);
+                        newLeader = veh;
+                    }
+                    cars.insert(cars.begin() + 1, veh);
+                } else {
+                    tleave = MAX2(leaderOut + tauWithVehLength(myTau_ff, cars[0]->getVehicleType().getLengthWithGap(), cars[0]->getVehicleType().getCarFollowModel().getHeadwayTime()), tleave);
+                    cars.insert(cars.begin(), veh);
+                }
             }
+            invalidateMesoPositions();
         }
-        invalidateMesoPositions();
-        myEdge.unlock();
         myNumVehicles++;
         if (!isDepart && !isTeleport) {
             // departs and teleports could take place anywhere on the edge so they should not block regular flow

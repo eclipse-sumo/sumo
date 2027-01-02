@@ -34,6 +34,7 @@
 #endif
 #include <foreign/fontstash/fontstash.h>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/ScopedLocker.h>
 #include <utils/common/RGBColor.h>
 #include <utils/common/StringUtils.h>
 #include <utils/common/SysUtils.h>
@@ -1624,13 +1625,15 @@ GUISUMOAbstractView::checkSnapshots() {
 #ifdef DEBUG_SNAPSHOT
     std::cout << "check snapshots time=" << time << " registeredTimes=" << mySnapshots.size() << "\n";
 #endif
-    FXMutexLock lock(mySnapshotsMutex);
-    const auto snapIt = mySnapshots.find(time);
-    if (snapIt == mySnapshots.end()) {
-        return;
+    std::vector<std::tuple<std::string, int, int> > files;
+    {
+        ScopedLocker<> lock(mySnapshotsMutex);
+        const auto snapIt = mySnapshots.find(time);
+        if (snapIt == mySnapshots.end()) {
+            return;
+        }
+        files = snapIt->second;
     }
-    std::vector<std::tuple<std::string, int, int> > files = snapIt->second;
-    lock.unlock();
     // decouple map access and painting to avoid deadlock
     for (const auto& entry : files) {
 #ifdef DEBUG_SNAPSHOT
@@ -1642,7 +1645,7 @@ GUISUMOAbstractView::checkSnapshots() {
         }
     }
     // synchronization with a waiting run thread
-    lock.lock();
+    ScopedLocker<> lock(mySnapshotsMutex);
     mySnapshots.erase(time);
     mySnapshotCondition.signal();
 #ifdef DEBUG_SNAPSHOT
@@ -1925,45 +1928,46 @@ GUISUMOAbstractView::checkGDALImage(Decal& d) {
 void
 GUISUMOAbstractView::drawDecals() {
     GLHelper::pushName(0);
-    myDecalsLockMutex.lock();
-    for (auto& decal : myDecals) {
-        if (decal.skip2D || decal.filename.empty()) {
-            continue;
-        }
-        if (!decal.initialised) {
-            try {
-                FXImage* img = checkGDALImage(decal);
-                if (img == nullptr) {
-                    img = MFXImageHelper::loadImage(getApp(), decal.filename);
-                }
-                MFXImageHelper::scalePower2(img, GUITexturesHelper::getMaxTextureSize());
-                decal.glID = GUITexturesHelper::add(img);
-                delete img;
-                decal.initialised = true;
-            } catch (InvalidArgument& e) {
-                WRITE_ERROR("Could not load '" + decal.filename + "'.\n" + e.what());
-                decal.skip2D = true;
+    {
+        ScopedLocker<> lock(myDecalsLockMutex);
+        for (auto& decal : myDecals) {
+            if (decal.skip2D || decal.filename.empty()) {
+                continue;
             }
+            if (!decal.initialised) {
+                try {
+                    FXImage* img = checkGDALImage(decal);
+                    if (img == nullptr) {
+                        img = MFXImageHelper::loadImage(getApp(), decal.filename);
+                    }
+                    MFXImageHelper::scalePower2(img, GUITexturesHelper::getMaxTextureSize());
+                    decal.glID = GUITexturesHelper::add(img);
+                    delete img;
+                    decal.initialised = true;
+                } catch (InvalidArgument& e) {
+                    WRITE_ERROR("Could not load '" + decal.filename + "'.\n" + e.what());
+                    decal.skip2D = true;
+                }
+            }
+            GLHelper::pushMatrix();
+            if (decal.screenRelative) {
+                Position center = screenPos2NetPos((int)decal.centerX, (int)decal.centerY);
+                glTranslated(center.x(), center.y(), decal.layer);
+            } else {
+                glTranslated(decal.centerX, decal.centerY, decal.layer);
+            }
+            glRotated(decal.rot, 0, 0, 1);
+            glColor3d(1, 1, 1);
+            double halfWidth = decal.width / 2.;
+            double halfHeight = decal.height / 2.;
+            if (decal.screenRelative) {
+                halfWidth = p2m(halfWidth);
+                halfHeight = p2m(halfHeight);
+            }
+            GUITexturesHelper::drawTexturedBox(decal.glID, -halfWidth, -halfHeight, halfWidth, halfHeight);
+            GLHelper::popMatrix();
         }
-        GLHelper::pushMatrix();
-        if (decal.screenRelative) {
-            Position center = screenPos2NetPos((int)decal.centerX, (int)decal.centerY);
-            glTranslated(center.x(), center.y(), decal.layer);
-        } else {
-            glTranslated(decal.centerX, decal.centerY, decal.layer);
-        }
-        glRotated(decal.rot, 0, 0, 1);
-        glColor3d(1, 1, 1);
-        double halfWidth = decal.width / 2.;
-        double halfHeight = decal.height / 2.;
-        if (decal.screenRelative) {
-            halfWidth = p2m(halfWidth);
-            halfHeight = p2m(halfHeight);
-        }
-        GUITexturesHelper::drawTexturedBox(decal.glID, -halfWidth, -halfHeight, halfWidth, halfHeight);
-        GLHelper::popMatrix();
     }
-    myDecalsLockMutex.unlock();
     GLHelper::popName();
 }
 
