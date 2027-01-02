@@ -159,49 +159,59 @@ def ilp_solve(options, veh_num, res_num, costs, veh_constraints,
     # req_costs = [reservation.cost for reservation in reservations] # TODO to implement req with diff costs/priorities
     order_trips = costs.keys()
 
-    ILP_result = []
-
     # Create the 'prob' variable to contain the problem data
     prob = pl.LpProblem("DARP", pl.LpMinimize)
 
-    # 'Trips_vars' dict with the referenced Variables (all possible trips)
-    Trips_vars = pl.LpVariable.dicts("Trip", order_trips, cat='Binary')
+    if hasattr(prob, "add_variable_dict"):
+        trip_vars = prob.add_variable_dict("Trip", order_trips, cat=pl.LpBinary)
+    else:
+        trip_vars = pl.LpVariable.dicts("Trip", order_trips, cat=pl.LpBinary)
 
     # add objective function
     # solution cost = sum(cost of each trip) -
     #             sum(reservation rejection cost * reservations served in trip)
-    prob += pl.lpSum([costs[i] * Trips_vars[i] for i in order_trips]) - \
-        options.c_ko * pl.lpSum([sum(res_constraints[i]) * Trips_vars[i]
+    prob += pl.lpSum([costs[i] * trip_vars[i] for i in order_trips]) - \
+        options.c_ko * pl.lpSum([sum(res_constraints[i]) * trip_vars[i]
                                 for i in order_trips]), "Trips_travel_time"
 
     # add constraints
     for index in range(veh_num):
-        prob += pl.lpSum([veh_constraints[i][index] * Trips_vars[i]
+        prob += pl.lpSum([veh_constraints[i][index] * trip_vars[i]
                          for i in order_trips]) <= 1, "Max_1_trip_per_vehicle_%s" % index
 
     for index in range(res_num):
-        prob += pl.lpSum([res_constraints[i][index] * Trips_vars[i]
+        prob += pl.lpSum([res_constraints[i][index] * trip_vars[i]
                          for i in order_trips]) <= 1, "Max_1_trip_per_reservation_%s" % index
 
-    prob += pl.lpSum([sum(veh_constraints[i]) * Trips_vars[i]
+    prob += pl.lpSum([sum(veh_constraints[i]) * trip_vars[i]
                      for i in order_trips]) >= 1, "Assing_at_least_one_vehicle"
 
-    # The problem is solved using PuLP's Solver choice
-    cbc_opts = ["RandomS %s" % options.seed] if options.seed else None
-    try:
-        prob.solve(pl.PULP_CBC_CMD(msg=0, timeLimit=options.ilp_time, options=cbc_opts))
-    except pl.apis.core.PulpSolverError:
-        prob.solve(pl.COIN_CMD(msg=0, timeLimit=options.ilp_time, path="/usr/bin/cbc", options=cbc_opts))
+    cbc_options = {"msg": False, "timeLimit": options.ilp_time,
+                   "options": ["RandomS %s" % options.seed] if options.seed else None}
+    solve_result = None
+    bundled_cbc = getattr(pl, "PULP_CBC_CMD", None)
+    if bundled_cbc is not None:
+        try:
+            solve_result = prob.solve(bundled_cbc(**cbc_options))
+        except pl.PulpSolverError:
+            pass  # Legacy packages may ship PuLP without the bundled CBC executable.
+    if solve_result is None:
+        solver = pl.COIN_CMD(**cbc_options)
+        if not solver.available():
+            sys.exit('CBC solver unavailable. Install it with python -m pip install "pulp[cbc]" '
+                     'or add the CBC executable to PATH.')
+        solve_result = prob.solve(solver)
 
-    if pl.LpStatus[prob.status] != 'Optimal':
-        sys.exit("No optimal solution found: %s" % pl.LpStatus[prob.status])
-    else:  # if optimal solution was found
-        for variable in prob.variables():
-            if variable.varValue == 1:
-                result = variable.name.split("Trip_")[1]
-                ILP_result.append(result)
-
-    return ILP_result
+    if hasattr(solve_result, "status"):
+        status = solve_result.status.name
+        # Older CBC wrappers reported these feasible results as Optimal.
+        usable = solve_result.has_solution and status in ("Optimal", "GapLimit", "TimeLimit")
+    else:
+        status = pl.LpStatus[solve_result]
+        usable = status == "Optimal"
+    if not usable:
+        sys.exit("No optimal solution found: %s" % status)
+    return [variable.name.split("Trip_")[1] for variable in prob.variables() if variable.value() == 1]
 
 
 def main():
@@ -450,8 +460,12 @@ def main():
 
                 if options.verbose:
                     print('Solve ILP')
-                ilp_result = ilp_solve(options, len(fleet), len(ilp_res_cons),
-                                       costs, veh_constraints, res_constraints)
+                try:
+                    ilp_result = ilp_solve(options, len(fleet), len(ilp_res_cons),
+                                           costs, veh_constraints, res_constraints)
+                except SystemExit:
+                    traci.close()
+                    raise
 
                 # parse ILP result
                 best_routes = [trips[int(route_index)]
