@@ -44,7 +44,17 @@ The option **--save-state.period.keep N** can be used to remove all but the last
 
 ## Saving via TraCI
 
-The function `traci.simulation.saveState(FILENAME`) can be used to trigger saving from a script.
+The function `traci.simulation.saveState(FILENAME)` can be used to trigger saving from a script.
+
+## Matching snapshots with output and the GUI
+
+After SUMO completes the step that starts at time `t`, the [FCD output](Output/FCDOutput.md), [raw network dump](Output/RawDump.md), and [sumo-gui](../sumo-gui.md) clock label that step `t`. TraCI reports the new simulation time `t + Δt`, where `Δt` is the step length. A state saved at that boundary also uses `t + Δt`.
+
+To match a microscopic vehicle position retrieved after `traci.simulationStep()` with its output record, use `traci.simulation.getTime() - traci.simulation.getDeltaT()` as the output time. This gives the label of the latest completed step even when one call advances several steps.
+
+For example, with a 0.25 s step, the output record at time `0.25` contains the vehicle positions seen by TraCI when the simulation time is `0.50`. A snapshot at `0.50` stores the same positions. Loading that snapshot resumes the simulation from `0.50`.
+
+With mesoscopic position interpolation (**--meso-interpolate-pos**), each vehicle position is estimated at the simulation time when the position is queried or written.
 
 ## Further options
 
