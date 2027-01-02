@@ -1,0 +1,19 @@
+<edges>
+    <edge id="SC" from="S" to="C" priority="2"/>
+    <edge id="CS" from="C" to="S" priority="3"/>
+    <edge id="EC" from="E" to="C" priority="3"/>
+    <edge id="CE" from="C" to="E" priority="3"/>
+    <edge id="WC" from="W" to="C" priority="1"/>
+    <edge id="CW" from="C" to="W" priority="1"/>
+    <edge id="NC" from="N" to="C" priority="1"/>
+    <edge id="CN" from="C" to="N" priority="1"/>
+
+    <edge id="S2D" from="S2" to="D" priority="3"/>
+    <edge id="DS2" from="D" to="S2" priority="3"/>
+    <edge id="E2D" from="E2" to="D" priority="2"/>
+    <edge id="DE2" from="D" to="E2" priority="3"/>
+    <edge id="W2D" from="W2" to="D" priority="1"/>
+    <edge id="DW2" from="D" to="W2" priority="1"/>
+    <edge id="N2D" from="N2" to="D" priority="1"/>
+    <edge id="DN2" from="D" to="N2" priority="1"/>
+</edges>

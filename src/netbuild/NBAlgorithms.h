@@ -228,6 +228,13 @@ private:
      */
     static void setPriorityJunctionPriorities(NBNode& n, bool forceStraight = false);
 
+    /** @brief Whether both incoming edges belong to the main road although weakIn has a lower priority than the other edges of this road
+     * @param[in] n The junction
+     * @param[in] mainIn The only incoming edge of the highest rank
+     * @param[in] weakIn The incoming edge of the next rank
+     */
+    static bool isWeakerMainDirection(const NBNode& n, const NBEdge* mainIn, const NBEdge* weakIn);
+
     /// @brief score pair of edges for multi-criteria evaluatoin of angle, priority, laneNumber and speed
     static double getScore(const NBEdge* e1, const NBEdge* e2, int minPrio, int maxPrio, int maxNumLanes, double maxSpeed, SVCPermissions permissions);
 

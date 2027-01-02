@@ -478,6 +478,11 @@ NBEdgePriorityComputer::setPriorityJunctionPriorities(NBNode& n, bool forceStrai
         bestOutgoing.push_back(*outgoing.begin());
         outgoing.erase(outgoing.begin());
     }
+    // one direction of the main road may have a lower priority than the other edges of this road (#3483)
+    if (bestIncoming.size() == 1 && incoming.size() > 0 && isWeakerMainDirection(n, bestIncoming.front(), incoming.front())) {
+        bestIncoming.push_back(incoming.front());
+        incoming.erase(incoming.begin());
+    }
     // special case: user input makes mainDirection unambiguous
     const bool mainDirectionExplicit = (
                                            bestIncoming.size() == 1 && n.myIncomingEdges.size() <= 2
@@ -626,6 +631,27 @@ NBEdgePriorityComputer::setPriorityJunctionPriorities(NBNode& n, bool forceStrai
         markBestParallel(n, bestFirst, bestSecond);
     }
 }
+
+bool
+NBEdgePriorityComputer::isWeakerMainDirection(const NBNode& n, const NBEdge* mainIn, const NBEdge* weakIn) {
+    if (weakIn->getPriority() >= mainIn->getPriority()) {
+        return false;
+    }
+    // the reverse directions of both edges must have the main priority and all other edges must be less important
+    int numReverse = 0;
+    for (const NBEdge* const e : n.getEdges()) {
+        if (mainIn->isTurningDirectionAt(e) || weakIn->isTurningDirectionAt(e)) {
+            if (e->getPriority() != mainIn->getPriority()) {
+                return false;
+            }
+            numReverse++;
+        } else if (e != mainIn && e != weakIn && e->getPriority() >= weakIn->getPriority()) {
+            return false;
+        }
+    }
+    return numReverse == 2;
+}
+
 
 double
 NBEdgePriorityComputer::getScore(const NBEdge* e1, const NBEdge* e2, int minPrio, int maxPrio, int maxNumLanes, double maxSpeed, SVCPermissions permissions) {
