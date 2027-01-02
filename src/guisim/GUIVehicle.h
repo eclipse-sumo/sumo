@@ -108,6 +108,9 @@ public:
 
     /// @brief Draws the vehicle's best lanes
     void drawBestLanes() const override;
+
+    /// @brief Draws the lanes or sublanes currently occupied by the vehicle
+    void drawOccupiedSpace(const GUIVisualizationSettings& s) const override;
     /// @}
 
     /// @brief adds the blocking foes to the current selection

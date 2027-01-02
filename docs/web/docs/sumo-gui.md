@@ -1211,6 +1211,16 @@ The [background images (decals)](#showing_background_images) support attribute `
   - The upcoming stops and their planned timing (or trigger condition) is automatically shown along the route. To show only the next round of a cyclic route (i.e. for public transport), disable the checkbox 'show looped route'
   - Direction reversal of rail vehicles will be shown along the route with the text 'reverse' and an index.
   - To show the index of each edge along the route, the vehicle visualization option 'Show route index' can be activated
+- To show the space that a vehicle occupies in the simulation, right-click and
+  select *Draw Occupied Space*. A semi-transparent box in the vehicle color
+  marks the occupied part of the current lane, of the lanes that the back of the
+  vehicle still covers and of the shadow lanes (used during lane changing). With
+  the [sublane model](Simulation/SublaneModel.md) the box covers the occupied
+  sublanes. Otherwise it covers the whole lane width. The box follows the lane
+  geometry and may therefore differ from the drawn vehicle. After a vehicle that
+  drives in the opposite direction has passed a junction, the lanes behind the
+  junction are not marked. The entry has no effect in the
+  [mesoscopic model](Simulation/Meso.md).
 - To show the route of a person, right click and select *Show Current
   Route*. To show the trajectory on a walkingarea, select *Show
   Walkingarea Path*.

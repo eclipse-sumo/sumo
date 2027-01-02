@@ -135,6 +135,8 @@ public:
     virtual void drawAction_drawPersonsAndContainers(const GUIVisualizationSettings& s) const;
     /** @brief Draws the vehicle's best lanes */
     virtual void drawBestLanes() const {};
+    /** @brief Draws the lanes or sublanes currently occupied by the vehicle */
+    virtual void drawOccupiedSpace(const GUIVisualizationSettings& /*s*/) const {}
     virtual void drawAction_drawVehicleBlueLight() const {}
 
     /// @name inherited from GUIGlObject
@@ -269,6 +271,10 @@ public:
         long onCmdShowLFLinkItems(FXObject*, FXSelector, void*);
         /// @brief Called if all routes of the vehicle shall be hidden
         long onCmdHideLFLinkItems(FXObject*, FXSelector, void*);
+        /// @brief Called if the occupied space of the vehicle shall be shown
+        long onCmdShowOccupiedSpace(FXObject*, FXSelector, void*);
+        /// @brief Called if the occupied space of the vehicle shall be hidden
+        long onCmdHideOccupiedSpace(FXObject*, FXSelector, void*);
         /// @brief Called to show (select) a vehicles foes
         long onCmdShowFoes(FXObject*, FXSelector, void*);
         /// @brief Called to select all riding persons and containers
@@ -307,7 +313,9 @@ public:
         /// @brief show vehicle's routes without loops
         VO_SHOW_ROUTE_NOLOOP = 1 << 6,
         /// @brief track the vehicle (only needed for cleaning up)
-        VO_TRACK = 1 << 7
+        VO_TRACK = 1 << 7,
+        /// @brief show the lanes or sublanes occupied by the vehicle
+        VO_DRAW_OCCUPIED_SPACE = 1 << 8
     };
 
     /// @brief Enabled visualisations, per view
