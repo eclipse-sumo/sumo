@@ -27,6 +27,7 @@ the detectors file.
 from __future__ import absolute_import
 from __future__ import division
 from __future__ import print_function
+import math
 import os
 import random
 import sys
@@ -984,17 +985,16 @@ if not options.netfile or not options.detfile or not options.flowfiles:
     parser.print_help()
     sys.exit()
 if options.emitfile and not options.routefile:
-    parser.print_help()
-    sys.exit()
-if (options.restrictionfile is not None or options.maxflow is not None) and options.interval is None:
-    print("Restrictions need interval length")
-    parser.print_help()
-    sys.exit()
+    parser.exit(2, "Error: --emitters-output requires --routes-output\n")
+if options.interval is not None and (not math.isfinite(options.interval) or options.interval <= 0):
+    parser.exit(2, "Error: --interval must be a finite positive number of minutes\n")
+if options.interval is None and (options.restrictionfile is not None or options.maxflow is not None
+                                 or options.maxturnflow):
+    parser.exit(2, "Error: --flow-restrictions, --max-flow and --max-turn-flow require --interval\n")
 
 if options.pedestrians:
     if options.random:
-        print("Pedestrian output does not support option 'random'")
-        sys.exit()
+        parser.exit(2, "Error: --pedestrians cannot be combined with --random\n")
     # filtering out params that are not suitable for persons
     params = options.params.split()
     params = [p for p in params if "departSpeed" not in p and "departPos" not in
