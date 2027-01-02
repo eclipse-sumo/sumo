@@ -3,3 +3,6 @@ stateReplay
 
 # testing replay of fcd data
 fcdReplay
+
+# the simulation speed matches the delay
+delay
