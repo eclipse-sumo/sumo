@@ -1,0 +1,14 @@
+<nodes>
+    <node id="downstream0" x="0" y="0"/>
+    <node id="downstream1" x="100" y="0"/>
+    <node id="downstream2" x="160" y="0"/>
+    <node id="upstream0" x="0" y="100"/>
+    <node id="upstream1" x="100" y="100"/>
+    <node id="upstream2" x="160" y="100"/>
+    <node id="both0" x="0" y="200"/>
+    <node id="both1" x="100" y="200"/>
+    <node id="both2" x="160" y="200"/>
+    <node id="neither0" x="0" y="300"/>
+    <node id="neither1" x="100" y="300"/>
+    <node id="neither2" x="160" y="300"/>
+</nodes>

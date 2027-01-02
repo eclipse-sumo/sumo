@@ -4133,6 +4133,10 @@ NBEdge::expandableBy(NBEdge* possContinuation, std::string& reason) const {
 
 void
 NBEdge::append(NBEdge* e) {
+    // Measure both edges before changing the surviving edge's length or geometry.
+    if (hasLoadedLength() || e->hasLoadedLength()) {
+        myLoadedLength = getFinalLength() + e->getFinalLength();
+    }
     myRoundaboutGuessExcluded |= e->myRoundaboutGuessExcluded;
     // append geometry
     myGeom.append(e->myGeom);
@@ -4162,9 +4166,6 @@ NBEdge::append(NBEdge* e) {
     }
     // recompute length
     myLength += e->myLength;
-    if (myLoadedLength > 0 || e->myLoadedLength > 0) {
-        myLoadedLength = getFinalLength() + e->getFinalLength();
-    }
     // copy the connections and the building step if given
     myStep = e->myStep;
     myConnections = e->myConnections;

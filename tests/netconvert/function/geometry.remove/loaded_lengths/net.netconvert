@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13T14:30:58.604033+00:00 by Eclipse SUMO netconvert v1.28.0
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,160.00,300.00" origBoundary="0.00,0.00,160.00,300.00" projParameter="!"/>
+
+    <edge id="both0" from="both0" to="both2" priority="-1" length="700.00" shape="0.00,200.00 100.00,200.00 160.00,200.00">
+        <lane id="both0_0" index="0" speed="10.00" length="700.00" shape="0.00,198.40 100.00,198.40 160.00,198.40"/>
+    </edge>
+    <edge id="downstream0" from="downstream0" to="downstream2" priority="-1" length="550.00" shape="0.00,0.00 100.00,0.00 160.00,0.00">
+        <lane id="downstream0_0" index="0" speed="10.00" length="550.00" shape="0.00,-1.60 100.00,-1.60 160.00,-1.60"/>
+    </edge>
+    <edge id="neither0" from="neither0" to="neither2" priority="-1" shape="0.00,300.00 100.00,300.00 160.00,300.00">
+        <lane id="neither0_0" index="0" speed="10.00" length="160.00" shape="0.00,298.40 100.00,298.40 160.00,298.40"/>
+    </edge>
+    <edge id="upstream0" from="upstream0" to="upstream2" priority="-1" length="510.00" shape="0.00,100.00 100.00,100.00 160.00,100.00">
+        <lane id="upstream0_0" index="0" speed="10.00" length="510.00" shape="0.00,98.40 100.00,98.40 160.00,98.40"/>
+    </edge>
+
+    <junction id="both0" type="dead_end" x="0.00" y="200.00" incLanes="" intLanes="" shape="0.00,200.00 0.00,196.80"/>
+    <junction id="both2" type="dead_end" x="160.00" y="200.00" incLanes="both0_0" intLanes="" shape="160.00,196.80 160.00,200.00"/>
+    <junction id="downstream0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="downstream2" type="dead_end" x="160.00" y="0.00" incLanes="downstream0_0" intLanes="" shape="160.00,-3.20 160.00,0.00"/>
+    <junction id="neither0" type="dead_end" x="0.00" y="300.00" incLanes="" intLanes="" shape="0.00,300.00 0.00,296.80"/>
+    <junction id="neither2" type="dead_end" x="160.00" y="300.00" incLanes="neither0_0" intLanes="" shape="160.00,296.80 160.00,300.00"/>
+    <junction id="upstream0" type="dead_end" x="0.00" y="100.00" incLanes="" intLanes="" shape="0.00,100.00 0.00,96.80"/>
+    <junction id="upstream2" type="dead_end" x="160.00" y="100.00" incLanes="upstream0_0" intLanes="" shape="160.00,96.80 160.00,100.00"/>
+
+</net>
