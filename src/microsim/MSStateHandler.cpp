@@ -103,9 +103,11 @@ MSStateHandler::MSStateTimeHandler::myStartElement(int element, const SUMOSAXAtt
 // ===========================================================================
 // method definitions
 // ===========================================================================
-MSStateHandler::MSStateHandler(const std::string& file, const SUMOTime offset) :
+MSStateHandler::MSStateHandler(const std::string& file, const SUMOTime offset,
+                               NLHandler* additionalFileHandler) :
     MSRouteHandler(file, true),
     myOffset(offset),
+    myAdditionalFileHandler(additionalFileHandler),
     mySegment(nullptr),
     myCurrentLane(nullptr),
     myCurrentLink(nullptr),
@@ -593,6 +595,8 @@ MSStateHandler::closeVehicle() {
     MSVehicleControl& vc = MSNet::getInstance()->getVehicleControl();
     // make a copy because myVehicleParameter is reset in closeVehicle()
     const std::string vehID = myVehicleParameter->id;
+    const bool wasDeferred = myAdditionalFileHandler != nullptr
+                             && myAdditionalFileHandler->discardDeferredVehicle(vehID);
     if (myVehiclesToRemove.count(vehID) == 0) {
 
         // devices that influence simulation behavior must replicate stochastic assignment
@@ -602,7 +606,7 @@ MSStateHandler::closeVehicle() {
             deviceNames.push_back(MSDevice::getDeviceName(attrs->getString(SUMO_ATTR_ID)));
         }
         myVehicleParameter->setParameter(MSDevice::LOADSTATE_DEVICENAMES, toString(deviceNames));
-        MSRouteHandler::closeVehicle();
+        MSRouteHandler::closeVehicle(true, wasDeferred);
         SUMOVehicle* v = vc.getVehicle(vehID);
         // special case: transportable devices are not assigned by options
         if (std::find(deviceNames.begin(), deviceNames.end(), "person") != deviceNames.end()) {

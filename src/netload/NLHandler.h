@@ -24,6 +24,9 @@
 #include <config.h>
 #include <optional>
 
+#include <memory>
+#include <unordered_map>
+
 #include <utils/geom/Boundary.h>
 #include <utils/shapes/ShapeHandler.h>
 #include <microsim/MSRouteHandler.h>
@@ -101,6 +104,22 @@ public:
     /// @brief Destructor
     virtual ~NLHandler();
 
+    /// @brief Defer vehicle construction until the saved state has been loaded.
+    void deferVehicles() {
+        myDeferVehicles = true;
+    }
+
+    /// @brief Whether vehicle definitions are waiting until the saved state is loaded.
+    bool hasDeferredVehicles() const {
+        return !myDeferredVehicles.empty();
+    }
+
+    /// @brief Build additional-file vehicles that were absent from the saved state.
+    void loadDeferredVehicles();
+
+    /// @brief Discard an additional-file definition that the saved state supersedes.
+    bool discardDeferredVehicle(const std::string& id);
+
     bool haveSeenInternalEdge() const {
         return myHaveSeenInternalEdge;
     }
@@ -132,6 +151,8 @@ public:
     static Parameterised* addPredecessorConstraint(int element, const SUMOSAXAttributes& attrs, MSRailSignal* rs);
 
 protected:
+    void closeVehicle() override;
+
     /// @name inherited from GenericSAXHandler
     //@{
 
@@ -393,6 +414,10 @@ protected:
     int myPreviousEdgeIdx = 0;
 
 private:
+    bool myDeferVehicles = false;
+    std::vector<std::unique_ptr<SUMOVehicleParameter>> myDeferredVehicles;
+    std::unordered_map<std::string, size_t> myDeferredVehicleIndices;
+
     /** invalid copy constructor */
     NLHandler(const NLHandler& s);
 
