@@ -11,8 +11,9 @@
 FROM ubuntu:26.04 AS build
 
 ENV SUMO_HOME=/usr/share/sumo
-# single purpose container: let pip install into the system python (PEP 668 marks it as externally managed)
-ENV PIP_BREAK_SYSTEM_PACKAGES=1
+# pip installs into a venv which sees the distro packages (PEP 668 marks the system python as externally managed)
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH=/opt/venv/bin:$PATH
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get -qq update && \
@@ -24,7 +25,8 @@ RUN cd /opt; git clone --shallow-submodules --single-branch --recursive https://
 RUN /opt/sumo/build_config/install_dependencies.sh && \
     apt-get -y install libavformat-dev libopenscenegraph-dev libswscale-dev && \
     apt-get -y install $(cat /opt/sumo/build_config/tools_req_deb.txt) && \
-    pip3 install --no-cache-dir -r /opt/sumo/tools/req_ci.txt -r /opt/sumo/docs/web/requirements.txt
+    python3 -m venv --system-site-packages $VIRTUAL_ENV && \
+    pip install --no-cache-dir -r /opt/sumo/tools/req_ci.txt -r /opt/sumo/docs/web/requirements.txt
 
 # SUMO build
 RUN cd /opt/sumo && \
@@ -45,8 +47,8 @@ LABEL org.opencontainers.image.authors="SUMO Developers <sumo-dev@eclipse.org>" 
 
 # Setup environment
 ENV SUMO_HOME=/usr/share/sumo
-# single purpose container: let pip install into the system python (PEP 668 marks it as externally managed)
-ENV PIP_BREAK_SYSTEM_PACKAGES=1
+ENV VIRTUAL_ENV=/opt/venv
+ENV PATH=/opt/venv/bin:$PATH
 ARG DEBIAN_FRONTEND=noninteractive
 ARG ARROW_VERSION=2300
 
@@ -72,6 +74,7 @@ RUN apt-get -qq update && \
     rm -rf /var/lib/apt/lists/*
 
 # Installing tools dependencies for python
-RUN pip3 install --no-cache-dir -r /tmp/req_ci.txt
+RUN python3 -m venv --system-site-packages $VIRTUAL_ENV && \
+    pip install --no-cache-dir -r /tmp/req_ci.txt
 
 CMD ["/bin/bash", "-c"]

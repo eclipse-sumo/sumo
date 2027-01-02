@@ -19,6 +19,7 @@ python3-rtree
 python3-scipy
 python3-shapely
 python3-termcolor
+python3-venv
 python3-xmltodict
 rsync
 scrot

@@ -27,7 +27,7 @@ COPY build_config/install_dependencies.sh build_config/build_req_deb.txt build_c
 # The packages for the python tools are only installed on apt based images, the others use pip.
 RUN set -eux; \
     cd /tmp; \
-    /opt/sumo-deps/install_dependencies.sh libunwind-dev ca-certificates lsb-release procps python3-venv unzip zstd; \
+    /opt/sumo-deps/install_dependencies.sh libunwind-dev ca-certificates lsb-release procps unzip zstd; \
     if command -v apt-get >/dev/null; then \
         DEBIAN_FRONTEND=noninteractive apt-get -y install $(cat /opt/sumo-deps/tools_req_deb.txt); \
         apt-get clean; \
