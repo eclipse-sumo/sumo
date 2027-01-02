@@ -49,8 +49,10 @@ set_property(TARGET netimport PROPERTY PROJECT_LABEL "z_netimport")
 target_link_libraries(netimport PUBLIC netbuild netimport_vissim foreign_eulerspiral utils_sysframe utils_common utils_geom
                       utils_options utils_xml utils_shapes utils_importio ${GDAL_LIBRARY})
 
-file(GLOB TYPEMAP_DATA "${CMAKE_CURRENT_SOURCE_DIR}/../../data/typemap/*.typ.xml")
+set(TYPEMAP_SCRIPT "${SUMO_TOOLS_DIR}/build_config/typemap.py")
+file(GLOB TYPEMAP_DATA "${CMAKE_CURRENT_SOURCE_DIR}/../../data/typemap/*Netconvert.typ.xml")
 add_custom_command(OUTPUT typemap.h
-                   COMMAND ${Python_EXECUTABLE} ${SUMO_TOOLS_DIR}/build_config/typemap.py ${CMAKE_CURRENT_BINARY_DIR}/..
-                   DEPENDS ${TYPEMAP_DATA}
+                   COMMAND ${Python_EXECUTABLE} "${TYPEMAP_SCRIPT}" "${CMAKE_CURRENT_BINARY_DIR}/.." netconvert
+                   DEPENDS "${TYPEMAP_SCRIPT}" ${TYPEMAP_DATA}
+                   VERBATIM
                    )
