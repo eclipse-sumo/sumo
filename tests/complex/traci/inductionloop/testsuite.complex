@@ -18,3 +18,6 @@ persons_internalDet
 
 # Use interpolated position across a mesoscopic segment boundary
 meso_interpolated_gap
+
+# Test current interval occupancy before the first detector reset
+firstIntervalOccupancy

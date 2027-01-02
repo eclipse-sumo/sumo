@@ -1,0 +1,4 @@
+<routes>
+    <vType id="car" length="5" maxSpeed="10" sigma="0" speedFactor="1"/>
+    <route id="route" edges="2fi"/>
+</routes>
