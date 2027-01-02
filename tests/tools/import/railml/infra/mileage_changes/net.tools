@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16T22:02:31.642522+00:00 by Eclipse SUMO netconvert v1_29_0+0569-a57198d35
+<!-- generated on 2026-12-17T13:57:12.034910+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="out.tmp.net.xml"/>
-        <edge-files value="out.mileage.edg.xml"/>
         <connection-files value="out.con.xml"/>
     </input>
 
@@ -102,10 +101,10 @@
         <lane id="track.900_0" index="0" allow="rail" speed="16.67" length="99.90" shape="1900.00,0.00 2000.00,0.00"/>
     </edge>
 
-    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-track.600_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60">
+    <junction id="begin" type="priority" x="1000.00" y="0.00" incLanes="-track.600_0" intLanes=":begin_0_0" shape="1000.00,1.60 1000.00,-1.60 1000.00,1.60 1000.00,-1.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="track.900_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60">
+    <junction id="end" type="priority" x="2000.00" y="0.00" incLanes="track.900_0" intLanes=":end_0_0" shape="2000.00,-1.60 2000.00,1.60 2000.00,-1.60 2000.00,1.60" fringe="outer">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
     <junction id="overlap" type="priority" x="1800.00" y="0.00" incLanes="-track.100_0 track.500_0" intLanes=":overlap_0_0 :overlap_1_0" shape="1800.00,1.60 1800.00,-1.60 1800.00,1.60">

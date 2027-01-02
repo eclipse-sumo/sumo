@@ -151,9 +151,11 @@
     </junction>
     <junction id="railBegin" type="priority" x="0.00" y="0.00" incLanes="-rail.220_0" intLanes=":railBegin_0_0" shape="0.00,1.60 0.00,-1.60 0.00,1.60 0.00,-1.60">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="railEnd" type="priority" x="300.00" y="0.00" incLanes="rail.220_0" intLanes=":railEnd_0_0" shape="300.00,-1.60 300.00,1.60 300.00,-1.60 300.00,1.60">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
 
     <connection from="-oblique_roadA" to="oblique_roadB" fromLane="0" toLane="0" via=":oblique_3_0" tl="oblique" linkIndex="1" dir="s" state="o"/>

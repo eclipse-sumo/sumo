@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-17T14:19:41.285108+00:00 by Eclipse SUMO netconvert 63bb4ad0e
+<!-- generated on 2026-12-22T10:32:07.596704+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <sumo-net-file value="out.tmp.net.xml"/>
+        <edge-files value="out.tunnel.edg.xml"/>
         <connection-files value="out.con.xml"/>
     </input>
 
@@ -37,21 +38,21 @@
 
 <net version="1.20" spreadType="center" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="-391390.73,-5817848.89" convBoundary="0.00,0.00,412.17,219.79" origBoundary="13.400000,52.499984,13.406000,52.502000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+    <location netOffset="-391390.73,-5817848.89" convBoundary="0.00,0.00,412.17,219.78" origBoundary="13.400000,52.499984,13.406000,52.502000" projParameter="+proj=utm +zone=33 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
 
     <edge id=":begin_0" function="internal">
-        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-0.00,6.36 -0.00,6.36"/>
+        <lane id=":begin_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="-0.00,6.35 -0.00,6.35"/>
     </edge>
     <edge id=":end_0" function="internal">
-        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="412.17,219.79 412.17,219.79"/>
+        <lane id=":end_0_0" index="0" allow="rail" speed="0.10" length="0.10" shape="412.17,219.78 412.17,219.78"/>
     </edge>
 
-    <edge id="-tr" from="end" to="begin" priority="-1" type="None" routingType="0" length="500.00" shape="412.17,219.79 203.63,1.85 0.00,6.36" bidi="tr" distance="-1500.00">
-        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="412.17,219.79 203.63,1.85 -0.00,6.36"/>
+    <edge id="-tr" from="end" to="begin" priority="-1" type="None" routingType="0" length="500.00" shape="412.17,219.78 203.63,1.84 0.00,6.35" bidi="tr" distance="-1500.00">
+        <lane id="-tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="412.17,219.78 203.63,1.84 -0.00,6.35"/>
         <param key="tunnel" value="tunnel"/>
     </edge>
-    <edge id="platform" from="platform.begin" to="platform.end" name="Platform &amp; 1" priority="-1" length="250.00" shape="101.77,2.27 204.39,0.00 309.22,109.55">
-        <lane id="platform_0" index="0" allow="pedestrian" speed="13.89" length="250.00" shape="101.77,2.27 204.39,0.00 309.22,109.55"/>
+    <edge id="platform" from="platform.begin" to="platform.end" name="Platform &amp; 1" priority="-1" length="250.00" shape="101.77,2.27 204.40,0.00 309.22,109.55">
+        <lane id="platform_0" index="0" allow="pedestrian" speed="13.89" length="250.00" shape="101.77,2.27 204.40,0.00 309.22,109.55"/>
         <param key="code" value="A&amp;B"/>
         <param key="description" value="Near &quot;exit&quot;"/>
         <param key="dir" value="up"/>
@@ -60,19 +61,21 @@
         <lane id="platformDown_0" index="0" allow="pedestrian" speed="13.89" length="100.00" shape="306.58,112.08 376.09,184.73"/>
         <param key="dir" value="down"/>
     </edge>
-    <edge id="platformNoLength" from="platformNoLength.begin" to="platformNoLength.end" priority="-1" shape="25.41,3.96 204.39,0.00 222.33,18.74">
-        <lane id="platformNoLength_0" index="0" allow="pedestrian" speed="13.89" length="204.97" shape="25.41,3.96 204.39,0.00 222.33,18.74"/>
+    <edge id="platformNoLength" from="platformNoLength.begin" to="platformNoLength.end" priority="-1" shape="25.41,3.96 204.40,0.00 222.33,18.74">
+        <lane id="platformNoLength_0" index="0" allow="pedestrian" speed="13.89" length="204.97" shape="25.41,3.96 204.40,0.00 222.33,18.74"/>
     </edge>
-    <edge id="tr" from="begin" to="end" priority="-1" type="None" routingType="4" length="500.00" shape="0.00,6.36 203.63,1.85 412.17,219.79" bidi="-tr" distance="1000.00">
-        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="-0.00,6.36 203.63,1.85 412.17,219.79"/>
+    <edge id="tr" from="begin" to="end" priority="-1" type="None" routingType="4" length="500.00" shape="0.00,6.35 203.63,1.84 412.17,219.78" bidi="-tr" distance="1000.00">
+        <lane id="tr_0" index="0" allow="rail" speed="13.89" length="500.00" shape="-0.00,6.35 203.63,1.84 412.17,219.78"/>
         <param key="tunnel" value="tunnel"/>
     </edge>
 
-    <junction id="begin" type="priority" x="0.00" y="6.36" incLanes="-tr_0" intLanes=":begin_0_0" shape="0.04,7.96 -0.04,4.76 0.04,7.96 -0.04,4.76">
+    <junction id="begin" type="priority" x="0.00" y="6.35" incLanes="-tr_0" intLanes=":begin_0_0" shape="0.04,7.95 -0.04,4.75 0.04,7.95 -0.04,4.75">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
-    <junction id="end" type="priority" x="412.17" y="219.79" incLanes="tr_0" intLanes=":end_0_0" shape="413.33,218.68 411.01,220.90 413.33,218.68 411.01,220.90">
+    <junction id="end" type="priority" x="412.17" y="219.78" incLanes="tr_0" intLanes=":end_0_0" shape="413.33,218.67 411.01,220.89 413.33,218.67 411.01,220.89">
         <request index="0" response="0" foes="0" cont="0"/>
+        <param key="buffer_stop" value="true"/>
     </junction>
     <junction id="platform.begin" type="dead_end" x="101.77" y="2.27" incLanes="" intLanes="" shape="101.81,3.87 101.73,0.67"/>
     <junction id="platform.end" type="dead_end" x="309.22" y="109.55" incLanes="platform_0" intLanes="" shape="310.38,108.44 308.06,110.66"/>

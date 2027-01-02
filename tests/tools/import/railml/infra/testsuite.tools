@@ -34,6 +34,9 @@ mileage_changes
 # tunnels and track equipment annotations
 equipment
 
+# open ends and buffer stops have distinct junction and marker semantics
+track_ends
+
 # tunnel attributes and edge associations across splits
 tunnels
 
