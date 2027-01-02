@@ -21,6 +21,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <bitset>
 #include <utils/common/StringUtils.h>
 #include <utils/options/OptionsCont.h>
@@ -46,7 +47,7 @@ double MSDevice_FCD::myMaxLeaderDistance;
 std::vector<std::string> MSDevice_FCD::myParamsToWrite;
 double MSDevice_FCD::myRadius;
 std::set<const MSEdge*> MSDevice_FCD::myEdgeFilter;
-std::vector<PositionVector> MSDevice_FCD::myShape4Filters;
+std::vector<MSDevice_FCD::ShapeFilter> MSDevice_FCD::myShape4Filters;
 bool MSDevice_FCD::myEdgeFilterInitialized(false);
 bool MSDevice_FCD::myShapeFilterInitialized(false);
 bool MSDevice_FCD::myShapeFilterDesired(false);
@@ -128,13 +129,19 @@ MSDevice_FCD::shapeFilter(const SUMOTrafficObject* veh) {
     if (!myShapeFilterInitialized) {
         buildShapeFilter();
     }
-    const MSVehicle* msVeh = dynamic_cast<const MSVehicle*>(veh);
-    for (auto shape : myShape4Filters) {
-        if (shape.around(veh->getPosition()) || ((msVeh != nullptr) && shape.around(msVeh->getBackPosition()))) {
-            return true;
-        }
+    if (myShape4Filters.empty()) {
+        return false;
     }
-    return false;
+    const auto insideAnyShape = [](const Position & pos) {
+        return std::any_of(myShape4Filters.begin(), myShape4Filters.end(), [&pos](const ShapeFilter & shape) {
+            return shape.bounds.around2D(pos) && shape.polygon.around(pos);
+        });
+    };
+    if (insideAnyShape(veh->getPosition())) {
+        return true;
+    }
+    const MSVehicle* msVeh = dynamic_cast<const MSVehicle*>(veh);
+    return msVeh != nullptr && insideAnyShape(msVeh->getBackPosition());
 }
 
 
@@ -148,8 +155,11 @@ MSDevice_FCD::buildShapeFilter(void) {
                 if (loadedShapes.getPolygons().get(attrName) == 0) {
                     WRITE_ERRORF(TL("Specified shape '%' for filtering fcd-output could not be found."), attrName);
                 } else {
-                    // store the PositionVector, not reference, as traci can manipulate / detete the polygons
-                    myShape4Filters.push_back(loadedShapes.getPolygons().get(attrName)->getShape());
+                    // Keep a copy because TraCI can change or delete the polygon.
+                    const PositionVector& polygon = loadedShapes.getPolygons().get(attrName)->getShape();
+                    Boundary bounds = polygon.getBoxBoundary();
+                    bounds.grow(POSITION_EPS);
+                    myShape4Filters.push_back({polygon, bounds});
                 }
             }
             myShapeFilterInitialized = true;
