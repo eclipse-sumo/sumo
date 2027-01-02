@@ -1,0 +1,8 @@
+Route offsets (0, 0, -1, 1, 0)
+Right change forbidden 196.0 2
+Both directions forbidden 0.0
+Arrival step 20.0
+Teleported False
+Nearest lane to the right (0, 0, -1, 1, 0)
+Nearest lane to the left (0, -1, 1, 0, 0)
+Equal-distance tie (0, -1, 2, 1, 0)
