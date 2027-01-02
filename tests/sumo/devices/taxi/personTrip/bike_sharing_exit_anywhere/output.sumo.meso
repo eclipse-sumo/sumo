@@ -32,7 +32,7 @@ Pedestrian Statistics (avg of 2 walks):
  TimeLoss: 1.87
 Ride Statistics (avg of 2 rides):
  WaitingTime: 101.50
- RouteLength: 1713.60
+ RouteLength: 900.00
  Duration: 163.00
  Bike: 2
 DijkstraRouter answered 4 queries and explored 992.00 edges on average.

@@ -49,7 +49,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
     <containerinfo id="container0" depart="0.00" type="DEFAULT_CONTAINERTYPE" duration="71.00" waitingTime="57.49" timeLoss="0.00" traveltime="13.51">
-        <transport waitingTime="57.49" vehicle="vehicle1" depart="57.49" arrival="71.00" arrivalPos="0.00" duration="13.51" routeLength="365.00" timeLoss="0.00"/>
+        <transport waitingTime="57.49" vehicle="vehicle1" depart="57.49" arrival="71.00" arrivalPos="0.00" duration="13.51" routeLength="190.08" timeLoss="0.00"/>
     </containerinfo>
     <tripinfo id="vehicle1" depart="0.00" departLane="1/4to1/3_0" departPos="0.00" departSpeed="13.90" departDelay="0.00" arrival="105.00" arrivalLane="1/4to1/3_0" arrivalPos="90.50" arrivalSpeed="13.90" duration="105.00" routeLength="473.08" waitingTime="0.00" waitingCount="0" stopTime="70.00" timeLoss="70.00" rerouteNo="0" devices="tripinfo_vehicle1 fcd_vehicle1 container_vehicle1" vType="DEFAULT_VEHTYPE" speedFactor="1.00" vaporized=""/>
 </tripinfos>
