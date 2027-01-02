@@ -28,6 +28,7 @@ The device activates the following features:
 - the vehicle will ignore red traffic lights.
 - once the vehicle is jammed (waitingTime > 1s) it will perform lane changing without regard to strategic considerations (it will use any lane that allows it to advance along the road).
 - if the vehicle is at an intersection but in the wrong turning lane, it will enter the intersection anyway (performing a silent teleport to the closest internal lane that allows it to continue its route).
+- if the vehicle has vClass="emergency", its blue light [signal](../TraCI/Vehicle_Signaling.md) will blink (see [Visualization](#visualization)).
 
 If the simulation is running with the sublane model (**--lateral-resolution** is set to a value > 0), other traffic participants are forced to form a virtual middle lane (rescue lane) to let the emergency vehicle pass.
 The following behaviors are activated for surrounding traffic ahead of the device-equipped vehicle:
@@ -81,7 +82,7 @@ The following [generic parameters](GenericParameters.md) can be used to configur
 The visualization of emergency vehicles is supported in
 [sumo-gui](../sumo-gui.md). When setting the vType-attribute `guiShape="emergency"`, a
 white vehicle with the international sign for first aid is drawn.
-Alternatively, a police car or a fire brigade will be drawn when setting the vType-attribute `guiShape="police"` or `guiShape="firebrigade"`, respectively. Furthermore, a blue flashing light will be visible on the vehicle when setting the vType-attribute `vClass="emergency"`.
+Alternatively, a police car or a fire brigade will be drawn when setting the vType-attribute `guiShape="police"` or `guiShape="firebrigade"`, respectively. Furthermore, a blue flashing light will be visible on a vehicle with `guiShape="emergency"` and `vClass="emergency"` if it carries a [blue light device](#blue_light_device).
 
 ![Ev.png](../images/Ev.png)
 

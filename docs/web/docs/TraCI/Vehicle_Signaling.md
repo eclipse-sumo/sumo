@@ -26,9 +26,12 @@ The blinker is activated in either of the following conditions
   - A desired lane change cannot be executed due to neighboring vehicles.
   - a vehicle is about to stop for parking
   - the vehicle is stopped on a lane that is not the rightmost usable lane (emergency blinkers on both sides are active)
-- **VEH_SIGNAL_EMERGENCY_BLUE**: when switched on, a blinking blue
-light is shown in the GUI for vehicles with vClass="emergency" and
-shapeClass="emergency"
+- **VEH_SIGNAL_EMERGENCY_BLUE**: when switched on, a blue light is shown
+in the GUI for vehicles with guiShape="emergency". For vehicles with
+vClass="emergency" which carry a
+[bluelight device](../Simulation/Emergency.md#blue_light_device), the signal is
+toggled in each simulation step that falls on a full second. For all other
+vehicles, a value set via TraCI is retained.
 
 # Defined Signals
 

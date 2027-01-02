@@ -4854,8 +4854,8 @@ MSVehicle::executeMove() {
             }
         }
         setBlinkerInformation(); // needs updated bestLanes
-        //change the blue light only for emergency vehicles SUMOVehicleClass
-        if (myType->getVehicleClass() == SVC_EMERGENCY) {
+        //change the blue light only for emergency vehicles SUMOVehicleClass with a bluelight device
+        if (myType->getVehicleClass() == SVC_EMERGENCY && myLaneChangeModel->hasBlueLight()) {
             setEmergencyBlueLight(MSNet::getInstance()->getCurrentTimeStep());
         }
         // must be done before angle computation
