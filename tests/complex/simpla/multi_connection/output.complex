@@ -1,0 +1,4 @@
+The two simulations keep separate platoons and size limits.
+Stopping simA leaves simB active.
+An explicitly selected connection can step after the active connection closes.
+A reused connection label starts without a manager.

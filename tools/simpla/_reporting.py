@@ -15,10 +15,14 @@
 # @date   2017-04-09
 
 from collections import deque
+from contextlib import contextmanager
+from contextvars import ContextVar
 import sys
 import traci
 
-VERBOSITY = 1
+DEFAULT_VERBOSITY = 1
+VERBOSITY = DEFAULT_VERBOSITY
+_session = ContextVar('simplaReportSession', default=(traci, None))
 WARNING_LOG = deque()
 REPORT_LOG = deque()
 
@@ -31,7 +35,7 @@ def initDefaults():
     # 2 - log (additional status messages for platoons)
     # 3 - extended log (more status information)
     # 4 - insane (all kind of single vehicle detailed state infos)
-    VERBOSITY = 1
+    VERBOSITY = DEFAULT_VERBOSITY
 
     # log storage
     MAX_LOG_SIZE = 1000
@@ -43,8 +47,22 @@ def initDefaults():
 initDefaults()
 
 
+@contextmanager
+def usingConnection(connection, verbosity=None):
+    token = _session.set((connection, verbosity))
+    try:
+        yield
+    finally:
+        _session.reset(token)
+
+
+def getVerbosity():
+    verbosity = _session.get()[1]
+    return VERBOSITY if verbosity is None else verbosity
+
+
 def simTime():
-    return traci.simulation.getTime()
+    return _session.get()[0].simulation.getTime()
 
 
 def array2String(a):

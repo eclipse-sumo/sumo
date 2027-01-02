@@ -19,12 +19,13 @@
 # TODO: For CATCHUP_FOLLOWER mode could also be set active if intra-platoon gap becomes too large
 
 from collections import defaultdict
+from itertools import count
+from types import SimpleNamespace
 import traci
 from traci.exceptions import TraCIException
 import traci.constants as tc
 
 import simpla._reporting as rp
-import simpla._config as cfg
 import simpla._pvehicle
 from simpla import SimplaException
 from simpla._platoonmode import PlatoonMode
@@ -40,43 +41,45 @@ class PlatoonManager(traci.StepListener):
     and adapts the vehicles in a platoon to change their controls accordingly.
     To use it, create a PlatoonManager and call its update() method in each
     simulation step.
-    Do not create more than one PlatoonManager, if you cannot guarantee that
-    the associated vehicle types are exclusive for each.
+    Each manager controls one simulation connection.
     '''
 
-    def __init__(self):
+    def __init__(self, connection, settings):
         ''' PlatoonManager()
 
         Creates and initializes the PlatoonManager
         '''
-        if rp.VERBOSITY >= 2:
+        if rp.getVerbosity() >= 2:
             report("Initializing simpla.PlatoonManager...", True)
+        self._connection = connection
+        self._session = SimpleNamespace(connection=connection, settings=settings, vTypeParameters=defaultdict(dict),
+                                        warnedDefault=set(), platoonIDs=count())
         # Load parameters from config
         # vehicle type filter
-        self._typeSubstrings = cfg.VEH_SELECTORS
-        if self._typeSubstrings == [""] and rp.VERBOSITY >= 1:
+        self._typeSubstrings = settings.VEH_SELECTORS
+        if self._typeSubstrings == [""] and rp.getVerbosity() >= 1:
             warn("No typeSubstring given. Managing all vehicles.", True)
-        elif rp.VERBOSITY >= 2:
+        elif rp.getVerbosity() >= 2:
             report("Managing all vTypes selected by %s" % str(self._typeSubstrings), True)
         # max intra platoon gap
-        self._maxPlatoonGap = cfg.MAX_PLATOON_GAP
+        self._maxPlatoonGap = settings.MAX_PLATOON_GAP
         # max intra platoon headway
-        self._maxPlatoonHeadway = cfg.MAX_PLATOON_HEADWAY
+        self._maxPlatoonHeadway = settings.MAX_PLATOON_HEADWAY
         # max distance for trying to catch up
-        self._catchupDist = cfg.CATCHUP_DIST
+        self._catchupDist = settings.CATCHUP_DIST
         # max headway for trying to catch up
-        self._catchupHeadway = cfg.CATCHUP_HEADWAY
+        self._catchupHeadway = settings.CATCHUP_HEADWAY
         # ego vehicle needs at least this number of future edges in common with leader
         # before agreeing to follow...
-        self._edgenumberLookahead = cfg.EDGE_LOOKAHEAD
+        self._edgenumberLookahead = settings.EDGE_LOOKAHEAD
         # Or the ego vehicle needs at least this distance of common route length with leader
         # before agreeing to follow.
-        self._distLookahead = cfg.DIST_LOOKAHEAD
+        self._distLookahead = settings.DIST_LOOKAHEAD
         # no lane change advice if vehicle has less than this distance
         # to the next  junction
-        self._lanechangeMinDist = cfg.LC_MINDIST
+        self._lanechangeMinDist = settings.LC_MINDIST
         # set the platooning join / split criterion: gap distance or headway
-        self._useHeadway = cfg.USE_HEADWAY
+        self._useHeadway = settings.USE_HEADWAY
 
         # platoons currently in the simulation
         # map: platoon ID -> platoon objects
@@ -85,86 +88,87 @@ class PlatoonManager(traci.StepListener):
         # IDs of all potential platoon members currently in the simulation
         # map: ID -> vehicle
         self._connectedVehicles = dict()
-        for vehID in traci.vehicle.getIDList():
-            if self._hasConnectedType(vehID):
-                self._addVehicle(vehID)
 
         # integration step-length
-        self._DeltaT = traci.simulation.getDeltaT()
+        self._DeltaT = self._connection.simulation.getDeltaT()
 
         # rate for executing the platoon logic
-        if (1. / cfg.CONTROL_RATE < self._DeltaT):
-            if rp.VERBOSITY >= 1:
+        if (1. / settings.CONTROL_RATE < self._DeltaT):
+            if rp.getVerbosity() >= 1:
                 warn(
                     "Restricting given control rate (= %d per sec.) to 1 per timestep (= %g per sec.)" %
-                    (cfg.CONTROL_RATE, 1. / self._DeltaT), True)
+                    (settings.CONTROL_RATE, 1. / self._DeltaT), True)
             self._controlInterval = self._DeltaT
         else:
-            self._controlInterval = 1. / cfg.CONTROL_RATE
+            self._controlInterval = 1. / settings.CONTROL_RATE
 
         self._timeSinceLastControl = 1000.
 
         # Check for undefined vtypes and fill with defaults
-        for origType, specialTypes in cfg.PLATOON_VTYPES.items():
+        for origType, specialTypes in settings.PLATOON_VTYPES.items():
             if specialTypes.get(PlatoonMode.FOLLOWER) is None:
-                if rp.VERBOSITY >= 2:
+                if rp.getVerbosity() >= 2:
                     report("Setting unspecified follower vtype for '%s' to '%s'" %
                            (origType, specialTypes[PlatoonMode.LEADER]), True)
                 specialTypes[PlatoonMode.FOLLOWER] = specialTypes[PlatoonMode.LEADER]
             if specialTypes.get(PlatoonMode.CATCHUP) is None:
-                if rp.VERBOSITY >= 2:
+                if rp.getVerbosity() >= 2:
                     report("Setting unspecified catchup vtype for '%s' to '%s'" % (origType, origType), True)
                 specialTypes[PlatoonMode.CATCHUP] = origType
             if specialTypes.get(PlatoonMode.CATCHUP_FOLLOWER) is None:
-                if rp.VERBOSITY >= 2:
+                if rp.getVerbosity() >= 2:
                     report("Setting unspecified catchup-follower vtype for '%s' to '%s'" %
                            (origType, specialTypes[PlatoonMode.FOLLOWER]), True)
                 specialTypes[PlatoonMode.CATCHUP_FOLLOWER] = specialTypes[PlatoonMode.FOLLOWER]
 # Commented snippet generated automatically a catchup follower type with a different color
 #                 catchupFollowerType = origType + "_catchupFollower"
 #                 specialTypes[PlatoonMode.CATCHUP]=catchupFollowerType
-#                 if rp.VERBOSITY >= 2:
+#                 if rp.getVerbosity() >= 2:
 #                     print("Catchup follower type '%s' for '%s' dynamically created as duplicate of '%s'" %
 #                       (catchupFollowerType, origType, specialTypes[PlatoonMode.CATCHUP_FOLLOWER]))
-#                 traci.vehicletype.copy(specialTypes[PlatoonMode.CATCHUP_FOLLOWER] , catchupFollowerType)
-#                 traci.vehicletype.setColor(catchupFollowerType, (0, 255, 200, 0))
+#                 self._connection.vehicletype.copy(specialTypes[PlatoonMode.CATCHUP_FOLLOWER] , catchupFollowerType)
+#                 self._connection.vehicletype.setColor(catchupFollowerType, (0, 255, 200, 0))
 
-        # fill global lookup table for vType parameters (used below in safetycheck)
-        knownVTypes = {typeID: traci.vehicletype.getVehicleClass(typeID) for typeID in traci.vehicletype.getIDList()}
+        # Cache vType parameters for this simulation's safety checks.
+        vehicleType = self._connection.vehicletype
+        knownVTypes = {typeID: vehicleType.getVehicleClass(typeID) for typeID in vehicleType.getIDList()}
         vTypesToCheck = set()
-        if cfg.VEH_SELECTORS[0] == '':
+        if settings.VEH_SELECTORS[0] == '':
             vTypesToCheck.update([typeID for typeID, vClass in knownVTypes.items()
                                   if vClass not in ('bicycle', 'pedestrian')])
 
-        for origType, mappings in cfg.PLATOON_VTYPES.items():
+        for origType, mappings in settings.PLATOON_VTYPES.items():
             if origType not in knownVTypes:
                 raise SimplaException(
                     "vType '%s' is unknown to sumo! Note: Platooning vTypes must be defined at startup." % origType)
-            origLength = traci.vehicletype.getLength(origType)
-            origEmergencyDecel = traci.vehicletype.getEmergencyDecel(origType)
+            origLength = self._connection.vehicletype.getLength(origType)
+            origEmergencyDecel = self._connection.vehicletype.getEmergencyDecel(origType)
             for typeID in list(mappings.values()) + [origType]:
                 if typeID not in knownVTypes:
                     raise SimplaException(
                         "vType '%s' is unknown to sumo! Note: Platooning vTypes must be defined at startup." % typeID)
-                mappedLength = traci.vehicletype.getLength(typeID)
-                mappedEmergencyDecel = traci.vehicletype.getEmergencyDecel(typeID)
+                mappedLength = self._connection.vehicletype.getLength(typeID)
+                mappedEmergencyDecel = self._connection.vehicletype.getEmergencyDecel(typeID)
                 if origLength != mappedLength:
-                    if rp.VERBOSITY >= 1:
+                    if rp.getVerbosity() >= 1:
                         warn(("length of mapped vType '%s' (%sm.) does not equal length of original vType " +
                               "'%s' (%sm.)\nThis will probably lead to collisions.") % (
                             typeID, mappedLength, origType, origLength), True)
                 if origEmergencyDecel != mappedEmergencyDecel:
-                    if rp.VERBOSITY >= 1:
+                    if rp.getVerbosity() >= 1:
                         warn(("emergencyDecel of mapped vType '%s' (%gm.) does not equal emergencyDecel of original " +
                               "vType '%s' (%gm.)") % (
                              typeID, mappedEmergencyDecel, origType, origEmergencyDecel), True)
                 vTypesToCheck.add(typeID)
         for typeID in vTypesToCheck:
-            simpla._pvehicle.vTypeParameters[typeID][tc.VAR_TAU] = traci.vehicletype.getTau(typeID)
-            simpla._pvehicle.vTypeParameters[typeID][tc.VAR_DECEL] = traci.vehicletype.getDecel(typeID)
-            simpla._pvehicle.vTypeParameters[typeID][tc.VAR_MINGAP] = traci.vehicletype.getMinGap(typeID)
-            simpla._pvehicle.vTypeParameters[typeID][tc.VAR_EMERGENCY_DECEL] = traci.vehicletype.getEmergencyDecel(
-                typeID)
+            self._session.vTypeParameters[typeID][tc.VAR_TAU] = self._connection.vehicletype.getTau(typeID)
+            self._session.vTypeParameters[typeID][tc.VAR_DECEL] = self._connection.vehicletype.getDecel(typeID)
+            self._session.vTypeParameters[typeID][tc.VAR_MINGAP] = self._connection.vehicletype.getMinGap(typeID)
+            self._session.vTypeParameters[typeID][tc.VAR_EMERGENCY_DECEL] = vehicleType.getEmergencyDecel(typeID)
+
+        for vehID in self._connection.vehicle.getIDList():
+            if self._hasConnectedType(vehID):
+                self._addVehicle(vehID)
 
     def step(self, t=0):
         '''step(int)
@@ -172,7 +176,7 @@ class PlatoonManager(traci.StepListener):
         Manages platoons at each time step.
         NOTE: argument t is unused, larger step sizes than DeltaT are not supported.
         '''
-        if not t == 0 and rp.VERBOSITY >= 1:
+        if not t == 0 and rp.getVerbosity() >= 1:
             warn("Step lengths that differ from SUMO's simulation step length are not supported and probably lead " +
                  "to undesired behavior.\nConsider decreasing simpla's control rate instead.")
         # Handle vehicles entering and leaving the simulation
@@ -196,9 +200,8 @@ class PlatoonManager(traci.StepListener):
         '''
         for veh in self._connectedVehicles.values():
             veh.setPlatoonMode(PlatoonMode.NONE)
-            traci.vehicle.unsubscribe(veh.getID())
+            self._connection.vehicle.unsubscribe(veh.getID())
         self._connectedVehicles = dict()
-        simpla._platoon.Platoon._nextID = 0
 
     def getAveragePlatoonLength(self):
         '''getAveragePlatoonLength() -> float
@@ -277,7 +280,7 @@ class PlatoonManager(traci.StepListener):
 
         This updates the vehicles' states with information from the simulation
         '''
-        self._subscriptionResults = traci.vehicle.getAllSubscriptionResults()
+        self._subscriptionResults = self._connection.vehicle.getAllSubscriptionResults()
         for veh in self._connectedVehicles.values():
             if (veh.getID() not in self._subscriptionResults):
                 # FIXME: For some reason, this is in rare occasions called with vehicles,
@@ -287,7 +290,7 @@ class PlatoonManager(traci.StepListener):
             veh.state.edgeID = self._subscriptionResults[veh.getID()][tc.VAR_ROAD_ID]
             veh.state.laneID = self._subscriptionResults[veh.getID()][tc.VAR_LANE_ID]
             veh.state.laneIX = self._subscriptionResults[veh.getID()][tc.VAR_LANE_INDEX]
-            veh.state.leaderInfo = traci.vehicle.getLeader(
+            veh.state.leaderInfo = self._connection.vehicle.getLeader(
                 veh.getID(), self._catchupHeadway*veh.state.speed if self._useHeadway else self._catchupDist)
 
             # check if there is a new, connected leader and if so, verify if this leader
@@ -304,9 +307,9 @@ class PlatoonManager(traci.StepListener):
                 if self._isConnected(leaderID) & noLeader:
                     # new potential, connected  leader
                     # check if this leader has enough route in common with ego
-                    egoRoute = traci.vehicle.getRoute(veh.getID())
-                    leaderRoute = traci.vehicle.getRoute(leaderID)
-                    idxLeader = traci.vehicle.getRouteIndex(leaderID)
+                    egoRoute = self._connection.vehicle.getRoute(veh.getID())
+                    leaderRoute = self._connection.vehicle.getRoute(leaderID)
+                    idxLeader = self._connection.vehicle.getRouteIndex(leaderID)
                     leaderEdgeID = leaderRoute[idxLeader]
                     if leaderEdgeID in egoRoute:
                         idxEgo = egoRoute.index(leaderEdgeID)
@@ -319,7 +322,7 @@ class PlatoonManager(traci.StepListener):
                             for edgeIDEgo, edgeIDLeader in zip(egoRoute[idxEgo:idxEgo+idxDelta],
                                                                leaderRoute[idxLeader:idxLeader+idxDelta]):
                                 if edgeIDEgo == edgeIDLeader:
-                                    d += traci.lane.getLength(edgeIDEgo+'_0')
+                                    d += self._connection.lane.getLength(edgeIDEgo+'_0')
                                     # check if lookahead distance is satisfied
                                     if d > self._distLookahead:
                                         # print '  >>>',veh.getID(),'enough dist in common with leader',leaderID
@@ -351,19 +354,19 @@ class PlatoonManager(traci.StepListener):
                     veh.state.leader = None
                     veh.state.connectedVehicleAhead = False
                     vehAheadID = veh.state.leaderInfo[0]
-                    dist = veh.state.leaderInfo[1] + traci.vehicle.getLength(vehAheadID)
+                    dist = veh.state.leaderInfo[1] + self._connection.vehicle.getLength(vehAheadID)
                     while dist < self._catchupDist:
-                        nextLeaderInfo = traci.vehicle.getLeader(vehAheadID, self._catchupDist - dist)
+                        nextLeaderInfo = self._connection.vehicle.getLeader(vehAheadID, self._catchupDist - dist)
                         if nextLeaderInfo is None:
                             break
                         vehAheadID = nextLeaderInfo[0]
                         if self._isConnected(vehAheadID):
                             veh.state.connectedVehicleAhead = True
-                            if rp.VERBOSITY >= 4:
+                            if rp.getVerbosity() >= 4:
                                 report("Found connected vehicle '%s' downstream of vehicle '%s' (at distance %s)" %
                                        (vehAheadID, veh.getID(), dist + nextLeaderInfo[1]))
                             break
-                        dist += nextLeaderInfo[1] + traci.vehicle.getLength(vehAheadID)
+                        dist += nextLeaderInfo[1] + self._connection.vehicle.getLength(vehAheadID)
 
     def _removeArrived(self):
         ''' _removeArrived()
@@ -373,11 +376,11 @@ class PlatoonManager(traci.StepListener):
         '''
         count = 0
         toRemove = defaultdict(list)
-        for ID in traci.simulation.getArrivedIDList():
+        for ID in self._connection.simulation.getArrivedIDList():
             # first store arrived vehicles platoonwise
             if not self._isConnected(ID):
                 continue
-            if rp.VERBOSITY >= 2:
+            if rp.getVerbosity() >= 2:
                 report("Removing arrived vehicle '%s'" % ID)
             veh = self._connectedVehicles.pop(ID)
             toRemove[veh.getPlatoon().getID()].append(veh)
@@ -400,7 +403,7 @@ class PlatoonManager(traci.StepListener):
         Returns the number of new vehicles found
         '''
         count = 0
-        for newID in traci.simulation.getDepartedIDList():
+        for newID in self._connection.simulation.getDepartedIDList():
             # create a new PVehicle object if new vehicle is connected
             if self._hasConnectedType(newID):
                 self._addVehicle(newID)
@@ -413,16 +416,16 @@ class PlatoonManager(traci.StepListener):
         Creates a new PVehicle object and registers is soliton platoon
         '''
         try:
-            traci.vehicle.subscribe(vehID, (tc.VAR_ROAD_ID, tc.VAR_LANE_INDEX, tc.VAR_LANE_ID, tc.VAR_SPEED))
-            veh = simpla._pvehicle.PVehicle(vehID, self._controlInterval)
+            self._connection.vehicle.subscribe(vehID, (tc.VAR_ROAD_ID, tc.VAR_LANE_INDEX, tc.VAR_LANE_ID, tc.VAR_SPEED))
+            veh = simpla._pvehicle.PVehicle(vehID, self._controlInterval, self._session)
         except TraCIException:
-            if rp.VERBOSITY >= 1:
+            if rp.getVerbosity() >= 1:
                 warn("Tried to create non-existing vehicle '%s'" % vehID)
             return
         except KeyError as e:
             raise e
 
-        if rp.VERBOSITY >= 2:
+        if rp.getVerbosity() >= 2:
             report("Adding vehicle '%s'" % vehID)
         self._connectedVehicles[vehID] = veh
         self._platoons[veh.getPlatoon().getID()] = veh.getPlatoon()
@@ -458,7 +461,7 @@ class PlatoonManager(traci.StepListener):
                         veh.resetSplitCountDown()
                     elif leader.getPlatoon() == veh.getPlatoon():
                         # the platoon order is violated.
-                        if rp.VERBOSITY >= 2:
+                        if rp.getVerbosity() >= 2:
                             report(("Platoon order for platoon '%s' is violated: real leader '%s' is not registered " +
                                     "as leader of '%s'") % (
                                 pltnID, leaderID, veh.getID()), 1)
@@ -477,7 +480,7 @@ class PlatoonManager(traci.StepListener):
                 if newPlatoon is not None:
                     # if the platoon was split, register the splitted platoons
                     newPlatoons.append(newPlatoon)
-                    if rp.VERBOSITY >= 2:
+                    if rp.getVerbosity() >= 2:
                         report("Platoon '%s' splits (ID of new platoon: '%s'):\n" % (pltn.getID(), newPlatoon.getID()) +
                                "    Platoon '%s': %s\n    Platoon '%s': %s" % (
                             pltn.getID(), str([veh.getID() for veh in pltn.getVehicles()]),
@@ -534,7 +537,7 @@ class PlatoonManager(traci.StepListener):
             leader = self._connectedVehicles[leaderID]
 
             if (pltnLeader.getCurrentPlatoonMode() == PlatoonMode.CATCHUP and
-                    leader.getPlatoon().size() + pltn.size() > cfg.MAX_VEHICLES):
+                    leader.getPlatoon().size() + pltn.size() > self._session.settings.MAX_VEHICLES):
                 if pltn.size() == 1:
                     pltn.setModeWithImpatience(PlatoonMode.NONE, self._controlInterval)
                 else:
@@ -549,8 +552,8 @@ class PlatoonManager(traci.StepListener):
             # Check if leader is on pltnLeader's route
             # (sometimes a 'linkLeader' on junction is returned by traci.getLeader())
             # XXX: This prevents joining attempts on internal lanes (probably doesn't hurt so much)
-            pltnLeaderRoute = traci.vehicle.getRoute(pltnLeader.getID())
-            pltnLeaderRouteIx = traci.vehicle.getRouteIndex(pltnLeader.getID())
+            pltnLeaderRoute = self._connection.vehicle.getRoute(pltnLeader.getID())
+            pltnLeaderRouteIx = self._connection.vehicle.getRouteIndex(pltnLeader.getID())
             leaderEdge = leader.state.edgeID
             if leaderEdge not in pltnLeaderRoute[pltnLeaderRouteIx:]:
                 continue
@@ -567,22 +570,22 @@ class PlatoonManager(traci.StepListener):
                 if leader.getPlatoon().join(pltn):
                     toRemove.append(pltnID)
                     # Debug
-                    if rp.VERBOSITY >= 2:
+                    if rp.getVerbosity() >= 2:
                         report("Platoon '%s' joined Platoon '%s', which now contains " % (pltn.getID(),
                                                                                           leader.getPlatoon().getID()) +
                                "vehicles:\n%s" % str([veh.getID() for veh in leader.getPlatoon().getVehicles()]))
                     continue
                 else:
-                    if rp.VERBOSITY >= 3:
+                    if rp.getVerbosity() >= 3:
                         report("Merging of platoons '%s' (%s) and '%s' (%s) would not be safe." %
                                (pltn.getID(), str([veh.getID() for veh in pltn.getVehicles()]),
                                 leader.getPlatoon().getID(),
                                 str([veh.getID() for veh in leader.getPlatoon().getVehicles()])))
             else:
                 # Join failed due to too large distance. Try to get closer (change to CATCHUP mode).
-                if (leader.getPlatoon().size() + pltn.size() <= cfg.MAX_VEHICLES and
+                if (leader.getPlatoon().size() + pltn.size() <= self._session.settings.MAX_VEHICLES and
                         not pltn.setMode(PlatoonMode.CATCHUP)):
-                    if rp.VERBOSITY >= 3:
+                    if rp.getVerbosity() >= 3:
                         report(("Switch to catchup mode would not be safe for platoon '%s' (%s) chasing " +
                                 "platoon '%s' (%s).") %
                                (pltn.getID(), str([veh.getID() for veh in pltn.getVehicles()]),
@@ -598,7 +601,7 @@ class PlatoonManager(traci.StepListener):
 
         Iterates through platoons and checks whether they are in an appropriate order.
         '''
-        if rp.VERBOSITY >= 4:
+        if rp.getVerbosity() >= 4:
             report("Checking platoon ordering")
 
         for pltnID, pltn in self._platoons.items():
@@ -623,7 +626,7 @@ class PlatoonManager(traci.StepListener):
                 if not leaderFromeSamePlatoon:
                     intraPlatoonLeaders.append(None)
 
-                if rp.VERBOSITY >= 4:
+                if rp.getVerbosity() >= 4:
                     report("Platoon %s: Leader for veh '%s' is '%s' (%s)"
                            % (pltn.getID(), veh.getID(), str(leaderID),
                               ("same platoon" if (intraPlatoonLeaders[-1] is not None) else "not from same platoon")),
@@ -641,7 +644,7 @@ class PlatoonManager(traci.StepListener):
         For those it is only guaranteed that one will be associated correctly, not specifying which one)
         '''
 
-#         if rp.VERBOSITY >= 4:
+#         if rp.getVerbosity() >= 4:
 #             report("reorderVehicles(vehicles, actualLeaders)\nvehicles = %s\nactualLeaders=%s" %
 #                    (rp.array2String(vehicles), rp.array2String(actualLeaders)), 3)
 
@@ -654,14 +657,14 @@ class PlatoonManager(traci.StepListener):
         while (not done and iter_count < nVeh):
             newVehOrder = None
             registeredLeaders = [None] + vehicles[:-1]
-            if rp.VERBOSITY >= 4:
+            if rp.getVerbosity() >= 4:
                 report("vehicles: %s" % rp.array2String(vehicles), 3)
                 report("Actual leaders: %s" % rp.array2String(actualLeaders), 3)
                 report("registered leaders: %s" % rp.array2String(registeredLeaders), 3)
             for (ego, registeredLeader, actualLeader) in reversed(
                     list(zip(vehicles, registeredLeaders, actualLeaders))):
                 if (ego == actualLeader):
-                    if rp.VERBOSITY >= 1:
+                    if rp.getVerbosity() >= 1:
                         warn(("Platoon %s:\nVehicle '%s' was found as its own leader. " +
                               "Platoon order might be corrupted.") % (
                              rp.array2String(vehicles), str(ego)))
@@ -682,7 +685,7 @@ class PlatoonManager(traci.StepListener):
 
                 # relocate ego
 
-                if rp.VERBOSITY >= 4:
+                if rp.getVerbosity() >= 4:
                     report("relocating: %s to follow %s" % (str(ego), str(actualLeader)), 3)
                     report("prior newVehOrder: %s" % rp.array2String(newVehOrder), 3)
                     report("prior actualLeaders: %s" % rp.array2String(actualLeaders), 3)
@@ -690,13 +693,13 @@ class PlatoonManager(traci.StepListener):
                 del newVehOrder[oldEgoIndex]
                 del actualLeaders[oldEgoIndex]
 
-                if rp.VERBOSITY >= 4:
+                if rp.getVerbosity() >= 4:
                     report("immed newVehOrder: %s" % rp.array2String(newVehOrder), 3)
                     report("immed actualLeaders: %s" % rp.array2String(actualLeaders), 3)
                 actualLeaderIndex = newVehOrder.index(actualLeader)
                 newVehOrder.insert(actualLeaderIndex + 1, ego)
                 actualLeaders.insert(actualLeaderIndex + 1, actualLeader)
-                if rp.VERBOSITY >= 4:
+                if rp.getVerbosity() >= 4:
                     report("current newVehOrder: %s" % rp.array2String(newVehOrder), 3)
                     report("current actualLeaders: %s" % rp.array2String(actualLeaders), 3)
 
@@ -706,7 +709,7 @@ class PlatoonManager(traci.StepListener):
                 iter_count += 1
 
         if iter_count != 0:
-            if rp.VERBOSITY >= 3:
+            if rp.getVerbosity() >= 3:
                 report("Ordering within Platoon %s was corrupted.\nNew Order: %s\nLeaders: %s" %
                        (vehicles[0].getPlatoon().getID(), rp.array2String(vehicles), rp.array2String(actualLeaders)), 3)
 
@@ -729,29 +732,30 @@ class PlatoonManager(traci.StepListener):
                 leader = pltn.getVehicles()[ix]
                 if leader.state.edgeID == veh.state.edgeID:
                     # distance between vehicle and end of edge
-                    d = traci.lane.getLength(laneID)-traci.vehicle.getLanePosition(veh.getID())
+                    d = self._connection.lane.getLength(laneID)-self._connection.vehicle.getLanePosition(veh.getID())
                     # change lanes  only if greater than minimum distance from end of edge
-                    # veh.state.edgeID not in rounaboutEdges:#traci.lane.getLength(laneID)>50.0:
+                    # veh.state.edgeID not in rounaboutEdges:#self._connection.lane.getLength(laneID)>50.0:
                     if d > self._lanechangeMinDist:
                         # leader is on the same edge, advise follower to use the same lane
                         try:
                             ix = leader.state.laneIX
                             if ix >= 0:
-                                traci.vehicle.changeLane(veh.getID(), ix, self._controlInterval)
+                                self._connection.vehicle.changeLane(veh.getID(), ix, self._controlInterval)
                         except traci.exceptions.TraCIException as e:
-                            if rp.VERBOSITY >= 1:
+                            if rp.getVerbosity() >= 1:
                                 warn("Lanechange advice for vehicle'%s' failed. Message:\n%s" % (veh.getID(), str(e)))
                 else:
                     # leader is on another edge, just stay on the current and hope it is the right one
                     try:
                         # distance between vehicle and end of edge
-                        d = traci.lane.getLength(laneID)-traci.vehicle.getLanePosition(veh.getID())
+                        d = (self._connection.lane.getLength(laneID)
+                             - self._connection.vehicle.getLanePosition(veh.getID()))
                         # change lanes  only if greater than minimum distance from end of edge
                         if d > self._lanechangeMinDist:
-                            traci.vehicle.changeLane(veh.getID(), veh.state.laneIX, self._controlInterval)
+                            self._connection.vehicle.changeLane(veh.getID(), veh.state.laneIX, self._controlInterval)
 
                     except traci.exceptions.TraCIException as e:
-                        if rp.VERBOSITY >= 1:
+                        if rp.getVerbosity() >= 1:
                             warn("Lanechange advice for vehicle'%s' failed. Message:\n%s" % (veh.getID(), str(e)))
 
     def _isConnected(self, vehID):
@@ -770,7 +774,7 @@ class PlatoonManager(traci.StepListener):
         Determines whether the given vehicle should be connected to the platoon manager
         by comparing its vType with the type selector substrings specified in vehicleSelectors.
         '''
-        vtype = traci.vehicle.getTypeID(vehID)
+        vtype = self._connection.vehicle.getTypeID(vehID)
         for selector_str in self._typeSubstrings:
             if selector_str in vtype:
                 return True

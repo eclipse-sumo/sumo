@@ -18,6 +18,8 @@
 
 from collections import defaultdict
 import os
+from threading import Lock
+from types import SimpleNamespace
 import xml.etree.ElementTree as ET
 
 from ._platoonmode import PlatoonMode
@@ -377,6 +379,30 @@ def load(filename):
     if SPEEDFACTOR[PlatoonMode.CATCHUP_FOLLOWER] is None:
         # if unset, set speedfactor for catchupfollower mode to the same as in catchup mode
         SPEEDFACTOR[PlatoonMode.CATCHUP_FOLLOWER] = SPEEDFACTOR[PlatoonMode.CATCHUP]
+
+
+_readLock = Lock()
+_SETTINGS = (
+    "CONTROL_RATE", "VEH_SELECTORS", "MAX_VEHICLES", "MAX_PLATOON_GAP", "MAX_PLATOON_HEADWAY",
+    "CATCHUP_DIST", "CATCHUP_HEADWAY", "USE_HEADWAY", "PLATOON_SPLIT_TIME", "SWITCH_IMPATIENCE_FACTOR",
+    "EDGE_LOOKAHEAD", "DIST_LOOKAHEAD", "LC_MINDIST", "LC_MODE", "SPEEDFACTOR", "VTYPE_FILE", "PLATOON_VTYPES",
+)
+
+
+def read(filename):
+    """Read settings from defaults and retain the objects for this simulation."""
+    with _readLock:
+        previous = {name: globals()[name] for name in _SETTINGS}
+        previousVerbosity = rp.VERBOSITY
+        initDefaults()
+        rp.VERBOSITY = rp.DEFAULT_VERBOSITY
+        try:
+            load(filename)
+        except Exception:
+            globals().update(previous)
+            rp.VERBOSITY = previousVerbosity
+            raise
+        return SimpleNamespace(**{name: globals()[name] for name in _SETTINGS}), rp.VERBOSITY
 
 
 def hasAttributes(element):
