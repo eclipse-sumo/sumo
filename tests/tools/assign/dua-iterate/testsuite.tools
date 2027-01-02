@@ -77,6 +77,12 @@ apparg_negative
 # pass negative sumo--argument via config
 apparg_negative_config
 
+# pass a negative sumo argument in the new style (--sumo-option)
+apparg_prefixed
+
+# mix the legacy (sumo--option) and the new style (--duarouter-option)
+apparg_mixed
+
 # save statistic output for each iteration
 custom_output
 
