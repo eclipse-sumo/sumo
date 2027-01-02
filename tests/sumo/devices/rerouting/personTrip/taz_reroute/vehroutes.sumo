@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-24T21:20:29.487535+00:00 by Eclipse SUMO sumo v1_29_0+0853-8cea183e440
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <vehroute-output value="vehroutes.xml"/>
+        <vehroute-output.exit-times value="true"/>
+        <vehroute-output.write-unfinished value="true"/>
+        <vehroute-output.skip-ptlines value="true"/>
+    </output>
+
+    <time>
+        <end value="340"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <routing>
+        <person-device.rerouting.period value="60"/>
+    </routing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="toTaxi_0" depart="triggered" arrivalPos="0.00" arrivalSpeed="0.00" arrival="27.00">
+        <routeDistribution>
+            <route replacedOnEdge="" reason="person:toTaxi" replacedAtTime="0.00" probability="0" edges="beg"/>
+            <route edges="beg middle" exitTimes="27.00 27.00"/>
+        </routeDistribution>
+    </vehicle>
+
+    <person id="toTaxi" depart="0.00" arrival="295.00">
+        <ride from="beg" to="middle" arrivalPos="10.00" lines="toTaxi_0" vehicle="toTaxi_0" started="0.00" ended="27.00"/>
+        <ride from="middle" to="end" arrivalPos="250.00" lines="taxi" vehicle="taxi0" started="149.00" ended="295.00"/>
+    </person>
+
+    <person id="toBus" depart="0.00" arrival="324.00">
+        <walk edges="beg" busStop="stopBeg" exitTimes="40.00" started="0.00" ended="40.00"/>
+        <ride from="beg" to="left" busStop="stopLeft" intended="bus0" depart="280.00" vehicle="bus0" started="280.00" ended="324.00"/>
+    </person>
+
+    <vehicle id="taxi0" type="taxi" depart="100.00">
+        <routeDistribution>
+            <route replacedOnEdge="beg" reason="taxi:prepare_dispatch" replacedAtTime="120.00" probability="0" edges="beg"/>
+            <route edges="beg middle end" exitTimes="146.00 222.00 -1"/>
+        </routeDistribution>
+        <stop lane="beg_0" endPos="5.10" triggered="person" parking="1" actType="idling" started="101.00" ended="122.00"/>
+        <stop lane="middle_0" startPos="0.00" endPos="5.00" duration="0.00" triggered="person" parking="1" permitted="toTaxi" actType="pickup toTaxi (0)" started="148.00" ended="149.00"/>
+        <stop lane="end_0" startPos="250.00" endPos="250.00" duration="60.00" triggered="person" parking="1" actType="dropOff toTaxi (0)" started="236.00" ended="-1"/>
+    </vehicle>
+
+</routes>

@@ -1,0 +1,21 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="taxi" vClass="taxi" sigma="0">
+        <param key="has.taxi.device" value="true"/>
+    </vType>
+    <vehicle id="taxi0" type="taxi" depart="100">
+        <route edges="beg"/>
+    </vehicle>
+    <trip id="bus0" from="beg" to="left" line="bus" depart="240">
+        <stop busStop="stopBeg" until="280"/>
+        <stop busStop="stopLeft" until="320"/>
+    </trip>
+
+    <person id="toBus" depart="0">
+        <personTrip fromTaz="ta" busStop="stopLeft" modes="public"/>
+    </person>
+    <person id="toTaxi" depart="0">
+        <personTrip from="beg" toTaz="tb" modes="car"/>
+        <personTrip to="end" modes="taxi"/>
+    </person>
+</routes>

@@ -1,0 +1,8 @@
+<additional>
+    <taz id="tb">
+        <tazSink id="middle" weight="1"/>
+    </taz>
+    <taz id="ta">
+        <tazSink id="end" weight="1"/>
+    </taz>
+</additional>
