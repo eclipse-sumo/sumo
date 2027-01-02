@@ -298,6 +298,21 @@ MSLane::MSLane(const std::string& id, double maxSpeed, double friction, double l
     if (outlineShape.size() > 0) {
         myOutlineShape = new PositionVector(outlineShape);
     }
+    if (myShape.size() > 4 * SHAPE_CHECKPOINT_STRIDE) {
+        const std::size_t count = (myShape.size() - 1) / SHAPE_CHECKPOINT_STRIDE;
+        auto checkpoints = std::make_unique<double[]>(count);
+        double lengthSeen = 0;
+        auto point = myShape.begin();
+        for (std::size_t i = 1; i < myShape.size(); ++i, ++point) {
+            lengthSeen += point->distanceTo(*(point + 1));
+            if (i % SHAPE_CHECKPOINT_STRIDE == 0) {
+                checkpoints[i / SHAPE_CHECKPOINT_STRIDE - 1] = lengthSeen;
+            }
+        }
+        if (std::isfinite(lengthSeen)) {
+            myShapeCheckpoints = std::move(checkpoints);
+        }
+    }
 }
 #ifdef _MSC_VER
 #pragma warning(pop)
@@ -309,6 +324,31 @@ MSLane::~MSLane() {
         delete l;
     }
     delete myOutlineShape;
+}
+
+
+Position
+MSLane::geometryPositionAtOffsetIndexed(double offset, double lateralOffset) const {
+    if (myShapeCheckpoints == nullptr) {
+        return myShape.positionAtOffset(offset, lateralOffset);
+    }
+    const std::size_t count = (myShape.size() - 1) / SHAPE_CHECKPOINT_STRIDE;
+    const double* const first = myShapeCheckpoints.get();
+    const double* const next = std::upper_bound(first, first + count, offset);
+    // PositionVector selects the following segment at an exact vertex.
+    double lengthSeen = next == first ? 0 : *(next - 1);
+    const auto start = myShape.begin() + (next - first) * static_cast<std::ptrdiff_t>(SHAPE_CHECKPOINT_STRIDE);
+    const auto last = myShape.end() - 1;
+    for (auto point = start; point != last; ++point) {
+        const Position& from = *point;
+        const Position& to = *(point + 1);
+        const double segmentLength = from.distanceTo(to);
+        if (lengthSeen + segmentLength > offset) {
+            return PositionVector::positionAtOffset(from, to, offset - lengthSeen, lateralOffset);
+        }
+        lengthSeen += segmentLength;
+    }
+    return myShape.positionAtOffset(offset, lateralOffset);
 }
 
 
