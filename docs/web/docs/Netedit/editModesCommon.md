@@ -41,6 +41,7 @@ When inspecting an element that is [selected](#select) along with multiple eleme
 - Only non-unique attributes are listed (i.e. lane-width but not lane-ID)
 - If the elements differ in their attributes, the whole range of occurring values is shown
 - All selected elements of the same type are modified at the same time when setting a new value
+- Flow attributes like *number* or *vehsPerHour* that only some of the selected flows define are grayed out. To edit such an attribute, first set *terminate* and then *spacing* to the value that all flows should use
 
 ## Generic Parameters
 Most simulation objects support [Generic Parameters](../Simulation/GenericParameters.md) to express custom user data and supplemental configurations. They can be edited with the 'Edit parameters' dialog which is accessible with the 'Edit parameters' button.
