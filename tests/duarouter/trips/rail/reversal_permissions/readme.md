@@ -1,0 +1,1 @@
+This network uses the reversal_detour fixture. All rail lanes allow electric trains. Lane -e_0 allows electric trains only. A diesel train can use the loop through E0, E1, E2, and E3 instead. The shorter diesel train can fit in an earlier reversal without using -e.

@@ -1,0 +1,8 @@
+<routes>
+    <vType id="diesel" length="120" vClass="rail"/>
+    <vType id="electric" length="120" vClass="rail_electric"/>
+    <vType id="shortTrain" length="25" vClass="rail"/>
+    <trip id="diesel" type="diesel" from="a" to="-a2" depart="0"/>
+    <trip id="electric" type="electric" from="a" to="-a2" depart="1"/>
+    <trip id="shortTrain" type="shortTrain" from="a" to="-a2" depart="2"/>
+</routes>
