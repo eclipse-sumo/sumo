@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T14:55:15.562779+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <load-state value="state.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd2.xml"/>
+    </output>
+
+    <time>
+        <end value="1.75"/>
+        <step-length value="0.25"/>
+    </time>
+
+    <processing>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+    </processing>
+
+    <persons>
+        <pedestrian.model value="nonInteracting"/>
+    </persons>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.50">
+        <person id="walker" x="785.00" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.00" pos="10.50" edge="2/1to1/1" slope="0.00"/>
+    </timestep>
+    <timestep time="0.75">
+        <person id="walker" x="784.76" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.00" pos="10.75" edge="2/1to1/1" slope="0.00"/>
+    </timestep>
+    <timestep time="1.00">
+        <person id="walker" x="784.51" y="401.65" angle="270.00" type="DEFAULT_PEDTYPE" speed="1.00" pos="11.00" edge="2/1to1/1" slope="0.00"/>
+    </timestep>
+    <timestep time="1.25"/>
+    <timestep time="1.50"/>
+</fcd-export>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-21T21:27:56.845041+01:00 by Eclipse SUMO sumo v1_28_0+0168-6edec047c3b
+<!-- generated on 2026-11-30T14:56:34.851315+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -47,7 +47,7 @@
         <walk depart="0.00" departPos="0.00" arrival="962.00" arrivalPos="250.00" duration="962.00" routeLength="1250.00" timeLoss="2.82" maxSpeed="1.30" waitingTime="0.00"/>
     </personinfo>
     <tripinfo id="bus.3" depart="900.00" departLane="beg_0" departPos="0.00" departSpeed="27.80" departDelay="0.00" arrival="1114.00" arrivalLane="end_0" arrivalPos="500.00" arrivalSpeed="1.48" duration="214.00" routeLength="3012.32" waitingTime="0.00" waitingCount="0" stopTime="105.25" timeLoss="105.25" rerouteNo="1" devices="vehroute_bus.3 tripinfo_bus.3 routing_bus.3" vType="busType" speedFactor="1.00" vaporized=""/>
-    <personinfo id="walker" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="1249.00" waitingTime="0.00" timeLoss="1.97" traveltime="1249.00">
-        <walk depart="0.00" departPos="0.00" arrival="1249.00" arrivalPos="250.00" duration="1249.00" routeLength="1750.00" timeLoss="1.97" maxSpeed="1.40" waitingTime="0.00"/>
+    <personinfo id="walker" depart="0.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="1250.00" waitingTime="0.00" timeLoss="2.97" traveltime="1250.00">
+        <walk depart="0.00" departPos="0.00" arrival="1250.00" arrivalPos="250.00" duration="1250.00" routeLength="1750.00" timeLoss="2.97" maxSpeed="1.40" waitingTime="0.00"/>
     </personinfo>
 </tripinfos>

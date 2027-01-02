@@ -23,3 +23,6 @@ beaming
 
 # pedestrians with speedDev
 speedDev
+
+# walking speed when the edge exit falls between timesteps
+fractional_distance

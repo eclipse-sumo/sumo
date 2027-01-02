@@ -128,16 +128,23 @@ private:
         }
 
         SUMOTime getEventTime() const {
-            return myLastEntryTime + myCurrentDuration;
+            return myScheduledExit < 0 ? myLastEntryTime + myCurrentDuration : myScheduledExit;
         }
 
         /** @brief Saves the current state into the given stream
          */
         void saveState(std::ostringstream& out);
 
+        /// @brief Restore a pedestrian's position bounds and exact transition time.
+        void loadWalkingState(const MSStageMoving& stage, std::istringstream& in);
+
     protected:
+        void updateEdgePositions(const MSEdge* prev, const MSStageMoving& stage);
+
         SUMOTime myLastEntryTime;
         SUMOTime myCurrentDuration;
+        SUMOTime myWalkingDuration = 0;
+        SUMOTime myScheduledExit = -1;
         double myCurrentBeginPos;
         double myCurrentEndPos;
         MoveToNextEdge* myCommand;

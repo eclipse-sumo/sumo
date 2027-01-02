@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-10-19T17:27:44.941024+01:00 by Eclipse SUMO sumo v1_28_0+0141-b852030622e
+<!-- generated on 2026-11-30T14:56:34.056948+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -33,7 +33,7 @@
 </sumoConfiguration>
 -->
 
-<snapshot type="meso" version="v1_28_0+0141-b852030622e" count="0" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
+<snapshot type="meso" version="v1.28.0-0000000000" count="0" time="10.00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/state_file.xsd">
     <rngState default="0" routeHandler="2" insertionControl="0" device="0" device.btreceiver="0" driverState="0" device.toc="0">
         <rngLane index="0" state="0"/>
         <rngLane index="1" state="0"/>
@@ -103,7 +103,7 @@
     <delay number="0" begin="0" end="0" depart="0.00" time="0.00" speedFactor="1.00" decel="4.50"/>
     <vType id="DEFAULT_PEDTYPE" vClass="pedestrian"/>
     <transportables type="person" state="1 1 0 0 0 0 0 0 0">
-        <person id="p0" type="DEFAULT_PEDTYPE" depart="2.00" departPos="-5.00" speedFactor="1.0600" state="262152 1 2000 1 6000 -1 6000 4396">
+        <person id="p0" type="DEFAULT_PEDTYPE" depart="2.00" departPos="-5.00" speedFactor="1.0600" state="262152 1 2000 1 6000 -1 6000 4396 3396 10792 0 5">
             <walk edges="SC CN" arrivalPos="5.00" started="2.00" ended="-1"/>
         </person>
     </transportables>
