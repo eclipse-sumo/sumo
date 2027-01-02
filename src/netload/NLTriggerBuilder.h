@@ -255,6 +255,15 @@ public:
     */
     void parseAndBuildOverheadWireClamp(MSNet& net, const SUMOSAXAttributes& attrs);
 
+    /** @brief Parses the values and builds a trigger which changes a parameter of lanes
+     *
+     * The built trigger parses the step elements itself.
+     *
+     * @param[in] attrs SAX-attributes which define the trigger
+     * @exception InvalidArgument If a lane is not known or none is given
+     */
+    void parseAndBuildLaneParameterTrigger(const SUMOSAXAttributes& attrs);
+
     /** @brief Parses his values and builds a mesoscopic or microscopic calibrator
      *
      * @param[in] net The network the calibrator belongs to

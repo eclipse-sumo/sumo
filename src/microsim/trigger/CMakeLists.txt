@@ -1,6 +1,8 @@
 set(microsim_trigger_STAT_SRCS
    MSCalibrator.cpp
    MSCalibrator.h
+   MSLaneParameterTrigger.cpp
+   MSLaneParameterTrigger.h
    MSLaneSpeedTrigger.cpp
    MSLaneSpeedTrigger.h
    MSChargingStation.h

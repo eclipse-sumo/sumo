@@ -144,6 +144,8 @@ enum SumoXMLTag {
     SUMO_TAG_STATION_REROUTE,
     /// @brief A variable speed sign
     SUMO_TAG_VSS,
+    /// @brief Changes a generic parameter of lanes at given times
+    SUMO_TAG_VARIABLE_PARAMETER,
     /// @brief VSS Symbol
     GNE_TAG_VSS_SYMBOL,
     /// @brief trigger: a step description

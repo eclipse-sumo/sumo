@@ -89,6 +89,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::tags[] = {
     { "step",                                   SUMO_TAG_STEP },
     { "variableSpeedSign",                      SUMO_TAG_VSS },
     { "variableSpeedSignSymbol",                GNE_TAG_VSS_SYMBOL },
+    { "variableParameter",                      SUMO_TAG_VARIABLE_PARAMETER },
     { "vaporizer",                              SUMO_TAG_VAPORIZER },
     { "tractionSubstation",                     SUMO_TAG_TRACTION_SUBSTATION },
     { "overheadWireSegment",                    SUMO_TAG_OVERHEAD_WIRE_SEGMENT },   // <- Deprecate

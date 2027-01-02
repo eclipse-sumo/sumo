@@ -52,6 +52,36 @@ object:
 </vehicle>
 ```
 
+# Changing Lane Parameters at Given Times
+
+A `variableParameter` element in an {{AdditionalFile}} sets a parameter of one or more lanes at given simulation times.
+
+```xml
+<additional>
+    <variableParameter id="vp0" lanes="middle_0 middle_1" key="myKey">
+        <step time="0" value="2.8"/>
+        <step time="100" value="47.22"/>
+    </variableParameter>
+</additional>
+```
+
+| Attribute Name | Value Type        | Description                                     |
+| -------------- | ----------------- | ----------------------------------------------- |
+| **id**         | id (string)       | The id of the element                           |
+| **lanes**      | ids (string list) | The ids of the lanes that shall be affected     |
+| **key**        | string            | The key of the lane parameter that shall be set |
+
+Each `step` element has the following attributes:
+
+| Attribute Name | Value Type | Description                               |
+| -------------- | ---------- | ----------------------------------------- |
+| **time**       | time       | Time at which the value shall be set      |
+| **value**      | string     | The new value of the parameter            |
+
+The steps must be sorted by time. Before the time of the first step the lanes keep the parameter value which they had before. Steps before the begin of the simulation are applied during loading. When a [state is loaded](SaveAndLoad.md) with `traci.simulation.loadState`, the steps are applied anew for the time of the state. A parameter of a lane should be set by one `variableParameter` element only, because the steps before the begin or before the time of the state are applied element by element.
+
+The element sets the parameter only. It can be read with [TraCI](../TraCI/GenericParameters.md) and does not change lane attributes such as the speed limit or the friction coefficient. These can be changed with a [variable speed sign](Variable_Speed_Signs.md). netedit does not support the element.
+
 # Special parameters that affect behavior
 
 Some parameters are *special* and affect (or reflect) simulation behavior in the following ways:
