@@ -1,0 +1,29 @@
+Success.
+Creating region file 'net.taz.xml'
+Splitting 7 edges to ensure distinct regions
+Re-creating region file 'net.taz.xml' after splitting network
+Reading net
+Processing region 'Station_A' with 3 edges
+Starting optimization with 9 inequalities
+Optimization succeeded after 0.0028734207153320312s (score=20.4)
+Processing region 'Station_B' with 3 edges
+Starting optimization with 6 inequalities
+Optimization succeeded after 0.0014948844909667969s (score=0.0)
+Processing region 'Station_C' with 3 edges
+Starting optimization with 6 inequalities
+Optimization succeeded after 0.001066446304321289s (score=0.0)
+Processing region 'Station_D' with 4 edges
+Starting optimization with 11 inequalities
+Optimization succeeded after 0.003101348876953125s (score=20.2)
+Processing region 'Station_E' with 3 edges
+Starting optimization with 6 inequalities
+Optimization succeeded after 0.0059969425201416016s (score=0.0)
+Processing region 'Station_F' with 3 edges
+Starting optimization with 6 inequalities
+Optimization succeeded after 0.0015652179718017578s (score=0.0)
+Processing region 'Station_G' with 2 edges
+Starting optimization with 4 inequalities
+Optimization succeeded after 0.0017087459564208984s (score=0.0)
+Optimizing layout of 7 regions (7 adjacencies)
+Region optimization succeeded after 0.002125263214111328s
+Building new net

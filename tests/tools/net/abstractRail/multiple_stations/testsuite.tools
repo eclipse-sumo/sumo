@@ -18,3 +18,7 @@ stations_horizontal
 
 # see #17025
 stations_horizontal2
+
+# see #17147
+optimize_regions
+optimize_regions_split
