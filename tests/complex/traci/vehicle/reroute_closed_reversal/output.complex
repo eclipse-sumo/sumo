@@ -1,0 +1,8 @@
+control a b c d e -e -d -c -b2 -a2
+forward a b c E0 E1 E2 E3 -a2
+reverse a b c E0 E1 E2 E3 -a2
+temporary a b c E0 E1 E2 E3 -a2
+opening_forward a b c E0 E1 E2 E3 -a2
+opening_reverse a b c d e -e -d -c -b2 -a2
+cleared a b c d e -e -d -c -b2 -a2
+permitted a b c d e -e -d -c -b2 -a2

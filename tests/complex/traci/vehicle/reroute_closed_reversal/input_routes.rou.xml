@@ -1,0 +1,7 @@
+<routes>
+    <vType id="train" vClass="rail" length="120"/>
+    <vehicle id="train" type="train" depart="0">
+        <route edges="a b c d e -e -d -c -b2 -a2"/>
+        <param key="has.rerouting.device" value="true"/>
+    </vehicle>
+</routes>
