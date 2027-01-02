@@ -32,6 +32,18 @@ commits since last release (e.g. "+1520") and a minus followed by the first lett
 the main branch on GitHub (e.g. "-cb474809f6"). For the python packages this is translated into "1.6.0.post1520" to be compliant
 with PEP440.
 
+### Version Resolution in Source and Package Builds
+
+During CMake builds and Python wheel creation, `tools/build_config/version.py` loads the version helper from the source tree.
+
+Version queries try these sources in order.
+
+1. A release tag found by `git describe --long --always HEAD`.
+2. `<src_dir>/include/version.h`, supplied in official SUMO source release archives.
+3. `VERSION_STRING` in `<src_dir>/src/config.h.cmake`. The build script uses the release number with a `.post0` suffix for a Python package built from a source snapshot without revision metadata.
+
+The `generate-version-h` CMake target maintains `<build_dir>/src/version.h` for compiled applications. Use `python tools/build_config/version.py --pep440 <infile> <outfile>` to rewrite `0.0.0` placeholders in Python packaging files. The conversion yields a PEP 440 version from a release number or developer version. Linux distribution packagers can also reuse the desktop entries (`org.eclipse.sumo.desktop`), icons, and `SUMO_HOME` profile scripts (`sumo.sh` and `sumo.csh`) shipped in `build_config/package/`.
+
 ## Network version
 
 This is also a "major.minor" version number simply denoting the SUMO release when this format has been introduced. The [netconvert](netconvert.md)
