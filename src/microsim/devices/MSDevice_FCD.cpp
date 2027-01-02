@@ -43,7 +43,7 @@ SUMOTime MSDevice_FCD::myPeriod = 0;
 bool MSDevice_FCD::myUseGeo;
 bool MSDevice_FCD::myUseUTM;
 double MSDevice_FCD::myMaxLeaderDistance;
-std::vector<std::string> MSDevice_FCD::myParamsToWrite;
+std::vector<MSDevice_FCD::OutputParameter> MSDevice_FCD::myParamsToWrite;
 double MSDevice_FCD::myRadius;
 std::set<const MSEdge*> MSDevice_FCD::myEdgeFilter;
 std::vector<PositionVector> MSDevice_FCD::myShape4Filters;
@@ -172,7 +172,12 @@ MSDevice_FCD::initOnce() {
     myUseGeo = oc.getBool("fcd-output.geo");
     myUseUTM = oc.getBool("fcd-output.utm");
     myMaxLeaderDistance = oc.getFloat("fcd-output.max-leader-distance");
-    myParamsToWrite = oc.getStringVector("fcd-output.params");
+    const auto& paramKeys = oc.getStringVector("fcd-output.params");
+    myParamsToWrite.clear();
+    myParamsToWrite.reserve(paramKeys.size());
+    for (const std::string& key : paramKeys) {
+        myParamsToWrite.push_back({key, StringUtils::escapeXML(key)});
+    }
     myRadius = oc.getFloat("device.fcd.radius");
     mySkipEmpty = oc.getBool("fcd-output.skip-empty");
     if (oc.isSet("fcd-output.filter-edges.input-file")) {

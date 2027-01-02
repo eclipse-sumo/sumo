@@ -60,7 +60,7 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
     const bool useGeo = MSDevice_FCD::useGeo();
     const bool useUTM = MSDevice_FCD::useUTM();
     const double maxLeaderDistance = MSDevice_FCD::getMaxLeaderDistance();
-    const std::vector<std::string>& params = MSDevice_FCD::getParamsToWrite();
+    const auto& params = MSDevice_FCD::getParamsToWrite();
     MSNet* net = MSNet::getInstance();
     MSVehicleControl& vc = net->getVehicleControl();
     const double radius = MSDevice_FCD::getRadius();
@@ -195,11 +195,11 @@ MSFCDExport::write(OutputDevice& of, const SUMOTime timestep, const SumoXMLTag t
                         }, mask);
                     }
                 }
-                for (const std::string& key : params) {
+                for (const auto& param : params) {
                     std::string error;
-                    const std::string value = static_cast<const MSBaseVehicle*>(veh)->getPrefixedParameter(key, error);
+                    const std::string value = static_cast<const MSBaseVehicle*>(veh)->getPrefixedParameter(param.key, error);
                     if (value != "") {
-                        of.writeAttr(StringUtils::escapeXML(key), StringUtils::escapeXML(value));
+                        of.writeAttr(param.escapedName, StringUtils::escapeXML(value));
                     }
                 }
                 of.writeFuncAttr(SUMO_ATTR_ARRIVALDELAY, [ = ]() {
