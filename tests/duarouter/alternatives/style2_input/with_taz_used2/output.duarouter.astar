@@ -1,6 +1,7 @@
 Loading net ... done.
 Loading additional file 'input_districts.taz.xml'  ... done.
 Skipped until: 0.00
+Vehicles loaded: 10, written: 10.
 AStarRouter answered 10 queries and explored 11.00 edges on average.
 AStarRouter spent 0.00s answering queries (0.00ms on average).
 Success.

@@ -8,6 +8,7 @@ Recomputed priority 100 times.
 done (0ms).
  done.
     Backtracking to avoid detour of 97.60m for gap of 0.00m)
+Vehicles loaded: 1, written: 1.
 CHRouter answered 2 queries and explored 8.50 edges on average.
 CHRouter spent 0.00s answering queries (0.00ms on average).
 Success.

@@ -261,6 +261,9 @@ computeRoutes(RONet& net, ROLoader& loader, OptionsCont& oc) {
         net.openOutput(oc);
         loader.processRoutes(begin, end, string2time(oc.getString("route-steps")), net, provider);
         net.writeIntermodal(oc, provider.getIntermodalRouter());
+        if (oc.getBool("verbose")) {
+            net.reportVehicleStatistics();
+        }
         // end the processing
         net.cleanup();
     } catch (ProcessError&) {

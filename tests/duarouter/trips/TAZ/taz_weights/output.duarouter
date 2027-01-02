@@ -1,6 +1,7 @@
 Loading net ... done.
 Loading additional file 'input_districts.taz.xml'  ... done.
 Skipped until: 0.00
+Vehicles loaded: 1, written: 1.
 DijkstraRouter answered 1 queries and explored 313.00 edges on average.
 DijkstraRouter spent 0.00s answering queries (1.00ms on average).
 Success.

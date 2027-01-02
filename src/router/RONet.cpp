@@ -843,18 +843,24 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
             lastTime = routableTime;
             for (const RORoutable* const r : routables->second) {
                 // ok, check whether it has been routed
+                const ROVehicle* const veh = dynamic_cast<const ROVehicle*>(r);
                 if (r->getRoutingSuccess()) {
                     // write the route
                     int quota = getScalingQuota(scale, myWrittenRouteNo);
                     r->write(myRoutesOutput, myRouteAlternativesOutput, myTypesOutput, options, quota);
+                    if (veh != nullptr && (myRoutesOutput != nullptr || myRouteAlternativesOutput != nullptr)) {
+                        myWrittenVehicleNo += quota;
+                    }
                     myWrittenRouteNo++;
                 } else {
                     myDiscardedRouteNo++;
+                    if (veh != nullptr) {
+                        myDiscardedVehicleNo++;
+                    }
                 }
                 // we need to keep individual public transport vehicles but not the flows
                 if (!r->isPublicTransport() || r->isPartOfFlow()) {
                     // delete routes and the vehicle
-                    const ROVehicle* const veh = dynamic_cast<const ROVehicle*>(r);
                     if (veh != nullptr && veh->getRouteDefinition()->getID()[0] == '!') {
                         if (r->isPartOfFlow() || !myRoutes.remove(veh->getRouteDefinition()->getID())) {
                             delete veh->getRouteDefinition();
@@ -874,6 +880,17 @@ RONet::saveAndRemoveRoutesUntil(OptionsCont& options, const RORouterProvider& pr
         }
     }
     return lastTime;
+}
+
+
+void
+RONet::reportVehicleStatistics() const {
+    if (myDiscardedVehicleNo > 0) {
+        WRITE_MESSAGEF(TL("Vehicles loaded: %, written: %, discarded: %."),
+                       myVehIDs.size(), myWrittenVehicleNo, myDiscardedVehicleNo);
+    } else {
+        WRITE_MESSAGEF(TL("Vehicles loaded: %, written: %."), myVehIDs.size(), myWrittenVehicleNo);
+    }
 }
 
 
