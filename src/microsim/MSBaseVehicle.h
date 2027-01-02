@@ -548,6 +548,14 @@ public:
     /// @brief Checks whether the vehicle has the given MoveReminder
     bool hasReminder(MSMoveReminder* rem) const;
 
+    // The second member is the position offset from the reminder's lane to the current lane.
+    typedef std::vector<std::pair<MSMoveReminder*, double> > MoveReminderCont;
+
+    /// @brief Return attached reminders and their position offsets.
+    const MoveReminderCont& getMoveReminders() const {
+        return myMoveReminders;
+    }
+
     /** @brief Adds a MoveReminder dynamically
      *
      * @param[in] rem the reminder to add
@@ -1136,13 +1144,6 @@ protected:
 
     /// @name Move reminder structures
     /// @{
-
-    /// @brief Definition of a move reminder container
-    //         The double value holds the relative position offset, i.e.,
-    //         offset + vehicle-position - moveReminder-position = distance,
-    //         i.e. the offset is counted up when the vehicle continues to a
-    //         succeeding lane.
-    typedef std::vector< std::pair<MSMoveReminder*, double> > MoveReminderCont;
 
     /// @brief Currently relevant move reminders
     MoveReminderCont myMoveReminders;
