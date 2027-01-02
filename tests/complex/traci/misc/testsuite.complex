@@ -28,6 +28,12 @@ tracing_close_start
 # test client-side command tracing across multiple connections
 tracing_multi
 
+# verify TraCI client startup and process cleanup
+traci_startup
+
+# An interrupted version handshake releases its label and preserves the active client
+traci_init_rollback
+
 # test some output
 verbose
 option_list_append
