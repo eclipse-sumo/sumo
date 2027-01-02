@@ -336,6 +336,22 @@ For this functionality it is recommended to use
   object before quitting your script. You might loose output
   otherwise.
 
+### Argument types
+
+The ID of the object that a function addresses should be a string.
+The client converts other types (e.g. `traci.vehicle.getSpeed(0)`) with `str()` and emits a Python warning.
+
+Numeric arguments should be numbers.
+The client converts a string which stands for a single number (e.g. `traci.vehicle.setSpeed("0", "3")`) and emits a warning.
+The components of a color are converted without a warning.
+Strings raise an error in the following arguments:
+
+- values which are sent as a [position](Protocol.md#position_representations) (e.g. in `traci.poi.add` and `traci.simulation.convertGeo`), a polygon or a list of numbers
+- the begin and end time of subscriptions
+- numbers which the client processes before sending them (e.g. in `traci.vehicle.setActionStepLength`)
+
+[libsumo](../Libsumo.md) and [libtraci](../Libtraci.md) do not do these conversions.
+
 ### Determine the traci library being loaded
 When working with different sumo versions it may happen that the call `import traci` loads the wrong library.
 The easiest way to debug this is to add the following lines after the import

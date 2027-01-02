@@ -25,6 +25,9 @@ tracing_printGetters
 # test client-side command tracing
 tracing_close_start
 
+# test conversion of non-string object IDs and str numbers
+id_conversion
+
 # test client-side command tracing across multiple connections
 tracing_multi
 

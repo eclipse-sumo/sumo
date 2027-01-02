@@ -28,7 +28,7 @@ import warnings
 import threading
 
 from . import constants as tc
-from .exceptions import TraCIException, FatalTraCIError
+from .exceptions import TraCIException, FatalTraCIError, warn_caller
 from .domain import DOMAINS
 from .storage import Storage
 from .step import StepManager
@@ -157,6 +157,8 @@ class Connection(StepManager):
         # Grow list payloads without repeatedly copying the encoded prefix.
         packed = bytearray()
         for f, v in zip(format, values):
+            if f in "iIdDbBu" and isinstance(v, (str, type(u""))):
+                warn_caller("Converting str argument to a number.")
             if f == "i":
                 packed += struct.pack("!Bi", tc.TYPE_INTEGER, int(v))
             elif f == "I":  # raw int for setOrder
@@ -211,8 +213,9 @@ class Connection(StepManager):
         return bytes(packed)
 
     def _sendCmd(self, cmdID, varID, objID, format="", *values):
+        # a warning in _pack may run a handler which sends a command, so do not hold the lock here
+        packed = self._pack(format, *values)
         with self._lock:
-            packed = self._pack(format, *values)
             objID = str(objID).encode("utf8")
             length = len(packed) + 1 + 1  # length and command
             if varID is not None:

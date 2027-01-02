@@ -1,0 +1,33 @@
+add None
+    UserWarning (runner.py, time 0.0): Converting object ID of type int to str.
+getSpeed 11.1096208869814
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+setSpeed int value None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+setSpeed str value None
+    UserWarning (runner.py, time 1.0): Converting str argument to a number.
+setParameter None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+getParameter 42
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+getParameterWithKey ('foo', '42')
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+subscribe None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+subscribeContext None
+    UserWarning (runner.py, time 1.0): Converting object ID of type int to str.
+simulationStep str value None
+    UserWarning (runner.py, time 1.0): Converting str argument to a number.
+getSubscriptionResults {64: 11.1096208869814}
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
+getContextSubscriptionResults {}
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
+unsubscribe None
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
+unsubscribeContext None
+    UserWarning (runner.py, time 2.0): Converting object ID of type int to str.
+after unsubscribe {}
+after unsubscribeContext {}
+subscribeParameterWithKey None
+    UserWarning (runner.py, time 3.0): Converting object ID of type int to str.
+parameter subscription {62: ('foo', '42')}
