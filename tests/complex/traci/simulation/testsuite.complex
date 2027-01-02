@@ -18,5 +18,8 @@ convertRoad
 # Tests the simulation API
 findRoute
 
+# Test per-step reroute event retrieval and subscription
+reroutedVehicles
+
 # routing modes which the intermodal router does not support are rejected
 findIntermodalRoute_routingMode
