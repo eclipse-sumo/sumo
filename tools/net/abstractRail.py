@@ -103,6 +103,7 @@ def get_options():
 
     options.output_nodes = options.prefix + ".nod.xml"
     options.output_edges = options.prefix + ".edg.xml"
+    options.output_connections = options.prefix + ".con.xml"
     options.output_net = options.prefix + ".net.xml"
 
     options.filterRegions = set(options.filterRegions.split(",")) if options.filterRegions else set()
@@ -569,10 +570,49 @@ def shapeStr(shape):
     return ' '.join(["%.2f,%.2f" % coord for coord in shape])
 
 
+def writeConnectionSpeeds(options, netfile, outfile, deletedEdges=(), lastParts=None):
+    """
+    Write a connection file that fixes the speed of every connection in netfile.
+    netconvert would otherwise recompute it from the schematic geometry.
+    lastParts maps a split edge to the part where its outgoing connections start.
+    """
+    laneSpeeds = {}
+    connections = []
+    # parse the raw attributes because netconvert resets the optional ones
+    # of a patched connection unless they are repeated
+    for element in sumolib.xml.parse(netfile, ['edge', 'connection'], heterogeneous=True):
+        if element.name == 'edge':
+            if element.function == 'internal':
+                for lane in element.lane:
+                    laneSpeeds[lane.id] = lane.speed
+        elif element.attr_from[0] != ':':
+            connections.append(element)
+
+    with open(outfile, 'w') as outf_con:
+        sumolib.writeXMLHeader(outf_con, "$Id$", "connections", schemaPath="connections_file.xsd", options=options)
+        for c in connections:
+            if c.attr_from in deletedEdges or c.to in deletedEdges:
+                continue
+            # an internal lane split at an internal junction has the same speed in both parts
+            speed = c.speed or laneSpeeds.get(c.via)
+            if speed is None:
+                # built without internal lanes and without an explicit speed
+                continue
+            fromEdge = (lastParts or {}).get(c.attr_from, c.attr_from)
+            attrs = [('from', fromEdge), ('to', c.to), ('fromLane', c.fromLane), ('toLane', c.toLane),
+                     ('speed', speed)]
+            for name in ('allow', 'disallow', 'changeLeft', 'changeRight', 'indirect', 'type'):
+                if c.getAttributeSecure(name) is not None:
+                    attrs.append((name, c.getAttributeSecure(name)))
+            outf_con.write('    <connection %s/>\n' % ' '.join('%s="%s"' % a for a in attrs))
+        outf_con.write("</connections>\n")
+
+
 def splitNet(options):
     # 1. create region file from stops
     options.regionfile = options.prefix + ".taz.xml"
     splitfile = options.prefix + ".split.edg.xml"
+    splitConFile = options.prefix + ".split.con.xml"
     oldNet = options.netfile
     oldStops = options.stopfile
 
@@ -600,9 +640,14 @@ def splitNet(options):
         else:
             options.stopfile = options.stopfile[:-4] + ".split.xml"
 
+        lastParts = {}
+        for edge in sumolib.xml.parse(splitfile, 'edge'):
+            lastParts[edge.id] = max(edge.split, key=lambda s: float(s.pos)).id
+        writeConnectionSpeeds(options, oldNet, splitConFile, lastParts=lastParts)
         subprocess.call([NETCONVERT,
                          '-e', splitfile,
                          '-s', oldNet,
+                         '-x', splitConFile,
                          '-o', options.netfile,
                          '--ptstop-files', oldStops,
                          '--ptstop-output', options.stopfile])
@@ -666,11 +711,15 @@ def main(options):
                 outf_edg.write('    <edge id="%s" shape="%s" length="%.2f"/>\n' % (
                     edge.getBidi().getID(), shapeStr(reversed(shape)), edge.getLength()))
         # remove the rest of the network
+        deletedEdges = set()
         if options.filterRegions and not options.keepAll:
             for edge in net.getEdges():
                 if edge.getID() not in edgeShapes and edge.getBidi() not in edgeShapes:
                     outf_edg.write('    <delete id="%s"/>\n' % (edge.getID()))
+                    deletedEdges.add(edge.getID())
         outf_edg.write("</edges>\n")
+
+    writeConnectionSpeeds(options, options.netfile, options.output_connections, deletedEdges)
 
     if not options.skipBuilding:
         if options.verbose:
@@ -680,6 +729,7 @@ def main(options):
                          '-s', options.netfile,
                          '-n', options.output_nodes,
                          '-e', options.output_edges,
+                         '-x', options.output_connections,
                          '-o', options.output_net,
                          ], stdout=subprocess.DEVNULL)
 

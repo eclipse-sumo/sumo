@@ -230,6 +230,7 @@ python tools/net/split_at_stops.py <stopfile> -n <net-file> -r <route-file> -o <
 # abstractRail.py
 
 Converts a geodetical rail network into an abstract (schematic) rail network.
+The schematic network preserves the source junction connection speeds.
 If the network is segmented (with [stationDistricts.py](District.md#stationdistrictspy)), the resulting network will be
 a hybrid of multiple schematic pieces being oriented in a roughly geodetical manner
 
