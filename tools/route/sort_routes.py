@@ -21,7 +21,9 @@ from __future__ import absolute_import
 from __future__ import print_function
 import os
 import sys
+from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, lookup
 from xml.dom import pulldom
+from xml.parsers import expat
 from xml.sax import handler
 from xml.sax import make_parser
 
@@ -31,6 +33,39 @@ from sumolib.miscutils import parseTime  # noqa
 import sumolib  # noqa
 
 DEPART_ATTRS = {'vehicle': 'depart', 'trip': 'depart', 'flow': 'begin', 'person': 'depart'}
+
+
+def _get_xml_encoding(filename):
+    """Read only the XML prologue to select the file's encoding."""
+    encoding = "utf-8"
+
+    class HeaderRead(Exception):
+        pass
+
+    def read_declaration(_version, declared, _standalone):
+        nonlocal encoding
+        if declared:
+            encoding = declared
+        raise HeaderRead
+
+    def read_root(_name, _attrs):
+        raise HeaderRead
+
+    parser = expat.ParserCreate()
+    parser.XmlDeclHandler = read_declaration
+    parser.StartElementHandler = read_root
+    with open(filename, "rb") as stream:
+        prefix = stream.read(3)
+        for bom, codec in ((BOM_UTF8, "utf-8-sig"), (BOM_UTF16_BE, "utf-16-be"), (BOM_UTF16_LE, "utf-16-le")):
+            if prefix.startswith(bom):
+                return codec
+        stream.seek(0)
+        try:
+            for chunk in iter(lambda: stream.read(4096), b""):
+                parser.Parse(chunk, False)
+        except HeaderRead:
+            pass
+    return encoding
 
 
 def get_options(args=None):
@@ -119,37 +154,48 @@ class RouteHandler(handler.ContentHandler):
             self._depart = None
 
 
-def create_line_index(file, verbose):
+def create_line_index(file, verbose, encoding):
     if verbose:
         print("Building line offset index for %s" % file)
     result = []
-    offset = 0
-    with open(file, 'rb') as f:  # need to read binary here for correct offsets
-        for line in f:
-            result.append(offset)
-            offset += len(line)
+    if lookup(encoding).name in ("utf-8", "utf-8-sig"):
+        # UTF-8 line ends can be indexed without decoding each line.
+        offset = 0
+        with open(file, "rb") as f:
+            for line in f:
+                result.append(offset)
+                offset += len(line)
+        return result
+    # Text positions preserve line boundaries for other encodings and CRLF.
+    with open(file, encoding=encoding) as f:
+        while True:
+            position = f.tell()
+            if not f.readline():
+                break
+            result.append(position)
     return result
 
 
-def get_element_lines(routefilename, verbose):
+def get_element_lines(routefilename, verbose, encoding):
     # [(depart, line_index_where_element_starts, line_index_where_element_ends), ...]
     if verbose:
         print("Parsing %s for line indices and departs" % routefilename)
     result = []
     parser = make_parser()
     parser.setContentHandler(RouteHandler(result))
-    parser.parse(open(routefilename))
+    with open(routefilename, encoding=encoding) as routefile:
+        parser.parse(routefile)
     if verbose:
         print("  found %s items" % len(result))
     return result
 
 
-def copy_elements(routefilename, outfilename, element_lines, line_offsets, verbose):
+def copy_elements(routefilename, outfilename, element_lines, line_offsets, verbose, encoding):
     if verbose:
         print("Copying elements from %s to %s sorted by departure" % (
             routefilename, outfilename))
-    # don't read binary here for line end conversion
-    with open(routefilename) as routefile, open(outfilename, 'w') as outfile:
+    with open(routefilename, encoding=encoding) as routefile, \
+            sumolib.openz(os.path.abspath(outfilename), 'w', encoding=encoding) as outfile:
         # copy header
         for line in routefile:
             outfile.write(line)
@@ -166,15 +212,19 @@ def copy_elements(routefilename, outfilename, element_lines, line_offsets, verbo
 
 def main(args=None):
     options = get_options(args=args)
+    encoding = _get_xml_encoding(options.routefile)
     if options.big:
-        line_offsets = create_line_index(options.routefile, options.verbose)
-        element_lines = sorted(get_element_lines(options.routefile, options.verbose))
-        copy_elements(options.routefile, options.outfile, element_lines, line_offsets, options.verbose)
+        line_offsets = create_line_index(options.routefile, options.verbose, encoding)
+        element_lines = sorted(get_element_lines(options.routefile, options.verbose, encoding))
+        copy_elements(options.routefile, options.outfile, element_lines, line_offsets, options.verbose, encoding)
     else:
-        with open(options.routefile) as routefile, open(options.outfile, 'w') as outfile:
-            # copy header
+        with open(options.routefile, encoding=encoding) as routefile, \
+                sumolib.openz(os.path.abspath(options.outfile), 'w', encoding=encoding) as outfile:
+            # Copy the prologue. Keep a UTF-16 BOM when the root is on the first line.
             for line in routefile:
-                if line.find('<routes') == 0 or line.find('<additional') == 0:
+                if line.lstrip("\ufeff").startswith(("<routes", "<additional")):
+                    if line.startswith("\ufeff"):
+                        outfile.write("\ufeff")
                     break
                 outfile.write(line)
             sort_departs(routefile, outfile, options.verbose)
