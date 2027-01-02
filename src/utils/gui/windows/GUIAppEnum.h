@@ -883,6 +883,8 @@ enum {
     MID_GNE_ADDSELECT_EDGE,
     /// @brief Remove edge from selected items - Menu Entry
     MID_GNE_REMOVESELECT_EDGE,
+    /// @brief Invert selection between lane and parent edge - Menu Entry
+    MID_GNE_INVERTSELECTION,
     /// @brief lock element (general, used if we press directly the menuCommand in the toolbar)
     MID_GNE_LOCK_ELEMENT,
     /// @brief lock junctions

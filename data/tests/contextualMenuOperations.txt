@@ -16,6 +16,9 @@ netedit.contextualMenu.copyName.subMenuBPosition 0
 netedit.contextualMenu.copyTypedName.mainMenuPosition 5
 netedit.contextualMenu.copyTypedName.subMenuAPosition 0
 netedit.contextualMenu.copyTypedName.subMenuBPosition 0
+netedit.contextualMenu.edges.addLaneToSelected.mainMenuPosition 7
+netedit.contextualMenu.edges.addLaneToSelected.subMenuAPosition 0
+netedit.contextualMenu.edges.addLaneToSelected.subMenuBPosition 0
 netedit.contextualMenu.edges.edgeOperations.addReverseDirection.mainMenuPosition 14
 netedit.contextualMenu.edges.edgeOperations.addReverseDirection.subMenuAPosition 5
 netedit.contextualMenu.edges.edgeOperations.addReverseDirection.subMenuBPosition 0
@@ -52,6 +55,9 @@ netedit.contextualMenu.edges.edgeOperations.straightenEdge.subMenuBPosition 0
 netedit.contextualMenu.edges.edgeOperations.straightenElevationEdge.mainMenuPosition 14
 netedit.contextualMenu.edges.edgeOperations.straightenElevationEdge.subMenuAPosition 10
 netedit.contextualMenu.edges.edgeOperations.straightenElevationEdge.subMenuBPosition 0
+netedit.contextualMenu.edges.invertSelection.mainMenuPosition 9
+netedit.contextualMenu.edges.invertSelection.subMenuAPosition 0
+netedit.contextualMenu.edges.invertSelection.subMenuBPosition 0
 netedit.contextualMenu.edges.laneOperations.TransformToRestrictedLane.bikeLane.mainMenuPosition 15
 netedit.contextualMenu.edges.laneOperations.TransformToRestrictedLane.bikeLane.subMenuAPosition 5
 netedit.contextualMenu.edges.laneOperations.TransformToRestrictedLane.bikeLane.subMenuBPosition 2
@@ -109,6 +115,9 @@ netedit.contextualMenu.edges.templateOperations.applyTemplate.subMenuBPosition 0
 netedit.contextualMenu.edges.templateOperations.useEdgeAsTemplate.mainMenuPosition 16
 netedit.contextualMenu.edges.templateOperations.useEdgeAsTemplate.subMenuAPosition 1
 netedit.contextualMenu.edges.templateOperations.useEdgeAsTemplate.subMenuBPosition 0
+netedit.contextualMenu.edges.toggleEdgeSelected.mainMenuPosition 8
+netedit.contextualMenu.edges.toggleEdgeSelected.subMenuAPosition 0
+netedit.contextualMenu.edges.toggleEdgeSelected.subMenuBPosition 0
 netedit.contextualMenu.junction.addJoinedTLS.mainMenuPosition 12
 netedit.contextualMenu.junction.addJoinedTLS.subMenuAPosition 2
 netedit.contextualMenu.junction.addJoinedTLS.subMenuBPosition 0

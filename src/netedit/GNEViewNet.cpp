@@ -162,6 +162,7 @@ FXDEFMAP(GNEViewNet) GNEViewNetMap[] = {
     FXMAPFUNC(SEL_COMMAND, MID_REMOVESELECT,            GNEViewNet::onCmdRemoveSelected),
     FXMAPFUNC(SEL_COMMAND, MID_GNE_ADDSELECT_EDGE,      GNEViewNet::onCmdAddEdgeSelected),
     FXMAPFUNC(SEL_COMMAND, MID_GNE_REMOVESELECT_EDGE,   GNEViewNet::onCmdRemoveEdgeSelected),
+    FXMAPFUNC(SEL_COMMAND, MID_GNE_INVERTSELECTION,     GNEViewNet::onCmdInvertSelection),
     FXMAPFUNC(SEL_COMMAND, MID_DELETE,                  GNEViewNet::onCmdDelete),
     // Junctions
     FXMAPFUNC(SEL_COMMAND, MID_GNE_JUNCTION_RESET_EDGE_ENDPOINTS,   GNEViewNet::onCmdResetEdgeEndPoints),
@@ -4787,6 +4788,27 @@ GNEViewNet::onCmdRemoveEdgeSelected(FXObject*, FXSelector, void*) {
     auto edge = myViewObjectsSelector.getEdgeFront();
     if (edge && edge->isAttributeCarrierSelected()) {
         edge->unselectAttributeCarrier();
+    }
+    return 1;
+}
+
+
+long
+GNEViewNet::onCmdInvertSelection(FXObject*, FXSelector, void*) {
+    // use the lane of the popup, it may differ from the front lane under the cursor
+    auto lane = myPopup ? dynamic_cast<GNELane*>(myPopup->getGLObject()) : nullptr;
+    if (lane) {
+        auto edge = lane->getParentEdge();
+        if (lane->isAttributeCarrierSelected()) {
+            lane->unselectAttributeCarrier();
+            edge->selectAttributeCarrier();
+        } else if (edge->isAttributeCarrierSelected()) {
+            edge->unselectAttributeCarrier();
+            for (const auto& childLane : edge->getChildLanes()) {
+                childLane->selectAttributeCarrier();
+            }
+        }
+        updateViewNet();
     }
     return 1;
 }

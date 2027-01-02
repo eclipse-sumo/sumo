@@ -65,6 +65,11 @@ class positions:
             x = 586
             y = 213
 
+        # position on a lane where the lane is the front element
+        class laneCenter:
+            x = 676
+            y = 253
+
         class junction:
             x = 498
             y = 236
