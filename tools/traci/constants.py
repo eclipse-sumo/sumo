@@ -1450,6 +1450,15 @@ VAR_TRACK_VEHICLE = 0xa6
 #  presence of view
 VAR_HAS_VIEW = 0xa7
 
+#  set a named view decal
+VAR_VIEW_DECAL = 0xa8
+
+#  remove a named view decal
+VAR_VIEW_DECAL_REMOVE = 0xa9
+
+#  set a named view decal layer
+VAR_VIEW_DECAL_LAYER = 0xaa
+
 #  charging station power
 VAR_CS_POWER = 0x97
 
