@@ -33,6 +33,7 @@
 #include <netedit/GNEUndoList.h>
 #include <netedit/GNEViewNet.h>
 #include <netedit/GNEViewParent.h>
+#include <netedit/elements/network/GNEJunction.h>
 #include <utils/gui/div/GUIDesigns.h>
 
 #include "GNEAttributesEditor.h"
@@ -538,8 +539,12 @@ GNEAttributesEditorType::setAttribute(SumoXMLAttr attr, const std::string& value
             undoList->begin(tagProperty->getGUIIcon(), TLF("change % attribute", tagProperty->getTagStr()));
         }
         // Set new value of attribute in all edited ACs
-        for (const auto& editedAC : myEditedACs) {
-            editedAC->setAttribute(attr, value, undoList);
+        if (isJunctionSelectionPosition(attr)) {
+            moveJunctionSelection(value);
+        } else {
+            for (const auto& editedAC : myEditedACs) {
+                editedAC->setAttribute(attr, value, undoList);
+            }
         }
         // finish change multiple attributes or ID Attributes
         if ((myEditedACs.size() > 1) || (attr == SUMO_ATTR_ID)) {
@@ -549,6 +554,39 @@ GNEAttributesEditorType::setAttribute(SumoXMLAttr attr, const std::string& value
     refreshAttributesEditor();
     // update frame parent (needed to update other attribute tables)
     myFrameParent->attributeUpdated(attr);
+}
+
+
+bool
+GNEAttributesEditorType::isJunctionSelectionPosition(SumoXMLAttr attr) const {
+    return isEditorTypeEditor() && (attr == SUMO_ATTR_POSITION) && (myEditedACs.size() > 1) &&
+           (myEditedACs.front()->getTagProperty()->getTag() == SUMO_TAG_JUNCTION);
+}
+
+
+void
+GNEAttributesEditorType::moveJunctionSelection(const std::string& value) {
+    const auto undoList = myFrameParent->getViewNet()->getUndoList();
+    const auto clickedAC = myFrameParent->getViewNet()->getInspectedElements().getFirstAC();
+    // the new value belongs to the clicked junction, all junctions are moved by the same offset
+    const Position offset = GNEAttributeCarrier::parse<Position>(value) - GNEAttributeCarrier::parse<Position>(clickedAC->getAttribute(SUMO_ATTR_POSITION));
+    // junctions are merged by their 2D distance, therefore the elevation must not influence the order
+    const Position offset2D(offset.x(), offset.y());
+    std::vector<GNEJunction*> junctions;
+    for (const auto& editedAC : myEditedACs) {
+        junctions.push_back(dynamic_cast<GNEJunction*>(editedAC));
+    }
+    // move the foremost junctions first, so that no junction is placed onto a selected one which has yet to move
+    std::sort(junctions.begin(), junctions.end(), [&offset2D](const GNEJunction * a, const GNEJunction * b) {
+        return a->getNBNode()->getPosition().dotProduct(offset2D) > b->getNBNode()->getPosition().dotProduct(offset2D);
+    });
+    for (const auto& junction : junctions) {
+        // set the custom shape first, the junction may be merged and removed when its position changes
+        if (junction->getNBNode()->hasCustomShape()) {
+            junction->setAttribute(SUMO_ATTR_SHAPE, toString(junction->getNBNode()->getShape().added(offset)), undoList);
+        }
+        junction->setAttribute(SUMO_ATTR_POSITION, toString(junction->getNBNode()->getPosition() + offset), undoList);
+    }
 }
 
 

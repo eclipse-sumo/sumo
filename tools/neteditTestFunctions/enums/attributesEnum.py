@@ -258,33 +258,35 @@ class attrs:
             reset = 25
 
         class inspectSelection:
-            type = 2
-            radius = 3
-            keepClear = 4
-            rightOfWay = 5
-            fringe = 6
-            name = 7
-            parameters = 9
-            parametersButton = 10
-            frontButton = 12
-            helpDialog = 13
-            reset = 14
+            pos = 2
+            type = 3
+            radius = 4
+            keepClear = 5
+            rightOfWay = 6
+            fringe = 7
+            name = 8
+            parameters = 10
+            parametersButton = 11
+            frontButton = 13
+            helpDialog = 14
+            reset = 15
 
         class inspectSelectionTLS:
-            type = 2
-            radius = 3
-            keepClear = 4
-            rightOfWay = 5
-            fringe = 6
-            name = 7
-            tlType = 8
-            tlLayout = 9
-            tl = 11
-            parameters = 14
-            parametersButton = 15
-            frontButton = 17
-            helpDialog = 18
-            reset = 19
+            pos = 2
+            type = 3
+            radius = 4
+            keepClear = 5
+            rightOfWay = 6
+            fringe = 7
+            name = 8
+            tlType = 9
+            tlLayout = 10
+            tl = 12
+            parameters = 15
+            parametersButton = 16
+            frontButton = 18
+            helpDialog = 19
+            reset = 20
 
     # edge
 

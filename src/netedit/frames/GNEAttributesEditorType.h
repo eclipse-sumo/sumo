@@ -173,12 +173,18 @@ protected:
     /// @brief move lane down
     void moveLaneDown();
 
+    /// @brief check if attr is the position of several inspected junctions, which is edited as a relative move
+    bool isJunctionSelectionPosition(SumoXMLAttr attr) const;
+
     /// @}
 
     /// @brief fill start end attributes
     void fillStartEndAttributes(CommonXMLStructure::SumoBaseObject* baseObject) const;
 
 private:
+    /// @brief move the edited junctions by the offset between value and the position of the clicked junction
+    void moveJunctionSelection(const std::string& value);
+
     /// @brief typedef used for pack attributes editor row
     typedef std::map<AttributeType, std::vector<GNEAttributesEditorRow*> > AttributesEditorRows;
 

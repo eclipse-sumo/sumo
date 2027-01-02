@@ -329,6 +329,11 @@ GNEInspectorFrame::inspectElement(GNEAttributeCarrier* AC, GNEAttributeCarrier* 
                     itemsToInspect.push_back(selectedAC);
                 }
             }
+            // put the clicked AC first, so that InspectedElements::getFirstAC() returns it
+            const auto clickedAC = std::find(itemsToInspect.begin(), itemsToInspect.end(), AC);
+            if (clickedAC != itemsToInspect.end()) {
+                std::iter_swap(itemsToInspect.begin(), clickedAC);
+            }
         } else {
             itemsToInspect.push_back(AC);
         }

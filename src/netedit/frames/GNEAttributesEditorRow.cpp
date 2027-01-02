@@ -136,8 +136,8 @@ GNEAttributesEditorRow::showAttributeRow(GNEAttributesEditorType* attributeTable
             ACParent = ACs->retrieveDemandElement(SUMO_TAG_VTYPE_DISTRIBUTION, firstEditedAC->getAttribute(SUMO_ATTR_TYPE), false);
         }
     }
-    // hide editing for unique attributes in case of multi-selection
-    if (multipleEditedACs && attrProperty->isUnique()) {
+    // hide editing for unique attributes in case of multi-selection (junction positions are moved relatively)
+    if (multipleEditedACs && attrProperty->isUnique() && !myAttributeTable->isJunctionSelectionPosition(attribute)) {
         return hideAttributeRow();
     }
     // front element has their own button, and doesn't use the UndoList
@@ -537,7 +537,7 @@ GNEAttributesEditorRow::onCmdSetAttribute(FXObject* obj, FXSelector, void*) {
         // after apply all filters, obtain value
         const std::string newValue = myValueTextField->getText().text();
         // check if the new textField value is valid
-        if (editedAC->isValid(attribute, newValue)) {
+        if (editedAC->isValid(attribute, newValue) && !(newValue.empty() && myAttributeTable->isJunctionSelectionPosition(attribute))) {
             myValueTextField->setTextColor(GUIDesignTextColorBlack);
             myValueTextField->setBackColor(GUIDesignBackgroundColorWhite);
             myValueTextField->killFocus();
@@ -588,6 +588,10 @@ GNEAttributesEditorRow::getAttributeValue(const bool enabled) const {
         } else if (parentTag == SUMO_TAG_DATASET) {
             return ACs->generateDataSetID();
         }
+    }
+    if (myAttributeTable->isJunctionSelectionPosition(attribute)) {
+        // show the position of the clicked junction
+        return myAttributeTable->getFrameParent()->getViewNet()->getInspectedElements().getFirstAC()->getAttribute(attribute);
     }
     if (enabled) {
         // Declare a set of occurring values and insert attribute's values of item (note: We use a set to avoid repeated values)
