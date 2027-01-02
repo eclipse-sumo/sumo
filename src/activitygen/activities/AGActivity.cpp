@@ -51,10 +51,11 @@ AGActivity::possibleTranspMean(AGPosition destination) {
     int CAR = 4;
 
     int transp = 0;
+    const bool carReachable = myHousehold->getTheCity()->isCarReachable(myHousehold->getPosition(), destination);
 
     if (destination.distanceTo(myHousehold->getPosition()) <= myStatData->maxFootDistance) {
         transp = FOOT;
-        if (myHousehold->getCarNbr() != 0) {
+        if (myHousehold->getCarNbr() != 0 && carReachable) {
             transp += CAR;
         }
         if (destination.minDistanceTo(myStatData->busStations) <= myStatData->maxFootDistance
@@ -73,9 +74,9 @@ AGActivity::possibleTranspMean(AGPosition destination) {
     } else if (myHousehold->getCarNbr() != 0) { //all other cases
         if (destination.minDistanceTo(myStatData->busStations) > myStatData->maxFootDistance
                 || myHousehold->getPosition().minDistanceTo(myStatData->busStations) > myStatData->maxFootDistance) {
-            transp = CAR;
+            transp = carReachable ? CAR : 0;
         } else {
-            transp = CAR + BUS;
+            transp = (carReachable ? CAR : 0) + BUS;
         }
     }
     return transp;

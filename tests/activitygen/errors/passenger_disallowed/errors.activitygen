@@ -1,2 +1,6 @@
+Warning: Discarding bus line '102' because stations are not connected for buses.
+Warning: Discarding reverse direction of bus line '102' because stations are not connected for buses.
+Warning: Discarding bus line '101' because stations are not connected for buses.
+Warning: Discarding reverse direction of bus line '101' because stations are not connected for buses.
 Error: No street that allows passenger vehicles found in this city.
 Quitting (on error).

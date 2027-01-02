@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<city>
+    <general inhabitants="24" households="12" childrenAgeLimit="19" retirementAgeLimit="66" carRate="0.9" unemploymentRate="0.0" footDistanceLimit="50" incomingTraffic="4" outgoingTraffic="2" laborDemand="1.2"/>
+    <parameters carPreference="1.0" meanTimePerKmInCity="6" freeTimeActivityRate="0.3" uniformRandomTraffic="0.3" departureVariation="0"/>
+
+    <population>
+        <bracket beginAge="0" endAge="18" peopleNbr="25"/>
+        <bracket beginAge="18" endAge="65" peopleNbr="60"/>
+        <bracket beginAge="65" endAge="90" peopleNbr="15"/>
+    </population>
+
+    <workHours>
+        <opening hour="30600" proportion="0.5"/>
+        <opening hour="32400" proportion="0.5"/>
+        <closing hour="61200" proportion="0.5"/>
+        <closing hour="64800" proportion="0.5"/>
+    </workHours>
+
+    <streets>
+        <street edge="a1" population="10" workPosition="10"/>
+        <street edge="a2" population="10" workPosition="10"/>
+        <street edge="b1" population="10" workPosition="10"/>
+        <street edge="b2" population="10" workPosition="10"/>
+        <street edge="c1" population="2" workPosition="2"/>
+    </streets>
+
+    <cityGates>
+        <entrance edge="a_in" pos="10" incoming="1.0" outgoing="0.0"/>
+        <entrance edge="a_out" pos="50" incoming="0.0" outgoing="1.0"/>
+    </cityGates>
+
+    <schools>
+        <school edge="a1" pos="100" beginAge="0" endAge="18" capacity="50" opening="28800" closing="54000"/>
+        <school edge="b1" pos="100" beginAge="0" endAge="18" capacity="50" opening="28800" closing="54000"/>
+    </schools>
+
+    <busStations>
+        <busStation id="1" edge="a1" pos="10"/>
+        <busStation id="2" edge="b1" pos="10"/>
+        <busStation id="3" edge="c1" pos="10"/>
+    </busStations>
+
+    <busLines>
+        <busLine id="101" maxTripDuration="600">
+            <stations>
+                <station refId="1"/>
+                <station refId="2"/>
+            </stations>
+            <revStations>
+                <station refId="2"/>
+                <station refId="1"/>
+            </revStations>
+            <frequencies>
+                <frequency begin="28800" end="32400" rate="1800"/>
+            </frequencies>
+        </busLine>
+        <busLine id="102" maxTripDuration="600">
+            <stations>
+                <station refId="1"/>
+                <station refId="3"/>
+            </stations>
+            <frequencies>
+                <frequency begin="28800" end="32400" rate="1800"/>
+            </frequencies>
+        </busLine>
+    </busLines>
+</city>

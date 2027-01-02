@@ -25,6 +25,7 @@
 #pragma once
 #include <config.h>
 
+#include <functional>
 #include <iostream>
 #include <vector>
 #include "AGPerson.h"
@@ -47,7 +48,8 @@ public:
      * @param housepos: Position of the households habitation
      * @return if a school was found corresponding to the child's age.
      */
-    bool allocateASchool(std::list<AGSchool>* schools, AGPosition housePos);
+    bool allocateASchool(std::list<AGSchool>* schools, AGPosition housePos,
+                         const std::function<bool(const AGSchool&)>& filter = nullptr);
     /**
      * @return if the child is now without any school
      */

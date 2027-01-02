@@ -613,7 +613,7 @@ buses do not show up in the simulation.
 - According to some distance criteria between locations and bus
 stations, fewer care trips are generated since people are assumed to
 take the bus. Public transport travel times are not considered.
-- Activitigen assumes a fully connected network and may created invalid trips if the input network isn't fully connected. A possible solution is to filter out invalid trips with the command `duarouter -n your.net.xml -r old.rou.xml --ignore-errors --write-trips -o filtered.rou.xml` but this may also reduce a lot of traffic and require compensation elsewhere
+- ActivityGen validates network connectivity and vehicle class permissions when assigning workplaces, schools, free-time destinations, city gates, random trips, and bus lines. Isolated households or disconnected bus lines that cannot be routed are skipped with a warning.
 
 ## Model Documentation
 

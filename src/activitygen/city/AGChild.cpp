@@ -53,7 +53,8 @@ AGChild::setSchool(AGSchool* school) {
 }
 
 bool
-AGChild::allocateASchool(std::list<AGSchool>* schools, AGPosition housePos) {
+AGChild::allocateASchool(std::list<AGSchool>* schools, AGPosition housePos,
+                         const std::function<bool(const AGSchool&)>& filter) {
     double minDist = std::numeric_limits<double>::infinity();
     AGSchool* sch = nullptr;
     if (schools->size() == 0) {
@@ -62,7 +63,9 @@ AGChild::allocateASchool(std::list<AGSchool>* schools, AGPosition housePos) {
     std::list<AGSchool>::iterator it;
 
     for (it = schools->begin(); it != schools->end(); ++it) {
-        if (it->acceptThisAge(age) && it->getPlaces() > 0 && housePos.distanceTo(it->getPosition()) < minDist) {
+        if (it->acceptThisAge(age) && it->getPlaces() > 0
+                && (!filter || filter(*it))
+                && housePos.distanceTo(it->getPosition()) < minDist) {
             minDist = housePos.distanceTo(it->getPosition());
             sch = &(*it);
         }

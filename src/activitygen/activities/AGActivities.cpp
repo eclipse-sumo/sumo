@@ -26,7 +26,9 @@
 #include <config.h>
 
 #include <sstream>
+#include <utils/common/MsgHandler.h>
 #include <utils/common/RandHelper.h>
+#include <utils/common/ToString.h>
 #include <activitygen/city/AGTime.h>
 #include "AGWorkAndSchool.h"
 #include "AGFreeTime.h"
@@ -111,6 +113,9 @@ AGActivities::generateActivityTrips() {
     }
 
     std::cout << "after random traffic: " << trips.size() << std::endl;
+    if (myNumDiscardedTrips > 0) {
+        WRITE_WARNINGF(TL("Discarded % invalid trips due to missing network connectivity."), toString(myNumDiscardedTrips));
+    }
 }
 
 bool
@@ -143,7 +148,13 @@ AGActivities::generateTrips(AGHousehold& hh) {
         addTrips(ft.getPartialActivityTrips(), &temporaTrips);
         //cout << "after this hh: " << temporaTrips.size() << " we have: " << trips.size() << endl;
         //trips of all activities generated:
-        addTrips(temporaTrips, &trips);
+        for (const AGTrip& trip : temporaTrips) {
+            if (trip.isValid(*myCity)) {
+                trips.push_back(trip);
+            } else {
+                ++myNumDiscardedTrips;
+            }
+        }
     }
     return generated;
 }
@@ -155,18 +166,28 @@ AGActivities::generateBusTraffic(AGBusLine bl) {
     /**
      * Buses in the first direction
      */
-    for (itB = bl.buses.begin(); itB != bl.buses.end(); ++itB) {
+    if (!bl.buses.empty()) {
         if (bl.stations.size() < 1) {
             return false;
         }
-        AGTrip t(bl.stations.front(), bl.stations.back(), *itB, itB->getDeparture());
+        std::list<AGPosition> via;
         for (itS = bl.stations.begin(); itS != bl.stations.end(); ++itS) {
-            if (*itS == t.getDep() || *itS == t.getArr()) {
+            if (*itS == bl.stations.front() || *itS == bl.stations.back()) {
                 continue;
             }
-            t.addLayOver(*itS);
+            via.push_back(*itS);
         }
-        trips.push_back(t);
+        if (!myCity->isEdgeSequenceValid(bl.stations.front(), via, bl.stations.back(), SVC_BUS)) {
+            WRITE_WARNINGF(TL("Discarding bus line '%' because stations are not connected for buses."), bl.getID());
+        } else {
+            for (itB = bl.buses.begin(); itB != bl.buses.end(); ++itB) {
+                AGTrip t(bl.stations.front(), bl.stations.back(), *itB, itB->getDeparture());
+                for (const AGPosition& pos : via) {
+                    t.addLayOver(pos);
+                }
+                trips.push_back(t);
+            }
+        }
     }
     /**
      * Buses in the return direction
@@ -175,18 +196,25 @@ AGActivities::generateBusTraffic(AGBusLine bl) {
     if (bl.revStations.empty()) {
         return true;    //in this case, no return way: everything is ok.
     }
-    for (itB = bl.revBuses.begin(); itB != bl.revBuses.end(); ++itB) {
-        if (bl.revStations.size() < 1) {
-            return false;
-        }
-        AGTrip t(bl.revStations.front(), bl.revStations.back(), *itB, itB->getDeparture());
+    if (!bl.revBuses.empty()) {
+        std::list<AGPosition> revVia;
         for (itS = bl.revStations.begin(); itS != bl.revStations.end(); ++itS) {
-            if (*itS == t.getDep() || *itS == t.getArr()) {
+            if (*itS == bl.revStations.front() || *itS == bl.revStations.back()) {
                 continue;
             }
-            t.addLayOver(*itS);
+            revVia.push_back(*itS);
         }
-        trips.push_back(t);
+        if (!myCity->isEdgeSequenceValid(bl.revStations.front(), revVia, bl.revStations.back(), SVC_BUS)) {
+            WRITE_WARNINGF(TL("Discarding reverse direction of bus line '%' because stations are not connected for buses."), bl.getID());
+        } else {
+            for (itB = bl.revBuses.begin(); itB != bl.revBuses.end(); ++itB) {
+                AGTrip t(bl.revStations.front(), bl.revStations.back(), *itB, itB->getDeparture());
+                for (const AGPosition& pos : revVia) {
+                    t.addLayOver(pos);
+                }
+                trips.push_back(t);
+            }
+        }
     }
     return true;
 }
@@ -208,14 +236,33 @@ AGActivities::generateInOutTraffic() {
     std::list<AGAdult>::iterator itA;
 
     for (itA = myCity->peopleIncoming.begin(); itA != myCity->peopleIncoming.end(); ++itA) {
-        int posi = myCity->statData.getRandomCityGateByIncoming();
+        if (!itA->isWorking()) {
+            continue;
+        }
+        const AGPosition workPos = itA->getWorkPosition().getPosition();
+        int inPos = myCity->statData.getRandomCityGateByIncoming();
+        if (!myCity->isConnected(myCity->cityGates[inPos], workPos, SVC_PASSENGER)) {
+            inPos = myCity->getReachableCityGate(workPos, true);
+        }
+        if (inPos < 0) {
+            myNumDiscardedTrips += 2;
+            continue;
+        }
         std::string nom(generateName(num, "carIn"));
-        AGTrip wayTrip(myCity->cityGates[posi], itA->getWorkPosition().getPosition(), nom, itA->getWorkPosition().getOpening());
+        AGTrip wayTrip(myCity->cityGates[inPos], workPos, nom, itA->getWorkPosition().getOpening());
         //now we put the estimated time of entrance in the city.
         wayTrip.setDepTime(wayTrip.estimateDepTime(wayTrip.getTime(), myCity->statData.speedTimePerKm));
-        AGTrip retTrip(itA->getWorkPosition().getPosition(), myCity->cityGates[posi], nom, itA->getWorkPosition().getClosing());
         trips.push_back(wayTrip);
-        trips.push_back(retTrip);
+        int outPos = inPos;
+        if (!myCity->isConnected(workPos, myCity->cityGates[outPos], SVC_PASSENGER)) {
+            outPos = myCity->getReachableCityGate(workPos, false);
+        }
+        if (outPos >= 0) {
+            AGTrip retTrip(workPos, myCity->cityGates[outPos], nom, itA->getWorkPosition().getClosing());
+            trips.push_back(retTrip);
+        } else {
+            ++myNumDiscardedTrips;
+        }
         ++num;
     }
     return true;
@@ -254,10 +301,9 @@ AGActivities::generateRandomTraffic() {
     std::cout << "added uniform random trips: " << nbrRandUni << std::endl;
     //END OF TESTS
     for (int i = 0; i < nbrRandUni; ++i) {
-        AGPosition dep(myCity->getRandomStreet());
-        AGPosition arr(myCity->getRandomStreet());
+        const std::pair<AGPosition, AGPosition> endpoints = myCity->getRandomConnectedPair();
         AGTime depTime(RandHelper::rand(nbrDays * 86400));
-        AGTrip rdtr(dep, arr, generateName(i, "randUni"), depTime.getTime() % 86400, depTime.getDay() + 1);
+        AGTrip rdtr(endpoints.first, endpoints.second, generateName(i, "randUni"), depTime.getTime() % 86400, depTime.getDay() + 1);
         rdtr.setType("random");
         trips.push_back(rdtr);
     }

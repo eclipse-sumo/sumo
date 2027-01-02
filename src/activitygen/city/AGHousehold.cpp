@@ -127,18 +127,45 @@ AGHousehold::isCloseFromPubTransport(std::map<int, AGPosition>* pubTransport) {
     return true;
 }
 
+bool
+AGHousehold::isLocationReachable(const AGPosition& pos, bool allowCityGate) const {
+    if (allowCityGate ? myCity->isCarReachable(myLocation, pos) : myCity->isRoundTripValid(myLocation, pos)) {
+        return true;
+    }
+    if (myLocation.distanceTo(pos) <= myCity->statData.maxFootDistance) {
+        return true;
+    }
+    if (myCity->hasValidBusLines()
+            && myLocation.minDistanceTo(myCity->statData.busStations) <= myCity->statData.maxFootDistance
+            && pos.minDistanceTo(myCity->statData.busStations) <= myCity->statData.maxFootDistance) {
+        return true;
+    }
+    return false;
+}
+
 void
 AGHousehold::regenerate() {
     //only allocation of work or school to people will change
+    const bool fullyConnected = myCity->isPassengerNetworkStronglyConnected();
+    std::function<bool(const AGSchool&)> schoolFilter;
+    std::function<bool(const AGWorkPosition&)> workFilter;
+    if (!fullyConnected) {
+        schoolFilter = [this](const AGSchool& sch) {
+            return isLocationReachable(sch.getPosition(), false);
+        };
+        workFilter = [this](const AGWorkPosition& wp) {
+            return isLocationReachable(wp.getPosition(), true);
+        };
+    }
     std::list<AGChild>::iterator itC;
     std::list<AGAdult>::iterator itA;
     for (itC = myChildren.begin(); itC != myChildren.end(); ++itC) {
         if (itC->haveASchool()) {
             if (itC->leaveSchool()) {
-                itC->allocateASchool(&(myCity->schools), getPosition());
+                itC->allocateASchool(&(myCity->schools), getPosition(), schoolFilter);
             }
         } else {
-            itC->allocateASchool(&(myCity->schools), getPosition());
+            itC->allocateASchool(&(myCity->schools), getPosition(), schoolFilter);
         }
     }
     for (itA = myAdults.begin(); itA != myAdults.end(); ++itA) {
@@ -147,7 +174,7 @@ AGHousehold::regenerate() {
         }
 
         if (myCity->statData.workPositions > 0) {
-            itA->tryToWork(1 - myCity->statData.unemployement, &(myCity->workPositions));
+            itA->tryToWork(1 - myCity->statData.unemployement, &(myCity->workPositions), workFilter);
 
         } else {
             std::cout << "Not enough work positions in AGHousehold::regenerate. Should not happen!" << std::endl;
@@ -157,11 +184,18 @@ AGHousehold::regenerate() {
 
 bool
 AGHousehold::allocateChildrenSchool() {
+    const bool fullyConnected = myCity->isPassengerNetworkStronglyConnected();
+    std::function<bool(const AGSchool&)> schoolFilter;
+    if (!fullyConnected) {
+        schoolFilter = [this](const AGSchool& sch) {
+            return isLocationReachable(sch.getPosition(), false);
+        };
+    }
     std::list<AGChild>::iterator it;
     bool oneRemainsAtHome = false;
 
     for (it = myChildren.begin(); it != myChildren.end(); ++it) {
-        if (!it->allocateASchool(&(myCity->schools), myLocation)) {
+        if (!it->allocateASchool(&(myCity->schools), myLocation, schoolFilter)) {
             oneRemainsAtHome = true;
         }
     }
@@ -170,6 +204,13 @@ AGHousehold::allocateChildrenSchool() {
 
 bool
 AGHousehold::allocateAdultsWork() {
+    const bool fullyConnected = myCity->isPassengerNetworkStronglyConnected();
+    std::function<bool(const AGWorkPosition&)> workFilter;
+    if (!fullyConnected) {
+        workFilter = [this](const AGWorkPosition& wp) {
+            return isLocationReachable(wp.getPosition(), true);
+        };
+    }
     std::list<AGAdult>::iterator it;
     for (it = myAdults.begin(); it != myAdults.end(); ++it) {
         if (myCity->statData.workPositions <= 0) {
@@ -177,7 +218,7 @@ AGHousehold::allocateAdultsWork() {
             return false;
 
         } else {
-            it->tryToWork(1 - myCity->statData.unemployement, &(myCity->workPositions));
+            it->tryToWork(1 - myCity->statData.unemployement, &(myCity->workPositions), workFilter);
         }
     }
     return true;

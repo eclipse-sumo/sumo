@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T05:57:46.594636+00:00 by Eclipse SUMO activitygen v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<activitygenConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/activitygenConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <stat-file value="activitygen-example.stat.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="routes.activitygen"/>
+    </output>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+    <random_number>
+        <seed value="1"/>
+    </random_number>
+
+</activitygenConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="default" vClass="passenger" color="red"/>
+    <vType id="random" vClass="passenger" color="blue"/>
+    <vType id="bus" vClass="bus" color="green"/>
+
+    <trip id="randUni23:1" type="random" depart="1983.00" departPos="176.78" arrivalPos="53.59" arrivalSpeed="0.00" from="b2" to="b2"/>
+    <trip id="randUni26:1" type="random" depart="9159.00" departPos="131.26" arrivalPos="2.03" arrivalSpeed="0.00" from="a1" to="a2"/>
+    <trip id="randUni30:1" type="random" depart="12106.00" departPos="158.74" arrivalPos="156.08" arrivalSpeed="0.00" from="b2" to="b2"/>
+    <trip id="randUni4:1" type="random" depart="14089.00" departPos="57.66" arrivalPos="167.93" arrivalSpeed="0.00" from="a_in" to="a1"/>
+    <trip id="randUni15:1" type="random" depart="14313.00" departPos="84.17" arrivalPos="62.23" arrivalSpeed="0.00" from="a2" to="a2"/>
+    <trip id="randUni18:1" type="random" depart="15787.00" departPos="135.49" arrivalPos="9.66" arrivalSpeed="0.00" from="a3" to="a1"/>
+    <trip id="randUni1:1" type="random" depart="26703.00" departPos="3.97" arrivalPos="81.39" arrivalSpeed="0.00" from="a_in" to="a_out"/>
+    <trip id="bl101b1:1" type="bus" depart="28800.00" departPos="10.00" arrivalPos="10.00" arrivalSpeed="0.00" from="a1" to="b1"/>
+    <trip id="bl101b2:3" type="bus" depart="28800.00" departPos="10.00" arrivalPos="10.00" arrivalSpeed="0.00" from="b1" to="a1"/>
+    <trip id="h7c1:1" type="default" depart="28800.00" departPos="170.29" arrivalPos="170.29" arrivalSpeed="0.00" from="a2" via="a1" to="a2"/>
+    <trip id="h7c1:3" type="default" depart="28800.00" departPos="170.29" arrivalPos="170.29" arrivalSpeed="0.00" from="a2" via="a1" to="a2"/>
+    <trip id="h3c1:1" type="default" depart="30599.00" departPos="20.47" arrivalPos="50.00" arrivalSpeed="0.00" from="a1" to="a_out"/>
+    <trip id="carIn4:1" type="default" depart="30599.00" departPos="10.00" arrivalPos="36.86" arrivalSpeed="0.00" from="a_in" to="a2"/>
+    <trip id="bl101b2:1" type="bus" depart="30600.00" departPos="10.00" arrivalPos="10.00" arrivalSpeed="0.00" from="a1" to="b1"/>
+    <trip id="bl101b1:3" type="bus" depart="30600.00" departPos="10.00" arrivalPos="10.00" arrivalSpeed="0.00" from="b1" to="a1"/>
+    <trip id="h1c1:1" type="default" depart="30600.00" departPos="114.82" arrivalPos="37.25" arrivalSpeed="0.00" from="a1" to="a1"/>
+    <trip id="h6c1:1" type="default" depart="30600.00" departPos="8.17" arrivalPos="133.95" arrivalSpeed="0.00" from="a2" to="a1"/>
+    <trip id="h8c1:1" type="default" depart="30600.00" departPos="89.60" arrivalPos="6.97" arrivalSpeed="0.00" from="b1" to="b2"/>
+    <trip id="carIn2:1" type="default" depart="30600.00" departPos="10.00" arrivalPos="47.22" arrivalSpeed="0.00" from="a_in" to="a1"/>
+    <trip id="randUni31:1" type="random" depart="31653.00" departPos="52.86" arrivalPos="147.67" arrivalSpeed="0.00" from="a1" to="a3"/>
+    <trip id="carIn1:1" type="default" depart="32398.00" departPos="10.00" arrivalPos="50.00" arrivalSpeed="0.00" from="a_in" to="a_out"/>
+    <trip id="h7c1:5" type="default" depart="32399.00" departPos="170.29" arrivalPos="50.00" arrivalSpeed="0.00" from="a2" to="a_out"/>
+    <trip id="carIn3:1" type="default" depart="32399.00" departPos="10.00" arrivalPos="56.48" arrivalSpeed="0.00" from="a_in" to="a2"/>
+    <trip id="h4c1:1" type="default" depart="32400.00" departPos="138.88" arrivalPos="60.47" arrivalSpeed="0.00" from="a1" to="a1"/>
+    <trip id="h5c1:1" type="default" depart="32400.00" departPos="9.01" arrivalPos="82.42" arrivalSpeed="0.00" from="a2" to="a2"/>
+    <trip id="h7c2:1" type="default" depart="32400.00" departPos="170.29" arrivalPos="83.40" arrivalSpeed="0.00" from="a2" to="a1"/>
+    <trip id="h9c1:1" type="default" depart="32400.00" departPos="161.48" arrivalPos="28.08" arrivalSpeed="0.00" from="b1" to="b1"/>
+    <trip id="h11c1:1" type="default" depart="32400.00" departPos="101.91" arrivalPos="175.28" arrivalSpeed="0.00" from="b2" to="b1"/>
+    <trip id="randUni25:1" type="random" depart="33039.00" departPos="50.57" arrivalPos="125.19" arrivalSpeed="0.00" from="a_in" to="a3"/>
+    <trip id="randUni0:1" type="random" depart="53348.00" departPos="8.93" arrivalPos="88.13" arrivalSpeed="0.00" from="b2" to="b2"/>
+    <trip id="randUni3:1" type="random" depart="56128.00" departPos="115.95" arrivalPos="76.03" arrivalSpeed="0.00" from="b1" to="b1"/>
+    <trip id="randUni29:1" type="random" depart="56946.00" departPos="128.20" arrivalPos="163.93" arrivalSpeed="0.00" from="a2" to="a3"/>
+    <trip id="randUni27:1" type="random" depart="58272.00" departPos="120.70" arrivalPos="136.00" arrivalSpeed="0.00" from="c1" to="c1"/>
+    <trip id="randUni28:1" type="random" depart="60355.00" departPos="2.78" arrivalPos="177.93" arrivalSpeed="0.00" from="a_in" to="a3"/>
+    <trip id="randUni17:1" type="random" depart="60940.00" departPos="46.73" arrivalPos="18.20" arrivalSpeed="0.00" from="b1" to="b2"/>
+    <trip id="h1c1:3" type="default" depart="61200.00" departPos="37.25" arrivalPos="114.82" arrivalSpeed="0.00" from="a1" to="a1"/>
+    <trip id="h4c1:3" type="default" depart="61200.00" departPos="60.47" arrivalPos="138.88" arrivalSpeed="0.00" from="a1" to="a1"/>
+    <trip id="h5c1:3" type="default" depart="61200.00" departPos="82.42" arrivalPos="9.01" arrivalSpeed="0.00" from="a2" to="a2"/>
+    <trip id="h7c1:7" type="default" depart="61200.00" departPos="10.00" arrivalPos="170.29" arrivalSpeed="0.00" from="a_in" to="a2"/>
+    <trip id="h8c1:3" type="default" depart="61200.00" departPos="6.97" arrivalPos="89.60" arrivalSpeed="0.00" from="b2" to="b1"/>
+    <trip id="h9c1:3" type="default" depart="61200.00" departPos="28.08" arrivalPos="161.48" arrivalSpeed="0.00" from="b1" to="b1"/>
+    <trip id="carIn2:3" type="default" depart="61200.00" departPos="47.22" arrivalPos="50.00" arrivalSpeed="0.00" from="a1" to="a_out"/>
+    <trip id="h3c1:3" type="default" depart="64800.00" departPos="10.00" arrivalPos="20.47" arrivalSpeed="0.00" from="a_in" to="a1"/>
+    <trip id="h6c1:3" type="default" depart="64800.00" departPos="133.95" arrivalPos="8.17" arrivalSpeed="0.00" from="a1" to="a2"/>
+    <trip id="h7c2:3" type="default" depart="64800.00" departPos="83.40" arrivalPos="170.29" arrivalSpeed="0.00" from="a1" to="a2"/>
+    <trip id="h11c1:3" type="default" depart="64800.00" departPos="175.28" arrivalPos="101.91" arrivalSpeed="0.00" from="b1" to="b2"/>
+    <trip id="carIn1:3" type="default" depart="64800.00" departPos="50.00" arrivalPos="50.00" arrivalSpeed="0.00" from="a_out" to="a_out"/>
+    <trip id="carIn3:3" type="default" depart="64800.00" departPos="56.48" arrivalPos="50.00" arrivalSpeed="0.00" from="a2" to="a_out"/>
+    <trip id="carIn4:3" type="default" depart="64800.00" departPos="36.86" arrivalPos="50.00" arrivalSpeed="0.00" from="a2" to="a_out"/>
+    <trip id="randUni33:1" type="random" depart="65597.00" departPos="51.78" arrivalPos="115.35" arrivalSpeed="0.00" from="b2" to="b1"/>
+    <trip id="randUni20:1" type="random" depart="68646.00" departPos="125.02" arrivalPos="19.75" arrivalSpeed="0.00" from="b1" to="b1"/>
+    <trip id="h4c1:5" type="default" depart="69885.00" departPos="138.88" arrivalPos="52.05" arrivalSpeed="0.00" from="a1" to="a2"/>
+    <trip id="randUni8:1" type="random" depart="76193.00" departPos="189.59" arrivalPos="149.11" arrivalSpeed="0.00" from="a1" to="a3"/>
+    <trip id="randUni5:1" type="random" depart="77742.00" departPos="76.18" arrivalPos="129.68" arrivalSpeed="0.00" from="b2" to="b3"/>
+    <trip id="h8c1:5" type="default" depart="79282.00" departPos="89.60" arrivalPos="128.04" arrivalSpeed="0.00" from="b1" to="b2"/>
+    <trip id="h10c1:1" type="default" depart="81848.00" departPos="165.54" arrivalPos="21.60" arrivalSpeed="0.00" from="b2" to="b3"/>
+    <trip id="h10c1:2" type="default" depart="81957.00" departPos="21.60" arrivalPos="165.54" arrivalSpeed="0.00" from="b3" to="b2"/>
+    <trip id="h7c1:9" type="default" depart="83710.00" departPos="170.29" arrivalPos="193.92" arrivalSpeed="0.00" from="a2" to="a1"/>
+    <trip id="h8c1:6" type="default" depart="84870.00" departPos="128.04" arrivalPos="89.60" arrivalSpeed="0.00" from="b2" to="b1"/>
+    <trip id="h11c1:5" type="default" depart="85375.00" departPos="101.91" arrivalPos="123.27" arrivalSpeed="0.00" from="b2" to="b1"/>
+    <trip id="h9c1:5" type="default" depart="85452.00" departPos="161.48" arrivalPos="85.56" arrivalSpeed="0.00" from="b1" to="b1"/>
+    <trip id="h9c1:6" type="default" depart="85507.00" departPos="85.56" arrivalPos="161.48" arrivalSpeed="0.00" from="b1" to="b1"/>
+    <trip id="h11c1:6" type="default" depart="85544.00" departPos="123.27" arrivalPos="101.91" arrivalSpeed="0.00" from="b1" to="b2"/>
+    <trip id="h4c1:6" type="default" depart="85669.00" departPos="52.05" arrivalPos="138.88" arrivalSpeed="0.00" from="a2" to="a1"/>
+    <trip id="h7c1:10" type="default" depart="86143.00" departPos="193.92" arrivalPos="170.29" arrivalSpeed="0.00" from="a1" to="a2"/>
+</routes>

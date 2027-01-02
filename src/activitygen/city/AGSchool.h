@@ -48,7 +48,7 @@ public:
     int getBeginAge();
     int getEndAge();
     bool acceptThisAge(int age);
-    AGPosition getPosition();
+    AGPosition getPosition() const;
     int getClosingHour();
     int getOpeningHour();
 

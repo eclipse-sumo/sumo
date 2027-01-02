@@ -111,6 +111,8 @@ public:
     AGPosition getPosition();
 
 private:
+    bool isLocationReachable(const AGPosition& pos, bool allowCityGate = false) const;
+
     AGCity* myCity;
     AGPosition myLocation;
     int myId;
