@@ -322,6 +322,11 @@ private:
  */
 extern const std::string& getVehicleClassNames(SVCPermissions permissions, bool expand = false);
 
+/// @brief Format lane change permissions, including the explicit restriction for all ordinary classes.
+inline const std::string& getLaneChangeClassNames(SVCPermissions permissions) {
+    return permissions == SVC_IGNORING ? SumoVehicleClassStrings.getString(SVC_IGNORING) : getVehicleClassNames(permissions);
+}
+
 /// @brief returns the number of (non-grouping) vehicle classes
 extern int getNumVehicleClasses();
 
