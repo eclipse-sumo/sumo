@@ -287,6 +287,50 @@ def differentOrderings(edgeIDs, o1, o2):
     return True
 
 
+def findDiamondCrossings(edges, nodes):
+    """Find junctions where two tracks cross without a connection between the tracks."""
+    representatives = {edge: edge for edge in edges}
+    representatives.update({edge.getBidi(): edge for edge in edges if edge.getBidi() is not None})
+    railClasses = {"tram", "rail_urban", "rail", "rail_electric", "subway", "cable_car",
+                   "rail_fast", "rail_slow", "lightrail", "cityrail"}
+    railwayPermissions = railClasses | {"taxi"}
+    diamonds = set()
+    for node in nodes:
+        incident = node.getIncoming() + node.getOutgoing()
+        if not all(edge in representatives for edge in incident):
+            continue
+        tracks = {representatives[edge] for edge in incident}
+        if len(tracks) != 4:
+            continue
+        permissions = [set(edge.getPermissions()) for edge in tracks]
+        if not all(p & railClasses and p <= railwayPermissions for p in permissions):
+            continue
+
+        movements = set()
+        for connection in node.getConnections():
+            if connection.getFrom() in representatives and connection.getTo() in representatives:
+                source = representatives[connection.getFrom()]
+                target = representatives[connection.getTo()]
+                if source != target:
+                    movements.add(frozenset((source, target)))
+        if len(movements) != 2:
+            continue
+
+        headings = {}
+        for edge in tracks:
+            shape = edge.getShape(True)
+            if edge.getToNode() == node:
+                shape = shape[::-1]
+            nextPoint = next((p for p in shape[1:] if p != shape[0]), None)
+            if nextPoint is not None:
+                headings[gh.angleTo2D(shape[0], nextPoint)] = edge
+        if len(headings) == 4:
+            around = [headings[angle] for angle in sorted(headings)]
+            if movements == {frozenset(around[::2]), frozenset(around[1::2])}:
+                diamonds.add(node)
+    return diamonds
+
+
 def computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, region):
     """
     precondition: network is rotated so that the mainLine is on the horizontal
@@ -298,11 +342,13 @@ def computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, regio
     # step 1: find ordering constraints
     orderings = []
     nodes = getNodes(edges)
+    diamonds = findDiamondCrossings(edges, nodes)
     edgeIDs = set([e.getID() for e in edges])
     xyNodes = [(nodeCoords[n.getID()], n) for n in nodes]
     xyNodes.sort(key=lambda x: x[0][0])
 
     prevOrdering = None
+    prevDiamond = False
     sameOrdering = []
     for (x, y), node in xyNodes:
         node._newX = x
@@ -329,9 +375,11 @@ def computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, regio
             ordering.sort(key=lambda x: x[0])
             ordering = [vn for y, vn in ordering]
 
-            if differentOrderings(edgeIDs, ordering, prevOrdering):
+            diamond = node in diamonds
+            if diamond != prevDiamond or differentOrderings(edgeIDs, ordering, prevOrdering):
                 orderings.append((node.getID(), ordering))
                 prevOrdering = ordering
+                prevDiamond = diamond
                 if options.verbose2:
                     print(x, list(map(lambda vn: vn.getID(), ordering)))
             else:
@@ -340,7 +388,7 @@ def computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, regio
                     print("sameOrdering:", prevOrdering, ordering)
 
     # step 3:
-    nodeYValues = optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region)
+    nodeYValues = optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region, diamonds)
 
     # step 4: apply yValues to virtual nodes that were skipped
     if nodeYValues:
@@ -354,7 +402,7 @@ def computeTrackOrdering(options, mainLine, edges, nodeCoords, edgeShapes, regio
     return nodeYValues
 
 
-def optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region):
+def optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region, diamonds):
     constrainedEdges = set()
     for _, ordering in orderings:
         for vNode in ordering:
@@ -370,7 +418,9 @@ def optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region):
     yOrderConstraints = []
     for nodeID, ordering in orderings:
         for vNode, vNode2 in zip(ordering[:-1], ordering[1:]):
-            yOrderConstraints.append((nodeIndex[vNode], nodeIndex[vNode2]))
+            # A diamond can fit between adjacent tracks at half the usual spacing on each side.
+            gap = options.trackOffset / 2 if vNode in diamonds or vNode2 in diamonds else options.trackOffset
+            yOrderConstraints.append((nodeIndex[vNode], nodeIndex[vNode2], gap))
 
     # collect constraints for keeping edges parallel
     yPrios = []
@@ -399,7 +449,7 @@ def optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region):
     # we use m slack variables for the differences between y-values (one per edge)
     # x2 =  [x, s]
 
-    b_ub = [0] * m2 + [-options.trackOffset] * len(yOrderConstraints)
+    b_ub = [0] * m2 + [-gap for _, _, gap in yOrderConstraints]
     A_ub = np.zeros((q, n))
 
     row = 0
@@ -416,7 +466,7 @@ def optimizeTrackOrder(options, edges, nodes, orderings, nodeCoords, region):
         row += 1
 
     # encode inequalities for ordering
-    for index1, index2 in yOrderConstraints:
+    for index1, index2, _ in yOrderConstraints:
         A_ub[row][index1] = 1
         A_ub[row][index2] = -1
         row += 1
