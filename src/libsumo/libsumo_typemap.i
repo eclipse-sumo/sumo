@@ -89,6 +89,18 @@
     $1 = &col;
 }
 
+// SWIG has no keyword arguments for overloaded functions, so Python gets one function that selects the version by the type of the position
+%rename(_addAtNumber) SWIG_MODULE::Person::add(const std::string&, const std::string&, double, double, const std::string);
+%rename(_addAtKeyword) SWIG_MODULE::Person::add(const std::string&, const std::string&, const std::string&, double, const std::string);
+%extend SWIG_MODULE::Person {
+%pythoncode %{
+    @staticmethod
+    def add(personID, edgeID, pos, depart=-3, typeID="DEFAULT_PEDTYPE"):
+        add = person._addAtKeyword if isinstance(pos, str) else person._addAtNumber
+        return add(personID, edgeID, pos, depart, typeID)
+%}
+}
+
 %typemap(in) const std::vector<int>& (std::vector<int> vars) {
     const Py_ssize_t size = PySequence_Size($input);
     for (Py_ssize_t i = 0; i < size; i++) {
