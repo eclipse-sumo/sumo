@@ -28,6 +28,9 @@ speed_given_deviation
 # checks using the given speed when speedDev is present but quite low
 speed_given_deviation_low
 
+# checks using the given speed when desiredMaxSpeed is below the edge speed limit (refs #15535)
+speed_given_desiredMaxSpeed
+
 # checks using the maximum speed (bounded by lane's vmax)
 speed_max__lanelimit
 
