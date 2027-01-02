@@ -29,7 +29,6 @@
 #include <utils/common/iodevices/OutputDevice.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/common/SUMOXMLDefinitions.h>
-#include <utils/sysframe/GeoConvHelper.h>
 #include <utils/common/FileHelpers.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/StringTokenizer.h>
@@ -66,6 +65,7 @@ RORouteHandler::RORouteHandler(RONet& net, const std::string& file,
     myActiveContainerPlanSize(0),
     myTryRepair(tryRepair),
     myEmptyDestinationsAllowed(emptyDestinationsAllowed),
+    myMapMatchEdgePos(OptionsCont::getOptions().exists("mapmatch.edgepos") && OptionsCont::getOptions().getBool("mapmatch.edgepos")),
     myErrorOutput(ignoreErrors ? MsgHandler::getWarningInstance() : MsgHandler::getErrorInstance()),
     myBegin(string2time(OptionsCont::getOptions().getString("begin"))),
     myKeepVTypeDist(OptionsCont::getOptions().getBool("keep-vtype-distributions")),
@@ -118,6 +118,9 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
             vClass = type->vehicleClass;
         }
     }
+    // mapmatched positions on the first and last edge
+    double departPos = -1;
+    double arrivalPos = -1;
     // from-attributes
     const std::string rid = "for " + element + " '" + myVehicleParameter->id + "'";
     if ((useTaz || (!attrs.hasAttribute(SUMO_ATTR_FROM) && !attrs.hasAttribute(SUMO_ATTR_FROMXY) && !attrs.hasAttribute(SUMO_ATTR_FROMLONLAT))) &&
@@ -141,13 +144,13 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
             }
         }
     } else if (attrs.hasAttribute(SUMO_ATTR_FROMXY)) {
-        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_FROMXY, myVehicleParameter->id.c_str(), ok), false, vClass, myActiveRoute, rid, true, ok);
+        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_FROMXY, myVehicleParameter->id.c_str(), ok), false, vClass, myActiveRoute, rid, true, ok, false, &departPos);
         if (myMapMatchTAZ && ok) {
             myVehicleParameter->fromTaz = myActiveRoute.back()->getID();
             myVehicleParameter->parametersSet |= VEHPARS_FROM_TAZ_SET;
         }
     } else if (attrs.hasAttribute(SUMO_ATTR_FROMLONLAT)) {
-        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_FROMLONLAT, myVehicleParameter->id.c_str(), ok), true, vClass, myActiveRoute, rid, true, ok);
+        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_FROMLONLAT, myVehicleParameter->id.c_str(), ok), true, vClass, myActiveRoute, rid, true, ok, false, &departPos);
         if (myMapMatchTAZ && ok) {
             myVehicleParameter->fromTaz = myActiveRoute.back()->getID();
             myVehicleParameter->parametersSet |= VEHPARS_FROM_TAZ_SET;
@@ -205,13 +208,13 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
             }
         }
     } else if (attrs.hasAttribute(SUMO_ATTR_TOXY)) {
-        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_TOXY, myVehicleParameter->id.c_str(), ok, true), false, vClass, myActiveRoute, rid, false, ok);
+        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_TOXY, myVehicleParameter->id.c_str(), ok, true), false, vClass, myActiveRoute, rid, false, ok, false, &arrivalPos);
         if (myMapMatchTAZ && ok) {
             myVehicleParameter->toTaz = myActiveRoute.back()->getID();
             myVehicleParameter->parametersSet |= VEHPARS_TO_TAZ_SET;
         }
     } else if (attrs.hasAttribute(SUMO_ATTR_TOLONLAT)) {
-        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_TOLONLAT, myVehicleParameter->id.c_str(), ok, true), true, vClass, myActiveRoute, rid, false, ok);
+        parseGeoEdges(attrs.get<PositionVector>(SUMO_ATTR_TOLONLAT, myVehicleParameter->id.c_str(), ok, true), true, vClass, myActiveRoute, rid, false, ok, false, &arrivalPos);
         if (myMapMatchTAZ && ok) {
             myVehicleParameter->toTaz = myActiveRoute.back()->getID();
             myVehicleParameter->parametersSet |= VEHPARS_TO_TAZ_SET;
@@ -219,9 +222,27 @@ RORouteHandler::parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, b
     } else {
         parseEdges(attrs.getOpt<std::string>(SUMO_ATTR_TO, myVehicleParameter->id.c_str(), ok, "", true), myActiveRoute, rid, ok);
     }
+    if (myMapMatchEdgePos && tag != SUMO_TAG_PERSON && ok) {
+        applyMapMatchedPositions(departPos, arrivalPos);
+    }
     myActiveRouteID = "!" + myVehicleParameter->id;
     if (myVehicleParameter->routeid == "") {
         myVehicleParameter->routeid = myActiveRouteID;
+    }
+}
+
+
+void
+RORouteHandler::applyMapMatchedPositions(const double departPos, const double arrivalPos) {
+    if (departPos >= 0 && !myVehicleParameter->wasSet(VEHPARS_DEPARTPOS_SET)) {
+        myVehicleParameter->departPos = departPos;
+        myVehicleParameter->departPosProcedure = DepartPosDefinition::GIVEN;
+        myVehicleParameter->parametersSet |= VEHPARS_DEPARTPOS_SET;
+    }
+    if (arrivalPos >= 0 && !myVehicleParameter->wasSet(VEHPARS_ARRIVALPOS_SET)) {
+        myVehicleParameter->arrivalPos = arrivalPos;
+        myVehicleParameter->arrivalPosProcedure = ArrivalPosDefinition::GIVEN;
+        myVehicleParameter->parametersSet |= VEHPARS_ARRIVALPOS_SET;
     }
 }
 
@@ -994,15 +1015,11 @@ RORouteHandler::addStop(const SUMOSAXAttributes& attrs) {
                     vClass = type->vehicleClass;
                 }
             }
-            parseGeoEdges(positions, geo, vClass, geoEdges, myVehicleParameter->id, true, ok, true);
+            parseGeoEdges(positions, geo, vClass, geoEdges, myVehicleParameter->id, true, ok, true, &stop.endPos);
             if (ok) {
                 edge = geoEdges.front();
                 hasPos = true;
-                if (geo) {
-                    GeoConvHelper::getFinal().x2cartesian_const(pos);
-                }
                 stop.parametersSet |= STOP_END_SET;
-                stop.endPos = edge->getLanes()[0]->getShape().nearest_offset_to_point2D(pos, false);
             } else {
                 return result;
             }

@@ -183,6 +183,9 @@
         <!-- Match positions to taz instead of edges -->
         <mapmatch.taz value="false" type="BOOL"/>
 
+        <!-- Use the mapmatched position on the edge as default departPos and arrivalPos -->
+        <mapmatch.edgepos value="false" type="BOOL"/>
+
         <!-- Aggregate routing queries with the same origin -->
         <bulk-routing value="false" type="BOOL"/>
 

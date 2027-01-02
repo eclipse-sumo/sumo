@@ -94,6 +94,9 @@ protected:
      */
     void parseFromViaTo(SumoXMLTag tag, const SUMOSAXAttributes& attrs, bool& ok);
 
+    /// @brief Uses the mapmatched positions as departPos and arrivalPos unless they are set already (-1 means not matched)
+    void applyMapMatchedPositions(const double departPos, const double arrivalPos);
+
     /// @brief opens a type distribution for reading
     void openVehicleTypeDistribution(const SUMOSAXAttributes& attrs) override;
 
@@ -217,6 +220,9 @@ protected:
 
     /// @brief Information whether the "to" attribute is mandatory
     const bool myEmptyDestinationsAllowed;
+
+    /// @brief Whether mapmatched positions define departPos and arrivalPos
+    const bool myMapMatchEdgePos;
 
     /// @brief Depending on the "ignore-errors" option different outputs are used
     MsgHandler* const myErrorOutput;

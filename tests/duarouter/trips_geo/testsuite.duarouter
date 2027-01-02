@@ -36,3 +36,12 @@ geoTrips_taz_missing
 
 # disregard taz information if coordinates are given and option --with-taz is not set
 geoTrips_taz_ignore
+
+# use the mapmatched offset as departPos and arrivalPos
+geoTrips_edgepos
+
+# use the mapmatched offset of geo-coordinates as departPos and arrivalPos
+geoTrips_edgepos_lonLat
+
+# departPos and arrivalPos cannot be derived when mapmatching to junctions
+geoTrips_edgepos_junctions

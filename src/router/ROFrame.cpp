@@ -174,6 +174,11 @@ ROFrame::fillOptions(OptionsCont& oc, const bool isDUA, const bool isMA) {
         oc.doRegister("mapmatch.taz", new Option_Bool(false));
         oc.addDescription("mapmatch.taz", "Processing", TL("Match positions to taz instead of edges"));
 
+        if (isDUA) {
+            oc.doRegister("mapmatch.edgepos", new Option_Bool(false));
+            oc.addDescription("mapmatch.edgepos", "Processing", TL("Use the mapmatched position on the edge as default departPos and arrivalPos"));
+        }
+
         oc.doRegister("bulk-routing", new Option_Bool(false));
         oc.addDescription("bulk-routing", "Processing", TL("Aggregate routing queries with the same origin"));
     }
@@ -262,6 +267,10 @@ ROFrame::checkOptions(OptionsCont& oc) {
         return false;
     }
 #endif
+    if (oc.exists("mapmatch.edgepos") && oc.getBool("mapmatch.edgepos") && oc.getBool("mapmatch.junctions")) {
+        WRITE_ERROR(TL("The options --mapmatch.edgepos and --mapmatch.junctions are incompatible."));
+        return false;
+    }
     if (oc.exists("mapmatch.junctions") && oc.getBool("mapmatch.junctions") && oc.isDefault("junction-taz")) {
         oc.setDefault("junction-taz", "true");
     }

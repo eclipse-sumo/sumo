@@ -1,0 +1,1 @@
+--mapmatch.edgepos --departpos 5 --arrivalpos 7 --net-file=input_net.net.xml --route-files=input_trips.trips.xml -o routes.rou.xml
