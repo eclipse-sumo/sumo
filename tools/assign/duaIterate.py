@@ -503,7 +503,8 @@ def calcMarginalCost(step, options):
                                     print("step=%s beg=%s e=%s tt=%s ttprev=%s n=%s nPrev=%s mC=%s mCPrev=%s" %
                                           (step, begin_cur, edgeID, tt_cur, tt_prv, veh_cur, veh_prv,
                                            mc_cur, mc_prv), file=log)
-        tree_sumo_cur.write(get_weightfilename(options, step - 1, "dump"))
+        with sumolib.openz(get_weightfilename(options, step - 1, "dump"), "wb") as f:
+            tree_sumo_cur.write(f)
 
         if DEBUGLOG:
             log.close()
