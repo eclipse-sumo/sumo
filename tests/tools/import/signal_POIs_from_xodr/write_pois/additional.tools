@@ -1,0 +1,34 @@
+<additional>
+  <poi id="sig_inner" layer="10" type="signal" width="0.75" height="0.75" fill="true" pos="1.000000e+01" posLat="0.00" lane="-10.0.00_1">
+    <param key="name" value="inner_tls"/>
+    <param key="dynamic" value="yes"/>
+    <param key="orientation" value="+"/>
+    <param key="zOffset" value="5.0"/>
+    <param key="country" value="OpenDRIVE"/>
+    <param key="type" value="1000001"/>
+    <param key="subtype" value="-1"/>
+    <param key="value" value="0"/>
+    <param key="width" value="0.6"/>
+    <param key="height" value="1.2"/>
+  </poi>
+  <poi id="sig_outer" layer="10" type="signal" width="0.75" height="0.75" fill="true" pos="1.500000e+01" posLat="-0.10" lane="-10.20.00_0">
+    <param key="name" value="speed_50"/>
+    <param key="dynamic" value="no"/>
+    <param key="orientation" value="+"/>
+    <param key="zOffset" value="2.2"/>
+    <param key="country" value="OpenDRIVE"/>
+    <param key="type" value="274"/>
+    <param key="subtype" value="50"/>
+    <param key="value" value="50"/>
+    <param key="unit" value="km/h"/>
+  </poi>
+  <poi id="sig_roadside" layer="10" type="signal" width="0.75" height="0.75" fill="true" pos="2.000000e+01" posLat="-3.25" lane="-10.20.00_0">
+    <param key="name" value="stop_sign"/>
+    <param key="dynamic" value="no"/>
+    <param key="orientation" value="+"/>
+    <param key="zOffset" value="2.0"/>
+    <param key="country" value="OpenDRIVE"/>
+    <param key="type" value="206"/>
+    <param key="subtype" value="-1"/>
+  </poi>
+</additional>
