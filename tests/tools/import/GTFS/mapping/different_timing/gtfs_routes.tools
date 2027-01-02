@@ -21,7 +21,7 @@
     <vehicle id="t1.0" route="t1" type="bus" depart="990" line="t1">
         <param key="gtfs.route_name" value="t1"/>
     </vehicle>
-    <vehicle id="t2.0" route="t2" type="bus" depart="1990" line="t1#1">
+    <vehicle id="t2.0" route="t2" type="bus" depart="1990" line="t1">
         <param key="gtfs.route_name" value="t1"/>
     </vehicle>
 </routes>
