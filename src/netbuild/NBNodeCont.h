@@ -221,14 +221,16 @@ public:
     int removeIsolatedRoads(NBDistrictCont& dc, NBEdgeCont& ec);
 
     /** @brief Checks the network for weak connectivity and removes all but the largest components.
-     * The connectivity check is done regardless of edge direction and vclass.
+     * The connectivity check uses both edge directions and considers the given vehicle class.
      *
      * @param[in, opt. changed] dc The district container needed if edges shall be removed
      * @param[in, opt. changed] ec The container with the edge to be tested
      * @param[in] numKeep The number of components to keep
+     * @param[in] hasPTStops Whether to preserve rail and waterway components with public transport stops
+     * @param[in] vClass The vehicle class used for connectivity, or SVC_IGNORING to consider all edges
      * @return The number of removed edges
      */
-    int removeComponents(NBDistrictCont& dc, NBEdgeCont& ec, const int numKeep, bool hasPTStops);
+    int removeComponents(NBDistrictCont& dc, NBEdgeCont& ec, int numKeep, bool hasPTStops, SUMOVehicleClass vClass);
 
     /* @brief remove rail components after ptstops are built
      * @return The number of removed edges

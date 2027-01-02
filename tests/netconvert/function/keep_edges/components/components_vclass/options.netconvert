@@ -1,0 +1,2 @@
+--node-files=input_plain.nod.xml --edge-files=input_plain.edg.xml --output-file=net.net.xml
+--no-internal-links --keep-edges.components=1 --keep-edges.components.vclass=pedestrian

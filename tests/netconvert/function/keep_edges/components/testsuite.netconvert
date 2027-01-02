@@ -9,3 +9,6 @@ components_railstops
 
 # remove small rail components even though they have stops
 components_railstops_drop
+
+# Restrict component searches to pedestrian edges
+components_vclass

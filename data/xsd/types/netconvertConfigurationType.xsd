@@ -269,6 +269,7 @@
             <xsd:element name="remove-edges.by-vclass" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="keep-edges.by-type" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="keep-edges.components" type="intOptionType" minOccurs="0"/>
+            <xsd:element name="keep-edges.components.vclass" type="strOptionType" minOccurs="0"/>
             <xsd:element name="keep-edges.components.keep-ptstops" type="boolOptionType" minOccurs="0"/>
             <xsd:element name="remove-edges.by-type" type="strArrayOptionType" minOccurs="0"/>
             <xsd:element name="remove-edges.isolated" type="boolOptionType" minOccurs="0"/>
