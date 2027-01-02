@@ -49,7 +49,9 @@ ROJTRRouter::~ROJTRRouter() {}
 bool
 ROJTRRouter::compute(const ROEdge* from, const ROEdge* to,
                      const ROVehicle* const vehicle,
-                     SUMOTime time, ConstROEdgeVector& into, bool silent) {
+                     SUMOTime time, ConstROEdgeVector& into, bool silent,
+                     double vehicleLength) {
+    UNUSED_PARAMETER(vehicleLength);
     const ROJTREdge* current = static_cast<const ROJTREdge*>(from);
     if (myDiscountSources && current->getSourceFlow() <= 0) {
         return true;

@@ -197,7 +197,8 @@ public:
     /** @brief Builds the route between the given edges using the minimum effort at the given time
         The definition of the effort depends on the wished routing scheme */
     virtual bool compute(const E* from, const E* to, const V* const vehicle,
-                         SUMOTime msTime, std::vector<const E*>& into, bool silent = false) = 0;
+                         SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                         double vehicleLength = -1) = 0;
 
 
     /** @brief Builds the route between the given edges using the minimum effort at the given time,
@@ -208,11 +209,12 @@ public:
         const E* from, double fromPos,
         const E* to, double toPos,
         const V* const vehicle,
-        SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+        SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+        double vehicleLength = -1) {
         if (from != to || fromPos <= toPos) {
-            return compute(from, to, vehicle, msTime, into, silent);
+            return compute(from, to, vehicle, msTime, into, silent, vehicleLength);
         } else {
-            return computeLooped(from, to, vehicle, msTime, into, silent);
+            return computeLooped(from, to, vehicle, msTime, into, silent, vehicleLength);
         }
     }
 
@@ -220,16 +222,17 @@ public:
     /** @brief Builds the route between the given edges using the minimum effort at the given time
      * if from == to, return the shortest looped route */
     inline bool computeLooped(const E* from, const E* to, const V* const vehicle,
-                              SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                              SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                              double vehicleLength = -1) {
         if (from != to) {
-            return compute(from, to, vehicle, msTime, into, silent);
+            return compute(from, to, vehicle, msTime, into, silent, vehicleLength);
         }
         double minEffort = std::numeric_limits<double>::max();
         std::vector<const E*> best;
         const SUMOVehicleClass vClass = vehicle == 0 ? SVC_IGNORING : vehicle->getVClass();
         for (const std::pair<const E*, const E*>& follower : from->getViaSuccessors(vClass)) {
             std::vector<const E*> tmp;
-            compute(follower.first, to, vehicle, msTime, tmp, true);
+            compute(follower.first, to, vehicle, msTime, tmp, true, vehicleLength);
             if (tmp.size() > 0) {
                 double effort = recomputeCosts(tmp, vehicle, msTime);
                 if (effort < minEffort) {

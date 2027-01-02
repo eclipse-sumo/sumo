@@ -244,6 +244,7 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
             targets = oldEdges;
         }
         newEdges.push_back(targets.front());
+        double vehLength = mandatory.front().length > 0 ? mandatory.front().length : veh.getLength();
         auto nextMandatory = mandatory.begin() + 1;
         while (nextMandatory != mandatory.end()
                 && targets.front() == nextMandatory->edge
@@ -251,6 +252,9 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                     || nextMandatory->pos >= (nextMandatory - 1)->pos
                     // ignore invalid via stop pos
                     || nextMandatory->pos < 0)) {
+            if (nextMandatory->length > 0) {
+                vehLength = nextMandatory->length;
+            }
             nextMandatory++;
         }
         const OptionsCont& oc = OptionsCont::getOptions();
@@ -309,9 +313,9 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                         ok = router.compute(
                                  last, mandatory[i - targets.begin() - 1].pos,
                                  *i, mandatory[i - targets.begin()].pos,
-                                 &veh, begin, newEdges);
+                                 &veh, begin, newEdges, false, vehLength);
                     } else {
-                        ok = router.compute(last, *i, &veh, begin, newEdges);
+                        ok = router.compute(last, *i, &veh, begin, newEdges, false, vehLength);
                     }
                     router.setMsgHandler(mh);
                     const bool checkDetour = !myMayBeDisconnected && !isTrip;
@@ -338,7 +342,7 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                                 newEdges.resize(numEdgesBefore);
                                 newEdges.push_back(last);
                                 const ROEdge* failedTarget = *i;
-                                if (!backTrackStepwise(router, i, iMandatory, backTrackable, newEdges, veh, begin, checkDetour, maxDetourFactor)) {
+                                if (!backTrackStepwise(router, i, iMandatory, backTrackable, newEdges, veh, begin, checkDetour, maxDetourFactor, vehLength)) {
                                     mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), failedTarget->getID(), veh.getID());
                                     return false;
                                 }
@@ -349,27 +353,33 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                                 backTrackable.push_back((int)newEdges.size() - 1);
                             }
                         } else if (!ok) {
-                            if (lastMandatory >= (int)newEdges.size() || last == newEdges[lastMandatory] || !backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin)) {
+                            if (lastMandatory >= (int)newEdges.size() || last == newEdges[lastMandatory] || !backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin, vehLength)) {
                                 mh->informf(TL("Mandatory edge '%' not reachable by vehicle '%'."), (*i)->getID(), veh.getID());
                                 return false;
                             }
                         } else {
-                            backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin);
+                            backTrack(router, i, lastMandatory, nextMandatory->edge, newEdges, veh, begin, vehLength);
                         }
                     } else if ((int)newEdges.size() - 1 != backTrackable.back()) {
                         backTrackable.push_back((int)newEdges.size() - 1);
                     }
                 }
             }
+            bool firstMatch = true;
             while (nextMandatory != mandatory.end()
                     && *i == nextMandatory->edge
-                    && (nextMandatory->edge != (nextMandatory - 1)->edge
+                    && (firstMatch
+                        || nextMandatory->edge != (nextMandatory - 1)->edge
                         || nextMandatory->pos >= (nextMandatory - 1)->pos
                         // ignore invalid via stop pos
                         || nextMandatory->pos < 0)) {
+                if (nextMandatory->length > 0) {
+                    vehLength = nextMandatory->length;
+                }
                 nextMandatory++;
                 lastMandatory = (int)newEdges.size() - 1;
                 backTrackable = {lastMandatory};
+                firstMatch = false;
             }
         }
         if (veh.getParameter().via.size() > 0 && veh.getParameter().stops.size() > 0) {
@@ -392,9 +402,10 @@ RORouteDef::repairCurrentRoute(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
 bool
 RORouteDef::backTrack(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                       ConstROEdgeVector::const_iterator& i, int lastMandatory, const ROEdge* nextMandatory,
-                      ConstROEdgeVector& newEdges, const ROVehicle& veh, SUMOTime begin) {
+                      ConstROEdgeVector& newEdges, const ROVehicle& veh, SUMOTime begin,
+                      double vehLength) {
     ConstROEdgeVector edges;
-    bool ok = router.compute(newEdges[lastMandatory], nextMandatory, &veh, begin, edges, true);
+    bool ok = router.compute(newEdges[lastMandatory], nextMandatory, &veh, begin, edges, true, vehLength);
     if (!ok) {
         return false;
     }
@@ -415,7 +426,8 @@ RORouteDef::backTrackStepwise(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
                               std::vector<int>& backTrackable,
                               ConstROEdgeVector& newEdges,
                               const ROVehicle& veh, SUMOTime begin,
-                              bool checkDetour, double maxDetourFactor) {
+                              bool checkDetour, double maxDetourFactor,
+                              double vehLength) {
     int leftIdx = (int)backTrackable.size() - 1;
     ConstROEdgeVector::const_iterator rightIt = i;
     while (leftIdx > 0 || rightIt != iMandatory) {
@@ -428,7 +440,7 @@ RORouteDef::backTrackStepwise(SUMOAbstractRouter<ROEdge, ROVehicle>& router,
         const ROEdge* fromEdge = newEdges[backTrackable[leftIdx]];
         const ROEdge* toEdge = *rightIt;
         ConstROEdgeVector edges;
-        if (!router.compute(fromEdge, toEdge, &veh, begin, edges, true)) {
+        if (!router.compute(fromEdge, toEdge, &veh, begin, edges, true, vehLength)) {
             continue;
         }
         if (checkDetour && (leftIdx > 0 || rightIt != iMandatory) && fromEdge != toEdge) {

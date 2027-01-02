@@ -512,6 +512,9 @@ bool
 RONet::addVehicle(const std::string& id, ROVehicle* veh) {
     if (myVehIDs.find(id) == myVehIDs.end()) {
         myVehIDs[id] = veh->getParameter().departProcedure == DepartDefinition::TRIGGERED ? -1 : veh->getDepartureTime();
+        if (veh->getParameter().departProcedure == DepartDefinition::SPLIT) {
+            mySplitVehLengths[id] = veh->getLength();
+        }
 
         if (veh->isPublicTransport()) {
             if (!veh->isPartOfFlow()) {
@@ -550,6 +553,13 @@ RONet::getDeparture(const std::string& vehID) const {
     } else {
         throw ProcessError(TLF("Requesting departure time for unknown vehicle '%'", vehID));
     }
+}
+
+
+double
+RONet::getSplitVehicleLength(const std::string& vehID) const {
+    auto it = mySplitVehLengths.find(vehID);
+    return it != mySplitVehLengths.end() ? it->second : -1;
 }
 
 

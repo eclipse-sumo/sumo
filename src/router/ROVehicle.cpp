@@ -211,6 +211,25 @@ ROVehicle::updateIndex(const std::shared_ptr<RORoute> replaced, const std::share
 }
 
 
+double
+ROVehicle::getStopLength(const SUMOVehicleParameter::Stop& stopPar, double curLength, const RONet* net) const {
+    if (stopPar.length > 0) {
+        return stopPar.length;
+    }
+    if (!stopPar.split.empty()) {
+        const double splitLength = net->getSplitVehicleLength(stopPar.split);
+        if (splitLength > 0) {
+            double locoLen = getVTypeParameter().locomotiveLength;
+            if (locoLen < 0 && getVTypeParameter().hasParameter("locomotiveLength")) {
+                locoLen = StringUtils::toDouble(getVTypeParameter().getParameter("locomotiveLength"));
+            }
+            return MAX2(curLength - splitLength, MAX2(locoLen, POSITION_EPS));
+        }
+    }
+    return curLength;
+}
+
+
 std::vector<ROVehicle::Mandatory>
 ROVehicle::getMandatoryEdges(const ROEdge* requiredStart, const ROEdge* requiredEnd) const {
     const RONet* net = RONet::getInstance();
@@ -222,23 +241,35 @@ ROVehicle::getMandatoryEdges(const ROEdge* requiredStart, const ROEdge* required
         }
         mandatory.push_back(Mandatory(requiredStart, departPos));
     }
+    double curLength = getLength();
     if (getParameter().via.size() != 0) {
+        std::map<const ROEdge*, double> stopsOnVia;
+        for (const auto& stop : getParameter().stops) {
+            curLength = getStopLength(stop, curLength, net);
+            stopsOnVia[net->getEdge(stop.edge)] = curLength;
+        }
+        if (requiredStart && stopsOnVia.count(requiredStart) != 0 && net->getEdge(getParameter().via.front()) != requiredStart) {
+            mandatory.front().length = stopsOnVia[requiredStart];
+        }
         // via takes precedence over stop edges
         for (const std::string& via : getParameter().via) {
-            mandatory.push_back(Mandatory(net->getEdge(via), INVALID_STOP_POS));
+            const ROEdge* viaEdge = net->getEdge(via);
+            auto it = stopsOnVia.find(viaEdge);
+            mandatory.push_back(Mandatory(viaEdge, INVALID_STOP_POS, -1, it != stopsOnVia.end() ? it->second : -1));
         }
     } else {
         for (const auto& stop : getParameter().stops) {
             const ROEdge* e = net->getEdge(stop.edge);
+            curLength = getStopLength(stop, curLength, net);
             if (e->isInternal()) {
                 // the edges before and after the internal edge are mandatory
                 const ROEdge* before = e->getNormalBefore();
                 const ROEdge* after = e->getNormalAfter();
                 mandatory.push_back(Mandatory(before, INVALID_STOP_POS));
-                mandatory.push_back(Mandatory(after, INVALID_STOP_POS, stop.jump));
+                mandatory.push_back(Mandatory(after, INVALID_STOP_POS, stop.jump, curLength));
             } else {
                 double endPos = SUMOVehicleParameter::interpretEdgePos(stop.endPos, e->getLength(), SUMO_ATTR_ENDPOS, "stop of vehicle '" + getID() + "' on edge '" + e->getID() + "'");
-                mandatory.push_back(Mandatory(e, endPos, stop.jump));
+                mandatory.push_back(Mandatory(e, endPos, stop.jump, curLength));
             }
         }
     }

@@ -39,3 +39,9 @@ reverse_on_short_start
 
 # reverse on the starting edge that is shorter than the train
 short_start_back_on_dest
+
+# train reversal becomes possible after splitting at a stop
+reversal_split
+
+# train reversal requires a longer track after joining at a stop
+reversal_join

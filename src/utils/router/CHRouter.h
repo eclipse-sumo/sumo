@@ -296,7 +296,9 @@ public:
      * the computed routes only approximated shortest paths in the real graph
      * */
     virtual bool compute(const E* from, const E* to, const V* const vehicle,
-                         SUMOTime msTime, std::vector<const E*>& into, bool silent = false) override {
+                         SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                         double vehicleLength = -1) override {
+        UNUSED_PARAMETER(vehicleLength);
         assert(from != nullptr && to != nullptr);
         // assert(myHierarchyBuilder.mySPTree->validatePermissions() || vehicle->getVClass() == mySVC || mySVC == SVC_IGNORING);
         // do we need to rebuild the hierarchy?

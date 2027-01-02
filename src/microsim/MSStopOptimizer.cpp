@@ -31,7 +31,7 @@
 // ===========================================================================
 
 ConstMSEdgeVector
-MSStopOptimizer::optimizeSkipped(const MSEdge* source, double sourcePos, std::vector<StopEdgeInfo>& stops, ConstMSEdgeVector edges) const {
+MSStopOptimizer::optimizeSkipped(const MSEdge* source, double sourcePos, std::vector<StopEdgeInfo>& stops, ConstMSEdgeVector edges, double vehLength) const {
     // intial solution is an upper bound on the acceptle total skipped priority
     double minSkipped = 0;
     double totalPrio = 0;
@@ -50,6 +50,7 @@ MSStopOptimizer::optimizeSkipped(const MSEdge* source, double sourcePos, std::ve
     prev->routeIndex = 0;
     prev->cost = bestCost;
     prev->checked = true;
+    prev->vehLength = vehLength;
     //std::cout << " i=-1 e=" << prev->edge->getID() << " sp=" << prev->skippedPrio << " rp=" << prev->reachedPrio << "\n";
     queue.push(prev);
 
@@ -204,7 +205,7 @@ MSStopOptimizer::StopPathNode::getSuccessor(const std::vector<StopEdgeInfo>& sto
         checked = true;
         // @todo caching, bulk-routing
         double newCost = 0;
-        if (!so.reachableInTime(prev->edge, prev->pos, edge, pos, arrival, edges, newCost)) {
+        if (!so.reachableInTime(prev->edge, prev->pos, edge, pos, arrival, edges, newCost, prev->vehLength)) {
 #ifdef DEBUG_OPTIMIZE_SKIPPED
             std::cout << "    prevIndex=" << prev->stopIndex << " prevEdge=" << prev->edge->getID() << " i=" << stopIndex << " edge=" << edge->getID() << " unreachable\n";
 #endif
@@ -293,8 +294,8 @@ bool
 MSStopOptimizer::reachableInTime(const MSEdge* from, double fromPos,
                                  const MSEdge* to, double toPos,
                                  SUMOTime arrival,
-                                 ConstMSEdgeVector& into, double& cost) const {
-    myRouter.compute(from, fromPos, to, toPos, myVehicle, myT, into, true);
+                                 ConstMSEdgeVector& into, double& cost, double vehLength) const {
+    myRouter.compute(from, fromPos, to, toPos, myVehicle, myT, into, true, vehLength);
     if (into.size() > 0) {
         cost = myRouter.recomputeCostsPos(into, myVehicle, fromPos, toPos, myT);
         //std::cout << " from=" << from->getID() << " fromPos=" << fromPos << " to=" << to->getID() << " toPos=" << toPos << " t=" << myT << " cost=" << cost << " arrival=" << arrival << " maxDelay=" << myMaxDelay << "\n";

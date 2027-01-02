@@ -389,7 +389,9 @@ public:
      * @param[in] silent The boolean flag indicating whether the method stays silent or puts out messages
      */
     bool compute(const E* from, const E* to, const V* const vehicle,
-                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+                 SUMOTime msTime, std::vector<const E*>& into, bool silent = false,
+                 double vehicleLength = -1) {
+        UNUSED_PARAMETER(vehicleLength);
         assert(from != nullptr && to != nullptr);
         // check whether from and to can be used
         if (this->isProhibited(from, vehicle, STEPS2TIME(msTime))) {

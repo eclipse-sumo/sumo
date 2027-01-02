@@ -70,8 +70,9 @@ private:
 
 
     typedef RailEdge<E, V> _RailEdge;
-    typedef SUMOAbstractRouter<_RailEdge, V> _InternalRouter;
-    typedef DijkstraRouter<_RailEdge, V> _InternalDijkstra;
+    typedef RailVehicle<V> _RailVehicle;
+    typedef SUMOAbstractRouter<_RailEdge, _RailVehicle> _InternalRouter;
+    typedef DijkstraRouter<_RailEdge, _RailVehicle> _InternalDijkstra;
     typedef std::map<const E*, RouterProhibition> Prohibitions;
 
 public:
@@ -84,7 +85,8 @@ public:
         SUMOAbstractRouter<E, V>("RailwayRouter", unbuildIsWarning, effortOperation, ttOperation, havePermissions, haveRestrictions),
         myInternalRouter(nullptr), myOriginal(nullptr), mySilent(silent),
         myMaxTrainLength(maxTrainLength),
-        myLastFrom(nullptr) {
+        myLastFrom(nullptr),
+        myLastLength(-1) {
         myReversalPenalty = reversalPenalty;
         myStaticOperation = effortOperation;
         for (const E* const edge : edges) {
@@ -103,13 +105,15 @@ public:
 
     /** @brief Builds the route between the given edges using the minimum effort at the given time
         The definition of the effort depends on the wished routing scheme */
-    bool compute(const E* from, const E* to, const V* const vehicle, SUMOTime msTime, std::vector<const E*>& into, bool silent = false) {
+    bool compute(const E* from, const E* to, const V* const vehicle, SUMOTime msTime, std::vector<const E*>& into,
+                 bool silent = false, double vehicleLength = -1) {
         ensureInternalRouter();
-        if (vehicle->getLength() > myMaxTrainLength) {
+        const double vehLength = vehicleLength >= 0 ? vehicleLength : vehicle->getLength();
+        if (vehLength > myMaxTrainLength) {
             WRITE_WARNINGF("Vehicle '%' with length % exceeds configured value of --railway.max-train-length %",
-                           vehicle->getID(), toString(vehicle->getLength()), toString(myMaxTrainLength));
+                           vehicle->getID(), toString(vehLength), toString(myMaxTrainLength));
         }
-        return _compute(from, to, vehicle, msTime, into, silent, false);
+        return _compute(from, to, vehicle, msTime, into, silent, false, vehLength);
     }
 
     void prohibit(const Prohibitions& toProhibit) {
@@ -165,7 +169,9 @@ private:
         myInternalRouter(nullptr),
         myOriginal(other),
         mySilent(other->mySilent),
-        myMaxTrainLength(other->myMaxTrainLength)
+        myMaxTrainLength(other->myMaxTrainLength),
+        myLastFrom(nullptr),
+        myLastLength(-1)
     {}
 
     void ensureInternalRouter() {
@@ -175,11 +181,11 @@ private:
         }
     }
 
-    bool _compute(const E* from, const E* to, const V* const vehicle, SUMOTime msTime, std::vector<const E*>& into, bool silent, bool avoidUnsafeBackTracking) {
+    bool _compute(const E* from, const E* to, const V* const vehicle, SUMOTime msTime, std::vector<const E*>& into, bool silent, bool avoidUnsafeBackTracking, double vehLength) {
         // make sure that the vehicle can turn-around when starting on a short edge (the virtual turn-around for this lies backwards along the route / track)
         // if reversals are forbidden (negative penalty), we don't need to check this
         std::vector<double> backLengths;
-        double backDist = myReversalPenalty >= 0 ? vehicle->getLength() - from->getLength() : 0;
+        double backDist = myReversalPenalty >= 0 ? vehLength - from->getLength() : 0;
         const E* start = from;
         while (backDist > 0) {
             const E* prev = getStraightPredecessor(start, into, (int)backLengths.size());
@@ -204,17 +210,19 @@ private:
                 }
             }
             backLengths.push_back(prev->getLength() + (backLengths.empty()
-                                  ? MIN2(vehicle->getLength(), from->getLength())
+                                  ? MIN2(vehLength, from->getLength())
                                   : backLengths.back()));
             start = prev;
         }
 
         std::vector<const _RailEdge*> intoTmp;
-        if (myLastFrom != start) {
+        if (myLastFrom != start || myLastLength != vehLength) {
             myInternalRouter->setBulkMode(false);
         }
-        bool success = myInternalRouter->compute(start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(), vehicle, msTime, intoTmp, silent);
+        const _RailVehicle railVeh(vehicle, vehLength);
+        bool success = myInternalRouter->compute(start->getRailwayRoutingEdge(), to->getRailwayRoutingEdge(), &railVeh, msTime, intoTmp, silent);
         myLastFrom = start;
+        myLastLength = vehLength;
 #ifdef RailwayRouter_DEBUG_ROUTES
         std::cout << "RailRouter veh=" << vehicle->getID() << " from=" << from->getID() << " to=" << to->getID() << " t=" << time2string(msTime)
                   << " safe=" << avoidUnsafeBackTracking << " success=" << success << " into=" << toString(into) << "\n";
@@ -227,7 +235,7 @@ private:
                     backIndex--;
                 }
                 // prevent premature reversal on back edge (extend train length)
-                const double length = backIndex >= 0 ? backLengths[backIndex] : vehicle->getLength();
+                const double length = backIndex >= 0 ? backLengths[backIndex] : vehLength;
                 railEdge->insertOriginalEdges(length, into);
             }
 #ifdef RailwayRouter_DEBUG_ROUTES
@@ -248,7 +256,7 @@ private:
                         // make use of turn-arounds on short edge)
                         into.erase(into.begin() + intoSize, into.end());
                         // we are starting from a different edge and are thus violating the assumptions of bulk mode
-                        success = _compute(from, to, vehicle, msTime, into, silent, true);
+                        success = _compute(from, to, vehicle, msTime, into, silent, true, vehLength);
                         return success;
                     } else {
                         WRITE_WARNING("Railway routing failure due to turn-around on short edge '" + from->getID()
@@ -290,9 +298,9 @@ private:
         return myRailEdges;
     }
 
-    static inline double getTravelTimeStatic(const RailEdge<E, V>* const edge, const V* const veh, double time) {
+    static inline double getTravelTimeStatic(const RailEdge<E, V>* const edge, const _RailVehicle* const veh, double time) {
         if (edge->getOriginal() != nullptr) {
-            return (*myStaticOperation)(edge->getOriginal(), veh, time);
+            return (*myStaticOperation)(edge->getOriginal(), veh->vehicle, time);
         } else {
             // turnaround edge
             if (edge->isVirtual()) {
@@ -304,7 +312,7 @@ private:
                 double result = 0;
                 repl.pop_back(); // last edge must not be used fully
                 for (const E* e : repl) {
-                    result += (*myStaticOperation)(e, veh, time + result);
+                    result += (*myStaticOperation)(e, veh->vehicle, time + result);
                     seenDist += e->getLength();
                 }
                 const double lengthOnLastEdge = MAX2(0.0, veh->getLength() - seenDist);
@@ -356,8 +364,9 @@ private:
 
     const double myMaxTrainLength;
 
-    /// @brief track previous edge for correct bulk routing
+    /// @brief track previous edge and length for correct bulk routing
     const E* myLastFrom;
+    double myLastLength;
 
 #ifdef HAVE_FOX
     /// The mutex used to avoid concurrent updates of myRailEdges

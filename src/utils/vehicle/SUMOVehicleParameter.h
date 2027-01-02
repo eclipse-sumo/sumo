@@ -105,6 +105,7 @@ const int STOP_JUMP_SET = 2 << 20;
 const int STOP_JUMP_UNTIL_SET = 2 << 21;
 const int STOP_PRIORITY_SET = 2 << 22;
 const int STOP_TRAIN_STOP_SET = 2 << 23;
+const int STOP_LENGTH_SET = 2 << 24;
 
 const double MIN_STOP_LENGTH = 2 * POSITION_EPS;
 
@@ -458,6 +459,9 @@ public:
 
         /// @brief the id of the vehicle (train portion) to which this vehicle shall be joined
         std::string join;
+
+        /// @brief expected vehicle length after this stop (e.g. after split/join) for routing
+        double length = -1;
 
         /// @brief the speed at which this stop counts as reached (waypoint mode)
         double speed = 0.;
