@@ -494,6 +494,11 @@ Rail signals perform the following safety functions automatically
 - c) guard the track so that vehicles cannot enter bidirectional sections at the same time. This prevents head-on collisions.
 - d) prevent deadlocks on bidirectional sections
 
+In the simulation, a rail signal shows green while no train approaches it,
+provided that the section beyond is free. The [sumo-gui](../sumo-gui.md#right_of_way)
+view setting *Realistic stop line colors* draws such a signal red. It then only
+switches to green once a train has committed to driving into the section.
+
 ## Moving Block Mode
 
 Functionality **a)** corresponds to the "classic" safety behavior of rail signals ([PZB](https://en.wikipedia.org/wiki/Punktf%C3%B6rmige_Zugbeeinflussung)). When option **--railsignal-moving-block** is set or individual signals are configured with parameter *moving-block* (see below), feature **a)** is disabled and trains will use their configured carFollowModel (i.e. 'Rail') for distance keeping. This is similar to the [LZB](https://en.wikipedia.org/wiki/Linienzugbeeinflussung) safety system when used with extremely short virtual blocks.

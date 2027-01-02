@@ -34,3 +34,6 @@ paradeOSG
 
 # draw objects at their true z level
 trueZ
+
+# rail signals are drawn red until a train has committed (realisticLinkRules)
+rail_signal_realistic
