@@ -34,6 +34,7 @@
 #include <utils/common/SUMOTime.h>
 #include <utils/common/SUMOVehicleClass.h>
 #include <utils/common/Command.h>
+#include <utils/common/Named.h>
 #include <microsim/MSRouterDefs.h>
 
 
@@ -72,6 +73,11 @@ class MSVehicleControl {
 public:
     /// @brief Definition of the internal vehicles map iterator
     typedef std::map<std::string, SUMOVehicle*>::const_iterator constVehIt;
+
+    using FCDVehicleSet = std::set<const SUMOVehicle*, ComparatorIdLess>;
+
+    /// @brief Returns the departed subset for FCD if the loaded dictionary is mostly pending vehicles.
+    const FCDVehicleSet* getFCDVehicleSubset();
 
     /// @brief possible origins of a vehicle definition
     enum VehicleDefinitionSource {
@@ -662,6 +668,10 @@ protected:
     typedef std::map< std::string, SUMOVehicle* > VehicleDictType;
     /// @brief Dictionary of vehicles
     VehicleDictType myVehicleDict;
+
+    /// @brief Vehicles that have departed, ordered like myVehicleDict.
+    FCDVehicleSet myFCDVehicles;
+    bool myTrackFCDVehicles = false;
     /// @}
 
 

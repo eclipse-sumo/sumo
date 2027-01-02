@@ -198,6 +198,9 @@ MSVehicleControl::deleteKeptVehicle(SUMOVehicle* veh) {
 
 void
 MSVehicleControl::vehicleDeparted(const SUMOVehicle& v) {
+    if (myTrackFCDVehicles) {
+        myFCDVehicles.insert(&v);
+    }
     ++myRunningVehNo;
     myTotalDepartureDelay += STEPS2TIME(v.getDeparture() - STEPFLOOR(v.getParameter().depart));
     MSNet::getInstance()->informVehicleStateListener(&v, MSNet::VehicleState::DEPARTED);
@@ -267,8 +270,25 @@ MSVehicleControl::saveState(OutputDevice& out) {
 }
 
 
+const MSVehicleControl::FCDVehicleSet*
+MSVehicleControl::getFCDVehicleSubset() {
+    if (!myTrackFCDVehicles && myVehicleDict.size() >= 128
+            && static_cast<std::size_t>(myRunningVehNo) < myVehicleDict.size() / 2) {
+        for (const auto& item : myVehicleDict) {
+            if (item.second->hasDeparted()) {
+                myFCDVehicles.insert(myFCDVehicles.end(), item.second);
+            }
+        }
+        myTrackFCDVehicles = true;
+    }
+    return myTrackFCDVehicles ? &myFCDVehicles : nullptr;
+}
+
+
 void
 MSVehicleControl::clearState(const bool reinit) {
+    myFCDVehicles.clear();
+    myTrackFCDVehicles = false;
     for (const auto& item : myVehicleDict) {
         delete item.second;
     }
@@ -373,6 +393,9 @@ MSVehicleControl::deleteVehicle(SUMOVehicle* veh, bool discard, bool wasKept) {
     }
     if (veh != nullptr) {
         myVehicleDict.erase(veh->getID());
+        if (myTrackFCDVehicles) {
+            myFCDVehicles.erase(veh);
+        }
     }
     auto ptVehIt = std::find(myPTVehicles.begin(), myPTVehicles.end(), veh);
     if (ptVehIt != myPTVehicles.end()) {
