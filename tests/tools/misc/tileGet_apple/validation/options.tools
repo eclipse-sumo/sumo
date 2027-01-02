@@ -1,0 +1,1 @@
+-b 13.50,52.40,13.52,52.42 -u apple --team-id TEAM123456 --simulate tools/tileGet.py
