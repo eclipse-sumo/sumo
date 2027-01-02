@@ -336,6 +336,8 @@ TLS Building Options:
                                         quarter-phase
   --tls.default-type STR               TLSs with unspecified type will use STR
                                         as their algorithm
+  --tls.reset-type                     Set existing road traffic light programs
+                                        to the type given by --tls.default-type
   --tls.layout STR                     Set phase layout four grouping opposite
                                         directions or grouping all movements for
                                         one incoming edge ['opposites',
