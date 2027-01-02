@@ -15,3 +15,8 @@ walk_input_fromTo
 
 # the same edge occurs multiple times in the same interval
 duplicate_locations
+
+missing_counts
+conflicting_output
+invalid_flow_mode
+invalid_total_count
