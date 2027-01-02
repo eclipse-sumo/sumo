@@ -58,6 +58,11 @@ python path you should be able to use them as described below.
 If you want to enable the experimental C or C# support, make sure that
 you have `ENABLE_C_BINDINGS` respectively `ENABLE_CS_BINDINGS` set in your cmake configuration.
 
+The C bindings require SWIG 4.3 or later. After building and
+installing SUMO, include `<libsumo/libsumoc.h>` in C programs and link them
+against the installed `libsumoc` library. With MSVC, link against
+`libsumoc.lib` and make `libsumoc.dll` available on `PATH` at runtime.
+
 !!! note
     Make sure to add `"/your/path/to/sumo/tools"` to the `PYTHONPATH` environment variable.
 
