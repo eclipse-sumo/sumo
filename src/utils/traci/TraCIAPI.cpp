@@ -1091,6 +1091,16 @@ TraCIAPI::MeMeScope::getExitPositions(const std::string& detID) const {
 // ---------------------------------------------------------------------------
 // TraCIAPI::POIScope-methods
 // ---------------------------------------------------------------------------
+std::vector<std::string>
+TraCIAPI::POIScope::getHighlightIDs(const std::string& poiID) const {
+    return getStringVector(libsumo::VAR_HIGHLIGHT, poiID);
+}
+
+void
+TraCIAPI::POIScope::removeHighlight(const std::string& poiID, int type) const {
+    setInt(libsumo::VAR_HIGHLIGHT, poiID, type);
+}
+
 std::string
 TraCIAPI::POIScope::getType(const std::string& poiID) const {
     return getString(libsumo::VAR_TYPE, poiID);
@@ -2300,6 +2310,16 @@ TraCIAPI::VehicleScope::getShadowLaneID(const std::string& vehicleID) const {
 int
 TraCIAPI::VehicleScope::getLaneIndex(const std::string& vehicleID) const {
     return getInt(libsumo::VAR_LANE_INDEX, vehicleID);
+}
+
+std::vector<std::string>
+TraCIAPI::VehicleScope::getHighlightIDs(const std::string& vehID) const {
+    return getStringVector(libsumo::VAR_HIGHLIGHT, vehID);
+}
+
+void
+TraCIAPI::VehicleScope::removeHighlight(const std::string& vehID, int type) const {
+    setInt(libsumo::VAR_HIGHLIGHT, vehID, type);
 }
 
 std::string
