@@ -1,0 +1,2 @@
+# Run the CLI directly so TextTest observes its exit status.
+binary:$SUMO_HOME/tools/xml/xml2csv.py
