@@ -19,6 +19,9 @@ offset
 # test different logic types
 setProgramLogic_types
 
+# average mesoscopic delays follow the active signal program
+meso_program_penalty
+
 # Tests the trafficlight API
 railsignal_state
 

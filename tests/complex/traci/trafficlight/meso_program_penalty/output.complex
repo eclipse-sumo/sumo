@@ -1,0 +1,8 @@
+meso inactive green 16.0
+meso switch to green 8.0
+meso switch back to red 16.0
+meso restore red 16.0
+meso-ltm inactive green 16.0
+meso-ltm switch to green 8.0
+meso-ltm switch back to red 16.0
+meso-ltm restore red 16.0
