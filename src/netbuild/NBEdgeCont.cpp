@@ -2269,6 +2269,22 @@ NBEdgeCont::fixSplitCustomLength() {
     }
 }
 
+
+std::map<NBEdge*, double>
+NBEdgeCont::fixNodeCenterCustomLength() {
+    std::map<NBEdge*, double> adjusted;
+    for (auto item : myEdges) {
+        NBEdge* e = item.second;
+        if (e->hasLoadedLength() && myAdjustedNodeCenterLengths.count(e) == 0) {
+            const double cut = MAX2(0., e->getUncutLength() - e->getLength());
+            e->setLoadedLength(MAX2(POSITION_EPS, e->getLoadedLength() - cut));
+            myAdjustedNodeCenterLengths.insert(e);
+            adjusted[e] = e->getLength();
+        }
+    }
+    return adjusted;
+}
+
 void
 NBEdgeCont::computeAngles() {
     for (auto item : myEdges) {
