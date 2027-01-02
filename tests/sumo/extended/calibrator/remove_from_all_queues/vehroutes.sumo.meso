@@ -43,12 +43,12 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="calibtest.0.0" depart="0.00" arrival="9.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.0" depart="0.00" departPos="0.00" arrival="9.00">
+        <route edges="middle end"/>
     </vehicle>
 
-    <vehicle id="calibtest.0.1" depart="2.00" arrival="11.00">
-        <route edges="beg middle end"/>
+    <vehicle id="calibtest.0.1" depart="2.00" departPos="0.00" arrival="11.00">
+        <route edges="middle end"/>
     </vehicle>
 
     <vehicle id="flow_left.0" depart="0.00" arrival="13.00">
@@ -219,8 +219,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="flow_right.15" depart="60.00" arrival="72.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.15" depart="60.00" arrivalPos="0.00" arrival="72.00">
+        <route edges="beg middle"/>
     </vehicle>
 
     <vehicle id="flow_right.13" depart="52.00" arrival="73.00">
@@ -231,100 +231,100 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="flow_right.16" depart="64.00" arrival="74.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.16" depart="64.00" arrivalPos="0.00" arrival="74.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.33" depart="66.00" arrival="75.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.33" depart="66.00" arrivalPos="0.00" arrival="75.00">
+        <route edges="beg middle"/>
     </vehicle>
 
     <vehicle id="flow_left.30" depart="60.00" arrival="76.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="flow_left.34" depart="68.00" arrival="76.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.34" depart="68.00" arrivalPos="0.00" arrival="76.00">
+        <route edges="beg middle"/>
     </vehicle>
 
     <vehicle id="flow_right.14" depart="56.00" arrival="78.00">
         <route edges="beg middle end2"/>
     </vehicle>
 
-    <vehicle id="flow_right.17" depart="68.00" arrival="78.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.17" depart="68.00" arrivalPos="0.00" arrival="78.00">
+        <route edges="beg middle"/>
     </vehicle>
 
     <vehicle id="flow_left.31" depart="62.00" arrival="79.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="flow_left.35" depart="70.00" arrival="79.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.35" depart="70.00" arrivalPos="0.00" arrival="79.00">
+        <route edges="beg middle"/>
     </vehicle>
 
     <vehicle id="flow_left.32" depart="64.00" arrival="80.00">
         <route edges="beg middle end"/>
     </vehicle>
 
-    <vehicle id="flow_left.36" depart="72.00" arrival="81.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.36" depart="72.00" arrivalPos="0.00" arrival="81.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_right.18" depart="72.00" arrival="82.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.18" depart="72.00" arrivalPos="0.00" arrival="82.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.37" depart="74.00" arrival="83.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.37" depart="74.00" arrivalPos="0.00" arrival="83.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.38" depart="76.00" arrival="85.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.38" depart="76.00" arrivalPos="0.00" arrival="85.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_right.19" depart="76.00" arrival="86.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.19" depart="76.00" arrivalPos="0.00" arrival="86.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.39" depart="78.00" arrival="88.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.39" depart="78.00" arrivalPos="0.00" arrival="88.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.40" depart="80.00" arrival="89.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.40" depart="80.00" arrivalPos="0.00" arrival="89.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_right.20" depart="80.00" arrival="90.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.20" depart="80.00" arrivalPos="0.00" arrival="90.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.41" depart="82.00" arrival="92.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.41" depart="82.00" arrivalPos="0.00" arrival="92.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.42" depart="84.00" arrival="93.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.42" depart="84.00" arrivalPos="0.00" arrival="93.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_right.21" depart="84.00" arrival="95.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.21" depart="84.00" arrivalPos="0.00" arrival="95.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.43" depart="86.00" arrival="96.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.43" depart="86.00" arrivalPos="0.00" arrival="96.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.44" depart="88.00" arrival="97.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.44" depart="88.00" arrivalPos="0.00" arrival="97.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_right.22" depart="88.00" arrival="99.00">
-        <route edges="beg middle end2"/>
+    <vehicle id="flow_right.22" depart="88.00" arrivalPos="0.00" arrival="99.00">
+        <route edges="beg middle"/>
     </vehicle>
 
-    <vehicle id="flow_left.45" depart="90.00" arrival="100.00">
-        <route edges="beg middle end"/>
+    <vehicle id="flow_left.45" depart="90.00" arrivalPos="0.00" arrival="100.00">
+        <route edges="beg middle"/>
     </vehicle>
 
     <vehicle id="flow_left.46" depart="92.00" arrival="109.00">
