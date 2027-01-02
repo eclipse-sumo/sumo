@@ -194,6 +194,7 @@ configuration:
 | **--logit.beta** {{DT_FLOAT}} | Use FLOAT as (c-)logit's beta for the commonality factor; *default:* **0.15** |
 | **--logit.gamma** {{DT_FLOAT}} | Use FLOAT as (c-)logit's gamma for the commonality factor; *default:* **1** |
 | **--logit.theta** {{DT_FLOAT}} | Use FLOAT as (c-)logit's theta; *default:* **0.01** |
+| **--logit.log-cost** {{DT_BOOL}} | Use logarithm of route costs for logit probability calculation; *default:* **false** |
 
 ### Defaults
 

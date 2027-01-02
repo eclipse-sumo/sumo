@@ -15,3 +15,9 @@ theta_example
 
 # logit with route input
 logit_routes
+
+# book example of logit using logarithmic route costs
+logit_log_cost
+
+# book example of c-logit using logarithmic route costs
+clogit_log_cost
