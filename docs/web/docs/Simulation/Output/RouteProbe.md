@@ -36,12 +36,13 @@ file](../../duarouter.md#outputs) which can be loaded directly in
 [sumo](../../sumo.md)
 
 ```xml
-<route-probes>
-   <routeDistribution id="r3/1to2/1_80.00">
-      <route id="r1_80.00" edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1" probability="1.00"/>
-   </routeDistribution>
-</route-probes>
+<routes>
+   <route id="r1" edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+   <routeDistribution id="r3/1to2/1_80.00" routes="r1" probabilities="1.00"/>
+</routes>
 ```
+
+The first observation writes a route with its original ID. Subsequent observations in the same file reference that definition. The `probabilities` list contains observation counts in the same order as `routes`. If a different definition already occupies an ID, the probe appends a numeric suffix such as `#1`.
 
 ## Further Notes
 

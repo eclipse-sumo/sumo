@@ -1,0 +1,6 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" accel="0.8" decel="4.5" sigma="0" length="3" minGap="2" maxSpeed="10"/>
+    <route id="first_30.00" edges="4/1to3/1 3/1to2/1 2/1to1/1 1/1to0/1"/>
+    <vehicle id="a" depart="0" departSpeed="10" departPos="100" route="first_30.00"/>
+    <vehicle id="b" depart="5" departSpeed="10" departPos="100" route="first_30.00"/>
+</routes>

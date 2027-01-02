@@ -177,6 +177,10 @@ public:
      */
     void writeOutput(SUMOTime step, bool closing);
 
+    /// @brief Reserve a route probe ID in this output file. Reuse a route if its edges match.
+    std::pair<std::string, bool> registerRouteProbeID(const OutputDevice& device, const std::string& id,
+            const std::vector<const MSEdge*>& edges);
+
     /** @brief Remove all vehicles before quick-loading state */
     void clearState(SUMOTime step);
 
@@ -209,6 +213,9 @@ protected:
 
     /// @brief Map that hold DetectorFileVec for given intervals
     Intervals myIntervals;
+
+    /// @brief Route definitions by file and output ID. Empty edge vectors denote distribution IDs.
+    std::map<const OutputDevice*, std::map<std::string, std::vector<const MSEdge*> > > myRouteProbeIDs;
 
     /// @brief The map that holds the last call for each sample interval
     std::map<IntervalsKey, SUMOTime> myLastCalls;

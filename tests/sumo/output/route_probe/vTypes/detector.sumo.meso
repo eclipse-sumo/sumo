@@ -36,10 +36,8 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <routeDistribution id="r3/1to2/1_10.00">
-        <route id="r3_10.00" edges="3/1to2/1 2/1to1/1 1/1to0/1" probability="1.00"/>
-    </routeDistribution>
-    <routeDistribution id="r3/1to2/1_40.00">
-        <route id="r2_40.00" edges="4/1to3/1 3/1to2/1 2/1to1/1" probability="1.00"/>
-    </routeDistribution>
+    <route id="r3" edges="3/1to2/1 2/1to1/1 1/1to0/1"/>
+    <routeDistribution id="r3/1to2/1_10.00" routes="r3" probabilities="1.00"/>
+    <route id="r2" edges="4/1to3/1 3/1to2/1 2/1to1/1"/>
+    <routeDistribution id="r3/1to2/1_40.00" routes="r2" probabilities="1.00"/>
 </routes>
