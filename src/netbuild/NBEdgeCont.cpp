@@ -45,6 +45,7 @@
 #include "NBNodeCont.h"
 #include "NBPTLineCont.h"
 #include "NBPTStop.h"
+#include "NBPTStopCont.h"
 #include "NBHelpers.h"
 #include "NBCont.h"
 #include "NBTrafficLightLogicCont.h"
@@ -846,6 +847,469 @@ NBEdgeCont::splitGeometry(NBDistrictCont& dc, NBNodeCont& nc) {
             edge = retrieve(nodeID);
         }
     }
+}
+
+
+namespace {
+
+struct CurveInterval {
+    double start2D;
+    double end2D;
+    double speedLimit;
+};
+
+struct CurveSplitPoint {
+    double offset2D;
+    bool isCornerSplit;
+};
+
+bool
+hasReversedGeometry(const PositionVector& a, const PositionVector& b) {
+    if (a.size() != b.size()) {
+        return false;
+    }
+    const int n = (int)a.size();
+    for (int i = 0; i < n; ++i) {
+        if (!a[i].almostSame(b[n - 1 - i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+NBEdge*
+findReverseGeometryOpposite(const NBEdge* edge, const std::set<std::string>& processed) {
+    for (NBEdge* cand : edge->getToNode()->getOutgoingEdges()) {
+        if (cand != edge
+                && cand->getToNode() == edge->getFromNode()
+                && processed.count(cand->getID()) == 0
+                && hasReversedGeometry(edge->getGeometry(), cand->getGeometry())) {
+            return cand;
+        }
+    }
+    return nullptr;
+}
+
+void
+collectRoadSpeedAndWidth(const NBEdge* edge, double speedFactor, double speedOffset, double speedMin,
+                         double& maxSpeed, double& minWidth) {
+    for (int i = 0; i < edge->getNumLanes(); ++i) {
+        if ((edge->getPermissions(i) & ~SVC_PEDESTRIAN) == 0) {
+            continue;
+        }
+        const double s = MAX2(edge->getLaneSpeed(i) * speedFactor + speedOffset, speedMin);
+        maxSpeed = MAX2(maxSpeed, s);
+        minWidth = MIN2(minWidth, edge->getLaneWidth(i));
+    }
+}
+
+void
+interpolateAt2DOffset(const std::vector<Position>& pts,
+                      const std::vector<double>& s2D,
+                      const std::vector<double>& s3D,
+                      const std::vector<double>& d2D,
+                      const std::vector<double>& d3D,
+                      double target2D,
+                      Position& outPos,
+                      double& outOffset3D) {
+    const int m = (int)d2D.size();
+    for (int k = 0; k < m; ++k) {
+        if (target2D <= s2D[k + 1] + POSITION_EPS || k == m - 1) {
+            const double frac = MAX2(0.0, MIN2(1.0, (target2D - s2D[k]) / d2D[k]));
+            outPos = pts[k] + (pts[k + 1] - pts[k]) * frac;
+            outOffset3D = s3D[k] + d3D[k] * frac;
+            return;
+        }
+    }
+}
+
+bool
+splitEdgeAtCurvePoints(NBDistrictCont& dc, NBEdgeCont& ec, NBPTStopCont& sc, NBPTLineCont& lc,
+                       NBEdge* origEdge,
+                       const std::vector<double>& splitOffsets3D,
+                       const std::vector<NBNode*>& splitNodes,
+                       const std::vector<double>& intervalSpeeds,
+                       std::map<NBEdge*, double>& curveSpeeds) {
+    if (splitNodes.empty()) {
+        if (!intervalSpeeds.empty() && intervalSpeeds[0] > 0) {
+            curveSpeeds[origEdge] = intervalSpeeds[0];
+            return true;
+        }
+        return false;
+    }
+    const std::string origID = origEdge->getID();
+    const bool hasLoaded = origEdge->hasLoadedLength();
+    const double loadedLen = origEdge->getLoadedLength();
+    const double geomLen3D = origEdge->getGeometry().length();
+    const double scale = (hasLoaded && geomLen3D > POSITION_EPS) ? (loadedLen / geomLen3D) : 1.0;
+
+    NBEdge* curr = origEdge;
+    double prevOffset3D = 0.0;
+    EdgeVector parts;
+    for (int j = 0; j < (int)splitNodes.size(); ++j) {
+        const double relPos = (splitOffsets3D[j] - prevOffset3D) * scale;
+        const std::string currID = curr->getID();
+        const std::string nextID = ec.createUnusedID(origID + "." + toString((int)splitOffsets3D[j]), "_");
+        if (!ec.splitAt(dc, curr, relPos, splitNodes[j], currID, nextID, curr->getNumLanes(), curr->getNumLanes())) {
+            WRITE_WARNINGF(TL("Could not split sharp curve on edge '%' at offset %."), origID, toString(splitOffsets3D[j]));
+            break;
+        }
+        NBEdge* firstPart = ec.retrieve(currID);
+        NBEdge* secondPart = ec.retrieve(nextID);
+        parts.push_back(firstPart);
+        if (intervalSpeeds[j] > 0) {
+            curveSpeeds[firstPart] = intervalSpeeds[j];
+        }
+        curr = secondPart;
+        prevOffset3D = splitOffsets3D[j];
+    }
+    parts.push_back(curr);
+    if (intervalSpeeds.back() > 0) {
+        curveSpeeds[curr] = intervalSpeeds.back();
+    }
+    if (parts.size() > 1) {
+        sc.replaceEdge(origID, parts);
+        lc.replaceEdge(origID, parts);
+        return true;
+    }
+    return false;
+}
+
+} // anonymous namespace
+
+
+int
+NBEdgeCont::splitSharpCurves(NBDistrictCont& dc, NBNodeCont& nc, NBPTStopCont& sc, NBPTLineCont& lc,
+                             double limitCurveSpeed, std::map<NBEdge*, double>& curveSpeeds) {
+    if (limitCurveSpeed <= 0) {
+        return 0;
+    }
+    const OptionsCont& oc = OptionsCont::getOptions();
+    const double minAngleRoad = DEG2RAD(oc.getFloat("junctions.limit-turn-speed.min-angle"));
+    const double minAngleRail = DEG2RAD(oc.getFloat("junctions.limit-turn-speed.min-angle.railway"));
+    const double speedOffset = oc.exists("speed.offset") ? oc.getFloat("speed.offset") : 0.0;
+    const double speedFactor = oc.exists("speed.factor") ? oc.getFloat("speed.factor") : 1.0;
+    const double speedMin = oc.exists("speed.minimum") ? oc.getFloat("speed.minimum") : 0.0;
+    const double minSplitMargin = 2.0;
+    const double minStraightGap = 10.0;
+    const double minSpeedDrop = 0.1;
+
+    // Make a snapshot because splitting modifies myEdges
+    const EdgeCont edges = myEdges;
+    std::set<std::string> processed;
+    int numAdapted = 0;
+
+    for (const auto& item : edges) {
+        NBEdge* const edge = item.second;
+        const std::string origID = edge->getID();
+        if (processed.count(origID) > 0 || retrieve(origID) != edge) {
+            continue;
+        }
+        processed.insert(origID);
+        if (edge->getGeometry().size() < 3) {
+            continue;
+        }
+        NBEdge* const opp = findReverseGeometryOpposite(edge, processed);
+        if (opp != nullptr) {
+            processed.insert(opp->getID());
+        }
+        const bool edgeIsRoad = (edge->getPermissions() & ~SVC_PEDESTRIAN) != 0;
+        const bool oppIsRoad = opp != nullptr && (opp->getPermissions() & ~SVC_PEDESTRIAN) != 0;
+        if (!edgeIsRoad && !oppIsRoad) {
+            continue;
+        }
+
+        double maxSpeed = 0.0;
+        double minWidth = std::numeric_limits<double>::max();
+        if (edgeIsRoad) {
+            collectRoadSpeedAndWidth(edge, speedFactor, speedOffset, speedMin, maxSpeed, minWidth);
+        }
+        if (oppIsRoad) {
+            collectRoadSpeedAndWidth(opp, speedFactor, speedOffset, speedMin, maxSpeed, minWidth);
+        }
+        if (minWidth == std::numeric_limits<double>::max()) {
+            minWidth = SUMO_const_laneWidth;
+        }
+        const double criticalRadius = maxSpeed * maxSpeed / limitCurveSpeed - minWidth / 4.0;
+        if (criticalRadius <= 0.0) {
+            continue;
+        }
+        const bool bothRail = isRailway(edge->getPermissions()) && (opp == nullptr || isRailway(opp->getPermissions()));
+        const double minAngle = bothRail ? minAngleRail : minAngleRoad;
+
+        // Deduplicate consecutive points closer than POSITION_EPS in 2D
+        const PositionVector& origGeom = edge->getGeometry();
+        std::vector<Position> pts;
+        pts.reserve(origGeom.size());
+        pts.push_back(origGeom[0]);
+        for (int k = 1; k < (int)origGeom.size(); ++k) {
+            if (origGeom[k].distanceTo2D(pts.back()) > POSITION_EPS) {
+                pts.push_back(origGeom[k]);
+            }
+        }
+        if (pts.size() < 3) {
+            continue;
+        }
+        const int m = (int)pts.size() - 1;
+        std::vector<double> d2D(m);
+        std::vector<double> d3D(m);
+        std::vector<double> s2D(m + 1, 0.0);
+        std::vector<double> s3D(m + 1, 0.0);
+        std::vector<double> heading(m);
+        for (int k = 0; k < m; ++k) {
+            d2D[k] = pts[k].distanceTo2D(pts[k + 1]);
+            d3D[k] = pts[k].distanceTo(pts[k + 1]);
+            s2D[k + 1] = s2D[k] + d2D[k];
+            s3D[k + 1] = s3D[k] + d3D[k];
+            heading[k] = pts[k].angleTo2D(pts[k + 1]);
+        }
+        const double totalLen2D = s2D[m];
+
+        // Classify interior vertices
+        std::vector<double> absTheta(m, 0.0);
+        std::vector<int> turnSign(m, 0);
+        std::vector<double> rMenger(m, std::numeric_limits<double>::max());
+        std::vector<bool> flagged(m, false);
+        for (int i = 1; i < m; ++i) {
+            const double dth = GeomHelper::angleDiff(heading[i - 1], heading[i]);
+            absTheta[i] = fabs(dth);
+            if (absTheta[i] > 1e-4) {
+                turnSign[i] = (dth > 0.0) ? 1 : -1;
+                const double sinA = sin(absTheta[i]);
+                if (sinA > 1e-6) {
+                    rMenger[i] = pts[i - 1].distanceTo2D(pts[i + 1]) / (2.0 * sinA);
+                } else {
+                    rMenger[i] = 0.0;
+                }
+                flagged[i] = (rMenger[i] < criticalRadius) || (absTheta[i] > minAngle);
+            }
+        }
+
+        // Group consecutive flagged same-sign vertices into curve runs
+        std::vector<CurveInterval> intervals;
+        std::vector<double> cornerSplits;
+        int i = 1;
+        while (i < m) {
+            if (!flagged[i]) {
+                ++i;
+                continue;
+            }
+            int first = i;
+            int last = i;
+            const int runSign = turnSign[i];
+            while (last + 1 < m && flagged[last + 1] && turnSign[last + 1] == runSign) {
+                const double avgAngle = 0.5 * (absTheta[last] + absTheta[last + 1]);
+                const double chordRadius = (avgAngle > 1e-6) ? (d2D[last] / avgAngle) : std::numeric_limits<double>::max();
+                if (chordRadius < criticalRadius) {
+                    ++last;
+                } else {
+                    break;
+                }
+            }
+            i = last + 1;
+
+            if (first == last) {
+                // Single-vertex sharp corner: split only if junction turn limiting will reduce speed
+                const double effAngle = absTheta[first] - minAngle;
+                const double estLength = 0.5 * minWidth * absTheta[first];
+                if (effAngle > 0.0 && estLength > 1.0) {
+                    const double estRadius = estLength / effAngle + minWidth / 4.0;
+                    const double estLimit = sqrt(limitCurveSpeed * estRadius);
+                    if (estLimit < maxSpeed - minSpeedDrop) {
+                        cornerSplits.push_back(s2D[first]);
+                    }
+                }
+                continue;
+            }
+
+            // Multi-vertex smooth curve: absorb tangent entry/exit vertices if curving sharply
+            if (first > 1 && turnSign[first - 1] == runSign && !flagged[first - 1]) {
+                const double entryAngle = absTheta[first - 1] + 0.5 * absTheta[first];
+                if (entryAngle > 1e-6 && d2D[first - 1] / entryAngle < criticalRadius) {
+                    --first;
+                }
+            }
+            if (last < m - 1 && turnSign[last + 1] == runSign && !flagged[last + 1]) {
+                const double exitAngle = 0.5 * absTheta[last] + absTheta[last + 1];
+                if (exitAngle > 1e-6 && d2D[last] / exitAngle < criticalRadius) {
+                    ++last;
+                }
+            }
+
+            double totalAngle = 0.0;
+            for (int k = first; k <= last; ++k) {
+                totalAngle += absTheta[k];
+            }
+            const double effAngle = totalAngle - minAngle;
+            if (effAngle <= 0.0) {
+                continue;
+            }
+
+            const double tStart = 0.5 * MIN2(d2D[first - 1], d2D[first]);
+            double sStart = s2D[first];
+            double arcBefore = 0.0;
+            if (first == 1 && rMenger[1] < criticalRadius && d2D[0] <= 2.0 * d2D[1]) {
+                sStart = 0.0;
+                arcBefore = 0.5 * d2D[0];
+            } else if (absTheta[first] >= minAngle) {
+                sStart = s2D[first] - tStart;
+                arcBefore = tStart;
+            }
+
+            const double tEnd = 0.5 * MIN2(d2D[last - 1], d2D[last]);
+            double sEnd = s2D[last];
+            double arcAfter = 0.0;
+            if (last == m - 1 && rMenger[m - 1] < criticalRadius && d2D[m - 1] <= 2.0 * d2D[m - 2]) {
+                sEnd = totalLen2D;
+                arcAfter = 0.5 * d2D[m - 1];
+            } else if (absTheta[last] >= minAngle) {
+                sEnd = s2D[last] + tEnd;
+                arcAfter = tEnd;
+            }
+
+            if (sStart < minSplitMargin) {
+                sStart = 0.0;
+            }
+            if (totalLen2D - sEnd < minSplitMargin) {
+                sEnd = totalLen2D;
+            }
+
+            const double curveLen = (s2D[last] - s2D[first]) + arcBefore + arcAfter;
+            const double radius = curveLen / effAngle + minWidth / 4.0;
+            const double speedLimit = sqrt(limitCurveSpeed * radius);
+            if (speedLimit < maxSpeed - minSpeedDrop) {
+                intervals.push_back({sStart, sEnd, speedLimit});
+            }
+        }
+
+        if (intervals.empty() && cornerSplits.empty()) {
+            continue;
+        }
+
+        // Merge or connect consecutive curved intervals separated by tiny gaps
+        std::vector<CurveInterval> merged;
+        for (CurveInterval iv : intervals) {
+            if (!merged.empty()) {
+                CurveInterval& prev = merged.back();
+                if (iv.start2D < prev.end2D) {
+                    iv.start2D = prev.end2D;
+                }
+                if (iv.start2D - prev.end2D < minStraightGap) {
+                    if (fabs(iv.speedLimit - prev.speedLimit) < 0.25) {
+                        prev.end2D = MAX2(prev.end2D, iv.end2D);
+                        prev.speedLimit = MIN2(prev.speedLimit, iv.speedLimit);
+                        continue;
+                    } else {
+                        const double mid = 0.5 * (prev.end2D + iv.start2D);
+                        prev.end2D = mid;
+                        iv.start2D = mid;
+                    }
+                }
+            }
+            merged.push_back(iv);
+        }
+
+        // Collect sorted, deduplicated split points
+        std::vector<CurveSplitPoint> rawSplits;
+        for (const CurveInterval& iv : merged) {
+            if (iv.start2D > 0.0 && iv.start2D < totalLen2D) {
+                rawSplits.push_back({iv.start2D, false});
+            }
+            if (iv.end2D > 0.0 && iv.end2D < totalLen2D) {
+                rawSplits.push_back({iv.end2D, false});
+            }
+        }
+        for (double cOff : cornerSplits) {
+            if (cOff <= minSplitMargin || cOff >= totalLen2D - minSplitMargin) {
+                continue;
+            }
+            bool insideInterval = false;
+            for (const CurveInterval& iv : merged) {
+                if (cOff >= iv.start2D - 1.0 && cOff <= iv.end2D + 1.0) {
+                    insideInterval = true;
+                    break;
+                }
+            }
+            if (!insideInterval) {
+                rawSplits.push_back({cOff, true});
+            }
+        }
+        std::sort(rawSplits.begin(), rawSplits.end(), [](const CurveSplitPoint& a, const CurveSplitPoint& b) {
+            return a.offset2D < b.offset2D;
+        });
+
+        std::vector<CurveSplitPoint> splits;
+        for (const CurveSplitPoint& sp : rawSplits) {
+            if (!splits.empty() && sp.offset2D - splits.back().offset2D < 1.0) {
+                splits.back().isCornerSplit = splits.back().isCornerSplit || sp.isCornerSplit;
+            } else {
+                splits.push_back(sp);
+            }
+        }
+
+        // Map each resulting piece between split points to its curved speed limit (-1 if unchanged)
+        const int numPieces = (int)splits.size() + 1;
+        std::vector<double> intervalSpeeds(numPieces, -1.0);
+        for (int p = 0; p < numPieces; ++p) {
+            const double segStart = (p == 0) ? 0.0 : splits[p - 1].offset2D;
+            const double segEnd = (p == numPieces - 1) ? totalLen2D : splits[p].offset2D;
+            const double mid = 0.5 * (segStart + segEnd);
+            for (const CurveInterval& iv : merged) {
+                if (mid >= iv.start2D && mid <= iv.end2D) {
+                    intervalSpeeds[p] = iv.speedLimit;
+                    break;
+                }
+            }
+        }
+
+        // Create shared split nodes at exact 3D interpolated positions
+        std::vector<double> splitOffsets3D;
+        std::vector<NBNode*> splitNodes;
+        splitOffsets3D.reserve(splits.size());
+        splitNodes.reserve(splits.size());
+        for (const CurveSplitPoint& sp : splits) {
+            Position nodePos;
+            double offset3D = 0.0;
+            interpolateAt2DOffset(pts, s2D, s3D, d2D, d3D, sp.offset2D, nodePos, offset3D);
+            const std::string nodeID = nc.createUnusedID(origID + "." + toString((int)offset3D), "_");
+            if (!nc.insert(nodeID, nodePos)) {
+                WRITE_WARNINGF(TL("Could not insert curve split node '%' on edge '%'."), nodeID, origID);
+                continue;
+            }
+            NBNode* const node = nc.retrieve(nodeID);
+            nc.markAsSplit(node);
+            if (sp.isCornerSplit) {
+                node->markCurveSplit(true);
+            }
+            splitOffsets3D.push_back(offset3D);
+            splitNodes.push_back(node);
+        }
+
+        if (splitNodes.size() != splits.size()) {
+            continue;
+        }
+
+        if (splitEdgeAtCurvePoints(dc, *this, sc, lc, edge, splitOffsets3D, splitNodes, intervalSpeeds, curveSpeeds)) {
+            ++numAdapted;
+        }
+        if (opp != nullptr) {
+            const double oppLen3D = opp->getGeometry().length();
+            std::vector<double> oppOffsets3D;
+            std::vector<NBNode*> oppNodes;
+            std::vector<double> oppSpeeds(intervalSpeeds.rbegin(), intervalSpeeds.rend());
+            oppOffsets3D.reserve(splitNodes.size());
+            oppNodes.reserve(splitNodes.size());
+            for (int j = (int)splitNodes.size() - 1; j >= 0; --j) {
+                const double revOff = MAX2(POSITION_EPS, MIN2(oppLen3D - POSITION_EPS, oppLen3D - splitOffsets3D[j]));
+                oppOffsets3D.push_back(revOff);
+                oppNodes.push_back(splitNodes[j]);
+            }
+            if (splitEdgeAtCurvePoints(dc, *this, sc, lc, opp, oppOffsets3D, oppNodes, oppSpeeds, curveSpeeds)) {
+                ++numAdapted;
+            }
+        }
+    }
+    return numAdapted;
 }
 
 

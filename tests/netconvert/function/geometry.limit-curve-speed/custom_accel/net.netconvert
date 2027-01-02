@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T06:37:56.134803+00:00 by Eclipse SUMO netconvert v1_29_0+0375-7ac04d8c142
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.limit-curve-speed value="2.5"/>
+        <offset.disable-normalization value="true"/>
+        <opposites.guess value="true"/>
+        <speed.minimum value="5.0"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-200.00,204.64,30.00" origBoundary="0.00,-200.00,204.64,30.00" projParameter="!"/>
+
+    <edge id=":-road.106_0" function="internal">
+        <lane id=":-road.106_0_0" index="0" speed="14.38" length="0.63" shape="60.00,1.63 59.91,1.61 59.84,1.60 59.78,1.60 59.69,1.60">
+            <neigh lane=":-road.106_1_0"/>
+        </lane>
+    </edge>
+    <edge id=":-road.106_1" function="internal">
+        <lane id=":-road.106_1_0" index="0" speed="14.38" length="0.63" shape="59.69,-1.60 59.96,-1.60 60.16,-1.59 60.35,-1.56 60.62,-1.51">
+            <neigh lane=":-road.106_0_0"/>
+        </lane>
+    </edge>
+    <edge id=":-road.60_0" function="internal">
+        <lane id=":-road.60_0_0" index="0" speed="14.38" length="0.63" shape="60.62,31.51 60.35,31.56 60.16,31.59 59.96,31.60 59.69,31.60">
+            <neigh lane=":-road.60_1_0"/>
+        </lane>
+    </edge>
+    <edge id=":-road.60_1" function="internal">
+        <lane id=":-road.60_1_0" index="0" speed="14.38" length="0.63" shape="59.69,28.40 59.78,28.40 59.84,28.40 59.91,28.39 60.00,28.37">
+            <neigh lane=":-road.60_0_0"/>
+        </lane>
+    </edge>
+    <edge id=":a_0" function="internal">
+        <lane id=":a_0_0" index="0" speed="3.65" length="4.67" shape="-0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    </edge>
+    <edge id=":b_0" function="internal">
+        <lane id=":b_0_0" index="0" speed="3.65" length="4.67" shape="0.00,31.60 -1.20,30.80 -1.60,30.00 -1.20,29.20 0.00,28.40"/>
+    </edge>
+    <edge id=":loaded_len.50_0" function="internal">
+        <lane id=":loaded_len.50_0_0" index="0" speed="14.38" length="0.31" shape="50.00,-201.60 50.09,-201.60 50.16,-201.60 50.22,-201.59 50.31,-201.57"/>
+    </edge>
+    <edge id=":loaded_len.96_0" function="internal">
+        <lane id=":loaded_len.96_0_0" index="0" speed="14.38" length="0.31" shape="50.31,-168.43 50.22,-168.41 50.16,-168.40 50.09,-168.40 50.00,-168.40"/>
+    </edge>
+    <edge id=":sharp.80_0" function="internal">
+        <lane id=":sharp.80_0_0" index="0" speed="2.63" length="2.58" shape="76.80,-51.60 77.50,-51.70 78.00,-52.00 78.30,-52.50 78.40,-53.20"/>
+    </edge>
+    <edge id=":tight.40_0" function="internal">
+        <lane id=":tight.40_0_0" index="0" speed="13.61" length="0.32" shape="160.00,-101.60 160.09,-101.60 160.16,-101.60 160.22,-101.59 160.31,-101.57"/>
+    </edge>
+    <edge id=":tight.58_0" function="internal">
+        <lane id=":tight.58_0_0" index="0" speed="13.61" length="0.32" shape="160.31,-86.43 160.22,-86.41 160.16,-86.40 160.09,-86.40 160.00,-86.40"/>
+    </edge>
+
+    <edge id="-road" from="b" to="-road.60" priority="-1">
+        <lane id="-road_0" index="0" speed="22.22" length="59.69" shape="0.00,28.40 59.69,28.40">
+            <neigh lane="road.106_0"/>
+        </lane>
+    </edge>
+    <edge id="-road.106" from="-road.106" to="a" priority="-1">
+        <lane id="-road.106_0" index="0" speed="22.22" length="59.69" shape="59.69,1.60 -0.00,1.60">
+            <neigh lane="road_0"/>
+        </lane>
+    </edge>
+    <edge id="-road.60" from="-road.60" to="-road.106" priority="-1" shape="60.00,30.00 65.74,28.86 70.61,25.61 73.86,20.74 75.00,15.00 73.86,9.26 70.61,4.39 65.74,1.14 60.00,0.00">
+        <lane id="-road.60_0" index="0" speed="6.53" length="46.20" shape="60.00,28.37 65.12,27.35 69.46,24.46 72.35,20.12 73.37,15.00 72.35,9.88 69.46,5.54 65.12,2.65 60.00,1.63">
+            <neigh lane="road.60_0"/>
+        </lane>
+    </edge>
+    <edge id="loaded_len" from="e" to="loaded_len.50" priority="-1" length="67.95">
+        <lane id="loaded_len_0" index="0" speed="22.22" length="67.95" shape="0.00,-201.60 50.00,-201.60"/>
+    </edge>
+    <edge id="loaded_len.50" from="loaded_len.50" to="loaded_len.96" priority="-1" length="63.47" shape="50.00,-200.00 55.74,-198.86 60.61,-195.61 63.86,-190.74 65.00,-185.00 63.86,-179.26 60.61,-174.39 55.74,-171.14 50.00,-170.00">
+        <lane id="loaded_len.50_0" index="0" speed="6.53" length="63.47" shape="50.31,-201.57 56.36,-200.37 61.76,-196.76 65.37,-191.36 66.63,-185.00 65.37,-178.64 61.76,-173.24 56.36,-169.63 50.31,-168.43"/>
+    </edge>
+    <edge id="loaded_len.96" from="loaded_len.96" to="f" priority="-1" length="67.95">
+        <lane id="loaded_len.96_0" index="0" speed="22.22" length="67.95" shape="50.00,-168.40 0.00,-168.40"/>
+    </edge>
+    <edge id="rail_gentle" from="r0" to="r1" priority="-1" shape="120.00,0.00 160.00,0.00 162.61,0.17 165.18,0.68 167.65,1.52 170.00,2.68 204.64,22.68">
+        <lane id="rail_gentle_0" index="0" allow="rail" speed="22.22" length="91.30" shape="120.00,-1.60 160.05,-1.60 162.82,-1.42 165.60,-0.87 168.26,0.04 170.75,1.27 205.44,21.29"/>
+    </edge>
+    <edge id="road" from="a" to="-road.106" priority="-1">
+        <lane id="road_0" index="0" speed="22.22" length="59.69" shape="0.00,-1.60 59.69,-1.60">
+            <neigh lane="-road.106_0"/>
+        </lane>
+    </edge>
+    <edge id="road.106" from="-road.60" to="b" priority="-1">
+        <lane id="road.106_0" index="0" speed="22.22" length="59.69" shape="59.69,31.60 0.00,31.60">
+            <neigh lane="-road_0"/>
+        </lane>
+    </edge>
+    <edge id="road.60" from="-road.106" to="-road.60" priority="-1" shape="60.00,0.00 65.74,1.14 70.61,4.39 73.86,9.26 75.00,15.00 73.86,20.74 70.61,25.61 65.74,28.86 60.00,30.00">
+        <lane id="road.60_0" index="0" speed="6.53" length="46.20" shape="60.62,-1.51 66.36,-0.37 71.76,3.24 75.37,8.64 76.63,15.00 75.37,21.36 71.76,26.76 66.36,30.37 60.62,31.51">
+            <neigh lane="-road.60_0"/>
+        </lane>
+    </edge>
+    <edge id="sharp" from="c" to="sharp.80" priority="-1">
+        <lane id="sharp_0" index="0" speed="22.22" length="76.80" shape="0.00,-51.60 76.80,-51.60"/>
+    </edge>
+    <edge id="sharp.80" from="sharp.80" to="d" priority="-1">
+        <lane id="sharp.80_0" index="0" speed="22.22" length="76.80" shape="78.40,-53.20 78.40,-130.00"/>
+    </edge>
+    <edge id="tight" from="t0" to="tight.40" priority="-1">
+        <lane id="tight_0" index="0" speed="22.22" length="40.00" shape="120.00,-101.60 160.00,-101.60"/>
+    </edge>
+    <edge id="tight.40" from="tight.40" to="tight.58" priority="-1" shape="160.00,-100.00 162.30,-99.54 164.24,-98.24 165.54,-96.30 166.00,-94.00 165.54,-91.70 164.24,-89.76 162.30,-88.46 160.00,-88.00">
+        <lane id="tight.40_0" index="0" speed="5.00" length="23.18" shape="160.31,-101.57 162.93,-101.05 165.39,-99.39 167.05,-96.93 167.63,-94.00 167.05,-91.07 165.39,-88.61 162.93,-86.95 160.31,-86.43"/>
+    </edge>
+    <edge id="tight.58" from="tight.58" to="t1" priority="-1">
+        <lane id="tight.58_0" index="0" speed="22.22" length="40.00" shape="160.00,-86.40 120.00,-86.40"/>
+    </edge>
+
+    <junction id="-road.106" type="priority" x="60.00" y="0.00" incLanes="-road.60_0 road_0" intLanes=":-road.106_0_0 :-road.106_1_0" shape="59.69,3.20 60.93,-3.08 60.47,-3.16 60.31,-3.18 60.15,-3.20 59.95,-3.20 59.69,-3.20">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="-road.60" type="priority" x="60.00" y="30.00" incLanes="road.60_0 -road_0" intLanes=":-road.60_0_0 :-road.60_1_0" shape="60.93,33.08 59.69,26.80 59.69,33.20 60.15,33.20 60.31,33.18 60.47,33.16 60.67,33.13">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="a" type="priority" x="0.00" y="0.00" incLanes="-road.106_0" intLanes=":a_0_0" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="b" type="priority" x="0.00" y="30.00" incLanes="road.106_0" intLanes=":b_0_0" shape="0.00,30.00 0.00,33.20 0.00,30.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="c" type="dead_end" x="0.00" y="-50.00" incLanes="" intLanes="" shape="0.00,-50.00 0.00,-53.20"/>
+    <junction id="d" type="dead_end" x="80.00" y="-130.00" incLanes="sharp.80_0" intLanes="" shape="76.80,-130.00 80.00,-130.00"/>
+    <junction id="e" type="dead_end" x="0.00" y="-200.00" incLanes="" intLanes="" shape="0.00,-200.00 0.00,-203.20"/>
+    <junction id="f" type="dead_end" x="0.00" y="-170.00" incLanes="loaded_len.96_0" intLanes="" shape="0.00,-166.80 0.00,-170.00"/>
+    <junction id="loaded_len.50" type="priority" x="50.00" y="-200.00" incLanes="loaded_len_0" intLanes=":loaded_len.50_0_0" shape="50.00,-200.00 50.62,-203.14 50.39,-203.18 50.31,-203.19 50.23,-203.20 50.13,-203.20 50.00,-203.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="loaded_len.96" type="priority" x="50.00" y="-170.00" incLanes="loaded_len.50_0" intLanes=":loaded_len.96_0_0" shape="50.62,-166.86 50.00,-170.00 50.00,-166.80 50.23,-166.80 50.31,-166.81 50.39,-166.82 50.49,-166.84">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="r0" type="dead_end" x="120.00" y="0.00" incLanes="" intLanes="" shape="120.00,-0.00 120.00,-3.20"/>
+    <junction id="r1" type="dead_end" x="204.64" y="22.68" incLanes="rail_gentle_0" intLanes="" shape="206.24,19.91 204.64,22.68"/>
+    <junction id="sharp.80" type="priority" x="80.00" y="-50.00" incLanes="sharp_0" intLanes=":sharp.80_0_0" shape="80.00,-53.20 76.80,-53.20 76.80,-50.00 78.58,-50.36 79.20,-50.80 79.64,-51.42 79.91,-52.22">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="t0" type="dead_end" x="120.00" y="-100.00" incLanes="" intLanes="" shape="120.00,-100.00 120.00,-103.20"/>
+    <junction id="t1" type="dead_end" x="120.00" y="-88.00" incLanes="tight.58_0" intLanes="" shape="120.00,-84.80 120.00,-88.00"/>
+    <junction id="tight.40" type="priority" x="160.00" y="-100.00" incLanes="tight_0" intLanes=":tight.40_0_0" shape="160.00,-100.00 160.63,-103.14 160.40,-103.18 160.32,-103.19 160.23,-103.20 160.13,-103.20 160.00,-103.20">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="tight.58" type="priority" x="160.00" y="-88.00" incLanes="tight.40_0" intLanes=":tight.58_0_0" shape="160.63,-84.86 160.00,-88.00 160.00,-84.80 160.23,-84.80 160.32,-84.81 160.40,-84.82 160.50,-84.84">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-road" to="-road.60" fromLane="0" toLane="0" via=":-road.60_1_0" dir="s" state="M"/>
+    <connection from="-road.106" to="road" fromLane="0" toLane="0" via=":a_0_0" dir="t" state="M"/>
+    <connection from="-road.60" to="-road.106" fromLane="0" toLane="0" via=":-road.106_0_0" dir="s" state="M"/>
+    <connection from="loaded_len" to="loaded_len.50" fromLane="0" toLane="0" via=":loaded_len.50_0_0" dir="s" state="M"/>
+    <connection from="loaded_len.50" to="loaded_len.96" fromLane="0" toLane="0" via=":loaded_len.96_0_0" dir="s" state="M"/>
+    <connection from="road" to="road.60" fromLane="0" toLane="0" via=":-road.106_1_0" dir="s" state="M"/>
+    <connection from="road.106" to="-road" fromLane="0" toLane="0" via=":b_0_0" dir="t" state="M"/>
+    <connection from="road.60" to="road.106" fromLane="0" toLane="0" via=":-road.60_0_0" dir="s" state="M"/>
+    <connection from="sharp" to="sharp.80" fromLane="0" toLane="0" via=":sharp.80_0_0" dir="r" state="M"/>
+    <connection from="tight" to="tight.40" fromLane="0" toLane="0" via=":tight.40_0_0" dir="s" state="M"/>
+    <connection from="tight.40" to="tight.58" fromLane="0" toLane="0" via=":tight.58_0_0" dir="s" state="M"/>
+
+    <connection from=":-road.106_0" to="-road.106" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":-road.106_1" to="road.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":-road.60_0" to="road.106" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":-road.60_1" to="-road.60" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":a_0" to="road" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":b_0" to="-road" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":loaded_len.50_0" to="loaded_len.50" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":loaded_len.96_0" to="loaded_len.96" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":sharp.80_0" to="sharp.80" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":tight.40_0" to="tight.40" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":tight.58_0" to="tight.58" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

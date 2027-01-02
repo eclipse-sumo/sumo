@@ -273,6 +273,9 @@
         <!-- Splits edges across geometry nodes -->
         <geometry.split value="false" synonymes="split-geometry" deprecated="split-geometry" type="BOOL"/>
 
+        <!-- Splits edges at sharp curves and limits speed to an average lateral acceleration of at most FLOAT (m/s^2) -->
+        <geometry.limit-curve-speed value="-1" type="FLOAT"/>
+
         <!-- Replace nodes which only define edge geometry by geometry points (joins edges) -->
         <geometry.remove value="false" synonymes="R remove-geometry" deprecated="remove-geometry" type="BOOL"/>
 

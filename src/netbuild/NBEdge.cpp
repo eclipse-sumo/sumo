@@ -1750,7 +1750,13 @@ NBEdge::buildInnerEdges(const NBNode& n, int noInternalNoSplits, int& linkIndex,
     const OptionsCont& oc = OptionsCont::getOptions();
     const int numPoints = oc.getInt("junctions.internal-link-detail");
     const bool joinTurns = oc.getBool("junctions.join-turns");
-    const double limitTurnSpeed = oc.getFloat("junctions.limit-turn-speed");
+    double limitTurnSpeed = oc.getFloat("junctions.limit-turn-speed");
+    if (n.isCurveSplit() && oc.exists("geometry.limit-curve-speed")) {
+        const double limitCurveSpeed = oc.getFloat("geometry.limit-curve-speed");
+        if (limitCurveSpeed > 0) {
+            limitTurnSpeed = limitTurnSpeed > 0 ? MIN2(limitTurnSpeed, limitCurveSpeed) : limitCurveSpeed;
+        }
+    }
     const double limitTurnSpeedMinAngle = DEG2RAD(oc.getFloat("junctions.limit-turn-speed.min-angle"));
     const double limitTurnSpeedMinAngleRail = DEG2RAD(oc.getFloat("junctions.limit-turn-speed.min-angle.railway"));
     const double limitTurnSpeedWarnStraight = oc.getFloat("junctions.limit-turn-speed.warn.straight");
