@@ -22,6 +22,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <cmath>
+
 #include <string>
 #include <iostream>
 #include <utils/common/StringUtils.h>
@@ -120,10 +122,27 @@ ROVehicle:: getDepartEdge() const {
 }
 
 
+double
+ROVehicle::getRoutingCostLimit() const {
+    static const std::string key = "routing.maxCost";
+    if (!getParameter().hasParameter(key)) {
+        return std::numeric_limits<double>::infinity();
+    }
+    const double limit = getParameter().getDouble(key, 0.);
+    return std::isfinite(limit) ? limit : 0.;
+}
+
+
 void
 ROVehicle::computeRoute(const RORouterProvider& provider,
                         const bool removeLoops, MsgHandler* errorHandler) {
     SUMOAbstractRouter<ROEdge, ROVehicle>& router = provider.getVehicleRouter(getVClass());
+    const double costLimit = getRoutingCostLimit();
+    if (costLimit <= 0.) {
+        errorHandler->informf(TL("The vehicle '%' has an invalid routing.maxCost parameter."), getID());
+        myRoutingSuccess = false;
+        return;
+    }
     RORouteDef* const routeDef = getRouteDefinition();
     // check if the route definition is valid
     if (routeDef == nullptr) {
@@ -163,9 +182,15 @@ ROVehicle::computeRoute(const RORouterProvider& provider,
             return;
         }
     }
-    if (RONet::getInstance()->getMaxTraveltime() > 0) {
-        double costs = router.recomputeCosts(current->getEdgeVector(), this, getDepartureTime());
-        if (costs > RONet::getInstance()->getMaxTraveltime()) {
+    const double maxTraveltime = RONet::getInstance()->getMaxTraveltime();
+    if (maxTraveltime > 0 || std::isfinite(costLimit)) {
+        const double costs = router.recomputeCosts(current->getEdgeVector(), this, getDepartureTime());
+        if (costs > costLimit) {
+            errorHandler->informf(TL("The vehicle '%' has no valid route (cost % exceeds routing.maxCost)."), getID(), costs);
+            myRoutingSuccess = false;
+            return;
+        }
+        if (maxTraveltime > 0 && costs > maxTraveltime) {
             errorHandler->informf(TL("The vehicle '%' has no valid route (traveltime % exceeds max-traveltime)."), getID(), time2string(TIME2STEPS(costs)));
             myRoutingSuccess = false;
             return;

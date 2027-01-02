@@ -17,6 +17,9 @@ random-factor
 # write costs
 costs
 
+# Apply separate cost limits to trips sharing an origin and destination
+per_trip_cost_limit
+
 # Testing loop removal
 remove_loops
 

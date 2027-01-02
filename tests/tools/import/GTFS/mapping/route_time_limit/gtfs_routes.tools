@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-13 04:41:27.300032 by Eclipse SUMO gtfs2pt.py v1.29.0-0000000000
+<configuration>
+    <merged-csv value="data.csv"/>
+    <modes value="bus"/>
+    <vtype-output value="vehtypes.xml"/>
+    <network value="net.net.xml"/>
+    <radius value="15.0"/>
+    <bulk-threads value="1"/>
+    <max-travel-time-factor value="1.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <route id="t2" edges="beg middle middle2">
+        <stop busStop="t1.0" duration="10" until="0"/> <!-- stopname1 -->
+        <stop busStop="t2.1" duration="10" until="205"/> <!-- stopname2 -->
+    </route>
+    <vehicle id="t2.0" route="t2" type="bus" depart="1990" line="t1#1">
+        <param key="gtfs.route_name" value="t1"/>
+    </vehicle>
+</routes>
