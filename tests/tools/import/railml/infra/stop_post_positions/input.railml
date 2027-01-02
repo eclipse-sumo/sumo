@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railml xmlns="https://www.railml.org/schemas/2021" version="2.5">
+    <infrastructure id="infra">
+        <tracks>
+            <track id="main" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="west" pos="400" absPos="1400"><bufferStop id="westBuffer"/></trackBegin>
+                    <trackEnd id="east" pos="4000" absPos="5000"><bufferStop id="eastBuffer"/></trackEnd>
+                    <crossSections>
+                        <crossSection id="aTrack" ocpRef="a" pos="1000"/>
+                        <crossSection id="bTrack" ocpRef="b" pos="2000"/>
+                        <crossSection id="cTrack" ocpRef="c" pos="3300"/>
+                    </crossSections>
+                </trackTopology>
+                <ocsElements>
+                    <stopPosts>
+                        <stopPost id="onlyB" ocpRef="b" pos="1005" dir="up"/>
+                        <stopPost id="unassignedA" pos="1010" dir="up"/>
+                        <stopPost id="upA" ocpRef="a" pos="1080" dir="up"/>
+                        <stopPost id="bothA" ocpRef="a" pos="1530" dir="both" virtual="true"/>
+                        <stopPost id="unassignedBUp" pos="1990" dir="up"/>
+                        <stopPost id="unassignedBDown" pos="2015" dir="down"/>
+                        <stopPost id="upB" ocpRef="b" pos="2100" dir="up"/>
+                        <stopPost id="unknownC" ocpRef="c" pos="3350" dir="unknown"/>
+                    </stopPosts>
+                </ocsElements>
+            </track>
+        </tracks>
+        <operationControlPoints>
+            <ocp id="a" name="Station A"><propOperational operationalType="station"/></ocp>
+            <ocp id="b" name="Station B"><propOperational operationalType="station"/></ocp>
+            <ocp id="c" name="Station C"><propOperational operationalType="station"/></ocp>
+        </operationControlPoints>
+    </infrastructure>
+</railml>
