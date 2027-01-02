@@ -1,4 +1,0 @@
-Warning: Teleporting vehicle 't.4'; waited too long (yield), lane='-E1_1', time=418.00.
-Warning: Teleporting vehicle 't.6'; waited too long (jam), lane='-E2_1', time=455.00.
-Warning: Vehicle 't.6' teleports beyond arrival edge '-E0', time=467.00.
-Warning: Vehicle 't.4' teleports beyond arrival edge '-E0', time=561.00.
