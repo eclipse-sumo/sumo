@@ -1123,19 +1123,13 @@ MSDevice_ToC::checkDynamicToC() {
     double maximalContinuationDistance = 0;
     // Distance for route continuation without LCs from the vehicle's current lane
     double continuationDistanceOnCurrent = 0;
-    // Lane of the next stop
-    const MSLane* nextStopLane = nullptr;
-
-    if (myHolderMS->hasStops()) {
-        nextStopLane = myHolderMS->getNextStop().lane;
-    }
     for (auto& i : bestLanes) {
         maximalContinuationDistance = MAX2(maximalContinuationDistance, i.length);
         if (currentLane == i.lane) {
             if (myHolderMS->hasStops()) {
                 // Check if the next stop lies on the route continuation from the current lane
                 for (MSLane* l : i.bestContinuations) {
-                    if (l == nextStopLane) {
+                    if (myHolderMS->getNextStop().allowsLane(l)) {
 #ifdef DEBUG_DYNAMIC_TOC
                         std::cout << SIMTIME << " Stop found on the route continuation from the current lane. => No ToC" << std::endl;
 #endif

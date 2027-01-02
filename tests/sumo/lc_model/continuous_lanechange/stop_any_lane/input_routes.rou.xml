@@ -1,0 +1,8 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <!-- the change to lane 1 is in progress when the vehicle reaches the stop -->
+    <vehicle id="stop" depart="0" departLane="0">
+        <route edges="1si 4o"/>
+        <stop edge="1si" lanes="ANY" endPos="16" duration="20"/>
+    </vehicle>
+</routes>

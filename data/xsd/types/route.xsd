@@ -857,6 +857,13 @@
         </xsd:sequence>
         <xsd:attribute name="lane" type="xsd:string"/>
         <xsd:attribute name="edge" type="xsd:string"/>
+        <xsd:attribute name="lanes">
+            <xsd:simpleType>
+                <xsd:restriction base="xsd:string">
+                    <xsd:enumeration value="ANY"/>
+                </xsd:restriction>
+            </xsd:simpleType>
+        </xsd:attribute>
         <xsd:attribute name="lon" type="floatType"/>
         <xsd:attribute name="lat" type="floatType"/>
         <xsd:attribute name="busStop" type="xsd:string"/>

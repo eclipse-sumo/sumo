@@ -102,6 +102,12 @@ public:
     /// @brief return halting position for upcoming stop;
     double getEndPos(const SUMOVehicle& veh) const;
 
+    /// @brief whether the stop can be served on the given lane
+    bool allowsLane(const MSLane* const l) const;
+
+    /// @brief whether the vehicle may change lanes while the stop is active (waypoint with lanes="ANY")
+    bool permitsLaneChange() const;
+
     /// @brief return startPos taking into account opposite stopping
     double getReachedThreshold() const;
 

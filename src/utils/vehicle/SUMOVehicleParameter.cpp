@@ -350,6 +350,9 @@ SUMOVehicleParameter::Stop::writeAttributes(WriteAttribute writeAttr, const bool
             } else {
                 writeAttr(SUMO_ATTR_EDGE, edge);
             }
+            if (anyLane) {
+                writeAttr(SUMO_ATTR_LANES, std::string("ANY"));
+            }
             if ((parametersSet & STOP_START_SET) != 0) {
                 writeAttr(SUMO_ATTR_STARTPOS, startPos);
             }

@@ -379,6 +379,9 @@ public:
         /// @brief The lane to stop at
         std::string lane;
 
+        /// @brief Whether any lane of the edge serves the stop (lanes="ANY")
+        bool anyLane = false;
+
         /// @brief (Optional) bus stop if one is assigned to the stop
         std::string busstop;
 

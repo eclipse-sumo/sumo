@@ -1,0 +1,47 @@
+<routes>
+    <vType id="DEFAULT_VEHTYPE" sigma="0"/>
+    <vType id="long" sigma="0" length="30"/>
+    <!-- stops on its current lane 1 -->
+    <vehicle id="stop" depart="0" departLane="1">
+        <route edges="1si 2o"/>
+        <stop edge="1si" lanes="ANY" endPos="100" duration="10"/>
+    </vehicle>
+    <!-- changes from lane 0 to lane 2 while passing the waypoint -->
+    <vehicle id="waypoint" depart="60" departLane="0">
+        <route edges="1si 4o"/>
+        <stop edge="1si" lanes="ANY" startPos="10" endPos="240" speed="5"/>
+    </vehicle>
+    <!-- the next stop on lane 2 determines the lane choice -->
+    <vehicle id="nextStop" depart="150" departLane="0">
+        <route edges="1si 3o"/>
+        <stop edge="1si" lanes="ANY" endPos="150" duration="10"/>
+        <stop lane="1si_2" endPos="230" duration="10"/>
+    </vehicle>
+    <!-- the insertion speed respects the stop on the depart lane -->
+    <vehicle id="insertion" depart="250" departLane="1" departPos="80" departSpeed="max">
+        <route edges="1si 2o"/>
+        <stop edge="1si" lanes="ANY" endPos="100" duration="10"/>
+    </vehicle>
+    <!-- the insertion speed respects the stop on the following edge -->
+    <vehicle id="insertionAhead" depart="300" departPos="240" departSpeed="max">
+        <route edges="1fi 1si 2o"/>
+        <stop edge="1si" lanes="ANY" endPos="8" duration="10"/>
+    </vehicle>
+    <!-- halt in a jam inside the waypoint and change to lane 1 as soon as it is free -->
+    <vehicle id="blocker" depart="400" departLane="0" departPos="100">
+        <route edges="1si 3o"/>
+        <stop lane="1si_0" endPos="101" duration="100"/>
+    </vehicle>
+    <vehicle id="neighbor" type="long" depart="400" departLane="1" departPos="99">
+        <route edges="1si 2o"/>
+        <stop lane="1si_1" endPos="100" duration="30"/>
+    </vehicle>
+    <vehicle id="jam" depart="405" departLane="0" departPos="90">
+        <route edges="1si 2o"/>
+        <stop edge="1si" lanes="ANY" startPos="60" endPos="200" speed="10"/>
+    </vehicle>
+    <vehicle id="jamUntil" depart="405" departLane="0" departPos="82">
+        <route edges="1si 2o"/>
+        <stop edge="1si" lanes="ANY" startPos="60" endPos="95" speed="10" until="470"/>
+    </vehicle>
+</routes>

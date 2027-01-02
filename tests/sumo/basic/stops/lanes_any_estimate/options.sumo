@@ -1,0 +1,1 @@
+--no-step-log --no-duration-log --net-file=net.net.xml --routes=input_routes.rou.xml --fcd-output fcd.xml --fcd-output.attributes lane,pos,type,arrivalDelay --device.fcd.explicit delay,toc --end 18

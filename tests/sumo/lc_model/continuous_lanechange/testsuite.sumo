@@ -63,3 +63,6 @@ lcSigma
 # change between lanes with different elevation
 lane_elevation
 bugs
+
+# a lane change that is in progress when reaching a stop with lanes="ANY" does not abort the stop
+stop_any_lane

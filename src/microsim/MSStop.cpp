@@ -64,6 +64,18 @@ MSStop::getEdge() const {
     return nullptr;
 }
 
+bool
+MSStop::allowsLane(const MSLane* const l) const {
+    return l == lane || (pars.anyLane && l != nullptr && &l->getEdge() == &lane->getEdge());
+}
+
+
+bool
+MSStop::permitsLaneChange() const {
+    return pars.anyLane && getSpeed() > 0;
+}
+
+
 double
 MSStop::getReachedThreshold() const {
     return isOpposite ? lane->getOppositePos(pars.endPos) - (pars.endPos - pars.startPos) : pars.startPos;

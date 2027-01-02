@@ -505,6 +505,16 @@ SUMORouteHandler::parseStop(SUMOVehicleParameter::Stop& stop, const SUMOSAXAttri
     } else {
         errorSuffix = " at undefined location" + errorSuffix;
     }
+    if (attrs.hasAttribute(SUMO_ATTR_LANES)) {
+        const std::string lanes = attrs.get<std::string>(SUMO_ATTR_LANES, nullptr, ok);
+        const bool hasStoppingPlace = stop.busstop != "" || stop.chargingStation != "" || stop.overheadWireSegment != ""
+                                      || stop.containerstop != "" || stop.parkingarea != "";
+        if (lanes != "ANY" || !attrs.hasAttribute(SUMO_ATTR_EDGE) || attrs.hasAttribute(SUMO_ATTR_LANE) || hasStoppingPlace) {
+            errorOutput->inform(TLF("Attribute 'lanes' only permits the value 'ANY' for a stop defined by attribute 'edge'%.", errorSuffix));
+            return false;
+        }
+        stop.anyLane = true;
+    }
     // speed for counting as stopped
     stop.speed = attrs.getOpt<double>(SUMO_ATTR_SPEED, nullptr, ok, 0);
     if (stop.speed < 0) {

@@ -1620,7 +1620,7 @@ MSVehicle::willStop() const {
 
 bool
 MSVehicle::isStoppedOnLane() const {
-    return isStopped() && myStops.front().lane == myLane;
+    return isStopped() && myStops.front().allowsLane(myLane) && !myStops.front().permitsLaneChange();
 }
 
 bool
@@ -1678,6 +1678,10 @@ MSVehicle::processNextStop(double currentVelocity) {
 #endif
 
     MSStop& stop = myStops.front();
+    // a stop with lanes="ANY" moves to the lane that the vehicle uses
+    if (stop.allowsLane(myLane)) {
+        stop.lane = myLane;
+    }
     const SUMOTime time = MSNet::getInstance()->getCurrentTimeStep();
     if (stop.reached) {
         stop.duration -= getActionStepLength();
@@ -5961,7 +5965,10 @@ MSVehicle::leaveLane(const MSMoveReminder::Notification reason, const MSLane* ap
         myAmOnNet = false;
         myWaitingTime = 0;
     }
-    if (reason != MSMoveReminder::NOTIFICATION_PARKING && resumeFromStopping()) {
+    // a lane change does not end a stop with lanes="ANY" which permits the new lane
+    const bool keepStop = (reason == MSMoveReminder::NOTIFICATION_LANE_CHANGE && hasStops()
+                           && myStops.front().pars.anyLane && myStops.front().allowsLane(approachedLane));
+    if (reason != MSMoveReminder::NOTIFICATION_PARKING && !keepStop && resumeFromStopping()) {
         myStopDist = std::numeric_limits<double>::max();
         if (myPastStops.back().speed <= 0) {
             WRITE_WARNINGF(TL("Vehicle '%' aborts stop."), getID());
@@ -6180,8 +6187,12 @@ MSVehicle::updateBestLanes(bool forceRebuild, const MSLane* startLane) {
     MSRouteIterator nextStopEdge = myRoute->end();
     const MSLane* nextStopLane = nullptr;
     double nextStopPos = 0;
-    if (!myStops.empty()) {
-        const MSStop& nextStop = myStops.front();
+    // stops with lanes="ANY" do not influence the lane choice
+    const auto stopIt = std::find_if(myStops.begin(), myStops.end(), [](const MSStop & s) {
+        return !s.pars.anyLane;
+    });
+    if (stopIt != myStops.end()) {
+        const MSStop& nextStop = *stopIt;
         nextStopLane = nextStop.lane;
         if (nextStop.isOpposite) {
             // target leftmost lane in forward direction
@@ -8296,7 +8307,7 @@ MSVehicle::estimateTimeToNextStop() const {
             it++;
         }
         // drive up to the stop position
-        const double stopEdgeDist = stop.pars.endPos - (lane == stop.lane ? lane->getLength() : 0);
+        const double stopEdgeDist = stop.pars.endPos - (stop.allowsLane(lane) ? lane->getLength() : 0);
         dist += stopEdgeDist;
         travelTime += stop.lane->getEdge().getMinimumTravelTime(this) * (stopEdgeDist / stop.lane->getLength());
         // estimate time loss due to acceleration and deceleration
