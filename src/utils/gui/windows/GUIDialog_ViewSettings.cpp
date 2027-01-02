@@ -1826,7 +1826,7 @@ GUIDialog_ViewSettings::RainbowPanel::RainbowPanel(
     FXComposite* parent,
     GUIDialog_ViewSettings* target,
     const GUIVisualizationRainbowSettings& settings) {
-    FXMatrix* matrixRainbow = new FXMatrix(parent, 9, GUIDesignViewSettingsMatrix3);
+    FXMatrix* matrixRainbow = new FXMatrix(parent, 10, GUIDesignViewSettingsMatrix3);
     myColorRainbow = GUIDesigns::buildFXButton(matrixRainbow, TL("Recalibrate Rainbow"), "", "", nullptr, target, MID_SIMPLE_VIEW_COLORCHANGE,
                      (BUTTON_DEFAULT | FRAME_RAISED | FRAME_THICK | LAYOUT_TOP | LAYOUT_LEFT), 0, 0, 0, 0, 20, 20, 4, 4);
     myRainbowStyle = new MFXComboBoxIcon(matrixRainbow, nullptr, false, 10, target, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignViewSettingsComboBox1);
@@ -1851,6 +1851,8 @@ GUIDialog_ViewSettings::RainbowPanel::RainbowPanel(
     myNeutralThreshold->setValue(settings.neutralThreshold);
     myFixRange = new FXCheckButton(matrixRainbow, TL("fix range"), target, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
     myFixRange->setCheck(settings.fixRange);
+    myLogScale = new FXCheckButton(matrixRainbow, TL("logarithmic"), target, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
+    myLogScale->setCheck(settings.logScale);
 }
 
 
@@ -1863,7 +1865,8 @@ GUIDialog_ViewSettings::RainbowPanel::getSettings() {
                                         mySetNeutral->getCheck() != FALSE,
                                         myNeutralThreshold->getValue(),
                                         myFixRange->getCheck() != FALSE,
-                                        myRainbowStyle->getCurrentItem());
+                                        myRainbowStyle->getCurrentItem(),
+                                        myLogScale->getCheck() != FALSE);
     std::string sName = myRainbowStyle->getItemText(myRainbowStyle->getCurrentItem());
     res.colors = GUIVisualizationSettings::RAINBOW_SCHEMES[sName];
     return res;
@@ -1880,6 +1883,7 @@ GUIDialog_ViewSettings::RainbowPanel::update(const GUIVisualizationRainbowSettin
     myNeutralThreshold->setValue(settings.neutralThreshold);
     myFixRange->setCheck(settings.fixRange);
     myRainbowStyle->setCurrentItem(settings.rainbowScheme);
+    myLogScale->setCheck(settings.logScale);
 }
 
 void

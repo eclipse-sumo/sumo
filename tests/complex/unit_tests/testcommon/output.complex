@@ -1,5 +1,5 @@
 Running main() from D:\DLR\SUMOLibraries_builder\googletest-1.15.2\googletest\src\gtest_main.cc
-[==========] Running 54 tests from 6 test suites.
+[==========] Running 57 tests from 7 test suites.
 [----------] Global test environment set-up.
 [----------] 4 tests from FileHelpers
 [ RUN      ] FileHelpers.test_method_checkForRelativity
@@ -11,6 +11,15 @@ Running main() from D:\DLR\SUMOLibraries_builder\googletest-1.15.2\googletest\sr
 [ RUN      ] FileHelpers.test_method_fixRelative
 [       OK ] FileHelpers.test_method_fixRelative (0 ms)
 [----------] 4 tests from FileHelpers (0 ms total)
+
+[----------] 3 tests from GUIPropertyScheme
+[ RUN      ] GUIPropertyScheme.test_linear_thresholds
+[       OK ] GUIPropertyScheme.test_linear_thresholds (0 ms)
+[ RUN      ] GUIPropertyScheme.test_logarithmic_thresholds
+[       OK ] GUIPropertyScheme.test_logarithmic_thresholds (0 ms)
+[ RUN      ] GUIPropertyScheme.test_logarithmic_thresholds_nonpositive
+[       OK ] GUIPropertyScheme.test_logarithmic_thresholds_nonpositive (0 ms)
+[----------] 3 tests from GUIPropertyScheme (0 ms total)
 
 [----------] 8 tests from RandHelper
 [ RUN      ] RandHelper.test_rand_range
@@ -128,5 +137,5 @@ Running main() from D:\DLR\SUMOLibraries_builder\googletest-1.15.2\googletest\sr
 [----------] 10 tests from ValueTimeLine (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 54 tests from 6 test suites ran. (2 ms total)
-[  PASSED  ] 54 tests.
+[==========] 57 tests from 7 test suites ran. (2 ms total)
+[  PASSED  ] 57 tests.

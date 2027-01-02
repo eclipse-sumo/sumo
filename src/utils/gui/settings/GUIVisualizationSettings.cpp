@@ -288,7 +288,7 @@ GUIVisualizationTextSettings::show(const GUIGlObject* o) const {
 // ---------------------------------------------------------------------------
 
 GUIVisualizationRainbowSettings::GUIVisualizationRainbowSettings(bool _hideMin, double _minThreshold, bool _hideMax, double _maxThreshold, bool _setNeutral,
-        double _neutralThreshold, bool _fixRange, int _rainbowScheme) :
+        double _neutralThreshold, bool _fixRange, int _rainbowScheme, bool _logScale) :
     hideMin(_hideMin),
     minThreshold(_minThreshold),
     hideMax(_hideMax),
@@ -297,6 +297,7 @@ GUIVisualizationRainbowSettings::GUIVisualizationRainbowSettings(bool _hideMin, 
     neutralThreshold(_neutralThreshold),
     fixRange(_fixRange),
     rainbowScheme(_rainbowScheme),
+    logScale(_logScale),
     colors(GUIVisualizationSettings::RAINBOW_SCHEMES["classic"])
 { }
 
@@ -310,7 +311,8 @@ GUIVisualizationRainbowSettings::operator==(const GUIVisualizationRainbowSetting
            (setNeutral == other.setNeutral) &&
            (neutralThreshold == other.neutralThreshold) &&
            (fixRange == other.fixRange) &&
-           (rainbowScheme == other.rainbowScheme);
+           (rainbowScheme == other.rainbowScheme) &&
+           (logScale == other.logScale);
 }
 
 
@@ -330,6 +332,7 @@ GUIVisualizationRainbowSettings::print(OutputDevice& dev, const std::string& nam
     dev.writeAttr(name + "NeutralThreshold", neutralThreshold);
     dev.writeAttr(name + "FixRange", fixRange);
     dev.writeAttr(name + "RainbowScheme", rainbowScheme);
+    dev.writeAttr(name + "LogScale", logScale);
 }
 
 

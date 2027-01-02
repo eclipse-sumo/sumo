@@ -90,7 +90,7 @@ struct GUIVisualizationRainbowSettings {
 
     /// @brief constructor
     GUIVisualizationRainbowSettings(bool _hideMin, double _minThreshold, bool _hideMax, double _maxThreshold, bool _setNeutral,
-                                    double _neutralThreshold, bool _fixRange, int _rainboScheme);
+                                    double _neutralThreshold, bool _fixRange, int _rainboScheme, bool _logScale = false);
 
     /// @brief equality comparator
     bool operator==(const GUIVisualizationRainbowSettings& other) const;
@@ -117,6 +117,8 @@ struct GUIVisualizationRainbowSettings {
     bool fixRange;
     /// @brief index in the list of color schemes
     int rainbowScheme;
+    /// @brief whether recalibration shall place the thresholds logarithmically
+    bool logScale;
     /// @brief color steps for the rainbow;
     std::vector<RGBColor> colors;
 };
