@@ -53,10 +53,9 @@ def get_options(args=None):
 
 def main(options):
     infile = options.routefile
-    if not options.outfile:
-        outfile = infile.replace(".xml", ".parking.xml")
+    outfile = options.outfile or infile.replace(".xml", ".parking.xml")
 
-    with open(outfile, 'w') as outf:
+    with sumolib.openz(outfile, 'w') as outf:
         outf.write("<?xml version= \"1.0\" encoding=\"UTF-8\"?>\n\n")
         outf.write("<routes>\n")
         for veh in sumolib.xml.parse(infile, "vehicle"):

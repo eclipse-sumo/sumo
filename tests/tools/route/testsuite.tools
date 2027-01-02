@@ -68,6 +68,7 @@ addParkingAreaStops2Routes
 
 # tests for add stopping over parking in trip
 addParkingAreaStops2Trips
+addParkingAreaStops_output
 
 # test for split random trips
 splitRandom
