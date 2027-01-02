@@ -98,6 +98,9 @@ public:
      */
     virtual int getHaltingVehicleNo() const override;
 
+    /// @brief Returns the distance [m] driven by all departed vehicles so far (with locking)
+    virtual double getTotalDistance() const override;
+
     /// @brief lock access to vehicle removal/additions for thread synchronization
     void secureVehicles() override;
 

@@ -58,6 +58,7 @@ MSVehicleControl::MSVehicleControl() :
     myStoppedVehicles(0),
     myTotalDepartureDelay(0),
     myTotalTravelTime(0),
+    myTotalDistance(0),
     myWaitingForTransportable(0),
     myMaxSpeedFactor(1),
     myMinDeceleration(SUMOVTypeParameter::getDefaultDecel(SVC_IGNORING)),
@@ -301,6 +302,7 @@ MSVehicleControl::clearState(const bool reinit) {
     myStoppedVehicles = 0;
     myTotalDepartureDelay = 0;
     myTotalTravelTime = 0;
+    myTotalDistance = 0;
 }
 
 
@@ -372,6 +374,9 @@ MSVehicleControl::deleteVehicle(SUMOVehicle* veh, bool discard, bool wasKept) {
         }
     }
     if (veh != nullptr) {
+        if (veh->hasDeparted()) {
+            myTotalDistance += veh->getOdometer();
+        }
         myVehicleDict.erase(veh->getID());
     }
     auto ptVehIt = std::find(myPTVehicles.begin(), myPTVehicles.end(), veh);
@@ -553,6 +558,19 @@ MSVehicleControl::getHaltingVehicleNo() const {
         const SUMOVehicle* veh = it->second;
         if ((veh->isOnRoad() || veh->isRemoteControlled()) && veh->getSpeed() < SUMO_const_haltingSpeed)  {
             result++;
+        }
+    }
+    return result;
+}
+
+
+double
+MSVehicleControl::getTotalDistance() const {
+    double result = myTotalDistance;
+    for (MSVehicleControl::constVehIt it = loadedVehBegin(); it != loadedVehEnd(); ++it) {
+        const SUMOVehicle* veh = it->second;
+        if (veh->hasDeparted()) {
+            result += veh->getOdometer();
         }
     }
     return result;

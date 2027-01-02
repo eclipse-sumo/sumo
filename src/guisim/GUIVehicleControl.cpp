@@ -77,6 +77,13 @@ GUIVehicleControl::getHaltingVehicleNo() const {
 }
 
 
+double
+GUIVehicleControl::getTotalDistance() const {
+    FXMutexLock locker(myLock);
+    return MSVehicleControl::getTotalDistance();
+}
+
+
 std::pair<double, double>
 GUIVehicleControl::getVehicleMeanSpeeds() const {
     FXMutexLock locker(myLock);

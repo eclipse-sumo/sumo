@@ -205,6 +205,17 @@ public:
         }
     }
 
+    /// @brief Returns whether a parameter window of the given object is open
+    static bool isOpen(const GUIGlObject* object) {
+        FXMutexLock locker(myGlobalContainerLock);
+        for (const GUIParameterTableWindow* const window : myContainer) {
+            if (window->myObject == object) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 protected:
     /** @brief Updates the table
      *
