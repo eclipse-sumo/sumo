@@ -35,9 +35,4 @@ SPDX-License-Identifier: EPL-2.0
             <route cost="90.05" probability="24.00000000" edges="middle end"/>
         </routeDistribution>
     </flow>
-    <flow id="1" begin="43200.00" end="86400.00" number="0" fromTaz="1" toTaz="2" departLane="free" departSpeed="max">
-        <routeDistribution>
-            <route cost="90.05" probability="0.00000000" edges="middle end"/>
-        </routeDistribution>
-    </flow>
 </routes>

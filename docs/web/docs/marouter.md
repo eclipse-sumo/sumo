@@ -39,6 +39,8 @@ marouter reads OD matrices and creates route files. These route files
 contain route distributions between traffic assignment zones. Each route
 in the distribution is a fully specified list of network edges.
 
+The route file includes an assigned flow when at least one whole vehicle falls within the requested time range.
+
 The number of paths to choose from in each iteration can be configured using
 the **--paths** option. Marouter will use a penalty based method to find multiple paths
 which adds a given penalty to every edge of the previously shortest path and then

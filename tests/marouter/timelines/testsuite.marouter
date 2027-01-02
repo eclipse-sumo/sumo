@@ -15,3 +15,6 @@ timeline_v
 
 # real timeseries with additive traffic
 additive
+
+# omits intervals that contain no whole vehicles
+empty_flow_intervals

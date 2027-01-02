@@ -288,9 +288,14 @@ computeRoutes(RONet& net, OptionsCont& oc, ODMatrix& matrix) {
                 if (c->departures.empty()) {
                     const SUMOTime b = MAX2(begin, c->begin);
                     const SUMOTime e = MIN2(end, c->end);
-                    const int numVehs = int(c->vehicleNumber * (double)(e - b) / (double)(c->end - c->begin));
+                    const int flowIndex = num++;
+                    const double demand = c->vehicleNumber * (double)(e - b) / (double)(c->end - c->begin);
+                    if (!(demand >= 1)) {
+                        continue;
+                    }
+                    const int numVehs = int(demand);
                     OutputDevice_String od(1);
-                    od.openTag(SUMO_TAG_FLOW).writeAttr(SUMO_ATTR_ID, oc.getString("prefix") + toString(num++));
+                    od.openTag(SUMO_TAG_FLOW).writeAttr(SUMO_ATTR_ID, oc.getString("prefix") + toString(flowIndex));
                     od.writeAttr(SUMO_ATTR_BEGIN, time2string(b)).writeAttr(SUMO_ATTR_END, time2string(e));
                     od.writeAttr(SUMO_ATTR_NUMBER, numVehs);
                     matrix.writeDefaultAttrs(od, oc.getBool("ignore-vehicle-type"), c);
