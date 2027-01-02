@@ -314,8 +314,13 @@ public:
         mySubID = programID;
     }
 
+    /// @brief The configured layout for generating this signal program
     virtual TrafficLightLayout getLayout() const {
-        return TrafficLightLayout::DEFAULT;
+        return myLayout;
+    }
+
+    void setLayout(TrafficLightLayout layout) {
+        myLayout = layout;
     }
 
     /** @brief Returns the offset
@@ -433,6 +438,8 @@ protected:
 
     /// @brief The algorithm type for the traffic light
     TrafficLightType myType;
+
+    TrafficLightLayout myLayout = TrafficLightLayout::DEFAULT;
 
     /// @brief data structure for caching needsCont information
     struct StreamPair {

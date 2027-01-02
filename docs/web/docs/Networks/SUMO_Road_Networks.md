@@ -268,6 +268,7 @@ The exact syntax is explained at [stopOffset](../Networks/PlainXML.md#stop_offse
 ### Traffic Light Programs
 
 A traffic light program defines the phases of a traffic light.
+The optional `tlLayout` attribute records how netconvert should group movements when it regenerates the program. [Signal layout values](PlainXML.md#tllayout)
 
 ```xml
     <tlLogic id="<ID>" type="<ALGORITHM_ID>" programID="<PROGRAM_ID>" offset="<TIME_OFFSET>">
