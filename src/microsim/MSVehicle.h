@@ -1982,6 +1982,8 @@ protected:
         double myVLinkPass;
         double myVLinkWait;
         bool mySetRequest;
+        /// @brief whether the vehicle shall not pass the link even though the request is still set
+        bool myHoldBack;
         SUMOTime myArrivalTime;
         double myArrivalSpeed;
         double myArrivalSpeedBraking;
@@ -1995,7 +1997,7 @@ protected:
                          double arrivalSpeedBraking,
                          double distance,
                          double leaveSpeed) :
-            myLink(link), myVLinkPass(vPass), myVLinkWait(vWait), mySetRequest(setRequest),
+            myLink(link), myVLinkPass(vPass), myVLinkWait(vWait), mySetRequest(setRequest), myHoldBack(false),
             myArrivalTime(arrivalTime), myArrivalSpeed(arrivalSpeed),
             myArrivalSpeedBraking(arrivalSpeedBraking),
             myDistance(distance),
@@ -2007,7 +2009,7 @@ protected:
 
         /// @brief constructor if the link shall not be passed
         DriveProcessItem(double vWait, double distance, double _availableSpace = 0) :
-            myLink(0), myVLinkPass(vWait), myVLinkWait(vWait), mySetRequest(false),
+            myLink(0), myVLinkPass(vWait), myVLinkWait(vWait), mySetRequest(false), myHoldBack(false),
             myArrivalTime(0), myArrivalSpeed(0),
             myArrivalSpeedBraking(0),
             myDistance(distance),

@@ -3,7 +3,7 @@ Loading additional-files from 'input_additional.add.xml' ... done (0ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
 Simulation version v1_27_0+0028-4afeaf1bc48 started with time: 0.00.
-Simulation ended at time: 1439.00.
+Simulation ended at time: 1435.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.29s
@@ -16,9 +16,9 @@ Vehicles:
 Statistics (avg of 600):
  RouteLength: 617.92
  Speed: 10.95
- Duration: 143.35
- WaitingTime: 82.53
- TimeLoss: 98.21
+ Duration: 143.27
+ WaitingTime: 82.55
+ TimeLoss: 98.12
  DepartDelay: 212.45
 DijkstraRouter answered 341 queries and explored 9.06 edges on average.
 DijkstraRouter spent 0.00s answering queries (0.01ms on average).

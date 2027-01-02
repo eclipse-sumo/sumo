@@ -150,6 +150,9 @@ prevents them from driving onto the intersection if they are likely to
 become stuck there. This heuristic may be disabled by modifying the
 simulation network ahead of the simulation.
 
+A vehicle which decides not to enter the intersection stops in front of it but keeps its request to pass for the first 3 seconds of standing.
+Vehicles which have to yield to it therefore do not use a short hesitation to drive onto the intersection first.
+
 !!! note
     The **no-block-heuristic** does not apply to *geometry-like* nodes (nodes without intersecting streams of traffic)
 

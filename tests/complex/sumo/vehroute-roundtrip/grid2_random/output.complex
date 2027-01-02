@@ -2,7 +2,7 @@ Loading net-file from 'input_net.net.xml' ... done (12ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
 Simulation version v1_27_1+0558-1762aea5e31 started with time: 0.00.
-Simulation ended at time: 1380.00.
+Simulation ended at time: 1295.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.82s
@@ -12,21 +12,20 @@ Vehicles:
  Inserted: 2000
  Running: 0
  Waiting: 0
- Teleports: 2 (Jam: 1, Yield: 1)
 Statistics (avg of 2000):
- RouteLength: 470.86
- Speed: 4.16
- Duration: 149.12
- WaitingTime: 78.86
- TimeLoss: 112.36
- DepartDelay: 7.65
-DijkstraRouter answered 5569 queries and explored 40.96 edges on average.
+ RouteLength: 463.53
+ Speed: 4.44
+ Duration: 125.24
+ WaitingTime: 58.06
+ TimeLoss: 89.05
+ DepartDelay: 2.75
+DijkstraRouter answered 4788 queries and explored 39.55 edges on average.
 DijkstraRouter spent 0.03s answering queries (0.01ms on average).
 Loading net-file from 'input_net.net.xml' ... done (9ms).
 Loading route-files incrementally from 'vr.xml'
 Loading done.
 Simulation version v1_27_1+0558-1762aea5e31 started with time: 0.00.
-Simulation ended at time: 1380.00.
+Simulation ended at time: 1295.00.
 Reason: All vehicles have left the simulation.
 Performance:
  Duration: 0.64s
@@ -36,15 +35,14 @@ Vehicles:
  Inserted: 2000
  Running: 0
  Waiting: 0
- Teleports: 2 (Jam: 1, Yield: 1)
 Statistics (avg of 2000):
- RouteLength: 470.86
- Speed: 4.16
- Duration: 149.12
- WaitingTime: 78.86
- TimeLoss: 112.36
+ RouteLength: 463.53
+ Speed: 4.44
+ Duration: 125.24
+ WaitingTime: 58.06
+ TimeLoss: 89.05
  DepartDelay: 0.00
-<     <performance clockBegin="1788180733.31" clockEnd="1788180734.13" clockDuration="0.82" traciDuration="0.00" realTimeFactor="1676.79" vehicleUpdatesPerSecond="362369.38" personUpdatesPerSecond="0.00" begin="0.00" end="1380.00" duration="1380.00"/>
->     <performance clockBegin="1788180734.19" clockEnd="1788180734.82" clockDuration="0.64" traciDuration="0.00" realTimeFactor="2173.23" vehicleUpdatesPerSecond="469653.54" personUpdatesPerSecond="0.00" begin="0.00" end="1380.00" duration="1380.00"/>
-<     <vehicleTripStatistics count="2000" routeLength="470.86" speed="4.16" duration="149.12" waitingTime="78.86" timeLoss="112.36" departDelay="7.65" departDelayWaiting="-1.00" totalTravelTime="298230.00" totalDepartDelay="15309.00"/>
->     <vehicleTripStatistics count="2000" routeLength="470.86" speed="4.16" duration="149.12" waitingTime="78.86" timeLoss="112.36" departDelay="0.00" departDelayWaiting="-1.00" totalTravelTime="298230.00" totalDepartDelay="0.00"/>
+<     <performance clockBegin="1798167758.05" clockEnd="1798167760.30" clockDuration="2.26" traciDuration="1.15" realTimeFactor="573.77" vehicleUpdatesPerSecond="110983.16" personUpdatesPerSecond="0.00" begin="0.00" end="1295.00" duration="1295.00"/>
+>     <performance clockBegin="1798167760.47" clockEnd="1798167762.17" clockDuration="1.70" traciDuration="0.00" realTimeFactor="762.66" vehicleUpdatesPerSecond="147520.02" personUpdatesPerSecond="0.00" begin="0.00" end="1295.00" duration="1295.00"/>
+<     <vehicleTripStatistics count="2000" routeLength="463.53" speed="4.44" duration="125.24" waitingTime="58.06" timeLoss="89.05" departDelay="2.75" departDelayWaiting="-1.00" totalTravelTime="250489.00" totalDepartDelay="5511.00"/>
+>     <vehicleTripStatistics count="2000" routeLength="463.53" speed="4.44" duration="125.24" waitingTime="58.06" timeLoss="89.05" departDelay="0.00" departDelayWaiting="-1.00" totalTravelTime="250489.00" totalDepartDelay="0.00"/>
