@@ -1,0 +1,18 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" vClass="bus"/>
+    <vType id="train" vClass="rail"/>
+    <flow id="bus_f" type="bus" from="A0A1" to="A1B1" line="b1" begin="0" end="600" period="300">
+        <stop busStop="bsA" until="30"/>
+        <stop busStop="bsB" until="100"/>
+    </flow>
+    <flow id="train_f" type="train" from="railSN" to="railSN" line="t1" begin="0" end="600" period="300">
+        <stop busStop="tsA" until="50"/>
+        <stop busStop="tsB" until="150"/>
+    </flow>
+    <person id="p0" depart="0">
+        <personTrip from="A0A1" to="A1B1" modes="public"/>
+    </person>
+    <person id="p1" depart="0">
+        <personTrip from="accessA" to="accessB" modes="public"/>
+    </person>
+</routes>

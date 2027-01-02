@@ -152,6 +152,15 @@ protected:
     void parseAccess(const SUMOSAXAttributes& attrs);
 
 
+    /** @brief Resolves a lane from attribute "lane" or symbolically from "edge" and optional "vClasses"
+     * @param[in] attrs The attributes to obtain the lane or edge id from
+     * @param[in] element The stopping place or access tag
+     * @param[in] id The element id (for user output)
+     * @return The resolved lane ID
+     */
+    std::string getStoppingPlaceLane(const SUMOSAXAttributes& attrs, const SumoXMLTag element, const std::string& id);
+
+
     /** @begin Parses a district and creates a pseudo edge for it
      *
      * Called on the occurrence of a "district" element, this method

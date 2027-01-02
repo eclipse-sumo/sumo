@@ -153,7 +153,7 @@ NLTriggerBuilder::parseAndBuildChargingStation(MSNet& net, const SUMOSAXAttribut
         throw ProcessError();
     }
 
-    MSLane* const lane = getLane(attrs, "chargingStation", id);
+    MSLane* const lane = getLane(attrs, "chargingStation", id, getDefaultStoppingPlacePermissions(SUMO_TAG_CHARGING_STATION));
     double frompos = attrs.getOpt<double>(SUMO_ATTR_STARTPOS, id.c_str(), ok, 0);
     double topos = attrs.getOpt<double>(SUMO_ATTR_ENDPOS, id.c_str(), ok, lane->getLength());
     const double chargingPower = attrs.getOpt<double>(SUMO_ATTR_CHARGINGPOWER, id.c_str(), ok, 22000);
@@ -194,7 +194,7 @@ NLTriggerBuilder::parseAndBuildOverheadWireSegment(MSNet& net, const SUMOSAXAttr
         NULL is returned in case when the overhead wire segment should be built over an already
         ignored internal lane of an intersection, the exeption is thrown in case that
         the overhead wire segment references a non-existent lane. */
-    MSLane* const lane = getLane(attrs, "overheadWireSegment", id);
+    MSLane* const lane = getLane(attrs, "overheadWireSegment", id, getDefaultStoppingPlacePermissions(SUMO_TAG_OVERHEAD_WIRE_SEGMENT));
     if (lane == nullptr) {
         WRITE_MESSAGEF(TL("The overheadWireSegment '%' was not created as it is attached to internal lane. It will be build automatically."), id);
         return;
@@ -498,7 +498,7 @@ NLTriggerBuilder::parseAndBuildStoppingPlace(MSNet& net, const SUMOSAXAttributes
     // default color, copy from GUIVisualizationStoppingPlaceSettings::busStopColor / containerStopColor
     RGBColor color = attrs.getOpt<RGBColor>(SUMO_ATTR_COLOR, id.c_str(), ok, RGBColor::INVISIBLE);
 
-    MSLane* lane = getLane(attrs, toString(element), id);
+    MSLane* lane = getLane(attrs, toString(element), id, getDefaultStoppingPlacePermissions(element));
     // get the positions
     double frompos = attrs.getOpt<double>(SUMO_ATTR_STARTPOS, id.c_str(), ok, 0.);
     double topos = attrs.getOpt<double>(SUMO_ATTR_ENDPOS, id.c_str(), ok, lane->getLength());
@@ -530,7 +530,7 @@ NLTriggerBuilder::addAccess(MSNet& /* net */, const SUMOSAXAttributes& attrs) {
         throw InvalidArgument("Could not add access outside a stopping place.");
     }
     // get the lane
-    MSLane* lane = getLane(attrs, "access", myCurrentStop->getID());
+    MSLane* lane = getLane(attrs, "access", myCurrentStop->getID(), getDefaultStoppingPlacePermissions(SUMO_TAG_ACCESS));
     if (!lane->allowsVehicleClass(SVC_PEDESTRIAN)) {
         WRITE_WARNINGF(TL("Ignoring invalid access from non-pedestrian lane '%' in busStop '%'."), lane->getID(), myCurrentStop->getID());
         return;
@@ -568,7 +568,7 @@ NLTriggerBuilder::parseAndBeginParkingArea(MSNet& net, const SUMOSAXAttributes& 
         throw ProcessError();
     }
     // get the lane
-    MSLane* lane = getLane(attrs, "parkingArea", id);
+    MSLane* lane = getLane(attrs, "parkingArea", id, getDefaultStoppingPlacePermissions(SUMO_TAG_PARKING_AREA));
     // get the positions
     double frompos = attrs.getOpt<double>(SUMO_ATTR_STARTPOS, id.c_str(), ok, 0);
     double topos = attrs.getOpt<double>(SUMO_ATTR_ENDPOS, id.c_str(), ok, lane->getLength());
@@ -964,17 +964,87 @@ NLTriggerBuilder::getFileName(const SUMOSAXAttributes& attrs,
 }
 
 
+SVCPermissions
+NLTriggerBuilder::getDefaultStoppingPlacePermissions(const SumoXMLTag element) {
+    switch (element) {
+        case SUMO_TAG_BUS_STOP:
+            return SVC_BUS;
+        case SUMO_TAG_TRAIN_STOP:
+            return SVC_RAIL_CLASSES;
+        case SUMO_TAG_CONTAINER_STOP:
+            return SVC_TRUCK | SVC_TRAILER | SVC_DELIVERY | SVC_RAIL_CLASSES | SVC_SHIP | SVC_CONTAINER;
+        case SUMO_TAG_PARKING_AREA:
+            return SVC_PASSENGER;
+        case SUMO_TAG_CHARGING_STATION:
+            return SVC_PASSENGER | SVC_E_VEHICLE;
+        case SUMO_TAG_OVERHEAD_WIRE_SEGMENT:
+            return SVC_BUS | SVC_TRAM | SVC_RAIL_ELECTRIC;
+        case SUMO_TAG_ACCESS:
+            return SVC_PEDESTRIAN;
+        default:
+            return SVC_IGNORING;
+    }
+}
+
+
 MSLane*
 NLTriggerBuilder::getLane(const SUMOSAXAttributes& attrs,
                           const std::string& tt,
-                          const std::string& tid) {
+                          const std::string& tid,
+                          const SVCPermissions defaultVClasses) {
     bool ok = true;
+    const bool allowEdge = (defaultVClasses != SVC_UNSPECIFIED);
+    const bool hasLane = attrs.hasAttribute(SUMO_ATTR_LANE);
+    const bool hasEdge = allowEdge && attrs.hasAttribute(SUMO_ATTR_EDGE);
+    if (hasLane && hasEdge) {
+        throw InvalidArgument("Attributes 'lane' and 'edge' cannot be specified simultaneously for " + tt + " '" + tid + "'.");
+    }
+    if (hasEdge) {
+        const std::string edgeID = attrs.get<std::string>(SUMO_ATTR_EDGE, tid.c_str(), ok);
+        if (!ok) {
+            throw ProcessError();
+        }
+        MSEdge* const edge = MSEdge::dictionary(edgeID);
+        if (edge == nullptr) {
+            if (!edgeID.empty() && edgeID[0] == ':' && !MSGlobals::gUsingInternalLanes) {
+                return nullptr;
+            }
+            throw InvalidArgument("The edge " + edgeID + " to use within the " + tt + " '" + tid + "' is not known.");
+        }
+        const bool hasVClasses = attrs.hasAttribute(SUMO_ATTR_VCLASSES);
+        SVCPermissions required = defaultVClasses;
+        std::string vClassesStr;
+        if (hasVClasses) {
+            vClassesStr = attrs.get<std::string>(SUMO_ATTR_VCLASSES, tid.c_str(), ok);
+            if (!ok) {
+                throw ProcessError();
+            }
+            required = parseVehicleClasses(StringTokenizer(vClassesStr).getVector());
+        }
+        for (MSLane* const cand : edge->getLanes()) {
+            const SVCPermissions perms = cand->getPermissions();
+            if (hasVClasses ? ((perms & required) == required)
+                    : (required == SVC_IGNORING || (perms & required) != 0)) {
+                return cand;
+            }
+        }
+        const bool anyOf = !hasVClasses && (required & (required - 1)) != 0;
+        const std::string vClassDesc = hasVClasses ? vClassesStr : getVehicleClassNames(required);
+        throw InvalidArgument("No lane allowing " + std::string(anyOf ? "any of " : "") + "'" + vClassDesc
+                              + "' found on edge '" + edgeID + "' for " + tt + " '" + tid + "'.");
+    }
+    if (allowEdge && !hasLane) {
+        throw InvalidArgument("Either attribute 'lane' or 'edge' must be specified for " + tt + " '" + tid + "'.");
+    }
+    if (allowEdge && attrs.hasAttribute(SUMO_ATTR_VCLASSES)) {
+        WRITE_WARNINGF(TL("Ignoring attribute 'vClasses' because 'lane' is specified for % '%'."), tt, tid);
+    }
     std::string objectid = attrs.get<std::string>(SUMO_ATTR_LANE, tid.c_str(), ok);
     MSLane* lane = MSLane::dictionary(objectid);
     if (lane == nullptr) {
         // Either a lane that is non-existent/broken, or a lane that is internal and has been ignored.
         // We assume that internal lane names start with ':'.
-        if (objectid[0] == ':' && !MSGlobals::gUsingInternalLanes) {
+        if (!objectid.empty() && objectid[0] == ':' && !MSGlobals::gUsingInternalLanes) {
             return nullptr;
         }
         // Throw the exception only in case that the lane really does not exist in the network file

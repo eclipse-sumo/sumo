@@ -64,3 +64,6 @@ invalid_stops
 
 # Tests what happens if invalid vTypes without attributes are present
 empty_vtype
+
+# error when no lane allows the required vClasses on a symbolic stop edge
+invalid_stops_edge

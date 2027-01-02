@@ -1,0 +1,12 @@
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+    <output>
+        <output-file value="net.net.xml"/>
+    </output>
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+</netconvertConfiguration>

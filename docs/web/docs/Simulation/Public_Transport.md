@@ -22,7 +22,9 @@ stop is an area on a lane. The parameters have the following meanings:
 | Attribute Name | Value Type  | Value Range                                                                                  | Default     | Description      |
 | -------------- | ----------- | ----------------------------------------------------- | ----------- | --------------------------------------------------------------- |
 | **id**         | string      | id                                                                                           |             | The ID of the bus stop; must be unique                                                                                     |
-| **lane**       | string      | valid lane id                                                                                |             | The name of the lane the bus stop shall be located at                                                                      |
+| lane           | string      | valid lane id                                                                                |             | The name of the lane the bus stop shall be located at (either **lane** or **edge** must be given)                         |
+| edge           | string      | valid edge id                                                                                |             | Alternative to **lane**. Selects the rightmost lane of the edge that allows all vehicle classes listed in **vClasses**     |
+| vClasses       | string list | space-separated list of [vClasses](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#abstract_vehicle_class) | `bus` (or any rail class for `trainStop`) | Vehicle classes that the selected lane must allow when **edge** is used                                                   |
 | startPos       | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | 0           | The begin position on the lane (the lower position on the lane) in meters                                                  |
 | endPos         | float       | \-lane.length < x < lane.length (negative values count backwards from the end of the lane) | lane.length | The end position on the lane (the higher position on the lane) in meters, must be larger than *startPos* by more than 0.1m |
 | friendlyPos    | bool        | *true,false*                                                                                 | *false*     | whether invalid stop positions should be corrected automatically (default *false*)                                         |
@@ -59,7 +61,9 @@ OSM](../Tutorials/PT_from_OpenStreetMap.md#initial_network_and_public_transit_in
 
 | Attribute Name | Value Type | Value Range         | Description                                                    |
 | -------------- | ---------- | ------------------- | -------------------------------------------------------------- |
-| **lane**       | string     | id                  | The name of the lane from which this stop may also be accessed |
+| lane           | string     | id                  | The name of the lane from which this stop may also be accessed (either **lane** or **edge** must be given) |
+| edge           | string     | id                  | Alternative to **lane**. Selects the rightmost lane of the edge allowing **vClasses** (default `pedestrian`) |
+| vClasses       | string list | list of vClasses   | Vehicle classes that the selected lane must allow when **edge** is used (default `pedestrian`) |
 | **pos**        | float, "random", "doors"      | position along lane | The position along the lane from which the stop is reached     |
 | length         | float      | >= 0 | The distance for computing the access time of pedestrians that use this element|
 | friendlyPos    | bool       |      | Whether an invalid **pos** should be silently converted to the closest correct approximation |

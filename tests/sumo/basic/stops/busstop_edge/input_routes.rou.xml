@@ -1,0 +1,36 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" vClass="bus" sigma="0"/>
+    <vType id="tram" vClass="tram" sigma="0"/>
+    <vType id="car" vClass="passenger" sigma="0"/>
+    <vType id="ev" vClass="evehicle" sigma="0"/>
+    <vType id="truck" vClass="truck" sigma="0"/>
+    <vType id="bike" vClass="bicycle" sigma="0"/>
+    <route id="r1" edges="e1 e2"/>
+    <vehicle id="v_bus1" type="bus" route="r1" depart="0" departLane="best">
+        <stop busStop="bs_default" duration="5"/>
+    </vehicle>
+    <vehicle id="v_bus2" type="bus" route="r1" depart="0" departLane="best">
+        <stop busStop="bs_multi" duration="5"/>
+    </vehicle>
+    <vehicle id="v_car" type="car" route="r1" depart="0" departLane="best">
+        <stop parkingArea="pa_default" duration="5"/>
+    </vehicle>
+    <vehicle id="v_bike" type="bike" route="r1" depart="0" departLane="best">
+        <stop parkingArea="pa_bike" duration="5"/>
+    </vehicle>
+    <person id="p0" depart="0" departPos="20">
+        <walk from="e2" busStop="bs_access"/>
+    </person>
+    <vehicle id="v_ev" type="ev" route="r1" depart="5" departLane="best">
+        <stop chargingStation="cs_default" duration="5"/>
+    </vehicle>
+    <vehicle id="v_bus3" type="bus" route="r1" depart="10" departLane="best">
+        <stop busStop="bs_access" duration="5"/>
+    </vehicle>
+    <vehicle id="v_tram" type="tram" route="r1" depart="10" departLane="best">
+        <stop busStop="ts_default" duration="5"/>
+    </vehicle>
+    <vehicle id="v_truck" type="truck" route="r1" depart="10" departLane="best">
+        <stop containerStop="cnt_truck" duration="5"/>
+    </vehicle>
+</routes>

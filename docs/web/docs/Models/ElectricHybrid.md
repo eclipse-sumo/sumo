@@ -140,7 +140,9 @@ are put on/off the overhead wire. At least one such segment has to be connected 
 | key                 | Value Type | Value range            | Default     | Description                                                               |
 | ------------------- | ---------- | ---------------------- | ----------- | ------------------------------------------------------------------------- |
 | **id**              | string     | id                     |             | Overhead wire segment ID (must be unique)                                 |
-| **lane**            | string     | valid lane id          |             | Lane over which the segment is placed                                     |
+| lane                | string     | valid lane id          |             | Lane over which the segment is placed (either **lane** or **edge** must be given) |
+| edge                | string     | valid edge id          |             | Alternative to **lane**. Selects the rightmost lane of the edge that allows all vehicle classes listed in **vClasses** |
+| vClasses            | string list | space-separated list of [vClasses](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#abstract_vehicle_class) | `bus`, `tram`, or `rail_electric` | Vehicle classes that the selected lane must allow when **edge** is used |
 | **voltageSource**   | boolean    | *true* or *false*      | *false*     | If *true*, the beginning point of the segment is connected to a substation  |
 | **startPos**        | float      | 0 <= *x* < lane.length | 0           | Starting position in the specified lane                                   |
 | **endPos**          | float      | 0 < *x* <= lane.length | lane.length | Ending position in the specified lane                                     |
