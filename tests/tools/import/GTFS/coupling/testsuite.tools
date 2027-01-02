@@ -7,3 +7,4 @@ remove_joinSplit
 # import vehicle categories and coupled carriage capacities
 vehicle_categories
 inferred_categories
+gtfs_rt_timings
