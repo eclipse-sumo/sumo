@@ -1,0 +1,5 @@
+<meandata>
+    <interval begin="0" end="60">
+        <edge id="e0" speed="10"/>
+    </interval>
+</meandata>
