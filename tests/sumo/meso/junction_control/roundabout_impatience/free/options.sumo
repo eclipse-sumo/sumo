@@ -1,0 +1,1 @@
+--no-step-log --verbose --net-file=net.net.xml --routes=input_routes.rou.xml --meso-junction-control --time-to-impatience 5 --duration-log.statistics --edgedata-output aggregated.xml

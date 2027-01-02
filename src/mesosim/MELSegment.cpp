@@ -169,6 +169,27 @@ MELSegment::hasTravelingGaps(int qIdx, SUMOTime time) const {
 }
 
 
+bool
+MELSegment::isJammed(int qIdx, SUMOTime time) const {
+    if (qIdx < 0 || qIdx >= (int)myQueues.size()) {
+        return false;
+    }
+    return myJamGapTimes[qIdx] > time
+           || myQueues[qIdx].getOccupancy() + getTravelingGapOccupancy(qIdx, time) > myQueueCapacity
+           || MESegment::isJammed(qIdx, time);
+}
+
+
+double
+MELSegment::getTravelingGapOccupancy(int qIdx, SUMOTime time) const {
+    int numGaps = numTravelingGaps(qIdx, time);
+    if (myJamGapTimes[qIdx] > time) {
+        numGaps++;
+    }
+    return (double)numGaps * DEFAULT_VEH_LENGTH_WITH_GAP;
+}
+
+
 double
 MELSegment::getMinDistanceToEnd(int qIdx, double lengthAhead, SUMOTime time) const {
     // a queued vehicle may only move into the space vacated by a departing vehicle once the start wave

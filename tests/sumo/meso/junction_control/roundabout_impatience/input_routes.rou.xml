@@ -1,0 +1,5 @@
+<routes>
+    <vType id="car" sigma="0"/>
+    <flow id="ring" type="car" begin="0" end="120" period="2.5" from="c_in" to="c_out" via="ab"/>
+    <flow id="enter" type="car" begin="10" end="120" period="3" from="a_in" to="c_out" via="ab"/>
+</routes>

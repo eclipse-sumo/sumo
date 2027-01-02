@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-14T20:55:47.900360+00:00 by Eclipse SUMO sumo v1_29_0+0375-7ac04d8c1429
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <edgedata-output value="aggregated.xml"/>
+    </output>
+
+    <processing>
+        <time-to-impatience value="5"/>
+        <default.departspeed value="0"/>
+        <default.departlane value="first"/>
+        <default.speeddev value="0"/>
+    </processing>
+
+    <report>
+        <verbose value="true"/>
+        <xml-validation value="never"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-jam-threshold value="0.15"/>
+        <meso-junction-control value="true"/>
+    </mesoscopic>
+
+</sumoConfiguration>
+-->
+
+<meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
+    <interval begin="0.00" end="256.00" id="DEFAULT_EDGEDATA">
+        <edge id="a_in" sampledSeconds="1450.74" traveltime="39.21" overlapTraveltime="42.48" density="94.67" overlapDensity="94.67" laneDensity="94.67" occupancy="47.33" waitingTime="106.36" timeLoss="1291.28" speed="1.53" speedRelative="0.11" departed="37" arrived="0" entered="0" left="37" laneChangedFrom="0" laneChangedTo="0" flow="520.31" distance="2214.82"/>
+        <edge id="ab" sampledSeconds="575.78" traveltime="6.77" overlapTraveltime="7.20" density="28.23" overlapDensity="28.23" laneDensity="28.23" occupancy="14.11" waitingTime="0.00" timeLoss="88.17" speed="11.76" speedRelative="0.85" departed="0" arrived="0" entered="85" left="85" laneChangedFrom="0" laneChangedTo="0" flow="1195.31" distance="6772.80"/>
+        <edge id="bc" sampledSeconds="439.88" traveltime="5.18" overlapTraveltime="5.53" density="23.90" overlapDensity="23.90" laneDensity="23.90" occupancy="11.95" waitingTime="0.00" timeLoss="0.00" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="85" left="85" laneChangedFrom="0" laneChangedTo="0" flow="1195.31" distance="6109.80"/>
+        <edge id="c_in" sampledSeconds="176.98" traveltime="3.69" overlapTraveltime="4.05" density="13.50" overlapDensity="13.50" laneDensity="13.50" occupancy="6.75" waitingTime="0.00" timeLoss="0.01" speed="13.89" speedRelative="1.00" departed="48" arrived="0" entered="0" left="48" laneChangedFrom="0" laneChangedTo="0" flow="675.00" distance="2458.08"/>
+        <edge id="c_out" sampledSeconds="313.40" traveltime="3.69" overlapTraveltime="4.05" density="23.91" overlapDensity="23.91" laneDensity="23.91" occupancy="11.95" waitingTime="0.00" timeLoss="0.01" speed="13.89" speedRelative="1.00" departed="0" arrived="85" entered="85" left="0" laneChangedFrom="0" laneChangedTo="0" flow="1195.31" distance="4352.85"/>
+        <edge id="ca" sampledSeconds="220.27" traveltime="4.59" overlapTraveltime="4.95" density="13.50" overlapDensity="13.50" laneDensity="13.50" occupancy="6.75" waitingTime="0.00" timeLoss="0.00" speed="13.89" speedRelative="1.00" departed="0" arrived="0" entered="48" left="48" laneChangedFrom="0" laneChangedTo="0" flow="675.00" distance="3059.52"/>
+    </interval>
+</meandata>
