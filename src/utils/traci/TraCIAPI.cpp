@@ -3340,9 +3340,17 @@ TraCIAPI::PersonScope::getEdges(const std::string& personID, int nextStageIndex)
 
 void
 TraCIAPI::PersonScope::removeStages(const std::string& personID) const {
-    // remove all stages after the current and then abort the current stage
-    while (getRemainingStages(personID) > 1) {
+    // Check the active ride before removing any future stages.
+    int remaining = getRemainingStages(personID);
+    if (remaining > 1) {
+        const std::string vehicleID = getVehicle(personID);
+        if (!vehicleID.empty() && getSpeed(personID) > 0) {
+            throw libsumo::TraCIException("Cannot abort a riding stage while vehicle '" + vehicleID + "' is moving.");
+        }
+    }
+    while (remaining > 1) {
         removeStage(personID, 1);
+        remaining = getRemainingStages(personID);
     }
     removeStage(personID, 0);
 }

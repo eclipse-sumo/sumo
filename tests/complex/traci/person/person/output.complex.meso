@@ -88,16 +88,12 @@ step 16.0
 riding in vehicle: 'newPerson'
 riding in vehicle (direct): 'newPerson'
 persons on edge 1o at time 17.0: ()
-remaining stages for 'newPerson' remaining plan before jump
-  0: Stage(type=3, vType=DEFAULT_VEHTYPE, line=B42, edges=('3si', '1o'), travelTime=INVALID, cost=INVALID, length=117.525, depart=7.0, departPos=INVALID, arrivalPos=486.549, description=driving)
-prio stages for 'newPerson' past plan
-  -4: Stage(type=0, edges=('3si',), travelTime=0.001, cost=INVALID, length=0.0, depart=INVALID, departPos=INVALID, arrivalPos=225.05, description=waiting (awaiting departure))
-  -3: Stage(type=2, edges=('3si', '2si'), travelTime=7.0, cost=INVALID, length=30.0, depart=0.0, departPos=225.05, arrivalPos=215.05, description=walking)
-  -2: Stage(type=1, edges=('3si',), travelTime=0.0, cost=INVALID, length=0.0, depart=7.0, departPos=INVALID, arrivalPos=232.550267867, description=waiting (last stage removed))
-  -1: Stage(type=3, vType=DEFAULT_VEHTYPE, line=B42, edges=('3si', '1o'), travelTime=10.0, cost=INVALID, length=117.525, depart=7.0, departPos=INVALID, arrivalPos=0.0, description=driving)
-remaining stages for 'newPerson' remaining plan after jump
-  0: Stage(type=1, edges=('1o',), travelTime=INVALID, cost=INVALID, length=0.0, depart=17.0, departPos=INVALID, arrivalPos=0.0, description=waiting (last stage removed))
-  1: Stage(type=1, edges=('1o',), travelTime=INVALID, cost=INVALID, length=0.0, depart=INVALID, departPos=INVALID, arrivalPos=0.0, description=waiting (Jumped out of a moving vehicle. Ouch!))
+prio stages for 'newPerson' past plan while riding
+  -3: Stage(type=0, edges=('3si',), travelTime=0.0, cost=INVALID, length=0.0, depart=0.0, departPos=INVALID, arrivalPos=225.05, description=waiting (awaiting departure))
+  -2: Stage(type=2, edges=('3si', '2si'), travelTime=7.0, cost=INVALID, length=30.0, depart=0.0, departPos=225.05, arrivalPos=215.05, description=walking)
+  -1: Stage(type=1, edges=('3si',), travelTime=0.0, cost=INVALID, length=0.0, depart=7.0, departPos=INVALID, arrivalPos=234.3276673293572, description=waiting (last stage removed))
+remaining stages for 'newPerson' remaining plan while riding
+  0: Stage(type=3, vType=DEFAULT_VEHTYPE, line=B42, edges=('3si', '1o'), travelTime=10.0, cost=INVALID, length=0.0, depart=7.0, departPos=INVALID, arrivalPos=486.54900000000004, description=driving)
 'detour' on road 4o
 'detour2' on road 2o
 detour2 edges ('3si', '2o', '2fi', '2si', '4si')

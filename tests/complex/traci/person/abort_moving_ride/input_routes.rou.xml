@@ -1,0 +1,24 @@
+<routes>
+    <vType id="bus" vClass="bus" length="5" sigma="0" speedFactor="1"/>
+    <vehicle id="bus" type="bus" line="line" depart="5">
+        <route edges="SC CN NC"/>
+        <stop busStop="origin" duration="5"/>
+        <stop busStop="middle" duration="30"/>
+        <stop busStop="onward" duration="5"/>
+    </vehicle>
+    <person id="replace" depart="0">
+        <stop busStop="origin" duration="1"/>
+        <ride busStop="onward" lines="line"/>
+        <stop busStop="onward" duration="5"/>
+    </person>
+    <person id="remove" depart="0">
+        <stop busStop="origin" duration="1"/>
+        <ride busStop="onward" lines="line"/>
+        <stop busStop="onward" duration="5"/>
+    </person>
+    <person id="bulk" depart="0">
+        <stop busStop="origin" duration="1"/>
+        <ride busStop="onward" lines="line"/>
+        <stop busStop="onward" duration="5"/>
+    </person>
+</routes>
