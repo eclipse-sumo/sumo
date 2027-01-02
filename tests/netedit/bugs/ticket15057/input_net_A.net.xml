@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T15:37:54.418499+00:00 by Eclipse SUMO netgenerate v1_29_0+0853-8cea183e440
+<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+
+    <grid_network>
+        <grid value="true"/>
+        <grid.x-number value="1"/>
+        <grid.y-number value="2"/>
+    </grid_network>
+
+    <output>
+        <output-file value="input_net_A.net.xml"/>
+    </output>
+
+    <processing>
+        <lefthand value="true"/>
+    </processing>
+
+</netgenerateConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" lefthand="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,-0.00,0.00,100.00" origBoundary="0.00,0.00,0.00,100.00" projParameter="!"/>
+
+    <edge id=":A0_0" function="internal">
+        <lane id=":A0_0_0" index="0" speed="3.65" length="4.67" shape="1.60,0.00 0.80,-1.20 0.00,-1.60 -0.80,-1.20 -1.60,0.00"/>
+    </edge>
+    <edge id=":A1_0" function="internal">
+        <lane id=":A1_0_0" index="0" speed="3.65" length="4.67" shape="-1.60,100.00 -0.80,101.20 0.00,101.60 0.80,101.20 1.60,100.00"/>
+    </edge>
+
+    <edge id="A0A1" from="A0" to="A1" priority="-1">
+        <lane id="A0A1_0" index="0" speed="13.89" length="100.00" shape="-1.60,0.00 -1.60,100.00"/>
+    </edge>
+    <edge id="A1A0" from="A1" to="A0" priority="-1">
+        <lane id="A1A0_0" index="0" speed="13.89" length="100.00" shape="1.60,100.00 1.60,0.00"/>
+    </edge>
+
+    <junction id="A0" type="priority" x="0.00" y="-0.00" incLanes="A1A0_0" intLanes=":A0_0_0" shape="0.00,0.00 3.20,0.00 0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="A1" type="priority" x="0.00" y="100.00" incLanes="A0A1_0" intLanes=":A1_0_0" shape="0.00,100.00 -3.20,100.00 0.00,100.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="A0A1" to="A1A0" fromLane="0" toLane="0" via=":A1_0_0" dir="T" state="M"/>
+    <connection from="A1A0" to="A0A1" fromLane="0" toLane="0" via=":A0_0_0" dir="T" state="M"/>
+
+    <connection from=":A0_0" to="A0A1" fromLane="0" toLane="0" dir="T" state="M"/>
+    <connection from=":A1_0" to="A1A0" fromLane="0" toLane="0" dir="T" state="M"/>
+
+</net>

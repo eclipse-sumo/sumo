@@ -3053,6 +3053,10 @@ GNENet::computeAndUpdate(OptionsCont& neteditOptions, bool volatileOptions) {
     if (myAttributeCarriers->getEdges().size() == 0) {
         myGrid.add(Boundary(-50, -50, 50, 50));
     }
+    // a viewport without width or height cannot be drawn (e.g. a single horizontal or vertical road)
+    if (myGrid.getWidth() == 0 || myGrid.getHeight() == 0) {
+        myGrid.grow(10);
+    }
     // if volatile options are true
     if (volatileOptions) {
         // check that net exist
