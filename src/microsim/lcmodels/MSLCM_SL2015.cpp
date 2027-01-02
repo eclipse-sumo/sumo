@@ -3330,7 +3330,8 @@ MSLCM_SL2015::keepLatGap(int state,
     }
 #endif
     // staying within the edge overrides all minGap considerations
-    if (surplusGapLeft < 0 || surplusGapRight < 0) {
+    const bool outsideEdge = surplusGapLeft < 0 || surplusGapRight < 0;
+    if (outsideEdge) {
         gapFactor = 0;
     }
 
@@ -3417,6 +3418,12 @@ MSLCM_SL2015::keepLatGap(int state,
             std::cout << "     adapted latDist=" << latDist << " maneuverDist=" << maneuverDist << " (old=" << oldLatDist << ")\n";
         }
 #endif
+    }
+    // standing vehicles cannot slide sideways: keeping lateral gaps may only reduce the requested movement
+    // (bicycles can be pushed, and returning onto the road is still permitted)
+    if (myVehicle.getSpeed() < SUMO_const_haltingSpeed && myVehicle.getVClass() != SVC_BICYCLE && !outsideEdge) {
+        latDist = MAX2(MIN2(latDist, MAX2(0., oldLatDist)), MIN2(0., oldLatDist));
+        maneuverDist = MAX2(MIN2(maneuverDist, MAX2(0., oldManeuverDist)), MIN2(0., oldManeuverDist));
     }
     // take into account overriding traci sublane-request
     if (myVehicle.hasInfluencer() && myVehicle.getInfluencer().getLatDist() != 0) {

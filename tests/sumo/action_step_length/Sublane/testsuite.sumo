@@ -126,3 +126,6 @@ junction_leader_sibling_block2
 
 # tests for various tickets
 bugs
+
+# the lateral gap distance of a standing vehicle must not be continued in non-action steps
+standing_minGapLat

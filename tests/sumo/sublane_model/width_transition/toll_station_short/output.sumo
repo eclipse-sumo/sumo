@@ -9,16 +9,16 @@ Performance:
  Real time factor: 166.806
  UPS: 7258.548791
 Vehicles:
- Inserted: 160 (Loaded: 22167)
- Running: 47
+ Inserted: 159 (Loaded: 22167)
+ Running: 48
  Waiting: 167
- Teleports: 1 (Collisions: 2, Jam: 1)
-Statistics (avg of 113):
+ Teleports: 1 (Collisions: 3, Jam: 1)
+Statistics (avg of 111):
  RouteLength: 279.85
- Speed: 4.46
- Duration: 85.81
- WaitingTime: 18.74
- TimeLoss: 58.73
+ Speed: 4.38
+ Duration: 93.43
+ WaitingTime: 26.47
+ TimeLoss: 66.41
  DepartDelay: 2.95
-DijkstraRouter answered 22167 queries and explored 4.00 edges on average.
+DijkstraRouter answered 22111 queries and explored 4.00 edges on average.
 DijkstraRouter spent 0.01s answering queries (0.00ms on average).

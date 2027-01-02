@@ -1,0 +1,14 @@
+<routes>
+    <!-- alignment requests 0.1m, minGapLat more: only the alignment part may happen while standing -->
+    <vType id="offset" latAlignment="0.5" sigma="0"/>
+    <vType id="car" latAlignment="arbitrary" sigma="0"/>
+    <route id="r0" edges="beg"/>
+    <vehicle id="stopped0" type="car" route="r0" depart="0" departLane="0" departPos="stop">
+        <stop lane="beg_0" endPos="100" duration="20"/>
+    </vehicle>
+    <vehicle id="stopped1" type="car" route="r0" depart="0" departLane="1" departPos="stop">
+        <stop lane="beg_1" endPos="100" duration="20"/>
+    </vehicle>
+    <vehicle id="car0" type="offset" route="r0" depart="0" departLane="0" departPos="92.49" departPosLat="0.6"/>
+    <vehicle id="car1" type="car" route="r0" depart="0" departLane="1" departPos="92.49" departPosLat="-0.6"/>
+</routes>

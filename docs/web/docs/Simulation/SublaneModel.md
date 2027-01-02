@@ -120,6 +120,10 @@ regard to vehicles that are not too far behind the ego vehicle. If the
 front bumper of a neighboring vehicle is behind the longitudinal
 midpoint of the ego vehicle, that neighbor is ignored.
 
+A standing vehicle (speed below 0.1m/s) does not move sideways only to keep
+the lateral gap, because it cannot slide. Vehicles of vClass `bicycle` still do.
+Lateral movement for other reasons is not affected.
+
 !!! note
     the lateral extend of neighboring vehicles is only computed within the set **--lateral-resolution**
 
