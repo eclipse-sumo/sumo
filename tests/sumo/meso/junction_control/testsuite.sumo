@@ -44,6 +44,9 @@ priority
 # the basic net without tls
 priority_no_control
 
+# the minor penalty limits the discharge headway of minor links (#2754)
+minor_penalty_headway
+
 # do not apply minorPenalty on top of tlsPenalty
 tlsPenalty_minorPenalty
 

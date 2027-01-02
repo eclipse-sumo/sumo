@@ -232,6 +232,8 @@ It is also possible to load an additional file where only this option is set:
 link (this is disabled when --meso-junction-control.limited is set and
 junction control is active for that link)
 
+At junctions without a traffic light, the net time gap between a vehicle which leaves over such a link and its follower is also at least *tauJF*. This limits the flow of the unprioritized link. The increased gap applies to all vehicles in the same queue.
+
 ### Impatience
 
 Vehicles that reach an [impatience](../Definition_of_Vehicles,_Vehicle_Types,_and_Routes.md#impatience) value of 1 (maximum) can pass an intersection regardless of foe traffic with higher priority. The time to reach maximum impatience can be configured with option **--time-to-impatience** {{DT_TIME}}.
