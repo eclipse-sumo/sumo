@@ -354,7 +354,7 @@ GUIContainer::setFunctionalColor(int activeScheme) const {
 
 
 double
-GUIContainer::getColorValue(const GUIVisualizationSettings& /* s */, int activeScheme) const {
+GUIContainer::getColorValue(const GUIVisualizationSettings& s, int activeScheme) const {
     switch (activeScheme) {
         case 4:
             return getSpeed();
@@ -368,6 +368,8 @@ GUIContainer::getColorValue(const GUIVisualizationSettings& /* s */, int activeS
             return getWaitingSeconds();
         case 7:
             return gSelected.isSelected(GLO_CONTAINER, getGlID());
+        case 10: // by numerical param value
+            return s.getParameterValue(getParameter(), s.containerParam);
     }
     return 0;
 }

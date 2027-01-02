@@ -317,7 +317,9 @@ GUIPerson::drawGL(const GUIVisualizationSettings& s) const {
     if (s.personValue.show(this)) {
         Position p2 = p1 + Position(0, 0.6 * s.personName.scaledSize(s.scale));
         const double value = getColorValue(s, s.personColorer.getActive());
-        GLHelper::drawTextSettings(s.personValue, toString(value), p2, s.scale, s.angle, GLO_MAX - getType());
+        if (value != s.MISSING_DATA) {
+            GLHelper::drawTextSettings(s.personValue, toString(value), p2, s.scale, s.angle, GLO_MAX - getType());
+        }
     }
     GLHelper::popName();
 }
@@ -434,7 +436,7 @@ GUIPerson::setFunctionalColor(int activeScheme, const MSPerson* person, RGBColor
 
 
 double
-GUIPerson::getColorValue(const GUIVisualizationSettings& /* s */, int activeScheme) const {
+GUIPerson::getColorValue(const GUIVisualizationSettings& s, int activeScheme) const {
     switch (activeScheme) {
         case 4:
             switch (getCurrentStageType()) {
@@ -457,6 +459,8 @@ GUIPerson::getColorValue(const GUIVisualizationSettings& /* s */, int activeSche
             return isJammed() ? 1 : 0;
         case 8:
             return gSelected.isSelected(GLO_PERSON, getGlID());
+        case 11: // by numerical param value
+            return s.getParameterValue(getParameter(), s.personParam);
     }
     return 0;
 }

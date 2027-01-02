@@ -1,0 +1,18 @@
+<routes>
+    <person id="person0" depart="0">
+        <stop edge="1fi" endPos="100" duration="20"/>
+        <param key="level" value="0"/>
+    </person>
+    <person id="person1" depart="0">
+        <stop edge="2fi" endPos="100" duration="20"/>
+        <param key="level" value="1"/>
+    </person>
+    <container id="container0" depart="0">
+        <stop edge="3fi" endPos="100" duration="20"/>
+        <param key="level" value="0"/>
+    </container>
+    <container id="container1" depart="0">
+        <stop edge="4fi" endPos="100" duration="20"/>
+        <param key="level" value="1"/>
+    </container>
+</routes>

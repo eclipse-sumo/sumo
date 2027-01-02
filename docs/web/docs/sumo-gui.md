@@ -1157,6 +1157,10 @@ When defining a color scheme, a dedicated color for missing data ('No Data') can
 !!! note
     In order to efficiently step through a range of data intervals, it is helpful to set a custom simulation **--step-length**. (i.e. 3600 for hourly data). In this way, pressing the simulation step button once, will advance to the next interval.
 
+## Coloring objects by parameter
+
+Junctions, POIs, polygons, persons and containers can be colored by the numerical value of one of their [parameters](Simulation/GenericParameters.md). Select "by param (numerical)" on the respective tab of the visualization settings dialog, choose the parameter in the drop-down list next to it and press *Recalibrate Rainbow*. The values `true` and `false` count as 1 and 0. Objects without the parameter or with any other non-numerical value are treated as missing data. [netedit](Netedit/index.md) offers this for junctions, POIs and polygons (including TAZ).
+
 ## Coloring by lane data
 
 The color scheme "by param (numerical, lanewise)" permits coloring individual lanes by their custom [parameters](Simulation/GenericParameters.md) as long as the values can be interpreted as numbers.

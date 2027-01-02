@@ -25,6 +25,9 @@ polygon_param
 # coloring and rotation of POIs
 poi_image
 
+# coloring junctions, POIs, polygons, persons and containers by parameter
+param_coloring
+
 # testing png and jpg support
 img_formats
 

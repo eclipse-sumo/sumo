@@ -23,6 +23,7 @@
 #pragma once
 #include <config.h>
 
+#include <functional>
 #include <string>
 #include <vector>
 #include <map>
@@ -47,6 +48,7 @@ class GUIPerspectiveChanger;
 class GUIMainWindow;
 class GUIGLObjectPopupMenu;
 class GUIGlObject;
+class Parameterised;
 class GUIDialog_EditViewport;
 class GUIDialog_ViewSettings;
 class GUIVisualizationSettings;
@@ -297,6 +299,16 @@ public:
     virtual std::vector<std::string> getPOIParamKeys() const {
         return std::vector<std::string>();
     }
+
+    /// @brief call func for all objects of the given type which can be colored by parameter
+    virtual void visitParameterised(GUIGlObjectType /*objectType*/, const std::function<void(const Parameterised&)>& /*func*/) const {}
+
+    /// @brief return the parameter keys of all objects of the given type
+    std::vector<std::string> getObjectParamKeys(GUIGlObjectType objectType) const;
+
+    /// @brief recalibrate a "by param (numerical)" scheme from the values of all objects of the given type
+    void buildParamRainbow(const GUIVisualizationSettings& s, GUIColorScheme& scheme, GUIGlObjectType objectType,
+                           const std::string& key, const GUIVisualizationRainbowSettings& rs);
 
     /// @brief remove viewport
     void remove(GUIDialog_EditViewport*);

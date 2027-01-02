@@ -203,6 +203,13 @@ GUIDialog_ViewSettings::~GUIDialog_ViewSettings() {
     delete myJunctionRainbowPanel;
     delete myDataRainbowPanel;
     delete myVehicleRainbowPanel;
+    // delete param panels
+    delete myVehicleParamPanel;
+    delete myJunctionParamPanel;
+    delete myPersonParamPanel;
+    delete myContainerParamPanel;
+    delete myPOIParamPanel;
+    delete myPolyParamPanel;
 }
 
 
@@ -374,12 +381,14 @@ GUIDialog_ViewSettings::onCmdNameChange(FXObject*, FXSelector, void* ptr) {
     myVehicleRainbowPanel->update(mySettings->vehicleValueRainBow);
 
     myPersonColorMode->setCurrentItem((FXint) mySettings->personColorer.getActive());
+    myPersonParamPanel->myRainbow->update(mySettings->personValueRainBow);
     myPersonShapeDetail->setCurrentItem(mySettings->personQuality);
     myPersonNamePanel->update(mySettings->personName);
     myPersonValuePanel->update(mySettings->personValue);
     myPersonSizePanel->update(mySettings->personSize);
 
     myContainerColorMode->setCurrentItem((FXint) mySettings->containerColorer.getActive());
+    myContainerParamPanel->myRainbow->update(mySettings->containerValueRainBow);
     myContainerShapeDetail->setCurrentItem(mySettings->containerQuality);
     myContainerNamePanel->update(mySettings->containerName);
     myContainerSizePanel->update(mySettings->containerSize);
@@ -394,6 +403,12 @@ GUIDialog_ViewSettings::onCmdNameChange(FXObject*, FXSelector, void* ptr) {
     myTLSPhaseNamePanel->update(mySettings->tlsPhaseName);
     myJunctionSizePanel->update(mySettings->junctionSize);
     myJunctionRainbowPanel->update(mySettings->junctionValueRainBow);
+
+    myPOIColorMode->setCurrentItem((FXint) mySettings->poiColorer.getActive());
+    myPOIParamPanel->myRainbow->update(mySettings->poiValueRainBow);
+
+    myPolyColorMode->setCurrentItem((FXint) mySettings->polyColorer.getActive());
+    myPolyParamPanel->myRainbow->update(mySettings->polyValueRainBow);
 
     myAddNamePanel->update(mySettings->addName);
     myAddFullNamePanel->update(mySettings->addFullName);
@@ -644,10 +659,20 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
         if (tmpSettings.getLaneEdgeScaleScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_EDGEDATA_NUMERICAL) {
             tmpSettings.edgeDataScaling = myScalingParamKey->getText().text();
         }
-    } else if (sender == myVehicleParamKey) {
+    } else if (sender == myVehicleParamPanel->myKey) {
         if (tmpSettings.vehicleColorer.getScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL) {
-            tmpSettings.vehicleParam = myVehicleParamKey->getText().text();
+            tmpSettings.vehicleParam = myVehicleParamPanel->myKey->getText().text();
         }
+    } else if (sender == myJunctionParamPanel->myKey) {
+        tmpSettings.junctionParam = myJunctionParamPanel->myKey->getText().text();
+    } else if (sender == myPersonParamPanel->myKey) {
+        tmpSettings.personParam = myPersonParamPanel->myKey->getText().text();
+    } else if (sender == myContainerParamPanel->myKey) {
+        tmpSettings.containerParam = myContainerParamPanel->myKey->getText().text();
+    } else if (sender == myPOIParamPanel->myKey) {
+        tmpSettings.poiParam = myPOIParamPanel->myKey->getText().text();
+    } else if (sender == myPolyParamPanel->myKey) {
+        tmpSettings.polyParam = myPolyParamPanel->myKey->getText().text();
     } else if (sender == myVehicleScalingParamKey) {
         if (tmpSettings.vehicleScaler.getScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL) {
             tmpSettings.vehicleScaleParam = myVehicleScalingParamKey->getText().text();
@@ -698,12 +723,14 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.vehicleValueRainBow = myVehicleRainbowPanel->getSettings();
 
     tmpSettings.personColorer.setActive(myPersonColorMode->getCurrentItem());
+    tmpSettings.personValueRainBow = myPersonParamPanel->myRainbow->getSettings();
     tmpSettings.personQuality = myPersonShapeDetail->getCurrentItem();
     tmpSettings.personName = myPersonNamePanel->getSettings();
     tmpSettings.personValue = myPersonValuePanel->getSettings();
     tmpSettings.personSize = myPersonSizePanel->getSettings();
 
     tmpSettings.containerColorer.setActive(myContainerColorMode->getCurrentItem());
+    tmpSettings.containerValueRainBow = myContainerParamPanel->myRainbow->getSettings();
     tmpSettings.containerQuality = myContainerShapeDetail->getCurrentItem();
     tmpSettings.containerName = myContainerNamePanel->getSettings();
     tmpSettings.containerSize = myContainerSizePanel->getSettings();
@@ -724,6 +751,7 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.addSize = myAddSizePanel->getSettings();
 
     tmpSettings.poiColorer.setActive(myPOIColorMode->getCurrentItem());
+    tmpSettings.poiValueRainBow = myPOIParamPanel->myRainbow->getSettings();
     tmpSettings.poiDetail = myPoiDetail->getValue();
     tmpSettings.poiName = myPOINamePanel->getSettings();
     tmpSettings.poiFullName = myPOIFullNamePanel->getSettings();
@@ -734,6 +762,7 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
     tmpSettings.poiCustomLayer = myPOICustomLayer->getValue();
 
     tmpSettings.polyColorer.setActive(myPolyColorMode->getCurrentItem());
+    tmpSettings.polyValueRainBow = myPolyParamPanel->myRainbow->getSettings();
     tmpSettings.polyName = myPolyNamePanel->getSettings();
     tmpSettings.polyFullName = myPolyFullNamePanel->getSettings();
     tmpSettings.polyType = myPolyTypePanel->getSettings();
@@ -779,10 +808,26 @@ GUIDialog_ViewSettings::onCmdColorChange(FXObject* sender, FXSelector, void* /*v
         myParent->buildColorRainbow(tmpSettings, tmpSettings.getLaneEdgeScheme(), tmpSettings.getLaneEdgeMode(), GLO_LANE, myEdgeRainbowPanel->getSettings());
         doRebuildColorMatrices = true;
     } else if (sender == myJunctionRainbowPanel->myColorRainbow) {
-        myParent->buildColorRainbow(tmpSettings, tmpSettings.junctionColorer.getScheme(), tmpSettings.junctionColorer.getActive(), GLO_JUNCTION, myJunctionRainbowPanel->getSettings());
+        if (tmpSettings.junctionColorer.getScheme().getName() == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL) {
+            myParent->buildParamRainbow(tmpSettings, tmpSettings.junctionColorer.getScheme(), GLO_JUNCTION, tmpSettings.junctionParam, myJunctionRainbowPanel->getSettings());
+        } else {
+            myParent->buildColorRainbow(tmpSettings, tmpSettings.junctionColorer.getScheme(), tmpSettings.junctionColorer.getActive(), GLO_JUNCTION, myJunctionRainbowPanel->getSettings());
+        }
         doRebuildColorMatrices = true;
     } else if (sender == myVehicleRainbowPanel->myColorRainbow) {
         myParent->buildColorRainbow(tmpSettings, tmpSettings.vehicleColorer.getScheme(), tmpSettings.vehicleColorer.getActive(), GLO_VEHICLE, myVehicleRainbowPanel->getSettings());
+        doRebuildColorMatrices = true;
+    } else if (sender == myPersonParamPanel->myRainbow->myColorRainbow) {
+        myParent->buildParamRainbow(tmpSettings, tmpSettings.personColorer.getScheme(), GLO_PERSON, tmpSettings.personParam, myPersonParamPanel->myRainbow->getSettings());
+        doRebuildColorMatrices = true;
+    } else if (sender == myContainerParamPanel->myRainbow->myColorRainbow) {
+        myParent->buildParamRainbow(tmpSettings, tmpSettings.containerColorer.getScheme(), GLO_CONTAINER, tmpSettings.containerParam, myContainerParamPanel->myRainbow->getSettings());
+        doRebuildColorMatrices = true;
+    } else if (sender == myPOIParamPanel->myRainbow->myColorRainbow) {
+        myParent->buildParamRainbow(tmpSettings, tmpSettings.poiColorer.getScheme(), GLO_POI, tmpSettings.poiParam, myPOIParamPanel->myRainbow->getSettings());
+        doRebuildColorMatrices = true;
+    } else if (sender == myPolyParamPanel->myRainbow->myColorRainbow) {
+        myParent->buildParamRainbow(tmpSettings, tmpSettings.polyColorer.getScheme(), GLO_POLYGON, tmpSettings.polyParam, myPolyParamPanel->myRainbow->getSettings());
         doRebuildColorMatrices = true;
     } else if (myDataRainbowPanel && sender == myDataRainbowPanel->myColorRainbow) {
         myParent->buildColorRainbow(tmpSettings, tmpSettings.dataColorer.getScheme(), tmpSettings.dataColorer.getActive(), GLO_TAZRELDATA, myDataRainbowPanel->getSettings());
@@ -1578,10 +1623,15 @@ GUIDialog_ViewSettings::rebuildColorMatrices(bool doCreate) {
     activeSchemeName = myVehicleColorMode->getText().text();
     if (activeSchemeName == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL) {
         updateVehicleParams();
-        myVehicleParamKey->enable();
+        myVehicleParamPanel->myKey->enable();
     } else {
-        myVehicleParamKey->disable();
+        myVehicleParamPanel->myKey->disable();
     }
+    updateParamPanel(myJunctionParamPanel, mySettings->junctionColorer.getScheme(), mySettings->junctionParam, GLO_JUNCTION);
+    updateParamPanel(myPersonParamPanel, mySettings->personColorer.getScheme(), mySettings->personParam, GLO_PERSON);
+    updateParamPanel(myContainerParamPanel, mySettings->containerColorer.getScheme(), mySettings->containerParam, GLO_CONTAINER);
+    updateParamPanel(myPOIParamPanel, mySettings->poiColorer.getScheme(), mySettings->poiParam, GLO_POI);
+    updateParamPanel(myPolyParamPanel, mySettings->polyColorer.getScheme(), mySettings->polyParam, GLO_POLYGON);
     myVehicleColorSettingFrame->getParent()->recalc();
 
     m = rebuildScaleMatrix(myVehicleScaleSettingFrame, myVehicleScales, myVehicleScaleThresholds, myVehicleScaleButtons, myVehicleScaleInterpolation, mySettings->vehicleScaler.getScheme());
@@ -1679,18 +1729,16 @@ GUIDialog_ViewSettings::rebuildColorMatrices(bool doCreate) {
 
 void
 GUIDialog_ViewSettings::updateVehicleParams() {
-    myVehicleParamKey->clearItems();
     myVehicleTextParamKey->clearItems();
     myVehicleScalingParamKey->clearItems();
-    myVehicleParamKey->appendItem(mySettings->vehicleParam.c_str());
     myVehicleTextParamKey->appendItem(mySettings->vehicleTextParam.c_str());
     myVehicleScalingParamKey->appendItem(mySettings->vehicleScaleParam.c_str());
-    for (const std::string& attr : myParent->getVehicleParamKeys(false)) {
-        myVehicleParamKey->appendItem(attr.c_str());
+    const std::vector<std::string> keys = myParent->getVehicleParamKeys(false);
+    myVehicleParamPanel->fill(mySettings->vehicleParam, keys);
+    for (const std::string& attr : keys) {
         myVehicleTextParamKey->appendItem(attr.c_str());
         myVehicleScalingParamKey->appendItem(attr.c_str());
     }
-    myVehicleParamKey->setNumVisible(myVehicleParamKey->getNumItems());
     myVehicleTextParamKey->setNumVisible(myVehicleTextParamKey->getNumItems());
     myVehicleScalingParamKey->setNumVisible(myVehicleScalingParamKey->getNumItems());
 }
@@ -1704,6 +1752,61 @@ GUIDialog_ViewSettings::updatePOIParams() {
         myPOITextParamKey->appendItem(attr.c_str());
     }
     myPOITextParamKey->setNumVisible(myPOITextParamKey->getNumItems());
+}
+
+
+void
+GUIDialog_ViewSettings::updateParamPanel(ParamPanel* panel, const GUIColorScheme& scheme, const std::string& key, GUIGlObjectType objectType) {
+    const bool byParam = scheme.getName() == GUIVisualizationSettings::SCHEME_NAME_PARAM_NUMERICAL;
+    if (byParam) {
+        panel->fill(key, myParent->getObjectParamKeys(objectType));
+        panel->myKey->enable();
+    } else {
+        panel->myKey->disable();
+    }
+    if (panel->myRainbow != nullptr) {
+        if (byParam) {
+            panel->myRainbow->myColorRainbow->enable();
+        } else {
+            panel->myRainbow->myColorRainbow->disable();
+        }
+    }
+}
+
+
+GUIDialog_ViewSettings::ParamPanel::ParamPanel(FXComposite* keyParent, GUIDialog_ViewSettings* target, FXComposite* rainbowParent,
+        const GUIVisualizationRainbowSettings* rainbowSettings) {
+    myKey = new FXComboBox(keyParent, 1, target, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
+    myKey->setEditable(true);
+    myKey->disable();
+    if (rainbowParent != nullptr) {
+        myRainbow = new RainbowPanel(rainbowParent, target, *rainbowSettings);
+    }
+}
+
+
+GUIDialog_ViewSettings::ParamPanel::~ParamPanel() {
+    delete myRainbow;
+}
+
+
+void
+GUIDialog_ViewSettings::ParamPanel::hide() {
+    myKey->hide();
+    if (myRainbow != nullptr) {
+        myRainbow->myColorRainbow->getParent()->hide();
+    }
+}
+
+
+void
+GUIDialog_ViewSettings::ParamPanel::fill(const std::string& current, const std::vector<std::string>& keys) {
+    myKey->clearItems();
+    myKey->appendItem(current.c_str());
+    for (const std::string& key : keys) {
+        myKey->appendItem(key.c_str());
+    }
+    myKey->setNumVisible(myKey->getNumItems());
 }
 
 
@@ -2095,9 +2198,7 @@ GUIDialog_ViewSettings::buildVehiclesFrame(FXTabBook* tabbook) {
             this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
     mySettings->vehicleColorer.fill(*myVehicleColorMode);
     myVehicleColorInterpolation = new FXCheckButton(matrixColor, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
-    myVehicleParamKey = new FXComboBox(matrixColor, 1, this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
-    myVehicleParamKey->setEditable(true);
-    myVehicleParamKey->disable();
+    myVehicleParamPanel = new ParamPanel(matrixColor, this);
 
     // rainbow settings
     myVehicleRainbowPanel = new RainbowPanel(verticalframe, this, mySettings->vehicleValueRainBow);
@@ -2179,7 +2280,7 @@ GUIDialog_ViewSettings::buildPersonsFrame(FXTabBook* tabbook) {
 
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 
-    FXMatrix* m102 = new FXMatrix(verticalFrame, 3, GUIDesignViewSettingsMatrix3);
+    FXMatrix* m102 = new FXMatrix(verticalFrame, 4, GUIDesignViewSettingsMatrix3);
     new FXLabel(m102, TL("Color"), nullptr, GUIDesignViewSettingsLabel1);
     myPersonColorMode = new MFXComboBoxIcon(m102, nullptr, false, GUIDesignComboBoxVisibleItems,
                                             this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
@@ -2187,6 +2288,11 @@ GUIDialog_ViewSettings::buildPersonsFrame(FXTabBook* tabbook) {
     myPersonColorInterpolation = new FXCheckButton(m102, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
 
     myPersonColorSettingFrame = new FXVerticalFrame(verticalFrame, GUIDesignViewSettingsVerticalFrame4);
+    myPersonParamPanel = new ParamPanel(m102, this, verticalFrame, &mySettings->personValueRainBow);
+    if (mySettings->netedit) {
+        // netedit does not color persons by parameter
+        myPersonParamPanel->hide();
+    }
 
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 
@@ -2232,7 +2338,7 @@ GUIDialog_ViewSettings::buildContainersFrame(FXTabBook* tabbook) {
 
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 
-    FXMatrix* m102 = new FXMatrix(verticalFrame, 3, GUIDesignViewSettingsMatrix3);
+    FXMatrix* m102 = new FXMatrix(verticalFrame, 4, GUIDesignViewSettingsMatrix3);
     new FXLabel(m102, TL("Color"), nullptr, GUIDesignViewSettingsLabel1);
     myContainerColorMode = new MFXComboBoxIcon(m102, nullptr, false, GUIDesignComboBoxVisibleItems,
             this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
@@ -2240,6 +2346,11 @@ GUIDialog_ViewSettings::buildContainersFrame(FXTabBook* tabbook) {
     myContainerColorInterpolation = new FXCheckButton(m102, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
 
     myContainerColorSettingFrame = new FXVerticalFrame(verticalFrame, GUIDesignViewSettingsVerticalFrame4);
+    myContainerParamPanel = new ParamPanel(m102, this, verticalFrame, &mySettings->containerValueRainBow);
+    if (mySettings->netedit) {
+        // netedit does not color containers by parameter
+        myContainerParamPanel->hide();
+    }
 
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 
@@ -2258,12 +2369,13 @@ GUIDialog_ViewSettings::buildJunctionsFrame(FXTabBook* tabbook) {
     new FXTabItem(tabbook, TL("Junctions"), nullptr, GUIDesignViewSettingsTabItemBook1);
     FXScrollWindow* scrollWindow = new FXScrollWindow(tabbook);
     FXVerticalFrame* verticalFrame = new FXVerticalFrame(scrollWindow, GUIDesignViewSettingsVerticalFrame2);
-    FXMatrix* m41 = new FXMatrix(verticalFrame, 3, GUIDesignViewSettingsMatrix3);
+    FXMatrix* m41 = new FXMatrix(verticalFrame, 4, GUIDesignViewSettingsMatrix3);
     new FXLabel(m41, TL("Color"), nullptr, GUIDesignViewSettingsLabel1);
     myJunctionColorMode = new MFXComboBoxIcon(m41, nullptr, false, GUIDesignComboBoxVisibleItems,
             this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
     mySettings->junctionColorer.fill(*myJunctionColorMode);
     myJunctionColorInterpolation = new FXCheckButton(m41, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
+    myJunctionParamPanel = new ParamPanel(m41, this);
 
     myJunctionColorSettingFrame = new FXVerticalFrame(verticalFrame, GUIDesignViewSettingsVerticalFrame4);
     myJunctionRainbowPanel = new RainbowPanel(verticalFrame, this, mySettings->junctionValueRainBow);
@@ -2383,13 +2495,14 @@ GUIDialog_ViewSettings::buildPOIsFrame(FXTabBook* tabbook) {
     FXScrollWindow* scrollWindow = new FXScrollWindow(tabbook);
     FXVerticalFrame* verticalFrame = new FXVerticalFrame(scrollWindow, GUIDesignViewSettingsVerticalFrame2);
 
-    FXMatrix* m63 = new FXMatrix(verticalFrame, 3, GUIDesignViewSettingsMatrix3);
+    FXMatrix* m63 = new FXMatrix(verticalFrame, 4, GUIDesignViewSettingsMatrix3);
     new FXLabel(m63, TL("Color"), nullptr, GUIDesignViewSettingsLabel1);
     myPOIColorMode = new MFXComboBoxIcon(m63, nullptr, false, GUIDesignComboBoxVisibleItems,
                                          this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
     mySettings->poiColorer.fill(*myPOIColorMode);
     myPOIColorInterpolation = new FXCheckButton(m63, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
     myPOIColorSettingFrame = new FXVerticalFrame(verticalFrame, GUIDesignViewSettingsVerticalFrame4);
+    myPOIParamPanel = new ParamPanel(m63, this, verticalFrame, &mySettings->poiValueRainBow);
 
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 
@@ -2426,13 +2539,14 @@ GUIDialog_ViewSettings::buildPolygonsFrame(FXTabBook* tabbook) {
     FXScrollWindow* scrollWindow = new FXScrollWindow(tabbook);
     FXVerticalFrame* verticalFrame = new FXVerticalFrame(scrollWindow, GUIDesignViewSettingsVerticalFrame2);
 
-    FXMatrix* m63 = new FXMatrix(verticalFrame, 3, GUIDesignViewSettingsMatrix3);
+    FXMatrix* m63 = new FXMatrix(verticalFrame, 4, GUIDesignViewSettingsMatrix3);
     new FXLabel(m63, TL("Color"), nullptr, GUIDesignViewSettingsLabel1);
     myPolyColorMode = new MFXComboBoxIcon(m63, nullptr, false, GUIDesignComboBoxVisibleItems,
                                           this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignComboBoxStatic);
     mySettings->polyColorer.fill(*myPolyColorMode);
     myPolyColorInterpolation = new FXCheckButton(m63, TL("Interpolate"), this, MID_SIMPLE_VIEW_COLORCHANGE, GUIDesignCheckButtonViewSettings);
     myPolyColorSettingFrame = new FXVerticalFrame(verticalFrame, GUIDesignViewSettingsVerticalFrame4);
+    myPolyParamPanel = new ParamPanel(m63, this, verticalFrame, &mySettings->polyValueRainBow);
 
     new FXHorizontalSeparator(verticalFrame, GUIDesignHorizontalSeparator);
 

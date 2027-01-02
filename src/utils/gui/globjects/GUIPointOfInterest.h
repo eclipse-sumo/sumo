@@ -114,5 +114,6 @@ public:
     static bool checkDraw(const GUIVisualizationSettings& s, const GUIGlObject* o);
 
     /// @brief set POI color
-    static void setPOIColor(const GUIVisualizationSettings& s, const RGBColor& shapeColor, const GUIGlObject* o, const bool forceSelectionColor);
+    static void setPOIColor(const GUIVisualizationSettings& s, const RGBColor& shapeColor, const GUIGlObject* o,
+                            const Parameterised& params, const bool forceSelectionColor);
 };

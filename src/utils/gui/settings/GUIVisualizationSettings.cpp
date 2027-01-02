@@ -25,6 +25,8 @@
 #include <map>
 #include <vector>
 #include <utils/common/MsgHandler.h>
+#include <utils/common/Parameterised.h>
+#include <utils/common/StringUtils.h>
 #include <utils/gui/div/GUIGlobalSelection.h>
 
 #include "GUIVisualizationSettings.h"
@@ -589,6 +591,11 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     edgeParam("EDGE_KEY"),
     laneParam("LANE_KEY"),
     vehicleParam("PARAM_NUMERICAL"),
+    junctionParam("PARAM_NUMERICAL"),
+    personParam("PARAM_NUMERICAL"),
+    containerParam("PARAM_NUMERICAL"),
+    poiParam("PARAM_NUMERICAL"),
+    polyParam("PARAM_NUMERICAL"),
     vehicleScaleParam("PARAM_NUMERICAL"),
     vehicleTextParam("PARAM_TEXT"),
     edgeData("speed"),
@@ -611,6 +618,10 @@ GUIVisualizationSettings::GUIVisualizationSettings(FXApp* app, const std::string
     vehicleScaleValue(false, 80, RGBColor::GREY),
     vehicleText(false, 80, RGBColor::RED),
     vehicleValueRainBow(false, 0, false, 100, false, 0, false, 1),
+    personValueRainBow(false, 0, false, 100, false, 0, false, 1),
+    containerValueRainBow(false, 0, false, 100, false, 0, false, 1),
+    poiValueRainBow(false, 0, false, 100, false, 0, false, 1),
+    polyValueRainBow(false, 0, false, 100, false, 0, false, 1),
     personQuality(netedit ? 2 : 0),
     personSize(1),
     personName(false, 60, RGBColor(0, 153, 204, 255)),
@@ -957,6 +968,24 @@ void
 GUIVisualizationSettings::copy(const GUIVisualizationSettings& s) {
     // just copy. Note: By default = operator is disabled to avoid accidental copies)
     *this = s;
+}
+
+
+double
+GUIVisualizationSettings::getParameterValue(const Parameterised& object, const std::string& key) {
+    const std::string value = object.getParameter(key, "");
+    if (value == "") {
+        return MISSING_DATA;
+    }
+    try {
+        return StringUtils::toDouble(value);
+    } catch (NumberFormatException&) {
+        try {
+            return StringUtils::toBool(value);
+        } catch (BoolFormatException&) {
+            return MISSING_DATA;
+        }
+    }
 }
 
 
@@ -1463,6 +1492,9 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     personColorer.addScheme(scheme);
     personColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
     personColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    personColorer.addScheme(scheme);
 
     /// add container coloring schemes
     containerColorer.addScheme(GUIColorScheme("given container/type color", TL("given container/type color"), RGBColor::YELLOW, "", true));
@@ -1492,6 +1524,9 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     containerColorer.addScheme(scheme);
     containerColorer.addScheme(GUIColorScheme("by angle", TL("by angle"), RGBColor::YELLOW, "", true));
     containerColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    containerColorer.addScheme(scheme);
 
     /// add junction coloring schemes
     scheme = GUIColorScheme("uniform", TL("uniform"), RGBColor::BLACK, "", true);
@@ -1525,6 +1560,9 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme.addColor(RGBColor::MAGENTA, 200.);
     scheme.setAllowsNegativeValues(true);
     junctionColorer.addScheme(scheme);
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    junctionColorer.addScheme(scheme);
 
     /// add POI coloring schemes
     poiColorer.addScheme(GUIColorScheme("given POI color", TL("given POI color"), RGBColor::RED, "", true));
@@ -1532,6 +1570,9 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     scheme.addColor(RGBColor(0, 102, 204, 255), 1, TL("selected"));
     poiColorer.addScheme(scheme);
     poiColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::RED, "", true));
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    poiColorer.addScheme(scheme);
 
     /// add polygon coloring schemes
     polyColorer.addScheme(GUIColorScheme("given polygon color", TL("given polygon color"), RGBColor::ORANGE, "", true));
@@ -1540,6 +1581,9 @@ GUIVisualizationSettings::initSumoGuiDefaults() {
     polyColorer.addScheme(scheme);
     polyColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::ORANGE, "", true));
     polyColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    polyColorer.addScheme(scheme);
 
     /// add lane scaling schemes
     {
@@ -1990,6 +2034,9 @@ GUIVisualizationSettings::initNeteditDefaults() {
     scheme.addColor(RGBColor::MAGENTA, 200.);
     scheme.setAllowsNegativeValues(true);
     junctionColorer.addScheme(scheme);
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    junctionColorer.addScheme(scheme);
 
     /// add POI coloring schemes
     poiColorer.addScheme(GUIColorScheme("given POI color", TL("given POI color"), RGBColor::RED, "", true));
@@ -1997,6 +2044,9 @@ GUIVisualizationSettings::initNeteditDefaults() {
     scheme.addColor(RGBColor(0, 102, 204, 255), 1, TL("selected"));
     poiColorer.addScheme(scheme);
     poiColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::RED, "", true));
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    poiColorer.addScheme(scheme);
 
     /// add polygon coloring schemes
     polyColorer.addScheme(GUIColorScheme("given polygon color", TL("given polygon color"), RGBColor::ORANGE, "", true));
@@ -2005,6 +2055,9 @@ GUIVisualizationSettings::initNeteditDefaults() {
     polyColorer.addScheme(scheme);
     polyColorer.addScheme(GUIColorScheme("uniform", TL("uniform"), RGBColor::ORANGE, "", true));
     polyColorer.addScheme(GUIColorScheme("random", TL("random"), RGBColor::YELLOW, "", true));
+    scheme = GUIColorScheme(SCHEME_NAME_PARAM_NUMERICAL, TL(SCHEME_NAME_PARAM_NUMERICAL.c_str()), COL_MISSING_DATA, TL("missing data"), false, MISSING_DATA);
+    scheme.setAllowsNegativeValues(true);
+    polyColorer.addScheme(scheme);
 
     /// add edge scaling schemes
     {
@@ -2185,6 +2238,8 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.writeAttr("personQuality", personQuality);
     dev.writeAttr("showPedestrianNetwork", showPedestrianNetwork);
     dev.writeAttr("pedestrianNetworkColor", pedestrianNetworkColor);
+    dev.writeAttr("personParam", personParam);
+    personValueRainBow.print(dev, "personValueRainbow");
     personSize.print(dev, "person");
     dev.lf();
     dev << "                ";
@@ -2198,6 +2253,8 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.openTag(SUMO_TAG_VIEWSETTINGS_CONTAINERS);
     dev.writeAttr("containerMode", containerColorer.getActive());
     dev.writeAttr("containerQuality", containerQuality);
+    dev.writeAttr("containerParam", containerParam);
+    containerValueRainBow.print(dev, "containerValueRainbow");
     containerSize.print(dev, "container");
     dev.lf();
     dev << "                ";
@@ -2207,6 +2264,7 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     // junctions
     dev.openTag(SUMO_TAG_VIEWSETTINGS_JUNCTIONS);
     dev.writeAttr("junctionMode", junctionColorer.getActive());
+    dev.writeAttr("junctionParam", junctionParam);
     dev.lf();
     dev << "                  ";
     drawLinkTLIndex.print(dev, "drawLinkTLIndex");
@@ -2288,6 +2346,9 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // pois
     dev.openTag(SUMO_TAG_VIEWSETTINGS_POIS);
+    dev.writeAttr("poiMode", poiColorer.getActive());
+    dev.writeAttr("poiParam", poiParam);
+    poiValueRainBow.print(dev, "poiValueRainbow");
     dev.writeAttr("poiTextParam", poiTextParam);
     poiSize.print(dev, "poi");
     dev.writeAttr("poiDetail", poiDetail);
@@ -2301,6 +2362,9 @@ GUIVisualizationSettings::save(OutputDevice& dev) const {
     dev.closeTag();
     // polys
     dev.openTag(SUMO_TAG_VIEWSETTINGS_POLYS);
+    dev.writeAttr("polyMode", polyColorer.getActive());
+    dev.writeAttr("polyParam", polyParam);
+    polyValueRainBow.print(dev, "polyValueRainbow");
     polySize.print(dev, "poly");
     polyName.print(dev, "polyName");
     polyFullName.print(dev, "polyFullName");
@@ -2488,6 +2552,33 @@ GUIVisualizationSettings::operator==(const GUIVisualizationSettings& v2) const {
         return false;
     }
     if (laneParam != v2.laneParam) {
+        return false;
+    }
+    if (junctionParam != v2.junctionParam) {
+        return false;
+    }
+    if (personParam != v2.personParam) {
+        return false;
+    }
+    if (containerParam != v2.containerParam) {
+        return false;
+    }
+    if (poiParam != v2.poiParam) {
+        return false;
+    }
+    if (polyParam != v2.polyParam) {
+        return false;
+    }
+    if (personValueRainBow != v2.personValueRainBow) {
+        return false;
+    }
+    if (containerValueRainBow != v2.containerValueRainBow) {
+        return false;
+    }
+    if (poiValueRainBow != v2.poiValueRainBow) {
+        return false;
+    }
+    if (polyValueRainBow != v2.polyValueRainBow) {
         return false;
     }
     if (vehicleParam != v2.vehicleParam) {

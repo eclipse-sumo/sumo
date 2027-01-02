@@ -299,6 +299,8 @@ GUIPolygon::setColor(const GUIVisualizationSettings& s, const SUMOPolygon* polyg
         color = c.getScheme().getColor(gSelected.isSelected(o->getType(), o->getGlID()));
     } else if (active == 2) {
         color = c.getScheme().getColor(0);
+    } else if (active == 4) {
+        color = c.getScheme().getColor(s.getParameterValue(*polygon, s.polyParam));
     } else {
         // color randomly (by pointer hash)
         std::hash<const SUMOPolygon*> ptr_hash;

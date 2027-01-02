@@ -1,0 +1,35 @@
+<viewsettings>
+    <scheme name="param">
+        <persons personMode="11" personQuality="2" personParam="level" person_minSize="1" person_exaggeration="80">
+            <colorScheme name="by param (numerical)" interpolated="0">
+                <entry color="red" threshold="0"/>
+                <entry color="green" threshold="1"/>
+            </colorScheme>
+        </persons>
+        <containers containerMode="10" containerQuality="2" containerParam="level" container_minSize="1" container_exaggeration="15">
+            <colorScheme name="by param (numerical)" interpolated="0">
+                <entry color="red" threshold="0"/>
+                <entry color="green" threshold="1"/>
+            </colorScheme>
+        </containers>
+        <junctions junctionMode="4" junctionParam="level" junction_minSize="1" junction_exaggeration="8">
+            <colorScheme name="by param (numerical)" interpolated="0">
+                <entry color="red" threshold="0"/>
+                <entry color="green" threshold="1"/>
+            </colorScheme>
+        </junctions>
+        <pois poiMode="3" poiParam="level">
+            <colorScheme name="by param (numerical)" interpolated="0">
+                <entry color="red" threshold="0"/>
+                <entry color="green" threshold="1"/>
+            </colorScheme>
+        </pois>
+        <polys polyMode="4" polyParam="level">
+            <colorScheme name="by param (numerical)" interpolated="0">
+                <entry color="red" threshold="0"/>
+                <entry color="green" threshold="1"/>
+            </colorScheme>
+        </polys>
+    </scheme>
+    <snapshot file="out.png" time="5"/>
+</viewsettings>

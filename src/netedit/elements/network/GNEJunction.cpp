@@ -2046,7 +2046,7 @@ GNEJunction::setAttribute(SumoXMLAttr key, const std::string& value) {
 
 
 double
-GNEJunction::getColorValue(const GUIVisualizationSettings& /* s */, int activeScheme) const {
+GNEJunction::getColorValue(const GUIVisualizationSettings& s, int activeScheme) const {
     switch (activeScheme) {
         case 0:
             if (myColorForMissingConnections) {
@@ -2098,6 +2098,8 @@ GNEJunction::getColorValue(const GUIVisualizationSettings& /* s */, int activeSc
             }
         case 3:
             return myNBNode->getPosition().z();
+        case 4: // by numerical param value
+            return s.getParameterValue(*myNBNode, s.junctionParam);
         default:
             assert(false);
             return 0;

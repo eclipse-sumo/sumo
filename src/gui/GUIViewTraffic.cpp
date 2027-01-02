@@ -44,11 +44,14 @@
 #include <mesogui/GUIMEVehicleControl.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSGlobals.h>
+#include <microsim/MSJunction.h>
 #include <microsim/MSJunctionControl.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSStoppingPlace.h>
 #include <microsim/traffic_lights/MSSimpleTrafficLightLogic.h>
 #include <microsim/traffic_lights/MSTLLogicControl.h>
+#include <microsim/transportables/MSTransportable.h>
+#include <microsim/transportables/MSTransportableControl.h>
 #include <utils/common/RGBColor.h>
 #include <utils/gui/foxwidgets/MFXButtonTooltip.h>
 #include <utils/gui/foxwidgets/MFXCheckableButton.h>
@@ -335,6 +338,33 @@ GUIViewTraffic::getPOIParamKeys() const {
         }
     }
     return std::vector<std::string>(keys.begin(), keys.end());
+}
+
+
+void
+GUIViewTraffic::visitParameterised(GUIGlObjectType objectType, const std::function<void(const Parameterised&)>& func) const {
+    MSNet* const net = MSNet::getInstance();
+    // the simulation thread must not add or remove objects meanwhile
+    GUINet::getGUIInstance()->lock();
+    if (objectType == GLO_JUNCTION) {
+        for (const auto& item : net->getJunctionControl()) {
+            func(*item.second);
+        }
+    } else if (objectType == GLO_POI) {
+        for (const auto& item : net->getShapeContainer().getPOIs()) {
+            func(*item.second);
+        }
+    } else if (objectType == GLO_POLYGON) {
+        for (const auto& item : net->getShapeContainer().getPolygons()) {
+            func(*item.second);
+        }
+    } else if ((objectType == GLO_PERSON && net->hasPersons()) || (objectType == GLO_CONTAINER && net->hasContainers())) {
+        MSTransportableControl& control = objectType == GLO_PERSON ? net->getPersonControl() : net->getContainerControl();
+        for (auto it = control.loadedBegin(); it != control.loadedEnd(); ++it) {
+            func(it->second->getParameter());
+        }
+    }
+    GUINet::getGUIInstance()->unlock();
 }
 
 

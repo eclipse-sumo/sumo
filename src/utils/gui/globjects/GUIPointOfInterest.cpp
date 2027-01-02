@@ -101,7 +101,7 @@ GUIPointOfInterest::drawGL(const GUIVisualizationSettings& s) const {
         const double layer = s.poiUseCustomLayer ? s.poiCustomLayer : getShapeLayer();
         GLHelper::pushMatrix();
         // set POI Color
-        setPOIColor(s, getShapeColor(), this, false);
+        setPOIColor(s, getShapeColor(), this, *this, false);
         // add extra offset z provided by icon to avoid overlapping
         glTranslated(x(), y(), layer + (double)getIcon());
         glRotated(-getShapeNaviDegree(), 0, 0, 1);
@@ -177,7 +177,8 @@ GUIPointOfInterest::checkDraw(const GUIVisualizationSettings& s, const GUIGlObje
 
 
 void
-GUIPointOfInterest::setPOIColor(const GUIVisualizationSettings& s, const RGBColor& shapeColor, const GUIGlObject* o, const bool disableSelectionColor) {
+GUIPointOfInterest::setPOIColor(const GUIVisualizationSettings& s, const RGBColor& shapeColor, const GUIGlObject* o,
+                                const Parameterised& params, const bool disableSelectionColor) {
     const GUIColorer& c = s.poiColorer;
     const int active = c.getActive();
     if (s.netedit && active != 1 && gSelected.isSelected(o->getType(), o->getGlID()) && disableSelectionColor) {
@@ -187,6 +188,8 @@ GUIPointOfInterest::setPOIColor(const GUIVisualizationSettings& s, const RGBColo
         GLHelper::setColor(shapeColor);
     } else if (active == 1) {
         GLHelper::setColor(c.getScheme().getColor(gSelected.isSelected(o->getType(), o->getGlID())));
+    } else if (active == 3) {
+        GLHelper::setColor(c.getScheme().getColor(s.getParameterValue(params, s.poiParam)));
     } else {
         GLHelper::setColor(c.getScheme().getColor(0));
     }
