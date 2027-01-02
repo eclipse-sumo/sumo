@@ -90,6 +90,7 @@ protected:
         SIGNAL_NONE = 0,
         SIGNAL_MAIN = 1,
         SIGNAL_ETCS_BLOCK = 2,
+        SIGNAL_BLOCK_MARKER = 4,
     };
 
     /** @brief An internal representation of an OSM-node
