@@ -1939,7 +1939,7 @@ MSLane::detectCollisions(SUMOTime timestep, const std::string& stage) {
     std::set<const MSVehicle*, ComparatorNumericalIdLess> toRemove;
     std::set<const MSVehicle*, ComparatorNumericalIdLess> toTeleport;
     for (const Collision& c : collisions) {
-        c.lane->handleCollisionBetween(timestep, stage, c.collider, c.victim, c.gap, c.latGap, toRemove, toTeleport);
+        c.lane->handleCollisionBetween(timestep, stage, c.collider, c.victim, c.gap, c.latGap, c.keepRemote, toRemove, toTeleport);
     }
     for (const IntermodalCollision& ic : intermodalCollisions) {
         handleIntermodalCollisionBetween(timestep, stage, ic.collider, ic.victim, ic.gap, ic.collisionType, toRemove, toTeleport);
@@ -2001,11 +2001,6 @@ MSLane::detectPedestrianJunctionCollision(const MSVehicle* collider, const Posit
 bool
 MSLane::detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle* victim,
                                std::vector<Collision>& collisions) const {
-    if (myCollisionAction == COLLISION_ACTION_TELEPORT && ((victim->hasInfluencer() && victim->getInfluencer().isRemoteAffected(timestep)) ||
-            (collider->hasInfluencer() && collider->getInfluencer().isRemoteAffected(timestep)))) {
-        return false;
-    }
-
     // No self-collisions! (This is assumed to be ensured at caller side)
     if (collider == victim) {
         return false;
@@ -2097,8 +2092,12 @@ MSLane::detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle
             std::cout << SIMTIME << " detectedCollision gap=" << gap << " latGap=" << latGap << "\n";
         }
 #endif
-        collisions.push_back({this, collider, victim, gap, latGap});
-        return true;
+        // remote-controlled vehicles are not teleported, the collision is only reported
+        const bool keepRemote = myCollisionAction == COLLISION_ACTION_TELEPORT && ((victim->hasInfluencer() && victim->getInfluencer().isRemoteAffected(timestep)) ||
+                                (collider->hasInfluencer() && collider->getInfluencer().isRemoteAffected(timestep)));
+        collisions.push_back({this, collider, victim, gap, latGap, keepRemote});
+        // a kept collision removes nobody, so the caller shall continue to search for further victims
+        return !keepRemote;
     }
     return false;
 }
@@ -2106,7 +2105,8 @@ MSLane::detectCollisionBetween(SUMOTime timestep, MSVehicle* collider, MSVehicle
 
 void
 MSLane::handleCollisionBetween(SUMOTime timestep, const std::string& stage, const MSVehicle* collider, const MSVehicle* victim,
-                               double gap, double latGap, std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
+                               double gap, double latGap, bool keepRemote,
+                               std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
                                std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) const {
     if (collider->ignoreCollision() || victim->ignoreCollision()) {
         return;
@@ -2132,7 +2132,9 @@ MSLane::handleCollisionBetween(SUMOTime timestep, const std::string& stage, cons
         std::swap(collider, victim);
     }
     std::string prefix = TLF("Vehicle '%'; % with vehicle '%", collider->getID(), collisionText, victim->getID());
-    if (myCollisionStopTime > 0) {
+    if (keepRemote) {
+        prefix = TLF("Keeping remote-controlled % participants: vehicle '%', vehicle '%", collisionText, collider->getID(), victim->getID());
+    } else if (myCollisionStopTime > 0) {
         if (collider->collisionStopTime() >= 0 && victim->collisionStopTime() >= 0) {
             return;
         }
@@ -2219,14 +2221,14 @@ MSLane::handleCollisionBetween(SUMOTime timestep, const std::string& stage, cons
                 break;
         }
     }
-    const bool newCollision = MSNet::getInstance()->registerCollision(collider, victim, collisionType, this, collider->getPositionOnLane(this));
+    const bool newCollision = MSNet::getInstance()->registerCollision(collider, victim, collisionType, this, collider->getPositionOnLane(this), keepRemote);
     if (newCollision) {
         WRITE_WARNINGF(prefix + "', lane='%', gap=%%, time=%, stage=%.",
                        getID(), toString(gap), (MSGlobals::gSublane ? TL(", latGap=") + toString(latGap) : ""),
                        time2string(timestep), stage);
         MSNet::getInstance()->informVehicleStateListener(victim, MSNet::VehicleState::COLLISION);
         MSNet::getInstance()->informVehicleStateListener(collider, MSNet::VehicleState::COLLISION);
-        MSNet::getInstance()->getVehicleControl().countCollision(myCollisionAction == COLLISION_ACTION_TELEPORT);
+        MSNet::getInstance()->getVehicleControl().countCollision(myCollisionAction == COLLISION_ACTION_TELEPORT && !keepRemote);
     }
 #ifdef DEBUG_COLLISIONS
     if (DEBUG_COND2(collider)) {

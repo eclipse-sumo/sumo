@@ -128,6 +128,8 @@ public:
         double pos;
         SUMOTime time;
         SUMOTime continuationTime;
+        /// @brief whether nobody was teleported because a participant was remote-controlled
+        bool keptRemote;
     };
 
     typedef std::map<std::string, std::vector<Collision> > CollisionMap;
@@ -768,7 +770,7 @@ public:
 
 
     /// @brief register collision and return whether it was the first one involving these vehicles
-    bool registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObject* victim, const std::string& collisionType, const MSLane* lane, double pos);
+    bool registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObject* victim, const std::string& collisionType, const MSLane* lane, double pos, bool keptRemote = false);
 
     const CollisionMap& getCollisions() const {
         return myCollisions;

@@ -1439,11 +1439,12 @@ MSNet::informTransportableStateListener(const MSTransportable* const transportab
 
 
 bool
-MSNet::registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObject* victim, const std::string& collisionType, const MSLane* lane, double pos) {
+MSNet::registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObject* victim, const std::string& collisionType, const MSLane* lane, double pos, bool keptRemote) {
     auto it = myCollisions.find(collider->getID());
     if (it != myCollisions.end()) {
         for (Collision& old : it->second) {
-            if (old.victim == victim->getID()) {
+            // a kept collision is reported again after the remote control has expired
+            if (old.victim == victim->getID() && (keptRemote || !old.keptRemote)) {
                 // collision from previous step continues
                 old.continuationTime = myStep;
                 return false;
@@ -1454,7 +1455,7 @@ MSNet::registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObj
         auto it2 = myCollisions.find(victim->getID());
         if (it2 != myCollisions.end()) {
             for (Collision& old : it2->second) {
-                if (old.victim == collider->getID()) {
+                if (old.victim == collider->getID() && (keptRemote || !old.keptRemote)) {
                     // collision from previous step continues (keep the old roles)
                     old.continuationTime = myStep;
                     return false;
@@ -1477,6 +1478,7 @@ MSNet::registerCollision(const SUMOTrafficObject* collider, const SUMOTrafficObj
     c.pos = pos;
     c.time = myStep;
     c.continuationTime = myStep;
+    c.keptRemote = keptRemote;
     myCollisions[collider->getID()].push_back(c);
     return true;
 }

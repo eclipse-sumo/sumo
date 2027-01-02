@@ -1453,6 +1453,8 @@ protected:
         const MSVehicle* victim;
         double gap;
         double latGap;
+        /// @brief whether nobody is teleported because a participant is remote-controlled
+        bool keepRemote = false;
     };
 
     struct IntermodalCollision {
@@ -1472,7 +1474,7 @@ protected:
 
     /// @brief take action upon collision
     void handleCollisionBetween(SUMOTime timestep, const std::string& stage, const MSVehicle* collider, const MSVehicle* victim,
-                                double gap, double latGap,
+                                double gap, double latGap, bool keepRemote,
                                 std::set<const MSVehicle*, ComparatorNumericalIdLess>& toRemove,
                                 std::set<const MSVehicle*, ComparatorNumericalIdLess>& toTeleport) const;
 

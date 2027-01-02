@@ -68,6 +68,9 @@ guess_next_edge_keepRoute2_reverse
 # test collision directly after moveToXY (#10952)
 collision
 
+# collisions of remote-controlled vehicles with collision.action teleport (#6327)
+collision_teleport
+
 # use vClass when looking up candidate internal edges along the route (#10952)
 parallel_internal_edges
 
