@@ -50,6 +50,18 @@ When loading a detector file without `type` information or setting the option **
 - any edge without outgoing edges will be marked as a sink
 - any edge that is neither source or sink is *in-between*
 
+## Known route flows
+
+Use **--known-flows** to reserve measured or preassigned traffic on complete source-to-sink routes before inferring other flows. Each line contains a vehicle count followed by the route's edge IDs. With **--lane-based**, provide lane IDs. Use a count of zero to exclude that path.
+
+For example, the following line reserves five vehicles on the route from edge `1` to `off3` through edges `2` and `3`:
+
+```text
+5 1 2 3 off3
+```
+
+The count applies to each processed interval with **--interval**, or to the whole input period otherwise. Known vehicles count toward detector and route limits. Flowrouter reports conflicting inputs when the prescribed count exceeds a limit.
+
 ## Generating vehicles with additional parameters
 
 With the option **--params** {{DT_STR}}, additional parameters can be given to the generated
