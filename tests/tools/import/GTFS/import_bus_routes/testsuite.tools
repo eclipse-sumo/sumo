@@ -27,3 +27,6 @@ gtfs2pt_osm_missingShapes
 
 # combine feeds with overlapping IDs and different calendars
 multiple_feeds
+
+# split output by the numeric transit type
+split_route_type

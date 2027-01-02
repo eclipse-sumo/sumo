@@ -62,6 +62,8 @@ repair some warnings and errors occurs, these are written in a new output file
 
 Pass a comma-separated list to **--gtfs** to import several feeds for the same date. The importer evaluates service IDs within each feed and preserves IDs that are unique across the imported data. It distinguishes conflicting IDs with feed-order prefixes such as `feed1.` and `feed2.`, or `feed1#1.` when a prefixed ID already exists in an input feed. When stop merging, route mapping, or trip filtering leaves a single emitted object for an original ID, the simulation output restores the unprefixed ID. The optional merged CSV retains qualified IDs for reimport.
 
+Use **--split-by-route-type** to write one route file per numeric GTFS `route_type`. The type is inserted before the route file suffix, including when the file is compressed. All route files share the stopping places and vehicle types.
+
 If the option **--write-terminals** is set, then each vehicle will also record `<param>` elements that describe the terminal stop names and terminal depart/arrival times. This may be useful if the GTFS data has a scope that is larger than the loaded network.
 
 When a GTFS archive includes `vehicle_category_id` values in `routes.txt`, `trips.txt`, or `stop_times.txt`, `gtfs2pt.py` assigns a dedicated `<vType>` identifier to each categorized vehicle. When the optional `vehicle_categories.txt` and `vehicle_couplings.txt` extension files are present, `gtfs2pt.py` also populates `personCapacity` and `gtfs.vehicle_category_name` parameters in the generated `--vtype-output` file to support category-specific passenger capacities and train dynamics.
