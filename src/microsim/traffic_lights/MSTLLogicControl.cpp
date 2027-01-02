@@ -912,6 +912,11 @@ MSTLLogicControl::clearState(SUMOTime time, bool quickReload) {
                         || logic->getLogicType() == TrafficLightType::RAIL_CROSSING) {
                     continue;
                 }
+                if (logic->getLogicType() == TrafficLightType::NEMA) {
+                    // the phases are not run in sequence and the controller checks for a switch in every step
+                    logic->loadState(*this, time, 0, 0, time, 0, logic->isActive());
+                    continue;
+                }
                 int step = 0;
                 const SUMOTime cycleTime = logic->getDefaultCycleTime();
                 auto& phases = logic->getPhases();
