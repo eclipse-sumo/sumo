@@ -63,3 +63,9 @@ The "safe" velocity for every simulation step is computed by the configured carF
 If for some reasons, reaching the safe velocity requires braking beyond the desired deceleration, the vehicle may do so up to a hard limit configured by the attribute **emergencyDecel**. The default emergency deceleration is 9 for passenger cars and takes a different [default for other vehicle classes](../Vehicle_Type_Parameter_Defaults.md). The global default can be changed with option **--default.emergencydecel**.
 
 An emergency braking warning is triggered if the braking strength exceeds a threshold value configured by **----emergencydecel.warning-threshold**. By default this threshold is set to *1* which triggers a warning when braking with 100% of **emergencyDecel**. The warnings can be disabled by setting the threshold to a value > 1.
+
+### Braking at traffic lights
+
+The car-following model affects when and how strongly a vehicle brakes for a red signal. To compare braking profiles, use the same network, signal timing, departure speed, shared vehicle parameters, and simulation step length. Run the approach once with `carFollowModel="Krauss"` on the vehicle type and again with `carFollowModel="IDM"`. Set `sigma="0"` in the Krauss run to remove random speed reductions.
+
+Export each run to a separate file with `--fcd-output <FILE> --fcd-output.acceleration`. In the [FCD output](../Simulation/Output/FCDOutput.md), compare `speed` and `acceleration` at matching positions (`pos`) along the approach lane.
