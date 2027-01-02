@@ -1,0 +1,4 @@
+<additional>
+    <inductionLoop id="loop0" lane="beg_0" pos="50" period="6" file="detector.xml"/>
+    <inductionLoop id="loop1" lane="beg_1" pos="50" period="6" file="detector.xml"/>
+</additional>
