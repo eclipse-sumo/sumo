@@ -23,6 +23,78 @@
                     </bridges>
                 </trackElements>
             </track>
+            <!-- no geoMappings, imported from the geoCoord of its elements, the balises are beside the track -->
+            <track id="spur" type="sidingTrack" mainDir="up">
+                <trackTopology>
+                    <trackBegin id="spurBegin" pos="0" absPos="0">
+                        <bufferStop id="bufferSpur"/>
+                        <geoCoord coord="52.002 13.000"/>
+                    </trackBegin>
+                    <trackEnd id="spurEnd" pos="100" absPos="100">
+                        <connection id="spurEndCon" ref="sidingBeginCon"/>
+                        <geoCoord coord="52.002 13.0015"/>
+                    </trackEnd>
+                    <crossSections>
+                        <crossSection id="spurSection" ocpRef="yard" pos="20" absPos="20"/>
+                    </crossSections>
+                </trackTopology>
+                <trackElements>
+                    <gradientChanges>
+                        <gradientChange id="spurGradientBefore" pos="55" absPos="55" slope="0">
+                            <geoCoord coord="52.0022 13.0009"/>
+                        </gradientChange>
+                        <gradientChange id="spurGradient" pos="60" absPos="60" slope="0">
+                            <geoCoord coord="52.0021 13.0009"/>
+                        </gradientChange>
+                    </gradientChanges>
+                    <levelCrossings>
+                        <levelCrossing id="spurRoad" pos="30" absPos="30" protection="lights"/>
+                    </levelCrossings>
+                    <bridges>
+                        <brigde id="spurBridge" pos="60" absPos="60">
+                            <geoCoord coord="52.0022 13.0009"/>
+                        </brigde>
+                    </bridges>
+                </trackElements>
+                <ocsElements>
+                    <balises>
+                        <balise id="spurBaliseLeft" pos="30" absPos="30"><geoCoord coord="52.00212 13.00045"/></balise>
+                        <balise id="spurBaliseRight" pos="30" absPos="30"><geoCoord coord="52.00208 13.00045"/></balise>
+                    </balises>
+                </ocsElements>
+            </track>
+            <!-- empty geoMappings and only one distinct geoCoord, ignored -->
+            <track id="siding" type="sidingTrack">
+                <trackTopology>
+                    <trackBegin id="sidingBegin" pos="0" absPos="0">
+                        <connection id="sidingBeginCon" ref="spurEndCon"/>
+                        <geoCoord coord="52.002 13.0015"/>
+                    </trackBegin>
+                    <trackEnd id="sidingEnd" pos="50" absPos="50">
+                        <bufferStop id="bufferSiding"/>
+                        <geoCoord coord="52.002 13.0015"/>
+                    </trackEnd>
+                    <crossSections>
+                        <crossSection id="sidingSection" ocpRef="yard" pos="20" absPos="20"/>
+                    </crossSections>
+                </trackTopology>
+                <trackElements>
+                    <geoMappings/>
+                </trackElements>
+            </track>
+            <!-- no trackElements and no coordinates, ignored -->
+            <track id="stub" type="sidingTrack">
+                <trackTopology>
+                    <trackBegin id="stubBegin" pos="0" absPos="0"><bufferStop id="bufferStub0"/><geoCoord/></trackBegin>
+                    <trackEnd id="stubEnd" pos="50" absPos="50"><bufferStop id="bufferStub1"/></trackEnd>
+                </trackTopology>
+            </track>
         </tracks>
+        <operationControlPoints>
+            <ocp id="yard" name="Yard">
+                <propOperational operationalType="station"/>
+                <propEquipment><trackRef ref="spur"/><trackRef ref="siding"/></propEquipment>
+            </ocp>
+        </operationControlPoints>
     </infrastructure>
 </railml>

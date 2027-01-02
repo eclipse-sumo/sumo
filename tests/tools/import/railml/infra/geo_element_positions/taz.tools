@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-26 18:07:52.710420 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0856-079b5c910d2
+<configuration>
+    <output-basename value="out"/>
+    <infile value="input_data.xml"/>
+</configuration>
+-->
+
+<tazs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/taz_file.xsd">
+    <taz id="yard" edges="-spur -spur.70 spur spur.30" color="255,51,51" name="Yard"/>
+</tazs>

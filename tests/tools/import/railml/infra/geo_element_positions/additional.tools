@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-12T14:58:22.769556+00:00 by Eclipse SUMO netconvert 1.28.0
+<!-- generated on 2026-12-26T18:07:52.565661+00:00 by Eclipse SUMO netconvert v1_29_0+0853-8cea183e440
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
         <node-files value="out.nod.xml"/>
         <edge-files value="out.edg.xml"/>
+        <connection-files value="out.explicit.con.xml"/>
         <ptstop-files value="out_unsplit_stop.add.xml"/>
     </input>
 
@@ -28,6 +29,10 @@
         <default.allow value="rail"/>
     </building_defaults>
 
+    <railway>
+        <railway.access-distance value="1"/>
+    </railway>
+
     <report>
         <ignore-errors.edge-type value="true"/>
     </report>
@@ -36,4 +41,6 @@
 -->
 
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="-spur@yard" name="Yard" lane="-spur.70_0" startPos="5.14" endPos="25.14" friendlyPos="true"/>
+    <trainStop id="spur@yard" name="Yard" lane="spur_0" startPos="0.00" endPos="20.00" friendlyPos="true"/>
 </additional>

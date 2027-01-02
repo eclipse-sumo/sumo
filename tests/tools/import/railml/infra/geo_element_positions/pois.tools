@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-16 16:39:33.399331 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0532-6c43c4d0173
+<!-- generated on 2026-12-26 18:07:52.179258 by Eclipse SUMO railml_importInfrastructure.py v1_29_0+0856-079b5c910d2
 <configuration>
     <output-basename value="out"/>
     <infile value="input_data.xml"/>
@@ -20,5 +20,19 @@
         <param key="name" value="River bridge"/>
         <param key="pos" value="150"/>
         <param key="absPos" value="150"/>
+    </poi>
+    <poi id="spurRoad.spur" lon="13.00045" lat="52.00212" type="levelCrossing:lights" color="80,120,160" width="1" height="1" layer="10.4">
+        <param key="name" value="levelCrossing"/>
+        <param key="pos" value="30"/>
+        <param key="absPos" value="30"/>
+    </poi>
+    <poi id="spurSection" type="crossSection" lon="13.000300000000001" lat="52.00208" color="0,128,255" width="3" height="3" layer="10"/>
+    <poi id="spurBaliseLeft" type="balise" lon="13.00045" lat="52.00212" color="128,128,255" width="2.5" height="2.5" layer="10.1"/>
+    <poi id="spurBaliseRight" type="balise" lon="13.00045" lat="52.00208" color="128,128,255" width="2.5" height="2.5" layer="10.1"/>
+    <poly id="spurBridge" shape="13.000651,52.002733 13.001149,52.001667" geo="True" type="unknown" color="128,128,128" lineWidth="3" layer="-1">
+    </poly>
+    <poi id="spurBridge" lon="13.0009" lat="52.0022" type="bridge" color="80,80,160" width="3" height="3" layer="-1">
+        <param key="pos" value="60"/>
+        <param key="absPos" value="60"/>
     </poi>
 </additional>
