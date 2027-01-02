@@ -6,3 +6,5 @@ extractTest
 runSeeds
 distributeChargingStations
 generateLandmarks
+
+runScenario

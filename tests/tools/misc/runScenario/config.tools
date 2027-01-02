@@ -1,0 +1,3 @@
+[run_dependent_text]
+output:Scenario directory: .*{REPLACE Scenario directory: <PATH>}
+summary:<!-- generated on{[->]}-->
