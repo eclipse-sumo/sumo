@@ -1480,6 +1480,18 @@ NBEdge::sortOutgoingConnectionsByAngle() {
 void
 NBEdge::sortOutgoingConnectionsByIndex() {
     sort(myConnections.begin(), myConnections.end(), connections_sorter);
+    if (isBidiEdge()) {
+        // Keep the turnaround after other movements from its lane so adjacent
+        // straight lanes can share one internal edge.
+        const NBEdge* opposite = myPossibleTurnDestination;
+        auto byLaneAndTurnaround = [opposite](const Connection& a, const Connection& b) {
+            if (a.fromLane != b.fromLane) {
+                return a.fromLane < b.fromLane;
+            }
+            return a.toEdge != opposite && b.toEdge == opposite;
+        };
+        std::stable_sort(myConnections.begin(), myConnections.end(), byLaneAndTurnaround);
+    }
 }
 
 
