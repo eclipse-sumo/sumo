@@ -485,6 +485,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
 #endif
         const double length2D = geomWithOffset.length2D();
         double cF = length2D == 0 ? 1 : e->length / length2D;
+        const double refLength2D = e->geom.length2D();
+        const double refCF = refLength2D == 0 ? 1 : e->length / refLength2D;
+        const double curveRes = oc.getFloat("opendrive.curve-resolution");
         NBEdge* prevRight = nullptr;
         NBEdge* prevLeft = nullptr;
 
@@ -519,6 +522,9 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 sE = nextS / cF;
             }
             const PositionVector geom = geomWithOffset.getSubpart2D(sB, sE).simplified2(false);
+            const double secStart = (*j).s;
+            const double secEnd = (j == e->laneSections.end() - 1) ? e->length : (j + 1)->s;
+            const PositionVector refGeom = customLaneShapes ? e->geom.getSubpart2D(secStart / refCF, secEnd / refCF).simplified2(false) : PositionVector::EMPTY;
             std::string id = e->id;
             if (positionIDs) {
                 if (sFrom != e->from || sTo != e->to) {
@@ -538,8 +544,6 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             // build lanes to right
             NBEdge* currRight = nullptr;
             if ((*j).rightLaneNumber > 0) {
-                std::vector<double> offsets(geom.size(), 0);
-                bool useOffsets = false;
                 PositionVector rightGeom = geom;
 #ifdef DEBUG_SHAPE
                 if (DEBUG_COND3(e->id)) {
@@ -553,7 +557,6 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                     gDebugFlag1 = false;
                 }
 #endif
-                PositionVector laneGeom = rightGeom;
                 currRight = new NBEdge("-" + id, sFrom, sTo, (*j).rightType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).rightLaneNumber, priorityR,
                                        NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, rightGeom, LaneSpreadFunction::RIGHT, e->streetName, "", true);
                 lanesBuilt = true;
@@ -565,17 +568,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                         int sumoLaneIndex = lp->second;
                         setLaneAttributes(e, currRight->getLaneStruct(sumoLaneIndex), odl, saveOrigIDs, tc);
                         laneIndexMap[std::make_pair(currRight, sumoLaneIndex)] = odl.id;
-                        if (useOffsets) {
-                            PositionVector laneShape = laneGeom;
-                            laneShape.move2sideCustom(offsets);
-                            currRight->getLaneStruct(sumoLaneIndex).customShape = laneShape;
-                        }
-                    } else if (customLaneShapes) {
-                        useOffsets = true;
                     }
-                    if (customLaneShapes) {
-                        addOffsets(false, laneGeom, odl.widthData, e->id + "_" + toString(odl.id), offsets);
-                    }
+                }
+                if (customLaneShapes) {
+                    applyCustomLaneShapes(e, *j, false, secStart, secEnd, refGeom, lanes, tc, curveRes, currRight);
                 }
                 if (!nb.getEdgeCont().insert(currRight, myImportAllTypes)) {
                     throw ProcessError(TLF("Could not add edge '%'.", currRight->getID()));
@@ -602,11 +598,8 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             // build lanes to left
             NBEdge* currLeft = nullptr;
             if ((*j).leftLaneNumber > 0) {
-                std::vector<double> offsets(geom.size(), 0);
-                bool useOffsets = false;
                 PositionVector leftGeom = geom;
                 leftGeom.move2side(-(*j).discardedInnerWidthLeft);
-                PositionVector laneGeom = leftGeom;
 #ifdef DEBUG_SHAPE
                 if (DEBUG_COND3(e->id)) {
                     std::cout << " " << id << "_geom=" << geom << " " << id << "_leftGeom=" << leftGeom << "\n";
@@ -623,17 +616,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                         int sumoLaneIndex = lp->second;
                         setLaneAttributes(e, currLeft->getLaneStruct(sumoLaneIndex), *k, saveOrigIDs, tc);
                         laneIndexMap[std::make_pair(currLeft, sumoLaneIndex)] = (*k).id;
-                        if (useOffsets) {
-                            PositionVector laneShape = laneGeom;
-                            laneShape.move2sideCustom(offsets);
-                            currLeft->getLaneStruct(sumoLaneIndex).customShape = laneShape.reverse();
-                        }
-                    } else if (customLaneShapes) {
-                        useOffsets = true;
                     }
-                    if (customLaneShapes) {
-                        addOffsets(true, laneGeom, (*k).widthData, e->id + "_" + toString((*k).id), offsets);
-                    }
+                }
+                if (customLaneShapes) {
+                    applyCustomLaneShapes(e, *j, true, secStart, secEnd, refGeom, lanes, tc, curveRes, currLeft);
                 }
                 if (!nb.getEdgeCont().insert(currLeft, myImportAllTypes)) {
                     throw ProcessError(TLF("Could not add edge '%'.", currLeft->getID()));
@@ -1652,83 +1638,297 @@ NIImporter_OpenDrive::computeShapes(std::map<std::string, OpenDriveEdge*>& edges
 }
 
 
+double
+NIImporter_OpenDrive::evaluatePoly3(const std::vector<Poly3>& polys, double pos, double defaultVal, bool atSectionEnd) {
+    if (polys.empty()) {
+        return defaultVal;
+    }
+    const Poly3* active = nullptr;
+    for (const Poly3& poly : polys) {
+        const bool eligible = atSectionEnd
+                              ? (poly.s < pos - 1e-6 || (active == nullptr && poly.s <= pos + 1e-6))
+                              : (poly.s <= pos + 1e-6);
+        if (eligible && (active == nullptr || poly.s >= active->s)) {
+            active = &poly;
+        }
+    }
+    return active != nullptr ? active->computeAt(pos) : defaultVal;
+}
+
+
+void
+NIImporter_OpenDrive::collectPoly3Samples(const std::vector<Poly3>& polys, double sOffsetBase,
+        double sStart, double sEnd, double scale, double curveRes,
+        std::vector<double>& breakpoints, std::vector<double>& curveSamples) {
+    if (polys.empty() || sEnd <= sStart || scale <= 0) {
+        return;
+    }
+    std::vector<const Poly3*> sorted;
+    sorted.reserve(polys.size());
+    for (const Poly3& poly : polys) {
+        sorted.push_back(&poly);
+    }
+    std::sort(sorted.begin(), sorted.end(), [](const Poly3 * a, const Poly3 * b) {
+        return a->s < b->s;
+    });
+    for (int i = 0; i < (int)sorted.size(); ++i) {
+        const Poly3& el = *sorted[i];
+        const double polyStart = sOffsetBase + el.s;
+        const double polyEnd = (i + 1 < (int)sorted.size()) ? (sOffsetBase + sorted[i + 1]->s) : sEnd;
+        const double segStart = MAX2(sStart, polyStart);
+        const double segEnd = MIN2(sEnd, polyEnd);
+        if (segEnd <= segStart + NUMERICAL_EPS) {
+            continue;
+        }
+        if (segStart > sStart + POSITION_EPS && segStart < sEnd - POSITION_EPS) {
+            breakpoints.push_back((segStart - sStart) / scale);
+        }
+        if (segEnd > sStart + POSITION_EPS && segEnd < sEnd - POSITION_EPS) {
+            breakpoints.push_back((segEnd - sStart) / scale);
+        }
+        if ((el.c != 0 || el.d != 0) && curveRes > 0) {
+            const double segLen = segEnd - segStart;
+            const int numSteps = (int)ceil(segLen / curveRes);
+            if (numSteps > 1) {
+                const double step = segLen / numSteps;
+                for (int k = 1; k < numSteps; ++k) {
+                    const double sPos = segStart + k * step;
+                    curveSamples.push_back((sPos - sStart) / scale);
+                }
+            }
+        }
+    }
+}
+
+
+std::vector<double>
+NIImporter_OpenDrive::refineGeometry(PositionVector& geom, double sStart, double sEnd,
+                                     std::vector<double>& breakpoints, std::vector<double>& curveSamples,
+                                     double minCurveSpacing) {
+    std::vector<double> sAtVertex;
+    if (geom.size() < 2) {
+        return sAtVertex;
+    }
+    const double totalLen = geom.length2D();
+    if (totalLen <= 0) {
+        sAtVertex.assign(geom.size(), sStart);
+        return sAtVertex;
+    }
+    const double scale = (sEnd - sStart) / totalLen;
+    std::vector<double> origDist(geom.size(), 0.);
+    for (int i = 1; i < (int)geom.size(); ++i) {
+        origDist[i] = origDist[i - 1] + geom[i - 1].distanceTo2D(geom[i]);
+    }
+    std::sort(breakpoints.begin(), breakpoints.end());
+    std::vector<double> anchors = origDist;
+    for (double bp : breakpoints) {
+        if (bp <= POSITION_EPS || bp >= totalLen - POSITION_EPS) {
+            continue;
+        }
+        auto it = std::lower_bound(anchors.begin(), anchors.end(), bp);
+        const bool tooClose = (it != anchors.end() && fabs(*it - bp) <= POSITION_EPS)
+                              || (it != anchors.begin() && fabs(*(it - 1) - bp) <= POSITION_EPS);
+        if (!tooClose) {
+            anchors.insert(it, bp);
+        }
+    }
+    std::sort(curveSamples.begin(), curveSamples.end());
+    std::vector<double> allOffsets;
+    allOffsets.reserve(anchors.size() + curveSamples.size());
+    int sampleIdx = 0;
+    for (int aIdx = 0; aIdx < (int)anchors.size(); ++aIdx) {
+        const double anchor = anchors[aIdx];
+        if (aIdx > 0) {
+            while (sampleIdx < (int)curveSamples.size() && curveSamples[sampleIdx] < anchor) {
+                const double cand = curveSamples[sampleIdx++];
+                if (cand - allOffsets.back() > minCurveSpacing && anchor - cand > minCurveSpacing) {
+                    allOffsets.push_back(cand);
+                }
+            }
+        } else {
+            while (sampleIdx < (int)curveSamples.size() && curveSamples[sampleIdx] <= anchor) {
+                sampleIdx++;
+            }
+        }
+        allOffsets.push_back(anchor);
+    }
+    PositionVector refined;
+    sAtVertex.reserve(allOffsets.size());
+    int segIdx = 0;
+    for (int i = 0; i < (int)allOffsets.size(); ++i) {
+        const double off = allOffsets[i];
+        while (segIdx + 1 < (int)geom.size() - 1 && origDist[segIdx + 1] < off - 1e-9) {
+            segIdx++;
+        }
+        Position pos;
+        if (fabs(off - origDist[segIdx]) <= 1e-9) {
+            pos = geom[segIdx];
+        } else if (fabs(off - origDist[segIdx + 1]) <= 1e-9) {
+            pos = geom[segIdx + 1];
+        } else {
+            const double segLen = origDist[segIdx + 1] - origDist[segIdx];
+            const double localOff = MAX2(0., MIN2(segLen, off - origDist[segIdx]));
+            pos = PositionVector::positionAtOffset2D(geom[segIdx], geom[segIdx + 1], localOff);
+        }
+        refined.push_back(pos);
+        if (i == 0) {
+            sAtVertex.push_back(sStart);
+        } else if (i == (int)allOffsets.size() - 1) {
+            sAtVertex.push_back(sEnd);
+        } else {
+            sAtVertex.push_back(sStart + off * scale);
+        }
+    }
+    geom = refined;
+    return sAtVertex;
+}
+
+
 std::vector<double>
 NIImporter_OpenDrive::discretizeOffsets(PositionVector& geom, const std::vector<OpenDriveLaneOffset>& offsets, const std::string& id) {
     UNUSED_PARAMETER(id);
     std::vector<double> laneOffsets;
-    // make sure there are intermediate points for each offset-section
-    for (const OpenDriveLaneOffset& el : offsets) {
-        // check whether we need to insert a new point at dist
-        Position pS = geom.positionAtOffset2D(el.s);
-        int iS = geom.indexOfClosest(pS);
-        // prevent close spacing to reduce impact of rounding errors in z-axis
-        if (pS.distanceTo2D(geom[iS]) > POSITION_EPS) {
-            geom.insertAtClosest(pS, false);
-            //std::cout << " edge=" << e.id << " inserting pos=" << pS << " s=" << el.s << " iS=" << iS << " dist=" << pS.distanceTo2D(geom[iS]) << "\n";
-        }
+    if (geom.size() < 2 || geom.length2D() == 0) {
+        return laneOffsets;
     }
-    // XXX add further points for sections with non-constant offset
-    // shift each point orthogonally by the specified offset
-    int kk = 0;
-    double ppos = 0;
-    for (auto j = offsets.begin(); j != offsets.end(); ++j) {
-        const OpenDriveLaneOffset& el = *j;
-        const double sNext = (j + 1) == offsets.end() ? std::numeric_limits<double>::max() : (*(j + 1)).s;
-        while (kk < (int)geom.size() && ppos < sNext) {
-            const double offset = el.computeAt(ppos);
-            laneOffsets.push_back(fabs(offset) > POSITION_EPS ? -offset : 0);
-            kk++;
-            if (kk < (int)geom.size()) {
-                // XXX pos underestimates the actual position since the
-                // actual geometry between k-1 and k could be curved
-                ppos += geom[kk - 1].distanceTo2D(geom[kk]);
-            }
-        }
+    const double geomLen = geom.length2D();
+    const double curveRes = OptionsCont::getOptions().getFloat("opendrive.curve-resolution");
+    std::vector<double> breakpoints;
+    std::vector<double> curveSamples;
+    collectPoly3Samples(offsets, 0., 0., geomLen, 1., curveRes, breakpoints, curveSamples);
+    const std::vector<double> sAtVertex = refineGeometry(geom, 0., geomLen, breakpoints, curveSamples, MAX2(POSITION_EPS, curveRes * 0.5));
+    laneOffsets.reserve(sAtVertex.size());
+    for (int i = 0; i < (int)sAtVertex.size(); ++i) {
+        const double offset = evaluatePoly3(offsets, sAtVertex[i], 0., i == (int)sAtVertex.size() - 1);
+        laneOffsets.push_back(fabs(offset) > NUMERICAL_EPS ? -offset : 0);
     }
     return laneOffsets;
 }
 
 
 void
-NIImporter_OpenDrive::addOffsets(bool left, PositionVector& geom, const std::vector<OpenDriveWidth>& offsets, const std::string& id, std::vector<double>& result) {
-    UNUSED_PARAMETER(id);
-    // make sure there are intermediate points for each offset-section
-    for (const OpenDriveLaneOffset& el : offsets) {
-        // check whether we need to insert a new point at dist
-        Position pS = geom.positionAtOffset2D(el.s);
-        int iS = geom.indexOfClosest(pS);
-        // prevent close spacing to reduce impact of rounding errors in z-axis
-        if (pS.distanceTo2D(geom[iS]) > POSITION_EPS) {
-            //std::cout << " edge=" << id << " inserting pos=" << pS << " s=" << el.s << " iS=" << iS << " dist=" << pS.distanceTo2D(geom[iS]) << "\n";
-            int at = geom.insertAtClosest(pS, false);
-            double interpolatedOffset = 0;
-            if (at == 0) {
-                interpolatedOffset = result.front();
-            } else if (at == (int)geom.size() - 1) {
-                interpolatedOffset = result.back();
-            } else {
-                interpolatedOffset = (result[at - 1] + result[at]) / 2;
-            }
-            result.insert(result.begin() + at, interpolatedOffset);
+NIImporter_OpenDrive::applyCustomLaneShapes(const OpenDriveEdge* e, const OpenDriveLaneSection& sec,
+        bool left, double secStart, double secEnd, const PositionVector& refGeom,
+        const std::vector<OpenDriveLane>& lanes, const NBTypeCont& tc,
+        double curveRes, NBEdge* currEdge) {
+    if (refGeom.size() < 2 || refGeom.length2D() == 0 || secEnd <= secStart) {
+        return;
+    }
+    int lastKeptIdx = -1;
+    for (int i = 0; i < (int)lanes.size(); ++i) {
+        if (sec.laneMap.find(lanes[i].id) != sec.laneMap.end()) {
+            lastKeptIdx = i;
         }
     }
-    // shift each point orthogonally by the specified offset
-    int kk = 0;
-    double ppos = 0;
-    const int sign = left ? -1 : 1;
-    for (auto j = offsets.begin(); j != offsets.end(); ++j) {
-        const OpenDriveWidth& el = *j;
-        const double sNext = (j + 1) == offsets.end() ? std::numeric_limits<double>::max() : (*(j + 1)).s;
-        while (kk < (int)geom.size() && ppos < sNext) {
-            const double offset = el.computeAt(ppos);
-            result[kk] += fabs(offset) > POSITION_EPS ? sign * offset : 0;
-            kk++;
-            if (kk < (int)geom.size()) {
-                // XXX pos understimates the actual position since the
-                // actual geometry between k-1 and k could be curved
-                ppos += geom[kk - 1].distanceTo2D(geom[kk]);
+    if (lastKeptIdx < 0) {
+        return;
+    }
+    PositionVector laneGeom = refGeom;
+    const double scale = (secEnd - secStart) / laneGeom.length2D();
+    std::vector<double> breakpoints;
+    std::vector<double> curveSamples;
+    collectPoly3Samples(e->offsets, 0., secStart, secEnd, scale, curveRes, breakpoints, curveSamples);
+    if (myImportWidths) {
+        for (int i = 0; i <= lastKeptIdx; ++i) {
+            collectPoly3Samples(lanes[i].widthData, sec.sOrig, secStart, secEnd, scale, curveRes, breakpoints, curveSamples);
+        }
+    }
+    const std::vector<double> sAtVertex = refineGeometry(laneGeom, secStart, secEnd, breakpoints, curveSamples, MAX2(POSITION_EPS, curveRes * 0.5));
+    const int numPts = (int)sAtVertex.size();
+    if (numPts < 2) {
+        return;
+    }
+    std::vector<double> offsets(numPts, 0.);
+    if (!e->offsets.empty()) {
+        for (int k = 0; k < numPts; ++k) {
+            const double off = evaluatePoly3(e->offsets, sAtVertex[k], 0., k == numPts - 1);
+            offsets[k] = fabs(off) > NUMERICAL_EPS ? -off : 0.;
+        }
+    }
+    const double sign = left ? -1. : 1.;
+    bool discardedLaneSeen = false;
+    bool anyDiscardedBeforeFirstKept = false;
+    bool variableWidthSeen = false;
+    bool firstKeptSeen = false;
+    bool hasCustomEdgeGeom = false;
+    PositionVector customEdgeGeom;
+    for (int i = 0; i <= lastKeptIdx; ++i) {
+        const OpenDriveLane& odl = lanes[i];
+        const auto lp = sec.laneMap.find(odl.id);
+        const bool isKept = lp != sec.laneMap.end();
+        double fallbackWidth = 0.;
+        if (isKept) {
+            fallbackWidth = currEdge->getLaneWidth(lp->second);
+        } else if (myImportWidths && odl.width != NBEdge::UNSPECIFIED_WIDTH && odl.width > 0) {
+            fallbackWidth = odl.width;
+        } else if (tc.knows(odl.type) && tc.getEdgeTypeWidth(odl.type) > 0) {
+            fallbackWidth = tc.getEdgeTypeWidth(odl.type);
+        }
+        std::vector<double> laneWidths(numPts, fallbackWidth);
+        double minW = std::numeric_limits<double>::max();
+        double maxW = -std::numeric_limits<double>::max();
+        const bool evalWidthData = myImportWidths && !odl.widthData.empty();
+        for (int k = 0; k < numPts; ++k) {
+            double w = fallbackWidth;
+            if (evalWidthData) {
+                w = MAX2(0., evaluatePoly3(odl.widthData, sAtVertex[k] - sec.sOrig, fallbackWidth, k == numPts - 1));
+            }
+            laneWidths[k] = w;
+            minW = MIN2(minW, w);
+            maxW = MAX2(maxW, w);
+        }
+        if ((maxW - minW) > NUMERICAL_EPS) {
+            variableWidthSeen = true;
+        }
+        if (isKept) {
+            const int sumoLaneIndex = lp->second;
+            if (!firstKeptSeen) {
+                firstKeptSeen = true;
+                if (anyDiscardedBeforeFirstKept) {
+                    try {
+                        PositionVector edgeGeom = laneGeom;
+                        edgeGeom.move2sideCustom(offsets);
+                        edgeGeom = edgeGeom.simplified2(false);
+                        if (edgeGeom.size() >= 2) {
+                            customEdgeGeom = left ? edgeGeom.reverse() : edgeGeom;
+                            hasCustomEdgeGeom = true;
+                        }
+                    } catch (InvalidArgument&) {
+                        WRITE_WARNINGF(TL("Could not apply lane offsets for edge '%'."), currEdge->getID());
+                    }
+                }
+            }
+            const bool laneDiffersFromScalarWidth = fabs(maxW - currEdge->getLaneWidth(sumoLaneIndex)) > NUMERICAL_EPS;
+            if (discardedLaneSeen || variableWidthSeen || laneDiffersFromScalarWidth) {
+                std::vector<double> centerOffsets(numPts, 0.);
+                for (int k = 0; k < numPts; ++k) {
+                    centerOffsets[k] = offsets[k] + sign * 0.5 * laneWidths[k];
+                }
+                try {
+                    PositionVector laneShape = laneGeom;
+                    laneShape.move2sideCustom(centerOffsets);
+                    laneShape = laneShape.simplified2(false);
+                    if (laneShape.size() >= 2) {
+                        currEdge->getLaneStruct(sumoLaneIndex).customShape = left ? laneShape.reverse() : laneShape;
+                    }
+                } catch (InvalidArgument&) {
+                    WRITE_WARNINGF(TL("Could not apply custom lane shape for lane '%'."), currEdge->getLaneID(sumoLaneIndex));
+                }
+            }
+        } else {
+            if (!firstKeptSeen) {
+                anyDiscardedBeforeFirstKept = true;
+            }
+            if (maxW > NUMERICAL_EPS) {
+                discardedLaneSeen = true;
             }
         }
+        for (int k = 0; k < numPts; ++k) {
+            offsets[k] += sign * laneWidths[k];
+        }
+    }
+    if (hasCustomEdgeGeom) {
+        currEdge->setGeometry(customEdgeGeom);
     }
 }
 

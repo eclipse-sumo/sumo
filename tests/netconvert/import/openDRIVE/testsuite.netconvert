@@ -50,3 +50,9 @@ offset
 
 # import stopLine and waitingLine (ticket #16682)
 signal_priority
+
+# apply variable lane widths as lateral offsets with --opendrive.lane-shapes (ticket #12300)
+lane_shapes_variable_width
+
+# preserve custom lane shapes when merging variable-width and constant-width sections (ticket #12300)
+lane_shapes_remove_geometry
