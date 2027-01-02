@@ -183,7 +183,7 @@ configuration:
 
 | Option | Description |
 |--------|-------------|
-| **-b** {{DT_TIME}}<br> **--begin** {{DT_TIME}} | Defines the begin time in seconds; The simulation starts at this time; *default:* **0** |
+| **-b** {{DT_STR}}<br> **--begin** {{DT_STR}} | Start time in seconds or firstDepart for the earliest scheduled departure; *default:* **0** |
 | **-e** {{DT_TIME}}<br> **--end** {{DT_TIME}} | Defines the end time in seconds; The simulation ends at this time; *default:* **-1** |
 | **--step-length** {{DT_TIME}} | Defines the step duration in seconds; *default:* **1** |
 

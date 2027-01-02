@@ -1,0 +1,9 @@
+Loading net-file from 'three_split.net.xml' ... done (0ms).
+Loading route-files from 'input_routes.rou.xml' ...
+ done (1ms).
+Loading done.
+Simulation version v1.29.0-0000000000 started with time: 50.00.
+Simulation ended at time: 51.00.
+Reason: The final simulation step has been reached.
+DijkstraRouter answered 1 queries and explored 8.00 edges on average.
+DijkstraRouter spent 0.00s answering queries (0.00ms on average).
