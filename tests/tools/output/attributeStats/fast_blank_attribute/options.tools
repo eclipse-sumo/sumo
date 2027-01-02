@@ -1,0 +1,1 @@
+-e tripinfo --attribute= --fast input_data.xml tools/output/attributeStats.py

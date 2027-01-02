@@ -30,6 +30,9 @@ data_issues
 
 # use fast parser
 fast
+fast_missing_attribute
+fast_blank_attribute
+fast_multiple_elements
 precision
 humanReadableTime
 
