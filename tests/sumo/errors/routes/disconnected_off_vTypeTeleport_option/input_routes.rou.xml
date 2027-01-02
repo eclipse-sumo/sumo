@@ -1,0 +1,11 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="ten" sigma="0" timeToTeleportDisconnected="10"/>
+    <vType id="tenWithTimeToTeleport" sigma="0" timeToTeleport="100" timeToTeleportDisconnected="10"/>
+    <vType id="unset" sigma="0"/>
+    <vType id="disabled" sigma="0" timeToTeleportDisconnected="-1"/>
+    <route id="disconnected" edges="beg end rend"/>
+    <vehicle id="ten" type="ten" depart="0" route="disconnected"/>
+    <vehicle id="tenWithTimeToTeleport" type="tenWithTimeToTeleport" depart="40" route="disconnected"/>
+    <vehicle id="unset" type="unset" depart="80" route="disconnected"/>
+    <vehicle id="disabled" type="disabled" depart="120" route="disconnected"/>
+</routes>

@@ -1,0 +1,3 @@
+Warning: Teleporting vehicle 'ten'; waited too long (disconnected), from edge 'beg':4 to edge 'end':0, time=28.99.
+Warning: Teleporting vehicle 'tenWithTimeToTeleport'; waited too long (disconnected), from edge 'beg':4 to edge 'end':0, time=67.99.
+Warning: Teleporting vehicle 'unset'; waited too long (disconnected), from edge 'beg':4 to edge 'end':0, time=128.99.

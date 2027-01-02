@@ -771,6 +771,7 @@ SequentialStringBijection::Entry SUMOXMLDefinitions::attrs[] = {
     { "insertionChecks",        SUMO_ATTR_INSERTIONCHECKS },
     { "timeToTeleport",         SUMO_ATTR_TIME_TO_TELEPORT },
     { "timeToTeleportBidi",     SUMO_ATTR_TIME_TO_TELEPORT_BIDI },
+    { "timeToTeleportDisconnected", SUMO_ATTR_TIME_TO_TELEPORT_DISCONNECTED },
     { "speedFactorPremature",   SUMO_ATTR_SPEEDFACTOR_PREMATURE },
     { "maneuverAngleTimes",     SUMO_ATTR_MANEUVER_ANGLE_TIMES },
     { "parkingBadges",          SUMO_ATTR_PARKING_BADGES },

@@ -1,0 +1,6 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="ten" timeToTeleportDisconnected="10"/>
+    <vType id="disabled" timeToTeleportDisconnected="-1"/>
+    <trip id="ten" type="ten" depart="0" from="beg" to="rend"/>
+    <trip id="disabled" type="disabled" depart="0" from="beg" to="rend"/>
+</routes>

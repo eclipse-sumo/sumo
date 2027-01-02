@@ -1,0 +1,6 @@
+Warning: Teleporting vehicle 'ten'; waited too long (wrong lane, disconnected), lane='beg_0', time=37.00.
+Warning: Vehicle 'ten' ends teleporting on edge 'end', time=37.00.
+Warning: Teleporting vehicle 'tenWithTimeToTeleport'; waited too long (wrong lane, disconnected), lane='beg_0', time=77.00.
+Warning: Vehicle 'tenWithTimeToTeleport' ends teleporting on edge 'end', time=77.00.
+Warning: Teleporting vehicle 'unset'; waited too long (wrong lane, disconnected), lane='beg_0', time=137.00.
+Warning: Vehicle 'unset' ends teleporting on edge 'end', time=137.00.

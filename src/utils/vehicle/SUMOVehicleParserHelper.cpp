@@ -1112,6 +1112,16 @@ SUMOVehicleParserHelper::beginVTypeParsing(const SUMOSAXAttributes& attrs, const
                 vType->parametersSet |= VTYPEPARS_TTT_BIDI_SET;
             }
         }
+        if (attrs.hasAttribute(SUMO_ATTR_TIME_TO_TELEPORT_DISCONNECTED)) {
+            bool ok = true;
+            const SUMOTime tttd = attrs.getSUMOTimeReporting(SUMO_ATTR_TIME_TO_TELEPORT_DISCONNECTED, vType->id.c_str(), ok);
+            if (!ok) {
+                return handleVehicleTypeError(hardFail, vType);
+            } else {
+                vType->timeToTeleportDisconnected = tttd;
+                vType->parametersSet |= VTYPEPARS_TTT_DISCONNECTED_SET;
+            }
+        }
         if (attrs.hasAttribute(SUMO_ATTR_SPEEDFACTOR_PREMATURE)) {
             bool ok = true;
             const double sfp = attrs.get<double>(SUMO_ATTR_SPEEDFACTOR_PREMATURE, id.c_str(), ok);
