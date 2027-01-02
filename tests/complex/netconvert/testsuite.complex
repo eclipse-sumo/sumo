@@ -4,6 +4,9 @@ left_turn_noblocking_longveh
 # left turning vehicles should not block other left turning vehicles on double-intersections where the in-between lanes are very short
 left_turn_noblocking_double_intersection
 
+# preserve the visibility threshold as vehicles advance within a junction
+internal_link_visibility
+
 # import osm network
 # then import the constructed sumo net and check for idempotency
 osm_roundtrip
