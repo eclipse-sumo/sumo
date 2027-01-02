@@ -1,0 +1,4 @@
+Warning: Found angle of 99.46 degrees at edge 'incoming', segment 5.
+Warning: Found sharp turn with radius 3.24 at the end of edge 'incoming'.
+Warning: Speed of straight connection 'incoming_0->outgoing-AddedOnRampEdge_1' reduced by 22.54 due to turning radius of 10.12 (length=7.88, angle=63.43).
+Warning: Speed of straight connection 'incoming_1->outgoing-AddedOnRampEdge_2' reduced by 24.24 due to turning radius of 6.04 (length=4.43, angle=63.43).
