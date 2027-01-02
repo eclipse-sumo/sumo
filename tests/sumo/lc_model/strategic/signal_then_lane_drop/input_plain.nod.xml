@@ -1,0 +1,6 @@
+<nodes>
+    <node id="begin" x="0" y="0"/>
+    <node id="signal" x="150" y="0" type="traffic_light"/>
+    <node id="drop" x="210" y="0" type="priority"/>
+    <node id="end" x="410" y="0"/>
+</nodes>

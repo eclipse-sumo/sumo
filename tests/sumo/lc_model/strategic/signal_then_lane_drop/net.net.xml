@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T19:03:51.347273+00:00 by Eclipse SUMO netconvert v1.28.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+        <connection-files value="input_plain.con.xml"/>
+        <tllogic-files value="input_plain.tll.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,410.00,0.00" origBoundary="0.00,0.00,410.00,0.00" projParameter="!"/>
+
+    <edge id=":drop_0" function="internal">
+        <lane id=":drop_0_0" index="0" speed="13.89" length="8.21" shape="206.00,-1.60 208.40,-1.35 210.00,-0.80 211.60,-0.25 214.00,0.00"/>
+    </edge>
+    <edge id=":signal_0" function="internal">
+        <lane id=":signal_0_0" index="0" speed="13.89" length="0.10" shape="150.00,-1.60 150.00,-1.60"/>
+        <lane id=":signal_0_1" index="1" speed="13.89" length="0.10" shape="150.00,1.60 150.00,1.60"/>
+    </edge>
+
+    <edge id="after" from="signal" to="drop" priority="-1" spreadType="center">
+        <lane id="after_0" index="0" speed="13.89" length="56.00" shape="150.00,-1.60 206.00,-1.60"/>
+        <lane id="after_1" index="1" speed="13.89" length="56.00" shape="150.00,1.60 206.00,1.60"/>
+    </edge>
+    <edge id="approach" from="begin" to="signal" priority="-1" spreadType="center">
+        <lane id="approach_0" index="0" speed="13.89" length="150.00" shape="0.00,-1.60 150.00,-1.60"/>
+        <lane id="approach_1" index="1" speed="13.89" length="150.00" shape="0.00,1.60 150.00,1.60"/>
+    </edge>
+    <edge id="out" from="drop" to="end" priority="-1" spreadType="center">
+        <lane id="out_0" index="0" speed="13.89" length="196.00" shape="214.00,0.00 410.00,0.00"/>
+    </edge>
+
+    <tlLogic id="signal" type="static" programID="main" offset="0">
+        <phase duration="25" state="GG"/>
+        <phase duration="2"  state="yy"/>
+        <phase duration="24" state="rr"/>
+    </tlLogic>
+
+    <junction id="begin" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,3.20 0.00,-3.20"/>
+    <junction id="drop" type="priority" x="210.00" y="0.00" incLanes="after_0 after_1" intLanes=":drop_0_0" shape="214.00,1.60 214.00,-1.60 211.02,-2.01 208.98,-2.79 207.73,-3.08 206.00,-3.20 206.00,3.20 208.98,2.79 211.02,2.01 212.27,1.72">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="end" type="dead_end" x="410.00" y="0.00" incLanes="out_0" intLanes="" shape="410.00,-1.60 410.00,1.60"/>
+    <junction id="signal" type="traffic_light" x="150.00" y="0.00" incLanes="approach_0 approach_1" intLanes=":signal_0_0 :signal_0_1" shape="150.00,3.20 150.00,-3.20 150.00,3.20">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="after" to="out" fromLane="0" toLane="0" via=":drop_0_0" dir="s" state="M"/>
+    <connection from="approach" to="after" fromLane="0" toLane="0" via=":signal_0_0" tl="signal" linkIndex="0" dir="s" state="O"/>
+    <connection from="approach" to="after" fromLane="1" toLane="1" via=":signal_0_1" tl="signal" linkIndex="1" dir="s" state="O"/>
+
+    <connection from=":drop_0" to="out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signal_0" to="after" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":signal_0" to="after" fromLane="1" toLane="1" dir="s" state="M"/>
+
+</net>
