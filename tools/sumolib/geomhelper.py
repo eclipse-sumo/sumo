@@ -62,10 +62,10 @@ def isLeft(point, line_start, line_end):
             < (point[0] - line_start[0]) * (line_end[1] - line_start[1]))
 
 
-def lineOffsetWithMinimumDistanceToPoint(point, line_start, line_end, perpendicular=False):
+def lineOffsetWithMinimumDistanceToPoint(point, line_start, line_end, perpendicular=False, *, segmentLength=None):
     """Return the offset from line (line_start, line_end) where the distance to
-    point is minimal"""
-    d = distance(line_start, line_end)
+    point is minimal. Reuse the segment length when it has already been computed."""
+    d = distance(line_start, line_end) if segmentLength is None else segmentLength
     u = ((point[0] - line_start[0]) * (line_end[0] - line_start[0])
          + (point[1] - line_start[1]) * (line_end[1] - line_start[1]))
     if d == 0. or u < 0. or u > d * d:
@@ -84,27 +84,28 @@ def polygonOffsetAndDistanceToPoint(point, polygon, perpendicular=False):
     seen = 0
     minDist = 1e400
     minOffset = INVALID_DISTANCE
+    previousLength = 0.
     for i in range(len(s) - 1):
-        pos = lineOffsetWithMinimumDistanceToPoint(
-            p, s[i], s[i + 1], perpendicular)
+        start, end = s[i], s[i + 1]
+        segmentLength = distance(start, end)
+        pos = lineOffsetWithMinimumDistanceToPoint(p, start, end, perpendicular, segmentLength=segmentLength)
         dist = minDist if pos == INVALID_DISTANCE else distance(
-            p, positionAtOffset(s[i], s[i + 1], pos))
+            p, positionAtOffset(start, end, pos))
         if dist < minDist:
             minDist = dist
             minOffset = pos + seen
         if perpendicular and i != 0 and pos == INVALID_DISTANCE:
             # even if perpendicular is set we still need to check the distance
             # to the inner points
-            cornerDist = distance(p, s[i])
+            cornerDist = distance(p, start)
             if cornerDist < minDist:
-                pos1 = lineOffsetWithMinimumDistanceToPoint(
-                    p, s[i - 1], s[i], False)
-                pos2 = lineOffsetWithMinimumDistanceToPoint(
-                    p, s[i], s[i + 1], False)
-                if pos1 == distance(s[i - 1], s[i]) and pos2 == 0.:
+                pos1 = lineOffsetWithMinimumDistanceToPoint(p, s[i - 1], start, segmentLength=previousLength)
+                pos2 = lineOffsetWithMinimumDistanceToPoint(p, start, end, segmentLength=segmentLength)
+                if pos1 == previousLength and pos2 == 0.:
                     minOffset = seen
                     minDist = cornerDist
-        seen += distance(s[i], s[i + 1])
+        seen += segmentLength
+        previousLength = segmentLength
     return minOffset, minDist
 
 
@@ -117,13 +118,13 @@ def distancePointToLine(point, line_start, line_end, perpendicular=False):
     """Return the minimum distance between point and the line (line_start, line_end)"""
     p1 = line_start
     p2 = line_end
-    offset = lineOffsetWithMinimumDistanceToPoint(
-        point, line_start, line_end, perpendicular)
+    segmentLength = distance(p1, p2)
+    offset = lineOffsetWithMinimumDistanceToPoint(point, p1, p2, perpendicular, segmentLength=segmentLength)
     if offset == INVALID_DISTANCE:
         return INVALID_DISTANCE
     if offset == 0:
         return distance(point, p1)
-    u = offset / distance(line_start, line_end)
+    u = offset / segmentLength
     intersection = (p1[0] + u * (p2[0] - p1[0]), p1[1] + u * (p2[1] - p1[1]))
     return distance(point, intersection)
 
