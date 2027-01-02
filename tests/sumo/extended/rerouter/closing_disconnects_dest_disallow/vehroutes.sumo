@@ -38,15 +38,15 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="onRerouterEdgeAtClose" depart="0.00" arrival="249.00">
+    <vehicle id="onRerouterEdgeAtClose" depart="0.00" arrival="250.00">
         <route edges="beg beg2left left left2end end rend"/>
     </vehicle>
 
-    <vehicle id="beforeRerouterEdgeAtClose" depart="40.00" arrival="251.00">
+    <vehicle id="beforeRerouterEdgeAtClose" depart="40.00" arrival="252.00">
         <route edges="beg beg2left left left2end end rend"/>
     </vehicle>
 
-    <vehicle id="insertedWhileClosed" depart="60.00" arrival="268.00">
+    <vehicle id="insertedWhileClosed" depart="60.00" arrival="267.00">
         <route edges="beg beg2left left left2end end rend"/>
     </vehicle>
 

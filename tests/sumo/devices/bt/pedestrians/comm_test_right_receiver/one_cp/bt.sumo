@@ -49,11 +49,11 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <bt-output>
     <bt id="right">
-        <seen id="left" tBeg="3.00" observerPosBeg="3.67,497.07" observerSpeedBeg="1.38" observerLaneIDBeg="beg_0" observerLanePosBeg="3.71" seenPosBeg="-30.16,466.91,-30.16" seenSpeedBeg="0.00" seenLaneIDBeg="beg_0" seenLanePosBeg="0.00" tEnd="419.44" observerPosEnd="497.07,469.04" observerSpeedEnd="1.39" observerLaneIDEnd="beg2right_0" observerLanePosEnd="27.24" seenPosEnd="502.93,518.69" seenSpeedEnd="1.22" seenLaneIDEnd="beg2left_0" seenLanePosEnd="18.19" observerRoute="beg beg2right" seenRoute="beg beg2left">
-            <recognitionPoint t="4.00" observerPos="4.91,497.07" observerSpeed="1.25" observerLaneID="beg_0" observerLanePos="4.96" seenPos="1.21,497.07" seenSpeed="1.23" seenLaneID="beg_0" seenLanePos="1.23"/>
+        <seen id="left" tBeg="3.00" observerPosBeg="3.67,498.72" observerSpeedBeg="1.38" observerLaneIDBeg="beg_0" observerLanePosBeg="3.71" seenPosBeg="-30.17,468.55,-30.17" seenSpeedBeg="0.00" seenLaneIDBeg="beg_0" seenLanePosBeg="0.00" tEnd="417.55" observerPosEnd="498.72,470.66" observerSpeedEnd="1.22" observerLaneIDEnd="beg2right_0" observerLanePosEnd="24.65" seenPosEnd="501.28,520.59" seenSpeedEnd="1.17" seenLaneIDEnd="beg2left_0" seenLanePosEnd="15.74" observerRoute="beg beg2right" seenRoute="beg beg2left">
+            <recognitionPoint t="4.00" observerPos="4.91,498.72" observerSpeed="1.25" observerLaneID="beg_0" observerLanePos="4.96" seenPos="1.21,498.72" seenSpeed="1.23" seenLaneID="beg_0" seenLanePos="1.23"/>
         </seen>
-        <seen id="left" tBeg="1987.20" observerPosBeg="1502.93,482.84" observerSpeedBeg="1.20" observerLaneIDBeg="right2end_0" observerLanePosBeg="488.43" seenPosBeg="1497.07,532.50" seenSpeedBeg="1.21" seenLaneIDBeg="left2end_0" seenLanePosBeg="472.52" tEnd="2613.00" observerPosEnd="2249.64,497.07" observerSpeedEnd="1.20" observerLaneIDEnd="rend_0" observerLanePosEnd="249.64" seenPosEnd="2248.71,497.07" seenSpeedEnd="1.34" seenLaneIDEnd="rend_0" seenLanePosEnd="248.71" observerRoute="right2end end rend" seenRoute="left2end end rend">
-            <recognitionPoint t="1988.00" observerPos="1502.93,482.84" observerSpeed="1.20" observerLaneID="right2end_0" observerLanePos="488.43" seenPos="1497.07,532.50" seenSpeed="1.21" seenLaneID="left2end_0" seenLanePos="472.52"/>
+        <seen id="left" tBeg="1984.09" observerPosBeg="1501.28,478.33" observerSpeedBeg="1.28" observerLaneIDBeg="right2end_0" observerLanePosBeg="484.86" seenPosBeg="1498.72,528.27" seenSpeedBeg="1.11" seenLaneIDBeg="left2end_0" seenLanePosBeg="478.01" tEnd="2604.00" observerPosEnd="2249.75,498.72" observerSpeedEnd="1.20" observerLaneIDEnd="rend_0" observerLanePosEnd="249.75" seenPosEnd="2249.88,498.72" seenSpeedEnd="1.31" seenLaneIDEnd="rend_0" seenLanePosEnd="249.88" observerRoute="right2end end rend" seenRoute="left2end end rend">
+            <recognitionPoint t="1985.00" observerPos="1501.28,478.33" observerSpeed="1.28" observerLaneID="right2end_0" observerLanePos="484.86" seenPos="1498.72,528.27" seenSpeed="1.11" seenLaneID="left2end_0" seenLanePos="478.01"/>
         </seen>
     </bt>
 </bt-output>

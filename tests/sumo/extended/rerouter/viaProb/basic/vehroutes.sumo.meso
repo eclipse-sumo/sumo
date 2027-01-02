@@ -71,28 +71,28 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="v.4" depart="120.00" arrival="247.00">
+    <vehicle id="v.4" depart="120.00" arrival="246.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="120.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="v.5" depart="150.00" arrival="277.00">
+    <vehicle id="v.5" depart="150.00" arrival="276.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="150.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="v.6" depart="180.00" arrival="307.00">
+    <vehicle id="v.6" depart="180.00" arrival="306.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="180.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left"/>
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="v.7" depart="210.00" arrival="337.00">
+    <vehicle id="v.7" depart="210.00" arrival="336.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="210.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left"/>
@@ -106,7 +106,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         </routeDistribution>
     </vehicle>
 
-    <vehicle id="v.9" depart="270.00" arrival="397.00">
+    <vehicle id="v.9" depart="270.00" arrival="396.00">
         <routeDistribution>
             <route replacedOnEdge="beg" reason="rerouter" replacedAtTime="270.00" probability="0" edges="beg middle end rend"/>
             <route edges="beg beg2left left"/>

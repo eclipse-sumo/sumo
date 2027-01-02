@@ -51,7 +51,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
         <route edges="beg beg2left left"/>
     </vehicle>
 
-    <vehicle id="veh1" depart="51.00" arrival="178.00">
+    <vehicle id="veh1" depart="51.00" arrival="177.00">
         <route edges="beg beg2left left"/>
     </vehicle>
 

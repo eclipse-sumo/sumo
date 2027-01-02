@@ -7,6 +7,7 @@ copy_test_path:net3.net.xml
 copy_test_path:net4.net.xml
 copy_test_path:net5.net.xml
 copy_test_path:three_split.net.xml
+copy_test_path:three_split_old.net.xml
 copy_test_path:motorway.net.xml
 copy_test_path:lefthand.net.xml
 copy_test_path:input_routes.rou.xml

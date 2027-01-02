@@ -39,16 +39,16 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 
 <fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
     <timestep time="0.00">
-        <person id="test" x="99.05" y="498.35" angle="90.00" type="DEFAULT_PEDTYPE" speed="499.50" pos="100.00" edge="beg" slope="0.00"/>
+        <person id="test" x="98.88" y="500.00" angle="90.00" type="DEFAULT_PEDTYPE" speed="499.50" pos="100.00" edge="beg" slope="0.00"/>
     </timestep>
     <timestep time="1.00">
-        <person id="test" x="1504.75" y="498.35" angle="90.00" type="DEFAULT_PEDTYPE" speed="499.50" pos="0.00" edge="end" slope="0.00"/>
+        <person id="test" x="1505.60" y="500.00" angle="90.00" type="DEFAULT_PEDTYPE" speed="499.50" pos="0.00" edge="end" slope="0.00"/>
     </timestep>
     <timestep time="2.00">
-        <person id="test" x="1587.29" y="498.35" angle="90.00" type="DEFAULT_PEDTYPE" speed="499.50" pos="83.33" edge="end" slope="0.00"/>
+        <person id="test" x="1588.00" y="500.00" angle="90.00" type="DEFAULT_PEDTYPE" speed="499.50" pos="83.33" edge="end" slope="0.00"/>
     </timestep>
     <timestep time="3.00">
-        <person id="test" x="1603.80" y="495.35" angle="0.00" type="DEFAULT_PEDTYPE" speed="0.00" pos="100.00" edge="end" slope="0.00"/>
+        <person id="test" x="1604.48" y="497.00" angle="0.00" type="DEFAULT_PEDTYPE" speed="0.00" pos="100.00" edge="end" slope="0.00"/>
     </timestep>
     <timestep time="4.00"/>
 </fcd-export>

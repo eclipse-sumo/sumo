@@ -1,0 +1,39 @@
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+
+   <edge id="beg" speed="27.80" numLanes="1" from="absBeg" to="beg" length="500.00">
+      <lane index="0" shape="0.00,-1.65 495.25,-1.65"/>
+   </edge>
+
+   <edge id="beg2left" speed="13.9" numLanes="1" from="beg" to="begleft" length="503.09">
+      <lane index="0" shape="501.65,1.45 501.65,496.75"/>
+   </edge>
+   <edge id="beg2right" speed="13.9" numLanes="1" from="beg" to="begright" length="500.00">
+      <lane index="0" shape="498.35,-4.75 498.35,-500.05"/>
+   </edge>
+
+   <edge id="left" speed="13.9" numLanes="1" from="begleft" to="endleft" length="1006.18">
+      <lane index="0" shape="503.25,498.35 1496.75,498.35"/>
+   </edge>
+   <edge id="middle" speed="27.80" numLanes="1" from="beg" to="end" length="1000.00">
+      <lane index="0" shape="504.75,-1.65 1495.25,-1.65"/>
+   </edge>
+   <edge id="right" speed="13.9" numLanes="1" from="begright" to="endright" length="1000.00">
+      <lane index="0" shape="499.95,-501.65 1500.05,-501.65"/>
+   </edge>
+
+
+   <edge id="left2end" speed="13.9" numLanes="1" from="endleft" to="end" length="503.09">
+      <lane index="0" shape="1498.35,496.75 1498.35,1.45"/>
+   </edge>
+   <edge id="right2end" speed="13.9" numLanes="1" from="endright" to="end" length="500.00">
+      <lane index="0" shape="1501.65,-500.05 1501.65,-4.75"/>
+   </edge>
+
+   <edge id="end" speed="27.80" numLanes="1" from="end" to="absEnd" length="500.00">
+      <lane index="0" shape="1504.75,-1.65 2000.00,-1.65"/>
+   </edge>
+   <edge id="rend" speed="27.80" numLanes="1" from="absEnd" to="rabsEnd" length="500.00">
+      <lane index="0" shape="2000.00,-1.65 2500.00,-1.65"/>
+   </edge>
+
+</edges>
