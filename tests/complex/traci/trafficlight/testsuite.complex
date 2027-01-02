@@ -48,3 +48,6 @@ getSpentDuration3
 
 # getNextSwitch of a rail signal must not access its deleted initial switch command
 railsignal_getNextSwitch
+
+# A partial occupator of a continuation lane can clear a perpendicular crossing.
+cleared_continuation_leader
