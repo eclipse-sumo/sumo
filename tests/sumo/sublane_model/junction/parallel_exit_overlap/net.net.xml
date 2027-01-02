@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+Reduced from the Acosta scenario under the Eclipse Public License 2.0.
+Source network: https://github.com/DLR-TS/sumo-scenarios/blob/ebdb9933ef1fc3443c9ff03e792b267a840a8b9e/bologna/acosta/acosta_buslanes.net.xml
+netconvert -s acosta_buslanes.net.xml -o net.net.xml
+Option keep-edges.explicit = 114,124,204a[0],204b[0]
+The left internal lane is kept on its original edge, :204c_4, and signal indices are consecutive.
+SPDX-License-Identifier: EPL-2.0
+-->
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" checkLaneFoesAll="1" avoidOverlap="0" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="-683542.41,-4928877.56" convBoundary="780.75,847.16,1499.13,1350.19" origBoundary="-346.83,0.00,1817.58,2148.55" projParameter="+proj=utm +zone=32 +ellps=WGS84 +datum=WGS84 +units=m +no_defs" />
+    <edge id=":204c_0" function="internal">
+        <lane id=":204c_0_0" index="0" speed="13.89" length="18.19" shape="1458.89,1037.40 1460.37,1042.36 1461.86,1045.59 1463.75,1048.67 1466.43,1053.15" />
+        <lane id=":204c_0_1" index="1" speed="13.89" length="18.19" shape="1458.89,1037.40 1459.94,1042.67 1460.44,1046.38 1461.35,1049.92 1463.63,1054.71" />
+        <lane id=":204c_0_2" index="2" speed="13.89" length="18.19" shape="1455.79,1038.18 1456.90,1043.70 1457.46,1047.57 1458.44,1051.26 1460.84,1056.27" />
+    </edge>
+    <edge id=":204c_3" function="internal">
+        <lane id=":204c_3_0" index="0" speed="12.46" length="18.22" shape="1455.79,1038.18 1456.73,1043.54 1456.71,1048.24 1455.71,1052.28 1453.73,1055.66" />
+    </edge>
+    <edge id=":204c_4" function="internal">
+        <lane id=":204c_4_0" index="0" speed="11.44" length="15.26" shape="1452.68,1038.97 1453.52,1043.57 1453.56,1047.55 1452.80,1050.91 1451.24,1053.65" />
+    </edge>
+    <edge id=":78_0" function="internal">
+        <lane id=":78_0_0" index="0" speed="13.89" length="9.51" shape="1431.81,1082.84 1429.86,1085.18 1428.32,1086.62 1426.49,1087.69 1423.70,1088.91" />
+        <lane id=":78_0_1" index="1" speed="13.89" length="9.51" shape="1429.32,1080.83 1427.67,1082.80 1426.37,1084.02 1424.83,1084.93 1422.48,1085.95" />
+    </edge>
+    <edge id="114" from="78" to="114-end" priority="-1">
+        <lane id="114_0" index="0" speed="13.89" length="694.00" shape="1424.93,1091.86 783.81,1357.58" />
+        <lane id="114_1" index="1" speed="13.89" length="694.00" shape="1423.70,1088.91 782.59,1354.62" />
+        <lane id="114_2" index="2" speed="13.89" length="694.00" shape="1422.48,1085.95 781.36,1351.67" />
+    </edge>
+    <edge id="124" from="204c" to="78" priority="-2">
+        <lane id="124_0" index="0" speed="13.89" length="34.92" shape="1453.73,1055.66 1431.81,1082.84" />
+        <lane id="124_1" index="1" speed="13.89" length="34.92" shape="1451.24,1053.65 1429.32,1080.83" />
+    </edge>
+    <edge id="204a[0]" from="1" to="204c" priority="-1" spreadType="center" shape="1499.13,847.69 1489.81,887.69 1456.69,1026.13 1455.94,1029.13 1455.19,1035.82 1457.38,1044.50">
+        <lane id="204a[0]_0" index="0" speed="13.89" length="196.14" shape="1502.35,847.97 1492.92,888.43 1459.80,1026.88 1459.10,1029.70 1458.43,1035.60 1458.89,1037.40" />
+        <lane id="204a[0]_1" index="1" speed="13.89" length="196.14" shape="1499.23,847.24 1489.81,887.69 1456.69,1026.13 1455.94,1029.13 1455.19,1035.82 1455.79,1038.18" />
+        <lane id="204a[0]_2" index="2" speed="13.89" length="196.14" shape="1496.12,846.52 1486.70,886.95 1453.58,1025.38 1452.78,1028.56 1451.95,1036.04 1452.68,1038.97" />
+    </edge>
+    <edge id="204b[0]" from="204c" to="43" priority="-1" spreadType="center">
+        <lane id="204b[0]_0" index="0" speed="13.89" length="4.99" shape="1466.43,1053.15 1468.86,1057.51" />
+        <lane id="204b[0]_1" index="1" speed="13.89" length="4.99" shape="1463.63,1054.71 1466.06,1059.07" />
+        <lane id="204b[0]_2" index="2" speed="13.89" length="4.99" shape="1460.84,1056.27 1463.26,1060.63" />
+    </edge>
+    <tlLogic id="235" type="static" programID="0" offset="0">
+        <phase duration="15" state="GGGGGGG" />
+        <phase duration="3" state="yyyyyyy" />
+        <phase duration="15" state="rrrrrrr" />
+        <phase duration="3" state="rrrrrrr" />
+        <phase duration="15" state="rrrrrrr" />
+        <phase duration="3" state="rrrrrrr" />
+        <phase duration="15" state="rrrrrrr" />
+        <phase duration="3" state="rrrrrrr" />
+        <phase duration="15" state="rrrrrrr" />
+        <phase duration="3" state="rrrrrrr" />
+    </tlLogic>
+    <junction id="1" type="dead_end" x="1498.87" y="847.16" incLanes="" intLanes="" shape="1494.56,846.16 1503.91,848.33" />
+    <junction id="114-end" type="dead_end" x="780.75" y="1350.19" incLanes="114_0 114_1 114_2" intLanes="" shape="784.43,1359.06 780.75,1350.19" />
+    <junction id="204c" type="traffic_light" x="1457.38" y="1043.50" incLanes="204a[0]_0 204a[0]_1 204a[0]_2" intLanes=":204c_0_0 :204c_0_1 :204c_0_2 :204c_3_0 :204c_4_0" shape="1459.44,1057.05 1467.82,1052.37 1465.98,1049.23 1464.53,1046.92 1463.36,1045.00 1462.36,1043.01 1461.42,1040.50 1460.44,1037.01 1451.13,1039.36 1451.74,1042.24 1452.02,1044.86 1451.99,1047.21 1451.64,1049.29 1450.98,1051.10 1450.00,1052.65 1454.98,1056.67 1456.59,1055.33 1457.35,1055.21 1458.08,1055.45 1458.77,1056.07">
+        <request index="0" response="00000" foes="00000" cont="0" />
+        <request index="1" response="00000" foes="00000" cont="0" />
+        <request index="2" response="00000" foes="00000" cont="0" />
+        <request index="3" response="00000" foes="00000" cont="0" />
+        <request index="4" response="00000" foes="00000" cont="0" />
+    </junction>
+    <junction id="43" type="dead_end" x="1466.06" y="1059.07" incLanes="204b[0]_0 204b[0]_1 204b[0]_2" intLanes="" shape="1470.25,1056.73 1461.87,1061.41" />
+    <junction id="78" type="traffic_light" x="1425.56" y="1082.94" incLanes="124_0 124_1" intLanes=":78_0_0 :78_0_1" shape="1433.05,1083.85 1428.07,1079.83 1426.18,1082.04 1425.40,1082.72 1424.52,1083.28 1423.40,1083.82 1421.86,1084.47 1425.54,1093.34 1427.77,1092.16 1429.13,1090.90 1429.97,1089.49 1430.66,1087.89 1431.56,1086.02">
+        <request index="0" response="00" foes="00" cont="0" />
+        <request index="1" response="00" foes="00" cont="0" />
+    </junction>
+    <connection from="124" to="114" fromLane="0" toLane="1" via=":78_0_0" tl="235" linkIndex="5" dir="s" state="O" />
+    <connection from="124" to="114" fromLane="1" toLane="2" via=":78_0_1" tl="235" linkIndex="6" dir="s" state="O" />
+    <connection from="204a[0]" to="204b[0]" fromLane="0" toLane="0" via=":204c_0_0" tl="235" linkIndex="0" dir="s" state="O" />
+    <connection from="204a[0]" to="204b[0]" fromLane="0" toLane="1" via=":204c_0_1" tl="235" linkIndex="1" dir="s" state="O" />
+    <connection from="204a[0]" to="204b[0]" fromLane="1" toLane="2" via=":204c_0_2" tl="235" linkIndex="2" dir="s" state="O" />
+    <connection from="204a[0]" to="124" fromLane="1" toLane="0" via=":204c_3_0" tl="235" linkIndex="3" dir="l" state="O" />
+    <connection from="204a[0]" to="124" fromLane="2" toLane="1" via=":204c_4_0" tl="235" linkIndex="4" dir="l" state="O" />
+    <connection from=":204c_0" to="204b[0]" fromLane="0" toLane="0" dir="s" state="M" />
+    <connection from=":204c_0" to="204b[0]" fromLane="1" toLane="1" dir="s" state="M" />
+    <connection from=":204c_0" to="204b[0]" fromLane="2" toLane="2" dir="s" state="M" />
+    <connection from=":204c_3" to="124" fromLane="0" toLane="0" dir="l" state="M" />
+    <connection from=":204c_4" to="124" fromLane="0" toLane="1" dir="l" state="M" />
+    <connection from=":78_0" to="114" fromLane="0" toLane="1" dir="s" state="M" />
+    <connection from=":78_0" to="114" fromLane="1" toLane="2" dir="s" state="M" />
+</net>
