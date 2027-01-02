@@ -12,6 +12,9 @@ parameters
 
 period
 
+# change friendlyPos and set a position beyond the lane length
+friendlypos
+
 pos
 
 routeprobe

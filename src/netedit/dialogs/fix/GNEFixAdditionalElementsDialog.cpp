@@ -295,7 +295,8 @@ GNEFixAdditionalElementsDialog::GNEFixAdditionalElementsDialog(GNEApplicationWin
                                           invalidAdditionalElement->getACIcon(),
                                           invalidAdditionalElement->getAdditionalProblem());
         // add depending of element type
-        if (invalidAdditionalElement->getTagProperty()->hasAttribute(SUMO_ATTR_LANE)) {
+        if (invalidAdditionalElement->getTagProperty()->hasAttribute(SUMO_ATTR_LANE) ||
+                invalidAdditionalElement->getTagProperty()->getTag() == SUMO_TAG_CALIBRATOR) {
             invalidSingleLanes.push_back(fixElement);
         } else if (invalidAdditionalElement->getTagProperty()->hasAttribute(SUMO_ATTR_LANES)) {
             invalidMultiLanes.push_back(fixElement);

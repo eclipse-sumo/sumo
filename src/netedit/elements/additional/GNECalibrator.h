@@ -52,10 +52,11 @@ public:
      * @param[in] routeProbe route probe vinculated with this calibrator
      * @param[in] jamThreshold A threshold value to detect and clear unexpected jamming
      * @param[in] vTypes space separated list of vehicle type ids to consider
+     * @param[in] friendlyPos enable or disable friendly position
      * @param[in] parameters generic parameters
      */
     GNECalibrator(const std::string& id, GNENet* net, FileBucket* fileBucket, GNEEdge* edge, double pos, SUMOTime frequency, const std::string& name,
-                  const std::string& output, GNEAdditional* routeProbe, const double jamThreshold, const std::vector<std::string>& vTypes, const Parameterised::Map& parameters);
+                  const std::string& output, GNEAdditional* routeProbe, const double jamThreshold, const std::vector<std::string>& vTypes, const bool friendlyPos, const Parameterised::Map& parameters);
 
     /**@brief Constructor using lane
      * @param[in] id The storage of gl-ids to get the one for this lane representation from
@@ -69,10 +70,11 @@ public:
      * @param[in] output The output file for writing calibrator information
      * @param[in] jamThreshold A threshold value to detect and clear unexpected jamming
      * @param[in] vTypes space separated list of vehicle type ids to consider
+     * @param[in] friendlyPos enable or disable friendly position
      * @param[in] parameters generic parameters
      */
     GNECalibrator(const std::string& id, GNENet* net, FileBucket* fileBucket, GNELane* lane, double pos, SUMOTime frequency, const std::string& name,
-                  const std::string& output, GNEAdditional* routeProbe, const double jamThreshold, const std::vector<std::string>& vTypes, const Parameterised::Map& parameters);
+                  const std::string& output, GNEAdditional* routeProbe, const double jamThreshold, const std::vector<std::string>& vTypes, const bool friendlyPos, const Parameterised::Map& parameters);
 
     /// @brief Destructor
     ~GNECalibrator();
@@ -207,6 +209,9 @@ protected:
     /// @brief position over Lane
     double myPositionOverLane = 0;
 
+    /// @brief friendly position
+    bool myFriendlyPos = false;
+
     /// @brief Frequency of calibrator
     SUMOTime myFrequency = 0;
 
@@ -233,6 +238,9 @@ private:
     void drawCalibratorSymbol(const GUIVisualizationSettings& s, const GUIVisualizationSettings::Detail d,
                               const double exaggeration, const Position& pos, const double rot,
                               const int symbolIndex) const;
+
+    /// @brief get the final length of the parent edge or lane
+    double getFinalLength() const;
 
     /// @brief set attribute after validation
     void setAttribute(SumoXMLAttr key, const std::string& value) override;

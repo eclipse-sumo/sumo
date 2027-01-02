@@ -2,6 +2,9 @@ default
 
 edge
 
+# load calibrator with attribute friendlyPos
+friendlypos
+
 id
 
 jamthreshold

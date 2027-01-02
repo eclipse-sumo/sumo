@@ -42,10 +42,11 @@ GNECalibrator::GNECalibrator(SumoXMLTag tag, GNENet* net) :
 
 GNECalibrator::GNECalibrator(const std::string& id, GNENet* net, FileBucket* fileBucket, GNEEdge* edge, double pos, SUMOTime frequency, const std::string& name,
                              const std::string& output, GNEAdditional* routeProbe, const double jamThreshold, const std::vector<std::string>& vTypes,
-                             const Parameterised::Map& parameters) :
+                             const bool friendlyPos, const Parameterised::Map& parameters) :
     GNEAdditional(id, net, SUMO_TAG_CALIBRATOR, fileBucket, name),
     Parameterised(parameters),
     myPositionOverLane(pos),
+    myFriendlyPos(friendlyPos),
     myFrequency(frequency),
     myOutput(output),
     myJamThreshold(jamThreshold),
@@ -61,10 +62,11 @@ GNECalibrator::GNECalibrator(const std::string& id, GNENet* net, FileBucket* fil
 
 GNECalibrator::GNECalibrator(const std::string& id, GNENet* net, FileBucket* fileBucket, GNELane* lane, double pos, SUMOTime frequency, const std::string& name,
                              const std::string& output, GNEAdditional* routeProbe, const double jamThreshold, const std::vector<std::string>& vTypes,
-                             const Parameterised::Map& parameters) :
+                             const bool friendlyPos, const Parameterised::Map& parameters) :
     GNEAdditional(id, net, GNE_TAG_CALIBRATOR_LANE, fileBucket, name),
     Parameterised(parameters),
     myPositionOverLane(pos),
+    myFriendlyPos(friendlyPos),
     myFrequency(frequency),
     myOutput(output),
     myJamThreshold(jamThreshold),
@@ -118,6 +120,9 @@ GNECalibrator::writeAdditional(OutputDevice& device) const {
         device.writeAttr(SUMO_ATTR_LANE, getParentLanes().front()->getID());
     }
     device.writeAttr(SUMO_ATTR_POSITION, myPositionOverLane);
+    if (myFriendlyPos) {
+        device.writeAttr(SUMO_ATTR_FRIENDLY_POS, myFriendlyPos);
+    }
     if (time2string(myFrequency) != "1.00") {
         device.writeAttr(SUMO_ATTR_PERIOD, time2string(myFrequency));
     }
@@ -147,19 +152,32 @@ GNECalibrator::writeAdditional(OutputDevice& device) const {
 
 bool
 GNECalibrator::isAdditionalValid() const {
-    return true;
+    return getAdditionalProblem().empty();
 }
 
 
 std::string
 GNECalibrator::getAdditionalProblem() const {
-    return "";
+    if (myFriendlyPos) {
+        return "";
+    }
+    // use the same limits as GNEAdditionalHandler::checkLanePosition (negative means start counting from backward)
+    const double laneLength = getFinalLength();
+    if (myPositionOverLane + laneLength < 0) {
+        return TLF("% < 0", toString(SUMO_ATTR_POSITION));
+    } else if (myPositionOverLane - POSITION_EPS > laneLength) {
+        return TLF("% > length of lane", toString(SUMO_ATTR_POSITION));
+    } else {
+        return "";
+    }
 }
 
 
 void
 GNECalibrator::fixAdditionalProblem() {
-    // nothing to fix
+    if (!isAdditionalValid()) {
+        setAttribute(SUMO_ATTR_POSITION, (myPositionOverLane < 0) ? "0" : toString(getFinalLength()), myNet->getUndoList());
+    }
 }
 
 
@@ -308,6 +326,8 @@ GNECalibrator::getAttribute(SumoXMLAttr key) const {
             return getParentLanes().front()->getID();
         case SUMO_ATTR_POSITION:
             return toString(myPositionOverLane);
+        case SUMO_ATTR_FRIENDLY_POS:
+            return toString(myFriendlyPos);
         case SUMO_ATTR_PERIOD:
         case SUMO_ATTR_FREQUENCY:
             return time2string(myFrequency);
@@ -318,7 +338,7 @@ GNECalibrator::getAttribute(SumoXMLAttr key) const {
         case SUMO_ATTR_ROUTEPROBE:
             if (isTemplate()) {
                 return myRouteProbeID;
-            } else if (getParentAdditionals().size() > 0) {
+            } else if ((getParentAdditionals().size() > 0) && getParentAdditionals().at(0)) {
                 return getParentAdditionals().at(0)->getID();
             } else {
                 return "";
@@ -360,6 +380,7 @@ GNECalibrator::setAttribute(SumoXMLAttr key, const std::string& value, GNEUndoLi
         case SUMO_ATTR_EDGE:
         case SUMO_ATTR_LANE:
         case SUMO_ATTR_POSITION:
+        case SUMO_ATTR_FRIENDLY_POS:
         case SUMO_ATTR_PERIOD:
         case SUMO_ATTR_FREQUENCY:
         case SUMO_ATTR_NAME:
@@ -404,7 +425,7 @@ GNECalibrator::isValid(SumoXMLAttr key, const std::string& value) {
                 }
                 // get shape
                 PositionVector shape = (getParentLanes().size() > 0) ? getParentLanes().front()->getLaneShape() : getParentEdges().front()->getChildLanes().at(0)->getLaneShape();
-                if ((newPosition < 0) || (newPosition > shape.length())) {
+                if ((newPosition < 0) || (!myFriendlyPos && (newPosition > shape.length()))) {
                     return false;
                 } else {
                     return true;
@@ -412,6 +433,8 @@ GNECalibrator::isValid(SumoXMLAttr key, const std::string& value) {
             } else {
                 return false;
             }
+        case SUMO_ATTR_FRIENDLY_POS:
+            return canParse<bool>(value);
         case SUMO_ATTR_PERIOD:
         case SUMO_ATTR_FREQUENCY:
             return canParse<SUMOTime>(value) ? (parse<SUMOTime>(value) >= 0) : false;
@@ -529,6 +552,13 @@ GNECalibrator::drawCalibratorSymbol(const GUIVisualizationSettings& s, const GUI
     }
 }
 
+double
+GNECalibrator::getFinalLength() const {
+    const GNEEdge* edge = (getParentLanes().size() > 0) ? getParentLanes().front()->getParentEdge() : getParentEdges().front();
+    return edge->getNBEdge()->getFinalLength();
+}
+
+
 void
 GNECalibrator::setAttribute(SumoXMLAttr key, const std::string& value) {
     switch (key) {
@@ -544,6 +574,9 @@ GNECalibrator::setAttribute(SumoXMLAttr key, const std::string& value) {
             break;
         case SUMO_ATTR_POSITION:
             myPositionOverLane = parse<double>(value);
+            break;
+        case SUMO_ATTR_FRIENDLY_POS:
+            myFriendlyPos = parse<bool>(value);
             break;
         case SUMO_ATTR_PERIOD:
         case SUMO_ATTR_FREQUENCY:
