@@ -83,3 +83,5 @@ polygon has to be animated (currently only alpha animation is possible,
 other animation targets may follow, see #5442). If looped is 0 (i.e. false)
 and an animation is specified the polygon will be removed after the
 animation timeline has elapsed.
+
+Animation times must be finite, start at zero, and appear in ascending order. Each alpha value must be between 0 and 255, inclusive.

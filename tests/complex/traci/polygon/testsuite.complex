@@ -4,5 +4,8 @@ polygon
 # Tests adding polygon dynamics
 polygon_dynamics
 
+# Validate highlight and polygon opacity ranges before updating shapes
+highlight_ranges
+
 # add polygon with more than 255 points
 add_large

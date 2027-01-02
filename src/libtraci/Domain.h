@@ -23,6 +23,7 @@
 #pragma once
 #include <config.h>
 
+#include <algorithm>
 #include <vector>
 #include <limits>
 #include <map>
@@ -204,6 +205,27 @@ public:
         s.arrivalPos = StoHelp::readTypedDouble(result);
         s.description = StoHelp::readTypedString(result);
         return s;
+    }
+
+    static void highlight(const std::string& id, const libsumo::TraCIColor& col, double size, int alphaMax, double duration, int type) {
+        if (type < 0 || type > 255) {
+            throw libsumo::TraCIException("Highlight type must be between 0 and 255.");
+        }
+        if (alphaMax > 255) {
+            throw libsumo::TraCIException("Maximum highlight alpha must not exceed 255.");
+        }
+        tcpip::Storage content;
+        libsumo::StorageHelper::writeCompound(content, 5);
+        content.writeUnsignedByte(libsumo::TYPE_COLOR);
+        content.writeUnsignedByte(col.r);
+        content.writeUnsignedByte(col.g);
+        content.writeUnsignedByte(col.b);
+        content.writeUnsignedByte(col.a);
+        libsumo::StorageHelper::writeTypedDouble(content, size);
+        libsumo::StorageHelper::writeTypedUnsignedByte(content, std::max(0, alphaMax));
+        libsumo::StorageHelper::writeTypedDouble(content, duration);
+        libsumo::StorageHelper::writeTypedUnsignedByte(content, type);
+        set(libsumo::VAR_HIGHLIGHT, id, &content);
     }
 
     static void set(int var, const std::string& id, tcpip::Storage* add) {
