@@ -25,11 +25,14 @@
 #include <utils/xml/SUMOSAXAttributes.h>
 #include <utils/sysframe/XMLHelpers.h>
 #include <utils/common/StringUtils.h>
+#include <microsim/MSGlobals.h>
 #include <microsim/MSLane.h>
 #include <microsim/MSEdge.h>
 #include <microsim/MSLink.h>
 #include <microsim/MSNet.h>
 #include <microsim/MSVehicleControl.h>
+#include <mesosim/MELoop.h>
+#include <mesosim/MESegment.h>
 #include "MSRailSignal.h"
 #include "MSRailSignalConstraint.h"
 #include "MSRailSignalControl.h"
@@ -236,13 +239,23 @@ MSRailSignalConstraint::lookupVehId(const std::string& tripId) {
 // ===========================================================================
 
 MSRailSignalConstraint_Predecessor::PassedTracker::PassedTracker(MSLane* lane) :
-    MSMoveReminder("PassedTracker_" + lane->getID(), lane, true),
+    MSMoveReminder("PassedTracker_" + lane->getID(), lane, !MSGlobals::gUseMesoSim),
     myPassed(1, ""),
-    myLastIndex(-1)
-{ }
+    myLastIndex(-1) {
+    if (MSGlobals::gUseMesoSim) {
+        // vehicles may depart on any segment of the edge
+        for (MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(lane->getEdge()); segment != nullptr; segment = segment->getNextSegment()) {
+            segment->addDetector(this, segment->numQueues() == 1 ? 0 : lane->getIndex());
+        }
+    }
+}
 
 bool
-MSRailSignalConstraint_Predecessor::PassedTracker::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification /*reason*/, const MSLane* /*enteredLane*/) {
+MSRailSignalConstraint_Predecessor::PassedTracker::notifyEnter(SUMOTrafficObject& veh, MSMoveReminder::Notification reason, const MSLane* /*enteredLane*/) {
+    if (reason == MSMoveReminder::NOTIFICATION_SEGMENT) {
+        // meso: the vehicle was already on this edge
+        return false;
+    }
     myLastIndex = (myLastIndex + 1) % myPassed.size();
     myPassed[myLastIndex] = veh.getParameter().getParameter("tripId", veh.getID());
 #ifdef DEBUG_PASSED
@@ -250,7 +263,8 @@ MSRailSignalConstraint_Predecessor::PassedTracker::notifyEnter(SUMOTrafficObject
         std::cout << SIMTIME << " hasPassed " << veh.getID() << " tripId=" << veh.getParameter().getParameter("tripId", veh.getID()) << " index=" << myLastIndex << "\n";
     }
 #endif
-    return true;
+    // In meso only the entry to the edge counts as a pass.
+    return !MSGlobals::gUseMesoSim;
 }
 
 void

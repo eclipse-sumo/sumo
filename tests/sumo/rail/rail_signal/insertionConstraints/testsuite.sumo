@@ -15,3 +15,6 @@ parking
 
 # delay insertion of one vehicle until another has been inserted
 insertionOrder
+
+# the predecessor departs behind the signal (in meso beyond the first segment of the edge)
+predecessor_departPos
