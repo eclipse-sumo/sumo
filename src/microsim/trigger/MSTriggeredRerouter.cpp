@@ -37,6 +37,7 @@
 #include <utils/common/StringUtils.h>
 #include <utils/xml/SUMOSAXHandler.h>
 #include <utils/router/DijkstraRouter.h>
+#include <utils/router/IntermodalEdge.h>
 #include <utils/common/RandHelper.h>
 #include <utils/common/WrappingCommand.h>
 #include <libsumo/TraCIConstants.h>
@@ -55,7 +56,9 @@
 #include <microsim/MSStop.h>
 #include <microsim/traffic_lights/MSRailSignal.h>
 #include <microsim/traffic_lights/MSRailSignalConstraint.h>
+#include <microsim/transportables/MSPModel.h>
 #include <microsim/transportables/MSPerson.h>
+#include <microsim/transportables/MSTransportableControl.h>
 #include <microsim/devices/MSDevice_Routing.h>
 #include <microsim/devices/MSRoutingEngine.h>
 #include "MSTriggeredRerouter.h"
@@ -512,6 +515,16 @@ MSTriggeredRerouter::triggerRouting(SUMOTrafficObject& tObject, MSMoveReminder::
     const MSTriggeredRerouter::RerouteInterval* const rerouteDef = getCurrentReroute(now, tObject);
     if (rerouteDef == nullptr) {
         return true; // an active interval could appear later
+    }
+    if (reason == NOTIFICATION_JUNCTION && rerouteDef->isVia && tObject.isPerson() && !myAmOptional
+            && myRadius == std::numeric_limits<double>::max()
+            && MSNet::getInstance()->getPersonControl().getMovementModel()->usingShortcuts()) {
+        // The pedestrian can be mapped to the next edge before reaching it in JuPedSim.
+        const MSLane* const lane = getSidewalk<MSEdge, MSLane>(tObject.getEdge());
+        const double positionTolerance = tObject.getMaxSpeed() * TS / 2. + POSITION_EPS;
+        if (lane != nullptr && lane->getShape().distance2D(tObject.getPosition()) > lane->getWidth() / 2. + positionTolerance) {
+            return true;
+        }
     }
     const double prob = myAmInUserMode ? myUserProbability : myProbability;
     if (prob < 1 && RandHelper::rand(tObject.getRNG()) > prob) {
