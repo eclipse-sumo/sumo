@@ -81,11 +81,12 @@ def makeEntries(movables, chosen, options):
                 v.y = round(v.y + float(options.shift), 2)
             if v.x < 0 or v.y < 0:
                 negative = True
+            # Export writers require these values even when the source has no matching XML attributes.
             if not v.z:
-                v.z = 0
+                object.__setattr__(v, "z", 0)
             if not options.boundary or (v.x >= xmin and v.x <= xmax and v.y >= ymin and v.y <= ymax):
                 if v.lane:
-                    v.edge = sumolib._laneID2edgeID(v.lane)
+                    object.__setattr__(v, "edge", sumolib._laneID2edgeID(v.lane))
                 result.append(v)
     return result, negative
 

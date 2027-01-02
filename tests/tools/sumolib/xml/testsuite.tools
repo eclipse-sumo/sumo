@@ -1,6 +1,9 @@
 # parsing XML and accessing objects
 plain
 
+# assign attributes and replace children of parsed elements
+attribute_assignment
+
 # parsing XML with comments
 comments
 
