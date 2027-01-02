@@ -842,6 +842,14 @@ TraCIAPI::LaneScope::getMaxSpeed(const std::string& laneID) const {
 }
 
 double
+TraCIAPI::LaneScope::getMaxSpeedForClass(const std::string& laneID, const std::string& vClass) const {
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_STRING);
+    content.writeString(vClass);
+    return getDouble(libsumo::LANE_MAXSPEED_FOR_CLASS, laneID, &content);
+}
+
+double
 TraCIAPI::LaneScope::getWidth(const std::string& laneID) const {
     return getDouble(libsumo::VAR_WIDTH, laneID);
 }
@@ -1032,6 +1040,19 @@ TraCIAPI::LaneScope::setDisallowed(const std::string& laneID, const std::vector<
 void
 TraCIAPI::LaneScope::setMaxSpeed(const std::string& laneID, double speed) const {
     setDouble(libsumo::VAR_MAXSPEED, laneID, speed);
+}
+
+void
+TraCIAPI::LaneScope::setMaxSpeedForClass(const std::string& laneID, const std::string& vClass, double speed) const {
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
+    content.writeInt(2);
+    content.writeUnsignedByte(libsumo::TYPE_STRING);
+    content.writeString(vClass);
+    content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+    content.writeDouble(speed);
+    myParent.createCommand(libsumo::CMD_SET_LANE_VARIABLE, libsumo::LANE_MAXSPEED_FOR_CLASS, laneID, &content);
+    myParent.processSet(libsumo::CMD_SET_LANE_VARIABLE);
 }
 
 void

@@ -139,6 +139,7 @@ Subscribing to lane.VAR_LENGTH.
 Subscribing to lane.LANE_LINK_NUMBER.
 Subscribing to lane.LANE_LINKS.
 Subscribing to lane.VAR_MAXSPEED.
+Subscribing to lane.LANE_MAXSPEED_FOR_CLASS.
 Subscribing to lane.VAR_NOXEMISSION.
 Subscribing to lane.VAR_NOISEEMISSION.
 Subscribing to lane.VAR_PMXEMISSION.
@@ -746,6 +747,7 @@ Could not add subscription. Get Vehicle Type Variable: unsupported variable 0x80
            52: (),
            53: (),
            55: ('4si_1',),
+           56: 13.89,
            60: ('private',
                 'emergency',
                 'authority',

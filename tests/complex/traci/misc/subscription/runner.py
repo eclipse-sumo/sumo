@@ -67,6 +67,8 @@ try:
                         if '"s"' in remainder:
                             if dt._name == "meandata":
                                 param = {v: "flow"}
+                            elif variable == "LANE_MAXSPEED_FOR_CLASS":
+                                param = {v: "truck"}
                             else:
                                 param = {v: "3o_0"}
                         elif '"d"' in remainder:

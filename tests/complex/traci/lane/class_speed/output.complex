@@ -1,0 +1,8 @@
+initial truck limit 8.0
+subscribed truck limit 2.0
+truck limits [2.0, 8.0, 8.0]
+vehicle limits [2.0, 13.89]
+passenger uses lane speed True
+both arrived with slower truck True
+restored limits [8.0, 13.89]
+invalid edits preserved limit True
