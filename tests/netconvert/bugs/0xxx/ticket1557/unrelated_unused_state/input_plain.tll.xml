@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tlLogics>
+    <tlLogic id="C" type="static" programID="unrelated" offset="0">
+        <phase duration="26" state="gGGgrrrgGGgrrrrGrGr" />
+        <phase duration="5" state="gGGgrrrgGGgrrrrrrrr" />
+        <phase duration="4" state="yyygrrryyygrrrrrrrr" />
+        <phase duration="6" state="rrrGrrrrrrGrrrrrrrr" />
+        <phase duration="4" state="rrryrrrrrryrrrrrrrr" />
+        <phase duration="26" state="rrrrgGgrrrrgGgGrGrr" />
+        <phase duration="5" state="rrrrgGgrrrrgGgrrrrr" />
+        <phase duration="4" state="rrrryygrrrryygrrrrr" />
+        <phase duration="6" state="rrrrrrGrrrrrrGrrrrr" />
+        <phase duration="4" state="rrrrrryrrrrrryrrrrr" />
+    </tlLogic>
+</tlLogics>
