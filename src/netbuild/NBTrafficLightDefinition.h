@@ -402,6 +402,9 @@ protected:
      */
     virtual void collectEdges();
 
+    /// @brief Allow alternating one-way sections to span independent rail signals.
+    void collectEdges(bool includeRailSignalPassages);
+
 
     // @return whether this traffic light is invalid and should be computed
     virtual bool amInvalid() const;
@@ -475,7 +478,8 @@ protected:
     mutable bool myExtraConflictsReady;
 
 private:
-    static std::set<NBEdge*> collectReachable(EdgeVector outer, const EdgeVector& within, bool checkControlled);
+    static std::set<NBEdge*> collectReachable(EdgeVector outer, const EdgeVector& within, bool checkControlled,
+            const std::set<NBEdge*>& railRelays);
 
     static bool railSignalUncontrolled(const NBEdge* in, const NBEdge* out);
 

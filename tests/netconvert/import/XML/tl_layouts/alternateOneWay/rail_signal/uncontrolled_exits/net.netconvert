@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-11T16:01:36.355747+00:00 by Eclipse SUMO netconvert v1.29.0-0000000000
+This data file and the accompanying materials
+are made available under the terms of the Eclipse Public License v2.0
+which accompanies this distribution, and is available at
+http://www.eclipse.org/legal/epl-v20.html
+This file may also be made available under the following Secondary
+Licenses when the conditions for such availability set forth in the Eclipse
+Public License 2.0 are satisfied: GNU General Public License, version 2
+or later which is available at
+https://www.gnu.org/licenses/old-licenses/gpl-2.0-standalone.html
+SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="input_plain.nod.xml"/>
+        <edge-files value="input_plain.edg.xml"/>
+    </input>
+
+    <output>
+        <write-license value="true"/>
+        <output-file value="net.net.xml"/>
+    </output>
+
+    <tls_building>
+        <tls.uncontrolled-within value="true"/>
+    </tls_building>
+
+    <report>
+        <xml-validation value="never"/>
+    </report>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,0.00" origBoundary="0.00,0.00,400.00,0.00" projParameter="!"/>
+
+    <edge id=":A_0" function="internal">
+        <lane id=":A_0_0" index="0" allow="passenger tram" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    </edge>
+    <edge id=":B_0" function="internal">
+        <lane id=":B_0_0" index="0" allow="passenger tram" speed="3.65" length="4.67" shape="400.00,-1.60 401.20,-0.80 401.60,0.00 401.20,0.80 400.00,1.60"/>
+    </edge>
+    <edge id=":R_0" function="internal">
+        <lane id=":R_0_0" index="0" allow="passenger tram" speed="13.89" length="0.10" shape="200.00,1.60 200.00,1.60"/>
+    </edge>
+    <edge id=":R_1" function="internal">
+        <lane id=":R_1_0" index="0" allow="passenger tram" speed="13.89" length="0.10" shape="200.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id=":S1_0" function="internal">
+        <lane id=":S1_0_0" index="0" allow="passenger tram" speed="13.89" length="0.10" shape="100.00,1.60 100.00,1.60"/>
+    </edge>
+    <edge id=":S1_1" function="internal">
+        <lane id=":S1_1_0" index="0" allow="passenger tram" speed="13.89" length="0.10" shape="100.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id=":S2_0" function="internal">
+        <lane id=":S2_0_0" index="0" allow="passenger tram" speed="13.89" length="0.10" shape="300.00,1.60 300.00,1.60"/>
+    </edge>
+    <edge id=":S2_1" function="internal">
+        <lane id=":S2_1_0" index="0" allow="passenger tram" speed="13.89" length="0.10" shape="300.00,-1.60 300.00,-1.60"/>
+    </edge>
+
+    <edge id="A_S1" from="A" to="S1" priority="-1">
+        <lane id="A_S1_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="0.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="B_S2" from="B" to="S2" priority="-1">
+        <lane id="B_S2_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="400.00,1.60 300.00,1.60"/>
+    </edge>
+    <edge id="R_S1" from="R" to="S1" priority="-1">
+        <lane id="R_S1_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="200.00,1.60 100.00,1.60"/>
+    </edge>
+    <edge id="R_S2" from="R" to="S2" priority="-1">
+        <lane id="R_S2_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="200.00,-1.60 300.00,-1.60"/>
+    </edge>
+    <edge id="S1_A" from="S1" to="A" priority="-1">
+        <lane id="S1_A_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="100.00,1.60 0.00,1.60"/>
+    </edge>
+    <edge id="S1_R" from="S1" to="R" priority="-1">
+        <lane id="S1_R_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="100.00,-1.60 200.00,-1.60"/>
+    </edge>
+    <edge id="S2_B" from="S2" to="B" priority="-1">
+        <lane id="S2_B_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="300.00,-1.60 400.00,-1.60"/>
+    </edge>
+    <edge id="S2_R" from="S2" to="R" priority="-1">
+        <lane id="S2_R_0" index="0" allow="passenger tram" speed="13.89" length="100.00" shape="300.00,1.60 200.00,1.60"/>
+    </edge>
+
+    <tlLogic id="oneway" type="actuated" programID="0" offset="0">
+        <phase duration="20" state="Gr" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="yr"/>
+        <phase duration="22" state="rr"/>
+        <phase duration="20" state="rG" minDur="5" maxDur="50"/>
+        <phase duration="3"  state="ry"/>
+        <phase duration="22" state="rr"/>
+    </tlLogic>
+
+    <junction id="A" type="priority" x="0.00" y="0.00" incLanes="S1_A_0" intLanes=":A_0_0" shape="0.00,0.00 0.00,3.20 0.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="B" type="priority" x="400.00" y="0.00" incLanes="S2_B_0" intLanes=":B_0_0" shape="400.00,0.00 400.00,-3.20 400.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="R" type="rail_signal" x="200.00" y="0.00" incLanes="S2_R_0 S1_R_0" intLanes=":R_0_0 :R_1_0" shape="200.00,3.20 200.00,-3.20 200.00,3.20">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="S1" type="traffic_light" x="100.00" y="0.00" incLanes="R_S1_0 A_S1_0" intLanes=":S1_0_0 :S1_1_0" shape="100.00,3.20 100.00,-3.20 100.00,3.20">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="S2" type="traffic_light" x="300.00" y="0.00" incLanes="B_S2_0 R_S2_0" intLanes=":S2_0_0 :S2_1_0" shape="300.00,3.20 300.00,-3.20 300.00,3.20">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+
+    <connection from="A_S1" to="S1_R" fromLane="0" toLane="0" via=":S1_1_0" tl="oneway" linkIndex="0" dir="s" state="O"/>
+    <connection from="B_S2" to="S2_R" fromLane="0" toLane="0" via=":S2_0_0" tl="oneway" linkIndex="1" dir="s" state="O"/>
+    <connection from="R_S1" to="S1_A" fromLane="0" toLane="0" via=":S1_0_0" dir="s" state="M"/>
+    <connection from="R_S2" to="S2_B" fromLane="0" toLane="0" via=":S2_1_0" dir="s" state="M"/>
+    <connection from="S1_A" to="A_S1" fromLane="0" toLane="0" via=":A_0_0" dir="t" state="M"/>
+    <connection from="S1_R" to="R_S2" fromLane="0" toLane="0" via=":R_1_0" tl="R" linkIndex="1" dir="s" state="O"/>
+    <connection from="S2_B" to="B_S2" fromLane="0" toLane="0" via=":B_0_0" dir="t" state="M"/>
+    <connection from="S2_R" to="R_S1" fromLane="0" toLane="0" via=":R_0_0" tl="R" linkIndex="0" dir="s" state="O"/>
+
+    <connection from=":A_0" to="A_S1" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":B_0" to="B_S2" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":R_0" to="R_S1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":R_1" to="R_S2" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":S1_0" to="S1_A" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":S1_1" to="S1_R" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":S2_0" to="S2_R" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":S2_1" to="S2_B" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>
