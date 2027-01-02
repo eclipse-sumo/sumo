@@ -110,8 +110,10 @@ MSQueueExport::writeEdge(OutputDevice* of, double threshold, const std::function
         if (MSGlobals::gUseMesoSim) {
             double segmentOffset = 0.;
             for (const MESegment* segment = MSGlobals::gMesoNet->getSegmentForEdge(*edge); segment != nullptr; segment = segment->getNextSegment()) {
-                for (int qIdx = 0; qIdx < segment->numQueues(); ++qIdx) {
-                    writeMesoQueue(of, *edge, *segment, qIdx, segmentOffset, threshold, ensureOpen);
+                if (segment->getCarNumber() > 0) {
+                    for (int qIdx = 0; qIdx < segment->numQueues(); ++qIdx) {
+                        writeMesoQueue(of, *edge, *segment, qIdx, segmentOffset, threshold, ensureOpen);
+                    }
                 }
                 segmentOffset += segment->getLength();
             }
