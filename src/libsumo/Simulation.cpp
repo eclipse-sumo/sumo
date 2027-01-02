@@ -859,6 +859,8 @@ Simulation::getParameter(const std::string& objectID, const std::string& key) {
             return toString(vc.getLoadedVehicleNo());
         } else if (attrName == "vehicles.inserted") {
             return toString(vc.getDepartedVehicleNo());
+        } else if (attrName == "vehicles.arrived") {
+            return toString(vc.getArrivedVehicleNo());
         } else if (attrName == "vehicles.running") {
             return toString(vc.getRunningVehicleNo());
         } else if (attrName == "vehicles.waiting") {
