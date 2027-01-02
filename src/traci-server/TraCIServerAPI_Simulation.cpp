@@ -251,6 +251,7 @@ TraCIServerAPI_Simulation::processSet(TraCIServer& server, tcpip::Storage& input
     // variable
     int variable = inputStorage.readUnsignedByte();
     if (variable != libsumo::CMD_CLEAR_PENDING_VEHICLES
+            && variable != libsumo::CMD_RESET_INTERMODAL_ROUTER
             && variable != libsumo::CMD_SAVE_SIMSTATE
             && variable != libsumo::CMD_LOAD_SIMSTATE
             && variable != libsumo::VAR_PARAMETER
@@ -275,6 +276,10 @@ TraCIServerAPI_Simulation::processSet(TraCIServer& server, tcpip::Storage& input
             case libsumo::CMD_CLEAR_PENDING_VEHICLES:
                 //clear any pending vehicle insertions
                 libsumo::Simulation::clearPending(StoHelp::readTypedString(inputStorage, "A string is needed for clearing pending vehicles."));
+                break;
+            case libsumo::CMD_RESET_INTERMODAL_ROUTER:
+                StoHelp::readCompound(inputStorage, 0, "Resetting the intermodal router requires an empty compound.");
+                libsumo::Simulation::resetIntermodalRouter();
                 break;
             case libsumo::CMD_SAVE_SIMSTATE:
                 //save current simulation state

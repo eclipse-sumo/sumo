@@ -163,6 +163,7 @@ public:
 
     static void setScale(double value);
     static void clearPending(const std::string& routeID = "");
+    static void resetIntermodalRouter();
     static void saveState(const std::string& fileName);
     /// @brief quick-load simulation state from file and return the state time
     static double loadState(const std::string& fileName);

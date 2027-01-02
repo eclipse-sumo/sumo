@@ -986,6 +986,12 @@ Simulation::clearPending(const std::string& routeID) {
 
 
 void
+Simulation::resetIntermodalRouter() {
+    MSNet::getInstance()->resetIntermodalRouter();
+}
+
+
+void
 Simulation::saveState(const std::string& fileName) {
     MSStateHandler::saveState(fileName, MSNet::getInstance()->getCurrentTimeStep());
 }

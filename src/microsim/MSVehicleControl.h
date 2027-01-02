@@ -715,9 +715,6 @@ private:
     /// @brief The maximum minGap value encountered in the simulation
     double myMaxMinGap;
 
-    /// @brief List of vehicles which belong to public transport
-    std::vector<SUMOVehicle*> myPTVehicles;
-
     /// @brief List of vehicles which are going to be removed
 #ifdef HAVE_FOX
     MFXSynchQue<SUMOVehicle*, std::vector<SUMOVehicle*> > myPendingRemovals;

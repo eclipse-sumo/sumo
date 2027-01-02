@@ -1,0 +1,9 @@
+<additional>
+    <busStop id="start" lane="SC_0" startPos="5" endPos="15"/>
+    <busStop id="end" lane="CN_0" startPos="65" endPos="75"/>
+    <route id="scheduledRoute" edges="SC CN">
+        <stop busStop="start" until="10"/>
+        <stop busStop="end" until="30"/>
+    </route>
+    <vehicle id="scheduledBus" route="scheduledRoute" line="scheduled" depart="200"/>
+</additional>
