@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T03:58:53.218852+00:00 by Eclipse SUMO netconvert v1_29_0+0074-6ecfa7b9691c
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="source.nod.xml"/>
+        <edge-files value="source.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="source.xml"/>
+    </output>
+
+    <junctions>
+        <no-internal-links value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,6000.00,5000.00" origBoundary="0.00,0.00,6000.00,5000.00" projParameter="!"/>
+
+    <edge id="e1" from="n0" to="n1" priority="-1">
+        <lane id="e1_0" index="0" speed="27.78" length="6000.00" shape="0.00,-1.60 5996.00,-1.60"/>
+    </edge>
+    <edge id="e2" from="n1" to="n2" priority="-1">
+        <lane id="e2_0" index="0" speed="27.78" length="5000.00" shape="6004.80,4.00 6004.80,5000.00"/>
+        <lane id="e2_1" index="1" speed="27.78" length="5000.00" shape="6001.60,4.00 6001.60,5000.00"/>
+    </edge>
+
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-3.20"/>
+    <junction id="n1" type="priority" x="6000.00" y="0.00" incLanes="e1_0" intLanes="" shape="6000.00,4.00 6006.40,4.00 6006.11,1.80 6005.24,-0.00 6003.80,-1.40 6001.78,-2.40 5999.18,-3.00 5996.00,-3.20 5996.00,0.00 5998.22,0.44 5999.00,1.00 5999.56,1.78 5999.89,2.78">
+        <request index="0" response="00" foes="00"/>
+        <request index="1" response="00" foes="00"/>
+    </junction>
+    <junction id="n2" type="dead_end" x="6000.00" y="5000.00" incLanes="e2_0 e2_1" intLanes="" shape="6006.40,5000.00 6000.00,5000.00"/>
+
+    <connection from="e1" to="e2" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from="e1" to="e2" fromLane="0" toLane="1" dir="l" state="M"/>
+
+</net>

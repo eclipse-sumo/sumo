@@ -1,0 +1,12 @@
+<netconvertConfiguration>
+    <input>
+        <node-files value="input_nodes.nod.xml"/>
+        <edge-files value="input_edges.edg.xml"/>
+    </input>
+    <output>
+        <output-file value="input_net.net.xml"/>
+    </output>
+    <processing>
+        <no-internal-links value="true"/>
+    </processing>
+</netconvertConfiguration>

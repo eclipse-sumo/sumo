@@ -1,0 +1,14 @@
+[collate_file]
+html:*.html
+
+[file_encoding]
+output:utf-8
+
+[floating_point_tolerance]
+html:0.0101
+
+[run_dependent_text]
+output:^$
+errors:UserWarning: Matplotlib is currently using agg, which is a non-GUI backend{LINES 2}
+errors:UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown{LINES 2}
+errors:site-packages[\\/]matplotlib[\\/]axes[\\/]_base\.py:[0-9]+: DeprecationWarning: `row_stack` alias is deprecated\. Use `np\.vstack` directly\.{LINES 2}
