@@ -162,7 +162,7 @@
         <!-- Expected distance between two successive data sets -->
         <time-step value="60" type="TIME"/>
 
-        <!-- Write calibrators to FILE -->
+        <!-- Add calibrator flows for in-between detectors to the emitters output -->
         <calibrator-output value="false" synonymes="write-calibrators" deprecated="write-calibrators" type="BOOL"/>
 
         <!-- Include routes in the output which have no vehicles -->

@@ -97,7 +97,8 @@ Processing Options:
                                         flow times
   --time-step TIME                     Expected distance between two successive
                                         data sets
-  --calibrator-output                  Write calibrators to FILE
+  --calibrator-output                  Add calibrator flows for in-between
+                                        detectors to the emitters output
   --include-unused-routes              Include routes in the output which have
                                         no vehicles
   --revalidate-flows                   Checks whether detectors with calculated

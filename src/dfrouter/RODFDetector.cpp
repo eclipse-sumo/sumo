@@ -25,6 +25,7 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
 #include <cassert>
 #include "RODFDetector.h"
 #include <utils/common/FileHelpers.h>
@@ -268,8 +269,8 @@ RODFDetector::hasRoutes() const {
 }
 
 
-bool
-RODFDetector::writeEmitterDefinition(const std::string& file,
+void
+RODFDetector::writeEmitterDefinition(OutputDevice& out,
                                      const std::map<SUMOTime, RandomDistributor<int>* >& dists,
                                      const RODFDetectorFlows& flows,
                                      SUMOTime startTime, SUMOTime endTime,
@@ -278,33 +279,12 @@ RODFDetector::writeEmitterDefinition(const std::string& file,
                                      double scale,
                                      bool insertionsOnly,
                                      double defaultSpeed) const {
-    OutputDevice& out = OutputDevice::getDevice(file);
     OptionsCont& oc = OptionsCont::getOptions();
-    if (getType() != SOURCE_DETECTOR) {
-        out.writeXMLHeader("additional", "additional_file.xsd");
-    }
-    // routes
-    if (myRoutes != nullptr && myRoutes->get().size() != 0) {
-        const std::vector<RODFRouteDesc>& routes = myRoutes->get();
-        out.openTag(SUMO_TAG_ROUTE_DISTRIBUTION).writeAttr(SUMO_ATTR_ID, myID);
-        bool isEmptyDist = true;
-        for (std::vector<RODFRouteDesc>::const_iterator i = routes.begin(); i != routes.end(); ++i) {
-            if ((*i).overallProb > 0) {
-                isEmptyDist = false;
-            }
-        }
-        for (std::vector<RODFRouteDesc>::const_iterator i = routes.begin(); i != routes.end(); ++i) {
-            if (isEmptyDist) {
-                out.openTag(SUMO_TAG_ROUTE).writeAttr(SUMO_ATTR_REFID, (*i).routename).writeAttr(SUMO_ATTR_PROB, 1.0).closeTag();
-            } else if ((*i).overallProb > 0 || includeUnusedRoutes) {
-                out.openTag(SUMO_TAG_ROUTE).writeAttr(SUMO_ATTR_REFID, (*i).routename).writeAttr(SUMO_ATTR_PROB, (*i).overallProb).closeTag();
-            }
-        }
-        out.closeTag(); // routeDistribution
-    } else {
+    if (!hasRoutes()) {
         WRITE_ERRORF(TL("Detector '%' has no routes!?"), getID());
-        return false;
+        return;
     }
+    writeRouteDistribution(out, includeUnusedRoutes, false);
     // insertions
     int vehicleIndex = 0;
     if (insertionsOnly || flows.knows(myID)) {
@@ -421,10 +401,58 @@ RODFDetector::writeEmitterDefinition(const std::string& file,
             }
         }
     }
-    if (getType() != SOURCE_DETECTOR) {
-        out.close();
+}
+
+
+void
+RODFDetector::writeRouteDistribution(OutputDevice& out, bool includeUnusedRoutes, bool embedRoutes) const {
+    const auto& routes = getRouteVector();
+    const bool hasProbabilities = std::any_of(routes.begin(), routes.end(), [](const RODFRouteDesc& route) {
+        return route.overallProb > 0;
+    });
+    out.openTag(SUMO_TAG_ROUTE_DISTRIBUTION).writeAttr(SUMO_ATTR_ID, myID);
+    for (const auto& route : routes) {
+        if (!hasProbabilities || route.overallProb > 0 || includeUnusedRoutes) {
+            out.openTag(SUMO_TAG_ROUTE);
+            if (embedRoutes) {
+                out.writeAttr(SUMO_ATTR_EDGES, route.edges2Pass);
+            } else {
+                out.writeAttr(SUMO_ATTR_REFID, route.routename);
+            }
+            out.writeAttr(SUMO_ATTR_PROB, hasProbabilities ? route.overallProb : 1.).closeTag();
+        }
     }
-    return true;
+    out.closeTag();
+}
+
+
+void
+RODFDetector::writeCalibratorDefinition(OutputDevice& out, const RODFDetectorFlows& flows,
+                                       SUMOTime startTime, SUMOTime stepOffset,
+                                       bool includeUnusedRoutes, double scale) const {
+    if (!flows.knows(myID)) {
+        return;
+    }
+    if (!hasRoutes()) {
+        WRITE_ERRORF(TL("Detector '%' has no routes!?"), getID());
+        return;
+    }
+    writeRouteDistribution(out, includeUnusedRoutes, true);
+    out.openTag(SUMO_TAG_CALIBRATOR).writeAttr(SUMO_ATTR_ID, "calibrator_" + myID).writeAttr(SUMO_ATTR_POSITION, myPosition);
+    out.writeAttr(SUMO_ATTR_LANE, myLaneID).writeAttr(SUMO_ATTR_FRIENDLY_POS, true);
+    const double countToRate = scale * 3600. / STEPS2TIME(stepOffset);
+    SUMOTime time = startTime;
+    for (const auto& flow : flows.getFlowDefs(myID)) {
+        if (!flow.firstSet) {
+            out.openTag(SUMO_TAG_FLOW);
+            out.writeAttr(SUMO_ATTR_BEGIN, time2string(time));
+            out.writeAttr(SUMO_ATTR_END, time2string(time + stepOffset));
+            out.writeAttr(SUMO_ATTR_VEHSPERHOUR, MAX2(0., (flow.qPKW + flow.qLKW) * countToRate));
+            out.writeAttr(SUMO_ATTR_ROUTE, myID).closeTag();
+        }
+        time += stepOffset;
+    }
+    out.closeTag();
 }
 
 
@@ -664,38 +692,23 @@ RODFDetectorCon::writeEmitters(const std::string& file,
     }
 
 
-    for (std::vector<RODFDetector*>::const_iterator i = myDetectors.begin(); i != myDetectors.end(); ++i) {
-        RODFDetector* det = *i;
-        // get file name for values (emitter/calibrator definition)
-        std::string escapedID = StringUtils::escapeXML(det->getID());
-        std::string defFileName;
-        if (det->getType() == SOURCE_DETECTOR) {
-            defFileName = file;
-        } else if (writeCalibrators && det->getType() == BETWEEN_DETECTOR) {
-            defFileName = FileHelpers::getFilePath(file) + "calibrator_" + escapedID + ".def.xml";
-        } else {
-            defFileName = FileHelpers::getFilePath(file) + "other_" + escapedID + ".def.xml";
+    for (auto* det : myDetectors) {
+        const bool isCalibrator = writeCalibrators && det->getType() == BETWEEN_DETECTOR;
+        if (!isCalibrator && det->getType() != SOURCE_DETECTOR) {
             continue;
         }
-        // try to write the definition
-        double defaultSpeed = net.getEdge(det->getEdgeID())->getSpeedLimit();
-        //  ... compute routes' distribution over time
         std::map<SUMOTime, RandomDistributor<int>* > dists;
         if (!insertionsOnly && flows.knows(det->getID())) {
             det->buildDestinationDistribution(*this, startTime, endTime, stepOffset, net, dists);
         }
-        //  ... write the definition
-        if (!det->writeEmitterDefinition(defFileName, dists, flows, startTime, endTime, stepOffset, includeUnusedRoutes, scale, insertionsOnly, defaultSpeed)) {
-            // skip if something failed... (!!!)
-            continue;
+        if (isCalibrator) {
+            det->writeCalibratorDefinition(out, flows, startTime, stepOffset, includeUnusedRoutes, scale);
+        } else {
+            const double defaultSpeed = net.getEdge(det->getEdgeID())->getSpeedLimit();
+            det->writeEmitterDefinition(out, dists, flows, startTime, endTime, stepOffset,
+                                        includeUnusedRoutes, scale, insertionsOnly, defaultSpeed);
         }
-        //  ... clear temporary values
         clearDists(dists);
-        // write the declaration into the file
-        if (writeCalibrators && det->getType() == BETWEEN_DETECTOR) {
-            out.openTag(SUMO_TAG_CALIBRATOR).writeAttr(SUMO_ATTR_ID, "calibrator_" + escapedID).writeAttr(SUMO_ATTR_POSITION, det->getPos());
-            out.writeAttr(SUMO_ATTR_LANE, det->getLaneID()).writeAttr(SUMO_ATTR_FRIENDLY_POS, true).writeAttr(SUMO_ATTR_FILE, defFileName).closeTag();
-        }
     }
     out.close();
     if (separateVTypeOutput) {

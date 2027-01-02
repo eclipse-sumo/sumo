@@ -51,7 +51,7 @@ struct FlowDef {
     // initialise with 0
     mutable double isLKW;
     //
-    bool firstSet;
+    bool firstSet = false;
 };
 
 

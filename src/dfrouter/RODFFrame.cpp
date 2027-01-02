@@ -182,7 +182,7 @@ RODFFrame::fillOptions() {
     // saving further structures
     oc.doRegister("calibrator-output", new Option_Bool(false));
     oc.addSynonyme("calibrator-output", "write-calibrators", true);
-    oc.addDescription("calibrator-output", "Processing", TL("Write calibrators to FILE"));
+    oc.addDescription("calibrator-output", "Processing", TL("Add calibrator flows for in-between detectors to the emitters output"));
 
     oc.doRegister("include-unused-routes", new Option_Bool(false));
     oc.addDescription("include-unused-routes", "Processing", TL("Include routes in the output which have no vehicles"));
