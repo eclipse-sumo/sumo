@@ -1,0 +1,1 @@
+--osm-files osm.xml --no-internal-links --fringe.guess --no-turnarounds.fringe -o net.net.xml

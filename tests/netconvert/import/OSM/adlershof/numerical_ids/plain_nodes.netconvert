@@ -78,7 +78,7 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
     <node id="294168972" x="714.97" y="226.01" type="priority"/>
     <node id="294169339" x="544.28" y="302.42" type="right_before_left"/>
     <node id="294169342" x="495.08" y="307.55" type="priority"/>
-    <node id="294169618" x="541.18" y="150.49" type="priority"/>
+    <node id="294169618" x="541.18" y="150.49" type="priority" fringe="inner"/>
     <node id="294829385" x="858.87" y="482.32" type="priority"/>
     <node id="294829798" x="922.84" y="406.82" type="priority"/>
     <node id="294829881" x="892.27" y="511.28" type="priority"/>
