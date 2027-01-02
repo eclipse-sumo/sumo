@@ -1,22 +1,22 @@
-Loading net-file from 'motorway.net.xml' ... done (0ms).
+Loading net-file from 'motorway.net.xml' ... done (1ms).
 Loading additional-files from 'input_additional.add.xml' ... done (0ms).
 Loading route-files incrementally from 'input_routes.rou.xml'
 Loading done.
-Simulation version v1_27_1+0583-505f6c31ec2 started with time: 0.00.
-Simulation ended at time: 1905.00.
+Simulation version v1.29.0-0000000000 started with time: 0.00.
+Simulation ended at time: 1899.00.
 Reason: All vehicles have left the simulation.
 Performance:
- Duration: 0.58s
- Real time factor: 3290.16
- UPS: 355794.473230
+ Duration: 2.61s
+ Real time factor: 727.029
+ UPS: 76505.742726
 Vehicles:
- Inserted: 2243 (Loaded: 3600)
+ Inserted: 2209 (Loaded: 3600)
  Running: 0
  Waiting: 0
-Statistics (avg of 2243):
- RouteLength: 2726.10
- Speed: 29.86
- Duration: 91.84
+Statistics (avg of 2209):
+ RouteLength: 2684.12
+ Speed: 29.83
+ Duration: 90.46
  WaitingTime: 0.00
- TimeLoss: 14.78
+ TimeLoss: 14.64
  DepartDelay: 0.67

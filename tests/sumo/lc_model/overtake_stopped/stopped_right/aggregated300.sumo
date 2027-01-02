@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-08-25T12:37:55.619023+01:00 by Eclipse SUMO sumo v1_27_1+0469-e17aa8a62df
+<!-- generated on 2026-12-25T09:40:44.476025+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 This data file and the accompanying materials
 are made available under the terms of the Eclipse Public License v2.0
 which accompanies this distribution, and is available at
@@ -42,8 +42,8 @@ SPDX-License-Identifier: EPL-2.0 OR GPL-2.0-or-later
 <meandata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/meandata_file.xsd">
     <interval begin="0.00" end="1097.00" id="laneData">
         <edge id="beg2">
-            <lane id="beg2_0" sampledSeconds="15461.36" traveltime="97.11" overlapTraveltime="97.25" density="4.70" overlapDensity="4.71" laneDensity="4.70" occupancy="2.35" waitingTime="179.00" timeLoss="1018.86" speed="30.82" speedRelative="0.86" departed="199" arrived="213" entered="0" left="0" laneChangedFrom="229" laneChangedTo="243" flow="521.54" distance="475507.00"/>
-            <lane id="beg2_1" sampledSeconds="15010.81" traveltime="95.81" overlapTraveltime="95.96" density="4.57" overlapDensity="4.57" laneDensity="4.57" occupancy="2.29" waitingTime="7.00" timeLoss="2255.99" speed="31.23" speedRelative="0.87" departed="117" arrived="103" entered="0" left="0" laneChangedFrom="243" laneChangedTo="229" flow="513.70" distance="468353.38"/>
+            <lane id="beg2_0" sampledSeconds="15436.64" traveltime="97.35" overlapTraveltime="97.49" density="4.69" overlapDensity="4.70" laneDensity="4.69" occupancy="2.35" waitingTime="203.00" timeLoss="1071.14" speed="30.74" speedRelative="0.85" departed="199" arrived="223" entered="0" left="0" laneChangedFrom="234" laneChangedTo="258" flow="519.33" distance="473486.16"/>
+            <lane id="beg2_1" sampledSeconds="15180.99" traveltime="96.49" overlapTraveltime="96.64" density="4.62" overlapDensity="4.63" laneDensity="4.62" occupancy="2.31" waitingTime="26.00" timeLoss="2348.54" speed="31.01" speedRelative="0.86" departed="117" arrived="93" entered="0" left="0" laneChangedFrom="258" laneChangedTo="234" flow="515.91" distance="470374.24"/>
         </edge>
     </interval>
 </meandata>

@@ -1576,8 +1576,23 @@ MSLCM_LC2013::_wantsChange(
 
     // we wish to anticipate future speeds. This is difficult when the leading
     // vehicles are still accelerating so we resort to comparing speeds for the near future (1s) in this case
-    const bool acceleratingLeader = (neighLead.first != 0 && neighLead.first->getAcceleration() > 0)
-                                    || (leader.first != 0 && leader.first->getAcceleration() > 0);
+    // unless the neighboring lane permits a higher speed than ego could reach within 1s and than its leader could ever reach
+    const double maxSpeed1s = myVehicle.getSpeed() + myVehicle.getCarFollowModel().getMaxAccel();
+    const double leaderVMax = leader.first != nullptr ? leader.first->getLane()->getVehicleMaxSpeed(leader.first) : 0.;
+    const double refSpeed = MAX2(maxSpeed1s, leaderVMax) + 5 / 3.6;
+    const double neighSpeed = neighLead.first != nullptr ? MIN2(neighVMax, neighLead.first->getSpeed()) : neighVMax;
+    const MSLane* neighNext = neigh->bestContinuations.size() > 1 ? neigh->bestContinuations[1] : nullptr;
+    const MSLink* neighNextLink = neighNext != nullptr ? neigh->lane->getLinkTo(neighNext) : nullptr;
+    // the opposite direction lane carries oncoming vehicles and their speed does not show which
+    // speed ego can reach. Changes to this lane and back always use the 1s anticipation
+    const bool currPotentialGain = !checkOpposite && !hasBidiNeighLeader && driveToNextStop == -std::numeric_limits<double>::max()
+                                   && (leader.first != nullptr || currentDist < neighDist || neighVMax > vMax);
+    const bool neighPrioritized = !curr->lane->getEdge().isRoundabout()
+                                  && (neighNext == nullptr ? best->bestContinuations.size() <= 1
+                                      : (!neighNext->getEdge().isRoundabout() && neighNextLink != nullptr && neighNextLink->havePriority()));
+    const bool fastNeighLane = currPotentialGain && neighPrioritized && neighSpeed > refSpeed;
+    const bool acceleratingLeader = !fastNeighLane && ((neighLead.first != 0 && neighLead.first->getAcceleration() > 0)
+                                    || (leader.first != 0 && leader.first->getAcceleration() > 0));
     double neighLaneVSafe = MIN2(neighVMax, anticipateFollowSpeed(neighLead, neighDist, neighVMax, acceleratingLeader));
     thisLaneVSafe = MIN2(thisLaneVSafe, anticipateFollowSpeed(leader, currentDist, vMax, acceleratingLeader));
     //std::cout << SIMTIME << " veh=" << myVehicle.getID() << " thisLaneVSafe=" << thisLaneVSafe << " neighLaneVSafe=" << neighLaneVSafe << "\n";
@@ -1961,7 +1976,7 @@ MSLCM_LC2013::anticipateFollowSpeed(const std::pair<MSVehicle*, double>& leaderD
     }
     futureSpeed = MIN2(vMax, futureSpeed);
     if (leader != nullptr && gap > 0 && mySpeedGainLookahead > 0) {
-        const double futureLeaderSpeed = acceleratingLeader ? leader->getLane()->getVehicleMaxSpeed(leader) : leader->getSpeed();
+        const double futureLeaderSpeed = leader->getAcceleration() > 0 ? leader->getLane()->getVehicleMaxSpeed(leader) : leader->getSpeed();
         const double deltaV = vMax - futureLeaderSpeed;
         if (deltaV > 0 && gap > 0) {
             const double secGap = getCarFollowModel().getSecureGap(&myVehicle, leader, futureSpeed, leader->getSpeed(), getCarFollowModel().getMaxDecel());
