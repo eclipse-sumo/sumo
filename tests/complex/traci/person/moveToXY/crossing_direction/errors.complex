@@ -1,0 +1,2 @@
+Warning: Person 'p0' entered crossing lane ':M_c0_0' without registering approach, time=1.80
+Warning: Could not map position 0.00,3.30 onto lane ':M_w0_0' (fromLane=':M_c0_0' toLane='ME_0') for person 'p0' time=8.30.

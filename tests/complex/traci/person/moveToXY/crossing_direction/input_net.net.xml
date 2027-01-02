@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<net version="1.20" junctionCornerDetail="5" walkingareas="true" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-100.00,0.00,100.00,0.00" origBoundary="-100.00,0.00,100.00,0.00" projParameter="!"/>
+
+    <edge id=":E_0" function="internal">
+        <lane id=":E_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="100.00,-1.60 101.20,-0.80 101.60,0.00 101.20,0.80 100.00,1.60"/>
+    </edge>
+    <edge id=":E_w0" function="walkingarea">
+        <lane id=":E_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="100.00,3.20 100.00,6.20 100.00,-6.20 100.00,-3.20"/>
+    </edge>
+    <edge id=":M_0" function="internal">
+        <lane id=":M_0_0" index="0" disallow="pedestrian" speed="13.89" length="4.00" shape="2.00,1.60 -2.00,1.60"/>
+    </edge>
+    <edge id=":M_1" function="internal">
+        <lane id=":M_1_0" index="0" disallow="pedestrian" speed="13.89" length="4.00" shape="-2.00,-1.60 2.00,-1.60"/>
+    </edge>
+    <edge id=":M_c0" function="crossing" crossingEdges="MW WM">
+        <lane id=":M_c0_0" index="0" allow="pedestrian" speed="2.78" length="6.40" width="4.00" shape="-0.00,3.20 -0.00,-3.20" outlineShape="-2.00,3.20 -2.00,-3.20 2.00,-3.20 2.00,3.20"/>
+    </edge>
+    <edge id=":M_w0" function="walkingarea">
+        <lane id=":M_w0_0" index="0" allow="pedestrian" speed="2.78" length="3.00" width="4.00" shape="2.00,3.20 -2.00,3.20 -2.00,6.20 2.00,6.20 2.00,3.20"/>
+    </edge>
+    <edge id=":M_w1" function="walkingarea">
+        <lane id=":M_w1_0" index="0" allow="pedestrian" speed="2.78" length="3.00" width="4.00" shape="2.00,-3.20 2.00,-6.20 -2.00,-6.20 -2.00,-3.20 2.00,-3.20"/>
+    </edge>
+    <edge id=":W_0" function="internal">
+        <lane id=":W_0_0" index="0" disallow="pedestrian" speed="3.65" length="4.67" shape="-100.00,1.60 -101.20,0.80 -101.60,0.00 -101.20,-0.80 -100.00,-1.60"/>
+    </edge>
+    <edge id=":W_w0" function="walkingarea">
+        <lane id=":W_w0_0" index="0" allow="pedestrian" speed="2.78" length="9.40" width="3.00" shape="-100.00,-3.20 -100.00,-6.20 -100.00,6.20 -100.00,3.20"/>
+    </edge>
+
+    <edge id="EM" from="E" to="M" priority="-1">
+        <lane id="EM_0" index="0" allow="pedestrian" speed="13.89" length="98.00" width="3.00" shape="100.00,4.70 2.00,4.70"/>
+        <lane id="EM_1" index="1" disallow="pedestrian" speed="13.89" length="98.00" shape="100.00,1.60 2.00,1.60"/>
+    </edge>
+    <edge id="ME" from="M" to="E" priority="-1">
+        <lane id="ME_0" index="0" allow="pedestrian" speed="13.89" length="98.00" width="3.00" shape="2.00,-4.70 100.00,-4.70"/>
+        <lane id="ME_1" index="1" disallow="pedestrian" speed="13.89" length="98.00" shape="2.00,-1.60 100.00,-1.60"/>
+    </edge>
+    <edge id="MW" from="M" to="W" priority="-1">
+        <lane id="MW_0" index="0" allow="pedestrian" speed="13.89" length="98.00" width="3.00" shape="-2.00,4.70 -100.00,4.70"/>
+        <lane id="MW_1" index="1" disallow="pedestrian" speed="13.89" length="98.00" shape="-2.00,1.60 -100.00,1.60"/>
+    </edge>
+    <edge id="WM" from="W" to="M" priority="-1">
+        <lane id="WM_0" index="0" allow="pedestrian" speed="13.89" length="98.00" width="3.00" shape="-100.00,-4.70 -2.00,-4.70"/>
+        <lane id="WM_1" index="1" disallow="pedestrian" speed="13.89" length="98.00" shape="-100.00,-1.60 -2.00,-1.60"/>
+    </edge>
+
+    <junction id="E" type="priority" x="100.00" y="0.00" incLanes="ME_0 ME_1" intLanes=":E_0_0" shape="100.00,0.00 100.00,-6.20 100.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="M" type="priority" x="0.00" y="0.00" incLanes="EM_0 EM_1 WM_0 WM_1 :M_w0_0" intLanes=":M_0_0 :M_1_0 :M_c0_0" shape="2.00,6.20 2.00,-6.20 -2.00,-6.20 -2.00,6.20">
+        <request index="0" response="100" foes="100" cont="0"/>
+        <request index="1" response="100" foes="100" cont="0"/>
+        <request index="2" response="000" foes="011" cont="0"/>
+    </junction>
+    <junction id="W" type="priority" x="-100.00" y="0.00" incLanes="MW_0 MW_1" intLanes=":W_0_0" shape="-100.00,0.00 -100.00,6.20 -100.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="EM" to="MW" fromLane="1" toLane="1" via=":M_0_0" dir="s" state="m"/>
+    <connection from="ME" to="EM" fromLane="1" toLane="1" via=":E_0_0" dir="t" state="M"/>
+    <connection from="MW" to="WM" fromLane="1" toLane="1" via=":W_0_0" dir="t" state="M"/>
+    <connection from="WM" to="ME" fromLane="1" toLane="1" via=":M_1_0" dir="s" state="m"/>
+
+    <connection from=":E_0" to="EM" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":M_0" to="MW" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":M_1" to="ME" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":W_0" to="WM" fromLane="0" toLane="1" dir="t" state="M"/>
+
+    <connection from=":E_w0" to="EM" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="ME" to=":E_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":M_c0" to=":M_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":M_w0" to=":M_c0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":M_w0" to="MW" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="EM" to=":M_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":M_w1" to="ME" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="WM" to=":M_w1" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":W_w0" to="WM" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="MW" to=":W_w0" fromLane="0" toLane="0" dir="s" state="M"/>
+</net>

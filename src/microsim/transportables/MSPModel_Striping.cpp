@@ -2394,7 +2394,11 @@ MSPModel_Striping::PState::moveToXY(MSPerson* p, Position pos, MSLane* lane, dou
         }
         // guess direction
         const double angleDiff = GeomHelper::getMinAngleDiff(angle, oldAngle);
-        if (myStage->getNextRouteEdge() != nullptr) {
+        if (lane->isCrossing()) {
+            // both ends of a crossing belong to the same junction so the route does not reveal the direction
+            const double laneAngle = GeomHelper::naviDegree(lane->getShape().rotationAtOffset(lane->interpolateLanePosToGeometryPos(lanePos)));
+            myDir = GeomHelper::getMinAngleDiff(angle, laneAngle) <= 90 ? FORWARD : BACKWARD;
+        } else if (myStage->getNextRouteEdge() != nullptr) {
             if (myStage->getEdge()->getToJunction() == myStage->getNextRouteEdge()->getFromJunction() ||
                     myStage->getEdge()->getToJunction() == myStage->getNextRouteEdge()->getToJunction()) {
                 myDir = FORWARD;
