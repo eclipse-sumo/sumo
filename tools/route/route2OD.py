@@ -36,18 +36,18 @@ from sumolib.miscutils import parseTime  # noqa
 
 def get_options(args=None):
     optParser = sumolib.options.ArgumentParser(description="Add fromTaz and toTaz to a route file")
-    optParser.add_argument("-r", "--route-file", dest="routefile",
+    optParser.add_argument("-r", "--route-file", category="input", dest="routefile",
                            help="define the input route file (mandatory)")
-    optParser.add_argument("-a", "--taz-files", dest="tazfiles",
+    optParser.add_argument("-a", "--taz-files", category="input", dest="tazfiles",
                            help="define the files to load TAZ (districts); "
                            "it is mandatory when generating taz-based OD file")
-    optParser.add_argument("-o", "--output-file", dest="outfile",
+    optParser.add_argument("-o", "--output-file", category="output", dest="outfile",
                            help="define the output filename (mandatory)")
-    optParser.add_argument("-i", "--interval",
+    optParser.add_argument("-i", "--interval", category="time",
                            help="define the output aggregation interval")
-    optParser.add_argument("--id", default="DEFAULT_VEHTYPE", dest="intervalID",
+    optParser.add_argument("--id", category="output", default="DEFAULT_VEHTYPE", dest="intervalID",
                            help="define the output aggregation interval")
-    optParser.add_argument("-s", "--seed", type=int, default=42, help="random seed")
+    optParser.add_argument("-s", "--seed", category="random", type=int, default=42, help="random seed")
     optParser.add_argument("--edge-relations", action="store_true", dest="edgeod", default=False,
                            help="generate edgeRelations instead of tazRelations")
 

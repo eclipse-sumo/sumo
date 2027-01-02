@@ -19,3 +19,6 @@ edge
 
 # edge is part of two taz
 ambiguous_taz
+
+# Netedit tool option groups
+save_template
