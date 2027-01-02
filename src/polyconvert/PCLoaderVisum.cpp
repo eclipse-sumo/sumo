@@ -329,6 +329,8 @@ PCLoaderVisum::load(const std::string& file, OptionsCont& oc, PCPolyContainer& t
                     while (toFill.getPolygons().get(id) != nullptr) {
                         id = origId + "#" + toString(index++);
                     }
+                    // districts and areas are closed shapes
+                    vec.closePolygon();
                     SUMOPolygon* poly = new SUMOPolygon(id, type, color, vec, false, false, 1, layer);
                     toFill.add(poly);
                 }
@@ -382,7 +384,8 @@ PCLoaderVisum::load(const std::string& file, OptionsCont& oc, PCPolyContainer& t
                     while (toFill.getPolygons().get(id) != nullptr) {
                         id = origId + "#" + toString(index++);
                     }
-                    const auto shape = teilflaechen[flaechenelemente[area]];
+                    PositionVector shape = teilflaechen[flaechenelemente[area]];
+                    shape.closePolygon();
                     SUMOPolygon* poly = new SUMOPolygon(id, type, color, shape, false, false, 1, layer);
                     toFill.add(poly);
                 } else {

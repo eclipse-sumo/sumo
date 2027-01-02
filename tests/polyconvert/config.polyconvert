@@ -5,6 +5,7 @@ copy_test_path:input_poi.poi.xml
 copy_test_path:input.geojson
 copy_test_path:dlr_navteq_pois.txt
 copy_test_path:dlr_navteq_polygons.txt
+copy_test_path:input_visum.net
 copy_test_path:osm.xml
 copy_test_path:typemap.xml
 copy_test_path:data
