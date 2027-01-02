@@ -24,6 +24,8 @@ if hasattr(os, "add_dll_directory"):
 
 from traci import connection, constants, exceptions, _vehicle, _person, _trafficlight, _simulation, _gui  # noqa
 from traci.step import StepManager, StepListener  # noqa
+from traci import modifiers  # noqa
+from traci.modifiers import ModifierManager  # noqa
 from .libtraci import vehicle, simulation, person, trafficlight, gui  # noqa
 from .libtraci import *  # noqa
 from .libtraci import TraCIStage, TraCINextStopData, TraCIReservation, TraCILogic, TraCIPhase, TraCIException  # noqa
