@@ -109,11 +109,7 @@ Simulation::setOrder(int order) {
 
 void
 Simulation::load(const std::vector<std::string>& args) {
-    std::unique_lock<std::mutex> lock{ libtraci::Connection::getActive().getMutex() };
-    tcpip::Storage content;
-    content.writeUnsignedByte(libsumo::TYPE_STRINGLIST);
-    content.writeStringList(args);
-    Connection::getActive().doCommand(libsumo::CMD_LOAD, -1, "", &content);
+    Connection::getActive().load(args);
 }
 
 
