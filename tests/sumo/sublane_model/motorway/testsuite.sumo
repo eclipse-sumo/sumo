@@ -62,6 +62,10 @@ change_reason
 
 # test given change reason in lanechange-output
 change_reason2
+
+# report the end of a sublane maneuver that changes lanes in a single step
+change_ended_same_step
+
 overtaking_right_forbidden
 strategic_disable
 
