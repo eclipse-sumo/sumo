@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+  <node id="long_inRoad" x="0" y="0" />
+  <node id="long_inBike" x="0" y="-6" />
+  <node id="long_junction" x="100" y="0" />
+  <node id="long_outRoad" x="200" y="0" />
+  <node id="long_outBike" x="200" y="-6" />
+  <node id="short_inRoad" x="0" y="80" />
+  <node id="short_inBike" x="0" y="74" />
+  <node id="short_junction" x="14" y="80" />
+  <node id="short_outRoad" x="28" y="80" />
+  <node id="short_outBike" x="28" y="74" />
+</nodes>

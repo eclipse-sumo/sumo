@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="long_inRoad" from="long_inRoad" to="long_junction" numLanes="2" width="3.20" allow="passenger bicycle" shape="0,0 100,0" />
+  <edge id="long_outRoad" from="long_junction" to="long_outRoad" numLanes="2" width="3.20" allow="passenger bicycle" shape="100,0 200,0" />
+  <edge id="long_inBike" from="long_inBike" to="long_junction" numLanes="1" width="2.00" allow="bicycle" shape="0,-6 100,-6" />
+  <edge id="long_outBike" from="long_junction" to="long_outBike" numLanes="1" width="2.00" allow="bicycle" shape="100,-6 200,-6" />
+  <edge id="short_inRoad" from="short_inRoad" to="short_junction" numLanes="2" width="3.20" allow="passenger bicycle" shape="0,80 14,80" />
+  <edge id="short_outRoad" from="short_junction" to="short_outRoad" numLanes="2" width="3.20" allow="passenger bicycle" shape="14,80 28,80" />
+  <edge id="short_inBike" from="short_inBike" to="short_junction" numLanes="1" width="2.00" allow="bicycle" shape="0,74 14,74" />
+  <edge id="short_outBike" from="short_junction" to="short_outBike" numLanes="1" width="2.00" allow="bicycle" shape="14,74 28,74" />
+</edges>
