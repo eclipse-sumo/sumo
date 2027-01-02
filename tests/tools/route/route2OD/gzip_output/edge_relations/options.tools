@@ -1,0 +1,2 @@
+-r input_routes.rou.xml -o od.xml.gz -i 10 --edge-relations
+tools/route/route2OD.py
