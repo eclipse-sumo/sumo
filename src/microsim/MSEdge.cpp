@@ -781,8 +781,9 @@ MSEdge::getDepartLane(MSVehicle& veh) const {
         case DepartLaneDefinition::ALLOWED_FREE: {
             const SUMOVehicleClass vClass = veh.getVehicleType().getVehicleClass();
             const std::vector<MSLane*>* allowed = nullptr;
-            if (dld == DepartLaneDefinition::ALLOWED_FREE && veh.getRoute().size() != 1) {
-                allowed = allowedLanes(**(veh.getRoute().begin() + 1), vClass);
+            const MSEdge* nextEdge = dld == DepartLaneDefinition::ALLOWED_FREE ? veh.succEdge(1) : nullptr;
+            if (nextEdge != nullptr) {
+                allowed = allowedLanes(*nextEdge, vClass);
             }
             if (allowed == nullptr) {
                 allowed = allowedLanes(vClass);
