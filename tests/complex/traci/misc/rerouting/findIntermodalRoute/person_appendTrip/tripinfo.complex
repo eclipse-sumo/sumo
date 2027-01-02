@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-25T21:06:29.624319+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="input_net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+        <additional-files value="input_additional.add.xml,input_additional2.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="tripinfo.xml"/>
+    </output>
+
+    <report>
+        <no-step-log value="true"/>
+    </report>
+
+    <tripinfo_device>
+        <device.tripinfo.probability value="0"/>
+    </tripinfo_device>
+
+    <traci_server>
+        <remote-port value="35269"/>
+    </traci_server>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <personinfo id="error" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.08" duration="1.00" waitingTime="0.00" timeLoss="0.00" traveltime="0.00">
+        <stop duration="1.00" arrival="2.00" arrivalPos="10.00" actType="waiting"/>
+    </personinfo>
+    <personinfo id="car" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.01" duration="338.00" waitingTime="0.00" timeLoss="27.56" traveltime="338.00">
+        <ride waitingTime="0.00" vehicle="car_append0" depart="1.00" arrival="116.00" arrivalPos="50.00" duration="115.00" routeLength="1538.36" timeLoss="10.52"/>
+        <ride waitingTime="0.00" vehicle="car_append0.1" depart="116.00" arrival="196.00" arrivalPos="492.80" duration="80.00" routeLength="1944.38" timeLoss="7.78"/>
+        <ride waitingTime="0.00" vehicle="car_appendb0" depart="196.00" arrival="339.00" arrivalPos="243.80" duration="143.00" routeLength="750.79" timeLoss="9.26"/>
+    </personinfo>
+    <personinfo id="walk" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="0.94" duration="472.00" waitingTime="0.00" timeLoss="49.82" traveltime="472.00">
+        <walk depart="1.00" departPos="10.00" arrival="473.00" arrivalPos="967.60" duration="472.00" routeLength="550.19" timeLoss="49.82" maxSpeed="1.30" waitingTime="0.00"/>
+    </personinfo>
+    <personinfo id="public" depart="1.00" type="DEFAULT_PEDTYPE" speedFactor="1.06" duration="1491.00" waitingTime="244.00" timeLoss="101.96" traveltime="1247.00">
+        <walk depart="1.00" departPos="10.00" arrival="69.00" arrivalPos="100.00" duration="68.00" routeLength="90.00" timeLoss="6.87" maxSpeed="1.47" waitingTime="0.00"/>
+        <walk depart="69.00" departPos="100.00" arrival="215.00" arrivalPos="81.39" duration="146.00" routeLength="196.61" timeLoss="12.46" maxSpeed="1.47" waitingTime="0.00"/>
+        <access stop="stopA_E" depart="215.00" arrival="284.00" duration="69.00" routeLength="102.24"/>
+        <ride waitingTime="244.00" vehicle="train_train2:0.0" depart="528.00" arrival="640.00" arrivalPos="1450.00" duration="112.00" routeLength="1100.00" timeLoss="0.00"/>
+        <access stop="stopC_E" depart="640.00" arrival="650.00" duration="10.00" routeLength="15.46"/>
+        <walk depart="650.00" departPos="109.86" arrival="928.00" arrivalPos="243.80" duration="278.00" routeLength="368.88" timeLoss="27.44" maxSpeed="1.47" waitingTime="0.00"/>
+        <walk depart="928.00" departPos="243.80" arrival="1492.00" arrivalPos="493.80" duration="564.00" routeLength="749.08" timeLoss="55.19" maxSpeed="1.47" waitingTime="0.00"/>
+    </personinfo>
+</tripinfos>

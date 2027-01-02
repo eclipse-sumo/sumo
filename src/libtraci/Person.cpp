@@ -460,6 +460,28 @@ Person::appendWalkingStage(const std::string& personID, const std::vector<std::s
 
 
 void
+Person::appendTrip(const std::string& personID, const std::string& toEdge, const std::string& modes,
+                   const std::string& vTypes, double arrivalPos, double walkFactor) {
+    tcpip::Storage content;
+    content.writeUnsignedByte(libsumo::TYPE_COMPOUND);
+    content.writeInt(6);
+    content.writeUnsignedByte(libsumo::TYPE_INTEGER);
+    content.writeInt(libsumo::STAGE_TRIP);
+    content.writeUnsignedByte(libsumo::TYPE_STRING);
+    content.writeString(toEdge);
+    content.writeUnsignedByte(libsumo::TYPE_STRING);
+    content.writeString(modes);
+    content.writeUnsignedByte(libsumo::TYPE_STRING);
+    content.writeString(vTypes);
+    content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+    content.writeDouble(arrivalPos);
+    content.writeUnsignedByte(libsumo::TYPE_DOUBLE);
+    content.writeDouble(walkFactor);
+    Dom::set(libsumo::APPEND_STAGE, personID, &content);
+}
+
+
+void
 Person::removeStage(const std::string& personID, int nextStageIndex) {
     Dom::setInt(libsumo::REMOVE_STAGE, personID, nextStageIndex);
 }

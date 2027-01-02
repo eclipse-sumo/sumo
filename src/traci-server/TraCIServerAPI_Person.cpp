@@ -145,6 +145,17 @@ TraCIServerAPI_Person::processSet(TraCIServer& server, tcpip::Storage& inputStor
                         const double speed = StoHelp::readTypedDouble(inputStorage, "Fifth parameter (speed) requires a double.");
                         const std::string stopID = StoHelp::readTypedString(inputStorage, "Sixth parameter (stopID) requires a string.");
                         libsumo::Person::appendWalkingStage(id, edgeIDs, arrivalPos, duration, speed, stopID);
+                    } else if (stageType == libsumo::STAGE_TRIP) {
+                        // route an intermodal trip and append the resulting stages
+                        if (parameterCount != 6) {
+                            return server.writeErrorStatusCmd(libsumo::CMD_SET_PERSON_VARIABLE, "Adding a trip needs six parameters.", outputStorage);
+                        }
+                        const std::string edgeID = StoHelp::readTypedString(inputStorage, "Second parameter (toEdge) requires a string.");
+                        const std::string modes = StoHelp::readTypedString(inputStorage, "Third parameter (modes) requires a string.");
+                        const std::string vTypes = StoHelp::readTypedString(inputStorage, "Fourth parameter (vTypes) requires a string.");
+                        const double arrivalPos = StoHelp::readTypedDouble(inputStorage, "Fifth parameter (arrivalPos) requires a double.");
+                        const double walkFactor = StoHelp::readTypedDouble(inputStorage, "Sixth parameter (walkFactor) requires a double.");
+                        libsumo::Person::appendTrip(id, edgeID, modes, vTypes, arrivalPos, walkFactor);
                     } else {
                         return server.writeErrorStatusCmd(libsumo::CMD_SET_PERSON_VARIABLE, "Invalid stage type for person '" + id + "'", outputStorage);
                     }

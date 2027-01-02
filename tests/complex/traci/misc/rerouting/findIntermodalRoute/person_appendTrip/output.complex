@@ -1,0 +1,30 @@
+ Retrying in 1 seconds
+public (5 remaining stages)
+  type=0 line='' destStop='' arrivalPos=10.00 edges=A0B0
+  type=2 line='' destStop='' arrivalPos=100.00 edges=A0B0
+  type=2 line='' destStop='stopA_E' arrivalPos=81.39 edges=A0B0 accessA
+  type=3 line='ANY' destStop='stopC_E' arrivalPos=1400.00 edges=railWE
+  type=2 line='' destStop='' arrivalPos=243.80 edges=accessC B0B1
+walk (2 remaining stages)
+  type=0 line='' destStop='' arrivalPos=10.00 edges=A0B0
+  type=2 line='' destStop='' arrivalPos=967.60 edges=A0B0 A1A0 B1A1
+car (4 remaining stages)
+  type=0 line='' destStop='' arrivalPos=10.00 edges=A0B0
+  type=3 line='car_append0' destStop='' arrivalPos=50.00 edges=B1A1
+  type=3 line='car_append0.1' destStop='' arrivalPos=492.80 edges=A0B0
+  type=3 line='car_appendb0' destStop='' arrivalPos=243.80 edges=B0B1
+Error: Invalid edge 'unknown' for person: 'error'
+Error: Unknown person mode 'plane' for person 'error';
+ must be a combination of ("car", "taxi", "bicycle" or "public")
+Error: The vehicle type 'unknown' in a trip for person 'error' is not known.
+Error: Invalid arrivalPos for trip of person 'error'.
+Error: No connection found between edge 'A0B0' and edge 'railWE' for person 'error'.
+error (2 remaining stages)
+  type=0 line='' destStop='' arrivalPos=10.00 edges=A0B0
+  type=1 line='' destStop='' arrivalPos=10.00 edges=A0B0
+riding train_train2:0.0
+public (3 remaining stages)
+  type=3 line='ANY' destStop='stopC_E' arrivalPos=1400.00 edges=railWE railWE
+  type=2 line='' destStop='' arrivalPos=243.80 edges=accessC B0B1
+  type=2 line='' destStop='' arrivalPos=493.80 edges=B0B1 A1B1
+persons left: ()

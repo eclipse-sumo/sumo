@@ -307,6 +307,18 @@ class PersonDomain(VTypeDomain):
         values = [4, tc.STAGE_DRIVING, toEdge, lines, stopID]
         self._setCmd(tc.APPEND_STAGE, personID, format, *values)
 
+    def appendTrip(self, personID, toEdge, modes="", vTypes="", arrivalPos=tc.INVALID_DOUBLE_VALUE, walkFactor=-1):
+        """appendTrip(string, string, string, string, double, double)
+        Computes an intermodal route from the end of the last stage of the given person to toEdge
+        and appends the resulting stages to the plan of the person.
+        modes is a space-separated list of "car", "taxi", "bicycle" and "public" (walking is always possible).
+        vTypes is a space-separated list of types for personal vehicles.
+        Raises TraCIException if no route is found.
+        """
+        format = "tisssdd"
+        values = [6, tc.STAGE_TRIP, toEdge, modes, vTypes, arrivalPos, walkFactor]
+        self._setCmd(tc.APPEND_STAGE, personID, format, *values)
+
     def appendStage(self, personID, stage):
         """appendStage(string, stage)
         Appends a stage object to the plan of the given person

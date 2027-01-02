@@ -621,6 +621,21 @@ Person::add(const std::string& personID, const std::string& edgeID, double pos, 
     }
 }
 
+/// @brief returns the person modes for the given personal vehicle types
+static SVCPermissions
+getVTypeModes(const std::string& vTypes, const std::string& personID) {
+    SVCPermissions modeSet = 0;
+    for (const std::string& vtypeid : StringTokenizer(vTypes).getVector()) {
+        const MSVehicleType* const vType = MSNet::getInstance()->getVehicleControl().getVType(vtypeid);
+        if (vType == nullptr) {
+            throw TraCIException("The vehicle type '" + vtypeid + "' in a trip for person '" + personID + "' is not known.");
+        }
+        modeSet |= (vType->getVehicleClass() == SVC_BICYCLE) ? SVC_BICYCLE : SVC_PASSENGER;
+    }
+    return modeSet;
+}
+
+
 MSStage*
 Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
     MSStoppingPlace* bs = nullptr;
@@ -707,15 +722,7 @@ Person::convertTraCIStage(const TraCIStage& stage, const std::string personID) {
             } else {
                 to = edges.back();
             }
-            SVCPermissions modeSet = 0;
-            MSVehicleControl& vehControl = MSNet::getInstance()->getVehicleControl();
-            for (std::string vtypeid : StringTokenizer(stage.vType).getVector()) {
-                const MSVehicleType* const vType = vehControl.getVType(vtypeid);
-                if (vType == nullptr) {
-                    throw TraCIException("The vehicle type '" + vtypeid + "' in a trip for person '" + personID + "' is not known.");
-                }
-                modeSet |= (vType->getVehicleClass() == SVC_BICYCLE) ? SVC_BICYCLE : SVC_PASSENGER;
-            }
+            SVCPermissions modeSet = getVTypeModes(stage.vType, personID);
             if (stage.line.empty()) {
                 modeSet = p->getParameter().modes;
             } else {
@@ -839,6 +846,69 @@ Person::appendWalkingStage(const std::string& personID, const std::vector<std::s
         }
     }
     p->appendStage(new MSStageWalking(p->getID(), edges, bs, TIME2STEPS(duration), speed, p->getArrivalPos(), arrivalPos, MSPModel::UNSPECIFIED_POS_LAT));
+}
+
+
+void
+Person::appendTrip(const std::string& personID, const std::string& toEdge, const std::string& modes,
+                   const std::string& vTypes, double arrivalPos, double walkFactor) {
+    MSPerson* p = getPerson(personID);
+    const MSEdge* const to = MSEdge::dictionary(toEdge);
+    if (to == nullptr) {
+        throw TraCIException("Invalid edge '" + toEdge + "' for person: '" + personID + "'");
+    }
+    SVCPermissions modeSet = getVTypeModes(vTypes, personID);
+    std::string errorMsg;
+    if (!SUMOVehicleParameter::parsePersonModes(modes, "person", personID, modeSet, errorMsg)) {
+        throw TraCIException(errorMsg);
+    }
+    const bool hasArrivalPos = arrivalPos != INVALID_DOUBLE_VALUE;
+    if (!hasArrivalPos) {
+        arrivalPos = to->getLength() / 2;
+    } else if (fabs(arrivalPos) > to->getLength()) {
+        throw TraCIException("Invalid arrivalPos for trip of person '" + personID + "'.");
+    } else if (arrivalPos < 0) {
+        arrivalPos += to->getLength();
+    }
+    if (walkFactor < 0) {
+        walkFactor = OptionsCont::getOptions().getFloat("persontrip.walkfactor");
+    }
+    const MSStage* const last = p->getNextStage(p->getNumRemainingStages() - 1);
+    const MSEdge* const from = last->getDestination();
+    if (from->isTazConnector()) {
+        throw TraCIException("Cannot append a trip to person '" + personID + "' because the last stage ends at a TAZ.");
+    }
+    double departPos = last->getArrivalPos();
+    if (departPos == INVALID_DOUBLE_VALUE) {
+        // a trip stage which is not yet routed may lack an arrival position
+        departPos = from->getLength() / 2;
+    }
+    MSStageTrip trip(from, last->getDestinationStop(), to, nullptr, -1, modeSet, vTypes, -1, walkFactor,
+                     OptionsCont::getOptions().getString("persontrip.default.group"),
+                     MSPModel::UNSPECIFIED_POS_LAT, true, arrivalPos);
+    trip.setOrigin(from, last->getDestinationStop(), departPos);
+    trip.setAppended();
+    if (hasArrivalPos) {
+        trip.markSet(VEHPARS_ARRIVALPOS_SET);
+    }
+    const SUMOTime time = MAX2(SIMSTEP, p->getParameter().depart);
+    MSStageWaiting start(from, last->getDestinationStop(), -1, time, departPos, "start", true);
+    std::vector<MSStage*> stages;
+    MSNet* const net = MSNet::getInstance();
+    const std::string error = trip.reroute(time, net->getIntermodalRouter(0), p, &start, from, to, stages);
+    // costs remain unset without a route (also when route errors are ignored)
+    if (!error.empty() || trip.getCosts() < 0) {
+        for (MSStage* const stage : stages) {
+            delete stage;
+        }
+        throw TraCIException(error.empty() ? "No connection found between edge '" + from->getID() + "' and edge '" + toEdge + "' for person '" + personID + "'." : error);
+    }
+    trip.addPendingVehicle(net);
+    for (MSStage* const stage : stages) {
+        // the trip object does not outlive this function
+        stage->setTrip(nullptr);
+        p->appendStage(stage);
+    }
 }
 
 
