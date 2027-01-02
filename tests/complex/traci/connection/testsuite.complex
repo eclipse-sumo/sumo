@@ -30,3 +30,6 @@ tracing
 
 # Python TraCI socket framing, partial I/O, and connection close recovery
 transport_recovery
+
+# which side prints TraCI errors, see TRACI_PRINT_ERROR
+print_error

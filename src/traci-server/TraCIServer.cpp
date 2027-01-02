@@ -35,6 +35,7 @@
 
 #include <string>
 #include <cmath>
+#include <cstdlib>
 #include <map>
 #include <iostream>
 #include <algorithm>
@@ -1424,10 +1425,16 @@ TraCIServer::writeStatusCmd(int commandId, int status, const std::string& descri
 
 void
 TraCIServer::writeStatusCmd(int commandId, int status, const std::string& description, tcpip::Storage& outputStorage) {
-    if (status == libsumo::RTYPE_ERR) {
-        WRITE_ERROR("Answered with error to command " + toHex(commandId, 2) + ": " + description);
-    } else if (status == libsumo::RTYPE_NOTIMPLEMENTED) {
-        WRITE_ERROR("Requested command not implemented (" + toHex(commandId, 2) + "): " + description);
+    if (status != libsumo::RTYPE_OK) {
+        const char* const env = std::getenv("TRACI_PRINT_ERROR");
+        const std::string printError = env == nullptr ? "server" : env;
+        if (printError == "server" || printError == "all") {
+            if (status == libsumo::RTYPE_ERR) {
+                WRITE_ERROR("Answered with error to command " + toHex(commandId, 2) + ": " + description);
+            } else if (status == libsumo::RTYPE_NOTIMPLEMENTED) {
+                WRITE_ERROR("Requested command not implemented (" + toHex(commandId, 2) + "): " + description);
+            }
+        }
     }
     outputStorage.writeUnsignedByte(1 + 1 + 1 + 4 + static_cast<int>(description.length())); // command length
     outputStorage.writeUnsignedByte(commandId); // command type
