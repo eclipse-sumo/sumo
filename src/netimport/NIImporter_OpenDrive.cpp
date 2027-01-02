@@ -556,6 +556,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 PositionVector laneGeom = rightGeom;
                 currRight = new NBEdge("-" + id, sFrom, sTo, (*j).rightType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).rightLaneNumber, priorityR,
                                        NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, rightGeom, LaneSpreadFunction::RIGHT, e->streetName, "", true);
+                if (saveOrigIDs) {
+                    currRight->setParameter(SUMO_PARAM_ORIGID, e->id);
+                    currRight->setParameter("origLaneSection", toString((*j).origIndex));
+                }
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_RIGHT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
@@ -614,6 +618,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
 #endif
                 currLeft = new NBEdge(id, sTo, sFrom, (*j).leftType, defaultSpeed, NBEdge::UNSPECIFIED_FRICTION, (*j).leftLaneNumber, priorityL,
                                       NBEdge::UNSPECIFIED_WIDTH, NBEdge::UNSPECIFIED_OFFSET, leftGeom.reverse(), LaneSpreadFunction::RIGHT, e->streetName, "", true);
+                if (saveOrigIDs) {
+                    currLeft->setParameter(SUMO_PARAM_ORIGID, e->id);
+                    currLeft->setParameter("origLaneSection", toString((*j).origIndex));
+                }
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_LEFT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
@@ -2020,7 +2028,8 @@ NIImporter_OpenDrive::calcPointOnCurve(double* ad_x, double* ad_y, double ad_cen
 // ---------------------------------------------------------------------------
 // section
 // ---------------------------------------------------------------------------
-NIImporter_OpenDrive::OpenDriveLaneSection::OpenDriveLaneSection(double sArg) : s(sArg), sOrig(sArg) {
+NIImporter_OpenDrive::OpenDriveLaneSection::OpenDriveLaneSection(double sArg, int origIndexArg) :
+    s(sArg), sOrig(sArg), origIndex(origIndexArg) {
     lanesByDir[OPENDRIVE_TAG_LEFT] = std::vector<OpenDriveLane>();
     lanesByDir[OPENDRIVE_TAG_RIGHT] = std::vector<OpenDriveLane>();
     lanesByDir[OPENDRIVE_TAG_CENTER] = std::vector<OpenDriveLane>();
@@ -2473,7 +2482,7 @@ NIImporter_OpenDrive::myStartElement(int element,
             if (myCurrentEdge.laneSections.size() > 0) {
                 myCurrentEdge.laneSections.back().length = s - myCurrentEdge.laneSections.back().s;
             }
-            myCurrentEdge.laneSections.push_back(OpenDriveLaneSection(s));
+            myCurrentEdge.laneSections.push_back(OpenDriveLaneSection(s, (int)myCurrentEdge.laneSections.size()));
 
             // possibly updated by the next laneSection
             myCurrentEdge.laneSections.back().length = myCurrentEdge.length - s;
