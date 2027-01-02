@@ -265,10 +265,11 @@ ODMatrix::write(SUMOTime begin, const SUMOTime end,
         bool changed = false;
         while (next != myContainer.end() && (*next)->begin <= t && (*next)->end > t) {
             std::pair<std::string, std::string> odID = std::make_pair((*next)->origin, (*next)->destination);
-            // check whether the current cell must be extended by the last fraction
-            if (fractionLeft.find(odID) != fractionLeft.end()) {
-                (*next)->vehicleNumber += fractionLeft[odID];
-                fractionLeft[odID] = 0;
+            // Carry fractional demand to the next cell with demand.
+            const auto fractionIt = fractionLeft.find(odID);
+            if ((*next)->vehicleNumber != 0 && fractionIt != fractionLeft.end()) {
+                (*next)->vehicleNumber += fractionIt->second;
+                fractionIt->second = 0;
             }
             // get the new departures (into tmp)
             const int oldSize = (int)vehicles.size();
@@ -631,7 +632,9 @@ ODMatrix::applyCurve(const Distribution_Points& ps, ODCell* cell, std::vector<OD
         ncell->origin = cell->origin;
         ncell->destination = cell->destination;
         ncell->vehicleType = cell->vehicleType;
-        ncell->vehicleNumber = cell->vehicleNumber * ps.getProbs()[i] / ps.getOverallProb();
+        // An empty interval has no demand, even in an all-zero profile.
+        const double weight = ps.getProbs()[i];
+        ncell->vehicleNumber = weight == 0 ? 0 : cell->vehicleNumber * weight / ps.getOverallProb();
         newCells.push_back(ncell);
     }
 }
