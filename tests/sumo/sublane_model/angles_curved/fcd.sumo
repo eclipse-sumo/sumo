@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-30T12:12:47.188295+00:00 by Eclipse SUMO sumo v1.28.0-0000000000
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.net.xml"/>
+        <route-files value="input_routes.rou.xml"/>
+    </input>
+
+    <output>
+        <fcd-output value="fcd.xml"/>
+        <fcd-output.attributes value="angle,pos,speedLat"/>
+    </output>
+
+    <time>
+        <end value="3"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+    </processing>
+
+    <report>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</sumoConfiguration>
+-->
+
+<fcd-export xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/fcd_file.xsd">
+    <timestep time="0.00">
+        <vehicle id="ego" angle="148.81" pos="60.00" speedLat="0.00"/>
+    </timestep>
+    <timestep time="0.10">
+        <vehicle id="ego" angle="148.70" pos="60.50" speedLat="0.10"/>
+    </timestep>
+    <timestep time="0.20">
+        <vehicle id="ego" angle="148.48" pos="61.00" speedLat="0.20"/>
+    </timestep>
+    <timestep time="0.30">
+        <vehicle id="ego" angle="148.17" pos="61.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="0.40">
+        <vehicle id="ego" angle="147.89" pos="62.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="0.50">
+        <vehicle id="ego" angle="147.64" pos="62.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="0.60">
+        <vehicle id="ego" angle="147.41" pos="63.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="0.70">
+        <vehicle id="ego" angle="147.21" pos="63.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="0.80">
+        <vehicle id="ego" angle="147.02" pos="64.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="0.90">
+        <vehicle id="ego" angle="146.86" pos="64.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.00">
+        <vehicle id="ego" angle="146.71" pos="65.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.10">
+        <vehicle id="ego" angle="146.58" pos="65.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.20">
+        <vehicle id="ego" angle="146.46" pos="66.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.30">
+        <vehicle id="ego" angle="146.35" pos="66.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.40">
+        <vehicle id="ego" angle="146.25" pos="67.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.50">
+        <vehicle id="ego" angle="146.16" pos="67.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.60">
+        <vehicle id="ego" angle="146.09" pos="68.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.70">
+        <vehicle id="ego" angle="145.66" pos="68.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.80">
+        <vehicle id="ego" angle="143.12" pos="69.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="1.90">
+        <vehicle id="ego" angle="140.54" pos="69.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="2.00">
+        <vehicle id="ego" angle="137.91" pos="70.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="2.10">
+        <vehicle id="ego" angle="135.25" pos="70.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="2.20">
+        <vehicle id="ego" angle="132.58" pos="71.00" speedLat="0.30"/>
+    </timestep>
+    <timestep time="2.30">
+        <vehicle id="ego" angle="129.89" pos="71.50" speedLat="0.30"/>
+    </timestep>
+    <timestep time="2.40">
+        <vehicle id="ego" angle="127.33" pos="72.00" speedLat="0.20"/>
+    </timestep>
+    <timestep time="2.50">
+        <vehicle id="ego" angle="124.89" pos="72.50" speedLat="0.10"/>
+    </timestep>
+    <timestep time="2.60">
+        <vehicle id="ego" angle="122.58" pos="73.00" speedLat="0.00"/>
+    </timestep>
+    <timestep time="2.70">
+        <vehicle id="ego" angle="120.41" pos="73.50" speedLat="0.00"/>
+    </timestep>
+    <timestep time="2.80">
+        <vehicle id="ego" angle="120.64" pos="74.00" speedLat="0.00"/>
+    </timestep>
+    <timestep time="2.90">
+        <vehicle id="ego" angle="120.85" pos="74.50" speedLat="0.00"/>
+    </timestep>
+</fcd-export>
