@@ -112,7 +112,7 @@ protected:
     /// @brief optional output for start of lane-change maneuvre
     void outputLCStarted(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction, double maneuverDist);
     /// @brief optional output for end of lane-change maneuvre
-    void outputLCEnded(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction);
+    void outputLCEnded(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction, int state = -1);
 
     void addOutsideLeaders(const MSVehicle* vehicle, MSLeaderDistanceInfo& leaders) const;
 

@@ -124,6 +124,12 @@ MSLaneChangerSublane::change() {
     assert(vehicle->getLane() == (*myCandi).lane);
     assert(!vehicle->getLaneChangeModel().isChangingLanes());
     if (/*!myAllowsChanging*/ vehicle->getLaneChangeModel().alreadyChanged() || vehicle->isStoppedOnLane()) {
+        if (vehicle->isStoppedOnLane() && vehicle->getLaneChangeModel().getLCOutputState() != 0) {
+            if (MSAbstractLaneChangeModel::enabledOutputLCEnded()) {
+                myCandi->aheadNext = getLeaders(myCandi, vehicle);
+            }
+            outputLCEnded(vehicle, myCandi, myCandi, vehicle->getLaneChangeModel().getLCOutputDir());
+        }
         registerUnchanged(vehicle);
         if (vehicle->isStoppedOnLane()) {
             myCandi->lastStopped = vehicle;
@@ -269,18 +275,23 @@ MSLaneChangerSublane::abortLCManeuver(MSVehicle* vehicle) {
                   << std::endl;
     }
 #endif
-    const int priorReason = vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
-    const int reason = vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
-    if (priorReason != 0 && priorReason != reason && vehicle->getLaneChangeModel().getPreviousManeuverDist() != 0) {
-        // original from cannot be reconstructed
-        const int priorDirection = vehicle->getLaneChangeModel().getPreviousManeuverDist() > 0 ? 1 : -1;
+    MSAbstractLaneChangeModel& lcm = vehicle->getLaneChangeModel();
+    const int activeState = lcm.getLCOutputState();
+    if (activeState != 0) {
+        const int activeReason = activeState & (LCA_CHANGE_REASONS & ~LCA_SUBLANE);
+        const int ownState = lcm.getOwnState();
+        const int ownReason = ownState & (LCA_CHANGE_REASONS & ~LCA_SUBLANE);
+        const int endState = (ownReason == activeReason && (ownState & LCA_BLOCKED) != 0) ? ownState : activeState;
 #ifdef DEBUG_MANEUVER
         if (DEBUG_COND) {
-            std::cout << SIMTIME << " abortLCManeuver priorReason=" << toString((LaneChangeAction)priorReason)
-                      << " reason=" << toString((LaneChangeAction)reason) << " veh=" << vehicle->getID() << "\n";
+            std::cout << SIMTIME << " abortLCManeuver activeReason=" << toString((LaneChangeAction)activeReason)
+                      << " ownReason=" << toString((LaneChangeAction)ownReason) << " veh=" << vehicle->getID() << "\n";
         }
 #endif
-        outputLCEnded(vehicle, myCandi, myCandi, priorDirection);
+        if (!vehicle->isActive() && MSAbstractLaneChangeModel::enabledOutputLCEnded()) {
+            myCandi->aheadNext = getLeaders(myCandi, vehicle);
+        }
+        outputLCEnded(vehicle, myCandi, myCandi, lcm.getLCOutputDir(), endState);
     }
     const double updatedSpeedLat = vehicle->getLaneChangeModel().getSpeedLat() != 0;
     vehicle->getLaneChangeModel().setSpeedLat(0);
@@ -323,6 +334,12 @@ MSLaneChangerSublane::continueChangeSublane(MSVehicle* vehicle, ChangerIt& from)
     // lateral distance to complete maneuver
     double remLatDist = vehicle->getLaneChangeModel().getManeuverDist();
     if (remLatDist == 0) {
+        if (vehicle->getLaneChangeModel().getLCOutputState() != 0) {
+            if (MSAbstractLaneChangeModel::enabledOutputLCEnded()) {
+                from->aheadNext = getLeaders(from, vehicle);
+            }
+            outputLCEnded(vehicle, from, from, vehicle->getLaneChangeModel().getLCOutputDir());
+        }
         return false;
     }
     const bool urgent = (vehicle->getLaneChangeModel().getOwnState() & LCA_URGENT) != 0;
@@ -412,55 +429,72 @@ MSLaneChangerSublane::startChangeSublane(MSVehicle* vehicle, ChangerIt& from, do
                   << std::endl;
     }
 #endif
-    const bool completedPriorManeuver = fabs(vehicle->getLaneChangeModel().getPreviousManeuverDist()) < NUMERICAL_EPS;
     const bool completedManeuver = fabs(maneuverDist - latDist) < NUMERICAL_EPS;
-    vehicle->getLaneChangeModel().updateSafeLatDist(latDist);
+    MSAbstractLaneChangeModel& lcm = vehicle->getLaneChangeModel();
+    lcm.updateSafeLatDist(latDist);
 
-    // current maneuver is aborted when direction or reason changes
-    const int priorReason = vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
-    const int reason = vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE;
+    const int ownState = lcm.getOwnState();
+    const int reason = ((ownState & LCA_STAY) == 0) ? (ownState & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) : 0;
+    const int maneuverDir = maneuverDist > 0 ? 1 : (maneuverDist < 0 ? -1 : 0);
+    const int activeState = lcm.getLCOutputState();
+    const int activeReason = activeState & (LCA_CHANGE_REASONS & ~LCA_SUBLANE);
+    const int activeDir = lcm.getLCOutputDir();
+    // In non-action steps after crossing a lane border, primaryLaneChanged() may have cleared myOwnState
+    const bool continuingAfterLaneChange = (!vehicle->isActive() && ownState == 0 && activeReason != 0
+                                            && (maneuverDir == 0 || activeDir == 0 || maneuverDir == activeDir));
 #ifdef DEBUG_MANEUVER
     if (DEBUG_COND) {
         std::cout << SIMTIME << " vehicle '" << vehicle->getID()
-                  << "' completedPriorManeuver=" << completedPriorManeuver
-                  << " completedManeuver=" << completedManeuver
-                  << " priorReason=" << toString((LaneChangeAction)priorReason)
+                  << "' completedManeuver=" << completedManeuver
+                  << " activeReason=" << toString((LaneChangeAction)activeReason)
                   << " reason=" << toString((LaneChangeAction)reason)
-                  << " priorManeuverDist=" << vehicle->getLaneChangeModel().getPreviousManeuverDist()
+                  << " activeDir=" << activeDir
+                  << " maneuverDir=" << maneuverDir
                   << " maneuverDist=" << maneuverDist
                   << " latDist=" << latDist
                   << std::endl;
     }
 #endif
-    if (!completedManeuver && !completedPriorManeuver && priorReason != 0 &&
-            (vehicle->getLaneChangeModel().getPreviousManeuverDist() * latDist < 0
-             || priorReason != reason)) {
-        const int priorDirection = vehicle->getLaneChangeModel().getPreviousManeuverDist() > 0 ? 1 : -1;
+    if (!vehicle->isActive() && MSAbstractLaneChangeModel::haveLCOutput()) {
+        // refresh leaders before checkChangeToNewLane adds ego to ahead
+        to->aheadNext = getLeaders(to, vehicle);
+        if (from != to) {
+            from->aheadNext = getLeaders(from, vehicle);
+        }
+    }
+    // current maneuver is ended when planned direction reverses, reason changes, or only pure sublane alignment remains
+    if (activeReason != 0 && !continuingAfterLaneChange
+            && ((activeDir != 0 && maneuverDir != 0 && activeDir != maneuverDir)
+                || activeReason != reason)) {
         // original from cannot be reconstructed
 #ifdef DEBUG_MANEUVER
         if (DEBUG_COND) {
-            std::cout << SIMTIME << " startChangeSublane abort priorReason=" << toString((LaneChangeAction)priorReason)
+            std::cout << SIMTIME << " startChangeSublane abort activeReason=" << toString((LaneChangeAction)activeReason)
                       << " reason=" << toString((LaneChangeAction)reason) << " veh=" << vehicle->getID() << "\n";
         }
 #endif
-        outputLCEnded(vehicle, from, from, priorDirection);
+        outputLCEnded(vehicle, from, from, activeDir, activeState);
     }
 
     outputLCStarted(vehicle, from, to, direction, maneuverDist);
-    vehicle->getLaneChangeModel().setManeuverDist(maneuverDist - latDist);
+    if (lcm.getLCOutputState() != 0 && reason != 0) {
+        lcm.setLCOutputState(ownState, maneuverDir != 0 ? maneuverDir : lcm.getLCOutputDir());
+    }
+    lcm.setManeuverDist(maneuverDist - latDist);
     const bool changedToNewLane = checkChangeToNewLane(vehicle, direction, from, to);
 
-    MSLane* oldShadowLane = vehicle->getLaneChangeModel().getShadowLane();
-    vehicle->getLaneChangeModel().updateShadowLane();
-    MSLane* shadowLane = vehicle->getLaneChangeModel().getShadowLane();
+    MSLane* oldShadowLane = lcm.getShadowLane();
+    lcm.updateShadowLane();
+    MSLane* shadowLane = lcm.getShadowLane();
     if (shadowLane != nullptr && shadowLane != oldShadowLane
             && &shadowLane->getEdge() == &source->getEdge()) {
-        assert(oldShadowLane == 0 || vehicle->getLaneChangeModel().isOpposite() || to != from);
+        assert(oldShadowLane == 0 || lcm.isOpposite() || to != from);
         const double latOffset = vehicle->getLane()->getRightSideOnEdge() - shadowLane->getRightSideOnEdge();
         (myChanger.begin() + shadowLane->getIndex())->ahead.addLeader(vehicle, false, latOffset);
     }
     if (completedManeuver) {
-        outputLCEnded(vehicle, from, to, direction);
+        const int endState = (reason != 0) ? ownState : lcm.getLCOutputState();
+        outputLCEnded(vehicle, from, to, direction, endState);
     }
 
     // Update maneuver reservations on target lanes
@@ -536,12 +570,7 @@ MSLaneChangerSublane::checkChangeToNewLane(MSVehicle* vehicle, const int directi
             to->dens += vehicle->getVehicleType().getLengthWithGap();
         }
         if (MSAbstractLaneChangeModel::haveLCOutput()) {
-            if (!vehicle->isActive()) {
-                // update leaders beyond the current edge for all lanes
-                // @note to->aheadNext and from->aheadNext are only needed for output in non-action steps.
-                to->aheadNext = getLeaders(to, vehicle);
-                from->aheadNext = getLeaders(from, vehicle);
-            }
+            vehicle->getLaneChangeModel().resetLCGaps();
             vehicle->getLaneChangeModel().setLeaderGaps(to->aheadNext);
             vehicle->getLaneChangeModel().setFollowerGaps(to->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
             vehicle->getLaneChangeModel().setOrigLeaderGaps(from->aheadNext);
@@ -558,41 +587,53 @@ MSLaneChangerSublane::checkChangeToNewLane(MSVehicle* vehicle, const int directi
 
 void
 MSLaneChangerSublane::outputLCStarted(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction, double maneuverDist) {
-    if (MSAbstractLaneChangeModel::haveLCOutput() && MSAbstractLaneChangeModel::enabledOutputLCStarted()
-            // non-sublane change started
-            && ((vehicle->getLaneChangeModel().getOwnState() & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) != 0)
-            && ((vehicle->getLaneChangeModel().getOwnState() & LCA_STAY) == 0)
-            // no changing for the same reason in previous step (either not wanted or blocked)
-            && ((vehicle->getLaneChangeModel().getPrevState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE) !=
-                (vehicle->getLaneChangeModel().getOwnState() & LCA_CHANGE_REASONS & ~LCA_SUBLANE)
-                || ((vehicle->getLaneChangeModel().getPrevState() & LCA_STAY) != 0)
-                || ((vehicle->getLaneChangeModel().getPrevState() & LCA_BLOCKED) != 0))
-       ) {
+    if (MSAbstractLaneChangeModel::haveLCOutput()
+            && (MSAbstractLaneChangeModel::enabledOutputLCStarted() || MSAbstractLaneChangeModel::enabledOutputLCEnded())) {
+        MSAbstractLaneChangeModel& lcm = vehicle->getLaneChangeModel();
+        const int state = lcm.getOwnState();
+        const int reason = ((state & LCA_STAY) == 0) ? (state & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) : 0;
+        if (reason != 0 && lcm.getLCOutputState() == 0) {
+            const int maneuverDir = maneuverDist > 0 ? 1 : (maneuverDist < 0 ? -1 : direction);
+            lcm.setLCOutputState(state, maneuverDir);
+            if (MSAbstractLaneChangeModel::enabledOutputLCStarted()) {
 #ifdef DEBUG_STATE
-        if (DEBUG_COND) {
-            std::cout << SIMTIME << " veh=" << vehicle->getID() << " laneChangeStarted state=" << toString((LaneChangeAction)vehicle->getLaneChangeModel().getOwnState())
-                      << " prevState=" << toString((LaneChangeAction)vehicle->getLaneChangeModel().getPrevState())
-                      << " filter=" << toString((LaneChangeAction)(LCA_CHANGE_REASONS & ~LCA_SUBLANE))
-                      << " filtered=" << toString((LaneChangeAction)(vehicle->getLaneChangeModel().getOwnState() & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)))
-                      << "\n";
-        }
+                if (DEBUG_COND) {
+                    std::cout << SIMTIME << " veh=" << vehicle->getID() << " laneChangeStarted state=" << toString((LaneChangeAction)state)
+                              << " prevState=" << toString((LaneChangeAction)lcm.getPrevState())
+                              << " filter=" << toString((LaneChangeAction)(LCA_CHANGE_REASONS & ~LCA_SUBLANE))
+                              << " filtered=" << toString((LaneChangeAction)reason)
+                              << "\n";
+                }
 #endif
-        vehicle->getLaneChangeModel().setLeaderGaps(to->aheadNext);
-        vehicle->getLaneChangeModel().setFollowerGaps(to->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
-        vehicle->getLaneChangeModel().setOrigLeaderGaps(from->aheadNext);
-        vehicle->getLaneChangeModel().laneChangeOutput("changeStarted", from->lane, to->lane, direction, maneuverDist);
+                // During lateral deceleration after a reversal, latDist (and direction/to) may oppose maneuverDist
+                const int startDir = (direction * maneuverDist < 0) ? 0 : direction;
+                ChangerIt& startTo = (startDir == 0) ? from : to;
+                lcm.resetLCGaps();
+                lcm.setLeaderGaps(startTo->aheadNext);
+                lcm.setFollowerGaps(startTo->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
+                lcm.setOrigLeaderGaps(from->aheadNext);
+                lcm.laneChangeOutput("changeStarted", from->lane, startTo->lane, startDir, maneuverDist, state);
+            }
+        }
     }
 }
 
 void
-MSLaneChangerSublane::outputLCEnded(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction) {
-    if (MSAbstractLaneChangeModel::haveLCOutput() && MSAbstractLaneChangeModel::enabledOutputLCEnded()
-            // non-sublane change ended
-            && ((vehicle->getLaneChangeModel().getOwnState() & (LCA_CHANGE_REASONS & ~LCA_SUBLANE)) != 0)) {
-        vehicle->getLaneChangeModel().setLeaderGaps(to->aheadNext);
-        vehicle->getLaneChangeModel().setFollowerGaps(to->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
-        vehicle->getLaneChangeModel().setOrigLeaderGaps(from->aheadNext);
-        vehicle->getLaneChangeModel().laneChangeOutput("changeEnded", from->lane, to->lane, direction);
+MSLaneChangerSublane::outputLCEnded(MSVehicle* vehicle, ChangerIt& from, ChangerIt& to, int direction, int state) {
+    if (MSAbstractLaneChangeModel::haveLCOutput()
+            && (MSAbstractLaneChangeModel::enabledOutputLCStarted() || MSAbstractLaneChangeModel::enabledOutputLCEnded())) {
+        MSAbstractLaneChangeModel& lcm = vehicle->getLaneChangeModel();
+        if (lcm.getLCOutputState() != 0) {
+            const int endState = state >= 0 ? state : lcm.getLCOutputState();
+            lcm.setLCOutputState(0, 0);
+            if (MSAbstractLaneChangeModel::enabledOutputLCEnded()) {
+                lcm.resetLCGaps();
+                lcm.setLeaderGaps(to->aheadNext);
+                lcm.setFollowerGaps(to->lane->getFollowersOnConsecutive(vehicle, vehicle->getBackPositionOnLane(), true));
+                lcm.setOrigLeaderGaps(from->aheadNext);
+                lcm.laneChangeOutput("changeEnded", from->lane, to->lane, direction, 0, endState);
+            }
+        }
     }
 }
 
@@ -866,6 +907,9 @@ MSLaneChangerSublane::checkChangeOpposite(
         vehicle->getLaneChangeModel().setOwnState(state);
         return startChangeSublane(vehicle, myCandi, latDist, maneuverDist);
     } else {
+        if (vehicle->getLaneChangeModel().getLCOutputState() != 0) {
+            outputLCEnded(vehicle, myCandi, myCandi, vehicle->getLaneChangeModel().getLCOutputDir());
+        }
         vehicle->getLaneChangeModel().setSpeedLat(0);
         return false;
     }

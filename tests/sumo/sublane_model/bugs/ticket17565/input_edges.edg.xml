@@ -1,0 +1,8 @@
+<edges>
+    <edge id="e0" from="n0" to="n1" numLanes="4" width="3.75" speed="22.00">
+        <lane index="0" speed="22.00"/>
+        <lane index="1" speed="22.00"/>
+        <lane index="2" speed="27.80"/>
+        <lane index="3" speed="27.80"/>
+    </edge>
+</edges>

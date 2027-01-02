@@ -152,7 +152,9 @@ MSAbstractLaneChangeModel::MSAbstractLaneChangeModel(MSVehicle& v, const LaneCha
     myLastLaneChangeOffset(0),
     myAmOpposite(false),
     myManeuverDist(0.),
-    myPreviousManeuverDist(0.) {
+    myPreviousManeuverDist(0.),
+    myLCOutputState(0),
+    myLCOutputDir(0) {
     saveLCState(-1, LCA_UNKNOWN, LCA_UNKNOWN);
     saveLCState(0, LCA_UNKNOWN, LCA_UNKNOWN);
     saveLCState(1, LCA_UNKNOWN, LCA_UNKNOWN);
@@ -311,7 +313,7 @@ MSAbstractLaneChangeModel::primaryLaneChanged(MSLane* source, MSLane* target, in
 }
 
 void
-MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist) {
+MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* source, MSLane* target, int direction, double maneuverDist, int state) {
     if (myLCOutput) {
         OutputDevice& of = OptionsCont::getDeviceByOption("lanechange-output");
         of.openTag(tag);
@@ -322,8 +324,9 @@ MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* sour
         of.writeAttr(SUMO_ATTR_TO, target->getID());
         of.writeAttr(SUMO_ATTR_DIR, direction);
         of.writeAttr(SUMO_ATTR_SPEED, myVehicle.getSpeed());
-        of.writeAttr(SUMO_ATTR_POSITION, myVehicle.getPositionOnLane());
-        of.writeAttr("reason", toString((LaneChangeAction)(myOwnState & ~(
+        of.writeAttr(SUMO_ATTR_POSITION, MIN2(myVehicle.getPositionOnLane(), source->getLength()));
+        const int outputState = state < 0 ? myOwnState : state;
+        of.writeAttr("reason", toString((LaneChangeAction)(outputState & ~(
                                             LCA_RIGHT | LCA_LEFT
                                             | LCA_AMBLOCKINGLEADER | LCA_AMBLOCKINGFOLLOWER
                                             | LCA_MRIGHT | LCA_MLEFT
@@ -351,6 +354,23 @@ MSAbstractLaneChangeModel::laneChangeOutput(const std::string& tag, MSLane* sour
         of.closeTag();
         if (MSGlobals::gLaneChangeDuration > DELTA_T) {
             clearGapsAtLCInit();
+        }
+    }
+}
+
+
+void
+MSAbstractLaneChangeModel::endLCOutput(MSLane* lane) {
+    if (myLCOutputState != 0) {
+        const int state = myLCOutputState;
+        const int dir = myLCOutputDir;
+        myLCOutputState = 0;
+        myLCOutputDir = 0;
+        if (myLCOutput && myLCEndedOutput && lane != nullptr) {
+            resetLCGaps();
+            myLastLateralGapRight = NO_NEIGHBOR;
+            myLastLateralGapLeft = NO_NEIGHBOR;
+            laneChangeOutput("changeEnded", lane, lane, dir, 0, state);
         }
     }
 }
@@ -936,17 +956,23 @@ MSAbstractLaneChangeModel::prepareStep(SumoRNG* rng) {
     myLastLateralGapRight = NO_NEIGHBOR;
     myLastLateralGapLeft = NO_NEIGHBOR;
     if (!myDontResetLCGaps) {
-        myLastLeaderGap = NO_NEIGHBOR;
-        myLastLeaderSecureGap = NO_NEIGHBOR;
-        myLastFollowerGap = NO_NEIGHBOR;
-        myLastFollowerSecureGap = NO_NEIGHBOR;
-        myLastOrigLeaderGap = NO_NEIGHBOR;
-        myLastOrigLeaderSecureGap = NO_NEIGHBOR;
-        myLastLeaderSpeed = NO_NEIGHBOR;
-        myLastFollowerSpeed = NO_NEIGHBOR;
-        myLastOrigLeaderSpeed = NO_NEIGHBOR;
+        resetLCGaps();
     }
     myCommittedSpeed = 0;
+}
+
+
+void
+MSAbstractLaneChangeModel::resetLCGaps() {
+    myLastLeaderGap = NO_NEIGHBOR;
+    myLastLeaderSecureGap = NO_NEIGHBOR;
+    myLastFollowerGap = NO_NEIGHBOR;
+    myLastFollowerSecureGap = NO_NEIGHBOR;
+    myLastOrigLeaderGap = NO_NEIGHBOR;
+    myLastOrigLeaderSecureGap = NO_NEIGHBOR;
+    myLastLeaderSpeed = NO_NEIGHBOR;
+    myLastFollowerSpeed = NO_NEIGHBOR;
+    myLastOrigLeaderSpeed = NO_NEIGHBOR;
 }
 
 void
