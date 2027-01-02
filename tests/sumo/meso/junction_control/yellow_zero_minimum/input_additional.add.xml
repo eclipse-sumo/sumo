@@ -1,0 +1,9 @@
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="0" type="actuated" programID="yellow_zero_minimum" offset="0">
+        <phase duration="30" state="rrrrGGggrrrrGGgg" minDur="0" maxDur="30" />
+        <phase duration="6" state="rrrryyyyrrrryyyy" />
+        <phase duration="30" state="GGggrrrrGGggrrrr" />
+        <phase duration="2" state="yyyyrrrryyyyrrrr" />
+    </tlLogic>
+    <timedEvent type="SaveTLSSwitchStates" source="0" dest="tls_state_switch.xml" />
+</additional>

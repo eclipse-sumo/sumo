@@ -52,3 +52,9 @@ rail_crossing
 
 # an overtaken vehicle is no longer approaching the junction
 overtaking
+
+# Vehicles with room to brake wait for green after yellow begins
+yellow_stop
+
+# A queued vehicle receives green despite the elapsed detector gap
+yellow_zero_minimum

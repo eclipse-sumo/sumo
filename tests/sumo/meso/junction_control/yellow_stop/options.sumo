@@ -1,0 +1,4 @@
+--no-step-log --no-duration-log
+-n net.net.xml -r input_routes.rou.xml -a input_additional.add.xml
+--meso-junction-control --step-length 0.25 -e 70
+--vehroute-output vehroutes.xml --vehroute-output.exit-times
