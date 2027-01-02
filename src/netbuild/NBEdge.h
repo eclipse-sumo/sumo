@@ -1250,6 +1250,9 @@ public:
     /// @brief recheck whether all opposite and bidi settings are consistent
     void recheckOpposite(const NBEdgeCont& ec, bool fixOppositeLengths);
 
+    /// @brief validate and normalize the opposite lane relation before changing edge topology
+    void recheckOppositeLane(const NBEdgeCont& ec, bool fixOppositeLengths, bool checkImplicitLengths = true);
+
     /** @brief Add a connection to the previously computed turnaround, if wished
      * and a turning direction exists (myTurnDestination!=0)
      * @param[in] noTLSControlled Whether the turnaround shall not be connected if the edge is controlled by a tls
