@@ -121,6 +121,11 @@ MSTransportable::proceed(MSNet* net, SUMOTime time, const bool vehicleArrived) {
     if (prior->getStageType() == MSStageType::WALKING || prior->getStageType() == MSStageType::DRIVING) {
         accessToStop = checkAccess(prior);
     } else if (prior->getStageType() == MSStageType::WAITING_FOR_DEPART) {
+        // The initial stage ends at departure without running MSStageWaiting::proceed.
+        MSStoppingPlace* stop = prior->getDestinationStop();
+        if (stop != nullptr && stop->checkWaitingSpot(this) < 0) {
+            stop->addTransportable(this);
+        }
         for (MSTransportableDevice* const dev : myDevices) {
             dev->notifyEnter(*this, MSMoveReminder::NOTIFICATION_DEPARTED, nullptr);
         }
@@ -686,6 +691,11 @@ MSTransportable::saveState(OutputDevice& out) {
     }
     myParameter->write(out, OptionsCont::getOptions(), myAmPerson ? SUMO_TAG_PERSON : SUMO_TAG_CONTAINER, getVehicleType().getID());
     const_cast<SUMOVehicleParameter*>(myParameter)->depart = desiredDepart;
+    const MSStage* initial = myPlan->front();
+    if (initial->getStageType() == MSStageType::WAITING_FOR_DEPART && initial->getDestinationStop() != nullptr) {
+        // The implicit departure stage is omitted from the serialized plan.
+        out.writeAttr(SUMO_ATTR_ORIGIN, initial->getDestinationStop()->getID());
+    }
     if (!myParameter->wasSet(VEHPARS_SPEEDFACTOR_SET)) {
         out.setPrecision(MAX2(gPrecisionRandom, gPrecision));
         out.writeAttr(SUMO_ATTR_SPEEDFACTOR, getChosenSpeedFactor());

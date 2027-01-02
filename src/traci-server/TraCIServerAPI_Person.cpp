@@ -96,12 +96,16 @@ TraCIServerAPI_Person::processSet(TraCIServer& server, tcpip::Storage& inputStor
                 break;
             }
             case libsumo::ADD: {
-                StoHelp::readCompound(inputStorage, 4, "Adding a person needs four parameters.");
+                const int count = StoHelp::readCompound(inputStorage, -1, "Adding a person requires a compound object.");
+                if (count != 4 && count != 5) {
+                    throw libsumo::TraCIException("Adding a person needs four or five parameters.");
+                }
                 const std::string vTypeID = StoHelp::readTypedString(inputStorage, "First parameter (type) requires a string.");
                 const std::string edgeID = StoHelp::readTypedString(inputStorage, "Second parameter (edge) requires a string.");
                 const double depart = StoHelp::readTypedDouble(inputStorage, "Third parameter (depart) requires a double.");
                 const double pos = StoHelp::readTypedDouble(inputStorage, "Fourth parameter (position) requires a double.");
-                libsumo::Person::add(id, edgeID, pos, depart, vTypeID);
+                const std::string stopID = count == 5 ? StoHelp::readTypedString(inputStorage, "Fifth parameter (stopping place) requires a string.") : "";
+                libsumo::Person::add(id, edgeID, pos, depart, vTypeID, stopID);
             }
             break;
             case libsumo::REMOVE: {

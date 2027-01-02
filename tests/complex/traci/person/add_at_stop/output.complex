@@ -1,0 +1,12 @@
+fromStop station ('CN',) 15.0
+fromPosition station ('CN',) 12.0
+fromEdge  ('CN',) 15.0
+waiting at station ['fromPosition', 'fromStop']
+reloaded in place ['fromPosition', 'fromStop']
+restored ['fromPosition', 'fromStop'] station 12.0
+boarded from station ['fromPosition', 'fromStop']
+waiting after boarding []
+after scheduled departure ['later']
+Invalid stopping place id 'missing' for person: 'retry'
+Stopping place 'station' is not on edge 'NC'.
+Departure position is outside stopping place 'station'.
