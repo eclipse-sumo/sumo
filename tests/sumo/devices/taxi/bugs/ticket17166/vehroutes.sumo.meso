@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T22:42:15.030752+01:00 by Eclipse SUMO sumo v1_29_0+0257-de3e1f663dc
+<!-- generated on 2026-12-25T00:32:58.702019+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -26,11 +26,7 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="bike_a.1" type="shared_bike" depart="1.00" arrival="20.00">
-        <route edges="A0B0"/>
-    </vehicle>
-
-    <person id="p_0" depart="0.00" arrival="552.00">
+    <person id="p_0" depart="0.00" arrival="282.00">
         <ride from="A0B0" to="B0C0" arrivalPos="0.00" lines="taxi"/>
         <walk edges="B0C0" trainStop="ts_0"/>
         <ride from="C0D0" to="D0E0" trainStop="ts_1" intended="train" depart="90.00"/>

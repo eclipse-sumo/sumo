@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-05-22T11:33:13.350333+01:00 by Eclipse SUMO sumo v1_27_0+0010-ad0de344202
+<!-- generated on 2026-12-25T00:32:58.233682+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -14,10 +14,10 @@
         <railsignal-vehicle-output value="railsignal_vehicles.xml"/>
     </output>
 
-    <routing>
+    <persons>
         <persontrip.transfer.taxi-walk value="ptStops"/>
         <persontrip.transfer.walk-taxi value="ptStops"/>
-    </routing>
+    </persons>
 
     <report>
         <duration-log.disable value="true"/>
@@ -39,26 +39,23 @@
     <railSignal id="J2">
         <link linkIndex="0" from="E1_0" to=":J2_0_0">
             <driveWay id="J2.0">
-                <entry id="t_0" time="16.00" reason="junction"/>
-                <exit id="t_0" time="44.00" reason="junction"/>
+                <entry id="t_0" time="17.00" reason="junction"/>
+                <exit id="t_0" time="45.00" reason="junction"/>
             </driveWay>
         </link>
     </railSignal>
     <railSignal id="J6">
         <link linkIndex="0" from="E5_0" to=":J6_0_0">
             <driveWay id="J6.0">
-                <entry id="t_0" time="44.00" reason="junction"/>
+                <entry id="t_0" time="45.00" reason="junction"/>
             </driveWay>
         </link>
     </railSignal>
     <departJunction id="J0">
-        <driveWay id="J0.d0">
-            <entry id="t_0" time="0.00" reason="departed"/>
-            <exit id="t_0" time="1.00" reason="reroute"/>
-        </driveWay>
+        <driveWay id="J0.d0"/>
         <driveWay id="J0.d1">
             <entry id="t_0" time="0.00" reason="reroute"/>
-            <exit id="t_0" time="16.00" reason="junction"/>
+            <exit id="t_0" time="17.00" reason="junction"/>
         </driveWay>
         <subDriveWay id="J0.d1.0"/>
     </departJunction>

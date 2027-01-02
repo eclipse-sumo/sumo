@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-11T22:42:15.039608+01:00 by Eclipse SUMO sumo v1_29_0+0257-de3e1f663dc
+<!-- generated on 2026-12-25T00:32:58.946569+00:00 by Eclipse SUMO sumo v1.29.0-0000000000
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
@@ -30,17 +30,13 @@
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <vehicle id="bike_b.0" type="shared_bike" depart="0.00" arrival="18.00">
-        <route edges="E0F0"/>
-    </vehicle>
-
-    <vehicle id="bike_a.1" type="shared_bike" depart="1.00" arrival="20.00">
-        <route edges="A0B0"/>
-    </vehicle>
-
-    <vehicle id="bike_b.1" type="shared_bike" depart="1.00" arrival="21.00">
-        <route edges="E0F0"/>
-    </vehicle>
+    <person id="p_0" depart="0.00" arrival="217.00">
+        <ride from="A0B0" to="B0C0" arrivalPos="0.00" lines="taxi"/>
+        <walk edges="B0C0" trainStop="ts_0"/>
+        <ride from="C0D0" to="D0E0" trainStop="ts_1" intended="train" depart="90.00"/>
+        <walk edges="E0F0"/>
+        <ride from="E0F0" to="G0H0" arrivalPos="0.00" lines="taxi"/>
+    </person>
 
     <vehicle id="train" type="train_short" depart="0.00" line="trainline" arrival="2902.00">
         <route edges="C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0 C0D0 D0E0 E0D0 D0C0"/>
