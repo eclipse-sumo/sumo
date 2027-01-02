@@ -1,18 +1,15 @@
 ---
-title: How to update the Homebrew Formula
+title: Archived Homebrew release process
 ---
 
-This document describes how to update the macOS Homebrew Formula for a new SUMO release.
-
+The [SUMO Homebrew tap](https://github.com/DLR-TS/homebrew-sumo) was archived on September 8, 2025. This page records its former release process. For current releases, use the [macOS package installer](../Installing/index.md#macos).
 
 ## GitHub Repository
-
-All relevant files can be found in the repository at https://github.com/DLR-TS/homebrew-sumo.
-Note that `brew` requires the `homebrew-` prefix in order for the `brew tap dlr-ts/sumo` command to work.
+The archive contains the formulae, casks and release scripts for the former `dlr-ts/sumo` tap.
 
 ## Step-by-Step Formula Update Guide
 
-After a new SUMO release (see [HowToRelease](HowToRelease.md)), follow these steps (assuming you have already checked out the repository):
+The tap used this process after each [SUMO release](HowToRelease.md).
 
 1. Run the bash script:
 
