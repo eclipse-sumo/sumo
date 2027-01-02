@@ -28,6 +28,7 @@
 // class declarations
 // ===========================================================================
 class OutputDevice;
+class NBEdge;
 class NBEdgeCont;
 class OptionsCont;
 
@@ -49,21 +50,36 @@ public:
     */
     NBParking(const std::string& id, const std::string& edgeID, const std::string& name = "");
 
-    void write(OutputDevice& device, NBEdgeCont& ec) const;
+    /// @brief Store the tagged capacity of the source curb and its orientation.
+    void setStreetParkingDetails(const std::string& capacityGroup, int capacity, double angle, bool flipSide);
+
+    void write(OutputDevice& device, const NBEdgeCont& ec, int allocatedCapacity = -1) const;
 
     const std::string getEdgeID() const {
         return myEdgeID;
     }
 
 private:
+    /// @brief Length available for parking, excluding the junction clearances.
+    double usableLength(const NBEdge& edge) const;
+
+    static constexpr int CORNER_CLEARANCE = 5;
     std::string myEdgeID;
     std::string myName;
+    std::string myCapacityGroup;
+    int myMappedCapacity = -1;
+    double myAngle = 0;
+    bool myFlipSide = false;
 
+    friend class NBParkingCont;
 };
 
 class NBParkingCont : public std::vector<NBParking> {
 
 public:
+    /// @brief Allocate explicit group capacities to the surviving edges and write the areas.
+    void write(OutputDevice& device, const NBEdgeCont& ec) const;
+
     /// @brief add edges that must be kept
     void addEdges2Keep(const OptionsCont& oc, std::set<std::string>& into);
 };

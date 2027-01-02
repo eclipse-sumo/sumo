@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="SUMO testing">
+    <node id="1" lat="1" lon="1"/>
+    <node id="2" lat="1" lon="1.001"/>
+    <node id="3" lat="1" lon="1.003"/>
+    <node id="4" lat="1.001" lon="1.001"/>
+    <node id="5" lat="1.002" lon="1"/>
+    <node id="6" lat="1.002" lon="1.001"/>
+    <node id="7" lat="1.003" lon="1"/>
+    <node id="8" lat="1.003" lon="1.001"/>
+    <node id="9" lat="1.004" lon="1"/>
+    <node id="10" lat="1.004" lon="1.001"/>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="2"/>
+        <nd ref="3"/>
+        <tag k="highway" v="residential"/>
+        <tag k="parking:left:capacity" v="4"/>
+        <tag k="parking:left:orientation" v="perpendicular"/>
+        <tag k="parking:both" v="lane"/>
+        <tag k="parking:both:capacity" v="11"/>
+        <tag k="parking:both:orientation" v="diagonal"/>
+    </way>
+    <way id="110">
+        <nd ref="2"/>
+        <nd ref="4"/>
+        <tag k="highway" v="residential"/>
+    </way>
+    <way id="200">
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="lanes" v="2"/>
+        <tag k="parking:left:capacity" v="3"/>
+        <tag k="parking:left:orientation" v="diagonal"/>
+        <tag k="parking:left:direction" v="back_in"/>
+        <tag k="parking:right" v="no"/>
+        <tag k="parking:both" v="lane"/>
+    </way>
+    <way id="300">
+        <nd ref="7"/>
+        <nd ref="8"/>
+        <tag k="highway" v="residential"/>
+        <tag k="oneway" v="yes"/>
+        <tag k="parking:lane:right" v="perpendicular"/>
+    </way>
+    <way id="400">
+        <nd ref="9"/>
+        <nd ref="10"/>
+        <tag k="highway" v="residential"/>
+        <tag k="parking:right" v="lane"/>
+        <tag k="parking:right:capacity" v="0"/>
+    </way>
+    <way id="500">
+        <nd ref="8"/>
+        <nd ref="10"/>
+        <tag k="highway" v="residential"/>
+        <tag k="parking:lane:both" v="parallel"/>
+        <tag k="parking:lane:both:capacity" v="5"/>
+    </way>
+</osm>
