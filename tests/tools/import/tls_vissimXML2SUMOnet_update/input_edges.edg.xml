@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="1" from="n0" to="n1" numLanes="2" speed="13.89"/>
+    <edge id="2" from="n2" to="n1" numLanes="1" speed="13.89"/>
+    <edge id="3" from="n1" to="n3" numLanes="2" speed="13.89"/>
+    <edge id="4" from="n1" to="n4" numLanes="1" speed="13.89"/>
+</edges>
