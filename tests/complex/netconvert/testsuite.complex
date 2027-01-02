@@ -24,3 +24,6 @@ plain_roundtrip
 
 # explicit scalar grade on edges
 edge_grade
+
+# URL-encoded filenames survive configuration save and reload
+configuration_filenames
