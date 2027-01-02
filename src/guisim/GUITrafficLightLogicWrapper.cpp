@@ -22,6 +22,8 @@
 /****************************************************************************/
 #include <config.h>
 
+#include <algorithm>
+
 #include <cassert>
 #include <utils/common/MsgHandler.h>
 #include <utils/geom/GeomHelper.h>
@@ -61,6 +63,8 @@ GUITrafficLightLogicWrapperPopupMenuMap[] = {
     FXMAPFUNC(SEL_COMMAND,  MID_TRACKPHASES,            GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdBegin2TrackPhases),
     FXMAPFUNC(SEL_COMMAND,  MID_SHOW_DETECTORS,         GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdShowDetectors),
     FXMAPFUNC(SEL_COMMAND,  MID_SWITCH_OFF,             GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdSwitchTLS2Off),
+    FXMAPFUNCS(SEL_COMMAND, MID_RAIL_SIGNAL_RED, MID_RAIL_SIGNAL_GREEN,
+               GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdSetRailSignalState),
     FXMAPFUNCS(SEL_COMMAND, MID_SWITCH, MID_SWITCH + 20, GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdSwitchTLSLogic),
 };
 
@@ -134,6 +138,17 @@ GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdSwitchTL
 
 
 long
+GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdSetRailSignalState(
+    FXObject*, FXSelector sel, void*) {
+    assert(myObject->getType() == GLO_TLLOGIC);
+    const char state = FXSELID(sel) == MID_RAIL_SIGNAL_RED ? LINKSTATE_TL_RED : LINKSTATE_TL_GREEN_MAJOR;
+    static_cast<GUITrafficLightLogicWrapper*>(myObject)->setRailSignalState(state);
+    myParent->update();
+    return 1;
+}
+
+
+long
 GUITrafficLightLogicWrapper::GUITrafficLightLogicWrapperPopupMenu::onCmdSwitchTLSLogic(
     FXObject*, FXSelector sel, void*) {
     assert(myObject->getType() == GLO_TLLOGIC);
@@ -178,6 +193,15 @@ GUITrafficLightLogicWrapper::getPopUpMenu(GUIMainWindow& app, GUISUMOAbstractVie
     MSOffTrafficLightLogic* offLogic = dynamic_cast<MSOffTrafficLightLogic*>(vars.getActive());
     if (offLogic == nullptr) {
         GUIDesigns::buildFXMenuCommand(ret, TL("Switch off"), GUIIconSubSys::getIcon(GUIIcon::FLAG_MINUS), ret, MID_SWITCH_OFF);
+    }
+    const bool hasRailProgram = std::any_of(logics.begin(), logics.end(), [](const MSTrafficLightLogic* logic) {
+        return logic->getLogicType() == TrafficLightType::RAIL_SIGNAL;
+    });
+    if (hasRailProgram) {
+        const std::string& state = vars.getActive()->getCurrentPhaseDef().getState();
+        const bool anyGreen = state.find_first_of("gG") != std::string::npos;
+        GUIDesigns::buildFXMenuCommand(ret, anyGreen ? TL("Switch red") : TL("Switch green"),
+                                       nullptr, ret, anyGreen ? MID_RAIL_SIGNAL_RED : MID_RAIL_SIGNAL_GREEN);
     }
     GUIDesigns::buildFXMenuCommand(ret, TL("Track Phases"), nullptr, ret, MID_TRACKPHASES);
     GUIDesigns::buildFXMenuCommand(ret, TL("Show Phases"), nullptr, ret, MID_SHOWPHASES);
@@ -297,6 +321,14 @@ GUITrafficLightLogicWrapper::switchTLSLogic(int to) {
         std::vector<MSTrafficLightLogic*> logics = vars.getAllLogics();
         myTLLogicControl.switchTo(myTLLogic.getID(), logics[to]->getProgramID());
     }
+}
+
+
+void
+GUITrafficLightLogicWrapper::setRailSignalState(char state) {
+    MSTLLogicControl::TLSLogicVariants& vars = myTLLogicControl.get(myTLLogic.getID());
+    const auto linkCount = vars.getActive()->getLinks().size();
+    vars.setStateInstantiatingOnline(myTLLogicControl, std::string(linkCount, state));
 }
 
 

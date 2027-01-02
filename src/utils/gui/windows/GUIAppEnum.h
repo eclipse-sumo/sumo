@@ -1803,6 +1803,9 @@ enum {
 
     /// @{
 
+    MID_RAIL_SIGNAL_RED,
+    MID_RAIL_SIGNAL_GREEN,
+
     /// @brief last element of enum (not used)
     MID_LAST
 };
