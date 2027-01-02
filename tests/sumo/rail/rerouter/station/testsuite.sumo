@@ -10,3 +10,48 @@ blocker_notAtStop
 
 # the blocking vehicle isn't stopped yet
 blocker_notAtStop2
+
+# no conflicting train on current stop (must not self-block)
+no_conflict
+
+# ego is delayed and arrives after blocker has left
+delayed_no_conflict
+
+# time saved below default minSaving threshold (60s)
+minSaving
+
+# time saved above explicit lower minSaving threshold (30s)
+minSaving_low
+
+# all alternative tracks are blocked until the same time so no switch occurs
+all_blocked
+
+# switch to occupied alternative that clears much earlier than current stop
+partial_blocked
+
+# reject short stopping place unless parkingLength accommodates train
+length_too_short
+
+# reject alternative requiring a large detour after the stop
+detour_rejected
+
+# prefer alternative minimizing distance to original route rather than absolute route length
+closest_to_route
+
+# simplified configuration matching all stopping places with the same name
+by_name
+
+# stationReroute priority prefers higher-priority alternative track
+priority
+
+# avoid alternative track with approaching high-priority passing train
+alt_conflict_prio
+
+# avoid alternative track with approaching oncoming train on bidi edge
+alt_conflict_bidi
+
+# ignore conflicting train beyond configured lookback distance
+lookback_distance
+
+# stopping train switches track to avoid blocking an approaching passing train
+yield_to_passing

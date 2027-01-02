@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <trainStop id="ts_5" lane="E5_0" startPos="0.00" endPos="-1"/>
+    <trainStop id="ts_5b" lane="E5b_0" startPos="0.00" endPos="-1"/>
+    <trainStop id="ts_5c" lane="E5c_0" startPos="0.00" endPos="-1"/>
+</additional>
