@@ -1,0 +1,1 @@
+--opendrive-files opendrive.xodr -o net.net.xml --opendrive.internal-shapes --offset.disable-normalization --no-turnarounds

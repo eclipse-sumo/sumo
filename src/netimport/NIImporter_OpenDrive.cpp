@@ -108,6 +108,10 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveTags[] = {
     { "width",            NIImporter_OpenDrive::OPENDRIVE_TAG_WIDTH },
     { "speed",            NIImporter_OpenDrive::OPENDRIVE_TAG_SPEED },
     { "elevation",        NIImporter_OpenDrive::OPENDRIVE_TAG_ELEVATION },
+    { "lateralProfile",   NIImporter_OpenDrive::OPENDRIVE_TAG_LATERALPROFILE },
+    { "superelevation",   NIImporter_OpenDrive::OPENDRIVE_TAG_SUPERELEVATION },
+    { "crossfall",        NIImporter_OpenDrive::OPENDRIVE_TAG_CROSSFALL },
+    { "shape",            NIImporter_OpenDrive::OPENDRIVE_TAG_SHAPE },
     { "geoReference",     NIImporter_OpenDrive::OPENDRIVE_TAG_GEOREFERENCE },
     { "offset",           NIImporter_OpenDrive::OPENDRIVE_TAG_OFFSET },
     { "object",           NIImporter_OpenDrive::OPENDRIVE_TAG_OBJECT },
@@ -175,6 +179,7 @@ SequentialStringBijection::Entry NIImporter_OpenDrive::openDriveAttrs[] = {
     { "file",           NIImporter_OpenDrive::OPENDRIVE_ATTR_FILE },
     // towards xodr v1.4 speed:unit
     { "unit",           NIImporter_OpenDrive::OPENDRIVE_ATTR_UNIT },
+    { "side",           NIImporter_OpenDrive::OPENDRIVE_ATTR_SIDE },
 
     { "",               NIImporter_OpenDrive::OPENDRIVE_ATTR_NOTHING }
 };
@@ -206,6 +211,8 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
     myImportInternalShapes = oc.getBool("opendrive.internal-shapes");
     myIgnoreMisplacedSignals = oc.getBool("opendrive.ignore-misplaced-signals");
     const bool customLaneShapes = oc.getBool("opendrive.lane-shapes");
+    const bool flatten = oc.getBool("flatten");
+    const double curveRes = oc.getFloat("opendrive.curve-resolution");
     NBTypeCont& tc = nb.getTypeCont();
     NBNodeCont& nc = nb.getNodeCont();
     // build the handler
@@ -535,6 +542,10 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
             }
 #endif
 
+            const double secStartS = (*j).s;
+            const double secEndS = (j == e->laneSections.end() - 1) ? e->length : (j + 1)->s;
+            const bool hasLateral = !flatten && e->hasLateralProfile();
+
             // build lanes to right
             NBEdge* currRight = nullptr;
             if ((*j).rightLaneNumber > 0) {
@@ -559,17 +570,31 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_RIGHT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
-                for (const OpenDriveLane& odl : lanes) {
+                PositionVector sampledGeom;
+                std::vector<double> sValues;
+                if (hasLateral) {
+                    sampleLateralProfileGeometry(geom, nullptr, secStartS, secEndS, *e, *j, lanes, curveRes, sampledGeom, sValues);
+                }
+                double keptXyOffset = 0.0;
+                for (int laneIdx = 0; laneIdx < (int)lanes.size(); ++laneIdx) {
+                    const OpenDriveLane& odl = lanes[laneIdx];
                     std::map<int, int>::const_iterator lp = (*j).laneMap.find(odl.id);
                     if (lp != (*j).laneMap.end()) {
                         int sumoLaneIndex = lp->second;
                         setLaneAttributes(e, currRight->getLaneStruct(sumoLaneIndex), odl, saveOrigIDs, tc);
                         laneIndexMap[std::make_pair(currRight, sumoLaneIndex)] = odl.id;
-                        if (useOffsets) {
+                        const double sumoLaneWidth = currRight->getLaneWidth(sumoLaneIndex);
+                        if (hasLateral) {
+                            const double xyOffset = (*j).discardedInnerWidthRight + keptXyOffset + 0.5 * sumoLaneWidth;
+                            applyLaneLateralProfile(*e, *j, lanes, laneIdx, false, sampledGeom, sValues, laneGeom, offsets,
+                                                    useOffsets, xyOffset, secStartS, secEndS, curveRes, tc,
+                                                    currRight->getLaneStruct(sumoLaneIndex));
+                        } else if (useOffsets) {
                             PositionVector laneShape = laneGeom;
                             laneShape.move2sideCustom(offsets);
                             currRight->getLaneStruct(sumoLaneIndex).customShape = laneShape;
                         }
+                        keptXyOffset += sumoLaneWidth;
                     } else if (customLaneShapes) {
                         useOffsets = true;
                     }
@@ -617,22 +642,36 @@ NIImporter_OpenDrive::loadNetwork(const OptionsCont& oc, NBNetBuilder& nb) {
                 lanesBuilt = true;
                 std::vector<OpenDriveLane>& lanes = (*j).lanesByDir[OPENDRIVE_TAG_LEFT];
                 std::sort(lanes.begin(), lanes.end(), LaneSorter());
-                for (std::vector<OpenDriveLane>::const_iterator k = lanes.begin(); k != lanes.end(); ++k) {
-                    std::map<int, int>::const_iterator lp = (*j).laneMap.find((*k).id);
+                PositionVector sampledGeom;
+                std::vector<double> sValues;
+                if (hasLateral) {
+                    sampleLateralProfileGeometry(geom, nullptr, secStartS, secEndS, *e, *j, lanes, curveRes, sampledGeom, sValues);
+                }
+                double keptXyOffset = 0.0;
+                for (int laneIdx = 0; laneIdx < (int)lanes.size(); ++laneIdx) {
+                    const OpenDriveLane& odl = lanes[laneIdx];
+                    std::map<int, int>::const_iterator lp = (*j).laneMap.find(odl.id);
                     if (lp != (*j).laneMap.end()) {
                         int sumoLaneIndex = lp->second;
-                        setLaneAttributes(e, currLeft->getLaneStruct(sumoLaneIndex), *k, saveOrigIDs, tc);
-                        laneIndexMap[std::make_pair(currLeft, sumoLaneIndex)] = (*k).id;
-                        if (useOffsets) {
+                        setLaneAttributes(e, currLeft->getLaneStruct(sumoLaneIndex), odl, saveOrigIDs, tc);
+                        laneIndexMap[std::make_pair(currLeft, sumoLaneIndex)] = odl.id;
+                        const double sumoLaneWidth = currLeft->getLaneWidth(sumoLaneIndex);
+                        if (hasLateral) {
+                            const double xyOffset = (*j).discardedInnerWidthLeft + keptXyOffset + 0.5 * sumoLaneWidth;
+                            applyLaneLateralProfile(*e, *j, lanes, laneIdx, true, sampledGeom, sValues, laneGeom, offsets,
+                                                    useOffsets, xyOffset, secStartS, secEndS, curveRes, tc,
+                                                    currLeft->getLaneStruct(sumoLaneIndex));
+                        } else if (useOffsets) {
                             PositionVector laneShape = laneGeom;
                             laneShape.move2sideCustom(offsets);
                             currLeft->getLaneStruct(sumoLaneIndex).customShape = laneShape.reverse();
                         }
+                        keptXyOffset += sumoLaneWidth;
                     } else if (customLaneShapes) {
                         useOffsets = true;
                     }
                     if (customLaneShapes) {
-                        addOffsets(true, laneGeom, (*k).widthData, e->id + "_" + toString((*k).id), offsets);
+                        addOffsets(true, laneGeom, odl.widthData, e->id + "_" + toString(odl.id), offsets);
                     }
                 }
                 if (!nb.getEdgeCont().insert(currLeft, myImportAllTypes)) {
@@ -1315,8 +1354,47 @@ NIImporter_OpenDrive::buildConnectionsToOuter(const Connection& c,
                         iShape = finalI;
                         s = finalS;
                     }
+                    bool appliedInternalLateral = false;
+                    if (!OptionsCont::getOptions().getBool("flatten") && dest->hasLateralProfile() && cn.shape.size() >= 2 && !dest->laneSections.empty()) {
+                        const double res = OptionsCont::getOptions().getFloat("opendrive.curve-resolution");
+                        std::vector<OpenDriveLane> sortedLanes = dest->laneSections.front().lanesByDir[lanesDir];
+                        std::sort(sortedLanes.begin(), sortedLanes.end(), LaneSorter());
+                        int refIdx = -1;
+                        for (int li = 0; li < (int)sortedLanes.size(); ++li) {
+                            if (sortedLanes[li].id == referenceLane) {
+                                refIdx = li;
+                                break;
+                            }
+                        }
+                        const bool connLeveled = refIdx >= 0 && (sortedLanes[refIdx].level == "true" || sortedLanes[refIdx].level == "1");
+                        PositionVector sampledShape;
+                        std::vector<double> sampledS;
+                        std::vector<double> sampledOffsets;
+                        sampleLateralProfileGeometry(cn.shape, &offsets, 0.0, dest->length, *dest,
+                                                     dest->laneSections.front(), sortedLanes, res,
+                                                     sampledShape, sampledS, &sampledOffsets);
+                        for (size_t k = 0; k < sampledShape.size(); ++k) {
+                            double tEval = -sampledOffsets[k];
+                            if (connLeveled) {
+                                tEval = computeLaneLateralT(*dest, dest->laneSections.front(), sortedLanes, refIdx,
+                                                            lanesDir == OPENDRIVE_TAG_LEFT, sampledS[k], tc);
+                            }
+                            const double dz = computeLateralProfileZ(*dest, sampledS[k], tEval);
+                            if (fabs(dz) > NUMERICAL_EPS) {
+                                sampledShape[k].add(0, 0, dz);
+                                appliedInternalLateral = true;
+                            }
+                        }
+                        if (appliedInternalLateral) {
+                            cn.shape = sampledShape;
+                            offsets = sampledOffsets;
+                        }
+                    }
                     try {
                         cn.shape.move2sideCustom(offsets);
+                        if (appliedInternalLateral) {
+                            cn.shape = cn.shape.simplified2(false);
+                        }
                     } catch (InvalidArgument&) {
                         WRITE_WARNING("Could not import internal lane shape from edge '" + c.fromEdge + "' to edge '" + c.toEdge);
                         cn.shape.clear();
@@ -1545,6 +1623,361 @@ NIImporter_OpenDrive::hasNonLinearElevation(const OpenDriveEdge& e) {
         }
     }
     return false;
+}
+
+
+double
+NIImporter_OpenDrive::evaluatePoly3(const std::vector<Poly3>& polys, double s) {
+    if (polys.empty() || s < polys.front().s - NUMERICAL_EPS) {
+        return 0.0;
+    }
+    const Poly3* active = &polys.front();
+    for (const Poly3& p : polys) {
+        if (p.s <= s + NUMERICAL_EPS) {
+            active = &p;
+        } else {
+            break;
+        }
+    }
+    return active->computeAt(s);
+}
+
+
+double
+NIImporter_OpenDrive::computeSuperelevation(const OpenDriveEdge& e, double s) {
+    return evaluatePoly3(e.superelevations, s);
+}
+
+
+double
+NIImporter_OpenDrive::computeCrossfall(const OpenDriveEdge& e, double s, double t) {
+    if (e.crossfalls.empty() || fabs(t) <= NUMERICAL_EPS) {
+        return 0.0;
+    }
+    const CrossfallSide targetSide = t > 0 ? OPENDRIVE_CF_LEFT : OPENDRIVE_CF_RIGHT;
+    const OpenDriveCrossfall* active = nullptr;
+    for (const OpenDriveCrossfall& cf : e.crossfalls) {
+        if (cf.s > s + NUMERICAL_EPS) {
+            break;
+        }
+        if (cf.side == OPENDRIVE_CF_BOTH || cf.side == targetSide) {
+            active = &cf;
+        }
+    }
+    if (active == nullptr) {
+        return 0.0;
+    }
+    const double angle = active->computeAt(s);
+    if (fabs(cos(angle)) < NUMERICAL_EPS) {
+        return 0.0;
+    }
+    return -tan(angle) * fabs(t);
+}
+
+
+double
+NIImporter_OpenDrive::computeShapeZ(const OpenDriveEdge& e, double s, double t) {
+    if (e.shapes.empty() || s < e.shapes.front().s - NUMERICAL_EPS) {
+        return 0.0;
+    }
+    auto evalStation = [&](size_t beginIdx, size_t endIdx) {
+        const OpenDriveShape* chosen = &e.shapes[beginIdx];
+        for (size_t i = beginIdx; i < endIdx; ++i) {
+            if (e.shapes[i].t <= t + NUMERICAL_EPS) {
+                chosen = &e.shapes[i];
+            } else {
+                break;
+            }
+        }
+        return chosen->computeAt(t);
+    };
+    size_t beforeBegin = 0;
+    size_t beforeEnd = 0;
+    double sBefore = 0.0;
+    size_t afterBegin = 0;
+    size_t afterEnd = 0;
+    double sAfter = 0.0;
+    bool hasBefore = false;
+    bool hasAfter = false;
+    size_t idx = 0;
+    while (idx < e.shapes.size()) {
+        const size_t stationBegin = idx;
+        const double stationS = e.shapes[idx].s;
+        while (idx < e.shapes.size() && fabs(e.shapes[idx].s - stationS) <= NUMERICAL_EPS) {
+            ++idx;
+        }
+        const size_t stationEnd = idx;
+        if (stationS <= s + NUMERICAL_EPS) {
+            beforeBegin = stationBegin;
+            beforeEnd = stationEnd;
+            sBefore = stationS;
+            hasBefore = true;
+        } else {
+            afterBegin = stationBegin;
+            afterEnd = stationEnd;
+            sAfter = stationS;
+            hasAfter = true;
+            break;
+        }
+    }
+    if (!hasBefore) {
+        return 0.0;
+    }
+    const double zBefore = evalStation(beforeBegin, beforeEnd);
+    if (!hasAfter || sAfter - sBefore <= NUMERICAL_EPS) {
+        return zBefore;
+    }
+    const double zAfter = evalStation(afterBegin, afterEnd);
+    const double factor = (s - sBefore) / (sAfter - sBefore);
+    return (1.0 - factor) * zBefore + factor * zAfter;
+}
+
+
+double
+NIImporter_OpenDrive::computeLateralProfileZ(const OpenDriveEdge& e, double s, double t) {
+    const double superelevation = computeSuperelevation(e, s);
+    const double hLocal = computeCrossfall(e, s, t) + computeShapeZ(e, s, t);
+    if (superelevation == 0.0) {
+        return hLocal;
+    }
+    return t * sin(superelevation) + hLocal * cos(superelevation);
+}
+
+
+bool
+NIImporter_OpenDrive::hasNonLinearLateralProfile(const OpenDriveEdge& e, const std::vector<OpenDriveLane>& lanes) {
+    if (e.superelevations.size() > 1 || e.crossfalls.size() > 1) {
+        return true;
+    }
+    for (const OpenDriveSuperelevation& se : e.superelevations) {
+        if (se.s > NUMERICAL_EPS || se.b != 0.0 || se.c != 0.0 || se.d != 0.0) {
+            return true;
+        }
+    }
+    for (const OpenDriveCrossfall& cf : e.crossfalls) {
+        if (cf.s > NUMERICAL_EPS || cf.b != 0.0 || cf.c != 0.0 || cf.d != 0.0) {
+            return true;
+        }
+    }
+    if (!e.shapes.empty()) {
+        const double firstS = e.shapes.front().s;
+        if (firstS > NUMERICAL_EPS) {
+            return true;
+        }
+        for (const OpenDriveShape& sh : e.shapes) {
+            if (fabs(sh.s - firstS) > NUMERICAL_EPS) {
+                return true;
+            }
+        }
+    }
+    for (const OpenDriveLaneOffset& off : e.offsets) {
+        if (off.b != 0.0 || off.c != 0.0 || off.d != 0.0) {
+            return true;
+        }
+    }
+    for (const OpenDriveLane& odl : lanes) {
+        if (odl.widthData.size() > 1) {
+            return true;
+        }
+        for (const OpenDriveWidth& wd : odl.widthData) {
+            if (wd.b != 0.0 || wd.c != 0.0 || wd.d != 0.0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+
+double
+NIImporter_OpenDrive::computeLaneWidthAt(const OpenDriveLane& odl, double sOffset, const NBTypeCont& tc) {
+    if (myImportWidths && !odl.widthData.empty()) {
+        const double clampedS = MAX2(0.0, sOffset);
+        const OpenDriveWidth* active = &odl.widthData.front();
+        for (const OpenDriveWidth& wd : odl.widthData) {
+            if (wd.s <= clampedS + NUMERICAL_EPS) {
+                active = &wd;
+            } else {
+                break;
+            }
+        }
+        return MAX2(0.0, active->computeAt(clampedS));
+    }
+    if (myImportWidths && odl.width != NBEdge::UNSPECIFIED_WIDTH) {
+        return MAX2(0.0, odl.width);
+    }
+    const double typeWidth = tc.getEdgeTypeWidth(odl.type);
+    return typeWidth != NBEdge::UNSPECIFIED_WIDTH ? typeWidth : SUMO_const_laneWidth;
+}
+
+
+double
+NIImporter_OpenDrive::computeLaneLateralT(const OpenDriveEdge& e, const OpenDriveLaneSection& sec,
+                                          const std::vector<OpenDriveLane>& lanes, int targetIndex,
+                                          bool left, double s, const NBTypeCont& tc) {
+    const double tSign = left ? 1.0 : -1.0;
+    double tBorder = evaluatePoly3(e.offsets, s);
+    double tFrozen = tBorder;
+    bool isLeveled = false;
+    for (int idx = 0; idx <= targetIndex; ++idx) {
+        const OpenDriveLane& odl = lanes[idx];
+        const double w = computeLaneWidthAt(odl, s - sec.sOrig, tc);
+        const bool laneLeveled = (odl.level == "true" || odl.level == "1");
+        if (laneLeveled) {
+            if (!isLeveled) {
+                tFrozen = tBorder;
+                isLeveled = true;
+            }
+        } else {
+            isLeveled = false;
+        }
+        if (idx == targetIndex) {
+            return laneLeveled ? tFrozen : (tBorder + tSign * 0.5 * w);
+        }
+        tBorder += tSign * w;
+    }
+    return tBorder;
+}
+
+
+void
+NIImporter_OpenDrive::sampleLateralProfileGeometry(const PositionVector& baseGeom, const std::vector<double>* baseOffsets,
+                                                   double secStartS, double secEndS,
+                                                   const OpenDriveEdge& e, const OpenDriveLaneSection& sec,
+                                                   const std::vector<OpenDriveLane>& lanes, double res,
+                                                   PositionVector& sampledGeom, std::vector<double>& sValues,
+                                                   std::vector<double>* sampledOffsets) {
+    sampledGeom.clear();
+    sValues.clear();
+    if (sampledOffsets != nullptr) {
+        sampledOffsets->clear();
+    }
+    const double geomLen = baseGeom.size() >= 2 ? baseGeom.length2D() : 0.0;
+    const double secLen = secEndS - secStartS;
+    if (baseGeom.size() < 2 || geomLen <= NUMERICAL_EPS || secLen <= NUMERICAL_EPS) {
+        sampledGeom = baseGeom;
+        sValues.assign(baseGeom.size(), secStartS);
+        if (sampledOffsets != nullptr && baseOffsets != nullptr) {
+            *sampledOffsets = *baseOffsets;
+        }
+        return;
+    }
+    std::vector<double> vertexD(baseGeom.size(), 0.0);
+    for (size_t i = 1; i < baseGeom.size(); ++i) {
+        vertexD[i] = vertexD[i - 1] + baseGeom[i - 1].distanceTo2D(baseGeom[i]);
+    }
+    std::vector<double> targets = vertexD;
+    auto addStationS = [&](double stationS) {
+        if (stationS > secStartS + NUMERICAL_EPS && stationS < secEndS - NUMERICAL_EPS) {
+            targets.push_back(geomLen * (stationS - secStartS) / secLen);
+        }
+    };
+    for (const OpenDriveSuperelevation& se : e.superelevations) {
+        addStationS(se.s);
+    }
+    for (const OpenDriveCrossfall& cf : e.crossfalls) {
+        addStationS(cf.s);
+    }
+    for (const OpenDriveShape& sh : e.shapes) {
+        addStationS(sh.s);
+    }
+    for (const OpenDriveLaneOffset& off : e.offsets) {
+        addStationS(off.s);
+    }
+    for (const OpenDriveLane& odl : lanes) {
+        for (const OpenDriveWidth& wd : odl.widthData) {
+            addStationS(sec.sOrig + wd.s);
+        }
+    }
+    std::sort(targets.begin(), targets.end());
+    std::vector<double> uniqueTargets;
+    uniqueTargets.push_back(0.0);
+    for (double d : targets) {
+        if (d > uniqueTargets.back() + POSITION_EPS && d < geomLen - POSITION_EPS) {
+            uniqueTargets.push_back(d);
+        }
+    }
+    uniqueTargets.push_back(geomLen);
+
+    std::vector<double> finalTargets;
+    const bool subdivide = res > 0 && hasNonLinearLateralProfile(e, lanes);
+    for (size_t i = 0; i + 1 < uniqueTargets.size(); ++i) {
+        const double d0 = uniqueTargets[i];
+        const double d1 = uniqueTargets[i + 1];
+        finalTargets.push_back(d0);
+        if (subdivide && d1 - d0 > res + POSITION_EPS) {
+            const int steps = (int)ceil((d1 - d0) / res);
+            for (int step = 1; step < steps; ++step) {
+                finalTargets.push_back(d0 + (d1 - d0) * ((double)step / (double)steps));
+            }
+        }
+    }
+    finalTargets.push_back(geomLen);
+
+    size_t segIdx = 0;
+    for (double d : finalTargets) {
+        while (segIdx + 2 < baseGeom.size() && vertexD[segIdx + 1] < d) {
+            ++segIdx;
+        }
+        const double segLen = vertexD[segIdx + 1] - vertexD[segIdx];
+        const double f = segLen > NUMERICAL_EPS ? MAX2(0.0, MIN2(1.0, (d - vertexD[segIdx]) / segLen)) : 0.0;
+        const Position& p0 = baseGeom[segIdx];
+        const Position& p1 = baseGeom[segIdx + 1];
+        sampledGeom.push_back(Position(p0.x() + (p1.x() - p0.x()) * f,
+                                       p0.y() + (p1.y() - p0.y()) * f,
+                                       p0.z() + (p1.z() - p0.z()) * f));
+        sValues.push_back(secStartS + secLen * (d / geomLen));
+        if (sampledOffsets != nullptr && baseOffsets != nullptr && segIdx + 1 < baseOffsets->size()) {
+            const double o0 = (*baseOffsets)[segIdx];
+            const double o1 = (*baseOffsets)[segIdx + 1];
+            sampledOffsets->push_back(o0 + (o1 - o0) * f);
+        }
+    }
+}
+
+
+void
+NIImporter_OpenDrive::applyLaneLateralProfile(const OpenDriveEdge& e, const OpenDriveLaneSection& sec,
+                                              const std::vector<OpenDriveLane>& lanes, int laneIdx, bool left,
+                                              const PositionVector& sampledGeom, const std::vector<double>& sValues,
+                                              const PositionVector& laneGeom, const std::vector<double>& offsets,
+                                              bool useOffsets, double xyOffset, double secStartS, double secEndS,
+                                              double curveRes, const NBTypeCont& tc, NBEdge::Lane& sumoLane) {
+    if (useOffsets) {
+        PositionVector laneShape;
+        std::vector<double> laneS;
+        std::vector<double> laneOffsetsSampled;
+        sampleLateralProfileGeometry(laneGeom, &offsets, secStartS, secEndS, e, sec, lanes, curveRes,
+                                     laneShape, laneS, &laneOffsetsSampled);
+        for (size_t k = 0; k < laneShape.size(); ++k) {
+            const double tEval = computeLaneLateralT(e, sec, lanes, laneIdx, left, laneS[k], tc);
+            const double dz = computeLateralProfileZ(e, laneS[k], tEval);
+            if (fabs(dz) > NUMERICAL_EPS) {
+                laneShape[k].add(0, 0, dz);
+            }
+        }
+        laneShape.move2sideCustom(laneOffsetsSampled);
+        laneShape = laneShape.simplified2(false);
+        sumoLane.customShape = left ? laneShape.reverse() : laneShape;
+    } else {
+        PositionVector laneShape = sampledGeom;
+        bool changedZ = false;
+        for (size_t k = 0; k < laneShape.size(); ++k) {
+            const double tEval = computeLaneLateralT(e, sec, lanes, laneIdx, left, sValues[k], tc);
+            const double dz = computeLateralProfileZ(e, sValues[k], tEval);
+            if (fabs(dz) > NUMERICAL_EPS) {
+                laneShape[k].add(0, 0, dz);
+                changedZ = true;
+            }
+        }
+        if (changedZ) {
+            if (left) {
+                laneShape = laneShape.reverse();
+            }
+            laneShape.move2side(xyOffset);
+            sumoLane.customShape = laneShape.simplified2(false);
+        }
+    }
 }
 
 void
@@ -2417,6 +2850,55 @@ NIImporter_OpenDrive::myStartElement(int element,
             myCurrentEdge.elevations.push_back(OpenDriveElevation(s, a, b, c, d));
         }
         break;
+        case OPENDRIVE_TAG_SUPERELEVATION: {
+            if (!myElementStack.empty() && myElementStack.back() == OPENDRIVE_TAG_LATERALPROFILE && myCurrentJunctionID.empty()) {
+                const double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentEdge.id.c_str(), ok);
+                const double a = attrs.get<double>(OPENDRIVE_ATTR_A, myCurrentEdge.id.c_str(), ok);
+                const double b = attrs.get<double>(OPENDRIVE_ATTR_B, myCurrentEdge.id.c_str(), ok);
+                const double c = attrs.get<double>(OPENDRIVE_ATTR_C, myCurrentEdge.id.c_str(), ok);
+                const double d = attrs.get<double>(OPENDRIVE_ATTR_D, myCurrentEdge.id.c_str(), ok);
+                if (ok) {
+                    myCurrentEdge.superelevations.push_back(OpenDriveSuperelevation(s, a, b, c, d));
+                }
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_CROSSFALL: {
+            if (!myElementStack.empty() && myElementStack.back() == OPENDRIVE_TAG_LATERALPROFILE && myCurrentJunctionID.empty()) {
+                const double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentEdge.id.c_str(), ok);
+                const double a = attrs.get<double>(OPENDRIVE_ATTR_A, myCurrentEdge.id.c_str(), ok);
+                const double b = attrs.get<double>(OPENDRIVE_ATTR_B, myCurrentEdge.id.c_str(), ok);
+                const double c = attrs.get<double>(OPENDRIVE_ATTR_C, myCurrentEdge.id.c_str(), ok);
+                const double d = attrs.get<double>(OPENDRIVE_ATTR_D, myCurrentEdge.id.c_str(), ok);
+                const std::string sideStr = attrs.getOpt<std::string>(OPENDRIVE_ATTR_SIDE, myCurrentEdge.id.c_str(), ok, "both", false);
+                CrossfallSide side = OPENDRIVE_CF_BOTH;
+                if (sideStr == "left") {
+                    side = OPENDRIVE_CF_LEFT;
+                } else if (sideStr == "right") {
+                    side = OPENDRIVE_CF_RIGHT;
+                } else if (sideStr != "both") {
+                    WRITE_WARNINGF(TL("Ignoring invalid crossfall side value '%' for road '%'."), sideStr, myCurrentEdge.id);
+                }
+                if (ok) {
+                    myCurrentEdge.crossfalls.push_back(OpenDriveCrossfall(s, a, b, c, d, side));
+                }
+            }
+        }
+        break;
+        case OPENDRIVE_TAG_SHAPE: {
+            if (!myElementStack.empty() && myElementStack.back() == OPENDRIVE_TAG_LATERALPROFILE && myCurrentJunctionID.empty()) {
+                const double s = attrs.get<double>(OPENDRIVE_ATTR_S, myCurrentEdge.id.c_str(), ok);
+                const double t = attrs.get<double>(OPENDRIVE_ATTR_T, myCurrentEdge.id.c_str(), ok);
+                const double a = attrs.get<double>(OPENDRIVE_ATTR_A, myCurrentEdge.id.c_str(), ok);
+                const double b = attrs.get<double>(OPENDRIVE_ATTR_B, myCurrentEdge.id.c_str(), ok);
+                const double c = attrs.get<double>(OPENDRIVE_ATTR_C, myCurrentEdge.id.c_str(), ok);
+                const double d = attrs.get<double>(OPENDRIVE_ATTR_D, myCurrentEdge.id.c_str(), ok);
+                if (ok) {
+                    myCurrentEdge.shapes.push_back(OpenDriveShape(s, t, a, b, c, d));
+                }
+            }
+        }
+        break;
         case OPENDRIVE_TAG_LINE: {
             if (myElementStack.size() > 0 && myElementStack.back() == OPENDRIVE_TAG_GEOMETRY) {
                 std::vector<double> vals;
@@ -2783,6 +3265,21 @@ NIImporter_OpenDrive::myEndElement(int element) {
             myCurrentJunctionID = "";
             break;
         case OPENDRIVE_TAG_ROAD:
+            std::stable_sort(myCurrentEdge.superelevations.begin(), myCurrentEdge.superelevations.end(),
+                             [](const OpenDriveSuperelevation& a, const OpenDriveSuperelevation& b) {
+                                 return a.s < b.s;
+                             });
+            std::stable_sort(myCurrentEdge.crossfalls.begin(), myCurrentEdge.crossfalls.end(),
+                             [](const OpenDriveCrossfall& a, const OpenDriveCrossfall& b) {
+                                 return a.s < b.s;
+                             });
+            std::stable_sort(myCurrentEdge.shapes.begin(), myCurrentEdge.shapes.end(),
+                             [](const OpenDriveShape& a, const OpenDriveShape& b) {
+                                 if (a.s != b.s) {
+                                     return a.s < b.s;
+                                 }
+                                 return a.t < b.t;
+                             });
             myEdges[myCurrentEdge.id] = new OpenDriveEdge(myCurrentEdge);
             break;
         case OPENDRIVE_TAG_CONNECTION:
