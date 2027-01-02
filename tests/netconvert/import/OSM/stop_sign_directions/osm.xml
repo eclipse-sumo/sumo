@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6">
+    <node id="1" lat="52.000" lon="12.998"/>
+    <node id="2" lat="52.000" lon="13.009"/>
+    <node id="4" lat="52.001" lon="13.000"/>
+    <node id="5" lat="52.000" lon="13.000">
+        <tag k="direction" v="both"/>
+        <tag k="highway" v="stop"/>
+        <tag k="stop" v="all"/>
+    </node>
+    <node id="6" lat="52.000" lon="13.002">
+        <tag k="highway" v="stop"/>
+        <tag k="stop" v="all"/>
+    </node>
+    <node id="14" lat="52.001" lon="13.004"/>
+    <node id="15" lat="52.000" lon="13.004">
+        <tag k="direction" v="forward"/>
+        <tag k="highway" v="stop"/>
+        <tag k="stop" v="all"/>
+    </node>
+    <node id="24" lat="52.001" lon="13.006"/>
+    <node id="25" lat="52.000" lon="13.006">
+        <tag k="highway" v="stop"/>
+        <tag k="stop" v="all"/>
+        <tag k="stop:direction" v="backward"/>
+    </node>
+    <way id="100">
+        <nd ref="1"/>
+        <nd ref="5"/>
+        <nd ref="6"/>
+        <tag k="highway" v="residential"/>
+    </way>
+    <way id="110">
+        <nd ref="6"/>
+        <nd ref="15"/>
+        <nd ref="25"/>
+        <nd ref="2"/>
+        <tag k="highway" v="residential"/>
+    </way>
+    <way id="200">
+        <nd ref="5"/>
+        <nd ref="4"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+    <way id="210">
+        <nd ref="15"/>
+        <nd ref="14"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+    <way id="220">
+        <nd ref="25"/>
+        <nd ref="24"/>
+        <tag k="highway" v="secondary"/>
+        <tag k="maxspeed" v="50"/>
+    </way>
+</osm>

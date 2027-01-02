@@ -145,3 +145,7 @@ oneway_reverse_lanes
 
 # --construction-date filtering of OSM construction ways and stop nodes (#8555)
 construction_date
+
+# keep the explicit control at all-way stops
+stop_signs
+stop_sign_directions
