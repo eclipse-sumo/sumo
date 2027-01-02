@@ -24,6 +24,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <utility>
 #include <assert.h>
 #include <utils/common/MsgHandler.h>
 #include <utils/common/SUMOTime.h>
@@ -79,6 +80,8 @@ public:
         double length = 0.;
         double departPos = INVALID_DOUBLE;
         double arrivalPos = INVALID_DOUBLE;
+        bool resolvedTazDeparture = false;
+        bool resolvedTazArrival = false;
         std::string description = "";
         std::vector<double> exitTimes;
     };
@@ -120,11 +123,18 @@ public:
                  const SVCPermissions modeSet, const SUMOTime msTime,
                  std::vector<TripItem>& into, const double externalFactor = 0.) {
         createNet();
-        _IntermodalTrip trip(from, to, departPos, arrivalPos, speed, msTime, nullptr, pars, vehicle, modeSet, myExternalEffort, externalFactor);
+        const auto origin = originStopID.empty() ? getTripEndpoint(from, departPos, true, vehicle == nullptr) : std::make_pair(from, departPos);
+        const auto destination = stopID.empty() ? getTripEndpoint(to, arrivalPos, false, vehicle == nullptr) : std::make_pair(to, arrivalPos);
+        // An unresolved zone still uses connectors with no longitudinal position.
+        const bool resolve = (!from->isTazConnector() || origin.first != from || !originStopID.empty())
+                             && (!to->isTazConnector() || destination.first != to || !stopID.empty());
+        _IntermodalTrip trip(resolve ? origin.first : from, resolve ? destination.first : to,
+                             resolve ? origin.second : departPos, resolve ? destination.second : arrivalPos,
+                             speed, msTime, nullptr, pars, vehicle, modeSet, myExternalEffort, externalFactor);
         std::vector<const _IntermodalEdge*> intoEdges;
         //std::cout << "compute from=" << from->getID() << " to=" << to->getID() << " dPos=" << departPos << " aPos=" << arrivalPos << " stopID=" << stopID << " speed=" << speed << " veh=" << Named::getIDSecure(vehicle) << " modeSet=" << modeSet << " t=" << msTime << " iFrom=" << myIntermodalNet->getDepartEdge(from, trip.departPos)->getID() << " iTo=" << (stopID != "" ? myIntermodalNet->getStopEdge(stopID) : myIntermodalNet->getArrivalEdge(to, trip.arrivalPos))->getID() << "\n";
-        const _IntermodalEdge* iFrom = originStopID != "" ? myIntermodalNet->getStopEdge(originStopID) : myIntermodalNet->getDepartEdge(from, trip.departPos);
-        const _IntermodalEdge* iTo = stopID != "" ? myIntermodalNet->getStopEdge(stopID) : myIntermodalNet->getArrivalEdge(to, trip.arrivalPos);
+        const _IntermodalEdge* iFrom = originStopID != "" ? myIntermodalNet->getStopEdge(originStopID) : myIntermodalNet->getDepartEdge(trip.from, trip.departPos);
+        const _IntermodalEdge* iTo = stopID != "" ? myIntermodalNet->getStopEdge(stopID) : myIntermodalNet->getArrivalEdge(trip.to, trip.arrivalPos);
         const bool success = myInternalRouter->compute(iFrom, iTo, &trip, msTime, intoEdges, true);
         if (success) {
             std::string lastLine = "";
@@ -203,8 +213,13 @@ public:
             const std::string vClass = vehicle == nullptr ? "" : (" with vClass " + getVehicleClassNames(vehicle->getVClass()));
             this->myErrorMsgHandler->informf(TL("No connection between % '%' and % '%' found%."), oType, oID, dType, dID, vClass);
         }
-        if (into.size() > 0) {
-            into.back().arrivalPos = arrivalPos;
+        if (!into.empty()) {
+            if (resolve && origin.first != from && !into.front().edges.empty() && into.front().edges.front() == origin.first) {
+                into.front().departPos = origin.second;
+                into.front().resolvedTazDeparture = true;
+            }
+            into.back().arrivalPos = resolve ? destination.second : arrivalPos;
+            into.back().resolvedTazArrival = resolve && destination.first != to;
         }
 #ifdef IntermodalRouter_DEBUG_ROUTES
         double time = STEPS2TIME(msTime);
@@ -298,6 +313,33 @@ private:
         myTaxiWait(taxiWait),
         myRoutingAlgorithm(routingAlgorithm), myRoutingMode(routingMode), myExternalEffort(calc) {
         createNet();
+    }
+
+    /// @brief Resolve a TAZ with one road edge to the corresponding road endpoint.
+    static std::pair<const E*, double> getTripEndpoint(const E* edge, double position, bool departure, bool allowReverse) {
+        if (!edge->isTazConnector() || edge->getOtherTazConnector() == nullptr) {
+            return {edge, position};
+        }
+        const E* const opposite = edge->getOtherTazConnector();
+        const auto& forwardEdges = departure ? edge->getSuccessors() : edge->getPredecessors();
+        const auto& reverseEdges = departure ? opposite->getPredecessors() : opposite->getSuccessors();
+        const E* road = nullptr;
+        bool forward = false;
+        for (const auto* candidates : {&forwardEdges, &reverseEdges}) {
+            for (const E* candidate : *candidates) {
+                if (candidate->isNormal()) {
+                    if (road != nullptr && road != candidate) {
+                        return {edge, position};
+                    }
+                    road = candidate;
+                    forward |= candidates == &forwardEdges;
+                }
+            }
+        }
+        if (road == nullptr || (!forward && !allowReverse)) {
+            return {edge, position};
+        }
+        return {road, departure == forward ? 0. : road->getLength()};
     }
 
     static inline double getCombined(const _IntermodalEdge* const edge, const _IntermodalTrip* const trip, double time) {

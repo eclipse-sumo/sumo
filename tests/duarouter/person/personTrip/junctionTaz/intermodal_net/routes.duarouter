@@ -29,7 +29,7 @@ SPDX-License-Identifier: EPL-2.0
 -->
 
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <person id="0" depart="0.00" departPos="random" color="red">
+    <person id="0" depart="0.00" departPos="0.00" color="red">
         <walk edges="NC CS" arrivalPos="41.95"/>
     </person>
     <person id="1" depart="0.00" departPos="random" color="red">
