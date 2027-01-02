@@ -419,6 +419,10 @@ NIFrame::checkOptions(OptionsCont& oc) {
         oc.setDefault("proj.scale", NIImporter_DlrNavteq::GEO_SCALE);
     }
 #else
+    if (oc.isSet("osm-files") && oc.isDefault("simple-projection")) {
+        oc.set("simple-projection", "true");
+        WRITE_WARNING(TL("PROJ is unavailable. Using simple projection for OpenStreetMap input."));
+    }
     if ((oc.isSet("osm-files") || oc.isSet("dlr-navteq-prefix") || oc.isSet("shapefile-prefix")) && !oc.getBool("simple-projection")) {
         WRITE_ERROR(TL("Cannot import network data without PROJ-Library. Please install package proj before building sumo"));
         ok = false;
